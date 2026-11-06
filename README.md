@@ -1,0 +1,120 @@
+# Orbit — IPMAT preparation website
+
+A self-contained, offline-capable IPMAT preparation site. The homepage interface matches the supplied reference; the **Mock** section is filled with curated **exam-plus** practice papers. Learn, Practice and Daily Practice remain placeholders until you supply material.
+
+## Run
+
+Open `index.html` directly in a browser, or serve the folder:
+
+```bash
+python -m http.server 3000 --bind 0.0.0.0
+```
+
+Then visit `http://localhost:3000`.
+
+## Mock section — v2 exam-plus bank
+
+The Mock card opens a local mock library with:
+
+- **6 full-length exam-plus mocks** built from a **530-question curated bank**
+  - IPMAT Indore — 90 questions, 120 minutes, 360 marks
+  - IPMAT Rohtak — 120 questions, 120 minutes, 480 marks
+  - JIPMAT — 100 questions, 150 minutes, 400 marks
+  - IIM Bangalore UG — 60 questions, 135 minutes
+  - IIM Kozhikode BMS — 100 questions, 120 minutes, 300 marks
+  - IIM Bangalore BBA DBE — 60 questions, 90 minutes, 60 marks
+- **12 topic-wise drills** — 10 tough questions, 15 minutes, +4/−1
+- Fixed paper blueprints; no random easy-template sampling
+- Section-locked timers for Indore, Rohtak, IIMB UG and IIMK BMS
+- Shared timers and free section switching for JIPMAT and DBE
+- MCQ + numeric short-answer input for Indore
+- Save & Next, Mark for Review, Clear Response, question palette
+- Resume unfinished attempts, auto-submit on timeout
+- Negative marking, section score breakdown, accuracy, answer review
+- Explanations, shortcuts and common traps for every question
+- Local-only attempt history and best scores
+- Old v1 sessions/scores are retired automatically because the question bank changed
+
+### Dedicated Exam Coverage
+
+| Mock | Target Exam |
+|---|---|
+| IPMAT Indore | IIM Indore IPM |
+| IPMAT Rohtak | IIM Rohtak IPM |
+| JIPMAT | IIM Jammu & IIM Bodh Gaya |
+| IIMB UG | IIM Bangalore UG admissions test |
+| IIMK BMS | IIM Kozhikode Bachelor of Management Studies |
+| IIMB DBE | IIM Bangalore BBA Digital Business & Entrepreneurship |
+
+Each mock is dedicated to its specific institution and format without conflating other colleges into a single shared listing.
+
+### Pattern notes
+
+- **Indore:** QA-MCQ 30 / QA-SA 15 / VARC 45, 40 minutes each. +4 correct, −1 wrong MCQ, 0 wrong SA. The practice order follows the requested QA-MCQ → QA-SA → VARC sequence; the official notification says the table does not indicate final section order, so follow exam-day instructions.
+- **Rohtak:** QA 40 / LR 40 / VARC 40, 40 minutes each. +4/−1. Optional IPL legal reasoning is not included.
+- **JIPMAT:** QA 33 / DILR 33 / VARC 34, shared 150-minute timer. +4/−1.
+- **IIMB UG:** QADI 30 / LR 15 / VARC 15 with 60/45/30-minute sections. Practice scoring uses +1 correct and −1/3 wrong, reflecting the published one-third negative marking; the 2027 FAQ confirms negative marking but does not restate per-question marks.
+- **IIMK BMS:** VA 50 / QA 50, 60 minutes each. +3/−1.
+- **IIMB DBE:** VARC 20 / QADI 20 / LR 10 / GA 10, shared 90-minute timer. +1/0. Distribution follows the official 2024 published paper; confirm the latest brochure for future cycles.
+
+Official pattern sources are linked inside the mock library.
+
+## Content model
+
+- `src/content.js` — user-supplied Learn / Practice / Daily content and mock references.
+- `src/mock-data.js` — generated v2 mock bank, papers, topic drills, patterns and sources.
+- `tools/generate_mock_data.py` — deterministic curator/assembler; regenerates `src/mock-data.js`.
+- `tools/hard_qa.py`, `tools/hard_qa_extra.py` — exam-plus QA MCQ/SA items.
+- `tools/hard_di.py`, `tools/hard_di_jipmat.py` — audited data-interpretation sets.
+- `tools/hard_lr.py` — logical-reasoning sets and standalone items.
+- `tools/hard_verbal.py`, `tools/verbal_data.py` — dense RC passages and verbal items.
+- `tools/hard_ga.py` — conceptual general-awareness items for DBE.
+- `src/mocks.js` — mock catalogue, CBT runner, scoring, resume and results.
+- `src/app.js` — homepage, planner, dialogs, placeholders and mock entry point.
+- `src/styles.css` — homepage styling plus mock-library/CBT styling.
+- `build.py` — embeds fonts, illustration, data and scripts into `index.html`.
+
+To regenerate mock data and rebuild:
+
+```bash
+python tools/generate_mock_data.py
+python build.py
+```
+
+The question bank is original exam-plus practice material, not official previous-year papers. Papers use fixed blueprints and syllabus-mapped tags; option placement is deterministic, not random question sampling.
+
+## Adding your own content later
+
+Edit `src/content.js`:
+
+```js
+learn: {
+  QA: [{ title: 'Topic', body: 'Your explanation.' }],
+  VARC: [],
+  LRDI: []
+},
+practice: {
+  QA: [{ question: '…', options: ['A','B','C','D'], answer: 0, explanation: '…' }],
+  VARC: [],
+  LRDI: []
+},
+daily: { VARC: [], QA: [] }
+```
+
+Then run `python build.py`. The homepage status labels update automatically.
+
+## Local-only behaviour
+
+Planner date, strategy, doubts, mock sessions and attempt history are stored in `localStorage` on the device. Nothing is sent to a server. Ask Doubt is a local note form, not a connected answering service.
+
+## Verification
+
+The delivered build was tested with Playwright for:
+
+- Homepage parity and no horizontal overflow from 320px to 1920px
+- Navigation, planner, strategy, local doubts and placeholder states
+- Mock catalogue, instructions, section locks, shared timers
+- Indore MCQ/SA scoring, mark/review, resume and auto-advance
+- IIMB negative marking, JIPMAT section switching, topic drills
+- Offline standalone `index.html` with embedded fonts, artwork and data
+- v2 data audit: 530 questions, 6 papers, 12 drills, no duplicate options, no duplicate exact questions, balanced MCQ answer positions
