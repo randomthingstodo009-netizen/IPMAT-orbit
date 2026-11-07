@@ -25538,15 +25538,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct1-mcq-21",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "Metro ridership drops 10% when fare rises 20%. Net revenue change?",
+      "prompt": "A metro raises its fare by 20%, and ridership falls by 15%. Revenue is then ₹35.70 lakh. What was the original revenue, in lakh?",
       "options": [
-        "+6%",
-        "+10%",
-        "+12%",
-        "+8%"
+        "35",
+        "35.70",
+        "36.41",
+        "33.33"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Revenue = Fare * Ridership.\nStep-by-Step Solution: Multiplier = 1.20 * 0.90 = 1.08 => +8%.\nShortcut: 20 - 10 - 2 = +8%.\nExam Trap: Subtracting 20 - 10 = 10%.",
+      "answer": 0,
+      "explanation": "Key Concept: Revenue is fare times ridership, so the change is the product of the two multipliers; work backwards to undo it.\nStep-by-Step Solution: The revenue multiplier is 1.20 × 0.85 = 1.02, so the new revenue is 102% of the old. The original was therefore 35.70 / 1.02 = ₹35 lakh.\nShortcut: Recover the base by dividing by the multiplier; never subtract the percentage.\nExam Trap: Dividing by 1.05 (the net change) instead of by 1.02, or working forwards instead of back.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -25856,15 +25856,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct2-mcq-14",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "Base of triangle increases by 40% and altitude decreases by 20%. Area change?",
+      "prompt": "A rectangle's length is first increased by 20% and then the increased length is cut by 25%. Its breadth is increased by 10%. Find the net percentage change in its area.",
       "options": [
-        "+8%",
-        "+10%",
-        "+12%",
-        "+15%"
+        "1% decrease",
+        "1% increase",
+        "9% decrease",
+        "4% decrease"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Area ∝ base * height.\nStep-by-Step Solution: 1.40 * 0.80 = 1.12 => +12%.\nShortcut: 40 - 20 - 8 = +12%.\nExam Trap: Subtracting 40 - 20 = 20%.",
+      "answer": 0,
+      "explanation": "Key Concept: Successive percentage changes on a product multiply; the two length changes must be combined before pairing with the breadth.\nStep-by-Step Solution: The length multiplier is 1.20 × 0.75 = 0.90, so the length ends 10% below where it started. The breadth multiplier is 1.10. The area multiplier is 0.90 × 1.10 = 0.99, a net decrease of 1%.\nShortcut: Chain the multipliers: 1.2 × 0.75 × 1.1 = 0.99, and read the result off in one step.\nExam Trap: Adding +20 − 25 + 10 = +5% instead of multiplying, which reverses the sign of the answer.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -25946,15 +25946,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct2-mcq-19",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "In a survey, 70% like tea, 80% like coffee. Minimum % who like both?",
+      "prompt": "In a class, 65% of the students passed Mathematics, 72% passed Physics, and 12% passed neither. What percentage passed both subjects?",
       "options": [
-        "40%",
-        "45%",
-        "55%",
-        "50%"
+        "49",
+        "37",
+        "44",
+        "51"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Min overlap = 70 + 80 - 100 = 50%.\nStep-by-Step Solution: Min intersection = 70% + 80% - 100% = 50%.\nShortcut: 150 - 100 = 50%.\nExam Trap: Taking minimum value 70%.",
+      "answer": 0,
+      "explanation": "Key Concept: With only two sets, the percentage passing at least one plus the percentage passing neither is 100%.\nStep-by-Step Solution: Since 12% passed neither, 88% passed at least one. Inclusion–exclusion then gives both = 65 + 72 − 88 = 49%.\nShortcut: Both = (sum of the two percentages) − (100 − neither) = 137 − 88 = 49.\nExam Trap: Taking the minimum possible overlap, 65 + 72 − 100 = 37, and ignoring the 12% who passed neither.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -25962,15 +25962,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct2-mcq-20",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "Price of gold rises 10% in month 1 and drops 10% in month 2. Overall change?",
+      "prompt": "A fund's net asset value falls 25% in one month and then rises 40% in the next. Find the net change over the two months.",
       "options": [
-        "0%",
-        "+1%",
-        "+2%",
-        "-1%"
+        "5% gain",
+        "15% gain",
+        "5% loss",
+        "no change"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: 1.10 * 0.90 = 0.99 => -1%.\nStep-by-Step Solution: 1.10 * 0.90 = 0.99 => -1%.\nShortcut: -10²/100 = -1%.\nExam Trap: 0%.",
+      "answer": 0,
+      "explanation": "Key Concept: Percentage changes compound as multipliers, so a fall and a rise partly cancel.\nStep-by-Step Solution: The two multipliers are 0.75 and 1.40, and 0.75 × 1.40 = 1.05. The value ends 5% above where it started.\nShortcut: Fall by a%, then rise by b%: the net change is −a + b − ab/100 = −25 + 40 − 10 = +5%.\nExam Trap: Cancelling −25% against +40% and answering a 15% gain.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -26004,15 +26004,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct2-mcq-22",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "Water tax rises by 20%, consumption drops by 20%. Expenditure change?",
+      "prompt": "The price of a commodity rises by 25%. By what percentage must a household cut its consumption so that its expenditure rises by only 10%?",
       "options": [
-        "-2%",
-        "0%",
-        "+4%",
-        "-4%"
+        "12",
+        "15",
+        "20",
+        "8"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: 1.20 * 0.80 = 0.96 => -4%.\nStep-by-Step Solution: 1.20 * 0.80 = 0.96 => -4%.\nShortcut: -20²/100 = -4%.\nExam Trap: 0%.",
+      "answer": 0,
+      "explanation": "Key Concept: Expenditure is price times quantity, so set the two multipliers equal and solve for the quantity multiplier.\nStep-by-Step Solution: Let consumption fall to k of its old value. Expenditure is then 1.25k times the old figure, and we need 1.25k = 1.10, so k = 0.88. Consumption must fall by 12%.\nShortcut: Cut % = (rise in price − target rise in expenditure) / (1 + rise in price) × 100.\nExam Trap: Cutting the 25% price rise by the 10% target and answering 15%.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -26306,15 +26306,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "pl1-mcq-14",
       "topic": "Arithmetic — Profit & Loss",
       "qtype": "mcq",
-      "prompt": "Cost price of 16 pens is equal to selling price of 12 pens. Find the profit percentage.",
+      "prompt": "The cost price of 18 articles equals the selling price of 15 articles. If each article costs ₹120, find the total profit on 40 articles.",
       "options": [
-        "25.00%",
-        "30.00%",
-        "33.33%",
-        "37.50%"
+        "960",
+        "800",
+        "720",
+        "1200"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: 16 CP = 12 SP => SP / CP = 16 / 12 = 4 / 3 => Profit = 1/3 = 33.33%.\nStep-by-Step Solution: SP / CP = 4/3. Profit % = (4 - 3)/3 = 1/3 ≈ 33.33%.\nShortcut: (16 - 12)/12 = 4/12 = 33.33%.\nExam Trap: Dividing by 16 giving 25%.",
+      "answer": 0,
+      "explanation": "Key Concept: The number-of-articles form of profit and loss converts directly into a profit percentage.\nStep-by-Step Solution: SP of 15 = CP of 18 means SP/CP = 18/15 = 1.2, a profit of 20%. Each article therefore sells for 1.2 × 120 = ₹144, a profit of ₹24, and on 40 articles the profit is 40 × 24 = ₹960.\nShortcut: Profit % = (articles bought − articles sold) / articles sold × 100 = 3/15 = 20%.\nExam Trap: Reading the ratio upside down and getting a loss of 16.67%.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -26830,15 +26830,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "pl2-mcq-18",
       "topic": "Arithmetic — Profit & Loss",
       "qtype": "mcq",
-      "prompt": "Two articles sold for Rs 1,200 each. One made 25% profit, other 25% loss. Overall result?",
+      "prompt": "Two articles are each sold for ₹1,200. One is sold at a 25% profit and the other at a 25% loss. Find the net loss percentage on the two transactions together.",
       "options": [
-        "Gain of Rs 160",
-        "Loss of Rs 120",
-        "Loss of Rs 160",
-        "No profit no loss"
+        "6.25%",
+        "0%",
+        "4%",
+        "8%"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Total SP = 2,400. Loss % = 6.25% = 1/16 of CP => Total SP = 15/16 CP => CP = 2,400 * 16/15 = 2,560. Loss = Rs 160.\nStep-by-Step Solution: CP_1 = 1200/1.25 = 960. CP_2 = 1200/0.75 = 1600. Total CP = 2560. Loss = 2560 - 2400 = Rs 160.\nShortcut: 2400 * (6.25 / 93.75) = 2400 / 15 = Rs 160.\nExam Trap: 0% net loss.",
+      "answer": 0,
+      "explanation": "Key Concept: Equal selling prices at equal and opposite percentage rates always produce a net loss, so find both cost prices first.\nStep-by-Step Solution: The first article cost 1200/1.25 = ₹960 and the second cost 1200/0.75 = ₹1,600, so the total cost is ₹2,560 against total receipts of ₹2,400. The loss is ₹160, which is 160/2560 = 6.25%.\nShortcut: With equal selling prices and ±x%, the net loss is x²/100 percent.\nExam Trap: Assuming the +25% and −25% cancel and answering 0%.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -26936,15 +26936,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "pl2-mcq-24",
       "topic": "Arithmetic — Profit & Loss",
       "qtype": "mcq",
-      "prompt": "A merchant loses 10% by selling an item for Rs 180. To gain 10%, he must sell it for?",
+      "prompt": "A merchant sells an article at a 12% loss. Had he sold it for ₹198 more, he would have made a 10% profit. Find the cost price.",
       "options": [
-        "Rs 200",
-        "Rs 210",
-        "Rs 230",
-        "Rs 220"
+        "750",
+        "800",
+        "900",
+        "1000"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: CP = 180 / 0.90 = Rs 200. New SP = 200 * 1.10 = Rs 220.\nStep-by-Step Solution: 180 / 0.9 = 200. 200 * 1.1 = Rs 220.\nShortcut: 180 * (11/9) = Rs 220.\nExam Trap: Adding 20% to 180.",
+      "answer": 2,
+      "explanation": "Key Concept: The same cost price is the base for both statements, so the gap between the two outcomes is a fixed percentage of it.\nStep-by-Step Solution: The two outcomes differ by 12 + 10 = 22% of the cost price, and that gap is ₹198. Hence CP = 198 × 100/22 = ₹900.\nShortcut: Any 'sold for X more, would have gained Y' question gives CP = difference × 100 / (sum of the rates).\nExam Trap: Using only the profit rate and dividing ₹198 by 0.10.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -27190,15 +27190,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "int1-mcq-13",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "In what time will Rs 1,000 become Rs 1,331 at 20% per annum compounded semi-annually?",
+      "prompt": "A sum becomes ₹6,600 in 2 years and ₹7,986 in 3 years at compound interest. Find the rate of interest per annum.",
       "options": [
-        "1.0 year",
-        "2.0 years",
-        "1.5 years",
-        "2.5 years"
+        "21%",
+        "20%",
+        "10%",
+        "24%"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Semi-annual rate = 10%. (1.10) to the power of n = 1331 / 1000 = 1.331 = (1.10)³ => n = 3 half-years = 1.5 years.\nStep-by-Step Solution: n = 3 periods of 6 months = 1.5 years.\nShortcut: 3 periods = 1.5 years.\nExam Trap: Answering 3 years.",
+      "answer": 0,
+      "explanation": "Key Concept: The difference between the two amounts is the interest on the two-year amount for one year, which gives the rate directly.\nStep-by-Step Solution: The third year turns ₹6,600 into ₹7,986, so the interest for that year is ₹1,386. As a fraction of ₹6,600 that is 1386/6600 = 0.21, so the rate is 21%.\nShortcut: Rate = (amount in year n − amount in year n−1) / amount in year n−1, with no compounding needed.\nExam Trap: Taking the ratio of the two amounts as the rate, or assuming simple interest.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -27698,15 +27698,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "int2-mcq-16",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "If SI on a sum for 9 months at 12% is Rs 540, what is the sum?",
+      "prompt": "The simple interest on a sum for 2 years at 8% per annum exceeds the simple interest on the same sum for 18 months at 10% per annum by ₹32. Find the sum.",
       "options": [
-        "Rs 5,400",
-        "Rs 6,400",
-        "Rs 6,000",
-        "Rs 7,200"
+        "3200",
+        "3000",
+        "4000",
+        "2400"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: 540 = P * 12 * (9/12) / 100 = 0.09 P => P = 540 / 0.09 = Rs 6,000.\nStep-by-Step Solution: 0.09 P = 540 => P = 6,000.\nShortcut: 540 / 0.09 = 6,000.\nExam Trap: Forgetting 9/12 year conversion.",
+      "answer": 0,
+      "explanation": "Key Concept: Simple interest is P × r × t; put both periods into years and subtract.\nStep-by-Step Solution: Two years at 8% gives 0.16P, and 1.5 years at 10% gives 0.15P. Their difference is 0.01P = 32, so P = ₹3,200.\nShortcut: Both rates are on the same principal, so compare 16% and 15% of it directly.\nExam Trap: Treating 18 months as 18 years, which makes the second interest thirty times too large.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -28392,15 +28392,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "tsd2-mcq-05",
       "topic": "Arithmetic — Speed, Time & Distance",
       "qtype": "mcq",
-      "prompt": "In a 100m race, A beats B by 10m and B beats C by 10m. By what distance does A beat C?",
+      "prompt": "In a 500 m race, A beats B by 25 m, and B beats C by 20 m. By how many metres does A beat C?",
       "options": [
-        "19 m",
-        "18 m",
-        "20 m",
-        "21 m"
+        "44",
+        "45",
+        "40",
+        "48"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A : B = 100 : 90; B : C = 100 : 90. When A = 100, C = 100 * (9/10) * (9/10) = 81 m. Winning margin = 100 - 81 = 19 m.\nStep-by-Step Solution: 100 - 81 = 19 m.\nShortcut: 10 + 10 - 1 = 19 m.\nExam Trap: Simply adding 10 + 10 = 20 m.",
+      "explanation": "Key Concept: Each 'beats by' statement is a ratio of speeds, and the ratios multiply along the chain.\nStep-by-Step Solution: When A finishes 500 m, B has run 475 m, so B/A = 475/500. When B finishes 500 m, C has run 480 m, so C/B = 480/500. Hence C/A = (475 × 480)/250000 = 0.912, and when A has run 500 m C has run 456 m, so A beats C by 44 m.\nShortcut: Multiply the two ratios before converting back to metres.\nExam Trap: Adding the two margins, 25 + 20 = 45, which overstates the gap.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -28540,15 +28540,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "tsd2-mcq-13",
       "topic": "Arithmetic — Speed, Time & Distance",
       "qtype": "mcq",
-      "prompt": "A goods train 280 m long runs at 42 km/h. Time to pass a standing person?",
+      "prompt": "A train 210 m long, running at 54 km/h, crosses a platform in 32 seconds. Find the length of the platform, in metres.",
       "options": [
-        "20 s",
-        "28 s",
-        "24 s",
-        "30 s"
+        "270",
+        "290",
+        "250",
+        "480"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Speed = 42 * 5/18 = 35/3 m/s. Time = 280 / (35/3) = 280 * 3 / 35 = 8 * 3 = 24 seconds.\nStep-by-Step Solution: 280 * 3 / 35 = 24 s.\nShortcut: 24 seconds.\nExam Trap: Dividing 280 by 42 directly.",
+      "answer": 0,
+      "explanation": "Key Concept: A train crossing a platform covers its own length plus the platform's, and 54 km/h is 15 m/s.\nStep-by-Step Solution: At 54 km/h the train covers 15 m every second, so in 32 s it covers 480 m. That distance is the train plus the platform, so the platform is 480 − 210 = 270 m.\nShortcut: Convert km/h to m/s by multiplying by 5/18: 54 × 5/18 = 15.\nExam Trap: Forgetting the train's own length and answering 480 m, or using the train length alone.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -28630,15 +28630,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "tsd2-mcq-18",
       "topic": "Arithmetic — Speed, Time & Distance",
       "qtype": "mcq",
-      "prompt": "A car travels 90 km at 30 km/h and next 120 km at 40 km/h. Average speed?",
+      "prompt": "A car covers the first 120 km at 40 km/h, then 180 km at 60 km/h, and finally 300 km at 100 km/h. Find its average speed for the whole journey.",
       "options": [
-        "32 km/h",
-        "36 km/h",
-        "35 km/h",
-        "38 km/h"
+        "66.67",
+        "60",
+        "66",
+        "68"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Total distance = 90 + 120 = 210 km. Total time = 90/30 + 120/40 = 3 + 3 = 6 hours. V_avg = 210 / 6 = 35 km/h.\nStep-by-Step Solution: 210 / 6 = 35 km/h.\nShortcut: 210 / 6 = 35 km/h.\nExam Trap: Averaging 30 and 40 (35 is coincidentally 35 here because time in both legs is equal: 3 hrs each!).",
+      "answer": 0,
+      "explanation": "Key Concept: Average speed is total distance divided by total time; it is never the plain average of the speeds.\nStep-by-Step Solution: The times are 120/40 = 3 h, 180/60 = 3 h and 300/100 = 3 h, so the total time is 9 h for a total distance of 600 km. The average speed is 600/9 = 66.67 km/h.\nShortcut: Because the three times are equal here, the average speed is also the plain mean of the three speeds.\nExam Trap: Averaging 40, 60 and 100 without checking that the legs take equal times.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -28752,15 +28752,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "tsd2-mcq-25",
       "topic": "Arithmetic — Speed, Time & Distance",
       "qtype": "mcq",
-      "prompt": "A train 200m long travelling at 72 km/h crosses a bridge in 25 seconds. Bridge length?",
+      "prompt": "Two trains, 180 m and 240 m long, run towards each other at 72 km/h and 54 km/h. How long do they take to cross each other, in seconds?",
       "options": [
-        "250 m",
-        "350 m",
-        "400 m",
-        "300 m"
+        "12",
+        "10",
+        "14",
+        "15"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Speed = 20 m/s. Distance in 25 s = 500 m. Bridge = 500 - 200 = 300 m.\nStep-by-Step Solution: 500 - 200 = 300 m.\nShortcut: 20 * 25 - 200 = 300 m.\nExam Trap: Answering 500 m.",
+      "answer": 0,
+      "explanation": "Key Concept: Trains moving towards each other close the gap at the sum of their speeds, and must clear the sum of their lengths.\nStep-by-Step Solution: The closing speed is 72 + 54 = 126 km/h = 35 m/s, and the total length is 180 + 240 = 420 m. The time is 420/35 = 12 s.\nShortcut: Add the speeds and the lengths, then divide; never subtract for opposite directions.\nExam Trap: Using the difference of the speeds, which applies only to overtaking.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -29784,15 +29784,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "ama1-mcq-07",
       "topic": "Arithmetic — Averages, Mixtures & Alligations",
       "qtype": "mcq",
-      "prompt": "The average of 7 consecutive numbers is 20. What is the largest of these numbers?",
+      "prompt": "The average of five consecutive multiples of 7 is 63. Find the largest of the five.",
       "options": [
-        "22",
-        "23",
-        "24",
-        "25"
+        "77",
+        "70",
+        "84",
+        "91"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: For odd number of consecutive integers, the average is the median (4th number). Median = 20. Largest (7th number) = 20 + 3 = 23.\nStep-by-Step Solution: Numbers: 17, 18, 19, 20, 21, 22, 23. Largest = 23.\nShortcut: 20 + (7 - 1)/2 = 23.\nExam Trap: Adding 7 directly (27).",
+      "answer": 0,
+      "explanation": "Key Concept: For evenly spaced numbers the average equals the middle term, which fixes the whole list.\nStep-by-Step Solution: Five consecutive multiples of 7 average to their middle one, so the middle is 63 and the five are 49, 56, 63, 70 and 77. The largest is 77.\nShortcut: Average = middle term for an odd number of evenly spaced values; count off to the largest.\nExam Trap: Answering 63, the average, rather than the largest term.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -30732,15 +30732,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv1-mcq-10",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "If y varies inversely as x, and y = 12 when x = 3, what is the value of y when x = 9?",
+      "prompt": "y varies inversely as the square of x. When x = 4, y = 45. Find y when x = 6.",
       "options": [
-        "2",
-        "4",
-        "3",
-        "6"
+        "20",
+        "30",
+        "24",
+        "15"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: y * x = constant = 12 * 3 = 36. When x = 9: y = 36 / 9 = 4.\nStep-by-Step Solution: y = 36 / 9 = 4.\nShortcut: 12 * (3 / 9) = 4.\nExam Trap: Direct variation: 12 * 3 = 36.",
+      "answer": 0,
+      "explanation": "Key Concept: Inverse-square variation means y × x² is constant, not y × x.\nStep-by-Step Solution: The constant is 45 × 4² = 720. At x = 6, y = 720/36 = 20.\nShortcut: Inverse square: multiply y by the square of the ratio of the x values, 45 × (4/6)² = 20.\nExam Trap: Using inverse proportion y ∝ 1/x, which gives 30.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -30790,15 +30790,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv1-mcq-13",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "Find the third proportional to 16 and 24.",
+      "prompt": "The third proportional to 12 and 18 exceeds the mean proportional between 8 and 18 by how much?",
       "options": [
-        "32",
-        "40",
-        "36",
-        "48"
+        "15",
+        "12",
+        "9",
+        "18"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Third proportional x satisfies 16 : 24 = 24 : x => x = 24² / 16 = 576 / 16 = 36.\nStep-by-Step Solution: x = (24 * 24)/16 = 36.\nShortcut: 24 * 1.5 = 36.\nExam Trap: Arithmetic progression: 24 + 8 = 32.",
+      "answer": 0,
+      "explanation": "Key Concept: The third proportional to a and b is b²/a; the mean proportional between a and b is √(ab).\nStep-by-Step Solution: The third proportional is 18²/12 = 324/12 = 27. The mean proportional is √(8 × 18) = √144 = 12. The difference is 15.\nShortcut: Third proportional: square the middle term and divide by the first.\nExam Trap: Reporting the third proportional (27) as the difference, or computing √(12 × 18).",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -31044,15 +31044,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv2-mcq-02",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "Two numbers are in ratio 2 : 3. If their product is 96, find the sum of the numbers.",
+      "prompt": "Two positive numbers are in the ratio 3 : 4. When 6 is added to each, the ratio becomes 9 : 11. Find the larger number.",
       "options": [
-        "20",
         "16",
-        "24",
-        "28"
+        "12",
+        "20",
+        "24"
       ],
       "answer": 0,
-      "explanation": "Key Concept: 2x * 3x = 6x² = 96 => x² = 16 => x = 4. Numbers are 8 and 12. Sum = 8 + 12 = 20.\nStep-by-Step Solution: x = 4. Sum = 5x = 5 * 4 = 20.\nShortcut: 5 * sqrt(96/6) = 20.\nExam Trap: 2*4 + 3 = 11.",
+      "explanation": "Key Concept: Write the numbers as 3k and 4k so that one unknown covers both, then translate the second ratio into an equation.\nStep-by-Step Solution: The condition is (3k + 6)/(4k + 6) = 9/11. Cross-multiplying gives 33k + 66 = 36k + 54, so 3k = 12 and k = 4. The numbers are 12 and 16, the larger being 16.\nShortcut: Adding the same amount to both terms moves the ratio towards 1 : 1, so k must be small.\nExam Trap: Setting (3k + 6)/(4k + 6) equal to the original 3/4 and concluding no solution.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -31224,15 +31224,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv2-mcq-12",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "If 2A = 3B = 4C, find A : B : C.",
+      "prompt": "If 2A = 3B = 4C and A + B + C = 390, find A − C.",
       "options": [
-        "4 : 3 : 2",
-        "6 : 4 : 3",
-        "3 : 4 : 6",
-        "2 : 3 : 4"
+        "90",
+        "60",
+        "120",
+        "75"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Divide by LCM(2, 3, 4) = 12: 2A/12 = 3B/12 = 4C/12 => A/6 = B/4 = C/3 => A : B : C = 6 : 4 : 3.\nStep-by-Step Solution: A : B : C = 6 : 4 : 3.\nShortcut: 6 : 4 : 3.\nExam Trap: Direct coefficients (2 : 3 : 4).",
+      "answer": 0,
+      "explanation": "Key Concept: When several terms are equal, divide by the LCM of their coefficients to get the ratio.\nStep-by-Step Solution: The LCM of 2, 3 and 4 is 12, so each common value is 12k, giving A = 6k, B = 4k and C = 3k. Their sum is 13k = 390, so k = 30. Then A − C = 180 − 90 = 90.\nShortcut: The ratio is 1/2 : 1/3 : 1/4, which clears to 6 : 4 : 3.\nExam Trap: Writing A : B : C as 2 : 3 : 4 and getting 30.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
