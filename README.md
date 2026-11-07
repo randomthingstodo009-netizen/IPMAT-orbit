@@ -129,7 +129,8 @@ python3 tools/audit_bank.py --json /tmp/audit.json
 ```
 
 Current state: **2490 questions, 13 papers, 58 topic drills, 360/360 algebra
-items solved, 0 key mismatches, 0 errors, no question repeated across papers**.
+items solved, 0 key mismatches, 0 errors, no question repeated anywhere in the
+bank**.
 
 ## Repairing content
 
@@ -159,6 +160,15 @@ refuse to emit a puzzle that does not have a unique solution.
 that no position dominates (every paper now sits between 22% and 28% per slot).
 It only permutes options, never rewrites them, and every paper uses its own
 disjoint set of question ids, so no other paper is affected.
+
+Duplicate questions are checked inside the topic drills as well as across the
+full papers, because the drills are separate papers too. When that rule was
+added it found the tail of each subtopic Mock 01 re-used as the start of Mock 02
+in Geometry and Algebra; 80 items were rewritten by `tools/geo_dupe_fixes.py`
+and `tools/alg_dupe_fixes.py`. Both tools compute every answer from the numbers
+in the question and refuse to write an item whose key disagrees with the
+computation, and the algebra one also refuses a prompt that the independent
+solver in `tools/algebra_text.py` cannot reproduce.
 
 The auditor also compares every question's stem *and* option set across papers:
 the same question appearing in two mocks is an error, because a student who has
