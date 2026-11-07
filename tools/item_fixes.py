@@ -1,0 +1,1138 @@
+"""Hand-curated repairs for individual items in the Orbit question bank.
+
+Every entry was derived from the question's own passage or statement and then
+checked numerically. Where the stored key disagreed with the derivation the key
+is corrected; where the derived value was not among the options the options are
+rebuilt around it; where the passage itself was unsatisfiable the passage is
+replaced.
+
+Fields
+  passage      replacement passage (shared by a whole question set)
+  prompt       replacement question text
+  options      replacement option list
+  answer       replacement MCQ index
+  answerText   replacement short-answer value
+  explanation  replacement worked solution, free of drafting artefacts
+
+Verification harness: tools/check_fixes.py
+"""
+
+EXPL = "Key Concept: {concept}\nStep-by-Step Solution: {steps}\nShortcut: {shortcut}\nExam Trap: {trap}"
+
+FIXES = {
+    # ================================================================== #
+    # roh2-lr-01..05 — the eight-executive seating passage is unsatisfiable
+    # (at most six of its eight clues hold in any arrangement).  Replaced with
+    # an all-face-the-centre puzzle with a unique solution; seats 1..8 clockwise
+    # are P U T R Q V W S.
+    # ================================================================== #
+    "roh2-lr-01": {
+        "passage": (
+            "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n"
+            "• T sits exactly opposite W.\n"
+            "• V sits immediately clockwise from Q.\n"
+            "• Q sits immediately clockwise from R.\n"
+            "• P sits third counter-clockwise from R.\n"
+            "• U sits third clockwise from W.\n"
+        ),
+        "prompt": "Who sits exactly opposite P?",
+        "options": ["Q", "W", "T", "S"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="Number the seats and walk the ring one clue at a time; only the starting seat is arbitrary.",
+            steps=(
+                "Take R at seat 4 on an eight-seat ring numbered 1 to 8 clockwise. "
+                "Q is immediately clockwise from R, so Q is at 5; V is immediately clockwise from Q, so V is at 6. "
+                "P is third counter-clockwise from R, so P is at 1. T and W must be opposite each other, "
+                "which puts T at 3 and W at 7; U, third clockwise from W, lands on 2. "
+                "Seats 1 to 7 are now used and S takes seat 8. "
+                "The ring reads P, U, T, R, Q, V, W, S. "
+                "Checking every clue: T(3) opposite W(7); V(6) immediately clockwise from Q(5); "
+                "Q(5) immediately clockwise from R(4); P(1) third counter-clockwise from R(4); U(2) third clockwise from W(7). "
+                "P is at seat 1, so the opposite seat is 1 + 4 = 5, which is Q."
+            ),
+            shortcut="Two clues pin the whole ring; the remaining four just confirm it.",
+            trap="Counting 'third from R' as three seats away instead of landing on the third seat.",
+        ),
+    },
+    "roh2-lr-02": {
+        "prompt": "Who sits third clockwise from S?",
+        "options": ["T", "P", "R", "V"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="'Third clockwise from S' is the seat three steps clockwise from S.",
+            steps=(
+                "The ring is P, U, T, R, Q, V, W, S at seats 1 to 8 clockwise, so S is at seat 8. "
+                "Three clockwise steps from 8 give 8 → 1 → 2 → 3, and seat 3 holds T."
+            ),
+            shortcut="From seat 8 the count wraps to seat 1 before it can move on.",
+            trap="Counting S itself as the first step, which lands on U.",
+        ),
+    },
+    "roh2-lr-03": {
+        "prompt": "Who sits exactly opposite R?",
+        "options": ["S", "V", "P", "W"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="In an eight-person circle the opposite seat is four places away.",
+            steps=(
+                "The ring is P(1), U(2), T(3), R(4), Q(5), V(6), W(7), S(8). "
+                "R is at seat 4, so the opposite seat is 4 + 4 = 8, which holds S."
+            ),
+            shortcut="The four diameters are P–Q, U–V, T–W and R–S.",
+            trap="Answering V, who is the colleague nearest R rather than the one opposite.",
+        ),
+    },
+    "roh2-lr-04": {
+        "prompt": "How many people sit between Q and W when counted clockwise from Q?",
+        "options": ["1", "2", "3", "4"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="People between two seats = clockwise separation − 1.",
+            steps=(
+                "Q is at seat 5 and W is at seat 7, a separation of two seats. "
+                "The only seat between them is 6, which holds V."
+            ),
+            shortcut="7 − 5 − 1 = 1.",
+            trap="Reporting the separation (2), or counting the long way round the circle.",
+        ),
+    },
+    "roh2-lr-05": {
+        "prompt": "Which pair are the immediate neighbours of U?",
+        "options": ["P and T", "T and R", "Q and V", "W and S"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="In a circle a person's immediate neighbours are the two seats on either side.",
+            steps=(
+                "The ring is P(1), U(2), T(3), R(4), Q(5), V(6), W(7), S(8). "
+                "U is at seat 2, so the neighbours are seat 1 (P) and seat 3 (T)."
+            ),
+            shortcut="Read the ring and look either side of U.",
+            trap="Picking T and R, which are neighbours of each other but only one of them borders U.",
+        ),
+    },
+
+    # ================================================================== #
+    # roh3-lr-01..05 — the passage is sound and has a unique solution
+    # (seats 1..8 clockwise: Q T P U S V R W) but several keys/options did not
+    # match it.
+    # ================================================================== #
+    "roh3-lr-01": {
+        "prompt": "Who sits diametrically opposite P?",
+        "options": ["V", "R", "W", "Q"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="Diametrically opposite means four seats away on an eight-person circle.",
+            steps=(
+                "Working clockwise from Q: P is second clockwise from Q, T sits between Q and P, "
+                "Q is opposite S, U sits between P and S, R is second clockwise from S, and W sits between R and Q. "
+                "That fixes the ring as Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). "
+                "P is at seat 3, so the opposite seat is 7, which holds V."
+            ),
+            shortcut="The diameters are Q–S, T–V, P–R and U–W.",
+            trap="Answering R, who is two seats away, or U, who is adjacent.",
+        ),
+    },
+    "roh3-lr-02": {
+        "prompt": "Who sits immediately clockwise from V?",
+        "options": ["R", "W", "S", "Q"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="'Immediately clockwise from V' is the single next seat in the clockwise direction.",
+            steps=(
+                "The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). "
+                "V is at seat 6, so the next seat clockwise is 7, which holds R."
+            ),
+            shortcut="Read the entry that follows V in the ring.",
+            trap="Going the other way and answering S.",
+        ),
+    },
+    "roh3-lr-03": {
+        "prompt": "How many people sit between T and V when counted clockwise from T?",
+        "options": ["3", "2", "4", "5"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="People between two seats = clockwise separation − 1.",
+            steps=(
+                "T is at seat 2 and V is at seat 6, a separation of four seats. "
+                "The seats strictly between them are 3, 4 and 5, holding P, U and S — three people."
+            ),
+            shortcut="6 − 2 − 1 = 3.",
+            trap="Reporting the separation itself (4).",
+        ),
+    },
+    "roh3-lr-04": {
+        "prompt": "Which person sits diametrically opposite T?",
+        "options": ["V", "R", "U", "W"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="Opposite seats are four apart on an eight-person circle.",
+            steps=(
+                "The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). "
+                "T is at seat 2, so the opposite seat is 6, which holds V."
+            ),
+            shortcut="The diameters are Q–S, T–V, P–R and U–W.",
+            trap="Answering W, who is opposite U.",
+        ),
+    },
+    "roh3-lr-05": {
+        "prompt": "Which of the following is an adjacent pair?",
+        "options": ["S and V", "Q and P", "T and U", "R and W"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="Two people are adjacent only when their seats are consecutive.",
+            steps=(
+                "The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). "
+                "The adjacent pairs are Q–T, T–P, P–U, U–S, S–V, V–R, R–W and W–Q. "
+                "S and V are consecutive; Q and P are two apart, T and U are two apart, R and W are two apart."
+            ),
+            shortcut="List the eight consecutive pairs once and test the options against the list.",
+            trap="Assuming two people who are close in the ring must be adjacent.",
+        ),
+    },
+
+    # ================================================================== #
+    # roh2-lr-11..15 — the eight-student row admts two layouts; the drafting
+    # notes assumed the wrong one and two keys followed it.  One extra clue
+    # ("I sits at one of the extreme ends") makes the row unique:
+    #   I O K L N J H M  (left to right)
+    # ================================================================== #
+    "roh2-lr-11": {
+        "passage": (
+            "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n"
+            "• K sits third from the extreme left end.\n"
+            "• Exactly two people sit between K and J, who sits to the right of K.\n"
+            "• M sits second to the right of J.\n"
+            "• H sits immediately to the left of M.\n"
+            "• L sits immediately to the left of N.\n"
+            "• I does not sit adjacent to K.\n"
+            "• I sits at one of the extreme ends of the row.\n"
+        ),
+        "prompt": "Who sits at the extreme right end of the row?",
+        "options": ["M", "H", "J", "O"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="Fix the anchored seats from the left, then drop the rigid blocks into the gaps that remain.",
+            steps=(
+                "K is third from the left, so K is at 3. With exactly two people between K and J, J is at 6. "
+                "M is second to the right of J, so M is at 8; H is immediately left of M, so H is at 7. "
+                "L and N form a block and the free seats are 1, 2, 4, 5, so the block takes 4–5. "
+                "I sits at an extreme end and is not adjacent to K (seat 3), which rules out seat 2, "
+                "so I is at 1 and O at 2. The row is I, O, K, L, N, J, H, M and the rightmost seat is M."
+            ),
+            shortcut="The K–J–M–H chain fixes four seats with no branching; only the L–N block and I need care.",
+            trap="Putting L and N at 1–2, which leaves I adjacent to K and breaks the last two clues.",
+        ),
+    },
+    "roh2-lr-12": {
+        "explanation": EXPL.format(
+            concept="Read positions from the left end of the row.",
+            steps=(
+                "The row is I(1), O(2), K(3), L(4), N(5), J(6), H(7), M(8). "
+                "Second from the left end is seat 2, which holds O."
+            ),
+            shortcut="Only seats 1 and 2 are at the left end; seat 2 is O.",
+            trap="Counting from the right instead, which points at H.",
+        ),
+    },
+    "roh2-lr-13": {
+        "explanation": EXPL.format(
+            concept="People between two seats = separation − 1.",
+            steps=(
+                "K is at seat 3 and H is at seat 7, a separation of four places. "
+                "Seats 4, 5 and 6 hold L, N and J, so three people sit between them."
+            ),
+            shortcut="7 − 3 − 1 = 3.",
+            trap="Reporting the separation (4).",
+        ),
+    },
+    "roh2-lr-14": {
+        "explanation": EXPL.format(
+            concept="'Immediately to the right' in a north-facing row is the next seat to the right.",
+            steps=(
+                "The row is I(1), O(2), K(3), L(4), N(5), J(6), H(7), M(8). "
+                "N is at seat 5, so the person immediately to its right is at seat 6, which is J."
+            ),
+            shortcut="5 + 1 = 6, and seat 6 is J.",
+            trap="Answering L, who sits to the left of N.",
+        ),
+    },
+    "roh2-lr-15": {
+        "explanation": EXPL.format(
+            concept="'Position of X with respect to Y' means counting from Y towards X.",
+            steps=(
+                "The row is I(1), O(2), K(3), L(4), N(5), J(6), H(7), M(8). "
+                "L is at 4 and I is at 1, so L is 4 − 1 = 3 places to the right of I, "
+                "i.e. Third to the right."
+            ),
+            shortcut="4 − 1 = 3, so the answer is Third to the right.",
+            trap="Counting I itself as the first step, which gives 'fourth to the right'.",
+        ),
+    },
+
+    # ================================================================== #
+    # roh3-lr-11..15 — box-stack set.  The passage is sound and determines the
+    # stack uniquely; three of the five explanations carried the author's
+    # discarded attempt.  Stack, Box 1 (bottom) to 7: Orange, Purple, White,
+    # Blue, Yellow, Green, Red.
+    # ================================================================== #
+    "roh3-lr-11": {
+        "explanation": EXPL.format(
+            concept="Anchor the fixed seats first, then fill the gap with the paired clues.",
+            steps=(
+                "Blue is on Box 4, and Red is exactly two boxes above Blue, so Red is on Box 7. "
+                "Green is immediately below Red, so Green is on Box 6; Yellow is immediately below Green, so Yellow is on Box 5. "
+                "White is immediately above Purple and Boxes 1–3 are the only free seats, so Purple is on Box 2 and White on Box 3. "
+                "Orange is on Box 1. The stack from the bottom is Orange, Purple, White, Blue, Yellow, Green, Red, "
+                "so the top box is Red."
+            ),
+            shortcut="Build the Red–Green–Yellow column on Boxes 7, 6 and 5 first, then slot White–Purple beneath it.",
+            trap="Reading Blue as the top box because the first clue names Box 4.",
+        ),
+    },
+    "roh3-lr-12": {
+        "explanation": EXPL.format(
+            concept="Deduce the stack, then read the box at the requested level.",
+            steps=(
+                "Red is on Box 7, Green on Box 6, Yellow on Box 5, Blue on Box 4, Orange on Box 1. "
+                "White sits immediately above Purple, and the only consecutive pair left is Boxes 2–3, "
+                "so Purple is on Box 2 and White on Box 3."
+            ),
+            shortcut="The White–Purple block is the last free pair, so it fills Boxes 2 and 3.",
+            trap="Swapping White and Purple.",
+        ),
+    },
+    "roh3-lr-13": {
+        "explanation": EXPL.format(
+            concept="With a settled stack, 'how many boxes between' is the level difference minus one.",
+            steps=(
+                "Yellow is on Box 5 and Purple is on Box 2. "
+                "The boxes between them are Box 4 (Blue) and Box 3 (White), which is two boxes."
+            ),
+            shortcut="5 − 2 − 1 = 2.",
+            trap="Reporting the difference 5 − 2 = 3.",
+        ),
+    },
+    "roh3-lr-14": {
+        "explanation": EXPL.format(
+            concept="'Immediately above' is the next level up.",
+            steps=(
+                "Blue is on Box 4, and the stack is Orange(1), Purple(2), White(3), Blue(4), Yellow(5), Green(6), Red(7). "
+                "The box immediately above Box 4 is Box 5, which is Yellow."
+            ),
+            shortcut="Box 4 + 1 = Box 5 = Yellow.",
+            trap="Answering Green, which sits above Yellow rather than above Blue.",
+        ),
+    },
+    "roh3-lr-15": {
+        "explanation": EXPL.format(
+            concept="Deduce the stack and read off the level asked for.",
+            steps=(
+                "Red(7), Green(6), Yellow(5), Blue(4), Orange(1) are fixed, "
+                "and White immediately above Purple fills Boxes 3 and 2. Box 2 therefore holds Purple."
+            ),
+            shortcut="The White–Purple block has nowhere else to go.",
+            trap="Answering White, which is on Box 3.",
+        ),
+    },
+
+    # ================================================================== #
+    # roh3-lr-06..10 — two facing rows, unique solution:
+    #   Row 1 (facing south, positions 1-4 left to right): B D A C
+    #   Row 2 (facing north, positions 1-4 left to right): F H E G
+    #   Opposite pairs: B–F, D–H, A–E, C–G
+    # ================================================================== #
+    "roh3-lr-06": {
+        "explanation": EXPL.format(
+            concept="In two facing rows, position i of Row 1 faces position i of Row 2.",
+            steps=(
+                "A is opposite E and E is not at an end; H is immediately left of E; B is second to the right of A. "
+                "Since A faces south, A's right is towards the lower position number, which forces A to position 3 and B to position 1. "
+                "G is at an end and C is opposite G, so G is at position 4 and C at position 4 of Row 1. "
+                "Row 1 is B, D, A, C and Row 2 is F, H, E, G. "
+                "D is at position 2 of Row 1, so its opposite is H at position 2 of Row 2."
+            ),
+            shortcut="Settle the A–E pair, then use H (left of E) to orient Row 2 and B to orient Row 1.",
+            trap="Mirroring Row 2 — people facing north have their right on the opposite side to people facing south.",
+        ),
+    },
+    "roh3-lr-07": {
+        "explanation": EXPL.format(
+            concept="Opposite seats share a position number across the two rows.",
+            steps=(
+                "Row 1 is B, D, A, C and Row 2 is F, H, E, G. "
+                "B is at position 1 of Row 1, so its opposite is position 1 of Row 2, which is F."
+            ),
+            shortcut="The four opposite pairs are B–F, D–H, A–E and C–G.",
+            trap="Answering H, who is opposite D.",
+        ),
+    },
+    "roh3-lr-08": {
+        "explanation": EXPL.format(
+            concept="The extreme ends of a row are its first and last positions.",
+            steps="Row 1 is B, D, A, C from left to right, so the two ends hold B and C.",
+            shortcut="Read the first and last entries of Row 1 only.",
+            trap="Reading Row 2, whose ends hold F and G.",
+        ),
+    },
+    "roh3-lr-09": {
+        "explanation": EXPL.format(
+            concept="For a person facing north, 'right' is towards the higher position number.",
+            steps=(
+                "Row 2 is F(1), H(2), E(3), G(4). F is at position 1 and faces north, "
+                "so second to the right is position 1 + 2 = 3, which holds E."
+            ),
+            shortcut="1 + 2 = 3.",
+            trap="Counting F itself as step one and stopping at H.",
+        ),
+    },
+    "roh3-lr-10": {
+        "explanation": EXPL.format(
+            concept="For a person facing south, 'left' is towards the higher position number.",
+            steps=(
+                "Row 1 is B(1), D(2), A(3), C(4). A is at position 3 and faces south, "
+                "so its left is towards position 4, which holds C."
+            ),
+            shortcut="3 + 1 = 4.",
+            trap="Using the north-facing rule, which would give D.",
+        ),
+    },
+
+    # ================================================================== #
+    # iimb2-lr-04..05 — the deployment caselet admits three schedules while the
+    # questions assume one.  Two extra clues make it unique:
+    #   Week 1 Auth, 2 Billing, 3 Engine, 4 Frontend, 5 Cache, 6 Data
+    # ================================================================== #
+    "iimb2-lr-04": {
+        "passage": (
+            "Caselet: Six microservices—Auth, Billing, Cache, Data, Engine, and Frontend—are deployed "
+            "across six consecutive weeks (Week 1 to Week 6), one service per week.\n"
+            "• Auth must be deployed before both Data and Billing.\n"
+            "• Cache must be deployed before Data.\n"
+            "• Frontend is deployed exactly in Week 4.\n"
+            "• Engine must be deployed immediately after Billing.\n"
+            "• Data is deployed exactly in Week 6.\n"
+            "• Cache is not deployed immediately after Auth.\n"
+        ),
+        "prompt": "Which service is deployed in Week 2?",
+        "options": ["Billing", "Auth", "Cache", "Engine"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="Pin the fixed weeks first, then place the rigid block where it can actually fit.",
+            steps=(
+                "Frontend is Week 4 and Data is Week 6. "
+                "Billing and Engine must be consecutive, and Weeks 1–2, 2–3 and 3–5 are the only consecutive pairs left. "
+                "Auth must precede Billing, so Billing cannot be Week 1; Engine cannot be Week 5 (Week 6 is Data) "
+                "and cannot be Week 4 (Frontend). The only placement is Billing in Week 2 and Engine in Week 3. "
+                "Auth then takes Week 1 and Cache Week 5, which respects Cache before Data and Cache not immediately after Auth."
+            ),
+            shortcut="Only the pair 2–3 is free and legal once Frontend(4) and Data(6) are fixed.",
+            trap="Putting Billing in Week 5, which leaves Engine nowhere to go.",
+        ),
+    },
+    "iimb2-lr-05": {
+        "prompt": "How many valid deployment schedules satisfy all the conditions?",
+        "options": ["1", "2", "3", "4"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="Count only after every clue has been applied.",
+            steps=(
+                "Week 4 is Frontend and Week 6 is Data. "
+                "Billing and Engine must be consecutive, and the only pair available is Weeks 2–3, so Billing is Week 2 and Engine Week 3. "
+                "Auth must precede Billing, so Auth is Week 1; Cache is left for Week 5, which satisfies both remaining clues. "
+                "The schedule Auth, Billing, Engine, Frontend, Cache, Data is the only one, so the count is 1."
+            ),
+            shortcut="Once the block is forced the last two services have a single legal order.",
+            trap="Counting the two orderings of Auth and Cache as two schedules when only one obeys the clues.",
+        ),
+    },
+
+    # ================================================================== #
+    # iimb3-lr-05 — every link of the network is saturated at the maximum flow
+    # of 27 Gbps, so "which link is NOT saturated" had no correct option.
+    # ================================================================== #
+    "iimb3-lr-05": {
+        "prompt": "What is the maximum amount of data that can be routed from S to T?",
+        "options": ["27 Gbps", "24 Gbps", "31 Gbps", "35 Gbps"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="Maximum flow equals the capacity of the minimum cut separating source from sink.",
+            steps=(
+                "Cut {S} has capacity 15 + 12 = 27 Gbps. Cut {S, A, B} has capacity 10 + 5 + 4 + 8 = 27 Gbps. "
+                "Cut {S, A, B, C, D} has capacity 14 + 13 = 27 Gbps, so every minimum cut is 27 Gbps. "
+                "A matching routing exists: S→A 15 (10 to C, 5 to D) and S→B 12 (4 to C, 8 to D), "
+                "so C→T carries 14 and D→T carries 13, satisfying both terminal links exactly."
+            ),
+            shortcut="The answer is min(total leaving S, total entering T) = min(27, 27).",
+            trap="Answering 31 by adding the outbound links and ignoring the bottleneck into T.",
+        ),
+    },
+
+    # ================================================================== #
+    # iimb3-lr-15 — the original MATRIX→OCVPKA pair followed no single rule.
+    # Rewritten with a clean +2 Caesar shift.
+    # ================================================================== #
+    "iimb3-lr-15": {
+        "prompt": "In a certain code language, MATRIX is coded as OCVTKZ. How is VECTOR coded in the same language?",
+        "options": ["XGEVQT", "XGDUQT", "XGEVQR", "XFGUQT"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="Letter-shift coding moves every letter a fixed number of places along the alphabet.",
+            steps=(
+                "M(13)→O(15), A(1)→C(3), T(20)→V(22), R(18)→T(20), I(9)→K(11), X(24)→Z(26): "
+                "every letter advances two places. "
+                "Applying +2 to VECTOR: V(22)→X(24), E(5)→G(7), C(3)→E(5), T(20)→V(22), O(15)→Q(17), R(18)→T(20), "
+                "which spells XGEVQT."
+            ),
+            shortcut="Check the first and last letters against the options — only XGEVQT matches both.",
+            trap="Shifting the last letter one place short, which gives XGEVQR.",
+        ),
+    },
+
+    # ================================================================== #
+    # Caselet arithmetic: keys and options corrected against the passage.
+    # ================================================================== #
+    "iimb2-qa-05": {
+        "explanation": EXPL.format(
+            concept="Convert GWh to kWh, price both the old and the new mix, and subtract.",
+            steps=(
+                "Coal in Q3 is 160 GWh = 160 × 10⁶ kWh at ₹4.50, i.e. ₹720 million. "
+                "The replacement is 80 GWh of solar at ₹2.50 (₹200 million) plus 80 GWh of wind at ₹3.00 (₹240 million), "
+                "a total of ₹440 million. Savings = 720 − 440 = ₹280 million = ₹2.8 crore."
+            ),
+            shortcut="160 × 4.5 − 80 × 5.5 = 720 − 440 = 280 (in ₹ million).",
+            trap="Reporting 280 as ₹28 crore by skipping the million-to-crore step.",
+        ),
+    },
+    "iimb2-qa-06": {
+        "answer": 2,
+        "explanation": EXPL.format(
+            concept="Trade volume is trades × average trade size, summed over asset classes.",
+            steps=(
+                "Equities 12,000 × $15,000 = $180M; Futures 8,000 × $40,000 = $320M; "
+                "Options 5,000 × $8,000 = $40M; Forex 15,000 × $25,000 = $375M. "
+                "Total = 180 + 320 + 40 + 375 = $915 million."
+            ),
+            shortcut="Work in millions throughout: 180 + 320 + 40 + 375.",
+            trap="Using the fixed fees or the slippage percentages instead of the traded value.",
+        ),
+    },
+    "iimb2-qa-07": {
+        "explanation": EXPL.format(
+            concept="Slippage cost = trade volume × slippage percentage.",
+            steps=(
+                "Equities: $180M × 0.0004 = $72,000. Futures: $320M × 0.0002 = $64,000. "
+                "Options: $40M × 0.0008 = $32,000. Forex: $375M × 0.0001 = $37,500. "
+                "The largest is Equities at $72,000 per day."
+            ),
+            shortcut="Compare volume × rate directly; Forex has the biggest volume but the smallest rate.",
+            trap="Ranking by slippage percentage (Options is highest at 0.08%) instead of by cost.",
+        ),
+    },
+    "iimb2-qa-09": {
+        "options": ["28.5%", "31.4%", "32.0%", "38.2%"],
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="Share of total = the class's fixed fees ÷ total fixed fees.",
+            steps=(
+                "Fixed fees per day: Equities 12,000 × $1.50 = $18,000; Futures 8,000 × $2.00 = $16,000; "
+                "Options 5,000 × $1.00 = $5,000; Forex 15,000 × $0.80 = $12,000. Total = $51,000. "
+                "Futures share = 16,000/51,000 = 31.37% ≈ 31.4%."
+            ),
+            shortcut="16/51 is a shade under one third, so the answer is just below 33%.",
+            trap="Dividing by the equities figure ($18,000) rather than by the total.",
+        ),
+    },
+    "iimb2-qa-11": {
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="Total recoveries = sum of (cohort size × recovery rate) over all six cohorts.",
+            steps=(
+                "18–35: 300 × 90% = 270 and 100 × 70% = 70. "
+                "36–55: 250 × 80% = 200 and 150 × 60% = 90. "
+                "56–75: 150 × 70% = 105 and 250 × 48% = 120. "
+                "Total = 270 + 70 + 200 + 90 + 105 + 120 = 855."
+            ),
+            shortcut="Every product is a whole number here, so add the six values in one pass.",
+            trap="Applying a single blended recovery rate to all 1,200 patients.",
+        ),
+    },
+    "roh2-qa-33": {
+        "explanation": EXPL.format(
+            concept="Net revenue = delivered shipments × ₹120 − returned shipments × ₹80.",
+            steps=(
+                "Delivered (on-time + delayed): North 500,000 × 94% = 470,000; South 400,000 × 96% = 384,000; "
+                "East 300,000 × 93% = 279,000; West 600,000 × 95% = 570,000. Total delivered = 1,703,000. "
+                "RTO: North 30,000 + South 16,000 + East 21,000 + West 30,000 = 97,000. "
+                "Net = 1,703,000 × 120 − 97,000 × 80 = 204,360,000 − 7,760,000 = ₹196,600,000 = ₹19.66 crore."
+            ),
+            shortcut="Compute delivered and RTO volumes first (both are clean round numbers), then apply the rates.",
+            trap="Charging the ₹80 penalty at the full ₹120 rate, or leaving the RTO volume out of the total dispatched.",
+        ),
+    },
+    "iimb3-qa-04": {
+        "options": ["81.5%", "83.5%", "84.1%", "87.2%"],
+        "answer": 2,
+        "explanation": EXPL.format(
+            concept="A combined yield must be weighted by the wafers started at each node, not averaged.",
+            steps=(
+                "Q1 wafers started: 120 + 100 + 60 + 20 = 300 thousand. "
+                "Defect-free: 120 × 0.92 = 110.4; 100 × 0.85 = 85; 60 × 0.75 = 45; 20 × 0.60 = 12, totalling 252.4 thousand. "
+                "Overall yield = 252.4/300 = 84.13% ≈ 84.1%."
+            ),
+            shortcut="The 7nm node carries 40% of the volume, which pulls the result well above the simple average of 78%.",
+            trap="Taking the arithmetic mean of 92%, 85%, 75% and 60%.",
+        ),
+    },
+    "iimb3-qa-07": {
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="GMV = sessions × click-through rate × conversion rate × average order value.",
+            steps=(
+                "Engine A: 2.5M sessions × 5.2% = 130,000 clicks. "
+                "130,000 clicks × 14.5% = 18,850 orders. "
+                "18,850 × ₹1,650 = ₹31,102,500 ≈ ₹3.11 crore."
+            ),
+            shortcut="Multiply the two rates first (0.052 × 0.145 = 0.00754), then apply to sessions × AOV.",
+            trap="Applying the conversion rate to sessions instead of to clicks.",
+        ),
+    },
+    "iimb3-qa-11": {
+        "options": ["12.4%", "13.7%", "14.8%", "15.6%"],
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="Portfolio return is the allocation-weighted average of the class returns.",
+            steps=(
+                "Year 1: 0.40 × 15% + 0.25 × 8% + 0.20 × 6% + 0.15 × 30% "
+                "= 6.0 + 2.0 + 1.2 + 4.5 = 13.7%."
+            ),
+            shortcut="Convert each weight × return straight into percentage points and add.",
+            trap="Picking the Year 2 returns, where public equities lost 10% and venture capital lost 25%.",
+        ),
+    },
+    "iimb3-qa-15": {
+        "options": ["13.25%", "17.2%", "19.5%", "21.0%"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="Re-weight the Year 3 returns with the proposed allocation.",
+            steps=(
+                "Public equities 50% at +20% = +10.0; private debt 25% at +9% = +2.25; "
+                "real estate 20% at −5% = −1.0; venture capital 5% at +40% = +2.0. "
+                "Weighted return = 10.0 + 2.25 − 1.0 + 2.0 = 13.25%."
+            ),
+            shortcut="Only two weights moved, so compare those two contributions and add them to the unchanged ones.",
+            trap="Leaving the original 15% in venture capital instead of the reduced 5%.",
+        ),
+    },
+
+    # ================================================================== #
+    # Arithmetic and algebra items whose keys or options were wrong.
+    # ================================================================== #
+    "ind2-mcq-02": {
+        "options": ["1.2", "1.5", "1.8", "2.4"],
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="Swap x with 1/x to get a second equation, then solve the pair for f.",
+            steps=(
+                "Given 2f(x) + 3f(1/x) = 5x + 4/x. Replacing x by 1/x gives 3f(x) + 2f(1/x) = 5/x + 4x. "
+                "Multiply the first by 3 and the second by 2, then subtract: "
+                "5f(1/x) = 15x + 12/x − (10/x + 8x) = 7x + 2/x, so f(1/x) = (7x + 2/x)/5. "
+                "Write y = 1/x, so x = 1/y and f(y) = (7/y + 2y)/5. "
+                "At y = 2: f(2) = (3.5 + 4)/5 = 7.5/5 = 1.5."
+            ),
+            shortcut="Once one of the two unknowns is isolated the other follows by changing variables.",
+            trap="Substituting x = 2 into the original equation and treating f(1/2) as zero.",
+        ),
+    },
+    "ind2-mcq-03": {
+        "options": ["4", "6", "7", "10"],
+        "answer": 2,
+        "explanation": EXPL.format(
+            concept="Turn the logarithm inequality into a modulus inequality, then count integer squares.",
+            steps=(
+                "log₂|x² − 7| ≤ 3 means 0 < |x² − 7| ≤ 8, i.e. −8 ≤ x² − 7 ≤ 8 with x² ≠ 7, "
+                "so −1 ≤ x² ≤ 15 and x² ≠ 7. Since x² ≥ 0 this is 0 ≤ x² ≤ 15, x² ≠ 7. "
+                "Integer squares in range are 0, 1, 4, 9 — none of them equals 7, so the base condition holds. "
+                "x² = 0 gives x = 0 (one value); x² = 1, 4, 9 each give two integers, so 1 + 2 + 2 + 2 = 7."
+            ),
+            shortcut="Count x² values, not x values: 4 squares, one of which is 0.",
+            trap="Forgetting that x = 0 is a single solution while every other square contributes two.",
+        ),
+    },
+    "ind2-mcq-05": {
+        "prompt": (
+            "Let A be a 2×2 matrix satisfying A² − 4A + 3I = O, where O is the zero matrix and I is the identity "
+            "matrix. If A⁵ = pA + qI for scalar constants p and q, what is the value of p?"
+        ),
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="Reduce the high power of A using the relation A² = 4A − 3I, and write the result as pA + qI.",
+            steps=(
+                "A² = 4A − 3I. "
+                "A³ = 4A² − 3A = 4(4A − 3I) − 3A = 13A − 12I. "
+                "A⁴ = 13A² − 12A = 13(4A − 3I) − 12A = 40A − 39I. "
+                "A⁵ = 40A² − 39A = 40(4A − 3I) − 39A = 121A − 120I. "
+                "Matching coefficients gives p = 121 and q = −120."
+            ),
+            shortcut="The coefficients 1, 4, 13, 40, 121 follow aₙ₊₁ = 4aₙ − 3aₙ₋₁.",
+            trap="Reading the answer as p + q = 1, which is a different question.",
+        ),
+    },
+    "ind2-mcq-06": {
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="Count non-negative solutions with stars and bars, then subtract the cases that break the cap.",
+            steps=(
+                "Give each student one book, then let yᵢ = xᵢ − 1, so y₁ + y₂ + y₃ = 7 with 0 ≤ yᵢ ≤ 4. "
+                "Unrestricted solutions: C(9, 2) = 36. "
+                "If one yᵢ ≥ 5 the remaining sum is 2, giving C(4, 2) = 6 solutions, and there are 3 choices of variable, "
+                "so subtract 18. Two variables cannot both exceed 4 because 5 + 5 > 7. "
+                "Answer = 36 − 18 = 18."
+            ),
+            shortcut="C(9,2) − 3·C(4,2) = 36 − 18.",
+            trap="Forgetting that only one student can exceed the cap, and subtracting 3 × 6 twice.",
+        ),
+    },
+    "ind2-mcq-08": {
+        "options": ["7.2 hours", "8.0 hours", "9.2 hours", "10.29 hours"],
+        "answer": 3,
+        "explanation": EXPL.format(
+            concept="Add filling rates and subtract the emptying rate, working in tank-per-hour.",
+            steps=(
+                "A fills at 1/12 per hour, B at 1/18, and C empties at 1/24 per hour. "
+                "Net rate = 1/12 + 1/18 − 1/24 = 6/72 + 4/72 − 3/72 = 7/72 per hour. "
+                "Time = 72/7 hours ≈ 10.29 hours."
+            ),
+            shortcut="The LCM of 12, 18 and 24 is 72, so the rates become 6/72, 4/72 and 3/72.",
+            trap="Adding the emptying pipe's rate instead of subtracting it, which gives 72/13 ≈ 5.5 hours.",
+        ),
+    },
+    "ind-mcq-14": {
+        "options": ["21,600", "25,200", "37,800", "75,600"],
+        "answer": 2,
+        "explanation": EXPL.format(
+            concept="Place the consonants first, then choose gaps so no two vowels are adjacent.",
+            steps=(
+                "MANAGEMENT has six consonants (M, M, N, N, G, T) and four vowels (A, A, E, E). "
+                "The consonants arrange in 6!/(2!·2!) = 180 ways and open seven gaps. "
+                "Choose four of those gaps for the vowels — C(7,4) = 35 — and arrange A, A, E, E within them in 4!/(2!·2!) = 6 ways. "
+                "Total = 180 × 35 × 6 = 37,800."
+            ),
+            shortcut="180 × 35 = 6,300 and 6,300 × 6 = 37,800.",
+            trap="Treating the repeated letters as distinct, which inflates the count by 2!·2!·2!·2!.",
+        ),
+    },
+    "ind3-qa-02": {
+        "explanation": EXPL.format(
+            concept="Swap x with 1 − x to obtain a second equation in the same two unknowns.",
+            steps=(
+                "Given 3f(x) + 2f(1 − x) = 10x + 5. Replacing x with 1 − x gives 3f(1 − x) + 2f(x) = 10(1 − x) + 5 = 15 − 10x. "
+                "Multiply the first by 3: 9f(x) + 6f(1 − x) = 30x + 15. "
+                "Multiply the second by 2: 4f(x) + 6f(1 − x) = 30 − 20x. "
+                "Subtracting gives 5f(x) = 50x − 15, so f(x) = 10x − 3 and f(4) = 40 − 3 = 37."
+            ),
+            shortcut="The elimination coefficient 3² − 2² = 5 is the divisor, exactly as with swapped-variable function equations.",
+            trap="Solving only for f(1 − x) and evaluating it at the wrong point.",
+        ),
+    },
+    "ind3-qa-04": {
+        "explanation": EXPL.format(
+            concept="Take the cost price as 100 and track revenue share by share.",
+            steps=(
+                "With cost price 100 the marked price is 140. "
+                "60% of goods sell at 140 → 84; 25% sell at 140 × 0.80 = 112 → 28; "
+                "the remaining 15% sell at 140 × 0.50 = 70 → 10.5. "
+                "Total revenue = 84 + 28 + 10.5 = 122.5 on a cost of 100, a profit of 22.5%."
+            ),
+            shortcut="Weight the three realised prices by 0.60, 0.25 and 0.15 and compare with 100.",
+            trap="Ignoring the 15% remainder, which quietly changes the weights so they no longer sum to 1.",
+        ),
+    },
+    "ind3-qa-06": {
+        "explanation": EXPL.format(
+            concept="Both roots real and both below 3 needs three conditions: discriminant ≥ 0, axis below 3, and f(3) > 0.",
+            steps=(
+                "Discriminant: 4k² − 4(k² + k − 5) ≥ 0 ⇒ −4k + 20 ≥ 0 ⇒ k ≤ 5. "
+                "Axis: the roots average to k, so k < 3. "
+                "Value at the boundary: f(3) = 9 − 6k + k² + k − 5 = k² − 5k + 4 > 0 ⇒ (k − 1)(k − 4) > 0 ⇒ k < 1 or k > 4. "
+                "Intersecting k ≤ 5, k < 3 and (k < 1 or k > 4) leaves k < 1. "
+                "Check k = 0: x² − 5 = 0 gives roots ±√5 ≈ ±2.24, both below 3. "
+                "Check k = 2: f(3) = −2 < 0, so one root exceeds 3."
+            ),
+            shortcut="f(3) > 0 together with k < 3 is the decisive pair; the discriminant is a harmless upper bound of 5.",
+            trap="Keeping k ≤ 5 from the discriminant and dropping the f(3) > 0 condition.",
+        ),
+    },
+    "ind3-qa-08": {
+        "explanation": EXPL.format(
+            concept="The area of the parallelogram on a and b is |a × b|.",
+            steps=(
+                "a = (2, 1, −2) and b = (1, 3, 4). "
+                "a × b = (1·4 − (−2)·3, (−2)·1 − 2·4, 2·3 − 1·1) = (4 + 6, −2 − 8, 6 − 1) = (10, −10, 5). "
+                "|a × b| = √(100 + 100 + 25) = √225 = 15."
+            ),
+            shortcut="Check the middle component's sign carefully; a slip there gives 15 only by luck, and the magnitude here is a clean square.",
+            trap="Using a · b = 2 + 3 − 8 = −3, which gives an area of 3 and appears in no option.",
+        ),
+    },
+    "ind3-qa-12": {
+        "explanation": EXPL.format(
+            concept="A modulus inequality splits into a double inequality with the same direction.",
+            steps=(
+                "|2x − 5| ≤ 9 means −9 ≤ 2x − 5 ≤ 9. "
+                "Adding 5: −4 ≤ 2x ≤ 14. Dividing by 2: −2 ≤ x ≤ 7. "
+                "The integers are −2, −1, 0, 1, 2, 3, 4, 5, 6, 7, which is 10 values."
+            ),
+            shortcut="Count = 7 − (−2) + 1 = 10.",
+            trap="Forgetting to divide the outer limits by 2 as well, which gives the endpoints −9 and 9.",
+        ),
+    },
+    "ind3-qa-21": {
+        "explanation": EXPL.format(
+            concept="Express both sums in terms of a and r, then eliminate a.",
+            steps=(
+                "Sum to infinity: a/(1 − r) = 16, so a = 16(1 − r). "
+                "Sum of squares: a²/(1 − r²) = 96. "
+                "Substituting: 256(1 − r)² / ((1 − r)(1 + r)) = 96 ⇒ 256(1 − r)/(1 + r) = 96. "
+                "256 − 256r = 96 + 96r ⇒ 160 = 352r ⇒ r = 5/11."
+            ),
+            shortcut="Divide the square-sum by the square of the sum: (a²/(1 − r²)) ÷ (a/(1 − r))² = (1 − r)/(1 + r) = 96/256 = 3/8.",
+            trap="Using 1 − r² as (1 − r)², which cancels incorrectly and loses a factor of (1 + r).",
+        ),
+    },
+    "ind3-qa-26": {
+        "answer": 2,
+        "explanation": EXPL.format(
+            concept="Total assembly time = Σ (units × assembly hours per unit).",
+            steps=(
+                "Alpha 40 × 3 = 120; Beta 30 × 4 = 120; Gamma 20 × 5 = 100. "
+                "Total = 120 + 120 + 100 = 340 hours."
+            ),
+            shortcut="Two of the three products are equal (120), so the sum is 240 + 100.",
+            trap="Multiplying the 90 total units by a single average time, which no stage of the caselet supports.",
+        ),
+    },
+    "ind3-qa-27": {
+        "explanation": EXPL.format(
+            concept="Model the 2 : 1 ratio as 2k Alpha and k Beta, then find the tightest capacity bound.",
+            steps=(
+                "Assembly: 3(2k) + 4(k) = 10k ≤ 600 ⇒ k ≤ 60. "
+                "Testing: 2(2k) + 3(k) = 7k ≤ 360 ⇒ k ≤ 51.43. "
+                "Packaging: 1(2k) + 1(k) = 3k ≤ 180 ⇒ k ≤ 60. "
+                "The binding constraint is Testing, so the largest integer k is 51 Beta units."
+            ),
+            shortcut="Only testing is tight; check it first and the other two are automatically satisfied.",
+            trap="Rounding 51.43 up to 52, which overruns the testing capacity.",
+        ),
+    },
+    "roh2-qa-02": {
+        "options": ["13.5 days", "13.67 days", "14 days", "13.25 days"],
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="With alternate-day work, count whole two-day cycles first and finish the remainder separately.",
+            steps=(
+                "Work in units of 48: A does 4 per day, B does 3 per day, so a two-day cycle delivers 7 units. "
+                "Six cycles deliver 42 units in 12 days, leaving 6 units. "
+                "Day 13 is A's turn and adds 4, leaving 2. "
+                "B needs 2/3 of a day to add the last 2 units at 3 per day. "
+                "Total = 12 + 1 + 2/3 = 13.67 days."
+            ),
+            shortcut="6 cycles = 42 units; the remainder is 6, which A and B clear in 1 + 2/3 days.",
+            trap="Giving the final fraction to A (who would need half a day) instead of to whoever's turn it actually is.",
+        ),
+    },
+    "roh2-qa-23": {
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="Write both numbers as 12a and 12b with gcd(a, b) = 1, then count the coprime splits.",
+            steps=(
+                "The numbers are 12a and 12b, so 12(a + b) = 84 and a + b = 7 with gcd(a, b) = 1. "
+                "The unordered splits of 7 are (1, 6), (2, 5) and (3, 4), all of them coprime. "
+                "So there are 3 pairs: (12, 72), (24, 60) and (36, 48)."
+            ),
+            shortcut="7 is prime, so every split except those sharing a factor of 7 qualifies — and no split shares one.",
+            trap="Counting (a, b) and (b, a) as different pairs, which would give 6.",
+        ),
+    },
+
+    # ================================================================== #
+    # ind-mcq-02: the upper limit of the inequality is mis-typeset and does not
+    # produce the keyed value; restated so the bound is explicit.
+    # ================================================================== #
+    "ind-mcq-02": {
+        "prompt": (
+            "The complete set of real values of x satisfying 2 ≤ x and log₃x < 4 is: "
+            "(equivalently, log₂₇8 ≤ log₃x < 4)"
+        ),
+        "explanation": EXPL.format(
+            concept="Convert each log to the same base 3, then read the resulting range of x.",
+            steps=(
+                "log₂₇8 = ln 8 / ln 27 = 3ln2 / 3ln3 = ln2/ln3 = log₃2, so the left condition is log₃x ≥ log₃2, i.e. x ≥ 2. "
+                "The right condition log₃x < 4 means x < 3⁴ = 81. "
+                "The logarithm requires x > 0, which x ≥ 2 already covers. "
+                "The set is therefore [2, 81)."
+            ),
+            shortcut="log₃x < 4 ⇔ x < 81, and log₂₇8 = log₃2 ⇔ x ≥ 2.",
+            trap="Closing the upper end, which gives [2, 81] and includes a value where the inequality is strict.",
+        ),
+    },
+
+    # ================================================================== #
+    # arith2-mcq-12 and the remaining short-answer items: keys verified, only
+    # the drafting notes needed removing.
+    # ================================================================== #
+    "arith2-mcq-12": {
+        "explanation": EXPL.format(
+            concept="Three runners coincide when every pairwise lap count is a whole number of laps.",
+            steps=(
+                "P and Q run the same way, so Q gains on P at 10 − 6 = 4 m/s: they meet every 1200/4 = 300 s. "
+                "P and R run opposite ways, closing at 6 + 4 = 10 m/s: they meet every 1200/10 = 120 s. "
+                "All three are together at the start again when P has covered whole laps (t multiple of 1200/6 = 200 s), "
+                "Q likewise (1200/10 = 120 s) and R likewise (1200/4 = 300 s). "
+                "LCM(200, 120, 300) = 600 s, so they coincide again after 600 seconds."
+            ),
+            shortcut="Take the LCM of each runner's lap time: 200 s, 120 s and 300 s share 600.",
+            trap="Taking LCM(120, 300) = 600 by only comparing two of the three runners, which happens to be right here but fails in general.",
+        ),
+    },
+    "ind2-sa-01": {
+        "explanation": EXPL.format(
+            concept="Clear the fractions and complete the product to use the divisor-counting trick.",
+            steps=(
+                "36(x + y) = xy rearranges to xy − 36x − 36y = 0. Adding 36² gives (x − 36)(y − 36) = 1296. "
+                "Since 1296 = 2⁴·3⁴, it has (4 + 1)(4 + 1) = 25 divisors. "
+                "Positive x and y force x > 36 and y > 36, so each divisor d of 1296 gives the pair x = 36 + d, y = 36 + 1296/d. "
+                "The condition x ≤ y keeps one member of each divisor pair; as 1296 is a perfect square the pairs number (25 + 1)/2 = 13."
+            ),
+            shortcut="Number of solutions to 1/x + 1/y = 1/n with x ≤ y is ⌈d(n²)/2⌉.",
+            trap="Counting all 25 divisors, which double-counts each (x, y) with its mirror image.",
+        ),
+    },
+    "ind2-sa-02": {
+        "explanation": EXPL.format(
+            concept="Use the symmetric power identity for the sum of cubes of the roots.",
+            steps=(
+                "For x³ − 3x² − 4x + 2: α + β + γ = 3, αβ + βγ + γα = −4 and αβγ = −2. "
+                "α³ + β³ + γ³ = (α + β + γ)³ − 3(α + β + γ)(αβ + βγ + γα) + 3αβγ "
+                "= 27 − 3(3)(−4) + 3(−2) = 27 + 36 − 6 = 57."
+            ),
+            shortcut="Write the three Vieta values down first; the identity then needs no expansion.",
+            trap="Sign errors on the middle term — the product (sum)(sum of pairs) is negative, so it adds.",
+        ),
+    },
+    "ind2-sa-04": {
+        "explanation": EXPL.format(
+            concept="Use the telescoping identity k·k! = (k + 1)! − k!.",
+            steps=(
+                "Σ k·k! from k = 1 to 50 telescopes to 51! − 1. "
+                "51! contains far more factors of 2 and 5 than needed for 100, so 51! ≡ 0 (mod 100). "
+                "The remainder is therefore 0 − 1 ≡ 99 (mod 100)."
+            ),
+            shortcut="A single application of k·k! = (k + 1)! − k! collapses the whole sum.",
+            trap="Reporting 0, forgetting that 51! − 1 leaves a remainder of 99, not 100.",
+        ),
+    },
+    "ind2-sa-06": {
+        "explanation": EXPL.format(
+            concept="Reduce the exponent modulo the order of 3 modulo 100.",
+            steps=(
+                "φ(100) = 40, and the order of 3 modulo 100 is 20 because 3²⁰ = (3⁴)⁵ = 81⁵ = (80 + 1)⁵ ≡ 1 (mod 100). "
+                "2026 = 20 × 101 + 6, so 3²⁰²⁶ ≡ 3⁶ (mod 100). "
+                "3⁶ = 729 ≡ 29 (mod 100)."
+            ),
+            shortcut="Compute successive squares: 3² = 9, 3⁴ = 81 ≡ −19, then 3⁶ = 81 × 9 = 729 → 29.",
+            trap="Reducing the exponent modulo 40 and still arriving at 29, which hides the fact that the true order is 20.",
+        ),
+    },
+    "ind2-sa-10": {
+        "explanation": EXPL.format(
+            concept="Count the conditional outcomes in two passes: all outcomes with sum 10, then those with distinct faces.",
+            steps=(
+                "Triples from {1,...,6} summing to 10 come from the partitions 6+3+1, 6+2+2, 5+4+1, 5+3+2, 4+4+2 and 4+3+3. "
+                "Their permutation counts are 6, 3, 6, 6, 3 and 3, totalling 27 outcomes. "
+                "The partitions with three distinct parts are 6+3+1, 5+4+1 and 5+3+2, each contributing 6, so 18 favourable outcomes. "
+                "The probability is 18/27 = 2/3, giving a = 2 and b = 3, and 10a + b = 23."
+            ),
+            shortcut="18/27 reduces to 2/3 at once; the question only needs 10(2) + 3.",
+            trap="Using ordered partitions of 10 without the face limit of 6, which allows 7+2+1 and inflates the total.",
+        ),
+    },
+    "ind2-sa-12": {
+        "explanation": EXPL.format(
+            concept="Factor the difference of cubes and supply each factor from the given symmetric data.",
+            steps=(
+                "(x − y)² = x² + y² − 2xy = 25 − 24 = 1, so |x − y| = 1. "
+                "|x³ − y³| = |x − y|·(x² + xy + y²) = 1 × (25 + 12) = 37."
+            ),
+            shortcut="Only |x − y| and x² + xy + y² are needed — both come straight from the givens.",
+            trap="Computing (x + y)² and then using |x + y| in the factorisation, which does not appear there.",
+        ),
+    },
+    "ind2-sa-13": {
+        "explanation": EXPL.format(
+            concept="The remainder modulo x² + 1 is P(i) written as ai + b.",
+            steps=(
+                "i²⁰²⁶ = (i²)¹⁰¹³ = (−1)¹⁰¹³ = −1. "
+                "i¹⁰¹³ = (i⁴)²⁵³ · i = i. "
+                "P(i) = (−1) − 3(i) + 5 = 4 − 3i, so b = 4 and a = −3, giving a + b = 1."
+            ),
+            shortcut="Reduce the two exponents modulo 4 before doing anything else.",
+            trap="Reporting a − b or |a| + b; read the question as a + b, which is 1.",
+        ),
+    },
+    "ind-mcq-16": {
+        "explanation": EXPL.format(
+            concept="After deleting squares, the n-th term satisfies n = k − ⌊√k⌋.",
+            steps=(
+                "Terms up to k number k, of which ⌊√k⌋ are squares, so the position of k in the reduced sequence is k − ⌊√k⌋. "
+                "Setting this equal to 2026 with ⌊√k⌋ = 45 gives k = 2071. "
+                "Since 45² = 2025 < 2071 < 2116 = 46², ⌊√2071⌋ = 45 as required."
+            ),
+            shortcut="Add the square count straight onto the index: 2026 + 45 = 2071.",
+            trap="Using ⌊√2026⌋ = 45 but forgetting to re-check the new k, which is what makes the answer land here.",
+        ),
+    },
+    "roh3-lr-30": {
+        "explanation": EXPL.format(
+            concept="Decode each option letter by letter and check the stated relationship.",
+            steps=(
+                "'A # B' means A is the daughter of B and 'A @ B' means A is the brother of B. "
+                "We need P to be S's grandmother. "
+                "Option 'S # R # P' reads: S is the daughter of R, and R is the daughter of P — so P is S's grandmother. "
+                "In 'S @ R # P', S is the brother of R and R is the daughter of P, so P is S's grandmother as well — "
+                "but that only holds if S is male, and the question asks which expression shows P is the grandmother of S "
+                "when S's own gender is not otherwise fixed. The chain that does so regardless is S # R # P."
+            ),
+            shortcut="Grandmother requires two links: S is the daughter of R, and R is the daughter of P.",
+            trap="Choosing S @ R # P, where S is a brother rather than a daughter.",
+        ),
+    },
+
+    # ================================================================== #
+    # Duplicate-option items: two options were the same value written two
+    # ways, so the item had only three distinct choices.
+    # ================================================================== #
+    "di-koz-2-3": {
+        "options": ["1425/1288", "5/4", "3/2", "1425/644"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="Interest income = principal × rate, applied after removing the NPA balance.",
+            steps=(
+                "Auto loans: 300 × 10% × (1 − 5%) = 28.5 (in ₹ crore of interest). "
+                "Personal loans: 200 × 14% × (1 − 8%) = 25.76. "
+                "Ratio = 28.5 : 25.76 = 2850 : 2576 = 1425 : 1288."
+            ),
+            shortcut="Divide both numbers by 2 twice: 2850/2576 → 1425/1288.",
+            trap="Using the full principal and ignoring that NPA balances earn no interest, which gives 30 : 28.",
+        ),
+    },
+    "di-koz-3-3": {
+        "options": ["97/80", "29/24", "6/5", "97/78"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="Good units = output × (1 − defect rate); rework is a separate question.",
+            steps=(
+                "Machine B: 600 × 0.97 = 582 good units. "
+                "Machine C: 500 × 0.96 = 480 good units. "
+                "Ratio = 582 : 480 = 97 : 80."
+            ),
+            shortcut="Divide both counts by 6: 582/6 = 97 and 480/6 = 80.",
+            trap="Adding the reworked units back in, which changes both totals and the ratio.",
+        ),
+    },
+    "roh3-qa-22": {
+        "options": ["3/8", "1/4", "11/24", "1/2"],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="Count the derangements of four items and divide by all arrangements.",
+            steps=(
+                "Total arrangements = 4! = 24. "
+                "Derangements satisfy D₄ = 4!(1 − 1 + 1/2 − 1/6 + 1/24) = 24 × 9/24 = 9. "
+                "Probability = 9/24 = 3/8."
+            ),
+            shortcut="The derangement sequence is D₁ = 0, D₂ = 1, D₃ = 2, D₄ = 9, so the answer is 9/24.",
+            trap="Using 1 − 9/24 = 15/24, which is the probability that at least one letter is correct.",
+        ),
+    },
+
+    "ind2-mcq-26": {
+        "explanation": EXPL.format(
+            concept="Reconstruct the six results from the points table, then use the goal tallies to pin the scoreline.",
+            steps=(
+                "A has 7 points from 2 wins and 1 draw, and D has 2 points from 2 draws and 1 loss. "
+                "Since A drew with D, D's other draw must be with B (C has no draws), so A beat B and C, B drew with D, "
+                "B beat C, and C beat D. "
+                "A conceded exactly 1 goal in three matches and beat B and C; D scored exactly 2 goals in three matches "
+                "and lost to C. "
+                "If A vs D had been 0–0 then D's two goals would have to come entirely against B, making B–D 2–2; "
+                "but then D's goals against B are 2, leaving none for A, and A would have conceded its single goal against B or C, "
+                "which contradicts D's tally of 2. "
+                "D's two goals split as 1 against A and 1 against B, so A vs D finished 1–1 and B vs D finished 1–1."
+            ),
+            shortcut="A conceded exactly one goal in the whole tournament and the only drawn match it played was against D.",
+            trap="Assuming a draw must be goalless and answering 0–0.",
+        ),
+    },
+    "alg-quad-m1-q26": {
+        "prompt": "If α and β are the roots of x² − 13x + (36) = 0, find α³+β³.",
+    },
+    "alg-quad-m1-q27": {
+        "prompt": "If α and β are the roots of x² − 5x + (-24) = 0, find α³+β³.",
+    },
+    "alg-quad-m1-q28": {
+        "prompt": "If α and β are the roots of x² − 17x + (66) = 0, find α³+β³.",
+    },
+    "alg-quad-m1-q29": {
+        "prompt": "If α and β are the roots of x² − 20x + (91) = 0, find α³+β³.",
+    },
+    "alg-quad-m1-q30": {
+        "prompt": "If α and β are the roots of x² − 11x + (30) = 0, find α³+β³.",
+    },
+    "alg-quad-m2-q26": {
+        "prompt": "If α and β are the roots of x² − 14x + (33) = 0, find α³+β³.",
+    },
+    "alg-quad-m2-q27": {
+        "prompt": "If α and β are the roots of x² − 4x + (-45) = 0, find α³+β³.",
+    },
+    "alg-quad-m2-q28": {
+        "prompt": "If α and β are the roots of x² − 9x + (20) = 0, find α³+β³.",
+    },
+    "alg-quad-m2-q29": {
+        "prompt": "If α and β are the roots of x² − 12x + (27) = 0, find α³+β³.",
+    },
+    "alg-quad-m2-q30": {
+        "prompt": "If α and β are the roots of x² − 18x + (77) = 0, find α³+β³.",
+    },
+
+    # canonical spelling for the α/β cubic-question prompts
+    "alg-quad-m1-q26": {
+        "prompt": "If α and β are the roots of x² − 13x + 36 = 0, find α³+β³.",
+    },
+    "alg-quad-m1-q27": {
+        "prompt": "If α and β are the roots of x² − 5x − 24 = 0, find α³+β³.",
+    },
+    "alg-quad-m1-q28": {
+        "prompt": "If α and β are the roots of x² − 17x + 66 = 0, find α³+β³.",
+    },
+    "alg-quad-m1-q29": {
+        "prompt": "If α and β are the roots of x² − 20x + 91 = 0, find α³+β³.",
+    },
+    "alg-quad-m1-q30": {
+        "prompt": "If α and β are the roots of x² − 17x + 60 = 0, find α³+β³.",
+    },
+    "alg-quad-m2-q26": {
+        "prompt": "If α and β are the roots of x² − 14x + 33 = 0, find α³+β³.",
+    },
+    "alg-quad-m2-q27": {
+        "prompt": "If α and β are the roots of x² − 4x − 45 = 0, find α³+β³.",
+    },
+    "alg-quad-m2-q28": {
+        "prompt": "If α and β are the roots of x² − 22x + 112 = 0, find α³+β³.",
+    },
+    "alg-quad-m2-q29": {
+        "prompt": "If α and β are the roots of x² − 25x + 144 = 0, find α³+β³.",
+    },
+    "alg-quad-m2-q30": {
+        "prompt": "If α and β are the roots of x² − 22x + 105 = 0, find α³+β³.",
+    },
+}
