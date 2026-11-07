@@ -129,7 +129,7 @@ python3 tools/audit_bank.py --json /tmp/audit.json
 ```
 
 Current state: **2490 questions, 13 papers, 58 topic drills, 360/360 algebra
-items solved, 0 key mismatches, 0 errors**.
+items solved, 0 key mismatches, 0 errors, no question repeated across papers**.
 
 ## Repairing content
 
@@ -159,6 +159,12 @@ refuse to emit a puzzle that does not have a unique solution.
 that no position dominates (every paper now sits between 22% and 28% per slot).
 It only permutes options, never rewrites them, and every paper uses its own
 disjoint set of question ids, so no other paper is affected.
+
+The auditor also compares every question's stem *and* option set across papers:
+the same question appearing in two mocks is an error, because a student who has
+already sat one paper would simply recognise it. Only verbatim repeats are
+flagged — two questions may legitimately share a short stem such as "Who sits
+opposite B?" while asking about different passages.
 
 `tools/verify_puzzles.py` re-solves each puzzle passage by brute force and
 compares the result with the stored key, so a hand-edited explanation can never
