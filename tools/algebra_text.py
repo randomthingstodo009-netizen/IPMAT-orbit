@@ -827,6 +827,36 @@ def log_sum(prompt: str):
     )
 
 
+def log_expand(prompt: str):
+    """log_a(b^k) = k log_a(b), written with subscripts, e.g. log₂(64) + log₃(81)."""
+    m = re.fullmatch(
+        r"Simplify log(\d+)\((\d+)\) \+ log(\d+)\((\d+)\)\.",
+        desub(prompt),
+    )
+    if not m:
+        return None
+    b1, a1, b2, a2 = (int(g) for g in m.groups())
+    parts, total = [], 0
+    for base, arg in ((b1, a1), (b2, a2)):
+        e, cur = 0, 1
+        while cur < arg and e < 40:
+            cur *= base
+            e += 1
+        if cur != arg:
+            return None
+        parts.append((base, arg, e))
+        total += e
+    return (
+        "Write each argument as a power of its base; the logarithm is then the exponent.",
+        f"log_{parts[0][0]}({parts[0][1]}) = {parts[0][2]} because {parts[0][0]}^{parts[0][2]} = {parts[0][1]}, and "
+        f"log_{parts[1][0]}({parts[1][1]}) = {parts[1][2]} because {parts[1][0]}^{parts[1][2]} = {parts[1][1]}. "
+        f"The sum is {parts[0][2]} + {parts[1][2]} = {total}.",
+        f"The whole calculation is {parts[0][2]} + {parts[1][2]} = {total}; no log tables are needed.",
+        "Multiplying the two exponents instead of adding them.",
+        total,
+    )
+
+
 def digits_or_none(prompt: str):
     return digits(prompt)
 
@@ -847,6 +877,7 @@ DERIVERS = [
     nonneg_p_count,
     abs_sum_min,
     log_chain,
+    log_expand,
     digits,
     exp_substitution,
     nested_log,

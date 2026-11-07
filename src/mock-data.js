@@ -34816,15 +34816,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Inequalities & Modulus",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "For how many integer values of p is x² + px + 9 non-negative for every real x?",
+      "prompt": "For how many integer values of p is x² + px + 64 non-negative for every real x?",
       "options": [
-        "13",
-        "15",
-        "11",
-        "17"
+        "31",
+        "33",
+        "35",
+        "37"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: A monic quadratic is non-negative on ℝ exactly when its discriminant is ≤ 0.\nStep-by-Step Solution: D = p² − 4(9) = p² − 36 ≤ 0 ⇒ p² ≤ 36 = (6)² ⇒ −6 ≤ p ≤ 6. That closed interval holds 6 − (−6) + 1 = 13 integers.\nShortcut: With a perfect-square constant k² = 9, the count is 4k + 1 = 13.\nExam Trap: Using D < 0 and dropping the two endpoint values p = ±6.",
+      "answer": 1,
+      "explanation": "Key Concept: A monic quadratic is non-negative for every real x exactly when its discriminant is at most zero.\nStep-by-Step Solution: The discriminant is p² − 4 × 64 = p² − 256, so the condition is |p| ≤ 16. The integers −16 through 16 inclusive number 33.\nShortcut: When the constant is a perfect square k² = 64, the count of valid p is 4k + 1 = 33.\nExam Trap: Using D < 0 and dropping p = ±16, where D = 0 and the quadratic is still non-negative.",
       "tags": [
         "Algebra",
         "Inequalities & Modulus",
@@ -34837,15 +34837,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Inequalities & Modulus",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "For how many integer values of p is x² + px + 25 non-negative for every real x?",
+      "prompt": "For how many integer values of p is x² + px + 81 non-negative for every real x?",
       "options": [
-        "23",
-        "21",
-        "19",
-        "25"
+        "37",
+        "35",
+        "39",
+        "41"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: A monic quadratic is non-negative on ℝ exactly when its discriminant is ≤ 0.\nStep-by-Step Solution: D = p² − 4(25) = p² − 100 ≤ 0 ⇒ p² ≤ 100 = (10)² ⇒ −10 ≤ p ≤ 10. That closed interval holds 10 − (−10) + 1 = 21 integers.\nShortcut: With a perfect-square constant k² = 25, the count is 4k + 1 = 21.\nExam Trap: Using D < 0 and dropping the two endpoint values p = ±10.",
+      "answer": 0,
+      "explanation": "Key Concept: A monic quadratic is non-negative for every real x exactly when its discriminant is at most zero.\nStep-by-Step Solution: The discriminant is p² − 4 × 81 = p² − 324, so the condition is |p| ≤ 18. That admits −18 through 18 inclusive, which is 37 integers.\nShortcut: With a perfect-square constant k² = 81 the count is 4k + 1 = 37, where k = 9.\nExam Trap: Counting only strictly interior values and answering 35.",
       "tags": [
         "Algebra",
         "Inequalities & Modulus",
@@ -35701,15 +35701,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Logs, Surds & Indices",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "Evaluate log_3(9) × log_9(81) × log_81(531441) × log_531441(282429536481).",
+      "prompt": "Simplify log₂(64) + log₃(81).",
       "options": [
-        "24",
-        "22",
-        "12",
-        "28"
+        "7",
+        "8",
+        "9",
+        "10"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: log_a(b)·log_b(c) = log_a(c), so a chain of logarithms telescopes into a single one.\nStep-by-Step Solution: Each factor is a whole number here: log_3(9) = 2, log_9(81) = 2, log_81(531441) = 3, log_531441(282429536481) = 2. Their product is 2 × 2 × 3 × 2 = 24.\nShortcut: Telescoping directly: the chain equals log_3(282429536481) = 24.\nExam Trap: Adding the exponents instead of multiplying the factors, or stopping after the first three terms.",
+      "answer": 3,
+      "explanation": "Key Concept: log_a(b) is the exponent that turns a into b, so write each argument as a power of its own base.\nStep-by-Step Solution: 64 = 2⁶, so log₂(64) = 6. 81 = 3⁴, so log₃(81) = 4. The sum is 6 + 4 = 10.\nShortcut: Powers to know by heart: 2¹⁰ = 1024 and 3⁴ = 81, so these two logs are 6 and 4.\nExam Trap: Multiplying 6 × 4 = 24 instead of adding, which confuses this with a chain of logs.",
       "tags": [
         "Algebra",
         "Logs, Surds & Indices",
@@ -35890,15 +35890,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Logs, Surds & Indices",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let t = 2ˣ. If 2⁽²ˣ⁾ − 8·2ˣ + 15 = 0 and 2ˣ > 4, find 2ˣ.",
+      "prompt": "Let t = 2ˣ. If 2⁽²ˣ⁾ − 10·2ˣ + 16 = 0 and 2ˣ > 3, find 2ˣ.",
       "options": [
-        "5",
-        "7",
-        "3",
-        "9"
+        "2",
+        "4",
+        "6",
+        "8"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Substituting t = 2ˣ turns the equation into a quadratic in t; the bound on 2ˣ then selects one root.\nStep-by-Step Solution: t² − 8t + 15 = 0 ⇒ (t − 3)(t − 5) = 0, so t = 3 or t = 5. The condition 2ˣ > 4 keeps only t = 5.\nShortcut: The discriminant 4 is a perfect square (2), so both roots are integers and the condition picks the larger one.\nExam Trap: Choosing the smaller root, or forgetting that t = 2ˣ must be positive.",
+      "answer": 3,
+      "explanation": "Key Concept: Substituting t = 2ˣ turns the equation into a quadratic in t.\nStep-by-Step Solution: With t = 2ˣ the equation reads t² − 10t + 16 = 0, so (t − 2)(t − 8) = 0 and t = 2 or t = 8. The condition 2ˣ > 3 eliminates t = 2, leaving 2ˣ = 8.\nShortcut: 2 and 8 multiply to 16 and add to 10; factor by inspection.\nExam Trap: Keeping t = 2 by overlooking the inequality 2ˣ > 3.",
       "tags": [
         "Algebra",
         "Logs, Surds & Indices",
@@ -35995,15 +35995,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Logs, Surds & Indices",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(log₃ x) = 1, find x.",
+      "prompt": "If log₂(log₃ x) = 0, find x.",
       "options": [
-        "11",
-        "7",
-        "13",
+        "0",
+        "1",
+        "3",
         "9"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Undo the logarithms from the outside in.\nStep-by-Step Solution: log₂(log₃ x) = 1 ⇒ log₃ x = 2^1 = 2 ⇒ x = 3^2 = 9.\nShortcut: In one line: x = 3^(2^1) = 9.\nExam Trap: Applying the powers in the wrong order (2^(3^k) instead of 3^(2^k)).",
+      "answer": 2,
+      "explanation": "Key Concept: Unwrap the logarithms from the outside in; a logarithm equal to zero means its argument is 1.\nStep-by-Step Solution: log₂(log₃ x) = 0 gives log₃ x = 2⁰ = 1, and log₃ x = 1 gives x = 3¹ = 3.\nShortcut: An outer log of 0 always leaves the inner log equal to 1, whose argument is the base itself.\nExam Trap: Answering 0 because the right-hand side is 0, although 0 is not in any logarithm's domain.",
       "tags": [
         "Algebra",
         "Logs, Surds & Indices",
@@ -36016,15 +36016,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Logs, Surds & Indices",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(log₃ x) = 2, find x.",
+      "prompt": "Simplify log₂(32) + log₄(64).",
       "options": [
-        "81",
-        "83",
-        "79",
-        "85"
+        "7",
+        "8",
+        "9",
+        "11"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Undo the logarithms from the outside in.\nStep-by-Step Solution: log₂(log₃ x) = 2 ⇒ log₃ x = 2^2 = 4 ⇒ x = 3^4 = 81.\nShortcut: In one line: x = 3^(2^2) = 81.\nExam Trap: Applying the powers in the wrong order (2^(3^k) instead of 3^(2^k)).",
+      "answer": 1,
+      "explanation": "Key Concept: Each logarithm needs its argument written as a power of its own base, and the bases may differ.\nStep-by-Step Solution: 32 = 2⁵ so log₂(32) = 5, and 64 = 4³ so log₄(64) = 3. The sum is 5 + 3 = 8.\nShortcut: For log₄(64), ask what power of 4 gives 64; doubling the exponent of 2 is a quick check.\nExam Trap: Using base 2 for the second term and writing log₂(64) = 6, which gives 11.",
       "tags": [
         "Algebra",
         "Logs, Surds & Indices",
@@ -36037,15 +36037,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Logs, Surds & Indices",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(log₃ x) = 3, find x.",
+      "prompt": "Simplify log₂(16) + log₃(243).",
       "options": [
-        "6563",
-        "6561",
-        "6559",
-        "6565"
+        "7",
+        "8",
+        "9",
+        "12"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Undo the logarithms from the outside in.\nStep-by-Step Solution: log₂(log₃ x) = 3 ⇒ log₃ x = 2^3 = 8 ⇒ x = 3^8 = 6561.\nShortcut: In one line: x = 3^(2^3) = 6561.\nExam Trap: Applying the powers in the wrong order (2^(3^k) instead of 3^(2^k)).",
+      "answer": 2,
+      "explanation": "Key Concept: Each logarithm is the exponent that turns its base into its argument.\nStep-by-Step Solution: 16 = 2⁴ so log₂(16) = 4, and 243 = 3⁵ so log₃(243) = 5. The sum is 4 + 5 = 9.\nShortcut: 3⁵ = 243 is the standard fifth power to recognise.\nExam Trap: Reading 243 as a power of 2, or multiplying 4 × 5 = 20.",
       "tags": [
         "Algebra",
         "Logs, Surds & Indices",
@@ -36058,15 +36058,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Logs, Surds & Indices",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(log₃ x) = 4, find x.",
+      "prompt": "Simplify log₂(8) + log₅(25).",
       "options": [
-        "43046723",
-        "43046719",
-        "43046721",
-        "43046725"
+        "4",
+        "5",
+        "6",
+        "7"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Undo the logarithms from the outside in.\nStep-by-Step Solution: log₂(log₃ x) = 4 ⇒ log₃ x = 2^4 = 16 ⇒ x = 3^16 = 43046721.\nShortcut: In one line: x = 3^(2^4) = 43046721.\nExam Trap: Applying the powers in the wrong order (2^(3^k) instead of 3^(2^k)).",
+      "answer": 1,
+      "explanation": "Key Concept: log_a(b) is the exponent that turns a into b.\nStep-by-Step Solution: 8 = 2³ so log₂(8) = 3, and 25 = 5² so log₅(25) = 2. Their sum is 5.\nShortcut: Read the exponent straight off: 2³ = 8 and 5² = 25.\nExam Trap: Forgetting that a repeated multiplication such as 5 × 5 = 25 is a single squaring, not a fifth power.",
       "tags": [
         "Algebra",
         "Logs, Surds & Indices",
@@ -36079,15 +36079,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Logs, Surds & Indices",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(log₃ x) = 5, find x.",
+      "prompt": "Simplify log₅(125) + log₂(64).",
       "options": [
-        "1853020188851843",
-        "1853020188851839",
-        "1853020188851845",
-        "1853020188851841"
+        "7",
+        "8",
+        "9",
+        "10"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Undo the logarithms from the outside in.\nStep-by-Step Solution: log₂(log₃ x) = 5 ⇒ log₃ x = 2^5 = 32 ⇒ x = 3^32 = 1853020188851841.\nShortcut: In one line: x = 3^(2^5) = 1853020188851841.\nExam Trap: Applying the powers in the wrong order (2^(3^k) instead of 3^(2^k)).",
+      "answer": 2,
+      "explanation": "Key Concept: Read each logarithm as the exponent that produces its argument.\nStep-by-Step Solution: 125 = 5³ so log₅(125) = 3, and 64 = 2⁶ so log₂(64) = 6. The sum is 3 + 6 = 9.\nShortcut: 5³ = 125 and 2⁶ = 64 are both worth knowing on sight.\nExam Trap: Answering 6, keeping only the larger term.",
       "tags": [
         "Algebra",
         "Logs, Surds & Indices",
@@ -36121,15 +36121,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Logs, Surds & Indices",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify (√12 + √27)², where the radicals have been chosen so √(12·27) is an integer.",
+      "prompt": "Simplify log₃(27) + log₂(16).",
       "options": [
-        "77",
-        "75",
-        "73",
-        "79"
+        "5",
+        "6",
+        "7",
+        "9"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: (√a + √b)² = a + b + 2√(ab).\nStep-by-Step Solution: 12 + 27 + 2√(324) = 39 + 2(18) = 75.\nShortcut: √(324) = 18, so the value is 75.\nExam Trap: Dropping the 2 in the cross term and answering a + b + √(ab).",
+      "answer": 2,
+      "explanation": "Key Concept: Read each logarithm as the exponent that produces its argument.\nStep-by-Step Solution: 27 = 3³ so log₃(27) = 3, and 16 = 2⁴ so log₂(16) = 4. The sum is 3 + 4 = 7.\nShortcut: 3³ = 27 and 2⁴ = 16 are worth memorising.\nExam Trap: Multiplying 3 × 4 = 12, which is not even offered and signals the wrong operation.",
       "tags": [
         "Algebra",
         "Logs, Surds & Indices",
@@ -38290,15 +38290,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Functions & Extrema",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 9/x².",
+      "prompt": "For x>0, find the minimum value of x² + 36/x².",
       "options": [
-        "9",
-        "3",
         "6",
-        "12"
+        "9",
+        "12",
+        "18"
       ],
       "answer": 2,
-      "explanation": "Key Concept: AM ≥ GM on x² and k/x²: the minimum of x² + k/x² is 2√k, attained at x = k^(1/4).\nStep-by-Step Solution: x² + 9/x² ≥ 2√(x² · 9/x²) = 2√9 = 6, with equality when x² = 9/x², i.e. x² = 3.\nShortcut: Minimum = 2√9 = 6.\nExam Trap: Minimising x² and k/x² separately, which happens at different values of x.",
+      "explanation": "Key Concept: By AM–GM, x² + k²/x² ≥ 2k for x > 0, with equality when x² = k.\nStep-by-Step Solution: x² + 36/x² ≥ 2√(x² · 36/x²) = 2√36 = 12, attained at x = √6.\nShortcut: x² + k²/x² has minimum 2k, so the answer is twice the square root of the constant.\nExam Trap: Answering √6, the position of the minimum, rather than the minimum itself.",
       "tags": [
         "Algebra",
         "Functions & Extrema",
@@ -38311,15 +38311,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Functions & Extrema",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 16/x².",
+      "prompt": "For x>0, find the minimum value of x² + 49/x².",
       "options": [
-        "11",
-        "5",
+        "7",
         "14",
-        "8"
+        "24.5",
+        "49"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: AM ≥ GM on x² and k/x²: the minimum of x² + k/x² is 2√k, attained at x = k^(1/4).\nStep-by-Step Solution: x² + 16/x² ≥ 2√(x² · 16/x²) = 2√16 = 8, with equality when x² = 16/x², i.e. x² = 4.\nShortcut: Minimum = 2√16 = 8.\nExam Trap: Minimising x² and k/x² separately, which happens at different values of x.",
+      "answer": 1,
+      "explanation": "Key Concept: By AM–GM, x² + k²/x² ≥ 2k for x > 0, with equality when x² = k.\nStep-by-Step Solution: x² + 49/x² ≥ 2√49 = 14, attained at x = √7.\nShortcut: x² + k²/x² has minimum 2k.\nExam Trap: Halving the constant (24.5) instead of doubling its square root.",
       "tags": [
         "Algebra",
         "Functions & Extrema",
@@ -38332,15 +38332,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Functions & Extrema",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 25/x².",
+      "prompt": "For x>0, find the minimum value of x² + 64/x².",
       "options": [
-        "10",
-        "13",
-        "7",
-        "16"
+        "8",
+        "16",
+        "32",
+        "64"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: AM ≥ GM on x² and k/x²: the minimum of x² + k/x² is 2√k, attained at x = k^(1/4).\nStep-by-Step Solution: x² + 25/x² ≥ 2√(x² · 25/x²) = 2√25 = 10, with equality when x² = 25/x², i.e. x² = 5.\nShortcut: Minimum = 2√25 = 10.\nExam Trap: Minimising x² and k/x² separately, which happens at different values of x.",
+      "answer": 1,
+      "explanation": "Key Concept: By AM–GM, x² + k²/x² ≥ 2k for x > 0, with equality when x² = k.\nStep-by-Step Solution: x² + 64/x² ≥ 2√64 = 16, attained at x = 8.\nShortcut: x² + k²/x² has minimum 2k, so twice the square root of the constant.\nExam Trap: Answering 8, the point where the minimum occurs, instead of 16.",
       "tags": [
         "Algebra",
         "Functions & Extrema",
@@ -38353,15 +38353,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Functions & Extrema",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 49/x².",
+      "prompt": "For x>0, find the minimum value of x² + 100/x².",
       "options": [
-        "17",
-        "14",
-        "11",
-        "20"
+        "10",
+        "20",
+        "50",
+        "100"
       ],
       "answer": 1,
-      "explanation": "Key Concept: AM ≥ GM on x² and k/x²: the minimum of x² + k/x² is 2√k, attained at x = k^(1/4).\nStep-by-Step Solution: x² + 49/x² ≥ 2√(x² · 49/x²) = 2√49 = 14, with equality when x² = 49/x², i.e. x² = 7.\nShortcut: Minimum = 2√49 = 14.\nExam Trap: Minimising x² and k/x² separately, which happens at different values of x.",
+      "explanation": "Key Concept: By AM–GM, x² + k²/x² ≥ 2k for x > 0, with equality when x² = k.\nStep-by-Step Solution: x² + 100/x² ≥ 2√100 = 20, attained at x = 10.\nShortcut: x² + k²/x² has minimum 2k.\nExam Trap: Halving 100 to get 50, which is the arithmetic-mean value of the two terms, not the minimum.",
       "tags": [
         "Algebra",
         "Functions & Extrema",
@@ -38374,15 +38374,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra — Functions & Extrema",
       "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 64/x².",
+      "prompt": "For x>0, find the minimum value of x² + 144/x².",
       "options": [
-        "19",
-        "13",
-        "16",
-        "22"
+        "12",
+        "24",
+        "72",
+        "144"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: AM ≥ GM on x² and k/x²: the minimum of x² + k/x² is 2√k, attained at x = k^(1/4).\nStep-by-Step Solution: x² + 64/x² ≥ 2√(x² · 64/x²) = 2√64 = 16, with equality when x² = 64/x², i.e. x² = 8.\nShortcut: Minimum = 2√64 = 16.\nExam Trap: Minimising x² and k/x² separately, which happens at different values of x.",
+      "answer": 1,
+      "explanation": "Key Concept: By AM–GM, x² + k²/x² ≥ 2k for x > 0, with equality when x² = k.\nStep-by-Step Solution: x² + 144/x² ≥ 2√144 = 24, attained at x = 12.\nShortcut: x² + k²/x² has minimum 2k.\nExam Trap: Answering 12, the position of the minimum.",
       "tags": [
         "Algebra",
         "Functions & Extrema",
@@ -39280,15 +39280,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC, AD bisects angle A. AB:AC=6:9 and BC=75 cm. Find BD.",
+      "prompt": "A triangle has its sides in the ratio 5 : 12 : 13 and its perimeter is 150 cm. Find its area in cm².",
       "options": [
-        "32 cm",
-        "28 cm",
-        "60 cm",
-        "30 cm"
+        "750",
+        "1500",
+        "900",
+        "975"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: The angle-bisector theorem divides the opposite side in the adjacent-side ratio.\nStep-by-Step Solution: BD:DC=2:3; BD=(2/5)×25k=10k.\nShortcut: Take 2/5 of BC.\nExam Trap: Reversing the two side lengths.",
+      "answer": 0,
+      "explanation": "Key Concept: A 5 : 12 : 13 triangle is right-angled, because 5² + 12² = 13², so area is half the product of the two shorter sides.\nStep-by-Step Solution: The sides are 5k, 12k and 13k with 30k = 150, so k = 5 and the sides are 25, 60 and 65 cm. The triangle is right-angled at the 25–60 corner, so area = ½ × 25 × 60 = 750 cm².\nShortcut: Spot the Pythagorean triple first: the two legs are the sides carrying the 5 and 12.\nExam Trap: Using 65 as a leg of the right angle, which gives ½ × 25 × 65 and a wrong answer.",
       "tags": [
         "Geometry",
         "Geometry — Triangles & Similarity",
@@ -39301,15 +39301,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has side lengths 39, 42, and 45 cm. Find the radius of its circumcircle.",
+      "prompt": "In triangle ABC, DE is drawn parallel to BC with D on AB, and AD : DB = 2 : 3. If DE = 12 cm, find BC.",
       "options": [
-        "26.375 cm",
-        "22.375 cm",
-        "24.375 cm",
-        "48.75 cm"
+        "42",
+        "18",
+        "20",
+        "30"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Circumradius R=abc/(4Δ).\nStep-by-Step Solution: Δ=84k²; R=(13k·14k·15k)/(4·84k²)=65k/8 cm.\nShortcut: Use R=abc/(4Δ).\nExam Trap: Using 2Δ in the denominator.",
+      "answer": 3,
+      "explanation": "Key Concept: A line parallel to one side cuts the other two sides in the same ratio, so the small triangle is similar to the whole one.\nStep-by-Step Solution: AD : DB = 2 : 3 means AD is 2 parts of a 5-part AB, so AD : AB = 2 : 5. The similarity ratio is therefore 2 : 5, giving DE : BC = 2 : 5. With DE = 12 cm, BC = 12 × 5/2 = 30 cm.\nShortcut: Similarity ratio is the ratio to the whole side, not to the remaining part.\nExam Trap: Using AD : DB = 2 : 3 directly as the scale factor, which gives 18 cm.",
       "tags": [
         "Geometry",
         "Geometry — Triangles & Similarity",
@@ -39427,15 +39427,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has sides 39, 42, and 45 cm. Find its area.",
+      "prompt": "A triangle has base 21 cm and area 84 cm². A line parallel to the base cuts off, at the apex, a smaller triangle of area 21 cm². Find the height of that smaller triangle, in cm.",
       "options": [
-        "756 cm²",
-        "758 cm²",
-        "754 cm²",
-        "1512 cm²"
+        "2",
+        "4",
+        "8",
+        "16"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Heron’s formula relates side lengths to area.\nStep-by-Step Solution: s=21k. Area=√[21k·8k·7k·6k]=84k².\nShortcut: For the 13:14:15 shape, area is 84 times the scale squared.\nExam Trap: Using the perimeter instead of the semiperimeter.",
+      "answer": 1,
+      "explanation": "Key Concept: Areas of similar figures go as the square of the linear scale factor.\nStep-by-Step Solution: The whole triangle has height h = 2 × 84 / 21 = 8 cm. The two triangles are similar, so their area ratio 21/84 = 1/4 gives a linear ratio of √(1/4) = 1/2. The smaller triangle's height is therefore ½ × 8 = 4 cm.\nShortcut: Take the square root of the area ratio before applying it to any length.\nExam Trap: Scaling the height by 1/4 instead of 1/2.",
       "tags": [
         "Geometry",
         "Geometry — Triangles & Similarity",
@@ -39448,15 +39448,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle’s altitude to its hypotenuse divides it into segments 27 cm and 48 cm. Find the altitude.",
+      "prompt": "In triangle ABC the medians meet at G. If AG = 12 cm, find the length of the median from A, in cm.",
       "options": [
-        "38 cm",
-        "34 cm",
-        "72 cm",
-        "36 cm"
+        "18",
+        "8",
+        "24",
+        "36"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: The altitude is the geometric mean of the two hypotenuse segments.\nStep-by-Step Solution: h²=(9k)(16k), so h=12k.\nShortcut: h=√(pq).\nExam Trap: Adding the two projections.",
+      "answer": 0,
+      "explanation": "Key Concept: The centroid divides every median in the ratio 2 : 1, measured from the vertex.\nStep-by-Step Solution: AG is the longer piece, so AG : GD = 2 : 1, where D is the midpoint of BC. AG = 12 means each part is 6 cm, so GD = 6 cm and the whole median AD = 12 + 6 = 18 cm.\nShortcut: Half of AG is the other piece, so the median is AG × 3/2.\nExam Trap: Reading AG : GD = 1 : 2 and doubling AG to 24 cm.",
       "tags": [
         "Geometry",
         "Geometry — Triangles & Similarity",
@@ -39469,15 +39469,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An isosceles triangle has equal sides 15 cm and base 18 cm. Find the median to the base.",
+      "prompt": "A triangle has sides 7 cm, 24 cm and 25 cm. Find the radius of its inscribed circle, in cm.",
       "options": [
-        "14 cm",
-        "10 cm",
-        "12 cm",
-        "24 cm"
+        "6",
+        "4",
+        "3",
+        "12.50"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The median to the base also bisects it and forms a right triangle.\nStep-by-Step Solution: Half-base=3k. Median=√[(5k)²−(3k)²]=4k.\nShortcut: Use the 3-4-5 right-triangle relation.\nExam Trap: Using the full base as the horizontal leg.",
+      "explanation": "Key Concept: For any triangle the inradius is area divided by semiperimeter, r = A / s.\nStep-by-Step Solution: Because 7² + 24² = 25² the triangle is right-angled, so its area is ½ × 7 × 24 = 84 cm² and its perimeter is 56 cm, giving s = 28 cm. Then r = 84 / 28 = 3 cm.\nShortcut: Right triangle: r = (a + b − c)/2 = (7 + 24 − 25)/2 = 3.\nExam Trap: Using the full perimeter instead of the semiperimeter, which halves r.",
       "tags": [
         "Geometry",
         "Geometry — Triangles & Similarity",
@@ -40480,15 +40480,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Chords AB and CD intersect at P. AP=12 cm, PB=27 cm, and CP=18 cm. Find PD.",
+      "prompt": "A chord of length 48 cm lies 7 cm from the centre of a circle. Find the radius, in cm.",
       "options": [
-        "20 cm",
-        "16 cm",
-        "36 cm",
-        "18 cm"
+        "26",
+        "24",
+        "31",
+        "25"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Intersecting chords satisfy AP·PB=CP·PD.\nStep-by-Step Solution: PD=(4k·9k)/(6k)=6k.\nShortcut: Equate the two chord products.\nExam Trap: Using sums rather than products.",
+      "explanation": "Key Concept: The perpendicular from the centre bisects a chord, so centre, midpoint and chord end form a right triangle with the radius as hypotenuse.\nStep-by-Step Solution: Half the chord is 24 cm and the distance from the centre is 7 cm, so r² = 24² + 7² = 576 + 49 = 625 and r = 25 cm.\nShortcut: Recognise 7–24–25 as a Pythagorean triple and skip the arithmetic.\nExam Trap: Using the full chord length 48 in the Pythagoras step instead of its half.",
       "tags": [
         "Geometry",
         "Geometry — Circles & Tangency",
@@ -40501,15 +40501,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle in the first quadrant touches both coordinate axes. Its centre lies on 2x+y=36. Find its radius.",
+      "prompt": "Two circles of radii 9 cm and 4 cm touch externally. Find the length of a direct common tangent, in cm.",
       "options": [
-        "14 units",
-        "10 units",
-        "12 units",
-        "24 units"
+        "12",
+        "13",
+        "10",
+        "6"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: A circle tangent to both axes in the first quadrant has centre (r,r).\nStep-by-Step Solution: 2r+r=12k, so r=4k.\nShortcut: Substitute x=y=r.\nExam Trap: Using centre coordinates (0,r) rather than (r,r).",
+      "answer": 0,
+      "explanation": "Key Concept: For a direct common tangent of two externally touching circles, length² = d² − (r₁ − r₂)².\nStep-by-Step Solution: External touching puts the centres 9 + 4 = 13 cm apart. The direct tangent has length √(13² − (9 − 4)²) = √(169 − 25) = √144 = 12 cm.\nShortcut: Distance between centres of touching circles is the sum of the radii.\nExam Trap: Using r₁ + r₂ instead of r₁ − r₂ inside the root, which would give 0.",
       "tags": [
         "Geometry",
         "Geometry — Circles & Tangency",
@@ -40627,15 +40627,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From P, tangent PT=45 cm and a secant has external segment PA=27 cm. Find the full secant length PB.",
+      "prompt": "A circle is inscribed in a triangle with sides 13 cm, 14 cm and 15 cm. Find the radius of the circle, in cm.",
       "options": [
-        "75 cm",
-        "77 cm",
-        "73 cm",
-        "150 cm"
+        "3.50",
+        "4",
+        "5",
+        "6"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Power of a point gives PT²=PA·PB.\nStep-by-Step Solution: PB=(15k)²/(9k)=25k.\nShortcut: Square the tangent, then divide by PA.\nExam Trap: Confusing the full secant with its internal part.",
+      "answer": 1,
+      "explanation": "Key Concept: Inradius r = area / semiperimeter works for every triangle, so find the area with Heron first.\nStep-by-Step Solution: s = (13 + 14 + 15)/2 = 21, so area = √(21 × 8 × 7 × 6) = √7056 = 84 cm². Then r = 84 / 21 = 4 cm.\nShortcut: Heron gives √(21 × 8 × 7 × 6) quickly because 21 × 8 = 168 and 7 × 6 = 42.\nExam Trap: Dividing the area by the full perimeter (42) instead of the semiperimeter.",
       "tags": [
         "Geometry",
         "Geometry — Circles & Tangency",
@@ -40648,15 +40648,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two circles have radii 39 cm and 15 cm and centres 51 cm apart. Find the length of their common external tangent segment.",
+      "prompt": "Two tangents are drawn from an external point to a circle of radius 12 cm, and each tangent is 16 cm long. Find the distance of the point from the centre, in cm.",
       "options": [
-        "47 cm",
-        "43 cm",
-        "90 cm",
-        "45 cm"
+        "14",
+        "28",
+        "20",
+        "4"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Common external tangent length is √[d²−(R−r)²].\nStep-by-Step Solution: L=√[(17k)²−(8k)²]=15k.\nShortcut: Use the right triangle with legs L and radius difference.\nExam Trap: Using R+r for the external tangent.",
+      "answer": 2,
+      "explanation": "Key Concept: A tangent is perpendicular to the radius at the point of contact, so the radius, the tangent and the line to the centre form a right triangle.\nStep-by-Step Solution: The tangent is perpendicular to the radius, giving a right triangle with legs 12 cm and 16 cm. The distance to the centre is the hypotenuse: √(144 + 256) = √400 = 20 cm.\nShortcut: Both tangents from one external point are equal in length, so the triangle is fixed.\nExam Trap: Subtracting the squares instead of adding them, which gives √(256 − 144) = 4√7.",
       "tags": [
         "Geometry",
         "Geometry — Circles & Tangency",
@@ -40669,15 +40669,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has radius 30 cm. A chord is 18 cm from the centre. Find the chord length.",
+      "prompt": "AB is a diameter of a circle and C is a point on the circle with ∠ABC = 35°. Find ∠BAC.",
       "options": [
-        "50 cm",
-        "46 cm",
-        "48 cm",
-        "96 cm"
+        "55",
+        "35",
+        "45",
+        "65"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: A radius, the perpendicular to a chord, and half-chord form a right triangle.\nStep-by-Step Solution: Half-chord=√[(10k)²−(6k)²]=8k; chord=16k.\nShortcut: Use the 6-8-10 triple.\nExam Trap: Forgetting to double the half-chord.",
+      "answer": 0,
+      "explanation": "Key Concept: An angle subtended by a diameter at the circumference is 90° (angle in a semicircle).\nStep-by-Step Solution: Since AB is a diameter, ∠ACB = 90°. The angles of triangle ABC add to 180°, so ∠BAC = 180° − 90° − 35° = 55°.\nShortcut: Spot the diameter, write down 90°, then subtract the other two angles.\nExam Trap: Assuming ∠BAC equals ∠ABC because the figure looks symmetric.",
       "tags": [
         "Geometry",
         "Geometry — Circles & Tangency",
@@ -41680,15 +41680,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A rhombus has diagonals 18 cm and 24 cm. Find its area.",
+      "prompt": "Each interior angle of a regular polygon measures 156°. How many sides does it have?",
       "options": [
-        "218 cm²",
-        "214 cm²",
-        "432 cm²",
-        "216 cm²"
+        "20",
+        "12",
+        "18",
+        "15"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The diagonals of a rhombus are perpendicular; area is half their product.\nStep-by-Step Solution: A=½(6k)(8k)=24k².\nShortcut: Half the diagonal product.\nExam Trap: Multiplying diagonals without dividing by 2.",
+      "explanation": "Key Concept: Each exterior angle of a regular polygon is 360°/n, and interior plus exterior is 180°.\nStep-by-Step Solution: The exterior angle is 180° − 156° = 24°. Since all exterior angles add to 360°, n = 360/24 = 15.\nShortcut: Always work with the exterior angle: n = 360 / (180 − interior angle).\nExam Trap: Trying n = 360/156, which is not a whole number and signals the wrong angle.",
       "tags": [
         "Geometry",
         "Geometry — Quadrilaterals & Polygons",
@@ -41701,15 +41701,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A square has diagonal 30 cm. Find its area.",
+      "prompt": "The interior angles of a polygon add up to 2340°. Find the number of its diagonals.",
       "options": [
-        "452 cm²",
-        "448 cm²",
-        "450 cm²",
-        "900 cm²"
+        "15",
+        "90",
+        "78",
+        "105"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: For a square, diagonal²=2·side² and area=side².\nStep-by-Step Solution: Area=(10k)²/2=50k².\nShortcut: Area equals half the square of its diagonal.\nExam Trap: Squaring the diagonal without halving.",
+      "answer": 1,
+      "explanation": "Key Concept: Interior angle sum = (n − 2) × 180°, and diagonals = n(n − 3)/2.\nStep-by-Step Solution: From (n − 2) × 180 = 2340 we get n − 2 = 13, so n = 15. Diagonals = 15 × 12 / 2 = 90.\nShortcut: Divide the angle sum by 180 and add 2 to get n; only then count diagonals.\nExam Trap: Reporting n = 15, which is the number of sides rather than of diagonals.",
       "tags": [
         "Geometry",
         "Geometry — Quadrilaterals & Polygons",
@@ -41827,15 +41827,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A trapezoid has parallel sides 24 cm and 42 cm and height 15 cm. Find its area.",
+      "prompt": "A regular hexagon has side 12 cm. Find its area.",
       "options": [
-        "495 cm²",
-        "497 cm²",
-        "493 cm²",
-        "990 cm²"
+        "216√3",
+        "432",
+        "72√3",
+        "144"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Trapezoid area is the mean of the parallel sides times height.\nStep-by-Step Solution: A=½(8k+14k)(5k)=55k².\nShortcut: Average the bases, then multiply by height.\nExam Trap: Adding the bases without halving.",
+      "explanation": "Key Concept: A regular hexagon of side a is six equilateral triangles of side a, each of area (√3/4)a².\nStep-by-Step Solution: Each equilateral triangle has area (√3/4) × 144 = 36√3 cm², and there are six of them, so the hexagon's area is 216√3 cm², about 374 cm².\nShortcut: Hexagon area = 6 × (√3/4)a² = (3√3/2)a².\nExam Trap: Using the hexagon's circumradius as if it were the apothem, which overstates the area.",
       "tags": [
         "Geometry",
         "Geometry — Quadrilaterals & Polygons",
@@ -41848,15 +41848,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A parallelogram has base 36 cm and perpendicular height 21 cm. Find its area.",
+      "prompt": "In a parallelogram ABCD, ∠A = (3x + 10)° and ∠B = (2x + 30)°. Find x.",
       "options": [
-        "758 cm²",
-        "754 cm²",
-        "1512 cm²",
-        "756 cm²"
+        "34",
+        "18",
+        "28",
+        "40"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Parallelogram area is base times perpendicular height.\nStep-by-Step Solution: A=(12k)(7k)=84k².\nShortcut: Multiply base and altitude.\nExam Trap: Using the slanted side instead of the perpendicular height.",
+      "answer": 2,
+      "explanation": "Key Concept: Adjacent angles of a parallelogram are supplementary because they sit between parallel lines.\nStep-by-Step Solution: ∠A + ∠B = 180°, so (3x + 10) + (2x + 30) = 180, giving 5x + 40 = 180 and x = 28.\nShortcut: Adjacent angles add to 180°, opposite angles are equal — check which pair you have.\nExam Trap: Setting 3x + 10 = 2x + 30 as though the angles were opposite.",
       "tags": [
         "Geometry",
         "Geometry — Quadrilaterals & Polygons",
@@ -41869,15 +41869,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Quadrilaterals & Polygons",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "How many diagonals does a convex polygon with 11 sides have?",
+      "prompt": "The diagonals of a rhombus are 16 cm and 30 cm. Find its perimeter, in cm.",
       "options": [
-        "46 diagonals",
-        "42 diagonals",
-        "44 diagonals",
-        "88 diagonals"
+        "46",
+        "68",
+        "92",
+        "34"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: A convex n-gon has n(n−3)/2 diagonals.\nStep-by-Step Solution: Substitute n=8+k: n(n−3)/2=(8+k)(5+k)/2.\nShortcut: Each vertex connects to n−3 nonadjacent vertices; divide by 2.\nExam Trap: Counting each diagonal from both endpoints.",
+      "answer": 1,
+      "explanation": "Key Concept: The diagonals of a rhombus bisect each other at right angles, so each side is the hypotenuse of a right triangle built from the two half-diagonals.\nStep-by-Step Solution: The half-diagonals are 8 cm and 15 cm, so a side is √(64 + 225) = √289 = 17 cm. All four sides are equal, so the perimeter is 4 × 17 = 68 cm.\nShortcut: 8–15–17 is a Pythagorean triple; learn it alongside 3–4–5, 5–12–13 and 7–24–25.\nExam Trap: Adding the diagonals (46) or doubling them for the perimeter.",
       "tags": [
         "Geometry",
         "Geometry — Quadrilaterals & Polygons",
@@ -42880,15 +42880,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A line has slope 3 and passes through (3, 6). Find its y-intercept.",
+      "prompt": "AB is a diameter of a circle with A(−3, 4) and B(5, 10). Find the radius.",
       "options": [
-        "-1",
-        "-5",
-        "-6",
-        "-3"
+        "2.50",
+        "10",
+        "20",
+        "5"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Use y=mx+c and substitute the known point.\nStep-by-Step Solution: 2k=3(k)+c, so c=−k.\nShortcut: c=y−mx.\nExam Trap: Using the x-intercept formula.",
+      "explanation": "Key Concept: The radius is half the diameter, and the diameter is the distance between the two end points.\nStep-by-Step Solution: AB = √((5 + 3)² + (10 − 4)²) = √(64 + 36) = √100 = 10, so the radius is 5.\nShortcut: Compute the diameter once, then halve it; do not halve the coordinates.\nExam Trap: Reporting AB = 10, which is the diameter rather than the radius.",
       "tags": [
         "Geometry",
         "Geometry — Coordinate Geometry",
@@ -42901,15 +42901,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has vertices O(0,0), A(18,0), and B(0,24). Find the y-coordinate of its orthocentre.",
+      "prompt": "Find the length of the perpendicular from the origin to the line 3x + 4y = 20.",
       "options": [
-        "2",
-        "-2",
-        "0",
-        "5"
+        "4",
+        "20",
+        "5",
+        "2.50"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: In a right triangle the orthocentre is the vertex at the right angle.\nStep-by-Step Solution: OA is horizontal and OB vertical, so angle O is 90°. Orthocentre=O; y-coordinate=0.\nShortcut: The right-angle vertex is the orthocentre.\nExam Trap: Confusing the orthocentre with the centroid.",
+      "answer": 0,
+      "explanation": "Key Concept: The distance from a point (x₁, y₁) to ax + by + c = 0 is |ax₁ + by₁ + c| / √(a² + b²).\nStep-by-Step Solution: Rewrite the line as 3x + 4y − 20 = 0. At the origin the numerator is |−20| = 20 and √(9 + 16) = 5, so the distance is 20/5 = 4.\nShortcut: At the origin the numerator is just |c|.\nExam Trap: Forgetting to divide by √(a² + b²) and answering 20.",
       "tags": [
         "Geometry",
         "Geometry — Coordinate Geometry",
@@ -43027,15 +43027,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the midpoint of A(6, 12) and B(24, 30); report the sum of its coordinates.",
+      "prompt": "The line 2x + 3y = 12 meets the x-axis at A and the y-axis at B. Find the area of triangle OAB, where O is the origin.",
       "options": [
-        "36",
-        "38",
-        "34",
-        "72"
+        "24",
+        "6",
+        "12",
+        "36"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Midpoint coordinates are the averages of corresponding coordinates.\nStep-by-Step Solution: Midpoint=(5k,7k); coordinate sum=12k.\nShortcut: Average x and y separately.\nExam Trap: Using differences instead of averages.",
+      "answer": 2,
+      "explanation": "Key Concept: The intercepts give the two legs of a right triangle at the origin, so area = ½ × x-intercept × y-intercept.\nStep-by-Step Solution: On the x-axis y = 0, so 2x = 12 and A = (6, 0). On the y-axis x = 0, so 3y = 12 and B = (0, 4). The triangle has legs 6 and 4, so its area is ½ × 6 × 4 = 12.\nShortcut: Intercepts are c/a and c/b without rearranging; here 12/2 and 12/3.\nExam Trap: Multiplying the intercepts without the factor of ½.",
       "tags": [
         "Geometry",
         "Geometry — Coordinate Geometry",
@@ -43048,15 +43048,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the slope of a line perpendicular to 4x+3y=36.",
+      "prompt": "For what value of k are the lines kx − 3y = 6 and 4x + 6y = 9 perpendicular?",
       "options": [
-        "2.75",
-        "-1.25",
-        "1.5",
-        "0.75"
+        "-4.50",
+        "9/2",
+        "6",
+        "3"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Perpendicular slopes are negative reciprocals.\nStep-by-Step Solution: Given slope=−4/3; perpendicular slope=3/4.\nShortcut: Take the negative reciprocal.\nExam Trap: Dropping the negative sign twice.",
+      "answer": 1,
+      "explanation": "Key Concept: Two lines are perpendicular when the product of their slopes is −1.\nStep-by-Step Solution: The first line has slope k/3 and the second −4/6 = −2/3. Perpendicularity needs (k/3)(−2/3) = −1, so −2k/9 = −1 and k = 9/2.\nShortcut: Rearrange each line to y = mx + c before comparing slopes.\nExam Trap: Forgetting the minus sign and getting k = −9/2.",
       "tags": [
         "Geometry",
         "Geometry — Coordinate Geometry",
@@ -43069,15 +43069,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between parallel lines 3x−4y+45=0 and 3x−4y−30=0.",
+      "prompt": "A point P moves so that its distance from the point (3, 0) equals its distance from the y-axis. Which curve does P trace out?",
       "options": [
-        "17 units",
-        "13 units",
-        "15 units",
-        "30 units"
+        "y² = 6x − 9",
+        "y² = 6x + 9",
+        "x² = 6y − 9",
+        "y² = 3x − 9"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Parallel-line distance is the absolute constant-term difference divided by the normal length.\nStep-by-Step Solution: Distance=|15k−(−10k)|/√(3²+(-4)²)=25k/5=5k.\nShortcut: Divide the constant gap by 5.\nExam Trap: Using the coefficient difference without normalizing.",
+      "answer": 0,
+      "explanation": "Key Concept: Equidistance from a point and a line is the definition of a parabola; square both distances and compare.\nStep-by-Step Solution: Let P be (x, y). Its distance from (3, 0) is √((x − 3)² + y²) and its distance from the y-axis is |x|. Squaring: (x − 3)² + y² = x², so x² − 6x + 9 + y² = x² and y² = 6x − 9.\nShortcut: The focus is (3, 0) and the directrix is x = 0, so the vertex is at (1.5, 0).\nExam Trap: Squaring and then forgetting that the cross term −6x must be kept.",
       "tags": [
         "Geometry",
         "Geometry — Coordinate Geometry",
@@ -43816,15 +43816,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A figure’s length increases by 20% and breadth decreases by 10%. Find the percentage change in its area.",
+      "prompt": "A rectangle has perimeter 60 cm and area 216 cm². Find the length of its diagonal, in cm.",
       "options": [
-        "10 percent",
-        "6 percent",
-        "8 percent",
-        "16 percent"
+        "6√13",
+        "26",
+        "24",
+        "30"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Area scales by the product of the side multipliers.\nStep-by-Step Solution: 1.20×0.90=1.08, hence area increases 8%.\nShortcut: Multiply the two scale factors.\nExam Trap: Adding +20% and −10% directly.",
+      "answer": 0,
+      "explanation": "Key Concept: Half the perimeter is the sum of the sides, so the problem is a sum-and-product pair; the diagonal follows from a² + b² = (a + b)² − 2ab.\nStep-by-Step Solution: With a + b = 30 and ab = 216, a² + b² = 900 − 432 = 468, so the diagonal is √468 = 6√13 cm, about 21.6 cm.\nShortcut: Never solve for the sides separately: diagonal² = (a + b)² − 2ab.\nExam Trap: Solving the quadratic for the sides and then mis-pairing them, or answering the perimeter.",
       "tags": [
         "Geometry",
         "Geometry — 2D Mensuration",
@@ -44080,15 +44080,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 6 cm wide path surrounds a rectangle of 60 cm by 36 cm. Find the path area.",
+      "prompt": "The radius of a circle is increased by 50%. Find the percentage increase in its area.",
       "options": [
-        "1298 cm²",
-        "1294 cm²",
-        "2592 cm²",
-        "1296 cm²"
+        "225",
+        "50",
+        "100",
+        "125"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Subtract the original rectangle from the enlarged outer rectangle.\nStep-by-Step Solution: Outer dimensions=24k by16k. Path area=384k²−240k²=144k².\nShortcut: Expand both dimensions by twice the path width.\nExam Trap: Adding the path width only once.",
+      "explanation": "Key Concept: Area varies as the square of the radius, so a scale factor k on the radius gives k² on the area.\nStep-by-Step Solution: The new radius is 1.5r, so the new area is 2.25 times the old one. The increase is 2.25 − 1 = 1.25, that is 125%.\nShortcut: Square the multiplier: 1.5² = 2.25 means a quarter more than double.\nExam Trap: Adding 50% twice to get 100%, which ignores the cross term.",
       "tags": [
         "Geometry",
         "Geometry — 2D Mensuration",
@@ -44101,15 +44101,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular track has inner radius 63 m and outer radius 84 m. Using π=22/7, find the area of the track.",
+      "prompt": "A square and a circle have equal perimeters. If the side of the square is 22 cm, find the radius of the circle, in cm (take π = 22/7).",
       "options": [
-        "9704 m²",
-        "9700 m²",
-        "9702 m²",
-        "19404 m²"
+        "28",
+        "11",
+        "7",
+        "14"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: The track is an annulus.\nStep-by-Step Solution: A=22/7[(28k)²−(21k)²]=22/7×343k²=1078k².\nShortcut: Factor (R−r)(R+r) before multiplying by π.\nExam Trap: Using only the outer circle area.",
+      "answer": 3,
+      "explanation": "Key Concept: Set the two perimeter expressions equal: 4a = 2πr.\nStep-by-Step Solution: The square's perimeter is 4 × 22 = 88 cm, so 2 × (22/7) × r = 88 and r = 88 × 7/44 = 14 cm.\nShortcut: Equal perimeters: 4a = 2πr, so r = 2a/π.\nExam Trap: Setting the areas equal instead of the perimeters.",
       "tags": [
         "Geometry",
         "Geometry — 2D Mensuration",
@@ -44143,15 +44143,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A figure’s length increases by 20% and breadth decreases by 10%. Find the percentage change in its area.",
+      "prompt": "The length of a rectangle is increased by 20% and its breadth by 10%. Find the percentage increase in its area.",
       "options": [
-        "8 percent",
-        "10 percent",
-        "6 percent",
-        "16 percent"
+        "30",
+        "32",
+        "22",
+        "200"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Area scales by the product of the side multipliers.\nStep-by-Step Solution: 1.20×0.90=1.08, hence area increases 8%.\nShortcut: Multiply the two scale factors.\nExam Trap: Adding +20% and −10% directly.",
+      "answer": 1,
+      "explanation": "Key Concept: Area is a product, so successive percentage changes multiply rather than add.\nStep-by-Step Solution: The new area is 1.20 × 1.10 = 1.32 times the old area, an increase of 32%.\nShortcut: For two changes p% and q%, the net change is p + q + pq/100.\nExam Trap: Adding 20% and 10% to get 30%, which drops the 2% cross term.",
       "tags": [
         "Geometry",
         "Geometry — 2D Mensuration",
@@ -44227,15 +44227,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An annulus has outer radius 42 cm and inner radius 21 cm. Using π=22/7, find its area.",
+      "prompt": "A circular park of radius 21 m is surrounded by a path 3.5 m wide. Find the area of the path, in m² (take π = 22/7).",
       "options": [
-        "4158 cm²",
-        "4160 cm²",
-        "4156 cm²",
-        "8316 cm²"
+        "500.50",
+        "159.25",
+        "441",
+        "77"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Annulus area is π(R²−r²).\nStep-by-Step Solution: A=22/7[(14k)²−(7k)²]=462k².\nShortcut: Subtract the inner disk before multiplying by π.\nExam Trap: Subtracting radii instead of squared radii.",
+      "explanation": "Key Concept: A ring's area is π(R² − r²), not π(R − r)².\nStep-by-Step Solution: The outer radius is 24.5 m, so the area is (22/7)(24.5² − 21²) = (22/7)(600.25 − 441) = (22/7)(159.25) = 500.5 m².\nShortcut: R² − r² = (R − r)(R + r); here 3.5 × 45.5 = 159.25 before multiplying by π.\nExam Trap: Using π(width)², which treats the path as a circle instead of a ring.",
       "tags": [
         "Geometry",
         "Geometry — 2D Mensuration",
@@ -44248,15 +44248,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has base 54 cm and corresponding altitude 33 cm. Find its area.",
+      "prompt": "The diagonals of a rhombus are 24 cm and 10 cm. Find the radius of the circle inscribed in it, in cm.",
       "options": [
-        "893 cm²",
-        "889 cm²",
-        "1782 cm²",
-        "891 cm²"
+        "13/2",
+        "5",
+        "60/13",
+        "120/13"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Triangle area is half base times altitude.\nStep-by-Step Solution: A=½·18k·11k=99k².\nShortcut: Half the base-height product.\nExam Trap: Using a sloping side as the altitude.",
+      "answer": 2,
+      "explanation": "Key Concept: A rhombus is a tangential quadrilateral, so its incircle radius is area divided by semiperimeter, exactly as for a triangle.\nStep-by-Step Solution: Each side is √(12² + 5²) = 13 cm, so the perimeter is 52 cm and s = 26 cm. The area is ½ × 24 × 10 = 120 cm², hence r = 120/26 = 60/13 cm, about 4.6 cm.\nShortcut: Rhombus: area = ½ d₁d₂, and r = area / semiperimeter.\nExam Trap: Assuming the inradius is a quarter of the shorter diagonal.",
       "tags": [
         "Geometry",
         "Geometry — 2D Mensuration",
@@ -44269,15 +44269,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle is inscribed in a square of side 42 cm. Using π=22/7, find the area inside the square but outside the circle.",
+      "prompt": "A sector of a circle of radius 7 cm has central angle 90°. Find its perimeter, in cm (take π = 22/7).",
       "options": [
-        "380 cm²",
-        "376 cm²",
-        "378 cm²",
-        "756 cm²"
+        "11",
+        "25",
+        "22",
+        "18"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: The circle diameter equals the square side.\nStep-by-Step Solution: Square area=196k²; circle area=154k²; difference=42k².\nShortcut: Subtract π(s/2)² from s².\nExam Trap: Using the square’s side as the circle radius.",
+      "answer": 1,
+      "explanation": "Key Concept: A sector's perimeter is the arc plus the two radii.\nStep-by-Step Solution: The arc is ¼ of the circumference: ¼ × 2 × (22/7) × 7 = 11 cm. Adding the two radii gives 11 + 14 = 25 cm.\nShortcut: Perimeter of a sector = arc + 2r; never just the arc.\nExam Trap: Reporting the arc length 11 cm, which is the curved boundary only.",
       "tags": [
         "Geometry",
         "Geometry — 2D Mensuration",
@@ -44353,15 +44353,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A figure’s length increases by 20% and breadth decreases by 10%. Find the percentage change in its area.",
+      "prompt": "Find the area, in cm², of a triangle with sides 13 cm, 14 cm and 15 cm.",
       "options": [
-        "10 percent",
-        "6 percent",
-        "16 percent",
-        "8 percent"
+        "84",
+        "42",
+        "168",
+        "91"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Area scales by the product of the side multipliers.\nStep-by-Step Solution: 1.20×0.90=1.08, hence area increases 8%.\nShortcut: Multiply the two scale factors.\nExam Trap: Adding +20% and −10% directly.",
+      "answer": 0,
+      "explanation": "Key Concept: Three sides and no angle points to Heron's formula, area = √(s(s − a)(s − b)(s − c)).\nStep-by-Step Solution: s = 21, so the area is √(21 × 8 × 7 × 6) = √(21 × 8 × 42) = √7056 = 84 cm².\nShortcut: 13–14–15 is the standard whole-number Heron example; memorise the answer 84.\nExam Trap: Forgetting the semiperimeter and using the perimeter 42 inside the root.",
       "tags": [
         "Geometry",
         "Geometry — 2D Mensuration",
@@ -44563,15 +44563,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 2D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A figure’s length increases by 20% and breadth decreases by 10%. Find the percentage change in its area.",
+      "prompt": "A semicircular region of diameter 28 cm is cut out of a square of side 28 cm. Find the area of the remaining figure, in cm² (take π = 22/7).",
       "options": [
-        "10 percent",
-        "6 percent",
-        "8 percent",
-        "16 percent"
+        "392",
+        "308",
+        "476",
+        "168"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Area scales by the product of the side multipliers.\nStep-by-Step Solution: 1.20×0.90=1.08, hence area increases 8%.\nShortcut: Multiply the two scale factors.\nExam Trap: Adding +20% and −10% directly.",
+      "explanation": "Key Concept: Subtract the semicircle's area from the square's, watching that the diameter equals the side.\nStep-by-Step Solution: The square's area is 28² = 784 cm². The semicircle has radius 14, so its area is ½ × (22/7) × 196 = 308 cm². What remains is 784 − 308 = 476 cm².\nShortcut: Half of πr² with r equal to half the side.\nExam Trap: Using the full circle's area (616) and subtracting twice too much.",
       "tags": [
         "Geometry",
         "Geometry — 2D Mensuration",
@@ -45184,15 +45184,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylinder’s radius is doubled and its height is halved. What is the ratio of new volume to original volume?",
+      "prompt": "The radius of a sphere is doubled. By what factor does its volume increase?",
       "options": [
-        "4 ratio",
-        "0 ratio",
-        "7 ratio",
-        "2 ratio"
+        "8",
+        "2",
+        "4",
+        "6"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Cylinder volume varies as r²h.\nStep-by-Step Solution: Factor=2²×½=2, so the ratio is 2:1.\nShortcut: Square the radius factor and multiply by the height factor.\nExam Trap: Treating volume as linear in radius.",
+      "answer": 0,
+      "explanation": "Key Concept: Volume of a sphere is (4/3)πr³, so it scales as the cube of the radius.\nStep-by-Step Solution: Replacing r by 2r multiplies the volume by 2³ = 8.\nShortcut: For a solid, volume scales as the cube of the linear scale factor; surface area as the square.\nExam Trap: Using the square (4), which would be the surface-area factor.",
       "tags": [
         "Geometry",
         "Geometry — 3D Mensuration",
@@ -45280,15 +45280,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sphere has radius 21 cm. Using π=22/7, find its surface area.",
+      "prompt": "A right circular cylinder of radius 7 cm and height 20 cm is melted and recast into spheres of radius 3.5 cm. How many spheres are produced?",
       "options": [
-        "5546 cm²",
-        "5542 cm²",
-        "11088 cm²",
-        "5544 cm²"
+        "60",
+        "30",
+        "15",
+        "120"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Sphere surface area is 4πr².\nStep-by-Step Solution: SA=4×22/7×49k²=616k².\nShortcut: Four times the projected disk area.\nExam Trap: Using the sphere volume formula.",
+      "answer": 0,
+      "explanation": "Key Concept: Recasting conserves volume, so divide the cylinder's volume by one sphere's volume.\nStep-by-Step Solution: Cylinder volume = π × 49 × 20 = 980π cm³. Each sphere holds (4/3)π × 3.5³ = (4/3)π × 42.875 = (171.5/3)π cm³. The count is 980 ÷ (171.5/3) = 980 × 3/171.5 = 60.\nShortcut: Radius ratio 2 : 1 means 2³ = 8 spheres per matching cylinder of the same height.\nExam Trap: Forgetting the 4/3 in the sphere's volume and getting 45.",
       "tags": [
         "Geometry",
         "Geometry — 3D Mensuration",
@@ -45301,15 +45301,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylinder’s radius is doubled and its height is halved. What is the ratio of new volume to original volume?",
+      "prompt": "The curved surface area of a cone is 550 cm² and its slant height is 25 cm. Find its radius, in cm (take π = 22/7).",
       "options": [
-        "4 ratio",
-        "0 ratio",
-        "2 ratio",
-        "7 ratio"
+        "7",
+        "14",
+        "22",
+        "25"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Cylinder volume varies as r²h.\nStep-by-Step Solution: Factor=2²×½=2, so the ratio is 2:1.\nShortcut: Square the radius factor and multiply by the height factor.\nExam Trap: Treating volume as linear in radius.",
+      "answer": 0,
+      "explanation": "Key Concept: Curved surface area of a cone is πrl, where l is the slant height.\nStep-by-Step Solution: πrl = 550 means (22/7) × r × 25 = 550, so r = 550 × 7 / (22 × 25) = 7 cm.\nShortcut: Divide the curved area by π first, then by the slant height.\nExam Trap: Using 2πrl, which is the formula for a cylinder and doubles the answer.",
       "tags": [
         "Geometry",
         "Geometry — 3D Mensuration",
@@ -45427,15 +45427,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cone has radius 21 cm and height 36 cm. Using π=22/7, find its volume.",
+      "prompt": "The surface area of a sphere is 154 cm². Find its volume, in cm³ (take π = 22/7).",
       "options": [
-        "16632 cm³",
-        "16634 cm³",
-        "16630 cm³",
-        "33264 cm³"
+        "77",
+        "539",
+        "38.5",
+        "179 2/3"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Cone volume is one-third the corresponding cylinder volume.\nStep-by-Step Solution: V=⅓×22/7×49k²×12k=616k³.\nShortcut: Use πr²h/3.\nExam Trap: Forgetting the factor 1/3.",
+      "answer": 3,
+      "explanation": "Key Concept: Get the radius from 4πr² first, then feed it into (4/3)πr³.\nStep-by-Step Solution: 4 × (22/7) × r² = 154 gives r² = 12.25 and r = 3.5 cm. Then the volume is (4/3) × (22/7) × 42.875 = 539/3 = 179⅔ cm³.\nShortcut: Volume = (surface area × r)/3 for a sphere, which skips the cube.\nExam Trap: Stopping at the radius, or using the diameter in the volume formula.",
       "tags": [
         "Geometry",
         "Geometry — 3D Mensuration",
@@ -45448,15 +45448,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cube has side 12 cm. Its side is increased by 25%. Find the percentage increase in volume.",
+      "prompt": "A cuboid has a total surface area of 94 cm² and its edges are 3 cm, 4 cm and h cm. Find h, in cm.",
       "options": [
-        "97.3125 percent",
-        "93.3125 percent",
-        "190.625 percent",
-        "95.3125 percent"
+        "4",
+        "5",
+        "6",
+        "7"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Volume scales as the cube of the linear factor.\nStep-by-Step Solution: Volume factor=1.25³=1.953125; increase=95.3125%.\nShortcut: Cube the 1.25 scale factor.\nExam Trap: Using a square factor for a volume change.",
+      "answer": 1,
+      "explanation": "Key Concept: Total surface area of a cuboid is 2(lb + bh + hl); substitute the three known quantities.\nStep-by-Step Solution: 2(3×4 + 4h + 3h) = 94, so 12 + 7h = 47 and 7h = 35, giving h = 5 cm.\nShortcut: Halve the surface area first, then subtract the known face.\nExam Trap: Counting the lb face twice and solving 24 + 7h = 47.",
       "tags": [
         "Geometry",
         "Geometry — 3D Mensuration",
@@ -45469,15 +45469,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Water in a cylinder of radius 21 cm rises by 12 cm. Using π=22/7, how much water was added?",
+      "prompt": "The diagonal of a cube is 6√3 cm. Find its total surface area, in cm².",
       "options": [
-        "16634 cm³",
-        "16630 cm³",
-        "16632 cm³",
-        "33264 cm³"
+        "108",
+        "216",
+        "36",
+        "72"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: The volume added equals the cylinder base area times the rise.\nStep-by-Step Solution: V=π(7k)²(4k)=616k³ cm³.\nShortcut: Use πr²Δh.\nExam Trap: Using the full water height instead of the rise.",
+      "answer": 1,
+      "explanation": "Key Concept: A cube's diagonal is a√3, so the diagonal gives the side directly.\nStep-by-Step Solution: From a√3 = 6√3 the side is a = 6 cm, and the total surface area is 6a² = 6 × 36 = 216 cm².\nShortcut: Diagonal a√3 fixes the side; there is no need for Pythagoras twice.\nExam Trap: Confusing the space diagonal with the face diagonal a√2.",
       "tags": [
         "Geometry",
         "Geometry — 3D Mensuration",
@@ -45511,15 +45511,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylinder’s radius is doubled and its height is halved. What is the ratio of new volume to original volume?",
+      "prompt": "A cylinder and a cone have equal bases and equal heights. Find the ratio of the cylinder's volume to the cone's.",
       "options": [
-        "4 ratio",
-        "2 ratio",
-        "0 ratio",
-        "7 ratio"
+        "3 : 1",
+        "1 : 3",
+        "2 : 1",
+        "1 : 1"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Cylinder volume varies as r²h.\nStep-by-Step Solution: Factor=2²×½=2, so the ratio is 2:1.\nShortcut: Square the radius factor and multiply by the height factor.\nExam Trap: Treating volume as linear in radius.",
+      "answer": 0,
+      "explanation": "Key Concept: A cone is exactly one third of the cylinder on the same base with the same height.\nStep-by-Step Solution: Both volumes carry πr²h; the cone also carries the factor 1/3. The ratio is therefore 3 : 1.\nShortcut: Any 'equal base and height' question between a cone and a cylinder is a 3 : 1 ratio.\nExam Trap: Reversing the ratio to 1 : 3 by reading the question the wrong way round.",
       "tags": [
         "Geometry",
         "Geometry — 3D Mensuration",
@@ -45721,15 +45721,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — 3D Mensuration",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylinder’s radius is doubled and its height is halved. What is the ratio of new volume to original volume?",
+      "prompt": "Water flows through a pipe of internal diameter 14 cm at 3 m per second. How many litres pass per minute? (take π = 22/7)",
       "options": [
-        "2 ratio",
-        "4 ratio",
-        "0 ratio",
-        "7 ratio"
+        "69300",
+        "693",
+        "2772",
+        "1386"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Cylinder volume varies as r²h.\nStep-by-Step Solution: Factor=2²×½=2, so the ratio is 2:1.\nShortcut: Square the radius factor and multiply by the height factor.\nExam Trap: Treating volume as linear in radius.",
+      "answer": 2,
+      "explanation": "Key Concept: Volume per second is the pipe's cross-section times the speed; convert centimetres to litres at the end.\nStep-by-Step Solution: The radius is 7 cm, so the cross-section is (22/7) × 49 = 154 cm². In one second the water covers 300 cm, giving 154 × 300 = 46 200 cm³. In a minute that is 2 772 000 cm³, and since 1000 cm³ make a litre the flow is 2772 litres per minute.\nShortcut: Speed in m/s × 60 first, then multiply by the cross-section in cm² and divide by 1000.\nExam Trap: Using the diameter 14 cm as the radius, which quadruples the answer.",
       "tags": [
         "Geometry",
         "Geometry — 3D Mensuration",
@@ -46480,15 +46480,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has hypotenuse 39 cm and one leg 15 cm. Find sin θ, where θ is opposite the 5k leg.",
+      "prompt": "From a point 60 m from the foot of a tower on level ground, the angle of elevation of the top is 30°. Find the height of the tower divided by √3, in metres.",
       "options": [
-        "2.3846",
-        "-1.6154",
-        "0.7692",
-        "0.3846"
+        "10",
+        "60",
+        "30",
+        "20"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Sine is opposite over hypotenuse.\nStep-by-Step Solution: sinθ=5k/13k=5/13.\nShortcut: Cancel the common scale.\nExam Trap: Using adjacent over hypotenuse.",
+      "explanation": "Key Concept: tan(elevation) = height / horizontal distance.\nStep-by-Step Solution: tan 30° = 1/√3 = h/60, so h = 60/√3 = 20√3 m. Dividing by √3 leaves 20.\nShortcut: For 30° write the height as distance/√3; for 45° as the distance; for 60° as distance×√3.\nExam Trap: Taking tan 30° as 1/2, which gives 30 m.",
       "tags": [
         "Geometry",
         "Geometry — Trigonometry & Heights",
@@ -46501,15 +46501,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two points on the same side of a tower are 30 m apart. Their elevation angles are 45° and 30°, the closer point having 45°. Find the coefficient of (√3+1) in the tower height (in metres).",
+      "prompt": "For an acute angle θ with tan θ = 3/4, find sin θ + cos θ.",
       "options": [
-        "17 m",
-        "13 m",
-        "15 m",
-        "30 m"
+        "7/5",
+        "5/7",
+        "1",
+        "12/25"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Let the closer distance equal the tower height, then use the farther observation.\nStep-by-Step Solution: Let h be the height. Near distance=h; far distance=h+10k. h/(h+10k)=1/√3. Solving gives h=5k(√3+1); the requested coefficient is 5k.\nShortcut: Use tan45=1 and tan30=1/√3.\nExam Trap: The 10k is the difference in horizontal distances, not the far distance.",
+      "answer": 0,
+      "explanation": "Key Concept: tan θ = opposite/adjacent gives a 3–4–5 right triangle, from which both ratios can be read off.\nStep-by-Step Solution: With opposite 3 and adjacent 4 the hypotenuse is 5, so sin θ = 3/5 and cos θ = 4/5. Their sum is 7/5.\nShortcut: A 3–4–5 triple writes both sin and cos as over 5.\nExam Trap: Adding the numerator and denominator of tan instead of using the hypotenuse.",
       "tags": [
         "Geometry",
         "Geometry — Trigonometry & Heights",
@@ -46627,15 +46627,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point 90 m from a tower, the angle of elevation to its top is 30°. Find the coefficient of √3 in the tower height (in metres).",
+      "prompt": "A man 1.8 m tall stands 24 m from a tower. The angle of elevation of the top of the tower from his eyes is 45°. Find the height of the tower, in metres.",
       "options": [
-        "30 m",
-        "32 m",
-        "28 m",
-        "60 m"
+        "24",
+        "25.80",
+        "25.50",
+        "22.20"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Use tan30°=1/√3.\nStep-by-Step Solution: h/(30k)=1/√3, so h=10k√3 m.\nShortcut: Multiply the horizontal distance by tan30°.\nExam Trap: The numerical coefficient is 10k; retain √3 in the unit expression.",
+      "answer": 1,
+      "explanation": "Key Concept: The triangle is measured from eye level, so the eye height must be added back at the end.\nStep-by-Step Solution: tan 45° = 1, so the part of the tower above eye level equals the distance, 24 m. Adding the observer's height gives 24 + 1.8 = 25.8 m.\nShortcut: tan 45° = 1: the height above eye level equals the ground distance exactly.\nExam Trap: Forgetting to add the observer's height and answering 24 m.",
       "tags": [
         "Geometry",
         "Geometry — Trigonometry & Heights",
@@ -46648,15 +46648,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 39 m ladder reaches a point 36 m high on a wall. Find the distance of its foot from the wall.",
+      "prompt": "A tower is 30 m high and carries a flagstaff on top. From a point on the ground the elevations of the top of the tower and the top of the flagstaff are 45° and 60°. Find the length of the flagstaff.",
       "options": [
-        "17 m",
-        "13 m",
-        "30 m",
-        "15 m"
+        "30(√3 − 1) m",
+        "30√3 m",
+        "30(√3 + 1) m",
+        "30 m"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Apply Pythagoras to the ladder, wall height and ground distance.\nStep-by-Step Solution: x=√[(13k)²−(12k)²]=5k.\nShortcut: Use the 5-12-13 triple.\nExam Trap: Subtracting lengths rather than squared lengths.",
+      "answer": 0,
+      "explanation": "Key Concept: Use one triangle for the tower and a second, taller one for the tower plus flagstaff, sharing the same horizontal distance.\nStep-by-Step Solution: At 45° the horizontal distance equals the tower height, so d = 30 m. At 60° the total height is d·√3 = 30√3 m. The flagstaff is the difference: 30√3 − 30 = 30(√3 − 1) m, about 22 m.\nShortcut: Same distance, two angles: write both heights over d and subtract.\nExam Trap: Answering 30√3, which is the whole height rather than the flagstaff alone.",
       "tags": [
         "Geometry",
         "Geometry — Trigonometry & Heights",
@@ -46669,15 +46669,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point on level ground, the angle of elevation to a tower is 60°. The point is 30 m from the base. Find the coefficient of √3 in the tower height (in metres).",
+      "prompt": "Simplify sin²25° + sin²65°.",
       "options": [
-        "32 m",
-        "28 m",
-        "30 m",
-        "60 m"
+        "2",
+        "0",
+        "1",
+        "1/2"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Use tan60°=height/horizontal distance.\nStep-by-Step Solution: h=10k·√3=10k√3 m.\nShortcut: Multiply by tan60°.\nExam Trap: Using tan30°.",
+      "explanation": "Key Concept: Angles that add to 90° are complementary, and sin θ = cos(90° − θ).\nStep-by-Step Solution: Since 65° = 90° − 25°, sin 65° = cos 25°. The expression becomes sin²25° + cos²25°, which is 1 by the Pythagorean identity.\nShortcut: Whenever two angles in a sum add to 90°, convert one of them.\nExam Trap: Trying to evaluate sin 25° numerically and losing precision, or assuming the squares cancel.",
       "tags": [
         "Geometry",
         "Geometry — Trigonometry & Heights",
@@ -47080,15 +47080,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From P, tangent PT=60 cm and a secant has external segment PA=36 cm. Find the full secant length PB.",
+      "prompt": "Two circles of radii 10 cm and 6 cm have their centres 8 cm apart. How many common tangents do they have?",
       "options": [
-        "100 cm",
-        "102 cm",
-        "98 cm",
-        "200 cm"
+        "3",
+        "4",
+        "2",
+        "1"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Power of a point gives PT²=PA·PB.\nStep-by-Step Solution: PB=(15k)²/(9k)=25k.\nShortcut: Square the tangent, then divide by PA.\nExam Trap: Confusing the full secant with its internal part.",
+      "answer": 2,
+      "explanation": "Key Concept: Compare the distance between centres d with r₁ + r₂ and with |r₁ − r₂| to classify the position of two circles.\nStep-by-Step Solution: Here r₁ + r₂ = 16 cm and |r₁ − r₂| = 4 cm, and d = 8 cm lies between them. That means the circles intersect at two points, and intersecting circles have exactly two common tangents, both direct.\nShortcut: d > r₁ + r₂ gives 4 tangents; d = r₁ + r₂ gives 3; |r₁ − r₂| < d < r₁ + r₂ gives 2; d = |r₁ − r₂| gives 1; d smaller gives none.\nExam Trap: Assuming any two circles have four common tangents.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47101,15 +47101,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A pole casts a 48 m shadow when the sun’s elevation is 30°. Find the coefficient of √3 in its height (in metres).",
+      "prompt": "A chord of a circle of radius 13 cm is 5 cm from the centre. Find the length of the chord, in cm.",
       "options": [
-        "18 m",
-        "14 m",
-        "32 m",
-        "16 m"
+        "24",
+        "12",
+        "26",
+        "18"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: tan30°=height/shadow.\nStep-by-Step Solution: h=12k/√3=4k√3 m.\nShortcut: Rationalize 12k/√3.\nExam Trap: Multiplying by √3 instead of dividing by it.",
+      "answer": 0,
+      "explanation": "Key Concept: Half the chord, the distance from the centre and the radius form a right triangle.\nStep-by-Step Solution: The radius is the hypotenuse: half-chord = √(169 − 25) = √144 = 12 cm, so the chord is 24 cm.\nShortcut: 12–5–13 is a Pythagorean triple; the half-chord is 12.\nExam Trap: Reporting 12 cm, which is half the chord rather than the whole one.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47122,15 +47122,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A semicircle has radius 28 cm. Using π=22/7, find its perimeter including the diameter.",
+      "prompt": "The angles of a quadrilateral are in the ratio 2 : 3 : 5 : 8. Find the largest angle.",
       "options": [
-        "146 cm",
-        "142 cm",
-        "144 cm",
-        "288 cm"
+        "120",
+        "160",
+        "144",
+        "180"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Semicircle perimeter is half the circumference plus the diameter.\nStep-by-Step Solution: πr+2r=22k+14k=36k.\nShortcut: Half-circle arc plus diameter.\nExam Trap: Omitting the straight diameter.",
+      "answer": 1,
+      "explanation": "Key Concept: The four angles of a quadrilateral add to 360°, and the ratio gives the share of each.\nStep-by-Step Solution: The ratio has 18 parts in total, so one part is 360/18 = 20°. The largest angle takes 8 parts: 8 × 20 = 160°.\nShortcut: Turn the ratio into a fraction of 360° rather than solving four equations.\nExam Trap: Using 540° (the pentagon total) instead of 360°.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47143,15 +47143,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cyclic quadrilateral has one pair of opposite angles 90° and (2x+10)°. Find x.",
+      "prompt": "In an isosceles triangle the vertex angle is 40°. Find each base angle.",
       "options": [
-        "42 °",
-        "40 °",
-        "38 °",
-        "80 °"
+        "70",
+        "50",
+        "140",
+        "80"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Opposite angles in a cyclic quadrilateral sum to 180°.\nStep-by-Step Solution: 2x+10=180−(70+5k), so x=(100−5k)/2.\nShortcut: Use the supplementary-angle condition.\nExam Trap: Assuming the opposite angles are equal.",
+      "answer": 0,
+      "explanation": "Key Concept: The two base angles of an isosceles triangle are equal and all three add to 180°.\nStep-by-Step Solution: The base angles share 180° − 40° = 140°, so each is 70°.\nShortcut: Subtract the vertex angle from 180°, then halve.\nExam Trap: Halving the vertex angle or forgetting to halve the remainder.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47164,15 +47164,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 12 cm and 16 cm. Find the hypotenuse.",
+      "prompt": "A regular octagon has side 10 cm. Find its area.",
       "options": [
-        "20 cm",
-        "22 cm",
-        "18 cm",
-        "40 cm"
+        "200(√2 + 1) cm²",
+        "200(√2 − 1) cm²",
+        "400 cm²",
+        "100(√2 + 1) cm²"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Apply the Pythagorean theorem.\nStep-by-Step Solution: c=√[(3k)²+(4k)²]=5k.\nShortcut: Recognize the 3:4:5 triple.\nExam Trap: Adding the legs instead of using squares.",
+      "explanation": "Key Concept: A regular polygon's area is half the perimeter times the apothem, and the apothem of an octagon of side a is a/(2 tan 22.5°).\nStep-by-Step Solution: The apothem is 5/tan 22.5° = 5(√2 + 1) because tan 22.5° = √2 − 1. The perimeter is 80 cm, so the area is ½ × 80 × 5(√2 + 1) = 200(√2 + 1) cm², about 483 cm².\nShortcut: For an octagon of side a, area = 2a²(1 + √2); check it against the apothem form.\nExam Trap: Using the circumradius as the apothem, which overstates the area.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47185,15 +47185,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A metal sphere of radius 24 cm is melted into smaller spheres of radius 8 cm. How many smaller spheres are made?",
+      "prompt": "A cone of height 24 cm has base radius 7 cm. Find its slant height, in cm.",
       "options": [
-        "29 spheres",
-        "25 spheres",
-        "54 spheres",
-        "27 spheres"
+        "24",
+        "31",
+        "25",
+        "17"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Volume is conserved when the material is recast.\nStep-by-Step Solution: Count=(6k/2k)³=3³=27.\nShortcut: The number scales as the cube of the radius ratio.\nExam Trap: Using the squared ratio as for surface area.",
+      "answer": 2,
+      "explanation": "Key Concept: Slant height, radius and height form a right triangle: l² = r² + h².\nStep-by-Step Solution: l² = 49 + 576 = 625, so l = 25 cm.\nShortcut: 7–24–25 is a Pythagorean triple, so no arithmetic is needed.\nExam Trap: Using the diameter 14 cm with the height, which gives a different root.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47206,15 +47206,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has vertices O(0,0), A(24,0), and B(0,32). Find the y-coordinate of its orthocentre.",
+      "prompt": "The radius of a cylinder is doubled and its height is halved. Find the ratio of the new volume to the original.",
       "options": [
-        "2",
-        "-2",
-        "0",
-        "5"
+        "4 : 1",
+        "1 : 1",
+        "2 : 1",
+        "1 : 2"
       ],
       "answer": 2,
-      "explanation": "Key Concept: In a right triangle the orthocentre is the vertex at the right angle.\nStep-by-Step Solution: OA is horizontal and OB vertical, so angle O is 90°. Orthocentre=O; y-coordinate=0.\nShortcut: The right-angle vertex is the orthocentre.\nExam Trap: Confusing the orthocentre with the centroid.",
+      "explanation": "Key Concept: Volume of a cylinder is πr²h, so the volume scales as the square of the radius and linearly with the height.\nStep-by-Step Solution: New volume = π(2r)²(h/2) = 2πr²h, twice the original, so the ratio is 2 : 1.\nShortcut: Multiply the square of the radius factor by the height factor: 4 × ½ = 2.\nExam Trap: Multiplying 2 by ½ to get 1, which forgets to square the radius factor.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47227,15 +47227,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Chords AB and CD intersect at P. AP=16 cm, PB=36 cm, and CP=24 cm. Find PD.",
+      "prompt": "ABCD is a cyclic quadrilateral with ∠A = 70°. Find ∠C.",
       "options": [
-        "26 cm",
-        "24 cm",
-        "22 cm",
-        "48 cm"
+        "110",
+        "70",
+        "140",
+        "290"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Intersecting chords satisfy AP·PB=CP·PD.\nStep-by-Step Solution: PD=(4k·9k)/(6k)=6k.\nShortcut: Equate the two chord products.\nExam Trap: Using sums rather than products.",
+      "answer": 0,
+      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: ∠A and ∠C are opposite, so ∠C = 180° − 70° = 110°.\nShortcut: Cyclic quadrilateral: opposite angles add to 180°, adjacent ones generally do not.\nExam Trap: Setting ∠C equal to ∠A, which would be true for a parallelogram but not a cyclic one.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47248,15 +47248,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point on level ground, the angle of elevation to a tower is 60°. The point is 40 m from the base. Find the coefficient of √3 in the tower height (in metres).",
+      "prompt": "A regular pentagon has each side 8 cm. Find the perimeter, in cm.",
       "options": [
-        "40 m",
-        "42 m",
-        "38 m",
-        "80 m"
+        "40",
+        "32",
+        "48",
+        "24"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Use tan60°=height/horizontal distance.\nStep-by-Step Solution: h=10k·√3=10k√3 m.\nShortcut: Multiply by tan60°.\nExam Trap: Using tan30°.",
+      "explanation": "Key Concept: A regular polygon's perimeter is simply the number of sides times the side length.\nStep-by-Step Solution: Five sides of 8 cm each give 5 × 8 = 40 cm.\nShortcut: Regular polygon perimeter = n × side; no trigonometry is needed.\nExam Trap: Counting six sides, or computing area instead of perimeter.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47269,15 +47269,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has base 72 cm and corresponding altitude 44 cm. Find its area.",
+      "prompt": "The area of an equilateral triangle is 16√3 cm². Find its side, in cm.",
       "options": [
-        "1586 cm²",
-        "1582 cm²",
-        "3168 cm²",
-        "1584 cm²"
+        "4",
+        "8",
+        "16",
+        "8√3"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Triangle area is half base times altitude.\nStep-by-Step Solution: A=½·18k·11k=99k².\nShortcut: Half the base-height product.\nExam Trap: Using a sloping side as the altitude.",
+      "answer": 1,
+      "explanation": "Key Concept: Invert the area formula (√3/4)a² rather than substituting guesses.\nStep-by-Step Solution: Set (√3/4)a² = 16√3, so a² = 64 and a = 8 cm.\nShortcut: Cancel the √3 on both sides first, which leaves a quarter of a square.\nExam Trap: Cancelling the √3 and then forgetting the factor of 4.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47353,15 +47353,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between A(5, 10) and B(35, 50).",
+      "prompt": "A chord 8 cm long is drawn in a circle of radius 5 cm. Find the distance of the chord from the centre, in cm.",
       "options": [
-        "50 units",
-        "52 units",
-        "48 units",
-        "100 units"
+        "4",
+        "3",
+        "6",
+        "2.50"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Distance formula follows from the Pythagorean theorem.\nStep-by-Step Solution: Δx=6k, Δy=8k; distance=√(36k²+64k²)=10k.\nShortcut: Use the 6-8-10 triangle.\nExam Trap: Adding coordinate differences without squaring.",
+      "answer": 1,
+      "explanation": "Key Concept: Halve the chord, then use Pythagoras with the radius as the hypotenuse.\nStep-by-Step Solution: Half the chord is 4 cm and the radius is 5 cm, so the distance is √(25 − 16) = √9 = 3 cm.\nShortcut: 3–4–5 is the triple hiding in almost every chord question.\nExam Trap: Using the full chord 8 cm with the radius, which gives an impossible root.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47374,15 +47374,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "ABCD is cyclic. If angle A=95° and angle C=(2x+10)°, find x.",
+      "prompt": "Each exterior angle of a regular polygon is 45°. How many sides does it have?",
       "options": [
-        "39.5 °",
-        "35.5 °",
-        "75 °",
-        "37.5 °"
+        "12",
+        "6",
+        "10",
+        "8"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: 2x+10=180−(70+5k); hence x=(100−5k)/2.\nShortcut: Set opposite angles to 180°.\nExam Trap: Treating opposite angles as equal.",
+      "explanation": "Key Concept: The exterior angles of any convex polygon add to 360°.\nStep-by-Step Solution: For a regular polygon n = 360 / 45 = 8.\nShortcut: Exterior angle = 360/n, so n = 360 / exterior angle.\nExam Trap: Using the interior angle 135° in the same formula by mistake.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47395,15 +47395,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An observer sees the top of a tower at 30°. After moving 100 m toward it, the angle is 45°. The height is a multiple of (√3+1); find that coefficient in metres.",
+      "prompt": "Find the number of diagonals of a polygon with 12 sides.",
       "options": [
-        "52 m",
-        "48 m",
-        "50 m",
-        "100 m"
+        "54",
+        "12",
+        "66",
+        "44"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Use the two tangent ratios to express the common height.\nStep-by-Step Solution: Let nearer distance be x. Then h=x and h=(x+20k)/√3, so x√3=x+20k and h=10k(√3+1). The requested coefficient is 10k.\nShortcut: Solve for the nearer distance using tan45°=1.\nExam Trap: The stated 20k is the movement distance, not the original tower distance.",
+      "answer": 0,
+      "explanation": "Key Concept: Every vertex joins to 9 others, and each diagonal is counted twice.\nStep-by-Step Solution: Diagonals = n(n − 3)/2 = 12 × 9 / 2 = 54.\nShortcut: n − 3 is the number of diagonals from one vertex.\nExam Trap: Using n(n − 3) without dividing by 2, which gives 108, or answering 12 × something else.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47416,15 +47416,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circular track has inner radius 105 m and outer radius 140 m. Using π=22/7, find the area of the track.",
+      "prompt": "The areas of two similar triangles are in the ratio 25 : 49. Find the ratio of their corresponding perimeters.",
       "options": [
-        "26952 m²",
-        "26950 m²",
-        "26948 m²",
-        "53900 m²"
+        "5 : 7",
+        "25 : 49",
+        "7 : 5",
+        "10 : 7"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: The track is an annulus.\nStep-by-Step Solution: A=22/7[(28k)²−(21k)²]=22/7×343k²=1078k².\nShortcut: Factor (R−r)(R+r) before multiplying by π.\nExam Trap: Using only the outer circle area.",
+      "answer": 0,
+      "explanation": "Key Concept: Areas of similar figures are in the ratio of the squares of corresponding lengths.\nStep-by-Step Solution: Take the square root of the area ratio: √25 : √49 = 5 : 7.\nShortcut: Area ratio out, length ratio back: always a square root in this direction.\nExam Trap: Leaving the ratio as 25 : 49, which applies to areas rather than perimeters.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47437,15 +47437,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 01",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A rhombus has diagonals 30 cm and 40 cm. Find its area.",
+      "prompt": "A right triangle has legs 15 cm and 20 cm. Find the radius of its incircle, in cm.",
       "options": [
-        "600 cm²",
-        "602 cm²",
-        "598 cm²",
-        "1200 cm²"
+        "12.50",
+        "10",
+        "5",
+        "8.75"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The diagonals of a rhombus are perpendicular; area is half their product.\nStep-by-Step Solution: A=½(6k)(8k)=24k².\nShortcut: Half the diagonal product.\nExam Trap: Multiplying diagonals without dividing by 2.",
+      "answer": 2,
+      "explanation": "Key Concept: For a right triangle the inradius is (a + b − c)/2 = area/semiperimeter, and here c is the hypotenuse.\nStep-by-Step Solution: The hypotenuse is √(225 + 400) = 25 cm. Then r = (15 + 20 − 25)/2 = 5 cm, which also equals area 150 divided by semiperimeter 30.\nShortcut: Right triangle short cut: r = (legs − hypotenuse)/2.\nExam Trap: Using the circumradius rule c/2 = 12.5 instead of the inradius.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 01",
@@ -47650,15 +47650,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 02",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A rhombus has diagonals 30 cm and 40 cm. Find its area.",
+      "prompt": "A regular hexagon is inscribed in a circle of radius 10 cm. Find the area of the hexagon.",
       "options": [
-        "602 cm²",
-        "600 cm²",
-        "598 cm²",
-        "1200 cm²"
+        "150√3",
+        "300",
+        "300√3",
+        "600"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: The diagonals of a rhombus are perpendicular; area is half their product.\nStep-by-Step Solution: A=½(6k)(8k)=24k².\nShortcut: Half the diagonal product.\nExam Trap: Multiplying diagonals without dividing by 2.",
+      "answer": 0,
+      "explanation": "Key Concept: A regular hexagon's side equals its circumradius, so it is six equilateral triangles of side 10.\nStep-by-Step Solution: Each triangle has area (√3/4) × 100 = 25√3 cm², and six of them give 150√3 cm², about 260 cm².\nShortcut: Hexagon = 6 × (√3/4)a² with a equal to the circumradius.\nExam Trap: Treating the radius as the apothem and multiplying by a larger factor.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 02",
@@ -47671,15 +47671,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 02",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An isosceles triangle has equal sides 25 cm and base 30 cm. Find the median to the base.",
+      "prompt": "The sum of the interior angles of a polygon is 1440°. How many sides does it have?",
       "options": [
-        "20 cm",
-        "22 cm",
-        "18 cm",
-        "40 cm"
+        "9",
+        "8",
+        "10",
+        "12"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The median to the base also bisects it and forms a right triangle.\nStep-by-Step Solution: Half-base=3k. Median=√[(5k)²−(3k)²]=4k.\nShortcut: Use the 3-4-5 right-triangle relation.\nExam Trap: Using the full base as the horizontal leg.",
+      "answer": 2,
+      "explanation": "Key Concept: Interior angles of an n-sided polygon sum to (n − 2) × 180°.\nStep-by-Step Solution: (n − 2) × 180 = 1440 gives n − 2 = 8, so n = 10.\nShortcut: Divide by 180 and add 2 in one step.\nExam Trap: Answering 8, the value of n − 2 rather than of n.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 02",
@@ -47692,15 +47692,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 02",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cube has side 20 cm. Its side is increased by 25%. Find the percentage increase in volume.",
+      "prompt": "A chord of a circle subtends a right angle at the centre. If the radius is 14 cm, find the area of the minor segment, in cm² (take π = 22/7).",
       "options": [
-        "97.3125 percent",
-        "93.3125 percent",
-        "190.625 percent",
-        "95.3125 percent"
+        "154",
+        "56",
+        "98",
+        "112"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Volume scales as the cube of the linear factor.\nStep-by-Step Solution: Volume factor=1.25³=1.953125; increase=95.3125%.\nShortcut: Cube the 1.25 scale factor.\nExam Trap: Using a square factor for a volume change.",
+      "answer": 1,
+      "explanation": "Key Concept: Minor segment = sector − triangle, and a 90° sector is a quarter of the circle.\nStep-by-Step Solution: The sector's area is ¼ × (22/7) × 196 = 154 cm². The triangle is right-angled with legs 14 and 14, so its area is ½ × 14 × 14 = 98 cm². The segment is 154 − 98 = 56 cm².\nShortcut: For a quadrant the segment is the quarter circle minus a right isosceles triangle.\nExam Trap: Reporting the sector's area 154 and forgetting to subtract the triangle.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 02",
@@ -47776,15 +47776,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 02",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A quarter-circle sector has radius 70 cm. Using π=22/7, find its area.",
+      "prompt": "The slant height of a cone is 13 cm and its base radius is 5 cm. Find its total surface area, in cm² (take π = 22/7).",
       "options": [
-        "3852 cm²",
-        "3848 cm²",
-        "7700 cm²",
-        "3850 cm²"
+        "282.86",
+        "204.29",
+        "2042.86",
+        "408.57"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Sector area is the relevant fraction of πr².\nStep-by-Step Solution: A=¼×22/7×(14k)²=154k².\nShortcut: One quarter of the full disk.\nExam Trap: Using the circumference formula.",
+      "answer": 0,
+      "explanation": "Key Concept: Total surface area of a cone is πr(r + l), which is the curved part plus the base.\nStep-by-Step Solution: πr(r + l) = (22/7) × 5 × 18 = (22/7) × 90 = 1980/7 = 282.86 cm².\nShortcut: Curved surface is πrl; add πr² for the base.\nExam Trap: Reporting only the curved surface (204.29), which omits the base.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 02",
@@ -47797,15 +47797,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 02",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A rectangle has diagonal 65 cm and one side 25 cm. Find its perimeter.",
+      "prompt": "A cube and a sphere have equal volumes. Find the ratio of the sphere's surface area to the cube's. (Leave it in terms of π.)",
       "options": [
-        "172 cm",
-        "168 cm",
-        "170 cm",
-        "340 cm"
+        "∛(36π) : 6",
+        "∛(6/π) : 1",
+        "4π : 6",
+        "1 : 1"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: The sides and diagonal form a right triangle.\nStep-by-Step Solution: Other side=√[(13k)²−(5k)²]=12k; perimeter=2(5k+12k)=34k.\nShortcut: Use the 5-12-13 triple, then double the side sum.\nExam Trap: Reporting the diagonal as a side.",
+      "answer": 0,
+      "explanation": "Key Concept: Equal volumes let you express the cube's side in terms of the sphere's radius, then compare the two surface areas.\nStep-by-Step Solution: With equal volume V, the cube's side is V^(1/3) and the sphere's radius is (3V/4π)^(1/3). The sphere's area is (36πV²)^(1/3) and the cube's is 6V^(2/3), so the ratio is ∛(36π) : 6, roughly 4.84 : 6 — the sphere has the smaller surface area.\nShortcut: Among solids of equal volume the sphere has the least surface area; the answer must be less than 1.\nExam Trap: Comparing 4πr² with 6a² while pretending r and a are the same number.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 02",
@@ -47818,15 +47818,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 02",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle of area 600 cm² is divided by a cevian into two triangles whose bases on the same line are in ratio 2:3. Find the area of the smaller part.",
+      "prompt": "A sector of a circle of radius 12 cm has arc length 8π cm. Find the area of the sector, in cm².",
       "options": [
-        "242 cm²",
-        "240 cm²",
-        "238 cm²",
-        "480 cm²"
+        "48π",
+        "96π",
+        "24π",
+        "16π"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Triangles on the same altitude have areas proportional to their bases.\nStep-by-Step Solution: Smaller area=(2/5)×120k=48k cm².\nShortcut: Take 2/5 of the total area.\nExam Trap: Using a 2:3 area split as 2/3 of the whole.",
+      "answer": 0,
+      "explanation": "Key Concept: Sector area is ½ × radius × arc length.\nStep-by-Step Solution: With r = 12 and arc = 8π, the area is ½ × 12 × 8π = 48π cm², about 151 cm².\nShortcut: Area of a sector = ½ r l; no angle is needed when the arc is known.\nExam Trap: Finding the angle first and then making an arithmetic slip, or using 2πrl as for a cone.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 02",
@@ -47839,15 +47839,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry Master Mock 02",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylinder’s radius is doubled and its height is halved. What is the ratio of new volume to original volume?",
+      "prompt": "A solid sphere of radius 6 cm is melted and formed into a cylinder of radius 3 cm. Find the height of the cylinder, in cm.",
       "options": [
-        "2 ratio",
-        "4 ratio",
-        "0 ratio",
-        "7 ratio"
+        "16",
+        "32",
+        "24",
+        "8"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Cylinder volume varies as r²h.\nStep-by-Step Solution: Factor=2²×½=2, so the ratio is 2:1.\nShortcut: Square the radius factor and multiply by the height factor.\nExam Trap: Treating volume as linear in radius.",
+      "answer": 1,
+      "explanation": "Key Concept: Melting conserves volume, so equate (4/3)πr³ for the sphere with πr²h for the cylinder.\nStep-by-Step Solution: Sphere volume = (4/3)π × 216 = 288π cm³. The cylinder's base is 9π, so h = 288π / 9π = 32 cm.\nShortcut: Cancel π immediately, leaving 288 over 9.\nExam Trap: Using the surface area of the sphere instead of its volume.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 02",
@@ -48175,14 +48175,21 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "topic": "Geometry Master Mock 02",
       "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A figure’s length increases by 20% and breadth decreases by 10%. Find the percentage change in its area.",
+      "prompt": "The dimensions of a cuboid are in the ratio 2 : 3 : 6 and its volume is 288 cm³. Find its total surface area, in cm².",
       "answerText": "8",
-      "explanation": "Key Concept: Area scales by the product of the side multipliers.\nStep-by-Step Solution: 1.20×0.90=1.08, hence area increases 8%.\nShortcut: Multiply the two scale factors.\nExam Trap: Adding +20% and −10% directly.",
+      "explanation": "Key Concept: Turn the ratio into 2k, 3k, 6k, use the volume to fix k, then substitute into 2(lb + bh + hl).\nStep-by-Step Solution: Write the sides as 2k, 3k and 6k. Their product is 36k³ = 288, so k³ = 8 and k = 2. The edges are therefore 4, 6 and 12 cm. The three distinct faces are 4×6 = 24, 6×12 = 72 and 4×12 = 48, so the total surface area is 2(24 + 72 + 48) = 2 × 144 = 288 cm².\nShortcut: Total surface area = 2(lb + bh + hl); the bracketed sum is exactly one of each pair of faces.\nExam Trap: Counting only three faces (144 cm²) or forgetting the leading 2.",
       "tags": [
         "Geometry",
         "Geometry Master Mock 02",
         "IIM Indore focus"
-      ]
+      ],
+      "options": [
+        "432",
+        "288",
+        "216",
+        "144"
+      ],
+      "answer": 1
     },
     "geo-master2-q29": {
       "id": "geo-master2-q29",

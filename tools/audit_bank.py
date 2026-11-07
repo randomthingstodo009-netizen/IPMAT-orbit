@@ -386,6 +386,31 @@ def solve_nested_log(p: str):
     return str(3 ** (2**k))
 
 
+SUBSCRIPT = {"₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4",
+             "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9"}
+
+
+def desub(text: str) -> str:
+    return "".join(SUBSCRIPT.get(c, c) for c in text)
+
+
+def solve_log_expand(p: str):
+    """log_a(b) + log_c(d), each argument a power of its own base."""
+    m = mfull(r"Simplify log(\d+)\((\d+)\) \+ log(\d+)\((\d+)\)\.", desub(p))
+    if not m:
+        return None
+    total = 0
+    for base, arg in ((int(m.group(1)), int(m.group(2))), (int(m.group(3)), int(m.group(4)))):
+        e, cur = 0, 1
+        while cur < arg and e < 40:
+            cur *= base
+            e += 1
+        if cur != arg:
+            return None
+        total += e
+    return str(total)
+
+
 def solve_surds(p: str):
     m = mfull(r"Simplify \(√(\d+) \+ √(\d+)\)², where the radicals have been chosen so √\(\d+·\d+\) is an integer\.", p)
     if not m:
@@ -573,6 +598,7 @@ HANDLERS = [
     lambda p: solve_digits(p),
     lambda p: solve_exp_subst(p),
     lambda p: solve_nested_log(p),
+    lambda p: solve_log_expand(p),
     lambda p: solve_surds(p),
     lambda p: solve_ap_term(p),
     lambda p: solve_ap_block_sum(p),
@@ -743,6 +769,21 @@ def audit(data: dict):
         paper_sets = [used_in[qid] for qid in group if used_in[qid]]
         if len({p for ps in paper_sets for p in ps}) > 1:
             errors.append(("DUPLICATE", group[0], "same question appears in two papers: " + ", ".join(group)))
+
+    # The topic drills are a set of separate papers too, so the same rule applies
+    # inside them: two drills (or two mocks of one subtopic) must not share a
+    # question.  A repeat *within* one drill is already a STRUCTURE error.
+    used_in_topic = defaultdict(set)
+    for paper in data["topics"]:
+        for sec in paper.get("sections", []):
+            for qid in sec.get("questionIds", []):
+                used_in_topic[qid].add(paper["id"])
+    for group in seen.values():
+        if len(group) < 2:
+            continue
+        topic_sets = [used_in_topic[qid] for qid in group if used_in_topic[qid]]
+        if len({p for ps in topic_sets for p in ps}) > 1:
+            errors.append(("DUPLICATE", group[0], "same question appears in two drills: " + ", ".join(group)))
 
     # ---- templated duplicates ----------------------------------------- #
     fams = defaultdict(list)
