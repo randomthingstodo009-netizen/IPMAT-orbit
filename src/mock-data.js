@@ -19240,12 +19240,12 @@ window.ORBIT_MOCK_DATA = {
       "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n",
       "prompt": "Who sits at the extreme right end of the row?",
       "options": [
-        "H",
         "M",
+        "H",
         "J",
         "O"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Fix the anchored seats from the left, then drop the rigid blocks into the gaps that remain.\nStep-by-Step Solution: K is third from the left, so K is at 3. With exactly two people between K and J, J is at 6. M is second to the right of J, so M is at 8; H is immediately left of M, so H is at 7. L and N form a block and the free seats are 1, 2, 4, 5, so the block takes 4–5. I sits at an extreme end and is not adjacent to K (seat 3), which rules out seat 2, so I is at 1 and O at 2. The row is I, O, K, L, N, J, H, M and the rightmost seat is M.\nShortcut: The K–J–M–H chain fixes four seats with no branching; only the L–N block and I need care.\nExam Trap: Putting L and N at 1–2, which leaves I adjacent to K and breaks the last two clues.",
       "difficulty": "exam-plus"
     },
@@ -21053,12 +21053,12 @@ window.ORBIT_MOCK_DATA = {
       "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table facing the centre.\n• Q sits diametrically opposite S.\n• P sits second clockwise from Q.\n• T sits immediately between Q and P.\n• U sits immediately between P and S.\n• R sits second clockwise from S.\n• W sits immediately between R and Q.\n• V occupies the remaining seat.",
       "prompt": "Who sits immediately clockwise from V?",
       "options": [
-        "W",
         "R",
+        "W",
         "S",
         "Q"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: 'Immediately clockwise from V' is the single next seat in the clockwise direction.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). V is at seat 6, so the next seat clockwise is 7, which holds R.\nShortcut: Read the entry that follows V in the ring.\nExam Trap: Going the other way and answering S.",
       "difficulty": "exam-plus"
     },
@@ -21070,12 +21070,12 @@ window.ORBIT_MOCK_DATA = {
       "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table facing the centre.\n• Q sits diametrically opposite S.\n• P sits second clockwise from Q.\n• T sits immediately between Q and P.\n• U sits immediately between P and S.\n• R sits second clockwise from S.\n• W sits immediately between R and Q.\n• V occupies the remaining seat.",
       "prompt": "How many people sit between T and V when counted clockwise from T?",
       "options": [
-        "2",
         "3",
+        "2",
         "4",
         "5"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: People between two seats = clockwise separation − 1.\nStep-by-Step Solution: T is at seat 2 and V is at seat 6, a separation of four seats. The seats strictly between them are 3, 4 and 5, holding P, U and S — three people.\nShortcut: 6 − 2 − 1 = 3.\nExam Trap: Reporting the separation itself (4).",
       "difficulty": "exam-plus"
     },
@@ -21087,12 +21087,12 @@ window.ORBIT_MOCK_DATA = {
       "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table facing the centre.\n• Q sits diametrically opposite S.\n• P sits second clockwise from Q.\n• T sits immediately between Q and P.\n• U sits immediately between P and S.\n• R sits second clockwise from S.\n• W sits immediately between R and Q.\n• V occupies the remaining seat.",
       "prompt": "Which person sits diametrically opposite T?",
       "options": [
-        "R",
         "V",
+        "R",
         "U",
         "W"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Opposite seats are four apart on an eight-person circle.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). T is at seat 2, so the opposite seat is 6, which holds V.\nShortcut: The diameters are Q–S, T–V, P–R and U–W.\nExam Trap: Answering W, who is opposite U.",
       "difficulty": "exam-plus"
     },
@@ -21104,12 +21104,12 @@ window.ORBIT_MOCK_DATA = {
       "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table facing the centre.\n• Q sits diametrically opposite S.\n• P sits second clockwise from Q.\n• T sits immediately between Q and P.\n• U sits immediately between P and S.\n• R sits second clockwise from S.\n• W sits immediately between R and Q.\n• V occupies the remaining seat.",
       "prompt": "Which of the following is an adjacent pair?",
       "options": [
-        "Q and P",
         "S and V",
+        "Q and P",
         "T and U",
         "R and W"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Two people are adjacent only when their seats are consecutive.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). The adjacent pairs are Q–T, T–P, P–U, U–S, S–V, V–R, R–W and W–Q. S and V are consecutive; Q and P are two apart, T and U are two apart, R and W are two apart.\nShortcut: List the eight consecutive pairs once and test the options against the list.\nExam Trap: Assuming two people who are close in the ring must be adjacent.",
       "difficulty": "exam-plus"
     },
@@ -21525,7 +21525,7 @@ window.ORBIT_MOCK_DATA = {
         "S # R @ P"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Decode each option letter by letter and check the stated relationship.\nStep-by-Step Solution: 'A # B' means A is the daughter of B and 'A @ B' means A is the brother of B. We need P to be S's grandmother. Option 'S # R # P' reads: S is the daughter of R, and R is the daughter of P — so P is S's grandmother. In 'S @ R # P', S is the brother of R and R is the daughter of P, so P is S's grandmother as well — but that only holds if S is male, and the question asks which expression shows P is the grandmother of S when S's own gender is not otherwise fixed. The chain that does so regardless is S # R # P.\nShortcut: Grandmother requires two links: S is the daughter of R, and R is the daughter of P.\nExam Trap: Choosing S @ R # P, where S is a brother rather than a daughter.",
+      "explanation": "Key Concept: Read each coded expression as a chain of relationships and check the one the question asks for.\nStep-by-Step Solution: 'A # B' means A is the daughter of B, so the left-hand name is the child and the right-hand name is the parent. We want P to be the grandmother of S, i.e. a chain of two mother-links ending at P. 'S # R # P' reads: S is the daughter of R, and R is the daughter of P. That makes P the mother of R and the grandmother of S. The other options either put P at the wrong end ('P # R # S' makes P the child of R) or use @ ('S @ R # P', 'S # R @ P'), which puts a brother in the chain and breaks the grandmother relationship.\nShortcut: Grandmother needs two '#' links in a row, with P on the right: S # R # P.\nExam Trap: Picking 'P # R # S', which has the right shape but points the relationship the wrong way.",
       "difficulty": "exam-plus"
     },
     "roh3-lr-31": {

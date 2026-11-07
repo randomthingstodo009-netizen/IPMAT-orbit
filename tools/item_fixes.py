@@ -994,17 +994,18 @@ FIXES = {
     },
     "roh3-lr-30": {
         "explanation": EXPL.format(
-            concept="Decode each option letter by letter and check the stated relationship.",
+            concept="Read each coded expression as a chain of relationships and check the one the question asks for.",
             steps=(
-                "'A # B' means A is the daughter of B and 'A @ B' means A is the brother of B. "
-                "We need P to be S's grandmother. "
-                "Option 'S # R # P' reads: S is the daughter of R, and R is the daughter of P — so P is S's grandmother. "
-                "In 'S @ R # P', S is the brother of R and R is the daughter of P, so P is S's grandmother as well — "
-                "but that only holds if S is male, and the question asks which expression shows P is the grandmother of S "
-                "when S's own gender is not otherwise fixed. The chain that does so regardless is S # R # P."
+                "'A # B' means A is the daughter of B, so the left-hand name is the child and the right-hand "
+                "name is the parent. We want P to be the grandmother of S, i.e. a chain of two mother-links ending at P. "
+                "'S # R # P' reads: S is the daughter of R, and R is the daughter of P. "
+                "That makes P the mother of R and the grandmother of S. "
+                "The other options either put P at the wrong end ('P # R # S' makes P the child of R) "
+                "or use @ ('S @ R # P', 'S # R @ P'), which puts a brother in the chain and breaks the "
+                "grandmother relationship."
             ),
-            shortcut="Grandmother requires two links: S is the daughter of R, and R is the daughter of P.",
-            trap="Choosing S @ R # P, where S is a brother rather than a daughter.",
+            shortcut="Grandmother needs two '#' links in a row, with P on the right: S # R # P.",
+            trap="Picking 'P # R # S', which has the right shape but points the relationship the wrong way.",
         ),
     },
 

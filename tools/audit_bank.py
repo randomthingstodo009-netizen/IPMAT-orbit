@@ -611,7 +611,10 @@ PLACEHOLDER_PATTERNS = {
     "plus_then_minus": r"\+\s*-\s*\d",
     "minus_then_minus": r"−\s*-\d",
     "double_equals": r"=(\-?\d+)=\1\b",
-    "hash_placeholder": r"#",
+    # "#" is also a legitimate relation symbol in the coded-inequality puzzles
+    # ("A # B" means A is the daughter of B), so only flag it when it is clearly
+    # standing in for a number.
+    "hash_placeholder": r"(?<![\s'\"])#(?![\s'\"])",
 }
 
 DEGENERATE_OPTION = re.compile(r"^(all of these|both|none of these|same|cannot be determined|insufficient)", re.I)
