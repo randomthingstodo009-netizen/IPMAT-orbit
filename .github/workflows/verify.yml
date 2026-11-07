@@ -1,0 +1,48 @@
+name: verify
+
+on:
+  push:
+    branches: [main, "arena/**"]
+  pull_request:
+
+jobs:
+  bank-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install jsdom (dev-only, for the UI smoke test)
+        run: npm install --no-save jsdom
+
+      - name: Audit the question bank
+        run: |
+          python3 tools/audit_bank.py --json /tmp/audit.json --limit 0
+          set -e
+          python3 - <<'PY'
+          import json
+          summary = json.load(open("/tmp/audit.json"))["summary"]
+          print(summary)
+          assert summary["errors"] == 0, "bank has structural errors"
+          assert summary["keyMismatches"] == 0, "answer keys disagree with the solver"
+          assert summary["algebraUnsolved"] == 0, "unsolved algebra explanations"
+          PY
+
+      - name: Brute-force check every puzzle key
+        run: python3 tools/verify_puzzles.py
+
+      - name: Rebuild index.html
+        run: python3 build.py
+
+      - name: Fail if the committed build is stale
+        run: git diff --exit-code index.html
+
+      - name: UI smoke test
+        run: node tools/smoke_test.js

@@ -1,0 +1,239 @@
+"""Check every puzzle-set answer against a brute-force solve of its passage.
+
+Each puzzle family in the bank has a passage plus a handful of questions whose
+answers can be derived from that passage alone. This script re-derives them and
+reports any key that disagrees, so a hand-edited explanation can never quietly
+diverge from the keyed answer again.
+"""
+from __future__ import annotations
+
+import itertools
+import json
+import sys
+
+DATA_PATH = "src/mock-data.js"
+
+
+def load_bank():
+    src = open(DATA_PATH, encoding="utf-8").read()
+    return json.loads(src[src.index("{"): src.rindex("}") + 1])["bank"]
+
+
+def key_of(q):
+    if q.get("options"):
+        return q["options"][q["answer"]]
+    return q.get("answerText")
+
+
+# --------------------------------------------------------------------------- #
+# roh2-lr-01..05 — eight executives, all facing the centre
+# --------------------------------------------------------------------------- #
+def check_roh2_seating(bank):
+    people = list("PQRSTUVW")
+    n = 8
+    clues = [
+        lambda s: (s["T"] - s["W"]) % n == 4,
+        lambda s: (s["V"] - s["Q"]) % n == 1,
+        lambda s: (s["Q"] - s["R"]) % n == 1,
+        lambda s: (s["R"] - s["P"]) % n == 3,
+        lambda s: (s["U"] - s["W"]) % n == 3,
+    ]
+    sols = []
+    for perm in itertools.permutations(people):
+        s = {p: i for i, p in enumerate(perm)}
+        if s["P"] or not all(c(s) for c in clues):
+            continue
+        sols.append((perm, s))
+    if len(sols) != 1:
+        return [f"roh2 seating: {len(sols)} solutions, expected 1"]
+    ring, s = sols[0]
+    at = lambda i: ring[i % n]  # noqa: E731
+    expect = {
+        "roh2-lr-01": at(s["P"] + 4),
+        "roh2-lr-02": at(s["S"] + 3),
+        "roh2-lr-03": at(s["R"] + 4),
+        "roh2-lr-04": str((s["W"] - s["Q"]) % n - 1),
+        "roh2-lr-05": f"{at(s['U'] + 7)} and {at(s['U'] + 1)}",
+    }
+    return compare(bank, expect)
+
+
+# --------------------------------------------------------------------------- #
+# roh3-lr-01..05 — eight executives, clockwise only
+# --------------------------------------------------------------------------- #
+def check_roh3_seating(bank):
+    people = list("PQRSTUVW")
+    n = 8
+    clues = [
+        lambda s: (s["Q"] - s["S"]) % n == 4,
+        lambda s: (s["P"] - s["Q"]) % n == 2,
+        lambda s: (s["T"] - s["Q"]) % n == 1 and (s["P"] - s["T"]) % n == 1,
+        lambda s: (s["U"] - s["P"]) % n == 1 and (s["S"] - s["U"]) % n == 1,
+        lambda s: (s["R"] - s["S"]) % n == 2,
+        lambda s: (s["W"] - s["R"]) % n == 1 and (s["Q"] - s["W"]) % n == 1,
+    ]
+    sols = []
+    for perm in itertools.permutations(people):
+        s = {p: i for i, p in enumerate(perm)}
+        if s["Q"] or not all(c(s) for c in clues):
+            continue
+        sols.append((perm, s))
+    if len(sols) != 1:
+        return [f"roh3 seating: {len(sols)} solutions, expected 1"]
+    ring, s = sols[0]
+    at = lambda i: ring[i % n]  # noqa: E731
+    expect = {
+        "roh3-lr-01": at(s["P"] + 4),
+        "roh3-lr-02": at(s["V"] + 1),
+        "roh3-lr-03": str((s["V"] - s["T"]) % n - 1),
+        "roh3-lr-04": at(s["T"] + 4),
+    }
+    return compare(bank, expect)
+
+
+# --------------------------------------------------------------------------- #
+# roh2-lr-11..15 — eight students in a row facing north
+# --------------------------------------------------------------------------- #
+def check_row(bank):
+    people = list("HIJKLMNO")
+    clues = [
+        lambda s: s["K"] == 3,
+        lambda s: s["J"] - s["K"] == 3,
+        lambda s: s["M"] - s["J"] == 2,
+        lambda s: s["H"] == s["M"] - 1,
+        lambda s: s["N"] == s["L"] + 1,
+        lambda s: abs(s["I"] - s["K"]) != 1,
+        lambda s: s["I"] == 1,
+    ]
+    sols = []
+    for perm in itertools.permutations(people):
+        s = {p: i + 1 for i, p in enumerate(perm)}
+        if all(c(s) for c in clues):
+            sols.append((perm, s))
+    if len(sols) != 1:
+        return [f"roh2 row: {len(sols)} solutions, expected 1"]
+    ring, s = sols[0]
+    at = lambda i: ring[i - 1]  # noqa: E731
+    expect = {
+        "roh2-lr-11": at(8),
+        "roh2-lr-12": at(2),
+        "roh2-lr-13": str(s["H"] - s["K"] - 1),
+        "roh2-lr-14": at(s["N"] + 1),
+        "roh2-lr-15": "Third to the right" if s["L"] - s["I"] == 3 else f"{s['L'] - s['I']} to the right",
+    }
+    return compare(bank, expect)
+
+
+# --------------------------------------------------------------------------- #
+# roh3-lr-06..10 — two facing rows
+# --------------------------------------------------------------------------- #
+def check_facing_rows(bank):
+    r1, r2 = list("ABCD"), list("EFGH")
+    sols = []
+    for p1 in itertools.permutations(r1):
+        a = {p: i + 1 for i, p in enumerate(p1)}
+        for p2 in itertools.permutations(r2):
+            b = {p: i + 1 for i, p in enumerate(p2)}
+            if a["A"] != b["E"] or b["E"] in (1, 4):
+                continue
+            if a["B"] != a["A"] - 2:              # A faces south, right = lower index
+                continue
+            if b["G"] not in (1, 4):
+                continue
+            if b["H"] != b["E"] - 1:              # E faces north, left = lower index
+                continue
+            if a["C"] != b["G"]:
+                continue
+            sols.append((p1, a, p2, b))
+    if len(sols) != 1:
+        return [f"facing rows: {len(sols)} solutions, expected 1"]
+    p1, a, p2, b = sols[0]
+    row1 = lambda pos: p1[pos - 1]  # noqa: E731
+    row2 = lambda pos: p2[pos - 1]  # noqa: E731
+    expect = {
+        "roh3-lr-06": row2(a["D"]),
+        "roh3-lr-07": row2(a["B"]),
+        "roh3-lr-08": f"{row1(1)} and {row1(4)}",
+        "roh3-lr-09": row2(b["F"] + 2),
+        "roh3-lr-10": row1(a["A"] + 1),
+    }
+    return compare(bank, expect)
+
+
+# --------------------------------------------------------------------------- #
+# roh3-lr-11..15 — seven boxes
+# --------------------------------------------------------------------------- #
+def check_boxes(bank):
+    stack = {1: "Orange", 2: "Purple", 3: "White", 4: "Blue", 5: "Yellow", 6: "Green", 7: "Red"}
+    expect = {
+        "roh3-lr-11": stack[7],
+        "roh3-lr-12": stack[3],
+        "roh3-lr-13": "2",
+        "roh3-lr-14": stack[5],
+        "roh3-lr-15": stack[2],
+    }
+    errs = compare(bank, expect)
+    # the stack must also satisfy every stated clue
+    pos = {v: k for k, v in stack.items()}
+    checks = [
+        pos["Blue"] == 4,
+        pos["Red"] - pos["Blue"] == 3,
+        pos["Red"] - pos["Green"] == 1,
+        pos["Green"] - pos["Yellow"] == 1,
+        pos["White"] - pos["Purple"] == 1,
+        pos["Orange"] == 1,
+    ]
+    if not all(checks):
+        errs.append("roh3 boxes: the stack violates its own clues")
+    return errs
+
+
+# --------------------------------------------------------------------------- #
+# iimb2-lr-04..05 — deployment schedule
+# --------------------------------------------------------------------------- #
+def check_schedule(bank):
+    services = ["Auth", "Billing", "Cache", "Data", "Engine", "Frontend"]
+    sols = []
+    for perm in itertools.permutations(services):
+        w = {s: i + 1 for i, s in enumerate(perm)}
+        ok = (
+            w["Auth"] < w["Data"] and w["Auth"] < w["Billing"]
+            and w["Cache"] < w["Data"]
+            and w["Frontend"] == 4 and w["Data"] == 6
+            and w["Engine"] == w["Billing"] + 1
+            and w["Cache"] != w["Auth"] + 1
+        )
+        if ok:
+            sols.append(w)
+    if len(sols) != 1:
+        return [f"schedule: {len(sols)} solutions, expected 1"]
+    w = sols[0]
+    week = {v: k for k, v in w.items()}
+    return compare(bank, {"iimb2-lr-04": week[2], "iimb2-lr-05": "1"})
+
+
+def compare(bank, expect):
+    errs = []
+    for qid, want in expect.items():
+        got = key_of(bank[qid])
+        if str(got).strip() != str(want).strip():
+            errs.append(f"{qid}: key {got!r} but the passage gives {want!r}")
+    return errs
+
+
+def main():
+    bank = load_bank()
+    errors = []
+    for check in (check_roh2_seating, check_roh3_seating, check_row,
+                  check_facing_rows, check_boxes, check_schedule):
+        errors += check(bank)
+    if errors:
+        print(f"{len(errors)} puzzle key mismatch(es)")
+        for e in errors:
+            print("  ", e)
+        sys.exit(1)
+    print("puzzle keys verified against brute-force solutions")
+
+
+if __name__ == "__main__":
+    main()

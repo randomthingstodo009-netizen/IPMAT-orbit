@@ -118,3 +118,67 @@ The delivered build was tested with Playwright for:
 - IIMB negative marking, JIPMAT section switching, topic drills
 - Offline standalone `index.html` with embedded fonts, artwork and data
 - v2 data audit: 530 questions, 6 papers, 12 drills, no duplicate options, no duplicate exact questions, balanced MCQ answer positions
+
+### Question-bank audit
+
+`tools/audit_bank.py` re-solves every algebra item independently of the stored
+key and checks structure, formatting and answer-position balance:
+
+```bash
+python3 tools/audit_bank.py --json /tmp/audit.json
+```
+
+Current state: **2490 questions, 13 papers, 58 topic drills, 360/360 algebra
+items solved, 0 key mismatches, 0 errors, no question repeated anywhere in the
+bank**.
+
+## Repairing content
+
+Content fixes are applied by tool, never by hand-editing the 2 MB data file:
+
+```bash
+cp src/mock-data.js /tmp/mock-data.backup.js   # keep a backup: stages rewrite prompts
+python3 tools/apply_fixes.py                   # tools/item_fixes.py (idempotent)
+python3 tools/normalise_text.py                # typography only
+python3 tools/fix_logchains.py                 # alg-log q01-q05 / q11-q15
+python3 tools/fix_content.py --dry-run         # review before writing
+python3 tools/fix_content.py
+python3 tools/audit_bank.py                    # must stay at 0 errors
+python3 tools/verify_puzzles.py                # brute-force check of every puzzle key
+python3 tools/rebalance_answers.py --dry-run   # even out answer positions per paper
+python3 build.py
+```
+
+`tools/item_fixes.py` holds the hand-curated per-question repairs (keys, options,
+prompts, passages and rewritten explanations). `tools/algebra_text.py` holds the
+algebra derivations and is the source of truth for those explanations — the
+auditor imports it as a second, independent solver. The puzzle passages were
+rebuilt with `tools/gen_seating.py` and `tools/puzzle_solver.py`, both of which
+refuse to emit a puzzle that does not have a unique solution.
+
+`tools/rebalance_answers.py` redistributes the correct option inside a paper so
+that no position dominates (every paper now sits between 22% and 28% per slot).
+It only permutes options, never rewrites them, and every paper uses its own
+disjoint set of question ids, so no other paper is affected.
+
+Duplicate questions are checked inside the topic drills as well as across the
+full papers, because the drills are separate papers too. When that rule was
+added it found the tail of each subtopic Mock 01 re-used as the start of Mock 02
+in Geometry and Algebra; 80 items were rewritten by `tools/geo_dupe_fixes.py`
+and `tools/alg_dupe_fixes.py`. Both tools compute every answer from the numbers
+in the question and refuse to write an item whose key disagrees with the
+computation, and the algebra one also refuses a prompt that the independent
+solver in `tools/algebra_text.py` cannot reproduce.
+
+The auditor also compares every question's stem *and* option set across papers:
+the same question appearing in two mocks is an error, because a student who has
+already sat one paper would simply recognise it. Only verbatim repeats are
+flagged — two questions may legitimately share a short stem such as "Who sits
+opposite B?" while asking about different passages.
+
+`tools/verify_puzzles.py` re-solves each puzzle passage by brute force and
+compares the result with the stored key, so a hand-edited explanation can never
+silently diverge from the keyed answer.
+
+Run `tools/apply_fixes.py --dry-run` first; it validates every MCQ (four
+distinct options, key in range) and refuses to write while problems remain.

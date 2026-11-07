@@ -1,0 +1,336 @@
+(() => {
+  'use strict';
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const content = window.ORBIT_CONTENT || {};
+  const subjectNames = { QA: 'Quantitative Ability', VARC: 'Verbal Ability & Reading Comprehension', LRDI: 'Logical Reasoning & Data Interpretation' };
+  const modeNames = { learn: 'Learn', practice: 'Practice', daily: 'Daily Practice', mock: 'Mock' };
+  const storage = {
+    get(key, fallback = '') { try { return localStorage.getItem('orbit.' + key) ?? fallback; } catch { return fallback; } },
+    set(key, value) { try { localStorage.setItem('orbit.' + key, value); return true; } catch { return false; } },
+    remove(key) { try { localStorage.removeItem('orbit.' + key); } catch {} }
+  };
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function icon(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.classList.add('icon');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#i-' + name);
+    svg.append(use);
+    return svg;
+  }
+  let lastFocused = null;
+  function openDialog(dialog) {
+    $$('dialog[open]').forEach(d => d.close());
+    lastFocused = document.activeElement;
+    dialog.showModal();
+    document.body.style.overflow = 'hidden';
+  }
+  $$('dialog').forEach(dialog => {
+    $$('.close-dialog', dialog).forEach(button => button.addEventListener('click', () => dialog.close()));
+    dialog.addEventListener('click', event => {
+      const rect = dialog.getBoundingClientRect();
+      if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      if (!$('dialog[open]')) {
+        document.body.style.overflow = '';
+        if (lastFocused && document.contains(lastFocused)) lastFocused.focus({ preventScroll: true });
+      }
+    });
+  });
+  let toastTimeout;
+  function toast(message) {
+    const node = $('#toast');
+    node.textContent = message;
+    node.classList.add('visible');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => node.classList.remove('visible'), 3400);
+  }
+
+  // Navigation remains visually identical; links lead to the matching section.
+  const nav = $('#main-nav');
+  const menu = $('.menu-button');
+  function closeMenu() { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', 'Open navigation'); }
+  menu.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  });
+  function setActive(id) {
+    $$('[data-nav]').forEach(link => {
+      const active = link.dataset.nav === id;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  $$('[data-nav]').forEach(link => link.addEventListener('click', () => { setActive(link.dataset.nav); closeMenu(); }));
+  $$('.subject-row').forEach(button => button.addEventListener('mouseenter', () => setActive(button.dataset.mode)));
+  $('.brand').addEventListener('click', () => { setActive('daily-practice'); closeMenu(); });
+  document.addEventListener('click', event => { if (!event.target.closest('.site-header')) closeMenu(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+  $('.ask-button').addEventListener('click', () => setTimeout(() => $('#doubt-input').focus({ preventScroll: true }), 450));
+  let scrollQueued = false;
+  window.addEventListener('scroll', () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      const threshold = window.innerWidth <= 680 ? 150 : 210;
+      let active = 'daily-practice';
+      for (const id of ['planner', 'learn', 'practice', 'mock', 'daily-practice']) {
+        if ($('#' + id).getBoundingClientRect().top <= threshold) active = id;
+      }
+      // On the initial desktop view the reference keeps Daily Practice active.
+      if (window.scrollY < 120) active = 'daily-practice';
+      setActive(active);
+      scrollQueued = false;
+    });
+  }, { passive: true });
+
+  // Planner: date and strategy are stored on this device, never sent to a server.
+  function todayString() {
+    const now = new Date();
+    return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+  }
+  function parseDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+    const [year, month, day] = value.split('-').map(Number);
+    const date = new Date(year, month - 1, day);
+    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? date : null;
+  }
+  let examDate = storage.get('examDate');
+  function updateCountdown() {
+    const date = parseDate(examDate);
+    const number = $('#countdown');
+    const caption = $('#countdown-caption');
+    if (!date) {
+      number.textContent = '— —';
+      caption.textContent = 'Add a date to see your countdown';
+      $('#exam-date-button').firstChild.textContent = 'Set your exam date ';
+      return;
+    }
+    const today = parseDate(todayString());
+    const days = Math.round((date - today) / 86400000);
+    number.textContent = days >= 0 ? String(days) : '0';
+    number.style.letterSpacing = days >= 0 ? '1px' : '';
+    caption.textContent = days > 0 ? date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : days === 0 ? 'Your exam day is today. You’ve got this.' : 'Your chosen exam date has passed';
+    $('#exam-date-button').firstChild.textContent = 'Edit your exam date ';
+  }
+  $('#exam-date-button').addEventListener('click', () => {
+    $('#exam-date').min = todayString();
+    $('#exam-date').value = parseDate(examDate) && examDate >= todayString() ? examDate : '';
+    $('#exam-error').textContent = '';
+    openDialog($('#exam-dialog'));
+  });
+  $('#exam-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const value = $('#exam-date').value;
+    if (!parseDate(value) || value < todayString()) { $('#exam-error').textContent = 'Choose today or a future date.'; return; }
+    examDate = value;
+    const saved = storage.set('examDate', value);
+    updateCountdown();
+    $('#exam-dialog').close();
+    toast(saved ? 'Exam date saved. One day at a time.' : 'Date set for this visit. Browser storage is unavailable.');
+  });
+  $('#clear-date').addEventListener('click', () => {
+    examDate = '';
+    storage.remove('examDate');
+    updateCountdown();
+    $('#exam-dialog').close();
+    toast('Exam date cleared.');
+  });
+  let strategy = storage.get('strategy');
+  function updateStrategy() {
+    $('#strategy-description').textContent = strategy || 'Your strategy will take shape here.';
+    $('#strategy-status').textContent = strategy ? 'SET' : 'NOT SET';
+  }
+  $('#strategy-button').addEventListener('click', () => { $('#strategy-input').value = strategy; openDialog($('#strategy-dialog')); });
+  $('#strategy-form').addEventListener('submit', event => {
+    event.preventDefault();
+    strategy = $('#strategy-input').value.trim();
+    const saved = storage.set('strategy', strategy);
+    updateStrategy();
+    $('#strategy-dialog').close();
+    toast(strategy ? (saved ? 'Your strategy is saved.' : 'Strategy set for this visit only.') : 'Strategy cleared.');
+  });
+  $('#clear-strategy').addEventListener('click', () => { $('#strategy-input').value = ''; $('#strategy-input').focus(); });
+  updateCountdown();
+  updateStrategy();
+  setInterval(updateCountdown, 60000);
+
+  // Mock tabs, including keyboard navigation.
+  let mockFormat = 'all';
+  const tabs = $$('.mock-tabs [role=tab]');
+  function selectMock(format, focus = false) {
+    mockFormat = format;
+    tabs.forEach(tab => {
+      const active = tab.dataset.format === format;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active && focus) tab.focus();
+    });
+    const title = format === 'all' ? 'All IIMs' : 'Topic-wise';
+    $('#mock-title').textContent = title;
+    const data = window.ORBIT_MOCK_DATA || { papers: [], topics: [] };
+    const count = format === 'topic' ? (data.topics || []).length : (data.papers || []).length;
+    $('#mock-description').textContent = count ? (format === 'topic' ? `${count} curated topic drills` : `${count} exam-plus full-length mocks`) : title + ' mock placeholder';
+    $('#mock-panel').setAttribute('aria-labelledby', 'tab-' + format);
+    $('#mock-note').textContent = count ? (format === 'topic' ? '10 tough questions · 15 minutes · solutions' : 'Curated exam-plus · timers · marking · solutions') : 'No mock content added';
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectMock(tab.dataset.format));
+    tab.addEventListener('keydown', event => {
+      if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + 1) % tabs.length;
+        selectMock(tabs[next].dataset.format, true);
+      }
+    });
+  });
+  $('#mock-option').addEventListener('click', () => window.__orbitMocks && window.__orbitMocks.openCatalogue(mockFormat));
+
+  function selectSubject(subject) {
+    $('#selected-subject').textContent = subject + ' selected';
+    $$('.subject-row').forEach(row => row.classList.toggle('selected', row.dataset.subject === subject));
+  }
+  function emptyState(mode, title, description) {
+    const box = element('div', 'empty-state');
+    const image = element('span', 'empty-icon');
+    image.append(icon(mode === 'learn' ? 'book' : mode === 'mock' ? 'chart' : 'target'));
+    box.append(image, element('h3', '', title), element('p', '', description));
+    const close = element('button', 'secondary-button', 'Back to your study paths');
+    close.addEventListener('click', () => {
+      $('#content-dialog').close();
+      $('#study-paths').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    });
+    box.append(close);
+    return box;
+  }
+  function showContent(mode, subject) {
+    selectSubject(subject);
+    const body = $('#content-dialog-body');
+    body.replaceChildren();
+    $('#content-dialog-eyebrow').textContent = modeNames[mode].toUpperCase() + ' / ' + subject;
+    $('#content-dialog-title').textContent = subjectNames[subject];
+    $('#content-dialog-subtitle').textContent = mode === 'learn' ? 'Make room for the concepts to click.' : mode === 'daily' ? 'A small daily ritual. A little progress, every day.' : 'Build a steady practice habit, your way.';
+    const entries = content[mode]?.[subject] || [];
+    if (!entries.length) {
+      body.append(emptyState(mode, mode === 'learn' ? 'Learning content placeholder' : mode === 'daily' ? 'Daily practice content placeholder' : 'Practice content placeholder', 'This space is ready for your material. No ' + (mode === 'learn' ? 'lessons' : 'questions') + ' have been added for ' + subject + ' yet.'));
+    } else if (mode === 'learn') {
+      const list = element('div', 'content-list');
+      entries.forEach(entry => {
+        const item = element('article', 'content-item');
+        item.append(element('h3', '', entry.title || 'Lesson'), element('p', '', entry.body || ''));
+        list.append(item);
+      });
+      body.append(list);
+    } else {
+      renderQuestionRunner(body, entries, mode === 'daily' ? 'Daily practice' : 'Practice');
+    }
+    openDialog($('#content-dialog'));
+  }
+  $$('[data-mode]').forEach(button => button.addEventListener('click', () => showContent(button.dataset.mode, button.dataset.subject)));
+
+  function validQuestion(q) { return q && typeof q.question === 'string' && Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length; }
+  function renderQuestionRunner(root, entries, label, onFinish) {
+    const questions = entries.filter(validQuestion);
+    if (!questions.length) { root.append(emptyState('practice', 'Practice content placeholder', 'No complete questions have been added to this set yet.')); return { score: () => 0, total: 0 }; }
+    let index = 0, correct = 0, answered = false, choice = null;
+    const counter = element('p', 'content-counter');
+    counter.setAttribute('aria-live', 'polite');
+    const card = element('article', 'content-item');
+    const controls = element('div', 'dialog-pagination');
+    root.append(counter, card, controls);
+    function draw() {
+      answered = false; choice = null;
+      const q = questions[index];
+      counter.textContent = label + ' · Question ' + (index + 1) + ' of ' + questions.length;
+      card.replaceChildren();
+      if (q.passage) card.append(element('p', '', q.passage));
+      card.append(element('h3', '', q.question));
+      const options = element('div', 'question-options');
+      options.setAttribute('role', 'group');
+      options.setAttribute('aria-label', 'Answer choices');
+      const feedback = element('div', 'answer-feedback');
+      feedback.setAttribute('role', 'status');
+      q.options.forEach((option, optionIndex) => {
+        const button = element('button', 'question-option');
+        button.type = 'button';
+        button.append(element('span', '', String.fromCharCode(65 + optionIndex)), element('span', '', String(option)));
+        button.addEventListener('click', () => {
+          if (answered) return;
+          choice = optionIndex;
+          button.classList.add('chosen');
+          button.setAttribute('aria-pressed', 'true');
+          $$('.question-option', options).forEach(other => { if (other !== button) other.setAttribute('aria-pressed', 'false'); });
+          check.disabled = false;
+        });
+        button.setAttribute('aria-pressed', 'false');
+        options.append(button);
+      });
+      card.append(options, feedback);
+      controls.replaceChildren();
+      const check = element('button', 'solid-button', 'Check answer');
+      check.disabled = true;
+      check.addEventListener('click', () => {
+        if (choice === null) return;
+        if (!answered) {
+          answered = true;
+          const right = choice === q.answer;
+          if (right) correct++;
+          $$('.question-option', options).forEach((button, i) => {
+            button.disabled = true;
+            if (i === q.answer) { button.classList.add('correct'); button.setAttribute('aria-label', String(q.options[i]) + ' — correct answer'); }
+            else if (i === choice) button.classList.add('incorrect');
+          });
+          feedback.textContent = (right ? 'That’s right. ' : 'The correct answer is ' + String.fromCharCode(65 + q.answer) + '. ') + (q.explanation || '');
+          check.textContent = index === questions.length - 1 ? 'Finish' : 'Next question';
+          check.append(icon('arrow'));
+        } else if (index < questions.length - 1) { index++; draw(); }
+        else if (onFinish) onFinish(correct, questions.length);
+        else {
+          counter.textContent = label + ' complete';
+          card.replaceChildren(element('h3', '', 'A little progress, every day.'), element('p', '', 'You answered ' + correct + ' of ' + questions.length + ' questions correctly.'));
+          controls.replaceChildren();
+          const restart = element('button', 'solid-button', 'Practice again');
+          restart.addEventListener('click', () => { index = 0; correct = 0; draw(); });
+          controls.append(restart);
+        }
+      });
+      controls.append(check);
+    }
+    draw();
+    return { score: () => correct, total: questions.length };
+  }
+
+  // Doubts are explicitly local until a real answering service is connected.
+  let lastDoubt = storage.get('doubt');
+  $('#doubt-input').value = lastDoubt;
+  $('#doubt-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const question = $('#doubt-input').value.trim();
+    if (!question) { $('#doubt-input').setCustomValidity('Write a question first.'); $('#doubt-input').reportValidity(); return; }
+    lastDoubt = question;
+    const saved = storage.set('doubt', question);
+    $('#saved-question').textContent = question;
+    $('.local-note', $('#ask-dialog')).textContent = saved ? 'Saved only in this browser, on this device.' : 'Kept for this visit. Browser storage is unavailable.';
+    openDialog($('#ask-dialog'));
+  });
+  $('#doubt-input').addEventListener('input', () => $('#doubt-input').setCustomValidity(''));
+  $('#edit-doubt').addEventListener('click', () => { $('#ask-dialog').close(); $('#doubt-input').focus(); });
+
+  // Keep the small content-status labels truthful when data is supplied later.
+  for (const mode of ['learn', 'practice', 'daily']) {
+    const count = Object.values(content[mode] || {}).reduce((sum, entries) => sum + (Array.isArray(entries) ? entries.length : 0), 0);
+    if (count) $('#' + mode + '-note').textContent = count + (mode === 'learn' ? ' learning points ready' : ' practice questions ready');
+  }
+  window.__orbitMocks = window.initOrbitMocks({ storage, openDialog, element, icon, toast, $, $$ });
+  selectMock('all');
+})();
