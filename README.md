@@ -144,6 +144,7 @@ python3 tools/fix_content.py --dry-run         # review before writing
 python3 tools/fix_content.py
 python3 tools/audit_bank.py                    # must stay at 0 errors
 python3 tools/verify_puzzles.py                # brute-force check of every puzzle key
+python3 tools/rebalance_answers.py --dry-run   # even out answer positions per paper
 python3 build.py
 ```
 
@@ -153,6 +154,11 @@ algebra derivations and is the source of truth for those explanations — the
 auditor imports it as a second, independent solver. The puzzle passages were
 rebuilt with `tools/gen_seating.py` and `tools/puzzle_solver.py`, both of which
 refuse to emit a puzzle that does not have a unique solution.
+
+`tools/rebalance_answers.py` redistributes the correct option inside a paper so
+that no position dominates (every paper now sits between 22% and 28% per slot).
+It only permutes options, never rewrites them, and every paper uses its own
+disjoint set of question ids, so no other paper is affected.
 
 `tools/verify_puzzles.py` re-solves each puzzle passage by brute force and
 compares the result with the stored key, so a hand-edited explanation can never
