@@ -2552,15 +2552,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Sufficiency",
       "difficulty": "exam-plus",
-      "prompt": "Is x>y? (1) x²>y². (2) x+y>0.",
+      "prompt": "Is x > 0?\n(1) x³ > x².\n(2) x² > x.",
       "options": [
         "Each statement alone is sufficient.",
         "Both statements together are sufficient, but neither alone is sufficient.",
         "Statement 1 alone is sufficient.",
         "Statement 2 alone is sufficient."
       ],
-      "answer": 1,
-      "explanation": "Statement 1 gives |x|>|y|, which is insufficient by itself (e.g. x=-3,y=2). Statement 2 alone is insufficient. Together, x+y>0 rules out the negative larger-magnitude case, so x>y.",
+      "answer": 2,
+      "explanation": "Key Concept: Test each statement alone, then only combine them if neither works.\nStep-by-Step Solution: Statement 1: x³ > x², so x²(x − 1) > 0. Because x² > 0 for every x ≠ 0 (and x = 0 makes the inequality false), dividing by x² is safe and leaves x − 1 > 0, i.e. x > 0. Statement 1 alone is sufficient.\nStatement 2: x² > x, so x(x − 1) > 0, which holds for x < 0 or x > 1. That allows both signs (x = −2 and x = 2 both work), so statement 2 alone is insufficient.\nSince statement 1 settles the question by itself, the answer is 'Statement 1 alone is sufficient.'\nShortcut: x² > 0 always, so an inequality that can be divided by x² is really about the remaining factor.\nExam Trap: Stopping at 'x²(x − 1) > 0' and worrying about a negative x², which cannot happen.",
       "tags": "Data Sufficiency|Algebra",
       "shortcut": "Test signs and magnitudes.",
       "trap": "Do not infer x>y from squares alone."
@@ -5972,7 +5972,7 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "What is D?",
       "options": [
-        "Both",
+        "Both a truth-teller and a liar",
         "Liar",
         "Truth-teller",
         "Cannot be determined"
@@ -6527,7 +6527,7 @@ window.ORBIT_MOCK_DATA = {
         "Z only",
         "Neither Y nor Z",
         "Both Y and Z",
-        "Y only"
+        "Cannot be determined"
       ],
       "answer": 2,
       "explanation": "X directly excludes Y. Since Z requires Y, Z also cannot be chosen with X. Thus both Y and Z cannot accompany X.",
@@ -8044,10 +8044,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "(2)",
         "(3)",
-        "(4)",
-        "(1)"
+        "(1)",
+        "(4)"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Sentences 1, 2, 3, and 5 discuss cryptography and cybersecurity. Sentence 4 abruptly pivots to medical diagnostic imaging.",
       "tags": [
         "Critical Reasoning"
@@ -8149,10 +8149,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "A-C-B-D",
         "C-A-B-D",
-        "A-B-C-D",
-        "B-A-C-D"
+        "B-A-C-D",
+        "A-B-C-D"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "A establishes ancient origin; B traces 16th-century expansion; C describes modern tourist shops; D contrasts with savvy collectors bypassing them ('however'). Sequence: A-B-C-D.",
       "tags": [
         "Verbal Ability"
@@ -11373,15 +11373,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Sentence Completion",
       "difficulty": "exam-plus",
-      "prompt": "A policy that is _____ in intent may still be _____ in effect if it ignores the constraints faced by those it aims to help.",
+      "prompt": "Although the reform was _____ in scope, its _____ effects were felt by every household in the district.",
       "options": [
-        "complex; simple",
-        "benevolent; counterproductive",
-        "hostile; beneficial",
-        "neutral; irrelevant"
+        "narrow; negligible",
+        "narrow; far-reaching",
+        "sweeping; invisible",
+        "temporary; improbable"
       ],
       "answer": 1,
-      "explanation": "Good intentions can produce harmful effects when constraints are ignored.",
+      "explanation": "Key Concept: A concessive 'although' clause sets the two halves against each other, so the two blanks must pull in opposite directions.\nStep-by-Step Solution: 'Although' signals contrast: the reform is limited in one respect but large in its results. 'Narrow; far-reaching' is the only pair that contrasts a restricted scope with consequences that reach every household. 'Narrow; negligible' agrees with itself and contradicts the second half of the sentence, while 'sweeping' and 'temporary' destroy the contrast.\nShortcut: Find the connector first: although / but / despite means the blanks must be opposites.\nExam Trap: Choosing a pair that means the same thing — 'although' never allows that.",
       "tags": [
         "Sentence Completion"
       ],
@@ -11396,13 +11396,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Identify the grammatically incorrect sentence.",
       "options": [
-        "She is one of those researchers who insists on replication.",
-        "She is one of those researchers who insist on replication.",
-        "He is the only one of the students who has passed.",
-        "They are among the few who understand the issue."
+        "Had the committee met earlier, the delay would have been avoided.",
+        "If the committee would have met earlier, the delay would have been avoided.",
+        "Were the committee to meet earlier, the delay could be avoided.",
+        "Should the committee meet earlier, the delay may be avoided."
       ],
-      "answer": 0,
-      "explanation": "In ‘one of those researchers who…’, the relative clause refers to researchers (plural), so ‘insist’ is correct.",
+      "answer": 1,
+      "explanation": "Key Concept: In a counterfactual conditional the unreal clause takes the past perfect ('had met'); 'would have' belongs in the main clause only.\nStep-by-Step Solution: 'Had the committee met…', 'Were the committee to meet…' and 'Should the committee meet…' are all standard inverted conditionals. 'If the committee would have met earlier' puts 'would have' inside the if-clause, which is the classic error; the correct form is 'If the committee had met earlier, the delay would have been avoided.'\nShortcut: Never let 'would have' follow 'if' — the if-clause takes 'had'.\nExam Trap: Being distracted by the inverted forms, which are correct even though they look unusual.",
       "tags": [
         "Error Spotting"
       ],
@@ -11417,13 +11417,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Identify the grammatically incorrect sentence.",
       "options": [
-        "Had I known about the deadline, I would have submitted the form earlier.",
-        "Were she to ask, I would help.",
-        "Should you need assistance, please call.",
-        "If I would have known about the deadline, I would have submitted the form earlier."
+        "The report, along with its appendices, has been circulated.",
+        "Either the assistants or the manager are expected to attend.",
+        "The number of complaints has fallen sharply this quarter.",
+        "A number of complaints have been received this quarter."
       ],
-      "answer": 3,
-      "explanation": "Third conditional uses ‘If I had known’, not ‘If I would have known’.",
+      "answer": 1,
+      "explanation": "Key Concept: With 'either … or' the verb agrees with the subject nearer to it.\nStep-by-Step Solution: In 'Either the assistants or the manager are expected to attend' the nearer subject is the singular 'manager', so the verb must be 'is', not 'are'. The other three are correct: 'along with its appendices' does not change the number of 'the report', 'the number' is singular, and 'a number of' takes a plural verb.\nShortcut: Either/or and neither/nor: look at the noun immediately before the verb.\nExam Trap: Agreeing with the first noun instead of the nearer one.",
       "tags": [
         "Error Spotting"
       ],
@@ -11438,13 +11438,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Identify the grammatically incorrect sentence.",
       "options": [
-        "A number of errors are decreasing.",
-        "Each of the errors has been corrected.",
-        "The number of errors are decreasing.",
-        "The number of errors is decreasing."
+        "The cure that has proved effective is being tested further.",
+        "The cure, which has proved effective, is being tested further.",
+        "A cure that has proved effective is being tested further.",
+        "The cure proved effective has been tested further."
       ],
-      "answer": 2,
-      "explanation": "‘The number’ is singular; ‘a number of’ is plural.",
+      "answer": 3,
+      "explanation": "Key Concept: A relative clause needs a relative pronoun ('that' / 'which') or a pair of commas; a bare participle between noun and verb breaks the sentence.\nStep-by-Step Solution: 'The cure proved effective has been tested further' puts two predicates back to back with no connector. It needs 'that' or 'which' ('The cure that proved effective…') or commas ('The cure, proved effective, …'). The other three options all supply a proper relative clause.\nShortcut: Two verbs following one noun with no that/which/whom between them means the sentence is broken.\nExam Trap: Reading straight past the missing relative pronoun because the meaning is still clear.",
       "tags": [
         "Error Spotting"
       ],
@@ -11459,13 +11459,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Choose the best version.",
       "options": [
-        "Hardly the meeting had begun when the power failed.",
-        "Hardly had the meeting begun than the power failed.",
-        "Hardly had the meeting begun when the power failed.",
-        "Hardly had the meeting began when the power failed."
+        "No sooner had the bell rung than the students rushed out.",
+        "No sooner the bell had rung than the students rushed out.",
+        "No sooner had the bell rung when the students rushed out.",
+        "No sooner the bell rang than the students rushed out."
       ],
-      "answer": 2,
-      "explanation": "‘Hardly had + subject + past participle… when…’ is the correct inversion structure.",
+      "answer": 0,
+      "explanation": "Key Concept: 'No sooner' opening a clause forces inversion (auxiliary before subject) and pairs with 'than', not 'when'.\nStep-by-Step Solution: The frame is 'No sooner + had + subject + past participle … than …'. Only 'No sooner had the bell rung than the students rushed out' follows it. Option 2 has no inversion, option 3 uses 'when', and option 4 has neither inversion nor the past perfect.\nShortcut: No sooner … than, and always invert: no sooner had he left than…\nExam Trap: Accepting 'when' with 'no sooner'; 'when' belongs with 'hardly' and 'scarcely'.",
       "tags": [
         "Sentence Correction"
       ],
@@ -11480,13 +11480,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Choose the best version.",
       "options": [
-        "Neither of the two answers were correct.",
-        "Neither of the two answers is correct.",
-        "Neither of the two answers are correct.",
-        "Neither of the two answer is correct."
+        "Neither of the proposals were accepted by the board.",
+        "Neither of the proposals was accepted by the board.",
+        "Neither of the proposals are accepted by the board.",
+        "Neither of the proposal was accepted by the board."
       ],
       "answer": 1,
-      "explanation": "‘Neither’ is singular, so the verb should be ‘is’, and the noun after ‘of’ is plural.",
+      "explanation": "Key Concept: 'Neither of' is singular, so it takes a singular verb — but the noun after 'of' stays plural.\nStep-by-Step Solution: The subject is 'neither', which is singular, so the verb is 'was'; the noun after 'of' remains plural ('proposals'). That gives 'Neither of the proposals was accepted by the board.' Options 1 and 3 use plural verbs, and option 4 makes the noun singular.\nShortcut: Neither / either / each of + plural noun + singular verb.\nExam Trap: Letting the plural 'proposals' drag the verb into the plural.",
       "tags": [
         "Sentence Correction"
       ],
@@ -11501,13 +11501,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Choose the best version.",
       "options": [
-        "It is essential that he be present at the hearing.",
         "It is essential that he is present at the hearing.",
         "It is essential that he was present at the hearing.",
+        "It is essential that he be present at the hearing.",
         "It is essential that he will be present at the hearing."
       ],
-      "answer": 0,
-      "explanation": "After ‘essential that’, formal English uses the mandative subjunctive ‘be’ rather than an indicative tense.",
+      "answer": 2,
+      "explanation": "Key Concept: After expressions of necessity or demand ('essential that', 'insist that', 'demand that') formal English uses the subjunctive — the base form of the verb.\nStep-by-Step Solution: 'It is essential that' triggers the mandative subjunctive, so the verb is 'be' rather than 'is', 'was' or 'will be': 'It is essential that he be present at the hearing.'\nShortcut: Essential / necessary / vital / insist that + subject + base verb.\nExam Trap: Writing 'is' because the sentence talks about the present; the subjunctive ignores tense here.",
       "tags": [
         "Sentence Correction"
       ],
@@ -11520,15 +11520,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Vocabulary",
       "difficulty": "exam-plus",
-      "prompt": "Choose the word closest in meaning to ‘obdurate’.",
+      "prompt": "Choose the word closest in meaning to ‘impecunious’.",
       "options": [
-        "easily persuaded",
-        "transparent",
-        "generous",
-        "stubbornly unyielding"
+        "extremely wealthy",
+        "always punctual",
+        "having little or no money",
+        "careful with detail"
       ],
-      "answer": 3,
-      "explanation": "Obdurate means hardened in feeling or stubbornly resistant to persuasion.",
+      "answer": 2,
+      "explanation": "Key Concept: 'Impecunious' joins Latin 'pecunia' (money) with the negative prefix 'im-', so it means short of money.\nStep-by-Step Solution: Im- (not) + pecunious (having money) = having little or no money. It describes someone habitually short of funds, not merely thrifty or unlucky for a week.\nShortcut: Link the root: 'pecunia' = money, so impecunious = penniless.\nExam Trap: Confusing it with 'peculiar', or reading 'im-' as emphasis rather than negation.",
       "tags": [
         "Vocabulary"
       ],
@@ -11541,15 +11541,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Vocabulary",
       "difficulty": "exam-plus",
-      "prompt": "Choose the word closest in meaning to ‘inimical’.",
+      "prompt": "Choose the word closest in meaning to ‘vociferous’.",
       "options": [
-        "imitative",
-        "minimal",
-        "hostile or harmful",
-        "friendly"
+        "refusing to speak at all",
+        "speaking in a whisper",
+        "insisting loudly and forcefully",
+        "writing with great precision"
       ],
       "answer": 2,
-      "explanation": "Inimical means tending to obstruct or harm; hostile.",
+      "explanation": "Key Concept: 'Vociferous' joins 'vox/vocis' (voice) with 'ferre' (to carry) — carrying one's voice, i.e. loud and insistent in stating a view.\nStep-by-Step Solution: A vociferous protest is one voiced loudly and repeatedly. The word says nothing about whether the protest is right, only that it is loud and insistent.\nShortcut: Voci- = voice, so vociferous = voice-carrying = loudly insistent.\nExam Trap: Reading it as 'truthful' or as 'argumentative' rather than simply loud and insistent.",
       "tags": [
         "Vocabulary"
       ],
@@ -11562,15 +11562,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Vocabulary",
       "difficulty": "exam-plus",
-      "prompt": "Choose the word closest in meaning to ‘equivocate’.",
+      "prompt": "Choose the word closest in meaning to ‘assiduous’.",
       "options": [
-        "calculate precisely",
-        "use ambiguous language to conceal the truth",
-        "speak clearly",
-        "act decisively"
+        "lacking any fixed plan",
+        "acting on sudden impulse",
+        "showing great care and persistence",
+        "working only when supervised"
       ],
-      "answer": 1,
-      "explanation": "To equivocate is to use ambiguity to avoid commitment or mislead.",
+      "answer": 2,
+      "explanation": "Key Concept: 'Assiduous' means showing constant, attentive effort — the opposite of careless or sporadic.\nStep-by-Step Solution: An assiduous researcher reads every source and checks every figure. The defining idea is steady, painstaking attention rather than brilliance or speed.\nShortcut: Assiduous = stays at the desk until the job is done properly.\nExam Trap: Mistaking it for 'arduous', which describes how hard the work is rather than how diligent the worker is.",
       "tags": [
         "Vocabulary"
       ],
@@ -11583,15 +11583,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Vocabulary",
       "difficulty": "exam-plus",
-      "prompt": "Choose the word closest in meaning to ‘recalcitrant’.",
+      "prompt": "Choose the word closest in meaning to ‘eschew’.",
       "options": [
-        "stubbornly resistant to authority",
-        "eager to cooperate",
-        "mathematically precise",
-        "easily broken"
+        "carefully imitate",
+        "eagerly welcome",
+        "deliberately avoid or abstain from",
+        "publicly announce"
       ],
-      "answer": 0,
-      "explanation": "Recalcitrant means obstinately defiant of authority or restraint.",
+      "answer": 2,
+      "explanation": "Key Concept: 'Eschew' means to keep away from something deliberately, usually on principle.\nStep-by-Step Solution: A judge who eschews publicity declines interviews and avoids cameras — not from shyness but by choice. The word implies a principled decision to abstain.\nShortcut: Eschew = shun on principle.\nExam Trap: Confusing it with 'ensue' or 'chew', which pull the meaning towards following or consuming.",
       "tags": [
         "Vocabulary"
       ],
@@ -11604,15 +11604,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Idioms",
       "difficulty": "exam-plus",
-      "prompt": "What does ‘to carry coals to Newcastle’ mean?",
+      "prompt": "What does ‘to swallow a bitter pill’ mean?",
       "options": [
-        "to bring a valuable gift",
-        "to start a new industry",
-        "to travel a long distance",
-        "to do something superfluous because the place already has plenty"
+        "to enjoy an unexpected reward",
+        "to take medicine without water",
+        "to speak without thinking",
+        "to accept an unpleasant fact or situation that cannot be changed"
       ],
       "answer": 3,
-      "explanation": "Newcastle was a coal-exporting centre; bringing coal there is pointless.",
+      "explanation": "Key Concept: A bitter pill is medicine that has to be taken despite its taste; the idiom transfers that idea to an unwelcome truth or setback.\nStep-by-Step Solution: When a company swallows a bitter pill it accepts a loss, a demotion or a public admission of error because there is no alternative. The emphasis falls on reluctant acceptance, not on the unpleasantness itself.\nShortcut: Bitter pill = unpleasant but unavoidable, so you swallow it anyway.\nExam Trap: Choosing an option about real medicine, which keeps the literal image and loses the meaning.",
       "tags": [
         "Idioms"
       ],
@@ -11625,15 +11625,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Tone",
       "difficulty": "exam-plus",
-      "prompt": "A writer calls a policy ‘a triumph of optimism over arithmetic’. The tone is",
+      "prompt": "An editorial describes a rival's forecast as ‘an ambitious reading of the spreadsheet’. The tone is",
       "options": [
-        "confused and uncertain.",
-        "celebratory and literal.",
-        "ironic and critical.",
-        "admiring and neutral."
+        "openly furious",
+        "warmly approving",
+        "purely statistical",
+        "sceptical and mildly mocking"
       ],
-      "answer": 2,
-      "explanation": "The phrase suggests the policy ignores numerical reality; ‘triumph’ is ironic.",
+      "answer": 3,
+      "explanation": "Key Concept: Tone comes from the evaluative words a writer chooses, especially when a compliment is applied to something plainly doubtful.\nStep-by-Step Solution: 'Ambitious' applied to a reading of a spreadsheet is faint praise at best: it implies the forecast reaches further than the figures support, and the understatement carries the mockery. That is sceptical and mildly mocking; the register stays controlled, so it is not furious.\nShortcut: Faint praise of a doubtful claim signals irony, and irony here means sceptical.\nExam Trap: Reading 'ambitious' as a genuine compliment and calling the tone approving.",
       "tags": [
         "Tone"
       ],
@@ -11646,15 +11646,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Tone",
       "difficulty": "exam-plus",
-      "prompt": "A columnist writes: ‘The minister’s answer was a model of clarity—if the question had been about something else.’ The tone is",
+      "prompt": "A historian writes that a legend ‘has survived the evidence rather than the scrutiny’. The tone is",
       "options": [
-        "neutral reporting.",
-        "mocking evasion.",
-        "praising precision.",
-        "confused about the question."
+        "enthusiastically supportive",
+        "reverent",
+        "indifferent",
+        "wryly dismissive"
       ],
-      "answer": 1,
-      "explanation": "The conditional punchline implies the answer did not address the actual question.",
+      "answer": 3,
+      "explanation": "Key Concept: The tone turns on the contrast between the two nouns: surviving is not the same as withstanding examination.\nStep-by-Step Solution: Saying a legend survived the evidence rather than the scrutiny quietly concedes that it exists while denying it any merit. The point is made with a dry twist instead of a shout, so the tone is wryly dismissive.\nShortcut: When a writer balances two near-synonyms so that one undercuts the other, expect irony.\nExam Trap: Calling the tone neutral because the sentence contains no openly negative word.",
       "tags": [
         "Tone"
       ],
@@ -11667,15 +11667,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Tone",
       "difficulty": "exam-plus",
-      "prompt": "A reviewer says: ‘The book is not without merit, but its ambition exceeds its evidence.’ The tone is",
+      "prompt": "A reviewer calls a biography ‘less a portrait than a cabinet of curiosities’. The tone is",
       "options": [
-        "neutral summary.",
-        "qualified criticism.",
-        "unqualified praise.",
-        "complete rejection."
+        "technical and neutral",
+        "solemn and admiring",
+        "anxious",
+        "critical but amused"
       ],
-      "answer": 1,
-      "explanation": "The reviewer acknowledges merit but criticises the evidence-ambition gap.",
+      "answer": 3,
+      "explanation": "Key Concept: The 'less X than Y' construction replaces the expected praise with a deflating comparison.\nStep-by-Step Solution: A portrait implies a coherent whole; a cabinet of curiosities is a jumble of interesting fragments. Calling the book the second rather than the first denies it unity while conceding that parts of it divert — critical, but with amusement rather than anger.\nShortcut: 'Less A than B' almost always deflates: judge the tone from B.\nExam Trap: Stopping at 'curiosities' and reading it as curiosity, hence as praise.",
       "tags": [
         "Tone"
       ],
@@ -21053,12 +21053,12 @@ window.ORBIT_MOCK_DATA = {
       "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table facing the centre.\n• Q sits diametrically opposite S.\n• P sits second clockwise from Q.\n• T sits immediately between Q and P.\n• U sits immediately between P and S.\n• R sits second clockwise from S.\n• W sits immediately between R and Q.\n• V occupies the remaining seat.",
       "prompt": "Who sits immediately clockwise from V?",
       "options": [
-        "R",
         "W",
+        "R",
         "S",
         "Q"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: 'Immediately clockwise from V' is the single next seat in the clockwise direction.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). V is at seat 6, so the next seat clockwise is 7, which holds R.\nShortcut: Read the entry that follows V in the ring.\nExam Trap: Going the other way and answering S.",
       "difficulty": "exam-plus"
     },
@@ -21070,12 +21070,12 @@ window.ORBIT_MOCK_DATA = {
       "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table facing the centre.\n• Q sits diametrically opposite S.\n• P sits second clockwise from Q.\n• T sits immediately between Q and P.\n• U sits immediately between P and S.\n• R sits second clockwise from S.\n• W sits immediately between R and Q.\n• V occupies the remaining seat.",
       "prompt": "How many people sit between T and V when counted clockwise from T?",
       "options": [
-        "3",
         "2",
+        "3",
         "4",
         "5"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: People between two seats = clockwise separation − 1.\nStep-by-Step Solution: T is at seat 2 and V is at seat 6, a separation of four seats. The seats strictly between them are 3, 4 and 5, holding P, U and S — three people.\nShortcut: 6 − 2 − 1 = 3.\nExam Trap: Reporting the separation itself (4).",
       "difficulty": "exam-plus"
     },
@@ -21087,12 +21087,12 @@ window.ORBIT_MOCK_DATA = {
       "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table facing the centre.\n• Q sits diametrically opposite S.\n• P sits second clockwise from Q.\n• T sits immediately between Q and P.\n• U sits immediately between P and S.\n• R sits second clockwise from S.\n• W sits immediately between R and Q.\n• V occupies the remaining seat.",
       "prompt": "Which person sits diametrically opposite T?",
       "options": [
-        "V",
         "R",
+        "V",
         "U",
         "W"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Opposite seats are four apart on an eight-person circle.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). T is at seat 2, so the opposite seat is 6, which holds V.\nShortcut: The diameters are Q–S, T–V, P–R and U–W.\nExam Trap: Answering W, who is opposite U.",
       "difficulty": "exam-plus"
     },
@@ -21104,12 +21104,12 @@ window.ORBIT_MOCK_DATA = {
       "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table facing the centre.\n• Q sits diametrically opposite S.\n• P sits second clockwise from Q.\n• T sits immediately between Q and P.\n• U sits immediately between P and S.\n• R sits second clockwise from S.\n• W sits immediately between R and Q.\n• V occupies the remaining seat.",
       "prompt": "Which of the following is an adjacent pair?",
       "options": [
-        "S and V",
         "Q and P",
+        "S and V",
         "T and U",
         "R and W"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Two people are adjacent only when their seats are consecutive.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). The adjacent pairs are Q–T, T–P, P–U, U–S, S–V, V–R, R–W and W–Q. S and V are consecutive; Q and P are two apart, T and U are two apart, R and W are two apart.\nShortcut: List the eight consecutive pairs once and test the options against the list.\nExam Trap: Assuming two people who are close in the ring must be adjacent.",
       "difficulty": "exam-plus"
     },

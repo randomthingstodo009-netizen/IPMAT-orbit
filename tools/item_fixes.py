@@ -1010,6 +1010,312 @@ FIXES = {
     },
 
     # ================================================================== #
+    # varc-hs16..30 — the fifteen verbal items in the Rohtak paper were
+    # verbatim copies of items already used in the JIPMAT, Indore, IIMB and
+    # DBE papers (same stem, same options), so that paper partly re-ran
+    # questions the student had already seen. Each is replaced with fresh
+    # content in the same skill area.
+    # ================================================================== #
+    "varc-hs16": {
+        "topic": 'Sentence Completion',
+        "prompt": 'Although the reform was _____ in scope, its _____ effects were felt by every household in the district.',
+        "options": [
+            'narrow; negligible',
+            'narrow; far-reaching',
+            'sweeping; invisible',
+            'temporary; improbable',
+        ],
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="A concessive 'although' clause sets the two halves against each other, so the two blanks must pull in opposite directions.",
+            steps="'Although' signals contrast: the reform is limited in one respect but large in its results. 'Narrow; far-reaching' is the only pair that contrasts a restricted scope with consequences that reach every household. 'Narrow; negligible' agrees with itself and contradicts the second half of the sentence, while 'sweeping' and 'temporary' destroy the contrast.",
+            shortcut='Find the connector first: although / but / despite means the blanks must be opposites.',
+            trap="Choosing a pair that means the same thing — 'although' never allows that.",
+        ),
+    },
+
+    "varc-hs17": {
+        "topic": 'Error Spotting',
+        "prompt": 'Identify the grammatically incorrect sentence.',
+        "options": [
+            'Had the committee met earlier, the delay would have been avoided.',
+            'If the committee would have met earlier, the delay would have been avoided.',
+            'Were the committee to meet earlier, the delay could be avoided.',
+            'Should the committee meet earlier, the delay may be avoided.',
+        ],
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="In a counterfactual conditional the unreal clause takes the past perfect ('had met'); 'would have' belongs in the main clause only.",
+            steps="'Had the committee met…', 'Were the committee to meet…' and 'Should the committee meet…' are all standard inverted conditionals. 'If the committee would have met earlier' puts 'would have' inside the if-clause, which is the classic error; the correct form is 'If the committee had met earlier, the delay would have been avoided.'",
+            shortcut="Never let 'would have' follow 'if' — the if-clause takes 'had'.",
+            trap='Being distracted by the inverted forms, which are correct even though they look unusual.',
+        ),
+    },
+
+    "varc-hs18": {
+        "topic": 'Error Spotting',
+        "prompt": 'Identify the grammatically incorrect sentence.',
+        "options": [
+            'The report, along with its appendices, has been circulated.',
+            'Either the assistants or the manager are expected to attend.',
+            'The number of complaints has fallen sharply this quarter.',
+            'A number of complaints have been received this quarter.',
+        ],
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="With 'either … or' the verb agrees with the subject nearer to it.",
+            steps="In 'Either the assistants or the manager are expected to attend' the nearer subject is the singular 'manager', so the verb must be 'is', not 'are'. The other three are correct: 'along with its appendices' does not change the number of 'the report', 'the number' is singular, and 'a number of' takes a plural verb.",
+            shortcut='Either/or and neither/nor: look at the noun immediately before the verb.',
+            trap='Agreeing with the first noun instead of the nearer one.',
+        ),
+    },
+
+    "varc-hs19": {
+        "topic": 'Error Spotting',
+        "prompt": 'Identify the grammatically incorrect sentence.',
+        "options": [
+            'The cure that has proved effective is being tested further.',
+            'The cure, which has proved effective, is being tested further.',
+            'A cure that has proved effective is being tested further.',
+            'The cure proved effective has been tested further.',
+        ],
+        "answer": 3,
+        "explanation": EXPL.format(
+            concept="A relative clause needs a relative pronoun ('that' / 'which') or a pair of commas; a bare participle between noun and verb breaks the sentence.",
+            steps="'The cure proved effective has been tested further' puts two predicates back to back with no connector. It needs 'that' or 'which' ('The cure that proved effective…') or commas ('The cure, proved effective, …'). The other three options all supply a proper relative clause.",
+            shortcut='Two verbs following one noun with no that/which/whom between them means the sentence is broken.',
+            trap='Reading straight past the missing relative pronoun because the meaning is still clear.',
+        ),
+    },
+
+    "varc-hs20": {
+        "topic": 'Sentence Correction',
+        "prompt": 'Choose the best version.',
+        "options": [
+            'No sooner had the bell rung than the students rushed out.',
+            'No sooner the bell had rung than the students rushed out.',
+            'No sooner had the bell rung when the students rushed out.',
+            'No sooner the bell rang than the students rushed out.',
+        ],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="'No sooner' opening a clause forces inversion (auxiliary before subject) and pairs with 'than', not 'when'.",
+            steps="The frame is 'No sooner + had + subject + past participle … than …'. Only 'No sooner had the bell rung than the students rushed out' follows it. Option 2 has no inversion, option 3 uses 'when', and option 4 has neither inversion nor the past perfect.",
+            shortcut='No sooner … than, and always invert: no sooner had he left than…',
+            trap="Accepting 'when' with 'no sooner'; 'when' belongs with 'hardly' and 'scarcely'.",
+        ),
+    },
+
+    "varc-hs21": {
+        "topic": 'Sentence Correction',
+        "prompt": 'Choose the best version.',
+        "options": [
+            'Neither of the proposals were accepted by the board.',
+            'Neither of the proposals was accepted by the board.',
+            'Neither of the proposals are accepted by the board.',
+            'Neither of the proposal was accepted by the board.',
+        ],
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="'Neither of' is singular, so it takes a singular verb — but the noun after 'of' stays plural.",
+            steps="The subject is 'neither', which is singular, so the verb is 'was'; the noun after 'of' remains plural ('proposals'). That gives 'Neither of the proposals was accepted by the board.' Options 1 and 3 use plural verbs, and option 4 makes the noun singular.",
+            shortcut='Neither / either / each of + plural noun + singular verb.',
+            trap="Letting the plural 'proposals' drag the verb into the plural.",
+        ),
+    },
+
+    "varc-hs22": {
+        "topic": 'Sentence Correction',
+        "prompt": 'Choose the best version.',
+        "options": [
+            'It is essential that he is present at the hearing.',
+            'It is essential that he be present at the hearing.',
+            'It is essential that he was present at the hearing.',
+            'It is essential that he will be present at the hearing.',
+        ],
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="After expressions of necessity or demand ('essential that', 'insist that', 'demand that') formal English uses the subjunctive — the base form of the verb.",
+            steps="'It is essential that' triggers the mandative subjunctive, so the verb is 'be' rather than 'is', 'was' or 'will be': 'It is essential that he be present at the hearing.'",
+            shortcut='Essential / necessary / vital / insist that + subject + base verb.',
+            trap="Writing 'is' because the sentence talks about the present; the subjunctive ignores tense here.",
+        ),
+    },
+
+    "varc-hs23": {
+        "topic": 'Vocabulary',
+        "prompt": 'Choose the word closest in meaning to ‘impecunious’.',
+        "options": [
+            'extremely wealthy',
+            'having little or no money',
+            'always punctual',
+            'careful with detail',
+        ],
+        "answer": 1,
+        "explanation": EXPL.format(
+            concept="'Impecunious' joins Latin 'pecunia' (money) with the negative prefix 'im-', so it means short of money.",
+            steps='Im- (not) + pecunious (having money) = having little or no money. It describes someone habitually short of funds, not merely thrifty or unlucky for a week.',
+            shortcut="Link the root: 'pecunia' = money, so impecunious = penniless.",
+            trap="Confusing it with 'peculiar', or reading 'im-' as emphasis rather than negation.",
+        ),
+    },
+
+    "varc-hs24": {
+        "topic": 'Vocabulary',
+        "prompt": 'Choose the word closest in meaning to ‘vociferous’.',
+        "options": [
+            'insisting loudly and forcefully',
+            'speaking in a whisper',
+            'refusing to speak at all',
+            'writing with great precision',
+        ],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="'Vociferous' joins 'vox/vocis' (voice) with 'ferre' (to carry) — carrying one's voice, i.e. loud and insistent in stating a view.",
+            steps='A vociferous protest is one voiced loudly and repeatedly. The word says nothing about whether the protest is right, only that it is loud and insistent.',
+            shortcut='Voci- = voice, so vociferous = voice-carrying = loudly insistent.',
+            trap="Reading it as 'truthful' or as 'argumentative' rather than simply loud and insistent.",
+        ),
+    },
+
+    "varc-hs25": {
+        "topic": 'Vocabulary',
+        "prompt": 'Choose the word closest in meaning to ‘assiduous’.',
+        "options": [
+            'showing great care and persistence',
+            'acting on sudden impulse',
+            'lacking any fixed plan',
+            'working only when supervised',
+        ],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="'Assiduous' means showing constant, attentive effort — the opposite of careless or sporadic.",
+            steps='An assiduous researcher reads every source and checks every figure. The defining idea is steady, painstaking attention rather than brilliance or speed.',
+            shortcut='Assiduous = stays at the desk until the job is done properly.',
+            trap="Mistaking it for 'arduous', which describes how hard the work is rather than how diligent the worker is.",
+        ),
+    },
+
+    "varc-hs26": {
+        "topic": 'Vocabulary',
+        "prompt": 'Choose the word closest in meaning to ‘eschew’.',
+        "options": [
+            'deliberately avoid or abstain from',
+            'eagerly welcome',
+            'carefully imitate',
+            'publicly announce',
+        ],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="'Eschew' means to keep away from something deliberately, usually on principle.",
+            steps='A judge who eschews publicity declines interviews and avoids cameras — not from shyness but by choice. The word implies a principled decision to abstain.',
+            shortcut='Eschew = shun on principle.',
+            trap="Confusing it with 'ensue' or 'chew', which pull the meaning towards following or consuming.",
+        ),
+    },
+
+    "varc-hs27": {
+        "topic": 'Idioms',
+        "prompt": 'What does ‘to swallow a bitter pill’ mean?',
+        "options": [
+            'to accept an unpleasant fact or situation that cannot be changed',
+            'to take medicine without water',
+            'to speak without thinking',
+            'to enjoy an unexpected reward',
+        ],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept='A bitter pill is medicine that has to be taken despite its taste; the idiom transfers that idea to an unwelcome truth or setback.',
+            steps='When a company swallows a bitter pill it accepts a loss, a demotion or a public admission of error because there is no alternative. The emphasis falls on reluctant acceptance, not on the unpleasantness itself.',
+            shortcut='Bitter pill = unpleasant but unavoidable, so you swallow it anyway.',
+            trap='Choosing an option about real medicine, which keeps the literal image and loses the meaning.',
+        ),
+    },
+
+    "varc-hs28": {
+        "topic": 'Tone',
+        "prompt": "An editorial describes a rival's forecast as ‘an ambitious reading of the spreadsheet’. The tone is",
+        "options": [
+            'sceptical and mildly mocking',
+            'warmly approving',
+            'purely statistical',
+            'openly furious',
+        ],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept='Tone comes from the evaluative words a writer chooses, especially when a compliment is applied to something plainly doubtful.',
+            steps="'Ambitious' applied to a reading of a spreadsheet is faint praise at best: it implies the forecast reaches further than the figures support, and the understatement carries the mockery. That is sceptical and mildly mocking; the register stays controlled, so it is not furious.",
+            shortcut='Faint praise of a doubtful claim signals irony, and irony here means sceptical.',
+            trap="Reading 'ambitious' as a genuine compliment and calling the tone approving.",
+        ),
+    },
+
+    "varc-hs29": {
+        "topic": 'Tone',
+        "prompt": 'A historian writes that a legend ‘has survived the evidence rather than the scrutiny’. The tone is',
+        "options": [
+            'wryly dismissive',
+            'reverent',
+            'indifferent',
+            'enthusiastically supportive',
+        ],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept='The tone turns on the contrast between the two nouns: surviving is not the same as withstanding examination.',
+            steps='Saying a legend survived the evidence rather than the scrutiny quietly concedes that it exists while denying it any merit. The point is made with a dry twist instead of a shout, so the tone is wryly dismissive.',
+            shortcut='When a writer balances two near-synonyms so that one undercuts the other, expect irony.',
+            trap='Calling the tone neutral because the sentence contains no openly negative word.',
+        ),
+    },
+
+    "varc-hs30": {
+        "topic": 'Tone',
+        "prompt": 'A reviewer calls a biography ‘less a portrait than a cabinet of curiosities’. The tone is',
+        "options": [
+            'critical but amused',
+            'solemn and admiring',
+            'anxious',
+            'technical and neutral',
+        ],
+        "answer": 0,
+        "explanation": EXPL.format(
+            concept="The 'less X than Y' construction replaces the expected praise with a deflating comparison.",
+            steps='A portrait implies a coherent whole; a cabinet of curiosities is a jumble of interesting fragments. Calling the book the second rather than the first denies it unity while conceding that parts of it divert — critical, but with amusement rather than anger.',
+            shortcut="'Less A than B' almost always deflates: judge the tone from B.",
+            trap="Stopping at 'curiosities' and reading it as curiosity, hence as praise.",
+        ),
+    },
+
+    # ================================================================== #
+    # koz-qa-25 — was a verbatim copy of lr-s-32 (a DBE paper item), so the
+    # same question appeared in two mocks. Replaced with a different
+    # data-sufficiency item whose answer is derived below.
+    # ================================================================== #
+    "koz-qa-25": {
+        "prompt": "Is x > 0?\n(1) x³ > x².\n(2) x² > x.",
+        "options": [
+            "Each statement alone is sufficient.",
+            "Both statements together are sufficient, but neither alone is sufficient.",
+            "Statement 1 alone is sufficient.",
+            "Statement 2 alone is sufficient.",
+        ],
+        "answer": 2,
+        "explanation": EXPL.format(
+            concept="Test each statement alone, then only combine them if neither works.",
+            steps=(
+                "Statement 1: x³ > x², so x²(x − 1) > 0. Because x² > 0 for every x ≠ 0 (and x = 0 makes the "
+                "inequality false), dividing by x² is safe and leaves x − 1 > 0, i.e. x > 0. Statement 1 alone is "
+                "sufficient.\n"
+                "Statement 2: x² > x, so x(x − 1) > 0, which holds for x < 0 or x > 1. That allows both signs "
+                "(x = −2 and x = 2 both work), so statement 2 alone is insufficient.\n"
+                "Since statement 1 settles the question by itself, the answer is 'Statement 1 alone is sufficient.'"
+            ),
+            shortcut="x² > 0 always, so an inequality that can be divided by x² is really about the remaining factor.",
+            trap="Stopping at 'x²(x − 1) > 0' and worrying about a negative x², which cannot happen.",
+        ),
+    },
+
+    # ================================================================== #
     # Duplicate-option items: two options were the same value written two
     # ways, so the item had only three distinct choices.
     # ================================================================== #

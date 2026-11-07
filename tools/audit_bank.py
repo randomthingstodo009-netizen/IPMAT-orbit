@@ -617,7 +617,25 @@ PLACEHOLDER_PATTERNS = {
     "hash_placeholder": r"(?<![\s'\"])#(?![\s'\"])",
 }
 
-DEGENERATE_OPTION = re.compile(r"^(all of these|both|none of these|same|cannot be determined|insufficient)", re.I)
+# Only *pure filler* counts: bare "Both", "All of these", "None of these". A
+# self-contained standard stem such as "Both statements together are sufficient,
+# but neither alone is sufficient." is the accepted data-sufficiency wording, and
+# "Cannot be determined" is a legitimate answer for puzzles and DI, so neither is
+# flagged.
+DEGENERATE_OPTION = re.compile(
+    r"^(all of these|none of these|both|neither|same as above|option \d)\s*[.!]?$", re.I
+)
+
+
+def refers_to_prompt(qid: str, option: str, bank: dict) -> bool:
+    """True when a short option like "Option 1" or "Both" is a label the prompt itself
+    defines, not filler. "A company offers Option 1/2/3 … which is most favourable?"
+    is legitimately answered by naming an option."""
+    prompt = str((bank.get(qid) or {}).get("prompt", ""))
+    words = [w for w in re.findall(r"[A-Za-z]+", str(option))]
+    if not words:
+        return False
+    return all(re.search(rf"\b{re.escape(w)}\b", prompt, re.I) for w in words)
 
 
 def skeleton(p: str) -> str:
@@ -699,6 +717,33 @@ def audit(data: dict):
         if n and len(pos) < 2:
             warnings.append(("BALANCE", paper["id"], "every MCQ has the same answer position"))
 
+    # ---- verbatim repeats across papers -------------------------------- #
+    # Two different mock papers must not contain the same question: a student
+    # who has already seen it would simply recognise it.  Repeats *within* one
+    # paper are caught by the STRUCTURE check above, so only cross-paper repeats
+    # are reported here, and they are errors rather than warnings.
+    def _norm(q):
+        opts = q.get("options")
+        return (
+            re.sub(r"\s+", " ", q.get("prompt", "")).strip().lower(),
+            tuple(sorted(str(o).strip().lower() for o in opts)) if opts else None,
+        )
+
+    seen = defaultdict(list)
+    for qid, q in bank.items():
+        seen[_norm(q)].append(qid)
+    used_in = defaultdict(set)
+    for paper in data["papers"]:
+        for sec in paper.get("sections", []):
+            for qid in sec.get("questionIds", []):
+                used_in[qid].add(paper["id"])
+    for group in seen.values():
+        if len(group) < 2:
+            continue
+        paper_sets = [used_in[qid] for qid in group if used_in[qid]]
+        if len({p for ps in paper_sets for p in ps}) > 1:
+            errors.append(("DUPLICATE", group[0], "same question appears in two papers: " + ", ".join(group)))
+
     # ---- templated duplicates ----------------------------------------- #
     fams = defaultdict(list)
     for qid, q in bank.items():
@@ -713,7 +758,7 @@ def audit(data: dict):
     for qid, q in bank.items():
         if q.get("qtype") == "mcq":
             for o in q.get("options") or []:
-                if DEGENERATE_OPTION.match(str(o).strip()):
+                if DEGENERATE_OPTION.match(str(o).strip()) and not refers_to_prompt(qid, o, bank):
                     warnings.append(("OPTION", qid, f"degenerate option: {o}"))
 
     summary = {
