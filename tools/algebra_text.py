@@ -99,7 +99,7 @@ def linear_eval(prompt: str):
     val = A3 * x + B3 * y
     concept = "Solve the 2×2 system once, then evaluate the requested linear form — do not try to read it off the coefficients."
     steps = (
-        f"Determinant D = ({A1})({B2}) − ({A2})({B1}) = {det}. "
+        f"Determinant D = {_det_sum(A1, B2, A2, B1)} = {det}. "
         f"Cramer's rule: x = ({_det_sum(C1, B2, C2, B1)})/D = {_fmt(x)} "
         f"and y = ({_det_sum(A1, C2, A2, C1)})/D = {_fmt(y)}. "
         f"Substituting: {A3}({_fmt(x)}) {'+' if B3 >= 0 else '−'} {abs(B3)}({_fmt(y)}) = {_fmt(val)}."
@@ -211,8 +211,9 @@ def diophantine_max_x(prompt: str):
 
 def root_power(prompt: str, power: int):
     """α² ± ... : read the sum and product of roots and apply Newton's identities."""
+    # the constant term may be written "+ 24", "+ (-24)" or "− 24"
     m = re.search(
-        r"x²\s*(?:\u2212|-)\s*\(?(-?\d+)\)?\s*x\s*\+\s*\(?(-?\d+)\)?\s*=\s*0",
+        r"x²\s*(?:\u2212|-)\s*\(?(-?\d+)\)?\s*x\s*([+\u2212-])\s*\(?(-?\d+)\)?\s*=\s*0",
         prompt,
     )
     if not m or ("α" not in prompt):
@@ -221,7 +222,8 @@ def root_power(prompt: str, power: int):
     if want not in prompt:
         return None
     S = int(m.group(1).replace(M, "-"))
-    P = int(m.group(2).replace(M, "-"))
+    c = int(m.group(3).replace(M, "-"))
+    P = c if m.group(2) == "+" else -c
     p2 = S * S - 2 * P
     p3 = S * p2 - P * S
     p4 = S * p3 - P * p2
@@ -229,11 +231,11 @@ def root_power(prompt: str, power: int):
     concept = "Newton's identities turn root powers into the sum and product of roots — no need to find α and β."
     steps = (
         f"Sum S = α + β = {S}, product P = αβ = {P}. "
-        f"p₂ = α² + β² = S² − 2P = {S * S} − ({2 * P}) = {p2}. "
-        f"p₃ = S·p₂ − P·S = {S}·{p2} − ({P})·{S} = {p3}. "
-        + (f"p₄ = S·p₃ − P·p₂ = {S}·{p3} − ({P})·{p2} = {p4}." if power == 4 else "")
+        f"p₂ = α² + β² = S² − 2P = {S * S} {_minus(_fmt(2 * P))} = {p2}. "
+        f"p₃ = S·p₂ − P·S = {S}·{p2} {_minus(_fmt(P * S))} = {p3}. "
+        + (f"p₄ = S·p₃ − P·p₂ = {S}·{p3} {_minus(_fmt(P * p3))} = {p4}." if power == 4 else "")
     )
-    shortcut = (f"p₃ = S³ − 3PS = {S ** 3} − {3 * P * S} = {p3}."
+    shortcut = (f"p₃ = S³ − 3PS = {S ** 3} {_minus(_fmt(3 * P * S))} = {p3}."
                 if power == 3 else
                 f"p₄ = (S² − 2P)² − 2P² = {p2}² − 2({P})² = {p4}.")
     trap = ("Writing S³ alone; the identity is S³ − 3PS." if power == 3

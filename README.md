@@ -118,3 +118,40 @@ The delivered build was tested with Playwright for:
 - IIMB negative marking, JIPMAT section switching, topic drills
 - Offline standalone `index.html` with embedded fonts, artwork and data
 - v2 data audit: 530 questions, 6 papers, 12 drills, no duplicate options, no duplicate exact questions, balanced MCQ answer positions
+
+### Question-bank audit
+
+`tools/audit_bank.py` re-solves every algebra item independently of the stored
+key and checks structure, formatting and answer-position balance:
+
+```bash
+python3 tools/audit_bank.py --json /tmp/audit.json
+```
+
+Current state: **2490 questions, 13 papers, 58 topic drills, 360/360 algebra
+items solved, 0 key mismatches, 0 errors**.
+
+## Repairing content
+
+Content fixes are applied by tool, never by hand-editing the 2 MB data file:
+
+```bash
+cp src/mock-data.js /tmp/mock-data.backup.js   # keep a backup: stages rewrite prompts
+python3 tools/apply_fixes.py                   # tools/item_fixes.py (idempotent)
+python3 tools/normalise_text.py                # typography only
+python3 tools/fix_logchains.py                 # alg-log q01-q05 / q11-q15
+python3 tools/fix_content.py --dry-run         # review before writing
+python3 tools/fix_content.py
+python3 tools/audit_bank.py                    # must stay at 0 errors
+python3 build.py
+```
+
+`tools/item_fixes.py` holds the hand-curated per-question repairs (keys, options,
+prompts, passages and rewritten explanations). `tools/algebra_text.py` holds the
+algebra derivations and is the source of truth for those explanations — the
+auditor imports it as a second, independent solver. The puzzle passages were
+rebuilt with `tools/gen_seating.py` and `tools/puzzle_solver.py`, both of which
+refuse to emit a puzzle that does not have a unique solution.
+
+Run `tools/apply_fixes.py --dry-run` first; it validates every MCQ (four
+distinct options, key in range) and refuses to write while problems remain.
