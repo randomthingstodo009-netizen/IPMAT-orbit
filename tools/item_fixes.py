@@ -120,17 +120,17 @@ FIXES = {
     "roh3-lr-01": {
         "prompt": "Who sits diametrically opposite P?",
         "options": ["V", "R", "W", "Q"],
-        "answer": 0,
+        "answer": 1,
         "explanation": EXPL.format(
             concept="Diametrically opposite means four seats away on an eight-person circle.",
             steps=(
                 "Working clockwise from Q: P is second clockwise from Q, T sits between Q and P, "
                 "Q is opposite S, U sits between P and S, R is second clockwise from S, and W sits between R and Q. "
                 "That fixes the ring as Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). "
-                "P is at seat 3, so the opposite seat is 7, which holds V."
+                "P is at seat 3, so the opposite seat is 3 + 4 = 7, which holds R."
             ),
             shortcut="The diameters are Q–S, T–V, P–R and U–W.",
-            trap="Answering R, who is two seats away, or U, who is adjacent.",
+            trap="Answering W, who is opposite U, or V, who is only three seats away.",
         ),
     },
     "roh3-lr-02": {
