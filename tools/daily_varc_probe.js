@@ -100,6 +100,25 @@ check('the vocabulary paper mixes four shapes',
   ['meaning', 'fill1', 'pair', 'synonym', 'odd'].filter((t) => !typeCount[t]).length === 0,
   JSON.stringify(typeCount));
 check('every RC day has a five-question paper', rcShort === 0, String(rcShort));
+
+// An answer that always sits in the same slot can be guessed without reading,
+// and an explanation that calls the right answer a mistake teaches the wrong
+// thing. Both have happened in this bank, so both are checked.
+const rcSlots = { 0: 0, 1: 0, 2: 0, 3: 0 };
+let rcMisattributed = 0;
+DATA.lessons.forEach((l) => l.rc.questions.forEach((q) => {
+  rcSlots[q.answer] += 1;
+  if (/mistake|misread|reverses|overstates|fails|not the/i.test(q.why)) {
+    const named = q.why.match(/options? (\d)/gi) || [];
+    named.forEach((hit) => { if (Number(hit.slice(-1)) - 1 === q.answer) rcMisattributed += 1; });
+  }
+}));
+const rcTotal = Object.keys(rcSlots).reduce((a, k) => a + rcSlots[k], 0);
+check('RC answers are spread across all four slots',
+  Object.keys(rcSlots).every((k) => rcSlots[k] / rcTotal >= 0.15 && rcSlots[k] / rcTotal <= 0.35),
+  JSON.stringify(rcSlots));
+check('no RC explanation criticises its own correct answer',
+  rcMisattributed === 0, String(rcMisattributed));
 check('RC questions use exam question types', rcBadType === 0, String(rcBadType));
 
 // ------------------------------------------------------------------- flow

@@ -249,28 +249,41 @@ Daily → VARC opens a dated course rather than a question list. Day 1 is the da
 you first open it; the day number then follows the calendar, and a missed day
 stays available.
 
-Each day is **teach, then test**. Twenty word cards and fifteen idiom cards come
-first and ask nothing: meaning, pronunciation, the spoken sound, an example
-sentence, synonyms. When the last card is turned the day's paper begins — 27
-mixed questions on those twenty words at IIM Indore level, followed by 15 on the
-idioms. Nothing is asked while a word is still being learnt, so a question is
-never answered straight off the card you just read.
+Each day offers **three separate tracks**, and a student sits whichever they
+choose. Each track teaches its own material first and only then asks questions
+on it, so nothing is asked while a lesson is still on screen.
 
-The word paper mixes shapes the way the exam does: one-word fill in the blank
-(*"He was a popular and —— man."*), synonym and meaning items, "which pair is
-closest in meaning", odd one out, and a spelling question where the app says the
-word and you type it. Options are drawn from the same part of speech as the
-answer, so a definition can't be spotted by grammar alone.
+- **Vocabulary** — 20 word cards (meaning, pronunciation, the spoken sound, an
+  example sentence, synonyms), then a 27-question paper on those words: one-word
+  fill in the blank, synonym, meaning, closest pair and odd one out.
+- **Idioms & phrases** — 15 idiom cards, then 15 questions on them.
+- **Reading comprehension** — one exam-level passage, then five questions. The
+  passage is plain text with no audio, and it stays available while answering,
+  as it does in the exam.
+
+The two vocabulary tracks are never mixed: an idiom question never appears in
+the word paper, and vice versa. Options are drawn from the same part of speech
+as the answer, so a definition cannot be spotted by grammar alone, and no word
+is asked the same shape twice.
 
 Which words you miss are stored on the device and returned in the next day's
 revision block.
 
-Two things are worth knowing about how it is built:
+A few things are worth knowing about how it is built:
 
 - `tools/build_daily_varc.py` parses the two PDFs and writes
   `src/daily-varc-data.js`. It is deterministic (fixed seed), and CI re-runs it
   and fails if the committed file differs, so a lesson can never drift from its
   source.
+- The reading passages are original prose written for this project, not
+  copied from any published paper: 60 passages at roughly 450 words each, with
+  five IIM-style questions apiece (central argument, inference, author's
+  attitude, application, assumption). They live in `tools/daily_rc/bank_*.py`;
+  `python3 tools/daily_rc/assemble.py` validates them — four distinct options, a
+  valid answer index, an explanation, length in range — balances where the
+  correct answers sit, and writes `passages.json`, which the course generator
+  attaches to each day. The generator and the assembler only read that file, so
+  the course rebuilds without them.
 - Pronunciation comes from **CMUdict** (`pip install cmudict`), converted from
   ARPAbet into a respelling a beginner can read. Words it does not list fall
   back to spelling rules; all 824 headwords currently resolve.
