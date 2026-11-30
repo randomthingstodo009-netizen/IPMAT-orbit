@@ -25,6 +25,7 @@ The Mock card opens a local mock library with:
   - IIM Bangalore BBA DBE — 60 questions, 90 minutes, 60 marks
 - **11 topic drills** under Practice — 10 tough questions, 15 minutes, +4/−1
 - **Sectional library** under Mock — one section, one exam stream (QA / VARC / LRDI), 30 questions in 45 minutes
+- **Newest addition:** IPMAT Indore Mixed Mock 04 — 90 newly authored mixed-difficulty items
 - Fixed paper blueprints; no random easy-template sampling
 - Section-locked timers for Indore, Rohtak, IIMB UG and IIMK BMS
 - Shared timers and free section switching for JIPMAT and DBE
@@ -129,9 +130,17 @@ key and checks structure, formatting and answer-position balance:
 python3 tools/audit_bank.py --json /tmp/audit.json
 ```
 
-Current state: **2490 questions, 13 full-length papers, 47 sectional papers,
+Current state: **2580 questions, 14 full-length papers, 47 sectional papers,
 11 practice drills, 360/360 algebra items solved, 0 key mismatches, 0 errors, no
 question repeated anywhere in the bank**.
+
+`IPMAT Indore — Mixed Mock 04` is a newly authored paper: 90 fresh items in the
+published Indore split (30 QA-MCQ, 15 QA-SA, 45 VARC), mixed difficulty with no
+warm-up section. It is built by `tools/fresh_papers/add_papers.py`, which refuses
+to write unless all 90 items pass structural checks, share no prompt skeleton
+with anything already in the bank, and carry the full 4-tier explanation. Every
+numeric key is *computed* by `tools/fresh_papers/qa_gen.py` rather than typed.
+Mock 05 and 06 are queued and need their own 90 items each.
 
 Practice and Mock are separate shelves. The 11 ten-question topic drills are
 practice material and live under **Practice**. Mock keeps the 13 full-length
