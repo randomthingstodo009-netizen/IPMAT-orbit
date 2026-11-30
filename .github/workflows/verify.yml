@@ -50,3 +50,6 @@ jobs:
 
       - name: Sectional and practice probe
         run: node tools/sectional_probe.js
+
+      - name: Fresh papers still unique and fully explained
+        run: python3 tools/fresh_papers/add_papers.py --check

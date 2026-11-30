@@ -62,7 +62,8 @@ const overlayButton = (re) => {
 
   // ---- data ------------------------------------------------------------ //
   const data = window.ORBIT_MOCK_DATA;
-  check('mock data loaded', data && data.papers && data.papers.length === 13, String(data && data.papers && data.papers.length));
+  check('mock data loaded', !!(data && data.papers && data.papers.length >= 13),
+    String(data && data.papers && data.papers.length));
   check('bank loaded', data && Object.keys(data.bank).length > 2000, String(data && Object.keys(data.bank).length));
 
   let dangling = 0;

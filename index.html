@@ -50496,6 +50496,1818 @@
         "Geometry Master Mock 02",
         "IIM Indore focus"
       ]
+    },
+    "f1-qa-01": {
+      "id": "f1-qa-01",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "The value of a machine first falls by 20%, then rises by 25%, and finally falls by 20% again. What is the net percentage change over the three changes, quoted as a single figure?",
+      "options": [
+        "-20%",
+        "+25%",
+        "−25%",
+        "−10.4%"
+      ],
+      "answer": 0,
+      "explanation": "Chain the multipliers instead of adding the percentages: 0.80 × 1.25 × 0.80 = 0.80. A final value of 0.80 times the start is a fall of 20% — that is, a net change of -20%.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "0.80 × 1.25 = 1.00 exactly, so the first two moves cancel and only the final −20% survives. Always cancel before multiplying out.",
+      "trap": "Adding the percentages (−20 + 25 − 20 = −15%) gives −15%, which is wrong because percentage changes compound on a moving base."
+    },
+    "f1-qa-02": {
+      "id": "f1-qa-02",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "A alone can finish a task in 12 days and B alone in 18 days. They work on alternate days, starting with A. What fraction of the task is complete at the end of the 11th day?",
+      "options": [
+        "5/6",
+        "11/12",
+        "3/4",
+        "7/9"
+      ],
+      "answer": 3,
+      "explanation": "In 11 days A works 6 days and B works 5. A's share is 6/12 = 1/2 and B's is 5/18. Together 1/2 + 5/18 = 9/18 + 5/18 = 14/18 = 7/9. The 7/9 left over is 2/9 of the task, still unfinished.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Count the days each person actually works before adding anything: 11 alternating days starting with A is six A-days and five B-days, not 5.5 each.",
+      "trap": "Halving the combined rate over 11 days gives 11 × (1/12 + 1/18)/2 = 55/72, which is wrong: the two rates are not applied for equal durations."
+    },
+    "f1-qa-03": {
+      "id": "f1-qa-03",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "A train 180 m long crosses a 270 m platform in 30 seconds. How long does it take to cross a tunnel 420 m long?",
+      "options": [
+        "45 seconds",
+        "50 seconds",
+        "40 seconds",
+        "36 seconds"
+      ],
+      "answer": 2,
+      "explanation": "Crossing a platform covers the train plus the platform: 180 + 270 = 450 m in 30 s, so the speed is 15 m/s. The tunnel needs 180 + 420 = 600 m, and 600 / 15 = 40 seconds.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "The train's own length is counted twice across the two problems, so go straight to speed: (180 + 270)/30 = 15 m/s, then (180 + 420)/15.",
+      "trap": "Using 420/15 = 28 s forgets that the train must clear the tunnel with its whole body, not just its front."
+    },
+    "f1-qa-04": {
+      "id": "f1-qa-04",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "A container holds 100 litres of pure milk. 10 litres are drawn out and replaced with water, and this is done twice in all. How much pure milk remains?",
+      "options": [
+        "72 litres",
+        "81 litres",
+        "90 litres",
+        "80 litres"
+      ],
+      "answer": 1,
+      "explanation": "Each operation leaves (100 − 10)/100 = 9/10 of the milk behind, so after two operations the milk is 100 × (9/10)² = 100 × 0.81 = 81 litres.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "The ratio 9/10 is unchanged by the replacement, so square it once: 100 × 0.81 = 81.",
+      "trap": "Subtracting 2 × 10 = 20 litres gives 80, which wrongly assumes every draw removes pure milk rather than a diluted mixture."
+    },
+    "f1-qa-05": {
+      "id": "f1-qa-05",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "A boat's speed in still water is 12 km/h and the stream flows at 3 km/h. What is the total time to go 45 km downstream and return 45 km upstream?",
+      "options": [
+        "8 hours",
+        "7.5 hours",
+        "9 hours",
+        "10.5 hours"
+      ],
+      "answer": 0,
+      "explanation": "Downstream the boat makes 15 km/h and upstream 9 km/h. The times are 45/15 = 3 h and 45/9 = 5 h, so the round trip takes 8 hours.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Equal distances mean the average speed is the harmonic mean 2 × 15 × 9/(15 + 9) = 11.25 km/h, and 90/11.25 = 8 h.",
+      "trap": "Averaging 15 and 9 to get 12 km/h and then 90/12 = 7.5 h treats the two legs as if they took equal time, which they do not."
+    },
+    "f1-qa-06": {
+      "id": "f1-qa-06",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "A invests ₹20,000 for 12 months, B invests ₹30,000 for 8 months and C invests ₹40,000 for 6 months. Of a total profit of ₹48,000, what is A's share?",
+      "options": [
+        "₹12,000",
+        "₹20,000",
+        "₹9,600",
+        "₹16000"
+      ],
+      "answer": 3,
+      "explanation": "Profit follows capital × time, so the ratios are 240000 : 240000 : 240000 — all three equal. A therefore takes a third of ₹48,000, which is ₹16000.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Capital × time is identical for all three partners (2.4 lakh-months each), so the split is equal and no ratio algebra is needed at all.",
+      "trap": "Splitting in the ratio of capitals alone (2 : 3 : 4) gives A ₹10,667, ignoring that C's money was invested for only half as long as A's."
+    },
+    "f1-qa-07": {
+      "id": "f1-qa-07",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "Pipes A and B fill a tank in 10 and 15 hours respectively, while a drain empties it in 30 hours. With all three open, how long does the tank take to fill?",
+      "options": [
+        "7.5 hours",
+        "8 hours",
+        "15/2 hours",
+        "6 hours"
+      ],
+      "answer": 2,
+      "explanation": "Work in tank-per-hour: 1/10 + 1/15 − 1/30 = 3/30 + 2/30 − 1/30 = 4/30 = 2/15. The tank fills at 2/15 per hour, so it needs 15/2 hours.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Over 30 hours A delivers 3 tanks, B delivers 2 and the drain removes 1, so the net is 4 tanks in 30 hours — 7.5 hours each.",
+      "trap": "Adding the drain as another inlet gives 1/10 + 1/15 + 1/30 = 1/5, or 5 hours, which is faster than either pipe could manage on its own."
+    },
+    "f1-qa-08": {
+      "id": "f1-qa-08",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "An article marked at ₹4,000 is sold after two successive discounts of 25% and 20%, and then a further 10% cash discount on the reduced price. What does the buyer pay?",
+      "options": [
+        "₹2,000",
+        "₹2160",
+        "₹1,800",
+        "₹2,400"
+      ],
+      "answer": 1,
+      "explanation": "Discounts compound on the price that survives them: 4000 × 0.75 = 3000, then 3000 × 0.80 = 2400, then 2400 × 0.90 = 2160.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Multiply the three multipliers once: 4000 × 0.75 × 0.8 × 0.9. The 0.75 and 0.8 collapse to 0.6, so only 4000 × 0.54 remains.",
+      "trap": "Adding the three discounts to 55% off gives ₹1,800, which overstates the discount because each one applies to a smaller base."
+    },
+    "f1-qa-09": {
+      "id": "f1-qa-09",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "A 30% acid solution is mixed with a 60% acid solution to obtain a 45% solution. In what ratio are they mixed?",
+      "options": [
+        "1 : 1",
+        "2 : 1",
+        "1 : 2",
+        "3 : 1"
+      ],
+      "answer": 0,
+      "explanation": "Alligation: the parts of the weaker solution are the gap to the stronger (60 − 45 = 15) and the parts of the stronger are the gap to the weaker (45 − 30 = 15). That is 1 : 1, an equal split — which makes sense, since 45% is exactly halfway between 30% and 60%.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "45% sits midway between 30% and 60%, so the answer must be 1 : 1. Spot the midpoint before doing any alligation at all.",
+      "trap": "Reading the alligation cross the wrong way round gives 15 : 15 backwards and tempts an answer of 2 : 1 or 1 : 2 on a mis-multiplied cross."
+    },
+    "f1-qa-10": {
+      "id": "f1-qa-10",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "The average age of 25 students is 32 years. A 28-year-old leaves and is replaced by a new student, raising the average to 34 years. How old is the new student?",
+      "options": [
+        "62 years",
+        "68 years",
+        "50 years",
+        "78 years"
+      ],
+      "answer": 3,
+      "explanation": "The total age must rise by 25 × (34 − 32) = 50 years. The student who left took 28 with him, so the newcomer must supply 28 + 50 = 78 years.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "One replacement shifts the mean by 2, and that shift is spread over 25 people, so the newcomer is 2 × 25 = 50 years older than the leaver.",
+      "trap": "Answering 50 years gives the *increase* in total age, not the newcomer's age — the 28 already in the group still has to be replaced."
+    },
+    "f1-qa-11": {
+      "id": "f1-qa-11",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "Two cars cover the same distance at speeds in the ratio 4 : 5. The slower car takes 30 minutes longer than the faster one. How long does the slower car take?",
+      "options": [
+        "120 minutes",
+        "135 minutes",
+        "150 minutes",
+        "100 minutes"
+      ],
+      "answer": 2,
+      "explanation": "At fixed distance, time is inversely proportional to speed, so the times are in the ratio 5 : 4. The extra 30 minutes is one part, so the slower car's five parts come to 150 minutes and the faster car's four to 120.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Let the faster car take 4 parts and the slower 5 parts; the difference of one part is 30 minutes, so five parts is 150.",
+      "trap": "Treating the times as 4 : 5 in the same order as the speeds gives 120 minutes and reverses which car is quicker."
+    },
+    "f1-qa-12": {
+      "id": "f1-qa-12",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "Find the difference between the compound interest and the simple interest on ₹20,000 at 12% per annum for two years.",
+      "options": [
+        "₹576",
+        "₹288",
+        "₹240",
+        "₹2,880"
+      ],
+      "answer": 1,
+      "explanation": "For two years the gap is exactly the interest that the first year's interest earns in the second: P × (r/100)² = 20000 × 0.12² = ₹288.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "P(r/100)² needs no year-by-year work. For two years the difference is always the interest on the first year's interest.",
+      "trap": "Reporting ₹4,800 or ₹2,880 gives one of the two interests rather than the gap between them."
+    },
+    "f1-qa-13": {
+      "id": "f1-qa-13",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Algebra",
+      "difficulty": "exam-plus",
+      "prompt": "If log₂ x + log₄ x + log₈ x = 11/6, find x.",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "answer": 0,
+      "explanation": "Change every log to base 2: log₂ x + (1/2)log₂ x + (1/3)log₂ x = (11/6)log₂ x. Setting (11/6)log₂ x = 11/6 gives log₂ x = 1, so x = 2.",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "The coefficients 1, 1/2, 1/3 sum to 11/6, matching the right-hand side exactly — so log₂ x must be 1 without any further algebra.",
+      "trap": "Adding the bases (2 + 4 + 8) or the coefficients as 1 + 2 + 3 treats the change-of-base factor as if it multiplied instead of divided."
+    },
+    "f1-qa-14": {
+      "id": "f1-qa-14",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Algebra",
+      "difficulty": "exam-plus",
+      "prompt": "Find the sum of the infinite geometric series whose first term is 18 and whose common ratio is 2/3.",
+      "options": [
+        "36",
+        "27",
+        "18",
+        "54"
+      ],
+      "answer": 3,
+      "explanation": "An infinite GP with |r| < 1 sums to a/(1 − r) = 18/(1 − 2/3) = 18/(1/3) = 54.",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Dividing by 1/3 is multiplying by 3, so 18 × 3 = 54 — one step, no series expansion.",
+      "trap": "Using a/(1 + r) = 18/(5/3) = 10.8, or a/r = 27, both come from mis-stating the sum formula."
+    },
+    "f1-qa-15": {
+      "id": "f1-qa-15",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Algebra",
+      "difficulty": "exam-plus",
+      "prompt": "If α and β are the roots of x² − 7x + 10 = 0, find α² + β².",
+      "options": [
+        "58",
+        "39",
+        "29",
+        "49"
+      ],
+      "answer": 2,
+      "explanation": "By Vieta α + β = 7 and αβ = 10. Then α² + β² = (α + β)² − 2αβ = 49 − 20 = 29.",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Square the sum and subtract twice the product; never solve for the individual roots.",
+      "trap": "Squaring the sum and stopping at 49 forgets the −2αβ correction."
+    },
+    "f1-qa-16": {
+      "id": "f1-qa-16",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Algebra",
+      "difficulty": "exam-plus",
+      "prompt": "A function f satisfies f(x) + 2f(1/x) = 3x for every x ≠ 0. Find f(2).",
+      "options": [
+        "1",
+        "-1",
+        "2",
+        "−2"
+      ],
+      "answer": 1,
+      "explanation": "At x = 2 the relation gives f(2) + 2f(1/2) = 6. Replacing x by 1/2 gives f(1/2) + 2f(2) = 3/2. Solving the pair: from the second, f(1/2) = 3/2 − 2f(2), so f(2) + 3 − 4f(2) = 6, giving −3f(2) = 3 and f(2) = -1.",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Write the two equations for x = 2 and x = 1/2 and subtract 2 × the second from the first; the f(1/2) terms cancel immediately.",
+      "trap": "Substituting x = 2 into 3x alone assumes f(1/x) vanishes, which it does not."
+    },
+    "f1-qa-17": {
+      "id": "f1-qa-17",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "exam-plus",
+      "prompt": "A shooter hits a target with probability 1/4 on each attempt, independently. What is the probability of at least one hit in three attempts?",
+      "options": [
+        "37/64",
+        "3/4",
+        "27/64",
+        "1/64"
+      ],
+      "answer": 0,
+      "explanation": "At least one hit is the complement of three misses. Three misses have probability (3/4)³ = 27/64, so the answer is 1 − 27/64 = 37/64.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": "Go through the complement: 1 − (3/4)³. Never add the three single-attempt probabilities, which double-counts overlaps.",
+      "trap": "3 × 1/4 = 3/4 counts the attempts as mutually exclusive, which they are not — the shooter can hit more than once."
+    },
+    "f1-qa-18": {
+      "id": "f1-qa-18",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Permutations & Combinations",
+      "difficulty": "exam-plus",
+      "prompt": "How many distinct arrangements can be made of the letters of the word BANANA?",
+      "options": [
+        "720",
+        "120",
+        "30",
+        "60"
+      ],
+      "answer": 3,
+      "explanation": "BANANA has 6 letters with repeats (3 A, 2 N). The count is 6! divided by 3! for the As and 2! for the Ns: 720/(6 × 2) = 60.",
+      "tags": [
+        "Permutations & Combinations"
+      ],
+      "shortcut": "Cancel the repeated letters before multiplying out: 6!/(3!2!) = (6 × 5 × 4)/2 = 60.",
+      "trap": "Using 6! = 720 counts every arrangement with interchangeable letters several times over."
+    },
+    "f1-qa-19": {
+      "id": "f1-qa-19",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Modern Maths",
+      "difficulty": "exam-plus",
+      "prompt": "What is the angle between the hour hand and the minute hand of a clock at 4:20?",
+      "options": [
+        "15°",
+        "20°",
+        "10°",
+        "0°"
+      ],
+      "answer": 2,
+      "explanation": "At 4:20 the minute hand sits at 6 × 20 = 120°. The hour hand sits at 30 × 4 + 0.5 × 20 = 130°. The angle between them is 10°.",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Use |30H − 5.5M| with H = 4 and M = 20: |120 − 110| = 10°.",
+      "trap": "Think it should be exactly 0° because the minute hand points at the 4 — but the hour hand has moved on 10° past the 4 by then."
+    },
+    "f1-qa-20": {
+      "id": "f1-qa-20",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "exam-plus",
+      "prompt": "In a right-angled triangle the altitude drawn to the hypotenuse divides it into segments of 9 cm and 16 cm. Find the altitude.",
+      "options": [
+        "20 cm",
+        "12 cm",
+        "12.5 cm",
+        "25 cm"
+      ],
+      "answer": 1,
+      "explanation": "The altitude to the hypotenuse is the geometric mean of the two segments: √(9 × 16) = √144 = 12 cm.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Geometric mean, not arithmetic: √(9 × 16) is √144 = 12, whereas the average would give 12.5.",
+      "trap": "Averaging 9 and 16 to get 12.5 applies the wrong mean; the altitude is the mean proportional."
+    },
+    "f1-qa-21": {
+      "id": "f1-qa-21",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "exam-plus",
+      "prompt": "Find the ratio of the volume of the largest right circular cylinder that can be inscribed in a sphere of radius R to the volume of the sphere.",
+      "options": [
+        "0.5774",
+        "0.5",
+        "0.6495",
+        "0.75"
+      ],
+      "answer": 0,
+      "explanation": "Write the cylinder's radius as a and half-height as h, with a² + h² = R². Maximising V = 2πa²h means maximising (R² − h²)h, which peaks at h = R/√3. The ratio simplifies to 1/√3 = 0.5774.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "The ratio is scale-free, so set R = 1 and differentiate once. The optimum is h = R/√3, giving a ratio of 2/(3√3).",
+      "trap": "Taking the cylinder to be as tall as possible (h = R, a = 0) gives zero volume; taking a = R gives zero height. The maximum sits strictly between."
+    },
+    "f1-qa-22": {
+      "id": "f1-qa-22",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry",
+      "difficulty": "exam-plus",
+      "prompt": "Find the radius of the circle passing through (0, 0), (6, 0) and (0, 8).",
+      "options": [
+        "10",
+        "7",
+        "14",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "The three points form a right angle at the origin, because the sides along the axes are perpendicular. A right angle subtends a diameter, so the circumcentre is the midpoint of the hypotenuse from (6, 0) to (0, 8), and the radius is half of √(36 + 64) = 5.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "Spot the right angle at the origin: the hypotenuse is the diameter, so the radius is half the distance between (6, 0) and (0, 8).",
+      "trap": "Reporting 10 gives the diameter, not the radius — the classic slip on this configuration."
+    },
+    "f1-qa-23": {
+      "id": "f1-qa-23",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "exam-plus",
+      "prompt": "Find the maximum value of 3 sin θ + 4 cos θ over all real θ.",
+      "options": [
+        "5.5",
+        "1",
+        "5",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "Writing a sin θ + b cos θ as a single sinusoid gives amplitude √(a² + b²) = √(9 + 16) = 5, which is the maximum.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": "The amplitude of a sin θ + b cos θ is √(a² + b²). Square the coefficients, add, and take the root.",
+      "trap": "Adding the coefficients (3 + 4 = 7) assumes sin θ and cos θ peak at the same θ, which they never do."
+    },
+    "f1-qa-24": {
+      "id": "f1-qa-24",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "exam-plus",
+      "prompt": "How many positive divisors does N = 2⁶ × 3⁴ have?",
+      "options": [
+        "10",
+        "35",
+        "24",
+        "25"
+      ],
+      "answer": 1,
+      "explanation": "Each divisor picks an exponent of 2 from 0 to 6 (7 choices) and an exponent of 3 from 0 to 4 (5 choices), so there are (6 + 1)(4 + 1) = 35.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Add one to each exponent and multiply the results together; never enumerate the divisors.",
+      "trap": "Multiplying the exponents (6 × 4 = 24) forgets the zero exponents, and adding them gives 10."
+    },
+    "f1-qa-25": {
+      "id": "f1-qa-25",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "exam-plus",
+      "prompt": "Find the units digit of 7⁸⁵.",
+      "options": [
+        "7",
+        "9",
+        "3",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "The units digits of powers of 7 cycle 7, 9, 3, 1 with period 4. Since 85 = 4 × 21 + 1, the remainder on division by 4 is 1, so the digit is 7.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Take 85 mod 4 = 1 and read the first entry of the cycle 7, 9, 3, 1.",
+      "trap": "Taking 85 mod 4 = 1 but indexing from 0 in the list lands on the second entry, 9."
+    },
+    "f1-qa-26": {
+      "id": "f1-qa-26",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "exam-plus",
+      "prompt": "Find the remainder when 11²⁰²⁵ is divided by 100.",
+      "options": [
+        "11",
+        "01",
+        "21",
+        "51"
+      ],
+      "answer": 3,
+      "explanation": "The last two digits of successive powers of 11 step up by 10: 11, 21, 31, 41, 51, 61, 71, 81, 91, 01, after which the cycle of length 10 repeats. Since 2025 = 202 × 10 + 5, the answer is the fifth entry, 51.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Eleven raised to a power ends in the two digits (10k + 1); the cycle length is 10, so reduce the exponent modulo 10 first.",
+      "trap": "Reducing 2025 modulo 10 gives 5 and then reading 3⁶-style powers of the base instead of the cycle entry is the trap; 2025 ≡ 5 (mod 10) must map to the fifth member of the run, not to 5 itself."
+    },
+    "f1-qa-27": {
+      "id": "f1-qa-27",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "exam-plus",
+      "prompt": "Two numbers are in the ratio 3 : 4 and their HCF is 12. Find their LCM.",
+      "options": [
+        "84",
+        "432",
+        "144",
+        "48"
+      ],
+      "answer": 2,
+      "explanation": "With HCF 12 the numbers are 36 and 48. Their LCM is 36 × 48 / 12 = 144. Equivalently, LCM = HCF × product of the co-prime ratio terms = 12 × 3 × 4.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "For a ratio a : b, LCM = HCF × a × b. That is 12 × 3 × 4 = 144, with no need to write the numbers out.",
+      "trap": "Multiplying the two numbers (36 × 48) and stopping there gives the product, which is 12 times too large."
+    },
+    "f1-qa-28": {
+      "id": "f1-qa-28",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "exam-plus",
+      "prompt": "A frustum of a cone has base radii 6 cm and 3 cm and height 7 cm. Find its volume, in cm³, in terms of π.",
+      "options": [
+        "126π cm³",
+        "147π cm³",
+        "84π cm³",
+        "189π cm³"
+      ],
+      "answer": 1,
+      "explanation": "The frustum formula is V = (h/3)(R² + Rr + r²)π. Here that is (7/3)(36 + 18 + 9)π = (7/3)(63)π = 147π cm³.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Factor the π out and work only with the numbers: (7/3) × 63 collapses to 7 × 21.",
+      "trap": "Using (h/3)(R² + r²)π drops the cross term Rr and gives 105π, which is the cone formula for the wrong solid."
+    },
+    "f1-qa-29": {
+      "id": "f1-qa-29",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Permutations & Combinations",
+      "difficulty": "exam-plus",
+      "prompt": "From 6 men and 5 women, how many four-person committees can be formed that include at least two women?",
+      "options": [
+        "215",
+        "180",
+        "240",
+        "250"
+      ],
+      "answer": 0,
+      "explanation": "Split into the three admissible cases. Two women and two men: C(5,2)C(6,2) = 10 × 15 = 150. Three women and one man: C(5,3)C(6,1) = 10 × 6 = 60. Four women: C(5,4)C(6,0) = 5. The total is 215.",
+      "tags": [
+        "Permutations & Combinations"
+      ],
+      "shortcut": "Cases are disjoint by the number of women, so add them. Do not reach for 'total − complement' unless there are only two cases.",
+      "trap": "Counting only the two-women case gives 150, and the complement C(11,4) − C(6,4) − C(5,1)C(6,3) mixes up which group is being constrained."
+    },
+    "f1-qa-30": {
+      "id": "f1-qa-30",
+      "section": "QA",
+      "qtype": "mcq",
+      "topic": "Algebra",
+      "difficulty": "exam-plus",
+      "prompt": "For how many integers x between −4 and 8 inclusive is log(x² − 5x + 6) defined?",
+      "options": [
+        "13",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 3,
+      "explanation": "x² − 5x + 6 = (x − 2)(x − 3), which is positive only when x < 2 or x > 3. In the range −4 to 8 that admits −4, −3, −2, −1, 0, 1 and then 4, 5, 6, 7, 8 — 11 integers in all. The values 2 and 3 make the argument zero and are excluded.",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Factor first, then read the sign pattern off the number line: outside the roots the quadratic is positive.",
+      "trap": "Counting all 13 integers in the range forgets that the argument must be strictly positive, which rules out x = 2 and x = 3."
+    },
+    "f1-sa-01": {
+      "id": "f1-sa-01",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Higher Math",
+      "difficulty": "exam-plus",
+      "prompt": "Consider f(x) = |x − 2| + 3|x − 6| + 2|x − 11| + |x − 17| for real x. Find the minimum value of f(x).",
+      "answerText": "25",
+      "explanation": "The minimum of a weighted sum of absolute deviations sits at a weighted median. The weights are 1, 3, 2, 1 with a total of 7, so half the weight is 3.5 and the running total first reaches it at x = 6. Evaluating there: |6 − 2| + 3(0) + 2(5) + 1(11) = 4 + 10 + 11 = 25.",
+      "tags": [
+        "Higher Math"
+      ],
+      "shortcut": "Do not differentiate piece by piece. Locate the weighted median first, then evaluate once.",
+      "trap": "Using the plain average of the points (9) instead of the weighted median gives a larger value."
+    },
+    "f1-sa-02": {
+      "id": "f1-sa-02",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "A trader marks a price 10% above cost and then sells at a 25% discount, receiving ₹1,320. What was the cost price?",
+      "answerText": "1600",
+      "explanation": "The sale price is 1.10 × 0.75 = 0.825 of cost. So cost = 1320 / 0.825 = 1600.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Collapse the chain into a single multiplier (0.825) before dividing.",
+      "trap": "Applying the two percentage changes in opposite directions to ₹1,320 assumes they undo one another, which they do not."
+    },
+    "f1-sa-03": {
+      "id": "f1-sa-03",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Algebra",
+      "difficulty": "exam-plus",
+      "prompt": "In an arithmetic progression the 5th term is 17 and the 11th term is 35. Find the sum of the first 30 terms.",
+      "answerText": "1455",
+      "explanation": "The common difference is (35 − 17)/(11 − 5) = 3, so the first term is 17 − 4 × 3 = 5. The sum is (30/2)(2 × 5 + 29 × 3) = 1455.",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Get d from the term gap, then use Sₙ = (n/2)(2a + (n − 1)d) once.",
+      "trap": "Taking the 5th term as the first term shifts every term by four steps and undershoots the total."
+    },
+    "f1-sa-04": {
+      "id": "f1-sa-04",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Algebra",
+      "difficulty": "exam-plus",
+      "prompt": "In a geometric progression the 2nd term is 6 and the 5th term is 48. Find the sum of the first 8 terms.",
+      "answerText": "765",
+      "explanation": "Dividing the two terms gives r³ = 48/6 = 8, so r = 2 and a = 3. The sum is a(rⁿ − 1)/(r − 1) = 3(2⁸ − 1)/(2 − 1) = 765.",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Take the cube root of the term ratio (three steps apart, not one).",
+      "trap": "Halving 48/6 to get r = 8 assumes a single step separates the terms, but the 2nd and 5th terms are three steps apart."
+    },
+    "f1-sa-05": {
+      "id": "f1-sa-05",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Geometry",
+      "difficulty": "exam-plus",
+      "prompt": "A right triangle has legs 12 cm and 16 cm. The midpoints of both legs are joined. Find the area, in cm², of the quadrilateral that remains.",
+      "answerText": "72",
+      "explanation": "The triangle's area is (1/2)(12)(16) = 96. The corner cut off by joining the midpoints has legs 6 and 8, so its area is 24. What is left is 96 − 24 = 72 cm².",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Joining midpoints cuts a quarter of the triangle away, so take three quarters of 96.",
+      "trap": "Reporting 72 (three quarters of the *whole*) is right, but reporting 24 gives the piece removed instead of the piece kept."
+    },
+    "f1-sa-06": {
+      "id": "f1-sa-06",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "A can do a job in 6 days, B in 8 days and C in 12 days. All three work together. What fraction of the job is finished in one day? Give the answer as a fraction in lowest terms.",
+      "answerText": "3/8",
+      "explanation": "In one day each does 1/6, 1/8 and 1/12 of the work. The sum is 4/24 + 3/24 + 2/24 = 9/24 = 3/8.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Use 24 as the common denominator: 4 + 3 + 2 = 9 parts of 24.",
+      "trap": "Adding the days (6 + 8 + 12 = 26) and inverting gives 1/26, which treats rates as if they were times."
+    },
+    "f1-sa-07": {
+      "id": "f1-sa-07",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Algebra",
+      "difficulty": "exam-plus",
+      "prompt": "Find the sum of all real roots of 2²ˣ − 10 · 2ˣ + 16 = 0.",
+      "answerText": "4",
+      "explanation": "Put y = 2ˣ. Then y² − 10y + 16 = 0, so y = 2 or y = 8. That gives 2ˣ = 2 or 2ˣ = 8, hence x = 1 or x = 3, and the sum is 4.",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Substitute y = 2ˣ once and solve a quadratic instead of wrestling with the exponential directly.",
+      "trap": "Reporting only one root, or summing y = 2 and y = 8 to get 10, confuses the substituted variable with x."
+    },
+    "f1-sa-08": {
+      "id": "f1-sa-08",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Statistics",
+      "difficulty": "exam-plus",
+      "prompt": "For the data set 3, 6, 9, 12, 16, 20, 25, find the median minus the mean.",
+      "answerText": "-1",
+      "explanation": "The values are already ordered and there are seven of them, so the median is the fourth, 12. The mean is 91/7 = 13. The difference is -1.",
+      "tags": [
+        "Statistics"
+      ],
+      "shortcut": "With an odd count the median is a data point, not an average of two — read it straight off the middle.",
+      "trap": "Averaging the two middle values on an odd-sized set gives a different median and therefore a different difference."
+    },
+    "f1-sa-09": {
+      "id": "f1-sa-09",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Permutations & Combinations",
+      "difficulty": "exam-plus",
+      "prompt": "Find the coefficient of x⁷ in the expansion of (2 + x)¹⁰.",
+      "answerText": "960",
+      "explanation": "The x⁷ term is C(10, 3) · 2³ · x⁷. That is 120 × 8 = 960.",
+      "tags": [
+        "Permutations & Combinations"
+      ],
+      "shortcut": "For x⁷ the constant 2 is raised to the *remaining* power, 3. So the answer is C(10, 3) × 2³, with no full expansion.",
+      "trap": "Raising 2 to the 7th power instead of the 3rd gives 15360, which is the coefficient of x³ rather than x⁷."
+    },
+    "f1-sa-10": {
+      "id": "f1-sa-10",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Geometry",
+      "difficulty": "exam-plus",
+      "prompt": "A rectangle has one side 9 cm and a diagonal 15 cm. Find its perimeter in centimetres.",
+      "answerText": "42",
+      "explanation": "The other side is √(15² − 9²) = √(225 − 81) = √144 = 12. The perimeter is 2(9 + 12) = 42 cm.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Recognise the 9-12-15 triangle as three times 3-4-5 and skip the square root entirely.",
+      "trap": "Using the diagonal as a side gives 2(9 + 15) = 48, which mixes up the diagonal with the missing side."
+    },
+    "f1-sa-11": {
+      "id": "f1-sa-11",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "Two people's ages are in the ratio 5 : 7. Eight years from now the ratio will be 7 : 9. What is the younger person's age now?",
+      "answerText": "20",
+      "explanation": "Write the ages as 5k and 7k. The condition gives 9(5k + 8) = 7(7k + 8), so 45k + 72 = 49k + 56 and k = 4. The younger age is 5k = 20.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Cross-multiply the two ratios rather than solving for each age separately.",
+      "trap": "Applying the eight years to only one side, or to the ratio instead of the ages, breaks the equation before it is solved."
+    },
+    "f1-sa-12": {
+      "id": "f1-sa-12",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Algebra",
+      "difficulty": "exam-plus",
+      "prompt": "Simplify √(7 + 4√3) into the form √a + √b with a > b. Give the answer as √a + √b.",
+      "answerText": "2 + √3",
+      "explanation": "Look for m + n = 7 and 2√(mn) = 4√3, so mn = 12. The pair 4 and 3 fits, hence √(7 + 4√3) = √4 + √3 = 2 + √3.",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Match the rational part to m + n and the surd part to 2√(mn); the pair falls out at once.",
+      "trap": "Splitting 7 into 7 + 0 gives √7 + 0, which is not a surd simplification and does not reproduce 4√3."
+    },
+    "f1-sa-13": {
+      "id": "f1-sa-13",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Algebra",
+      "difficulty": "exam-plus",
+      "prompt": "Find the value of log₂3 × log₃4 × log₄8.",
+      "answerText": "3",
+      "explanation": "Convert everything to a common base: the expression becomes (ln3/ln2)(ln4/ln3)(ln8/ln4), and all the middle terms cancel, leaving ln8/ln2 = log₂8 = 3.",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "In a product of logs the intermediate bases cancel, so only the first base and the last argument survive: log₂8.",
+      "trap": "Multiplying the arguments (3 × 4 × 8) and the bases (2 × 3 × 4) ignores that these are logarithms, not fractions."
+    },
+    "f1-sa-14": {
+      "id": "f1-sa-14",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Arithmetic",
+      "difficulty": "exam-plus",
+      "prompt": "A car covers the first half of a journey at 30 km/h and the second half at 60 km/h. Find its average speed for the whole journey, in km/h.",
+      "answerText": "40",
+      "explanation": "For equal distances the average speed is the harmonic mean 2 × 30 × 60/(30 + 60) = 40 km/h.",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Equal distances means harmonic mean, not the arithmetic mean of 45.",
+      "trap": "Averaging the speeds to 45 km/h is the standard error — the slower half takes twice as long, so it dominates the average."
+    },
+    "f1-sa-15": {
+      "id": "f1-sa-15",
+      "section": "QA",
+      "qtype": "sa",
+      "topic": "Geometry",
+      "difficulty": "exam-plus",
+      "prompt": "In a circle of radius 13 cm, a chord is 24 cm long. Find the distance from the centre to the chord, in cm.",
+      "answerText": "5",
+      "explanation": "The perpendicular from the centre bisects the chord into two 12 cm halves. The right triangle has hypotenuse 13 and one leg 12, so the other leg is √(169 − 144) = 5 cm.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Halve the chord first, then use the 5-12-13 triple.",
+      "trap": "Using the full 24 cm as a leg leaves √(169 − 576), which is imaginary — the chord must be halved."
+    },
+    "f1-varc-01": {
+      "id": "f1-varc-01",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "exam-plus",
+      "prompt": "The \"asymmetry\" the author identifies in the first paragraph is that:",
+      "passage": "The case for the modern regulatory state rests on an asymmetry that its opponents rarely address: the costs of a market failure are usually concentrated and visible, while the costs of the regulation that prevents it are diffuse and invisible. When a bank collapses, the damage is immediate, identifiable and photogenic. When a rule quietly forbids a profitable transaction, no building burns; the loss is a counterfactual, and counterfactuals do not organise press conferences.\n\nThis asymmetry has a predictable consequence. Regulators accumulate mandates in proportion to the publicity that attaches to the disasters they are meant to prevent, not in proportion to the harm those disasters actually cause. Aviation safety, which is spectacular when it fails, is supervised with a rigour that few industries would tolerate. Consumer credit, whose failures are individually ruinous but statistically quiet, is supervised with far less. The allocation is not irrational so much as attentional: it tracks what Parliaments can be seen to care about.\n\nCritics of regulation often treat this as proof of regulatory capture, and sometimes they are right. But the attentional account predicts something that capture theory does not. Because salience is a property of failures rather than of firms, we should expect over-regulation of visible hazards and under-regulation of invisible ones *within the same industry*, and we should expect the pattern to shift when a previously invisible hazard becomes notorious. Thalidomide did not change the pharmaceutical industry's lobbying power; it changed what could no longer be discussed as a technical matter.\n\nIf that is right, then the familiar debate about the optimal *quantity* of regulation is somewhat beside the point. The interesting question is not how much regulation there is, but why the marginal rule so often protects against the failure that would be embarrassing rather than the failure that would be costly. Salience is a poor proxy for harm, and the gap between them is where the real inefficiency lives.",
+      "options": [
+        "regulators understand market failures better than the public does",
+        "banks cause more damage than regulators are able to prevent",
+        "the benefits of regulation are concentrated in a few industries",
+        "the costs of market failure are concentrated and visible while the costs of regulation are diffuse and invisible"
+      ],
+      "answer": 3,
+      "explanation": "The paragraph states the asymmetry directly: the costs of market failure are concentrated and visible, while the costs of the regulation that prevents it are diffuse and invisible. Option B is about knowledge, not cost visibility; C reverses the author's sympathy toward regulators; D inverts the two sides of the sentence.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Find the noun the metaphor is attached to: \"photogenic\" and \"no building burns\" both describe the visibility of costs.",
+      "trap": "D is tempting because the word 'concentrated' appears in the passage, but it is attached to the *failure* side, not the regulation side."
+    },
+    "f1-varc-02": {
+      "id": "f1-varc-02",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "exam-plus",
+      "prompt": "According to the second paragraph, the allocation of regulatory mandates is best described as:",
+      "passage": "The case for the modern regulatory state rests on an asymmetry that its opponents rarely address: the costs of a market failure are usually concentrated and visible, while the costs of the regulation that prevents it are diffuse and invisible. When a bank collapses, the damage is immediate, identifiable and photogenic. When a rule quietly forbids a profitable transaction, no building burns; the loss is a counterfactual, and counterfactuals do not organise press conferences.\n\nThis asymmetry has a predictable consequence. Regulators accumulate mandates in proportion to the publicity that attaches to the disasters they are meant to prevent, not in proportion to the harm those disasters actually cause. Aviation safety, which is spectacular when it fails, is supervised with a rigour that few industries would tolerate. Consumer credit, whose failures are individually ruinous but statistically quiet, is supervised with far less. The allocation is not irrational so much as attentional: it tracks what Parliaments can be seen to care about.\n\nCritics of regulation often treat this as proof of regulatory capture, and sometimes they are right. But the attentional account predicts something that capture theory does not. Because salience is a property of failures rather than of firms, we should expect over-regulation of visible hazards and under-regulation of invisible ones *within the same industry*, and we should expect the pattern to shift when a previously invisible hazard becomes notorious. Thalidomide did not change the pharmaceutical industry's lobbying power; it changed what could no longer be discussed as a technical matter.\n\nIf that is right, then the familiar debate about the optimal *quantity* of regulation is somewhat beside the point. The interesting question is not how much regulation there is, but why the marginal rule so often protects against the failure that would be embarrassing rather than the failure that would be costly. Salience is a poor proxy for harm, and the gap between them is where the real inefficiency lives.",
+      "options": [
+        "the result of deliberate collusion between regulators and industry",
+        "almost perfectly efficient in industries where failures are spectacular",
+        "rationally proportional to the harm each disaster causes",
+        "responsive to publicity rather than to the magnitude of harm, and therefore attentional rather than irrational"
+      ],
+      "answer": 3,
+      "explanation": "The author says mandates accumulate 'in proportion to the publicity that attaches to the disasters' rather than 'the harm those disasters actually cause', and calls the allocation 'not irrational so much as attentional'. A is what the author denies; C anticipates capture theory, which the author introduces only in the third paragraph and partly corrects; D overstates a contrast into an efficiency claim.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The sentence closes with \"not irrational so much as attentional\" — the answer has to carry that exact qualification.",
+      "trap": "D looks safe because heavy oversight of aviation is described favourably, but 'rigour' is not the same claim as 'efficiency'."
+    },
+    "f1-varc-03": {
+      "id": "f1-varc-03",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "exam-plus",
+      "prompt": "The author cites Thalidomide primarily to illustrate that:",
+      "passage": "The case for the modern regulatory state rests on an asymmetry that its opponents rarely address: the costs of a market failure are usually concentrated and visible, while the costs of the regulation that prevents it are diffuse and invisible. When a bank collapses, the damage is immediate, identifiable and photogenic. When a rule quietly forbids a profitable transaction, no building burns; the loss is a counterfactual, and counterfactuals do not organise press conferences.\n\nThis asymmetry has a predictable consequence. Regulators accumulate mandates in proportion to the publicity that attaches to the disasters they are meant to prevent, not in proportion to the harm those disasters actually cause. Aviation safety, which is spectacular when it fails, is supervised with a rigour that few industries would tolerate. Consumer credit, whose failures are individually ruinous but statistically quiet, is supervised with far less. The allocation is not irrational so much as attentional: it tracks what Parliaments can be seen to care about.\n\nCritics of regulation often treat this as proof of regulatory capture, and sometimes they are right. But the attentional account predicts something that capture theory does not. Because salience is a property of failures rather than of firms, we should expect over-regulation of visible hazards and under-regulation of invisible ones *within the same industry*, and we should expect the pattern to shift when a previously invisible hazard becomes notorious. Thalidomide did not change the pharmaceutical industry's lobbying power; it changed what could no longer be discussed as a technical matter.\n\nIf that is right, then the familiar debate about the optimal *quantity* of regulation is somewhat beside the point. The interesting question is not how much regulation there is, but why the marginal rule so often protects against the failure that would be embarrassing rather than the failure that would be costly. Salience is a poor proxy for harm, and the gap between them is where the real inefficiency lives.",
+      "options": [
+        "campaigns are an adequate substitute for evidence in setting regulatory policy",
+        "the pharmaceutical industry is unusually well organised politically",
+        "a change in the salience of a hazard can alter regulation even when the balance of lobbying power does not change",
+        "technical matters should be kept out of public discussion"
+      ],
+      "answer": 2,
+      "explanation": "The passage says Thalidomide 'did not change the pharmaceutical industry's lobbying power; it changed what could no longer be discussed as a technical matter' — the author's own contrast between unchanged power and changed salience. A is contradicted by that contrast; C reverses the causal direction; D is raised nowhere.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Read the semicolon. The author states the contrast explicitly: lobbying unchanged, discussion changed.",
+      "trap": "A is attractive precisely because lobbying power is mentioned, but the sentence exists to make the point that it did *not* change."
+    },
+    "f1-varc-04": {
+      "id": "f1-varc-04",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "exam-plus",
+      "prompt": "Which of the following would give the strongest support to the author's attentional account?",
+      "passage": "The case for the modern regulatory state rests on an asymmetry that its opponents rarely address: the costs of a market failure are usually concentrated and visible, while the costs of the regulation that prevents it are diffuse and invisible. When a bank collapses, the damage is immediate, identifiable and photogenic. When a rule quietly forbids a profitable transaction, no building burns; the loss is a counterfactual, and counterfactuals do not organise press conferences.\n\nThis asymmetry has a predictable consequence. Regulators accumulate mandates in proportion to the publicity that attaches to the disasters they are meant to prevent, not in proportion to the harm those disasters actually cause. Aviation safety, which is spectacular when it fails, is supervised with a rigour that few industries would tolerate. Consumer credit, whose failures are individually ruinous but statistically quiet, is supervised with far less. The allocation is not irrational so much as attentional: it tracks what Parliaments can be seen to care about.\n\nCritics of regulation often treat this as proof of regulatory capture, and sometimes they are right. But the attentional account predicts something that capture theory does not. Because salience is a property of failures rather than of firms, we should expect over-regulation of visible hazards and under-regulation of invisible ones *within the same industry*, and we should expect the pattern to shift when a previously invisible hazard becomes notorious. Thalidomide did not change the pharmaceutical industry's lobbying power; it changed what could no longer be discussed as a technical matter.\n\nIf that is right, then the familiar debate about the optimal *quantity* of regulation is somewhat beside the point. The interesting question is not how much regulation there is, but why the marginal rule so often protects against the failure that would be embarrassing rather than the failure that would be costly. Salience is a poor proxy for harm, and the gap between them is where the real inefficiency lives.",
+      "options": [
+        "An agency that regulates aviation and consumer credit is staffed mainly by former aviation executives",
+        "Within one industry, a hazard that becomes highly publicised grows more heavily regulated, while a statistically larger hazard attracting no coverage grows no more heavily regulated",
+        "Industries with greater lobbying expenditure receive less regulation overall",
+        "Regulated industries are more profitable than unregulated competitors in the same sector"
+      ],
+      "answer": 1,
+      "explanation": "The account predicts over-regulation of visibly salient hazards and under-regulation of invisible ones 'within the same industry', and predicts the pattern shifts when an invisible hazard becomes notorious. Option B tests exactly those two predictions while holding industry constant, which is the discriminating design the passage sets up. A and C test capture theory, which the author explicitly contrasts with his account; D is irrelevant to salience.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The passage tells you the difference it claims over capture theory — a within-industry split by salience. Pick the option that tests that split.",
+      "trap": "A and C look like evidence *against* regulators, which readers may mistake for support for the author; but the author's claim is about salience, not about the composition of agencies."
+    },
+    "f1-varc-05": {
+      "id": "f1-varc-05",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "exam-plus",
+      "prompt": "The phrase \"counterfactuals do not organise press conferences\" is used to:",
+      "passage": "The case for the modern regulatory state rests on an asymmetry that its opponents rarely address: the costs of a market failure are usually concentrated and visible, while the costs of the regulation that prevents it are diffuse and invisible. When a bank collapses, the damage is immediate, identifiable and photogenic. When a rule quietly forbids a profitable transaction, no building burns; the loss is a counterfactual, and counterfactuals do not organise press conferences.\n\nThis asymmetry has a predictable consequence. Regulators accumulate mandates in proportion to the publicity that attaches to the disasters they are meant to prevent, not in proportion to the harm those disasters actually cause. Aviation safety, which is spectacular when it fails, is supervised with a rigour that few industries would tolerate. Consumer credit, whose failures are individually ruinous but statistically quiet, is supervised with far less. The allocation is not irrational so much as attentional: it tracks what Parliaments can be seen to care about.\n\nCritics of regulation often treat this as proof of regulatory capture, and sometimes they are right. But the attentional account predicts something that capture theory does not. Because salience is a property of failures rather than of firms, we should expect over-regulation of visible hazards and under-regulation of invisible ones *within the same industry*, and we should expect the pattern to shift when a previously invisible hazard becomes notorious. Thalidomide did not change the pharmaceutical industry's lobbying power; it changed what could no longer be discussed as a technical matter.\n\nIf that is right, then the familiar debate about the optimal *quantity* of regulation is somewhat beside the point. The interesting question is not how much regulation there is, but why the marginal rule so often protects against the failure that would be embarrassing rather than the failure that would be costly. Salience is a poor proxy for harm, and the gap between them is where the real inefficiency lives.",
+      "options": [
+        "argue that journalists systematically misunderstand economics",
+        "assert that regulatory losses never occur in practice",
+        "suggest that press conferences are an unreliable source of statistics",
+        "claim that forgone profits are politically unrepresented, in a vivid rather than literal way"
+      ],
+      "answer": 3,
+      "explanation": "The image supports the prior claim that the costs of regulation are 'diffuse and invisible': a counterfactual loss has no natural political constituency, so it is not voiced. The line is rhetorical, not a literal claim about the press. B and D make it a comment on journalism; C denies the existence of the losses the sentence is explaining.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Track what the metaphor is standing in for: the previous clause already states the literal point about invisibility.",
+      "trap": "D is a literal reading of 'press conferences' and fails because the author is describing why a cost is not voiced, not how statistics are gathered."
+    },
+    "f1-varc-06": {
+      "id": "f1-varc-06",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "exam-plus",
+      "prompt": "The author's attitude toward the debate about the optimal quantity of regulation is best described as:",
+      "passage": "The case for the modern regulatory state rests on an asymmetry that its opponents rarely address: the costs of a market failure are usually concentrated and visible, while the costs of the regulation that prevents it are diffuse and invisible. When a bank collapses, the damage is immediate, identifiable and photogenic. When a rule quietly forbids a profitable transaction, no building burns; the loss is a counterfactual, and counterfactuals do not organise press conferences.\n\nThis asymmetry has a predictable consequence. Regulators accumulate mandates in proportion to the publicity that attaches to the disasters they are meant to prevent, not in proportion to the harm those disasters actually cause. Aviation safety, which is spectacular when it fails, is supervised with a rigour that few industries would tolerate. Consumer credit, whose failures are individually ruinous but statistically quiet, is supervised with far less. The allocation is not irrational so much as attentional: it tracks what Parliaments can be seen to care about.\n\nCritics of regulation often treat this as proof of regulatory capture, and sometimes they are right. But the attentional account predicts something that capture theory does not. Because salience is a property of failures rather than of firms, we should expect over-regulation of visible hazards and under-regulation of invisible ones *within the same industry*, and we should expect the pattern to shift when a previously invisible hazard becomes notorious. Thalidomide did not change the pharmaceutical industry's lobbying power; it changed what could no longer be discussed as a technical matter.\n\nIf that is right, then the familiar debate about the optimal *quantity* of regulation is somewhat beside the point. The interesting question is not how much regulation there is, but why the marginal rule so often protects against the failure that would be embarrassing rather than the failure that would be costly. Salience is a poor proxy for harm, and the gap between them is where the real inefficiency lives.",
+      "options": [
+        "a judgment that the debate is targeted at the wrong variable",
+        "complete indifference to questions of regulatory design",
+        "committed advocacy for substantially less regulation",
+        "committed advocacy for substantially more regulation"
+      ],
+      "answer": 0,
+      "explanation": "The author calls the question of quantity 'somewhat beside the point' and redirects attention to 'why the marginal rule' protects the wrong failure — a critique of the variable being optimised, not a position on which level of regulation is correct. A and B are the positions the author is stepping around; D overstates critique into indifference, which the final two sentences refute.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The phrase \"beside the point\" plus an immediate restatement — \"not how much ... but why\" — gives you the answer shape.",
+      "trap": "Because the author says regulation is misallocated, readers infer a preference for less of it; the text offers no direction, only a change of variable."
+    },
+    "f1-varc-07": {
+      "id": "f1-varc-07",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "exam-plus",
+      "prompt": "The assumption the author attributes to twentieth-century historians of science is that:",
+      "passage": "For most of the twentieth century the history of science was written as a history of ideas, and ideas were treated as things that travelled well. A theory was discovered in one place and, if it was true, eventually found its way everywhere; the interesting questions concerned the theory, not the road. This assumption was convenient because it made intellectual history continuous with philosophy, and it was flattering because it implied that the community of scholars had always been, in principle, a single community.\n\nThe trouble is that the evidence for diffusion is thinner than the assumption requires. When historians began to trace specific claims through specific archives, they kept finding the same pattern: a result announced in one centre, a second centre independently deriving something adjacent, and then a decade or more of mutual non-citation. What looked like a river of influence was often a set of islands unconnected by any navigable channel, with occasional messages that were misread when they arrived.\n\nOne response is to insist that these were not genuine failures of communication because the ideas were, after all, eventually combined. But eventual combination is a weak criterion, and it is exactly the criterion that the assumption of easy travel smuggles in. If two traditions converge only after forty years, the delay is a fact about the intellectual economy worth explaining, not a rounding error to be set aside once the diagram joins up.\n\nThe more interesting consequence is methodological. If knowledge travels badly and unevenly, then the explanatory work belongs to the means of travel: journals, translations, correspondence, the movements of people. These are usually catalogued as infrastructure, subordinate to the ideas they convey. On the island view they are the substance of the story, and the history of science becomes a chapter of the history of institutions rather than of philosophy.",
+      "options": [
+        "philosophy and the history of science should be separate disciplines",
+        "scientific theories are true only if they travel well",
+        "the interesting questions concern how ideas travel rather than the ideas themselves",
+        "a true idea will eventually become known everywhere, so the route matters less than the result"
+      ],
+      "answer": 3,
+      "explanation": "The first paragraph describes ideas 'that travelled well', a theory that 'found its way everywhere' if true, and a history that concerned 'the theory, not the road'. Option C restates that combination. B inverts the author's own claim about what was interesting; A confuses a property of the assumption with the assumption itself; D reverses the closeness to philosophy the passage describes.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The first paragraph names what was *not* interesting — \"not the road\". The assumption is therefore about the road being unimportant.",
+      "trap": "B is a near-verbatim echo of the passage, but the passage says historians cared about the theory *rather than* the travel."
+    },
+    "f1-varc-08": {
+      "id": "f1-varc-08",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "exam-plus",
+      "prompt": "The \"islands unconnected by any navigable channel\" image is used to describe:",
+      "passage": "For most of the twentieth century the history of science was written as a history of ideas, and ideas were treated as things that travelled well. A theory was discovered in one place and, if it was true, eventually found its way everywhere; the interesting questions concerned the theory, not the road. This assumption was convenient because it made intellectual history continuous with philosophy, and it was flattering because it implied that the community of scholars had always been, in principle, a single community.\n\nThe trouble is that the evidence for diffusion is thinner than the assumption requires. When historians began to trace specific claims through specific archives, they kept finding the same pattern: a result announced in one centre, a second centre independently deriving something adjacent, and then a decade or more of mutual non-citation. What looked like a river of influence was often a set of islands unconnected by any navigable channel, with occasional messages that were misread when they arrived.\n\nOne response is to insist that these were not genuine failures of communication because the ideas were, after all, eventually combined. But eventual combination is a weak criterion, and it is exactly the criterion that the assumption of easy travel smuggles in. If two traditions converge only after forty years, the delay is a fact about the intellectual economy worth explaining, not a rounding error to be set aside once the diagram joins up.\n\nThe more interesting consequence is methodological. If knowledge travels badly and unevenly, then the explanatory work belongs to the means of travel: journals, translations, correspondence, the movements of people. These are usually catalogued as infrastructure, subordinate to the ideas they convey. On the island view they are the substance of the story, and the history of science becomes a chapter of the history of institutions rather than of philosophy.",
+      "options": [
+        "research centres that were geographically isolated and could not communicate",
+        "traditions that were mutually unintelligible because they used different languages",
+        "results reached independently whose connection is inferred after the fact rather than evidenced",
+        "publications that were suppressed and later rediscovered"
+      ],
+      "answer": 2,
+      "explanation": "The image contrasts with a 'river of influence'. The islands are centres that arrived at adjacent results separately, with 'a decade or more of mutual non-citation' — connection is asserted by the historian, not demonstrated by the record. A and B supply concrete causes (isolation, language) that the passage does not give; D introduces suppression, which never appears.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The sentence immediately before supplies the literal content: independent derivation, mutual non-citation, misread messages.",
+      "trap": "A reads the metaphor too physically. The passage is about citation records, not about the physical remoteness of the centres."
+    },
+    "f1-varc-09": {
+      "id": "f1-varc-09",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "exam-plus",
+      "prompt": "The author calls \"eventual combination\" a weak criterion because:",
+      "passage": "For most of the twentieth century the history of science was written as a history of ideas, and ideas were treated as things that travelled well. A theory was discovered in one place and, if it was true, eventually found its way everywhere; the interesting questions concerned the theory, not the road. This assumption was convenient because it made intellectual history continuous with philosophy, and it was flattering because it implied that the community of scholars had always been, in principle, a single community.\n\nThe trouble is that the evidence for diffusion is thinner than the assumption requires. When historians began to trace specific claims through specific archives, they kept finding the same pattern: a result announced in one centre, a second centre independently deriving something adjacent, and then a decade or more of mutual non-citation. What looked like a river of influence was often a set of islands unconnected by any navigable channel, with occasional messages that were misread when they arrived.\n\nOne response is to insist that these were not genuine failures of communication because the ideas were, after all, eventually combined. But eventual combination is a weak criterion, and it is exactly the criterion that the assumption of easy travel smuggles in. If two traditions converge only after forty years, the delay is a fact about the intellectual economy worth explaining, not a rounding error to be set aside once the diagram joins up.\n\nThe more interesting consequence is methodological. If knowledge travels badly and unevenly, then the explanatory work belongs to the means of travel: journals, translations, correspondence, the movements of people. These are usually catalogued as infrastructure, subordinate to the ideas they convey. On the island view they are the substance of the story, and the history of science becomes a chapter of the history of institutions rather than of philosophy.",
+      "options": [
+        "combination of ideas is rarely possible across traditions",
+        "it is impossible to establish when combination occurred",
+        "most scientific ideas are never combined at all",
+        "it concedes the conclusion by treating convergence as evidence of travel that the records do not show"
+      ],
+      "answer": 3,
+      "explanation": "The author says the criterion is 'exactly the criterion that the assumption of easy travel smuggles in' — using convergence to prove travel assumes what it should prove, and the decades of delay are then set aside rather than explained. B, C and D all make empirical claims the author does not make; the objection is to the logic of the criterion.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The sentence with \"smuggles in\" is the diagnosis: the criterion presumes the phenomenon.",
+      "trap": "C sounds like a methodological caveat the author might accept, but his objection is not that dating is hard — it is that delay is a datum, not noise."
+    },
+    "f1-varc-10": {
+      "id": "f1-varc-10",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "exam-plus",
+      "prompt": "According to the final paragraph, the main consequence of the island view is that:",
+      "passage": "For most of the twentieth century the history of science was written as a history of ideas, and ideas were treated as things that travelled well. A theory was discovered in one place and, if it was true, eventually found its way everywhere; the interesting questions concerned the theory, not the road. This assumption was convenient because it made intellectual history continuous with philosophy, and it was flattering because it implied that the community of scholars had always been, in principle, a single community.\n\nThe trouble is that the evidence for diffusion is thinner than the assumption requires. When historians began to trace specific claims through specific archives, they kept finding the same pattern: a result announced in one centre, a second centre independently deriving something adjacent, and then a decade or more of mutual non-citation. What looked like a river of influence was often a set of islands unconnected by any navigable channel, with occasional messages that were misread when they arrived.\n\nOne response is to insist that these were not genuine failures of communication because the ideas were, after all, eventually combined. But eventual combination is a weak criterion, and it is exactly the criterion that the assumption of easy travel smuggles in. If two traditions converge only after forty years, the delay is a fact about the intellectual economy worth explaining, not a rounding error to be set aside once the diagram joins up.\n\nThe more interesting consequence is methodological. If knowledge travels badly and unevenly, then the explanatory work belongs to the means of travel: journals, translations, correspondence, the movements of people. These are usually catalogued as infrastructure, subordinate to the ideas they convey. On the island view they are the substance of the story, and the history of science becomes a chapter of the history of institutions rather than of philosophy.",
+      "options": [
+        "ideas cease to be relevant to the history of science",
+        "institutional histories should replace the study of specific claims",
+        "the history of science should be reclassified as a branch of philosophy",
+        "journals, translations, correspondence and the movement of people become the explanatory substance of the field"
+      ],
+      "answer": 3,
+      "explanation": "The passage says that if knowledge travels badly, 'the explanatory work belongs to the means of travel' — journals, translations, correspondence, movements of people — and that these cease to be subordinate infrastructure. A reverses the reclassification; C and D overstate: the passage relocates explanatory weight, it does not discard ideas or specific claims.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Look for the list of nouns in the last paragraph: those are the new explanatory substance.",
+      "trap": "C is a common over-reading of 'substance of the story'; the author adds a chapter to institutional history, he does not delete the ideas."
+    },
+    "f1-varc-11": {
+      "id": "f1-varc-11",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "exam-plus",
+      "prompt": "Which of the following is an assumption the author relies on in the second paragraph?",
+      "passage": "For most of the twentieth century the history of science was written as a history of ideas, and ideas were treated as things that travelled well. A theory was discovered in one place and, if it was true, eventually found its way everywhere; the interesting questions concerned the theory, not the road. This assumption was convenient because it made intellectual history continuous with philosophy, and it was flattering because it implied that the community of scholars had always been, in principle, a single community.\n\nThe trouble is that the evidence for diffusion is thinner than the assumption requires. When historians began to trace specific claims through specific archives, they kept finding the same pattern: a result announced in one centre, a second centre independently deriving something adjacent, and then a decade or more of mutual non-citation. What looked like a river of influence was often a set of islands unconnected by any navigable channel, with occasional messages that were misread when they arrived.\n\nOne response is to insist that these were not genuine failures of communication because the ideas were, after all, eventually combined. But eventual combination is a weak criterion, and it is exactly the criterion that the assumption of easy travel smuggles in. If two traditions converge only after forty years, the delay is a fact about the intellectual economy worth explaining, not a rounding error to be set aside once the diagram joins up.\n\nThe more interesting consequence is methodological. If knowledge travels badly and unevenly, then the explanatory work belongs to the means of travel: journals, translations, correspondence, the movements of people. These are usually catalogued as infrastructure, subordinate to the ideas they convey. On the island view they are the substance of the story, and the history of science becomes a chapter of the history of institutions rather than of philosophy.",
+      "options": [
+        "All scientific progress consists of the arrival of adjacent results",
+        "Absence of citation indicates absence of influence",
+        "Historians can reliably distinguish an independently derived result from a copied one",
+        "Archives are complete enough to establish the absence of any communication"
+      ],
+      "answer": 1,
+      "explanation": "The argument that the islands were unconnected turns on 'mutual non-citation', which only supports the conclusion if citation is a reasonable proxy for influence. That is an assumption, and it is doing all the work. B is what the argument claims to establish rather than assume; C is far stronger than needed; D is a generalisation nothing in the passage requires.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Ask what has to be true for the citation record to count as evidence at all.",
+      "trap": "B looks like a fair statement of what the author does, but it is the conclusion the archive evidence is being used to reach, not a premise."
+    },
+    "f1-varc-12": {
+      "id": "f1-varc-12",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "exam-plus",
+      "prompt": "The author's tone toward the older historiography is best characterised as:",
+      "passage": "For most of the twentieth century the history of science was written as a history of ideas, and ideas were treated as things that travelled well. A theory was discovered in one place and, if it was true, eventually found its way everywhere; the interesting questions concerned the theory, not the road. This assumption was convenient because it made intellectual history continuous with philosophy, and it was flattering because it implied that the community of scholars had always been, in principle, a single community.\n\nThe trouble is that the evidence for diffusion is thinner than the assumption requires. When historians began to trace specific claims through specific archives, they kept finding the same pattern: a result announced in one centre, a second centre independently deriving something adjacent, and then a decade or more of mutual non-citation. What looked like a river of influence was often a set of islands unconnected by any navigable channel, with occasional messages that were misread when they arrived.\n\nOne response is to insist that these were not genuine failures of communication because the ideas were, after all, eventually combined. But eventual combination is a weak criterion, and it is exactly the criterion that the assumption of easy travel smuggles in. If two traditions converge only after forty years, the delay is a fact about the intellectual economy worth explaining, not a rounding error to be set aside once the diagram joins up.\n\nThe more interesting consequence is methodological. If knowledge travels badly and unevenly, then the explanatory work belongs to the means of travel: journals, translations, correspondence, the movements of people. These are usually catalogued as infrastructure, subordinate to the ideas they convey. On the island view they are the substance of the story, and the history of science becomes a chapter of the history of institutions rather than of philosophy.",
+      "options": [
+        "openly contemptuous",
+        "measuredly critical, granting its appeal before disputing its evidence",
+        "neutral, accepting its conclusions while questioning its methods",
+        "reverent, treating its assumptions as productive"
+      ],
+      "answer": 1,
+      "explanation": "The author calls the old assumption 'convenient' and 'flattering' — acknowledging its attractions — before observing that 'the evidence for diffusion is thinner than the assumption requires'. That is measured critique. A and D misstate the register; C is wrong because the conclusions are precisely what is under attack.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Two adjectives carry the whole tone: \"convenient\" and \"flattering\". Neither is neutral, neither is hostile.",
+      "trap": "C looks temperate because the author concedes appeal, but conceding *why* a view was attractive is not accepting the view."
+    },
+    "f1-varc-13": {
+      "id": "f1-varc-13",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "exam-plus",
+      "prompt": "Identify the grammatically correct sentence.",
+      "options": [
+        "Neither the director nor the analysts were willing to comment on the revised projections.",
+        "Neither the director nor the analysts is willing to comment on the revised projections.",
+        "Neither the director nor the analysts has been willing to comment on the revised projections.",
+        "Neither the director nor the analysts was willing to comment on the revised projections."
+      ],
+      "answer": 0,
+      "explanation": "With 'neither ... nor', the verb agrees with the nearer subject. Here the nearer subject is the plural 'analysts', so the plural 'were' is required. A uses 'was' and C uses 'is', both agreeing with 'director'; D uses 'has been', which is singular.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "Locate the subject closest to the verb and make the verb agree with it.",
+      "trap": "Many writers agree with the first subject because it feels more prominent; the proximity rule, not prominence, governs."
+    },
+    "f1-varc-14": {
+      "id": "f1-varc-14",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "exam-plus",
+      "prompt": "Identify the sentence containing a misplaced modifier.",
+      "options": [
+        "Covered in dust after the excavation, the curator examined the manuscript.",
+        "To verify the readings, the technician recalibrated the instrument.",
+        "Walking along the embankment, we saw the old lighthouse.",
+        "Having completed the survey, the team submitted its report."
+      ],
+      "answer": 0,
+      "explanation": "In C the modifier 'covered in dust' sits next to 'the curator' and so describes the curator rather than the manuscript; the manuscript is what was covered in dust. A, B and D all attach their modifiers to the right subject.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "Read the opening phrase, then ask who or what it describes; if the answer is not the noun that follows it, the modifier has slipped.",
+      "trap": "A and B look riskier because they open with a participle, but each does describe the subject that follows."
+    },
+    "f1-varc-15": {
+      "id": "f1-varc-15",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "exam-plus",
+      "prompt": "Identify the grammatical error in the sentence: 'The committee has yet to decide whether it will adopt the new rules, and neither the chairperson nor the members has issued a statement.'",
+      "options": [
+        "The sentence contains no error",
+        "'yet to decide' should be 'decided yet'",
+        "'has issued' should be 'have issued' because the nearer subject of the 'nor' pair is plural",
+        "'whether' should be 'if'"
+      ],
+      "answer": 2,
+      "explanation": "The 'neither ... nor' construction takes a verb agreeing with the nearer subject, which is 'members' — plural — so 'have issued' is required. A misreads a perfectly standard idiom; C is a matter of style, and 'whether' is the safer choice with a formal alternative, not an error.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "Check the second pronoun pair first: 'neither ... nor' plus a plural nearer subject is the classic singular/plural fault.",
+      "trap": "A is attractive because 'has yet to decide' sounds awkward, but it is standard usage; the fault lies later in the sentence."
+    },
+    "f1-varc-16": {
+      "id": "f1-varc-16",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "exam-plus",
+      "prompt": "Choose the version that is grammatically correct.",
+      "options": [
+        "The number of applicants have risen sharply, and a large amount of them lack relevant experience.",
+        "The number of applicants has risen sharply, and a large number of them lack relevant experience.",
+        "The number of applicants has risen sharply, and a large amount of them lack relevant experience.",
+        "The numbers of applicants has risen sharply, and a large amount of them lacks relevant experience."
+      ],
+      "answer": 1,
+      "explanation": "'The number' is the singular subject, so it takes 'has'; 'a large number of them' takes a plural verb, 'lack'. A fails on both counts ('have', and 'amount' for countables); C keeps 'amount'; D pairs a plural subject with a singular verb and misuses 'amount' twice.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "'Number' counts, 'amount' measures. Any option that says 'amount of applicants' is out.",
+      "trap": "'A large amount of' is extremely common in speech, which makes C feel correct; for countable nouns the form is 'a large number of'."
+    },
+    "f1-varc-17": {
+      "id": "f1-varc-17",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "exam-plus",
+      "prompt": "Choose the word most nearly OPPOSITE in meaning to 'desultory'.",
+      "options": [
+        "rambling",
+        "half-hearted",
+        "sporadic",
+        "methodical"
+      ],
+      "answer": 3,
+      "explanation": "'Desultory' means lacking a plan or purpose, skipping from one thing to another. The opposite is 'methodical' — following a settled order. 'Rambling', 'half-hearted' and 'sporadic' all sit on the same side as 'desultory'.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "Build the meaning from the Latin image of a rider leaping between horses: no fixed course. The antonym must be about orderly sequence.",
+      "trap": "'Sporadic' is tempting because frequent and erratic feel similar in practice, but both words describe irregularity rather than order."
+    },
+    "f1-varc-18": {
+      "id": "f1-varc-18",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "exam-plus",
+      "prompt": "Choose the word most nearly SIMILAR in meaning to 'obdurate'.",
+      "options": [
+        "transparent",
+        "hesitant",
+        "stubborn",
+        "obedient"
+      ],
+      "answer": 2,
+      "explanation": "'Obdurate' means stubbornly refusing to change one's opinion — hardened against persuasion. 'Stubborn' is the direct synonym. 'Obedient' is its opposite, 'transparent' refers to clarity, and 'hesitant' to uncertainty rather than fixedness.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "The root -dur- (hard, as in 'durable') tells you the sense is hardened or unyielding.",
+      "trap": "'Obedient' shares the opening letters ob-, which is a visual echo and not a semantic one."
+    },
+    "f1-varc-19": {
+      "id": "f1-varc-19",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "exam-plus",
+      "prompt": "Choose the word most nearly OPPOSITE in meaning to 'ephemeral'.",
+      "options": [
+        "artificial",
+        "enduring",
+        "fleeting",
+        "delicate"
+      ],
+      "answer": 1,
+      "explanation": "'Ephemeral' means lasting a very short time. Its opposite is 'enduring'. 'Fleeting' is a synonym, not an antonym; 'delicate' concerns fragility, not duration; 'artificial' concerns origin.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "Ephemera is the Greek word for a day — anything lasting one day. The antonym has to do with duration.",
+      "trap": "'Delicate' often accompanies things that do not last, but fragility and brevity are different properties."
+    },
+    "f1-varc-20": {
+      "id": "f1-varc-20",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "exam-plus",
+      "prompt": "In the sentence 'The auditor's findings were anything but sanguine', the word 'sanguine' means:",
+      "options": [
+        "optimistic",
+        "bloodthirsty",
+        "thorough",
+        "irrelevant"
+      ],
+      "answer": 0,
+      "explanation": "'Sanguine' in modern usage means cheerfully optimistic, so 'anything but sanguine' means decidedly pessimistic. 'Bloodthirsty' reaches for the Latin root sanguis (blood) and lands on an obsolete sense. 'Thorough' and 'irrelevant' are unrelated in meaning.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "The modern default for 'sanguine' is optimism; use the root only when the context is explicitly about the old humoral sense.",
+      "trap": "The blood root invites 'bloodthirsty', which is etymologically visible but not the sense in any modern sentence."
+    },
+    "f1-varc-21": {
+      "id": "f1-varc-21",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "exam-plus",
+      "prompt": "Choose the correct idiom to complete the sentence: 'The two departments had been ______ for months, neither willing to concede the point.'",
+      "options": [
+        "at daggers drawn",
+        "at a loose end",
+        "at cross purposes",
+        "at sixes and sevens"
+      ],
+      "answer": 0,
+      "explanation": "'At daggers drawn' means in a state of open hostility, which the clause 'neither willing to concede' confirms. 'At sixes and sevens' means in disorder; 'at a loose end' means idle; 'at cross purposes' means misunderstanding one another rather than being hostile.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "Match the idiom to the emotion in the second clause: refusal to concede is hostility, not confusion.",
+      "trap": "'At cross purposes' sounds adversarial but describes mutual misunderstanding, and there is no misunderstanding in the sentence."
+    },
+    "f1-varc-22": {
+      "id": "f1-varc-22",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "exam-plus",
+      "prompt": "Which sentence uses the idiom correctly?",
+      "options": [
+        "The minister decided to bite the bullet and enjoy the celebrations.",
+        "The minister decided to bite the bullet and hand over the funds without delay.",
+        "The minister decided to bite the bullet and postpone the announcement indefinitely.",
+        "The minister decided to bite the bullet and defend a policy he privately disliked."
+      ],
+      "answer": 3,
+      "explanation": "'To bite the bullet' means to endure something painful or unwelcome that cannot be avoided. Option B fits: defending a disliked policy is the unpleasant but necessary act. A describes avoidance, C a pleasure, D a straightforward action with nothing to endure.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "The idiom carries forced endurance; the correct sentence must contain something dislikable being faced.",
+      "trap": "D is superficially administrative and plausible, but handing over funds cheerfully is not what 'biting the bullet' denotes."
+    },
+    "f1-varc-23": {
+      "id": "f1-varc-23",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "exam-plus",
+      "prompt": "The phrase 'to gild the lily' is closest in meaning to:",
+      "options": [
+        "to spend lavishly on a worthless object",
+        "to embellish something already adequate and so spoil it",
+        "to conceal a defect behind decoration",
+        "to honour a person beyond their deserts"
+      ],
+      "answer": 1,
+      "explanation": "The idiom warns against adding ornament to something already good, suggesting the addition is redundant and may detract. Option A captures both redundancy and damage. B implies a defect is being hidden, which the idiom does not; C and D concern honour and expenditure.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "The original image — painting a flower that is already perfect — is the meaning: needless improvement.",
+      "trap": "B feels close because the result is negative, but 'gilding' is about superfluous beauty, not concealment."
+    },
+    "f1-varc-24": {
+      "id": "f1-varc-24",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "Arrange the following four sentences into a coherent paragraph.\n\nP. Yet the measurement itself is usually taken for granted.\nQ. Modern economics rests on an enormous infrastructure of statistical collection.\nR. Without it, the aggregates that dominate policy discussion would simply not exist.\nS. Scholars have studied the concepts and the models far more than the machinery that supplies their inputs.",
+      "options": [
+        "QPRS",
+        "QSRP",
+        "QSPR",
+        "QPSR"
+      ],
+      "answer": 0,
+      "explanation": "Q opens with the general claim. P supplies the contrast ('Yet ... taken for granted'). R supports P by explaining what is at stake, and S extends R by naming who has overlooked it. Option QPRS runs that chain. QSRP breaks the P–R link, QSPR puts the consequence (R) after the scholars' neglect (S), and QPSR separates P from its supporting reason.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "Anchor on the contrast word 'Yet' (P) — it must follow the statement it contradicts, so P comes second.",
+      "trap": "S reads as a natural opening of a discussion of scholarship, but it depends on the neglect established in P."
+    },
+    "f1-varc-25": {
+      "id": "f1-varc-25",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "Arrange the following four sentences into a coherent paragraph.\n\nP. The correction came not from theory but from a single badly designed experiment.\nQ. By the 1970s the prevailing view was that the effect was real and well understood.\nR. Within a decade the original findings had collapsed entirely.\nS. Its results were so awkward that several laboratories repeated it within months.",
+      "options": [
+        "QSPR",
+        "QRSP",
+        "PQRS",
+        "QPSR"
+      ],
+      "answer": 3,
+      "explanation": "Q sets the state of opinion. P introduces the reversal and identifies its source. S explains why the experiment was decisive so quickly, and R gives the outcome. QPSR follows that causal chain. QSPR makes S depend on an unstated experiment; QRSP puts the collapse before its cause; PQRS opens mid-argument.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The pronoun 'Its' in S must refer to 'a single badly designed experiment' in P, so S follows P immediately.",
+      "trap": "R reads like the natural sentence after Q because both describe the state of the field, but the collapse needs its cause first."
+    },
+    "f1-varc-26": {
+      "id": "f1-varc-26",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "Arrange the following four sentences into a coherent paragraph.\n\nP. Museums, by contrast, have long insisted on the opposite.\nQ. Scientific instruments are repaired, recalibrated and often rebuilt.\nR. The result is that a working object and its museum counterpart can differ considerably.\nS. What visitors see is generally the object as it was at the moment of acquisition.",
+      "options": [
+        "PQSR",
+        "PSQR",
+        "QPSR",
+        "QSPR"
+      ],
+      "answer": 2,
+      "explanation": "Q states how instruments behave in use. P introduces the contrast with museums, and S specifies what museums do, which is the thing contrasted. R draws the consequence. QPSR is the only order that keeps the contrastive pair P–S together. QSPR puts the museum's practice before the contrast is announced.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "'By contrast' in P needs a preceding state — that is Q — and the sentence that follows P should say what museums actually insist on.",
+      "trap": "QSPR looks smoother because S elaborates on museums directly, but then 'by contrast' has nothing yet to contrast with."
+    },
+    "f1-varc-27": {
+      "id": "f1-varc-27",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "exam-plus",
+      "prompt": "A hospital found that patients admitted on weekends had higher mortality than those admitted on weekdays. It concluded that weekend staffing was inadequate.\n\nWhich of the following, if true, most weakens the conclusion?",
+      "options": [
+        "The hospital has fewer beds available on weekends",
+        "Weekend admissions include a higher share of emergency cases, which are more severe on arrival than scheduled weekday admissions",
+        "Weekend shifts are staffed by more junior doctors than weekday shifts",
+        "Mortality rates at the hospital have fallen over the past decade"
+      ],
+      "answer": 1,
+      "explanation": "The argument treats the timing of admission as the cause of the mortality gap. If weekend admissions are systematically sicker on arrival, severity explains the gap and staffing need not. Option B strengthens the conclusion by supporting the staffing complaint; C is a trend that says nothing about the weekend gap; D concerns capacity, not the severity mix.",
+      "tags": [
+        "Critical Reasoning"
+      ],
+      "shortcut": "Look for the alternative explanation of the same data — a confounder that differs between the two groups.",
+      "trap": "B feels like a criticism of the hospital and therefore like a weakening, but it supplies exactly the mechanism the conclusion asserts."
+    },
+    "f1-varc-28": {
+      "id": "f1-varc-28",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "exam-plus",
+      "prompt": "A city introduced a congestion charge and traffic volumes fell by 18% in the first year. Officials concluded the charge caused the fall.\n\nWhich of the following is the most useful additional evidence for testing that claim?",
+      "options": [
+        "Traffic volumes in comparable cities without a charge over the same year",
+        "The revenue collected from the charge over the same year",
+        "The proportion of residents who supported the charge before it was introduced",
+        "The number of parking spaces removed in the city centre that year"
+      ],
+      "answer": 0,
+      "explanation": "A before-and-after drop cannot establish causation without a counterfactual. Traffic volumes in comparable cities supply the control: if they also fell, the charge is not the explanation. B measures revenue rather than cause; C measures opinion; D identifies a confounding factor but only one, and without comparison it cannot separate its effect from the charge's.",
+      "tags": [
+        "Critical Reasoning"
+      ],
+      "shortcut": "The argument is a before-and-after claim, so the missing ingredient is a control group.",
+      "trap": "D is genuinely relevant, but the question asks for the most useful test — a comparison group tests the whole claim at once."
+    },
+    "f1-varc-29": {
+      "id": "f1-varc-29",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "exam-plus",
+      "prompt": "Read the argument:\n\n'Every published study of the supplement has found a benefit. Therefore the supplement is effective.'\n\nThe argument is most vulnerable to the criticism that it:",
+      "options": [
+        "assumes that all published studies used the same dosage",
+        "concludes that the supplement is safe when only its effectiveness is at issue",
+        "relies on studies that were not peer reviewed",
+        "confuses the absence of published negative results with the absence of negative results"
+      ],
+      "answer": 3,
+      "explanation": "The premise counts published findings only, and publication is not neutral: negative results are less likely to be submitted or accepted. The gap between 'every published study' and 'every study' is the flaw. B raises a real methodological point but does not explain why the stated inference fails; C imports safety, which is not claimed; D is unsupported.",
+      "tags": [
+        "Critical Reasoning"
+      ],
+      "shortcut": "Compare the scope of the premise with the scope of the conclusion — 'published' drops out silently.",
+      "trap": "B sounds rigorous, but differing dosages would not by themselves make a uniformly positive literature misleading in the way described."
+    },
+    "f1-varc-30": {
+      "id": "f1-varc-30",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "exam-plus",
+      "prompt": "A firm's productivity rose 12% in the year it adopted a new scheduling system, and management credited the system. A consultant notes that the firm also reduced headcount by 9% that year.\n\nThe consultant's observation is most relevant because it:",
+      "options": [
+        "proves that the productivity figure was calculated incorrectly",
+        "demonstrates that headcount reductions always raise productivity",
+        "introduces an alternative explanation for the measured productivity increase",
+        "shows that the scheduling system was not actually adopted"
+      ],
+      "answer": 2,
+      "explanation": "Output per worker can rise because output rose or because the number of workers fell. A 9% headcount cut can produce much of a 12% per-worker gain with no improvement in how work is scheduled. Option A states that competing mechanism. B and C are unsupported; D converts one possible cause into a universal rule.",
+      "tags": [
+        "Critical Reasoning"
+      ],
+      "shortcut": "Productivity is a ratio. Ask whether the denominator moved.",
+      "trap": "D overstates the point: the objection needs only that headcount *could* explain the figure, not that it always does."
+    },
+    "f1-varc-31": {
+      "id": "f1-varc-31",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "exam-plus",
+      "prompt": "Identify the sentence in which the apostrophe is used correctly.",
+      "options": [
+        "The committee's decision, which surprised no one, was announced after the members ballots' were counted.",
+        "The committee's decision, which surprised no one, was announced after the members' ballots were counted.",
+        "The committees' decision, which surprised no one, was announced after the member's ballots were counted.",
+        "The committees decision, which surprised no one, was announced after the members ballots were counted."
+      ],
+      "answer": 1,
+      "explanation": "One committee forms the singular possessive 'committee's'; several members form the plural possessive 'members'', with the apostrophe after the plural s. B reverses both, attaching the plural apostrophe to 'committees' and a singular one to 'members'. C omits both apostrophes, and D puts the apostrophe on the wrong word at the end.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "Decide whether the noun is singular or plural before placing the apostrophe; plural nouns that already end in s take the apostrophe after the s.",
+      "trap": "D looks plausible because an apostrophe does appear before 'were', but 'ballots'' is a possessive where a plain plural is required."
+    },
+    "f1-varc-32": {
+      "id": "f1-varc-32",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "exam-plus",
+      "prompt": "Choose the word that best completes the sentence: 'The report was praised for its ______ analysis, which left no assumption unexamined.'",
+      "options": [
+        "meticulous",
+        "cursory",
+        "tentative",
+        "verbose"
+      ],
+      "answer": 0,
+      "explanation": "The clause 'left no assumption unexamined' describes great care over detail, which 'meticulous' supplies. 'Cursory' means hasty and is close to the opposite; 'tentative' means provisional; 'verbose' means wordy, which concerns length rather than thoroughness.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "Use the descriptive clause as the definition: 'no assumption unexamined' is care over detail.",
+      "trap": "'Verbose' is tempting because a thorough report may be long, but the sentence praises care rather than length."
+    },
+    "f1-varc-33": {
+      "id": "f1-varc-33",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "exam-plus",
+      "prompt": "Choose the word most nearly OPPOSITE in meaning to 'profligate'.",
+      "options": [
+        "reckless",
+        "abundant",
+        "generous",
+        "frugal"
+      ],
+      "answer": 3,
+      "explanation": "'Profligate' describes reckless wastefulness, especially of money. Its antonym is 'frugal'. 'Reckless' is close to a synonym, 'abundant' describes quantity rather than spending, and 'generous' describes giving rather than waste.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "The antonym of waste is thrift: 'frugal' is the standard pairing.",
+      "trap": "'Generous' feels positive and is often contrasted with meanness, but meanness is not the opposite of profligacy."
+    },
+    "f1-varc-34": {
+      "id": "f1-varc-34",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "exam-plus",
+      "prompt": "The idiom 'to cut the Gordian knot' means to:",
+      "options": [
+        "avoid a problem until circumstances resolve it",
+        "share a burden equally between two parties",
+        "resolve an intractable problem by disregarding its complexity",
+        "untangle a problem patiently by examining each strand"
+      ],
+      "answer": 2,
+      "explanation": "Alexander is said to have severed the knot rather than untie it, so the idiom means a decisive solution that bypasses the difficulty instead of resolving it step by step. Option B describes the opposite approach; C and D are unrelated.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "The story is about cutting, not untying — decisive bypass, not patient analysis.",
+      "trap": "B sounds like the wise alternative and is what one *should* do with a knot, which is exactly the opposite of what the idiom records."
+    },
+    "f1-varc-35": {
+      "id": "f1-varc-35",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "Arrange the following four sentences into a coherent paragraph.\n\nP. Most of them, however, were never designed to be read by anyone outside the laboratory.\nQ. The notebooks of major nineteenth-century chemists survive in considerable numbers.\nR. Reading them as literature therefore misdescribes what they are.\nS. Their abbreviations, crossings-out and private shorthands make them almost illegible to a stranger.",
+      "options": [
+        "QSRP",
+        "QPSR",
+        "QSPR",
+        "PQSR"
+      ],
+      "answer": 1,
+      "explanation": "Q introduces the survival of the notebooks. P adds the contrast about their intended audience, S explains why that matters in practice, and R draws the conclusion about reading them as literature. QPSR keeps that chain intact. QSPR separates P from the explanation it introduces; QSRP puts the conclusion before its ground; PQSR opens with a contrast that has nothing yet to contrast with.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "'However' in P must follow a statement it qualifies, so P comes second; R's 'therefore' must come last.",
+      "trap": "QSRP reads fluently because S elaborates on illegibility, but it strands the conclusion R before the reason for it."
+    },
+    "f1-varc-36": {
+      "id": "f1-varc-36",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "exam-plus",
+      "prompt": "A university reports that students who attended at least 80% of lectures scored higher on the final examination than those who attended less. It concludes that attendance improves performance.\n\nWhich of the following, if true, most seriously undermines the conclusion?",
+      "options": [
+        "Students who attend regularly tend to be those already most committed to the subject and most confident in their preparation",
+        "Lecture attendance is recorded by a sign-in sheet that some students sign and then leave",
+        "The final examination was marked anonymously",
+        "Students in smaller courses attend more often than students in larger ones"
+      ],
+      "answer": 0,
+      "explanation": "The inference runs from correlation to cause. If the students who attend are already the more committed and better prepared group, attendance is a marker of prior motivation rather than its cause. Option B is a measurement problem that would inflate attendance, not reverse the inference; C makes marking fairer but says nothing about cause; D concerns course size and not the individual comparison.",
+      "tags": [
+        "Critical Reasoning"
+      ],
+      "shortcut": "Ask which option supplies a third factor that predicts both attendance and performance.",
+      "trap": "B is genuinely a flaw and feels like the answer, but it only blurs the attendance measure and leaves the causal claim standing."
+    },
+    "f1-varc-37": {
+      "id": "f1-varc-37",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "exam-plus",
+      "prompt": "Read the argument:\n\n'The new drug must be safe: it has been prescribed to over a million patients and the manufacturer has received only a handful of complaints.'\n\nThe argument's main weakness is that it:",
+      "options": [
+        "assumes that a million prescriptions were actually dispensed",
+        "fails to compare the drug with any alternative treatment",
+        "concludes that the drug is effective from premises about its safety",
+        "treats the absence of complaints as evidence of the absence of harm, though harm is often unreported"
+      ],
+      "answer": 3,
+      "explanation": "Complaints are a reporting channel, and adverse events are systematically under-reported, so a low complaint count is weak evidence of safety. Option A names that gap. B is a minor factual quibble; C is a legitimate consideration but not the stated flaw; D misdescribes the conclusion, which is about safety rather than effectiveness.",
+      "tags": [
+        "Critical Reasoning"
+      ],
+      "shortcut": "Follow the evidence chain: prescriptions to complaints to safety. The weak link is complaints.",
+      "trap": "D is a real error in many arguments, but here the conclusion and the premise are both about safety, so the mismatch does not arise."
+    },
+    "f1-varc-38": {
+      "id": "f1-varc-38",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "exam-plus",
+      "prompt": "A study found that children who read for pleasure daily have larger vocabularies than those who do not. A commentator concludes that schools should mandate daily reading to raise vocabulary.\n\nWhich of the following is the strongest objection to the conclusion?",
+      "options": [
+        "Vocabulary is only one measure of language development",
+        "Mandating an activity may reduce the pleasure associated with it",
+        "Children who already have large vocabularies may find reading more rewarding and therefore read more",
+        "Some children dislike reading"
+      ],
+      "answer": 2,
+      "explanation": "The conclusion moves from a correlation to a policy that treats reading as the cause. If vocabulary drives reading rather than the reverse, mandating reading would not deliver the gain. Option A supplies that reversed causal direction. B is about preference, C concerns measurement scope, and D is plausible but matters only if the reduced pleasure also erases the vocabulary benefit.",
+      "tags": [
+        "Critical Reasoning"
+      ],
+      "shortcut": "The policy depends on the causal arrow pointing from reading to vocabulary; look for the option that reverses it.",
+      "trap": "D sounds sophisticated and is often true, but it does not deny that mandatory reading would raise vocabulary."
+    },
+    "f1-varc-39": {
+      "id": "f1-varc-39",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "exam-plus",
+      "prompt": "Identify the sentence that is grammatically correct.",
+      "options": [
+        "Scarcely had the results published when the dispute began.",
+        "Scarcely had the results been published when the dispute began.",
+        "Scarcely the results had been published when the dispute began.",
+        "Scarcely had the results been published than the dispute began."
+      ],
+      "answer": 1,
+      "explanation": "'Scarcely' in this inverted construction pairs with 'when', not 'than', and it requires subject-verb inversion: 'had the results been published'. Option A satisfies all three requirements. B drops the inversion, C pairs it with 'than' (the partner of 'no sooner'), and D omits the auxiliary 'been', turning the passive into an active verb with the wrong sense.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "Pair the openers correctly: 'scarcely ... when' and 'no sooner ... than'. Then check inversion.",
+      "trap": "C is the most common error because 'than' feels natural after a comparative-sounding word; 'scarcely' is not a comparative."
+    },
+    "f1-varc-40": {
+      "id": "f1-varc-40",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "exam-plus",
+      "prompt": "Identify the sentence with a faulty parallel structure.",
+      "options": [
+        "The role requires patience, accuracy and the ability to work under pressure.",
+        "The role requires patience, accuracy and working under pressure.",
+        "The role requires patience, accuracy and discretion.",
+        "The role requires the ability to work under pressure, to meet deadlines and to travel."
+      ],
+      "answer": 0,
+      "explanation": "In A the first two items are abstract nouns ('patience', 'accuracy') while the third is a noun phrase with a verbal head ('the ability to work'). B makes all three items verbal or nominal in the same way, C uses three abstract nouns, and D uses three parallel infinitives. A is therefore the item whose series is not parallel in form.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "List the three items on their own and compare their grammatical shape; the odd one out is the fault.",
+      "trap": "B sounds clumsier than A and so looks like the error, but clumsiness is not the same as a broken parallel."
+    },
+    "f1-varc-41": {
+      "id": "f1-varc-41",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "exam-plus",
+      "prompt": "Choose the word most nearly SIMILAR in meaning to 'laconic'.",
+      "options": [
+        "lucid",
+        "plaintive",
+        "languid",
+        "terse"
+      ],
+      "answer": 3,
+      "explanation": "'Laconic' describes speech that is brief to the point of seeming curt, so 'terse' is the closest synonym. 'Lucid' concerns clarity, 'plaintive' concerns sorrow, and 'languid' concerns sluggishness.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "Laconia is Sparta, whose inhabitants were famous for one-line replies; the sense is brevity of speech.",
+      "trap": "'Languid' shares the opening letters and a similar sound, but describes slowness rather than brevity."
+    },
+    "f1-varc-42": {
+      "id": "f1-varc-42",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "exam-plus",
+      "prompt": "The phrase 'to take counsel of one's fears' means to:",
+      "options": [
+        "conceal a fear from one's colleagues",
+        "act cautiously after weighing the risks",
+        "let apprehension rather than judgement guide a decision",
+        "seek advice from those more experienced"
+      ],
+      "answer": 2,
+      "explanation": "To take counsel of something is to be guided by it, so taking counsel of one's fears means letting fear dictate the decision — a criticism, not a description of prudence. B reads 'counsel' as advice from others, C invents concealment, and D improves the phrase into a virtue the idiom does not grant.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "'Take counsel of X' means X becomes your adviser. The idiom says fear is doing the advising.",
+      "trap": "D is attractive because acting on fear can look like caution, but the idiom is a rebuke for abandoning judgement."
+    },
+    "f1-varc-43": {
+      "id": "f1-varc-43",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "exam-plus",
+      "prompt": "Read the argument:\n\n'Our competitors cut prices last quarter and their sales rose. We should cut prices too.'\n\nWhich of the following, if true, most weakens the argument?",
+      "options": [
+        "Price is one of several factors that customers consider",
+        "The competitor simultaneously launched a widely advertised product at the moment of the price cut",
+        "Our own sales were flat over the same quarter",
+        "The competitor's margins fell after the price cut"
+      ],
+      "answer": 1,
+      "explanation": "The recommendation imports a causal claim from a single observation. If the competitor launched a well-advertised product at the same time, the sales rise may owe to the launch and not the price. Option A supplies that rival cause. B is consistent with needing a response; C concerns profitability after the fact; D is a general truth that leaves the inference untouched.",
+      "tags": [
+        "Critical Reasoning"
+      ],
+      "shortcut": "Two things changed at once in the competitor's quarter. Find the option that names the second change.",
+      "trap": "D sounds like a sensible caveat but does not show that the price cut failed to work."
+    },
+    "f1-varc-44": {
+      "id": "f1-varc-44",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "exam-plus",
+      "prompt": "A government claims its literacy programme works because districts that adopted it saw reading scores rise by 6 points, against a national rise of 2 points.\n\nWhich of the following is the most important further question to ask before accepting the claim?",
+      "options": [
+        "Whether the adopting districts were already improving faster than the rest of the country before the programme began",
+        "How much the programme cost per district",
+        "Whether teachers in the adopting districts supported the programme",
+        "Whether the 6-point rise was statistically significant within those districts"
+      ],
+      "answer": 0,
+      "explanation": "The design compares districts that chose to adopt with those that did not, which is not a controlled comparison unless the groups were on the same trajectory beforehand. If the adopters were already improving faster, the 4-point difference is selection rather than effect. B and C are relevant to feasibility and implementation, not to the inference; D matters but cannot rescue a design whose groups were already diverging.",
+      "tags": [
+        "Critical Reasoning"
+      ],
+      "shortcut": "Self-selected adopters need a pre-existing trend check; that is the assumption behind the comparison.",
+      "trap": "D is a real statistical requirement and often the right answer in other arguments, but significance within a group does not address the comparison problem."
+    },
+    "f1-varc-45": {
+      "id": "f1-varc-45",
+      "section": "VARC",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "exam-plus",
+      "prompt": "Choose the word most nearly OPPOSITE in meaning to 'assiduous'.",
+      "options": [
+        "diligent",
+        "persistent",
+        "cautious",
+        "negligent"
+      ],
+      "answer": 3,
+      "explanation": "'Assiduous' means showing great care and persistence in attending to a task, so its opposite is 'negligent'. 'Diligent' is a near synonym, 'persistent' names only the continuity rather than the care, and 'cautious' concerns risk rather than effort.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "Assiduous and diligent are close enough to be interchangeable; an antonym question needs the other end of the scale.",
+      "trap": "'Persistent' shares one component of the meaning and is often mistaken for the opposite simply because it sounds less positive."
     }
   },
   "papers": [
@@ -50947,6 +52759,1111 @@
         "qa-mcq": "30 high-rigor MCQs: hyperbola director circles, functional reflection systems, symmetric binomial sums, odd/even definite integrals, Bayes probability, and a multi-product manufacturing caselet.",
         "qa-sa": "15 authentic numeric short-answer items: Vieta cubic products, base-12 trailing zeros, fractional-part integrals, constrained stars-and-bars, angle bisectors, and matrix trace powers.",
         "varc": "2 dense behavioral-economics and economic-history RC passages (12 questions) + 33 verbal items (recalcitrant/ephemeral nuances, Caesar Rubicon idioms, correlative syntax, and thermodynamic entropy para-jumbles)."
+      }
+    },
+    {
+      "id": "indore-mixed-01",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore pattern",
+      "title": "IPMAT Indore — Mixed Mock 04",
+      "subtitle": "Full-length 90-question paper: mixed difficulty, no warm-up section.",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "durationMin": 40,
+          "questionIds": [
+            "f1-qa-01",
+            "f1-qa-02",
+            "f1-qa-03",
+            "f1-qa-04",
+            "f1-qa-05",
+            "f1-qa-06",
+            "f1-qa-07",
+            "f1-qa-08",
+            "f1-qa-09",
+            "f1-qa-10",
+            "f1-qa-11",
+            "f1-qa-12",
+            "f1-qa-13",
+            "f1-qa-14",
+            "f1-qa-15",
+            "f1-qa-16",
+            "f1-qa-17",
+            "f1-qa-18",
+            "f1-qa-19",
+            "f1-qa-20",
+            "f1-qa-21",
+            "f1-qa-22",
+            "f1-qa-23",
+            "f1-qa-24",
+            "f1-qa-25",
+            "f1-qa-26",
+            "f1-qa-27",
+            "f1-qa-28",
+            "f1-qa-29",
+            "f1-qa-30"
+          ]
+        },
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "durationMin": 40,
+          "questionIds": [
+            "f1-sa-01",
+            "f1-sa-02",
+            "f1-sa-03",
+            "f1-sa-04",
+            "f1-sa-05",
+            "f1-sa-06",
+            "f1-sa-07",
+            "f1-sa-08",
+            "f1-sa-09",
+            "f1-sa-10",
+            "f1-sa-11",
+            "f1-sa-12",
+            "f1-sa-13",
+            "f1-sa-14",
+            "f1-sa-15"
+          ]
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mcq",
+          "count": 45,
+          "durationMin": 40,
+          "questionIds": [
+            "f1-varc-01",
+            "f1-varc-02",
+            "f1-varc-03",
+            "f1-varc-04",
+            "f1-varc-05",
+            "f1-varc-06",
+            "f1-varc-07",
+            "f1-varc-08",
+            "f1-varc-09",
+            "f1-varc-10",
+            "f1-varc-11",
+            "f1-varc-12",
+            "f1-varc-13",
+            "f1-varc-14",
+            "f1-varc-15",
+            "f1-varc-16",
+            "f1-varc-17",
+            "f1-varc-18",
+            "f1-varc-19",
+            "f1-varc-20",
+            "f1-varc-21",
+            "f1-varc-22",
+            "f1-varc-23",
+            "f1-varc-24",
+            "f1-varc-25",
+            "f1-varc-26",
+            "f1-varc-27",
+            "f1-varc-28",
+            "f1-varc-29",
+            "f1-varc-30",
+            "f1-varc-31",
+            "f1-varc-32",
+            "f1-varc-33",
+            "f1-varc-34",
+            "f1-varc-35",
+            "f1-varc-36",
+            "f1-varc-37",
+            "f1-varc-38",
+            "f1-varc-39",
+            "f1-varc-40",
+            "f1-varc-41",
+            "f1-varc-42",
+            "f1-varc-43",
+            "f1-varc-44",
+            "f1-varc-45"
+          ]
+        }
+      ],
+      "notes": [
+        "90 questions · 360 marks · 120 minutes. Three 40-minute sections in a fixed order.",
+        "+4 correct, −1 wrong MCQ; short answers have no negative marking.",
+        "Section order: QA-MCQ → QA-SA → VARC.",
+        "Difficulty: mixed. Arithmetic, algebra, geometry, number theory and modern maths are interleaved rather than grouped, so the section never settles into one comfortable area, and no question in it is a one-step substitution."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "difficulty": "Exam-plus · mixed difficulty · newly authored",
+      "blueprint": {
+        "qa-mcq": "30 exam-isomorphic MCQs spanning Arithmetic 16, Algebra 10, Geometry 6, Number System 4, Permutations & Combinations 3, each requiring at least two steps.",
+        "qa-sa": "15 numeric short-answer items: weighted medians, percentage chains, AP/GP sums, surd simplification, log chains and circle geometry, all with exact rational answers.",
+        "varc": "2 dense RC sets (12 questions, analytical prose) + 18 standalone items: grammar, vocabulary in context, idioms, para-jumbles and critical reasoning."
+      }
+    },
+    {
+      "id": "dbe-01",
+      "kind": "full",
+      "patternKey": "dbe",
+      "exam": "IIM Bangalore BBA DBE Entrance Test",
+      "title": "IIM Bangalore BBA DBE — Advanced Mock 01",
+      "subtitle": "Published DBE paper distribution with General Awareness.",
+      "durationMin": 90,
+      "questionCount": 60,
+      "sections": [
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mcq",
+          "count": 20,
+          "questionIds": [
+            "varc-p19-1",
+            "varc-p19-2",
+            "varc-p19-3",
+            "varc-p19-4",
+            "varc-p19-x1",
+            "varc-p19-x2",
+            "varc-p20-1",
+            "varc-p20-2",
+            "varc-p20-3",
+            "varc-p20-4",
+            "varc-p20-x1",
+            "varc-p20-x2",
+            "varc-s47",
+            "varc-s48",
+            "varc-s49",
+            "varc-s50",
+            "varc-s51",
+            "varc-s52",
+            "varc-s53",
+            "varc-s54"
+          ]
+        },
+        {
+          "key": "qadi",
+          "short": "QADI",
+          "label": "Quantitative Aptitude & Data Interpretation",
+          "qtype": "mcq",
+          "count": 20,
+          "questionIds": [
+            "di-dbe-1-1",
+            "di-dbe-1-2",
+            "di-dbe-1-3",
+            "di-dbe-1-4",
+            "di-dbe-1-5",
+            "di-dbe-2-1",
+            "di-dbe-2-2",
+            "di-dbe-2-3",
+            "di-dbe-2-4",
+            "di-dbe-2-5",
+            "di-dbe-3-1",
+            "di-dbe-3-2",
+            "di-dbe-3-3",
+            "di-dbe-3-4",
+            "di-dbe-3-5",
+            "di-dbe-4-1",
+            "di-dbe-4-2",
+            "di-dbe-4-3",
+            "di-dbe-4-4",
+            "di-dbe-4-5"
+          ]
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical & Analytical Reasoning",
+          "qtype": "mcq",
+          "count": 10,
+          "questionIds": [
+            "lr-dbe-1-1",
+            "lr-dbe-1-2",
+            "lr-dbe-1-3",
+            "lr-dbe-1-4",
+            "lr-dbe-1-5",
+            "lr-s-29",
+            "lr-s-30",
+            "lr-s-31",
+            "lr-s-32",
+            "lr-s-33"
+          ]
+        },
+        {
+          "key": "ga",
+          "short": "GA",
+          "label": "General Awareness",
+          "qtype": "mcq",
+          "count": 10,
+          "questionIds": [
+            "ga-h-01",
+            "ga-h-02",
+            "ga-h-03",
+            "ga-h-04",
+            "ga-h-05",
+            "ga-h-06",
+            "ga-h-07",
+            "ga-h-08",
+            "ga-h-09",
+            "ga-h-10"
+          ]
+        }
+      ],
+      "notes": [
+        "60 MCQs · 60 marks · 90 minutes. Shared timer; section distribution follows the official 2024 published paper (20/20/10/10).",
+        "+1 correct, 0 wrong, 0 unattempted (official 2024 paper marking).",
+        "Separate BBA DBE route. Confirm the latest brochure for future cycles.",
+        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+      ],
+      "routes": [
+        "IIM Bangalore BBA DBE"
+      ],
+      "sourceIds": [
+        "iimb-dbe"
+      ],
+      "difficulty": "Exam-plus · curated",
+      "blueprint": {
+        "varc": "2 RC sets (12 questions) + 8 standalone verbal items.",
+        "qadi": "4 business DI sets (20 questions).",
+        "lr": "1 decision-making set (5) + 5 standalone LR items.",
+        "ga": "10 conceptual economy / business / institutions items."
+      }
+    },
+    {
+      "id": "iimb-ug-01",
+      "kind": "full",
+      "patternKey": "iimb-ug",
+      "exam": "IIM Bangalore UG Admissions Test",
+      "title": "IIM Bangalore UG — Advanced Mock 01",
+      "subtitle": "B.Sc. Data Science / Economics pattern: 60 questions, 135 minutes.",
+      "durationMin": 135,
+      "questionCount": 60,
+      "sections": [
+        {
+          "key": "qadi",
+          "short": "QADI",
+          "label": "Quantitative Aptitude & Data Interpretation",
+          "qtype": "mcq",
+          "count": 30,
+          "durationMin": 60,
+          "questionIds": [
+            "di-iimb-1-1",
+            "di-iimb-1-2",
+            "di-iimb-1-3",
+            "di-iimb-1-4",
+            "di-iimb-1-5",
+            "di-iimb-2-1",
+            "di-iimb-2-2",
+            "di-iimb-2-3",
+            "di-iimb-2-4",
+            "di-iimb-2-5",
+            "di-iimb-3-1",
+            "di-iimb-3-2",
+            "di-iimb-3-3",
+            "di-iimb-3-4",
+            "di-iimb-3-5",
+            "di-iimb-4-1",
+            "di-iimb-4-2",
+            "di-iimb-4-3",
+            "di-iimb-4-4",
+            "di-iimb-4-5",
+            "di-iimb-5-1",
+            "di-iimb-5-2",
+            "di-iimb-5-3",
+            "di-iimb-5-4",
+            "di-iimb-5-5",
+            "di-iimb-6-1",
+            "di-iimb-6-2",
+            "di-iimb-6-3",
+            "di-iimb-6-4",
+            "di-iimb-6-5"
+          ]
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 15,
+          "durationMin": 45,
+          "questionIds": [
+            "lr-iimb-1-1",
+            "lr-iimb-1-2",
+            "lr-iimb-1-3",
+            "lr-iimb-1-4",
+            "lr-iimb-1-5",
+            "lr-iimb-2-1",
+            "lr-iimb-2-2",
+            "lr-iimb-2-3",
+            "lr-iimb-2-4",
+            "lr-iimb-2-5",
+            "lr-s-24",
+            "lr-s-25",
+            "lr-s-26",
+            "lr-s-27",
+            "lr-s-28"
+          ]
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mcq",
+          "count": 15,
+          "durationMin": 30,
+          "questionIds": [
+            "varc-p13-1",
+            "varc-p13-2",
+            "varc-p13-3",
+            "varc-p13-4",
+            "varc-p13-x1",
+            "varc-p13-x2",
+            "varc-p14-1",
+            "varc-p14-2",
+            "varc-p14-3",
+            "varc-p14-4",
+            "varc-p14-x1",
+            "varc-p14-x2",
+            "varc-s18",
+            "varc-s19",
+            "varc-s20"
+          ]
+        }
+      ],
+      "notes": [
+        "60 MCQs · 135 minutes. Section times: QADI 60, LR 45, VARC 30.",
+        "Practice scoring uses +1 correct and −1/3 wrong, reflecting the published one-third negative marking; the 2027 FAQ confirms negative marking but does not restate per-question marks.",
+        "For B.Sc. (Hons) Data Science / Economics. This is not the BBA DBE test.",
+        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+      ],
+      "routes": [
+        "IIM Bangalore UG (B.Sc.)"
+      ],
+      "sourceIds": [
+        "iimb-faq",
+        "iimb-process"
+      ],
+      "difficulty": "Exam-plus · curated",
+      "blueprint": {
+        "qadi": "6 DI sets (30 questions) with weighted averages, growth, ratios and conditional changes.",
+        "lr": "2 LR sets (10) + 5 standalone data-sufficiency / reasoning items.",
+        "varc": "2 RC sets (12 questions) + 3 standalone verbal items."
+      }
+    },
+    {
+      "id": "iimb-ug-02",
+      "kind": "full",
+      "patternKey": "iimb-ug",
+      "exam": "IIM Bangalore UG Admissions Test",
+      "title": "IIM Bangalore UG — Advanced Mock 02",
+      "subtitle": "B.Sc. Data Science / Economics pattern: 60 questions, 135 minutes (+1 / −0.33). Multi-variable DI, linear algebra, and algorithmic governance.",
+      "durationMin": 135,
+      "questionCount": 60,
+      "sections": [
+        {
+          "key": "qadi",
+          "short": "QADI",
+          "label": "Quantitative Aptitude & Data Interpretation",
+          "qtype": "mcq",
+          "count": 30,
+          "durationMin": 60,
+          "questionIds": [
+            "iimb2-qa-01",
+            "iimb2-qa-02",
+            "iimb2-qa-03",
+            "iimb2-qa-04",
+            "iimb2-qa-05",
+            "iimb2-qa-06",
+            "iimb2-qa-07",
+            "iimb2-qa-08",
+            "iimb2-qa-09",
+            "iimb2-qa-10",
+            "iimb2-qa-11",
+            "iimb2-qa-12",
+            "iimb2-qa-13",
+            "iimb2-qa-14",
+            "iimb2-qa-15",
+            "iimb2-qa-16",
+            "iimb2-qa-17",
+            "iimb2-qa-18",
+            "iimb2-qa-19",
+            "iimb2-qa-20",
+            "iimb2-qa-21",
+            "iimb2-qa-22",
+            "iimb2-qa-23",
+            "iimb2-qa-24",
+            "iimb2-qa-25",
+            "iimb2-qa-26",
+            "iimb2-qa-27",
+            "iimb2-qa-28",
+            "iimb2-qa-29",
+            "iimb2-qa-30"
+          ]
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 15,
+          "durationMin": 45,
+          "questionIds": [
+            "iimb2-lr-01",
+            "iimb2-lr-02",
+            "iimb2-lr-03",
+            "iimb2-lr-04",
+            "iimb2-lr-05",
+            "iimb2-lr-06",
+            "iimb2-lr-07",
+            "iimb2-lr-08",
+            "iimb2-lr-09",
+            "iimb2-lr-10",
+            "iimb2-lr-11",
+            "iimb2-lr-12",
+            "iimb2-lr-13",
+            "iimb2-lr-14",
+            "iimb2-lr-15"
+          ]
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mcq",
+          "count": 15,
+          "durationMin": 30,
+          "questionIds": [
+            "iimb2-va-01",
+            "iimb2-va-02",
+            "iimb2-va-03",
+            "iimb2-va-04",
+            "iimb2-va-05",
+            "iimb2-va-06",
+            "iimb2-va-07",
+            "iimb2-va-08",
+            "iimb2-va-09",
+            "iimb2-va-10",
+            "iimb2-va-11",
+            "iimb2-va-12",
+            "iimb2-va-13",
+            "iimb2-va-14",
+            "iimb2-va-15"
+          ]
+        }
+      ],
+      "notes": [
+        "60 MCQs · 135 minutes. Section times: QADI 60, LR 45, VARC 30.",
+        "Practice scoring uses +1 correct and −1/3 wrong, reflecting the published one-third negative marking; the 2027 FAQ confirms negative marking but does not restate per-question marks.",
+        "For B.Sc. (Hons) Data Science / Economics. This is not the BBA DBE test.",
+        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+      ],
+      "routes": [
+        "IIM Bangalore UG (B.Sc.)"
+      ],
+      "sourceIds": [
+        "iimb-faq",
+        "iimb-process"
+      ],
+      "difficulty": "Exam-plus · curated",
+      "blueprint": {
+        "qadi": "3 high-rigor DI sets (energy grid, algo slippage, clinical recovery) + 15 standalone math items (Bayesian channels, matrix eigenvalues, marginal cost optimization).",
+        "lr": "2 analytical puzzles (cloud scheduling, venture capital ranking) + 5 critical reasoning and data sufficiency items.",
+        "varc": "Hayekian economic calculation vs platform AI RC passage + 9 contextual verbal and critical reasoning items."
+      }
+    },
+    {
+      "id": "iimb-ug-03",
+      "kind": "full",
+      "patternKey": "iimb-ug",
+      "exam": "IIM Bangalore UG Admissions Test",
+      "title": "IIM Bangalore UG — Advanced Mock 03",
+      "subtitle": "B.Sc. Data Science / Economics pattern: 60 questions, 135 minutes (+1 / −0.33). Fab yield analysis, A/B conversion, network flow, and digital antitrust.",
+      "durationMin": 135,
+      "questionCount": 60,
+      "sections": [
+        {
+          "key": "qadi",
+          "short": "QADI",
+          "label": "Quantitative Aptitude & Data Interpretation",
+          "qtype": "mcq",
+          "count": 30,
+          "durationMin": 60,
+          "questionIds": [
+            "iimb3-qa-01",
+            "iimb3-qa-02",
+            "iimb3-qa-03",
+            "iimb3-qa-04",
+            "iimb3-qa-05",
+            "iimb3-qa-06",
+            "iimb3-qa-07",
+            "iimb3-qa-08",
+            "iimb3-qa-09",
+            "iimb3-qa-10",
+            "iimb3-qa-11",
+            "iimb3-qa-12",
+            "iimb3-qa-13",
+            "iimb3-qa-14",
+            "iimb3-qa-15",
+            "iimb3-qa-16",
+            "iimb3-qa-17",
+            "iimb3-qa-18",
+            "iimb3-qa-19",
+            "iimb3-qa-20",
+            "iimb3-qa-21",
+            "iimb3-qa-22",
+            "iimb3-qa-23",
+            "iimb3-qa-24",
+            "iimb3-qa-25",
+            "iimb3-qa-26",
+            "iimb3-qa-27",
+            "iimb3-qa-28",
+            "iimb3-qa-29",
+            "iimb3-qa-30"
+          ]
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 15,
+          "durationMin": 45,
+          "questionIds": [
+            "iimb3-lr-01",
+            "iimb3-lr-02",
+            "iimb3-lr-03",
+            "iimb3-lr-04",
+            "iimb3-lr-05",
+            "iimb3-lr-06",
+            "iimb3-lr-07",
+            "iimb3-lr-08",
+            "iimb3-lr-09",
+            "iimb3-lr-10",
+            "iimb3-lr-11",
+            "iimb3-lr-12",
+            "iimb3-lr-13",
+            "iimb3-lr-14",
+            "iimb3-lr-15"
+          ]
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mcq",
+          "count": 15,
+          "durationMin": 30,
+          "questionIds": [
+            "iimb3-va-01",
+            "iimb3-va-02",
+            "iimb3-va-03",
+            "iimb3-va-04",
+            "iimb3-va-05",
+            "iimb3-va-06",
+            "iimb3-va-07",
+            "iimb3-va-08",
+            "iimb3-va-09",
+            "iimb3-va-10",
+            "iimb3-va-11",
+            "iimb3-va-12",
+            "iimb3-va-13",
+            "iimb3-va-14",
+            "iimb3-va-15"
+          ]
+        }
+      ],
+      "notes": [
+        "60 MCQs · 135 minutes. Section times: QADI 60, LR 45, VARC 30.",
+        "Practice scoring uses +1 correct and −1/3 wrong, reflecting the published one-third negative marking; the 2027 FAQ confirms negative marking but does not restate per-question marks.",
+        "For B.Sc. (Hons) Data Science / Economics. This is not the BBA DBE test.",
+        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+      ],
+      "routes": [
+        "IIM Bangalore UG (B.Sc.)"
+      ],
+      "sourceIds": [
+        "iimb-faq",
+        "iimb-process"
+      ],
+      "difficulty": "Exam-plus · curated",
+      "blueprint": {
+        "qadi": "3 high-rigor DI sets (semiconductor yields, recommendation A/B test, sovereign wealth fund returns) + 15 standalone math items (geometric distribution, matrix rank, ellipse area, AM-GM).",
+        "lr": "2 analytical puzzles (neural network throughput, forensic audit timeline) + 5 data sufficiency and syllogisms.",
+        "varc": "Lina Khan platform antitrust vs Chicago School RC passage + 9 contextual verbal and parallel grammar items."
+      }
+    },
+    {
+      "id": "jipmat-01",
+      "kind": "full",
+      "patternKey": "jipmat",
+      "exam": "JIPMAT pattern",
+      "title": "JIPMAT — Advanced Mock 01",
+      "subtitle": "Dedicated 100-question paper with shared 150-minute timer (+4 / −1).",
+      "durationMin": 150,
+      "questionCount": 100,
+      "sections": [
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Aptitude",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "jip-qa-01",
+            "jip-qa-02",
+            "jip-qa-03",
+            "jip-qa-04",
+            "jip-qa-05",
+            "jip-qa-06",
+            "jip-qa-07",
+            "jip-qa-08",
+            "jip-qa-09",
+            "jip-qa-10",
+            "jip-qa-11",
+            "jip-qa-12",
+            "jip-qa-13",
+            "jip-qa-14",
+            "jip-qa-15",
+            "jip-qa-16",
+            "jip-qa-17",
+            "jip-qa-18",
+            "di-jip-1-1",
+            "di-jip-1-2",
+            "di-jip-1-3",
+            "di-jip-1-4",
+            "di-jip-1-5",
+            "di-jip-2-1",
+            "di-jip-2-2",
+            "di-jip-2-3",
+            "di-jip-2-4",
+            "di-jip-2-5",
+            "di-jip-3-1",
+            "di-jip-3-2",
+            "di-jip-3-3",
+            "di-jip-3-4",
+            "di-jip-3-5"
+          ]
+        },
+        {
+          "key": "dilr",
+          "short": "DILR",
+          "label": "Data Interpretation & Logical Reasoning",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "lr-jip-1-1",
+            "lr-jip-1-2",
+            "lr-jip-1-3",
+            "lr-jip-1-4",
+            "lr-jip-1-5",
+            "lr-jip-2-1",
+            "lr-jip-2-2",
+            "lr-jip-2-3",
+            "lr-jip-2-4",
+            "lr-jip-2-5",
+            "di-jipd-1-1",
+            "di-jipd-1-2",
+            "di-jipd-1-3",
+            "di-jipd-1-4",
+            "di-jipd-1-5",
+            "di-jipd-2-1",
+            "di-jipd-2-2",
+            "di-jipd-2-3",
+            "di-jipd-2-4",
+            "di-jipd-2-5",
+            "di-jipd-3-1",
+            "di-jipd-3-2",
+            "di-jipd-3-3",
+            "di-jipd-3-4",
+            "di-jipd-3-5",
+            "lr-s-16",
+            "lr-s-17",
+            "lr-s-18",
+            "lr-s-19",
+            "lr-s-20",
+            "lr-s-21",
+            "lr-s-22",
+            "lr-s-23"
+          ]
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mcq",
+          "count": 34,
+          "questionIds": [
+            "varc-p10-1",
+            "varc-p10-2",
+            "varc-p10-3",
+            "varc-p10-4",
+            "varc-p10-x1",
+            "varc-p10-x2",
+            "varc-p11-1",
+            "varc-p11-2",
+            "varc-p11-3",
+            "varc-p11-4",
+            "varc-p11-x1",
+            "varc-p11-x2",
+            "varc-p12-1",
+            "varc-p12-2",
+            "varc-p12-3",
+            "varc-p12-4",
+            "varc-p12-x1",
+            "varc-p12-x2",
+            "varc-s2",
+            "varc-s3",
+            "varc-s4",
+            "varc-s5",
+            "varc-s6",
+            "varc-s7",
+            "varc-s8",
+            "varc-s9",
+            "varc-s10",
+            "varc-s11",
+            "varc-s12",
+            "varc-s13",
+            "varc-s14",
+            "varc-s15",
+            "varc-s16",
+            "varc-s17"
+          ]
+        }
+      ],
+      "notes": [
+        "100 MCQs · 400 marks · 150 minutes. One shared timer; you may switch sections.",
+        "+4 correct, −1 wrong, 0 unattempted.",
+        "For IIM Jammu and IIM Bodh Gaya.",
+        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+      ],
+      "routes": [
+        "IIM Jammu",
+        "IIM Bodh Gaya"
+      ],
+      "sourceIds": [
+        "jipmat"
+      ],
+      "difficulty": "Exam-plus · curated",
+      "blueprint": {
+        "qa": "18 standalone QA + 3 DI sets (15 questions), class-10 ceiling.",
+        "dilr": "2 LR sets (10) + 3 DI sets (15) + 8 standalone LR items.",
+        "varc": "3 RC sets (18 questions) + 16 standalone verbal items."
+      }
+    },
+    {
+      "id": "jipmat-02",
+      "kind": "full",
+      "patternKey": "jipmat",
+      "exam": "JIPMAT pattern",
+      "title": "JIPMAT — Advanced Mock 02",
+      "subtitle": "Dedicated 100-question paper with shared 150-minute timer (+4 / −1). Solar net-metering, transit fare elasticity, hospital occupancy, and algorithmic epistemology.",
+      "durationMin": 150,
+      "questionCount": 100,
+      "sections": [
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Aptitude",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "jip2-qa-01",
+            "jip2-qa-02",
+            "jip2-qa-03",
+            "jip2-qa-04",
+            "jip2-qa-05",
+            "jip2-qa-06",
+            "jip2-qa-07",
+            "jip2-qa-08",
+            "jip2-qa-09",
+            "jip2-qa-10",
+            "jip2-qa-11",
+            "jip2-qa-12",
+            "jip2-qa-13",
+            "jip2-qa-14",
+            "jip2-qa-15",
+            "jip2-qa-16",
+            "jip2-qa-17",
+            "jip2-qa-18",
+            "jip2-qa-19",
+            "jip2-qa-20",
+            "jip2-qa-21",
+            "jip2-qa-22",
+            "jip2-qa-23",
+            "jip2-di-1-1",
+            "jip2-di-1-2",
+            "jip2-di-1-3",
+            "jip2-di-1-4",
+            "jip2-di-1-5",
+            "jip2-di-2-1",
+            "jip2-di-2-2",
+            "jip2-di-2-3",
+            "jip2-di-2-4",
+            "jip2-di-2-5"
+          ]
+        },
+        {
+          "key": "dilr",
+          "short": "DILR",
+          "label": "Data Interpretation & Logical Reasoning",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "jip2-dilr-di-1-1",
+            "jip2-dilr-di-1-2",
+            "jip2-dilr-di-1-3",
+            "jip2-dilr-di-1-4",
+            "jip2-dilr-di-1-5",
+            "jip2-dilr-di-2-1",
+            "jip2-dilr-di-2-2",
+            "jip2-dilr-di-2-3",
+            "jip2-dilr-di-2-4",
+            "jip2-dilr-di-2-5",
+            "jip2-lr-puz1-1",
+            "jip2-lr-puz1-2",
+            "jip2-lr-puz1-3",
+            "jip2-lr-puz1-4",
+            "jip2-lr-puz1-5",
+            "jip2-lr-puz2-1",
+            "jip2-lr-puz2-2",
+            "jip2-lr-puz2-3",
+            "jip2-lr-puz2-4",
+            "jip2-lr-puz2-5",
+            "jip2-lr-puz3-1",
+            "jip2-lr-puz3-2",
+            "jip2-lr-puz3-3",
+            "jip2-lr-puz3-4",
+            "jip2-lr-puz3-5",
+            "jip2-lr-01",
+            "jip2-lr-02",
+            "jip2-lr-03",
+            "jip2-lr-04",
+            "jip2-lr-05",
+            "jip2-lr-06",
+            "jip2-lr-07",
+            "jip2-lr-08"
+          ]
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mcq",
+          "count": 34,
+          "questionIds": [
+            "jip2-rc1-1",
+            "jip2-rc1-2",
+            "jip2-rc1-3",
+            "jip2-rc1-4",
+            "jip2-rc1-5",
+            "jip2-rc1-6",
+            "jip2-rc2-1",
+            "jip2-rc2-2",
+            "jip2-rc2-3",
+            "jip2-rc2-4",
+            "jip2-rc2-5",
+            "jip2-rc2-6",
+            "jip2-rc3-1",
+            "jip2-rc3-2",
+            "jip2-rc3-3",
+            "jip2-rc3-4",
+            "jip2-rc3-5",
+            "jip2-rc3-6",
+            "jip2-va-01",
+            "jip2-va-02",
+            "jip2-va-03",
+            "jip2-va-04",
+            "jip2-va-05",
+            "jip2-va-06",
+            "jip2-va-07",
+            "jip2-va-08",
+            "jip2-va-09",
+            "jip2-va-10",
+            "jip2-va-11",
+            "jip2-va-12",
+            "jip2-va-13",
+            "jip2-va-14",
+            "jip2-va-15",
+            "jip2-va-16"
+          ]
+        }
+      ],
+      "notes": [
+        "100 MCQs · 400 marks · 150 minutes. One shared timer; you may switch sections.",
+        "+4 correct, −1 wrong, 0 unattempted.",
+        "For IIM Jammu and IIM Bodh Gaya.",
+        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+      ],
+      "routes": [
+        "IIM Jammu",
+        "IIM Bodh Gaya"
+      ],
+      "sourceIds": [
+        "jipmat"
+      ],
+      "difficulty": "Exam-plus · curated",
+      "blueprint": {
+        "qa": "23 standalone arithmetic, algebra, geometry & modern math items + 2 high-yield DI sets (Rooftop solar net metering, transit ridership fare elasticity).",
+        "dilr": "2 DI sets (Hospital bed turnover, telecom spectrum churn) + 3 analytical puzzles (8-person circle, 7-story building, 8-person parallel rows) + 8 standalone reasoning items.",
+        "varc": "3 dense RC passages (Behavioral nudges & statecraft, Jevons paradox rebound effect, algorithmic curation & public epistemology) + 16 standalone verbal items."
+      }
+    },
+    {
+      "id": "kozhikode-01",
+      "kind": "full",
+      "patternKey": "kozhikode",
+      "exam": "IIM Kozhikode BMS Aptitude Test",
+      "title": "IIM Kozhikode BMS — Advanced Mock 01",
+      "subtitle": "BMS-AT pattern: VA then QA, 60 minutes each.",
+      "durationMin": 120,
+      "questionCount": 100,
+      "sections": [
+        {
+          "key": "va",
+          "short": "VA",
+          "label": "Verbal Ability",
+          "qtype": "mcq",
+          "count": 50,
+          "durationMin": 60,
+          "questionIds": [
+            "varc-p15-1",
+            "varc-p15-2",
+            "varc-p15-3",
+            "varc-p15-4",
+            "varc-p15-x1",
+            "varc-p15-x2",
+            "varc-p16-1",
+            "varc-p16-2",
+            "varc-p16-3",
+            "varc-p16-4",
+            "varc-p16-x1",
+            "varc-p16-x2",
+            "varc-p17-1",
+            "varc-p17-2",
+            "varc-p17-3",
+            "varc-p17-4",
+            "varc-p17-x1",
+            "varc-p17-x2",
+            "varc-p18-1",
+            "varc-p18-2",
+            "varc-p18-3",
+            "varc-p18-4",
+            "varc-p18-x1",
+            "varc-p18-x2",
+            "varc-s21",
+            "varc-s22",
+            "varc-s23",
+            "varc-s24",
+            "varc-s25",
+            "varc-s26",
+            "varc-s27",
+            "varc-s28",
+            "varc-s29",
+            "varc-s30",
+            "varc-s31",
+            "varc-s32",
+            "varc-s33",
+            "varc-s34",
+            "varc-s35",
+            "varc-s36",
+            "varc-s37",
+            "varc-s38",
+            "varc-s39",
+            "varc-s40",
+            "varc-s41",
+            "varc-s42",
+            "varc-s43",
+            "varc-s44",
+            "varc-s45",
+            "varc-s46"
+          ]
+        },
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Aptitude",
+          "qtype": "mcq",
+          "count": 50,
+          "durationMin": 60,
+          "questionIds": [
+            "koz-qa-01",
+            "koz-qa-02",
+            "koz-qa-03",
+            "koz-qa-04",
+            "koz-qa-05",
+            "koz-qa-06",
+            "koz-qa-07",
+            "koz-qa-08",
+            "koz-qa-09",
+            "koz-qa-10",
+            "koz-qa-11",
+            "koz-qa-12",
+            "koz-qa-13",
+            "koz-qa-14",
+            "koz-qa-15",
+            "koz-qa-16",
+            "koz-qa-17",
+            "koz-qa-18",
+            "koz-qa-19",
+            "koz-qa-20",
+            "koz-qa-21",
+            "koz-qa-22",
+            "koz-qa-23",
+            "koz-qa-24",
+            "koz-qa-25",
+            "di-koz-1-1",
+            "di-koz-1-2",
+            "di-koz-1-3",
+            "di-koz-1-4",
+            "di-koz-1-5",
+            "di-koz-2-1",
+            "di-koz-2-2",
+            "di-koz-2-3",
+            "di-koz-2-4",
+            "di-koz-2-5",
+            "di-koz-3-1",
+            "di-koz-3-2",
+            "di-koz-3-3",
+            "di-koz-3-4",
+            "di-koz-3-5",
+            "di-koz-4-1",
+            "di-koz-4-2",
+            "di-koz-4-3",
+            "di-koz-4-4",
+            "di-koz-4-5",
+            "di-koz-5-1",
+            "di-koz-5-2",
+            "di-koz-5-3",
+            "di-koz-5-4",
+            "di-koz-5-5"
+          ]
+        }
+      ],
+      "notes": [
+        "100 MCQs · 300 marks · 120 minutes. Two 60-minute sections: VA then QA.",
+        "+3 correct, −1 wrong, 0 unattempted.",
+        "Separate BMS entrance, not IPMAT. Pattern follows IIMK’s published BMS-AT format.",
+        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+      ],
+      "routes": [
+        "IIM Kozhikode (BMS)"
+      ],
+      "sourceIds": [
+        "kozhikode"
+      ],
+      "difficulty": "Exam-plus · curated",
+      "blueprint": {
+        "va": "4 RC sets (24 questions) + 26 standalone verbal items.",
+        "qa": "25 standalone QA + 5 DI sets (25 questions)."
       }
     },
     {
@@ -51490,961 +54407,6 @@
         "qa": "2 high-yield DI sets (Microgrid storage BESS cycles, 5G spectrum auction capex) + 30 standalone arithmetic, algebra, coordinate geometry, modern math.",
         "lr": "4 analytical puzzles (8-person circular table, 8-person bi-directional parallel rows, 7-box vertical stack, keynote conference scheduling) + 20 standalone reasoning items.",
         "varc": "4 RC passages (Sovereign wealth funds & geoeconomics, Dunbar’s number in digital networks, agri-photovoltaics dual land use, economic metaphors & linguistic relativity) + 24 verbal items."
-      }
-    },
-    {
-      "id": "jipmat-01",
-      "kind": "full",
-      "patternKey": "jipmat",
-      "exam": "JIPMAT pattern",
-      "title": "JIPMAT — Advanced Mock 01",
-      "subtitle": "Dedicated 100-question paper with shared 150-minute timer (+4 / −1).",
-      "durationMin": 150,
-      "questionCount": 100,
-      "sections": [
-        {
-          "key": "qa",
-          "short": "QA",
-          "label": "Quantitative Aptitude",
-          "qtype": "mcq",
-          "count": 33,
-          "questionIds": [
-            "jip-qa-01",
-            "jip-qa-02",
-            "jip-qa-03",
-            "jip-qa-04",
-            "jip-qa-05",
-            "jip-qa-06",
-            "jip-qa-07",
-            "jip-qa-08",
-            "jip-qa-09",
-            "jip-qa-10",
-            "jip-qa-11",
-            "jip-qa-12",
-            "jip-qa-13",
-            "jip-qa-14",
-            "jip-qa-15",
-            "jip-qa-16",
-            "jip-qa-17",
-            "jip-qa-18",
-            "di-jip-1-1",
-            "di-jip-1-2",
-            "di-jip-1-3",
-            "di-jip-1-4",
-            "di-jip-1-5",
-            "di-jip-2-1",
-            "di-jip-2-2",
-            "di-jip-2-3",
-            "di-jip-2-4",
-            "di-jip-2-5",
-            "di-jip-3-1",
-            "di-jip-3-2",
-            "di-jip-3-3",
-            "di-jip-3-4",
-            "di-jip-3-5"
-          ]
-        },
-        {
-          "key": "dilr",
-          "short": "DILR",
-          "label": "Data Interpretation & Logical Reasoning",
-          "qtype": "mcq",
-          "count": 33,
-          "questionIds": [
-            "lr-jip-1-1",
-            "lr-jip-1-2",
-            "lr-jip-1-3",
-            "lr-jip-1-4",
-            "lr-jip-1-5",
-            "lr-jip-2-1",
-            "lr-jip-2-2",
-            "lr-jip-2-3",
-            "lr-jip-2-4",
-            "lr-jip-2-5",
-            "di-jipd-1-1",
-            "di-jipd-1-2",
-            "di-jipd-1-3",
-            "di-jipd-1-4",
-            "di-jipd-1-5",
-            "di-jipd-2-1",
-            "di-jipd-2-2",
-            "di-jipd-2-3",
-            "di-jipd-2-4",
-            "di-jipd-2-5",
-            "di-jipd-3-1",
-            "di-jipd-3-2",
-            "di-jipd-3-3",
-            "di-jipd-3-4",
-            "di-jipd-3-5",
-            "lr-s-16",
-            "lr-s-17",
-            "lr-s-18",
-            "lr-s-19",
-            "lr-s-20",
-            "lr-s-21",
-            "lr-s-22",
-            "lr-s-23"
-          ]
-        },
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability & Reading Comprehension",
-          "qtype": "mcq",
-          "count": 34,
-          "questionIds": [
-            "varc-p10-1",
-            "varc-p10-2",
-            "varc-p10-3",
-            "varc-p10-4",
-            "varc-p10-x1",
-            "varc-p10-x2",
-            "varc-p11-1",
-            "varc-p11-2",
-            "varc-p11-3",
-            "varc-p11-4",
-            "varc-p11-x1",
-            "varc-p11-x2",
-            "varc-p12-1",
-            "varc-p12-2",
-            "varc-p12-3",
-            "varc-p12-4",
-            "varc-p12-x1",
-            "varc-p12-x2",
-            "varc-s2",
-            "varc-s3",
-            "varc-s4",
-            "varc-s5",
-            "varc-s6",
-            "varc-s7",
-            "varc-s8",
-            "varc-s9",
-            "varc-s10",
-            "varc-s11",
-            "varc-s12",
-            "varc-s13",
-            "varc-s14",
-            "varc-s15",
-            "varc-s16",
-            "varc-s17"
-          ]
-        }
-      ],
-      "notes": [
-        "100 MCQs · 400 marks · 150 minutes. One shared timer; you may switch sections.",
-        "+4 correct, −1 wrong, 0 unattempted.",
-        "For IIM Jammu and IIM Bodh Gaya.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
-      ],
-      "routes": [
-        "IIM Jammu",
-        "IIM Bodh Gaya"
-      ],
-      "sourceIds": [
-        "jipmat"
-      ],
-      "difficulty": "Exam-plus · curated",
-      "blueprint": {
-        "qa": "18 standalone QA + 3 DI sets (15 questions), class-10 ceiling.",
-        "dilr": "2 LR sets (10) + 3 DI sets (15) + 8 standalone LR items.",
-        "varc": "3 RC sets (18 questions) + 16 standalone verbal items."
-      }
-    },
-    {
-      "id": "jipmat-02",
-      "kind": "full",
-      "patternKey": "jipmat",
-      "exam": "JIPMAT pattern",
-      "title": "JIPMAT — Advanced Mock 02",
-      "subtitle": "Dedicated 100-question paper with shared 150-minute timer (+4 / −1). Solar net-metering, transit fare elasticity, hospital occupancy, and algorithmic epistemology.",
-      "durationMin": 150,
-      "questionCount": 100,
-      "sections": [
-        {
-          "key": "qa",
-          "short": "QA",
-          "label": "Quantitative Aptitude",
-          "qtype": "mcq",
-          "count": 33,
-          "questionIds": [
-            "jip2-qa-01",
-            "jip2-qa-02",
-            "jip2-qa-03",
-            "jip2-qa-04",
-            "jip2-qa-05",
-            "jip2-qa-06",
-            "jip2-qa-07",
-            "jip2-qa-08",
-            "jip2-qa-09",
-            "jip2-qa-10",
-            "jip2-qa-11",
-            "jip2-qa-12",
-            "jip2-qa-13",
-            "jip2-qa-14",
-            "jip2-qa-15",
-            "jip2-qa-16",
-            "jip2-qa-17",
-            "jip2-qa-18",
-            "jip2-qa-19",
-            "jip2-qa-20",
-            "jip2-qa-21",
-            "jip2-qa-22",
-            "jip2-qa-23",
-            "jip2-di-1-1",
-            "jip2-di-1-2",
-            "jip2-di-1-3",
-            "jip2-di-1-4",
-            "jip2-di-1-5",
-            "jip2-di-2-1",
-            "jip2-di-2-2",
-            "jip2-di-2-3",
-            "jip2-di-2-4",
-            "jip2-di-2-5"
-          ]
-        },
-        {
-          "key": "dilr",
-          "short": "DILR",
-          "label": "Data Interpretation & Logical Reasoning",
-          "qtype": "mcq",
-          "count": 33,
-          "questionIds": [
-            "jip2-dilr-di-1-1",
-            "jip2-dilr-di-1-2",
-            "jip2-dilr-di-1-3",
-            "jip2-dilr-di-1-4",
-            "jip2-dilr-di-1-5",
-            "jip2-dilr-di-2-1",
-            "jip2-dilr-di-2-2",
-            "jip2-dilr-di-2-3",
-            "jip2-dilr-di-2-4",
-            "jip2-dilr-di-2-5",
-            "jip2-lr-puz1-1",
-            "jip2-lr-puz1-2",
-            "jip2-lr-puz1-3",
-            "jip2-lr-puz1-4",
-            "jip2-lr-puz1-5",
-            "jip2-lr-puz2-1",
-            "jip2-lr-puz2-2",
-            "jip2-lr-puz2-3",
-            "jip2-lr-puz2-4",
-            "jip2-lr-puz2-5",
-            "jip2-lr-puz3-1",
-            "jip2-lr-puz3-2",
-            "jip2-lr-puz3-3",
-            "jip2-lr-puz3-4",
-            "jip2-lr-puz3-5",
-            "jip2-lr-01",
-            "jip2-lr-02",
-            "jip2-lr-03",
-            "jip2-lr-04",
-            "jip2-lr-05",
-            "jip2-lr-06",
-            "jip2-lr-07",
-            "jip2-lr-08"
-          ]
-        },
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability & Reading Comprehension",
-          "qtype": "mcq",
-          "count": 34,
-          "questionIds": [
-            "jip2-rc1-1",
-            "jip2-rc1-2",
-            "jip2-rc1-3",
-            "jip2-rc1-4",
-            "jip2-rc1-5",
-            "jip2-rc1-6",
-            "jip2-rc2-1",
-            "jip2-rc2-2",
-            "jip2-rc2-3",
-            "jip2-rc2-4",
-            "jip2-rc2-5",
-            "jip2-rc2-6",
-            "jip2-rc3-1",
-            "jip2-rc3-2",
-            "jip2-rc3-3",
-            "jip2-rc3-4",
-            "jip2-rc3-5",
-            "jip2-rc3-6",
-            "jip2-va-01",
-            "jip2-va-02",
-            "jip2-va-03",
-            "jip2-va-04",
-            "jip2-va-05",
-            "jip2-va-06",
-            "jip2-va-07",
-            "jip2-va-08",
-            "jip2-va-09",
-            "jip2-va-10",
-            "jip2-va-11",
-            "jip2-va-12",
-            "jip2-va-13",
-            "jip2-va-14",
-            "jip2-va-15",
-            "jip2-va-16"
-          ]
-        }
-      ],
-      "notes": [
-        "100 MCQs · 400 marks · 150 minutes. One shared timer; you may switch sections.",
-        "+4 correct, −1 wrong, 0 unattempted.",
-        "For IIM Jammu and IIM Bodh Gaya.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
-      ],
-      "routes": [
-        "IIM Jammu",
-        "IIM Bodh Gaya"
-      ],
-      "sourceIds": [
-        "jipmat"
-      ],
-      "difficulty": "Exam-plus · curated",
-      "blueprint": {
-        "qa": "23 standalone arithmetic, algebra, geometry & modern math items + 2 high-yield DI sets (Rooftop solar net metering, transit ridership fare elasticity).",
-        "dilr": "2 DI sets (Hospital bed turnover, telecom spectrum churn) + 3 analytical puzzles (8-person circle, 7-story building, 8-person parallel rows) + 8 standalone reasoning items.",
-        "varc": "3 dense RC passages (Behavioral nudges & statecraft, Jevons paradox rebound effect, algorithmic curation & public epistemology) + 16 standalone verbal items."
-      }
-    },
-    {
-      "id": "iimb-ug-01",
-      "kind": "full",
-      "patternKey": "iimb-ug",
-      "exam": "IIM Bangalore UG Admissions Test",
-      "title": "IIM Bangalore UG — Advanced Mock 01",
-      "subtitle": "B.Sc. Data Science / Economics pattern: 60 questions, 135 minutes.",
-      "durationMin": 135,
-      "questionCount": 60,
-      "sections": [
-        {
-          "key": "qadi",
-          "short": "QADI",
-          "label": "Quantitative Aptitude & Data Interpretation",
-          "qtype": "mcq",
-          "count": 30,
-          "durationMin": 60,
-          "questionIds": [
-            "di-iimb-1-1",
-            "di-iimb-1-2",
-            "di-iimb-1-3",
-            "di-iimb-1-4",
-            "di-iimb-1-5",
-            "di-iimb-2-1",
-            "di-iimb-2-2",
-            "di-iimb-2-3",
-            "di-iimb-2-4",
-            "di-iimb-2-5",
-            "di-iimb-3-1",
-            "di-iimb-3-2",
-            "di-iimb-3-3",
-            "di-iimb-3-4",
-            "di-iimb-3-5",
-            "di-iimb-4-1",
-            "di-iimb-4-2",
-            "di-iimb-4-3",
-            "di-iimb-4-4",
-            "di-iimb-4-5",
-            "di-iimb-5-1",
-            "di-iimb-5-2",
-            "di-iimb-5-3",
-            "di-iimb-5-4",
-            "di-iimb-5-5",
-            "di-iimb-6-1",
-            "di-iimb-6-2",
-            "di-iimb-6-3",
-            "di-iimb-6-4",
-            "di-iimb-6-5"
-          ]
-        },
-        {
-          "key": "lr",
-          "short": "LR",
-          "label": "Logical Reasoning",
-          "qtype": "mcq",
-          "count": 15,
-          "durationMin": 45,
-          "questionIds": [
-            "lr-iimb-1-1",
-            "lr-iimb-1-2",
-            "lr-iimb-1-3",
-            "lr-iimb-1-4",
-            "lr-iimb-1-5",
-            "lr-iimb-2-1",
-            "lr-iimb-2-2",
-            "lr-iimb-2-3",
-            "lr-iimb-2-4",
-            "lr-iimb-2-5",
-            "lr-s-24",
-            "lr-s-25",
-            "lr-s-26",
-            "lr-s-27",
-            "lr-s-28"
-          ]
-        },
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability & Reading Comprehension",
-          "qtype": "mcq",
-          "count": 15,
-          "durationMin": 30,
-          "questionIds": [
-            "varc-p13-1",
-            "varc-p13-2",
-            "varc-p13-3",
-            "varc-p13-4",
-            "varc-p13-x1",
-            "varc-p13-x2",
-            "varc-p14-1",
-            "varc-p14-2",
-            "varc-p14-3",
-            "varc-p14-4",
-            "varc-p14-x1",
-            "varc-p14-x2",
-            "varc-s18",
-            "varc-s19",
-            "varc-s20"
-          ]
-        }
-      ],
-      "notes": [
-        "60 MCQs · 135 minutes. Section times: QADI 60, LR 45, VARC 30.",
-        "Practice scoring uses +1 correct and −1/3 wrong, reflecting the published one-third negative marking; the 2027 FAQ confirms negative marking but does not restate per-question marks.",
-        "For B.Sc. (Hons) Data Science / Economics. This is not the BBA DBE test.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
-      ],
-      "routes": [
-        "IIM Bangalore UG (B.Sc.)"
-      ],
-      "sourceIds": [
-        "iimb-faq",
-        "iimb-process"
-      ],
-      "difficulty": "Exam-plus · curated",
-      "blueprint": {
-        "qadi": "6 DI sets (30 questions) with weighted averages, growth, ratios and conditional changes.",
-        "lr": "2 LR sets (10) + 5 standalone data-sufficiency / reasoning items.",
-        "varc": "2 RC sets (12 questions) + 3 standalone verbal items."
-      }
-    },
-    {
-      "id": "iimb-ug-02",
-      "kind": "full",
-      "patternKey": "iimb-ug",
-      "exam": "IIM Bangalore UG Admissions Test",
-      "title": "IIM Bangalore UG — Advanced Mock 02",
-      "subtitle": "B.Sc. Data Science / Economics pattern: 60 questions, 135 minutes (+1 / −0.33). Multi-variable DI, linear algebra, and algorithmic governance.",
-      "durationMin": 135,
-      "questionCount": 60,
-      "sections": [
-        {
-          "key": "qadi",
-          "short": "QADI",
-          "label": "Quantitative Aptitude & Data Interpretation",
-          "qtype": "mcq",
-          "count": 30,
-          "durationMin": 60,
-          "questionIds": [
-            "iimb2-qa-01",
-            "iimb2-qa-02",
-            "iimb2-qa-03",
-            "iimb2-qa-04",
-            "iimb2-qa-05",
-            "iimb2-qa-06",
-            "iimb2-qa-07",
-            "iimb2-qa-08",
-            "iimb2-qa-09",
-            "iimb2-qa-10",
-            "iimb2-qa-11",
-            "iimb2-qa-12",
-            "iimb2-qa-13",
-            "iimb2-qa-14",
-            "iimb2-qa-15",
-            "iimb2-qa-16",
-            "iimb2-qa-17",
-            "iimb2-qa-18",
-            "iimb2-qa-19",
-            "iimb2-qa-20",
-            "iimb2-qa-21",
-            "iimb2-qa-22",
-            "iimb2-qa-23",
-            "iimb2-qa-24",
-            "iimb2-qa-25",
-            "iimb2-qa-26",
-            "iimb2-qa-27",
-            "iimb2-qa-28",
-            "iimb2-qa-29",
-            "iimb2-qa-30"
-          ]
-        },
-        {
-          "key": "lr",
-          "short": "LR",
-          "label": "Logical Reasoning",
-          "qtype": "mcq",
-          "count": 15,
-          "durationMin": 45,
-          "questionIds": [
-            "iimb2-lr-01",
-            "iimb2-lr-02",
-            "iimb2-lr-03",
-            "iimb2-lr-04",
-            "iimb2-lr-05",
-            "iimb2-lr-06",
-            "iimb2-lr-07",
-            "iimb2-lr-08",
-            "iimb2-lr-09",
-            "iimb2-lr-10",
-            "iimb2-lr-11",
-            "iimb2-lr-12",
-            "iimb2-lr-13",
-            "iimb2-lr-14",
-            "iimb2-lr-15"
-          ]
-        },
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability & Reading Comprehension",
-          "qtype": "mcq",
-          "count": 15,
-          "durationMin": 30,
-          "questionIds": [
-            "iimb2-va-01",
-            "iimb2-va-02",
-            "iimb2-va-03",
-            "iimb2-va-04",
-            "iimb2-va-05",
-            "iimb2-va-06",
-            "iimb2-va-07",
-            "iimb2-va-08",
-            "iimb2-va-09",
-            "iimb2-va-10",
-            "iimb2-va-11",
-            "iimb2-va-12",
-            "iimb2-va-13",
-            "iimb2-va-14",
-            "iimb2-va-15"
-          ]
-        }
-      ],
-      "notes": [
-        "60 MCQs · 135 minutes. Section times: QADI 60, LR 45, VARC 30.",
-        "Practice scoring uses +1 correct and −1/3 wrong, reflecting the published one-third negative marking; the 2027 FAQ confirms negative marking but does not restate per-question marks.",
-        "For B.Sc. (Hons) Data Science / Economics. This is not the BBA DBE test.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
-      ],
-      "routes": [
-        "IIM Bangalore UG (B.Sc.)"
-      ],
-      "sourceIds": [
-        "iimb-faq",
-        "iimb-process"
-      ],
-      "difficulty": "Exam-plus · curated",
-      "blueprint": {
-        "qadi": "3 high-rigor DI sets (energy grid, algo slippage, clinical recovery) + 15 standalone math items (Bayesian channels, matrix eigenvalues, marginal cost optimization).",
-        "lr": "2 analytical puzzles (cloud scheduling, venture capital ranking) + 5 critical reasoning and data sufficiency items.",
-        "varc": "Hayekian economic calculation vs platform AI RC passage + 9 contextual verbal and critical reasoning items."
-      }
-    },
-    {
-      "id": "iimb-ug-03",
-      "kind": "full",
-      "patternKey": "iimb-ug",
-      "exam": "IIM Bangalore UG Admissions Test",
-      "title": "IIM Bangalore UG — Advanced Mock 03",
-      "subtitle": "B.Sc. Data Science / Economics pattern: 60 questions, 135 minutes (+1 / −0.33). Fab yield analysis, A/B conversion, network flow, and digital antitrust.",
-      "durationMin": 135,
-      "questionCount": 60,
-      "sections": [
-        {
-          "key": "qadi",
-          "short": "QADI",
-          "label": "Quantitative Aptitude & Data Interpretation",
-          "qtype": "mcq",
-          "count": 30,
-          "durationMin": 60,
-          "questionIds": [
-            "iimb3-qa-01",
-            "iimb3-qa-02",
-            "iimb3-qa-03",
-            "iimb3-qa-04",
-            "iimb3-qa-05",
-            "iimb3-qa-06",
-            "iimb3-qa-07",
-            "iimb3-qa-08",
-            "iimb3-qa-09",
-            "iimb3-qa-10",
-            "iimb3-qa-11",
-            "iimb3-qa-12",
-            "iimb3-qa-13",
-            "iimb3-qa-14",
-            "iimb3-qa-15",
-            "iimb3-qa-16",
-            "iimb3-qa-17",
-            "iimb3-qa-18",
-            "iimb3-qa-19",
-            "iimb3-qa-20",
-            "iimb3-qa-21",
-            "iimb3-qa-22",
-            "iimb3-qa-23",
-            "iimb3-qa-24",
-            "iimb3-qa-25",
-            "iimb3-qa-26",
-            "iimb3-qa-27",
-            "iimb3-qa-28",
-            "iimb3-qa-29",
-            "iimb3-qa-30"
-          ]
-        },
-        {
-          "key": "lr",
-          "short": "LR",
-          "label": "Logical Reasoning",
-          "qtype": "mcq",
-          "count": 15,
-          "durationMin": 45,
-          "questionIds": [
-            "iimb3-lr-01",
-            "iimb3-lr-02",
-            "iimb3-lr-03",
-            "iimb3-lr-04",
-            "iimb3-lr-05",
-            "iimb3-lr-06",
-            "iimb3-lr-07",
-            "iimb3-lr-08",
-            "iimb3-lr-09",
-            "iimb3-lr-10",
-            "iimb3-lr-11",
-            "iimb3-lr-12",
-            "iimb3-lr-13",
-            "iimb3-lr-14",
-            "iimb3-lr-15"
-          ]
-        },
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability & Reading Comprehension",
-          "qtype": "mcq",
-          "count": 15,
-          "durationMin": 30,
-          "questionIds": [
-            "iimb3-va-01",
-            "iimb3-va-02",
-            "iimb3-va-03",
-            "iimb3-va-04",
-            "iimb3-va-05",
-            "iimb3-va-06",
-            "iimb3-va-07",
-            "iimb3-va-08",
-            "iimb3-va-09",
-            "iimb3-va-10",
-            "iimb3-va-11",
-            "iimb3-va-12",
-            "iimb3-va-13",
-            "iimb3-va-14",
-            "iimb3-va-15"
-          ]
-        }
-      ],
-      "notes": [
-        "60 MCQs · 135 minutes. Section times: QADI 60, LR 45, VARC 30.",
-        "Practice scoring uses +1 correct and −1/3 wrong, reflecting the published one-third negative marking; the 2027 FAQ confirms negative marking but does not restate per-question marks.",
-        "For B.Sc. (Hons) Data Science / Economics. This is not the BBA DBE test.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
-      ],
-      "routes": [
-        "IIM Bangalore UG (B.Sc.)"
-      ],
-      "sourceIds": [
-        "iimb-faq",
-        "iimb-process"
-      ],
-      "difficulty": "Exam-plus · curated",
-      "blueprint": {
-        "qadi": "3 high-rigor DI sets (semiconductor yields, recommendation A/B test, sovereign wealth fund returns) + 15 standalone math items (geometric distribution, matrix rank, ellipse area, AM-GM).",
-        "lr": "2 analytical puzzles (neural network throughput, forensic audit timeline) + 5 data sufficiency and syllogisms.",
-        "varc": "Lina Khan platform antitrust vs Chicago School RC passage + 9 contextual verbal and parallel grammar items."
-      }
-    },
-    {
-      "id": "kozhikode-01",
-      "kind": "full",
-      "patternKey": "kozhikode",
-      "exam": "IIM Kozhikode BMS Aptitude Test",
-      "title": "IIM Kozhikode BMS — Advanced Mock 01",
-      "subtitle": "BMS-AT pattern: VA then QA, 60 minutes each.",
-      "durationMin": 120,
-      "questionCount": 100,
-      "sections": [
-        {
-          "key": "va",
-          "short": "VA",
-          "label": "Verbal Ability",
-          "qtype": "mcq",
-          "count": 50,
-          "durationMin": 60,
-          "questionIds": [
-            "varc-p15-1",
-            "varc-p15-2",
-            "varc-p15-3",
-            "varc-p15-4",
-            "varc-p15-x1",
-            "varc-p15-x2",
-            "varc-p16-1",
-            "varc-p16-2",
-            "varc-p16-3",
-            "varc-p16-4",
-            "varc-p16-x1",
-            "varc-p16-x2",
-            "varc-p17-1",
-            "varc-p17-2",
-            "varc-p17-3",
-            "varc-p17-4",
-            "varc-p17-x1",
-            "varc-p17-x2",
-            "varc-p18-1",
-            "varc-p18-2",
-            "varc-p18-3",
-            "varc-p18-4",
-            "varc-p18-x1",
-            "varc-p18-x2",
-            "varc-s21",
-            "varc-s22",
-            "varc-s23",
-            "varc-s24",
-            "varc-s25",
-            "varc-s26",
-            "varc-s27",
-            "varc-s28",
-            "varc-s29",
-            "varc-s30",
-            "varc-s31",
-            "varc-s32",
-            "varc-s33",
-            "varc-s34",
-            "varc-s35",
-            "varc-s36",
-            "varc-s37",
-            "varc-s38",
-            "varc-s39",
-            "varc-s40",
-            "varc-s41",
-            "varc-s42",
-            "varc-s43",
-            "varc-s44",
-            "varc-s45",
-            "varc-s46"
-          ]
-        },
-        {
-          "key": "qa",
-          "short": "QA",
-          "label": "Quantitative Aptitude",
-          "qtype": "mcq",
-          "count": 50,
-          "durationMin": 60,
-          "questionIds": [
-            "koz-qa-01",
-            "koz-qa-02",
-            "koz-qa-03",
-            "koz-qa-04",
-            "koz-qa-05",
-            "koz-qa-06",
-            "koz-qa-07",
-            "koz-qa-08",
-            "koz-qa-09",
-            "koz-qa-10",
-            "koz-qa-11",
-            "koz-qa-12",
-            "koz-qa-13",
-            "koz-qa-14",
-            "koz-qa-15",
-            "koz-qa-16",
-            "koz-qa-17",
-            "koz-qa-18",
-            "koz-qa-19",
-            "koz-qa-20",
-            "koz-qa-21",
-            "koz-qa-22",
-            "koz-qa-23",
-            "koz-qa-24",
-            "koz-qa-25",
-            "di-koz-1-1",
-            "di-koz-1-2",
-            "di-koz-1-3",
-            "di-koz-1-4",
-            "di-koz-1-5",
-            "di-koz-2-1",
-            "di-koz-2-2",
-            "di-koz-2-3",
-            "di-koz-2-4",
-            "di-koz-2-5",
-            "di-koz-3-1",
-            "di-koz-3-2",
-            "di-koz-3-3",
-            "di-koz-3-4",
-            "di-koz-3-5",
-            "di-koz-4-1",
-            "di-koz-4-2",
-            "di-koz-4-3",
-            "di-koz-4-4",
-            "di-koz-4-5",
-            "di-koz-5-1",
-            "di-koz-5-2",
-            "di-koz-5-3",
-            "di-koz-5-4",
-            "di-koz-5-5"
-          ]
-        }
-      ],
-      "notes": [
-        "100 MCQs · 300 marks · 120 minutes. Two 60-minute sections: VA then QA.",
-        "+3 correct, −1 wrong, 0 unattempted.",
-        "Separate BMS entrance, not IPMAT. Pattern follows IIMK’s published BMS-AT format.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
-      ],
-      "routes": [
-        "IIM Kozhikode (BMS)"
-      ],
-      "sourceIds": [
-        "kozhikode"
-      ],
-      "difficulty": "Exam-plus · curated",
-      "blueprint": {
-        "va": "4 RC sets (24 questions) + 26 standalone verbal items.",
-        "qa": "25 standalone QA + 5 DI sets (25 questions)."
-      }
-    },
-    {
-      "id": "dbe-01",
-      "kind": "full",
-      "patternKey": "dbe",
-      "exam": "IIM Bangalore BBA DBE Entrance Test",
-      "title": "IIM Bangalore BBA DBE — Advanced Mock 01",
-      "subtitle": "Published DBE paper distribution with General Awareness.",
-      "durationMin": 90,
-      "questionCount": 60,
-      "sections": [
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability & Reading Comprehension",
-          "qtype": "mcq",
-          "count": 20,
-          "questionIds": [
-            "varc-p19-1",
-            "varc-p19-2",
-            "varc-p19-3",
-            "varc-p19-4",
-            "varc-p19-x1",
-            "varc-p19-x2",
-            "varc-p20-1",
-            "varc-p20-2",
-            "varc-p20-3",
-            "varc-p20-4",
-            "varc-p20-x1",
-            "varc-p20-x2",
-            "varc-s47",
-            "varc-s48",
-            "varc-s49",
-            "varc-s50",
-            "varc-s51",
-            "varc-s52",
-            "varc-s53",
-            "varc-s54"
-          ]
-        },
-        {
-          "key": "qadi",
-          "short": "QADI",
-          "label": "Quantitative Aptitude & Data Interpretation",
-          "qtype": "mcq",
-          "count": 20,
-          "questionIds": [
-            "di-dbe-1-1",
-            "di-dbe-1-2",
-            "di-dbe-1-3",
-            "di-dbe-1-4",
-            "di-dbe-1-5",
-            "di-dbe-2-1",
-            "di-dbe-2-2",
-            "di-dbe-2-3",
-            "di-dbe-2-4",
-            "di-dbe-2-5",
-            "di-dbe-3-1",
-            "di-dbe-3-2",
-            "di-dbe-3-3",
-            "di-dbe-3-4",
-            "di-dbe-3-5",
-            "di-dbe-4-1",
-            "di-dbe-4-2",
-            "di-dbe-4-3",
-            "di-dbe-4-4",
-            "di-dbe-4-5"
-          ]
-        },
-        {
-          "key": "lr",
-          "short": "LR",
-          "label": "Logical & Analytical Reasoning",
-          "qtype": "mcq",
-          "count": 10,
-          "questionIds": [
-            "lr-dbe-1-1",
-            "lr-dbe-1-2",
-            "lr-dbe-1-3",
-            "lr-dbe-1-4",
-            "lr-dbe-1-5",
-            "lr-s-29",
-            "lr-s-30",
-            "lr-s-31",
-            "lr-s-32",
-            "lr-s-33"
-          ]
-        },
-        {
-          "key": "ga",
-          "short": "GA",
-          "label": "General Awareness",
-          "qtype": "mcq",
-          "count": 10,
-          "questionIds": [
-            "ga-h-01",
-            "ga-h-02",
-            "ga-h-03",
-            "ga-h-04",
-            "ga-h-05",
-            "ga-h-06",
-            "ga-h-07",
-            "ga-h-08",
-            "ga-h-09",
-            "ga-h-10"
-          ]
-        }
-      ],
-      "notes": [
-        "60 MCQs · 60 marks · 90 minutes. Shared timer; section distribution follows the official 2024 published paper (20/20/10/10).",
-        "+1 correct, 0 wrong, 0 unattempted (official 2024 paper marking).",
-        "Separate BBA DBE route. Confirm the latest brochure for future cycles.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
-      ],
-      "routes": [
-        "IIM Bangalore BBA DBE"
-      ],
-      "sourceIds": [
-        "iimb-dbe"
-      ],
-      "difficulty": "Exam-plus · curated",
-      "blueprint": {
-        "varc": "2 RC sets (12 questions) + 8 standalone verbal items.",
-        "qadi": "4 business DI sets (20 questions).",
-        "lr": "1 decision-making set (5) + 5 standalone LR items.",
-        "ga": "10 conceptual economy / business / institutions items."
       }
     }
   ],

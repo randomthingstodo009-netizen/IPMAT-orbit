@@ -38,7 +38,9 @@ setTimeout(() => {
 
     // default state = All IIMs
     check('default title All IIMs', txt('#mock-title') === 'All IIMs', txt('#mock-title'));
-    check('default desc mentions 13', /^13 exam-plus full-length mocks$/.test(txt('#mock-description')), txt('#mock-description'));
+    check('default desc counts the full-length papers',
+      new RegExp('^' + D.papers.length + ' exam-plus full-length mocks$').test(txt('#mock-description')),
+      txt('#mock-description'));
 
     // click Sectional
     $('#tab-section').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
