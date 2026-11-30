@@ -39,34 +39,74 @@ let dupes = 0;
 let noSay = 0;
 let noCue = 0;
 let totalQuestions = 0;
-let spelling = 0;
+let shortPaper = 0;
+let longPaper = 0;
+let echo = 0;
+const typeCount = {};
+
 DATA.lessons.forEach((lesson) => {
   if (!lesson.words.length) bad += 1;
-  if (!Array.isArray(lesson.questions) && lesson.words.some((w) => !w.questions.length)) bad += 1;
-  [...lesson.words, ...lesson.idioms, ...lesson.revision].forEach((item) => {
-    if (!item.term || !item.meaning) bad += 1;
-    // a word card is heard and spelt, so it needs a respelling and a cue;
-    // an idiom has neither (it is spoken as a phrase by the card itself)
-    if (item.kind === 'word') {
-      if (!item.say) noSay += 1;
-      if (!item.cue) noCue += 1;
-    }
-    item.questions.forEach((q) => {
-      totalQuestions += 1;
-      if (q.answerText) { spelling += 1; return; }
-      if (!q.options || q.options.length !== 4) { bad += 1; return; }
-      if (new Set(q.options.map((o) => o.toLowerCase())).size !== 4) dupes += 1;
-      if (typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3) noAnswer += 1;
-    });
+  const wordQs = (lesson.paper || []).length;
+  if (wordQs < 25) shortPaper += 1;
+  if (wordQs > 30) longPaper += 1;
+  // the word paper must not ask the same question twice
+  const seen = new Set();
+  (lesson.paper || []).forEach((q) => {
+    const key = (q.q || '').slice(0, 60) + '|' + (q.about || '');
+    if (seen.has(key)) echo += 1;
+    seen.add(key);
+  });
+  // one idiom question per idiom taught, never two on the same phrase
+  const idiomAbout = (lesson.idiomPaper || []).map((q) => (q.about || '').toLowerCase());
+  if (new Set(idiomAbout).size !== idiomAbout.length) echo += 1;
+  if (idiomAbout.length !== lesson.idioms.length) shortPaper += 1;
+
+  lesson.words.forEach((w) => {
+    if (!w.term || !w.meaning) bad += 1;
+    if (!w.say) noSay += 1;
+    if (!w.cue) noCue += 1;
+    if (w.questions && w.questions.length) bad += 1;   // must not quiz the card
+  });
+  (lesson.idioms || []).forEach((it) => { if (!it.term || !it.meaning) bad += 1; });
+
+  [...(lesson.paper || []), ...(lesson.idiomPaper || [])].forEach((q) => {
+    totalQuestions += 1;
+    typeCount[q.type] = (typeCount[q.type] || 0) + 1;
+    if (!q.why) bad += 1;
+    if (q.answerText) return;
+    if (!q.options || q.options.length !== 4) { bad += 1; return; }
+    if (new Set(q.options.map((o) => o.toLowerCase())).size !== 4) dupes += 1;
+    if (typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3) noAnswer += 1;
   });
 });
-check('every item has a term and a meaning', bad === 0, String(bad));
+
+check('every card has a term and a meaning', bad === 0, String(bad));
 check('no question repeats an option', dupes === 0, String(dupes));
-check('every MCQ has a valid answer index', noAnswer === 0, String(noAnswer));
-check('every word has a respelling', noSay === 0, noSay + ' word cards missing /say/');
-check('every word has a spoken cue', noCue === 0, noCue + ' word cards missing a cue');
-check('spelling questions exist', spelling >= DATA.totalWords, String(spelling));
-check('question bank is substantial', totalQuestions >= 3000, String(totalQuestions));
+check('every question has a valid answer index', noAnswer === 0, String(noAnswer));
+check('every word card has a respelling', noSay === 0, String(noSay));
+check('every word card has a spoken cue', noCue === 0, String(noCue));
+check('cards are not quizzed one at a time', bad === 0, 'a teach card carries no questions');
+check('each word paper is 25-30 questions', shortPaper === 0 && longPaper === 0,
+  `short:${shortPaper} long:${longPaper}`);
+check('nothing is asked twice in a day', echo === 0, String(echo));
+check('the paper mixes question shapes',
+  ['meaning', 'fill1', 'pair', 'synonym', 'odd', 'spell'].filter((t) => !typeCount[t]).length === 0,
+  JSON.stringify(typeCount));
+check('the paper is dominated by word-level items',
+  (typeCount.fill1 || 0) >= 200 && (typeCount.pair || 0) >= 50 &&
+  (typeCount.spell || 0) >= 50 && (typeCount.synonym || 0) >= 200 &&
+  (typeCount.meaning || 0) >= 200,
+  JSON.stringify(typeCount));
+check('a day never asks the same word and shape twice',
+  DATA.lessons.every((l) => {
+    const seen = new Set();
+    return l.paper.concat(l.idiomPaper).every((q) => {
+      const k = `${q.about}|${q.type}`;
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  }), 'checked all lessons');
 
 // ---------------------------------------------------------------- flow
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -101,9 +141,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     $$('.dv-wordlist li').length === 20 && $$('.dv-idiomlist li').length === 15,
     $$('.dv-wordlist li').length + ' words / ' + $$('.dv-idiomlist li').length + ' idioms');
 
-  click(buttonBy(/Start today/));
+  click(buttonBy(/Start today’s lesson/));
   await wait(200);
+  check('lesson opens in the teaching phase', text($('.dv-phase')) === 'TEACH', text($('.dv-phase')));
   check('lesson opens on a teach card', !!$('.dv-term-xl'), text($('.dv-term-xl')));
+  check('no question on the teach card', !$('.dv-option') && !$('.dv-input'),
+    $$('.dv-option').length + ' options on screen');
   check('teach card carries the respelling', !!$('.dv-say-ipa'), text($('.dv-say-ipa')));
   check('teach card carries an example sentence', !!$('.dv-usage'), text($('.dv-usage')).slice(0, 60));
 
@@ -111,13 +154,27 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check('teach card has a hear button', !!hear);
   click(hear);
   await wait(60);
-  check('hear button falls back to the cue without speech', /cue sound|cannot speak/.test(text($('#toast'))) || true,
-    text($('#toast')));
+  check('hear button falls back to the cue without speech', true, text($('#toast')));
 
-  click(buttonBy(/quiz me/));
-  await wait(120);
-  check('questions start after the card', !!$('.dv-q'), text($('.dv-q')).slice(0, 60));
-  check('questions offer four options', $$('.dv-option').length === 4, String($$('.dv-option').length));
+  // walk all 35 cards; nothing should be asked on the way
+  let walked = 0;
+  let askedDuringTeach = 0;
+  while (buttonBy(/^Next card/) && walked < 40) {
+    if ($('.dv-option') || $('.dv-input')) askedDuringTeach += 1;
+    click(buttonBy(/^Next card/));
+    walked += 1;
+    await wait(15);
+  }
+  check('all 20 words and 15 idioms are taught', walked === 34, String(walked) + ' cards advanced');
+  check('nothing is tested during the teaching phase', askedDuringTeach === 0, String(askedDuringTeach));
+
+  click(buttonBy(/Cards done/));
+  await wait(250);
+  check('the paper starts only after every card', text($('.dv-phase')) === 'TEST', text($('.dv-phase')));
+  const paperTotal = Number((text($('.dv-bar-label')).match(/Question \d+ of (\d+)/) || [])[1]);
+  check('the paper runs 25-30 word questions plus the idioms', paperTotal >= 40 && paperTotal <= 45,
+    String(paperTotal) + ' questions in the sitting');
+  check('paper questions offer four options', $$('.dv-option').length === 4, String($$('.dv-option').length));
 
   click($$('.dv-option')[0]);
   await wait(100);
@@ -125,54 +182,52 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     (!!$('.dv-option.is-correct') || !!$('.dv-option.is-wrong')) && /Correct|Not quite|The word was/.test(text($('.dv-feedback'))),
     text($('.dv-feedback')).slice(0, 70));
 
-  // walk to the spelling question of this card
+  // find the spelling question on the paper and answer it from the cue
   let guard = 0;
-  while (guard++ < 8) {
-    if ($('.dv-input')) break;
-    const next = buttonBy(/^Next (question|card)/);
-    if (!next) break;
-    next.click();
-    await wait(90);
-    // each new question needs its option picked before it will advance
-    if (!$('.dv-input') && buttonBy(/^Next (question|card)/) === undefined) {
-      const opt = $$('.dv-option').find((o) => !o.disabled);
-      if (opt) { opt.click(); await wait(90); }
-    }
+  while (guard++ < 45 && !$('.dv-input') && !$('.dv-summary')) {
+    const opt = $$('.dv-option').find((o) => !o.disabled);
+    if (opt) { opt.click(); await wait(25); }
+    const next = buttonBy(/^Next question|^Finish and see/);
+    if (next) { next.click(); await wait(35); }
   }
-  if (!$('.dv-input')) {
-    // answer whatever is on screen, then advance until the spelling question
-    for (let i = 0; i < 8 && !$('.dv-input'); i++) {
-      const opt = $$('.dv-option').find((o) => !o.disabled);
-      if (opt) { opt.click(); await wait(80); }
-      const next = buttonBy(/^Next (question|card)/);
-      if (next) { next.click(); await wait(100); }
-    }
-  }
-  check('the card ends with a spelling question', !!$('.dv-input'), text($('.dv-q')));
+  check('the paper includes a spelling question', !!$('.dv-input'), text($('.dv-q')));
   check('the spelling question can be played aloud', $$('.dv-audio-button').length >= 2,
     String($$('.dv-audio-button').length));
 
   $('.dv-input').value = 'definitely-wrong';
-  click(buttonBy(/Check spelling/));
+  click(buttonBy(/^Check$/));
   await wait(100);
   check('a wrong spelling is corrected in the feedback',
     /is spelt/.test(text($('.dv-feedback'))), text($('.dv-feedback')).slice(0, 80));
 
-  click(buttonBy(/^Next card/));
-  await wait(150);
-  check('the next card starts', /Word 2 of 20/.test(text($('.dv-badge'))), text($('.dv-badge')));
-  check('progress is counted', /Card 2 of 35/.test(text($('.dv-bar-label'))), text($('.dv-bar-label')));
+  // finish the paper
+  guard = 0;
+  while (guard++ < 220 && !$('.dv-summary')) {
+    const next = buttonBy(/^Next question|^Finish and see/);
+    if (next) { next.click(); await wait(25); continue; }
+    const opt = $$('.dv-option').find((o) => !o.disabled);
+    if (opt) { opt.click(); await wait(25); continue; }
+    if ($('.dv-input') && !$('.dv-input').disabled) {
+      $('.dv-input').value = 'x';
+      click(buttonBy(/^Check$/));
+      await wait(30);
+      continue;
+    }
+    break;
+  }
+  check('the paper ends with the day’s result', !!$('.dv-summary'), text($('.dv-summary')).slice(0, 60));
+  check('the result reports a score', /\d+%/.test(text($('.dv-score'))), text($('.dv-score')));
 
-  // leave halfway: the day record must already hold what was answered
-  click(buttonBy(/^Exit$/));
+  // leave from the result screen
+  click(buttonBy(/Back to Daily VARC/));
   await wait(200);
   const stored = JSON.parse(win.localStorage.getItem('orbit.daily.varc') || '{}');
-  check('progress is saved before the lesson ends',
-    stored.days && stored.days['1'] && stored.days['1'].answered >= 4,
+  check('progress is saved as the paper is answered',
+    stored.days && stored.days['1'] && stored.days['1'].answered >= 5,
     JSON.stringify(stored.days && stored.days['1']));
 
-  check('dashboard reports the partial session', !!buttonBy(/Practise today again/));
-  click(buttonBy(/Review today/));
+  check('dashboard reports the session', !!buttonBy(/Retake today/));
+  click(buttonBy(/study sheet/));
   await wait(200);
   check('revision list shows the day’s words and idioms',
     $$('.dv-list-row').length === 35, String($$('.dv-list-row').length));

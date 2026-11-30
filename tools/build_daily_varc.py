@@ -73,6 +73,18 @@ SEED = 20261130
 # --------------------------------------------------------------------------
 # small text helpers
 # --------------------------------------------------------------------------
+def cap(s):
+    """Sentence-case an option so a one-word answer does not look different from
+    the rest of the list purely by typography. Some source headwords are printed
+    in capitals or with a stray capital; those are normalised here."""
+    s = (s or '').strip()
+    if not s:
+        return s
+    if s.isupper() and len(s) > 2:
+        s = s.lower()
+    return s[0].upper() + s[1:]
+
+
 def norm(s):
     s = s.replace('\u2019', "'").replace('\u2018', "'")
     s = s.replace('\u201c', '"').replace('\u201d', '"')
@@ -366,27 +378,15 @@ def pos_of(entry):
 
 # --------------------------------------------------------------------------
 # quiz building
+#
+# One paper per day, sat after the whole set is taught. Nothing is asked about
+# a word until all twenty cards have been read, so the paper is a real test of
+# recall rather than an echo of the line above it.
 # --------------------------------------------------------------------------
-def filler_words(count, pool, avoid):
-    """Other headwords of the same length band, used as the wrong options in a
-    fill-the-blank question. Real words read better than scraped fragments."""
-    avoid = {a.lower() for a in avoid}
-    cands = []
-    for e in pool:
-        w = norm(e['w'])
-        if not re.fullmatch(r"[A-Za-z][a-z'\-]{2,12}", w):
-            continue
-        if w.lower() in avoid:
-            continue
-        cands.append(w)
-    random.shuffle(cands)
-    picked = []
-    for w in cands:
-        if w.lower() not in {p.lower() for p in picked}:
-            picked.append(w)
-        if len(picked) == count:
-            break
-    return picked
+PAPER_SIZE = 27          # inside the 25-30 the student asked for
+PAPER_MIN = 25
+
+
 def clean_synonyms(entry):
     out = []
     for s in entry.get('s') or []:
@@ -414,7 +414,6 @@ def pick_meanings(correct, pool, n=3, field='m'):
         low = cand.lower()
         if low == target:
             continue
-        # avoid options that share too much wording: they cannot be cleanly wrong
         overlap = len(target_words & set(re.findall(r'[a-z]{4,}', low)))
         if overlap >= 2:
             continue
@@ -431,127 +430,367 @@ def pick_meanings(correct, pool, n=3, field='m'):
     return out
 
 
-def pick_synonyms(word, syns, pool, n=3):
-    """Three words that are NOT synonyms of the headword."""
-    banned = {word.lower()} | {s.lower() for s in syns}
-    banned |= {s.lower().rstrip('sd') for s in syns}
+def headwords(pool, avoid, n, maxlen=13):
+    """Other real headwords, for the wrong options of a fill."""
+    avoid = {a.lower() for a in avoid}
+    cands = [cap(norm(e['w'])) for e in pool
+             if re.fullmatch(r"[A-Za-z][a-z'\-]{2,%d}" % maxlen, norm(e['w']))]
+    random.shuffle(cands)
     out = []
-    for e in random.sample(pool, min(len(pool), 600)):
-        cand = norm(e['w']).lower()
-        if len(cand.split()) > 2 or not cand:
+    for w in cands:
+        if w.lower() in avoid:
             continue
-        if cand in banned or any(cand in s or s in cand for s in banned):
-            continue
-        if cand in out:
-            continue
-        out.append(cand)
+        if w.lower() not in {o.lower() for o in out}:
+            out.append(w)
         if len(out) == n:
             break
-    return [c.capitalize() for c in out]
+    return out
 
 
-def mask(word, sentence):
-    return re.sub(r'\b' + re.escape(word) + r'\w*', '________', sentence, flags=re.I)
+def mask(word, sentence, whole_word=True):
+    pattern = r'\b' + re.escape(word) + (r'\w*' if not whole_word else r'\b')
+    return re.sub(pattern, '________', sentence, flags=re.I)
 
 
-def build_word_lessons(entry, pool, cue):
-    """The teaching screen for one word: what it means, how it sounds, what it
-    is doing in a sentence -- then four questions on it."""
-    w = entry['w']
-    pos = pos_of(entry)
+def blank_sentence(entry):
+    """The usage sentence with the headword (in whatever form it appears)
+    replaced by one blank."""
+    usage = sentence_of(entry['w'], entry.get('u') or '')
+    if not usage:
+        return ''
+    head = entry['w'].lower()
+    stem = head[:max(4, len(head) - 2)]
+    out = re.sub(r"\b" + re.escape(stem) + r"\w*", '________', usage, count=1, flags=re.I)
+    return out
+
+
+def idiom_blank(idiom, meaning):
+    """Turn an idiom gloss into a usable gap sentence."""
+    m = norm(meaning)
+    m = re.sub(r'^\((?:USA|UK|India|Australia|New Zealand|[A-Z][a-z]+)\)\s*', '', m)
+    m = re.sub(r'\b(If|When) (someone|something|things|people|you) (is|are|has|have) [^,]{0,60},\s*', '', m, flags=re.I)
+    m = re.sub(r'\b(this|the) idiom means (that )?', '', m, flags=re.I)
+    m = re.sub(r'^(To|To be|This means)\s+', '', m, flags=re.I)
+    m = re.sub(r'[.\s]+$', '', m)
+    if not m or len(m.split()) < 4:
+        return ''
+    m = m[0].lower() + m[1:]
+    return f'________ {m}.'
+
+
+# ---- the four question shapes IIM Indore actually uses --------------------
+def q_meaning(entry, pool, taught):
     meaning = tidy(entry['m'], 160)
     bare = meaning.rstrip('.')
+    wrong = pick_meanings(meaning, pool, 3, 'm')
+    if len(wrong) < 3:
+        return None
+    opts = wrong + [meaning]
+    random.shuffle(opts)
+    return {
+        'type': 'meaning',
+        'q': f'Choose the option closest in meaning to "{entry["w"]}".',
+        'options': opts, 'answer': opts.index(meaning),
+        'why': f'{entry["w"]} means {bare[0].lower() + bare[1:]}.'
+               + (f' It is used in the sentence: "{sentence_of(entry["w"], entry.get("u") or "")}"'
+                  if entry.get('u') else ''),
+        'about': entry['w'],
+    }
+
+
+def q_sentence_one(entry, pool, taught):
+    """One-word fill: the taught sentence with a single blank."""
+    usage = sentence_of(entry['w'], entry.get('u') or '')
+    if not usage:
+        return None
+    blanked = blank_sentence(entry)
+    if blanked.count('________') < 1 or blanked == usage:
+        return None
+    wrong = headwords(pool, [entry['w']] + taught, 3)
+    if len(wrong) < 3:
+        return None
+    opts = [entry['w']] + wrong
+    random.shuffle(opts)
+    return {
+        'type': 'fill1',
+        'q': 'Select the one word that fits the blank.\n\n' + blanked,
+        'options': [cap(o) for o in opts],
+        'answer': [cap(o).lower() for o in opts].index(cap(entry['w']).lower()),
+        'why': f'The sentence is: "{usage}" {entry["w"]} fits because it means '
+               f'{tidy(entry["m"], 160).rstrip(".")[0].lower() + tidy(entry["m"], 160).rstrip(".")[1:]}.',
+        'about': entry['w'],
+    }
+
+
+def q_pair(entry, pool, taught):
+    """Two words to a line: which pair are closest in meaning? One option is a
+    real synonym pair, the other three are two unrelated words."""
     syns = clean_synonyms(entry)
-    usage = sentence_of(w, entry['u'])
-    pos_label = pos if pos and pos != 'unknown' else ''
-    lessons = []
+    if not syns:
+        return None
+    good = f'{cap(entry["w"])} / {cap(syns[0])}'
+    avoid = {entry['w'].lower(), syns[0].lower()} | {t.lower() for t in taught}
+    others = [cap(x) for x in headwords(pool, list(avoid), 6)]
+    if len(others) < 6:
+        return None
+    bad = []
+    for i in range(0, 6, 2):
+        bad.append(f'{others[i]} / {others[i + 1]}')
+    opts = bad + [good]
+    random.shuffle(opts)
+    return {
+        'type': 'pair',
+        'q': 'In which pair are the two words closest in meaning to each other?',
+        'options': opts, 'answer': opts.index(good),
+        'why': f'{entry["w"]} and {syns[0]} mean much the same thing — '
+               f'{tidy(entry["m"], 140).rstrip(".")[0].lower() + tidy(entry["m"], 140).rstrip(".")[1:]}. '
+               f'The other pairs have nothing in common.',
+        'about': entry['w'],
+    }
 
-    # 1. meaning
-    distractors = pick_meanings(meaning, pool, 3, 'm')
-    if len(distractors) == 3:
-        opts = distractors + [meaning]
-        random.shuffle(opts)
-        lessons.append({
-            'q': f'What does "{w}"{" (" + pos_label + ")" if pos_label else ""} mean?',
-            'options': opts, 'answer': opts.index(meaning),
-            'why': f'{w} means {bare[0].lower() + bare[1:]}.'
-                   + (f' It is used in the sentence: "{usage}"' if usage else ''),
-        })
 
-    # 2. usage: the sentence with the word blanked out
-    if usage:
-        masked = mask(w, usage)
-        if masked != usage:
-            others = filler_words(3, pool, [w])
-            if len(others) == 3:
-                opts = [w] + others
+ADJ_END = ('ous', 'ful', 'ive', 'able', 'ible', 'al', 'ic', 'ent', 'ant', 'ish', 'less', 'ary')
+VERB_END = ('ate', 'ise', 'ize', 'ify')
+
+
+def q_synonym(entry, pool, taught):
+    syns = clean_synonyms(entry)
+    if not syns:
+        return None
+    wrong = headwords(pool, [entry['w']] + syns + taught, 3)
+    if len(wrong) < 3:
+        return None
+    # Pick a synonym of the same grammatical kind as the headword: "impatient"
+    # should be glossed by another adjective, not by a verb like "irritate".
+    head = entry['w'].lower()
+    want = 'adj' if head.endswith(ADJ_END) else 'verb' if head.endswith(VERB_END) else ''
+    same = [x for x in syns if (x.endswith(ADJ_END) if want == 'adj' else
+                                x.endswith(VERB_END) if want == 'verb' else True)]
+    correct = (same or syns)[0]
+    opts = wrong + [correct]
+    random.shuffle(opts)
+    return {
+        'type': 'synonym',
+        'q': f'Which word is closest in meaning to "{entry["w"]}"?',
+        'options': [cap(o) for o in opts],
+        'answer': [cap(o).lower() for o in opts].index(cap(correct).lower()),
+        'why': f'{entry["w"]} means {tidy(entry["m"], 160).rstrip(".")[0].lower() + tidy(entry["m"], 160).rstrip(".")[1:]}, '
+               f'so {correct.lower()} is the closest. Other good synonyms: '
+               f'{", ".join(syns[1:4]) or correct.lower()}.',
+        'about': entry['w'],
+    }
+
+
+def q_odd(taught, pool):
+    """Odd one out built from a real synonym cluster: three words that share a
+    synonym, plus one that shares nothing with them."""
+    def syn_set(e):
+        return {s.lower() for s in clean_synonyms(e)}
+
+    for a in range(len(taught)):
+        for b in range(a + 1, len(taught)):
+            shared_ab = syn_set(taught[a]) & syn_set(taught[b])
+            if not shared_ab:
+                continue
+            for c in range(b + 1, len(taught)):
+                shared = shared_ab & syn_set(taught[c])
+                if not shared:
+                    continue
+                trio = [taught[a], taught[b], taught[c]]
+                trio_syns = syn_set(trio[0]) | syn_set(trio[1]) | syn_set(trio[2])
+                stranger = None
+                for e in taught:
+                    if e['w'] in {x['w'] for x in trio}:
+                        continue
+                    if syn_set(e) & trio_syns:
+                        continue
+                    stranger = e
+                    break
+                if not stranger:
+                    continue
+                opts = [cap(x['w']) for x in trio] + [cap(stranger['w'])]
                 random.shuffle(opts)
-                lessons.append({
-                    'q': 'Which word completes this sentence?\n\n' + masked,
+                common = sorted(shared)[0]
+                bare = tidy(stranger['m'], 120).rstrip('.')
+                return {
+                    'type': 'odd',
+                    'q': 'Three of these four words share a meaning. Choose the odd one out.',
                     'options': opts,
-                    'answer': [o.lower() for o in opts].index(w.lower()),
-                    'why': f'The sentence is: "{usage}" The word {w} fits because it means '
-                           f'{bare[0].lower() + bare[1:]}.',
-                })
-
-    # 3. synonym
-    if syns:
-        distractors = pick_synonyms(w, syns, pool, 3)
-        if len(distractors) == 3:
-            correct = syns[0].capitalize()
-            opts = distractors + [correct]
-            random.shuffle(opts)
-            lessons.append({
-                'q': f'Which word is closest in meaning to "{w}"?',
-                'options': opts, 'answer': opts.index(correct),
-                'why': f'{w} means {bare[0].lower() + bare[1:]}, so {correct.lower()} is the closest. '
-                       f'Other good synonyms: {", ".join(syns[1:4]) or correct.lower()}.',
-                'synonyms': syns[:6],
-            })
-
-    # 4. spelling, said aloud by the app
-    lessons.append({
-        'q': 'Spell the word you hear. Press play as many times as you like.',
-        'spoken': w,
-        'cue': f'v{cue:02d}',
-        'say': pronounce(w),
-        'answerText': w,
-        'why': f'{w} is spelt {"-".join(w.upper())}'
-               + (f' and is pronounced roughly {pronounce(w)}.' if pronounce(w) else '.'),
-    })
-    return lessons
+                    'answer': [o.lower() for o in opts].index(stranger['w'].lower()),
+                    'why': f'{trio[0]["w"]}, {trio[1]["w"]} and {trio[2]["w"]} all mean much the same '
+                           f'thing — "{common}" is a synonym of all three. {stranger["w"]} means '
+                           f'{bare[0].lower() + bare[1:]}, so it is the odd one out.',
+                    'about': stranger['w'],
+                }
+    return None
 
 
-def build_idiom_lessons(entry, pool, idx):
-    idiom, meaning = entry['i'], tidy(entry['m'], 190)
-    lessons = []
-    distractors = pick_meanings(meaning, pool, 3, 'm')
-    if len(distractors) == 3:
-        opts = distractors + [meaning]
-        random.shuffle(opts)
-        lessons.append({
-            'q': f'What does the idiom "{idiom}" mean?',
-            'options': opts, 'answer': opts.index(meaning),
-            'why': f'"{idiom}" means {meaning.rstrip(".")[0].lower() + meaning.rstrip(".")[1:]}.',
-        })
-    # second question: same idiom, asked from the other direction
-    idioms_near = [e for e in pool if e['i'] != idiom and len(e['i'].split()) <= 6]
-    if len(idioms_near) >= 3:
-        wrong = []
-        for e in random.sample(idioms_near, min(len(idioms_near), 400)):
-            if len(wrong) == 3:
+def q_spelling(entry, slot=1):
+    return {
+        'type': 'spell',
+        'q': 'Spell the word you hear. Press play as often as you like.',
+        'spoken': entry['w'],
+        'cue': f'v{(slot % 8) + 1:02d}',
+        'say': pronounce(entry['w']),
+        'answerText': entry['w'],
+        'why': f'{entry["w"]} is spelt {"-".join(entry["w"].upper())}'
+               + (f' and is pronounced roughly {pronounce(entry["w"])}.' if pronounce(entry['w']) else ''),
+        'about': entry['w'],
+    }
+
+
+def accept(q, used, asked, seen_prompts):
+    """Accept a question only if it is genuinely new: not the same word with the
+    same question type, not the same prompt twice, and never a third question
+    on one word."""
+    if not q:
+        return None
+    word = (q.get('about') or '').lower()
+    if (word, q['type']) in used:
+        return None
+    prompt = re.sub(r'\s+', ' ', q['q']).strip().lower()
+    if prompt in seen_prompts:
+        return None
+    if asked.get(word, 0) >= 3:
+        return None
+    used.add((word, q['type']))
+    seen_prompts.add(prompt)
+    asked[word] = asked.get(word, 0) + 1
+    return q
+
+
+def build_paper(taught, pool, size=PAPER_SIZE, older=None):
+    """A mixed paper over the words just taught, in exam proportions. `older`
+    is the bank taught on previous days; the odd-one-out needs it to find three
+    words that really do share a meaning."""
+    names = [e['w'] for e in taught]
+    older = older or []
+    plan = ([('meaning', 7), ('fill1', 4), ('pair', 3), ('synonym', 4),
+             ('odd', 3), ('spell', 6)])   # 27 questions
+    order = []
+    for kind, count in plan:
+        order += [kind] * count
+    order = order[:size]
+    random.shuffle(order)
+
+    questions = []
+    used_spell = set()
+    used = set()
+    asked = {}
+    seen_prompts = set()
+
+    def take(q):
+        return accept(q, used, asked, seen_prompts)
+
+    for kind in order:
+        q = None
+        if kind == 'meaning':
+            picks = [e for e in taught if e['w'] not in {x.get('about') for x in questions if x['type'] == 'meaning'}]
+            random.shuffle(picks)
+            for e in picks:
+                q = take(q_meaning(e, pool, names))
+                if q:
+                    break
+        elif kind == 'fill1':
+            picks = [e for e in taught if e.get('u')]
+            random.shuffle(picks)
+            for e in picks:
+                q = take(q_sentence_one(e, pool, names))
+                if q:
+                    break
+        elif kind == 'pair':
+            pool_here = taught if len(taught) >= 10 else (taught + (older or []))
+            picks = [e for e in pool_here if clean_synonyms(e)]
+            random.shuffle(picks)
+            picks.sort(key=lambda e: asked.get(e['w'].lower(), 0))
+            for e in picks:
+                q = take(q_pair(e, pool, names))
+                if q:
+                    break
+        elif kind == 'synonym':
+            picks = [e for e in taught if clean_synonyms(e)]
+            random.shuffle(picks)
+            for e in picks:
+                q = take(q_synonym(e, pool, names))
+                if q:
+                    break
+        elif kind == 'odd':
+            # the three near-synonyms may come from earlier days too, so every
+            # paper gets real clusters instead of falling back to a repeat
+            q = take(q_odd((taught or []) + older, pool))
+        elif kind == 'spell':
+            pool_here = taught if len(taught) >= 10 else (taught + (older or []))
+            picks = [e for e in pool_here if e['w'] not in used_spell]
+            random.shuffle(picks)
+            picks.sort(key=lambda e: asked.get(e['w'].lower(), 0))
+            if picks:
+                used_spell.add(picks[0]['w'])
+                q = take(q_spelling(picks[0], len(questions)))
+        if q:
+            questions.append(q)
+
+    # A short paper is worse than a slightly repetitive one, so top up to the
+    # floor with further meaning questions -- still through the same gate.
+    builder = {'meaning': q_meaning, 'fill1': q_sentence_one, 'synonym': q_synonym, 'pair': q_pair}
+    guard = 0
+    while len(questions) < size and guard < 200:
+        guard += 1
+        cands = taught[:] + (older or [])
+        random.shuffle(cands)
+        added = False
+        for e in cands:
+            for kind, fn in builder.items():
+                q = take(fn(e, pool, names))
+                if q:
+                    questions.append(q)
+                    added = True
+                    break
+            if added:
                 break
-            if e['i'] not in wrong:
-                wrong.append(e['i'])
-        if len(wrong) == 3:
-            opts = wrong + [idiom]
-            random.shuffle(opts)
-            lessons.append({
-                'q': 'Which idiom carries this meaning?\n\n"' + meaning + '"',
-                'options': opts, 'answer': opts.index(idiom),
-                'why': f'"{idiom}" is the idiom for that meaning: {meaning.rstrip(".")[0].lower() + meaning.rstrip(".")[1:]}.',
-            })
-    return lessons
+        if not added:
+            break
+
+    return questions
+
+
+def build_idiom_paper(taught, pool):
+    """One question per idiom taught today, alternating between 'what does it
+    mean' and 'which idiom fills the gap', so nothing is asked twice."""
+    questions = []
+    for i, entry in enumerate(taught):
+        meaning = tidy(entry['m'], 190)
+        bare = meaning.rstrip('.')
+        want_gap = i % 2 == 1
+        q = None
+        if want_gap:
+            gap = idiom_blank(entry['i'], entry['m'])
+            near = [e['i'] for e in pool if e['i'] != entry['i'] and len(e['i'].split()) <= 6]
+            if gap and len(near) >= 3:
+                wrong_ids = random.sample(near, 3)
+                opts = wrong_ids + [entry['i']]
+                random.shuffle(opts)
+                q = {
+                    'type': 'idiom-gap',
+                    'q': 'Which idiom fits the blank?\n\n' + gap,
+                    'options': opts, 'answer': opts.index(entry['i']),
+                    'why': f'"{entry["i"]}" means {bare[0].lower() + bare[1:]}.',
+                    'about': entry['i'],
+                }
+        if not q:
+            wrong = pick_meanings(meaning, pool, 3, 'm')
+            if len(wrong) == 3:
+                opts = wrong + [meaning]
+                random.shuffle(opts)
+                q = {
+                    'type': 'idiom-meaning',
+                    'q': f'What does the idiom "{entry["i"]}" mean?',
+                    'options': opts, 'answer': opts.index(meaning),
+                    'why': f'"{entry["i"]}" means {bare[0].lower() + bare[1:]}.',
+                    'about': entry['i'],
+                }
+        if q:
+            questions.append(q)
+    return questions
 
 
 # --------------------------------------------------------------------------
@@ -584,7 +823,6 @@ def main():
     vocab, idioms = data['vocab'], data['idioms']
     random.seed(SEED)
 
-    # A stable shuffle, then deal one word per alphabetical bucket each lesson.
     words = [v for v in vocab if re.fullmatch(r"[A-Za-z][A-Za-z'\-]{2,}", v['w'])]
     words.sort(key=lambda e: e['w'].lower())
     buckets = [[] for _ in range(WORDS_PER_DAY)]
@@ -602,6 +840,7 @@ def main():
     idiom_pool = sorted(idioms, key=lambda e: e['i'].lower())
     random.shuffle(idiom_pool)
 
+
     make_cues(8)
 
     lessons = []
@@ -610,36 +849,20 @@ def main():
     taught_words = []
     taught_idioms = []
 
-    def word_item(entry, slot, revision=False):
+    def word_card(entry, slot, revised=False):
         return {
             'kind': 'word', 'term': entry['w'], 'pos': pos_of(entry),
             'spoken': entry['w'], 'say': pronounce(entry['w']),
-            'cue': f'v{(slot % 8) + 1:02d}', 'revised': revision,
+            'cue': f'v{(slot % 8) + 1:02d}', 'revised': revised,
             'meaning': tidy(entry['m'], 160),
             'synonyms': clean_synonyms(entry)[:6],
-            'usage': sentence_of(entry['w'], entry['u']),
-            'questions': build_word_lessons(entry, words, (slot % 8) + 1),
+            'usage': sentence_of(entry['w'], entry.get('u') or ''),
         }
 
-    def idiom_item(entry):
+    def idiom_card(entry):
         return {
             'kind': 'idiom', 'term': entry['i'], 'spoken': entry['i'],
             'meaning': tidy(entry['m'], 190),
-            'questions': build_idiom_lessons(entry, idioms, 0),
-        }
-
-    def revision_item(entry, slot, is_idiom):
-        if is_idiom:
-            return {
-                'kind': 'idiom', 'term': entry['i'], 'spoken': entry['i'],
-                'meaning': tidy(entry['m'], 190),
-                'questions': build_idiom_lessons(entry, idioms, 0)[:1],
-            }
-        return {
-            'kind': 'word', 'term': entry['w'], 'spoken': entry['w'],
-            'say': pronounce(entry['w']), 'cue': f'v{(slot % 8) + 1:02d}',
-            'meaning': tidy(entry['m'], 160),
-            'questions': build_word_lessons(entry, words, (slot % 8) + 1)[:2],
         }
 
     for day in range(1, DAYS + 1):
@@ -651,38 +874,36 @@ def main():
         fresh_idioms = idiom_pool[ipos:ipos + IDIOMS_PER_DAY]
         ipos += len(fresh_idioms)
 
-        word_items = [word_item(e, i) for i, e in enumerate(fresh_words)]
+        cards = [word_card(e, i) for i, e in enumerate(fresh_words)]
+        if len(cards) < WORDS_PER_DAY and taught_words:
+            fills = spaced_picks(taught_words, day, WORDS_PER_DAY - len(cards))
+            cards += [word_card(e, len(fresh_words) + k, revised=True)
+                      for k, e in enumerate(fills)]
 
-        # The word bank runs out around day 42. From then on the word half of
-        # the day becomes spaced revision of words already taught -- which is
-        # what a student needs by then -- while new idioms keep arriving.
-        if len(word_items) < WORDS_PER_DAY and taught_words:
-            fills = spaced_picks(taught_words, day, WORDS_PER_DAY - len(word_items))
-            word_items += [word_item(e, len(fresh_words) + k, revision=True)
-                           for k, e in enumerate(fills)]
+        idiom_cards = [idiom_card(e) for e in fresh_idioms]
 
-        idiom_items = [idiom_item(e) for e in fresh_idioms]
+        # One paper on the whole set, sat only after every card has been read.
+        paper = build_paper(fresh_words or taught_words[-WORDS_PER_DAY:], words, PAPER_SIZE,
+                            older=[e for e in taught_words if e not in fresh_words])
+        idiom_paper = build_idiom_paper(fresh_idioms, idioms)
 
         rev_words = spaced_picks(taught_words, day + 1, REVISION_WORDS) if taught_words else []
         rev_idioms = spaced_picks(taught_idioms, day + 2, REVISION_IDIOMS) if taught_idioms else []
-        revision = [revision_item(e, day + k, False) for k, e in enumerate(rev_words)]
-        revision += [revision_item(e, day + k, True) for k, e in enumerate(rev_idioms)]
 
         taught_words.extend(fresh_words)
         taught_idioms.extend(fresh_idioms)
 
-        # Any word item without a cue (an older data path, or a copy) gets one
-        # here, so the probe's invariant holds for the whole file.
-        for k, item in enumerate(word_items + revision):
-            if item['kind'] == 'word' and not item.get('cue'):
-                item['cue'] = f'v{(k % 8) + 1:02d}'
-
         lessons.append({
             'day': day,
             'title': f'Day {day}',
-            'words': word_items,
-            'idioms': idiom_items,
-            'revision': revision,
+            'words': cards,
+            'idioms': idiom_cards,
+            'paper': paper,
+            'idiomPaper': idiom_paper,
+            'revision': {
+                'words': [e['w'] for e in rev_words],
+                'idioms': [e['i'] for e in rev_idioms],
+            },
             'newWords': len(fresh_words),
             'newIdioms': len(fresh_idioms),
         })
@@ -697,9 +918,9 @@ def main():
     js = '/* Generated by tools/build_daily_varc.py — do not edit by hand. */\n'
     js += 'window.ORBIT_DAILY = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n'
     OUT.write_text(js)
-    qcount = sum(len(it['questions']) for l in lessons for it in l['words'] + l['idioms'] + l['revision'])
+    qcount = sum(len(l['paper']) + len(l['idiomPaper']) for l in lessons)
     print(f'{len(lessons)} lessons · {len(ordered)} words · {len(idiom_pool)} idioms · '
-          f'{qcount} questions · {OUT.stat().st_size / 1024:.0f} KB')
+          f'{qcount} questions (avg {qcount / len(lessons):.0f} a day) · {OUT.stat().st_size / 1024:.0f} KB')
 
 
 if __name__ == '__main__':

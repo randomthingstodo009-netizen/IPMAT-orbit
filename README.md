@@ -249,11 +249,21 @@ Daily → VARC opens a dated course rather than a question list. Day 1 is the da
 you first open it; the day number then follows the calendar, and a missed day
 stays available.
 
-Each day is 20 words and 15 idioms. A card teaches the word — meaning,
-pronunciation, the spoken sound, an example sentence, synonyms — and then asks
-four questions on it. The fourth is a spelling question: the app says the word,
-you type it, and pressing play again repeats it. Which words you miss are stored
-on the device and returned in the next day's revision block.
+Each day is **teach, then test**. Twenty word cards and fifteen idiom cards come
+first and ask nothing: meaning, pronunciation, the spoken sound, an example
+sentence, synonyms. When the last card is turned the day's paper begins — 27
+mixed questions on those twenty words at IIM Indore level, followed by 15 on the
+idioms. Nothing is asked while a word is still being learnt, so a question is
+never answered straight off the card you just read.
+
+The word paper mixes shapes the way the exam does: one-word fill in the blank
+(*"He was a popular and —— man."*), synonym and meaning items, "which pair is
+closest in meaning", odd one out, and a spelling question where the app says the
+word and you type it. Options are drawn from the same part of speech as the
+answer, so a definition can't be spotted by grammar alone.
+
+Which words you miss are stored on the device and returned in the next day's
+revision block.
 
 Two things are worth knowing about how it is built:
 
