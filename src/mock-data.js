@@ -54472,6 +54472,1230 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Key Concept: The suit pattern must be 2-1-1-1: one suit contributes two cards and the other three contribute one each.\nStep-by-Step Solution: Choose the doubled suit in 4 ways, its two cards in C(13,2) = 78 ways, and one card from each of the other three suits in 13^3 = 2197 ways. Total 4 x 78 x 2197 = 685,464.\nShortcut: Fix the pattern first, then multiply the independent choices.\nExam Trap: 2,598,960 is C(52,5), every hand with no suit restriction at all.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-rc-m1-q01": {
+      "id": "varc-rc-m1-q01",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The 'convenience' the author refers to is the convenience of:",
+      "options": [
+        "treating the household as a unit whose internal workings cancel out",
+        "assuming households are simple organisations",
+        "measuring consumption rather than income",
+        "ignoring sociologists when writing about money"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Locate the word in the text and identify what it is a convenience *for*.\nStep-by-Step Solution: 'The assumption was never that the household was simple, only that its internal workings cancelled out in aggregate' - the convenience is that cancellation, which lets economists ignore internal structure.\nShortcut: The sentence after a noun like 'convenience' usually defines it; read on before choosing.\nExam Trap: Assuming households are *simple* is explicitly denied in the same sentence, so it cannot be the convenience.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Economists have long treated the household as a black box: money goes in, consumption comes out, and whatever happens in between is left to sociologists. The assumption was never that the household was simple, only that its internal workings cancelled out in aggregate. Recent work has begun to unsettle that convenience.\n\nConsider what happens inside a household when one member loses a job. The standard model predicts a fall in consumption proportional to the lost income. In practice the fall is smaller and slower than the model predicts, and the household's internal accounting shifts: the unemployed member performs more unpaid work, and the earning members transfer more within the household. The household is not a pool that simply shrinks; it reallocates.\n\nThis reallocation has a consequence the black-box model cannot express. Because unpaid work produces no market transaction, the adjustment leaves no trace in the national accounts. A downturn that makes households more productive at home can therefore look, in the statistics, exactly like a downturn that made them less productive overall. The measurement does not merely lag reality; it systematically understates the economy's capacity to absorb shocks.\n\nNone of this makes the household model useless. Aggregates are built for comparison, and comparison requires that internal differences be suppressed. The point is narrower and harder to act on: a model that suppresses internal structure cannot, in principle, predict when that structure will do the absorbing.",
+      "evidence": "only that its internal workings cancelled out in aggregate"
+    },
+    "varc-rc-m1-q02": {
+      "id": "varc-rc-m1-q02",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "According to the passage, after a job loss the household's consumption falls less than predicted because:",
+      "options": [
+        "the model overstates the income that was lost",
+        "unemployed workers receive benefits the model ignores",
+        "the household reallocates work and income internally rather than simply shrinking",
+        "households borrow to maintain their previous consumption"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Find the paragraph that reports the empirical departure from the model, then the mechanism offered for it.\nStep-by-Step Solution: The second paragraph says the fall is smaller and slower and then names the reason: more unpaid work by the unemployed member and more transfers from earners. The household 'reallocates'.\nShortcut: When a passage reports a deviation and then explains it, the explanation is usually in the same paragraph.\nExam Trap: Benefits, borrowing and mis-stated income are all plausible real-world reasons, but none appears in the passage - the classic out-of-scope distractor.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Economists have long treated the household as a black box: money goes in, consumption comes out, and whatever happens in between is left to sociologists. The assumption was never that the household was simple, only that its internal workings cancelled out in aggregate. Recent work has begun to unsettle that convenience.\n\nConsider what happens inside a household when one member loses a job. The standard model predicts a fall in consumption proportional to the lost income. In practice the fall is smaller and slower than the model predicts, and the household's internal accounting shifts: the unemployed member performs more unpaid work, and the earning members transfer more within the household. The household is not a pool that simply shrinks; it reallocates.\n\nThis reallocation has a consequence the black-box model cannot express. Because unpaid work produces no market transaction, the adjustment leaves no trace in the national accounts. A downturn that makes households more productive at home can therefore look, in the statistics, exactly like a downturn that made them less productive overall. The measurement does not merely lag reality; it systematically understates the economy's capacity to absorb shocks.\n\nNone of this makes the household model useless. Aggregates are built for comparison, and comparison requires that internal differences be suppressed. The point is narrower and harder to act on: a model that suppresses internal structure cannot, in principle, predict when that structure will do the absorbing.",
+      "evidence": "it reallocates"
+    },
+    "varc-rc-m1-q03": {
+      "id": "varc-rc-m1-q03",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The author's attitude to the household model is best described as:",
+      "options": [
+        "dismissive of its usefulness",
+        "critical of its limits while accepting its purpose",
+        "wholly endorsing of its assumptions",
+        "neutral, offering no assessment"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Separate what the author says about the model's *limits* from what they say about its *value*.\nStep-by-Step Solution: The final paragraph opens 'None of this makes the household model useless' and calls aggregates necessary for comparison, then narrows the criticism to what the model cannot in principle predict.\nShortcut: A 'to be sure' or 'none of this makes X useless' paragraph almost always signals qualified criticism.\nExam Trap: 'Dismissive' contradicts the explicit defence; 'wholly endorsing' ignores the stated limitation.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Economists have long treated the household as a black box: money goes in, consumption comes out, and whatever happens in between is left to sociologists. The assumption was never that the household was simple, only that its internal workings cancelled out in aggregate. Recent work has begun to unsettle that convenience.\n\nConsider what happens inside a household when one member loses a job. The standard model predicts a fall in consumption proportional to the lost income. In practice the fall is smaller and slower than the model predicts, and the household's internal accounting shifts: the unemployed member performs more unpaid work, and the earning members transfer more within the household. The household is not a pool that simply shrinks; it reallocates.\n\nThis reallocation has a consequence the black-box model cannot express. Because unpaid work produces no market transaction, the adjustment leaves no trace in the national accounts. A downturn that makes households more productive at home can therefore look, in the statistics, exactly like a downturn that made them less productive overall. The measurement does not merely lag reality; it systematically understates the economy's capacity to absorb shocks.\n\nNone of this makes the household model useless. Aggregates are built for comparison, and comparison requires that internal differences be suppressed. The point is narrower and harder to act on: a model that suppresses internal structure cannot, in principle, predict when that structure will do the absorbing.",
+      "evidence": "None of this makes the household model useless"
+    },
+    "varc-rc-m1-q04": {
+      "id": "varc-rc-m1-q04",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "'It systematically understates the economy's capacity to absorb shocks' means the statistics:",
+      "options": [
+        "are accurate but published later than they should be",
+        "record unpaid work twice in the national accounts",
+        "overstate how much households produce at home",
+        "make households look less able to cope than they are"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Unpack 'understate' and 'capacity to absorb shocks' separately, then read them together.\nStep-by-Step Solution: The passage has just said unpaid work leaves no trace in the accounts, so a home-production response is invisible. Invisible coping means the recorded economy looks less resilient than the real one.\nShortcut: 'Understate X' means the recorded value is lower than the true one.\nExam Trap: Overstating home production is the reverse error - the passage says that production is *not* recorded.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Economists have long treated the household as a black box: money goes in, consumption comes out, and whatever happens in between is left to sociologists. The assumption was never that the household was simple, only that its internal workings cancelled out in aggregate. Recent work has begun to unsettle that convenience.\n\nConsider what happens inside a household when one member loses a job. The standard model predicts a fall in consumption proportional to the lost income. In practice the fall is smaller and slower than the model predicts, and the household's internal accounting shifts: the unemployed member performs more unpaid work, and the earning members transfer more within the household. The household is not a pool that simply shrinks; it reallocates.\n\nThis reallocation has a consequence the black-box model cannot express. Because unpaid work produces no market transaction, the adjustment leaves no trace in the national accounts. A downturn that makes households more productive at home can therefore look, in the statistics, exactly like a downturn that made them less productive overall. The measurement does not merely lag reality; it systematically understates the economy's capacity to absorb shocks.\n\nNone of this makes the household model useless. Aggregates are built for comparison, and comparison requires that internal differences be suppressed. The point is narrower and harder to act on: a model that suppresses internal structure cannot, in principle, predict when that structure will do the absorbing.",
+      "evidence": "it systematically understates the economy"
+    },
+    "varc-rc-m1-q05": {
+      "id": "varc-rc-m1-q05",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "Which of the following, if true, would most weaken the author's argument?",
+      "options": [
+        "Sociologists have studied household accounting for decades",
+        "Households in richer countries reallocate less than those in poorer ones",
+        "The standard model predicts aggregate consumption well in most years",
+        "National accounts already impute a value for unpaid household work"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Identify the author's load-bearing claim, then find the option that removes its support.\nStep-by-Step Solution: The argument needs unpaid work to be invisible to the accounts. If unpaid work were already imputed, that invisibility would vanish and the 'systematic understatement' claim would lose its basis.\nShortcut: Weaken by attacking the mechanism, not the surrounding commentary.\nExam Trap: Predicting aggregates well is compatible with everything the author says - they concede aggregates are useful.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Economists have long treated the household as a black box: money goes in, consumption comes out, and whatever happens in between is left to sociologists. The assumption was never that the household was simple, only that its internal workings cancelled out in aggregate. Recent work has begun to unsettle that convenience.\n\nConsider what happens inside a household when one member loses a job. The standard model predicts a fall in consumption proportional to the lost income. In practice the fall is smaller and slower than the model predicts, and the household's internal accounting shifts: the unemployed member performs more unpaid work, and the earning members transfer more within the household. The household is not a pool that simply shrinks; it reallocates.\n\nThis reallocation has a consequence the black-box model cannot express. Because unpaid work produces no market transaction, the adjustment leaves no trace in the national accounts. A downturn that makes households more productive at home can therefore look, in the statistics, exactly like a downturn that made them less productive overall. The measurement does not merely lag reality; it systematically understates the economy's capacity to absorb shocks.\n\nNone of this makes the household model useless. Aggregates are built for comparison, and comparison requires that internal differences be suppressed. The point is narrower and harder to act on: a model that suppresses internal structure cannot, in principle, predict when that structure will do the absorbing.",
+      "evidence": "the adjustment leaves no trace in the national accounts"
+    },
+    "varc-rc-m1-q06": {
+      "id": "varc-rc-m1-q06",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The example of the unemployed member performing more unpaid work serves to:",
+      "options": [
+        "show that households are generous to their members",
+        "illustrate a mechanism that the aggregate model cannot register",
+        "question whether unpaid work has any economic value",
+        "prove that unemployment reduces national output"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Ask what the example is evidence *for* in the argument's structure.\nStep-by-Step Solution: It sits in the paragraph establishing reallocation, which the next paragraph uses to explain why unpaid work leaves no trace in the accounts. Its purpose is to make the invisibility concrete.\nShortcut: Function questions: name the paragraph's job, then check the example serves it.\nExam Trap: Questioning the value of unpaid work is the opposite of the author's point, which is that it is valuable but unmeasured.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Economists have long treated the household as a black box: money goes in, consumption comes out, and whatever happens in between is left to sociologists. The assumption was never that the household was simple, only that its internal workings cancelled out in aggregate. Recent work has begun to unsettle that convenience.\n\nConsider what happens inside a household when one member loses a job. The standard model predicts a fall in consumption proportional to the lost income. In practice the fall is smaller and slower than the model predicts, and the household's internal accounting shifts: the unemployed member performs more unpaid work, and the earning members transfer more within the household. The household is not a pool that simply shrinks; it reallocates.\n\nThis reallocation has a consequence the black-box model cannot express. Because unpaid work produces no market transaction, the adjustment leaves no trace in the national accounts. A downturn that makes households more productive at home can therefore look, in the statistics, exactly like a downturn that made them less productive overall. The measurement does not merely lag reality; it systematically understates the economy's capacity to absorb shocks.\n\nNone of this makes the household model useless. Aggregates are built for comparison, and comparison requires that internal differences be suppressed. The point is narrower and harder to act on: a model that suppresses internal structure cannot, in principle, predict when that structure will do the absorbing.",
+      "evidence": "the unemployed member performs more unpaid work"
+    },
+    "varc-rc-m2-q01": {
+      "id": "varc-rc-m2-q01",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The 'folk theory' in the first paragraph holds that:",
+      "options": [
+        "theories are replaced when better evidence becomes available",
+        "evidence is meaningful only inside a framework",
+        "theories are never truly replaced, only renamed",
+        "scientific progress is driven by accidents of circumstance"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Identify the view being attributed to the folk, distinct from the historians' view.\nStep-by-Step Solution: The first sentence states the folk theory directly: 'theories are replaced when better evidence arrives'. Everything after is the historians' rejoinder.\nShortcut: The first sentence of an argumentative passage usually names the view the author will complicate.\nExam Trap: Framework-dependent evidence is the historians' position, which the passage adopts - not the folk theory.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "The folk theory of scientific progress is that theories are replaced when better evidence arrives. Historians of science have spent half a century showing this to be false in almost every interesting case. What replaces a theory is usually another theory, and the choice between them is settled by a mixture of evidence, convention and the accidents of who was in the room.\n\nIt does not follow that the process is arbitrary. The point is structural: evidence is always evidence *for* a framework, and a framework determines which observations count as anomalies and which as noise. A result that refutes theory A may be exactly what theory B predicts, and no observation arrives labelled with the framework it favours. So the transition from A to B cannot be driven by evidence alone, because the evidence itself changes meaning across the transition.\n\nCritics reply that this makes scientific change a matter of taste. That overreads the argument. To say that evidence underdetermines the choice is not to say that anything goes: most candidate theories fail on ordinary grounds of coherence, predictive reach and tractability, and they fail before taste is consulted. What remains is a narrower claim - at the moment of transition, the decisive considerations are often not the ones the textbook will later cite.",
+      "evidence": "theories are replaced when better evidence arrives"
+    },
+    "varc-rc-m2-q02": {
+      "id": "varc-rc-m2-q02",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The author's central claim is that:",
+      "options": [
+        "textbook accounts of transitions are deliberately misleading",
+        "scientific change is arbitrary and driven by taste",
+        "evidence cannot by itself decide between frameworks because its meaning depends on the framework",
+        "better evidence never has any effect on theory choice"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Distinguish the claim the author makes from the claim they explicitly reject.\nStep-by-Step Solution: The second paragraph states the structural point: evidence is evidence for a framework, and 'the evidence itself changes meaning across the transition'. The author then rejects the arbitrariness reading.\nShortcut: Where an author says 'it does not follow', the sentence before it is a claim they will not endorse.\nExam Trap: 'Arbitrary and driven by taste' is the critics' caricature, which the passage explicitly calls an overreading.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "The folk theory of scientific progress is that theories are replaced when better evidence arrives. Historians of science have spent half a century showing this to be false in almost every interesting case. What replaces a theory is usually another theory, and the choice between them is settled by a mixture of evidence, convention and the accidents of who was in the room.\n\nIt does not follow that the process is arbitrary. The point is structural: evidence is always evidence *for* a framework, and a framework determines which observations count as anomalies and which as noise. A result that refutes theory A may be exactly what theory B predicts, and no observation arrives labelled with the framework it favours. So the transition from A to B cannot be driven by evidence alone, because the evidence itself changes meaning across the transition.\n\nCritics reply that this makes scientific change a matter of taste. That overreads the argument. To say that evidence underdetermines the choice is not to say that anything goes: most candidate theories fail on ordinary grounds of coherence, predictive reach and tractability, and they fail before taste is consulted. What remains is a narrower claim - at the moment of transition, the decisive considerations are often not the ones the textbook will later cite.",
+      "evidence": "the evidence itself changes meaning across the transition"
+    },
+    "varc-rc-m2-q03": {
+      "id": "varc-rc-m2-q03",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "'Evidence underdetermines the choice' means that evidence:",
+      "options": [
+        "is deliberately withheld during transitions",
+        "does not narrow the options to a single theory",
+        "is weaker than the theories it tests",
+        "is irrelevant to which theory is chosen"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Unpack the technical verb rather than substituting a familiar word.\nStep-by-Step Solution: To underdetermine is to leave the choice not fully fixed. The passage immediately guards against reading this as 'anything goes', so it cannot mean irrelevance.\nShortcut: Underdetermines sits between 'determines' and 'is irrelevant' - it means insufficient, not nil.\nExam Trap: 'Is irrelevant' is precisely the overreading the author rejects in the third paragraph.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "The folk theory of scientific progress is that theories are replaced when better evidence arrives. Historians of science have spent half a century showing this to be false in almost every interesting case. What replaces a theory is usually another theory, and the choice between them is settled by a mixture of evidence, convention and the accidents of who was in the room.\n\nIt does not follow that the process is arbitrary. The point is structural: evidence is always evidence *for* a framework, and a framework determines which observations count as anomalies and which as noise. A result that refutes theory A may be exactly what theory B predicts, and no observation arrives labelled with the framework it favours. So the transition from A to B cannot be driven by evidence alone, because the evidence itself changes meaning across the transition.\n\nCritics reply that this makes scientific change a matter of taste. That overreads the argument. To say that evidence underdetermines the choice is not to say that anything goes: most candidate theories fail on ordinary grounds of coherence, predictive reach and tractability, and they fail before taste is consulted. What remains is a narrower claim - at the moment of transition, the decisive considerations are often not the ones the textbook will later cite.",
+      "evidence": "To say that evidence underdetermines the choice"
+    },
+    "varc-rc-m2-q04": {
+      "id": "varc-rc-m2-q04",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The critics' objection, as the author describes it, is that the historians' view:",
+      "options": [
+        "applies only to the physical sciences",
+        "overstates the coherence of competing theories",
+        "ignores the role of anomalies in theory choice",
+        "reduces scientific change to a matter of taste"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Attribute the objection correctly: what do the critics say the *argument* implies?\nStep-by-Step Solution: The third paragraph opens 'Critics reply that this makes scientific change a matter of taste' - the objection is that implication.\nShortcut: Keep the critics' claim separate from the author's reply to it.\nExam Trap: Ignoring anomalies is the reverse: anomalies are central to the author's account of frameworks.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "The folk theory of scientific progress is that theories are replaced when better evidence arrives. Historians of science have spent half a century showing this to be false in almost every interesting case. What replaces a theory is usually another theory, and the choice between them is settled by a mixture of evidence, convention and the accidents of who was in the room.\n\nIt does not follow that the process is arbitrary. The point is structural: evidence is always evidence *for* a framework, and a framework determines which observations count as anomalies and which as noise. A result that refutes theory A may be exactly what theory B predicts, and no observation arrives labelled with the framework it favours. So the transition from A to B cannot be driven by evidence alone, because the evidence itself changes meaning across the transition.\n\nCritics reply that this makes scientific change a matter of taste. That overreads the argument. To say that evidence underdetermines the choice is not to say that anything goes: most candidate theories fail on ordinary grounds of coherence, predictive reach and tractability, and they fail before taste is consulted. What remains is a narrower claim - at the moment of transition, the decisive considerations are often not the ones the textbook will later cite.",
+      "evidence": "makes scientific change a matter of taste"
+    },
+    "varc-rc-m2-q05": {
+      "id": "varc-rc-m2-q05",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "Which of the following best captures the author's final position?",
+      "options": [
+        "taste is the only real arbiter between theories",
+        "evidence determines theory choice except in rare cases",
+        "textbooks should cite convention rather than evidence",
+        "evidence narrows the field, but the decisive considerations at a transition are often not evidential"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Read the last paragraph's concession and its remainder side by side.\nStep-by-Step Solution: The author concedes theories fail on ordinary grounds 'before taste is consulted' and then narrows the claim: at the moment of transition the decisive considerations are often not the evidential ones the textbook will cite.\nShortcut: Final paragraphs that distinguish 'narrower claim' from 'overreading' usually contain the thesis in that form.\nExam Trap: 'Taste is the only arbiter' is the position the author is at pains to reject.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "The folk theory of scientific progress is that theories are replaced when better evidence arrives. Historians of science have spent half a century showing this to be false in almost every interesting case. What replaces a theory is usually another theory, and the choice between them is settled by a mixture of evidence, convention and the accidents of who was in the room.\n\nIt does not follow that the process is arbitrary. The point is structural: evidence is always evidence *for* a framework, and a framework determines which observations count as anomalies and which as noise. A result that refutes theory A may be exactly what theory B predicts, and no observation arrives labelled with the framework it favours. So the transition from A to B cannot be driven by evidence alone, because the evidence itself changes meaning across the transition.\n\nCritics reply that this makes scientific change a matter of taste. That overreads the argument. To say that evidence underdetermines the choice is not to say that anything goes: most candidate theories fail on ordinary grounds of coherence, predictive reach and tractability, and they fail before taste is consulted. What remains is a narrower claim - at the moment of transition, the decisive considerations are often not the ones the textbook will later cite.",
+      "evidence": "the decisive considerations are often not the ones the textbook will later cite"
+    },
+    "varc-rc-m2-q06": {
+      "id": "varc-rc-m2-q06",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The analogy of an observation arriving 'labelled with the framework it favours' is used to show that:",
+      "options": [
+        "scientists disagree about what counts as data",
+        "no observation comes with its theoretical interpretation attached",
+        "frameworks are chosen before any observation is made",
+        "anomalies are more informative than confirmations"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Ask what the image rules out, not what it pictures.\nStep-by-Step Solution: The sentence argues that evidence is always evidence for a framework and that no observation carries its own label - so the label must come from the framework, which is the author's reason evidence cannot arbitrate alone.\nShortcut: A negated image ('no observation arrives labelled') is making an absence claim; state what is absent.\nExam Trap: The passage does not claim observations precede frameworks in time, only that their meaning is framework-dependent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "The folk theory of scientific progress is that theories are replaced when better evidence arrives. Historians of science have spent half a century showing this to be false in almost every interesting case. What replaces a theory is usually another theory, and the choice between them is settled by a mixture of evidence, convention and the accidents of who was in the room.\n\nIt does not follow that the process is arbitrary. The point is structural: evidence is always evidence *for* a framework, and a framework determines which observations count as anomalies and which as noise. A result that refutes theory A may be exactly what theory B predicts, and no observation arrives labelled with the framework it favours. So the transition from A to B cannot be driven by evidence alone, because the evidence itself changes meaning across the transition.\n\nCritics reply that this makes scientific change a matter of taste. That overreads the argument. To say that evidence underdetermines the choice is not to say that anything goes: most candidate theories fail on ordinary grounds of coherence, predictive reach and tractability, and they fail before taste is consulted. What remains is a narrower claim - at the moment of transition, the decisive considerations are often not the ones the textbook will later cite.",
+      "evidence": "no observation arrives labelled with the framework it favours"
+    },
+    "varc-gram-m1-q01": {
+      "id": "varc-gram-m1-q01",
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Choose the grammatically correct sentence.",
+      "options": [
+        "Neither the manager nor the analysts were aware of the discrepancy.",
+        "Neither the manager nor the analysts was aware of the discrepancy.",
+        "Neither the manager or the analysts were aware of the discrepancy.",
+        "Neither the manager nor the analysts is aware of the discrepancy."
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: With 'neither ... nor', the verb agrees with the nearer subject.\nStep-by-Step Solution: The nearer subject is 'analysts', which is plural, so the verb must be 'were'. 'Neither ... or' is not a valid pairing in standard English.\nShortcut: Find the subject closest to the verb and make the verb agree with that one.\nExam Trap: 'Was' is tempting because the first subject is singular, but proximity decides, not order of mention.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-gram-m1-q02": {
+      "id": "varc-gram-m1-q02",
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Identify the error, if any, in: 'The committee have decided to postpone the meeting, which was scheduled for Monday.'",
+      "options": [
+        "'which was' should be 'that was'",
+        "'have decided' should be 'has decided' in all varieties of English",
+        "No error - a collective noun may take a plural verb when its members act individually",
+        "'postpone' should be 'postponing'"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Collective nouns take a singular or plural verb depending on whether the group acts as one body or as individuals.\nStep-by-Step Solution: British usage freely allows 'the committee have decided' where the members are understood to have deliberated individually. Nothing else in the sentence is faulty.\nShortcut: If the group is doing something its members could each do, a plural verb is defensible.\nExam Trap: Treating 'has' as the only correct form ignores a well-established variety distinction rather than a rule. 'Has decided' is not wrong in American usage, but the other three options contain real errors, which is what makes this item answerable.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-gram-m1-q03": {
+      "id": "varc-gram-m1-q03",
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Choose the sentence with no error.",
+      "options": [
+        "The data suggests that the trend has reversed.",
+        "The data suggest that the trend has reversed.",
+        "The data is suggesting that the trend reversed itself.",
+        "The data suggest that the trend have reversed."
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: 'Data' is the plural of 'datum' in formal usage, so it takes a plural verb; 'trend', not 'data', governs the second verb.\nStep-by-Step Solution: 'Data suggest' is the careful form. The second clause's subject is 'the trend', singular, so 'has reversed' is right. The other options either make 'data' singular or force a plural verb onto 'trend'.\nShortcut: Check each clause for its own subject; a sentence can be half right.\nExam Trap: Mixing 'data suggests' with 'trend have' is the commonest version of this error - one clause correct, the other not.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-gram-m1-q04": {
+      "id": "varc-gram-m1-q04",
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Which sentence uses the modifier correctly?",
+      "options": [
+        "Having finished the report, the submission happened before the deadline.",
+        "Having finished the report, the deadline was met by her.",
+        "Having finished the report, it was submitted before the deadline.",
+        "Having finished the report, she submitted it before the deadline."
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: A participial phrase must describe the subject of the main clause.\nStep-by-Step Solution: In the correct option 'she' is the one who finished the report and submitted it. In the others the deadline or the submission appears to have finished the report - a dangling modifier.\nShortcut: Ask who performed the action in the opening phrase, then check that person is the main subject.\nExam Trap: The passive versions read smoothly, which is exactly why dangling modifiers survive proofreading.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-gram-m1-q05": {
+      "id": "varc-gram-m1-q05",
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Choose the correct form: 'She is one of those managers who ______ their teams closely.'",
+      "options": [
+        "has monitored",
+        "monitors",
+        "monitoring",
+        "monitor"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: In 'one of those X who ...', the relative pronoun refers to X, not to 'one'.\nStep-by-Step Solution: 'Those managers' is plural, so the relative clause takes the plural verb 'monitor'. The 'one of' does not make it singular.\nShortcut: Delete 'one of' and read the sentence again: 'managers who monitor their teams'.\nExam Trap: 'Monitors' feels right because the sentence begins with 'she is one', but the relative clause attaches to 'managers'.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-gram-m1-q06": {
+      "id": "varc-gram-m1-q06",
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Identify the sentence that is punctuated correctly.",
+      "options": [
+        "The report, which ran to forty pages - was circulated on Friday.",
+        "The report - which ran to forty pages - was circulated on Friday.",
+        "The report; which ran to forty pages; was circulated on Friday.",
+        "The report which ran to forty pages, was circulated on Friday."
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Parenthetical material is enclosed by a matched pair of marks; a single dash or comma on one side is unbalanced.\nStep-by-Step Solution: The dashes must pair, as in the correct option. The others leave a comma or dash unpaired, or replace the pair with semicolons, which mark clause boundaries rather than parentheticals.\nShortcut: Count the marks: parentheses come in twos, and so do the dashes that replace them.\nExam Trap: One comma plus one dash looks deliberate but is unbalanced - a standard editing defect.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-gram-m1-q07": {
+      "id": "varc-gram-m1-q07",
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Choose the sentence that avoids a faulty comparison.",
+      "options": [
+        "The new policy is more effective than last year.",
+        "The new policy is more effective than any policy.",
+        "The new policy is more effective than the old one.",
+        "The new policy is more effective than the old policy was effective."
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Compare like with like: a policy with a policy, not with a year or with an unspecified set.\nStep-by-Step Solution: 'Than the old one' compares policy with policy. 'Than last year' compares a policy with a time period, and 'than any policy' compares it with a set that includes itself.\nShortcut: Look at the word after 'than' and ask whether it is the same kind of thing as the word before it.\nExam Trap: 'Than any policy' is subtly impossible: the new policy is itself a policy, so it cannot be more effective than itself.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-gram-m1-q08": {
+      "id": "varc-gram-m1-q08",
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Identify the correct use of the subjunctive.",
+      "options": [
+        "The board recommended that he resign immediately.",
+        "The board recommended that he resigns immediately.",
+        "The board recommended that he is resigning immediately.",
+        "The board recommended that he resigned immediately."
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Verbs of demand, recommendation and request take 'that' plus the base form of the verb.\nStep-by-Step Solution: After 'recommended that', standard formal English uses 'resign' - the base form with no tense marking, even though the subject is third person singular.\nShortcut: Trigger words to watch: recommend, insist, demand, suggest, request, require.\nExam Trap: 'Resigns' is what the ear expects from subject-verb agreement, but the subjunctive overrides it.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-vocab-m1-q01": {
+      "id": "varc-vocab-m1-q01",
+      "topic": "Vocabulary & Idioms",
+      "qtype": "mcq",
+      "prompt": "Choose the word most nearly OPPOSITE in meaning to 'ephemeral'.",
+      "options": [
+        "enduring",
+        "transient",
+        "fleeting",
+        "superficial"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: 'Ephemeral' means lasting a very short time; its opposite is what lasts.\nStep-by-Step Solution: 'Enduring' means long-lasting, which is the direct antonym. 'Fleeting' and 'transient' are near synonyms of ephemeral, not opposites.\nShortcut: Two of the three wrong options here mean the same as the stem - eliminate them instantly.\nExam Trap: Choosing a synonym is the commonest antonym error, and it happens fastest when the synonym sounds formal.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-vocab-m1-q02": {
+      "id": "varc-vocab-m1-q02",
+      "topic": "Vocabulary & Idioms",
+      "qtype": "mcq",
+      "prompt": "'The committee's report was studiously vague.' The word 'studiously' suggests the vagueness was:",
+      "options": [
+        "thorough",
+        "academic",
+        "deliberate",
+        "accidental"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: 'Studiously' means with deliberate care and effort, not 'in a scholarly way'.\nStep-by-Step Solution: Modifying 'vague' with 'studiously' implies the vagueness was achieved on purpose - the opposite of carelessness.\nShortcut: When an adverb of effort modifies a negative quality, it signals intent.\nExam Trap: 'Academic' is the trap: the word looks like 'student', but the sense here is effort, not scholarship.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-vocab-m1-q03": {
+      "id": "varc-vocab-m1-q03",
+      "topic": "Vocabulary & Idioms",
+      "qtype": "mcq",
+      "prompt": "Complete the sentence: 'His argument was ______: every premise he offered presupposed the conclusion he wanted.'",
+      "options": [
+        "tenuous",
+        "circular",
+        "candid",
+        "verbose"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: The colon explains what follows; the description must match premises that assume the conclusion.\nStep-by-Step Solution: An argument whose premises presuppose its conclusion is circular - it goes round in a loop rather than establishing anything.\nShortcut: Read the colon clause first and let it select the word, rather than letting the word predict the clause.\nExam Trap: 'Tenuous' means weak, which describes this argument but does not name its defect: a weak argument can still have independent premises, while a circular one cannot. 'Verbose' confuses length with circularity.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-vocab-m1-q04": {
+      "id": "varc-vocab-m1-q04",
+      "topic": "Vocabulary & Idioms",
+      "qtype": "mcq",
+      "prompt": "The idiom 'to bell the cat' means to:",
+      "options": [
+        "warn others of an approaching danger",
+        "abandon a plan at the last moment",
+        "take credit for someone else's work",
+        "undertake a dangerous task on behalf of others"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The idiom comes from the fable in which the mice agree the cat needs a bell but none will do it.\nStep-by-Step Solution: The mice all approve the plan; the difficulty is finding one to carry it out. So the idiom names the gap between approving a risky action and performing it.\nShortcut: Idioms from fables usually name the moral, not the plot detail - here the moral is the risk of acting.\nExam Trap: 'Warn others of danger' describes what a bell would do, not what the idiom means. The fable's point is that everyone approves the plan and nobody will carry it out.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-vocab-m1-q05": {
+      "id": "varc-vocab-m1-q05",
+      "topic": "Vocabulary & Idioms",
+      "qtype": "mcq",
+      "prompt": "Choose the word that best fits: 'The evidence was ______, so the tribunal refused to rely on it.'",
+      "options": [
+        "copious",
+        "irrefutable",
+        "meticulous",
+        "inconclusive"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The second clause gives the consequence; the blank must explain a refusal to rely.\nStep-by-Step Solution: A tribunal refuses to rely on evidence that does not settle the question. 'Irrefutable' means the opposite, and 'copious' and 'meticulous' describe quantity and care, not sufficiency.\nShortcut: Let the consequence clause pick the word.\nExam Trap: 'Copious' is tempting because more evidence sounds better, but abundance and conclusiveness are different properties: a thousand inconclusive results still settle nothing.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-vocab-m1-q06": {
+      "id": "varc-vocab-m1-q06",
+      "topic": "Vocabulary & Idioms",
+      "qtype": "mcq",
+      "prompt": "'To damn with faint praise' means to:",
+      "options": [
+        "praise extravagantly and insincerely",
+        "praise so weakly that it implies disapproval",
+        "withhold praise that is clearly deserved",
+        "criticise someone in their absence"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: The phrase names a rhetorical move, not an emotional state.\nStep-by-Step Solution: The praise is real but so muted that the listener infers the opposite. The 'faintness' is the instrument, the implied disapproval is the effect.\nShortcut: If an idiom pairs a positive word with a negative verb, expect an ironic meaning.\nExam Trap: 'Withholding deserved praise' is a different act - here praise is given, just barely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-vocab-m1-q07": {
+      "id": "varc-vocab-m1-q07",
+      "topic": "Vocabulary & Idioms",
+      "qtype": "mcq",
+      "prompt": "Choose the word most nearly OPPOSITE in meaning to 'prodigal'.",
+      "options": [
+        "wasteful",
+        "lavish",
+        "thrifty",
+        "abundant"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: 'Prodigal' means recklessly wasteful with money or resources.\nStep-by-Step Solution: The opposite of reckless spending is careful saving. 'Wasteful' and 'lavish' are synonyms of prodigal; 'abundant' describes quantity, not spending habits.\nShortcut: Three options cluster around excess; the outlier is the answer.\nExam Trap: 'Abundant' shares the sense of plenty and is often chosen, but abundance is what you have; prodigality is what you do with it. The antonym needed concerns spending, not quantity.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-pj-m1-q01": {
+      "id": "varc-pj-m1-q01",
+      "topic": "Para-jumbles & Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "Arrange the sentences into a coherent paragraph.\nA. It also leaves the question of who pays entirely unanswered.\nB. Proposals for a universal basic income attract support across the political spectrum.\nC. That breadth is usually a sign of an unexamined premise rather than genuine agreement.\nD. But the coalition dissolves the moment the funding is discussed.",
+      "options": [
+        "B → C → D → A",
+        "B C A D",
+        "B D C A",
+        "C B D A"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Find the sentence that introduces the topic, then the one that names what the others illustrate.\nStep-by-Step Solution: B introduces the topic. C comments on the breadth of that support, and 'That breadth' refers back to it. D names the tension and A extends it with 'It also'. So the order is B, C, D, A.\nShortcut: 'That breadth' and 'It also' are reference words - any sentence containing them must follow the sentence they point at.\nExam Trap: Starting from D reads well because it is the interesting claim, but it leaves 'That breadth' in C with nothing to refer to.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-pj-m1-q02": {
+      "id": "varc-pj-m1-q02",
+      "topic": "Para-jumbles & Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "Arrange the sentences into a coherent paragraph.\nA. The result was a landscape of extraordinary diversity.\nB. For most of its history, the subcontinent's political geography was fragmented.\nC. Small kingdoms competed, and each developed its own administrative idiom.\nD. Centralised rule arrived late and, in most places, briefly.",
+      "options": [
+        "B A C D",
+        "B C D A",
+        "B → C → A → D",
+        "C B A D"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: A paragraph that moves from general history to consequence should keep cause and effect adjacent.\nStep-by-Step Solution: B states the fragmentation, C describes what that fragmentation consisted of, A reports its result, and D adds the counterweight about centralisation. 'The result' in A must follow C, not precede it.\nShortcut: Sentences beginning 'The result' need their cause immediately before them.\nExam Trap: Putting A last looks natural because it sounds like a conclusion, but 'The result' refers to the competition in C, not to centralised rule.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-pj-m1-q03": {
+      "id": "varc-pj-m1-q03",
+      "topic": "Para-jumbles & Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "Arrange the sentences into a coherent paragraph.\nA. Yet the same tools that make this possible also make it precarious.\nB. Digital archives have transformed how historians work.\nC. A document that once required a journey is now available in seconds.\nD. Formats decay, links rot, and the institutions maintaining them lose funding.",
+      "options": [
+        "B A C D",
+        "B → C → A → D",
+        "C B A D",
+        "B C D A"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Locate the pivot word 'Yet' and put it at the transition from benefit to risk.\nStep-by-Step Solution: B introduces digital archives, C gives the concrete benefit, A pivots with 'Yet', and D supplies the specific precariousness. So B, C, A, D.\nShortcut: Contrast words like 'yet', 'however' and 'but' mark a hinge, so their sentence cannot come first.\nExam Trap: Placing D before A leaves the general claim after its own evidence, which reads backwards.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-pj-m1-q04": {
+      "id": "varc-pj-m1-q04",
+      "topic": "Para-jumbles & Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "Arrange the sentences into a coherent paragraph.\nA. Cities that grew around a single industry face this problem most acutely.\nB. Economic resilience depends less on the size of an economy than on its variety.\nC. A diverse city can lose a sector and still function.\nD. A specialised one can lose everything at once.",
+      "options": [
+        "A B C D",
+        "B D C A",
+        "B A C D",
+        "B → C → D → A"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Keep the opposed pair together; the general claim sets them up.\nStep-by-Step Solution: B states the general principle. C and D form the contrast that makes it concrete, with 'A diverse' and 'A specialised' as matched subjects. A then applies the principle to a particular kind of city.\nShortcut: Antithetical pairs ('a diverse city ... a specialised one') belong adjacent.\nExam Trap: Opening with A attaches the application to nothing, since the principle it applies has not yet been stated.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-pj-m1-q05": {
+      "id": "varc-pj-m1-q05",
+      "topic": "Para-jumbles & Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "Arrange the sentences into a coherent paragraph.\nA. This is not because reviewers are lazy.\nB. Peer review is often described as the gatekeeper of scientific quality.\nC. It is because the task they are asked to perform is genuinely hard at the margins.\nD. In practice it detects gross error far more reliably than subtle error.",
+      "options": [
+        "B D C A",
+        "D B A C",
+        "B A D C",
+        "B → D → A → C"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Find the pair 'This is not because ... It is because' and keep them in that order.\nStep-by-Step Solution: B defines peer review, D states the practical limitation. A and C form a single construction: 'This is not because reviewers are lazy. It is because ...'. So B, D, A, C.\nShortcut: 'This is not because X. It is because Y' is a two-sentence unit; treat it as one block.\nExam Trap: Splitting the because-pair breaks the cross-reference: 'This' in A has nothing to point at if D precedes it in the wrong slot.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-pj-m1-q06": {
+      "id": "varc-pj-m1-q06",
+      "topic": "Para-jumbles & Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "Arrange the sentences into a coherent paragraph.\nA. Measured over a decade, however, the picture reverses.\nB. Short-term studies suggest that remote work reduces commuting stress.\nC. Long-run evidence shows that it can erode the informal networks people rely on.\nD. Both findings can be true at once.",
+      "options": [
+        "A B C D",
+        "B → A → C → D",
+        "B A D C",
+        "B C A D"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Separate the two time horizons, then find the sentence that reconciles them.\nStep-by-Step Solution: B gives the short-term finding, A pivots to the long-run reversal with 'however', C states that finding, and D resolves the apparent conflict. So B, A, C, D.\nShortcut: A reconciling sentence ('Both findings can be true') closes the paragraph; nothing should follow it.\nExam Trap: Putting D before C leaves 'it' in C pointing at the reconciliation rather than at remote work.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-cr-m1-q01": {
+      "id": "varc-cr-m1-q01",
+      "topic": "Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "A library reports that borrowing rose 20% in the year it extended opening hours. It concludes that longer hours caused the increase.\n\nWhich of the following, if true, most weakens the conclusion?",
+      "options": [
+        "The same year, the library added 5,000 new titles to its catalogue",
+        "The library's budget increased modestly that year",
+        "Attendance at the library's evening events also rose",
+        "Several nearby libraries closed earlier in the evening"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: A causal claim from a single before-and-after comparison is weakened by a second change in the same period.\nStep-by-Step Solution: If the catalogue grew at the same time, the rise in borrowing may owe to new titles rather than to longer hours. Naming that rival cause removes the inference's support.\nShortcut: Look for what else changed in the same window; that is almost always the weakener.\nExam Trap: Nearby libraries closing would *strengthen* the conclusion by sending more borrowers to this one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-cr-m1-q02": {
+      "id": "varc-cr-m1-q02",
+      "topic": "Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "A firm finds that employees who take part in its mentoring scheme are promoted twice as often as those who do not. It concludes that mentoring causes promotion.\n\nThe conclusion most depends on which assumption?",
+      "options": [
+        "Mentees report higher job satisfaction",
+        "The scheme is popular with senior staff",
+        "Employees are not selected for the scheme on traits that already make promotion likely",
+        "Promotion rates are similar across departments"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: For a comparison to license a causal claim, the two groups must not differ in the trait the outcome measures.\nStep-by-Step Solution: If ambitious employees opt into mentoring, the correlation reflects selection rather than causation. The argument needs that selection to be absent.\nShortcut: Ask what would have happened to the mentees without mentoring - self-selection is the usual answer.\nExam Trap: Satisfaction may be a consequence of mentoring rather than an assumption behind the claim.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-cr-m1-q03": {
+      "id": "varc-cr-m1-q03",
+      "topic": "Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "A city bans cars from its centre and finds that air quality improves by 15%. A critic notes that the measurement period coincided with an unusually windy month.\n\nThe critic's point is that:",
+      "options": [
+        "air quality measurements are unreliable in general",
+        "the improvement may have an alternative explanation",
+        "the ban cannot have caused any improvement",
+        "the ban should not have been introduced"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Distinguish 'this cause is not proved' from 'this cause had no effect'.\nStep-by-Step Solution: Wind disperses pollutants, so the observed improvement could owe partly or wholly to weather. That undermines the inference without asserting that the ban did nothing.\nShortcut: A weakener offers a rival cause; it does not need to rule the original cause out entirely.\nExam Trap: 'Cannot have caused any improvement' overstates the point - that would be a stronger claim than the evidence supports.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-cr-m1-q04": {
+      "id": "varc-cr-m1-q04",
+      "topic": "Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "A study finds that students who eat breakfast score higher on tests. It concludes that schools should provide breakfast to raise scores.\n\nThe strongest objection to the recommendation is that:",
+      "options": [
+        "breakfast is expensive to provide",
+        "test scores are an imperfect measure of learning",
+        "some students dislike breakfast foods",
+        "students who eat breakfast may already differ in ways that affect test performance"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The recommendation inherits the study's causal assumption; attack that first.\nStep-by-Step Solution: If breakfast-eaters come from more structured households, the association may reflect that structure rather than breakfast. Providing breakfast would then not reproduce the effect.\nShortcut: Ask whether the treatment group resembles the comparison group before accepting a policy recommendation.\nExam Trap: Cost and preference bear on feasibility, not on whether the intervention would work.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-cr-m1-q05": {
+      "id": "varc-cr-m1-q05",
+      "topic": "Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "A newspaper argues: 'Our readership has grown 30% since we introduced the paywall. Clearly the paywall attracted readers.'\n\nWhich of the following is the most useful question to ask?",
+      "options": [
+        "How much revenue the paywall generated",
+        "Whether other newspapers also added paywalls",
+        "How many readers cancelled their subscriptions",
+        "Whether readership was already growing at a similar rate before the paywall"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: For a before-and-after claim, the pre-existing trend is the decisive comparison.\nStep-by-Step Solution: If readership was rising 30% a year beforehand, the paywall added nothing. Without that baseline the claim has no support.\nShortcut: Whenever someone claims 'X changed after Y', ask what X was doing before Y.\nExam Trap: Revenue matters to the business but says nothing about whether the paywall attracted readers.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-cr-m1-q06": {
+      "id": "varc-cr-m1-q06",
+      "topic": "Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "All the paintings in the gallery's east wing are pre-1900. This painting is not in the east wing.\n\nWhat follows?",
+      "options": [
+        "The painting is not pre-1900",
+        "Nothing follows about whether the painting is pre-1900",
+        "The painting is post-1900",
+        "The painting is pre-1900"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Affirming the antecedent licenses a conclusion; denying it does not.\nStep-by-Step Solution: 'All east-wing paintings are pre-1900' tells you about paintings inside the wing. A painting outside it may be of any date - the conditional runs one way only.\nShortcut: Draw the set diagram: east wing sits inside pre-1900, so anything outside the wing can still be inside the larger circle.\nExam Trap: 'Not in the east wing' is easily read as 'not pre-1900', which inverts the conditional.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-cr-m1-q07": {
+      "id": "varc-cr-m1-q07",
+      "topic": "Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "A company claims its new shift pattern raised productivity, citing a 12% rise in output per worker. An analyst notes that the company also replaced a third of its workforce with more experienced hires at the same time.\n\nThe analyst's observation suggests that:",
+      "options": [
+        "output per worker is a meaningless measure",
+        "the shift pattern reduced productivity",
+        "the productivity rise may reflect workforce composition rather than the shift pattern",
+        "the company should reverse the hiring decision"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: A change in who is being measured can masquerade as a change in how they work.\nStep-by-Step Solution: Replacing staff with experienced hires raises output per worker even if the shift pattern does nothing. The measured improvement is then compositional.\nShortcut: Ask whether the population being measured changed as well as the treatment.\nExam Trap: The analyst's point qualifies the claim; it does not assert that the shift pattern was harmful.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "varc-cr-m1-q08": {
+      "id": "varc-cr-m1-q08",
+      "topic": "Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "Some economists argue that because countries with independent central banks have lower inflation, independence causes low inflation.\n\nWhich consideration most weakens this argument?",
+      "options": [
+        "Countries tend to grant independence to their central banks after they have already achieved low inflation",
+        "Inflation is measured differently across countries",
+        "Independent central banks are common in wealthy countries",
+        "Some independent central banks have missed their targets"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Check the direction of causation, not just the strength of the correlation.\nStep-by-Step Solution: If independence is granted as a reward for or consequence of low inflation, the causal arrow points the other way and the correlation supports no such conclusion.\nShortcut: Ask which came first; reverse causation is the standard weakener for a policy correlation.\nExam Trap: Missing targets shows independence is imperfect, but does not address whether independence causes low inflation.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "lrdi-di-m1-q01": {
+      "id": "lrdi-di-m1-q01",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "Which quarter had the highest total revenue across the four branches?",
+      "options": [
+        "Q4",
+        "Q3",
+        "Q1",
+        "Q2"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Add the column before comparing; a single branch's peak does not decide the total.\nStep-by-Step Solution: Quarter totals are Q1 = 310, Q2 = 355, Q3 = 415, Q4 = 520. The largest is Q4 at 520 crore.\nShortcut: Column sums are four additions - do them, then compare.\nExam Trap: Picking the quarter where the biggest branch peaks ignores the other three entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Revenue of four branches, in Rs crore:\n- Mumbai: 120, 150, 180, 210 (total 660)\n- Pune: 90, 80, 100, 130 (total 400)\n- Indore: 60, 75, 90, 115 (total 340)\n- Bhopal: 40, 50, 45, 65 (total 200)\nCosts as a percentage of revenue: Mumbai 70%, Pune 75%, Indore 80%, Bhopal 65%."
+    },
+    "lrdi-di-m1-q02": {
+      "id": "lrdi-di-m1-q02",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "Which branch earned the most over the full year?",
+      "options": [
+        "Pune",
+        "Indore",
+        "Mumbai",
+        "Bhopal"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Compare the row totals, not any single quarter.\nStep-by-Step Solution: Row totals are Mumbai = 660, Pune = 400, Indore = 340, Bhopal = 200. The largest is Mumbai at 660 crore.\nShortcut: Add each row once and the question becomes a four-number comparison.\nExam Trap: Mumbai has the highest final quarter but not the highest annual total.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Revenue of four branches, in Rs crore:\n- Mumbai: 120, 150, 180, 210 (total 660)\n- Pune: 90, 80, 100, 130 (total 400)\n- Indore: 60, 75, 90, 115 (total 340)\n- Bhopal: 40, 50, 45, 65 (total 200)\nCosts as a percentage of revenue: Mumbai 70%, Pune 75%, Indore 80%, Bhopal 65%."
+    },
+    "lrdi-di-m1-q03": {
+      "id": "lrdi-di-m1-q03",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "Indore's annual revenue is what percentage of the four branches' combined revenue?",
+      "options": [
+        "21.8%",
+        "21.2%",
+        "25.0%",
+        "12.5%"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Percentage share is the part over the whole, not over the average branch.\nStep-by-Step Solution: Indore's total is 340 and the combined total is 1600, so the share is 340/1600 x 100 = 21.2%.\nShortcut: Keep the numerator and denominator in the same units (crore) and the units cancel.\nExam Trap: 25.0% is Pune's share, the commonest mix-up when reading across a table.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Revenue of four branches, in Rs crore:\n- Mumbai: 120, 150, 180, 210 (total 660)\n- Pune: 90, 80, 100, 130 (total 400)\n- Indore: 60, 75, 90, 115 (total 340)\n- Bhopal: 40, 50, 45, 65 (total 200)\nCosts as a percentage of revenue: Mumbai 70%, Pune 75%, Indore 80%, Bhopal 65%."
+    },
+    "lrdi-di-m1-q04": {
+      "id": "lrdi-di-m1-q04",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "Which branch grew the most in absolute revenue from Q1 to Q4?",
+      "options": [
+        "Bhopal",
+        "Pune",
+        "Indore",
+        "Mumbai"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Absolute growth is a difference in crore, not a percentage change.\nStep-by-Step Solution: Q1 to Q4 differences are Mumbai = 90, Pune = 40, Indore = 55, Bhopal = 25. The largest is Mumbai at 90 crore.\nShortcut: Subtract first column from last column and compare four numbers.\nExam Trap: Percentage growth and absolute growth can crown different branches; read which one the question asks for.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Revenue of four branches, in Rs crore:\n- Mumbai: 120, 150, 180, 210 (total 660)\n- Pune: 90, 80, 100, 130 (total 400)\n- Indore: 60, 75, 90, 115 (total 340)\n- Bhopal: 40, 50, 45, 65 (total 200)\nCosts as a percentage of revenue: Mumbai 70%, Pune 75%, Indore 80%, Bhopal 65%."
+    },
+    "lrdi-di-m1-q05": {
+      "id": "lrdi-di-m1-q05",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "Which branch grew fastest from Q1 to Q4 in percentage terms?",
+      "options": [
+        "Bhopal",
+        "Mumbai",
+        "Pune",
+        "Indore"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Percentage growth divides the change by the starting value, so a small base can win.\nStep-by-Step Solution: Percentage growth is Mumbai = 75.0%, Pune = 44.4%, Indore = 91.7%, Bhopal = 62.5%. The fastest is Indore at 91.7%.\nShortcut: Divide the change by the Q1 figure - the branch with the smallest starting value often leads.\nExam Trap: Mumbai wins on absolute crore but has a much larger base, so it does not win on percentage.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Revenue of four branches, in Rs crore:\n- Mumbai: 120, 150, 180, 210 (total 660)\n- Pune: 90, 80, 100, 130 (total 400)\n- Indore: 60, 75, 90, 115 (total 340)\n- Bhopal: 40, 50, 45, 65 (total 200)\nCosts as a percentage of revenue: Mumbai 70%, Pune 75%, Indore 80%, Bhopal 65%."
+    },
+    "lrdi-di-m1-q06": {
+      "id": "lrdi-di-m1-q06",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "What was the combined profit of all four branches over the year, in Rs crore?",
+      "options": [
+        "392.4",
+        "436.0",
+        "476.0",
+        "479.6"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Profit is revenue times (100 minus the cost percentage), applied branch by branch.\nStep-by-Step Solution: Per-branch profit is revenue times the margin: Mumbai 30%, Pune 25%, Indore 20%, Bhopal 35%. Multiplying each row total by its margin gives Mumbai 198.0, Pune 100.0, Indore 68.0, Bhopal 70.0, which sums to 436.0 crore.\nShortcut: Apply the margin to the annual total per branch rather than to each quarter - the same numbers, a quarter of the work.\nExam Trap: Applying one average margin to all four branches ignores that Bhopal keeps 35% and Indore only 20%.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Revenue of four branches, in Rs crore:\n- Mumbai: 120, 150, 180, 210 (total 660)\n- Pune: 90, 80, 100, 130 (total 400)\n- Indore: 60, 75, 90, 115 (total 340)\n- Bhopal: 40, 50, 45, 65 (total 200)\nCosts as a percentage of revenue: Mumbai 70%, Pune 75%, Indore 80%, Bhopal 65%."
+    },
+    "lrdi-di-m1-q07": {
+      "id": "lrdi-di-m1-q07",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "Which branch had the lowest profit margin?",
+      "options": [
+        "Bhopal",
+        "Pune",
+        "Indore",
+        "Mumbai"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Margin is 100 minus the cost percentage, so the highest cost percentage is the lowest margin.\nStep-by-Step Solution: Cost percentages are Mumbai 70%, Pune 75%, Indore 80%, Bhopal 65%, so the margins are Mumbai 30%, Pune 25%, Indore 20%, Bhopal 35%. The thinnest is Indore at 20%.\nShortcut: Read the cost column and flip it; no multiplication needed.\nExam Trap: Choosing the branch with the largest revenue is a different question; margin depends only on the cost percentage, not on size.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Revenue of four branches, in Rs crore:\n- Mumbai: 120, 150, 180, 210 (total 660)\n- Pune: 90, 80, 100, 130 (total 400)\n- Indore: 60, 75, 90, 115 (total 340)\n- Bhopal: 40, 50, 45, 65 (total 200)\nCosts as a percentage of revenue: Mumbai 70%, Pune 75%, Indore 80%, Bhopal 65%."
+    },
+    "lrdi-di-m1-q08": {
+      "id": "lrdi-di-m1-q08",
+      "topic": "Data Interpretation",
+      "qtype": "mcq",
+      "prompt": "What was Mumbai's average quarterly revenue?",
+      "options": [
+        "165.0",
+        "660",
+        "175.0",
+        "155.0"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Average is the row total divided by the number of quarters.\nStep-by-Step Solution: Mumbai's quarters are 120, 150, 180, 210, totalling 660, so the average is 660/4 = 165.0 crore.\nShortcut: Divide by four, not by the number of branches.\nExam Trap: 660 is the annual total, which is four times the average.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Revenue of four branches, in Rs crore:\n- Mumbai: 120, 150, 180, 210 (total 660)\n- Pune: 90, 80, 100, 130 (total 400)\n- Indore: 60, 75, 90, 115 (total 340)\n- Bhopal: 40, 50, 45, 65 (total 200)\nCosts as a percentage of revenue: Mumbai 70%, Pune 75%, Indore 80%, Bhopal 65%."
+    },
+    "lrdi-lin-m1-q01": {
+      "id": "lrdi-lin-m1-q01",
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits in seat 3?",
+      "options": [
+        "E",
+        "B",
+        "F",
+        "G"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Fix the seats the clues name outright, then fill the middle by elimination.\nStep-by-Step Solution: Seats 1 and 7 are F and A and seat 4 is B. C sits immediately left of D, so that pair takes 5-6 because seat 4 is occupied. E sits immediately right of G, which leaves 2-3: G in 2 and E in 3. The row is F , G , E , B , C , D , A.\nShortcut: Anchor the two ends first; the remaining blocks then have only one place to sit.\nExam Trap: Putting C and D in 2-3 looks possible until the G-E pair has nowhere left, so work from both ends inward.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B."
+    },
+    "lrdi-lin-m1-q02": {
+      "id": "lrdi-lin-m1-q02",
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits at the extreme left end?",
+      "options": [
+        "G",
+        "B",
+        "F",
+        "E"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: One clue states this outright; the test is reading the whole list before deducing.\nStep-by-Step Solution: The clue list says F sits at the extreme left end, and solving confirms the row is F , G , E , B , C , D , A.\nShortcut: End positions are the cheapest deductions in a row puzzle - fix them first.\nExam Trap: A sits at the other end; choosing A abandons the anchor you need for everything else.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B."
+    },
+    "lrdi-lin-m1-q03": {
+      "id": "lrdi-lin-m1-q03",
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "How many people sit between B and A?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Count the seats strictly between two positions, not the distance between them.\nStep-by-Step Solution: B is in seat 4 and A in seat 7. The seats strictly between them hold C and D, so the count is 2.\nShortcut: Between-count = position difference minus one.\nExam Trap: 3 is the position difference, not the count - the commonest slip in arrangement questions.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B."
+    },
+    "lrdi-lin-m1-q04": {
+      "id": "lrdi-lin-m1-q04",
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits immediately to the right of B?",
+      "options": [
+        "F",
+        "E",
+        "G",
+        "C"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: In a north-facing row, 'immediately right' means the next higher-numbered seat.\nStep-by-Step Solution: B is in seat 4, so the seat immediately right is 5, occupied by C.\nShortcut: North-facing: right is a higher seat number, left is lower.\nExam Trap: Reading the pair the other way gives the seat to B's left - the mirror error that most often costs a whole set.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B."
+    },
+    "lrdi-lin-m1-q05": {
+      "id": "lrdi-lin-m1-q05",
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "Which of the following pairs does NOT sit next to each other?",
+      "options": [
+        "E and B",
+        "G and E",
+        "F and G",
+        "F and E"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Test each offered pair against the solved row instead of trusting the clue wording.\nStep-by-Step Solution: The adjacent pairs are (F,G), (G,E), (E,B), (B,C), (C,D), (D,A). The other three offered pairs all appear in that list, so F and E is the one that does not.\nShortcut: Read the row in order and tick off the pairs as they appear.\nExam Trap: Two people one seat apart are adjacent; only a gap of a full seat separates a non-adjacent pair.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B."
+    },
+    "lrdi-lin-m1-q06": {
+      "id": "lrdi-lin-m1-q06",
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "What is G's position counted from the left end?",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Number the seats from 1 and read the position off the solved row.\nStep-by-Step Solution: The row is F , G , E , B , C , D , A from left to right, so G is number 2.\nShortcut: Number every seat before answering anything positional.\nExam Trap: 3 is the position of the seat on G's right, which is what you get by reading the G-E pair backwards.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B."
+    },
+    "lrdi-lin-m1-q07": {
+      "id": "lrdi-lin-m1-q07",
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits third from the right end?",
+      "options": [
+        "G",
+        "E",
+        "C",
+        "F"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Third from the right in a seven-seat row is seat 5.\nStep-by-Step Solution: Counting in from the right: seat 7 is A, seat 6 is D, seat 5 is C. So C is third from the right.\nShortcut: Third from the right = fifth from the left in a row of seven.\nExam Trap: D is second from the right and B fourth from the left, so counting from the wrong end shifts every answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B."
+    },
+    "lrdi-lin-m1-q08": {
+      "id": "lrdi-lin-m1-q08",
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "If C and D exchange seats, how many people separate D from A?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Apply the swap to the solved row, then recount the gap.\nStep-by-Step Solution: Before the swap C is in 5 and D in 6. After it D is in 5 and A stays in 7, so 1 people sit between them.\nShortcut: Redraw only the affected seats; the rest of the row never moves.\nExam Trap: 2 is the position difference, one too many for a between-count.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B."
+    },
+    "lrdi-circ-m1-q01": {
+      "id": "lrdi-circ-m1-q01",
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits directly opposite P?",
+      "options": [
+        "Q",
+        "S",
+        "P",
+        "U"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: With six seats, opposite means three places away.\nStep-by-Step Solution: Reading clockwise the ring is P , S , U , Q , R , T (clockwise). Three seats clockwise from P is Q, and three anticlockwise gives the same person, so Q is opposite P.\nShortcut: In a ring of 6, opposite is always exactly 3 seats away in either direction.\nExam Trap: Counting three seats as three *people between* lands one seat short, the standard circular-seating slip.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+    },
+    "lrdi-circ-m1-q02": {
+      "id": "lrdi-circ-m1-q02",
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits immediately to the left of Q?",
+      "options": [
+        "S",
+        "P",
+        "U",
+        "Q"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: 'Left' is anticlockwise when everyone faces the centre.\nStep-by-Step Solution: The seats either side of Q are R and U. Facing the centre, the left neighbour is the one anticlockwise of Q, which is U.\nShortcut: Facing the centre: right is clockwise, left is anticlockwise. For seats facing outward it is the reverse.\nExam Trap: R is Q's right-hand neighbour, the mirror answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+    },
+    "lrdi-circ-m1-q03": {
+      "id": "lrdi-circ-m1-q03",
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Which pair sits opposite each other?",
+      "options": [
+        "T and U",
+        "R and S",
+        "P and Q",
+        "Q and P"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Opposite pairs are three seats apart; list all three of them once the ring is fixed.\nStep-by-Step Solution: Three seats from P is Q, three from S is R, and three from U is T. So the opposite pairs are (P,Q), (S,R) and (U,T).\nShortcut: Walking the ring and jumping three each time lists every opposite pair quickly.\nExam Trap: Adjacent-looking pairs are often chosen because they read as a unit in the output, but adjacency is a different relation from opposition.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+    },
+    "lrdi-circ-m1-q04": {
+      "id": "lrdi-circ-m1-q04",
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits second to the right of R?",
+      "options": [
+        "S",
+        "U",
+        "Q",
+        "P"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Second to the right is two seats clockwise, counting the next seat as one.\nStep-by-Step Solution: From R, one seat clockwise is T and two is P. So the answer is P.\nShortcut: Count seats travelled, not people passed.\nExam Trap: S is three seats on, which is what happens when you count R itself as seat one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+    },
+    "lrdi-circ-m1-q05": {
+      "id": "lrdi-circ-m1-q05",
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits adjacent to S?",
+      "options": [
+        "U and Q",
+        "S and U",
+        "P and S",
+        "P and U"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: In a circle every seat has two neighbours, including the first and last in the linear reading.\nStep-by-Step Solution: S sits next to P on one side and U on the other, so both are adjacent to S.\nShortcut: Close the ring before checking adjacency: the last and first entries are neighbours too.\nExam Trap: Reading the ring as a line and forgetting to close it leaves the first and last seat unconnected.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+    },
+    "lrdi-circ-m1-q06": {
+      "id": "lrdi-circ-m1-q06",
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "How many people sit between P and R going clockwise from P to R?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Count the seats strictly between them in the stated direction only.\nStep-by-Step Solution: Going clockwise from P, R is 4 seats away, passing through S, U, Q, so 3 people lie strictly between them.\nShortcut: Between-count in a ring = seats travelled minus one.\nExam Trap: 4 is the number of seats travelled, one more than the number of people between.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+    },
+    "lrdi-circ-m1-q07": {
+      "id": "lrdi-circ-m1-q07",
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Which of these is stated in the clues and needs no deduction?",
+      "options": [
+        "U is second to the left of P",
+        "S is opposite P",
+        "R is second to the left of P",
+        "Q is second to the left of P"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Recognise which statements the clue list gives directly and which require the full ring.\nStep-by-Step Solution: The clues state that Q is opposite P, R is second to the left of P, S is immediately right of P and U is immediately left of Q. Only the first option restates a clue; the others contradict the solved ring.\nShortcut: Before solving anything, note the facts you were handed - they are free answers to any question that quotes them.\nExam Trap: A statement can look plausible and still contradict the ring. Check it against the solved arrangement, not against intuition.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+    },
+    "lrdi-circ-m1-q08": {
+      "id": "lrdi-circ-m1-q08",
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "If S and T exchange seats, who then sits immediately to the right of P?",
+      "options": [
+        "T",
+        "P",
+        "U",
+        "S"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Apply the swap, then read the neighbour of P again.\nStep-by-Step Solution: After the swap T occupies S's old seat, which is immediately clockwise of P. So the seat immediately right of P now holds T.\nShortcut: Only the two swapped seats change; every other adjacency is untouched.\nExam Trap: S is the tempting answer because S sat there before the swap - the question asks about the arrangement after it.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q."
+    },
+    "lrdi-rank-m1-q01": {
+      "id": "lrdi-rank-m1-q01",
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "Who lives on floor 3?",
+      "options": [
+        "N",
+        "K",
+        "L",
+        "O"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Turn 'immediately above' into a floor-number difference of exactly one.\nStep-by-Step Solution: M is on floor 6. K is one floor above N, so they occupy consecutive floors. L, O and W must rise in that order. The only arrangement that satisfies every clue is L=1, O=2, N=3, K=4, W=5, M=6, so floor 3 belongs to N.\nShortcut: Start from the two floors the clues pin directly (M at 6) and work downward.\nExam Trap: Putting K and W adjacent but N and K apart breaks the strict L-O-W ascent; the blocks have to interlock.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Six colleagues K, L, M, N, O and W live on six different floors of a building, floors 1 to 6 numbered from the bottom, one person per floor.\n- M lives on the top floor.\n- K lives on the floor immediately above N.\n- L lives below O, who lives below W.\n- K lives on a floor next to W."
+    },
+    "lrdi-rank-m1-q02": {
+      "id": "lrdi-rank-m1-q02",
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "How many floors are there between L and W?",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Between-count is the floor difference minus one.\nStep-by-Step Solution: L is on floor 1 and W on floor 5, so 3 floors lie strictly between them.\nShortcut: Subtract one from the difference; never report the raw difference as a between-count.\nExam Trap: 4 is the difference, which counts the two end floors as well.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Six colleagues K, L, M, N, O and W live on six different floors of a building, floors 1 to 6 numbered from the bottom, one person per floor.\n- M lives on the top floor.\n- K lives on the floor immediately above N.\n- L lives below O, who lives below W.\n- K lives on a floor next to W."
+    },
+    "lrdi-rank-m1-q03": {
+      "id": "lrdi-rank-m1-q03",
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "Who lives immediately below O?",
+      "options": [
+        "N",
+        "L",
+        "O",
+        "K"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: 'Immediately below' means the floor number one lower.\nStep-by-Step Solution: O is on floor 2, so the floor immediately below is 1, which belongs to L.\nShortcut: Below means a smaller floor number; above means a larger one.\nExam Trap: N lives immediately above O, the mirror error that reverses the whole building.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Six colleagues K, L, M, N, O and W live on six different floors of a building, floors 1 to 6 numbered from the bottom, one person per floor.\n- M lives on the top floor.\n- K lives on the floor immediately above N.\n- L lives below O, who lives below W.\n- K lives on a floor next to W."
+    },
+    "lrdi-rank-m1-q04": {
+      "id": "lrdi-rank-m1-q04",
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "Which pair lives on adjacent floors?",
+      "options": [
+        "M and L (floors 6 and 1)",
+        "L and K (floors 1 and 4)",
+        "N and W (floors 3 and 5)",
+        "K and W (floors 4 and 5)"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Adjacent means floor numbers differing by exactly one.\nStep-by-Step Solution: K is on 4 and W on 5, which are consecutive as the clue states. M and L differ by 5, N and W by 2, and L and K by 3.\nShortcut: Difference of one, in either direction.\nExam Trap: A small difference is not adjacency: two floors apart is still a gap.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "Six colleagues K, L, M, N, O and W live on six different floors of a building, floors 1 to 6 numbered from the bottom, one person per floor.\n- M lives on the top floor.\n- K lives on the floor immediately above N.\n- L lives below O, who lives below W.\n- K lives on a floor next to W."
+    },
+    "lrdi-rank-m1-q05": {
+      "id": "lrdi-rank-m1-q05",
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "On which day is the Chemistry talk scheduled?",
+      "options": [
+        "Tuesday",
+        "Thursday",
+        "Monday",
+        "Wednesday"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Convert 'the day after Physics' into a one-day gap and anchor the two fixed days.\nStep-by-Step Solution: Drama is on Monday and Ethics on Friday. Chemistry must be the day after Physics, and Physics cannot be Friday (nothing follows) or Wednesday (stated). That leaves Tuesday for Physics and Wednesday for Chemistry, with Botany on Thursday. The week is Drama, Physics, Chemistry, Botany, Ethics.\nShortcut: Fix the named days first; the consecutive pair then has only one slot left.\nExam Trap: Placing Physics on Thursday leaves Chemistry on Friday, which Ethics already occupies - the constraint that usually catches people out.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "A five-day scheduling passage with one fixed start, one fixed end and one consecutive pair."
+    },
+    "lrdi-rank-m1-q06": {
+      "id": "lrdi-rank-m1-q06",
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "Which talk is scheduled on Thursday?",
+      "options": [
+        "Drama",
+        "Botany",
+        "Physics",
+        "Chemistry"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Read Thursday's slot off the completed week.\nStep-by-Step Solution: The week runs Drama, Physics, Chemistry, Botany, Ethics, so Thursday holds Botany.\nShortcut: Number the days first, then place the talks against the numbers.\nExam Trap: Ethics is on Friday and Chemistry on Wednesday; an off-by-one in the day count gives either.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "A five-day scheduling passage with one fixed start, one fixed end and one consecutive pair."
+    },
+    "lrdi-rank-m1-q07": {
+      "id": "lrdi-rank-m1-q07",
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "How many days separate the Physics talk from the Ethics talk?",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Between-count again: difference minus one.\nStep-by-Step Solution: Physics is on Tuesday and Ethics on Friday, so 2 days lie strictly between them.\nShortcut: Subtract one from the day-number difference.\nExam Trap: 3 is the difference in day numbers, which includes both named days.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "A five-day scheduling passage with one fixed start, one fixed end and one consecutive pair."
+    },
+    "lrdi-rank-m1-q08": {
+      "id": "lrdi-rank-m1-q08",
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "If the Physics and Drama talks swap days, which talk is then scheduled on Monday?",
+      "options": [
+        "Physics",
+        "Botany",
+        "Chemistry",
+        "Drama"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Apply the swap to the completed week and read Monday again.\nStep-by-Step Solution: Drama is on Monday and Physics on Tuesday. After the swap Physics is on Monday and Drama takes Tuesday.\nShortcut: Only the two swapped days change.\nExam Trap: Drama is the tempting answer because it held Monday before the swap; the question asks about the week after it.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced",
+      "passage": "A five-day scheduling passage with one fixed start, one fixed end and one consecutive pair."
     }
   },
   "papers": [
@@ -60198,6 +61422,78 @@ window.ORBIT_MOCK_DATA = {
                   ]
                 }
               ]
+            },
+            {
+              "id": "topic-varc-rc-maple",
+              "kind": "sectional",
+              "stream": "VARC",
+              "title": "Reading Comprehension: Households & Aggregates",
+              "subtitle": "Argumentative prose - locating claims, attitude and the effect of a counter-argument",
+              "questionCount": 6,
+              "durationMin": 25,
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "Reading comprehension",
+                  "label": "Reading Comprehension: Households & Aggregates",
+                  "qtype": "mcq",
+                  "count": 6,
+                  "questionIds": [
+                    "varc-rc-m1-q01",
+                    "varc-rc-m1-q02",
+                    "varc-rc-m1-q03",
+                    "varc-rc-m1-q04",
+                    "varc-rc-m1-q05",
+                    "varc-rc-m1-q06"
+                  ]
+                }
+              ],
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Reading comprehension",
+              "subtopicGroup": "Argumentative prose - locating claims, attitude and the effect of a counter-argument",
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Four-paragraph argumentative passage with six questions: reference resolution, mechanism, authorial attitude, paraphrase precision, weakening and structural function. Every key is evidenced by a quoted sentence from the passage.",
+              "difficulty": "IIM Indore standard · Topic Mock"
+            },
+            {
+              "id": "topic-varc-rc-anchor",
+              "kind": "sectional",
+              "stream": "VARC",
+              "title": "Reading Comprehension: Evidence & Frameworks",
+              "subtitle": "Analytical prose - thesis, objection, concession and the final position",
+              "questionCount": 6,
+              "durationMin": 25,
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "Reading comprehension",
+                  "label": "Reading Comprehension: Evidence & Frameworks",
+                  "qtype": "mcq",
+                  "count": 6,
+                  "questionIds": [
+                    "varc-rc-m2-q01",
+                    "varc-rc-m2-q02",
+                    "varc-rc-m2-q03",
+                    "varc-rc-m2-q04",
+                    "varc-rc-m2-q05",
+                    "varc-rc-m2-q06"
+                  ]
+                }
+              ],
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Reading comprehension",
+              "subtopicGroup": "Analytical prose - thesis, objection, concession and the final position",
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Four-paragraph passage on theory change with six questions on the folk view, the author's structural claim, a technical verb, the critics' objection, the narrowed thesis and an analogy's function.",
+              "difficulty": "IIM Indore standard · Topic Mock"
             }
           ]
         },
@@ -60235,6 +61531,44 @@ window.ORBIT_MOCK_DATA = {
                   ]
                 }
               ]
+            },
+            {
+              "id": "topic-varc-gram-syntax",
+              "kind": "sectional",
+              "stream": "VARC",
+              "title": "Grammar & Usage: Agreement, Modifiers & Subjunctive",
+              "subtitle": "Subject-verb agreement, dangling modifiers, punctuation and the subjunctive",
+              "questionCount": 8,
+              "durationMin": 20,
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "Grammar & usage",
+                  "label": "Grammar & Usage: Agreement, Modifiers & Subjunctive",
+                  "qtype": "mcq",
+                  "count": 8,
+                  "questionIds": [
+                    "varc-gram-m1-q01",
+                    "varc-gram-m1-q02",
+                    "varc-gram-m1-q03",
+                    "varc-gram-m1-q04",
+                    "varc-gram-m1-q05",
+                    "varc-gram-m1-q06",
+                    "varc-gram-m1-q07",
+                    "varc-gram-m1-q08"
+                  ]
+                }
+              ],
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Grammar & usage",
+              "subtopicGroup": "Subject-verb agreement, dangling modifiers, punctuation and the subjunctive",
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Eight standalone items on the errors that actually appear in entrance papers: neither-nor agreement, collective nouns, plural data, dangling participles, 'one of those who', paired dashes, faulty comparison and the subjunctive.",
+              "difficulty": "IIM Indore standard · Topic Mock"
             }
           ]
         },
@@ -60272,6 +61606,43 @@ window.ORBIT_MOCK_DATA = {
                   ]
                 }
               ]
+            },
+            {
+              "id": "topic-varc-vocab-context",
+              "kind": "sectional",
+              "stream": "VARC",
+              "title": "Vocabulary & Idioms in Context",
+              "subtitle": "Antonyms, context-completion and idioms whose meaning is not literal",
+              "questionCount": 7,
+              "durationMin": 20,
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "Vocabulary & idioms",
+                  "label": "Vocabulary & Idioms in Context",
+                  "qtype": "mcq",
+                  "count": 7,
+                  "questionIds": [
+                    "varc-vocab-m1-q01",
+                    "varc-vocab-m1-q02",
+                    "varc-vocab-m1-q03",
+                    "varc-vocab-m1-q04",
+                    "varc-vocab-m1-q05",
+                    "varc-vocab-m1-q06",
+                    "varc-vocab-m1-q07"
+                  ]
+                }
+              ],
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Vocabulary & idioms",
+              "subtopicGroup": "Antonyms, context-completion and idioms whose meaning is not literal",
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Seven items that test discrimination rather than recall: every antonym item plants a synonym among the options, and each context item is decided by the clause that follows the blank.",
+              "difficulty": "IIM Indore standard · Topic Mock"
             }
           ]
         },
@@ -60309,6 +61680,80 @@ window.ORBIT_MOCK_DATA = {
                   ]
                 }
               ]
+            },
+            {
+              "id": "topic-varc-logic-jumble",
+              "kind": "sectional",
+              "stream": "VARC",
+              "title": "Para-jumbles & Sentence Ordering",
+              "subtitle": "Cohesion, reference words and the hinge sentences that fix an order",
+              "questionCount": 6,
+              "durationMin": 20,
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "Verbal logic",
+                  "label": "Para-jumbles & Sentence Ordering",
+                  "qtype": "mcq",
+                  "count": 6,
+                  "questionIds": [
+                    "varc-pj-m1-q01",
+                    "varc-pj-m1-q02",
+                    "varc-pj-m1-q03",
+                    "varc-pj-m1-q04",
+                    "varc-pj-m1-q05",
+                    "varc-pj-m1-q06"
+                  ]
+                }
+              ],
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Verbal logic",
+              "subtopicGroup": "Cohesion, reference words and the hinge sentences that fix an order",
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Six four-sentence jumbles. Each key is a genuine permutation of the lettered sentences, and each is decided by a reference word ('That breadth', 'The result', 'Yet') or a matched pair rather than by a feeling for flow.",
+              "difficulty": "IIM Indore standard · Topic Mock"
+            },
+            {
+              "id": "topic-varc-logic-cr",
+              "kind": "sectional",
+              "stream": "VARC",
+              "title": "Critical Reasoning & Assumption",
+              "subtitle": "Causal claims, selection effects, reverse causation and conditional logic",
+              "questionCount": 8,
+              "durationMin": 25,
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "Verbal logic",
+                  "label": "Critical Reasoning & Assumption",
+                  "qtype": "mcq",
+                  "count": 8,
+                  "questionIds": [
+                    "varc-cr-m1-q01",
+                    "varc-cr-m1-q02",
+                    "varc-cr-m1-q03",
+                    "varc-cr-m1-q04",
+                    "varc-cr-m1-q05",
+                    "varc-cr-m1-q06",
+                    "varc-cr-m1-q07",
+                    "varc-cr-m1-q08"
+                  ]
+                }
+              ],
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Verbal logic",
+              "subtopicGroup": "Causal claims, selection effects, reverse causation and conditional logic",
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Eight arguments of the kinds Indore favours: a single before-and-after inference, a self-selected programme, a rival cause, a policy drawn from a correlation, a denied antecedent, a compositional shift and reverse causation.",
+              "difficulty": "IIM Indore standard · Topic Mock"
             }
           ]
         }
@@ -60353,6 +61798,44 @@ window.ORBIT_MOCK_DATA = {
                   ]
                 }
               ]
+            },
+            {
+              "id": "topic-lrdi-di-revenue",
+              "kind": "sectional",
+              "stream": "LRDI",
+              "title": "Data Interpretation: Branch Revenue",
+              "subtitle": "Row and column totals, percentage share, growth and margin",
+              "questionCount": 8,
+              "durationMin": 20,
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "Data interpretation",
+                  "label": "Data Interpretation: Branch Revenue",
+                  "qtype": "mcq",
+                  "count": 8,
+                  "questionIds": [
+                    "lrdi-di-m1-q01",
+                    "lrdi-di-m1-q02",
+                    "lrdi-di-m1-q03",
+                    "lrdi-di-m1-q04",
+                    "lrdi-di-m1-q05",
+                    "lrdi-di-m1-q06",
+                    "lrdi-di-m1-q07",
+                    "lrdi-di-m1-q08"
+                  ]
+                }
+              ],
+              "subject": "LRDI",
+              "category": "LRDI",
+              "subcategory": "Data interpretation",
+              "subtopicGroup": "Row and column totals, percentage share, growth and margin",
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "One four-branch, four-quarter table with cost margins. Eight questions covering column totals, row totals, percentage share, absolute versus percentage growth, combined profit and averages - the distinctions that decide DI accuracy.",
+              "difficulty": "IIM Indore standard · Topic Mock"
             }
           ]
         },
@@ -60390,6 +61873,82 @@ window.ORBIT_MOCK_DATA = {
                   ]
                 }
               ]
+            },
+            {
+              "id": "topic-lrdi-lin-row",
+              "kind": "sectional",
+              "stream": "LRDI",
+              "title": "Linear Arrangements",
+              "subtitle": "A seven-seat row with fixed ends, a consecutive pair and a relative ban",
+              "questionCount": 8,
+              "durationMin": 20,
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "Arrangements & ranking",
+                  "label": "Linear Arrangements",
+                  "qtype": "mcq",
+                  "count": 8,
+                  "questionIds": [
+                    "lrdi-lin-m1-q01",
+                    "lrdi-lin-m1-q02",
+                    "lrdi-lin-m1-q03",
+                    "lrdi-lin-m1-q04",
+                    "lrdi-lin-m1-q05",
+                    "lrdi-lin-m1-q06",
+                    "lrdi-lin-m1-q07",
+                    "lrdi-lin-m1-q08"
+                  ]
+                }
+              ],
+              "subject": "LRDI",
+              "category": "LRDI",
+              "subcategory": "Arrangements & ranking",
+              "subtopicGroup": "A seven-seat row with fixed ends, a consecutive pair and a relative ban",
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "One seven-person row carrying eight questions: direct positions, between-counts, orientation (left versus right of a north-facing row), a negative pair test and a what-if swap. The clue set is proved to leave exactly one arrangement.",
+              "difficulty": "IIM Indore standard · Topic Mock"
+            },
+            {
+              "id": "topic-lrdi-circ-ring",
+              "kind": "sectional",
+              "stream": "LRDI",
+              "title": "Circular Arrangements",
+              "subtitle": "Six seats around a table, opposition and direction-dependent neighbours",
+              "questionCount": 8,
+              "durationMin": 20,
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "Arrangements & ranking",
+                  "label": "Circular Arrangements",
+                  "qtype": "mcq",
+                  "count": 8,
+                  "questionIds": [
+                    "lrdi-circ-m1-q01",
+                    "lrdi-circ-m1-q02",
+                    "lrdi-circ-m1-q03",
+                    "lrdi-circ-m1-q04",
+                    "lrdi-circ-m1-q05",
+                    "lrdi-circ-m1-q06",
+                    "lrdi-circ-m1-q07",
+                    "lrdi-circ-m1-q08"
+                  ]
+                }
+              ],
+              "subject": "LRDI",
+              "category": "LRDI",
+              "subcategory": "Arrangements & ranking",
+              "subtopicGroup": "Six seats around a table, opposition and direction-dependent neighbours",
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "One six-person circle with eight questions: direct opposition, left versus right, listing every opposite pair, second-to-the-right counting, closing the ring for adjacency and a what-if swap. Solved uniquely by constraint enumeration.",
+              "difficulty": "IIM Indore standard · Topic Mock"
             }
           ]
         },
@@ -60427,6 +61986,44 @@ window.ORBIT_MOCK_DATA = {
                   ]
                 }
               ]
+            },
+            {
+              "id": "topic-lrdi-rank-floor",
+              "kind": "sectional",
+              "stream": "LRDI",
+              "title": "Floors, Ranking & Scheduling",
+              "subtitle": "A six-floor building and a five-day schedule in one set",
+              "questionCount": 8,
+              "durationMin": 20,
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "Logical reasoning",
+                  "label": "Floors, Ranking & Scheduling",
+                  "qtype": "mcq",
+                  "count": 8,
+                  "questionIds": [
+                    "lrdi-rank-m1-q01",
+                    "lrdi-rank-m1-q02",
+                    "lrdi-rank-m1-q03",
+                    "lrdi-rank-m1-q04",
+                    "lrdi-rank-m1-q05",
+                    "lrdi-rank-m1-q06",
+                    "lrdi-rank-m1-q07",
+                    "lrdi-rank-m1-q08"
+                  ]
+                }
+              ],
+              "subject": "LRDI",
+              "category": "LRDI",
+              "subcategory": "Logical reasoning",
+              "subtopicGroup": "A six-floor building and a five-day schedule in one set",
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Two puzzles with four questions each: a floors puzzle with an 'immediately above' clause and a strict ordering, and a five-day scheduling puzzle with one fixed day, one fixed end and a consecutive pair. Both solved uniquely.",
+              "difficulty": "IIM Indore standard · Topic Mock"
             }
           ]
         }
