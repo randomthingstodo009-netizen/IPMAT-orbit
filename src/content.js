@@ -36,18 +36,50 @@
     };
   }
 
+  // One practice set: a sectional paper or a drill, flattened into the question
+  // shape the practice runner already understands.
+  function entriesOf(set) {
+    return (set.sections || []).reduce(function (out, s) {
+      (s.questionIds || []).forEach(function (qid) {
+        var entry = toEntry(qid);
+        if (entry) out.push(entry);
+      });
+      return out;
+    }, []);
+  }
+
+  // Practice is grouped: QA by area, VARC and LRDI by topic. Each group becomes
+  // a heading with one card per set. `streams` is what the dialog renders.
+  function groupsFor(stream) {
+    var entry = (DATA.practice || []).filter(function (p) { return p.stream === stream; })[0];
+    if (!entry) return [];
+    return (entry.groups || []).map(function (g) {
+      return {
+        title: g.group,
+        blurb: g.blurb,
+        sets: (g.items || []).map(function (set) {
+          return {
+            id: set.id,
+            title: set.title,
+            subtitle: set.subtitle,
+            kind: set.kind,
+            questionCount: set.questionCount,
+            durationMin: set.durationMin,
+            note: set.note,
+            group: set.subtopicGroup,
+            entries: entriesOf(set)
+          };
+        })
+      };
+    });
+  }
+
+  // Kept for the flat fallback the dialog uses when a subject has no groups.
   function practiceFor(stream) {
-    return drills
-      .filter(function (d) { return d.stream === stream; })
-      .reduce(function (out, d) {
-        d.sections.forEach(function (s) {
-          (s.questionIds || []).forEach(function (qid) {
-            var entry = toEntry(qid);
-            if (entry) out.push(entry);
-          });
-        });
-        return out;
-      }, []);
+    return groupsFor(stream).reduce(function (out, g) {
+      g.sets.forEach(function (set) { out = out.concat(set.entries); });
+      return out;
+    }, []);
   }
 
   window.ORBIT_CONTENT = {
@@ -57,13 +89,20 @@
       VARC: practiceFor('VARC'),
       LRDI: practiceFor('LRDI')
     },
+    // Grouped practice: [{ title, blurb, sets: [...] }] per subject.
+    practiceGroups: {
+      QA: groupsFor('QA'),
+      VARC: groupsFor('VARC'),
+      LRDI: groupsFor('LRDI')
+    },
     daily: { VARC: [], QA: [] },
     // Mocks are generated from src/mock-data.js (original advanced bank).
-    // `section` is the sectional library: one section, one stream, exam length.
+    // Sectional papers now live under practice, so `section` is empty and the
+    // Mock tab renders the four exam-section cards instead.
     // Learn and Daily remain placeholders until you supply material.
     mocks: {
       all: DATA.papers || [],
-      section: DATA.topics || []
+      section: DATA.sectional || []
     }
   };
 })();

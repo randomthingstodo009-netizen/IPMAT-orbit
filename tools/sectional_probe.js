@@ -1,145 +1,94 @@
 /**
- * Sectional / practice UI regression probe.
+ * Practice shelf and Mock -> Sectional regression probe.
  *
  *   node tools/sectional_probe.js [path/to/index.html]
  *
+ * Asserts the shape the app now ships: Practice is a grouped shelf of 58 sets
+ * (47 sectional papers + 11 drills), and Mock's Sectional tab offers four exam
+ * sections as cards that point at Practice.
+ *
  * Requires jsdom:  npm i --no-save jsdom   (dev-only, not needed to run the app)
  */
-const fs = require('fs');
-const path = require('path');
-const { JSDOM } = require('jsdom');
+const fs=require('fs');const path=require('path');const {JSDOM}=require('jsdom');
+const html=fs.readFileSync(process.argv[2]||path.join(__dirname,'..','index.html'),'utf8');
+const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.test/',pretendToBeVisual:true});
+const w=dom.window;
+w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};
+w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
+const fail=[];const ok=(n,c,g)=>{console.log((c?'PASS ':'FAIL ')+n+(c?'':'   got: '+JSON.stringify(g)));if(!c)fail.push(n);};
+setTimeout(()=>{
+ try{
+  const d=w.document,$=s=>d.querySelector(s),t=s=>($(s)?$(s).textContent.trim():'<missing>');
+  console.log('bank', Object.keys(w.ORBIT_MOCK_DATA.bank).length,
+    '| papers', w.ORBIT_MOCK_DATA.papers.length,
+    '| topics(sectional)', w.ORBIT_MOCK_DATA.topics.length);
 
-const html = fs.readFileSync(process.argv[2] || path.join(__dirname, '..', 'index.html'), 'utf8');
-const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://example.test/' });
-const { window } = dom;
-window.HTMLDialogElement.prototype.showModal = function () { this.setAttribute('open', ''); };
-window.HTMLDialogElement.prototype.close = function () { this.removeAttribute('open'); };
+  // ---- Practice card ----
+  ok('practice note counts sets', /^\d+ practice sets · \d+ questions$/.test(t('#practice-note')), t('#practice-note'));
+  console.log('   practice note:', t('#practice-note'));
 
-const $ = s => window.document.querySelector(s);
-const txt = s => ($(s) ? $(s).textContent.trim() : '<missing>');
-const fail = [];
-function check(name, cond, got) {
-  console.log((cond ? 'PASS ' : 'FAIL ') + name + (cond ? '' : '   got: ' + JSON.stringify(got)));
-  if (!cond) fail.push(name);
-}
+  // ---- Practice QA: grouped ----
+  d.querySelector('[data-mode=practice][data-subject=QA]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  const body=$('#content-dialog-body');
+  const heads=[...body.querySelectorAll('.practice-group-head h3')].map(h=>h.textContent.trim());
+  console.log('   QA groups:', heads);
+  ok('QA shows 5 area groups', heads.length===5, heads);
+  ok('groups are the named areas', ['Arithmetic','Algebra','Geometry','Number System','Modern Maths'].every(a=>heads.includes(a)), heads);
+  const cards=[...body.querySelectorAll('.practice-set')];
+  console.log('   QA set cards:', cards.length);
+  ok('QA has 51 set cards', cards.length===51, cards.length);
+  ok('sectional cards labelled', body.textContent.includes('Sectional'));
+  ok('drill cards labelled', body.textContent.includes('Drill'));
 
-setTimeout(() => {
-  try {
-    const D = window.ORBIT_MOCK_DATA;
-    console.log('bank', Object.keys(D.bank).length, '| papers', D.papers.length,
-      '| sectional', D.topics.length, '| practice', D.practice.length);
+  // open a sectional set
+  const secCard=[...body.querySelectorAll('.practice-set')].find(c=>/Sectional/.test(c.textContent));
+  console.log('   opening:', secCard.querySelector('.practice-set-title').textContent);
+  secCard.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok('runner opened', !!$('#content-dialog-body .question-options'));
+  console.log('   counter:', t('.content-counter'));
+  ok('30-question sectional', /of 30$/.test(t('.content-counter')), t('.content-counter'));
+  ok('eyebrow shows area', /PRACTICE \/ QA \//.test(t('#content-dialog-eyebrow')), t('#content-dialog-eyebrow'));
+  const back=[...$('#content-dialog-body').querySelectorAll('button')].find(b=>/All QA practice/.test(b.textContent));
+  ok('back link present', !!back);
+  back.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok('back returns to shelf', $('#content-dialog-body').querySelectorAll('.practice-set').length===51,
+     $('#content-dialog-body').querySelectorAll('.practice-set').length);
 
-    // ---- Mock card tabs ----
-    check('mock tab #tab-all exists', !!$('#tab-all'));
-    check('#tab-all label is "All IIMs"', txt('#tab-all') === 'All IIMs', txt('#tab-all'));
-    check('#tab-topic is gone', !$('#tab-topic'));
-    check('#tab-section exists', !!$('#tab-section'));
-    check('#tab-section label is "Sectional"', txt('#tab-section') === 'Sectional', txt('#tab-section'));
+  // VARC + LRDI still work
+  d.querySelector('[data-mode=practice][data-subject=VARC]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok('VARC shelf has 4 sets', $('#content-dialog-body').querySelectorAll('.practice-set').length===4,
+     $('#content-dialog-body').querySelectorAll('.practice-set').length);
+  d.querySelector('[data-mode=practice][data-subject=LRDI]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok('LRDI shelf has 3 sets', $('#content-dialog-body').querySelectorAll('.practice-set').length===3,
+     $('#content-dialog-body').querySelectorAll('.practice-set').length);
 
-    // default state = All IIMs
-    check('default title All IIMs', txt('#mock-title') === 'All IIMs', txt('#mock-title'));
-    check('default desc counts the full-length papers',
-      new RegExp('^' + D.papers.length + ' exam-plus full-length mocks$').test(txt('#mock-description')),
-      txt('#mock-description'));
+  // ---- Mock Sectional ----
+  $('#content-dialog').close();
+  $('#tab-section').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  console.log('   mock desc:', t('#mock-description'), '| note:', t('#mock-note'));
+  ok('sectional desc lists sections', /QA · VARC · RC · LRDI/.test(t('#mock-description')), t('#mock-description'));
+  $('#mock-option').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  const mbody=$('#mock-dialog-body');
+  const tabs=[...mbody.querySelectorAll('.mx-stream-tab')].map(b=>b.textContent.trim());
+  console.log('   section tabs:', tabs);
+  ok('4 section tabs', tabs.length===4, tabs);
+  ok('tabs are QA/VARC/RC/LRDI', /QA/.test(tabs[0])&&/VARC/.test(tabs[1])&&/RC/.test(tabs[2])&&/LRDI/.test(tabs[3]), tabs);
+  ok('section card rendered', mbody.querySelectorAll('.mx-card-section').length===1);
+  const cardText=mbody.querySelector('.mx-card-section').textContent;
+  console.log('   card:', cardText.replace(/\s+/g,' ').slice(0,150));
+  ok('card says in progress', /In progress/.test(cardText), cardText.slice(0,80));
+  ok('card points to Practice', /Practice → QA/.test(cardText), cardText.slice(0,200));
+  ok('area chips present', mbody.querySelectorAll('.mx-area-chip').length>=4);
 
-    // click Sectional
-    $('#tab-section').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    check('sectional title', txt('#mock-title') === 'Sectional', txt('#mock-title'));
-    check('sectional desc 47 single-section', /^47 single-section papers/.test(txt('#mock-description')), txt('#mock-description'));
-    check('sectional note mentions stream', /One section, one stream/.test(txt('#mock-note')), txt('#mock-note'));
-    check('aria-selected moved', $('#tab-section').getAttribute('aria-selected') === 'true');
-    check('panel labelled by tab-section', $('#mock-panel').getAttribute('aria-labelledby') === 'tab-section');
+  // clicking through to Practice
+  const go=[...mbody.querySelectorAll('button')].find(b=>/Open Practice/.test(b.textContent));
+  ok('open-practice button', !!go);
+  go.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok('practice dialog opened from sectional', !!$('#content-dialog').getAttribute('open')||!!$('#content-dialog').open);
+  ok('lands on QA shelf', $('#content-dialog-body').querySelectorAll('.practice-set').length===51,
+     $('#content-dialog-body').querySelectorAll('.practice-set').length);
 
-    // ---- Practice card ----
-    check('practice note no longer a placeholder',
-      !/placeholder/i.test(txt('#practice-note')), txt('#practice-note'));
-    check('practice note says 11 topic drills', /^11 topic drills/.test(txt('#practice-note')), txt('#practice-note'));
-    const totalDrillQ = D.practice.reduce((n, d) => n + d.questionCount, 0);
-    check('practice note says 130 questions', new RegExp(totalDrillQ + ' questions').test(txt('#practice-note')), txt('#practice-note'));
-
-    // ---- Open the sectional catalogue ----
-    $('#mock-option').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    const body = $('#mock-dialog-body');
-    const q = s => Array.from(body.querySelectorAll(s));
-    const all = body.textContent;
-
-    check('catalogue opened', !!$('#mock-dialog').getAttribute('open') || !!$('#mock-dialog').open);
-    check('header eyebrow is SECTIONAL', /SECTIONAL/.test(txt('#mock-dialog-eyebrow')), txt('#mock-dialog-eyebrow'));
-    check('header title "Sectional papers"', txt('#mock-dialog-title') === 'Sectional papers', txt('#mock-dialog-title'));
-
-    const catTabs = q('.mx-cat-tab').map(b => b.textContent.trim());
-    console.log('cat tabs:', catTabs);
-    check('cat tab says Sectional (47)', catTabs.some(t => t === 'Sectional (47)'), catTabs);
-    check('no Topic-Wise text anywhere', !/topic-wise/i.test(all));
-
-    const streamTabs = q('.mx-stream-tab').map(b => b.textContent.trim());
-    console.log('stream tabs:', streamTabs);
-    check('3 stream tabs', streamTabs.length === 3, streamTabs);
-    check('stream tabs are QA/VARC/LRDI', /QA/.test(streamTabs[0]) && /VARC/.test(streamTabs[1]) && /LRDI/.test(streamTabs[2]), streamTabs);
-    check('no pillar tabs left', q('.mx-pillar-tab').length === 0);
-    check('no subtopic pills left', q('.mx-subtopic-pill').length === 0);
-
-    const cards = q('.mx-card');
-    console.log('QA sectional cards:', cards.length);
-    check('QA shows all 47 QA sectional papers', cards.length === 47, cards.length);
-    check('QA divider present', q('.mx-section-divider').length === 1);
-    check('QA heading', /Quantitative Aptitude — one section/.test(all));
-    check('no Arithmetic-only subtitle pill row', !/All Arithmetic/.test(all));
-
-    // switch to VARC
-    q('.mx-stream-tab')[1].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    let cards2 = q('.mx-card');
-    console.log('VARC sectional cards:', cards2.length, '| placeholder:', q('.mx-blank-placeholder').length);
-    console.log('   VARC text:', (q('.mx-blank-placeholder')[0] || {}).textContent);
-    check('VARC placeholder is styled, not a huge empty', q('.mx-blank-placeholder').length === 1);
-    check('VARC heading rendered', /Verbal Ability/.test(body.textContent));
-
-    // switch to LRDI
-    q('.mx-stream-tab')[2].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    check('LRDI heading rendered', /Data Interpretation|Logic & Data/.test(body.textContent));
-    console.log('   LRDI placeholder:', (q('.mx-blank-placeholder')[0] || {}).textContent);
-
-    // back to QA, start a sectional paper
-    q('.mx-stream-tab')[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    const startBtn = q('.mx-card .solid-button')[0];
-    console.log('start button:', startBtn && startBtn.textContent);
-    startBtn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    check('instructions opened', /INSTRUCTIONS/.test(txt('#mock-dialog-eyebrow')), txt('#mock-dialog-eyebrow'));
-
-    // back to catalogue returns to the QA stream
-    const back = q('.mx-link')[0];
-    back.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    check('back returns to sectional catalogue', /SECTIONAL/.test(txt('#mock-dialog-eyebrow')), txt('#mock-dialog-eyebrow'));
-    check('back keeps QA stream active',
-      q('.mx-stream-tab')[0].classList.contains('active'), q('.mx-stream-tab').map(b => b.className));
-
-    // ---- Practice runner ----
-    $('#mock-dialog').close();
-    const practiceBtn = window.document.querySelector('[data-mode=practice][data-subject=QA]');
-    practiceBtn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    const pbody = $('#content-dialog-body');
-    const ctr = pbody.querySelector('.content-counter');
-    console.log('practice counter:', ctr && ctr.textContent);
-    check('practice dialog open', !!$('#content-dialog').getAttribute('open') || !!$('#content-dialog').open);
-    check('QA practice has 40 questions (4 drills)', /of 40$/.test(ctr ? ctr.textContent : ''), ctr && ctr.textContent);
-    check('practice question rendered', !!pbody.querySelector('.question-options'));
-
-    const practiceBtn2 = window.document.querySelector('[data-mode=practice][data-subject=LRDI]');
-    practiceBtn2.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    const ctr2 = $('#content-dialog-body .content-counter');
-    console.log('LRDI practice counter:', ctr2 && ctr2.textContent);
-    check('LRDI practice has 30 questions (3 drills)', /of 30$/.test(ctr2 ? ctr2.textContent : ''), ctr2 && ctr2.textContent);
-
-    const practiceBtn3 = window.document.querySelector('[data-mode=practice][data-subject=VARC]');
-    practiceBtn3.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    const ctr3 = $('#content-dialog-body .content-counter');
-    console.log('VARC practice counter:', ctr3 && ctr3.textContent);
-    check('VARC practice has 40 questions (4 drills)', /of 40$/.test(ctr3 ? ctr3.textContent : ''), ctr3 && ctr3.textContent);
-
-  } catch (e) {
-    console.log('ERROR', e && e.stack);
-    fail.push('exception');
-  }
-  console.log('\n' + (fail.length ? 'FAILURES: ' + fail.length + ' -> ' + fail.join(', ') : 'ALL CHECKS PASSED'));
-  process.exit(fail.length ? 1 : 0);
-}, 400);
+  console.log('\n'+(fail.length?'FAILURES: '+fail.join(', '):'ALL CHECKS PASSED'));
+  process.exit(fail.length?1:0);
+ }catch(e){console.log('ERROR',e.stack);process.exit(1);}
+},700);

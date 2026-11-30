@@ -43,24 +43,41 @@ window.initOrbitMocks = function (deps) {
   }
   // A sectional paper is one exam section, so its stream is the section's
   // subject, not the umbrella `category` the older catalogue used.
+  // A sectional paper is one exam section. The four sections the tab offers,
+  // with the sub-areas each one covers. Papers themselves now live under
+  // Practice, so these cards report progress rather than listing papers.
   const STREAM_META = {
     QA: {
       tab: 'QA · Quantitative Aptitude',
       badge: 'QA',
-      heading: 'Quantitative Aptitude — one section',
-      blurb: 'Arithmetic, algebra, geometry, number system and modern maths in a single 45-minute section.'
+      heading: 'Quantitative Ability',
+      tagline: '30 questions · 45 minutes · 120 marks',
+      blurb: 'Arithmetic, algebra, geometry, number system and modern maths, one area at a time.',
+      areas: ['Arithmetic', 'Algebra', 'Geometry', 'Number System', 'Modern Maths']
     },
     VARC: {
       tab: 'VARC · Verbal Ability',
       badge: 'VARC',
-      heading: 'Verbal Ability — one section',
-      blurb: 'Reading comprehension, grammar, vocabulary and verbal logic in a single 45-minute section.'
+      heading: 'Verbal Ability',
+      tagline: '45 questions · 40 minutes · 180 marks',
+      blurb: 'Grammar, vocabulary, idioms and verbal logic — the non-passage half of the verbal section.',
+      areas: ['Grammar', 'Vocabulary', 'Idioms', 'Para-jumbles', 'Critical Reasoning']
+    },
+    RC: {
+      tab: 'RC · Reading Comprehension',
+      badge: 'RC',
+      heading: 'Reading Comprehension',
+      tagline: 'Passage sets · 6 questions per passage',
+      blurb: 'Dense analytical passages with inference, tone and vocabulary-in-context questions.',
+      areas: ['Inference', 'Main idea', 'Tone & attitude', 'Vocabulary in context']
     },
     LRDI: {
       tab: 'LRDI · Logic & Data',
       badge: 'LRDI',
-      heading: 'Logic & Data Interpretation — one section',
-      blurb: 'Arrangements, ranking, logical puzzles and data interpretation in a single 45-minute section.'
+      heading: 'Logic & Data Interpretation',
+      tagline: 'Caselets & puzzles · 5 questions per set',
+      blurb: 'Arrangements, ranking, scheduling, logical puzzles and data caselets.',
+      areas: ['Arrangements', 'Ranking', 'Scheduling', 'Logical puzzles', 'Data interpretation']
     }
   };
   function streamOfPaper(paper) {
@@ -70,7 +87,7 @@ window.initOrbitMocks = function (deps) {
     return 'QA';
   }
   function patternFor(paper) {
-    if (paper.kind === 'topic') return { correct: paper.correct, negative: paper.negative, negativeSA: 0, locked: false, durationMin: paper.durationMin };
+    if (paper.kind === 'topic' || paper.kind === 'sectional') return { correct: paper.correct || 4, negative: paper.negative || 1, negativeSA: 0, locked: false, durationMin: paper.durationMin };
     return DATA.patterns[paper.patternKey];
   }
   function allQuestions(paper) {
@@ -224,8 +241,7 @@ window.initOrbitMocks = function (deps) {
       row.append(h('span', 'mx-tab-label', 'Section:'));
       Object.keys(STREAM_META).forEach(id => {
         const meta = STREAM_META[id];
-        const n = DATA.topics.filter(p => streamOfPaper(p) === id).length;
-        const b = btn(meta.tab + ' · ' + n, 'mx-stream-tab' + (curStream === id ? ' active' : ''), () => renderCatalogue('section', id));
+        const b = btn(meta.tab, 'mx-stream-tab' + (curStream === id ? ' active' : ''), () => renderCatalogue('section', id));
         row.append(b);
       });
       nav.append(row);
@@ -252,45 +268,48 @@ window.initOrbitMocks = function (deps) {
       const meta = STREAM_META[curStream];
       const papers = DATA.topics.filter(p => streamOfPaper(p) === curStream);
 
-      const divider = h('div', 'mx-section-divider');
-      divider.append(h('h3', '', meta.heading));
-      divider.append(h('span', 'mx-divider-badge', papers.length + (papers.length === 1 ? ' Sectional Paper' : ' Sectional Papers') + ' · 30 questions · 45 min'));
-      divider.append(h('div', 'mx-divider-line'));
-      grid.append(divider);
+      // The 47 sectional papers moved to Practice. This tab describes the four
+      // exam sections and says plainly where the papers now live, instead of
+      // showing an empty screen.
+      const card = h('article', 'mx-card mx-card-section');
+      const top = h('div', 'mx-card-top');
+      top.append(h('span', 'mx-badge mx-badge-section', meta.badge + ' · one section'));
+      if (!papers.length) top.append(h('span', 'mx-badge mx-badge-mixed', 'In progress'));
+      card.append(top);
+      card.append(h('h3', '', meta.heading));
+      card.append(h('p', 'mx-difficulty', meta.tagline));
+      card.append(h('p', 'mx-sub', meta.blurb));
 
-      if (!papers.length) {
-        const ph = h('div', 'mx-blank-placeholder');
-        ph.append(h('h4', '', meta.heading + ' · in progress'));
-        ph.append(h('p', '', 'Sectional papers for ' + meta.badge + ' are being authored and accuracy-reviewed. The finished ones appear here as soon as they pass the audit.'));
-        grid.append(ph);
+      const areaRow = h('div', 'mx-area-chips');
+      meta.areas.forEach(a => areaRow.append(h('span', 'mx-area-chip', a)));
+      card.append(areaRow);
+
+      const where = h('p', 'mx-section-where');
+      where.append(h('strong', '', 'Where the papers are: '),
+        document.createTextNode('these are practice sets, so they live under '),
+        h('strong', '', 'Practice → ' + curStream + '.'));
+      card.append(where);
+
+      const actions = h('div', 'mx-row');
+      actions.append(btn('Open Practice → ' + curStream, 'solid-button',
+        () => { dialog.close(); const b = document.querySelector('[data-mode=practice][data-subject=' + curStream + ']'); if (b) b.click(); }));
+      card.append(actions);
+      grid.append(card);
+
+      if (papers.length) {
+        papers.forEach(paper => {
+          const pc = h('article', 'mx-card');
+          const ptop = h('div', 'mx-card-top');
+          ptop.append(h('span', 'mx-badge mx-badge-drill', meta.badge + ' · ' + (paper.subtopicGroup || 'Sectional')));
+          pc.append(ptop);
+          pc.append(h('h3', '', paper.title));
+          const m = h('div', 'mx-meta');
+          m.append(h('span', '', paper.questionCount + ' questions'));
+          m.append(h('span', '', paper.durationMin + ' min'));
+          pc.append(m);
+          grid.append(pc);
+        });
       }
-
-      papers.forEach(paper => {
-        const isMaster = paper.subtopicGroup === 'Master Mocks';
-        const card = h('article', 'mx-card' + (isMaster ? ' mx-card-masterclass' : ''));
-        const top = h('div', 'mx-card-top');
-        top.append(h('span', isMaster ? 'mx-badge mx-badge-masterclass' : 'mx-badge mx-badge-drill', meta.badge + ' · ' + (paper.subtopicGroup || 'Sectional')));
-        const saCount = (paper.sections || []).reduce((n, s) => n + (s.qtype === 'sa' ? s.count : 0), 0);
-        top.append(h('span', 'mx-badge mx-badge-mixed', saCount ? 'Mixed (' + (paper.questionCount - saCount) + ' MCQ + ' + saCount + ' SA)' : 'MCQ only'));
-        const best = bestFor(paper.id);
-        if (best) top.append(h('span', 'mx-best', 'Best ' + fmtScore(best.score) + '/' + fmtScore(best.maxScore)));
-        card.append(top);
-        card.append(h('h3', '', paper.title));
-        if (paper.difficulty) card.append(h('p', 'mx-difficulty', paper.difficulty));
-        const m = h('div', 'mx-meta');
-        m.append(h('span', '', paper.questionCount + ' questions'));
-        m.append(h('span', '', paper.durationMin + ' min'));
-        m.append(h('span', '', '+4 / −1 · SA: +4 / 0'));
-        card.append(m);
-        if (paper.note) card.append(h('p', 'mx-sub', paper.note));
-        const actions = h('div', 'mx-row');
-        const hasSaved = saved && saved.paperId === paper.id && !saved.finished;
-        actions.append(btn(hasSaved ? 'Resume attempt' : 'Start sectional', 'solid-button', () => hasSaved ? resumeSession(saved) : renderInstructions(paper)));
-        const last = getAttempts().find(a => a.paperId === paper.id);
-        if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
-        card.append(actions);
-        grid.append(card);
-      });
     } else {
       // Full length mocks catalogue
       let items = DATA.papers;

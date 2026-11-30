@@ -246,21 +246,29 @@ const overlayButton = (re) => {
   await wait(20);
   click(document.querySelector('#tab-section'));
   await wait(20);
+  check('sectional tab is labelled Sectional', /Sectional/.test(text(document.querySelector('#tab-section'))),
+    text(document.querySelector('#tab-section')));
   click(document.querySelector('#mock-option'));
   await wait(60);
   check('sectional catalogue opens', /sectional/i.test(text(document.querySelector('#mock-dialog-title')) + text(document.querySelector('#mock-dialog-eyebrow'))),
     text(document.querySelector('#mock-dialog-eyebrow')));
-  check('sectional papers listed', body().querySelectorAll('.mx-card').length >= 10,
-    String(body().querySelectorAll('.mx-card').length) + ' cards in the default stream');
-  check('sectional tabs are exam streams',
-    Array.from(body().querySelectorAll('.mx-stream-tab')).map((b) => text(b).split(' ')[0]).join(',') === 'QA,VARC,LRDI',
-    Array.from(body().querySelectorAll('.mx-stream-tab')).map((b) => text(b)).join(' | '));
-  const drillCard = body().querySelector('.mx-card');
-  const drillStart = drillCard && buttonByText(drillCard, /Start|Resume/);
-  click(drillStart);
-  await wait(40);
-  check('sectional instructions open', /INSTRUCTIONS/i.test(text(document.querySelector('#mock-dialog-eyebrow'))),
-    text(document.querySelector('#mock-dialog-eyebrow')));
+  const sectionTabs = Array.from(body().querySelectorAll('.mx-stream-tab')).map((b) => text(b).split(' ')[0]);
+  check('four exam sections offered', sectionTabs.join(',') === 'QA,VARC,RC,LRDI', sectionTabs.join(','));
+  const sectionCard = body().querySelector('.mx-card-section');
+  check('section card renders', !!sectionCard);
+  check('section card says papers live under Practice', /Practice →/.test(text(sectionCard)),
+    sectionCard ? text(sectionCard).slice(0, 90) : '<no card>');
+  const toPractice = sectionCard && buttonByText(sectionCard, /Open Practice/);
+  check('section card links to Practice', !!toPractice);
+  click(toPractice);
+  await wait(60);
+  // The link closes the mock dialog and opens the practice one, so read that body.
+  const practiceBody = document.querySelector('#content-dialog-body');
+  check('link opens the practice shelf', practiceBody.querySelectorAll('.practice-set').length > 0,
+    String(practiceBody.querySelectorAll('.practice-set').length) + ' sets in the practice dialog');
+  check('practice shelf is grouped by area',
+    practiceBody.querySelectorAll('.practice-group-head').length >= 3,
+    String(practiceBody.querySelectorAll('.practice-group-head').length) + ' group headings');
 
   // ---- report ---------------------------------------------------------- //
   const failed = results.filter((r) => !r.ok);
