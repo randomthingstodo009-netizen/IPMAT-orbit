@@ -4,13 +4,19 @@ A self-contained, offline-capable IPMAT preparation site. The **Mock** section h
 
 ## Run
 
-Open `index.html` directly in a browser, or serve the folder:
+Open `index.html` directly in a browser, or serve it:
 
 ```bash
-python -m http.server 3000 --bind 0.0.0.0
+python3 tools/preview_server.py --port 3000 --bind 0.0.0.0
 ```
 
 Then visit `http://localhost:3000`.
+
+Use `tools/preview_server.py` rather than `python3 -m http.server`. The build is
+one self-contained file with zero external references, so it is all a preview
+needs — but `http.server` rooted at the repo also publishes `.git/config`, the
+whole `src/` tree, `tools/` and the CI workflows to anyone holding the link.
+The preview server answers `/` and `/index.html` and 404s everything else.
 
 ## Mock section — v2 exam-plus bank
 
