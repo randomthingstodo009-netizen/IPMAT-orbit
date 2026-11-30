@@ -84,3 +84,9 @@ jobs:
 
       - name: Re-derive every new topic key from scratch
         run: python3 tools/new_topics/verify_keys.py
+
+      - name: VARC and LRDI sets still unique and evidenced
+        run: python3 tools/new_topics/add_varc_lrdi.py --check
+
+      - name: Re-derive every VARC and LRDI answer
+        run: python3 tools/new_topics/verify_varc_lrdi.py

@@ -3,7 +3,7 @@
  *
  *   node tools/sectional_probe.js [path/to/index.html]
  *
- * Asserts the shape the app now ships: Practice is a grouped shelf of 70 sets
+ * Asserts the shape the app now ships: Practice is a grouped shelf of 80 sets
  * (59 sectional papers + 11 drills), and Mock's Sectional tab offers four exam
  * sections as cards that point at Practice.
  *
@@ -85,10 +85,10 @@ setTimeout(()=>{
 
   // VARC + LRDI still work
   d.querySelector('[data-mode=practice][data-subject=VARC]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  ok('VARC shelf has 4 sets', $('#content-dialog-body').querySelectorAll('.practice-set').length===4,
+  ok('VARC shelf has 10 sets', $('#content-dialog-body').querySelectorAll('.practice-set').length===10,
      $('#content-dialog-body').querySelectorAll('.practice-set').length);
   d.querySelector('[data-mode=practice][data-subject=LRDI]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  ok('LRDI shelf has 3 sets', $('#content-dialog-body').querySelectorAll('.practice-set').length===3,
+  ok('LRDI shelf has 7 sets', $('#content-dialog-body').querySelectorAll('.practice-set').length===7,
      $('#content-dialog-body').querySelectorAll('.practice-set').length);
 
   // ---- Mock Sectional ----
