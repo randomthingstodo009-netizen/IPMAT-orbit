@@ -1,12 +1,21 @@
 name: deploy-pages
 
-# Publishes the self-contained build in index.html to GitHub Pages.
+# Publishes the self-contained app to GitHub Pages.
 #
-# The app is a single static file with no external references and no build step
-# required at deploy time: build.py has already inlined the data and the engine.
-# The verify workflow is the gate, not this one, so this workflow only needs to
-# publish. It still refuses to publish a stale file: it rebuilds and fails if the
-# committed index.html differs from what build.py produces.
+# Two things matter here:
+#
+# 1. ONLY index.html is published. The repository root also holds tools/, src/,
+#    build.py and internal audit notes; a branch-sourced Pages build would expose
+#    all of that as the live site. The artifact is assembled from a clean folder
+#    that contains the app and nothing else.
+#
+# 2. The build is verified before it is published. build.py must reproduce the
+#    committed index.html byte for byte, so a stale or hand-edited file can never
+#    go live.
+#
+# Pages is configured with build_type "workflow", so the artifact uploaded here is
+# what the site serves; the branch/path setting in the repository only affects the
+# legacy Jekyll builder, which this workflow makes irrelevant.
 
 on:
   push:
@@ -40,11 +49,44 @@ jobs:
           python3 build.py
           git diff --exit-code index.html
 
+      - name: Assemble the publish folder (app only)
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+          # Stop GitHub's Jekyll pipeline from touching the file at all.
+          touch _site/.nojekyll
+          echo "Publishing:"
+          ls -la _site
+          python3 - <<'PY'
+          html = open("_site/index.html", encoding="utf-8").read()
+          assert "ORBIT_MOCK_DATA" in html, "the built file does not contain the question bank"
+          assert 'src="http' not in html and 'href="http' not in html, "the app must not load remote assets"
+          print(f"index.html {len(html):,} bytes, self-contained")
+          PY
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Confirm the deployed site serves the app
+        run: |
+          set -e
+          url="${{ steps.deployment.outputs.page_url }}"
+          echo "Checking $url"
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /tmp/live.html -w "%{http_code}" "$url" || true)
+            if [ "$code" = "200" ] && grep -q "ORBIT_MOCK_DATA" /tmp/live.html; then
+              echo "OK: the deployed page contains the question bank ($(wc -c < /tmp/live.html) bytes)"
+              exit 0
+            fi
+            echo "  attempt $i: HTTP $code, retrying..."
+            sleep 10
+          done
+          echo "The deployed page did not serve the app." >&2
+          head -c 400 /tmp/live.html >&2 || true
+          exit 1
