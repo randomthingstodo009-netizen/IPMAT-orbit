@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f5f6f0">
   <meta name="description" content="Your IPMAT, in orbit. A focused space to plan, learn, practice, and build a little progress every day.">
   <title>Orbit — Your IPMAT, in orbit</title>
@@ -192,6 +193,27 @@
     <div class="dialog-top"><p class="eyebrow"><svg class="icon"><use href="#i-chat"/></svg>ASK DOUBT</p><button class="icon-button close-dialog" aria-label="Close dialog"><svg class="icon"><use href="#i-close"/></svg></button></div>
     <h2 id="ask-dialog-title">Your question, saved.</h2><p class="dialog-subtitle">Keep it here while you work through it. Doubt answering isn’t connected yet.</p><div class="saved-question" id="saved-question"></div><p class="local-note">Saved only in this browser, on this device.</p><div class="dialog-actions"><button class="secondary-button" id="edit-doubt">Edit question</button><button class="solid-button close-dialog">Done <svg class="icon"><use href="#i-check"/></svg></button></div>
   </dialog>
+  <!-- Asks once whether the student wants the phone or laptop design. -->
+  <div class="viewmode" id="viewmode" hidden>
+    <div class="viewmode-box" role="dialog" aria-modal="true" aria-labelledby="viewmode-title">
+      <h2 id="viewmode-title">How are you studying?</h2>
+      <p class="viewmode-sub">We picked the layout for this screen size. You can change it, and we will remember your choice.</p>
+      <div class="viewmode-options">
+        <button type="button" class="viewmode-option" data-viewmode="phone">
+          <strong>Phone layout</strong>
+          <span>Full-screen questions, palette as a slide-out sheet</span>
+        </button>
+        <button type="button" class="viewmode-option" data-viewmode="desktop">
+          <strong>Laptop layout</strong>
+          <span>Question and palette side by side</span>
+        </button>
+      </div>
+      <div class="viewmode-actions">
+        <button type="button" class="solid-button" id="viewmode-use">Use this layout</button>
+        <button type="button" class="text-button" id="viewmode-reset">Reset to automatic</button>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status"></div>
 
   <!-- ---------- Accounts ---------- -->

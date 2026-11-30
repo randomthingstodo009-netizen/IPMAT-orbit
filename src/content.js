@@ -50,35 +50,13 @@
 
   // Practice is grouped: QA by area, VARC and LRDI by topic. Each group becomes
   // a heading with one card per set. `streams` is what the dialog renders.
-  // Exam-style sectional papers (the IIM Indore short-answer block) are not
-  // topic drills, so they get their own group at the top of the QA shelf.
-  function sectionalGroup(stream) {
-    var papers = (DATA.topics || []).filter(function (p) { return (p.subject || 'QA') === stream; });
-    if (!papers.length) return null;
-    return {
-      title: 'SA sectionals',
-      blurb: '15 numeric answers · 60 marks · 45 minutes · +4, no negative marking',
-      sets: papers.map(function (set) {
-        return {
-          id: set.id,
-          title: set.title,
-          subtitle: set.subtitle,
-          kind: 'sectional',
-          questionCount: set.questionCount,
-          durationMin: set.durationMin,
-          note: set.note,
-          group: 'Short answer',
-          entries: entriesOf(set)
-        };
-      })
-    };
-  }
-
+  // The exam-style SA sectionals are NOT topic practice, so they do not sit on
+  // the practice shelf at all — they live in Mock -> Sectional only. Keeping
+  // them out here also keeps the shelf browsable by area.
   function groupsFor(stream) {
     var entry = (DATA.practice || []).filter(function (p) { return p.stream === stream; })[0];
-    var sectional = sectionalGroup(stream);
-    if (!entry) return sectional ? [sectional] : [];
-    var groups = (entry.groups || []).map(function (g) {
+    if (!entry) return [];
+    return (entry.groups || []).map(function (g) {
       return {
         title: g.group,
         blurb: g.blurb,
@@ -97,8 +75,6 @@
         })
       };
     });
-    if (sectional) groups.unshift(sectional);
-    return groups;
   }
 
   // Kept for the flat fallback the dialog uses when a subject has no groups.

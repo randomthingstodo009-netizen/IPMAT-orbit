@@ -237,6 +237,14 @@
       });
       body.append(list);
     } else if (mode === 'practice') {
+      // Practice now runs in the exam shell (palette, mark for review, analysis).
+      // The old in-dialog runner is kept below only as a fallback.
+      if (window.__orbitMocks && window.__orbitMocks.openPractice) {
+        const cd = $('#content-dialog');
+        if (cd && cd.open) cd.close();
+        window.__orbitMocks.openPractice(subject);
+        return;
+      }
       renderPracticeSets(body, subject);
     } else {
       renderQuestionRunner(body, entries, mode === 'daily' ? 'Daily practice' : 'Practice');
@@ -319,6 +327,13 @@
     const n = Number(t);
     return Number.isFinite(n) ? n : NaN;
   }
+  // A running count of questions attempted, so the layout prompt appears after
+  // the student has actually had to read a question on this device.
+  function noteAnswered() {
+    const n = (Number(storage.get('answeredTotal', '0')) || 0) + 1;
+    storage.set('answeredTotal', String(n));
+    if (n === VIEWMODE_POINTS) maybeOfferViewMode();
+  }
   function renderQuestionRunner(root, entries, label, onFinish, context) {
     const SET_KEY = (context && context.id) || label;
     const SET_AREA = (context && context.area) || '';
@@ -345,15 +360,29 @@
       if (isSA(q)) {
         const wrap = element('div', 'question-sa');
         const lab = element('label', 'question-sa-label', 'Enter your answer');
+        // The exam keypad only accepts digits, and every section-paper key is a
+        // positive integer, so those items ask for digits alone. Only the legacy
+        // banked keys that really are fractions or decimals mention them.
+        const legacy = !/^\d+$/.test(String(q.answerText || '').trim());
         const input = element('input', 'question-sa-input');
         input.type = 'text';
-        input.inputMode = 'decimal';
+        input.inputMode = legacy ? 'decimal' : 'numeric';
         input.autocomplete = 'off';
         input.id = 'practice-sa-input-' + index;
-        input.placeholder = 'Number or fraction, e.g. 36/5';
+        input.placeholder = legacy ? 'Number or fraction, e.g. 36/5' : 'Type a whole number';
+        input.pattern = legacy ? '[0-9./]*' : '[0-9]*';
         lab.htmlFor = input.id;
-        input.addEventListener('input', () => { typed = input.value; check.disabled = !typed.trim(); });
-        wrap.append(lab, input, element('p', 'question-sa-note', 'Fractions and decimals are both accepted.'));
+        input.addEventListener('input', () => {
+          // Strip anything the answer could not contain, so a stray letter never
+          // reaches the checker.
+          const clean = input.value.replace(legacy ? /[^0-9./]/g : /[^0-9]/g, '');
+          if (clean !== input.value) input.value = clean;
+          typed = clean;
+          check.disabled = !typed.trim();
+        });
+        wrap.append(lab, input, element('p', 'question-sa-note',
+          legacy ? 'Fractions and decimals are both accepted.'
+                 : 'Positive whole number. Digits only — no sign, decimal point or fraction.'));
         input.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !check.disabled) check.click(); });
         card.append(wrap, feedback);
         controls.replaceChildren();
@@ -366,6 +395,7 @@
             const got = parseTyped(typed), want = parseTyped(q.answerText);
             const right = Number.isFinite(got) && Number.isFinite(want) && Math.abs(got - want) < 1e-6;
             if (right) correct++;
+            noteAnswered();
             input.disabled = true;
             input.classList.add(right ? 'correct' : 'incorrect');
             feedback.textContent = (right ? 'That’s right. ' : 'The answer is ' + q.answerText + '. ') + (q.explanation || '');
@@ -407,6 +437,7 @@
           answered = true;
           const right = choice === q.answer;
           if (right) correct++;
+          noteAnswered();
           $$('.question-option', options).forEach((button, i) => {
             button.disabled = true;
             if (i === q.answer) { button.classList.add('correct'); button.setAttribute('aria-label', String(q.options[i]) + ' — correct answer'); }
@@ -450,6 +481,96 @@
     draw();
     return { score: () => correct, total: questions.length };
   }
+
+  // ---------------------------------------------------------------------- //
+  // View mode. The layout follows the screen size by default; a student can
+  // pin a preference (for example a tablet used like a phone), and we remember
+  // it. `data-viewmode` on <html> is the single switch the CSS reads, so the
+  // exam shell, the number pad and the catalogue all follow it.
+  // ---------------------------------------------------------------------- //
+  const VIEWMODE_KEY = 'viewmode';
+  const VIEWMODE_POINTS = 20;   // questions marked wrong, for the one-time prompt
+
+  function autoViewMode() {
+    // Prefer the real viewport, fall back to the document width, and treat a
+    // coarse pointer (a finger) as a phone signal even on a wide screen.
+    const width = window.innerWidth || document.documentElement.clientWidth || 1024;
+    let coarse = false;
+    try {
+      coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    } catch { coarse = false; }
+    return (coarse || width <= 900) ? 'phone' : 'desktop';
+  }
+
+  function applyViewMode() {
+    const stored = storage.get(VIEWMODE_KEY, '');
+    const mode = stored === 'phone' || stored === 'desktop' ? stored : autoViewMode();
+    document.documentElement.setAttribute('data-viewmode', mode);
+    return mode;
+  }
+
+  function chosenViewMode() {
+    const stored = storage.get(VIEWMODE_KEY, '');
+    return stored === 'phone' || stored === 'desktop' ? stored : '';
+  }
+
+  // Offered once the student has answered enough to have formed a view, and
+  // never again after a choice or a dismissal.
+  function maybeOfferViewMode() {
+    if (storage.get('viewmodePrompted', '')) return;
+    const answered = Number(storage.get('answeredTotal', '0')) || 0;
+    if (answered < VIEWMODE_POINTS) return;
+    const panel = $('#viewmode');
+    if (!panel) return;
+    panel.hidden = false;
+    panel.querySelectorAll('[data-viewmode]').forEach(b => {
+      b.classList.toggle('chosen', b.dataset.viewmode === applyViewMode());
+    });
+    storage.set('viewmodePrompted', '1');
+  }
+
+  function wireViewMode() {
+    applyViewMode();
+    const panel = $('#viewmode');
+    if (!panel) return;
+    let picked = null;
+    panel.querySelectorAll('[data-viewmode]').forEach(b => {
+      b.addEventListener('click', () => {
+        picked = b.dataset.viewmode;
+        panel.querySelectorAll('[data-viewmode]').forEach(o => o.classList.toggle('chosen', o === b));
+      });
+    });
+    $('#viewmode-use').addEventListener('click', () => {
+      if (!picked) picked = autoViewMode();
+      storage.set(VIEWMODE_KEY, picked);
+      panel.hidden = true;
+      applyViewMode();
+      toast(picked === 'phone' ? 'Phone layout on. Open any mock to see it.' : 'Laptop layout on.');
+    });
+    $('#viewmode-reset').addEventListener('click', () => {
+      storage.remove(VIEWMODE_KEY);
+      storage.set('viewmodePrompted', '1');
+      panel.hidden = true;
+      const mode = applyViewMode();
+      toast('Layout follows this screen again: ' + (mode === 'phone' ? 'phone' : 'laptop') + '.');
+    });
+    // Orientation or window changes re-apply the automatic choice only when the
+    // student has not pinned one.
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { if (!chosenViewMode()) applyViewMode(); }, 150);
+    });
+  }
+
+  wireViewMode();
+  maybeOfferViewMode();
+  // The first pass can land before the viewport is final (fonts, address bar),
+  // so re-apply on the next frame unless the student pinned a choice.
+  const reapply = () => { if (!chosenViewMode()) applyViewMode(); };
+  if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(reapply);
+  else setTimeout(reapply, 0);
+  document.addEventListener('DOMContentLoaded', () => { if (!chosenViewMode()) applyViewMode(); });
 
   // Doubts are explicitly local until a real answering service is connected.
   let lastDoubt = storage.get('doubt');

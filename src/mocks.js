@@ -83,7 +83,46 @@ window.initOrbitMocks = function (deps) {
   // Sectional papers (the SA block) belong to the Sectional tab, not the
   // full-length library, so every "back to catalogue" path honours that.
   function catalogueFor(paper) {
+    if (paper.practiceId) return 'practice';
     return (paper.kind === 'topic' || paper.kind === 'sectional') ? 'section' : 'all';
+  }
+
+  // A practice set, converted into the shape the exam engine already runs.
+  // Nothing about the questions changes: same ids, same bank entries.
+  function practiceAsPaper(set) {
+    const ids = [];
+    (set.sections || []).forEach(sec => (sec.questionIds || []).forEach(qid => {
+      if (DATA.bank[qid]) ids.push(qid);
+    }));
+    if (!ids.length) return null;
+    const qtype = (set.sections || []).some(sec => sec.qtype === 'sa') ? 'sa' : 'mcq';
+    return {
+      id: 'practice:' + set.id,
+      practiceId: set.id,
+      subject: set.stream || 'QA',
+      kind: 'practice',
+      exam: 'Topic practice',
+      title: set.title,
+      subtitle: set.subtitle || '',
+      difficulty: set.kind === 'sectional' ? 'Sectional practice' : 'Topic drill',
+      durationMin: set.durationMin || Math.max(5, Math.round(ids.length * 1.5)),
+      questionCount: ids.length,
+      sections: [{
+        key: 'main',
+        short: set.stream || 'Practice',
+        label: set.title,
+        qtype,
+        count: ids.length,
+        durationMin: set.durationMin || Math.max(5, Math.round(ids.length * 1.5)),
+        questionIds: ids
+      }],
+      notes: [
+        `${ids.length} questions · +4 per correct answer, −1 per wrong answer; short answers carry no penalty.`,
+        'Mark for review, clear a response, and jump to any question from the palette.',
+        'Your result opens the same analysis screen as a full mock.',
+      ],
+      sourceIds: []
+    };
   }
   function streamOfPaper(paper) {
     const raw = paper.subject || paper.category || 'QA';
@@ -92,6 +131,10 @@ window.initOrbitMocks = function (deps) {
     return 'QA';
   }
   function patternFor(paper) {
+    if (paper.practiceId) {
+      // A practice set run in the exam shell: +4 / −1, SA carries no penalty.
+      return { correct: 4, negative: 1, negativeSA: 0, locked: false, durationMin: paper.durationMin };
+    }
     if (paper.kind === 'topic' || paper.kind === 'sectional') return { correct: paper.correct || 4, negative: paper.negative || 1, negativeSA: 0, locked: false, durationMin: paper.durationMin };
     return DATA.patterns[paper.patternKey];
   }
@@ -213,6 +256,10 @@ window.initOrbitMocks = function (deps) {
     stopTick();
     dialog.classList.remove('exam-mode');
     const curCat = (format === 'topic' || format === 'section') ? 'section' : (format || 'all');
+    if (curCat === 'practice') {
+      renderPracticeCatalogue(streamFilter, subFilter);
+      return;
+    }
     // Which exam section the sectional library is showing. Declared here because
     // the category tabs read it to preserve the student's stream.
     const curStream = STREAM_META[streamFilter] ? streamFilter : 'QA';
@@ -404,12 +451,231 @@ window.initOrbitMocks = function (deps) {
     setTimeout(() => { dialog.scrollTop = 0; const db = $('#mock-dialog-body'); if (db) db.scrollTop = 0; }, 20);
   }
 
+  // ---------- Practice catalogue ----------
+  // The practice shelf used to be one long column: click Arithmetic and 17 cards
+  // appear, then Algebra and 16 more. This is a two-step chart instead —
+  // area -> topic -> papers — so a student sees the topics at a glance and only
+  // ever scrolls through the papers of the topic they picked.
+  const PRACTICE_META = {
+    QA: { eyebrow: 'PRACTICE / QA', title: 'Quantitative Ability practice', blurb: 'Pick an area, then a topic. Every paper runs in the exam shell with a palette and mark-for-review.' },
+    VARC: { eyebrow: 'PRACTICE / VARC', title: 'Verbal Ability practice', blurb: 'Pick a topic, then a paper. Passages, grammar, vocabulary and verbal logic.' },
+    LRDI: { eyebrow: 'PRACTICE / LRDI', title: 'Logic & Data practice', blurb: 'Pick a topic, then a paper. Caselets, arrangements and puzzles.' }
+  };
+
+  // Which practice sets belong to a stream, in shelf order.
+  function practiceGroups(stream) {
+    const entry = (DATA.practice || []).find(p => p.stream === stream);
+    return entry ? (entry.groups || []) : [];
+  }
+
+  // A chip has to be readable at a glance. subtopicGroup is sometimes a short
+  // name ("Time & Work") and sometimes a full description ("Divisor counts,
+  // sums, products and their rules aligned..."), so take the head of a
+  // description rather than truncating mid-word.
+  const TOPIC_HEAD = {
+    'Divisor counts': 'Divisors & Primes',
+    'Cyclic powers': 'Remainders & Cyclicity',
+    'HCF-LCM products': 'HCF & LCM',
+    'Digit sums': 'Digits & Bases',
+    'Two- and three-set': 'Set Counting',
+    'Prime counting': 'Primes & Factorisation',
+    'Complements, conditioning': 'Probability',
+    'Arrangements with repeats': 'Permutations & Combinations',
+    'Weighted means': 'Statistics & Averages',
+    'Order, determinant rules': 'Matrices & Determinants',
+    'Composition, inverses': 'Functions & Graphs',
+    'Number theory, probability': 'Multi-Topic Hybrid',
+    'Subject-verb agreement': 'Grammar & Usage',
+    'Antonyms, context-completion': 'Vocabulary in Context',
+    'Cohesion, reference words': 'Para-jumbles',
+    'Causal claims': 'Critical Reasoning',
+    'Row and column totals': 'Table Data',
+    'A seven-seat row': 'Linear Arrangements',
+    'Six seats around': 'Circular Arrangements',
+    'A six-floor building': 'Floors & Scheduling',
+    'Argumentative prose': 'Argumentative Prose',
+    'Analytical prose': 'Analytical Prose'
+  };
+
+  function topicKey(set, groupTitle) {
+    const raw = (set.subtopicGroup || '').trim();
+    if (raw) {
+      for (const prefix of Object.keys(TOPIC_HEAD)) {
+        if (raw.indexOf(prefix) === 0) return TOPIC_HEAD[prefix];
+      }
+      const head = raw.split(' - ')[0].split(':')[0].trim();
+      return head.length <= 34 ? head : head.split(',')[0].trim();
+    }
+    // No descriptive subtopic. A full-area paper is just "Mixed"; anything
+    // else is named after itself.
+    const title = (set.title || '').trim();
+    return title && title !== groupTitle ? title.split(' — ')[0] : 'Mixed';
+  }
+
+  // Collect area -> topic -> sets.
+  function practiceChart(stream) {
+    const chart = [];
+    practiceGroups(stream).forEach(group => {
+      const topics = new Map();
+      (group.items || []).forEach(set => {
+        const key = topicKey(set, group.group);
+        if (!topics.has(key)) topics.set(key, []);
+        topics.get(key).push(set);
+      });
+      // "Mixed" always sits at the end of the chip row.
+      const ordered = new Map();
+      [...topics.entries()].sort((a, b) => (a[0] === 'Mixed') - (b[0] === 'Mixed'))
+        .forEach(([k, v]) => ordered.set(k, v));
+      chart.push({ area: group.group, blurb: group.blurb, topics: ordered, all: (group.items || []).slice() });
+    });
+    return chart;
+  }
+
+  function setCard(set, onStart) {
+    const card = h('article', 'mx-card mx-pc-card');
+    const top = h('div', 'mx-card-top');
+    top.append(h('span', 'mx-badge', set.kind === 'sectional' ? 'Sectional' : 'Drill'));
+    top.append(h('span', 'mx-meta-pill', set.questionCount + 'q · ' + set.durationMin + 'm'));
+    card.append(top);
+    card.append(h('h4', 'mx-pc-title', set.title));
+    if (set.subtitle) card.append(h('p', 'mx-sub', set.subtitle));
+    const row = h('div', 'mx-row');
+    row.append(btn('Start paper', 'solid-button', () => onStart(set)));
+    card.append(row);
+    return card;
+  }
+
+  // areaSlug selects a topic list; null shows the area chart.
+  function renderPracticeCatalogue(stream, areaSlug) {
+    stopTick();
+    dialog.classList.remove('exam-mode', 'analysis-mode');
+    const streamKey = PRACTICE_META[stream] ? stream : 'QA';
+    const meta = PRACTICE_META[streamKey];
+    const chart = practiceChart(streamKey);
+    const totalSets = chart.reduce((n, a) => n + a.all.length, 0);
+    setHeader(meta.eyebrow, meta.title, meta.blurb);
+    body.replaceChildren();
+
+    dialog.classList.add('is-wide');
+
+    // Stream switch
+    const streamBar = h('div', 'mx-cat-tabs');
+    Object.keys(PRACTICE_META).forEach(id => {
+      streamBar.append(btn(id + ' practice', 'mx-cat-tab' + (id === streamKey ? ' active' : ''),
+        () => renderPracticeCatalogue(id, null)));
+    });
+    body.append(streamBar);
+
+    const startSet = (set) => {
+      const accounts = window.ORBIT_ACCOUNTS;
+      if (accounts && !accounts.allowAttempt('practice', set.id)) return;
+      const paper = practiceAsPaper(set);
+      if (!paper) { toast('This paper has no questions attached.'); return; }
+      renderInstructions(paper);
+    };
+
+    const openResult = (set) => {
+      const result = getAttempts().find(a => a.paperId === 'practice:' + set.id);
+      const paper = practiceAsPaper(set);
+      if (result && paper) renderResult(result, paper);
+    };
+
+    if (!areaSlug) {
+      // ---- step 1: the area chart ----
+      const resume = savedResumeBanner();
+      if (resume) body.append(resume);
+      const grid = h('div', 'mx-area-chart');
+      chart.forEach(area => {
+        const topicCount = area.topics.size;
+        const sets = area.all.length;
+        const qs = area.all.reduce((m, x) => m + x.questionCount, 0);
+        const card = h('button', 'mx-area-tile');
+        card.type = 'button';
+        card.append(h('span', 'mx-area-tile-name', area.area));
+        const statRow = h('span', 'mx-area-tile-stats');
+        statRow.append(h('strong', '', topicCount + (topicCount === 1 ? ' topic' : ' topics')));
+        statRow.append(h('span', '', sets + ' papers · ' + qs + ' questions'));
+        card.append(statRow);
+        if (area.blurb) card.append(h('span', 'mx-area-tile-blurb', area.blurb));
+        card.append(h('span', 'mx-area-tile-go', 'View topics →'));
+        card.addEventListener('click', () => renderPracticeCatalogue(streamKey, area.area));
+        grid.append(card);
+      });
+      body.append(grid);
+      body.append(h('p', 'mx-disclaimer', totalSets + ' papers in this section. Pick an area to narrow it down.'));
+    } else {
+      // ---- step 2: topics of the chosen area ----
+      const area = chart.find(a => a.area === areaSlug);
+      if (!area) { renderPracticeCatalogue(streamKey, null); return; }
+      const back = btn('← All ' + streamKey + ' areas', 'mx-link', () => renderPracticeCatalogue(streamKey, null));
+      body.append(back);
+      const heading = h('div', 'mx-pc-head');
+      heading.append(h('h3', '', areaSlug));
+      if (area.blurb) heading.append(h('p', '', area.blurb));
+      body.append(heading);
+
+      // "All" first so the area's whole shelf is always one click away, then
+      // only the topics that actually exist in this area.
+      const chips = h('div', 'mx-topic-chips');
+      const topics = [...area.topics.entries()];
+      const lanes = [{ key: null, label: 'All', list: area.all }]
+        .concat(topics.map(([topic, list]) => ({ key: topic, label: topic, list })));
+      lanes.forEach((lane, i) => {
+        const chip = btn(lane.label + ' (' + lane.list.length + ')', 'mx-filter' + (i === 0 ? ' active' : ''), () => {
+          [...chips.children].forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          drawTopic(lane.key);
+        });
+        chips.append(chip);
+      });
+      body.append(chips);
+
+      const topicWrap = h('div', 'mx-topic-body');
+      body.append(topicWrap);
+
+      function drawTopic(topic) {
+        const list = topic === null ? area.all : (area.topics.get(topic) || []);
+        topicWrap.replaceChildren();
+        const grid = h('div', 'mx-grid');
+        list.forEach(set => {
+          const card = setCard(set, startSet);
+          const cardRow = h('div', 'mx-row');
+          if (getAttempts().some(a => a.paperId === 'practice:' + set.id)) {
+            cardRow.append(btn('Review last result', 'secondary-button', () => openResult(set)));
+          }
+          if (cardRow.childNodes.length) card.append(cardRow);
+          grid.append(card);
+        });
+        topicWrap.append(grid);
+      }
+
+      drawTopic(null);
+    }
+    open();
+    setTimeout(() => { const db = $('#mock-dialog-body'); if (db) db.scrollTop = 0; }, 20);
+  }
+
+  // The one-line "resume where you left off" strip, when there is one.
+  function savedResumeBanner() {
+    const saved = loadSession();
+    if (!saved || saved.finished) return null;
+    const paper = paperById(saved.paperId);
+    if (!paper) return null;
+    const banner = h('div', 'mx-resume-banner');
+    banner.append(h('div', '', 'You have an unfinished paper: ' + paper.title));
+    const actions = h('div', 'mx-row');
+    actions.append(btn('Resume', 'solid-button', () => resumeSession(saved)));
+    actions.append(btn('Discard', 'secondary-button', () => { clearSession(); renderPracticeCatalogue(streamOfPaper(paper), null); toast('Unfinished attempt discarded.'); }));
+    banner.append(actions);
+    return banner;
+  }
+
   // ---------- Instructions ----------
   function renderInstructions(paper) {
     stopTick();
     dialog.classList.remove('exam-mode');
     const pat = patternFor(paper);
-    setHeader('MOCK / INSTRUCTIONS', paper.title, paper.subtitle || 'Read the instructions before you begin.');
+    setHeader((paper.practiceId ? 'PRACTICE / INSTRUCTIONS' : 'MOCK / INSTRUCTIONS'), paper.title, paper.subtitle || 'Read the instructions before you begin.');
     body.replaceChildren();
     const back = btn('← Back to catalogue', 'mx-link', () => renderCatalogue(catalogueFor(paper), streamOfPaper(paper)));
     body.append(back);
@@ -471,7 +737,7 @@ window.initOrbitMocks = function (deps) {
       paper.sections.forEach(s => { acc += (s.durationMin || 0) * 60; deadlines.push(now + acc * 1000); });
     }
     session = {
-      paperId: paper.id, dataVersion: DATA.version, startedAt: now, finished: false,
+      paperId: paper.id, paper, dataVersion: DATA.version, startedAt: now, finished: false,
       overallDeadline: now + paper.durationMin * 60 * 1000,
       deadlines, currentSection: 0, currentIndex: 0,
       answers: {}, typed: {}, marked: {}, visited: {}, elapsed: 0
@@ -480,7 +746,7 @@ window.initOrbitMocks = function (deps) {
     enterRunner(paper);
   }
   function resumeSession(saved) {
-    const paper = ALL_PAPERS.find(p => p.id === saved.paperId);
+    const paper = paperById(saved.paperId);
     if (!paper) { clearSession(); renderCatalogue('all'); return; }
     session = saved;
     const pat = patternFor(paper);
@@ -493,8 +759,28 @@ window.initOrbitMocks = function (deps) {
     saveSession();
     enterRunner(paper);
   }
+  // Papers started from the practice catalogue are built on demand, so the
+  // running session keeps its own copy rather than relying on the static list.
   function currentPaper() {
+    if (session && session.paper) return session.paper;
     return ALL_PAPERS.find(p => p.id === session.paperId);
+  }
+  // Find a paper for resume/review by id, including practice papers.
+  function paperById(id) {
+    if (session && session.paper && session.paper.id === id) return session.paper;
+    const direct = ALL_PAPERS.find(p => p.id === id);
+    if (direct) return direct;
+    if (id.indexOf('practice:') === 0) {
+      const pid = id.slice('practice:'.length);
+      for (const stream of ['QA', 'VARC', 'LRDI']) {
+        for (const group of practiceGroups(stream)) {
+          for (const set of (group.items || [])) {
+            if (set.id === pid) return practiceAsPaper(set);
+          }
+        }
+      }
+    }
+    return null;
   }
   function currentItems() {
     const paper = currentPaper();
@@ -506,12 +792,17 @@ window.initOrbitMocks = function (deps) {
   }
   function enterRunner(paper) {
     dialog.classList.add('exam-mode');
-    setHeader('MOCK / IN PROGRESS', paper.title, '');
+    setHeader((paper.practiceId ? 'PRACTICE / IN PROGRESS' : 'MOCK / IN PROGRESS'), paper.title, '');
     body.replaceChildren();
     const shell = h('div', 'mx-exam');
     const main = h('div', 'mx-exam-main');
     const side = h('aside', 'mx-exam-side');
-    shell.append(main, side);
+    side.id = 'mx-exam-side';
+    side.setAttribute('aria-label', 'Question palette');
+    // Tapping the dimmed area behind the mobile palette closes it.
+    const scrim = h('div', 'mx-exam-scrim');
+    scrim.addEventListener('click', () => toggleMobilePalette(false));
+    shell.append(main, side, scrim);
     body.append(shell);
     renderRunner(paper, main, side);
     startTick(paper);
@@ -568,6 +859,26 @@ window.initOrbitMocks = function (deps) {
     });
   }
 
+  // Mobile palette sheet. On a phone the question owns the screen and the
+  // palette is a dismissible sheet; on desktop these classes are inert because
+  // the media query never hides the sidebar in the first place.
+  function toggleMobilePalette(open) {
+    const shell = document.querySelector('.mx-exam');
+    const toggle = document.getElementById('mx-palette-toggle');
+    if (!shell) return;
+    shell.classList.toggle('palette-open', !!open);
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('mx-no-scroll', !!open);
+  }
+  function updatePaletteCount() {
+    const toggle = document.getElementById('mx-palette-toggle');
+    if (!toggle) return;
+    const items = currentItems();
+    const done = items.filter(it => isAnswered(it)).length;
+    toggle.textContent = `☰ ${done}/${items.length}`;
+    toggle.setAttribute('aria-label', `Question palette, ${done} of ${items.length} answered`);
+  }
+
   function confirmExit(paper) {
     saveDraft(); saveSession();
     const overlay = h('div', 'mx-overlay');
@@ -617,13 +928,19 @@ window.initOrbitMocks = function (deps) {
       tabs.append(b);
     });
     const fsBtn = btn('⛶ Fullscreen', 'mx-btn-fs', () => toggleFullscreen(fsBtn));
+    // On a phone the palette cannot share the screen with the question, so it
+    // opens as a sheet from this button. Desktop never shows it.
+    const sheetBtn = btn('☰ 0/0', 'mx-btn-palette', () => toggleMobilePalette(true));
+    sheetBtn.id = 'mx-palette-toggle';
+    sheetBtn.setAttribute('aria-controls', 'mx-exam-side');
+    sheetBtn.setAttribute('aria-expanded', 'false');
     const timers = h('div', 'mx-timers');
     const secTimer = h('span', 'mx-timer'); secTimer.id = 'mx-sec-timer';
     const totalTimer = h('span', 'mx-total-timer'); totalTimer.id = 'mx-total-timer';
     timers.append(h('span', 'mx-timer-label', pat.locked ? 'Section time' : 'Time left'), secTimer, totalTimer);
     const exitBtn = btn('✕ Exit', 'mx-exam-exit-btn', () => confirmExit(paper));
     timers.append(exitBtn);
-    top.append(backBtn, tabs, fsBtn, timers);
+    top.append(backBtn, tabs, sheetBtn, fsBtn, timers);
     main.append(top);
     // question bar
     const bar = h('div', 'mx-question-bar');
@@ -774,6 +1091,7 @@ window.initOrbitMocks = function (deps) {
     const instr = btn('View instructions', 'mx-link', () => showInstructionsOverlay(paper));
     side.append(instr);
     updateTimers(paper);
+    updatePaletteCount();
   }
   function saveDraft() {
     const item = currentItem();
@@ -990,7 +1308,9 @@ window.initOrbitMocks = function (deps) {
     stopTick();
     dialog.classList.remove('exam-mode');
     dialog.classList.add('analysis-mode');
-    setHeader('MOCK / ANALYSIS', paper.title, 'Performance breakdown, mock spotlights, and question-by-question review.');
+    setHeader((paper.practiceId ? 'PRACTICE / ANALYSIS' : 'MOCK / ANALYSIS'), paper.title, paper.practiceId
+      ? 'Same analysis as a mock: rank, section-wise split, and question-by-question review.'
+      : 'Performance breakdown, mock spotlights, and question-by-question review.');
     body.replaceChildren();
 
     const pat = patternFor(paper);
@@ -1160,7 +1480,7 @@ window.initOrbitMocks = function (deps) {
     stopTick();
     dialog.classList.remove('analysis-mode');
     dialog.classList.add('review-mode');
-    setHeader('MOCK / REVIEW', paper.title, 'Question-by-question review with solutions, shortcuts, and palettes.');
+    setHeader((paper.practiceId ? 'PRACTICE / REVIEW' : 'MOCK / REVIEW'), paper.title, 'Question-by-question review with solutions, shortcuts, and palettes.');
     body.replaceChildren();
 
     const pat = patternFor(paper);
@@ -1381,6 +1701,7 @@ window.initOrbitMocks = function (deps) {
   return {
     openCatalogue: (format = 'all') => { reviewFilter = 'all'; renderCatalogue(format); },
     openSectionalCatalogue: (stream) => { reviewFilter = 'all'; renderCatalogue('section', stream); },
+    openPractice: (stream) => { reviewFilter = 'all'; renderPracticeCatalogue(stream || 'QA', null); },
     resumeIfAny: () => { const s = loadSession(); if (s && !s.finished) resumeSession(s); }
   };
 };
