@@ -54,6 +54,17 @@ jobs:
       - name: Short-answer exam interface (keypad, no candidate name, +4/0)
         run: node tools/sa_exam_probe.js
 
+      - name: Daily VARC course (data integrity, flow, speech fallback)
+        run: node tools/daily_varc_probe.js
+
+      - name: Daily VARC data is reproducible from the source PDFs
+        run: |
+          pip install --quiet cmudict
+          # The committed data file must match what the generator produces, so a
+          # hand edit or a stale build cannot slip a wrong answer into a lesson.
+          python3 tools/build_daily_varc.py
+          git diff --exit-code src/daily-varc-data.js
+
       - name: Phone layout resolves correctly at every breakpoint
         run: python3 tools/mobile_layout_audit.py
 

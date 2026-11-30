@@ -19,6 +19,7 @@ byte-identical between runs on the same machine, and the app runs in
 """
 from pathlib import Path
 import base64
+import json
 import os
 import re
 
@@ -30,6 +31,19 @@ SUPABASE_KEY_PLACEHOLDER = '__SUPABASE_PUBLISHABLE_KEY__'
 
 def data_uri(path, mime):
     return f'data:{mime};base64,' + base64.b64encode((ROOT / path).read_bytes()).decode()
+
+
+def audio_uri(path):
+    return 'data:audio/wav;base64,' + base64.b64encode((ROOT / path).read_bytes()).decode()
+
+
+def daily_audio_map():
+    """The little spoken cues the Daily VARC course uses when the browser has no
+    speech synthesis, inlined so the page never fetches anything at runtime."""
+    folder = ROOT / 'assets/daily'
+    if not folder.exists():
+        return {}
+    return {item.name: audio_uri(item.relative_to(ROOT)) for item in sorted(folder.glob('*.wav'))}
 
 
 def env_value(name):
@@ -96,6 +110,8 @@ def build():
         '/*__MOCK_DATA__*/': 'src/mock-data.js',
         '/*__CONTENT__*/': 'src/content.js',
         '/*__MOCKS__*/': 'src/mocks.js',
+        '/*__DAILY_DATA__*/': 'src/daily-varc-data.js',
+        '/*__DAILY__*/': 'src/daily-varc.js',
         '/*__APP__*/': 'src/app.js',
         '/*__ACCOUNTS__*/': 'src/accounts.js',
     }
@@ -103,6 +119,14 @@ def build():
         if marker not in html:
             raise SystemExit(f'index.template.html is missing the {marker} slot')
         html = html.replace(marker, (ROOT / path).read_text())
+
+    # The spoken cues go in once, as a small key -> data-URI map. Writing them
+    # inline at every reference would add tens of megabytes for no benefit.
+    audio = daily_audio_map()
+    if audio:
+        table = {name.rsplit('.', 1)[0]: uri for name, uri in audio.items()}
+        html = html.replace('/*__DAILY_AUDIO__*/', 'window.ORBIT_DAILY_AUDIO = '
+                            + json.dumps(table) + ';')
 
     if injected:
         html = html.replace(SUPABASE_URL_PLACEHOLDER, url)

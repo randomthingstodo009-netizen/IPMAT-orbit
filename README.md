@@ -29,6 +29,16 @@ The Mock card opens a local mock library with:
   - IIM Bangalore UG — 60 questions, 135 minutes
   - IIM Kozhikode BMS — 100 questions, 120 minutes, 300 marks
   - IIM Bangalore BBA DBE — 60 questions, 90 minutes, 60 marks
+- **Daily VARC — a 60-day word-and-idiom course**, built from two supplied PDFs
+  - **824 words** (1000 Vocabulary from The Hindu) and **2,105 idioms** (Idioms and Phrases, IMS Indore)
+  - Each day teaches **20 words then 15 idioms**, one card at a time: meaning, a readable
+    pronunciation (`am-BI-vuh-luhnt`, from CMUdict), the sound spoken aloud, an example
+    sentence and its synonyms — then four questions on that card: meaning, fill the blank,
+    closest synonym, and **spell the word you hear**
+  - Five words and five idioms from earlier days come back as revision, and every miss is
+    queued for tomorrow, so the course is scheduled rather than endless
+  - Works offline: the spoken cue is inlined, and if the browser has no speech synthesis the
+    card falls back to it instead of going silent
 - **Practice shelf — 80 sets, 1,893 questions** (QA 63, VARC 10, LRDI 7), laid out as a two-step chart
   - Step 1: one tile per area (Arithmetic, Algebra, Geometry, Number System, Modern Maths;
     VARC and LRDI use their own areas), each showing its topic / paper / question counts
@@ -83,6 +93,8 @@ Official pattern sources are linked inside the mock library.
 
 - `src/content.js` — user-supplied Learn / Practice / Daily content and mock references.
 - `src/mock-data.js` — generated v2 mock bank, full-length papers, sectional papers, practice drills, patterns and sources.
+- `src/daily-varc.js` — the Daily VARC course UI (dashboard, teach cards, quizzes, revision list).
+- `src/daily-varc-data.js` — generated course data (`tools/build_daily_varc.py`), do not hand-edit.
 - `tools/generate_mock_data.py` — deterministic curator/assembler; regenerates `src/mock-data.js`.
 - `tools/hard_qa.py`, `tools/hard_qa_extra.py` — exam-plus QA MCQ/SA items.
 - `tools/hard_di.py`, `tools/hard_di_jipmat.py` — audited data-interpretation sets.
@@ -230,6 +242,36 @@ Two tools own the data shape:
   `practice`, retagged them `kind: "sectional"`, grouped them under
   Arithmetic / Algebra / Geometry, and left `topics` empty so Mock no longer
   lists them.
+
+## Daily VARC
+
+Daily → VARC opens a dated course rather than a question list. Day 1 is the day
+you first open it; the day number then follows the calendar, and a missed day
+stays available.
+
+Each day is 20 words and 15 idioms. A card teaches the word — meaning,
+pronunciation, the spoken sound, an example sentence, synonyms — and then asks
+four questions on it. The fourth is a spelling question: the app says the word,
+you type it, and pressing play again repeats it. Which words you miss are stored
+on the device and returned in the next day's revision block.
+
+Two things are worth knowing about how it is built:
+
+- `tools/build_daily_varc.py` parses the two PDFs and writes
+  `src/daily-varc-data.js`. It is deterministic (fixed seed), and CI re-runs it
+  and fails if the committed file differs, so a lesson can never drift from its
+  source.
+- Pronunciation comes from **CMUdict** (`pip install cmudict`), converted from
+  ARPAbet into a respelling a beginner can read. Words it does not list fall
+  back to spelling rules; all 824 headwords currently resolve.
+
+The spoken part uses the browser's Web Speech API. When that is unavailable,
+the card plays a short inlined cue sound instead and says so, rather than
+pretending to speak.
+
+Source PDFs are not committed (they are the student's own material). To rebuild
+from scratch, drop them in and run the parse step described at the top of the
+generator.
 
 ## Repairing content
 

@@ -225,6 +225,14 @@
     $('#content-dialog-eyebrow').textContent = modeNames[mode].toUpperCase() + ' / ' + subject;
     $('#content-dialog-title').textContent = subjectNames[subject];
     $('#content-dialog-subtitle').textContent = mode === 'learn' ? 'Make room for the concepts to click.' : mode === 'daily' ? 'A small daily ritual. A little progress, every day.' : 'Build a steady practice habit, your way.';
+    // Daily VARC is a course of its own (words and idioms from the supplied
+    // PDFs), so it takes the dialog before the "no entries" placeholder.
+    if (mode === 'daily' && subject === 'VARC' && window.__orbitDaily && window.__orbitDaily.available) {
+      $('#content-dialog').classList.add('daily-varc-dialog');
+      renderDailyVarc(body);
+      openDialog($('#content-dialog'));
+      return;
+    }
     const entries = content[mode]?.[subject] || [];
     if (!entries.length) {
       body.append(emptyState(mode, mode === 'learn' ? 'Learning content placeholder' : mode === 'daily' ? 'Daily practice content placeholder' : 'Practice content placeholder', 'This space is ready for your material. No ' + (mode === 'learn' ? 'lessons' : 'questions') + ' have been added for ' + subject + ' yet.'));
@@ -250,6 +258,39 @@
       renderQuestionRunner(body, entries, mode === 'daily' ? 'Daily practice' : 'Practice');
     }
     openDialog($('#content-dialog'));
+  }
+
+  // ---- Daily VARC: 20 words + 15 idioms a day --------------------------
+  // The course owns the whole dialog body and swaps its own three screens:
+  // dashboard -> lesson (teach card, questions) -> revision list.
+  function renderDailyVarc(body) {
+    const daily = window.__orbitDaily;
+    $('#content-dialog-eyebrow').textContent = 'DAILY / VARC';
+    $('#content-dialog-title').textContent = 'Words & idioms, every day';
+    $('#content-dialog-subtitle').textContent =
+      'Read the card, hear the word, then answer on it. The words you miss come back tomorrow.';
+
+    const shell = element('div', 'dv');
+    body.append(shell);
+
+    const dash = () => {
+      daily.stop();
+      $('#content-dialog-title').textContent = 'Words & idioms, every day';
+      $('#content-dialog-subtitle').textContent = 'Twenty words, then fifteen idioms. Misses come back tomorrow.';
+      daily.renderDash(shell, {
+        onStart(day) {
+          $('#content-dialog-title').textContent = 'Day ' + day;
+          $('#content-dialog-subtitle').textContent = 'Read it, hear it, then answer on it.';
+          daily.renderLesson(shell, day, dash);
+        },
+        onReview(day) {
+          $('#content-dialog-title').textContent = 'Day ' + day + ' · revision list';
+          daily.renderList(shell, day, dash);
+        }
+      });
+      $('#content-dialog').scrollTop = 0;
+    };
+    dash();
   }
 
   // Practice is a shelf of sets, grouped by area, not one long question list.
@@ -604,6 +645,19 @@
       continue;
     }
     $('#' + mode + '-note').textContent = count + ' practice questions ready';
+  }
+  // The Daily Practice strip on the homepage reports what the course is doing.
+  if (window.__orbitDaily && window.__orbitDaily.available) {
+    const note = $('#daily-note');
+    if (note) {
+      note.textContent = window.__orbitDaily.summary() + ' · '
+        + window.__orbitDaily.words + ' words · ' + window.__orbitDaily.idioms + ' idioms';
+    }
+    const description = $('.daily-description');
+    if (description) {
+      description.textContent = 'A little vocabulary every day: twenty words and fifteen idioms, each with a spoken '
+        + 'pronunciation and its own quiz. Start with VARC.';
+    }
   }
   window.__orbitMocks = window.initOrbitMocks({ storage, openDialog, element, icon, toast, $, $$ });
   selectMock('all');

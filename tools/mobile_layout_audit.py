@@ -253,6 +253,27 @@ def main():
     expect("top bar is a grid, not a stack", TOP, "div", "display",
            lambda v: v == "grid", "grid")
 
+    # Daily VARC: one column on a phone, two on a laptop, and tap-sized options.
+    print("\nDaily VARC")
+    DV_ANCESTORS = [{"content-dialog"}]
+    dv = {
+        "preview column": ({"dv-preview"}, "div", "grid-template-columns"),
+        "revision row": ({"dv-list-row"}, "div", "grid-template-columns"),
+        "headword size": ({"dv-term-xl"}, "h4", "font-size"),
+        "answer tap target": ({"dv-option"}, "button", "min-height"),
+    }
+    for label, (classes, tag, prop) in dv.items():
+        got = winner(rules, classes, tag, prop, DV_ANCESTORS)
+        want = {"preview column": lambda v: v == "1fr",
+                "revision row": lambda v: v == "1fr auto",
+                "headword size": lambda v: v == "1.5rem",
+                "answer tap target": lambda v: "2.75rem" in v}[label]
+        if got is None or not want(got[1]):
+            problems.append(f"[{PHONE}px] Daily VARC {label}: {prop} = "
+                            f"{got[1] if got else None!r} ({got[2] if got else 'no rule'})")
+        else:
+            print(f"  [{PHONE}px] Daily VARC {label}: {prop} = {got[1]}")
+
     # A phone layout pinned on a wide screen must behave like the phone.
     print("\nPinned phone mode on a 1440px screen")
     css = CSS_PATH.read_text()
@@ -295,6 +316,20 @@ def main():
              lambda v: v in ("sticky", "static", "relative"), "in flow")
     expect_l("palette button stays hidden", TOGGLE, "button", "display",
              lambda v: v == "none", "none")
+
+    # Daily VARC on a laptop: two columns and a roomy revision row.
+    DV_ANCESTORS = [{"content-dialog"}]
+    for label, classes, tag, prop, want in (
+        ("two-column preview", {"dv-preview"}, "div", "grid-template-columns", "1fr 1fr"),
+        ("roomy revision row", {"dv-list-row"}, "div", "grid-template-columns", "12rem 1fr auto"),
+        ("laptop headword", {"dv-term-xl"}, "h4", "font-size", "1.85rem"),
+    ):
+        got = winner(rules_l, classes, tag, prop, DV_ANCESTORS)
+        if got is None or got[1] != want:
+            problems.append(f"[{LAPTOP}px] Daily VARC {label}: {prop} = "
+                            f"{got[1] if got else None!r}, expected {want!r}")
+        else:
+            print(f"  [{LAPTOP}px] Daily VARC {label}: {prop} = {got[1]}")
 
     problems += problems_l
     print()
