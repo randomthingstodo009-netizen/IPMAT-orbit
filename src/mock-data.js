@@ -51102,424 +51102,6 @@ window.ORBIT_MOCK_DATA = {
       ]
     },
     {
-      "id": "topic-arith",
-      "kind": "topic",
-      "title": "Arithmetic Power Drill",
-      "subject": "QA",
-      "category": "QA",
-      "subcategory": "Arithmetic",
-      "subtopicGroup": null,
-      "durationMin": 15,
-      "questionCount": 10,
-      "correct": 4,
-      "negative": 1,
-      "negativeSA": 0,
-      "locked": false,
-      "note": "Speed & agility drill: Multi-step arithmetic across commercial and kinematic problems.",
-      "difficulty": "Exam-plus · Drill",
-      "sections": [
-        {
-          "key": "main",
-          "short": "QA",
-          "label": "Arithmetic Power Drill",
-          "qtype": "mcq",
-          "count": 10,
-          "questionIds": [
-            "di-dbe-1-4",
-            "di-dbe-1-5",
-            "di-dbe-2-2",
-            "di-dbe-3-2",
-            "di-dbe-3-4",
-            "di-dbe-4-4",
-            "di-iimb-1-2",
-            "di-iimb-1-4",
-            "di-iimb-1-5",
-            "di-iimb-2-1"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "topic-algebra",
-      "kind": "topic",
-      "title": "Algebra & Functions Drill",
-      "subject": "QA",
-      "category": "QA",
-      "subcategory": "Algebra",
-      "subtopicGroup": null,
-      "durationMin": 15,
-      "questionCount": 10,
-      "correct": 4,
-      "negative": 1,
-      "negativeSA": 0,
-      "locked": false,
-      "note": "Equations, functions, logs, sequences, and extrema.",
-      "difficulty": "Exam-plus · Drill",
-      "sections": [
-        {
-          "key": "main",
-          "short": "QA",
-          "label": "Algebra & Functions Drill",
-          "qtype": "mcq",
-          "count": 10,
-          "questionIds": [
-            "di-dbe-2-4",
-            "di-dbe-3-1",
-            "di-dbe-4-3",
-            "di-iimb-5-4",
-            "di-koz-2-4",
-            "di-koz-3-4",
-            "di-koz-4-4",
-            "di-koz-5-4",
-            "ind-mcq-05",
-            "ind-mcq-13"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "topic-number",
-      "kind": "topic",
-      "title": "Number System & Sets Drill",
-      "subject": "QA",
-      "category": "QA",
-      "subcategory": "Number System",
-      "subtopicGroup": null,
-      "durationMin": 15,
-      "questionCount": 10,
-      "correct": 4,
-      "negative": 1,
-      "negativeSA": 0,
-      "locked": false,
-      "note": "Remainders, divisibility, divisor counts, and set theory.",
-      "difficulty": "Exam-plus · Drill",
-      "sections": [
-        {
-          "key": "main",
-          "short": "QA",
-          "label": "Number System & Sets Drill",
-          "qtype": "mcq",
-          "count": 10,
-          "questionIds": [
-            "di-iimb-4-1",
-            "di-iimb-4-4",
-            "ind-mcq-10",
-            "ind-mcq-12",
-            "ind-mcq-16",
-            "ind-mcq-20",
-            "ind2-mcq-23",
-            "jip-qa-09",
-            "jip-qa-10",
-            "jip-qa-17"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "topic-modern",
-      "kind": "topic",
-      "title": "Modern Maths Drill",
-      "subject": "QA",
-      "category": "QA",
-      "subcategory": "Modern Maths",
-      "subtopicGroup": null,
-      "durationMin": 15,
-      "questionCount": 10,
-      "correct": 4,
-      "negative": 1,
-      "negativeSA": 0,
-      "locked": false,
-      "note": "Permutations, combinations, probability distributions, and matrices.",
-      "difficulty": "Exam-plus · Drill",
-      "sections": [
-        {
-          "key": "main",
-          "short": "QA",
-          "label": "Modern Maths Drill",
-          "qtype": "mcq",
-          "count": 10,
-          "questionIds": [
-            "di-iimb-4-5",
-            "jip-qa-15",
-            "jip-qa-16",
-            "jip2-qa-15",
-            "jip2-qa-16",
-            "koz-qa-05",
-            "koz-qa-06",
-            "koz-qa-11",
-            "koz-qa-19",
-            "koz-qa-20"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "topic-di",
-      "kind": "topic",
-      "title": "Data Interpretation Drill",
-      "subject": "QA",
-      "category": "QA",
-      "subcategory": "Data Interpretation",
-      "subtopicGroup": null,
-      "durationMin": 15,
-      "questionCount": 10,
-      "correct": 4,
-      "negative": 1,
-      "negativeSA": 0,
-      "locked": false,
-      "note": "Weighted averages, table trends, growth rates, and conditional DI.",
-      "difficulty": "Exam-plus · Drill",
-      "sections": [
-        {
-          "key": "main",
-          "short": "QA",
-          "label": "Data Interpretation Drill",
-          "qtype": "mcq",
-          "count": 10,
-          "questionIds": [
-            "di-dbe-1-1",
-            "di-dbe-1-2",
-            "di-dbe-1-3",
-            "di-dbe-1-4",
-            "di-dbe-1-5",
-            "di-dbe-2-1",
-            "di-dbe-2-2",
-            "di-dbe-2-3",
-            "di-dbe-2-4",
-            "di-dbe-2-5"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "topic-rc",
-      "kind": "topic",
-      "title": "Reading Comprehension Drill",
-      "subject": "VARC",
-      "category": "VARC",
-      "subcategory": "Reading Comprehension",
-      "subtopicGroup": null,
-      "durationMin": 15,
-      "questionCount": 10,
-      "correct": 4,
-      "negative": 1,
-      "negativeSA": 0,
-      "locked": false,
-      "note": "Dense philosophical, economic, and scientific passages with inference and tone questions.",
-      "difficulty": "Exam-plus · Drill",
-      "sections": [
-        {
-          "key": "main",
-          "short": "VARC",
-          "label": "Reading Comprehension Drill",
-          "qtype": "mcq",
-          "count": 10,
-          "questionIds": [
-            "iimb2-va-01",
-            "iimb2-va-02",
-            "iimb2-va-03",
-            "iimb2-va-04",
-            "iimb2-va-05",
-            "iimb2-va-06",
-            "iimb3-va-01",
-            "iimb3-va-02",
-            "iimb3-va-03",
-            "iimb3-va-04"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "topic-grammar",
-      "kind": "topic",
-      "title": "Grammar & Usage Drill",
-      "subject": "VARC",
-      "category": "VARC",
-      "subcategory": "Grammar & Usage",
-      "subtopicGroup": null,
-      "durationMin": 15,
-      "questionCount": 10,
-      "correct": 4,
-      "negative": 1,
-      "negativeSA": 0,
-      "locked": false,
-      "note": "Advanced grammatical concordance, modifiers, idioms, and parallel structure.",
-      "difficulty": "Exam-plus · Drill",
-      "sections": [
-        {
-          "key": "main",
-          "short": "VARC",
-          "label": "Grammar & Usage Drill",
-          "qtype": "mcq",
-          "count": 10,
-          "questionIds": [
-            "jip2-va-05",
-            "jip2-va-06",
-            "jip2-va-07",
-            "jip2-va-08",
-            "varc-hs17",
-            "varc-hs18",
-            "varc-hs19",
-            "varc-hs20",
-            "varc-hs21",
-            "varc-hs22"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "topic-vocab",
-      "kind": "topic",
-      "title": "Vocabulary & Idioms Drill",
-      "subject": "VARC",
-      "category": "VARC",
-      "subcategory": "Vocabulary & Idioms",
-      "subtopicGroup": null,
-      "durationMin": 15,
-      "questionCount": 10,
-      "correct": 4,
-      "negative": 1,
-      "negativeSA": 0,
-      "locked": false,
-      "note": "Contextual nuances, high-register academic vocabulary, and idiomatic phrases.",
-      "difficulty": "Exam-plus · Drill",
-      "sections": [
-        {
-          "key": "main",
-          "short": "VARC",
-          "label": "Vocabulary & Idioms Drill",
-          "qtype": "mcq",
-          "count": 10,
-          "questionIds": [
-            "iimb2-va-07",
-            "iimb2-va-08",
-            "iimb3-va-07",
-            "iimb3-va-08",
-            "ind-va-13",
-            "ind-va-14",
-            "ind-va-15",
-            "ind-va-16",
-            "ind-va-17",
-            "ind-va-18"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "topic-verbal-logic",
-      "kind": "topic",
-      "title": "Para-jumbles & Critical Reasoning Drill",
-      "subject": "VARC",
-      "category": "VARC",
-      "subcategory": "Verbal Logic",
-      "subtopicGroup": null,
-      "durationMin": 15,
-      "questionCount": 10,
-      "correct": 4,
-      "negative": 1,
-      "negativeSA": 0,
-      "locked": false,
-      "note": "Para-jumbles, argument assumptions, inferences, and logical completions.",
-      "difficulty": "Exam-plus · Drill",
-      "sections": [
-        {
-          "key": "main",
-          "short": "VARC",
-          "label": "Para-jumbles & Critical Reasoning Drill",
-          "qtype": "mcq",
-          "count": 10,
-          "questionIds": [
-            "iimb2-va-09",
-            "iimb2-va-12",
-            "iimb3-va-09",
-            "iimb3-va-12",
-            "ind-va-36",
-            "ind-va-37",
-            "ind-va-38",
-            "ind-va-39",
-            "ind-va-40",
-            "ind2-va-33"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "topic-arrange",
-      "kind": "topic",
-      "title": "Arrangements & Ranking Drill",
-      "subject": "LR",
-      "category": "LR",
-      "subcategory": "Arrangements & Puzzles",
-      "subtopicGroup": null,
-      "durationMin": 15,
-      "questionCount": 10,
-      "correct": 4,
-      "negative": 1,
-      "negativeSA": 0,
-      "locked": false,
-      "note": "Constraint-driven linear/circular ordering, scheduling, and multi-variable selection.",
-      "difficulty": "Exam-plus · Drill",
-      "sections": [
-        {
-          "key": "main",
-          "short": "LR",
-          "label": "Arrangements & Ranking Drill",
-          "qtype": "mcq",
-          "count": 10,
-          "questionIds": [
-            "lr-dbe-1-1",
-            "lr-dbe-1-3",
-            "lr-dbe-1-4",
-            "lr-dbe-1-5",
-            "lr-jip-2-1",
-            "lr-jip-2-2",
-            "lr-jip-2-3",
-            "lr-jip-2-4",
-            "lr-jip-2-5",
-            "lr-roh-1-1"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "topic-logic",
-      "kind": "topic",
-      "title": "Logical Reasoning Drill",
-      "subject": "LR",
-      "category": "LR",
-      "subcategory": "Analytical Reasoning",
-      "subtopicGroup": null,
-      "durationMin": 15,
-      "questionCount": 10,
-      "correct": 4,
-      "negative": 1,
-      "negativeSA": 0,
-      "locked": false,
-      "note": "Syllogistic logic, binary deduction, relations, clocks, and data sufficiency.",
-      "difficulty": "Exam-plus · Drill",
-      "sections": [
-        {
-          "key": "main",
-          "short": "LR",
-          "label": "Logical Reasoning Drill",
-          "qtype": "mcq",
-          "count": 10,
-          "questionIds": [
-            "di-jipd-2-5",
-            "di-jipd-3-5",
-            "iimb2-lr-11",
-            "iimb2-lr-14",
-            "iimb3-lr-11",
-            "iimb3-lr-14",
-            "lr-iimb-1-1",
-            "lr-iimb-1-2",
-            "lr-iimb-1-3",
-            "lr-iimb-1-4"
-          ]
-        }
-      ]
-    },
-    {
       "id": "topic-qa-algebra-01",
       "kind": "topic",
       "title": "Algebra Advanced Mock 01",
@@ -53318,5 +52900,348 @@ window.ORBIT_MOCK_DATA = {
       ]
     }
   ],
-  "disclaimer": "Curated exam-plus practice questions, not official previous-year papers. Patterns are checked against published official documents; always confirm the latest notification before exam day. Full papers use fixed authored blueprints, not random sampling. Topic drills reuse the same curated bank."
+  "disclaimer": "Curated exam-plus practice questions, not official previous-year papers. Patterns are checked against published official documents; always confirm the latest notification before exam day. Full papers and sectional papers use fixed authored blueprints, not random sampling. The ten-question topic drills live under Practice and draw on the same curated bank.",
+  "practice": [
+    {
+      "id": "drill-arith",
+      "kind": "practice",
+      "stream": "QA",
+      "title": "Arithmetic",
+      "subtitle": "Percentages, ratio, averages, interest, time-work and speed",
+      "questionCount": 10,
+      "durationMin": 15,
+      "sections": [
+        {
+          "key": "drill",
+          "short": "Arithmetic",
+          "label": "Arithmetic",
+          "qtype": "mcq",
+          "count": 10,
+          "durationMin": 15,
+          "questionIds": [
+            "iimb2-qa-24",
+            "iimb3-qa-23",
+            "iimb3-qa-30",
+            "ind-mcq-08",
+            "ind-mcq-21",
+            "ind-mcq-25",
+            "ind2-mcq-08",
+            "ind2-mcq-09",
+            "ind2-mcq-15",
+            "ind2-mcq-19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill-algebra",
+      "kind": "practice",
+      "stream": "QA",
+      "title": "Algebra & Functions",
+      "subtitle": "Linear systems, quadratics, inequalities, logs, sequences, functions",
+      "questionCount": 10,
+      "durationMin": 15,
+      "sections": [
+        {
+          "key": "drill",
+          "short": "Algebra & Functions",
+          "label": "Algebra & Functions",
+          "qtype": "mcq",
+          "count": 10,
+          "durationMin": 15,
+          "questionIds": [
+            "iimb2-qa-20",
+            "iimb2-qa-25",
+            "iimb3-qa-17",
+            "iimb3-qa-20",
+            "iimb3-qa-24",
+            "iimb3-qa-28",
+            "jip-qa-11",
+            "jip-qa-12",
+            "koz-qa-01",
+            "koz-qa-02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill-number",
+      "kind": "practice",
+      "stream": "QA",
+      "title": "Number System & Sets",
+      "subtitle": "Factors, remainders, divisibility, number theory and Venn counting",
+      "questionCount": 10,
+      "durationMin": 15,
+      "sections": [
+        {
+          "key": "drill",
+          "short": "Number System & Sets",
+          "label": "Number System & Sets",
+          "qtype": "mcq",
+          "count": 10,
+          "durationMin": 15,
+          "questionIds": [
+            "iimb2-qa-28",
+            "iimb3-qa-25",
+            "ind-mcq-10",
+            "ind-mcq-12",
+            "ind-mcq-16",
+            "ind-mcq-20",
+            "ind2-mcq-23",
+            "ind3-qa-18",
+            "jip-qa-09",
+            "jip-qa-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill-modern",
+      "kind": "practice",
+      "stream": "QA",
+      "title": "Modern Maths",
+      "subtitle": "Probability, permutations, matrices and statistics",
+      "questionCount": 10,
+      "durationMin": 15,
+      "sections": [
+        {
+          "key": "drill",
+          "short": "Modern Maths",
+          "label": "Modern Maths",
+          "qtype": "mcq",
+          "count": 10,
+          "durationMin": 15,
+          "questionIds": [
+            "iimb2-qa-16",
+            "iimb2-qa-19",
+            "iimb2-qa-21",
+            "iimb2-qa-26",
+            "iimb2-qa-30",
+            "iimb3-qa-16",
+            "iimb3-qa-19",
+            "iimb3-qa-21",
+            "iimb3-qa-29",
+            "ind-mcq-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill-di",
+      "kind": "practice",
+      "stream": "LRDI",
+      "title": "Data Interpretation",
+      "subtitle": "Caselets, tables and multi-step data questions",
+      "questionCount": 10,
+      "durationMin": 15,
+      "sections": [
+        {
+          "key": "drill",
+          "short": "Data Interpretation",
+          "label": "Data Interpretation",
+          "qtype": "mcq",
+          "count": 10,
+          "durationMin": 15,
+          "questionIds": [
+            "iimb2-qa-01",
+            "iimb2-qa-02",
+            "iimb2-qa-03",
+            "iimb2-qa-04",
+            "iimb2-qa-05",
+            "iimb2-qa-06",
+            "iimb2-qa-07",
+            "iimb2-qa-08",
+            "iimb2-qa-09",
+            "iimb2-qa-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill-rc",
+      "kind": "practice",
+      "stream": "VARC",
+      "title": "Reading Comprehension",
+      "subtitle": "Passage-based inference, tone and vocabulary in context",
+      "questionCount": 10,
+      "durationMin": 15,
+      "sections": [
+        {
+          "key": "drill",
+          "short": "Reading Comprehension",
+          "label": "Reading Comprehension",
+          "qtype": "mcq",
+          "count": 10,
+          "durationMin": 15,
+          "questionIds": [
+            "iimb2-va-01",
+            "iimb2-va-02",
+            "iimb2-va-03",
+            "iimb2-va-04",
+            "iimb2-va-05",
+            "iimb2-va-06",
+            "iimb3-va-01",
+            "iimb3-va-02",
+            "iimb3-va-03",
+            "iimb3-va-04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill-grammar",
+      "kind": "practice",
+      "stream": "VARC",
+      "title": "Grammar & Usage",
+      "subtitle": "Sentence correction and error spotting",
+      "questionCount": 10,
+      "durationMin": 15,
+      "sections": [
+        {
+          "key": "drill",
+          "short": "Grammar & Usage",
+          "label": "Grammar & Usage",
+          "qtype": "mcq",
+          "count": 10,
+          "durationMin": 15,
+          "questionIds": [
+            "iimb2-va-11",
+            "iimb2-va-14",
+            "iimb3-va-11",
+            "iimb3-va-14",
+            "ind-va-20",
+            "ind-va-21",
+            "ind-va-22",
+            "ind-va-23",
+            "ind-va-24",
+            "ind2-va-25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill-vocab",
+      "kind": "practice",
+      "stream": "VARC",
+      "title": "Vocabulary & Idioms",
+      "subtitle": "Word meaning, idioms and usage in context",
+      "questionCount": 10,
+      "durationMin": 15,
+      "sections": [
+        {
+          "key": "drill",
+          "short": "Vocabulary & Idioms",
+          "label": "Vocabulary & Idioms",
+          "qtype": "mcq",
+          "count": 10,
+          "durationMin": 15,
+          "questionIds": [
+            "iimb2-va-07",
+            "iimb2-va-08",
+            "iimb3-va-07",
+            "iimb3-va-08",
+            "ind-va-13",
+            "ind-va-14",
+            "ind-va-15",
+            "ind-va-16",
+            "ind-va-17",
+            "ind-va-18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill-verbal-logic",
+      "kind": "practice",
+      "stream": "VARC",
+      "title": "Para-jumbles & Critical Reasoning",
+      "subtitle": "Para-jumbles, para completion, inference and critical reasoning",
+      "questionCount": 10,
+      "durationMin": 15,
+      "sections": [
+        {
+          "key": "drill",
+          "short": "Para-jumbles & Critical Reasoning",
+          "label": "Para-jumbles & Critical Reasoning",
+          "qtype": "mcq",
+          "count": 10,
+          "durationMin": 15,
+          "questionIds": [
+            "iimb2-lr-13",
+            "iimb2-va-09",
+            "iimb2-va-12",
+            "iimb2-va-15",
+            "iimb3-lr-13",
+            "iimb3-va-09",
+            "iimb3-va-12",
+            "iimb3-va-15",
+            "ind-va-36",
+            "ind-va-37"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill-arrange",
+      "kind": "practice",
+      "stream": "LRDI",
+      "title": "Arrangements & Ranking",
+      "subtitle": "Seating, floor puzzles, scheduling and ranking",
+      "questionCount": 10,
+      "durationMin": 15,
+      "sections": [
+        {
+          "key": "drill",
+          "short": "Arrangements & Ranking",
+          "label": "Arrangements & Ranking",
+          "qtype": "mcq",
+          "count": 10,
+          "durationMin": 15,
+          "questionIds": [
+            "lr-roh-1-1",
+            "lr-roh-1-2",
+            "lr-roh-1-3",
+            "lr-roh-1-4",
+            "lr-roh-1-5",
+            "lr-roh-2-1",
+            "lr-roh-2-2",
+            "lr-roh-2-3",
+            "lr-roh-2-4",
+            "lr-roh-2-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill-logic",
+      "kind": "practice",
+      "stream": "LRDI",
+      "title": "Logical Reasoning",
+      "subtitle": "Syllogisms, truth-tellers, coding and analytical puzzles",
+      "questionCount": 10,
+      "durationMin": 15,
+      "sections": [
+        {
+          "key": "drill",
+          "short": "Logical Reasoning",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 10,
+          "durationMin": 15,
+          "questionIds": [
+            "iimb2-lr-01",
+            "iimb2-lr-02",
+            "iimb2-lr-03",
+            "iimb2-lr-04",
+            "iimb2-lr-05",
+            "iimb2-lr-06",
+            "iimb2-lr-07",
+            "iimb2-lr-08",
+            "iimb2-lr-09",
+            "iimb2-lr-10"
+          ]
+        }
+      ]
+    }
+  ]
 };

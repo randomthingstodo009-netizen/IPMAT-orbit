@@ -11,6 +11,7 @@ window.initOrbitMocks = function (deps) {
   const SESSION_KEY = 'mock.session';
   const ATTEMPTS_KEY = 'mock.attempts';
   const DATA_VERSION_KEY = 'mock.dataVersion';
+  const ALL_PAPERS = (DATA.papers || []).concat(DATA.topics || []);
   // Mock content v2 replaces the earlier easy bank. Old sessions/scores are not
   // comparable and may reference removed question IDs, so retire them once.
   if (storage.get(DATA_VERSION_KEY, '') !== String(DATA.version)) {
@@ -39,6 +40,34 @@ window.initOrbitMocks = function (deps) {
     sec = Math.max(0, Math.ceil(sec));
     const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
     return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+  // A sectional paper is one exam section, so its stream is the section's
+  // subject, not the umbrella `category` the older catalogue used.
+  const STREAM_META = {
+    QA: {
+      tab: 'QA · Quantitative Aptitude',
+      badge: 'QA',
+      heading: 'Quantitative Aptitude — one section',
+      blurb: 'Arithmetic, algebra, geometry, number system and modern maths in a single 45-minute section.'
+    },
+    VARC: {
+      tab: 'VARC · Verbal Ability',
+      badge: 'VARC',
+      heading: 'Verbal Ability — one section',
+      blurb: 'Reading comprehension, grammar, vocabulary and verbal logic in a single 45-minute section.'
+    },
+    LRDI: {
+      tab: 'LRDI · Logic & Data',
+      badge: 'LRDI',
+      heading: 'Logic & Data Interpretation — one section',
+      blurb: 'Arrangements, ranking, logical puzzles and data interpretation in a single 45-minute section.'
+    }
+  };
+  function streamOfPaper(paper) {
+    const raw = paper.subject || paper.category || 'QA';
+    if (raw === 'LR' || raw === 'LRDI' || raw === 'DILR') return 'LRDI';
+    if (raw === 'VARC' || raw === 'VA') return 'VARC';
+    return 'QA';
   }
   function patternFor(paper) {
     if (paper.kind === 'topic') return { correct: paper.correct, negative: paper.negative, negativeSA: 0, locked: false, durationMin: paper.durationMin };
@@ -154,13 +183,16 @@ window.initOrbitMocks = function (deps) {
   function renderCatalogue(format, streamFilter, subFilter, subtopicFilter) {
     stopTick();
     dialog.classList.remove('exam-mode');
-    const curCat = format || 'all';
-    setHeader('MOCK / ' + (curCat === 'topic' ? 'TOPIC-WISE' : 'ALL IIMS'),
-      curCat === 'topic' ? 'Topic-Wise Masterclass & Drills' : 'Full-length mock library',
-      curCat === 'topic' ? 'Multi-concept masterclass mocks (30 questions · mixed MCQ + SA) and 10-question speed drills spanning QA, VARC, and LR.' : 'Curated exam-plus papers in each exam’s published format. Fixed blueprints, multi-step questions, no random easy-template sampling. Not official previous-year papers.');
+    const curCat = (format === 'topic' || format === 'section') ? 'section' : (format || 'all');
+    // Which exam section the sectional library is showing. Declared here because
+    // the category tabs read it to preserve the student's stream.
+    const curStream = STREAM_META[streamFilter] ? streamFilter : 'QA';
+    setHeader('MOCK / ' + (curCat === 'section' ? 'SECTIONAL' : 'ALL IIMS'),
+      curCat === 'section' ? 'Sectional papers' : 'Full-length mock library',
+      curCat === 'section' ? 'One section, one stream — 45 minutes on a single area, exactly like sitting a real exam section. Pick your stream, then a paper.' : 'Curated exam-plus papers in each exam’s published format. Fixed blueprints, multi-step questions, no random easy-template sampling. Not official previous-year papers.');
     body.replaceChildren();
 
-    // Category Tabs: All Mocks, IIM Indore, IPMAT Rohtak, JIPMAT, IIM Bangalore UG, Other IIMs, Topic Drills
+    // Category Tabs: All Mocks, exam groups, then the sectional library
     const catBar = h('div', 'mx-cat-tabs');
     const indoreCount = DATA.papers.filter(p => p.patternKey === 'indore').length;
     const rohtakCount = DATA.papers.filter(p => p.patternKey === 'rohtak').length;
@@ -174,125 +206,41 @@ window.initOrbitMocks = function (deps) {
       { id: 'jipmat', label: 'JIPMAT (' + jipmatCount + ' Mocks)' },
       { id: 'iimb-ug', label: 'IIM Bangalore UG (' + iimbCount + ' Mocks)' },
       { id: 'other', label: 'Other IIMs (' + otherCount + ')' },
-      { id: 'topic', label: 'Topic-Wise Mocks (' + DATA.topics.length + ')' }
+      { id: 'section', label: 'Sectional (' + DATA.topics.length + ')' }
     ];
     tabsDef.forEach(t => {
-      const b = btn(t.label, 'mx-cat-tab' + (curCat === t.id ? ' active' : ''), () => renderCatalogue(t.id));
+      // Changing exam group resets the sectional filter; changing the sectional
+      // tab keeps the stream the student was already reading.
+      const b = btn(t.label, 'mx-cat-tab' + (curCat === t.id ? ' active' : ''),
+        () => renderCatalogue(t.id, t.id === 'section' ? curStream : undefined));
       catBar.append(b);
     });
     body.append(catBar);
 
-    // Topic-Wise Hierarchy Navigation
-    let curStream = streamFilter || 'QA';
-    let curTopic = subFilter || 'Arithmetic';
-    let curSubtopic = subtopicFilter || 'all';
-
-    if (curCat === 'topic') {
-      const topicNav = h('div', 'mx-topic-nav');
-
-      // Row 1: 3 Streams (QA, VARC, LR)
-      const streamRow = h('div', 'mx-stream-tabs');
-      streamRow.append(h('span', 'mx-tab-label', 'Stream:'));
-      const streamsDef = [
-        { id: 'QA', label: 'QA · Quantitative Aptitude' },
-        { id: 'VARC', label: 'VARC · Verbal Ability' },
-        { id: 'LR', label: 'LR · Logical Reasoning' }
-      ];
-      streamsDef.forEach(st => {
-        const b = btn(st.label, 'mx-stream-tab' + (curStream === st.id ? ' active' : ''), () => renderCatalogue('topic', st.id, 'Arithmetic', 'all'));
-        streamRow.append(b);
+    // Sectional navigation: three exam streams, one section each.
+    if (curCat === 'section') {
+      const nav = h('div', 'mx-topic-nav');
+      const row = h('div', 'mx-stream-tabs');
+      row.append(h('span', 'mx-tab-label', 'Section:'));
+      Object.keys(STREAM_META).forEach(id => {
+        const meta = STREAM_META[id];
+        const n = DATA.topics.filter(p => streamOfPaper(p) === id).length;
+        const b = btn(meta.tab + ' · ' + n, 'mx-stream-tab' + (curStream === id ? ' active' : ''), () => renderCatalogue('section', id));
+        row.append(b);
       });
-      topicNav.append(streamRow);
-
-      // Row 2: 5 QA Topics (Arithmetic, Algebra, Modern Maths, Geometry, Number System)
-      if (curStream === 'QA') {
-        const pillarRow = h('div', 'mx-pillar-tabs');
-        pillarRow.append(h('span', 'mx-tab-label', 'QA Topic:'));
-        const pillarsDef = [
-          { id: 'Arithmetic', label: 'Arithmetic (16 Mocks)' },
-          { id: 'Algebra', label: 'Algebra' },
-          { id: 'Modern Maths', label: 'Modern Maths' },
-          { id: 'Geometry', label: 'Geometry' },
-          { id: 'Number System', label: 'Number System' }
-        ];
-        pillarsDef.forEach(pil => {
-          const b = btn(pil.label, 'mx-pillar-tab' + (curTopic === pil.id ? ' active' : ''), () => renderCatalogue('topic', 'QA', pil.id, 'all'));
-          pillarRow.append(b);
-        });
-        topicNav.append(pillarRow);
-
-        // Row 3: Subtopics for active QA pillar
-        if (curTopic === 'Arithmetic') {
-          const subRow = h('div', 'mx-subtopic-row');
-          subRow.append(h('span', 'mx-tab-label', 'Subtopic:'));
-          const subtopicsDef = [
-            { id: 'all', label: 'All Arithmetic (16)' },
-            { id: 'Percentages', label: 'Percentages (2)' },
-            { id: 'Profit & Loss', label: 'Profit & Loss (2)' },
-            { id: 'SI & CI', label: 'SI & CI (2)' },
-            { id: 'Time, Speed & Distance', label: 'TSD (2)' },
-            { id: 'Time & Work', label: 'Time & Work (2)' },
-            { id: 'AMA', label: 'AMA (2)' },
-            { id: 'Ratio, Proportion & Partnership', label: 'Ratio & Partnership (2)' },
-            { id: 'Master Mocks', label: 'Master Mocks (2)' }
-          ];
-          subtopicsDef.forEach(sb => {
-            const b = btn(sb.label, 'mx-subtopic-pill' + (curSubtopic === sb.id ? ' active' : ''), () => renderCatalogue('topic', 'QA', 'Arithmetic', sb.id));
-            subRow.append(b);
-          });
-          topicNav.append(subRow);
-        } else if (curTopic === 'Algebra') {
-          const subRow = h('div', 'mx-subtopic-row');
-          subRow.append(h('span', 'mx-tab-label', 'Subtopic:'));
-          const subtopicsDef = [
-            { id: 'all', label: 'All Algebra Mocks' },
-            { id: 'Linear Equations & Systems', label: 'Linear Equations & Systems (2)' },
-            { id: 'Quadratics & Polynomials', label: 'Quadratics & Polynomials (2)' },
-            { id: 'Inequalities & Modulus', label: 'Inequalities & Modulus (2)' },
-            { id: 'Logs, Surds & Indices', label: 'Logs, Surds & Indices (2)' },
-            { id: 'Sequences & Series', label: 'Sequences & Series (2)' },
-            { id: 'Functions & Extrema', label: 'Functions & Extrema (2)' },
-            { id: 'Algebra Advanced', label: 'Algebra Advanced (1)' },
-            { id: 'Master Mocks', label: 'Master Mocks (2)' }
-          ];
-          subtopicsDef.forEach(sb => {
-            const b = btn(sb.label, 'mx-subtopic-pill' + (curSubtopic === sb.id ? ' active' : ''), () => renderCatalogue('topic', 'QA', 'Algebra', sb.id));
-            subRow.append(b);
-          });
-          topicNav.append(subRow);
-        } else if (curTopic === 'Geometry') {
-          const subRow = h('div', 'mx-subtopic-row');
-          subRow.append(h('span', 'mx-tab-label', 'Subtopic:'));
-          const subtopicsDef = [
-            { id: 'all', label: 'All Geometry (16)' },
-            { id: 'Triangles & Similarity', label: 'Triangles (2)' },
-            { id: 'Circles & Tangency', label: 'Circles (2)' },
-            { id: 'Quadrilaterals & Polygons', label: 'Quadrilaterals & Polygons (2)' },
-            { id: 'Coordinate Geometry', label: 'Coordinate Geometry (2)' },
-            { id: '2D Mensuration', label: '2D Mensuration (2)' },
-            { id: '3D Mensuration', label: '3D Mensuration (2)' },
-            { id: 'Trigonometry & Heights', label: 'Trigonometry & Heights (2)' },
-            { id: 'Master Mocks', label: 'Master Mocks (2)' }
-          ];
-          subtopicsDef.forEach(sb => {
-            const b = btn(sb.label, 'mx-subtopic-pill' + (curSubtopic === sb.id ? ' active' : ''), () => renderCatalogue('topic', 'QA', 'Geometry', sb.id));
-            subRow.append(b);
-          });
-          topicNav.append(subRow);
-        }
-      }
-      body.append(topicNav);
+      nav.append(row);
+      body.append(nav);
     }
 
     const saved = loadSession();
     if (saved && !saved.finished) {
-      const paper = DATA.papers.concat(DATA.topics).find(p => p.id === saved.paperId);
+      const paper = ALL_PAPERS.find(p => p.id === saved.paperId);
       if (paper) {
         const banner = h('div', 'mx-resume-banner');
         banner.append(h('div', '', 'You have an unfinished attempt: ' + paper.title));
         const actions = h('div', 'mx-row');
         actions.append(btn('Resume', 'solid-button', () => resumeSession(saved)));
-        actions.append(btn('Discard', 'secondary-button', () => { clearSession(); renderCatalogue(curCat, curStream, curTopic, curSubtopic); toast('Unfinished attempt discarded.'); }));
+        actions.append(btn('Discard', 'secondary-button', () => { clearSession(); renderCatalogue(curCat, curStream); toast('Unfinished attempt discarded.'); }));
         banner.append(actions);
         body.append(banner);
       }
@@ -300,159 +248,49 @@ window.initOrbitMocks = function (deps) {
 
     const grid = h('div', 'mx-grid');
 
-    if (curCat === 'topic') {
-      if (curStream === 'VARC') {
+    if (curCat === 'section') {
+      const meta = STREAM_META[curStream];
+      const papers = DATA.topics.filter(p => streamOfPaper(p) === curStream);
+
+      const divider = h('div', 'mx-section-divider');
+      divider.append(h('h3', '', meta.heading));
+      divider.append(h('span', 'mx-divider-badge', papers.length + (papers.length === 1 ? ' Sectional Paper' : ' Sectional Papers') + ' · 30 questions · 45 min'));
+      divider.append(h('div', 'mx-divider-line'));
+      grid.append(divider);
+
+      if (!papers.length) {
         const ph = h('div', 'mx-blank-placeholder');
-        ph.append(h('h4', '', 'VARC · Verbal Ability Topic Mocks'));
-        ph.append(h('p', '', 'Topic-wise mock papers for Reading Comprehension, Grammar, Vocabulary, and Verbal Logic will be unlocked here. Current focus is active on the QA Arithmetic suite.'));
+        ph.append(h('h4', '', meta.heading + ' · in progress'));
+        ph.append(h('p', '', 'Sectional papers for ' + meta.badge + ' are being authored and accuracy-reviewed. The finished ones appear here as soon as they pass the audit.'));
         grid.append(ph);
-      } else if (curStream === 'LR') {
-        const ph = h('div', 'mx-blank-placeholder');
-        ph.append(h('h4', '', 'LR · Logical Reasoning Topic Mocks'));
-        ph.append(h('p', '', 'Topic-wise mock papers for Arrangements, Analytical Reasoning, and Logical Puzzles will be unlocked here. Current focus is active on the QA Arithmetic suite.'));
-        grid.append(ph);
-      } else if (curStream === 'QA' && curTopic === 'Algebra') {
-        const algebraPapers = DATA.topics.filter(p => p.subcategory === 'Algebra' && p.subtopicGroup);
-        const visible = curSubtopic === 'all' ? algebraPapers : algebraPapers.filter(p => p.subtopicGroup === curSubtopic);
-        if (visible.length) {
-          visible.forEach(paper => {
-            const card = h('article', 'mx-card mx-card-masterclass');
-            const top = h('div', 'mx-card-top');
-            const isMaster = paper.subtopicGroup === 'Master Mocks';
-            top.append(h('span', 'mx-badge mx-badge-masterclass', isMaster ? 'QA · Algebra Master Mock' : 'QA · IIM Indore-focused Algebra'));
-            top.append(h('span', 'mx-badge mx-badge-mixed', isMaster ? 'Mixed (20 MCQ + 10 SA)' : 'Mixed (25 MCQ + 5 SA)'));
-            const best = bestFor(paper.id);
-            if (best) top.append(h('span', 'mx-best', 'Best ' + fmtScore(best.score) + '/' + fmtScore(best.maxScore)));
-            card.append(top);
-            card.append(h('h3', '', paper.title));
-            if (paper.difficulty) card.append(h('p', 'mx-difficulty', paper.difficulty));
-            const meta = h('div', 'mx-meta');
-            meta.append(h('span', '', paper.questionCount + ' questions'));
-            meta.append(h('span', '', paper.durationMin + ' min'));
-            meta.append(h('span', '', '+4 / −1 · SA: +4 / 0'));
-            card.append(meta);
-            if (paper.note) card.append(h('p', 'mx-sub', paper.note));
-            const actions = h('div', 'mx-row');
-            const hasSaved = saved && saved.paperId === paper.id && !saved.finished;
-            actions.append(btn(hasSaved ? 'Resume attempt' : 'Start Algebra Mock', 'solid-button', () => hasSaved ? resumeSession(saved) : renderInstructions(paper)));
-            const last = getAttempts().find(a => a.paperId === paper.id);
-            if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
-            card.append(actions);
-            grid.append(card);
-          });
-        } else {
-          const ph = h('div', 'mx-blank-placeholder');
-          ph.append(h('h4', '', 'Algebra · More mocks in progress'));
-          ph.append(h('p', '', 'The remaining Algebra subtopic and master mocks will be added here after authoring and accuracy review.'));
-          grid.append(ph);
-        }
-      } else if (curStream === 'QA' && curTopic === 'Geometry') {
-        const geometryPapers = DATA.topics.filter(p => p.subcategory === 'Geometry' && p.questionCount === 30);
-        const visible = curSubtopic === 'all' ? geometryPapers : geometryPapers.filter(p => p.subtopicGroup === curSubtopic);
-        if (visible.length) {
-          visible.forEach(paper => {
-            const isMaster = paper.subtopicGroup === 'Master Mocks';
-            const card = h('article', 'mx-card' + (isMaster ? ' mx-card-masterclass' : ''));
-            const top = h('div', 'mx-card-top');
-            top.append(h('span', isMaster ? 'mx-badge mx-badge-masterclass' : 'mx-badge mx-badge-drill', isMaster ? 'QA · Geometry Master Mock' : `QA · IIM Indore Geometry · ${paper.subtopicGroup}`));
-            top.append(h('span', 'mx-badge mx-badge-mixed', isMaster ? 'Mixed (20 MCQ + 10 SA)' : 'Mixed (25 MCQ + 5 SA)'));
-            const best = bestFor(paper.id);
-            if (best) top.append(h('span', 'mx-best', 'Best ' + fmtScore(best.score) + '/' + fmtScore(best.maxScore)));
-            card.append(top);
-            card.append(h('h3', '', paper.title));
-            if (paper.difficulty) card.append(h('p', 'mx-difficulty', paper.difficulty));
-            const meta = h('div', 'mx-meta');
-            meta.append(h('span', '', paper.questionCount + ' questions'));
-            meta.append(h('span', '', paper.durationMin + ' min'));
-            meta.append(h('span', '', '+4 / −1 · SA: +4 / 0'));
-            card.append(meta);
-            if (paper.note) card.append(h('p', 'mx-sub', paper.note));
-            const actions = h('div', 'mx-row');
-            const hasSaved = saved && saved.paperId === paper.id && !saved.finished;
-            actions.append(btn(hasSaved ? 'Resume attempt' : (isMaster ? 'Start Geometry Master Mock' : 'Start Geometry Mock'), 'solid-button', () => hasSaved ? resumeSession(saved) : renderInstructions(paper)));
-            const last = getAttempts().find(a => a.paperId === paper.id);
-            if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
-            card.append(actions);
-            grid.append(card);
-          });
-        } else {
-          grid.append(h('div', 'mx-blank-placeholder', 'No Geometry mocks found for this filter.'));
-        }
-      } else if (curStream === 'QA' && curTopic !== 'Arithmetic') {
-        const ph = h('div', 'mx-blank-placeholder');
-        ph.append(h('h4', '', `QA · ${curTopic} Topic Mocks`));
-        ph.append(h('p', '', `Comprehensive subtopic mocks and masterclass modules for ${curTopic} will appear here. The Arithmetic suite is currently fully active with 16 mocks (480 questions).`));
-        grid.append(ph);
-      } else if (curStream === 'QA' && curTopic === 'Arithmetic') {
-        // Filter arithmetic items
-        let arithTopics = DATA.topics.filter(p => p.subcategory === 'Arithmetic');
-        
-        let subtopicItems = arithTopics.filter(p => p.subtopicGroup && p.subtopicGroup !== 'Master Mocks');
-        let masterItems = arithTopics.filter(p => p.subtopicGroup === 'Master Mocks');
-
-        if (curSubtopic !== 'all') {
-          if (curSubtopic === 'Master Mocks') {
-            subtopicItems = [];
-          } else {
-            subtopicItems = subtopicItems.filter(p => p.subtopicGroup === curSubtopic);
-            masterItems = [];
-          }
-        }
-
-        function renderPaperCard(paper) {
-          const pat = patternFor(paper);
-          const isMaster = paper.subtopicGroup === 'Master Mocks';
-          const card = h('article', 'mx-card' + (isMaster ? ' mx-card-masterclass' : ''));
-          const top = h('div', 'mx-card-top');
-          const badgeCls = isMaster ? 'mx-badge mx-badge-masterclass' : 'mx-badge mx-badge-drill';
-          const badgeText = isMaster ? 'QA · Arithmetic Master Mock' : `QA · ${paper.subtopicGroup || 'Subtopic Mock'}`;
-          top.append(h('span', badgeCls, badgeText));
-          const is25_5 = paper.id.includes('-pct-') || paper.id.includes('-pl-') || paper.id.includes('-int-') || paper.id.includes('-tsd-') || paper.id.includes('-tw-') || paper.id.includes('-ama-') || paper.id.includes('-rpv-');
-          top.append(h('span', 'mx-badge mx-badge-mixed', is25_5 ? 'Mixed (25 MCQ + 5 SA)' : 'Mixed (20 MCQ + 10 SA)'));
-          const best = bestFor(paper.id);
-          if (best) top.append(h('span', 'mx-best', 'Best ' + fmtScore(best.score) + '/' + fmtScore(best.maxScore)));
-          card.append(top);
-          card.append(h('h3', '', paper.title));
-          if (paper.difficulty) card.append(h('p', 'mx-difficulty', paper.difficulty));
-          const meta = h('div', 'mx-meta');
-          meta.append(h('span', '', paper.questionCount + ' questions'));
-          meta.append(h('span', '', paper.durationMin + ' min'));
-          meta.append(h('span', '', '+4 / −1 · SA: +4 / 0'));
-          card.append(meta);
-          if (paper.note) card.append(h('p', 'mx-sub', paper.note));
-          const actions = h('div', 'mx-row');
-          const hasSaved = saved && saved.paperId === paper.id && !saved.finished;
-          actions.append(btn(hasSaved ? 'Resume attempt' : (isMaster ? 'Start Master Mock' : 'Start Subtopic Mock'), 'solid-button', () => hasSaved ? resumeSession(saved) : renderInstructions(paper)));
-          const last = getAttempts().find(a => a.paperId === paper.id);
-          if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
-          card.append(actions);
-          return card;
-        }
-
-        // Section 1: Subtopic Mocks
-        if (subtopicItems.length > 0) {
-          if (curSubtopic === 'all') {
-            const div = h('div', 'mx-section-divider');
-            div.append(h('h3', '', 'Arithmetic Subtopic Mocks'));
-            div.append(h('span', 'mx-divider-badge', '14 Mocks · 25 MCQs + 5 SAs · 45 min'));
-            div.append(h('div', 'mx-divider-line'));
-            grid.append(div);
-          }
-          subtopicItems.forEach(p => grid.append(renderPaperCard(p)));
-        }
-
-        // Section 2: Master Mocks
-        if (masterItems.length > 0) {
-          if (curSubtopic === 'all') {
-            const div = h('div', 'mx-section-divider');
-            div.append(h('h3', '', 'Arithmetic Master Mocks'));
-            div.append(h('span', 'mx-divider-badge', '2 Mocks · 20 MCQs + 10 SAs · 45 min'));
-            div.append(h('div', 'mx-divider-line'));
-            grid.append(div);
-          }
-          masterItems.forEach(p => grid.append(renderPaperCard(p)));
-        }
       }
+
+      papers.forEach(paper => {
+        const isMaster = paper.subtopicGroup === 'Master Mocks';
+        const card = h('article', 'mx-card' + (isMaster ? ' mx-card-masterclass' : ''));
+        const top = h('div', 'mx-card-top');
+        top.append(h('span', isMaster ? 'mx-badge mx-badge-masterclass' : 'mx-badge mx-badge-drill', meta.badge + ' · ' + (paper.subtopicGroup || 'Sectional')));
+        const saCount = (paper.sections || []).reduce((n, s) => n + (s.qtype === 'sa' ? s.count : 0), 0);
+        top.append(h('span', 'mx-badge mx-badge-mixed', saCount ? 'Mixed (' + (paper.questionCount - saCount) + ' MCQ + ' + saCount + ' SA)' : 'MCQ only'));
+        const best = bestFor(paper.id);
+        if (best) top.append(h('span', 'mx-best', 'Best ' + fmtScore(best.score) + '/' + fmtScore(best.maxScore)));
+        card.append(top);
+        card.append(h('h3', '', paper.title));
+        if (paper.difficulty) card.append(h('p', 'mx-difficulty', paper.difficulty));
+        const m = h('div', 'mx-meta');
+        m.append(h('span', '', paper.questionCount + ' questions'));
+        m.append(h('span', '', paper.durationMin + ' min'));
+        m.append(h('span', '', '+4 / −1 · SA: +4 / 0'));
+        card.append(m);
+        if (paper.note) card.append(h('p', 'mx-sub', paper.note));
+        const actions = h('div', 'mx-row');
+        const hasSaved = saved && saved.paperId === paper.id && !saved.finished;
+        actions.append(btn(hasSaved ? 'Resume attempt' : 'Start sectional', 'solid-button', () => hasSaved ? resumeSession(saved) : renderInstructions(paper)));
+        const last = getAttempts().find(a => a.paperId === paper.id);
+        if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
+        card.append(actions);
+        grid.append(card);
+      });
     } else {
       // Full length mocks catalogue
       let items = DATA.papers;
@@ -498,7 +336,7 @@ window.initOrbitMocks = function (deps) {
     body.append(grid);
     const note = h('p', 'mx-disclaimer', DATA.disclaimer);
     body.append(note);
-    if (format !== 'topic') {
+    if (curCat !== 'section') {
       const details = h('details', 'mx-source-details');
       details.append(h('summary', '', 'Official pattern sources'));
       details.append(sourceLinks(DATA.sources.map(s => s.id)));
@@ -515,7 +353,7 @@ window.initOrbitMocks = function (deps) {
     const pat = patternFor(paper);
     setHeader('MOCK / INSTRUCTIONS', paper.title, paper.subtitle || 'Read the instructions before you begin.');
     body.replaceChildren();
-    const back = btn('← Back to catalogue', 'mx-link', () => renderCatalogue(paper.kind === 'topic' ? 'topic' : 'all'));
+    const back = btn('← Back to catalogue', 'mx-link', () => renderCatalogue(paper.kind === 'topic' ? 'section' : 'all', streamOfPaper(paper)));
     body.append(back);
     const table = h('table', 'mx-table');
     table.innerHTML = '<thead><tr><th>Section</th><th>Type</th><th>Questions</th><th>Time</th><th>Max marks</th></tr></thead>';
@@ -578,7 +416,7 @@ window.initOrbitMocks = function (deps) {
     enterRunner(paper);
   }
   function resumeSession(saved) {
-    const paper = DATA.papers.concat(DATA.topics).find(p => p.id === saved.paperId);
+    const paper = ALL_PAPERS.find(p => p.id === saved.paperId);
     if (!paper) { clearSession(); renderCatalogue('all'); return; }
     session = saved;
     const pat = patternFor(paper);
@@ -592,7 +430,7 @@ window.initOrbitMocks = function (deps) {
     enterRunner(paper);
   }
   function currentPaper() {
-    return DATA.papers.concat(DATA.topics).find(p => p.id === session.paperId);
+    return ALL_PAPERS.find(p => p.id === session.paperId);
   }
   function currentItems() {
     const paper = currentPaper();
@@ -677,7 +515,7 @@ window.initOrbitMocks = function (deps) {
     acts.append(btn('Cancel', 'ghost-button', () => overlay.remove()));
     acts.append(btn('Exit to catalogue', 'solid-button', () => {
       overlay.remove();
-      renderCatalogue(paper.kind === 'topic' ? 'topic' : 'all');
+      renderCatalogue(paper.kind === 'topic' ? 'section' : 'all', streamOfPaper(paper));
     }));
     box.append(acts);
     overlay.append(box);
@@ -1181,7 +1019,7 @@ window.initOrbitMocks = function (deps) {
 
     // Footer actions
     const actRow = h('div', 'mx-an-actions');
-    actRow.append(btn('Back to catalogue', 'secondary-button', () => renderCatalogue(paper.kind === 'topic' ? 'topic' : 'all')));
+    actRow.append(btn('Back to catalogue', 'secondary-button', () => renderCatalogue(paper.kind === 'topic' ? 'section' : 'all', streamOfPaper(paper))));
     actRow.append(btn('Retake paper', 'secondary-button', () => renderInstructions(paper)));
     actRow.append(btn('View Questions & Solutions →', 'solid-button', () => renderInteractiveReview(result, paper, 0, 0)));
     body.append(actRow);
@@ -1411,7 +1249,7 @@ window.initOrbitMocks = function (deps) {
 
   return {
     openCatalogue: (format = 'all') => { reviewFilter = 'all'; renderCatalogue(format); },
-    openTopicCatalogue: () => { reviewFilter = 'all'; renderCatalogue('topic'); },
+    openSectionalCatalogue: (stream) => { reviewFilter = 'all'; renderCatalogue('section', stream); },
     resumeIfAny: () => { const s = loadSession(); if (s && !s.finished) resumeSession(s); }
   };
 };

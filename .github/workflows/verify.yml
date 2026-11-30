@@ -47,3 +47,6 @@ jobs:
 
       - name: UI smoke test
         run: node tools/smoke_test.js
+
+      - name: Sectional and practice probe
+        run: node tools/sectional_probe.js

@@ -176,13 +176,14 @@
       tab.tabIndex = active ? 0 : -1;
       if (active && focus) tab.focus();
     });
-    const title = format === 'all' ? 'All IIMs' : 'Topic-wise';
+    const sectional = format === 'section';
+    const title = sectional ? 'Sectional' : 'All IIMs';
     $('#mock-title').textContent = title;
     const data = window.ORBIT_MOCK_DATA || { papers: [], topics: [] };
-    const count = format === 'topic' ? (data.topics || []).length : (data.papers || []).length;
-    $('#mock-description').textContent = count ? (format === 'topic' ? `${count} curated topic drills` : `${count} exam-plus full-length mocks`) : title + ' mock placeholder';
+    const count = sectional ? (data.topics || []).length : (data.papers || []).length;
+    $('#mock-description').textContent = count ? (sectional ? `${count} single-section papers · QA, VARC, LRDI` : `${count} exam-plus full-length mocks`) : title + ' mock placeholder';
     $('#mock-panel').setAttribute('aria-labelledby', 'tab-' + format);
-    $('#mock-note').textContent = count ? (format === 'topic' ? '10 tough questions · 15 minutes · solutions' : 'Curated exam-plus · timers · marking · solutions') : 'No mock content added';
+    $('#mock-note').textContent = count ? (sectional ? 'One section, one stream, exam length · timers · marking · solutions' : 'Curated exam-plus · timers · marking · solutions') : 'No mock content added';
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectMock(tab.dataset.format));
@@ -329,7 +330,17 @@
   // Keep the small content-status labels truthful when data is supplied later.
   for (const mode of ['learn', 'practice', 'daily']) {
     const count = Object.values(content[mode] || {}).reduce((sum, entries) => sum + (Array.isArray(entries) ? entries.length : 0), 0);
-    if (count) $('#' + mode + '-note').textContent = count + (mode === 'learn' ? ' learning points ready' : ' practice questions ready');
+    if (!count) continue;
+    if (mode === 'learn') { $('#' + mode + '-note').textContent = count + ' learning points ready'; continue; }
+    if (mode === 'practice') {
+      // Practice is a shelf of timed drills, so name the drills as well as the total.
+      const drills = (window.ORBIT_MOCK_DATA || {}).practice || [];
+      $('#' + mode + '-note').textContent = drills.length
+        ? drills.length + ' topic drills · ' + count + ' questions · 15 min each'
+        : count + ' practice questions ready';
+      continue;
+    }
+    $('#' + mode + '-note').textContent = count + ' practice questions ready';
   }
   window.__orbitMocks = window.initOrbitMocks({ storage, openDialog, element, icon, toast, $, $$ });
   selectMock('all');
