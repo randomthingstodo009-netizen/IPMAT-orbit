@@ -175,25 +175,31 @@
 
   // ---------------------------------------------------------------- session
   // One run through a lesson: teach card -> its questions -> next card.
-  function startSession(day, onDone) {
+  // A day is taught first, then tested once.
+  //
+  //   teach   all 20 word cards, then the 15 idiom cards
+  //   paper   25-27 mixed word questions on what was just taught
+  //   idioms  15 idiom questions
+  //
+  // Nothing is asked until the whole set has been read, so the questions test
+  // recall rather than the card that is still on screen.
+  function startSession(day) {
     var lesson = lessonFor(day);
-    var queue = [];
-    lesson.words.forEach(function (item) { queue.push({ item: item, phase: 'word' }); });
-    lesson.idioms.forEach(function (item) { queue.push({ item: item, phase: 'idiom' }); });
-    lesson.revision.forEach(function (item) { queue.push({ item: item, phase: 'revision' }); });
-
-    var session = {
+    var cards = [];
+    lesson.words.forEach(function (item) { cards.push({ item: item, kind: 'word' }); });
+    lesson.idioms.forEach(function (item) { cards.push({ item: item, kind: 'idiom' }); });
+    return {
       day: day,
       lesson: lesson,
-      queue: queue,
-      index: 0,
-      answered: 0,
+      cards: cards,
+      cardIndex: 0,
+      paper: (lesson.paper || []),
+      idiomPaper: (lesson.idiomPaper || []),
+      answers: 0,
       correct: 0,
       wrong: [],
-      startedAt: Date.now(),
-      onDone: onDone
+      startedAt: Date.now()
     };
-    return session;
   }
 
   function renderDash(root, opts) {
@@ -208,16 +214,21 @@
     var head = el('div', 'dv-head');
     var eyebrow = el('p', 'dv-eyebrow', 'DAILY VARC · WORDS & IDIOMS');
     var title = el('h3', 'dv-title', 'Day ' + day + ' — ' + lesson.newWords + ' new words, ' + lesson.newIdioms + ' idioms');
+    var wordQs = (lesson.paper || []).length;
+    var idiomQs = (lesson.idiomPaper || []).length;
+    var paperSize = wordQs + idiomQs;
     var sub = el('p', 'dv-sub', record
       ? 'Finished today. ' + record.correct + ' of ' + record.answered + ' correct.'
-      : 'Twenty words, then fifteen idioms. Read the card, listen to it, answer the questions.');
+      : 'Learn all ' + lesson.newWords + ' words and ' + lesson.newIdioms + ' idioms first, then sit '
+        + wordQs + ' mixed word questions and ' + idiomQs + ' on the idioms. Nothing is asked until the cards are done.');
     head.append(eyebrow, title, sub);
     root.append(head);
 
     // the two halves of today's lesson
     var stats = el('div', 'dv-stats');
     [['Words today', lesson.newWords], ['Idioms today', lesson.newIdioms],
-     ['Revision', lesson.revision.length], ['Words learnt', totalWords], ['Idioms in the bank', totalIdioms]]
+     ['Word paper', wordQs], ['Idiom paper', idiomQs],
+     ['Words learnt', totalWords], ['Idioms in the bank', totalIdioms]]
       .forEach(function (pair) {
         var tile = el('div', 'dv-stat');
         tile.append(el('strong', '', String(pair[1])), el('span', '', pair[0]));
@@ -226,12 +237,12 @@
     root.append(stats);
 
     var actions = el('div', 'dv-actions');
-    actions.append(button(record ? 'Practise today again' : 'Start today’s words →', 'solid-button', function () {
+    actions.append(button(record ? 'Retake today’s paper' : 'Start today’s lesson →', 'solid-button', function () {
       markStarted();
       opts.onStart(day);
     }));
     if (record) {
-      actions.append(button('Review today’s list', 'secondary-button', function () {
+      actions.append(button('Today’s list (study sheet)', 'secondary-button', function () {
         opts.onReview(day);
       }));
     }
@@ -273,96 +284,84 @@
   function renderLesson(root, day, onExit) {
     markStarted();
     var session = startSession(day);
-    var record = state.days[String(day)] || { answered: 0, correct: 0, wrong: [] };
+    var lesson = session.lesson;
 
     root.replaceChildren();
 
     var bar = el('div', 'dv-bar');
     var label = el('span', 'dv-bar-label', '');
+    var phaseTag = el('span', 'dv-phase', 'TEACH');
     var progress = el('div', 'dv-progress');
     var fill = el('div', 'dv-progress-fill');
     progress.append(fill);
     var quit = button('Exit', 'mx-link', function () {
       speech.stop();
-      finishPartial();
+      persist();
+      onExit();
     });
-    bar.append(label, progress, quit);
+    bar.append(phaseTag, label, progress, quit);
     root.append(bar);
 
     var stage = el('div', 'dv-stage');
     root.append(stage);
 
-    function finishPartial() {
+    // ---- persistence ------------------------------------------------------
+    function persist() {
       var prev = state.days[String(day)] || { answered: 0, correct: 0, wrong: [] };
       state.days[String(day)] = {
-        answered: Math.max(prev.answered || 0, session.answered),
+        answered: Math.max(prev.answered || 0, session.answers),
         correct: Math.max(prev.correct || 0, session.correct),
         wrong: unique((prev.wrong || []).concat(session.wrong)).slice(-40),
+        taught: true,
         lastSeen: todayKey()
       };
       save(state);
-      onExit();
     }
 
-    function total() { return session.queue.length; }
-
-    function updateBar() {
-      var done = session.index;
-      label.textContent = 'Card ' + Math.min(done + 1, total()) + ' of ' + total()
-        + ' · ' + (session.correct) + ' correct';
-      fill.style.width = Math.round((done / Math.max(1, total())) * 100) + '%';
-    }
-
-    function next() {
-      session.index += 1;
-      if (session.index >= session.queue.length) {
-        renderSummary();
+    // ---- the teaching phase ----------------------------------------------
+    function drawCard() {
+      speech.stop();
+      if (session.cardIndex >= session.cards.length) {
+        startPaper();
         return;
       }
-      draw();
-    }
-
-    function draw() {
-      speech.stop();
-      updateBar();
-      var entry = session.queue[session.index];
-      stage.replaceChildren();
-      if (entry.phase === 'revision') {
-        stage.append(el('p', 'dv-chip-row', 'REVISION · from an earlier day'));
-        drawQuestions(entry.item, true);
-      } else {
-        drawTeachCard(entry);
-      }
-    }
-
-    // ---- stage A: the teach card -----------------------------------------
-    function drawTeachCard(entry) {
+      var entry = session.cards[session.cardIndex];
       var item = entry.item;
-      var isIdiom = entry.phase === 'idiom';
+      var isIdiom = entry.kind === 'idiom';
+      var wordsDone = Math.min(session.cardIndex, lesson.words.length);
+      var total = session.cards.length;
 
+      phaseTag.textContent = 'TEACH';
+      label.textContent = (isIdiom ? 'Idiom ' + (session.cardIndex - lesson.words.length + 1) + ' of ' + lesson.idioms.length
+        : 'Word ' + (session.cardIndex + 1) + ' of ' + lesson.words.length) + ' · the paper comes after';
+      fill.style.width = Math.round((session.cardIndex / total) * 45) + '%';
+
+      stage.replaceChildren();
       var card = el('div', 'dv-card' + (isIdiom ? ' is-idiom' : ''));
-
       var top = el('div', 'dv-card-top');
-      top.append(el('span', 'dv-badge', isIdiom ? 'Idiom ' + (session.index - session.lesson.words.length + 1) + ' of ' + session.lesson.idioms.length
-        : 'Word ' + (session.index + 1) + ' of ' + session.lesson.words.length));
+      top.append(el('span', 'dv-badge', isIdiom ? 'IDIOM' : 'WORD'));
       if (!isIdiom && item.pos) top.append(el('span', 'dv-pos-pill', item.pos));
       card.append(top);
 
-      var term = el('h4', 'dv-term-xl', item.term);
-      card.append(term);
+      card.append(el('h4', 'dv-term-xl', item.term));
 
-      if (!isIdiom && item.say) {
+      if (!isIdiom) {
         var sayRow = el('div', 'dv-say-row');
         sayRow.append(el('span', 'dv-say-label', 'say it'));
-        sayRow.append(el('span', 'dv-say-ipa', '/' + item.say + '/'));
-        var sayBtn = button('🔊 Hear it', 'dv-audio-button', function () {
+        if (item.say) sayRow.append(el('span', 'dv-say-ipa', '/' + item.say + '/'));
+        sayRow.append(button('🔊 Hear it', 'dv-audio-button', function () {
           if (!speech.say(item.spoken || item.term)) {
             playCue(item.cue);
             toast('Your browser cannot speak yet — playing the cue sound instead.');
           }
-        });
-        sayRow.append(sayBtn);
+        }));
         card.append(sayRow);
+      } else {
+        var sayRowI = el('div', 'dv-say-row');
+        sayRowI.append(button('🔊 Hear the phrase', 'dv-audio-button', function () {
+          if (!speech.say(item.spoken || item.term)) playCue('idiom');
+        }));
+        card.append(sayRowI);
       }
 
       card.append(el('p', 'dv-meaning', item.meaning));
@@ -375,71 +374,98 @@
       }
       if (item.synonyms && item.synonyms.length) {
         var synRow = el('div', 'dv-syn-row');
-        synRow.append(el('span', 'dv-usage-label', 'Synonyms'));
-        item.synonyms.forEach(function (s) { synRow.append(el('span', 'dv-syn', s)); });
+        synRow.append(el('span', 'dv-usage-label', item.kind === 'idiom' ? 'Also' : 'Synonyms'));
+        item.synonyms.forEach(function (x) { synRow.append(el('span', 'dv-syn', x)); });
         card.append(synRow);
       }
 
       var actions = el('div', 'dv-actions');
-      actions.append(button('I have read it — quiz me →', 'solid-button', function () {
-        drawQuestions(item, false);
+      var last = session.cardIndex === session.cards.length - 1;
+      var nextLabel = last ? 'Cards done — start the paper →' : 'Next card →';
+      actions.append(button(nextLabel, 'solid-button', function () {
+        session.cardIndex += 1;
+        drawCard();
       }));
+      if (session.cardIndex > 0) {
+        actions.append(button('← Previous', 'secondary-button', function () {
+          session.cardIndex -= 1;
+          drawCard();
+        }));
+      }
       card.append(actions);
-
       stage.append(card);
-      // say the word once on arrival, quietly, only if the browser can
-      setTimeout(function () { speech.say(item.spoken || item.term); }, 220);
+
+      if (wordsDone === lesson.words.length && !isIdiom && session.cardIndex === 0) {
+        // nothing: kept for clarity, the phase label already says it
+      }
+      setTimeout(function () { speech.say(item.spoken || item.term); }, 240);
+      window.scrollTo && window.scrollTo({ top: 0 });
+      var db = document.getElementById('content-dialog');
+      if (db) db.scrollTop = 0;
     }
 
-    // ---- stage B: the questions on that card ------------------------------
-    function drawQuestions(item, isRevision) {
-      var qs = (item.questions || []).slice();
-      if (isRevision) qs = qs.slice(0, 2);
+    // ---- the paper --------------------------------------------------------
+    function startPaper() {
+      var questions = session.paper.concat(session.idiomPaper);
       var qi = 0;
+      var answersLocked = {};
 
-      function drawOne() {
-        if (qi >= qs.length) { next(); return; }
-        var q = qs[qi];
-        stage.replaceChildren();
+      stage.replaceChildren();
+      phaseTag.textContent = 'TEST';
+      label.textContent = questions.length + ' questions on today’s set';
+
+      var head = el('div', 'dv-paper-head');
+      head.append(el('h4', 'dv-title', 'The paper — ' + session.paper.length + ' word questions, then '
+        + session.idiomPaper.length + ' on the idioms'));
+      head.append(el('p', 'dv-sub', 'Everything you just read is now the test: meaning, one-word blanks, '
+        + 'two-word pairs, odd one out and spelling. Answer all of it, then see the analysis.'));
+      stage.append(head);
+
+      var paperWrap = el('div', 'dv-paper');
+      stage.append(paperWrap);
+
+      function drawQ() {
+        speech.stop();
+        fill.style.width = Math.round(45 + (qi / Math.max(1, questions.length)) * 55) + '%';
+        label.textContent = 'Question ' + (qi + 1) + ' of ' + questions.length;
+        paperWrap.replaceChildren();
+        if (qi >= questions.length) { finish(); return; }
+        var q = questions[qi];
 
         var card = el('section', 'dv-card dv-quiz');
-        var head = el('div', 'dv-card-top');
-        head.append(el('span', 'dv-badge', (item.kind === 'idiom' ? 'Idiom' : 'Word') + ' · question ' + (qi + 1) + ' of ' + qs.length));
-        // the teach card already gave the sound; the quiz header shows the POS
-        if (item.pos && item.kind === 'word') head.append(el('span', 'dv-pos-pill', item.pos));
-        card.append(head);
-
+        var top = el('div', 'dv-card-top');
+        top.append(el('span', 'dv-badge', (qi < session.paper.length ? 'WORDS' : 'IDIOMS')
+          + ' · Q ' + (qi + 1) + ' / ' + questions.length));
+        top.append(el('span', 'dv-pos-pill', q.type === 'spell' ? 'spelling' : q.type === 'fill1' ? 'one word'
+          : q.type === 'pair' ? 'two words' : q.type === 'odd' ? 'odd one out'
+          : q.type.indexOf('idiom') === 0 ? 'idiom' : 'meaning'));
+        card.append(top);
         card.append(el('h4', 'dv-q', q.q));
 
         if (q.spoken) {
           var audioRow = el('div', 'dv-audio-row');
-          var play = button('▶ Play the word', 'dv-audio-button', function () {
-            if (!speech.say(q.spoken)) {
-              playCue(q.cue);
-              toast('Your browser cannot speak yet — playing the cue sound instead.');
-            }
-          });
-          var slow = button('▶ Play slowly', 'dv-audio-button ghost', function () {
+          audioRow.append(button('▶ Play the word', 'dv-audio-button', function () {
+            if (!speech.say(q.spoken)) playCue(q.cue);
+          }));
+          audioRow.append(button('▶ Play slowly', 'dv-audio-button ghost', function () {
             if (!speech.say(q.spoken, { rate: 0.6 })) playCue(q.cue);
-          });
-          audioRow.append(play, slow);
+          }));
           card.append(audioRow);
         }
 
         var feedback = el('div', 'dv-feedback');
 
-        if (q.options && q.options.length) {
+        if (q.options) {
           var list = el('div', 'dv-options');
           var buttons = [];
+          var locked = false;
           q.options.forEach(function (opt, i) {
             var b = button(opt, 'dv-option', function () { choose(i); });
-            b.dataset.index = String(i);
             buttons.push(b);
             list.append(b);
           });
           card.append(list);
 
-          var locked = false;
           function choose(i) {
             if (locked) return;
             locked = true;
@@ -449,27 +475,24 @@
               if (bi === q.answer) b.classList.add('is-correct');
               else if (bi === i) b.classList.add('is-wrong');
             });
-            grade(ok, q, feedback);
+            record(ok, q, feedback);
           }
         } else {
-          // spelling
           var input = el('input', 'dv-input');
           input.type = 'text';
           input.autocomplete = 'off';
-          input.autocapitalize = 'off';
           input.spellcheck = false;
-          input.placeholder = 'type the spelling';
-          input.setAttribute('aria-label', 'Type the spelling of the word you heard');
+          input.setAttribute('aria-label', 'Type the word you heard');
           card.append(input);
           var row = el('div', 'dv-actions');
-          var check = button('Check spelling', 'solid-button', function () {
+          var check = button('Check', 'solid-button', function () {
             var typed = normalise(input.value);
             if (!typed) { input.focus(); return; }
             var ok = typed === normalise(q.answerText);
             input.disabled = true;
             input.classList.add(ok ? 'is-correct' : 'is-wrong');
             check.disabled = true;
-            grade(ok, q, feedback, q.answerText);
+            record(ok, q, feedback, q.answerText);
           });
           row.append(check);
           card.append(row);
@@ -478,86 +501,83 @@
         }
 
         card.append(feedback);
-        stage.append(card);
+        paperWrap.append(card);
       }
 
-      function grade(ok, q, feedback, answerText) {
-        session.answered += 1;
-        if (ok) {
-          session.correct += 1;
-          feedback.className = 'dv-feedback is-ok';
-          feedback.replaceChildren(el('strong', '', 'Correct. '), el('span', '', q.why || ''));
-          if (item.kind === 'word' && q.spoken) setTimeout(function () { speech.say(q.spoken); }, 260);
-        } else {
-          session.wrong.push(item.term);
-          feedback.className = 'dv-feedback is-bad';
-          var prefix = answerText ? 'The word was “' + answerText + '”. ' : 'Not quite. ';
-          feedback.replaceChildren(el('strong', '', prefix), el('span', '', q.why || ''));
-          if (item.kind === 'word' && q.spoken) setTimeout(function () { speech.spell(q.spoken); }, 280);
-        }
+      function record(ok, q, feedback, answerText) {
+        session.answers += 1;
+        if (ok) session.correct += 1;
+        else session.wrong.push(q.about || '');
+        persist();
+
+        feedback.className = 'dv-feedback ' + (ok ? 'is-ok' : 'is-bad');
+        var prefix = ok ? 'Correct. ' : (answerText ? 'The word was “' + answerText + '”. ' : 'Not quite. ');
+        feedback.replaceChildren(el('strong', '', prefix), el('span', '', q.why || ''));
+
         var actions = el('div', 'dv-actions');
-        actions.append(button(qi + 1 === qs.length ? 'Next card →' : 'Next question →', 'solid-button', function () {
-          qi += 1;
-          drawOne();
-        }));
+        actions.append(button(qi + 1 === questions.length ? 'Finish and see the analysis →' : 'Next question →',
+          'solid-button', function () {
+            qi += 1;
+            drawQ();
+          }));
         feedback.append(actions);
-        updateBar();
-
-        // persist as we go, so leaving halfway still counts
-        var prev = state.days[String(day)] || { answered: 0, correct: 0, wrong: [] };
-        state.days[String(day)] = {
-          answered: (prev.answered || 0) + 1,
-          correct: (prev.correct || 0) + (ok ? 1 : 0),
-          wrong: unique((prev.wrong || []).concat(ok ? [] : [item.term])).slice(-40),
-          lastSeen: todayKey()
-        };
-        save(state);
+        if (q.spoken) setTimeout(function () { speech.say(q.spoken); }, 220);
       }
 
-      drawOne();
+      function finish() {
+        fill.style.width = '100%';
+        phaseTag.textContent = 'DONE';
+        label.textContent = 'Paper finished';
+        renderSummary(questions.length);
+      }
+
+      drawQ();
     }
 
-    // ---- stage C: how the day went ---------------------------------------
-    function renderSummary() {
+    // ---- the day's result --------------------------------------------------
+    function renderSummary(questionCount) {
       speech.stop();
-      fill.style.width = '100%';
-      label.textContent = 'Lesson complete';
+      persist();
       stage.replaceChildren();
-
-      var pct = session.answered ? Math.round((session.correct / session.answered) * 100) : 0;
+      var pct = session.answers ? Math.round((session.correct / session.answers) * 100) : 0;
       var card = el('div', 'dv-card dv-summary');
       card.append(el('h4', 'dv-q', 'Day ' + day + ' done'));
+
       var score = el('div', 'dv-score');
-      score.append(el('strong', '', String(pct) + '%'), el('span', '', session.correct + ' of ' + session.answered + ' correct'));
+      score.append(el('strong', '', pct + '%'), el('span', '', session.correct + ' of ' + session.answers + ' correct'));
       card.append(score);
 
-      var counts = el('div', 'dv-stats');
-      [['New words', session.lesson.newWords], ['New idioms', session.lesson.newIdioms],
-       ['Revision', session.lesson.revision.length], ['To revise again', session.wrong.length]]
+      var bars = el('div', 'dv-stats');
+      [['Taught', lesson.words.length + lesson.idioms.length],
+       ['Paper', questionCount],
+       ['Correct', session.correct],
+       ['To revise', unique(session.wrong).length]]
         .forEach(function (pair) {
           var tile = el('div', 'dv-stat');
           tile.append(el('strong', '', String(pair[1])), el('span', '', pair[0]));
-          counts.append(tile);
+          bars.append(tile);
         });
-      card.append(counts);
+      card.append(bars);
 
       if (session.wrong.length) {
         card.append(el('p', 'dv-sub', 'These come back in tomorrow’s revision:'));
         var chips = el('div', 'dv-syn-row');
-        session.wrong.slice(0, 20).forEach(function (w) { chips.append(el('span', 'dv-syn is-wrong', w)); });
+        unique(session.wrong).slice(0, 20).forEach(function (w) { chips.append(el('span', 'dv-syn is-wrong', w)); });
         card.append(chips);
       }
 
       var actions = el('div', 'dv-actions');
       actions.append(button('Back to Daily VARC', 'solid-button', function () { onExit(); }));
-      actions.append(button('Go through it again', 'secondary-button', function () {
+      actions.append(button('Retake the paper', 'secondary-button', function () {
+        speech.stop();
+        root.replaceChildren();
         renderLesson(root, day, onExit);
       }));
       card.append(actions);
       stage.append(card);
     }
 
-    draw();
+    drawCard();
   }
 
   // ---------------------------------------------------------------- the list
@@ -594,6 +614,12 @@
 
     table(lesson.words, 'Words');
     table(lesson.idioms, 'Idioms');
+
+    var recap = el('div', 'dv-paper-head');
+    recap.append(el('h4', 'dv-list-title', 'What the paper asked'));
+    recap.append(el('p', 'dv-sub', (lesson.paper || []).length + ' word questions and '
+      + (lesson.idiomPaper || []).length + ' idiom questions. Retake it any time from the dashboard.'));
+    root.append(recap);
   }
 
   // ---------------------------------------------------------------- public
