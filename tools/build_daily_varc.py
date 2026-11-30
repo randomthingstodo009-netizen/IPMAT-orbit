@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Build the Daily VARC word-and-idiom course from the two source PDFs.
 
-Source material (both supplied by the student, both parsed from their PDFs):
+Source material (both supplied by the student, both parsed from their PDFs and
+committed as tools/daily_source/daily_source.json so CI can rebuild):
 
     1000 Vocabulary from The Hindu   -> 824 usable entries
                                         word / part of speech / meaning / synonyms / usage
     Idioms and Phrases IPM (IMS)     -> 2,105 usable entries
                                         idiom / meaning
+
+The parsed extract is committed; the PDFs themselves are not (they are the
+student's own material and stay in .gitignore). Regenerate the extract with the
+PDF path below if the source ever changes.
 
 The course is a fixed, dated syllabus rather than a random shuffle, so a
 student who opens it on day 9 sees the same lesson everybody else sees:
@@ -45,7 +50,13 @@ import struct
 import wave
 
 ROOT = Path(__file__).resolve().parent.parent
-CLEAN = Path('/tmp/clean.json')
+CLEAN = ROOT / 'tools' / 'daily_source' / 'daily_source.json'
+
+# How the extract was produced (kept here so the step is reproducible):
+#   from pypdf import PdfReader
+#   text = '\n'.join(p.extract_text() for p in PdfReader(pdf).pages)
+#   then: split vocab on the "N). Word (Pos)" markers, idioms on short
+#   title-case lines, and de-duplicate by lower-cased headword.
 OUT = ROOT / 'src/daily-varc-data.js'
 AUDIO = ROOT / 'assets/daily'
 
@@ -568,7 +579,7 @@ def spaced_picks(taught, salt, count):
 
 def main():
     if not CLEAN.exists():
-        raise SystemExit('Run the PDF parse first: /tmp/clean.json is missing.')
+        raise SystemExit(f'The parsed source is missing: {CLEAN}')
     data = json.loads(CLEAN.read_text())
     vocab, idioms = data['vocab'], data['idioms']
     random.seed(SEED)
