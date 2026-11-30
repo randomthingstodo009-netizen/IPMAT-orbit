@@ -33,6 +33,7 @@ jobs:
           assert summary["errors"] == 0, "bank has structural errors"
           assert summary["keyMismatches"] == 0, "answer keys disagree with the solver"
           assert summary["algebraUnsolved"] == 0, "unsolved algebra explanations"
+          assert summary["errors"] == 0, "duplicate or structural errors"
           PY
 
       - name: Brute-force check every puzzle key
