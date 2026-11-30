@@ -1,21 +1,117 @@
-"""Build the standalone Orbit page. All fonts, artwork, styles and scripts are embedded."""
+"""Build the standalone Orbit page.
+
+Everything that ships is embedded: fonts, artwork, styles, scripts and the
+pinned Supabase client. The page never calls a CDN, so it still loads on a bad
+connection and cannot be broken by a third party going down.
+
+Two values may be injected from the environment:
+
+    ORBIT_SUPABASE_URL    e.g. https://abcdefghijkl.supabase.co
+    ORBIT_SUPABASE_KEY    the publishable (anon) key
+
+Both are safe to publish — they are the browser-side credentials and every
+table is protected by Row Level Security. Service-role keys must never be
+passed here.
+
+When the variables are absent the placeholders are kept, the output stays
+byte-identical between runs on the same machine, and the app runs in
+"local only" mode.
+"""
 from pathlib import Path
 import base64
+import os
+import re
 
 ROOT = Path(__file__).resolve().parent
+
+SUPABASE_URL_PLACEHOLDER = '__SUPABASE_URL__'
+SUPABASE_KEY_PLACEHOLDER = '__SUPABASE_PUBLISHABLE_KEY__'
+
 
 def data_uri(path, mime):
     return f'data:{mime};base64,' + base64.b64encode((ROOT / path).read_bytes()).decode()
 
-html = (ROOT / 'src/index.template.html').read_text()
-css = (ROOT / 'src/styles.css').read_text()
-css = css.replace('__FONT_DM__', data_uri('assets/fonts/dm-sans-latin.woff2', 'font/woff2'))
-css = css.replace('__FONT_JAKARTA__', data_uri('assets/fonts/plus-jakarta-sans-latin.woff2', 'font/woff2'))
-html = html.replace('/*__STYLES__*/', css)
-html = html.replace('__ILLUSTRATION__', data_uri('assets/study-illustration.png', 'image/png'))
-html = html.replace('/*__MOCK_DATA__*/', (ROOT / 'src/mock-data.js').read_text())
-html = html.replace('/*__CONTENT__*/', (ROOT / 'src/content.js').read_text())
-html = html.replace('/*__MOCKS__*/', (ROOT / 'src/mocks.js').read_text())
-html = html.replace('/*__APP__*/', (ROOT / 'src/app.js').read_text())
-(ROOT / 'index.html').write_text(html)
-print(f'Built index.html ({len(html.encode()):,} bytes), fully self-contained.')
+
+def env_value(name):
+    value = (os.environ.get(name) or '').strip()
+    return value
+
+
+def validate(url, key):
+    """Refuse to build with something that is clearly a secret or malformed.
+
+    Failing here is much better than shipping a service-role key to a browser,
+    which would hand every visitor full database access.
+    """
+    if not url and not key:
+        return False
+    if not url or not key:
+        raise SystemExit(
+            'Supabase is half-configured: set BOTH ORBIT_SUPABASE_URL and '
+            'ORBIT_SUPABASE_KEY, or neither.'
+        )
+    if not re.fullmatch(r'https://[a-z0-9]{6,}\.supabase\.co', url):
+        raise SystemExit(f'ORBIT_SUPABASE_URL does not look like a Supabase project URL: {url!r}')
+
+    decoded = key
+    if key.startswith('eyJ'):
+        # Legacy JWT keys: read the "role" claim from the payload.
+        try:
+            payload = key.split('.')[1]
+            payload += '=' * (-len(payload) % 4)
+            decoded = base64.urlsafe_b64decode(payload).decode('utf-8', 'replace')
+        except Exception:
+            decoded = key
+    lowered = (key + ' ' + decoded).lower()
+    if 'service_role' in lowered or 'service-role' in lowered:
+        raise SystemExit(
+            'REFUSING TO BUILD: ORBIT_SUPABASE_KEY contains a service_role key. '
+            'That key bypasses Row Level Security and must never reach a browser. '
+            'Use the publishable / anon key instead.'
+        )
+    if key.startswith('sb_secret'):
+        raise SystemExit(
+            'REFUSING TO BUILD: ORBIT_SUPABASE_KEY looks like a secret key '
+            '(sb_secret_…). Use the publishable key instead.'
+        )
+    return True
+
+
+def build():
+    url = env_value('ORBIT_SUPABASE_URL')
+    key = env_value('ORBIT_SUPABASE_KEY')
+    injected = validate(url, key)
+
+    html = (ROOT / 'src/index.template.html').read_text()
+    css = (ROOT / 'src/styles.css').read_text()
+    css = css.replace('__FONT_DM__', data_uri('assets/fonts/dm-sans-latin.woff2', 'font/woff2'))
+    css = css.replace('__FONT_JAKARTA__', data_uri('assets/fonts/plus-jakarta-sans-latin.woff2', 'font/woff2'))
+    html = html.replace('/*__STYLES__*/', css)
+    html = html.replace('__ILLUSTRATION__', data_uri('assets/study-illustration.png', 'image/png'))
+
+    scripts = {
+        '/*__SUPABASE_CLIENT__*/': 'assets/vendor/supabase-2.119.2.js',
+        '/*__CONFIG__*/': 'src/config.js',
+        '/*__AUTH__*/': 'src/auth.js',
+        '/*__MOCK_DATA__*/': 'src/mock-data.js',
+        '/*__CONTENT__*/': 'src/content.js',
+        '/*__MOCKS__*/': 'src/mocks.js',
+        '/*__APP__*/': 'src/app.js',
+        '/*__ACCOUNTS__*/': 'src/accounts.js',
+    }
+    for marker, path in scripts.items():
+        if marker not in html:
+            raise SystemExit(f'index.template.html is missing the {marker} slot')
+        html = html.replace(marker, (ROOT / path).read_text())
+
+    if injected:
+        html = html.replace(SUPABASE_URL_PLACEHOLDER, url)
+        html = html.replace(SUPABASE_KEY_PLACEHOLDER, key)
+
+    (ROOT / 'index.html').write_text(html)
+    mode = 'accounts enabled' if injected else 'local only (no Supabase credentials)'
+    print(f'Built index.html ({len(html.encode()):,} bytes), fully self-contained — {mode}.')
+
+
+if __name__ == '__main__':
+    build()

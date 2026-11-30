@@ -114,9 +114,57 @@ daily: { VARC: [], QA: [] }
 
 Then run `python build.py`. The homepage status labels update automatically.
 
+## Accounts, guests and progress
+
+Orbit works signed-out. Accounts are entirely optional and, until the step in
+[`ACCOUNTS_SETUP.md`](ACCOUNTS_SETUP.md) is done, the app runs in **local-only
+mode** with no backend at all.
+
+| | Guest | Signed in |
+|---|---|---|
+| Mock papers | 1 | all 14 |
+| Practice sets | 3 | all 58 (1,520 questions) |
+| History | this browser only | saved to the account, every device |
+| Improvement tracking | current session only | full timeline, trend and score chart |
+| Sign-in | – | Google, GitHub, Facebook, email link |
+
+Guest attempts are never discarded on sign-up: local and remote attempts are
+merged on a per-device id, so a student keeps the work they did before
+registering. Guest allowances are checked in one place, `ORBIT_AUTH.canStart()`,
+and the gate opens the sign-in dialog with copy specific to what they hit.
+
+Phone/SMS sign-in is deliberately absent — Supabase phone auth needs a paid SMS
+provider. `ACCOUNTS_SETUP.md` documents the two-line addition if it is ever
+wanted.
+
+### Where the code lives
+
+- `src/auth.js` — session, provider sign-in, local/remote attempt storage, merge, summary maths
+- `src/accounts.js` — header button, sign-in dialog, guest gating, progress panel, Terms and Privacy
+- `src/config.js` — the two PUBLIC Supabase values plus legal settings
+- `assets/vendor/supabase-2.119.2.js` — pinned client, embedded at build time
+- `supabase/migrations/0001_accounts_and_progress.sql` — tables, RLS, policies, profile trigger
+- `vercel.json` — build command, security headers and CSP
+
+### Security model
+
+The page only ever contains the **publishable** key, which is safe in a browser.
+Every table has Row Level Security **enabled and forced** and every policy is
+scoped to `auth.uid() = user_id`; the `anon` role has no table grants. Passwords
+are never collected — email sign-in is a one-time link. User-supplied text is
+written with `textContent`, never `innerHTML`.
+
+`build.py` refuses to build if `ORBIT_SUPABASE_KEY` looks like a service-role or
+`sb_secret_` key, because that key bypasses RLS entirely. CI greps the finished
+page for the same thing.
+
+Two Supabase values are injected at build time from `ORBIT_SUPABASE_URL` and
+`ORBIT_SUPABASE_KEY`. With neither set, the placeholders survive, output stays
+byte-reproducible, and the site runs local-only.
+
 ## Local-only behaviour
 
-Planner date, strategy, doubts, mock sessions and attempt history are stored in `localStorage` on the device. Nothing is sent to a server. Ask Doubt is a local note form, not a connected answering service.
+Planner date, strategy, doubts, mock sessions and attempt history are stored in `localStorage` on the device. Ask Doubt is a local note form, not a connected answering service. Signed-out visitors are guests and are capped as described above.
 
 ## Verification
 
@@ -129,6 +177,13 @@ The delivered build was tested with Playwright for:
 - IIMB negative marking, JIPMAT section switching, practice drills
 - Offline standalone `index.html` with embedded fonts, artwork and data
 - v2 data audit: 530 questions, 6 papers, 12 drills, no duplicate options, no duplicate exact questions, balanced MCQ answer positions
+
+Accounts are checked on every pull request by `tools/accounts_probe.js` (43
+checks: boot, caps, progress maths, the legal pages, and that no secret key or
+third-party script reached the build) and `tools/gate_flow_probe.js` (17 checks
+that click the real UI through the whole guest journey). CI also parses the
+Supabase migration with a PostgreSQL grammar and greps the finished page for
+service-role keys.
 
 ### Question-bank audit
 

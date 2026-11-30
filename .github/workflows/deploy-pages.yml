@@ -44,10 +44,28 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Accounts are enabled by injecting the PUBLIC Supabase credentials at
+      # build time. Only the publishable (anon) key is ever used here — it is
+      # safe in a browser and every table is protected by RLS. If the secrets
+      # are not configured the build still succeeds and the site runs in
+      # local-only mode, so a missing secret can never break the deployment.
+      - name: Build with account credentials
+        env:
+          ORBIT_SUPABASE_URL: ${{ secrets.ORBIT_SUPABASE_URL }}
+          ORBIT_SUPABASE_KEY: ${{ secrets.ORBIT_SUPABASE_KEY }}
+        run: python3 build.py
+
       - name: Refuse to publish a stale build
         run: |
-          python3 build.py
+          # Rebuild without credentials so the output is byte-comparable with
+          # the committed file, which never contains real keys.
+          ORBIT_SUPABASE_URL= ORBIT_SUPABASE_KEY= python3 build.py
           git diff --exit-code index.html
+          # Then rebuild for publication.
+          python3 build.py
+        env:
+          ORBIT_SUPABASE_URL: ${{ secrets.ORBIT_SUPABASE_URL }}
+          ORBIT_SUPABASE_KEY: ${{ secrets.ORBIT_SUPABASE_KEY }}
 
       - name: Assemble the publish folder (app only)
         run: |
