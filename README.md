@@ -29,11 +29,15 @@ The Mock card opens a local mock library with:
   - IIM Bangalore UG — 60 questions, 135 minutes
   - IIM Kozhikode BMS — 100 questions, 120 minutes, 300 marks
   - IIM Bangalore BBA DBE — 60 questions, 90 minutes, 60 marks
-- **Practice shelf — 58 sets, 1,520 questions**, grouped by area
+- **Practice shelf — 74 topic sets, 1,893 questions**, grouped by area
   - QA: Arithmetic (16 sectional + 1 drill), Algebra (15 + 1), Geometry (16), Number System (1), Modern Maths (1) = 51 sets
   - VARC: 4 topic drills · LRDI: 3 topic drills
   - Each set opens in the practice runner, which handles both MCQ and numeric short answers
-- **Mock → Sectional** — four exam sections as cards (QA / VARC / RC / LRDI), each stating its format and linking into Practice where the papers live
+- **Mock → Sectional** — four exam sections (QA / VARC / RC / LRDI). The QA tab lists the six
+  **short-answer sectionals**: 15 numeric answers, 60 marks, 45 minutes, +4 with no negative
+  marking, answered on an on-screen number pad exactly as in the real Indore SA block. Every
+  paper draws 3 questions from each of number system, algebra, geometry, arithmetic and modern
+  maths. Sections without papers still state where their drills live and link into Practice
 - **Newest addition:** IPMAT Indore Mixed Mock 04 — 90 newly authored mixed-difficulty items
 - Fixed paper blueprints; no random easy-template sampling
 - Section-locked timers for Indore, Rohtak, IIMB UG and IIMK BMS
@@ -80,7 +84,7 @@ Official pattern sources are linked inside the mock library.
 - `tools/hard_lr.py` — logical-reasoning sets and standalone items.
 - `tools/hard_verbal.py`, `tools/verbal_data.py` — dense RC passages and verbal items.
 - `tools/hard_ga.py` — conceptual general-awareness items for DBE.
-- `src/mocks.js` — mock catalogue, CBT runner, scoring, resume and results.
+- `src/mocks.js` — mock catalogue, CBT runner, number-pad short answers, scoring, resume and results.
 - `src/app.js` — homepage, planner, dialogs, placeholders and mock entry point.
 - `src/styles.css` — homepage styling plus mock-library/CBT styling.
 - `build.py` — embeds fonts, illustration, data and scripts into `index.html`.
@@ -271,3 +275,24 @@ silently diverge from the keyed answer.
 
 Run `tools/apply_fixes.py --dry-run` first; it validates every MCQ (four
 distinct options, key in range) and refuses to write while problems remain.
+
+## Short-answer sectionals
+
+The six `IPMAT Indore — SA Sectional` papers reproduce the 15-question short-answer block that
+opens the real Indore paper (60 marks, 45 minutes, no negative marking). They are generated, not
+hand-written:
+
+- `tools/new_topics/sa_recipes.py` — 25 exam-style recipes across five families. Every key is
+  computed and must be a plain positive integer, because the exam keypad only accepts digits.
+- `tools/new_topics/sa_papers.py` — the fixed rotation: three recipes per family, per paper.
+  The blueprint is identical across papers; the content rotates.
+- `tools/new_topics/add_sa_papers.py` — writes the papers into `src/mock-data.js` and refuses to
+  write unless every gate passes (`--check` verifies the committed state).
+- `tools/new_topics/verify_sa.py` — recomputes all 90 keys by an independent route.
+- `tools/sa_exam_probe.js` — asserts the exam interface: number pad, no candidate name, +4/0.
+
+```bash
+python3 tools/new_topics/add_sa_papers.py --check   # uniqueness, integer keys, four tiers
+python3 tools/new_topics/verify_sa.py               # independent recomputation of every key
+node tools/sa_exam_probe.js                         # the exam interface itself
+```

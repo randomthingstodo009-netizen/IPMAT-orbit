@@ -256,13 +256,38 @@ const overlayButton = (re) => {
   check('four exam sections offered', sectionTabs.join(',') === 'QA,VARC,RC,LRDI', sectionTabs.join(','));
   const sectionCard = body().querySelector('.mx-card-section');
   check('section card renders', !!sectionCard);
-  check('section card says papers live under Practice', /Practice →/.test(text(sectionCard)),
+  // QA now has real papers, so the tab lists them instead of pointing at
+  // Practice. The card must name the short-answer block and the papers must be
+  // startable from here.
+  check('section card describes the SA block', /short-answer block/i.test(text(sectionCard)),
     sectionCard ? text(sectionCard).slice(0, 90) : '<no card>');
-  const toPractice = sectionCard && buttonByText(sectionCard, /Open Practice/);
-  check('section card links to Practice', !!toPractice);
+  const saCards = Array.from(body().querySelectorAll('.mx-card'))
+    .filter((c) => /SA Sectional/i.test(text(c)));
+  check('six SA sectionals listed', saCards.length === 6, String(saCards.length));
+  const startSa = saCards.length && buttonByText(saCards[0], /Start paper/);
+  check('SA paper can be started', !!startSa);
+  click(startSa);
+  await wait(60);
+  check('SA instructions shown', /INSTRUCTIONS/i.test(text(document.querySelector('#mock-dialog-eyebrow'))),
+    text(document.querySelector('#mock-dialog-eyebrow')));
+  const saRows = body().querySelectorAll('.mx-table tbody tr');
+  check('instructions list the single SA section', saRows.length === 1, String(saRows.length));
+  check('SA section is 15 questions for 60 marks',
+    /15/.test(text(saRows[0])) && /60/.test(text(saRows[0])), text(saRows[0]));
+  // A stream with no papers still explains where the drills live.
+  click(buttonByText(body(), /Back to catalogue/i));
+  await wait(60);
+  const lrdiTab = Array.from(body().querySelectorAll('.mx-stream-tab'))
+    .find((b) => /LRDI/.test(text(b)));
+  click(lrdiTab);
+  await wait(60);
+  const lrdiCard = body().querySelector('.mx-card-section');
+  check('empty stream points to Practice', /Practice →/.test(text(lrdiCard)),
+    lrdiCard ? text(lrdiCard).slice(0, 90) : '<no card>');
+  const toPractice = lrdiCard && buttonByText(lrdiCard, /Open Practice/);
+  check('empty stream links to Practice', !!toPractice);
   click(toPractice);
   await wait(60);
-  // The link closes the mock dialog and opens the practice one, so read that body.
   const practiceBody = document.querySelector('#content-dialog-body');
   check('link opens the practice shelf', practiceBody.querySelectorAll('.practice-set').length > 0,
     String(practiceBody.querySelectorAll('.practice-set').length) + ' sets in the practice dialog');

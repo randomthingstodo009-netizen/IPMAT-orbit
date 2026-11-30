@@ -32,11 +32,15 @@ setTimeout(()=>{
   const body=$('#content-dialog-body');
   const heads=[...body.querySelectorAll('.practice-group-head h3')].map(h=>h.textContent.trim());
   console.log('   QA groups:', heads);
-  ok('QA shows 5 area groups', heads.length===5, heads);
+  ok('QA shows 6 groups (5 areas + SA sectionals)', heads.length===6, heads);
   ok('groups are the named areas', ['Arithmetic','Algebra','Geometry','Number System','Modern Maths'].every(a=>heads.includes(a)), heads);
+  ok('SA sectionals group is present', heads.includes('SA sectionals'), heads);
   const cards=[...body.querySelectorAll('.practice-set')];
   console.log('   QA set cards:', cards.length);
-  ok('QA has 63 set cards', cards.length===63, cards.length);
+  ok('QA has 69 set cards', cards.length===69, cards.length);
+  // The six SA sectionals must be reachable from the Practice shelf too.
+  const saCards=cards.filter(c=>/SA Sectional/i.test(c.textContent));
+  ok('six SA sectional cards on the shelf', saCards.length===6, String(saCards.length));
   ok('sectional cards labelled', body.textContent.includes('Sectional'));
   // the twelve new topic sets must behave exactly like the older ones
   const newCard = [...body.querySelectorAll('.practice-set')]
@@ -69,8 +73,9 @@ setTimeout(()=>{
   }
   ok('drill cards labelled', body.textContent.includes('Drill'));
 
-  // open a sectional set
-  const secCard=[...body.querySelectorAll('.practice-set')].find(c=>/Sectional/.test(c.textContent));
+  // open a sectional set (the 30-question MCQ+SA papers, not the new SA block)
+  const secCard=[...body.querySelectorAll('.practice-set')]
+    .find(c=>/Sectional/.test(c.textContent) && !/SA Sectional/i.test(c.textContent));
   console.log('   opening:', secCard.querySelector('.practice-set-title').textContent);
   secCard.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   ok('runner opened', !!$('#content-dialog-body .question-options'));
@@ -80,8 +85,13 @@ setTimeout(()=>{
   const back=[...$('#content-dialog-body').querySelectorAll('button')].find(b=>/All QA practice/.test(b.textContent));
   ok('back link present', !!back);
   back.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  ok('back returns to shelf', $('#content-dialog-body').querySelectorAll('.practice-set').length===63,
+  // 63 topic drills + the 6 new SA sectionals, which sit in their own group.
+  ok('back returns to shelf', $('#content-dialog-body').querySelectorAll('.practice-set').length===69,
      $('#content-dialog-body').querySelectorAll('.practice-set').length);
+  ok('shelf has the SA sectional group',
+     [...$('#content-dialog-body').querySelectorAll('.practice-group-head h3')]
+       .some(h => /SA sectionals/i.test(h.textContent)),
+     [...$('#content-dialog-body').querySelectorAll('.practice-group-head h3')].map(h=>h.textContent));
 
   // VARC + LRDI still work
   d.querySelector('[data-mode=practice][data-subject=VARC]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
@@ -102,20 +112,27 @@ setTimeout(()=>{
   console.log('   section tabs:', tabs);
   ok('4 section tabs', tabs.length===4, tabs);
   ok('tabs are QA/VARC/RC/LRDI', /QA/.test(tabs[0])&&/VARC/.test(tabs[1])&&/RC/.test(tabs[2])&&/LRDI/.test(tabs[3]), tabs);
+  // QA now has real papers, so it renders the intro card plus one card per paper.
   ok('section card rendered', mbody.querySelectorAll('.mx-card-section').length===1);
-  const cardText=mbody.querySelector('.mx-card-section').textContent;
-  console.log('   card:', cardText.replace(/\s+/g,' ').slice(0,150));
-  ok('card says in progress', /In progress/.test(cardText), cardText.slice(0,80));
-  ok('card points to Practice', /Practice → QA/.test(cardText), cardText.slice(0,200));
-  ok('area chips present', mbody.querySelectorAll('.mx-area-chip').length>=4);
+  const cardText=mbody.querySelector('.mx-card-section').textContent.replace(/\s+/g,' ');
+  console.log('   card:', cardText.slice(0,150));
+  ok('card announces the SA block', /short-answer block/i.test(cardText), cardText.slice(0,150));
+  const papers=[...mbody.querySelectorAll('.mx-card')].filter(c=>/SA SECTIONAL|SA Sectional/i.test(c.textContent));
+  ok('six SA sectionals listed', papers.length===6, String(papers.length));
+  ok('each paper card shows the fixed mix',
+     papers.every(c=>/Number System 3.*Algebra 3.*Geometry 3.*Arithmetic 3.*Modern Maths 3/.test(c.textContent)));
+  ok('paper cards say no negative marking',
+     papers.every(c=>/no negative/i.test(c.textContent)));
 
-  // clicking through to Practice
-  const go=[...mbody.querySelectorAll('button')].find(b=>/Open Practice/.test(b.textContent));
-  ok('open-practice button', !!go);
-  go.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  ok('practice dialog opened from sectional', !!$('#content-dialog').getAttribute('open')||!!$('#content-dialog').open);
-  ok('lands on QA shelf', $('#content-dialog-body').querySelectorAll('.practice-set').length===63,
-     $('#content-dialog-body').querySelectorAll('.practice-set').length);
+  // Starting one reaches the instructions screen with the 15-question table.
+  const startBtn=[...papers[0].querySelectorAll('button')].find(b=>/Start paper/i.test(b.textContent));
+  ok('paper has a start button', !!startBtn);
+  startBtn.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok('instructions shown', /INSTRUCTIONS/i.test(t('#mock-dialog-eyebrow')), t('#mock-dialog-eyebrow'));
+  const rows=[...mbody.querySelectorAll('.mx-table tbody tr')];
+  ok('instructions list one SA section', rows.length===1, String(rows.length));
+  ok('section is 15 short answers', /15/.test(rows[0].textContent)&&/Short answer/i.test(rows[0].textContent), rows[0].textContent);
+  ok('section is worth 60 marks', /60/.test(rows[0].textContent), rows[0].textContent);
 
   console.log('\n'+(fail.length?'FAILURES: '+fail.join(', '):'ALL CHECKS PASSED'));
   process.exit(fail.length?1:0);
