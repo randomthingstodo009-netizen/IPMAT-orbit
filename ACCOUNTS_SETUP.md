@@ -116,8 +116,10 @@ After that, `python3 build.py` produces a page with accounts live.
 `vercel.json` is already committed, so this is mostly clicking:
 
 1. <https://vercel.com/new> → import `randomthingstodo009-netizen/IPMAT-orbit`.
-2. Framework preset: **Other**. Build command and output directory are read
-   from `vercel.json` (`python3 build.py` → `.`).
+2. Framework preset: **Other**. The build command and output directory come
+   from `vercel.json` — it builds with `python3 build.py` and publishes only
+   `_site/index.html`, never the repository root (which would expose `src/`,
+   `tools/` and the migration to anyone with the URL).
 3. Add the two environment variables from Step 5.
 4. Deploy. Every pull request then gets its own preview URL automatically.
 
