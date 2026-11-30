@@ -35,3 +35,6 @@ go.work.sum
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Vercel static output (built from index.html, never committed)
+_site/

@@ -1,0 +1,26 @@
+/* ---------------------------------------------------------------------------
+   Public runtime configuration.
+
+   These two values are SAFE TO PUBLISH. The "publishable" (anon) key is the
+   browser-side key by design: it identifies the project and nothing else.
+   Every table is guarded by Row Level Security, so this key on its own can
+   only ever read or write the signed-in student's own rows.
+
+   NEVER put a service-role / secret key in this file, in index.html, or
+   anywhere that reaches a browser. Service keys bypass RLS entirely.
+
+   While the placeholders are still here the app runs in "local only" mode:
+   guests get their capped trial, the sign-in screen explains that accounts
+   are not switched on yet, and nothing is sent to any server.
+   --------------------------------------------------------------------------- */
+window.ORBIT_CONFIG = {
+  supabaseUrl: '__SUPABASE_URL__',
+  supabaseKey: '__SUPABASE_PUBLISHABLE_KEY__',
+  // Shown in the footer and on the legal pages. Change if you register a
+  // different trading name or need a different contact address.
+  legal: {
+    productName: 'Orbit',
+    contactEmail: 'orbit.ipmat@gmail.com',
+    jurisdiction: 'India'
+  }
+};

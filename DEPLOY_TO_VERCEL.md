@@ -1,6 +1,8 @@
 # Put Orbit live on Vercel (static site)
 
-This build is a self-contained static app. It does not currently use Supabase, so no Supabase URL/key or database setup is needed just to publish it.
+This build is a self-contained static app. It can be published with no backend at all; accounts are optional and are covered separately in [`ACCOUNTS_SETUP.md`](ACCOUNTS_SETUP.md).
+
+> **Shortcut:** `vercel.json` is committed, so importing the repository at <https://vercel.com/new> is enough — the build command (`python3 build.py`) and output directory are already configured, and every pull request gets a preview URL.
 
 ## One-time setup
 
@@ -17,4 +19,6 @@ A change made in this Arena workspace does not automatically sync to GitHub or V
 
 ## Supabase
 
-Supabase is optional for this current build. Add it only if you want backend features such as accounts, shared progress across devices, or cloud-saved results. Do not put a Supabase secret/service-role key in a browser app; browser code must only use a publishable/anon key with Row Level Security configured.
+Supabase powers optional accounts and cross-device progress. Follow [`ACCOUNTS_SETUP.md`](ACCOUNTS_SETUP.md) for the full sequence (project in Mumbai, run the migration, enable Google/GitHub/Facebook, set redirect URLs, add the two public environment variables).
+
+Do not put a Supabase secret/service-role key in a browser app. Only the publishable (anon) key may ship, and Row Level Security protects the tables — `build.py` now refuses to build if it detects a service-role or `sb_secret_` key.

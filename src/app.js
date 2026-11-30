@@ -252,6 +252,9 @@
     if (!totalSets) return;
 
     const loadSet = (group, set) => {
+      // Guests get a capped number of sets; signed-in students are unlimited.
+      const accounts = window.ORBIT_ACCOUNTS;
+      if (accounts && !accounts.allowAttempt('practice', set.id || set.title)) return;
       root.replaceChildren();
       $('#content-dialog-eyebrow').textContent = 'PRACTICE / ' + subject + ' / ' + group.title.toUpperCase();
       $('#content-dialog-title').textContent = set.title;
@@ -263,7 +266,7 @@
       back.style.marginTop = '0';
       back.addEventListener('click', () => showContent('practice', subject));
       root.append(back);
-      renderQuestionRunner(root, set.entries, set.title);
+      renderQuestionRunner(root, set.entries, set.title, null, { id: set.id || set.title, area: group.title });
       $('#content-dialog').scrollTop = 0;
     };
 
@@ -316,7 +319,10 @@
     const n = Number(t);
     return Number.isFinite(n) ? n : NaN;
   }
-  function renderQuestionRunner(root, entries, label, onFinish) {
+  function renderQuestionRunner(root, entries, label, onFinish, context) {
+    const SET_KEY = (context && context.id) || label;
+    const SET_AREA = (context && context.area) || '';
+    let finishedRecorded = false;
     const questions = entries.filter(validQuestion);
     if (!questions.length) { root.append(emptyState('practice', 'Practice content placeholder', 'No complete questions have been added to this set yet.')); return { score: () => 0, total: 0 }; }
     let index = 0, correct = 0, answered = false, choice = null, typed = '';
@@ -417,6 +423,24 @@
     function finish() {
       if (onFinish) { onFinish(correct, questions.length); return; }
       counter.textContent = label + ' complete';
+      // Persist the attempt so signed-in students see it in their progress,
+      // and so guest allowances are counted honestly.
+      const accounts = window.ORBIT_ACCOUNTS;
+      if (accounts && !finishedRecorded) {
+        finishedRecorded = true;
+        accounts.recordAttempt({
+          kind: 'practice',
+          refId: SET_KEY,
+          title: label,
+          area: SET_AREA,
+          correct,
+          total: questions.length,
+          accuracy: questions.length ? Math.round(correct / questions.length * 100) : 0,
+          score: correct,
+          maxScore: questions.length,
+          finishedAt: Date.now()
+        });
+      }
       card.replaceChildren(element('h3', '', 'A little progress, every day.'), element('p', '', 'You answered ' + correct + ' of ' + questions.length + ' questions correctly.'));
       controls.replaceChildren();
       const restart = element('button', 'solid-button', 'Practice again');

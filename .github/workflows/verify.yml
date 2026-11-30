@@ -51,5 +51,30 @@ jobs:
       - name: Sectional and practice probe
         run: node tools/sectional_probe.js
 
+      - name: Accounts, guest caps and progress
+        run: node tools/accounts_probe.js
+
+      - name: Guest gating journey
+        run: node tools/gate_flow_probe.js
+
+      - name: No secrets in a browser-bound build
+        run: |
+          set -e
+          # A service-role or secret key in the page would hand every visitor
+          # full database access. Fail loudly if one ever appears.
+          if grep -q 'service_role' index.html; then echo "service_role found in build"; exit 1; fi
+          if grep -qE 'sb_secret_[A-Za-z0-9]{8,}' index.html; then echo "sb_secret key found in build"; exit 1; fi
+          if grep -qE '<script[^>]+src="https?://' index.html; then echo "external script tag found"; exit 1; fi
+          echo "clean: no secrets, no third-party scripts"
+
+      - name: Supabase SQL parses
+        run: |
+          pip install --quiet pglast
+          python3 - <<'PY'
+          from pglast import parse_sql
+          sql = open("supabase/migrations/0001_accounts_and_progress.sql").read()
+          print(f"{len(parse_sql(sql))} statements parsed OK")
+          PY
+
       - name: Fresh papers still unique and fully explained
         run: python3 tools/fresh_papers/add_papers.py --check

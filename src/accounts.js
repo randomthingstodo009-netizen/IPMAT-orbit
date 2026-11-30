@@ -1,0 +1,482 @@
+/* ============================================================================
+   Orbit — accounts UI, guest gating and the progress view.
+
+   Loaded last so the rest of the app is already on the page. It reads
+   window.ORBIT_AUTH (src/auth.js) and does three jobs:
+
+     1. keeps the header button and the guest banner in sync with the session
+     2. decides whether a guest may start another mock / practice set
+     3. renders the progress panel and the legal pages
+
+   No personal data is ever written into the DOM from an untrusted source:
+   everything user-supplied goes through textContent, never innerHTML.
+   ========================================================================== */
+(() => {
+  'use strict';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const auth = window.ORBIT_AUTH;
+  const config = window.ORBIT_CONFIG || {};
+  const legal = config.legal || {};
+
+  if (!auth) return;
+
+  function node(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined && text !== null) el.textContent = text;
+    return el;
+  }
+
+  function icon(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.classList.add('icon');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#i-' + name);
+    svg.append(use);
+    return svg;
+  }
+
+  function openDialog(dialog) {
+    if (!dialog) return;
+    $$('dialog[open]').forEach(d => d.close());
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
+  $$('dialog').forEach(dialog => {
+    $$('.close-dialog', dialog).forEach(btn => btn.addEventListener('click', () => dialog.close()));
+    dialog.addEventListener('close', () => {
+      if (!$('dialog[open]')) document.body.style.overflow = '';
+    });
+  });
+
+  let toastTimer;
+  function toast(message) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('visible'), 3600);
+  }
+
+  /* ---------------------------------------------------------------------
+     Sign-in dialog
+     --------------------------------------------------------------------- */
+
+  function setNotice(text, isError) {
+    const box = $('#auth-notice');
+    if (!box) return;
+    if (!text) { box.hidden = true; box.textContent = ''; return; }
+    box.hidden = false;
+    box.textContent = text;
+    box.classList.toggle('error', !!isError);
+  }
+
+  function renderAuthDialog() {
+    const signedIn = auth.isSignedIn();
+    $('#auth-providers').hidden = signedIn;
+    $('#auth-divider').hidden = signedIn;
+    $('#auth-email-form').hidden = signedIn;
+    $('#auth-signedin').hidden = !signedIn;
+    $('#auth-continue-guest').parentElement.hidden = signedIn;
+    $('.auth-terms').hidden = signedIn;
+    setNotice('');
+
+    if (signedIn) {
+      const name = auth.displayName(auth.snapshot().session, auth.snapshot().profile);
+      $('#auth-title').textContent = 'You’re signed in';
+      $('#auth-sub').textContent = 'Your scores and accuracy are saved to this account.';
+      $('#auth-signedin-name').textContent = 'Hi, ' + name + '.';
+      return;
+    }
+
+    $('#auth-title').textContent = 'Save your progress';
+    $('#auth-sub').textContent = 'Create a free account and your scores, accuracy and improvement stay with you on every device.';
+
+    const providers = $$('.auth-provider');
+    providers.forEach(btn => { btn.disabled = false; });
+    $('#auth-email-submit').disabled = false;
+
+    if (!auth.configured) {
+      setNotice(
+        'Accounts aren’t switched on in this build yet, so sign-in is unavailable. ' +
+        'Everything you do still works offline. Try one mock and three practice sets as a guest in the meantime.',
+        false
+      );
+      providers.forEach(btn => { btn.disabled = true; });
+      $('#auth-email-submit').disabled = true;
+    }
+  }
+
+  function showAuth() {
+    renderAuthDialog();
+    openDialog($('#auth-dialog'));
+  }
+
+  $$('[data-provider]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const provider = btn.dataset.provider;
+      btn.disabled = true;
+      setNotice('Opening ' + provider + '…', false);
+      const res = await auth.signInWithProvider(provider);
+      if (!res.ok) {
+        btn.disabled = false;
+        setNotice(
+          'Could not start ' + provider + ' sign-in. ' + (res.error || '') +
+          ' This usually means the provider is not enabled for this project yet.',
+          true
+        );
+      }
+    });
+  });
+
+  $('#auth-email-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const input = $('#auth-email');
+    const error = $('#auth-email-error');
+    const submit = $('#auth-email-submit');
+    const email = input.value.trim();
+    error.textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      error.textContent = 'Enter a valid email address.';
+      input.focus();
+      return;
+    }
+    submit.disabled = true;
+    setNotice('Sending your link…', false);
+    const res = await auth.signInWithEmail(email);
+    if (res.ok) {
+      setNotice('Check your inbox — the link signs you in on this device. It can take a minute to arrive; look in spam if it doesn’t.', false);
+      toast('Sign-in link sent. Check your email.');
+    } else {
+      submit.disabled = false;
+      setNotice('Could not send the link. ' + (res.error || ''), true);
+    }
+  });
+
+  $('#auth-signout').addEventListener('click', async () => {
+    await auth.signOut();
+    $('#auth-dialog').close();
+    toast('Signed out. You’re browsing as a guest.');
+  });
+
+  $('#auth-view-progress').addEventListener('click', () => {
+    $('#auth-dialog').close();
+    showProgress();
+  });
+
+  $('#auth-continue-guest').addEventListener('click', () => {
+    $('#auth-dialog').close();
+  });
+
+  /* ---------------------------------------------------------------------
+     Progress panel
+     --------------------------------------------------------------------- */
+
+  function fmtDate(ms) {
+    if (!ms) return '';
+    try {
+      return new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+    } catch { return ''; }
+  }
+
+  function showProgress() {
+    const body = $('#progress-body');
+    body.replaceChildren();
+    const stats = auth.summary();
+    const signedIn = auth.isSignedIn();
+
+    $('#progress-title').textContent = signedIn ? 'Your progress' : 'Guest progress';
+    $('#progress-subtitle').textContent = signedIn
+      ? 'Every mock and practice set, saved to your account.'
+      : 'This browser only. Create an account to keep it for good.';
+
+    if (!auth.attempts.length) {
+      const empty = node('div', 'progress-empty');
+      empty.append(node('strong', '', 'Nothing recorded yet.'));
+      empty.append(node('p', '', 'Finish a mock or a practice set and it will appear here.'));
+      body.append(empty);
+      openDialog($('#progress-dialog'));
+      return;
+    }
+
+    const grid = node('div', 'progress-stats');
+    const cells = [
+      [stats.bestMock === null ? '—' : stats.bestMock + '%', 'Best mock'],
+      [stats.accuracy === null ? '—' : stats.accuracy + '%', 'Avg accuracy'],
+      [String(stats.attempts), 'Attempts']
+    ];
+    cells.forEach(([value, label]) => {
+      const cell = node('div', 'progress-stat');
+      cell.append(node('div', 'progress-stat-value', value), node('div', 'progress-stat-label', label));
+      grid.append(cell);
+    });
+    body.append(grid);
+
+    if (stats.trend !== null) {
+      const trend = node('div', 'progress-trend' + (stats.trend < 0 ? ' down' : ''));
+      trend.append(icon(stats.trend < 0 ? 'close' : 'trend'));
+      trend.append(document.createTextNode(
+        stats.trend === 0
+          ? 'Holding steady across your recent mocks.'
+          : stats.trend > 0
+            ? `Up ${stats.trend} points on your recent mocks. Keep going.`
+            : `Down ${Math.abs(stats.trend)} points recently — worth a look at where the marks went.`
+      ));
+      body.append(trend);
+    }
+
+    const mockScores = auth.attempts.filter(a => a.kind === 'mock' && a.maxScore > 0).slice(0, 12).reverse();
+    if (mockScores.length > 1) {
+      const chart = node('div', 'progress-chart');
+      const head = node('div', 'progress-chart-head');
+      head.append(node('span', '', 'Mock score trend'), node('span', '', 'oldest → newest'));
+      chart.append(head);
+      const bars = node('div', 'progress-bars');
+      const peak = Math.max(...mockScores.map(a => a.score / a.maxScore), 0.01);
+      mockScores.forEach(a => {
+        const pct = Math.round((a.score / a.maxScore) * 100);
+        const bar = node('div', 'progress-bar');
+        bar.style.height = Math.max(4, Math.round(((a.score / a.maxScore) / peak) * 100)) + '%';
+        bar.title = `${a.title} — ${pct}%`;
+        bars.append(bar);
+      });
+      chart.append(bars);
+      body.append(chart);
+    }
+
+    const list = node('div', 'progress-list');
+    auth.attempts.slice(0, 40).forEach(a => {
+      const row = node('div', 'progress-row');
+      const left = node('div');
+      left.append(node('div', 'progress-row-title', a.title || (a.kind === 'mock' ? 'Mock paper' : 'Practice set')));
+      const parts = [];
+      if (a.kind === 'practice') parts.push('Practice');
+      if (a.area) parts.push(a.area);
+      parts.push(fmtDate(a.finishedAt));
+      if (a.total) parts.push(a.correct + '/' + a.total + ' correct');
+      left.append(node('div', 'progress-row-meta', parts.filter(Boolean).join(' · ')));
+      const right = node('div', 'progress-row-score');
+      if (a.kind === 'mock' && a.maxScore > 0) {
+        right.append(document.createTextNode(Math.round((a.score / a.maxScore) * 100) + '%'));
+        right.append(node('small', '', a.accuracy + '% acc'));
+      } else {
+        right.append(document.createTextNode(a.accuracy + '%'));
+        right.append(node('small', '', 'accuracy'));
+      }
+      row.append(left, right);
+      list.append(row);
+    });
+    body.append(list);
+
+    if (!signedIn) {
+      const locked = node('div', 'progress-locked');
+      locked.append(node('strong', '', 'This is saved in this browser only. '));
+      locked.append(document.createTextNode('Clearing your browser data erases it. A free account keeps every attempt, syncs across devices, and unlocks all 14 mocks.'));
+      const cta = node('button', 'solid-button', 'Create a free account');
+      cta.type = 'button';
+      cta.addEventListener('click', () => { $('#progress-dialog').close(); showAuth(); });
+      locked.append(cta);
+      body.append(locked);
+    }
+
+    openDialog($('#progress-dialog'));
+  }
+
+  /* ---------------------------------------------------------------------
+     Header + guest banner
+     --------------------------------------------------------------------- */
+
+  function paint() {
+    const snap = auth.snapshot();
+    const signedIn = auth.isSignedIn();
+    const avatar = $('#account-avatar');
+    const label = $('#account-label');
+    const button = $('#account-button');
+
+    if (signedIn) {
+      const name = auth.displayName(snap.session, snap.profile);
+      label.textContent = name;
+      button.setAttribute('aria-label', 'Account: ' + name);
+      avatar.classList.add('signed-in');
+      avatar.replaceChildren();
+      const url = auth.avatarUrl(snap.session);
+      if (url && /^https:\/\//.test(url)) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.referrerPolicy = 'no-referrer';
+        img.src = url;
+        img.addEventListener('error', () => {
+          avatar.replaceChildren(document.createTextNode(auth.shortLabel(name)));
+        });
+        avatar.append(img);
+      } else {
+        avatar.textContent = auth.shortLabel(name);
+      }
+    } else {
+      label.textContent = 'Sign in';
+      button.setAttribute('aria-label', 'Sign in or create an account');
+      avatar.classList.remove('signed-in');
+      avatar.replaceChildren(icon('user'));
+    }
+
+    const banner = $('#guest-banner');
+    // The banner is a gentle nudge, not a wall: once someone has dismissed it
+    // for this visit we leave them alone.
+    banner.hidden = signedIn || bannerDismissed;
+  }
+
+  let bannerDismissed = false;
+  $('#guest-banner-cta').addEventListener('click', () => {
+    bannerDismissed = true;
+    $('#guest-banner').hidden = true;
+    showAuth();
+  });
+  $('#account-button').addEventListener('click', showAuth);
+
+  auth.subscribe(paint);
+
+  /* ---------------------------------------------------------------------
+     Guest gating — used by app.js and mocks.js
+     --------------------------------------------------------------------- */
+
+  const GATE_COPY = {
+    mock: {
+      eyebrow: 'ONE MOCK, ON THE HOUSE',
+      title: 'That’s your guest mock.',
+      body: 'Guest mode includes one full-length paper. Create a free account to unlock all 14 mocks, keep every score, and watch your improvement over time.'
+    },
+    practice: {
+      eyebrow: 'NICE WORK SO FAR',
+      title: 'That’s three guest sets.',
+      body: 'You’ve used your three guest practice sets. Create a free account to open all 58 sets — 1,520 questions — and keep your streaks and accuracy.'
+    }
+  };
+
+  function showGate(kind, reason) {
+    const copy = GATE_COPY[kind] || GATE_COPY.practice;
+    $('#auth-title').textContent = copy.title;
+    $('#auth-sub').textContent = copy.body;
+    renderAuthDialog();
+    // renderAuthDialog resets the copy, so set it again afterwards.
+    $('#auth-title').textContent = copy.title;
+    $('#auth-sub').textContent = copy.body;
+    if (reason) setNotice(reason, false);
+    openDialog($('#auth-dialog'));
+  }
+
+  /* Returns true when the attempt may go ahead. */
+  function allowAttempt(kind, refId) {
+    const verdict = auth.canStart(kind, refId);
+    if (verdict.allowed) {
+      if (!auth.isSignedIn() && verdict.used + 1 >= verdict.limit) {
+        toast(kind === 'mock'
+          ? 'This is your guest mock. Sign in next time to keep your scores.'
+          : 'That’s your last guest practice set. Sign in to keep going.');
+      }
+      return true;
+    }
+    showGate(kind, verdict.reason);
+    return false;
+  }
+
+  /* ---------------------------------------------------------------------
+     Legal pages
+     --------------------------------------------------------------------- */
+
+  const LEGAL = {
+    terms: {
+      title: 'Terms of Use',
+      sections: [
+        ['Who we are', `${legal.productName || 'Orbit'} is a free study companion for IPMAT preparation. It is an independent project and is not affiliated with, endorsed by, or connected to any Indian Institute of Management or to the official IPMAT conducting body.`],
+        ['Using the site', 'You may use Orbit for your own personal exam preparation. Please do not attempt to copy the question bank for commercial use, scrape the site at volume, interfere with other students’ accounts, or try to access data that is not yours.'],
+        ['Your account', 'You are responsible for the sign-in method you choose (Google, GitHub, Facebook or an email link) and for keeping access to that account secure. You may stop using the service and ask for your account to be deleted at any time.'],
+        ['Practice scores are not predictions', 'Questions and mock papers are written to mirror the style and difficulty of the real exam, but they are original material. Percentile equivalents and any score comparisons are indicative only and are not a forecast of your actual result.'],
+        ['Availability', 'Orbit is provided as-is, free of charge, without warranty. Features may change, and the service may be unavailable while it is being updated.'],
+        ['Changes to these terms', 'If these terms change materially we will note it on this page. Continuing to use the site after a change means you accept the updated terms.']
+      ]
+    },
+    privacy: {
+      title: 'Privacy Policy',
+      short: 'What we store, why, and how to get it removed.',
+      sections: [
+        ['What we store', 'If you create an account we store: the identifier and email address your sign-in provider shares with us, your display name and avatar URL if you have one, and your study records — which paper or set you attempted, your score, accuracy, time taken and when you finished. That is all.'],
+        ['What we do not store', 'We do not ask for your phone number, address, date of birth, payment details, exam registration number or any government identifier. We do not run advertising trackers, and we do not sell or rent data to anyone.'],
+        ['Why we store it', 'Only to show you your own progress, and to keep your history if you switch devices. Your data is not used to train models, build profiles, or target you with advertising.'],
+        ['How it is protected', 'Sign-in is handled by Supabase Auth. Every database table enforces Row Level Security, which means the browser can only read and write rows that belong to the signed-in user — the public key embedded in the page cannot be used to read anyone else’s records. Passwords are never handled by Orbit: with an email link, no password exists at all.'],
+        ['Cookies and local storage', 'We use browser storage to keep you signed in and to remember small preferences such as your exam date. As a guest, your attempts stay in this browser only. We set no advertising or third-party analytics cookies.'],
+        ['Your rights', `You can request a copy of your data or ask for your account and all its records to be deleted by emailing ${legal.contactEmail || 'the address in the footer'}. Deletion removes your profile and every attempt tied to it.`],
+        ['Where your data lives', 'Account and progress data is stored in Supabase infrastructure hosted in the Mumbai region. Sign-in providers process your authentication in their own systems under their own privacy policies.'],
+        ['Children', 'Orbit is intended for students preparing for an entrance examination after Class 12. If you are under 18, please use it with a parent or guardian’s awareness.']
+      ]
+    }
+  };
+
+  function showLegal(which) {
+    const doc = LEGAL[which];
+    if (!doc) return;
+    $('#legal-title').textContent = doc.title;
+    const body = $('#legal-body');
+    body.replaceChildren();
+    doc.sections.forEach(([heading, text]) => {
+      body.append(node('h3', '', heading));
+      body.append(node('p', '', typeof text === 'function' ? text() : text));
+    });
+    const footnote = node('p');
+    footnote.style.marginTop = '1.25rem';
+    footnote.style.fontSize = '0.6875rem';
+    footnote.style.color = '#9aa28f';
+    footnote.textContent = 'Last updated ' + new Date().toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) +
+      '. Questions? ' + (legal.contactEmail || 'Get in touch') + '.';
+    body.append(footnote);
+    openDialog($('#legal-dialog'));
+  }
+
+  $$('[data-legal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if ($('#auth-dialog').open) $('#auth-dialog').close();
+      showLegal(btn.dataset.legal);
+    });
+  });
+
+  /* ---------------------------------------------------------------------
+     Public surface used by the rest of the app
+     --------------------------------------------------------------------- */
+
+  window.ORBIT_ACCOUNTS = {
+    allowAttempt,
+    showAuth,
+    showProgress,
+    recordAttempt: attempt => auth.recordAttempt(attempt),
+    isSignedIn: () => auth.isSignedIn(),
+    toast
+  };
+
+  /* ---------------------------------------------------------------------
+     Boot
+     --------------------------------------------------------------------- */
+
+  paint();
+  auth.init().then(() => {
+    paint();
+    // A friendly confirmation after returning from an OAuth redirect.
+    if (auth.isSignedIn()) {
+      const key = 'orbit.justSignedIn';
+      try {
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, '1');
+          toast('Signed in. Your progress is now being saved.');
+        }
+      } catch {}
+    }
+  });
+
+  // Surface the progress panel with the keyboard shortcut-ish footer link if
+  // one is added later; also expose it for the mock results screen.
+  document.addEventListener('orbit:show-progress', showProgress);
+})();

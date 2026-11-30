@@ -407,7 +407,13 @@ window.initOrbitMocks = function (deps) {
     const cb = h('input'); cb.type = 'checkbox'; cb.id = 'mx-agree';
     label.append(cb, h('span', '', 'I have read the instructions and understand the marking scheme.'));
     body.append(label);
-    const start = btn('Begin test', 'solid-button', () => beginPaper(paper));
+    const start = btn('Begin test', 'solid-button', () => {
+      // A guest may sit one full paper. allowAttempt() opens the sign-in
+      // dialog and returns false once that allowance is used.
+      const accounts = window.ORBIT_ACCOUNTS;
+      if (accounts && !accounts.allowAttempt('mock', paper.id)) return;
+      beginPaper(paper);
+    });
     start.disabled = true;
     cb.addEventListener('change', () => { start.disabled = !cb.checked; });
     const row = h('div', 'mx-row'); row.append(start);
@@ -871,6 +877,23 @@ window.initOrbitMocks = function (deps) {
     const result = computeResult(paper);
     result.autoSubmitted = !!auto;
     saveAttempt(result);
+    // Mirror the attempt into the account/progress layer (local + cloud).
+    const accounts = window.ORBIT_ACCOUNTS;
+    if (accounts) {
+      accounts.recordAttempt({
+        kind: 'mock',
+        refId: result.paperId,
+        title: result.title,
+        area: 'Mock',
+        correct: result.correct,
+        total: result.correct + result.wrong + result.unattempted,
+        score: result.score,
+        maxScore: result.maxScore,
+        accuracy: result.accuracy,
+        seconds: Math.round(((result.finishedAt || Date.now()) - (result.startedAt || Date.now())) / 1000),
+        finishedAt: result.finishedAt || Date.now()
+      });
+    }
     clearSession();
     stopTick();
     renderResult(result, paper);
