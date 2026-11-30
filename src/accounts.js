@@ -354,7 +354,7 @@
     practice: {
       eyebrow: 'NICE WORK SO FAR',
       title: 'That’s three guest sets.',
-      body: 'You’ve used your three guest practice sets. Create a free account to open all 58 sets — 1,520 questions — and keep your streaks and accuracy.'
+      body: 'You’ve used your three guest practice sets. Create a free account to open all 70 sets — 1,820 questions — and keep your streaks and accuracy.'
     }
   };
 

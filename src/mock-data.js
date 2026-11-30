@@ -50032,6 +50032,4446 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Assiduous and diligent are close enough to be interchangeable; an antonym question needs the other end of the scale.",
       "trap": "'Persistent' shares one component of the meaning and is often mistaken for the opposite simply because it sounds less positive."
+    },
+    "nsx-fac-m1-q01": {
+      "id": "nsx-fac-m1-q01",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many positive divisors of 2⁵ · 3³ · 5 are perfect squares?",
+      "options": [
+        "6",
+        "24",
+        "48",
+        "12"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: A divisor is a perfect square exactly when every exponent in its own prime factorisation is even.\nStep-by-Step Solution: A divisor looks like 2ᵃ3ᵇ5ᶜ with 0 ≤ a ≤ 5, 0 ≤ b ≤ 3, 0 ≤ c ≤ 1. For a square, a must be 0, 2 or 4 (3 ways), b must be 0 or 2 (2 ways), and c must be 0 (1 way). That gives 3 × 2 × 1 = 6.\nShortcut: Count only the even exponents: (⌊5/2⌋+1)(⌊3/2⌋+1)(⌊1/2⌋+1) = 3 × 2 × 1 = 6.\nExam Trap: 48 is the total number of divisors. Halving it gives 24, which works only when every prime has an odd exponent — here 3³ and 5¹ are odd but 2⁵ contributes three even choices, not two.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q02": {
+      "id": "nsx-fac-m1-q02",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many divisors of 2⁴ · 3⁴ · 5² are divisible by 60?",
+      "options": [
+        "30",
+        "36",
+        "24",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: A divisor is divisible by 60 = 2² · 3 · 5 only when its exponents are at least 2, 1 and 1 respectively.\nStep-by-Step Solution: Write the divisor as 2ᵃ3ᵇ5ᶜ with 0 ≤ a ≤ 4, 0 ≤ b ≤ 4, 0 ≤ c ≤ 2. The condition forces a ≥ 2, b ≥ 1, c ≥ 1. That leaves 3 choices for a, 4 for b and 2 for c: 3 × 4 × 2 = 24.\nShortcut: Subtract the excluded exponent values instead of listing divisors: (5−2)(5−1)(3−1) = 24.\nExam Trap: 36 comes from allowing c = 0, i.e. forgetting that 60 contains a factor of 5. 30 comes from also letting b = 0.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q03": {
+      "id": "nsx-fac-m1-q03",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many divisors of 3600 are perfect squares?",
+      "options": [
+        "45",
+        "12",
+        "8",
+        "16"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: A divisor is a square exactly when all its prime exponents are even.\nStep-by-Step Solution: 3600 = 2⁴ · 3² · 5². The exponent of 2 can be 0, 2 or 4 (3 ways), of 3 can be 0 or 2 (2 ways), of 5 can be 0 or 2 (2 ways). Total 3 × 2 × 2 = 12.\nShortcut: (4/2+1)(2/2+1)(2/2+1) = 3 × 2 × 2 = 12.\nExam Trap: 45 is the count of all divisors (5 × 3 × 3), not the squares. 8 drops one of the three primes, and 16 is 4 × 2 × 2 with the exponent of 2 miscounted.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q04": {
+      "id": "nsx-fac-m1-q04",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the smallest positive integer n for which n² has exactly 45 divisors?",
+      "options": [
+        "30",
+        "45",
+        "90",
+        "60"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: If n = 2ᵃ3ᵇ…, then n² = 2^{2a}3^{2b}…, so d(n²) = (2a+1)(2b+1)… and every factor is odd.\nStep-by-Step Solution: We need a product of odd numbers equal to 45 = 9 × 5 or 3 × 3 × 5. To keep n small, use the largest factor with the smallest prime: 45 = 9 × 5 gives 2a+1 = 9 and 2b+1 = 5, i.e. a = 4, b = 2. Then n = 2⁴ · 3² = 60.\nShortcut: Factor 45 into odd parts and assign the biggest part to the smallest prime: 9 with 2, 5 with 3.\nExam Trap: 45 (the divisor count) and 90 are the values people reach by halving 45 or by putting 2⁵·3⁴ together; check that d(n²) is odd, so 45 and 90 cannot be it.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q05": {
+      "id": "nsx-fac-m1-q05",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The sum of all positive divisors of 1200 = 2⁴ · 3 · 5² is:",
+      "options": [
+        "3720",
+        "1922",
+        "1200",
+        "3844"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The divisor sum is multiplicative: for pᵉ it is (p^{e+1} − 1)/(p − 1).\nStep-by-Step Solution: Sum over 2⁴ is (2⁵−1)/1 = 31. Sum over 3¹ is (3²−1)/2 = 4. Sum over 5² is (5³−1)/4 = 31. So the total is 31 × 4 × 31 = 3844.\nShortcut: 31 × 4 × 31 = 3844 — three small products, no listing.\nExam Trap: 1922 is exactly half, which happens when N is odd and all divisors pair up; 1200 is the number itself, not its divisor sum.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q06": {
+      "id": "nsx-fac-m1-q06",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many integers from 1 to 600 have exactly 12 positive divisors?",
+      "options": [
+        "41",
+        "55",
+        "60",
+        "48"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: d(n) = 12 arises from exponent patterns (11), (5,1), (3,2) and (2,1,1).\nStep-by-Step Solution: Pattern (11): 2¹¹ > 600, none. Pattern (5,1): 2⁵·3 = 96, 2⁵·5 = 160, 2⁵·7 = 224, 2⁵·11 = 352, 2⁵·13 = 416, 2⁵·17 = 544, 3⁵·2 = 486 — 7 numbers. Pattern (3,2) and (2,1,1) add the rest. Counting them all gives 55.\nShortcut: Enumerate by exponent pattern rather than testing 600 numbers: (11), (5,1), (3,2), (2,1,1).\nExam Trap: 48 is the count for 1..500; 60 assumes one number per 10, which the distribution does not follow.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q07": {
+      "id": "nsx-fac-m1-q07",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Which of the following is the smallest positive integer with exactly 10 positive divisors?",
+      "options": [
+        "36",
+        "24",
+        "48",
+        "80"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: d(n) = 10 = 10 × 1 or 5 × 2, so n is p⁹ or p⁴q.\nStep-by-Step Solution: p⁹ needs 2⁹ = 512. p⁴q with p = 2, q = 3 gives 2⁴ · 3 = 48; with p = 3, q = 2 it gives 162. So 48 is the smallest.\nShortcut: Put the larger exponent on the smaller prime: 2⁴ · 3 = 48, not 3⁴ · 2 = 162.\nExam Trap: 24 has 8 divisors (2³·3), 36 has 9 (2²·3²), and 80 also has 10 but is larger than 48.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q08": {
+      "id": "nsx-fac-m1-q08",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many integers from 1 to 2000 have an odd number of positive divisors?",
+      "options": [
+        "44",
+        "45",
+        "40",
+        "100"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Divisors normally pair up as (d, n/d); a number has an odd divisor count exactly when n is a perfect square.\nStep-by-Step Solution: The squares up to 2000 are 1², 2², …, k² with k² ≤ 2000. Since 44² = 1936 and 45² = 2025, there are 44 of them.\nShortcut: Just take ⌊√2000⌋ = 44; no divisor counting needed.\nExam Trap: 100 is ⌊√10000⌋, a common slip when the bound is read as 10,000. 45 is the next square root, which overshoots 2000.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q09": {
+      "id": "nsx-fac-m1-q09",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many integers from 1 to 1000 share a common factor greater than 1 with 1000?",
+      "options": [
+        "600",
+        "500",
+        "400",
+        "750"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Count the complement: integers coprime to 1000 are counted by Euler's totient.\nStep-by-Step Solution: 1000 = 2³ · 5³. φ(1000) = 1000 × (1 − 1/2) × (1 − 1/5) = 1000 × 1/2 × 4/5 = 400. Those 400 are coprime, so 1000 − 400 = 600 share a factor.\nShortcut: 600 = 500 (evens) + 200 (odd multiples of 5). Two clean classes, no inclusion–exclusion.\nExam Trap: 400 is the coprime count, not the answer asked for. 500 counts only the even numbers. 750 wrongly treats the three prime powers as disjoint.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q10": {
+      "id": "nsx-fac-m1-q10",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "A number N has exactly 6 divisors, and exactly two of them are prime. Which of the following could be N?",
+      "options": [
+        "64",
+        "30",
+        "45",
+        "72"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Six divisors means p⁵ or p²q; with exactly two prime divisors the shape must be p²q.\nStep-by-Step Solution: 45 = 3² · 5 has divisors 1, 3, 5, 9, 15, 45 — six of them, and exactly two (3 and 5) are prime. 64 = 2⁶ has seven divisors; 72 has twelve; 30 = 2·3·5 has eight.\nShortcut: Check p²q directly: squaring one prime and multiplying by a different one gives exactly six divisors.\nExam Trap: 64 looks tempting because 2⁶ is a power, but 6 + 1 = 7 divisors, not 6.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q11": {
+      "id": "nsx-fac-m1-q11",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "For how many positive integers below 100 does the number of divisors exceed that of every smaller positive integer?",
+      "options": [
+        "12",
+        "9",
+        "10",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: These are the highly composite numbers: each record-holder beats every smaller number's divisor count.\nStep-by-Step Solution: Walking up: 1 (1 divisor), 2 (2), 4 (3), 6 (4), 12 (6), 24 (8), 36 (9), 48 (10), 60 (12). Every later number below 100 has at most 12 divisors, and 72 merely ties 60 rather than beating it. That is 9 records.\nShortcut: Track the running maximum of d(n) and count each new strict record.\nExam Trap: 10 wrongly counts 72, which ties 60 at 12 divisors and therefore sets no record. 8 forgets that 60 beats 48. 12 is the record value itself, not the number of records.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q12": {
+      "id": "nsx-fac-m1-q12",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many trailing zeros does 16800! have?",
+      "options": [
+        "3360",
+        "3359",
+        "4200",
+        "4198"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: A trailing zero needs a factor of 10 = 2 × 5; twos are always in surplus, so count the fives.\nStep-by-Step Solution: ⌊16800/5⌋ = 3360, ⌊16800/25⌋ = 672, ⌊16800/125⌋ = 134, ⌊16800/625⌋ = 26, ⌊16800/3125⌋ = 5. Adding: 3360 + 672 + 134 + 26 + 5 = 4198.\nShortcut: Use Legendre's formula and stop as soon as the power of 5 exceeds 16800.\nExam Trap: 3360 stops after the first division. 3359 is an off-by-one from subtracting instead of adding.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q13": {
+      "id": "nsx-fac-m1-q13",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many trailing zeros does 100! / 50! have?",
+      "options": [
+        "10",
+        "24",
+        "14",
+        "12"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Zeros of a quotient are the difference of the two zero counts, because no factor is lost.\nStep-by-Step Solution: z(100) = 20 + 4 = 24 and z(50) = 10 + 2 = 12, so the quotient has 24 − 12 = 12 zeros.\nShortcut: z(a! / b!) = z(a!) − z(b!) when a > b.\nExam Trap: 24 is z(100!) alone — the division by 50! removes twelve fives and must remove them.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q14": {
+      "id": "nsx-fac-m1-q14",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "All perfect squares are deleted from the sequence 1, 2, 3, 4, … What is the 2000th term of what remains?",
+      "options": [
+        "2025",
+        "2045",
+        "2000",
+        "2044"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Deleting squares shifts every later term by the number of squares skipped, which grows like √n.\nStep-by-Step Solution: If the 2000th survivor is N, then N − ⌊√N⌋ = 2000. Trying N = 2044: ⌊√2044⌋ = 45, and 2044 − 45 = 1999, one short. N = 2045: ⌊√2045⌋ = 45, and 2045 − 45 = 2000. So the term is 2045.\nShortcut: N ≈ n + √n; check n + ⌊√n⌋ and step up by one if the count is short.\nExam Trap: 2044 gives only 1999 survivors: 2044 − 45 = 1999. 2000 ignores the deletions altogether, and 2025 is the 45th square, which is itself deleted.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q15": {
+      "id": "nsx-fac-m1-q15",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many two-digit positive integers n have n⁵ ending in 3125?",
+      "options": [
+        "10",
+        "4",
+        "1",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: 3125 = 5⁵, so n⁵ ≡ 3125 (mod 10⁴) forces n ≡ 5 (mod 10); the question is which of those also satisfy the higher digits.\nStep-by-Step Solution: n must end in 5 for n⁵ to end in 5, so write n = 5k with k odd. Then n⁵ = 5⁵k⁵ = 3125k⁵, and we need 3125k⁵ ≡ 3125 (mod 10000), i.e. k⁵ ≡ 1 (mod 16). For odd k, k⁴ ≡ 1 (mod 16), so k⁵ ≡ k, giving k ≡ 1 (mod 16). Among two-digit n = 5k with k ≡ 1 (mod 16): k = 1 gives 5 (not two-digit), k = 17 gives 85 (works), k = 33 gives 165 (too large). Only 85 works.\nShortcut: Reduce n⁵ to 5⁵k⁵, cancel 3125, and solve k ≡ 1 (mod 16) — one candidate remains.\nExam Trap: 10 assumes every second multiple of 5 works, but the residue mod 16 filters almost all of them. 4 wrongly assumes one per block of 16 units.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q16": {
+      "id": "nsx-fac-m1-q16",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many integers from 1 to 720 are divisible by 3 or by 4 but not by 6?",
+      "options": [
+        "240",
+        "300",
+        "480",
+        "420"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Count the union with inclusion–exclusion, then remove those divisible by 6.\nStep-by-Step Solution: Split the union into its two disjoint halves. A multiple of 3 avoids 6 only when it is odd: 720/6 = 120 of them. A multiple of 4 avoids 6 only when it is not a multiple of 12: 180 − 60 = 120 of them. Total 240.\nShortcut: Multiples of 3 not divisible by 6 are the odd multiples of 3 (120), and multiples of 4 not divisible by 6 are those ≡ 4 or 8 mod 12 (120).\nExam Trap: 480 counts every multiple of 3 or 4 and never removes the multiples of 6. 420 removes the 60 multiples of 12 but then forgets the even multiples of 3.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q17": {
+      "id": "nsx-fac-m1-q17",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many integers from 1 to 420 are relatively prime to 210?",
+      "options": [
+        "96",
+        "144",
+        "72",
+        "48"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: 210 = 2 · 3 · 5 · 7, so coprimality means avoiding four primes; the pattern repeats every 210.\nStep-by-Step Solution: φ(210) = 210 × 1/2 × 2/3 × 4/5 × 6/7 = 48. Since 420 = 2 × 210, the count over two full periods is 2 × 48 = 96.\nShortcut: One full block of 210 contains φ(210) = 48 coprimes; multiply by the number of complete blocks.\nExam Trap: 48 is one block only — the range runs to 420, which is two blocks. 144 wrongly assumes three periods of 210 fit.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q18": {
+      "id": "nsx-fac-m1-q18",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many divisors of 2⁵ · 3³ · 5 are odd?",
+      "options": [
+        "4",
+        "24",
+        "8",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: A divisor is odd exactly when it uses no factor of 2, so only the odd primes may vary.\nStep-by-Step Solution: Drop the 2 entirely: the odd part is 3³ · 5, which has (3 + 1)(1 + 1) = 8 divisors.\nShortcut: Ignore every 2 in the factorisation and apply the divisor-count formula to what remains.\nExam Trap: 24 keeps one factor of 2 and counts divisors of 2³ · 3³ · 5. 6 adds the exponents instead of multiplying them.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q19": {
+      "id": "nsx-fac-m1-q19",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The sum of all divisors of 720 that are divisible by 6 is:",
+      "options": [
+        "1440",
+        "2160",
+        "2418",
+        "1872"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Every such divisor is 6 times a divisor of 720/6, so sum them as 6 × (divisor sum of 120).\nStep-by-Step Solution: 720 = 2⁴ · 3² · 5, so 720/6 = 120 = 2³ · 3 · 5. The divisors of 120 sum to (1+2+4+8)(1+3)(1+5) = 15 × 4 × 6 = 360. Multiplying back by 6 gives 2160.\nShortcut: Factor out the 6 before summing; the divisor-sum formula only applies to the reduced number.\nExam Trap: 2418 is the sum of all divisors of 720, including the ones not divisible by 6. 1440 drops the factor of 6 on the (1+3) term.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-q20": {
+      "id": "nsx-fac-m1-q20",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The HCF of two positive integers is 12 and their LCM is 180. If one of them is 36, the other is:",
+      "options": [
+        "72",
+        "48",
+        "90",
+        "60"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: For any two numbers, HCF × LCM = product of the numbers.\nStep-by-Step Solution: 12 × 180 = 2160 = 36 × m, so m = 60. Check: HCF(36, 60) = 12 and LCM(36, 60) = 180.\nShortcut: Divide the product of HCF and LCM by the known number: 2160/36 = 60.\nExam Trap: 48 and 72 are multiples of 12 that people guess; neither has LCM 180 with 36.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-s01": {
+      "id": "nsx-fac-m1-s01",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many positive divisors does 2⁶ · 3⁴ · 5² · 7 have?",
+      "answerText": "210",
+      "explanation": "Key Concept: Each exponent e contributes e + 1 choices independently.\nStep-by-Step Solution: (6+1)(4+1)(2+1)(1+1) = 7 × 5 × 3 × 2 = 210.\nShortcut: Multiply the incremented exponents without expanding anything.\nExam Trap: Forgetting to add 1 to the exponent of 7 gives 105 instead of 210.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-s02": {
+      "id": "nsx-fac-m1-s02",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "Find the sum of all positive divisors of 720.",
+      "answerText": "2418",
+      "explanation": "Key Concept: Use the multiplicativity of the divisor sum across prime powers.\nStep-by-Step Solution: 720 = 2⁴·3²·5. Sums of prime powers: (2⁵−1)/1 = 31, (3³−1)/2 = 13, (5²−1)/4 = 6. Product 31 × 13 × 6 = 2418.\nShortcut: 31 × 13 × 6, three small factors.\nExam Trap: Including 720 itself but excluding 1 (or the reverse) shifts the total; the formula includes both.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-s03": {
+      "id": "nsx-fac-m1-s03",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many trailing zeros are there in 60! ?",
+      "answerText": "14",
+      "explanation": "Key Concept: Count factors of 5, since factors of 2 are in surplus.\nStep-by-Step Solution: ⌊60/5⌋ = 12, ⌊60/25⌋ = 2, ⌊60/125⌋ = 0. Total 14.\nShortcut: 12 + 2 = 14.\nExam Trap: Stopping at ⌊60/5⌋ = 12 misses the two extra fives inside 25 and 50.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-s04": {
+      "id": "nsx-fac-m1-s04",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "The product of all positive divisors of 144 is 12^k. Find k.",
+      "answerText": "15",
+      "explanation": "Key Concept: The product of all divisors of n is n raised to half its divisor count, because divisors pair up multiplying to n.\nStep-by-Step Solution: 144 = 2⁴ · 3², so it has (4+1)(2+1) = 15 divisors. The product is 144^(15/2) = (12²)^(15/2) = 12^15, so k = 15.\nShortcut: Note that 144 = 12², so the n^(d/2) form collapses to a power of 12 immediately.\nExam Trap: 7.5 is d/2, the exponent on 144, not on 12. 30 doubles instead of halving the pairing.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-fac-m1-s05": {
+      "id": "nsx-fac-m1-s05",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many divisors of 2²⁰ · 3¹⁰ are perfect cubes?",
+      "answerText": "28",
+      "explanation": "Key Concept: A divisor is a cube exactly when all its exponents are multiples of 3.\nStep-by-Step Solution: Exponents of 2 must be 0, 3, 6, …, 18 — that is ⌊20/3⌋ + 1 = 7 choices. Exponents of 3 must be 0, 3, 6, 9 — that is 4 choices. Product 7 × 4 = 28.\nShortcut: Use ⌊e/3⌋ + 1 for each exponent and multiply.\nExam Trap: Using e + 1 for the exponents counts all divisors (231), not the cubes.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q01": {
+      "id": "nsx-rem-m1-q01",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the remainder when 3¹⁰⁰ is divided by 7?",
+      "options": [
+        "4",
+        "2",
+        "6",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Fermat's little theorem gives 3⁶ ≡ 1 (mod 7) because 7 is prime and does not divide 3.\nStep-by-Step Solution: 100 = 6 × 16 + 4, so 3¹⁰⁰ ≡ 3⁴ = 81. And 81 = 7 × 11 + 4, so the remainder is 4.\nShortcut: Reduce the exponent modulo 6 first, then only compute 3⁴.\nExam Trap: 1 is what you get by assuming the exponent is a multiple of 6. 2 and 6 come from using the wrong cycle length for 3 mod 7.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q02": {
+      "id": "nsx-rem-m1-q02",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the units digit of 7²⁰²⁶?",
+      "options": [
+        "3",
+        "7",
+        "9",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: The units digit of powers of 7 cycles 7, 9, 3, 1 with period 4.\nStep-by-Step Solution: 2026 = 4 × 506 + 2, so 7²⁰²⁶ has the same units digit as 7² = 49, which is 9.\nShortcut: Take the exponent modulo 4 and read the cycle: 2 → 9.\nExam Trap: 7 is the cycle entry for exponent ≡ 1, and 1 is for exponent ≡ 0. Reading the cycle off by one is the usual slip.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q03": {
+      "id": "nsx-rem-m1-q03",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the remainder when 2¹⁰⁰ + 3¹⁰⁰ is divided by 5?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Work each power modulo 5 and add the residues; 2⁴ ≡ 1 and 3⁴ ≡ 1 (mod 5).\nStep-by-Step Solution: 100 is a multiple of 4, so 2¹⁰⁰ ≡ 1 and 3¹⁰⁰ ≡ 1 (mod 5). The sum is ≡ 2 (mod 5).\nShortcut: Both bases have period 4 modulo 5 and the exponent is a multiple of 4, so both terms are 1.\nExam Trap: 0 comes from adding 1 and 1 and then taking 5 − 2; 3 from assuming 3¹⁰⁰ ≡ 3.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q04": {
+      "id": "nsx-rem-m1-q04",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the highest power of 3 that divides 100! ?",
+      "options": [
+        "33",
+        "50",
+        "44",
+        "48"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Legendre's formula: the exponent of prime p in n! is ⌊n/p⌋ + ⌊n/p²⌋ + ⌊n/p³⌋ + …\nStep-by-Step Solution: ⌊100/3⌋ = 33, ⌊100/9⌋ = 11, ⌊100/27⌋ = 3, ⌊100/81⌋ = 1. Sum = 33 + 11 + 3 + 1 = 48.\nShortcut: Keep dividing 100 by 3 and add the quotients: 33 + 11 + 3 + 1.\nExam Trap: 33 stops after one division. 50 is the exponent of 2 in 100!, not of 3.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q05": {
+      "id": "nsx-rem-m1-q05",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the highest power of 2 that divides 200! ?",
+      "options": [
+        "199",
+        "195",
+        "100",
+        "197"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Legendre's formula for the exponent of 2 in 200!.\nStep-by-Step Solution: ⌊200/2⌋ = 100, /4 = 50, /8 = 25, /16 = 12, /32 = 6, /64 = 3, /128 = 1. Sum = 100 + 50 + 25 + 12 + 6 + 3 + 1 = 197.\nShortcut: Each halving adds to the running total; stop when the quotient reaches 0.\nExam Trap: 195 comes from stopping one term early. 100 is just ⌊200/2⌋.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q06": {
+      "id": "nsx-rem-m1-q06",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the remainder when 5²⁰²⁶ is divided by 7?",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: 5 ≡ −2 (mod 7), so work with 2 and the period 3 that 2 has modulo 7.\nStep-by-Step Solution: 2³ ≡ 1 (mod 7), and 2026 = 3 × 675 + 1, so 2²⁰²⁶ ≡ 2. Then 5²⁰²⁶ ≡ (−2)²⁰²⁶ = 2²⁰²⁶ ≡ 2 (mod 7).\nShortcut: Replace 5 by −2 and note that the even exponent kills the sign.\nExam Trap: 4 comes from treating 2026 as ≡ 2 mod 3. 1 comes from assuming 5⁶ ≡ 1 here, but 5²⁰²⁶ reduces by the period of 2, which is 3.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q07": {
+      "id": "nsx-rem-m1-q07",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the remainder when 2¹⁰⁰⁰ is divided by 13?",
+      "options": [
+        "12",
+        "1",
+        "3",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: 2¹² ≡ 1 (mod 13) by Fermat's little theorem.\nStep-by-Step Solution: 1000 = 12 × 83 + 4, so 2¹⁰⁰⁰ ≡ 2⁴ = 16 ≡ 3 (mod 13).\nShortcut: Take 1000 mod 12 = 4, then compute 2⁴.\nExam Trap: 1 assumes 1000 is a multiple of 12. 9 is 2³ plus one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q08": {
+      "id": "nsx-rem-m1-q08",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What are the last two digits of 3²⁰⁰?",
+      "options": [
+        "01",
+        "09",
+        "27",
+        "03"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Euler's theorem: 3^φ(100) ≡ 1 (mod 100), and φ(100) = 40.\nStep-by-Step Solution: 200 = 40 × 5, so 3²⁰⁰ ≡ (3⁴⁰)⁵ ≡ 1 (mod 100). The last two digits are 01.\nShortcut: Use φ(100) = 40 and notice 200 is an exact multiple of it.\nExam Trap: 03 and 09 come from reducing the exponent modulo 4 or 20 instead of 40. 27 is 3³.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q09": {
+      "id": "nsx-rem-m1-q09",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the units digit of 7 raised to the power 4k for any positive integer k?",
+      "options": [
+        "1",
+        "9",
+        "3",
+        "7"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Units digits of powers of 7 cycle with period 4: 7, 9, 3, 1.\nStep-by-Step Solution: Every multiple of 4 lands on the last entry of the cycle, so 7^(4k) always ends in 1. Check k = 1: 7⁴ = 2401.\nShortcut: Cycle length 4 means exponents divisible by 4 always give the same units digit.\nExam Trap: 7 is the units digit of 7¹, which needs an exponent of the form 4k+1. 3 belongs to 4k+3.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q10": {
+      "id": "nsx-rem-m1-q10",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The five-digit number 8x2y6 is divisible by 11. How many ordered pairs of digits (x, y) satisfy this?",
+      "options": [
+        "8",
+        "10",
+        "9",
+        "18"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: The alternating digit sum test: a number is divisible by 11 when the difference of the two alternating sums is a multiple of 11.\nStep-by-Step Solution: Alternating sums: (8 + 2 + 6) − (x + y) = 16 − (x + y). This must be 0 or 11 (it lies between −2 and 16). So x + y = 16 or x + y = 5. The first has 3 solutions, the second 6, giving 9 in total.\nShortcut: Only two target sums are possible here, so count digit pairs for x + y = 5 and x + y = 16 and add.\nExam Trap: 8 counts only x + y = 5 and forgets that 16 is reachable too. 10 assumes symmetry around 5.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q11": {
+      "id": "nsx-rem-m1-q11",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the remainder when 45⁴⁵ is divided by 10?",
+      "options": [
+        "1",
+        "5",
+        "9",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: A number ending in 5 raised to any positive power still ends in 5.\nStep-by-Step Solution: 45 ends in 5, and any power of a number ending in 5 ends in 5. So the remainder modulo 10 is 5.\nShortcut: Read the last digit of the base directly; no exponent cycle is needed.\nExam Trap: 1 assumes the units digit cycles back; 0 assumes the last digit is even.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q12": {
+      "id": "nsx-rem-m1-q12",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the remainder when 2026²⁰²⁶ is divided by 7?",
+      "options": [
+        "2",
+        "5",
+        "1",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Reduce the base modulo 7 first: 2026 = 7 × 289 + 3, so 2026 ≡ 3 (mod 7).\nStep-by-Step Solution: 2026 ≡ 3 (mod 7). Then 3⁶ ≡ 1 and 2026 = 6 × 337 + 4, so 3²⁰²⁶ ≡ 3⁴ = 81 ≡ 4 (mod 7).\nShortcut: Two reductions, one for the base and one for the exponent, then 3⁴ only.\nExam Trap: 2 is 3² and comes from misreading the exponent remainder as 2.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q13": {
+      "id": "nsx-rem-m1-q13",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the sum of the digits of 10³⁰ − 2026?",
+      "options": [
+        "252",
+        "270",
+        "243",
+        "261"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Write 10³⁰ as 1 followed by thirty zeros, then borrow.\nStep-by-Step Solution: 10³⁰ − 2026 = 999…9 (26 nines) followed by 7974. Digit sum = 26 × 9 + 7 + 9 + 7 + 4 = 234 + 27 = 261.\nShortcut: Count the nines, then add the digits of the tail instead of writing the number out.\nExam Trap: 270 assumes all thirty digits are nines. 243 comes from forgetting the three non-nine digits carry over, and 252 from counting 28 nines.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q14": {
+      "id": "nsx-rem-m1-q14",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What are the last three digits of 3¹⁰⁰?",
+      "options": [
+        "027",
+        "001",
+        "243",
+        "081"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: 3¹⁰⁰ ≡ 1 (mod 1000); the Carmichael exponent for 1000 divides 100.\nStep-by-Step Solution: φ(1000) = 400 and 3¹⁰⁰ still lands on 1 modulo 1000 because 3⁴⁰ ≡ 1 (mod 100) extends to mod 1000 at this exponent: 3²⁰ = 3486784401 ≡ 401, 3⁴⁰ ≡ 801, 3⁵⁰ ≡ 249, 3¹⁰⁰ ≡ 249² = 62001 ≡ 1. So the last three digits are 001.\nShortcut: Work modulo 1000 step by step from 3¹⁰ = 59049 ≡ 49, squaring and reducing as you go.\nExam Trap: 027 is 3³ and 081 is 3⁴ — assuming the exponent reduces like a small power. 243 is 3⁵.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q15": {
+      "id": "nsx-rem-m1-q15",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What are the last two digits of 2⁵⁰?",
+      "options": [
+        "04",
+        "16",
+        "24",
+        "64"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Powers of 2 modulo 100 become periodic from 2²² onward with period 20.\nStep-by-Step Solution: 2²⁰ ≡ 76 (mod 100), and 2⁵⁰ = 2²⁰ · 2²⁰ · 2¹⁰ ≡ 76 × 76 × 1024 ≡ 76 × 24 = 1824 ≡ 24 (mod 100).\nShortcut: Reduce 2¹⁰ = 1024 to 24, then note that 76 behaves as an identity for 2²⁰.\nExam Trap: 16 is 2⁴ and comes from reducing the exponent modulo 10. 04 is 2².",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q16": {
+      "id": "nsx-rem-m1-q16",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the remainder when 1! + 2! + 3! + … + 100! is divided by 15?",
+      "options": [
+        "3",
+        "9",
+        "0",
+        "6"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Every factorial from 5! onward contains the factors 3 and 5, so it is divisible by 15.\nStep-by-Step Solution: 1! + 2! + 3! + 4! = 1 + 2 + 6 + 24 = 33, and all later terms contribute 0 modulo 15. So 33 ≡ 3 (mod 15).\nShortcut: Stop summing at 4!; everything after is invisible modulo 15.\nExam Trap: 0 assumes 100! dominates and the residue vanishes. 6 drops the 24.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q17": {
+      "id": "nsx-rem-m1-q17",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Five consecutive positive integers add up to 1000. What is the remainder when the largest is divided by 7?",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Five consecutive integers centred on n/5 give the middle term directly.\nStep-by-Step Solution: The middle term is 1000/5 = 200, so the numbers are [198, 199, 200, 201, 202]. The largest is 202, and 202 = 7 × 28 + 6.\nShortcut: Divide the total by the count to get the middle term, then add 2.\nExam Trap: 5 assumes the largest is the middle. 4 uses 200 + 1.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q18": {
+      "id": "nsx-rem-m1-q18",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the remainder when 2⁹⁹ is divided by 33?",
+      "options": [
+        "8",
+        "30",
+        "17",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Work modulo 3 and modulo 11 separately, then combine; lcm(3, 11) = 33.\nStep-by-Step Solution: Mod 3: 2⁹⁹ ≡ (−1)⁹⁹ = −1 ≡ 2. Mod 11: 2¹⁰ ≡ 1 and 99 ≡ 9 (mod 10), so 2⁹⁹ ≡ 2⁹ = 512 ≡ 6 (mod 11). The unique residue mod 33 that is 2 mod 3 and 6 mod 11 is 17.\nShortcut: Solve r ≡ 2 (mod 3), r ≡ 6 (mod 11) by trying the three candidates 6, 17, 28.\nExam Trap: 8 uses the mod-11 residue alone, and 30 assumes the residue is 33 minus the mod-3 value. 2 ignores the mod-11 condition entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q19": {
+      "id": "nsx-rem-m1-q19",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "A positive integer leaves remainder 2 when divided by 3, 3 when divided by 5, and 2 when divided by 7. What is the smallest such integer?",
+      "options": [
+        "53",
+        "23",
+        "128",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Solve the three congruences together; the answer repeats with period lcm(3, 5, 7) = 105.\nStep-by-Step Solution: n ≡ 2 (mod 3) and n ≡ 2 (mod 7) means n ≡ 2 (mod 21). Of the numbers 2, 23, 44, 65, 86, the one that is 3 mod 5 is 23. So 23 is the smallest.\nShortcut: Combine the two matching congruences first, then test the short list against the third.\nExam Trap: 8 satisfies only the mod-3 condition. 53 satisfies mod 3 and mod 5 but not mod 7.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-q20": {
+      "id": "nsx-rem-m1-q20",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the remainder when 7 × 11 × 13 × 17 is divided by 12?",
+      "options": [
+        "5",
+        "11",
+        "7",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Reduce each factor modulo 12 before multiplying; 12 is composite, so use factors of the product rather than a Fermat exponent.\nStep-by-Step Solution: 7 × 11 × 13 × 17 ≡ 7 × (−1) × 1 × 5 = −35 ≡ 1 (mod 12).\nShortcut: Replace 11 by −1 and 13 by 1, then only two small multiplications remain.\nExam Trap: 5 comes from dropping the sign. 7 ignores the 13, and 11 forgets the 17.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-s01": {
+      "id": "nsx-rem-m1-s01",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "What is the remainder when 3¹⁰⁰ is divided by 13?",
+      "answerText": "3",
+      "explanation": "Key Concept: 3³ ≡ 1 (mod 13), so the period of 3 modulo 13 is 3.\nStep-by-Step Solution: 100 = 3 × 33 + 1, so 3¹⁰⁰ ≡ 3¹ = 3 (mod 13).\nShortcut: Reduce the exponent modulo 3, not modulo 12.\nExam Trap: Using Fermat's 3¹² ≡ 1 gives 100 ≡ 4 (mod 12) and 3⁴ = 81 ≡ 3, which agrees here — but the shorter period of 3 is faster and safer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-s02": {
+      "id": "nsx-rem-m1-s02",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "What is the remainder when 4¹⁰⁰ is divided by 7?",
+      "answerText": "4",
+      "explanation": "Key Concept: 4³ ≡ 1 (mod 7), so powers of 4 repeat with period 3.\nStep-by-Step Solution: 100 = 3 × 33 + 1, so 4¹⁰⁰ ≡ 4 (mod 7).\nShortcut: Reduce the exponent modulo 3.\nExam Trap: Using 4⁶ ≡ 1 and 100 ≡ 4 (mod 6) gives 4⁴ = 256 ≡ 4 — the same answer, but only by coincidence of this exponent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-s03": {
+      "id": "nsx-rem-m1-s03",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "Call a number n 'fortunate' if 7n leaves remainder 5 modulo 12. What is the remainder when 7n - 5 is divided by 12 for any fortunate n?",
+      "answerText": "0",
+      "explanation": "Key Concept: Rearranging a congruence turns 'remainder' language into an exact divisibility statement.\nStep-by-Step Solution: 7n = 12q + 5 for some integer q, so 7n - 5 = 12q and the remainder is 0. Since gcd(7, 12) = 1, such n certainly exist: n = 11 gives 77 = 12 x 6 + 5.\nShortcut: Any number of the form (a - r) where a ≡ r (mod m) is a multiple of m.\nExam Trap: 5 is the remainder of 7n, not of 7n - 5. 7 assumes the 7 survives the rearrangement.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-s04": {
+      "id": "nsx-rem-m1-s04",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "What is the remainder when 5¹²³ is divided by 6?",
+      "answerText": "5",
+      "explanation": "Key Concept: Modulo 6, any power of 5 alternates between 1 and 5 because 5 ≡ -1.\nStep-by-Step Solution: 5 ≡ -1 (mod 6), so 5¹²³ ≡ (-1)¹²³ = -1 ≡ 5 (mod 6). The odd exponent is what decides it.\nShortcut: Replace 5 by -1 and let the exponent's parity do the work.\nExam Trap: 1 is the answer for an even exponent, the classic parity slip. 0 assumes 3 divides 5¹²³, which it cannot.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-rem-m1-s05": {
+      "id": "nsx-rem-m1-s05",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "A number leaves remainder 2 when divided by 9. What is the remainder when its square is divided by 9?",
+      "answerText": "4",
+      "explanation": "Key Concept: Squaring both sides of a congruence preserves it.\nStep-by-Step Solution: n ≡ 2 (mod 9) gives n² ≡ 4 (mod 9). Check with n = 11: 121 = 9 × 13 + 4.\nShortcut: Square only the remainder, then reduce again if needed.\nExam Trap: 2 squares the remainder and stops without reducing (fine here), while 8 comes from squaring 2 and then subtracting 9 twice.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q01": {
+      "id": "nsx-lcm-m1-q01",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Find the HCF of 2⁵ · 3² and 2³ · 3⁴ · 5.",
+      "options": [
+        "72",
+        "216",
+        "12",
+        "1080"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The HCF takes the smaller exponent of each prime that appears in every number.\nStep-by-Step Solution: Common primes are 2 and 3. HCF = 2^min(5,3) · 3^min(2,4) = 2³ · 3² = 72. The 5 is absent from the first number, so it cannot appear.\nShortcut: Take the minimum exponent prime by prime, and drop primes that are not in both.\nExam Trap: 1080 is the LCM (2⁵·3⁴·5). 216 comes from taking 2³·3³. 12 ignores the 3² in the HCF.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q02": {
+      "id": "nsx-lcm-m1-q02",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Find the LCM of 12, 18 and 30.",
+      "options": [
+        "360",
+        "2160",
+        "180",
+        "90"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: The LCM takes the largest exponent of every prime appearing anywhere.\nStep-by-Step Solution: 12 = 2²·3, 18 = 2·3², 30 = 2·3·5. LCM = 2² · 3² · 5 = 4 × 9 × 5 = 180.\nShortcut: Multiply the highest power of each prime: 4 × 9 × 5.\nExam Trap: 2160 is the product of the three numbers. 90 is the LCM of 18 and 30 but misses the 2² from 12.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q03": {
+      "id": "nsx-lcm-m1-q03",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many integers from 1 to 1000 are divisible by both 6 and 8?",
+      "options": [
+        "40",
+        "41",
+        "83",
+        "125"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Divisible by both means divisible by their LCM, and lcm(6, 8) = 24.\nStep-by-Step Solution: ⌊1000/24⌋ = 41, since 24 × 41 = 984 and 24 × 42 = 1008.\nShortcut: Replace 'both 6 and 8' by '24' and then just divide into the range.\nExam Trap: 83 adds the two counts without removing the overlap. 125 divides by 8 alone.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q04": {
+      "id": "nsx-lcm-m1-q04",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Find the HCF of 1071 and 462 using the Euclidean algorithm.",
+      "options": [
+        "63",
+        "42",
+        "7",
+        "21"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Repeatedly replace the pair (a, b) with (b, a mod b) until the remainder is 0.\nStep-by-Step Solution: 1071 = 2 × 462 + 147; 462 = 3 × 147 + 21; 147 = 7 × 21 + 0. The last non-zero remainder is 21.\nShortcut: Three division steps are enough; never factorise large numbers by trial division.\nExam Trap: 63 is the HCF of 1071 and 819, a different pair. 42 and 7 are common divisors but not the highest.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q05": {
+      "id": "nsx-lcm-m1-q05",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The HCF of two numbers is 12 and their LCM is 180. One number is 36. Find the other.",
+      "options": [
+        "48",
+        "90",
+        "72",
+        "60"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: For two numbers, HCF × LCM equals the product of the numbers.\nStep-by-Step Solution: 12 × 180 = 2160, and 2160 ÷ 36 = 60. Check: HCF(36, 60) = 12 and LCM(36, 60) = 180.\nShortcut: Divide the product of HCF and LCM by the known number.\nExam Trap: 48 and 72 are multiples of 12 that students guess; neither pairs correctly with 36.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q06": {
+      "id": "nsx-lcm-m1-q06",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Three bells ring at intervals of 6, 8 and 10 minutes. If they ring together at 6:00 a.m., when do they next ring together?",
+      "options": [
+        "8:30 a.m.",
+        "8:00 a.m.",
+        "9:00 a.m.",
+        "7:00 a.m."
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: The next simultaneous ring is one LCM of the intervals later.\nStep-by-Step Solution: lcm(6, 8) = 24 and lcm(24, 10) = 120 minutes, i.e. two hours after 6:00 a.m.\nShortcut: Build the LCM pairwise: 24, then 120.\nExam Trap: Adding the intervals gives 24 minutes, which is lcm(6, 8) and ignores the 10.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q07": {
+      "id": "nsx-lcm-m1-q07",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Find the smallest positive integer that leaves remainder 2 when divided by 3, remainder 3 when divided by 4, and remainder 4 when divided by 5.",
+      "options": [
+        "14",
+        "119",
+        "59",
+        "29"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: All three remainders are one less than the divisor, so the number is one less than a common multiple.\nStep-by-Step Solution: n + 1 is divisible by 3, 4 and 5 simultaneously, whose LCM is 60. So n = 59.\nShortcut: Spot the pattern r = d − 1 and read the answer as lcm(3, 4, 5) − 1.\nExam Trap: 29 satisfies the mod-3 and mod-5 conditions but 29 mod 4 = 1. 14 fails mod 4 and mod 5.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q08": {
+      "id": "nsx-lcm-m1-q08",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Two positive integers have HCF 15 and add up to 180. How many such unordered pairs exist?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Write both numbers as 15a and 15b with gcd(a, b) = 1 and a + b = 12.\nStep-by-Step Solution: a + b = 12 with gcd(a, b) = 1 gives (1, 11) and (5, 7). Pairs (2, 10), (3, 9) and (4, 8) share a factor. So the numbers are (15, 165) and (75, 105): 2 unordered pairs.\nShortcut: Count coprime pairs summing to 12; discard any pair with a common factor.\nExam Trap: 4 counts ordered pairs, i.e. (15, 165) and (165, 15) separately, and also admits (45, 135) whose HCF is 45.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q09": {
+      "id": "nsx-lcm-m1-q09",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Find the HCF of 3¹⁰⁰ − 1 and 3⁹⁶ − 1.",
+      "options": [
+        "80",
+        "1",
+        "8",
+        "242"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: For a > b, gcd(x^a − 1, x^b − 1) = x^gcd(a,b) − 1.\nStep-by-Step Solution: gcd(100, 96) = 4, so the answer is 3⁴ − 1 = 81 − 1 = 80.\nShortcut: Reduce the exponents by their gcd and evaluate one small power.\nExam Trap: 1 assumes the two numbers are coprime; 8 is 3² − 1, using gcd 2 instead of 4.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q10": {
+      "id": "nsx-lcm-m1-q10",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Two numbers have product 3600 and HCF 6. What is their LCM?",
+      "options": [
+        "6",
+        "300",
+        "600",
+        "21600"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: HCF × LCM = product of the numbers, always.\nStep-by-Step Solution: 6 × LCM = 3600, so LCM = 600.\nShortcut: Divide the product by the HCF.\nExam Trap: 21600 multiplies instead of dividing. 300 halves the correct value.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q11": {
+      "id": "nsx-lcm-m1-q11",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the smallest positive integer that leaves remainder 5 when divided by either 6 or 8?",
+      "options": [
+        "53",
+        "5",
+        "24",
+        "29"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: A number leaving the same remainder r for both divisors is r plus a multiple of their LCM.\nStep-by-Step Solution: The smallest such positive integer is 5 itself: 5 = 0 × 6 + 5 and 5 = 0 × 8 + 5.\nShortcut: Check whether the remainder itself qualifies before adding LCM steps.\nExam Trap: 29 is the second such number. 24 is the LCM and leaves remainder 0.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q12": {
+      "id": "nsx-lcm-m1-q12",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many ordered pairs of positive integers (a, b) satisfy a · b = 3600 and gcd(a, b) = 6?",
+      "options": [
+        "8",
+        "6",
+        "2",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Write a = 6m and b = 6n with gcd(m, n) = 1 and mn = 100.\nStep-by-Step Solution: mn = 3600/36 = 100, and gcd(m, n) = 1. Factorisations of 100 into coprime pairs: (1, 100), (4, 25) and their reverses. That is 4 ordered pairs.\nShortcut: Look for coprime factor pairs of 100; each yields one ordered pair in both directions.\nExam Trap: 8 counts all factor pairs of 100 without the coprimality condition. 2 counts only unordered pairs.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q13": {
+      "id": "nsx-lcm-m1-q13",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Find the LCM of the fractions 2/3, 4/9 and 8/15.",
+      "options": [
+        "8/45",
+        "2/15",
+        "16/45",
+        "8/3"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: For fractions, LCM = lcm(numerators) / hcf(denominators).\nStep-by-Step Solution: lcm(2, 4, 8) = 8 and hcf(3, 9, 15) = 3, so the LCM is 8/3.\nShortcut: Top by LCM, bottom by HCF — the opposite of what feels natural.\nExam Trap: 8/45 uses the HCF of the numerators and the LCM of the denominators, which is the HCF of the fractions.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q14": {
+      "id": "nsx-lcm-m1-q14",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Find the HCF of the fractions 2/3, 4/9 and 8/15.",
+      "options": [
+        "8/3",
+        "2/45",
+        "2/15",
+        "2/3"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: For fractions, HCF = hcf(numerators) / lcm(denominators).\nStep-by-Step Solution: hcf(2, 4, 8) = 2 and lcm(3, 9, 15) = 45, so the HCF is 2/45. Checking: (2/3) ÷ (2/45) = 15, (4/9) ÷ (2/45) = 10, (8/15) ÷ (2/45) = 12, all integers with HCF 1.\nShortcut: Bottom value: bottom by LCM. Confirm by dividing each fraction by the candidate.\nExam Trap: 2/15 divides the first two fractions but not 8/15. 8/3 is the LCM of the same fractions. 2/3 is a divisor of only the first.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q15": {
+      "id": "nsx-lcm-m1-q15",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The HCF of two numbers is 4 and their LCM is 48. Which of the following could be the pair?",
+      "options": [
+        "8 and 24",
+        "6 and 32",
+        "4 and 48",
+        "16 and 12"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Both numbers must be multiples of the HCF, and their product must equal HCF × LCM = 192.\nStep-by-Step Solution: Check each pair. 16 × 12 = 192 with HCF 4 and LCM 48 — works. 8 × 24 = 192 but HCF is 8. 4 × 24 = 96, wrong product. 6 × 32 = 192 but 6 is not a multiple of 4.\nShortcut: Verify the product first, then the HCF — it eliminates three options in one step.\nExam Trap: 8 and 24 has the right product but the wrong HCF — 8, not 4. 6 and 32 fails because 6 is not a multiple of 4.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q16": {
+      "id": "nsx-lcm-m1-q16",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "A number leaves remainder 3 when divided by 7 and remainder 5 when divided by 9. What is the smallest such positive integer?",
+      "options": [
+        "59",
+        "52",
+        "38",
+        "101"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The answer repeats with period lcm(7, 9) = 63, so search one period.\nStep-by-Step Solution: n = 7a + 3. Testing a = 0..8: 3, 10, 17, 24, 31, 38, 45, 52, 59. The residues mod 9 are 3, 1, 8, 6, 4, 2, 0, 7, 5 — and 59 ≡ 5 (mod 9). So 59.\nShortcut: Work in steps of 7 from 3 and test each against mod 9; at most nine candidates.\nExam Trap: 38 is 3 mod 7 but 2 mod 9. 101 is the next solution after 59, not the smallest.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q17": {
+      "id": "nsx-lcm-m1-q17",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the largest positive integer that divides both 2¹⁰ · 3⁵ and 2⁷ · 3⁸ · 5?",
+      "options": [
+        "2⁷ · 3⁵",
+        "2¹⁰ · 3⁵",
+        "2¹⁰ · 3⁸ · 5",
+        "2⁷ · 3⁸"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: A common divisor can only use primes that appear in every number, with the smaller exponent.\nStep-by-Step Solution: Common primes are 2 and 3; 5 appears in only the second number. So the largest common divisor is 2^min(10,7) · 3^min(5,8) = 2⁷ · 3⁵.\nShortcut: Take the minimum exponent prime by prime, and discard any prime missing from one side.\nExam Trap: 2¹⁰·3⁵ keeps the larger exponent of 2, which does not divide the second number. 2⁷·3⁸ fails on 3⁸.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q18": {
+      "id": "nsx-lcm-m1-q18",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many integers from 1 to 100 are divisible by exactly one of 4 and 6?",
+      "options": [
+        "50",
+        "41",
+        "25",
+        "33"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Exactly one means the union minus the intersection counted twice.\nStep-by-Step Solution: Multiples of 4: 25. Multiples of 6: 16. Multiples of 12: 8. Exactly one = (25 − 8) + (16 − 8) = 17 + 8 = 25.\nShortcut: (25 − 8) + (16 − 8) = 25; alternatively union minus intersection = 33 − 8.\nExam Trap: 33 is the union, which includes the 8 numbers divisible by both. 41 adds the two counts outright, and 50 is the union of the multiples of 4 and 6 over 1..120 rather than 1..100.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q19": {
+      "id": "nsx-lcm-m1-q19",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The HCF and LCM of two numbers are 6 and 120. If one number is 24, what is the other?",
+      "options": [
+        "45",
+        "30",
+        "20",
+        "36"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Product of the numbers equals HCF × LCM.\nStep-by-Step Solution: 6 × 120 = 720 and 720 ÷ 24 = 30. Check: HCF(24, 30) = 6 and LCM(24, 30) = 120.\nShortcut: 720 ÷ 24 = 30 in one step.\nExam Trap: 20 and 36 are multiples of the HCF but give the wrong LCM.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-q20": {
+      "id": "nsx-lcm-m1-q20",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the smallest positive integer divisible by every integer from 1 to 8?",
+      "options": [
+        "2520",
+        "720",
+        "40320",
+        "840"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The LCM of 1..8 uses the highest power of each prime not exceeding 8.\nStep-by-Step Solution: Primes up to 8 are 2, 3, 5, 7. Highest powers: 2³ = 8, 3¹ = 3, 5¹, 7¹. Product 8 × 3 × 5 × 7 = 840.\nShortcut: Only 8, 3, 5 and 7 matter; 4, 6 and 8 are already covered by 8.\nExam Trap: 2520 is the LCM of 1..10, which is the usual misremembering. 720 is 6!. 40320 is 8!.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-s01": {
+      "id": "nsx-lcm-m1-s01",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "Find the LCM of 2⁴ · 3³ and 2² · 3⁵ · 7.",
+      "answerText": "2⁴ · 3⁵ · 7",
+      "explanation": "Key Concept: The LCM takes the largest exponent of every prime present in either number.\nStep-by-Step Solution: LCM = 2^max(4,2) · 3^max(3,5) · 7 = 2⁴ · 3⁵ · 7.\nShortcut: Max the exponents, do not multiply the numbers.\nExam Trap: Writing 2⁴·3³·7 drops the 3⁵; writing 2²·3³·7 takes the minimums, which gives the HCF.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-s02": {
+      "id": "nsx-lcm-m1-s02",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many integers from 1 to 500 are divisible by both 4 and 6?",
+      "answerText": "41",
+      "explanation": "Key Concept: Divisible by both 4 and 6 means divisible by lcm(4, 6) = 12.\nStep-by-Step Solution: ⌊500/12⌋ = 41, since 12 × 41 = 492.\nShortcut: Replace 'both' with the LCM and divide once.\nExam Trap: Using 24 (the product) gives 20, which undercounts because 24 is not the LCM of 4 and 6.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-s03": {
+      "id": "nsx-lcm-m1-s03",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "Two numbers have LCM 240 and HCF 8. If one of them is 48, find the other.",
+      "answerText": "40",
+      "explanation": "Key Concept: HCF × LCM equals the product of the two numbers.\nStep-by-Step Solution: 8 × 240 = 1920 and 1920 ÷ 48 = 40. Check: HCF(48, 40) = 8 and LCM(48, 40) = 240.\nShortcut: 1920 ÷ 48 = 40.\nExam Trap: Dividing 240 by 48 gives 5, which ignores the HCF entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-s04": {
+      "id": "nsx-lcm-m1-s04",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "Find the smallest positive integer that leaves remainder 1 when divided by each of 4, 5 and 6.",
+      "answerText": "61",
+      "explanation": "Key Concept: A common remainder of 1 means the number is one more than a common multiple.\nStep-by-Step Solution: lcm(4, 5, 6) = 60, so the smallest such integer is 61.\nShortcut: Take the LCM and add the common remainder.\nExam Trap: 60 leaves remainder 0, not 1. Subtracting 1 gives the 'one less than a multiple' family instead.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-lcm-m1-s05": {
+      "id": "nsx-lcm-m1-s05",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many integers from 1 to 1000 are divisible by 4 and by 6 but not by 24?",
+      "answerText": "42",
+      "explanation": "Key Concept: Divisible by both means divisible by their LCM; the extra condition then removes a fixed subset of those.\nStep-by-Step Solution: lcm(4, 6) = 12, and floor(1000/12) = 83 multiples of 12. Multiples of 24 up to 1000 number floor(1000/24) = 41, and every multiple of 24 is already a multiple of 12, so the answer is 83 - 41 = 42.\nShortcut: Take the LCM first, then subtract the multiples of the doubled condition (here 24 = 2 x 12).\nExam Trap: 83 forgets the exclusion. 41 answers the number of multiples of 24 itself, not the difference.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q01": {
+      "id": "nsx-dig-m1-q01",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many digits are used in writing every integer from 1 to 500?",
+      "options": [
+        "1392",
+        "1393",
+        "1493",
+        "1500"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Split the count by digit length: 1..9, 10..99, 100..499, then 500.\nStep-by-Step Solution: 1..9: 9 digits. 10..99: 90 × 2 = 180. 100..499: 400 × 3 = 1200. 500: 3 digits. Total 9 + 180 + 1200 + 3 = 1392.\nShortcut: 9 + 180 + 1200 + 3 in one line.\nExam Trap: 1500 assumes every number has three digits. 1393 is an off-by-one on the 500 above.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q02": {
+      "id": "nsx-dig-m1-q02",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many times does the digit 7 appear when writing all integers from 1 to 1000?",
+      "options": [
+        "271",
+        "297",
+        "300",
+        "243"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Count by position: how many times 7 appears in the units place, the tens place and the hundreds place.\nStep-by-Step Solution: Units: 100 times (7, 17, …, 997). Tens: 100 times (70–79, 170–179, …). Hundreds: 100 times (700–799). Thousands: 1000 contributes none. Total 300.\nShortcut: Each of the three positions carries the digit 7 exactly 100 times in 1..1000.\nExam Trap: 243 counts only complete blocks and misses the 7s inside 700–799. 271 omits one whole position, and 297 forgets 1000 contributes nothing but 999 does.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q03": {
+      "id": "nsx-dig-m1-q03",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many three-digit positive integers have three distinct digits?",
+      "options": [
+        "504",
+        "648",
+        "576",
+        "720"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Choose position by position, remembering the hundreds digit cannot be 0.\nStep-by-Step Solution: Hundreds: 9 choices (1–9). Tens: 9 choices (0–9 minus the one used). Units: 8 choices. Total 9 × 9 × 8 = 648.\nShortcut: 9 × 9 × 8 — the pattern 9, 9, 8 repeats for any 'distinct digits' three-digit count.\nExam Trap: 9 × 9 × 9 counts repeats in the units place. 504 comes from forbidding 0 anywhere.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q04": {
+      "id": "nsx-dig-m1-q04",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the value in base 10 of the base-5 numeral 1234₅?",
+      "options": [
+        "154",
+        "164",
+        "125",
+        "194"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Each digit is multiplied by a power of the base, counting from 0 on the right.\nStep-by-Step Solution: 1 × 125 + 2 × 25 + 3 × 5 + 4 × 1 = 125 + 50 + 15 + 4 = 194.\nShortcut: Powers of 5: 125, 25, 5, 1. Multiply and add.\nExam Trap: 125 is just 5³. 164 uses 4 × 25 instead of 4 × 1 for the units digit, and 154 misplaces the middle digits.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q05": {
+      "id": "nsx-dig-m1-q05",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is 2026 written in base 8?",
+      "options": [
+        "3751",
+        "2752",
+        "3275",
+        "3752"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Repeatedly divide by 8 and read the remainders from last to first.\nStep-by-Step Solution: 2026 ÷ 8 = 253 r 2; 253 ÷ 8 = 31 r 5; 31 ÷ 8 = 3 r 7; 3 ÷ 8 = 0 r 3. Reading upward: 3752.\nShortcut: Read remainders bottom-up; the last quotient 3 is the leading digit.\nExam Trap: 3275 reads the remainders in the wrong order. 3751 loses a unit.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q06": {
+      "id": "nsx-dig-m1-q06",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many three-digit numbers exist in base 7?",
+      "options": [
+        "240",
+        "294",
+        "343",
+        "287"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: In base b, three-digit numerals run from b² to b³ − 1.\nStep-by-Step Solution: b = 7, so they run from 49 to 342, giving 342 − 49 + 1 = 294. Equivalently 7³ − 7².\nShortcut: Count the leading digit (6 choices: 1–6) times 7² for the rest.\nExam Trap: 343 is every three-character combination including a leading zero. 240 assumes leading digit and next digit are both restricted to 6.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q07": {
+      "id": "nsx-dig-m1-q07",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many four-digit numbers are divisible by 7?",
+      "options": [
+        "1428",
+        "1285",
+        "1286",
+        "1287"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Divide the range length by 7 and count how many multiples land inside it.\nStep-by-Step Solution: The first multiple of 7 above 1000 is 1001 = 7 × 143 and the last below 10000 is 9996 = 7 × 1428. That is 1428 − 143 + 1 = 1286.\nShortcut: ⌊9999/7⌋ − ⌊1000/7⌋ = 1428 − 142 = 1286.\nExam Trap: 1285 is the classic off-by-one. 1428 counts from 0 rather than from 1001.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q08": {
+      "id": "nsx-dig-m1-q08",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the digit sum of 2¹⁰?",
+      "options": [
+        "7",
+        "10",
+        "1",
+        "13"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Compute the power, then add its digits.\nStep-by-Step Solution: 2¹⁰ = 1024, and 1 + 0 + 2 + 4 = 7.\nShortcut: Memoise 2¹⁰ = 1024; the digit sum follows immediately.\nExam Trap: 10 is the digit sum of 2¹⁰ read as exponents. 13 is the digit sum of 1024 misinterpreted as 2⁴.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q09": {
+      "id": "nsx-dig-m1-q09",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is 2026 written in binary?",
+      "options": [
+        "11111101010",
+        "1111101010",
+        "11111101011",
+        "1111111010"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Repeatedly divide by 2 and read remainders upward.\nStep-by-Step Solution: 2026 = 1024 + 512 + 256 + 128 + 64 + 32 + 8 + 2, giving 11111101010₂. Check: 1024+512+256+128+64+32 = 2016, plus 8 and 2 makes 2026.\nShortcut: Subtract the largest powers of 2 in turn and put a 1 in each place used.\nExam Trap: 1111101010 is only ten bits (1018). 11111101011 overshoots by 1.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q10": {
+      "id": "nsx-dig-m1-q10",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is 1111₉ equal to in base 10?",
+      "options": [
+        "1111",
+        "729",
+        "820",
+        "364"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Place values in base 9 are 729, 81, 9 and 1.\nStep-by-Step Solution: 1 × 729 + 1 × 81 + 1 × 9 + 1 × 1 = 820.\nShortcut: The sum of four consecutive powers of 9 is (9⁴ − 1)/8 = 820.\nExam Trap: 729 is 9³ alone. 364 is the same count in base 8.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q11": {
+      "id": "nsx-dig-m1-q11",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many digits are written when listing every integer from 1 to 1000?",
+      "options": [
+        "3893",
+        "2893",
+        "3000",
+        "2884"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Split by digit length and add the contributions.\nStep-by-Step Solution: 9 × 1 = 9; 90 × 2 = 180; 900 × 3 = 2700; 1000 contributes 4. Total 9 + 180 + 2700 + 4 = 2893.\nShortcut: 9 + 180 + 2700 + 4.\nExam Trap: 3000 assumes all numbers are three digits. 2884 forgets the four-digit 1000, and 3893 double-counts it.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q12": {
+      "id": "nsx-dig-m1-q12",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many integers from 1 to 100 contain the digit 0?",
+      "options": [
+        "11",
+        "20",
+        "9",
+        "10"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Count by position, then remove any double count.\nStep-by-Step Solution: Numbers ending in 0 up to 100: 10, 20, …, 100 — that is 10 numbers. No smaller number contains an internal 0 without also ending in one in this range, so the answer is 10.\nShortcut: 10, 20, …, 100 is one per ten, ten in total.\nExam Trap: 11 counts 100 twice. 9 forgets 100 itself.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q13": {
+      "id": "nsx-dig-m1-q13",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is 87 written in base 3?",
+      "options": [
+        "10110",
+        "1002",
+        "10021",
+        "10020"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Divide by 3 repeatedly, reading remainders upward.\nStep-by-Step Solution: 87 = 3 × 29, r 0; 29 = 3 × 9, r 2; 9 = 3 × 3, r 0; 3 = 3 × 1, r 0; 1 = 3 × 0, r 1. Reading up: 10020.\nShortcut: 87 is 81 + 6 = 3⁴ + 2·3¹, so the numeral is 1 0 0 2 0.\nExam Trap: 10021 overshoots by 1. 10110 misplaces a remainder.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q14": {
+      "id": "nsx-dig-m1-q14",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "A two-digit number is such that the sum of its digits is 9 and reversing the digits increases it by 27. What is the number?",
+      "options": [
+        "54",
+        "36",
+        "45",
+        "63"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Reversing digits changes the value by 9 × (difference of digits).\nStep-by-Step Solution: Let the number be 10a + b with a + b = 9. Reversing gives 10b + a, and (10b + a) − (10a + b) = 9(b − a) = 27, so b − a = 3. With a + b = 9 this gives a = 3, b = 6: the number is 36.\nShortcut: Reversal changes the value by 9 times the digit difference; solve the two small equations.\nExam Trap: 63 is its reverse and would decrease by 27, not increase. 45 reverses to 54, a change of only 9.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q15": {
+      "id": "nsx-dig-m1-q15",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many five-digit numbers use only odd digits, with repetition allowed?",
+      "options": [
+        "625",
+        "2500",
+        "3125",
+        "59049"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Each of the five positions is filled independently from the set of odd digits.\nStep-by-Step Solution: There are five odd digits (1, 3, 5, 7, 9), and a five-digit number cannot start with 0 — but 0 is not odd, so there is no restriction. Every position has 5 choices: 5⁵ = 3125.\nShortcut: No leading-zero correction is needed because 0 is not in the allowed set.\nExam Trap: 5⁵ − 5⁴ subtracts a leading-zero case that cannot occur here. 9⁵ allows every digit.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q16": {
+      "id": "nsx-dig-m1-q16",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the sum of the digits of the number 10²⁰ − 2026?",
+      "options": [
+        "171",
+        "189",
+        "180",
+        "162"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Write the power as 1 followed by zeros and borrow across the tail.\nStep-by-Step Solution: 10²⁰ − 2026 = 999…9 (16 nines) followed by 7974. Digit sum = 16 × 9 + 27 = 144 + 27 = 171.\nShortcut: Count the nines, then add the four tail digits.\nExam Trap: 180 assumes all twenty digits are nine. 162 drops one nine, and 189 double-counts one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q17": {
+      "id": "nsx-dig-m1-q17",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many integers between 100 and 999 are divisible by 3 and have a digit sum of 12?",
+      "options": [
+        "66",
+        "78",
+        "48",
+        "60"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Any number with digit sum 12 is automatically divisible by 3, so the divisibility condition is redundant.\nStep-by-Step Solution: Count three-digit numbers with digit sum 12: the coefficient of x¹² in (x + x² + … + x⁹)(1 + x + … + x⁹)². Enumerating gives 66.\nShortcut: Digit sum 12 already implies divisibility by 3 — the second condition adds nothing.\nExam Trap: 60 forgets that the hundreds digit cannot be 0, and 48 is the count for digit sum 9.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q18": {
+      "id": "nsx-dig-m1-q18",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "In base 6, what is the value of the numeral 555₆?",
+      "options": [
+        "216",
+        "180",
+        "215",
+        "330"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Place values in base 6 are 36, 6 and 1.\nStep-by-Step Solution: 5 × 36 + 5 × 6 + 5 = 180 + 30 + 5 = 215.\nShortcut: 555₆ = 6³ − 1 = 215, the base-6 analogue of 999 = 1000 − 1.\nExam Trap: 216 is 6³, one more than the answer. 330 wrongly uses 36, 6, 0.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q19": {
+      "id": "nsx-dig-m1-q19",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many three-digit numbers are there in which the hundreds digit is greater than both other digits?",
+      "options": [
+        "240",
+        "285",
+        "300",
+        "165"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Fix the hundreds digit h and count pairs (t, u) with both below h.\nStep-by-Step Solution: For h = 2..9, the tens and units digits each have h choices from 0..h−1, giving h² pairs. Total 1² + 2² + … + 9² − 1² = 285.\nShortcut: Sum of squares 1..9 is 285; h starts at 2 because h = 1 admits no smaller digit.\nExam Trap: 300 assumes 10 choices per position. 165 undercounts by ignoring that the tens and units may repeat.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-q20": {
+      "id": "nsx-dig-m1-q20",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many zeros appear at the end of 1000! written in base 12?",
+      "options": [
+        "498",
+        "249",
+        "250",
+        "497"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Trailing zeros in base b need complete copies of b; 12 = 2² × 3, so 2 is the limiting factor.\nStep-by-Step Solution: The exponent of 2 in 1000! is 500 + 250 + 125 + 62 + 31 + 15 + 7 + 3 + 1 = 994. Each 12 = 2² × 3 consumes two 2s, so 2 limits: ⌊994/2⌋ = 497 zeros. The exponent of 3 is 333 + 111 + 37 + 12 + 4 + 1 = 498, which is available in surplus.\nShortcut: Count the limiting prime, halve it for the 2² in 12, and confirm the other prime is not scarcer.\nExam Trap: 498 is the exponent of 3, not the zero count. 249 halves the answer twice, and 250 is the crude ⌊1000/4⌋ estimate.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-s01": {
+      "id": "nsx-dig-m1-s01",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many digits are used in writing every integer from 1 to 100?",
+      "answerText": "192",
+      "explanation": "Key Concept: Split by digit length.\nStep-by-Step Solution: 1..9: 9 digits. 10..99: 90 × 2 = 180. 100: 3 digits. Total 192.\nShortcut: 9 + 180 + 3.\nExam Trap: 189 is the count for 1..99, forgetting the final hundred.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-s02": {
+      "id": "nsx-dig-m1-s02",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "What is 100 in base 2?",
+      "answerText": "1100100",
+      "explanation": "Key Concept: Divide by 2 and read remainders upward, or use 100 = 64 + 32 + 4.\nStep-by-Step Solution: 100 = 64 + 32 + 4 = 2⁶ + 2⁵ + 2², giving 1100100₂.\nShortcut: Fill the powers of 2: 64, 32, 16, 8, 4, 2, 1 → 1 1 0 0 1 0 0.\nExam Trap: 1100010 places the 4 in the wrong column, giving 98.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-s03": {
+      "id": "nsx-dig-m1-s03",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many integers from 1 to 999 contain the digit 3?",
+      "answerText": "271",
+      "explanation": "Key Concept: Count the complement: numbers with no 3 at all.\nStep-by-Step Solution: Write each number with exactly three digits, allowing leading zeros. Each position has 9 choices (every digit except 3), giving 9³ = 729 three-digit strings with no 3 — but 000 is not a positive integer, so 728 real numbers from 1 to 999 contain no 3. Hence 999 − 728 = 271 contain at least one.\nShortcut: 999 − 728 = 271; the 728 is 9³ minus the string 000, which is not a number in the range.\nExam Trap: 729 is the three-digit string count including 000, and 270 is the value you get by forgetting that 000 must be excluded.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-s04": {
+      "id": "nsx-dig-m1-s04",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "What is the digit sum of 111111 × 111111?",
+      "answerText": "36",
+      "explanation": "Key Concept: Recognise the square pattern of repunits before multiplying out.\nStep-by-Step Solution: 111111² = 12345654321, whose digits sum to 1 + 2 + 3 + 4 + 5 + 6 + 5 + 4 + 3 + 2 + 1 = 36.\nShortcut: Repunit squares climb to the length of the repunit, then descend.\nExam Trap: 49 assumes the digits are 1 seven times over; the pattern is triangular, not flat.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-dig-m1-s05": {
+      "id": "nsx-dig-m1-s05",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many three-digit numbers contain at least one zero?",
+      "answerText": "171",
+      "explanation": "Key Concept: Count the complement: three-digit numbers with no zero in any position.\nStep-by-Step Solution: The hundreds digit has 9 choices (1-9). Tens and units each have 9 choices (1-9, excluding 0). So 9 × 9 × 9 = 729 have no zero, and 900 − 729 = 171 contain at least one.\nShortcut: 900 − 9³ = 171.\nExam Trap: 729 counts the zero-free numbers, not the ones containing a zero.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q01": {
+      "id": "nsx-set-m1-q01",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "In a group of 300 students, 180 study Mathematics, 150 study Physics, and 100 study both. How many study neither?",
+      "options": [
+        "70",
+        "80",
+        "130",
+        "30"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Inclusion–exclusion: neither equals the total minus the union.\nStep-by-Step Solution: |M ∪ P| = 180 + 150 − 100 = 230. So 300 − 230 = 70 study neither.\nShortcut: Subtract the overlap once, then subtract the union from the total.\nExam Trap: 30 comes from subtracting 180 and 150 from 300 but forgetting to add the 100 back. 130 uses only one subject's count.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q02": {
+      "id": "nsx-set-m1-q02",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "If |A| = 60, |B| = 50 and |A ∩ B| = 20, what is |A ∪ B|?",
+      "options": [
+        "70",
+        "130",
+        "90",
+        "110"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: The union is the sum of the sizes minus the intersection.\nStep-by-Step Solution: 60 + 50 − 20 = 90.\nShortcut: Add the two sizes and subtract the overlap once.\nExam Trap: 110 adds them without removing the double-counted 20. 70 subtracts the intersection twice.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q03": {
+      "id": "nsx-set-m1-q03",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "If |A| = 60, |B| = 50, |C| = 40, |A ∩ B| = 20, |B ∩ C| = 15, |A ∩ C| = 10 and |A ∩ B ∩ C| = 5, what is |A ∪ B ∪ C|?",
+      "options": [
+        "100",
+        "110",
+        "115",
+        "105"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Three-set inclusion–exclusion: add singles, subtract pairs, add the triple.\nStep-by-Step Solution: 60 + 50 + 40 = 150. Subtract 20 + 15 + 10 = 45, giving 105. Add back the triple 5, giving 110.\nShortcut: 150 − 45 + 5 = 110; the triple is subtracted three times and must be restored once.\nExam Trap: 105 forgets to add the triple back. 100 subtracts it a further time.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q04": {
+      "id": "nsx-set-m1-q04",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "A set has 6 elements. How many subsets does it have?",
+      "options": [
+        "63",
+        "12",
+        "32",
+        "64"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Each element is either in or out, independently.\nStep-by-Step Solution: 2⁶ = 64 subsets, including the empty set and the set itself.\nShortcut: 2 raised to the size of the set.\nExam Trap: 63 excludes the empty set, which is still a subset. 32 is 2⁵ from counting one element short.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q05": {
+      "id": "nsx-set-m1-q05",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many non-empty proper subsets does a set with 5 elements have?",
+      "options": [
+        "31",
+        "62",
+        "32",
+        "30"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Total subsets minus the two trivial ones (empty set and the whole set).\nStep-by-Step Solution: 2⁵ = 32; subtract the empty set and the full set: 32 − 2 = 30.\nShortcut: 2⁵ − 2.\nExam Trap: 31 removes only one of the two trivial subsets. 32 is every subset.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q06": {
+      "id": "nsx-set-m1-q06",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many subsets of the set {1, 2, 3, 4, 5, 6} contain no two consecutive integers?",
+      "options": [
+        "34",
+        "21",
+        "28",
+        "13"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Count by size: subsets of size k with no two adjacent follow a Fibonacci pattern.\nStep-by-Step Solution: Size 0: 1; size 1: 6; size 2: 10 (choose 2 of 6 minus 5 adjacent pairs); size 3: 4; larger sizes are impossible. Total 1 + 6 + 10 + 4 = 21.\nShortcut: For a set of n elements the answer is F(n+2) = 21 for n = 6.\nExam Trap: 13 is the answer for n = 5. 34 counts the empty set twice or uses F(9).",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q07": {
+      "id": "nsx-set-m1-q07",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "If |A| = 40, |B| = 30 and |A ∪ B| = 60, what is |A ∩ B|?",
+      "options": [
+        "0",
+        "70",
+        "10",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Rearrange the union formula to solve for the intersection.\nStep-by-Step Solution: 60 = 40 + 30 − x, so x = 10.\nShortcut: Intersection equals the sum of the sizes minus the union.\nExam Trap: 70 adds instead of subtracting. 0 assumes the sets are disjoint, but then the union would be 70.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q08": {
+      "id": "nsx-set-m1-q08",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "In a survey of 1000 readers, 600 read paper A, 500 read paper B and 300 read both. How many read neither?",
+      "options": [
+        "200",
+        "400",
+        "300",
+        "100"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Neither equals total minus the union.\nStep-by-Step Solution: Union = 600 + 500 − 300 = 800, so 200 read neither.\nShortcut: 1000 − 800 = 200.\nExam Trap: 100 subtracts the intersection twice. 300 is the overlap itself, not the complement.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q09": {
+      "id": "nsx-set-m1-q09",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many 3-element subsets does a 7-element set have?",
+      "options": [
+        "35",
+        "21",
+        "210",
+        "42"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Choosing without order means a combination, not a permutation.\nStep-by-Step Solution: C(7,3) = 7!/(3!·4!) = 35.\nShortcut: 7 × 6 × 5 / 6 = 35 — divide the ordered count by 3!.\nExam Trap: 210 is the permutation count P(7,3), and 42 is exactly twice C(7,3), the usual slip from dividing by 3 instead of 3!.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q10": {
+      "id": "nsx-set-m1-q10",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many subsets of a 10-element set contain a specific fixed pair of elements?",
+      "options": [
+        "255",
+        "512",
+        "256",
+        "1024"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: A subset containing two fixed elements is determined by its choices on the remaining eight.\nStep-by-Step Solution: The two elements are forced in; each of the other eight is in or out, giving 2⁸ = 256.\nShortcut: Freeze the forced elements and count only the free ones.\nExam Trap: 2⁹ leaves only one element fixed. 2⁸ − 1 wrongly excludes the subset consisting of just the pair.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q11": {
+      "id": "nsx-set-m1-q11",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Of 120 students, 70 play cricket, 50 play hockey and 20 play both. How many play exactly one of the two games?",
+      "options": [
+        "120",
+        "80",
+        "60",
+        "100"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Exactly one means each single-game region, not the union.\nStep-by-Step Solution: Cricket only = 70 − 20 = 50; hockey only = 50 − 20 = 30. Total 80.\nShortcut: (70 − 20) + (50 − 20) = 80, or union (100) minus both (20).\nExam Trap: 100 is the union, which includes the 20 who play both. 60 ignores the hockey-only group.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q12": {
+      "id": "nsx-set-m1-q12",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "If a set has 5 elements, how many of its subsets have an odd number of elements?",
+      "options": [
+        "15",
+        "8",
+        "10",
+        "16"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: For any non-empty set, exactly half the subsets have odd size.\nStep-by-Step Solution: Total subsets 32; the odd-sized ones are 1 + 10 + 5 = 16 (sizes 1, 3, 5).\nShortcut: Half of 2ⁿ for n ≥ 1: 32/2 = 16.\nExam Trap: 15 forgets the empty set is even but miscounts a size. 10 counts only size 3.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q13": {
+      "id": "nsx-set-m1-q13",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "A class of 50 students: 30 like tea, 25 like coffee, 10 like neither. How many like both?",
+      "options": [
+        "5",
+        "20",
+        "45",
+        "15"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Convert 'neither' into the union first.\nStep-by-Step Solution: Union = 50 − 10 = 40. Then 30 + 25 − 40 = 15 like both.\nShortcut: Both = (sum of likes) − (total − neither).\nExam Trap: 5 forgets to include the 10 who like neither in the total. 20 ignores the neither group entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q14": {
+      "id": "nsx-set-m1-q14",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many subsets of {1, 2, 3, 4, 5, 6, 7} contain the element 1 and do not contain 7?",
+      "options": [
+        "64",
+        "32",
+        "31",
+        "128"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Fix the two constrained elements, then count freely over the rest.\nStep-by-Step Solution: 1 is forced in, 7 is forced out, leaving 5 free elements: 2⁵ = 32.\nShortcut: Freeze 1 and 7 and raise 2 to the number of remaining elements.\nExam Trap: 2⁶ forgets that 7 is excluded. 2⁵ − 1 wrongly removes the subset {1} itself.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q15": {
+      "id": "nsx-set-m1-q15",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "In a group of 100 people, 60 speak Hindi, 45 speak English and 25 speak both. How many speak exactly one language?",
+      "options": [
+        "25",
+        "70",
+        "55",
+        "80"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Exactly one is the two single-language regions added.\nStep-by-Step Solution: Hindi only = 60 − 25 = 35; English only = 45 − 25 = 20. Total 55.\nShortcut: Union (80) minus both (25) equals 55.\nExam Trap: 80 is the union. 70 adds the overlap instead of removing it.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q16": {
+      "id": "nsx-set-m1-q16",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "A set A has 4 elements and set B has 3 elements. What is the maximum possible size of A ∪ B?",
+      "options": [
+        "7",
+        "3",
+        "12",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The union is largest when the sets are disjoint.\nStep-by-Step Solution: With no common elements, |A ∪ B| = 4 + 3 = 7.\nShortcut: Disjoint sets maximise the union; identical sets minimise it.\nExam Trap: 12 is the size of the Cartesian product, not the union. 4 is the larger set alone.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q17": {
+      "id": "nsx-set-m1-q17",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "A set A has 5 elements and set B has 3 elements, with A ∩ B non-empty. What is the minimum possible size of A ∪ B?",
+      "options": [
+        "5",
+        "4",
+        "8",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The union is smallest when one set contains the other.\nStep-by-Step Solution: If B ⊆ A then A ∪ B = A, with size 5. Any smaller value would require B to be larger than A's surplus.\nShortcut: Union size lies between max(|A|, |B|) and |A| + |B|.\nExam Trap: 3 would mean the union is smaller than A, which is impossible. 8 assumes disjointness.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q18": {
+      "id": "nsx-set-m1-q18",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "In a survey, 55% like product X, 45% like product Y, and 20% like neither. What percentage like both?",
+      "options": [
+        "30",
+        "0",
+        "20",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Convert 'neither' into the union percentage first.\nStep-by-Step Solution: Union = 100 − 20 = 80. Then both = 55 + 45 − 80 = 20.\nShortcut: Both = (sum of likes) − (100 − neither).\nExam Trap: 0 assumes the likes partition the population, but they only cover 80%.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q19": {
+      "id": "nsx-set-m1-q19",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many ways can a 4-element subset be chosen from an 8-element set so that it contains at least one specific element e?",
+      "options": [
+        "42",
+        "35",
+        "56",
+        "70"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Count the complement: subsets that exclude e.\nStep-by-Step Solution: C(8,4) − C(7,4) = 70 − 35 = 35, which equals C(7,3).\nShortcut: Force e in and choose the remaining three from the other seven.\nExam Trap: 42 comes from subtracting C(7,3) instead of C(7,4) in the complement, and 56 is C(8,3) — the count when e is left out of the pool.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-q20": {
+      "id": "nsx-set-m1-q20",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "If |A ∪ B| = 45, |A| = 30 and |A ∩ B| = 8, what is |B|?",
+      "options": [
+        "15",
+        "7",
+        "37",
+        "23"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Rearrange the union formula.\nStep-by-Step Solution: 45 = 30 + |B| − 8, so |B| = 23.\nShortcut: |B| = union − |A| + intersection.\nExam Trap: 37 adds the intersection instead of subtracting it. 15 subtracts it twice.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-s01": {
+      "id": "nsx-set-m1-s01",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "In a class of 40, 22 like maths, 18 like science and 8 like both. How many like neither?",
+      "answerText": "8",
+      "explanation": "Key Concept: Neither equals total minus union.\nStep-by-Step Solution: Union = 22 + 18 − 8 = 32, so 40 − 32 = 8 like neither.\nShortcut: 40 − 32 = 8.\nExam Trap: 30 comes from adding both likes without removing the overlap.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-s02": {
+      "id": "nsx-set-m1-s02",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "A set has 7 elements. How many of its subsets contain exactly 2 elements?",
+      "answerText": "21",
+      "explanation": "Key Concept: Choosing 2 from 7 without order is a combination.\nStep-by-Step Solution: C(7,2) = 21.\nShortcut: 7 × 6 / 2 = 21.\nExam Trap: 42 is P(7,2), which counts each pair twice.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-s03": {
+      "id": "nsx-set-m1-s03",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "If |A| = 25, |B| = 20 and |A ∩ B| = 6, find |A ∪ B|.",
+      "answerText": "39",
+      "explanation": "Key Concept: Union equals the sum minus the intersection.\nStep-by-Step Solution: 25 + 20 − 6 = 39.\nShortcut: 45 − 6 = 39.\nExam Trap: 51 adds the intersection instead of subtracting it.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-s04": {
+      "id": "nsx-set-m1-s04",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many subsets of a 9-element set have an even number of elements?",
+      "answerText": "256",
+      "explanation": "Key Concept: Exactly half of all subsets of a non-empty set have even size — including the empty set.\nStep-by-Step Solution: There are 2⁹ = 512 subsets; half of them, 256, are even-sized.\nShortcut: 2^(n−1) = 256.\nExam Trap: 255 excludes the empty set, which is even-sized (zero elements).",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-set-m1-s05": {
+      "id": "nsx-set-m1-s05",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "A survey of 200 students: 120 use a phone, 90 use a tablet, 40 use both. How many use neither?",
+      "answerText": "30",
+      "explanation": "Key Concept: Neither equals total minus the union.\nStep-by-Step Solution: Union = 120 + 90 − 40 = 170, so 200 − 170 = 30.\nShortcut: 200 − 170 = 30.\nExam Trap: 70 comes from adding the two counts without the overlap correction.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q01": {
+      "id": "nsx-pri-m1-q01",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many primes lie strictly between 100 and 130?",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "7"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Test each candidate only against primes up to its square root, which is below 12 here.\nStep-by-Step Solution: Candidates must end in 1, 3, 7 or 9. Checking against 2, 3, 5, 7 and 11 leaves 101, 103, 107, 109, 113 and 127 — six primes.\nShortcut: Only 11 numbers in the range avoid 2, 3 and 5, so the trial set is tiny.\nExam Trap: 4 misses 113 and 127, both easy to overlook because they look composite.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q02": {
+      "id": "nsx-pri-m1-q02",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the largest prime smaller than 200?",
+      "options": [
+        "193",
+        "191",
+        "199",
+        "197"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Test downward from 199, checking divisibility only by primes up to 14.\nStep-by-Step Solution: 199 is odd, not divisible by 3 (digit sum 19), not by 5, 7 (7 × 28 = 196, remainder 3), 11 (11 × 18 = 198, remainder 1) or 13 (13 × 15 = 195, remainder 4). So 199 is prime.\nShortcut: Check the square root bound first: only 2, 3, 5, 7, 11 and 13 need testing.\nExam Trap: 197 is prime but smaller. 193 is the trap for people who skip 199 believing odd numbers near 200 are composite.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q03": {
+      "id": "nsx-pri-m1-q03",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the sum of the first 10 primes?",
+      "options": [
+        "100",
+        "129",
+        "131",
+        "127"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: List the primes in order and add.\nStep-by-Step Solution: 2 + 3 + 5 + 7 + 11 + 13 + 17 + 19 + 23 + 29 = 129.\nShortcut: Pair the smallest with the largest: (2+29) + (3+23) + (5+19) + (7+17) + (11+13) = 31 + 26 + 24 + 24 + 24 = 129.\nExam Trap: 127 stops one prime short. 100 is the sum of the first nine with 2 omitted.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q04": {
+      "id": "nsx-pri-m1-q04",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many primes are there up to 50?",
+      "options": [
+        "14",
+        "12",
+        "16",
+        "15"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Count from 2 upwards, testing only against smaller primes.\nStep-by-Step Solution: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47 — fifteen primes.\nShortcut: There are 15 primes below 50 and 25 below 100; memorising both is faster than counting.\nExam Trap: 14 usually drops 2 when counting odd primes only. 16 slips 49 = 7² in.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q05": {
+      "id": "nsx-pri-m1-q05",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many pairs of twin primes are there below 50?",
+      "options": [
+        "5",
+        "7",
+        "4",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Twin primes differ by 2; both members must be prime.\nStep-by-Step Solution: (3,5), (5,7), (11,13), (17,19), (29,31), (41,43) — six pairs.\nShortcut: List primes ending in 1/3, 7/9 or 9/1 pairs and check each.\nExam Trap: 5 misses (5,7), which is easy to overlook because 5 is the only prime ending in 5. 7 incorrectly includes (2,4) or (47,49).",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q06": {
+      "id": "nsx-pri-m1-q06",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the smallest number with exactly four distinct prime factors?",
+      "options": [
+        "2310",
+        "210",
+        "30",
+        "120"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Multiply the four smallest distinct primes for the minimum.\nStep-by-Step Solution: 2 × 3 × 5 × 7 = 210.\nShortcut: Never reuse a prime: the product of the smallest four distinct primes is the answer.\nExam Trap: 30 has only three distinct prime factors. 2310 uses five. 120 has only three (2, 3, 5).",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q07": {
+      "id": "nsx-pri-m1-q07",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the largest prime factor of 5040?",
+      "options": [
+        "11",
+        "5",
+        "7",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Factorise completely and read off the largest prime.\nStep-by-Step Solution: 5040 = 7! = 2⁴ · 3² · 5 · 7, so the largest prime factor is 7.\nShortcut: Recognise 5040 = 7! immediately, and the largest prime factor of n! is the largest prime ≤ n.\nExam Trap: 5 and 3 are factors but not the largest. 11 is larger than any prime factor of 5040.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q08": {
+      "id": "nsx-pri-m1-q08",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many divisors of 2³ · 3² · 5 are composite?",
+      "options": [
+        "20",
+        "21",
+        "23",
+        "18"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Total divisors minus the divisors that are 1 or prime.\nStep-by-Step Solution: Total divisors (3+1)(2+1)(1+1) = 24. The prime divisors are 2, 3 and 5 (three of them), and 1 is neither composite nor prime. So composite divisors = 24 − 1 − 3 = 20.\nShortcut: 24 − 4 = 20: subtract 1 and the three primes.\nExam Trap: 23 subtracts only 1 and keeps the primes. 21 subtracts 1 and only two primes, and 18 double-subtracts.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q09": {
+      "id": "nsx-pri-m1-q09",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Which of these numbers is prime?",
+      "options": [
+        "101",
+        "91",
+        "87",
+        "119"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Test divisibility by every prime up to the number's square root.\nStep-by-Step Solution: 91 = 7 × 13; 87 = 3 × 29; 119 = 7 × 17. Only 101 has no factor up to 10, so it is prime.\nShortcut: Three of the four are products of two primes just above 10 — a classic distractor set.\nExam Trap: 91 looks prime but is 7 × 13, the most-missed composite below 100.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q10": {
+      "id": "nsx-pri-m1-q10",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the smallest odd composite number?",
+      "options": [
+        "1",
+        "21",
+        "9",
+        "15"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Odd composites need two odd factors greater than 1.\nStep-by-Step Solution: 9 = 3 × 3 is the first: 1 is neither prime nor composite, 3, 5 and 7 are prime, and 9 is 3 × 3.\nShortcut: Skip 1 and every odd prime; 9 is the first odd number with a non-trivial factorisation.\nExam Trap: 1 is not composite. 15 is the first odd composite that is not a square.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q11": {
+      "id": "nsx-pri-m1-q11",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The number 2310 is the product of five consecutive primes. What is the smallest prime not dividing it?",
+      "options": [
+        "17",
+        "13",
+        "7",
+        "11"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: The five primes are 2, 3, 5, 7 and 11, so the next one is the answer.\nStep-by-Step Solution: 2 × 3 × 5 × 7 × 11 = 2310, and the next prime after 11 is 13.\nShortcut: 2310 = 11!/8! and the largest prime in it is 11, so the smallest missing prime is 13.\nExam Trap: 11 is already a factor. 17 is the second missing prime.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q12": {
+      "id": "nsx-pri-m1-q12",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many positive integers below 20 are coprime to 20?",
+      "options": [
+        "9",
+        "12",
+        "10",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Coprime to 20 means odd and not a multiple of 5; equivalently count φ(20).\nStep-by-Step Solution: φ(20) = 20 × (1 − 1/2) × (1 − 1/5) = 8. The numbers are 1, 3, 7, 9, 11, 13, 17, 19.\nShortcut: Half are odd (10) and two of those are divisible by 5, leaving 8.\nExam Trap: 9 includes 5, which shares a factor with 20. 10 counts only the odd numbers.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q13": {
+      "id": "nsx-pri-m1-q13",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "N is the smallest positive integer with exactly 12 divisors. What is N?",
+      "options": [
+        "72",
+        "48",
+        "96",
+        "60"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: d(N) = 12 arises from patterns (11), (5,1), (3,2) and (2,1,1); the smallest comes from (2,1,1).\nStep-by-Step Solution: Pattern (2,1,1) gives 2²·3·5 = 60 with 3 × 2 × 2 = 12 divisors. Compare (3,2): 2³·3² = 72; (5,1): 2⁵·3 = 96. So 60 is smallest.\nShortcut: Assign exponents in descending order to ascending primes: 2², 3¹, 5¹.\nExam Trap: 72 is a common answer but larger. 48 = 2⁴·3 has only 10 divisors.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q14": {
+      "id": "nsx-pri-m1-q14",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the exponent of 2 in the prime factorisation of 300! ?",
+      "options": [
+        "295",
+        "296",
+        "148",
+        "150"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Legendre's formula for the exponent of 2 in a factorial.\nStep-by-Step Solution: 150 + 75 + 37 + 18 + 9 + 4 + 2 + 1 = 296.\nShortcut: Keep halving and summing; stop when the quotient hits 0.\nExam Trap: 150 is only ⌊300/2⌋. 295 is the classic off-by-one from omitting the final 1, and 148 assumes 300 has an odd exponent of 2.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q15": {
+      "id": "nsx-pri-m1-q15",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The exponent of 7 in 100! is 16. What is the exponent of 7 in 200! ?",
+      "options": [
+        "28",
+        "30",
+        "32",
+        "33"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Use Legendre's formula on 200 rather than doubling the 100! result.\nStep-by-Step Solution: ⌊200/7⌋ = 28, ⌊200/49⌋ = 4, ⌊200/343⌋ = 0. Total 32.\nShortcut: 28 + 4 = 32, because 49 and its multiples contribute an extra 7 each.\nExam Trap: 28 stops after one division and is the most common wrong answer here.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q16": {
+      "id": "nsx-pri-m1-q16",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Which of the following is a perfect square?",
+      "options": [
+        "2⁵⁰ · 3⁴⁰",
+        "2⁵¹ · 3⁴⁰",
+        "2⁵¹ · 3⁴¹",
+        "2⁵⁰ · 3⁴¹"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: A number is a perfect square exactly when every exponent in its prime factorisation is even.\nStep-by-Step Solution: Only 2⁵⁰ · 3⁴⁰ has both exponents even, so it equals (2²⁵ · 3²⁰)². The other three each contain at least one odd exponent.\nShortcut: Scan for odd exponents; the first option where all are even wins.\nExam Trap: 2⁵⁰ · 3⁴¹ looks square-ish because 50 is even, but one odd exponent is enough to destroy perfect-square status.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q17": {
+      "id": "nsx-pri-m1-q17",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many prime numbers lie between 1 and 100?",
+      "options": [
+        "25",
+        "24",
+        "26",
+        "21"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Count, testing only against primes up to each candidate's square root.\nStep-by-Step Solution: There are 25 primes below 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.\nShortcut: π(100) = 25 is worth memorising alongside π(1000) = 168.\nExam Trap: 24 drops 2, the only even prime. 21 counts only odd primes below 80.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q18": {
+      "id": "nsx-pri-m1-q18",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the smallest positive integer that has exactly three divisors?",
+      "options": [
+        "8",
+        "9",
+        "4",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: d(n) = 3 requires the shape p², since 3 is prime.\nStep-by-Step Solution: The smallest p² is 2² = 4, whose divisors are 1, 2 and 4.\nShortcut: Three divisors means a prime square; take the smallest prime.\nExam Trap: 9 is also p² but larger. 8 has four divisors, and 6 has four as well.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q19": {
+      "id": "nsx-pri-m1-q19",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "If p and q are distinct primes, how many positive divisors does p³q² have?",
+      "options": [
+        "10",
+        "12",
+        "36",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Multiplicative divisor count: (3+1)(2+1).\nStep-by-Step Solution: The exponents allow 4 choices for p and 3 for q, giving 12 divisors.\nShortcut: (3+1)(2+1) = 12, and no further information about p and q is needed.\nExam Trap: 6 adds the exponents instead of incrementing them. 36 squares one of them.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-q20": {
+      "id": "nsx-pri-m1-q20",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The product 2 · 3 · 5 · 7 · 11 · 13 is congruent to which value modulo 5?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: One of the factors is 5 itself.\nStep-by-Step Solution: The product contains 5, so it is divisible by 5 and the remainder is 0.\nShortcut: Spot the factor of 5 immediately; no multiplication needed.\nExam Trap: 1 is the value you get by applying Fermat's little theorem to the wrong modulus.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-s01": {
+      "id": "nsx-pri-m1-s01",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many primes are there between 20 and 40?",
+      "answerText": "4",
+      "explanation": "Key Concept: List and test each candidate against primes up to 6.\nStep-by-Step Solution: 23, 29, 31 and 37 — four primes.\nShortcut: Check only divisibility by 2, 3 and 5.\nExam Trap: 5 slips 21 = 3 × 7 or 33 = 3 × 11 in.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-s02": {
+      "id": "nsx-pri-m1-s02",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "What is the smallest positive integer with exactly 8 divisors?",
+      "answerText": "24",
+      "explanation": "Key Concept: d(n) = 8 arises from (7), (3,1) and (1,1,1); compare the smallest of each.\nStep-by-Step Solution: 2⁷ = 128; 2³·3 = 24; 2·3·5 = 30. The smallest is 24.\nShortcut: Assign the largest exponent to 2 first, then compare.\nExam Trap: 30 uses three distinct primes and is larger than 24.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-s03": {
+      "id": "nsx-pri-m1-s03",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "What is the largest prime factor of 2¹⁰ − 1?",
+      "answerText": "31",
+      "explanation": "Key Concept: 2¹⁰ − 1 = (2⁵ − 1)(2⁵ + 1) = 31 × 33.\nStep-by-Step Solution: 2¹⁰ − 1 = 1023 = 31 × 33 = 31 × 3 × 11, so the largest prime factor is 31.\nShortcut: Factor by the difference of squares first.\nExam Trap: 11 is the largest factor of 33 but not of 1023.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-s04": {
+      "id": "nsx-pri-m1-s04",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many prime numbers are there between 40 and 60?",
+      "answerText": "5",
+      "explanation": "Key Concept: Test each candidate against 2, 3, 5 and 7.\nStep-by-Step Solution: 41, 43, 47, 53 and 59 — five primes.\nShortcut: Only numbers ending in 1, 3, 7 or 9 survive the first filter.\nExam Trap: 6 usually adds 49 = 7² or 51 = 3 × 17.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "nsx-pri-m1-s05": {
+      "id": "nsx-pri-m1-s05",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "What is the sum of all prime factors of 180, counted with multiplicity?",
+      "answerText": "15",
+      "explanation": "Key Concept: Factorise fully, then add every prime including repeats.\nStep-by-Step Solution: 180 = 2² · 3² · 5, so the sum is 2 + 2 + 3 + 3 + 5 = 15.\nShortcut: Read the exponents as repeats: two 2s, two 3s, one 5.\nExam Trap: 10 counts each distinct prime once, ignoring the squares.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q01": {
+      "id": "mmx-prob-m1-q01",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "Two fair dice are thrown. What is the probability that the sum is greater than 9?",
+      "options": [
+        "1/6",
+        "5/36",
+        "1/4",
+        "1/9"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Count the favourable ordered pairs out of the 36 equally likely outcomes.\nStep-by-Step Solution: Sums above 9 are 10, 11 and 12. They occur 3 + 2 + 1 = 6 times, so the probability is 6/36 = 1/6.\nShortcut: Count from the top: (4,6),(5,5),(6,4) for 10, then (5,6),(6,5), then (6,6).\nExam Trap: 5/36 forgets that 5+5 counts once and 6+4 twice. 1/4 uses 9 outcomes.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q02": {
+      "id": "mmx-prob-m1-q02",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "Three fair coins are tossed. What is the probability of getting at least two heads?",
+      "options": [
+        "1/4",
+        "5/8",
+        "1/2",
+        "3/8"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: List the eight equally likely outcomes, or use the binomial distribution.\nStep-by-Step Solution: Exactly 2 heads: C(3,2) = 3 ways. Exactly 3 heads: 1 way. Total 4 favourable out of 8, giving 1/2.\nShortcut: By symmetry, at least two heads and at least two tails are equally likely and exhaustive, so each is 1/2.\nExam Trap: 3/8 counts only exactly two heads and omits the all-heads case.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q03": {
+      "id": "mmx-prob-m1-q03",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A fair die is rolled four times. What is the probability of getting at least one 6?",
+      "options": [
+        "4/6",
+        "1 − (5/6)⁴",
+        "(1/6)⁴",
+        "1 − (1/6)⁴"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Use the complement: no 6 in any of the four rolls.\nStep-by-Step Solution: P(no 6) = (5/6)⁴, so P(at least one 6) = 1 − (5/6)⁴.\nShortcut: Always compute the complement for 'at least one' questions.\nExam Trap: (1/6)⁴ is the probability of four sixes — the opposite extreme. 4/6 adds the single-roll probability four times, which double-counts overlaps.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q04": {
+      "id": "mmx-prob-m1-q04",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "Two cards are drawn without replacement from a standard 52-card deck. What is the probability that both are kings?",
+      "options": [
+        "1/13",
+        "1/169",
+        "2/221",
+        "1/221"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Multiply the probability of the first draw by the conditional probability of the second.\nStep-by-Step Solution: (4/52) × (3/51) = 12/2652 = 1/221.\nShortcut: Shrink both numerator and denominator: 4/52 × 3/51 reduces to 1/221.\nExam Trap: 1/169 comes from drawing with replacement (4/52 × 4/52). 2/221 doubles the correct value.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q05": {
+      "id": "mmx-prob-m1-q05",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A bag has 5 red and 3 blue balls. Two are drawn without replacement. What is the probability that they are the same colour?",
+      "options": [
+        "1/2",
+        "15/28",
+        "25/64",
+        "13/28"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Add the two disjoint same-colour cases.\nStep-by-Step Solution: Both red: (5/8)(4/7) = 20/56. Both blue: (3/8)(2/7) = 6/56. Total 26/56 = 13/28.\nShortcut: C(5,2) + C(3,2) over C(8,2) = (10 + 3)/28.\nExam Trap: 25/64 assumes replacement. 15/28 is the probability of one red and one blue, the complement.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q06": {
+      "id": "mmx-prob-m1-q06",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A and B are independent events with P(A) = 0.3 and P(B) = 0.5. What is the probability that exactly one of them occurs?",
+      "options": [
+        "0.15",
+        "0.5",
+        "0.8",
+        "0.65"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Exactly one means A without B, or B without A — two disjoint cases.\nStep-by-Step Solution: P(A)P(Bᶜ) + P(Aᶜ)P(B) = 0.3 × 0.5 + 0.7 × 0.5 = 0.15 + 0.35 = 0.5.\nShortcut: For independent events, exactly one = P(A) + P(B) − 2P(A)P(B) = 0.8 − 0.3 = 0.5.\nExam Trap: 0.15 is both occurring. 0.65 is the union, which includes the both-case.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q07": {
+      "id": "mmx-prob-m1-q07",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In a class, 60% of students passed Maths and 50% passed English, with 30% passing both. A student is chosen at random. What is the probability that the student passed exactly one subject?",
+      "options": [
+        "0.8",
+        "0.3",
+        "0.5",
+        "0.6"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Exactly one is the union minus the intersection.\nStep-by-Step Solution: Union = 0.6 + 0.5 − 0.3 = 0.8, so exactly one = 0.8 − 0.3 = 0.5.\nShortcut: Add the two single-subject regions: (0.6 − 0.3) + (0.5 − 0.3) = 0.5.\nExam Trap: 0.8 is the union and includes students who passed both. 0.3 is the intersection itself.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q08": {
+      "id": "mmx-prob-m1-q08",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A five-digit number is formed using digits 1, 2, 3, 4, 5 without repetition. What is the probability that it is divisible by 4?",
+      "options": [
+        "1/5",
+        "1/4",
+        "2/5",
+        "1/10"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Divisibility by 4 depends only on the last two digits.\nStep-by-Step Solution: The last two digits must form a multiple of 4 from the set: 12, 24, 32, 52 — four valid ordered endings out of 5 × 4 = 20 possible endings. So the probability is 4/20 = 1/5.\nShortcut: Only the final pair matters; the leading three digits are irrelevant.\nExam Trap: 1/4 counts three endings by mistake. 2/5 treats 12 and 21 as both valid.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q09": {
+      "id": "mmx-prob-m1-q09",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If P(A) = 0.4, P(B) = 0.5 and A, B are mutually exclusive, what is P(A ∪ B)?",
+      "options": [
+        "0.9",
+        "0.7",
+        "0.2",
+        "0.1"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Mutually exclusive events have empty intersection.\nStep-by-Step Solution: P(A ∪ B) = 0.4 + 0.5 − 0 = 0.9.\nShortcut: With no overlap, just add.\nExam Trap: 0.2 is the product, which is only relevant when the events are independent — mutually exclusive events with nonzero probability cannot be independent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q10": {
+      "id": "mmx-prob-m1-q10",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A card is drawn from a standard deck. Given that it is a face card (J, Q, K), what is the probability that it is a king?",
+      "options": [
+        "4/13",
+        "1/13",
+        "1/3",
+        "1/4"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Conditioning restricts the sample space to the 12 face cards.\nStep-by-Step Solution: There are 12 face cards and 4 kings, so the probability is 4/12 = 1/3.\nShortcut: Count only within the given condition; the rest of the deck is irrelevant.\nExam Trap: 1/13 ignores the conditioning entirely and uses all 52 cards.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q11": {
+      "id": "mmx-prob-m1-q11",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A fair coin is tossed until the first head appears. What is the probability that it takes more than 3 tosses?",
+      "options": [
+        "1/2",
+        "1/8",
+        "1/16",
+        "1/4"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: More than three tosses means the first three are all tails.\nStep-by-Step Solution: P(TTT) = (1/2)³ = 1/8.\nShortcut: Translate 'more than 3 tosses' into 'first three are all tails'.\nExam Trap: 1/16 is the probability of the first four being tails, which answers a different question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q12": {
+      "id": "mmx-prob-m1-q12",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "Two numbers are chosen at random from {1, 2, 3, 4, 5} without replacement. What is the probability that their sum is even?",
+      "options": [
+        "1/5",
+        "3/10",
+        "1/2",
+        "2/5"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: An even sum needs both numbers odd or both even.\nStep-by-Step Solution: Odds are {1,3,5} and evens are {2,4}. Both odd: C(3,2) = 3. Both even: C(2,2) = 1. Total 4 out of C(5,2) = 10, giving 2/5.\nShortcut: C(3,2)/C(5,2) + C(2,2)/C(5,2) = 3/10 + 1/10.\nExam Trap: 1/2 assumes a 50-50 split, which fails because there are more odd numbers.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q13": {
+      "id": "mmx-prob-m1-q13",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In a group of 5 people, what is the probability that at least two share a birthday? (Assume 365 equally likely birthdays.)",
+      "options": [
+        "1 − (364/365)⁵",
+        "1/365",
+        "5/365",
+        "1 − (365·364·363·362·361)/365⁵"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Use the complement: all five birthdays distinct.\nStep-by-Step Solution: P(all distinct) = (365/365)(364/365)(363/365)(362/365)(361/365). The answer is 1 minus this product.\nShortcut: Multiply the shrinking fractions for distinct birthdays, then subtract from 1.\nExam Trap: 1 − (364/365)⁵ treats the five people as independent of each other's specific dates, which undercounts the collision probability.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q14": {
+      "id": "mmx-prob-m1-q14",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "Three fair dice are rolled. What is the probability that the product of the three numbers is even?",
+      "options": [
+        "1/2",
+        "7/8",
+        "1/8",
+        "3/4"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: The product is odd only if all three dice show odd numbers.\nStep-by-Step Solution: P(all odd) = (1/2)³ = 1/8, so P(even product) = 1 − 1/8 = 7/8.\nShortcut: Complement again: odd product requires three odd rolls.\nExam Trap: 3/4 uses two dice instead of three. 1/2 assumes parity splits evenly per roll ignoring the product.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q15": {
+      "id": "mmx-prob-m1-q15",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "P(A) = 0.6, P(B) = 0.4 and P(A ∩ B) = 0.2. What is P(A | B)?",
+      "options": [
+        "0.8",
+        "0.33",
+        "0.5",
+        "0.2"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Conditional probability: P(A | B) = P(A ∩ B) / P(B).\nStep-by-Step Solution: 0.2 / 0.4 = 0.5.\nShortcut: Divide the intersection by the conditioning event.\nExam Trap: 0.33 divides by P(A) instead of P(B). 0.2 reports the intersection without dividing.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q16": {
+      "id": "mmx-prob-m1-q16",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A bag contains 4 white and 6 black balls. Three balls are drawn at random. What is the probability that all three are white?",
+      "options": [
+        "1/30",
+        "2/15",
+        "1/20",
+        "1/6"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Count combinations of the same size from the favourable and total groups.\nStep-by-Step Solution: C(4,3)/C(10,3) = 4/120 = 1/30.\nShortcut: 4/120 reduces in one step; no need to expand C(10,3) fully.\nExam Trap: 1/20 uses C(4,3)/C(8,3), the answer if the bag had 2 black balls.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q17": {
+      "id": "mmx-prob-m1-q17",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "What is the probability of getting exactly one head when three fair coins are tossed?",
+      "options": [
+        "3/8",
+        "1/2",
+        "1/8",
+        "1/3"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Exactly one head means choosing which of the three coins shows heads.\nStep-by-Step Solution: C(3,1)/2³ = 3/8.\nShortcut: Three positions for the head, eight total outcomes.\nExam Trap: 1/3 divides by the number of coins rather than by the number of outcomes.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q18": {
+      "id": "mmx-prob-m1-q18",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A die is rolled twice. What is the probability that the second roll is strictly greater than the first?",
+      "options": [
+        "1/3",
+        "7/12",
+        "5/12",
+        "1/2"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: By symmetry, the cases 'second greater' and 'first greater' are equal, and 'equal' has probability 1/6.\nStep-by-Step Solution: P(equal) = 6/36 = 1/6, leaving 30/36 split evenly between the two strict orderings: 15/36 = 5/12.\nShortcut: Treat the symmetric cases together instead of counting 36 pairs.\nExam Trap: 1/2 ignores the six tie outcomes. 7/12 is the probability that the second is greater or equal.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q19": {
+      "id": "mmx-prob-m1-q19",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If P(A) = 0.5, P(B) = 0.4 and A, B are independent, what is P(A ∪ B)?",
+      "options": [
+        "0.2",
+        "0.7",
+        "0.45",
+        "0.9"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: For independent events, P(A ∩ B) = P(A)P(B).\nStep-by-Step Solution: P(A ∩ B) = 0.5 × 0.4 = 0.2, so the union is 0.5 + 0.4 − 0.2 = 0.7.\nShortcut: Union = sum − product for independent events.\nExam Trap: 0.9 subtracts nothing. 0.2 is the intersection, not the union.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-q20": {
+      "id": "mmx-prob-m1-q20",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "Two dice are rolled. What is the probability that the sum is 7 or 11?",
+      "options": [
+        "1/9",
+        "1/4",
+        "1/6",
+        "2/9"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Count the ordered pairs giving each sum and add, since the events are disjoint.\nStep-by-Step Solution: Sum 7: 6 ways. Sum 11: 2 ways. Total 8/36 = 2/9.\nShortcut: 6/36 + 2/36; disjoint sums never overlap, so simply add.\nExam Trap: 1/6 counts only sum 7. 1/4 uses 9 outcomes, double-counting the overlap that does not exist.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-s01": {
+      "id": "mmx-prob-m1-s01",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "Three cards are drawn without replacement from a standard 52-card deck. What is the probability that all three are red? (Give a fraction in lowest terms.)",
+      "answerText": "2/17",
+      "explanation": "Key Concept: Count combinations: favourable draws over all draws of the same size.\nStep-by-Step Solution: C(26,3)/C(52,3) = 2600/22100 = 2/17.\nShortcut: Cancel early: (26/52)(25/51)(24/50) = (1/2)(25/51)(12/25) = 2/17.\nExam Trap: Writing 1/8 assumes replacement; without replacement the deck shrinks each draw.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-s02": {
+      "id": "mmx-prob-m1-s02",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "Two fair dice are thrown. What is the probability that the product of the two numbers is a perfect square? (Give a fraction in lowest terms.)",
+      "answerText": "2/9",
+      "explanation": "Key Concept: A product of two positive integers is a perfect square exactly when every prime appears to an even total power, so the square-free parts of the two numbers must cancel.\nStep-by-Step Solution: Of the 36 ordered pairs, exactly eight give a square product: (1,1), (1,4), (2,2), (3,3), (4,1), (4,4), (5,5), (6,6). So the probability is 8/36 = 2/9.\nShortcut: The diagonal gives six pairs, and (1,4), (4,1) add two more because 1 × 4 = 4 is itself a square.\nExam Trap: Counting only equal pairs gives 6/36 = 1/6 and misses (1,4) and (4,1). The 'both square or both non-square' rule gives 5/9 and is simply wrong here.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-s03": {
+      "id": "mmx-prob-m1-s03",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "P(A) = 0.7, P(B) = 0.6 and P(A ∪ B) = 0.9. Find P(A | B), giving a fraction in lowest terms.",
+      "answerText": "2/3",
+      "explanation": "Key Concept: Recover the intersection from the union, then condition.\nStep-by-Step Solution: P(A ∩ B) = 0.7 + 0.6 − 0.9 = 0.4. Then P(A | B) = 0.4/0.6 = 2/3.\nShortcut: Union first, then divide by P(B) — never by P(A).\nExam Trap: 0.4 is the intersection, not the conditional probability.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-s04": {
+      "id": "mmx-prob-m1-s04",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "A bag has 5 red and 3 blue balls. Two are drawn without replacement. What is the probability that one is red and one is blue? (Give a fraction in lowest terms.)",
+      "answerText": "15/28",
+      "explanation": "Key Concept: The two orders (red then blue, blue then red) are disjoint and both count.\nStep-by-Step Solution: C(5,1)C(3,1)/C(8,2) = 15/28.\nShortcut: 15/56 counts one order only; double it for the two possible orders.\nExam Trap: 15/64 assumes replacement and so allows the same ball twice.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-prob-m1-s05": {
+      "id": "mmx-prob-m1-s05",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "A fair die is rolled and the number showing is X. Find the expected value of X. (Give a decimal.)",
+      "answerText": "3.5",
+      "explanation": "Key Concept: Expected value is the sum of each outcome times its probability.\nStep-by-Step Solution: (1 + 2 + 3 + 4 + 5 + 6)/6 = 21/6 = 3.5.\nShortcut: The mean of the faces 1..6 is the midpoint, 3.5.\nExam Trap: 3 is the median face, not the mean. 6 is the maximum.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q01": {
+      "id": "mmx-perm-m1-q01",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many distinct arrangements are there of the letters of MISSISSIPPI?",
+      "options": [
+        "34650",
+        "3465",
+        "7920",
+        "39916800"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Divide the total permutations by the factorials of the repeated letter counts.\nStep-by-Step Solution: 11 letters with M once, I four times, S four times, P twice: 11!/(4!·4!·2!) = 39916800/1152 = 34650.\nShortcut: Write the denominator first: 1!·4!·4!·2! = 1152, then divide 11!.\nExam Trap: 11! forgets the repeats entirely. 3465 drops a factor of 10 in the cancellation.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q02": {
+      "id": "mmx-perm-m1-q02",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many ways can a committee of 3 be chosen from 5 men and 4 women so that it contains at least one woman?",
+      "options": [
+        "64",
+        "84",
+        "74",
+        "30"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Count all committees and subtract the all-men ones.\nStep-by-Step Solution: C(9,3) = 84 total committees. All-men committees number C(5,3) = 10. So 84 − 10 = 74 contain at least one woman.\nShortcut: Complement counting: total minus the forbidden case in one subtraction.\nExam Trap: 84 is the total without removing the all-men case. 30 counts only the all-women case, and 64 counts only one woman at a time.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q03": {
+      "id": "mmx-perm-m1-q03",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many 5-digit numbers can be formed using the digits 1 to 5, each exactly once, with even digits always in even positions?",
+      "options": [
+        "6",
+        "12",
+        "24",
+        "48"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Positions 2 and 4 must take the even digits 2 and 4; positions 1, 3 and 5 take the odds.\nStep-by-Step Solution: Even digits in even positions: 2! = 2 ways. Odd digits in the remaining three positions: 3! = 6 ways. Total 12.\nShortcut: Treat the two groups separately and multiply: 2! × 3! = 12.\nExam Trap: 24 ignores the even-position constraint, giving 4! for the free positions.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q04": {
+      "id": "mmx-perm-m1-q04",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In how many ways can 5 people be seated around a circular table?",
+      "options": [
+        "60",
+        "120",
+        "12",
+        "24"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Circular arrangements fix one person, since rotations are equivalent.\nStep-by-Step Solution: (5 − 1)! = 4! = 24.\nShortcut: For n people around a circle, the answer is (n − 1)!; divide by 2 as well if reflections also count as the same.\nExam Trap: 5! counts linear arrangements. 4!/2 applies reflection symmetry that ordinary circular seating does not use.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q05": {
+      "id": "mmx-perm-m1-q05",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many diagonals does a regular decagon have?",
+      "options": [
+        "40",
+        "45",
+        "50",
+        "35"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Subtract the sides from all pairs of vertices.\nStep-by-Step Solution: C(10,2) = 45 pairs of vertices, of which 10 are sides.\nShortcut: Every polygon with n sides has n(n−3)/2 diagonals = 10 × 7/2 = 35.\nExam Trap: 45 counts the sides as well. 40 uses n(n−4)/2, a slip in the formula.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q06": {
+      "id": "mmx-perm-m1-q06",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In how many ways can 3 letters be posted into 4 post boxes?",
+      "options": [
+        "4",
+        "64",
+        "81",
+        "24"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Each letter independently chooses one of the four boxes.\nStep-by-Step Solution: 4 choices per letter, three letters: 4³ = 64.\nShortcut: Letters are distinct and boxes may repeat, so raise the box count to the letter count.\nExam Trap: 3⁴ swaps the roles. 4 × 3 × 2 forbids two letters in the same box.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q07": {
+      "id": "mmx-perm-m1-q07",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many distinct permutations are there of the letters of the word STATISTICS?",
+      "options": [
+        "720",
+        "3628800",
+        "50400",
+        "5041"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Divide 10! by the factorial of each repeated letter count.\nStep-by-Step Solution: Letters: S three times, T three times, I two times, A once, C once. 10!/(3!·3!·2!) = 3628800/72 = 50400.\nShortcut: Denominator 3!·3!·2! = 72; divide 10! once.\nExam Trap: 10! forgets every repeat. 5041 is an arithmetic slip on the division.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q08": {
+      "id": "mmx-perm-m1-q08",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many ways can 2 vowels be selected from the 5 vowels?",
+      "options": [
+        "10",
+        "50",
+        "20",
+        "25"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Selection without order is a combination.\nStep-by-Step Solution: C(5,2) = 5 × 4 / 2 = 10.\nShortcut: Divide the ordered count by 2!.\nExam Trap: 20 is P(5,2), which counts each pair in both orders.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q09": {
+      "id": "mmx-perm-m1-q09",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many handshakes take place if 10 people each shake hands with every other person exactly once?",
+      "options": [
+        "45",
+        "55",
+        "100",
+        "90"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Each handshake is an unordered pair of people.\nStep-by-Step Solution: C(10,2) = 45.\nShortcut: n(n−1)/2 with n = 10 gives 45.\nExam Trap: 90 counts each handshake twice, and 100 allows people to shake their own hand.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q10": {
+      "id": "mmx-perm-m1-q10",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A committee of 4 is chosen from 6 men and 5 women. In how many ways can it be chosen with exactly 2 men and 2 women?",
+      "options": [
+        "120",
+        "25",
+        "150",
+        "330"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Choose the men and the women independently, then multiply.\nStep-by-Step Solution: C(6,2) = 15 and C(5,2) = 10, so 15 × 10 = 150.\nShortcut: Multiply the two group choices; never add them.\nExam Trap: C(11,4) = 330 ignores the composition requirement. 120 keeps the women at C(5,2) but under-counts the men, and adding the two group sizes gives 25.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q11": {
+      "id": "mmx-perm-m1-q11",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many 4-digit numbers can be formed from the digits 1, 2, 3, 4, 5, 6 if repetition is allowed?",
+      "options": [
+        "15",
+        "1296",
+        "4096",
+        "360"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Each of the four positions is chosen independently from six digits.\nStep-by-Step Solution: 6 × 6 × 6 × 6 = 1296.\nShortcut: Repetition allowed means multiply the same count four times.\nExam Trap: 6 × 5 × 4 × 3 is the without-repetition answer. 4⁶ swaps roles.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q12": {
+      "id": "mmx-perm-m1-q12",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In how many ways can the letters of ORBIT be arranged so that both vowels occupy odd positions?",
+      "options": [
+        "48",
+        "12",
+        "120",
+        "36"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Choose the odd positions for the vowels first, then arrange each group.\nStep-by-Step Solution: Odd positions are 1, 3 and 5. Choose 2 of those 3 for the vowels O and I: C(3,2) = 3 sets, arranged in 2! = 2 ways. The three consonants fill the remaining three positions in 3! = 6 ways. Total 3 × 2 × 6 = 36.\nShortcut: Multiply three separate choices: which odd slots, vowel order, consonant order.\nExam Trap: 12 assumes the vowels must take positions 1 and 3 specifically, ignoring the third odd slot. 120 is every arrangement with no constraint.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q13": {
+      "id": "mmx-perm-m1-q13",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many ways can 4 books be selected from 9 distinct books and arranged in a row?",
+      "options": [
+        "126",
+        "6561",
+        "24",
+        "3024"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Selection followed by arrangement is a permutation, P(9,4).\nStep-by-Step Solution: P(9,4) = 9 × 8 × 7 × 6 = 3024.\nShortcut: P(n,r) = n!/(n−r)!; write out the r descending factors.\nExam Trap: C(9,4) = 126 selects but does not arrange. 4! arranges only the four already chosen.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q14": {
+      "id": "mmx-perm-m1-q14",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A password consists of 4 distinct letters chosen from the 26-letter alphabet. How many passwords are possible?",
+      "options": [
+        "14950",
+        "358800",
+        "456976",
+        "15600"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Order matters and letters cannot repeat, so this is P(26,4).\nStep-by-Step Solution: 26 × 25 × 24 × 23 = 358800.\nShortcut: Shrink the pool by one for each position.\nExam Trap: 26⁴ allows repeats. C(26,4) ignores order.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q15": {
+      "id": "mmx-perm-m1-q15",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In how many ways can 3 identical red balls and 2 identical blue balls be arranged in a row?",
+      "options": [
+        "20",
+        "120",
+        "10",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Divide the total arrangements by the factorial of each identical group.\nStep-by-Step Solution: 5!/(3!·2!) = 120/12 = 10.\nShortcut: Choosing the 3 positions for red determines everything: C(5,3) = 10.\nExam Trap: 5! treats identical balls as distinct. 20 divides by only one of the two factorials, and 5 divides by both and then loses a factor.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q16": {
+      "id": "mmx-perm-m1-q16",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many ways can 6 people be divided into two groups of 3?",
+      "options": [
+        "10",
+        "15",
+        "120",
+        "20"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Choosing one group of 3 determines the other, and the two groups are not labelled.\nStep-by-Step Solution: C(6,3) = 20, but each division is counted twice (group A then B, or B then A), so 20/2 = 10.\nShortcut: Halve when the groups are interchangeable.\nExam Trap: 20 counts every division twice. 120 is 6 x 5 x 4, an ordered selection, and 15 answers the split-into-2-and-4 version instead.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q17": {
+      "id": "mmx-perm-m1-q17",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A team of 5 is selected from 8 players. In how many ways can a captain be chosen from the team?",
+      "options": [
+        "280",
+        "5",
+        "61",
+        "56"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Choose the team, then choose one of its five members as captain.\nStep-by-Step Solution: C(8,5) = 56 teams, each with 5 captain choices: 280.\nShortcut: Multiply the team count by the team size.\nExam Trap: 56 selects teams without naming a captain. 5 is only the captain count for one fixed team.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q18": {
+      "id": "mmx-perm-m1-q18",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many arrangements of the letters of LEVEL are there?",
+      "options": [
+        "120",
+        "20",
+        "60",
+        "30"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: LEVEL has five letters with L repeated twice.\nStep-by-Step Solution: 5!/2! = 120/2 = 60.\nShortcut: Only the repeated L needs dividing out.\nExam Trap: 5! treats the two Ls as distinguishable. 30 divides by 2! twice, wrongly also treating E as repeated, and 20 divides by 3!.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q19": {
+      "id": "mmx-perm-m1-q19",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In how many ways can 3 prizes be distributed among 5 students if each student may win at most one prize and the prizes are identical?",
+      "options": [
+        "15",
+        "10",
+        "125",
+        "60"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Identical prizes make this a selection, not an arrangement.\nStep-by-Step Solution: Choose 3 of the 5 students: C(5,3) = 10.\nShortcut: Identical prizes remove order entirely; only the set of winners matters.\nExam Trap: 5 x 4 x 3 gives distinct prizes. 5^3 allows a student to win multiple prizes, and 15 is C(5,3) doubled.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-q20": {
+      "id": "mmx-perm-m1-q20",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many 4-letter sequences with all letters distinct can be formed from the letters of EXAMINATION, starting with a vowel?",
+      "options": [
+        "210",
+        "240",
+        "5040",
+        "840"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: EXAMINATION contains the distinct letters E, X, A, M, I, N, T, O — four vowels (E, A, I, O) and four consonants (X, M, N, T).\nStep-by-Step Solution: First letter: 4 vowel choices. The remaining three positions take any 3 of the 7 unused distinct letters, ordered: 7 × 6 × 5 = 210. Total 4 × 210 = 840.\nShortcut: 4 × P(7,3) = 4 × 210.\nExam Trap: 210 arranges the last three letters only and forgets the four vowel choices for the first. 240 uses 4 × 60, dividing by 3! when order does matter.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-s01": {
+      "id": "mmx-perm-m1-s01",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "In how many ways can a committee of 4 be chosen from 9 people?",
+      "answerText": "126",
+      "explanation": "Key Concept: Choosing a committee is a selection where order is irrelevant.\nStep-by-Step Solution: C(9,4) = 9 × 8 × 7 × 6 / 24 = 3024/24 = 126.\nShortcut: Cancel before multiplying: 9·8·7·6/24 reduces to 3·7·6 = 126.\nExam Trap: 3024 is P(9,4), which counts each committee in 4! orders.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-s02": {
+      "id": "mmx-perm-m1-s02",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "How many distinct arrangements are there of the letters of BANANA?",
+      "answerText": "60",
+      "explanation": "Key Concept: Divide the total permutations by the factorial of each repeated letter count.\nStep-by-Step Solution: BANANA has 6 letters: A three times and N twice. 6!/(3!·2!) = 720/12 = 60.\nShortcut: Denominator 3!·2! = 12; divide once at the end.\nExam Trap: 720 treats identical letters as distinguishable. Dividing by 3! only gives 120.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-s03": {
+      "id": "mmx-perm-m1-s03",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "A true-false test has 6 questions. In how many ways can a student answer all six?",
+      "answerText": "64",
+      "explanation": "Key Concept: Each question has two independent choices.\nStep-by-Step Solution: 2 × 2 × 2 × 2 × 2 × 2 = 2⁶ = 64.\nShortcut: Raise the number of choices to the number of questions.\nExam Trap: 12 adds the choices instead of multiplying them.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-s04": {
+      "id": "mmx-perm-m1-s04",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "In how many ways can 5 people be arranged in a queue?",
+      "answerText": "120",
+      "explanation": "Key Concept: An ordered line of distinct people is a straight permutation.\nStep-by-Step Solution: 5! = 120.\nShortcut: 5 × 4 × 3 × 2 × 1 = 120.\nExam Trap: 24 would be the answer for a circle, where rotations are equivalent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-perm-m1-s05": {
+      "id": "mmx-perm-m1-s05",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "How many 3-digit numbers can be formed from the digits 1, 2, 3, 4 without repeating any digit?",
+      "answerText": "24",
+      "explanation": "Key Concept: Order matters and digits cannot repeat, so this is P(4,3).\nStep-by-Step Solution: 4 × 3 × 2 = 24.\nShortcut: Three descending factors starting at 4.\nExam Trap: 64 allows repetition; C(4,3) = 4 ignores order.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q01": {
+      "id": "mmx-stat-m1-q01",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The mean of 5 numbers is 20. If one number is removed, the mean of the remaining 4 becomes 18. What number was removed?",
+      "options": [
+        "28",
+        "26",
+        "22",
+        "20"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Totals, not means, are what you subtract.\nStep-by-Step Solution: Original total 5 × 20 = 100. New total 4 × 18 = 72. Removed number 100 − 72 = 28.\nShortcut: Removed value = old total − new total.\nExam Trap: 22 subtracts the means (20 − 18) and adds it to 20 — the single most common slip here.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q02": {
+      "id": "mmx-stat-m1-q02",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The average of 10 numbers is 15. If each number is increased by 3, what is the new average?",
+      "options": [
+        "15",
+        "45",
+        "18",
+        "16.5"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Adding a constant to every observation adds that constant to the mean.\nStep-by-Step Solution: New mean = 15 + 3 = 18.\nShortcut: Shift all observations equally and the mean shifts identically.\nExam Trap: 45 adds 30 to the total and then forgets to divide by 10; 16.5 adds 3/2 instead.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q03": {
+      "id": "mmx-stat-m1-q03",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In a class of 30 students, the average marks of boys is 60 and of girls is 70. If the overall average is 64, how many boys are there?",
+      "options": [
+        "15",
+        "18",
+        "20",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Set up a weighted-average equation in one unknown.\nStep-by-Step Solution: Let boys be b, girls 30 − b. Then 60b + 70(30 − b) = 64 × 30 = 1920, so 2100 − 10b = 1920 and b = 18.\nShortcut: The gap form: average sits 4 above the boys' mean and 6 below the girls', so boys : girls = 6 : 4 = 3 : 2.\nExam Trap: 12 is the number of girls, not boys — the commonest inversion in mixture problems.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q04": {
+      "id": "mmx-stat-m1-q04",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The median of the data set 4, 7, 9, 11, 15, 20, 25 is:",
+      "options": [
+        "15",
+        "9",
+        "12",
+        "11"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: With an odd count the median is the middle value of the sorted list.\nStep-by-Step Solution: There are 7 values, so the median is the 4th: 11.\nShortcut: Count in from both ends; with 7 values the 4th from either end is the same.\nExam Trap: 12 is the mean, not the median. 9 is the 3rd value, one place short.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q05": {
+      "id": "mmx-stat-m1-q05",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The average age of a group of 8 people is 25 years. A 20-year-old leaves and a 30-year-old joins. What is the new average age?",
+      "options": [
+        "25.5",
+        "26",
+        "25",
+        "26.25"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Track the total, then apply the two changes.\nStep-by-Step Solution: Total = 8 × 25 = 200. New total = 200 − 20 + 30 = 210. New average = 210/8 = 26.25.\nShortcut: The net change is +10 over 8 people, so the mean rises by 10/8.\nExam Trap: 25 assumes the swap cancels out. 26 divides by 9, as if the group size changed.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q06": {
+      "id": "mmx-stat-m1-q06",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The mean of the first 20 natural numbers is:",
+      "options": [
+        "21",
+        "10.5",
+        "10",
+        "11"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Consecutive integers have their mean at the midpoint of the extremes.\nStep-by-Step Solution: (1 + 20)/2 = 10.5.\nShortcut: For 1 to n the mean is (n+1)/2.\nExam Trap: 10 is the median of 1..19, not 1..20. 11 assumes 21 numbers.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q07": {
+      "id": "mmx-stat-m1-q07",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A student scores 60, 70 and 80 in three tests. What must be scored in the fourth test to raise the average to 75?",
+      "options": [
+        "80",
+        "85",
+        "90",
+        "95"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Work with the required total, not the required average.\nStep-by-Step Solution: Target total = 4 × 75 = 300. Current total = 210. Required score = 90.\nShortcut: Required = (new average × new count) − current total.\nExam Trap: 80 is exactly the third score, so the total becomes 290 and the average only 72.5. 85 is a rounding slip on the required total.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q08": {
+      "id": "mmx-stat-m1-q08",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The mean of 6 numbers is 12. If one number equal to 12 is removed, the new mean is:",
+      "options": [
+        "12",
+        "10",
+        "14",
+        "11"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Removing a value equal to the mean leaves the mean unchanged.\nStep-by-Step Solution: Total = 72, remove 12, leaving 60 over 5 numbers = 12.\nShortcut: Deleting the mean value never moves the mean.\nExam Trap: 10 guesses that fewer observations give a smaller mean.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q09": {
+      "id": "mmx-stat-m1-q09",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The average of 5 consecutive odd numbers is 13. What is the largest of them?",
+      "options": [
+        "17",
+        "19",
+        "15",
+        "21"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The mean of consecutive odd numbers is the middle one.\nStep-by-Step Solution: The middle value is 13, so the five are 9, 11, 13, 15, 17 and the largest is 17.\nShortcut: Middle ± 2 steps: 13 + 2 + 2 = 17.\nExam Trap: 15 adds only one step. 19 uses five steps instead of two.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q10": {
+      "id": "mmx-stat-m1-q10",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The average weight of 10 people is 60 kg. When two people leave, the average of the remaining 8 rises to 62 kg. What is the total weight of the two who left?",
+      "options": [
+        "110",
+        "96",
+        "104",
+        "120"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Use totals: original total minus remaining total.\nStep-by-Step Solution: Original 600, remaining 8 × 62 = 496, so the two leavers weigh 104 kg.\nShortcut: Leavers' total = old total − new total.\nExam Trap: 110 assumes the mean rose by the full number of leavers. 120 ignores the mean change entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q11": {
+      "id": "mmx-stat-m1-q11",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If the mean of a, b, c is 10 and the mean of c, d, e is 20, what is the mean of a, b, c, d, e given that c = 15?",
+      "options": [
+        "12",
+        "15",
+        "14",
+        "18"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Convert each mean to its total before combining.\nStep-by-Step Solution: a + b + c = 30 so a + b = 15. c + d + e = 60 so d + e = 45. Sum of all five = 15 + 15 + 45 = 75, mean 15.\nShortcut: Total the two sums, subtract the shared c once.\nExam Trap: 18 averages the two means (10 and 20) and ignores the shared element.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q12": {
+      "id": "mmx-stat-m1-q12",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The mean score of a group of 7 is 40. If the highest score, 82, is removed, what is the mean of the remaining 6?",
+      "options": [
+        "36",
+        "35",
+        "30",
+        "33"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Convert to totals and divide by the new count.\nStep-by-Step Solution: Total = 280, minus 82 leaves 198, and 198/6 = 33.\nShortcut: 198/6 halves cleanly: 6 × 33 = 198.\nExam Trap: 30 subtracts the mean change but forgets to divide by 6. 35 leaves the total at 280.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q13": {
+      "id": "mmx-stat-m1-q13",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In a data set, the mean is 50 and the median is 45. Which of the following is most consistent with a right-skewed distribution?",
+      "options": [
+        "The mode exceeds the mean",
+        "The mean equals the median",
+        "The median exceeds the mean",
+        "The mean exceeds the median"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Skewness pulls the mean toward the long tail.\nStep-by-Step Solution: In a right-skewed distribution a few large values drag the mean above the median, so mean > median fits.\nShortcut: Right skew means a long right tail, that is, large outliers.\nExam Trap: 'Median exceeds mean' describes left skew. Equal mean and median indicates symmetry.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q14": {
+      "id": "mmx-stat-m1-q14",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The average of the squares of the first 5 natural numbers is:",
+      "options": [
+        "15",
+        "11",
+        "9",
+        "55"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Average the squares, do not square the average.\nStep-by-Step Solution: (1 + 4 + 9 + 16 + 25)/5 = 55/5 = 11.\nShortcut: The sum of the first five squares is 55.\nExam Trap: 9 squares the mean 3. 55 forgets to divide by 5.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q15": {
+      "id": "mmx-stat-m1-q15",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The mean of 4 observations is 25. When a fifth observation is added, the mean becomes 26. What is the fifth observation?",
+      "options": [
+        "26",
+        "32",
+        "30",
+        "28"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Find both totals and subtract.\nStep-by-Step Solution: 4 × 25 = 100 and 5 × 26 = 130, so the new value is 30.\nShortcut: New value = new total − old total.\nExam Trap: 26 assumes the new observation equals the new mean. 28 adds only the first increment.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q16": {
+      "id": "mmx-stat-m1-q16",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "What is the mode of the data set 3, 5, 5, 7, 9, 9, 9?",
+      "options": [
+        "9",
+        "7",
+        "3",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The mode is the most frequent value.\nStep-by-Step Solution: 9 appears three times, more than any other value.\nShortcut: Count frequencies rather than looking at size.\nExam Trap: 5 is the second most frequent value, 7 appears once, and 3 is the minimum — none of them is the mode.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q17": {
+      "id": "mmx-stat-m1-q17",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The mean of 20 numbers is 18. If the number 15 is replaced by 45, what is the new mean?",
+      "options": [
+        "19.5",
+        "19",
+        "20",
+        "18.75"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Adjust the total, then redivide by the same count.\nStep-by-Step Solution: Total = 360, change is +30, giving 390, so the mean is 19.5.\nShortcut: A total increase of 30 across 20 items means +1.5 on the mean.\nExam Trap: 19 adds 30/20 incorrectly rounded; 20 adds 30 to the mean itself.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q18": {
+      "id": "mmx-stat-m1-q18",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The average of the first n natural numbers is 15.5. What is n?",
+      "options": [
+        "31",
+        "29",
+        "30",
+        "15"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Use the closed form (n+1)/2 for the mean of 1..n.\nStep-by-Step Solution: (n + 1)/2 = 15.5 gives n + 1 = 31, so n = 30.\nShortcut: Double the mean and subtract 1.\nExam Trap: 31 forgets to subtract 1 after doubling.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q19": {
+      "id": "mmx-stat-m1-q19",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A cricketer has a batting average of 40 after 20 innings. In his next innings he scores 100. What is his average after 21 innings?",
+      "options": [
+        "45",
+        "42.86",
+        "40",
+        "41"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Convert the average to a total, add the new score, and divide.\nStep-by-Step Solution: Runs = 800, plus 100 gives 900, and 900/21 = 42.857, about 42.86.\nShortcut: 900/21 = 300/7.\nExam Trap: 45 divides by 20, keeping the old innings count.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-q20": {
+      "id": "mmx-stat-m1-q20",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The mean of 5 numbers is 40. If each number is multiplied by 2 and then 5 is subtracted from each, what is the new mean?",
+      "options": [
+        "85",
+        "70",
+        "80",
+        "75"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Scaling multiplies the mean; shifting adds to it.\nStep-by-Step Solution: New mean = 2 × 40 − 5 = 75.\nShortcut: Apply the operations to the mean in the same order as to the data.\nExam Trap: 80 applies only the multiplication. 85 subtracts before doubling.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-s01": {
+      "id": "mmx-stat-m1-s01",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "The mean of 8 numbers is 15. What is their sum?",
+      "answerText": "120",
+      "explanation": "Key Concept: Total = mean × count.\nStep-by-Step Solution: 8 × 15 = 120.\nShortcut: Work backwards from the mean whenever a total is needed.\nExam Trap: 7.5 divides instead of multiplying — the mean is the total divided by the count.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-s02": {
+      "id": "mmx-stat-m1-s02",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "The average of 4 consecutive even numbers is 11. What is the largest of them?",
+      "answerText": "14",
+      "explanation": "Key Concept: Consecutive even numbers average to the middle pair's mean.\nStep-by-Step Solution: The four numbers are 2k, 2k+2, 2k+4, 2k+6 with mean 2k+3 = 11, so k = 4 and the numbers are 8, 10, 12, 14.\nShortcut: Largest = mean + 3 (that is 1.5 gaps above the middle for four terms).\nExam Trap: 13 adds 2 only, which is correct for three terms but not four.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-s03": {
+      "id": "mmx-stat-m1-s03",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "The mean of 10 observations is 20 and the mean of another 15 observations is 30. What is the combined mean?",
+      "answerText": "26",
+      "explanation": "Key Concept: Weight each mean by its count.\nStep-by-Step Solution: (10 × 20 + 15 × 30)/25 = (200 + 450)/25 = 650/25 = 26.\nShortcut: The combined mean is always closer to the mean of the larger group.\nExam Trap: 25 simply averages 20 and 30, ignoring the group sizes.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-s04": {
+      "id": "mmx-stat-m1-s04",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "What is the median of 12, 5, 8, 19, 7, 3, 15?",
+      "answerText": "8",
+      "explanation": "Key Concept: Sort first, then take the middle of an odd-sized list.\nStep-by-Step Solution: Sorted: 3, 5, 7, 8, 12, 15, 19. The 4th of 7 values is 8.\nShortcut: For 7 values the median is the 4th, so only the four smallest matter.\nExam Trap: 12 takes the 4th value of the unsorted list, the classic median error.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-stat-m1-s05": {
+      "id": "mmx-stat-m1-s05",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "A student's average over 5 tests is 64. What total must the next 3 tests give so that the average over all 8 tests becomes 70?",
+      "answerText": "240",
+      "explanation": "Key Concept: Work with target totals rather than with averages.\nStep-by-Step Solution: Target total for 8 tests = 8 x 70 = 560. Current total for 5 tests = 5 x 64 = 320. Required total for the last 3 = 560 - 320 = 240.\nShortcut: Required total = (new average x new count) - (old average x old count).\nExam Trap: 210 comes from 3 x 70, which assumes the last three must themselves average 70 - they must average 80. 70 is the target mean, not the required total.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q01": {
+      "id": "mmx-mat-m1-q01",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A is a 2 × 3 matrix and B is a 3 × 4 matrix, what is the order of AB?",
+      "options": [
+        "2 × 4",
+        "3 × 3",
+        "2 × 3",
+        "4 × 2"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The product keeps the outer dimensions when the inner ones agree.\nStep-by-Step Solution: A is 2 × 3 and B is 3 × 4; the inner 3s cancel, leaving 2 × 4.\nShortcut: Outer dims win: (rows of A) × (columns of B).\nExam Trap: 3 × 3 assumes square multiplication. 4 × 2 reverses the order, which would be BA.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q02": {
+      "id": "mmx-mat-m1-q02",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A = [[1, 2], [3, 4]], what is the determinant of A?",
+      "options": [
+        "2",
+        "-10",
+        "-2",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: For a 2 × 2 matrix the determinant is ad − bc.\nStep-by-Step Solution: det = 1 × 4 − 2 × 3 = 4 − 6 = −2.\nShortcut: Diagonal product minus anti-diagonal product.\nExam Trap: 2 reverses the subtraction. 10 adds instead of subtracting.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q03": {
+      "id": "mmx-mat-m1-q03",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A is a 3 × 3 matrix with det(A) = 5, what is det(2A)?",
+      "options": [
+        "30",
+        "40",
+        "10",
+        "15"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Scaling a 3 × 3 matrix scales the determinant by the cube of the factor.\nStep-by-Step Solution: det(2A) = 2³ × det(A) = 8 × 5 = 40.\nShortcut: det(kA) = kⁿ det(A) for an n × n matrix.\nExam Trap: 10 multiplies by 2 once, which is the rule for 1 × 1 matrices only.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q04": {
+      "id": "mmx-mat-m1-q04",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "For square matrices A and B of the same order, which statement is always true?",
+      "options": [
+        "(A + B)² = A² + 2AB + B²",
+        "AB = BA",
+        "A + B is always invertible",
+        "det(AB) = det(A)det(B)"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The determinant is multiplicative even though matrix multiplication is not commutative.\nStep-by-Step Solution: det(AB) = det(A)det(B) holds for all conformable square matrices. AB = BA fails in general, the binomial expansion needs AB = BA, and A + B can be singular.\nShortcut: Determinants turn multiplication into ordinary multiplication.\nExam Trap: The binomial identity looks familiar from algebra but requires commutativity, which matrices lack.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q05": {
+      "id": "mmx-mat-m1-q05",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A = [[2, 0], [0, 3]], what is A²?",
+      "options": [
+        "[[4, 0], [0, 6]]",
+        "[[2, 0], [0, 3]]",
+        "[[0, 0], [0, 0]]",
+        "[[4, 0], [0, 9]]"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: For a diagonal matrix, square each diagonal entry.\nStep-by-Step Solution: Multiplying row by column: 2 × 2 = 4 and 3 × 3 = 9, off-diagonals stay 0.\nShortcut: Diagonal matrices multiply entrywise.\nExam Trap: [[4, 0], [0, 6]] doubles the second entry instead of squaring it.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q06": {
+      "id": "mmx-mat-m1-q06",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A matrix has 12 elements. How many possible orders can it have?",
+      "options": [
+        "3",
+        "6",
+        "4",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Each order must be a factor pair of the element count.\nStep-by-Step Solution: 12 = 1 × 12 = 2 × 6 = 3 × 4 and their reversals, so 6 orders: 1×12, 12×1, 2×6, 6×2, 3×4, 4×3.\nShortcut: Count unordered factor pairs and double, unless the pair is square.\nExam Trap: 3 counts only the unordered factor pairs and forgets that order matters. 12 answers with the element count itself.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q07": {
+      "id": "mmx-mat-m1-q07",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A is a 2 × 2 matrix with det(A) = 0, then A is:",
+      "options": [
+        "always the zero matrix",
+        "always symmetric",
+        "singular and has no inverse",
+        "invertible"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: A zero determinant is exactly the condition for non-invertibility.\nStep-by-Step Solution: det(A) = 0 means no inverse exists, but A need not be the zero matrix: [[1, 2], [2, 4]] has determinant 0.\nShortcut: Determinant zero is the test for singularity.\nExam Trap: 'No inverse' does not mean 'all zeros' — a common confusion.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q08": {
+      "id": "mmx-mat-m1-q08",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A is a 3 × 3 matrix with det(A) = 2, what is det(A⁻¹)?",
+      "options": [
+        "1/2",
+        "-2",
+        "2",
+        "0.125"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The determinant of an inverse is the reciprocal.\nStep-by-Step Solution: det(A)det(A⁻¹) = det(I) = 1, so det(A⁻¹) = 1/2.\nShortcut: Reciprocate the determinant; do not cube it.\nExam Trap: 1/8 applies the scaling rule to the inverse by mistake.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q09": {
+      "id": "mmx-mat-m1-q09",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "What is the trace of the matrix [[5, 1, 2], [0, -3, 4], [7, 8, 6]]?",
+      "options": [
+        "8",
+        "21",
+        "11",
+        "14"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The trace is the sum of the main-diagonal entries.\nStep-by-Step Solution: 5 + (−3) + 6 = 8.\nShortcut: Read only the diagonal; ignore every other entry.\nExam Trap: 14 sums the first row. 21 sums the last column.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q10": {
+      "id": "mmx-mat-m1-q10",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A is symmetric then Aᵀ equals:",
+      "options": [
+        "A⁻¹",
+        "I",
+        "A",
+        "-A"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Symmetry means the matrix equals its own transpose.\nStep-by-Step Solution: By definition aᵢⱼ = aⱼᵢ, so Aᵀ = A.\nShortcut: Symmetry across the main diagonal is the transpose test.\nExam Trap: -A describes a skew-symmetric matrix, where Aᵀ = −A.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q11": {
+      "id": "mmx-mat-m1-q11",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The number of 2 × 2 matrices with entries from {0, 1} is:",
+      "options": [
+        "4",
+        "16",
+        "8",
+        "32"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Each of the four positions is filled independently.\nStep-by-Step Solution: 2 choices per entry across 4 entries: 2⁴ = 16.\nShortcut: Count positions, then raise the entry count to that power.\nExam Trap: 8 raises 2 to 3, using three entries. 32 doubles 16.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q12": {
+      "id": "mmx-mat-m1-q12",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A = [[1, 2], [3, 4]] and B = [[1, 0], [0, 1]], what is AB?",
+      "options": [
+        "[[2, 2], [4, 4]]",
+        "[[1, 0], [0, 1]]",
+        "[[0, 0], [0, 0]]",
+        "[[1, 2], [3, 4]]"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The identity matrix leaves any matrix unchanged.\nStep-by-Step Solution: Multiplying row by column gives back the original entries, so AB = A.\nShortcut: BI = IB = B for every matrix B.\nExam Trap: [[2, 2], [4, 4]] doubles each entry instead of applying the identity.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q13": {
+      "id": "mmx-mat-m1-q13",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If det([[k, 2], [3, k]]) = 0, then k equals:",
+      "options": [
+        "6",
+        "3",
+        "±6",
+        "±√6"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Set the determinant to zero and solve the quadratic.\nStep-by-Step Solution: k² − 6 = 0, so k = ±√6.\nShortcut: A singular 2 × 2 matrix with symmetric structure gives a quadratic in the parameter.\nExam Trap: 6 forgets the square root; ±6 solves k² = 36 instead.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q14": {
+      "id": "mmx-mat-m1-q14",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A is 3 × 3 with det(A) = 4, what is det(adj A)?",
+      "options": [
+        "4",
+        "16",
+        "64",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: For an n × n matrix, det(adj A) = det(A)ⁿ⁻¹.\nStep-by-Step Solution: det(adj A) = 4^(3−1) = 16.\nShortcut: Adjust A = |A|ⁿ⁻¹ A⁻¹ gives the result directly.\nExam Trap: 64 uses the exponent 3 instead of 2.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q15": {
+      "id": "mmx-mat-m1-q15",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A is a skew-symmetric matrix of odd order, then det(A) equals:",
+      "options": [
+        "det(A²)",
+        "1",
+        "0",
+        "det(Aᵀ)"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Skew-symmetry forces det(A) = (−1)ⁿ det(A), which pins it to zero for odd n.\nStep-by-Step Solution: Aᵀ = −A gives det(A) = det(−A) = (−1)ⁿ det(A). With n odd, det(A) = −det(A), so det(A) = 0.\nShortcut: Odd order plus skew-symmetry always means singular.\nExam Trap: 1 would imply invertibility, impossible for a skew-symmetric matrix of odd order.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q16": {
+      "id": "mmx-mat-m1-q16",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A is a 2 × 2 matrix with eigenvalues 3 and 5, what is the trace of A?",
+      "options": [
+        "8",
+        "-2",
+        "15",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The trace is the sum of the eigenvalues.\nStep-by-Step Solution: 3 + 5 = 8.\nShortcut: Trace = sum, determinant = product.\nExam Trap: 15 is the determinant, the product of the eigenvalues.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q17": {
+      "id": "mmx-mat-m1-q17",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A and B are 2 × 2 matrices with det(A) = 3 and det(B) = 4, what is det(A⁻¹B)?",
+      "options": [
+        "4/3",
+        "3/4",
+        "7",
+        "12"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Combine the inverse rule and the product rule.\nStep-by-Step Solution: det(A⁻¹B) = det(A⁻¹)det(B) = (1/3)(4) = 4/3.\nShortcut: Detach the inverse as a reciprocal first.\nExam Trap: 12 ignores the inverse. 7 adds the determinants.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q18": {
+      "id": "mmx-mat-m1-q18",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A² = A and A is 2 × 2, which of the following must be true?",
+      "options": [
+        "A = I",
+        "det(A) = 0",
+        "det(A) is 0 or 1",
+        "A is the zero matrix"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Take determinants of both sides of A² = A.\nStep-by-Step Solution: det(A)² = det(A), so det(A)(det(A) − 1) = 0, giving 0 or 1. Projections give 0, the identity gives 1.\nShortcut: Determinants turn A² = A into an ordinary quadratic.\nExam Trap: Idempotent matrices need not be the identity or zero: [[1,0],[0,0]] satisfies A² = A.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q19": {
+      "id": "mmx-mat-m1-q19",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If the determinant of a 3 × 3 matrix is 0, then its rows are:",
+      "options": [
+        "unit vectors",
+        "linearly dependent",
+        "orthogonal",
+        "linearly independent"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: A zero determinant is equivalent to row dependence.\nStep-by-Step Solution: det = 0 means one row is a combination of the others, so the rows are dependent.\nShortcut: Singular and row-dependent are the same condition for a square matrix.\nExam Trap: Independent rows always give a nonzero determinant.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-q20": {
+      "id": "mmx-mat-m1-q20",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A = [[0, 1], [-1, 0]], what is A²?",
+      "options": [
+        "[[1, 0], [0, 1]]",
+        "[[0, -1], [1, 0]]",
+        "[[0, 0], [0, 0]]",
+        "[[-1, 0], [0, -1]]"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: This is a 90° rotation; applying it twice is a 180° rotation.\nStep-by-Step Solution: Row 1 times column 1 gives 0×0 + 1×(−1) = −1; the off-diagonals cancel, giving −I.\nShortcut: Recognise the rotation matrix and double the angle.\nExam Trap: [[1, 0], [0, 1]] assumes A² = I, which would need a reflection, not a quarter-turn.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-s01": {
+      "id": "mmx-mat-m1-s01",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "If A = [[2, 1], [1, 3]], what is the trace of A?",
+      "answerText": "5",
+      "explanation": "Key Concept: The trace is the sum of the main-diagonal entries.\nStep-by-Step Solution: 2 + 3 = 5.\nShortcut: Read only the diagonal; the off-diagonal 1s are irrelevant to the trace.\nExam Trap: 4 doubles the first entry and 3 takes only the corner entry.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-s02": {
+      "id": "mmx-mat-m1-s02",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "If A = [[3, 1], [2, 4]], what is the determinant of A?",
+      "answerText": "10",
+      "explanation": "Key Concept: Use ad − bc for a 2 × 2 determinant.\nStep-by-Step Solution: 3 × 4 − 1 × 2 = 12 − 2 = 10.\nShortcut: Diagonal product 12 minus anti-diagonal product 2.\nExam Trap: 14 adds the two products instead of subtracting.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-s03": {
+      "id": "mmx-mat-m1-s03",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "If A is a 2 × 2 matrix with det(A) = 6, what is det(3A)?",
+      "answerText": "54",
+      "explanation": "Key Concept: Scaling a 2 × 2 matrix multiplies the determinant by the square of the factor.\nStep-by-Step Solution: det(3A) = 3² × 6 = 54.\nShortcut: det(kA) = kⁿ det(A) with n = 2.\nExam Trap: 18 multiplies by 3 once, applying the 1 × 1 rule.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-s04": {
+      "id": "mmx-mat-m1-s04",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "For A = [[1, 2], [3, 4]], what is the sum of all four entries of A squared (that is, of A x A)?",
+      "answerText": "54",
+      "explanation": "Key Concept: Multiply rows by columns to get A x A, then add its entries.\nStep-by-Step Solution: A x A = [[1x1 + 2x3, 1x2 + 2x4], [3x1 + 4x3, 3x2 + 4x4]] = [[7, 10], [15, 22]]. The four entries sum to 7 + 10 + 15 + 22 = 54.\nShortcut: Each entry of A x A is a row of A times a column of A; do not square the original entries.\nExam Trap: 30 squaring each entry and adding (1 + 4 + 9 + 16) ignores matrix multiplication entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-mat-m1-s05": {
+      "id": "mmx-mat-m1-s05",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "If A = [[2, 0], [0, 5]], what is the determinant of A squared?",
+      "answerText": "100",
+      "explanation": "Key Concept: Determinants are multiplicative, including for powers.\nStep-by-Step Solution: det(A) = 2 x 5 = 10, so det(A x A) = det(A) x det(A) = 100.\nShortcut: det(A squared) = det(A) squared.\nExam Trap: 20 doubles the determinant instead of squaring it, and 25 squares only one diagonal entry.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q01": {
+      "id": "mmx-fun-m1-q01",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If f(x) = 2x + 3 and g(x) = x², what is f(g(2))?",
+      "options": [
+        "11",
+        "7",
+        "49",
+        "14"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Work from the inside out: evaluate g first.\nStep-by-Step Solution: g(2) = 4, then f(4) = 2(4) + 3 = 11.\nShortcut: Inner function first, always.\nExam Trap: 49 evaluates g(f(2)) = g(7) instead. 7 computes f(2) and stops.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q02": {
+      "id": "mmx-fun-m1-q02",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If f(x) = x² − 4x + 7, what is the minimum value of f?",
+      "options": [
+        "4",
+        "7",
+        "3",
+        "-3"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Complete the square to read off the vertex.\nStep-by-Step Solution: f(x) = (x − 2)² + 3, so the minimum is 3 at x = 2.\nShortcut: Minimum of a(x − h)² + k is k when a > 0.\nExam Trap: 7 is f(0), the value at the origin, not the minimum.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q03": {
+      "id": "mmx-fun-m1-q03",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "What is log₂ 32 + log₃ 81?",
+      "options": [
+        "6",
+        "9",
+        "7",
+        "13"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Convert each logarithm to the exponent it represents.\nStep-by-Step Solution: log₂32 = 5 and log₃81 = 4, so the sum is 9.\nShortcut: Ask 'what power?' for each term.\nExam Trap: 7 multiplies instead of adding the exponents. 13 adds the bases by mistake.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q04": {
+      "id": "mmx-fun-m1-q04",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If f(x) = 3x − 2, what is f⁻¹(7)?",
+      "options": [
+        "19",
+        "5",
+        "2.3333333333333335",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Swap and solve, or undo the operations in reverse.\nStep-by-Step Solution: 3x − 2 = 7 gives 3x = 9, so x = 3.\nShortcut: Undo subtraction first, then division.\nExam Trap: 19 computes f(7) instead of the inverse.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q05": {
+      "id": "mmx-fun-m1-q05",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The sum of the first 20 terms of the arithmetic sequence 3, 7, 11, … is:",
+      "options": [
+        "780",
+        "800",
+        "840",
+        "820"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Use Sₙ = (n/2)(2a + (n−1)d).\nStep-by-Step Solution: S₂₀ = (20/2)(2(3) + 19(4)) = 10(6 + 76) = 820.\nShortcut: Sum = n × (average of first and last term) = 20 × 41.\nExam Trap: 800 rounds the average. 840 adds one extra term of 4.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q06": {
+      "id": "mmx-fun-m1-q06",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If log x + log 5 = 2, what is x? (Base 10)",
+      "options": [
+        "95",
+        "20",
+        "500",
+        "100"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Combine the logs, then exponentiate.\nStep-by-Step Solution: log(5x) = 2, so 5x = 100 and x = 20.\nShortcut: log a + log b = log ab, then drop the log.\nExam Trap: 95 subtracts 5 from 100 instead of dividing. 100 forgets the log 5 term.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q07": {
+      "id": "mmx-fun-m1-q07",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The 10th term of the geometric sequence 2, 6, 18, … is:",
+      "options": [
+        "2 · 10³",
+        "3¹⁰",
+        "2 · 3⁹",
+        "2 · 3¹⁰"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Use aₙ = a·rⁿ⁻¹, not a·rⁿ.\nStep-by-Step Solution: a = 2, r = 3, so a₁₀ = 2 × 3⁹.\nShortcut: The exponent is one less than the term number.\nExam Trap: 2 · 3¹⁰ uses n instead of n − 1, and 2 · 10³ swaps the base and the exponent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q08": {
+      "id": "mmx-fun-m1-q08",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If f(x) = x/(x + 1), what is f(f(1))?",
+      "options": [
+        "1/3",
+        "2/3",
+        "1/2",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Compose carefully: evaluate the inner value first.\nStep-by-Step Solution: f(1) = 1/2, then f(1/2) = (1/2)/(3/2) = 1/3.\nShortcut: Substitute the fraction directly rather than clearing denominators.\nExam Trap: 2/3 adds the two outputs. 1/2 is f(1), not the composition.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q09": {
+      "id": "mmx-fun-m1-q09",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The sum of the infinite geometric series 1 + 1/3 + 1/9 + … is:",
+      "options": [
+        "3/2",
+        "9/8",
+        "2/3",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Use S = a/(1 − r) for |r| < 1.\nStep-by-Step Solution: a = 1 and r = 1/3, so S = 1/(2/3) = 3/2.\nShortcut: Divide by (1 − r), not by r.\nExam Trap: 3 inverts the fraction. 9/8 adds only the first three terms.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q10": {
+      "id": "mmx-fun-m1-q10",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If f(x) = x² + 1, what is f(f(2))?",
+      "options": [
+        "10",
+        "17",
+        "26",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Evaluate the inner function first, then apply f again.\nStep-by-Step Solution: f(2) = 5, then f(5) = 26.\nShortcut: Two applications, not one squaring.\nExam Trap: 17 squares the inner expression by mistake. 10 doubles instead of composing.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q11": {
+      "id": "mmx-fun-m1-q11",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If 2ˣ = 8 and 3ʸ = 27, what is x + y?",
+      "options": [
+        "5",
+        "6",
+        "9",
+        "35"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Match powers of the same base.\nStep-by-Step Solution: 2ˣ = 2³ gives x = 3, and 3ʸ = 3³ gives y = 3, so x + y = 6.\nShortcut: Write both sides with the same base; the exponents then match.\nExam Trap: 5 subtracts rather than adds. 35 multiplies the right-hand sides.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q12": {
+      "id": "mmx-fun-m1-q12",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The function f(x) = x² on the interval (−∞, ∞) is:",
+      "options": [
+        "onto but not one-one",
+        "both one-one and onto",
+        "one-one but not onto",
+        "neither one-one nor onto"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Test horizontals for one-one and coverage for onto.\nStep-by-Step Solution: f(−2) = f(2) = 4 breaks one-one, and no negative value is attained, so it is not onto R either.\nShortcut: A parabola fails the horizontal line test.\nExam Trap: 'One-one' is refuted by the symmetric pair ±2; do not check only positive inputs.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q13": {
+      "id": "mmx-fun-m1-q13",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "What is the value of log₅ 1 + log₇ 7?",
+      "options": [
+        "2",
+        "0",
+        "12",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Use the two elementary log identities.\nStep-by-Step Solution: log₅1 = 0 and log₇7 = 1, so the sum is 1.\nShortcut: log of 1 is always 0; log of the base is always 1.\nExam Trap: 2 assumes both terms are 1. 12 adds the bases.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q14": {
+      "id": "mmx-fun-m1-q14",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The number of terms in the arithmetic sequence 5, 9, 13, …, 101 is:",
+      "options": [
+        "27",
+        "25",
+        "26",
+        "24"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Solve n from the last term formula.\nStep-by-Step Solution: 101 = 5 + (n − 1)4, so n − 1 = 24 and n = 25.\nShortcut: (last − first)/d + 1 is the term count.\nExam Trap: 24 forgets the +1 — the commonest off-by-one error in sequences.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q15": {
+      "id": "mmx-fun-m1-q15",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If f(x) = 2x + 1 and g(x) = x − 3, what is g(f(4))?",
+      "options": [
+        "12",
+        "8",
+        "6",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Evaluate the inner function before the outer one.\nStep-by-Step Solution: f(4) = 9, then g(9) = 6.\nShortcut: Inner first, always — the notation is not left to right.\nExam Trap: 9 stops after f(4). 8 applies g before f.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q16": {
+      "id": "mmx-fun-m1-q16",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The sum of the first 10 odd natural numbers is:",
+      "options": [
+        "100",
+        "90",
+        "110",
+        "55"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Sums of odd numbers are perfect squares.\nStep-by-Step Solution: 1 + 3 + … + 19 = 10² = 100.\nShortcut: The sum of the first n odd numbers is n².\nExam Trap: 55 is the sum of the first 10 natural numbers, not the odds.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q17": {
+      "id": "mmx-fun-m1-q17",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If f(x) = |x − 3|, what is f(−1) + f(7)?",
+      "options": [
+        "8",
+        "10",
+        "6",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Apply the modulus to each difference separately.\nStep-by-Step Solution: f(−1) = |−4| = 4 and f(7) = |4| = 4, so the sum is 8.\nShortcut: Both answers are positive distances from 3.\nExam Trap: 4 reports only one of the two terms. 6 cancels the signs instead of adding.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q18": {
+      "id": "mmx-fun-m1-q18",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If the sum of the first n natural numbers is 210, what is n?",
+      "options": [
+        "19",
+        "21",
+        "20",
+        "42"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Solve n(n+1)/2 = 210.\nStep-by-Step Solution: n(n+1) = 420, and 20 × 21 = 420, so n = 20.\nShortcut: Look for consecutive integers whose product is twice the sum.\nExam Trap: 21 factors 420 as 21 × 20 but then takes the larger factor.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q19": {
+      "id": "mmx-fun-m1-q19",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "What is the domain of f(x) = √(x − 5)?",
+      "options": [
+        "x > 5",
+        "x ≥ 5",
+        "all real x",
+        "x ≤ 5"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: The expression under an even root must be non-negative.\nStep-by-Step Solution: x − 5 ≥ 0 gives x ≥ 5, and x = 5 is allowed since √0 = 0.\nShortcut: Include the endpoint where the radicand is zero.\nExam Trap: x > 5 excludes the valid endpoint and is the most common domain error.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-q20": {
+      "id": "mmx-fun-m1-q20",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If f(x) = x³, what is f⁻¹(27)?",
+      "options": [
+        "9",
+        "81",
+        "27",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Reverse the cubing operation.\nStep-by-Step Solution: x³ = 27 gives x = 3.\nShortcut: Take the cube root, not the square root.\nExam Trap: 9 squares instead of cubing. 81 raises to a fourth power.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-s01": {
+      "id": "mmx-fun-m1-s01",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "If f(x) = 3x + 1, what is f(5)?",
+      "answerText": "16",
+      "explanation": "Key Concept: Substitute the input into the rule.\nStep-by-Step Solution: f(5) = 3(5) + 1 = 16.\nShortcut: Multiply first, then add.\nExam Trap: 18 forgets the +1 and computes only 3 x 5 plus a slip; 15 drops the constant entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-s02": {
+      "id": "mmx-fun-m1-s02",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "What is log₂ 64?",
+      "answerText": "6",
+      "explanation": "Key Concept: Ask which power of 2 gives 64.\nStep-by-Step Solution: 2⁶ = 64, so log₂64 = 6.\nShortcut: Count the doublings: 2, 4, 8, 16, 32, 64 is six steps.\nExam Trap: 5 stops one doubling early. 32 answers with the value of 2⁵.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-s03": {
+      "id": "mmx-fun-m1-s03",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "The sum of the first 30 natural numbers is:",
+      "answerText": "465",
+      "explanation": "Key Concept: Use n(n+1)/2.\nStep-by-Step Solution: 30 x 31/2 = 465.\nShortcut: Pair the first and last terms: 30 pairs averaging 15.5.\nExam Trap: 435 sums the first 29 numbers; 480 uses 30 x 32/2.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-s04": {
+      "id": "mmx-fun-m1-s04",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "If f(x) = 2x and g(x) = x + 3, what is f(g(2))?",
+      "answerText": "10",
+      "explanation": "Key Concept: Evaluate the inner function first.\nStep-by-Step Solution: g(2) = 5, then f(5) = 10.\nShortcut: Composition reads inside out.\nExam Trap: 7 applies f first. 8 adds instead of multiplying at the end.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-fun-m1-s05": {
+      "id": "mmx-fun-m1-s05",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "The 5th term of the sequence 4, 7, 10, ... is:",
+      "answerText": "16",
+      "explanation": "Key Concept: Use aₙ = a + (n - 1)d.\nStep-by-Step Solution: a = 4 and d = 3, so the 5th term is 4 + 4 x 3 = 16.\nShortcut: Add the common difference four times, not five.\nExam Trap: 19 adds d five times. 12 stops at the 4th term.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q01": {
+      "id": "mmx-hyb-m1-q01",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many of the numbers 1 to 100 are divisible by 2 but not by 3?",
+      "options": [
+        "34",
+        "50",
+        "17",
+        "33"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Count multiples of 2, then subtract those also divisible by 3 (i.e. by 6).\nStep-by-Step Solution: Multiples of 2: 50. Multiples of 6: 16. Answer 50 − 16 = 34.\nShortcut: Divisible by 2 but not 3 means divisible by 2 and not by 6.\nExam Trap: 33 subtracts 17, miscounting the multiples of 6 as ⌊100/6⌋ = 16.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q02": {
+      "id": "mmx-hyb-m1-q02",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A number leaves remainder 3 when divided by 5 and remainder 4 when divided by 6. What is the smallest such positive integer?",
+      "options": [
+        "34",
+        "13",
+        "28",
+        "23"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: A single number must satisfy two congruences at once: n = 5a + 3 and n = 6b + 4. Solve by substitution or by listing.\nStep-by-Step Solution: From n = 5a + 3, substitute into the second: 5a + 3 = 6b + 4, so 5a = 6b + 1. With b = 4, 6b + 1 = 25 which is divisible by 5, giving a = 5 and n = 28. Check: 28 = 5(5) + 3 and 28 = 6(4) + 4.\nShortcut: List the numbers that are 4 more than a multiple of 6 (4, 10, 16, 22, 28) and test each mod 5: 28 is the first with remainder 3.\nExam Trap: 23 gives 3 mod 5 but 5 mod 6. 34 gives 4 mod 5 but 4 mod 6 - only half the conditions satisfied. 13 fails both.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q03": {
+      "id": "mmx-hyb-m1-q03",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many 3-digit numbers are divisible by both 4 and 6?",
+      "options": [
+        "37",
+        "75",
+        "150",
+        "41"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Divisible by both means divisible by their least common multiple.\nStep-by-Step Solution: lcm(4,6) = 12. Three-digit multiples of 12 run from 108 to 996, and (996 - 108)/12 + 1 = 75.\nShortcut: Count multiples of the lcm, never of the product.\nExam Trap: 150 uses 24 = 4 x 6 and forgets the lcm. 37 counts only multiples of 24 that are even, and 41 halves 75 roughly.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q04": {
+      "id": "mmx-hyb-m1-q04",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many arrangements of the letters of NUMBER have the vowel E in neither of the two end positions?",
+      "options": [
+        "240",
+        "600",
+        "720",
+        "480"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Place the constrained letter first, then arrange the rest freely.\nStep-by-Step Solution: E must sit in one of the 4 middle positions. Then the remaining 5 distinct letters fill the other 5 places in 5! = 120 ways. Total 4 x 120 = 480.\nShortcut: 4 choices for E times 5! for everything else.\nExam Trap: 600 subtracts only one endpoint. 720 is every arrangement with no restriction, and 240 counts only the arrangements where E is at one specific end.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q05": {
+      "id": "mmx-hyb-m1-q05",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A three-digit number is chosen at random. What is the probability that it is divisible by 9?",
+      "options": [
+        "1/11",
+        "1/8",
+        "1/10",
+        "1/9"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Count three-digit multiples of 9 in the 900 three-digit numbers.\nStep-by-Step Solution: Three-digit multiples of 9 run from 108 to 999: (999 - 108)/9 + 1 = 100, so the probability is 100/900 = 1/9.\nShortcut: Roughly one in nine numbers is divisible by 9, and the boundaries align here.\nExam Trap: 1/10 misreads the count. 1/11 divides by the wrong total.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q06": {
+      "id": "mmx-hyb-m1-q06",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many subsets of {1, 2, 3, 4, 5} contain at least one even number?",
+      "options": [
+        "20",
+        "24",
+        "32",
+        "16"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Use the complement: subsets with no even number.\nStep-by-Step Solution: Total subsets 2^5 = 32. Subsets of the three odds {1,3,5} number 2^3 = 8. So 32 - 8 = 24.\nShortcut: Complement again - the fastest route whenever 'at least one' appears.\nExam Trap: 16 assumes half of all subsets. 20 subtracts 12, confusing the count of odds with subsets.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q07": {
+      "id": "mmx-hyb-m1-q07",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The product of the digits of a two-digit number is 12 and their sum is 7. The number could be:",
+      "options": [
+        "26",
+        "34 only",
+        "34 or 43",
+        "43 only"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Find the digit pair from the sum and product, then consider both orders.\nStep-by-Step Solution: Digits with sum 7 and product 12: 3 and 4. Either order gives a valid two-digit number, so 34 or 43.\nShortcut: Solve the pair as roots of t^2 - 7t + 12 = 0.\nExam Trap: 34 only ignores the reversed number, which satisfies the same data.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q08": {
+      "id": "mmx-hyb-m1-q08",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In how many ways can 3 distinct numbers be chosen from {1, 2, ..., 10} so that their sum is even?",
+      "options": [
+        "60",
+        "10",
+        "120",
+        "50"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: An even sum needs either three even numbers or one even and two odds.\nStep-by-Step Solution: From five odds and five evens: three evens C(5,3) = 10, or one even and two odds C(5,1) x C(5,2) = 50. Total 60.\nShortcut: Split by parity pattern and add the disjoint cases.\nExam Trap: C(10,3) = 120 counts every triple. 10 counts only the three-even triples, and 50 only the one-even-two-odds triples - the answer needs both cases.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q09": {
+      "id": "mmx-hyb-m1-q09",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The average of 5 consecutive integers is 12. What is the product of the smallest and largest?",
+      "options": [
+        "140",
+        "132",
+        "144",
+        "156"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The mean of consecutive integers is the middle one.\nStep-by-Step Solution: The middle is 12, so the numbers run 10 to 14. The product of the extremes is 10 x 14 = 140.\nShortcut: Extremes are mean ± 2 for five terms.\nExam Trap: 144 is 12 x 12, squaring the middle. 132 uses 11 x 12.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q10": {
+      "id": "mmx-hyb-m1-q10",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A two-digit number equals 3 times the sum of its digits. The number is:",
+      "options": [
+        "36",
+        "45",
+        "27",
+        "18"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Write the number as 10a + b and impose the condition, then check which solutions are genuinely two-digit.\nStep-by-Step Solution: 10a + b = 3(a + b) gives 7a = 2b. Since a and b are digits, a = 2 and b = 7 is the only solution, so the number is 27. Check: 27 = 3 x 9.\nShortcut: Match the coefficient of a to the remaining factor: 7a = 2b forces a = 2.\nExam Trap: 36 satisfies 36 = 4 x 9, which is the wrong multiplier. 45 = 5 x 9. 18 = 2 x 9. Only 27 triples its digit sum.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q11": {
+      "id": "mmx-hyb-m1-q11",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If the product of two positive integers is 60 and their sum is 19, what is the difference of their squares?",
+      "options": [
+        "341",
+        "209",
+        "161",
+        "121"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Difference of squares factorises as (a + b)(a - b), so the sum is already half the answer.\nStep-by-Step Solution: The pair with product 60 and sum 19 is 15 and 4. Then a^2 - b^2 = (a + b)(a - b) = 19 x 11 = 209. Check directly: 225 - 16 = 209.\nShortcut: Once you know the sum is 19, you only need the difference 11 - no need to square anything.\nExam Trap: 161 uses 19 x 9, taking the digit difference instead of the number difference. 121 forgets the factor of 19 entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q12": {
+      "id": "mmx-hyb-m1-q12",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The sum of a two-digit number and the number formed by reversing its digits is 121. The difference of the two numbers is 27. The original number is:",
+      "options": [
+        "83",
+        "63",
+        "47",
+        "74"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Set up both conditions in terms of the tens digit a and units digit b.\nStep-by-Step Solution: Sum: 11(a + b) = 121 gives a + b = 11. Difference: 9(a - b) = 27 gives a - b = 3. So a = 7 and b = 4, and the original number is 74.\nShortcut: The digit sum is 11 and the digit difference is 3 - read them off almost immediately.\nExam Trap: 47 is the reversed number. 83 has digit sum 11 but digit difference 5.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q13": {
+      "id": "mmx-hyb-m1-q13",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many integers between 1 and 300 are divisible by 3 or 5 but not by 15?",
+      "options": [
+        "100",
+        "140",
+        "160",
+        "120"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Use inclusion-exclusion, then remove the ones counted by both.\nStep-by-Step Solution: Multiples of 3: 100. Multiples of 5: 60. Multiples of 15: 20. Divisible by 3 or 5: 100 + 60 - 20 = 140. Those not divisible by 15: 140 - 20 = 120.\nShortcut: Two-step inclusion-exclusion: combine the sets, then strip the intersection.\nExam Trap: 140 stops after inclusion-exclusion and forgets to strip the multiples of 15. 160 adds the intersection a second time instead of a first.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q14": {
+      "id": "mmx-hyb-m1-q14",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A bag has 4 red and 6 black balls. Two are drawn without replacement. What is the probability that at least one is red?",
+      "options": [
+        "8/15",
+        "2/3",
+        "4/15",
+        "2/5"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Use the complement: both black.\nStep-by-Step Solution: P(both black) = (6/10)(5/9) = 30/90 = 1/3, so P(at least one red) = 1 - 1/3 = 2/3.\nShortcut: Complement of 'at least one' is 'none'.\nExam Trap: 8/15 is C(4,1)C(6,1)/C(10,2), the probability of exactly one red.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q15": {
+      "id": "mmx-hyb-m1-q15",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If n is the smallest positive integer such that n! is divisible by 1000, what is n?",
+      "options": [
+        "20",
+        "10",
+        "15",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Count the factors of 5 in n!, since factors of 2 are always more plentiful.\nStep-by-Step Solution: We need at least three factors of 5. Up to 10! there are floor(10/5) = 2, and 15! contributes floor(15/5) = 3. So n = 15.\nShortcut: Only the exponent of 5 matters; 2s are never the bottleneck.\nExam Trap: 10 has only two factors of 5, so 10! is divisible by 200 but not by 1000.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q16": {
+      "id": "mmx-hyb-m1-q16",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The mean of 3 numbers is 20. If the largest is 4 more than the smallest and the middle equals their average, what is the largest number?",
+      "options": [
+        "22",
+        "26",
+        "20",
+        "24"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Express all three in terms of the smallest, then use the total.\nStep-by-Step Solution: Let the three be s, (2s+4)/2 = s+2, and s+4. Their sum is 3s + 6 = 60, so s = 18 and the largest is 22.\nShortcut: Three terms in arithmetic progression have mean equal to the middle term, which is 20.\nExam Trap: 24 keeps the gaps of 4 but forgets to subtract 2 from the middle term, giving a total of 66 instead of 60.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q17": {
+      "id": "mmx-hyb-m1-q17",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many distinct arrangements of the digits 1, 2, 3, 4, 5 are divisible by 4?",
+      "options": [
+        "24",
+        "120",
+        "12",
+        "30"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Divisibility by 4 depends only on the last two digits.\nStep-by-Step Solution: The last two digits must be 12, 24, or 52 (the pair itself must be a multiple of 4, and 32 also works). Valid endings: 12, 24, 32, 52 - four. For each, the first three digits arrange in 3! = 6 ways, giving 24.\nShortcut: Fix the ending, arrange the rest: 4 endings x 6.\nExam Trap: 12 counts only two endings. 120 is every permutation with no restriction.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q18": {
+      "id": "mmx-hyb-m1-q18",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A number when divided by 7 leaves remainder 4, and when divided by 5 leaves remainder 2. What is the least such two-digit number?",
+      "options": [
+        "17",
+        "11",
+        "32",
+        "46"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Search numbers congruent to 2 mod 5 and test the other condition.\nStep-by-Step Solution: Numbers 2 more than a multiple of 5: 7, 12, 17, 22, 27, 32. Testing mod 7: 7→0, 12→5, 17→3, 22→1, 27→6, 32→4. So 32 works, and it is two-digit.\nShortcut: Step by 5 from 2 and check the remainder mod 7 each time.\nExam Trap: 17 gives 3 mod 7; 46 gives 4 mod 7 but is 2 less than 48, not the least two-digit. 11 gives 4 mod 7 but 1 mod 5.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q19": {
+      "id": "mmx-hyb-m1-q19",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The sum of the digits of a two-digit number is 9, and the number obtained by reversing the digits exceeds the original by 27. The original number is:",
+      "options": [
+        "63",
+        "36",
+        "45",
+        "54"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Use the digit-difference form: reversing changes the number by 9 times the digit difference.\nStep-by-Step Solution: a + b = 9 and 9(b - a) = 27, so b - a = 3. Solving with a + b = 9 gives b = 6 and a = 3, so the number is 36.\nShortcut: Reversal changes the value by 9 x (difference of digits).\nExam Trap: 63 is the reversed number: it exceeds 36 by 27, so it satisfies the reversal, not the original. 45 has digit sum 9 but reversing it gives a difference of 9, not 27.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-q20": {
+      "id": "mmx-hyb-m1-q20",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In how many ways can 2 cards be drawn from a deck so that both are of the same suit?",
+      "options": [
+        "169",
+        "78",
+        "286",
+        "312"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Choose a suit, then choose two cards within it.\nStep-by-Step Solution: 4 suits x C(13,2) = 4 x 78 = 312.\nShortcut: For each suit C(13,2) = 78, and there are four suits.\nExam Trap: 286 stops four short of 4 x 78 in a rounding slip. 169 squares 13, treating the two card choices as independent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-s01": {
+      "id": "mmx-hyb-m1-s01",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "How many integers from 1 to 60 are divisible by 4 but not by 8?",
+      "answerText": "8",
+      "explanation": "Key Concept: Count multiples of 4, then remove those that are also multiples of 8.\nStep-by-Step Solution: Multiples of 4 up to 60: floor(60/4) = 15. Multiples of 8 up to 60: floor(60/8) = 7. Answer 15 - 7 = 8.\nShortcut: Strip exactly the multiples of 8 - every one of them is a multiple of 4, so no other adjustment is needed.\nExam Trap: 7 answers the number of multiples of 8 itself. 15 forgets to remove them at all.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-s02": {
+      "id": "mmx-hyb-m1-s02",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "A bag has 3 red and 7 blue balls. Two are drawn without replacement. What is the probability that both are the same colour? (Give a fraction in lowest terms.)",
+      "answerText": "8/15",
+      "explanation": "Key Concept: Add the two disjoint same-colour cases.\nStep-by-Step Solution: Both red: C(3,2)/C(10,2) = 3/45. Both blue: C(7,2)/C(10,2) = 21/45. Total 24/45 = 8/15.\nShortcut: Same colour = red-red plus blue-blue, never the product of the totals.\nExam Trap: 2/9 uses the with-replacement product. 7/15 answers the different-colour case instead.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-s03": {
+      "id": "mmx-hyb-m1-s03",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "The average of the first 20 natural numbers is:",
+      "answerText": "10.5",
+      "explanation": "Key Concept: For consecutive integers the mean is the midpoint of the extremes.\nStep-by-Step Solution: (1 + 20)/2 = 10.5.\nShortcut: For 1 to n the mean is (n + 1)/2.\nExam Trap: 10 is the median of 1 to 19, and 11 assumes 21 terms.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-s04": {
+      "id": "mmx-hyb-m1-s04",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "How many 2-digit numbers have digits whose sum is 10?",
+      "answerText": "9",
+      "explanation": "Key Concept: List the digit pairs (a, b) with a from 1 to 9 and b from 0 to 9 that add to 10.\nStep-by-Step Solution: The valid pairs are 19, 28, 37, 46, 55, 64, 73, 82, 91 - nine numbers.\nShortcut: For tens digit a from 1 to 9 the units digit is forced, and a = 0 is excluded because it would not be a two-digit number.\nExam Trap: 10 forgets that the pair (0, 10) is impossible since 10 is not a digit.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mmx-hyb-m1-s05": {
+      "id": "mmx-hyb-m1-s05",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "How many 5-card hands from a standard 52-card deck contain all four suits?",
+      "answerText": "685464",
+      "explanation": "Key Concept: The suit pattern must be 2-1-1-1: one suit contributes two cards and the other three contribute one each.\nStep-by-Step Solution: Choose the doubled suit in 4 ways, its two cards in C(13,2) = 78 ways, and one card from each of the other three suits in 13^3 = 2197 ways. Total 4 x 78 x 2197 = 685,464.\nShortcut: Fix the pattern first, then multiply the independent choices.\nExam Trap: 2,598,960 is C(52,5), every hand with no suit restriction at all.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     }
   },
   "papers": [
@@ -55029,6 +59469,330 @@ window.ORBIT_MOCK_DATA = {
                   ]
                 }
               ]
+            },
+            {
+              "id": "topic-qa-ns-fac",
+              "kind": "sectional",
+              "title": "Factors & Divisors — Mock 01",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Number System",
+              "subtopicGroup": "Divisor counts, sums, products and the numbers that satisfy divisor conditions",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Subtopic masterclass: divisor-count and divisor-sum identities, perfect and abundant numbers, divisor pairs, and factorisation traps that decide the answer.",
+              "difficulty": "IIM Indore standard · Topic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Factors & Divisors — Mock 01",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "nsx-fac-m1-q01",
+                    "nsx-fac-m1-q02",
+                    "nsx-fac-m1-q03",
+                    "nsx-fac-m1-q04",
+                    "nsx-fac-m1-s01",
+                    "nsx-fac-m1-q05",
+                    "nsx-fac-m1-q06",
+                    "nsx-fac-m1-q07",
+                    "nsx-fac-m1-q08",
+                    "nsx-fac-m1-s02",
+                    "nsx-fac-m1-q09",
+                    "nsx-fac-m1-q10",
+                    "nsx-fac-m1-q11",
+                    "nsx-fac-m1-q12",
+                    "nsx-fac-m1-s03",
+                    "nsx-fac-m1-q13",
+                    "nsx-fac-m1-q14",
+                    "nsx-fac-m1-q15",
+                    "nsx-fac-m1-q16",
+                    "nsx-fac-m1-s04",
+                    "nsx-fac-m1-q17",
+                    "nsx-fac-m1-q18",
+                    "nsx-fac-m1-q19",
+                    "nsx-fac-m1-q20",
+                    "nsx-fac-m1-s05"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-ns-rem",
+              "kind": "sectional",
+              "title": "Remainders & Modular Arithmetic — Mock 01",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Number System",
+              "subtopicGroup": "Cyclic powers, negative remainders and remainder chains",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Subtopic masterclass: cycles of powers modulo m, the negative-remainder shortcut, CRT-style remainder puzzles and divisor/remainder interplay.",
+              "difficulty": "IIM Indore standard · Topic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Remainders & Modular Arithmetic — Mock 01",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "nsx-rem-m1-q01",
+                    "nsx-rem-m1-q02",
+                    "nsx-rem-m1-q03",
+                    "nsx-rem-m1-q04",
+                    "nsx-rem-m1-s01",
+                    "nsx-rem-m1-q05",
+                    "nsx-rem-m1-q06",
+                    "nsx-rem-m1-q07",
+                    "nsx-rem-m1-q08",
+                    "nsx-rem-m1-s02",
+                    "nsx-rem-m1-q09",
+                    "nsx-rem-m1-q10",
+                    "nsx-rem-m1-q11",
+                    "nsx-rem-m1-q12",
+                    "nsx-rem-m1-s03",
+                    "nsx-rem-m1-q13",
+                    "nsx-rem-m1-q14",
+                    "nsx-rem-m1-q15",
+                    "nsx-rem-m1-q16",
+                    "nsx-rem-m1-s04",
+                    "nsx-rem-m1-q17",
+                    "nsx-rem-m1-q18",
+                    "nsx-rem-m1-q19",
+                    "nsx-rem-m1-q20",
+                    "nsx-rem-m1-s05"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-ns-lcm",
+              "kind": "sectional",
+              "title": "LCM, HCF & Divisibility — Mock 01",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Number System",
+              "subtopicGroup": "HCF-LCM products, co-prime constraints and simultaneous divisibility",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Subtopic masterclass: the HCF x LCM identity, distribution and bell problems, fraction LCMs, and 'smallest number satisfying two conditions' items.",
+              "difficulty": "IIM Indore standard · Topic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "LCM, HCF & Divisibility — Mock 01",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "nsx-lcm-m1-q01",
+                    "nsx-lcm-m1-q02",
+                    "nsx-lcm-m1-q03",
+                    "nsx-lcm-m1-q04",
+                    "nsx-lcm-m1-s01",
+                    "nsx-lcm-m1-q05",
+                    "nsx-lcm-m1-q06",
+                    "nsx-lcm-m1-q07",
+                    "nsx-lcm-m1-q08",
+                    "nsx-lcm-m1-s02",
+                    "nsx-lcm-m1-q09",
+                    "nsx-lcm-m1-q10",
+                    "nsx-lcm-m1-q11",
+                    "nsx-lcm-m1-q12",
+                    "nsx-lcm-m1-s03",
+                    "nsx-lcm-m1-q13",
+                    "nsx-lcm-m1-q14",
+                    "nsx-lcm-m1-q15",
+                    "nsx-lcm-m1-q16",
+                    "nsx-lcm-m1-s04",
+                    "nsx-lcm-m1-q17",
+                    "nsx-lcm-m1-q18",
+                    "nsx-lcm-m1-q19",
+                    "nsx-lcm-m1-q20",
+                    "nsx-lcm-m1-s05"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-ns-dig",
+              "kind": "sectional",
+              "title": "Digits, Bases & Positional Counting — Mock 01",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Number System",
+              "subtopicGroup": "Digit sums, reversals, base conversion and digit counting",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Subtopic masterclass: reverse-number equations, divisibility through digit sums, base-b representations with trailing zeros, and counting digits in a range.",
+              "difficulty": "IIM Indore standard · Topic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Digits, Bases & Positional Counting — Mock 01",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "nsx-dig-m1-q01",
+                    "nsx-dig-m1-q02",
+                    "nsx-dig-m1-q03",
+                    "nsx-dig-m1-q04",
+                    "nsx-dig-m1-s01",
+                    "nsx-dig-m1-q05",
+                    "nsx-dig-m1-q06",
+                    "nsx-dig-m1-q07",
+                    "nsx-dig-m1-q08",
+                    "nsx-dig-m1-s02",
+                    "nsx-dig-m1-q09",
+                    "nsx-dig-m1-q10",
+                    "nsx-dig-m1-q11",
+                    "nsx-dig-m1-q12",
+                    "nsx-dig-m1-s03",
+                    "nsx-dig-m1-q13",
+                    "nsx-dig-m1-q14",
+                    "nsx-dig-m1-q15",
+                    "nsx-dig-m1-q16",
+                    "nsx-dig-m1-s04",
+                    "nsx-dig-m1-q17",
+                    "nsx-dig-m1-q18",
+                    "nsx-dig-m1-q19",
+                    "nsx-dig-m1-q20",
+                    "nsx-dig-m1-s05"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-ns-set",
+              "kind": "sectional",
+              "title": "Sets, Venn Diagrams & Counting — Mock 01",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Number System",
+              "subtopicGroup": "Two- and three-set inclusion-exclusion, subsets and arrangements",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Subtopic masterclass: three-set inclusion-exclusion, at-least-one counting, subset counts under adjacency constraints, and set-hierarchy questions.",
+              "difficulty": "IIM Indore standard · Topic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Sets, Venn Diagrams & Counting — Mock 01",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "nsx-set-m1-q01",
+                    "nsx-set-m1-q02",
+                    "nsx-set-m1-q03",
+                    "nsx-set-m1-q04",
+                    "nsx-set-m1-s01",
+                    "nsx-set-m1-q05",
+                    "nsx-set-m1-q06",
+                    "nsx-set-m1-q07",
+                    "nsx-set-m1-q08",
+                    "nsx-set-m1-s02",
+                    "nsx-set-m1-q09",
+                    "nsx-set-m1-q10",
+                    "nsx-set-m1-q11",
+                    "nsx-set-m1-q12",
+                    "nsx-set-m1-s03",
+                    "nsx-set-m1-q13",
+                    "nsx-set-m1-q14",
+                    "nsx-set-m1-q15",
+                    "nsx-set-m1-q16",
+                    "nsx-set-m1-s04",
+                    "nsx-set-m1-q17",
+                    "nsx-set-m1-q18",
+                    "nsx-set-m1-q19",
+                    "nsx-set-m1-q20",
+                    "nsx-set-m1-s05"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-ns-prime",
+              "kind": "sectional",
+              "title": "Primes, Primality & Powers — Mock 01",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Number System",
+              "subtopicGroup": "Prime counting, factorisation, perfect powers and valuations",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Subtopic masterclass: prime-counting in an interval, repeated prime factors, exponent valuation in factorials, and perfect-square conditions.",
+              "difficulty": "IIM Indore standard · Topic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Primes, Primality & Powers — Mock 01",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "nsx-pri-m1-q01",
+                    "nsx-pri-m1-q02",
+                    "nsx-pri-m1-q03",
+                    "nsx-pri-m1-q04",
+                    "nsx-pri-m1-s01",
+                    "nsx-pri-m1-q05",
+                    "nsx-pri-m1-q06",
+                    "nsx-pri-m1-q07",
+                    "nsx-pri-m1-q08",
+                    "nsx-pri-m1-s02",
+                    "nsx-pri-m1-q09",
+                    "nsx-pri-m1-q10",
+                    "nsx-pri-m1-q11",
+                    "nsx-pri-m1-q12",
+                    "nsx-pri-m1-s03",
+                    "nsx-pri-m1-q13",
+                    "nsx-pri-m1-q14",
+                    "nsx-pri-m1-q15",
+                    "nsx-pri-m1-q16",
+                    "nsx-pri-m1-s04",
+                    "nsx-pri-m1-q17",
+                    "nsx-pri-m1-q18",
+                    "nsx-pri-m1-q19",
+                    "nsx-pri-m1-q20",
+                    "nsx-pri-m1-s05"
+                  ]
+                }
+              ],
+              "stream": "QA"
             }
           ]
         },
@@ -55066,6 +59830,330 @@ window.ORBIT_MOCK_DATA = {
                   ]
                 }
               ]
+            },
+            {
+              "id": "topic-qa-mm-prob",
+              "kind": "sectional",
+              "title": "Probability & Counting Outcomes — Mock 01",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Modern Maths",
+              "subtopicGroup": "Complements, conditioning, independence and without-replacement draws",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Subtopic masterclass: complement method for 'at least one', conditional probability, independence, same-colour and same-sum draws, and waiting questions.",
+              "difficulty": "IIM Indore standard · Topic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Probability & Counting Outcomes — Mock 01",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "mmx-prob-m1-q01",
+                    "mmx-prob-m1-q02",
+                    "mmx-prob-m1-q03",
+                    "mmx-prob-m1-q04",
+                    "mmx-prob-m1-s01",
+                    "mmx-prob-m1-q05",
+                    "mmx-prob-m1-q06",
+                    "mmx-prob-m1-q07",
+                    "mmx-prob-m1-q08",
+                    "mmx-prob-m1-s02",
+                    "mmx-prob-m1-q09",
+                    "mmx-prob-m1-q10",
+                    "mmx-prob-m1-q11",
+                    "mmx-prob-m1-q12",
+                    "mmx-prob-m1-s03",
+                    "mmx-prob-m1-q13",
+                    "mmx-prob-m1-q14",
+                    "mmx-prob-m1-q15",
+                    "mmx-prob-m1-q16",
+                    "mmx-prob-m1-s04",
+                    "mmx-prob-m1-q17",
+                    "mmx-prob-m1-q18",
+                    "mmx-prob-m1-q19",
+                    "mmx-prob-m1-q20",
+                    "mmx-prob-m1-s05"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-mm-perm",
+              "kind": "sectional",
+              "title": "Permutations & Combinations — Mock 01",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Modern Maths",
+              "subtopicGroup": "Arrangements with repeats, committees, circular order and gaps",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Subtopic masterclass: division by repeated-letter factorials, committee composition, circular seating, distribution and identical-object counts.",
+              "difficulty": "IIM Indore standard · Topic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Permutations & Combinations — Mock 01",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "mmx-perm-m1-q01",
+                    "mmx-perm-m1-q02",
+                    "mmx-perm-m1-q03",
+                    "mmx-perm-m1-q04",
+                    "mmx-perm-m1-s01",
+                    "mmx-perm-m1-q05",
+                    "mmx-perm-m1-q06",
+                    "mmx-perm-m1-q07",
+                    "mmx-perm-m1-q08",
+                    "mmx-perm-m1-s02",
+                    "mmx-perm-m1-q09",
+                    "mmx-perm-m1-q10",
+                    "mmx-perm-m1-q11",
+                    "mmx-perm-m1-q12",
+                    "mmx-perm-m1-s03",
+                    "mmx-perm-m1-q13",
+                    "mmx-perm-m1-q14",
+                    "mmx-perm-m1-q15",
+                    "mmx-perm-m1-q16",
+                    "mmx-perm-m1-s04",
+                    "mmx-perm-m1-q17",
+                    "mmx-perm-m1-q18",
+                    "mmx-perm-m1-q19",
+                    "mmx-perm-m1-q20",
+                    "mmx-perm-m1-s05"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-mm-stat",
+              "kind": "sectional",
+              "title": "Averages, Mean-Median-Mode & Dispersion — Mock 01",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Modern Maths",
+              "subtopicGroup": "Weighted means, shift-and-scale rules, medians and skew",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Subtopic masterclass: total-based mean problems, weighted mixtures, mean after removal or addition, median of unsorted data, and skew/mean-median relations.",
+              "difficulty": "IIM Indore standard · Topic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Averages, Mean-Median-Mode & Dispersion — Mock 01",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "mmx-stat-m1-q01",
+                    "mmx-stat-m1-q02",
+                    "mmx-stat-m1-q03",
+                    "mmx-stat-m1-q04",
+                    "mmx-stat-m1-s01",
+                    "mmx-stat-m1-q05",
+                    "mmx-stat-m1-q06",
+                    "mmx-stat-m1-q07",
+                    "mmx-stat-m1-q08",
+                    "mmx-stat-m1-s02",
+                    "mmx-stat-m1-q09",
+                    "mmx-stat-m1-q10",
+                    "mmx-stat-m1-q11",
+                    "mmx-stat-m1-q12",
+                    "mmx-stat-m1-s03",
+                    "mmx-stat-m1-q13",
+                    "mmx-stat-m1-q14",
+                    "mmx-stat-m1-q15",
+                    "mmx-stat-m1-q16",
+                    "mmx-stat-m1-s04",
+                    "mmx-stat-m1-q17",
+                    "mmx-stat-m1-q18",
+                    "mmx-stat-m1-q19",
+                    "mmx-stat-m1-q20",
+                    "mmx-stat-m1-s05"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-mm-mat",
+              "kind": "sectional",
+              "title": "Matrices & Determinants — Mock 01",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Modern Maths",
+              "subtopicGroup": "Order, determinant rules, adjoint, inverse, trace and eigenvalues",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Subtopic masterclass: the det(AB) and det(kA) rules, adjoint determinants, singularity tests, trace-eigenvalue links and idempotent matrix conditions.",
+              "difficulty": "IIM Indore standard · Topic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Matrices & Determinants — Mock 01",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "mmx-mat-m1-q01",
+                    "mmx-mat-m1-q02",
+                    "mmx-mat-m1-q03",
+                    "mmx-mat-m1-q04",
+                    "mmx-mat-m1-s01",
+                    "mmx-mat-m1-q05",
+                    "mmx-mat-m1-q06",
+                    "mmx-mat-m1-q07",
+                    "mmx-mat-m1-q08",
+                    "mmx-mat-m1-s02",
+                    "mmx-mat-m1-q09",
+                    "mmx-mat-m1-q10",
+                    "mmx-mat-m1-q11",
+                    "mmx-mat-m1-q12",
+                    "mmx-mat-m1-s03",
+                    "mmx-mat-m1-q13",
+                    "mmx-mat-m1-q14",
+                    "mmx-mat-m1-q15",
+                    "mmx-mat-m1-q16",
+                    "mmx-mat-m1-s04",
+                    "mmx-mat-m1-q17",
+                    "mmx-mat-m1-q18",
+                    "mmx-mat-m1-q19",
+                    "mmx-mat-m1-q20",
+                    "mmx-mat-m1-s05"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-mm-fun",
+              "kind": "sectional",
+              "title": "Functions, Logs & Series — Mock 01",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Modern Maths",
+              "subtopicGroup": "Composition, inverses, logarithm laws and AP/GP sums",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Subtopic masterclass: composition order, inverse functions, log identities, AP/GP term and sum formulas, and domain/range restrictions.",
+              "difficulty": "IIM Indore standard · Topic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Functions, Logs & Series — Mock 01",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "mmx-fun-m1-q01",
+                    "mmx-fun-m1-q02",
+                    "mmx-fun-m1-q03",
+                    "mmx-fun-m1-q04",
+                    "mmx-fun-m1-s01",
+                    "mmx-fun-m1-q05",
+                    "mmx-fun-m1-q06",
+                    "mmx-fun-m1-q07",
+                    "mmx-fun-m1-q08",
+                    "mmx-fun-m1-s02",
+                    "mmx-fun-m1-q09",
+                    "mmx-fun-m1-q10",
+                    "mmx-fun-m1-q11",
+                    "mmx-fun-m1-q12",
+                    "mmx-fun-m1-s03",
+                    "mmx-fun-m1-q13",
+                    "mmx-fun-m1-q14",
+                    "mmx-fun-m1-q15",
+                    "mmx-fun-m1-q16",
+                    "mmx-fun-m1-s04",
+                    "mmx-fun-m1-q17",
+                    "mmx-fun-m1-q18",
+                    "mmx-fun-m1-q19",
+                    "mmx-fun-m1-q20",
+                    "mmx-fun-m1-s05"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "topic-qa-mm-hyb",
+              "kind": "sectional",
+              "title": "Multi-Topic Hybrids — Mock 01",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Modern Maths",
+              "subtopicGroup": "Number theory, probability and averages fused into single questions",
+              "durationMin": 40,
+              "questionCount": 25,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Subtopic masterclass: every item combines at least two areas - divisibility with counting, remainders with digit equations, probability with combinatorics and means.",
+              "difficulty": "IIM Indore standard · Topic Mock",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Multi-Topic Hybrids — Mock 01",
+                  "qtype": "mixed",
+                  "count": 25,
+                  "questionIds": [
+                    "mmx-hyb-m1-q01",
+                    "mmx-hyb-m1-q02",
+                    "mmx-hyb-m1-q03",
+                    "mmx-hyb-m1-q04",
+                    "mmx-hyb-m1-s01",
+                    "mmx-hyb-m1-q05",
+                    "mmx-hyb-m1-q06",
+                    "mmx-hyb-m1-q07",
+                    "mmx-hyb-m1-q08",
+                    "mmx-hyb-m1-s02",
+                    "mmx-hyb-m1-q09",
+                    "mmx-hyb-m1-q10",
+                    "mmx-hyb-m1-q11",
+                    "mmx-hyb-m1-q12",
+                    "mmx-hyb-m1-s03",
+                    "mmx-hyb-m1-q13",
+                    "mmx-hyb-m1-q14",
+                    "mmx-hyb-m1-q15",
+                    "mmx-hyb-m1-q16",
+                    "mmx-hyb-m1-s04",
+                    "mmx-hyb-m1-q17",
+                    "mmx-hyb-m1-q18",
+                    "mmx-hyb-m1-q19",
+                    "mmx-hyb-m1-q20",
+                    "mmx-hyb-m1-s05"
+                  ]
+                }
+              ],
+              "stream": "QA"
             }
           ]
         }
