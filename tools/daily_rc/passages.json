@@ -1,0 +1,1764 @@
+[
+ {
+  "id": "rc01",
+  "topic": "Ecology",
+  "title": "The baseline problem",
+  "passage": [
+   "Conservation biology rests on a deceptively simple idea: before you can say that a species is declining, you must know how many of them there used to be. In practice that knowledge is almost always missing. The great natural-history collections of the nineteenth century were assembled by enthusiasts who shot what they found near roads, ports and colonial hill stations, and their specimens tell us as much about where a naturalist could travel as about where an animal lived. A century of such collecting produced an archive that is superb for studying the history of collecting and nearly useless for establishing a population baseline.",
+   "The response of many ecologists has been to abandon history and rely instead on the last few decades of systematic survey. This is defensible when the surveys exist, but it quietly redefines the question. The reference point becomes the moment the counting began, and any decline that had already happened is folded into what we now call normal. A river that lost three quarters of its fish in the 1950s becomes, in the modern literature, a river whose fishery has been stable since 1978. The numbers are correct and the conclusion is false, because the archive was consulted only as far back as it was convenient to consult it.",
+   "There is a better route, though it is slower and less satisfying than the clean line of a modern survey: read the old records against the purpose for which they were made. A district gazetteer that complains of falling game rents is not a wildlife census, but the complaint has a direction, and a direction is what a baseline argument needs. So is a colonial officer's exasperated note that elephants no longer come down to a particular ford. Historians have used such material for decades; ecologists have largely ignored it, on the grounds that it is anecdotal, and it is. But an anecdote with a date attached is a data point about direction even when it is worthless as a data point about magnitude.",
+   "What this implies is uncomfortable for a discipline that likes its evidence quantitative. It means that the honest description of many historical declines is a range so wide that it embarrasses the tables in which it is published, and that the temptation to narrow that range by assuming a convenient starting year should be resisted rather than thought of as a technical choice. The alternative to a wide range is not precision. It is a narrow range built on a premise nobody has defended."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "Which of the following best states the central argument of the passage?",
+    "options": [
+     "Modern ecological surveys are unreliable because they cover too short a period.",
+     "Because true historical baselines are rarely recoverable, ecologists should prefer wide, honest ranges and read old records for direction rather than magnitude.",
+     "Natural-history collections are more valuable than ecologists have been willing to admit.",
+     "Conservation policy should be delayed until population baselines have been established."
+    ],
+    "answer": 1,
+    "why": "The passage moves from a problem (no baseline), to a wrong fix (survey-only), to the author's proposal (wide ranges plus a directional reading of old records). Option 2 carries all three moves; the others take one piece of the argument for the whole."
+   },
+   {
+    "type": "inference",
+    "q": "The author's remark that the modern literature describes a river as having had a stable fishery 'since 1978' is best read as an illustration of",
+    "options": [
+     "a case in which a survey was technically competent but historically naive.",
+     "the difficulty of counting fish in a large river.",
+     "the claim that fish populations recover quickly once fishing is regulated.",
+     "a rare exception to an otherwise reliable body of data."
+    ],
+    "answer": 0,
+    "why": "The author explicitly grants that 'the numbers are correct'; the fault lies in the start date silently becoming the reference point. That is competence in method combined with a naive historical premise."
+   },
+   {
+    "type": "application",
+    "q": "Which of the following would the author most likely regard as a legitimate use of the old record that 'elephants no longer come down to a particular ford'?",
+    "options": [
+     "Estimating that the local elephant population has fallen by a specific percentage.",
+     "Establishing that the region once held a larger elephant population than it does now, without saying by how much.",
+     "Dismissing the note as an anecdote and excluding it from the analysis.",
+     "Replacing the district gazetteer with a modern survey of the same ford."
+    ],
+    "answer": 1,
+    "why": "The author's rule is that anecdotes are admissible for direction, not magnitude. Option 1 is the mistake the passage warns against; option 3 is the attitude the author criticises; option 4 simply discards the historical evidence."
+   },
+   {
+    "type": "tone",
+    "q": "The author's attitude towards professional ecology can best be described as",
+    "options": [
+     "contemptuous of its methods.",
+     "sympathetic to its aims but critical of a habit of mind within it.",
+     "indifferent, since the argument applies equally to history and biology.",
+     "confident that the discipline has already corrected the error described."
+    ],
+    "answer": 1,
+    "why": "The author writes from inside the discipline (\"a discipline that likes its evidence quantitative\") and wants it to do better, not to be abandoned. Contempt is too strong, indifference is contradicted by the argument's urgency, and the final paragraph says the error persists."
+   },
+   {
+    "type": "application",
+    "q": "A historian shows that a colonial forest department's records became markedly more optimistic about timber yields in the 1930s. Applying the passage's method, the most defensible conclusion would be that",
+    "options": [
+     "the forest was genuinely more productive after 1930.",
+     "the records cannot be used, since they measure revenue rather than trees.",
+     "something changed in the 1930s that bears on the record — whether in the forest or in how it was reported — and the direction of that change is worth pursuing.",
+     "the pre-1930 records should be discarded and a modern survey substituted."
+    ],
+    "answer": 2,
+    "why": "The passage's method asks for direction and forces the reader to keep both explanations open: the change may be in the forest or in the reporting. Option 2 repeats the dismissal the author rejects; options 1 and 4 each collapse the ambiguity the author insists on keeping."
+   }
+  ]
+ },
+ {
+  "id": "rc02",
+  "topic": "Economics",
+  "title": "The price of being early",
+  "passage": [
+   "The received story about innovation is a story about incentives: reward the inventor, and invention follows. It is a good story, and it has the great merit of explaining why firms patent. But it sits awkwardly with the historical record, in which a striking number of important innovations were made by people who could not plausibly have expected to profit from them, and an equally striking number of profitable firms were those that arrived second.",
+   "The reason is not mysterious. An innovation has two costs, and only one of them is usually discussed. The first is the cost of having the idea. The second is the cost of proving to everyone else that the idea works — of building the first factory, absorbing the first losses, training the first cohort of workers who will later be poached, and, in the case of a genuinely novel product, teaching customers that they want a thing they have never seen. The second cost is often larger than the first, and it is borne by whoever moves first. The imitator, arriving once the uncertainty has been resolved, pays for the factory but not for the doubt.",
+   "This asymmetry is why patents matter in some industries and hardly at all in others. Where the invention is a formula or a molecule, disclosure is cheap to prevent and the patent does real work. Where the invention is a way of organising production — the assembly line, the container ship, the discount store — the innovator's advantage lies in a set of practices that are visible to anyone who visits the plant, and no patent covers the visit. What protects the first mover in those cases is not law but time.",
+   "The uncomfortable corollary is that a policy which strengthens intellectual property in general may reduce innovation in exactly the sectors where the second-mover problem is worst. A firm that knows its organisational innovation will be copied within two years has less reason to build the first factory, and the patent it is offered instead protects something it did not invent. Advocates of stronger protection rarely distinguish between the two kinds of innovation, because the distinction does not appear in the models they use: in those models, knowledge is either appropriable or it is not, and the messy middle where most real innovations live is assumed away."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage is primarily concerned with",
+    "options": [
+     "arguing that patents do not encourage invention.",
+     "explaining why the first mover often bears costs that the imitator avoids, and what that implies for intellectual-property policy.",
+     "showing that organisational innovations are more valuable than technological ones.",
+     "describing the history of the assembly line and the container ship."
+    ],
+    "answer": 1,
+    "why": "The passage grants that patents work in some sectors and its complaint is more specific than option 1. The assembly line and container ship are examples, not the subject, and there is no ranking of value between innovation types."
+   },
+   {
+    "type": "inference",
+    "q": "It can be inferred that the author would consider 'teaching customers that they want a thing they have never seen' to be",
+    "options": [
+     "a cost that falls mainly on imitators.",
+     "part of the cost of the idea itself.",
+     "a cost of uncertainty that the first mover pays and the imitator does not.",
+     "an argument in favour of stronger patent protection in all sectors."
+    ],
+    "answer": 2,
+    "why": "The passage lists it among the second costs — proving the idea works — which the last sentence of that paragraph assigns to whoever moves first. It is explicitly not part of the cost of the idea (option 2)."
+   },
+   {
+    "type": "assumption",
+    "q": "The argument in the final paragraph depends on which assumption?",
+    "options": [
+     "That firms decide whether to innovate partly on the basis of how long they expect an advantage to last.",
+     "That organisational innovations are always more profitable than patented ones.",
+     "That patents are never effective outside the chemical industry.",
+     "That consumers prefer new products to established ones."
+    ],
+    "answer": 0,
+    "why": "The prediction that stronger IP 'may reduce innovation' only follows if the duration of anticipated advantage enters the firm's decision. The other options are stronger claims than the passage makes or are not needed for the inference."
+   },
+   {
+    "type": "application",
+    "q": "A government offers a generous patent to a firm that pioneers a new warehouse-picking system which competitors can copy by touring the facility. On the passage's reasoning, this policy is likely to be",
+    "options": [
+     "effective, because the patent rewards the pioneer.",
+     "effective, because it removes the imitator's cost advantage.",
+     "misguided, because the protection offered does not address the cost that actually deters the pioneer.",
+     "misguided, because warehouse systems should never be patented."
+    ],
+    "answer": 2,
+    "why": "The mismatch is the point: a patent protects a disclosure the pioneer was not worried about, while the visible organisational practice remains unprotected. Option 4 overstates the passage, which does not say such systems must never be patented."
+   },
+   {
+    "type": "tone",
+    "q": "The phrase 'the messy middle where most real innovations live is assumed away' suggests that the author regards economic models of innovation as",
+    "options": [
+     "worthless.",
+     "elegant but insufficiently attentive to cases that do not fit their categories.",
+     "biased in favour of large firms.",
+     "the best available guide to policy."
+    ],
+    "answer": 1,
+    "why": "The criticism is of a simplification that hides the interesting cases, not of modelling as such. The passage uses the models' own vocabulary throughout, which is inconsistent with the outright dismissal in option 1."
+   }
+  ]
+ },
+ {
+  "id": "rc03",
+  "topic": "Technology and society",
+  "title": "The metric and the mission",
+  "passage": [
+   "Every large organisation eventually discovers that what it measures becomes what it does. The discovery is usually presented as a problem of gaming — staff hit the target and neglect the purpose — and the remedies proposed are accordingly moral: better culture, clearer values, leaders who 'walk the talk'. These remedies fail more often than they succeed, and they fail for a structural reason. Gaming is not a deviation from measurement; it is what measurement does when the thing measured is cheaper to move than the thing meant.",
+   "Consider a hospital that is judged on the time a patient waits before being seen. The metric is not a proxy for good care; it is one component of it, and a cheap one to improve. A hospital can meet the target by hiring triage staff, which is what everyone hopes, or by seeing patients briefly and sending them back to the queue, which improves the number and worsens the care. The second route is not a failure of character. It is the rational response of a manager whose performance, and whose unit's funding, depends on the number.",
+   "The standard conclusion is that we should therefore measure everything that matters, so that no dimension can be sacrificed. This is where the reasoning usually goes wrong. Measurement is not free: each indicator consumes the attention of the people who must record it, invites its own form of gaming, and competes with every other indicator for weight in the decision. An organisation with forty metrics has not eliminated distortion; it has spread it thinly and made it harder to see. The plausible outcome is a system in which everybody is busy reporting and nobody is accountable for the whole.",
+   "What actually distinguishes organisations that measure well is not the number or even the quality of their indicators but the presence of a person whose judgment is allowed to override them. The metric is treated as evidence rather than as a verdict, and someone with standing is empowered to say that this quarter's excellent number reflects a decision that will be regretted in three years. That arrangement is untidy, it cannot be reduced to a dashboard, and it is precisely what the moral remedies are trying to describe when they talk about culture. The difference is that it names a structure — authority to override — rather than a sentiment."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "Which of the following best captures the author's argument?",
+    "options": [
+     "Organisations should abandon performance metrics in favour of professional judgment.",
+     "Because gaming is a structural feature of measurement rather than a moral failing, the remedy is to give someone the authority to override the metric, not to add more metrics.",
+     "Adding more indicators is the most reliable way to prevent distortion.",
+     "Culture is more important than structure in determining how well an organisation performs."
+    ],
+    "answer": 1,
+    "why": "The passage explicitly rejects the culture-versus-structure framing in its last sentence and rejects wholesale abandonment of metrics in its third paragraph. Option 2 keeps both halves of the author's position."
+   },
+   {
+    "type": "inference",
+    "q": "The author's example of the hospital is intended mainly to show that",
+    "options": [
+     "waiting times are a poor indicator of hospital quality.",
+     "staff in hospitals are overworked.",
+     "gaming arises because the metric is easier to move than the underlying goal, not because managers are dishonest.",
+     "funding should not be linked to performance."
+    ],
+    "answer": 2,
+    "why": "The author says the second route 'is not a failure of character' and is 'the rational response'. The example's function is to relocate the cause from persons to structure."
+   },
+   {
+    "type": "application",
+    "q": "A university is ranked on the proportion of graduates who find employment within six months. Which development would the author predict?",
+    "options": [
+     "Departments will improve teaching so that graduates are more employable.",
+     "The university will find the cheapest way to raise the number, such as encouraging early job acceptances of any kind.",
+     "The ranking will become meaningless and be abandoned.",
+     "Students will choose subjects with better employment prospects."
+    ],
+    "answer": 1,
+    "why": "This is the hospital pattern applied: the metric is one component of a goal, but a cheap one to move. Option 1 describes the hoped-for outcome, which the passage treats as only one of two possible responses."
+   },
+   {
+    "type": "inference",
+    "q": "The phrase 'The metric is treated as evidence rather than as a verdict' implies that in well-measuring organisations",
+    "options": [
+     "metrics are ignored when they are inconvenient.",
+     "the number informs a decision that remains open to challenge by someone with the standing to challenge it.",
+     "evidence is collected but never acted upon.",
+     "every indicator carries equal weight."
+    ],
+    "answer": 1,
+    "why": "Evidence informs but does not settle; a verdict does. The author pairs this with 'authority to override', which makes option 1 a misreading — the metric still enters the decision."
+   },
+   {
+    "type": "tone",
+    "q": "The author's tone towards the 'moral remedies' is",
+    "options": [
+     "admiring but cautious.",
+     "hostile and sarcastic.",
+     "respectful of their intention while doubting their effectiveness.",
+     "neutral and descriptive."
+    ],
+    "answer": 2,
+    "why": "The final sentence says the remedies are 'trying to describe' the right thing — credit for intent — while the body of the passage argues they fail. 'Hostile and sarcastic' overstates; 'neutral' ignores the argument."
+   }
+  ]
+ },
+ {
+  "id": "rc04",
+  "topic": "History",
+  "title": "What the archive cannot say",
+  "passage": [
+   "Historians of the colonial city have long relied on municipal records, and they have long known that those records were produced by the very administration whose failures they describe. The usual defence is that the records are nonetheless usable if read against the grain: the official who complains that a drainage scheme was sabotaged by local resistance has, in the same sentence, told us that there was local resistance, which is precisely the fact his framework denied. This is a genuine method, and it is more rigorous than its critics allow. But it has a limit that is rarely stated.",
+   "Reading against the grain recovers the presence of the people the archive ignored; it does not recover their reasoning. If the file says that a contractor's carts were stopped at a crossing, we learn that the crossing mattered to somebody. We do not learn what it meant to them, whether it stood for a claim about access, a dispute over a fee, or simply an old quarrel. The archive records that an event was legible to the state. It records nothing about how the event was legible to the people who made it happen, except insofar as their own understanding was translated into terms the state could process.",
+   "The consequence for writing history is more serious than a gap in the evidence. Where the only record is official, the historian is drawn towards explaining actions by their effects on the administration — resistance, obstruction, non-cooperation — because those are the descriptions the archive supplies. A taxonomy of behaviour in the state's own vocabulary then passes for an account of motive. The result reads as if the actors were thinking about the government. Most of the time they were thinking about something else, and we cannot say what.",
+   "None of this argues for abandoning the municipal record, which remains the densest source we have for a period that produced little else. It argues for a discipline about what such a source can be asked to support. The archive is excellent evidence for what the state could see, believed, and was willing to write down. It is weak evidence for what anybody intended. The historian who keeps those two claims apart will write a thinner book than the one who does not, and a more honest one."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage's central claim is that",
+    "options": [
+     "colonial municipal records are too compromised to be of use to historians.",
+     "reading against the grain recovers the fact of resistance but not the reasoning behind it, and historians must be disciplined about which of these a source can support.",
+     "historians of the colonial city have ignored local sources.",
+     "motive is permanently inaccessible to historical inquiry."
+    ],
+    "answer": 1,
+    "why": "The author explicitly defends the method and the archive, so options 1 and 3 misstate the position. Option 4 is too absolute: the claim is about what this particular kind of archive can support."
+   },
+   {
+    "type": "inference",
+    "q": "The example of the carts stopped at a crossing serves to illustrate",
+    "options": [
+     "the unreliability of contractors' testimony.",
+     "that the archive can establish that an event happened and that it mattered, without establishing what it meant to those involved.",
+     "the frequency of disputes over fees in colonial cities.",
+     "that local resistance was usually successful."
+    ],
+    "answer": 1,
+    "why": "The author lists three incompatible meanings the crossing might have had and concludes the archive cannot choose between them. That is the fact/meaning distinction, stated directly in the following sentence."
+   },
+   {
+    "type": "inference",
+    "q": "'A taxonomy of behaviour in the state's own vocabulary then passes for an account of motive.' The author is warning against",
+    "options": [
+     "using too many categories in historical description.",
+     "mistaking the categories through which an administration classified actions for the intentions of the people who acted.",
+     "the use of official documents in any form.",
+     "writing history in technical language."
+    ],
+    "answer": 1,
+    "why": "The complaint is about a substitution: the state's labels (resistance, obstruction) are explanations of what the state encountered, not of what actors wanted. Options 1 and 4 fasten on incidental words ('taxonomy', 'vocabulary')."
+   },
+   {
+    "type": "tone",
+    "q": "The closing sentence — 'a thinner book ... and a more honest one' — conveys",
+    "options": [
+     "regret that rigorous history must be less interesting.",
+     "acceptance that the honest account will be less complete, offered as a virtue rather than a loss.",
+     "a warning that historians write too much.",
+     "approval of short books over long ones."
+    ],
+    "answer": 1,
+    "why": "The pairing sets a cost ('thinner') directly against a gain ('more honest') and the sentence's final position weights the gain. It is not regret, since the author has argued for the trade throughout."
+   },
+   {
+    "type": "application",
+    "q": "A historian finds a police report noting that a crowd dispersed quietly when a particular officer arrived. Following the passage's discipline, the most defensible inference is that",
+    "options": [
+     "the crowd was peaceful and had no grievance.",
+     "the officer was respected in the neighbourhood.",
+     "the report establishes how the dispersal was visible to the police, and any claim about the crowd's intentions would need independent evidence.",
+     "the report should be discarded as self-serving."
+    ],
+    "answer": 2,
+    "why": "Options 1 and 2 read motive straight off the official description — exactly the error the passage identifies. Option 3 applies the rule: the source supports what the state could see, and motive needs other evidence."
+   }
+  ]
+ },
+ {
+  "id": "rc05",
+  "topic": "Science and philosophy",
+  "title": "Theories that will not die",
+  "passage": [
+   "It is a commonplace that science proceeds by refutation: a theory is proposed, an observation contradicts it, and the theory is discarded. Philosophers have spent a century pointing out that this is not how it works — that theories are rarely abandoned the moment they meet a difficulty, and that scientists are right not to abandon them, since almost every productive theory has spent time in conflict with some observation. The interesting question is therefore not why scientists tolerate anomalies but why some anomalies eventually kill a theory while others are absorbed for decades without damage.",
+   "One answer is that a theory is never tested alone. It is tested together with a body of assumptions about instruments, about the reliability of the observer, and about which auxiliary hypotheses may be trusted. When a prediction fails there is always a choice about where to place the blame, and the choice is not arbitrary: it is guided by which adjustment would cost the least elsewhere in the network of beliefs. A theory survives an anomaly when some cheap adjustment is available. It dies when the only surviving adjustments are increasingly expensive — not when the anomaly is largest, but when the price of explaining it away has risen past the price of starting again.",
+   "This account makes the death of a theory look like a matter of accounting, and in an important sense it is. But two qualifications are needed. The first is that cost is not measured in a single currency: an adjustment that saves an experiment may cost a research programme its prestige, or cost a scientist the coherence of a lifetime's work, and these prices are not comparable in any obvious way. The second is that the accounting is done by people who are inside the network being repriced, and who therefore find some adjustments invisible. A generation that has never used any other instrument may not experience recalibrating it as a cost at all.",
+   "The upshot is neither the triumphalist picture of science as a machine for eliminating error nor the cynic's picture of it as a social club with laboratories. It is a picture of a community doing an accounting it cannot fully see, with prices it cannot fully compare, and nonetheless arriving at conclusions that are more reliable than any individual's because the accounting is done in public and errors have to be defended."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage argues that a scientific theory is abandoned when",
+    "options": [
+     "an observation contradicts its predictions.",
+     "the cumulative cost of the adjustments needed to accommodate anomalies exceeds the cost of replacing the theory.",
+     "the scientific community loses confidence in its proponents.",
+     "a better theory has been formally proposed."
+    ],
+    "answer": 1,
+    "why": "The second paragraph states the thesis explicitly: 'not when the anomaly is largest, but when the price of explaining it away has risen past the price of starting again'. Option 1 is the view the passage rejects."
+   },
+   {
+    "type": "inference",
+    "q": "The statement that 'a theory is never tested alone' implies that",
+    "options": [
+     "experiments are of little value in science.",
+     "a failed prediction can always be attributed to something other than the theory itself.",
+     "theories cannot be compared with one another.",
+     "instruments are more reliable than theories."
+    ],
+    "answer": 1,
+    "why": "The passage says the theory is tested with auxiliary assumptions, so blame is always allocable elsewhere. It does not follow that experiments are worthless (option 1) — the author calls the resulting conclusions more reliable, not less."
+   },
+   {
+    "type": "inference",
+    "q": "The 'generation that has never used any other instrument' is mentioned to make the point that",
+    "options": [
+     "older scientists are better at evaluating evidence.",
+     "some costs are invisible to the people doing the accounting, because they depend on what those people take for granted.",
+     "instruments should be replaced more often.",
+     "scientific generations disagree about everything."
+    ],
+    "answer": 1,
+    "why": "The example illustrates the second qualification: the accounting is done by insiders, so some adjustments do not register as costs at all. The point is about invisibility, not about age or disagreement."
+   },
+   {
+    "type": "tone",
+    "q": "The final paragraph's attitude towards science is best described as",
+    "options": [
+     "unqualified admiration.",
+     "sober confidence resting on the public and adversarial character of the process rather than on its purity.",
+     "disillusioned scepticism.",
+     "indifference between the triumphalist and cynical views."
+    ],
+    "answer": 1,
+    "why": "The author rejects both extremes but still concludes that the community's conclusions are 'more reliable than any individual's'. That is confidence with a stated limitation, not admiration or scepticism."
+   },
+   {
+    "type": "application",
+    "q": "A physics group's anomaly can be explained either by revising a minor calibration assumption, or by revising the theory's core. On the passage's account, what would we expect to happen first?",
+    "options": [
+     "The core is revised immediately, since anomalies are serious.",
+     "The campaign will be abandoned as unscientific.",
+     "The calibration will be revised first, because it costs less elsewhere in the network of beliefs.",
+     "Both will be revised simultaneously."
+    ],
+    "answer": 2,
+    "why": "The passage's rule is that a theory survives while a cheap adjustment is available, and the choice is guided by which change costs least elsewhere. That predicts the calibration route first."
+   }
+  ]
+ },
+ {
+  "id": "rc06",
+  "topic": "Language and culture",
+  "title": "The vanishing word",
+  "passage": [
+   "Every few years a language is declared dead, and every few years the declaration is disputed. The dispute is not usually about facts. It is about what counts as a language, and behind that about what a community is being asked to accept when it accepts the label. Linguists who work with the last fluent speakers of a language often find themselves in an awkward position: the urgency that funds their work depends on the language being endangered, while the communities they work with may reasonably object to being told that their speech is a remnant.",
+   "The conventional measure is transmission. A language lives if children learn it at home. By that measure the numbers are grim and the trend is clear, and there is little to argue about. But transmission is a measure of a particular kind of continuity, and it is not the only kind. There are communities in which the everyday language has shifted within two generations while a ceremonial register, a corpus of songs, and a set of names for land and season have been maintained with great care. By the transmission measure this is loss. By any measure of what the community says it values, something has been kept.",
+   "The temptation is to declare that both are right — that the language is 'partly' alive — and this is worse than either view. A category that admits every case stops doing any work. If a language is alive whenever any of its elements survive, then almost no language has ever died, and the documentation projects that depend on the category lose their justification. If it is alive only when children speak it, then a community's most deliberate act of preservation is invisible to the discipline studying it.",
+   "The way out is not to split the difference but to be explicit about which question is being asked. There is a demographic question — how many people use this language, for what, and with whom — and there is a question about what a community holds to be constitutive of itself. The first question has answers that can be counted and compared, and should be counted and compared. The second cannot be settled by outsiders at all, and the discipline's habit of settling it by counting is the habit that produces both the false urgency and the legitimate resentment."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The author's main point is that",
+    "options": [
+     "the transmission measure should be discarded.",
+     "the question of whether a language is alive is really two different questions, and counting answers only the demographic one.",
+     "endangered-language documentation projects should be defunded.",
+     "communities should decide what counts as a language."
+    ],
+    "answer": 1,
+    "why": "The author keeps the demographic measure ('should be counted and compared') and separates it from a question outsiders cannot settle. Option 1 and 3 misstate that; option 4 is close but too narrow, since the author also insists the demographic question remains the discipline's business."
+   },
+   {
+    "type": "inference",
+    "q": "The author calls the position that a language is 'partly' alive 'worse than either view' because",
+    "options": [
+     "it is factually inaccurate.",
+     "it dissolves the category, leaving it unable to distinguish the cases it was invented to distinguish.",
+     "it is offensive to communities.",
+     "it is favoured by funding agencies."
+    ],
+    "answer": 1,
+    "why": "The reason given is that 'a category that admits every case stops doing any work', followed by the consequence that almost no language would ever have died. The objection is to the collapse of the distinction, not to the facts."
+   },
+   {
+    "type": "inference",
+    "q": "The 'awkward position' of linguists in the first paragraph arises because",
+    "options": [
+     "they cannot agree on how many speakers remain.",
+     "the urgency that supports their work requires a judgement about a community that the community may reject.",
+     "communities refuse to cooperate with researchers.",
+     "their funding comes from governments."
+    ],
+    "answer": 1,
+    "why": "The funding depends on 'endangered', and the label carries an implicit judgement the community may reasonably resent. Options 1 and 2 introduce difficulties the passage does not mention."
+   },
+   {
+    "type": "application",
+    "q": "A community has stopped using its ancestral language at home but maintains an annual cycle of songs and a complete vocabulary of seasonal plants, taught formally to adolescents. Which response is most consistent with the passage?",
+    "options": [
+     "The language is dead, because transmission has ceased.",
+     "The language is alive, because the songs survive.",
+     "Demographically the everyday language has been lost, and separately the community maintains something it considers constitutive; both statements should be reported, and the second not adjudicated by outsiders.",
+     "The case shows that the transmission measure is useless."
+    ],
+    "answer": 2,
+    "why": "This is the passage's own solution applied: answer the countable question, report the community's own claim without settling it. Option 3 repeats the 'partly alive' collapse; option 4 attacks a measure the author retains."
+   },
+   {
+    "type": "tone",
+    "q": "The author's attitude towards the discipline of linguistics is",
+    "options": [
+     "defensive.",
+     "critical of a habit while regarding its central measure as valid.",
+     "wholly dismissive.",
+     "uninterested."
+    ],
+    "answer": 1,
+    "why": "The critique targets 'the discipline's habit of settling it by counting', while the transmission measure is affirmed as something that 'should be counted and compared'. That is a targeted criticism, not a rejection."
+   }
+  ]
+ },
+ {
+  "id": "rc07",
+  "topic": "Psychology",
+  "title": "The remembered self",
+  "passage": [
+   "Ask people how happy they were last month and how happy they were last Tuesday, and the two answers will correspond poorly. Ask them how happy they are in general, and the answer will track their current mood more closely than it tracks either of the other two. The standard interpretation is that people are unreliable reporters of their own lives. A more interesting interpretation is that 'how happy are you' is not one question but several, and that the answer depends on which one the respondent silently answers.",
+   "The distinction that matters is between the experiencing self and the remembering self. The experiencing self lives in the present tense and has no memory: it is the quality of this minute, then the next. The remembering self keeps a summary, and the summary is not an average of the minutes. It is disproportionately shaped by the peak of an experience and by how the experience ended, and it largely ignores duration. Two episodes of the same intensity, one twice as long as the other, produce almost the same retrospective rating, which is to say that the remembering self has no obvious use for a clock.",
+   "This has an awkward consequence for anyone who takes wellbeing seriously as a quantity to be maximised. If policy is judged by the remembering self, then a long period of mild discomfort can be made to look acceptable by a good ending, and a long period of contentment can be ruined by a bad one. If it is judged by the experiencing self, then duration matters enormously and endings matter hardly at all. The two measurements will recommend different decisions, and there is no neutral ground from which to say that one is the real quantity.",
+   "There is a further reason the two cannot simply be averaged, which the experimental literature makes plain. The experiencing self reports in real time and is interrupted by the reporting itself: asking a person how they feel changes, slightly, how they feel. The remembering self is reconstructed at leisure and answers a question that can be posed only after the fact. A measurement that alters the state it measures and a measurement that cannot be taken until the state has ended are not two readings of one thermometer. They are different instruments answering different questions, and the resemblance between their outputs is partly a coincidence of scale.",
+   "It is tempting to conclude that the experiencing self is the more honest measure — it is, after all, where the living actually happens. But the remembering self does the choosing. A person deciding whether to repeat a holiday consults the summary, and a person who is asked what their life has amounted to consults the summary too. A wellbeing policy that ignores the remembering self will find itself recommending experiences that nobody, afterwards, believes were worth having."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage's central point is that",
+    "options": [
+     "people cannot report their own happiness accurately.",
+     "the experiencing self and the remembering self are both real measures that can recommend different decisions, and neither is straightforwardly the true one.",
+     "the remembering self should be disregarded in policy.",
+     "happiness cannot be measured by any method."
+    ],
+    "answer": 1,
+    "why": "The author rejects the simple unreliability reading in the first paragraph and, at the end, warns against dismissing the remembering self. Options 1 and 2 are the views the passage moves past; option 4 is stronger than anything claimed."
+   },
+   {
+    "type": "inference",
+    "q": "That the remembering self 'has no obvious use for a clock' means that",
+    "options": [
+     "people are bad at estimating how long events lasted.",
+     "retrospective judgment responds to peak intensity and endings rather than to how long the experience continued.",
+     "the remembering self operates outside of time altogether.",
+     "short experiences are remembered better than long ones."
+    ],
+    "answer": 1,
+    "why": "The preceding sentence states that duration is largely ignored, and the doubling example makes it concrete. Option 1 is a related but different claim about estimation; option 3 overstates the metaphor."
+   },
+   {
+    "type": "inference",
+    "q": "Which pair of findings would the passage predict?",
+    "options": [
+     "A painful treatment that ends well is rated better than a shorter, identical one that ends badly, even if the first lasted much longer.",
+     "A painful treatment that lasts longer is always rated worse.",
+     "People regret long experiences more than short ones.",
+     "Endings matter only in medical settings."
+    ],
+    "answer": 0,
+    "why": "Peak and ending drive the summary and duration barely registers, so a longer episode with a gentler ending can beat a shorter one with an abrupt end. Option 1 applies duration, which the passage says the remembering self ignores."
+   },
+   {
+    "type": "application",
+    "q": "A government evaluates a housing programme by asking residents at the end of each year how satisfied they were. On the passage's reasoning, this method risks",
+    "options": [
+     "overweighting how the year ended relative to how much of it was satisfactory.",
+     "underweighting the residents' overall satisfaction.",
+     "being too expensive to administer.",
+     "producing data that cannot be compared with other programmes."
+    ],
+    "answer": 0,
+    "why": "The retrospective question consults the remembering self, which is peak- and end-weighted. The other options introduce concerns the passage does not raise."
+   },
+   {
+    "type": "tone",
+    "q": "The phrase 'there is no neutral ground from which to say that one is the real quantity' expresses",
+    "options": [
+     "a demand for more research.",
+     "a considered refusal to privilege either measure, which sets up the passage's final qualification.",
+     "a rejection of measurement altogether.",
+     "confidence that both measures are equivalent in practice."
+    ],
+    "answer": 1,
+    "why": "The sentence declines to pick a winner while the argument continues, and the last paragraph then explains why the remembering self cannot simply be dismissed. Option 3 misreads the caution as a refusal to measure; option 4 contradicts the earlier claim that the two disagree."
+   }
+  ]
+ },
+ {
+  "id": "rc08",
+  "topic": "Climate policy",
+  "title": "Discounting the future",
+  "passage": [
+   "The economics of climate policy turns on a number that almost nobody argues about in public: the discount rate. A cost incurred in fifty years counts for less than the same cost incurred today, and how much less depends on a rate that is chosen rather than discovered. Choose a high rate and aggressive early action looks wasteful, because the future is being treated as poor and therefore as a place where a rupee does more good. Choose a low rate and the same action looks obligatory. Two economists can agree on the science and disagree completely about policy while differing only on this parameter.",
+   "The standard defence of discounting is that it mirrors how people actually behave, saving a little now against a larger benefit later, but only a little, and only if the later benefit is not too remote. The standard objection is that individual impatience is a fact about preferences and not a justification for a public decision that will be binding on people who have no say in it. There is force in both positions, and it is worth noticing what the disagreement is about: not arithmetic but authority. Who may discount whose future?",
+   "A second complication is usually folded into the first and deserves to be separated. Discounting at a constant rate implies that the value of a statistical life half a century out is a small fraction of its present value, a conclusion that most people reject when it is stated plainly. The usual response is to apply a declining rate over time — heavy discounting for the near term, lighter for the far — which keeps ordinary investment decisions sensible while avoiding the absurd implication. This is an honest fix, and it is also an admission that the rate was never a description of the world. It is a political instrument that we were calling a fact.",
+   "None of this means the whole apparatus is an exercise in bad faith. It means that the debate should be conducted at the level where the real choice lives, which is ethical and institutional rather than technical. A planner who presents a chosen rate as the rate is doing something different from a planner who says plainly that this rate reflects a judgment about how much weight future people deserve, and offers alternatives next to it. The second is easier to argue with, which is exactly why it is the more honest of the two."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage argues that the discount rate debates in climate economics are",
+    "options": [
+     "primarily a matter of arithmetic error.",
+     "ethical and political choices being presented as technical facts, and should be argued about openly as such.",
+     "irrelevant to policy because the science is what matters.",
+     "best resolved by adopting a declining rate."
+    ],
+    "answer": 1,
+    "why": "The closing paragraph names the real choice as 'ethical and institutional rather than technical'. The declining rate is offered as an honest fix, not as the resolution of the debate, so option 4 mistakes a repair for the thesis."
+   },
+   {
+    "type": "inference",
+    "q": "'Who may discount whose future?' is described as the real question because",
+    "options": [
+     "future generations cannot participate in the decision that binds them.",
+     "economists disagree about the correct rate.",
+     "individuals are more impatient than governments.",
+     "the distant future is uncertain."
+    ],
+    "answer": 0,
+    "why": "The objection in that paragraph is that a binding public decision is made for people with no say. Uncertainty about the future appears elsewhere but is not what the question is asking."
+   },
+   {
+    "type": "inference",
+    "q": "The author treats the declining rate with",
+    "options": [
+     "contempt.",
+     "qualified approval: it avoids an unacceptable implication but concedes that the rate was never descriptive.",
+     "complete endorsement as the solution.",
+     "indifference."
+    ],
+    "answer": 1,
+    "why": "It is called 'an honest fix' and also 'an admission that the rate was never a description of the world'. Both halves are needed; options 1 and 3 pick only one."
+   },
+   {
+    "type": "application",
+    "q": "A ministry publishes a cost-benefit analysis with a single discount rate presented as the standard rate, with no alternatives. The passage's criticism would be that",
+    "options": [
+     "the analysis should have used a lower rate.",
+     "the chosen judgment about future generations is hidden inside a technical parameter that the public is not invited to contest.",
+     "cost-benefit analysis should be abandoned.",
+     "the ministry failed to consult economists."
+    ],
+    "answer": 1,
+    "why": "The contrast in the last paragraph is between presenting a chosen rate as the rate and stating plainly that it is a judgment. Option 1 replaces one hidden choice with another."
+   },
+   {
+    "type": "tone",
+    "q": "The author's attitude to the economists who set these rates is best described as",
+    "options": [
+     "scornful of their competence.",
+     "critical of how a judgment is presented rather than of the judgment itself.",
+     "supportive of a higher rate.",
+     "convinced that the discipline has nothing useful to offer."
+    ],
+    "answer": 1,
+    "why": "The passage says the apparatus is not 'an exercise in bad faith' and its complaint is about presentation and argument. It takes no position in favour of a high or low rate."
+   }
+  ]
+ },
+ {
+  "id": "rc09",
+  "topic": "Media",
+  "title": "The economics of attention",
+  "passage": [
+   "Newspapers once sold two products: news to readers and readers to advertisers. The arrangement was criticised for its distortions, but it had an accidental virtue. Because readers paid, a publication could decline to serve a story that would attract a large but worthless audience, and it could serve a small but valuable one. The price was a filter on who was in the room, and the filter, whatever else it did, connected editorial judgment to something other than raw volume.",
+   "When the reader's payment goes to zero, the second market swallows the first. A publication now earns by delivering attention, and attention is measured in a currency that does not distinguish between a reader who is informed and a reader who is merely present. The consequence is not that editors become cynical; it is that the editor's own instrument for judging success stops measuring what the editor entered the profession to do. It is difficult to keep an internal standard when the only external signal rewards something else.",
+   "The usual defences are worth examining. One is that quality attracts attention, so the incentive is self-correcting. This is true at the top of the market and false just below it, where the gap between the best story and the most clicked story is widest. Another is that readers are intelligent and will punish manipulation. Readers do punish it, slowly, and in aggregate, which is to say at a speed that individual decisions cannot perceive and on a scale that no single editor experiences. A third is that the old model was no better, being merely a different set of distortions. This last is the strongest, and it concedes the argument: the question was never whether there are distortions, but which ones a given arrangement makes visible.",
+   "There is a structural reason the two markets cannot simply be rebalanced by good intentions. Advertising revenue is priced per impression and arrives continuously, while reader revenue is priced per subscription and arrives in a lump that must be forecast months ahead. A publisher that wanted to weight readers more heavily would have to bet on a forecast against a daily stream, and the daily stream is the one that pays salaries this month. The bias towards volume is therefore not a preference. It is the shape of the cash flow, and shapes of cash flow are notoriously resistant to editorial memos.",
+   "What follows is not a case for paywalls, which have their own filters and their own exclusions. It is a case for noticing that the complaint about modern media is usually framed as a complaint about truth, and that the mechanism is more often a complaint about measurement. A newsroom that could see its readers' income as clearly as it sees their clicks would behave differently. So would one that was told, by some authority it trusted, that reach was not the objective."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage's central claim is that",
+    "options": [
+     "newspapers were better before the internet.",
+     "the central problem with attention-funded media is measurement: the available success signal no longer tracks editorial purpose.",
+     "paywalls are the solution to declining news quality.",
+     "readers are unable to judge quality."
+    ],
+    "answer": 1,
+    "why": "The fourth paragraph says the complaint is 'more often a complaint about measurement'. The author explicitly declines to argue for paywalls and says the old model was not better — only differently distorted."
+   },
+   {
+    "type": "inference",
+    "q": "The 'accidental virtue' of the old arrangement was that",
+    "options": [
+     "advertisers subsidised serious journalism.",
+     "because readers paid, editorial judgment was tied to something besides the sheer size of the audience.",
+     "newspapers could ignore their advertisers.",
+     "prices kept poorer readers out, which improved quality."
+    ],
+    "answer": 1,
+    "why": "The passage says a publication could serve a small valuable audience and decline a large worthless one, precisely because volume was not the only link to revenue. Option 1 reverses the payment structure described; option 4 is not claimed."
+   },
+   {
+    "type": "inference",
+    "q": "The author says the third defence 'concedes the argument'. This is because it",
+    "options": [
+     "proves the old model was superior.",
+     "accepts that distortions are unavoidable, leaving the question of which distortions an arrangement makes visible.",
+     "shows that readers punish manipulation.",
+     "admits that quality attracts attention."
+    ],
+    "answer": 1,
+    "why": "The passage states the question is not whether distortions exist but which ones are visible. Option 1 inverts the author's own claim that the old model was not better."
+   },
+   {
+    "type": "application",
+    "q": "A newsroom replaces page views with a metric built from how much time subscribers spend on articles they later return to. On the passage's reasoning, the likely effect is",
+    "options": [
+     "no change, since editors ignore metrics.",
+     "the success signal moves closer to editorial purpose, because it stops treating mere presence as value.",
+     "quality falls, because fewer readers will be reached.",
+     "readers will be manipulated more effectively."
+    ],
+    "answer": 1,
+    "why": "The passage locates the problem in a signal that 'does not distinguish between a reader who is informed and a reader who is merely present'. The new metric makes that distinction."
+   },
+   {
+    "type": "tone",
+    "q": "The passage's attitude towards editors is",
+    "options": [
+     "accusatory.",
+     "sympathetic: the problem is structural pressure on judgment rather than venality.",
+     "dismissive of their standards.",
+     "admiring without qualification."
+    ],
+    "answer": 1,
+    "why": "The author writes that 'the consequence is not that editors become cynical' and describes an instrument failing, not people misbehaving."
+   }
+  ]
+ },
+ {
+  "id": "rc10",
+  "topic": "Education",
+  "title": "Teaching to the test, honestly",
+  "passage": [
+   "Nobody defends teaching to the test, and almost everybody does it. The usual explanation is that teachers are pressured, and the usual remedy is to reduce the pressure, which is to say to change the assessment. This is an improvement on blaming teachers, but it shares an assumption with the practice it criticises: that there is a real curriculum, that there is a test, and that the first is corrupted by the second.",
+   "A different way to see it is that a test is a specification. It says what a student should be able to do, in enough detail that a stranger can check. The curriculum is then an inference from the specification, and the inference is where the trouble lies. A test that asks students to compute areas specifies a great deal and implies a great deal more; a test that asks them to design a garden and justify its costs specifies something else entirely, and implies a different curriculum, one that is harder to check and easier to fake.",
+   "The word 'specification' is doing real work here, and it is worth being precise about why. A specification is a public document. It can be argued with before the fact, disputed afterwards, and read by a parent who wants to know what their child is being asked to do. This is what distinguishes an assessment from a syllabus handed down by an authority: not its breadth, but whether the standard is available to the people it will be applied to. A test whose criteria are secret is not a narrow test. It is a different kind of instrument altogether, and no amount of breadth repairs it.",
+   "The objection to narrow tests is therefore not that they measure the wrong thing but that they measure too little and are treated as if they measured everything. A school judged only on arithmetic scores will teach arithmetic, and the loss is not that arithmetic is unimportant but that everything not on the specification is now optional. The trouble with the broad alternative is symmetrical and less often admitted: a specification that cannot be checked by a stranger invites the very thing that narrow tests were supposed to prevent, which is a school reporting success it cannot demonstrate.",
+   "The useful question, then, is not narrow versus broad but who is able to verify the claim, and at what cost. A system that publishes its specifications, samples them at scale with externally marked tasks, and accepts that some important things will be unmeasured is not a compromise between the two failures. It is the only arrangement in which the measurement is honest about its own boundary, and honesty about the boundary is what stops a specification from quietly becoming a definition of education."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage argues that the debate about testing should be reframed around",
+    "options": [
+     "reducing pressure on teachers.",
+     "whether narrow tests should be replaced by broad ones.",
+     "who can verify a claim of learning, and at what cost, with the measurement honest about what it leaves out.",
+     "abandoning external assessment."
+    ],
+    "answer": 2,
+    "why": "The last paragraph states the useful question explicitly. Pressure reduction is what the author calls an improvement that shares the wrong assumption; option 2 is the framing the author replaces."
+   },
+   {
+    "type": "inference",
+    "q": "'A test is a specification' implies that",
+    "options": [
+     "tests should specify exactly what teachers must teach.",
+     "the curriculum follows from what the test asks students to do, so a change in the test changes what is taught.",
+     "tests are more important than teaching.",
+     "specifications cannot be written for arts subjects."
+    ],
+    "answer": 1,
+    "why": "The passage says the curriculum is 'an inference from the specification'. That is a claim about direction of influence, not a prescription for detailed syllabi (option 1)."
+   },
+   {
+    "type": "inference",
+    "q": "The 'symmetrical' trouble with broad specifications is that",
+    "options": [
+     "they are more expensive to administer.",
+     "being hard for a stranger to check, they permit schools to report success that cannot be demonstrated.",
+     "students enjoy them less.",
+     "they leave out arithmetic."
+    ],
+    "answer": 1,
+    "why": "The passage calls this trouble 'symmetrical and less often admitted' and names exactly the reporting problem. Cost appears as a consideration in the final question but is not the named defect."
+   },
+   {
+    "type": "application",
+    "q": "A board publishes its exam specifications, marks a random sample externally each year, and states publicly which skills are not assessed. This arrangement is closest to",
+    "options": [
+     "teaching to the test.",
+     "the author's proposal: verifiable, sampled, and explicit about its boundary.",
+     "a broad, unverifiable specification.",
+     "doing away with assessment."
+    ],
+    "answer": 1,
+    "why": "All three features map onto the final paragraph: published specifications, sampled external marking, and acceptance that some things go unmeasured."
+   },
+   {
+    "type": "tone",
+    "q": "The author's treatment of the 'broad alternative' is",
+    "options": [
+     "hostile.",
+     "even-handed: its defect is set beside the narrow test's defect rather than used to defeat it.",
+     "enthusiastic.",
+     "evasive."
+    ],
+    "answer": 1,
+    "why": "The passage deliberately calls the trouble 'symmetrical', refusing to let either failure settle the question. That is balance, not hostility or endorsement."
+   }
+  ]
+ },
+ {
+  "id": "rc11",
+  "topic": "Public health",
+  "title": "The arithmetic of the rare",
+  "passage": [
+   "Screening programmes are popular for a reason that has little to do with arithmetic: finding a disease early feels like doing something, and the people who are found are grateful. The arithmetic is less agreeable. For a rare condition with an imperfect test, most of the people who test positive will not have the condition, and the smaller the prevalence, the worse this ratio becomes. This is not a flaw in the test. It is what happens when a modest error rate meets a large number of healthy people.",
+   "The consequence is a set of harms that are easy to overlook because each one is individually discouraging rather than dangerous. A false positive produces anxiety, further tests, occasionally an invasive procedure, and a period of a person's life organised around a diagnosis they do not have. Multiply that by the number of healthy people screened and the total is considerable. Meanwhile the benefit is concentrated: a small number of people whose disease was caught early and whose outcome actually changed. Both totals are real, and they are not commensurable without a judgment about how much anxiety equals how much survival.",
+   "Advocates of screening sometimes respond that the harms are acceptable when the disease is serious. This is true and it does not settle the question, because the seriousness of the disease affects both sides of the ledger. A more serious disease also means more people harmed by a false positive, since the follow-up testing is more aggressive and the diagnosis is more frightening. The variable that does the real work is not how bad the disease is, but how much earlier detection changes the outcome — and that is an empirical question about a particular disease, which no general enthusiasm can answer.",
+   "The most useful thing a screening programme can do is therefore the least exciting: measure whether the people it found early actually lived longer or better, rather than whether they were found early. Survival from diagnosis is a treacherous measure, because finding a disease earlier moves the date of diagnosis without necessarily moving the date of death, and a programme can improve that statistic while helping nobody. The distinction between living longer and being diagnosed earlier is the whole of the argument, and it is routinely lost in the reporting of it."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage's main argument is that screening programmes should be judged by",
+    "options": [
+     "the accuracy of the test used.",
+     "whether early detection actually changes outcomes, rather than by how many cases are found early.",
+     "the seriousness of the disease being screened for.",
+     "public demand for the programme."
+    ],
+    "answer": 1,
+    "why": "The final paragraph states the measure that does the real work, and the third paragraph says seriousness is not the deciding variable because it cuts both ways."
+   },
+   {
+    "type": "inference",
+    "q": "The claim that false positives become more numerous, not less, as the disease gets more serious, is used to",
+    "options": [
+     "show that screening is always harmful.",
+     "rebut the argument that serious diseases justify the harms of screening.",
+     "prove that tests should be more accurate.",
+     "argue for screening only the very ill."
+    ],
+    "answer": 1,
+    "why": "The paragraph's target is the advocate's move 'the harms are acceptable when the disease is serious'. The rebuttal is that seriousness increases the harm side too."
+   },
+   {
+    "type": "inference",
+    "q": "'Survival from diagnosis is a treacherous measure' because",
+    "options": [
+     "patients are not honest about their symptoms.",
+     "an earlier diagnosis date can improve survival statistics with no change in when people die.",
+     "survival statistics are difficult to calculate.",
+     "doctors disagree about causes of death."
+    ],
+    "answer": 1,
+    "why": "The passage spells out lead-time bias: the diagnosis date moves, the death date does not, and the statistic improves while nobody is helped."
+   },
+   {
+    "type": "application",
+    "q": "A programme reports that five-year survival after diagnosis rose from 60% to 80% following the introduction of screening. According to the passage, what is the first question to ask?",
+    "options": [
+     "Whether the test was accurate.",
+     "Whether the age at death in the screened population changed, as opposed to only the date of diagnosis.",
+     "Whether patients were satisfied with the programme.",
+     "Whether the disease is serious."
+    ],
+    "answer": 1,
+    "why": "The passage distinguishes living longer from being diagnosed earlier and says improving survival-from-diagnosis can occur with no benefit. Death dates are the test of the distinction."
+   },
+   {
+    "type": "tone",
+    "q": "The phrase 'the least exciting' is used to",
+    "options": [
+     "express boredom with the topic.",
+     "concede that the correct measure is unglamorous while insisting it is the one that matters.",
+     "criticise researchers for lacking ambition.",
+     "suggest that screening is not worth studying."
+    ],
+    "answer": 1,
+    "why": "The construction 'most useful ... therefore the least exciting' pairs usefulness against appeal. It is a rhetorical concession, not a complaint about researchers."
+   }
+  ]
+ },
+ {
+  "id": "rc12",
+  "topic": "Urban planning",
+  "title": "The street as a commons",
+  "passage": [
+   "A city street is usually described as a piece of infrastructure, which suggests a thing designed for a function and owned by an authority. In practice it is closer to a commons: a shared resource whose users have conflicting claims and no single owner able to adjudicate between them. Pedestrians, traders, cyclists, buses and parked cars all draw on the same width, and the allocation among them is decided not by a plan but by a long accumulation of rules, habits and enforcement that nobody designed as a whole.",
+   "Treating the street as infrastructure has one considerable advantage: it makes the allocation visible and therefore arguable. A lane can be measured, a bus stop relocated, a footpath widened, and the change can be costed. Treating it as a commons has a different advantage: it keeps in view the people whose claims are informal and therefore easy to delete from a drawing. A hawker occupies a space that no schedule records, and a plan that begins from the schedule will remove him without ever deciding to.",
+   "The two views usually meet in an argument about congestion, which is framed as a technical problem with a technical solution. Congestion charging, for example, is defended as a price that allocates a scarce resource efficiently, and the defence is correct as far as it goes. But the objection that it allocates the street to those who can pay is not a misunderstanding of the economics; it is a claim about what the street is for. The economist's answer — that the revenue can be redistributed — addresses the objection only if one accepts that access to a street is a commodity to be allocated, which is precisely what is in dispute.",
+   "None of this means that technical arguments are useless or that every allocation is arbitrary. It means that the vocabulary chosen for the argument often settles it before the evidence arrives. A planner who says 'we are allocating road space' has already decided that the claimants are competitors for a quantity. A planner who says 'we are deciding who the street belongs to' has decided that some claims are prior to others. The second question is the harder one and the first is more likely to produce a report by Friday, which is a good description of how cities get built."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage is chiefly concerned to show that",
+    "options": [
+     "congestion charging is unfair.",
+     "the vocabulary in which street allocation is debated tends to settle the question before evidence is considered.",
+     "streets should be treated as a commons rather than as infrastructure.",
+     "planners produce reports too quickly."
+    ],
+    "answer": 1,
+    "why": "The last paragraph makes the point directly and the earlier paragraphs build to it. The author declines to choose between the two framings (option 3), noting an advantage to each."
+   },
+   {
+    "type": "inference",
+    "q": "Treating the street as a commons keeps in view",
+    "options": [
+     "the total capacity of the roadway.",
+     "users whose claims are informal and therefore absent from official schedules.",
+     "the cost of relocating a bus stop.",
+     "the revenue from congestion charges."
+    ],
+    "answer": 1,
+    "why": "The hawker example makes the point: a plan that starts from the schedule removes him 'without ever deciding to'."
+   },
+   {
+    "type": "inference",
+    "q": "The author says the objection that charging allocates the street to those who can pay is 'not a misunderstanding of the economics'. This concedes that",
+    "options": [
+     "congestion charging does not work.",
+     "the economic description of what charging does is accurate, and the disagreement lies elsewhere.",
+     "economists are indifferent to fairness.",
+     "redistribution is impossible."
+    ],
+    "answer": 1,
+    "why": "The concession is that the pricing account is right about the mechanism; the dispute is about whether access should be a commodity at all. Options 1 and 4 go beyond the text."
+   },
+   {
+    "type": "application",
+    "q": "A consultant's report opens: 'This study optimises the distribution of carriageway space among user classes.' Following the passage, the concern is that",
+    "options": [
+     "the study will be too expensive.",
+     "the framing has presupposed that all claims are commensurable and competitive, before any question of entitlement is asked.",
+     "carriageway space cannot be optimised.",
+     "user classes have not been consulted."
+    ],
+    "answer": 1,
+    "why": "This is the passage's own example of vocabulary that settles the argument in advance — 'competitors for a quantity'. The other options raise issues the passage does not."
+   },
+   {
+    "type": "tone",
+    "q": "The closing clause 'which is a good description of how cities get built' is",
+    "options": [
+     "an expression of optimism.",
+     "a dry observation that administrative convenience shapes outcomes.",
+     "a demand for slower planning.",
+     "a compliment to planners."
+    ],
+    "answer": 1,
+    "why": "The contrast is between the harder question and the one that produces a report by Friday. The tone is wry about institutional pressure, not approving or nostalgic."
+   }
+  ]
+ },
+ {
+  "id": "rc13",
+  "topic": "Law",
+  "title": "The rule and the reason",
+  "passage": [
+   "A rule is a decision made in advance and applied afterwards, and its virtue is precisely that it does not reconsider. A judge who could weigh every circumstance afresh might reach a better result in each case and would produce a system in which nobody could plan. The value of a rule lies in what it refuses to hear. This is why the common lawyer's phrase for a settled rule is not 'correct' but 'binding', and why the two words are not synonyms.",
+   "The difficulty arises when a rule's stated reason and its literal words diverge. A statute forbidding vehicles in a park was written to keep out cars and lorries; a child's bicycle and a park keeper's ambulance are both vehicles in the literal sense and neither is what the drafters had in mind. Courts have developed two broad responses. The first reads the words strictly and lets the legislature fix the overshoot. The second reads them in the light of their purpose and risks substituting the judge's view of the purpose for the legislature's.",
+   "The argument for the first response is not pedantry; it is a claim about who bears the cost of error. A legislature can correct an over-inclusive statute in a single sitting and can be voted out if it does not. A court that narrows the words has made a decision that is difficult to reverse and that no electorate directly authorised. The argument for the second is that a legislature cannot anticipate every case, that a statute applied with wooden literalism will sometimes fail the very purpose it was passed to serve, and that a legal system which produces absurd results loses the confidence on which its authority depends.",
+   "Neither argument can be dismissed, and the interesting feature of the debate is how rarely it is conducted in the open. A judgment that reads purpose into a statute and a judgment that refuses to will both cite the same authorities and both describe themselves as applying the law rather than making it. What is actually at stake is a view about how much a court may correct for the clumsiness of a legislature, and a candid judgment would say so. The fiction that no such choice is being made is not a defence against the charge of judicial legislation. It is an invitation to it."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage's central point is that",
+    "options": [
+     "judges should always follow the literal words of a statute.",
+     "the choice between literal and purposive reading involves a real allocation of authority that judgments rarely acknowledge candidly.",
+     "legislatures are careless in drafting statutes.",
+     "the common law is superior to statute."
+    ],
+    "answer": 1,
+    "why": "The final paragraph locates the real question as how much a court may correct for legislative clumsiness, and criticises the pretence that no choice is made. The passage gives serious arguments to both readings and endorses neither."
+   },
+   {
+    "type": "inference",
+    "q": "The statement that a rule's value 'lies in what it refuses to hear' means that",
+    "options": [
+     "rules are unjust by nature.",
+     "predictability comes from not reopening the merits in every individual case.",
+     "judges should be denied evidence.",
+     "statutes should be short."
+    ],
+    "answer": 1,
+    "why": "The preceding sentence contrasts the case-by-case judge, who might reach better results, with a system 'in which nobody could plan'. The point is the trade between individualised justice and predictability."
+   },
+   {
+    "type": "inference",
+    "q": "The bicycle and the ambulance in the park example are used to show that",
+    "options": [
+     "statutes are badly drafted.",
+     "the literal meaning of a rule and the purpose it serves can come apart, forcing a choice.",
+     "ambulances should be exempt from traffic law.",
+     "children's bicycles are not vehicles."
+    ],
+    "answer": 1,
+    "why": "Both are literally vehicles and neither fits the drafter's aim, which is exactly the divergence that generates the two judicial responses described immediately after."
+   },
+   {
+    "type": "application",
+    "q": "A court is asked whether a rule banning 'printed material' in a public library covers a hand-written placard. Following the author's preferred approach, the judgment should",
+    "options": [
+     "apply the literal words and exclude the placard.",
+     "state openly which reading it is adopting and why, rather than presenting the choice as compelled by the statute.",
+     "refuse to hear the case.",
+     "defer entirely to the library's own view."
+    ],
+    "answer": 1,
+    "why": "The author's complaint is about concealment of the choice, not about which way it goes: 'a candid judgment would say so'. Option 1 assumes a preference the passage does not assert."
+   },
+   {
+    "type": "tone",
+    "q": "The phrase 'an invitation to it' at the close is",
+    "options": [
+     "a welcoming remark.",
+     "an ironic charge that concealment enables the very judicial legislation it is meant to deny.",
+     "a neutral description of judicial practice.",
+     "an endorsement of judicial activism."
+    ],
+    "answer": 1,
+    "why": "The sentence says the fiction is not a defence against the charge 'but an invitation to it' — the concealment makes the thing more likely, which is a criticism, not a welcome or an endorsement."
+   }
+  ]
+ },
+ {
+  "id": "rc14",
+  "topic": "Agriculture",
+  "title": "What the Green Revolution left out",
+  "passage": [
+   "The Green Revolution is usually told as a story about seed. New varieties of wheat and rice, shorter and more responsive to fertiliser, raised yields sharply in the decades after 1965, and the story has the appealing shape of a technical fix that worked. The seed mattered, but the varieties performed only where water was assured and fertiliser affordable. The revolution was therefore not a package that could be moved; it was a package that required particular conditions, and the regions without those conditions were not merely left behind. They were defined, from then on, as unimproved.",
+   "The distributional consequences followed from the requirements rather than from any conspiracy. A farmer with a tubewell could double-crop; a farmer dependent on monsoon rain applied the same seed and took on debt for fertiliser that could not be used to effect in a dry year. Where the new technology pays best it rewards those already holding the assets that complement it, and credit markets in the 1970s were not organised to supply those assets to people who did not have them. The result was a rise in average yields and, in some districts, a widening gap between the farmers who could buy water and those who could not.",
+   "The standard correction is to say that the revolution should have been accompanied by land reform and rural credit, which is true and unhelpful, since those measures were politically blocked for reasons that had nothing to do with agronomy. A more useful lesson concerns how success was measured. Yield per hectare was the number that could be collected quickly and compared across districts, and it became the number by which the programme was judged. Employment, groundwater depletion, and the debt profile of smallholders were not absent from the analysis; they were simply not the figure on the front of the report.",
+   "This is not an argument against the new varieties, whose contribution to food supply was real and whose withdrawal would have caused hunger. It is an argument about what a successful demonstration teaches. A technology that works under conditions A will be recommended everywhere, and the places where it fails will be described as lacking something rather than as differing in something. The habit of reading a conditional success as a general one is not peculiar to agriculture, and the cost of it is usually paid by the places that were the condition's exception."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage argues that the Green Revolution's main lesson concerns",
+    "options": [
+     "the failure of new seed varieties.",
+     "how a conditional success came to be read as a general one, with the exception treated as a deficiency.",
+     "the need for land reform, which was never attempted.",
+     "the superiority of traditional farming."
+    ],
+    "answer": 1,
+    "why": "The final paragraph states this explicitly and the author praises the varieties' contribution, ruling out options 1 and 4. Land reform is called 'true and unhelpful', not the lesson."
+   },
+   {
+    "type": "inference",
+    "q": "The claim that regions without the necessary conditions 'were defined ... as unimproved' suggests that",
+    "options": [
+     "those regions had no agriculture worth studying.",
+     "the framing transferred a shortcoming in the technology's preconditions onto the regions themselves.",
+     "the regions refused to adopt new seeds.",
+     "yields in those regions fell."
+    ],
+    "answer": 1,
+    "why": "The following paragraphs argue that the failure was relational — the package needed water and credit — yet the description attaches the deficiency to the place. That is the transfer the phrase describes."
+   },
+   {
+    "type": "inference",
+    "q": "The author calls the land-reform correction 'true and unhelpful' because",
+    "options": [
+     "land reform is unnecessary.",
+     "it names the right accompanying measures but ignores why they were politically unavailable, so it does not explain the outcome.",
+     "it has been tried and failed.",
+     "yield statistics were falsified."
+    ],
+    "answer": 1,
+    "why": "The passage says the measures were 'politically blocked for reasons that had nothing to do with agronomy', so the correction is accurate but empty as an explanation — which is why the author turns to measurement instead."
+   },
+   {
+    "type": "application",
+    "q": "A drip-irrigation scheme raises yields dramatically in a district with reliable electricity and falls flat where supply is intermittent. The passage would predict that the second district is likely to be described as",
+    "options": [
+     "a place whose farmers lack the aptitude for modern methods.",
+     "a place with a different set of conditions, whose failure reflects the scheme's preconditions rather than a deficiency in the place.",
+     "an argument against drip irrigation.",
+     "a success that needs more time."
+    ],
+    "answer": 1,
+    "why": "The passage's warning is that failure under unmet preconditions gets read as a defect in the place (option 1, which the passage criticises). Option 2 states the reading the author recommends; option 3 is the overreaction the author explicitly avoids."
+   },
+   {
+    "type": "tone",
+    "q": "The author's view of the Green Revolution itself is",
+    "options": [
+     "hostile.",
+     "appreciative of its contribution while critical of the inferential habit built on it.",
+     "neutral to the point of having no view.",
+     "nostalgic for pre-1965 agriculture."
+    ],
+    "answer": 1,
+    "why": "The fourth paragraph concedes a real contribution to food supply while the rest of the passage criticises what was inferred from the demonstration."
+   }
+  ]
+ },
+ {
+  "id": "rc15",
+  "topic": "Philosophy of mind",
+  "title": "The explanatory gap",
+  "passage": [
+   "We know, with reasonable confidence, which brain events accompany a given experience. We do not know why those events should be accompanied by experience at all, rather than proceeding in the dark. This is sometimes called the explanatory gap, and it is worth being clear about what kind of problem it is, because a great deal of energy has been spent on the assumption that it is the ordinary kind of gap that science fills in.",
+   "Ordinary gaps are gaps in information. We did not know what the interior of the sun was made of, and then we did. In such cases the concepts on both sides are already in place, and the discovery is a matter of finding the connection. The mind-body gap is said to be different because no amount of third-person information seems to deliver the first-person fact: a complete account of the physical processes would still leave it open, the argument runs, whether any of it felt like anything. Whether this argument succeeds depends on a premise that is rarely examined, which is that a complete physical account could be recognised as complete from outside.",
+   "Two responses are available and neither is comfortable. The first accepts the gap as real and concludes that experience is not fully physical, which leaves the physical sciences intact and places the mind somewhere they cannot reach — an honest position that has the drawback of explaining nothing about how the two interact. The second treats the gap as an artefact of our concepts, not a feature of the world, and predicts that it will disappear as the science matures, in the way that the apparent impossibility of explaining life chemically disappeared once biochemistry existed. This is a prediction and cannot be verified in advance; its appeal is that it has history on its side.",
+   "What can be said with confidence is that the debate is often conducted as though one side were being modest and the other extravagant, when the modesty is distributed evenly. To insist that experience must be more than physics is to make a strong claim about what physics can in principle contain. To insist that it must not be is to make a strong claim about the reliability of an argument from current ignorance. Both are bets about the future of a discipline, and the vocabulary of humility belongs to whichever one the speaker happens to hold."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage's central claim is that",
+    "options": [
+     "the explanatory gap proves that the mind is non-physical.",
+     "both main responses to the explanatory gap make strong claims about the future of science, so neither can claim modesty over the other.",
+     "the gap will definitely be closed by future science.",
+     "the mind-body problem is a pseudo-problem."
+    ],
+    "answer": 1,
+    "why": "The final paragraph does exactly this, and the author carefully describes both responses as uncomfortable rather than endorsing one. Options 1 and 2 are each one of the bets described, not the author's claim."
+   },
+   {
+    "type": "inference",
+    "q": "An 'ordinary gap' is distinguished from the explanatory gap by the fact that",
+    "options": [
+     "ordinary gaps are about the distant past.",
+     "in ordinary gaps the concepts on both sides already exist, so the task is only to connect them.",
+     "ordinary gaps cannot be closed.",
+     "ordinary gaps involve no first-person reports."
+    ],
+    "answer": 1,
+    "why": "The second paragraph defines the ordinary case as one where 'the concepts on both sides are already in place'. That is the contrast the passage builds on."
+   },
+   {
+    "type": "assumption",
+    "q": "The argument that a complete physical account would still leave something out depends on",
+    "options": [
+     "the premise that such a complete account could be recognised as complete from the outside.",
+     "the premise that brain events cause experience.",
+     "the premise that physics is incomplete.",
+     "the premise that first-person reports are unreliable."
+    ],
+    "answer": 0,
+    "why": "The passage says the argument's success 'depends on a premise that is rarely examined' and then names it: recognisability of completeness from outside. The others are not offered as the premise."
+   },
+   {
+    "type": "application",
+    "q": "A researcher says: 'Anyone who thinks consciousness will remain mysterious is just being unscientific about the history of science.' The passage would characterise this as",
+    "options": [
+     "a modest empirical finding.",
+     "itself a strong bet about what future science will contain, dressed as a rejection of extravagance.",
+     "a proof that consciousness is physical.",
+     "a neutral observation."
+    ],
+    "answer": 1,
+    "why": "This maps onto the second response and the passage's closing point that such a prediction 'cannot be verified in advance'. The criticism is of the rhetorical framing, not of the bet itself."
+   },
+   {
+    "type": "tone",
+    "q": "The phrase 'the modesty is distributed evenly' is",
+    "options": [
+     "a compliment to both sides.",
+     "a corrective to the assumption that one position is the cautious one.",
+     "an endorsement of dualism.",
+     "a complaint about impoliteness."
+    ],
+    "answer": 1,
+    "why": "The sentence's role is to deny that either side has a monopoly on restraint. It is a corrective about how the debate is framed, not praise or a doctrinal choice."
+   }
+  ]
+ },
+ {
+  "id": "rc16",
+  "topic": "Economic history",
+  "title": "The standard of living argument",
+  "passage": [
+   "Did the industrial revolution improve the lives of the people who lived through it? The question has been argued for a century, and the arguments have a curious shape: the economic historians who study wages conclude that real incomes stagnated or fell for two generations, while the historians who study consumption conclude that ordinary households acquired goods their grandparents could not have imagined. Both bodies of evidence are sound. What is in dispute is what the evidence is evidence of.",
+   "The wage series are built from records of full-time male employment, which is a defensible choice and an unrepresentative one. A household in 1800 did not live on one wage. It lived on a combination of wages, garden produce, the labour of children, and the earnings of women that were rarely recorded because they were rarely paid in coin. If those sources decline while the male wage stagnates, the household can be worse off while the wage series shows nothing, or better off while the series shows the same. The measurement is not wrong; it is narrower than the claim it is used to support.",
+   "It is worth noticing how this narrowness arose, because it was not a conspiracy of the wage historians. The records that survive were kept by employers, tax authorities and parish officers, and each of those institutions had a reason to record a payment in coin to a named man. The garden, the pig, the gleaning rights and the wife's earnings did not pass through any of those hands, so they left no series. The archive did not decide to ignore the household. It was built by institutions that were not organised to see one, and the series it produced is an honest record of what those institutions could observe.",
+   "The consumption evidence has a symmetrical problem. Cotton clothing, tea and cheap pottery appear in household inventories in places and decades where the wage data suggest hardship, and the inference is that living standards rose. But the arrival of a cheap good can displace an expensive one without making anyone better off, and it can be acquired precisely because something else — a vegetable plot, say, or access to common land — has been lost. The presence of a new thing is easy to count. The absence of an old thing is nearly invisible.",
+   "The most defensible conclusion is therefore a deflationary one. We can say what happened to male wages. We can say what appeared in inventories. We cannot, from either source alone, say what happened to the standard of living of a household, because the household is the unit that matters and neither source observes it. The argument has lasted a century not because the evidence is thin but because each side has been asking its documents a question those documents were never built to answer."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage's conclusion is that",
+    "options": [
+     "living standards fell during the industrial revolution.",
+     "living standards rose during the industrial revolution.",
+     "neither the wage series nor the consumption evidence can answer the household-level question they are used to settle.",
+     "the debate is unresolvable and therefore unimportant."
+    ],
+    "answer": 2,
+    "why": "The final paragraph is explicitly deflationary: both sources are sound, neither observes the household. Options 1 and 2 are the rival positions the passage refuses; option 4 adds a judgement of unimportance the author does not make."
+   },
+   {
+    "type": "inference",
+    "q": "The wage series are described as 'narrower than the claim it is used to support' because",
+    "options": [
+     "the records are unreliable.",
+     "they observe full-time male employment, while the household's wellbeing depended on several unrecorded sources.",
+     "wages are a poor measure of anything.",
+     "they cover too long a period."
+    ],
+    "answer": 1,
+    "why": "The passage grants the records are sound and identifies the mismatch in unit: a single wage against a household's combined resources."
+   },
+   {
+    "type": "inference",
+    "q": "The observation that 'the absence of an old thing is nearly invisible' implies that the consumption evidence",
+    "options": [
+     "overstates the improvement it appears to show.",
+     "is fabricated.",
+     "proves that living standards fell.",
+     "is more reliable than the wage data."
+    ],
+    "answer": 0,
+    "why": "New goods are counted while lost access to commons or gardens is not, so the record tilts towards apparent improvement. The passage treats the evidence as sound but biased in its coverage, not fabricated."
+   },
+   {
+    "type": "application",
+    "q": "A study finds that households in a region own more durable goods than a decade earlier while average male earnings are flat. Applying the passage's reasoning, the most defensible conclusion is that",
+    "options": [
+     "living standards clearly rose.",
+     "living standards clearly fell.",
+     "the two findings are consistent, and what happened to household wellbeing requires evidence about the household's other resources and what it gave up.",
+     "the earnings data must be wrong."
+    ],
+    "answer": 2,
+    "why": "The passage insists both records can be true and neither settles the household question. Options 1, 2 and 4 each collapse a distinction the passage maintains."
+   },
+   {
+    "type": "tone",
+    "q": "Calling the conclusion 'deflationary' reflects the author's view that",
+    "options": [
+     "the debate has been a waste of effort.",
+     "a narrower, more honest answer is a real result even though it settles less than either side wanted.",
+     "prices fell during the period.",
+     "economic history should be abandoned."
+    ],
+    "answer": 1,
+    "why": "The author explains the debate's length charitably — documents were asked questions they were not built to answer — and treats the narrower conclusion as the defensible one. 'Deflationary' here describes a reduced claim, not a judgement of futility."
+   }
+  ]
+ },
+ {
+  "id": "rc17",
+  "topic": "Technology",
+  "title": "Automation and the shape of work",
+  "passage": [
+   "Predictions of mass unemployment from automation have a poor record, and the reason is not that the predictions were too pessimistic about machines. They were too confident about tasks. A job is a bundle of tasks, and what automation does is dissolve the bundle: it takes the routine parts and leaves the rest, which then have to be reorganised into new jobs that nobody had specified. The aggregate number of jobs is a poor guide to what happens to the people who held the old ones, because the old ones do not become the new ones.",
+   "The characteristic result is not unemployment but polarisation. The tasks that are easiest to automate are the middling ones — clerical work, routine production, some kinds of bookkeeping — and the tasks that resist are at both ends: physical work in unpredictable environments, and work that requires judgement under ambiguity. A labour market shaped this way grows at the top and the bottom and hollows out in the middle, and the people in the middle are not obviously qualified for either end. Retraining is the standard answer, and it works best for people whose old job is close to a new one, which is precisely not the case for the hollowed-out middle.",
+   "There is a further awkwardness that the aggregate statistics conceal. The new jobs are not only different in kind; they are often different in contract. Work that is parcelled into tasks can be parcelled out to contractors, and a task that can be specified precisely enough to be automated is also a task that can be specified precisely enough to be outsourced to someone paid per unit. The same feature of a task that makes it a candidate for a machine makes it a candidate for a piece rate, and the piece rate usually arrives first because it is cheaper to install.",
+   "None of this supports the apocalyptic version, in which there is no work. It supports a narrower and more actionable claim: the interesting question about automation is not how many jobs will exist but how the gains and the risks are distributed across the people whose tasks are dissolved. A policy that watches the employment rate and nothing else will report success through a period in which a great many people are made worse off, and will do so accurately, which is the worst kind of accuracy."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage's central argument is that the important question about automation is",
+    "options": [
+     "whether total employment will fall.",
+     "how gains and risks are distributed among the people whose tasks are dissolved, which aggregate employment figures conceal.",
+     "whether machines will become more capable than people.",
+     "how to retrain displaced workers."
+    ],
+    "answer": 1,
+    "why": "The final paragraph states this directly. Retraining appears as a standard answer that the passage finds insufficient, so option 4 is a partial measure, not the thesis."
+   },
+   {
+    "type": "inference",
+    "q": "The claim that predictions were 'too confident about tasks' means that forecasters",
+    "options": [
+     "underestimated machine capability.",
+     "treated jobs as single undifferentiated units rather than as bundles that are partly automatable.",
+     "ignored the cost of machines.",
+     "overestimated the number of workers."
+    ],
+    "answer": 1,
+    "why": "The passage says a job is a bundle that automation dissolves and reassembles. The forecasting error was in the unit of analysis, not in optimism about machines (which the passage expressly denies)."
+   },
+   {
+    "type": "inference",
+    "q": "Polarisation makes retraining an inadequate response because",
+    "options": [
+     "retraining programmes are badly funded.",
+     "the hollowed-out middle is not close to either the high-judgement or the low-wage end, so the usual proximity between old and new jobs is absent.",
+     "workers refuse to retrain.",
+     "the new jobs require no skills."
+    ],
+    "answer": 1,
+    "why": "The passage specifies that retraining 'works best for people whose old job is close to a new one, which is precisely not the case for the hollowed-out middle'. The difficulty is the distance, not the funding."
+   },
+   {
+    "type": "inference",
+    "q": "The observation that a precisely specified task can be outsourced to a piece rate suggests that",
+    "options": [
+     "outsourcing causes automation.",
+     "automation and precarious contracting are encouraged by the same property of work, and the contracting tends to arrive first.",
+     "piece rates are more efficient than wages.",
+     "contractors are more productive than employees."
+    ],
+    "answer": 1,
+    "why": "The passage says the same feature makes a task a candidate for both, 'and the piece rate usually arrives first because it is cheaper to install'. Option 1 reverses the causal direction the author gives."
+   },
+   {
+    "type": "tone",
+    "q": "The phrase 'the worst kind of accuracy' is",
+    "options": [
+     "a defence of employment statistics.",
+     "an ironic criticism of a measure that is correct and irrelevant.",
+     "a technical term from economics.",
+     "praise for careful measurement."
+    ],
+    "answer": 1,
+    "why": "The statistic would accurately report success while people are made worse off. The phrase criticises the metric's adequacy, not its arithmetic."
+   }
+  ]
+ },
+ {
+  "id": "rc18",
+  "topic": "Cultural institutions",
+  "title": "Who owns the object",
+  "passage": [
+   "The restitution of cultural objects is usually argued as a question of ownership, and ownership arguments tend to stall, because the chain of title is broken almost everywhere and the parties rarely agree on which moment in a long history should count as the beginning. A stronger form of the argument does not ask who owns the object but what the object is for. If a carved figure was made to be kept in a particular shrine and to be present at particular observances, then an argument about where it belongs can be conducted without settling title at all.",
+   "This reframing has consequences that are uncomfortable for both sides. For the museum, it means that a legal title, however clean, settles less than it appears to. An object displayed behind glass in a hall of world cultures is functioning as evidence of a civilisation; the same object in its shrine is functioning as a participant in one. These are different uses, and a claim about which use is appropriate cannot be answered by producing a bill of sale.",
+   "For the claimant community, the reframing imposes a burden that is easy to overlook. A demand grounded in the object's original function implies that the community is prepared to sustain that function — to maintain the shrine, to observe the calendar, to accept that the object will not be available to tourists. Communities are not obliging collections of the practices outsiders find most authentic. Some shrines are abandoned; some observances have changed, deliberately; and a claim which requires a community to perform its own continuity for an audience is a new imposition dressed as a restoration.",
+   "There is a practical objection that deserves an answer, which is that most museums cannot reconstruct the original function of most of their holdings. Provenance is often thin, and the meanings attached to an object by the people who made it may be recorded only in sources produced by the people who took it. This is true, and it does not defeat the reframing, because the question being asked is not historical in the first instance. It is a question about the present: whether the object now has a role in a living practice, and who is entitled to say so. An object whose original function is irrecoverable is still an object with a current use, and the current use is what an argument about display and return is actually about.",
+   "The reframing is nevertheless worth making, because it converts a standoff into a set of answerable questions. Does the object still have a functioning role, and who decides? Would return make it available to the people who made it, or only to a different set of visitors? Is the claim being made by a community or by a state that is speaking on its behalf? None of these can be resolved by legal reasoning alone, and all of them are better questions than the one about title with which the argument usually begins."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage argues that restitution debates should be reframed around",
+    "options": [
+     "the legal chain of title.",
+     "what the object is for and whether that function can be sustained, rather than who owns it.",
+     "the financial value of the objects.",
+     "the authority of the modern state over cultural property."
+    ],
+    "answer": 1,
+    "why": "The first and last paragraphs both make this move, and the final paragraph lists the questions the reframing produces. Legal title is what the author wants to move away from."
+   },
+   {
+    "type": "inference",
+    "q": "The museum's position is weakened by the reframing because",
+    "options": [
+     "museums rarely have good records.",
+     "an object can be legitimately acquired and still be used for something other than its original purpose.",
+     "museums cannot afford to insure their collections.",
+     "the objects were often stolen."
+    ],
+    "answer": 1,
+    "why": "The passage says 'a legal title, however clean, settles less than it appears to', because use rather than ownership is now the question. The author explicitly notes that title chains are broken generally, but does not charge museums with theft here."
+   },
+   {
+    "type": "inference",
+    "q": "The burden the reframing places on claimant communities is that",
+    "options": [
+     "they must prove ownership in court.",
+     "they may be required to perform a continuity of practice that may not match how their community has actually changed.",
+     "they must pay for the transport of the objects.",
+     "they must agree to lend the objects to museums."
+    ],
+    "answer": 1,
+    "why": "The passage warns against treating communities as 'obliging collections of the practices outsiders find most authentic' and calls the requirement 'a new imposition dressed as a restoration'."
+   },
+   {
+    "type": "application",
+    "q": "A community requests the return of ritual drums and, when asked, says it intends to store them in a museum it is building. Which response fits the passage?",
+    "options": [
+     "The claim fails, because the original function will not be resumed.",
+     "The claim is still coherent, but the relevant questions become who decides the use and whether return serves the community, rather than what the drums were originally for.",
+     "The claim must be settled by the original bill of sale.",
+     "The claim succeeds automatically, because provenance is not relevant."
+    ],
+    "answer": 1,
+    "why": "The reframing converts the standoff into answerable questions (who decides the role, who benefits) rather than a pass/fail test on original function. Option 1 turns the reframing into a rule the passage never gives."
+   },
+   {
+    "type": "tone",
+    "q": "The passage's treatment of the claimant community's position is",
+    "options": [
+     "dismissive.",
+     "sympathetic to the claim while alert to the costs the reframing can impose on the claimants themselves.",
+     "unqualified support.",
+     "hostile to any restitution."
+    ],
+    "answer": 1,
+    "why": "The passage calls the reframing 'worth making' while devoting a paragraph to the new burden it creates. That is neither dismissal nor unconditional support."
+   }
+  ]
+ },
+ {
+  "id": "rc19",
+  "topic": "Health policy",
+  "title": "The trial and the patient",
+  "passage": [
+   "The randomised trial is the most reliable instrument medicine has for establishing whether a treatment works, and it acquires that reliability by ignoring almost everything about the patient in front of the doctor. Participants are selected by criteria designed to isolate an effect: a single condition, no complicating medication, a narrow age range, and a willingness to be assigned at random. The result is a clean answer to a narrow question. The patient in the clinic is usually neither clean nor narrow.",
+   "This is not a scandal, though it is often reported as one. A trial's exclusions are what allow its arithmetic to be trusted, and a treatment tested on everyone in every condition would produce an estimate so noisy as to be useless. The difficulty lies downstream, when an answer obtained under controlled conditions is applied under uncontrolled ones and the extrapolation is treated as though it required no argument. A drug that reduced events by a fifth in a population without renal impairment does not automatically do so in a population where a third have it.",
+   "The usual remedy proposed is to widen the trials, and this is right as far as it goes, but widening has a cost that its advocates rarely state. Every additional inclusion criterion multiplies the subgroups whose results must be examined, and the arithmetic of subgroup analysis is unforgiving: test enough subgroups and some will show an effect by chance alone. A trial broad enough to represent everybody may be too broad to say anything definite about anybody in particular.",
+   "There is a further complication that neither side of the argument tends to mention. The clinician's own experience is a form of evidence, gathered from patients who resemble the ones in front of them, and it is systematically downweighted in a hierarchy that places the randomised trial at the summit. The downweighting is defensible when the experience is a handful of memorable cases. It is less defensible when it is two decades of them, and the two are not distinguished by any of the terms in which the hierarchy is stated. A doctor who has watched a drug fail in a particular kind of patient knows something that a trial which excluded that patient cannot contradict.",
+   "What this suggests is that the choice is not between narrow trials and representative ones but between two kinds of honesty about the boundary. A narrow trial that says plainly who was excluded, and a clinician who treats the exclusion as a question rather than a formality, produces better care than a broad trial whose subgroups are quietly averaged. The information that matters is often not in the headline result but in the list of people the headline result was never about."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage's main argument is that",
+    "options": [
+     "randomised trials are unreliable.",
+     "the defensible response to trials' narrowness is honesty about exclusions in both the trial and the clinic, not an attempt to make trials represent everyone.",
+     "trials should include patients with multiple conditions.",
+     "subgroup analysis should be abandoned."
+    ],
+    "answer": 1,
+    "why": "The last paragraph sets out exactly this alternative between two kinds of honesty. The passage defends the trial method (ruling out option 1) while criticising the silent extrapolation."
+   },
+   {
+    "type": "inference",
+    "q": "The author says a broad trial 'may be too broad to say anything definite about anybody in particular' because",
+    "options": [
+     "broad trials are more expensive.",
+     "the more subgroups examined, the more likely some will show an effect purely by chance, undermining confidence in any specific finding.",
+     "patients in broad trials are less compliant.",
+     "broad trials take longer to complete."
+    ],
+    "answer": 1,
+    "why": "The third paragraph spells out the multiplicity problem: test enough subgroups and some will show an effect by chance alone."
+   },
+   {
+    "type": "inference",
+    "q": "Calling a trial's narrowness 'not a scandal, though it is often reported as one' suggests the author believes",
+    "options": [
+     "journalists misrepresent randomised trials.",
+     "the exclusions are methodologically necessary and the fault lies in how the results are then applied.",
+     "trials should be conducted differently.",
+     "scandals in medicine are exaggerated."
+    ],
+    "answer": 1,
+    "why": "The sentence immediately follows with the methodological justification for exclusions, and the paragraph then locates the difficulty 'downstream'. The author is relocating blame, not attacking reporting."
+   },
+   {
+    "type": "application",
+    "q": "A trial of a blood-pressure drug excluded patients over 75. A guideline applies the result to all adults. Following the passage, the most useful clinical response is to",
+    "options": [
+     "ignore the guideline entirely.",
+     "treat the exclusion as an open question about whether the effect holds for older patients, and look for evidence that addresses it.",
+     "assume the effect is the same because the mechanism is the same.",
+     "apply the drug at a lower dose."
+    ],
+    "answer": 1,
+    "why": "The passage's prescription is that a clinician 'treats the exclusion as a question rather than a formality'. Option 3 is precisely the unargued extrapolation the author criticises."
+   },
+   {
+    "type": "tone",
+    "q": "The author's attitude towards clinicians is",
+    "options": [
+     "contemptuous.",
+     "expectant rather than accusatory: the fix is a habit of attention, not a change of character.",
+     "indifferent.",
+     "convinced that they cannot be helped."
+    ],
+    "answer": 1,
+    "why": "The remedy offered — treating the exclusion as a question — is a practical habit attributed to clinicians in the same sentence that praises the outcome. There is no charge of bad faith anywhere."
+   }
+  ]
+ },
+ {
+  "id": "rc20",
+  "topic": "Language",
+  "title": "The dictionary delusion",
+  "passage": [
+   "People speak of 'the dictionary' as though it were a rulebook that settles what a word means. It is nothing of the kind. A dictionary is a record of how words have recently been used, compiled by people who read a great deal and count. When a usage becomes common enough that a lexicographer can no longer avoid it, the entry changes, and the change is announced as though the dictionary had relented. What actually happened is that the dictionary noticed.",
+   "The misunderstanding has costs. A person who believes a dictionary is authoritative will treat a disputed usage as a factual question with a right answer, and will be genuinely puzzled when the answer changes within their lifetime. A person who understands the dictionary as a description will still care about usage, but will care for a different reason: not because a word's meaning is fixed, but because a word that means different things to different readers is less useful for the purpose of being understood.",
+   "There is a real objection to this relaxed view, and it is stronger than its critics usually allow. Usage is not a free market in which the most convenient convention wins. A prestige standard exists, it is taught in schools, it is required in examinations, and access to it is unevenly distributed. To say that any widely used form is correct is to tell a student that the standard they are being tested on does not matter, which is generous in theory and unhelpful in a room where marks are being awarded. The prescriptivist, irritating as they are, may be defending a person's access to an institution.",
+   "The confusion is compounded by the way dictionaries are used in arguments. A speaker who wants to end a dispute reaches for the entry as though it were a statute, and the other speaker reaches for a different entry, or a different edition, and the argument proceeds as though the volume had jurisdiction. It has none. What the entry records is that a usage is established enough to be worth explaining to someone who does not know it, which is a fact about readers, not a ruling about correctness. Oddly, this makes the dictionary more useful than the rulebook picture suggests, since a guide to what readers will understand is exactly what a writer needs.",
+   "The two positions are therefore not really about language at all. One asks what a word has meant; the other asks who gets to be heard. A dictionary cannot settle the second question, and a school cannot ignore the first. The mistake is to think that a single authority could answer both, which is why arguments about usage are so often conducted at cross purposes and so rarely end."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage argues that",
+    "options": [
+     "dictionaries are unreliable.",
+     "descriptive and prescriptive views of usage answer different questions, and the mistake is expecting one authority to settle both.",
+     "prescriptivism is indefensible.",
+     "usage rules should be abolished in schools."
+    ],
+    "answer": 1,
+    "why": "The fourth paragraph states this directly. The passage takes the prescriptivist objection seriously — 'the prescriptivist, irritating as they are, may be defending a person's access to an institution' — ruling out option 2."
+   },
+   {
+    "type": "inference",
+    "q": "'What actually happened is that the dictionary noticed' implies that",
+    "options": [
+     "lexicographers are slow to work.",
+     "a change in usage precedes the change in the entry, which records rather than authorises it.",
+     "dictionaries should be updated more often.",
+     "the public misunderstands lexicographers."
+    ],
+    "answer": 1,
+    "why": "The sentence is the punchline of the paragraph's claim that the entry changes once usage is common enough. It describes the direction of causation, not the speed of editors."
+   },
+   {
+    "type": "inference",
+    "q": "The prescriptivist is described as possibly 'defending a person's access to an institution' because",
+    "options": [
+     "institutions require correct grammar for their own sake.",
+     "the prestige standard is examined and gatekeeps, and telling a student it does not matter can disadvantage them.",
+     "prescriptivists control the examination boards.",
+     "students prefer to be corrected."
+    ],
+    "answer": 1,
+    "why": "The paragraph says access to the standard is unevenly distributed and that calling every widely used form correct is 'unhelpful in a room where marks are being awarded'. That is a fairness argument, not an argument from tradition."
+   },
+   {
+    "type": "application",
+    "q": "A student writes 'could of' in an essay. Which response is most consistent with the passage?",
+    "options": [
+     "It cannot be wrong, since many people write it.",
+     "It should be corrected, and the student should be told why: examiners expect a particular form, and using it is a matter of access rather than of logic.",
+     "The dictionary should be consulted to settle the question.",
+     "The essay should be failed."
+    ],
+    "answer": 1,
+    "why": "The passage's position lets the correction stand while relocating the reason from correctness to consequence and access. Option 1 is the permissive misreading the author criticises; option 3 is the dictionary-as-rulebook error."
+   },
+   {
+    "type": "tone",
+    "q": "'Irritating as they are' shows the author",
+    "options": [
+     "dismissing prescriptivists.",
+     "conceding a personal irritation while granting the opposing argument real force.",
+     "agreeing with prescriptivists completely.",
+     "refusing to take a position."
+    ],
+    "answer": 1,
+    "why": "The concessive clause concedes temperament but the main clause grants the argument's merit. It is the same even-handedness that structures the whole passage."
+   }
+  ]
+ },
+ {
+  "id": "rc21",
+  "topic": "Urban water",
+  "title": "The aquifer nobody counted",
+  "passage": [
+   "A city's water supply is usually described in terms of what can be delivered, which is a question about pipes, pumps and reservoirs. For a great many cities the decisive quantity is something else entirely: what farmers outside the boundary are doing with the groundwater. The aquifer does not observe the municipal line, and a city that builds its supply on a shared aquifer is not managing a system it controls but drawing on a common pool that others are also drawing on.",
+   "The consequence is a policy that looks irrational to anyone reading only the water department's file. A city may invest heavily in reducing its own leakage while its wells run dry, because the abstraction outside its jurisdiction exceeded the recharge. It may raise tariffs to discourage consumption and find that the savings are offset by a new borewell in the neighbouring district. Each decision is defensible in its own ledger and none of them addresses the quantity that matters.",
+   "The standard answer is regulation, and it runs into a difficulty that is political rather than hydrological. Groundwater is invisible, unmetered and held by millions of small users, each of whose extraction is trivial and whose aggregate is not. To regulate it, an authority must measure it, and measurement requires either metering every well, which is expensive and resented, or estimating from electricity consumption, which is indirect and contestable. In the absence of measurement the default is not laissez-faire but the least visible form of extraction, since the users who can afford to dig deeper will do so.",
+   "There is a physical asymmetry that makes the politics harder still. Recharge is slow and dispersed, arriving through rainfall over a wide area, while abstraction is fast and concentrated at a well. This means that a sustainable rate of use is not a fixed quantity but a function of how the water is distributed in time, and a city can be within its annual budget while emptying the aquifer in the season when it needs it most. Aquifer accounting is therefore not a matter of adding up a year's numbers. It is a matter of matching a lumpy demand to a slow and irregular supply, which is a harder problem than any of the ledgers suggest.",
+   "The encouraging cases are the ones where the boundary was redrawn rather than the aquifer measured. Where a water authority was given jurisdiction over both the city and its surrounding districts, and where the users were brought into the decision rather than informed of it, the numbers have sometimes moved. This is not an argument that boundaries are magic. It is an observation that a problem defined by an administrative line cannot be solved by an institution that is confined to one side of it."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage's central claim is that a city's water problem is best understood as",
+    "options": [
+     "a failure of pipeline maintenance.",
+     "a common-pool problem whose scale is set by an administrative boundary that is mismatched to the aquifer.",
+     "a question of consumer pricing.",
+     "an unavoidable consequence of urban growth."
+    ],
+    "answer": 1,
+    "why": "The first paragraph establishes the shared aquifer and the last concludes that institutions confined to one side of a line cannot solve it. Leakage and tariffs appear as examples of measures that miss the real quantity."
+   },
+   {
+    "type": "inference",
+    "q": "The investments described in the second paragraph look irrational because",
+    "options": [
+     "they are too expensive.",
+     "they are individually justified in a ledger that excludes the abstraction outside the city's jurisdiction.",
+     "the city should not be supplying water at all.",
+     "farmers have priority rights."
+    ],
+    "answer": 1,
+    "why": "The passage says each decision is 'defensible in its own ledger' while none addresses the decisive quantity. The fault is in the accounting boundary, not in the spending."
+   },
+   {
+    "type": "inference",
+    "q": "'The default is not laissez-faire but the least visible form of extraction' means that without measurement",
+    "options": [
+     "nothing is taken from the aquifer.",
+     "extraction is governed by whoever can afford to dig deeper, in a way no authority can see or record.",
+     "the state takes control of all wells.",
+     "users cooperate voluntarily."
+    ],
+    "answer": 1,
+    "why": "The sentence contrasts an absence of rules with a de facto allocation by capacity, and the invisibility of the outcome is the essential part."
+   },
+   {
+    "type": "application",
+    "q": "Two districts share an aquifer; each meters its own wells but neither sees the other's data. What would the passage predict?",
+    "options": [
+     "The total abstraction is well managed, since each side is metered.",
+     "Each district's own figures may look sustainable while the combined drawdown continues, because no institution observes the total.",
+     "Metering makes the problem worse.",
+     "The aquifer will be recharged automatically."
+    ],
+    "answer": 1,
+    "why": "The passage's diagnosis is precisely that local ledgers can each be defensible while the governing quantity is unobserved. Measurement alone, split by boundary, does not address it."
+   },
+   {
+    "type": "tone",
+    "q": "The author's attitude towards redrawing boundaries is",
+    "options": [
+     "superstitious, treating boundaries as magical.",
+     "measured: the evidence is suggestive, and the point is the mismatch between problem and institution.",
+     "hostile.",
+     "certain that boundary reform solves the problem."
+    ],
+    "answer": 1,
+    "why": "The author explicitly denies that boundaries are magic and reframes the finding as an observation about institutional fit. Options 1 and 4 misread that denial."
+   }
+  ]
+ },
+ {
+  "id": "rc22",
+  "topic": "Literature",
+  "title": "The unreliable narrator's contract",
+  "passage": [
+   "An unreliable narrator is one of the few devices in fiction that asks the reader to do work rather than to admire. The reader must notice that the account does not cohere, must decide which parts to distrust, and must construct a version of events the narrator would not have written. This is pleasurable, and it is also a specific kind of pleasure: the satisfaction of catching someone out while being aware that the catching-out was arranged.",
+   "The device has a condition, which is rarely stated because competent novels satisfy it silently. The reader must be given enough to detect the unreliability. A narrator who lies and leaves no seam — no inconsistency, no detail that does not fit, no moment where the prose strains against its own account — is not unreliable but merely wrong. The distinction matters, because the first is an invitation to interpret and the second is a betrayal of the reader's trust in the text itself rather than in the character.",
+   "This is why the most effective unreliable narrators are often not liars. A narrator who misremembers, who excuses, who tells a story in which their own conduct requires no explanation, is unreliable in a way the reader can verify from the pattern rather than from a contradiction. The seam is not an error but a habit. The reader notices that a certain kind of thing is never mentioned, and the silence does the work that a stated falsehood could not.",
+   "There is a technical reason the seam must be built into the prose rather than announced. A narrator cannot tell the reader that they are unreliable without ceasing to be so, since the announcement would itself be a reliable piece of information. The device therefore depends entirely on the reader's inference, and the inference depends on the text being consistent enough to be trusted as evidence and inconsistent enough to be doubted as testimony. This is a narrow path, and it explains why the technique fails so visibly when it fails: the account either coheres too well, and the reader never suspects, or it strains so hard that the unreliability is stated rather than shown.",
+   "The temptation in criticism is to treat the presence of an unreliable narrator as a mark of sophistication, so that a novel with one is thereby more interesting than a novel without. This mistakes a technique for an achievement. A reliable narrator who understands less than the author is doing something the unreliable narrator is often not permitted to do: the reader is not invited to audit the account, and is instead asked to feel the weight of a person's limits without the reassurance of having seen past them. That is harder to write and harder to read, and it does not announce itself."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage's main point is that",
+    "options": [
+     "unreliable narrators are the highest form of fictional technique.",
+     "unreliability requires a detectable seam, and treating the device as automatically superior to reliable narration mistakes technique for achievement.",
+     "narrators who lie are more effective than narrators who misremember.",
+     "critics should stop discussing narrators."
+    ],
+    "answer": 1,
+    "why": "The second paragraph states the condition and the fourth criticises the assumption of automatic sophistication. Option 3 reverses the passage's preference for the misremembering narrator."
+   },
+   {
+    "type": "inference",
+    "q": "A narrator who is 'merely wrong' rather than unreliable is one whose",
+    "options": [
+     "account contains deliberate lies.",
+     "unreliability cannot be detected, so the reader is not invited to interpret but simply misled.",
+     "account contradicts itself at every point.",
+     "story is told in the third person."
+    ],
+    "answer": 1,
+    "why": "The passage defines the difference as whether the reader has 'enough to detect the unreliability'. With no seam there is no invitation, only a misdirection."
+   },
+   {
+    "type": "inference",
+    "q": "'The seam is not an error but a habit' implies that",
+    "options": [
+     "unreliable narrators are usually careless.",
+     "a recurring pattern of omission or evasion is more convincing evidence of unreliability than a single contradiction.",
+     "editors should remove inconsistencies.",
+     "narrators should be more explicit."
+    ],
+    "answer": 1,
+    "why": "The following sentences describe a certain kind of thing never mentioned, with the silence doing the work. That is a pattern, as opposed to a single fault."
+   },
+   {
+    "type": "application",
+    "q": "A novel's narrator, describing his own failed business, details every meeting with creditors but never mentions his partner's absence. Which reading fits the passage?",
+    "options": [
+     "The omission is irrelevant unless confirmed elsewhere.",
+     "The consistent omission is exactly the kind of seam that marks an unreliable narrator.",
+     "The narrator is reliable because he reports the meetings accurately.",
+     "This is an example of an authorial error."
+    ],
+    "answer": 1,
+    "why": "This maps onto the passage's description of unreliability by habit and silence rather than by stated falsehood."
+   },
+   {
+    "type": "tone",
+    "q": "The author's attitude towards the unreliable narrator as a device is",
+    "options": [
+     "contemptuous.",
+     "appreciative of its effect while resisting its reputation for automatic superiority.",
+     "indifferent.",
+     "convinced it is overvalued to the point of being worthless."
+    ],
+    "answer": 1,
+    "why": "The first paragraph calls the device's pleasure real and specific; the fourth criticises only the inference from technique to achievement."
+   }
+  ]
+ },
+ {
+  "id": "rc23",
+  "topic": "Labour",
+  "title": "The invisible second shift",
+  "passage": [
+   "Labour statistics count what is paid for. This is not a neutral restriction. It means that a great deal of work — the maintenance of a household, the care of the young and the old, the management of a family's dealings with institutions — appears in the accounts only when it is bought in the market. The work itself does not change when it crosses that line. The carer who is paid is producing a service; the carer who is not is producing nothing that the national income accounts can see.",
+   "The convention has a history, and the history is not obscure. The earliest national accounts were built to answer a question about wartime production: how much could be mobilised, and what could be taxed. A household's unpaid labour was neither. The categories were designed for the question, and they have outlived it by three quarters of a century because they are now embedded in every comparison between countries and every claim about growth.",
+   "The effects of the convention are not confined to the accounts. If an activity is not counted, it is not measured; if it is not measured, it is not managed; and an activity that is not managed tends to be assumed to be free. The assumption survives contact with reality because the cost is displaced rather than avoided: when a hospital discharges a patient earlier, the care does not vanish, it moves to a kitchen and a bedroom, where it is performed by someone whose time was already committed. The saving is real to the budget and fictitious to the household.",
+   "There is an empirical difficulty that sits underneath the political one, and it is worth naming because it is often used as an excuse for inaction. Time-use surveys, the standard instrument for measuring unpaid work, are expensive, infrequent and dependent on recall, so the resulting estimates carry wide margins and are easy to dismiss. But the same is true of many statistics that are used confidently in policy, including some measures of employment in the informal sector. The objection is not really about precision. It is that a number which is inconvenient in its implications will be held to a standard of accuracy that a number which is convenient is never asked to meet.",
+   "The remedy most often proposed is to measure the unpaid economy, and the proposals are worth taking seriously, though they face an obstacle that is not technical. To measure something is to make it visible, and visibility brings a demand for provision. A government that counted unpaid care would be under pressure to fund some of it, which is precisely why counting is resisted. This is not a reason to abandon measurement. It is a reason to notice that the argument about the statistics is also an argument about who will pay, conducted in the language of methodology."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage's central argument is that",
+    "options": [
+     "national accounts are inaccurate.",
+     "the exclusion of unpaid work from the accounts is a convention with consequences, and the resistance to measuring it is also a dispute about who pays.",
+     "unpaid carers should be paid wages.",
+     "the accounts were designed for wartime."
+    ],
+    "answer": 1,
+    "why": "The last paragraph names the real nature of the dispute. The wartime origin is evidence for the first claim, not the thesis; the passage does not advocate wages for carers."
+   },
+   {
+    "type": "inference",
+    "q": "The claim that 'the saving is real to the budget and fictitious to the household' depends on the idea that",
+    "options": [
+     "hospitals discharge patients too early.",
+     "care that is not purchased is displaced onto unpaid time rather than eliminated.",
+     "households prefer to provide care themselves.",
+     "budgets are more important than households."
+    ],
+    "answer": 1,
+    "why": "The preceding sentence states it: the care 'does not vanish, it moves to a kitchen and a bedroom'. The accounting saving comes from the displacement, not from the care's disappearance."
+   },
+   {
+    "type": "inference",
+    "q": "Why does the author say the obstacle to measurement is 'not technical'?",
+    "options": [
+     "Because the methods are well developed but visibility would create pressure to fund provision.",
+     "Because statisticians are unqualified.",
+     "Because unpaid work cannot be counted.",
+     "Because other countries would object."
+    ],
+    "answer": 0,
+    "why": "The paragraph says the proposals are 'worth taking seriously' and identifies resistance rooted in the fiscal consequence of visibility. Option 3 is contradicted by the author's willingness to take the proposals seriously."
+   },
+   {
+    "type": "application",
+    "q": "A state begins compensating family members for elder care. Following the passage, the most likely immediate effect on measured output is that",
+    "options": [
+     "nothing changes, since the work was already being done.",
+     "measured output rises even though the amount of care is unchanged, because the activity has crossed into the counted sector.",
+     "measured output falls.",
+     "the accounts become invalid."
+    ],
+    "answer": 1,
+    "why": "The passage's opening point is that crossing the market boundary changes whether work appears in the accounts, not whether it happens. This is the exact inference the convention produces."
+   },
+   {
+    "type": "tone",
+    "q": "The author's attitude towards the designers of the early national accounts is",
+    "options": [
+     "accusatory, charging them with deliberate exclusion.",
+     "explanatory and non-accusatory, noting categories built for a question that then outlived it.",
+     "reverent.",
+     "dismissive of their competence."
+    ],
+    "answer": 1,
+    "why": "The second paragraph says the categories were designed for a wartime question and have outlived it — a claim about fit over time, not about motive."
+   }
+  ]
+ },
+ {
+  "id": "rc24",
+  "topic": "Environmental ethics",
+  "title": "What we owe the not-yet-born",
+  "passage": [
+   "Obligations to future people have a peculiar structure. I can harm a person who will exist because of what I do, and I can also determine which people will exist at all. The second power is the strange one. A decision about energy policy will change who meets whom, which children are born, and therefore the identity of everyone in the distant future. If the people who would have been harmed by a policy are never born because of that policy, it is difficult to say they were harmed by it.",
+   "This is the non-identity problem, and its usual form is a comparison between two futures that contain different people. The policy that degrades the environment produces a future population that would not otherwise have existed. Those people are worse off than they would have been under the other policy, but they are not worse off than they would have been had the first policy not been adopted, because under the other policy they would not have existed to be compared. A harm that cannot be traced to anyone in particular is hard to fit into a framework built on identifiable victims.",
+   "The most common response is to abandon the person-by-person accounting and evaluate the futures as wholes, asking which contains more wellbeing rather than who is worse off. This works, and it has an implication that many of its advocates find uncomfortable: a future containing many people with lives barely worth living can score better than a smaller future of flourishing lives, if there are enough of the former. The arithmetic which rescues the argument from non-identity also makes it indifferent to numbers in a way most people are not.",
+   "What survives both objections is more modest than either position claims. It is the recognition that the case for restraint does not depend on identifying victims. A decision that forecloses options — that uses up an aquifer, that removes a species, that commits a century of capital to a technology — reduces the range of lives that later people can lead, and the complaint can be made about the narrowing rather than about any particular person who is narrowed. That is a weaker claim than harm, and it is one that can be defended without solving the problem of identity at all."
+  ],
+  "questions": [
+   {
+    "type": "main-idea",
+    "q": "The passage's conclusion is that obligations to future people are best grounded in",
+    "options": [
+     "the harm done to identifiable future individuals.",
+     "total wellbeing compared across futures.",
+     "the narrowing of the range of lives later people can lead, which does not require identifying victims.",
+     "the claim that future people have no claims on us."
+    ],
+    "answer": 2,
+    "why": "The final paragraph states this and explicitly presents it as weaker than a harm claim but defensible without solving identity. Options 1 and 2 are the approaches the passage finds problematic."
+   },
+   {
+    "type": "inference",
+    "q": "The non-identity problem arises because",
+    "options": [
+     "we cannot predict future technology.",
+     "a decision also determines who will exist, so those affected by a poor decision may have no counterfactual in which they are better off.",
+     "future people cannot express preferences.",
+     "environmental harm is difficult to measure."
+    ],
+    "answer": 1,
+    "why": "The passage explains that under the alternative policy the same people would not exist, so a person-by-person comparison has no baseline."
+   },
+   {
+    "type": "inference",
+    "q": "The 'implication that many of its advocates find uncomfortable' is that",
+    "options": [
+     "future people matter less than present ones.",
+     "aggregating wellbeing can recommend a vast population of barely adequate lives over a smaller flourishing one.",
+     "wellbeing cannot be compared across futures.",
+     "non-identity makes aggregation impossible."
+    ],
+    "answer": 1,
+    "why": "The passage spells this out: enough lives 'barely worth living' can outweigh fewer flourishing ones. That is the aggregationist's uncomfortable corollary."
+   },
+   {
+    "type": "application",
+    "q": "A decision to clear a forest will change migration patterns and therefore who is born over the next century. Following the passage, the strongest available objection to the clearance would be that",
+    "options": [
+     "specific future individuals will be harmed.",
+     "the clearance forecloses options that later people would otherwise have had, independently of who those people turn out to be.",
+     "future people do not exist yet.",
+     "the forest has economic value."
+    ],
+    "answer": 1,
+    "why": "Option 1 is the route the non-identity problem blocks. Option 2 is the passage's own substitute: a complaint about narrowing rather than about a particular victim."
+   },
+   {
+    "type": "tone",
+    "q": "The passage's treatment of the two standard positions is",
+    "options": [
+     "partisan, favouring aggregation.",
+     "even-handed, presenting each with its difficulty before offering a more modest alternative.",
+     "dismissive of both.",
+     "unwilling to reach any conclusion."
+    ],
+    "answer": 1,
+    "why": "Each position is given its power and then its problem, and the author does conclude — with a deliberately modest claim. That is even-handedness followed by a conclusion, not partisanship."
+   }
+  ]
+ }
+]
