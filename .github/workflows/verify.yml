@@ -54,6 +54,12 @@ jobs:
       - name: Short-answer exam interface (keypad, no candidate name, +4/0)
         run: node tools/sa_exam_probe.js
 
+      - name: Phone layout resolves correctly at every breakpoint
+        run: python3 tools/mobile_layout_audit.py
+
+      - name: Phone behaviour (palette sheet, pad, remembered layout choice)
+        run: node tools/mobile_probe.js
+
       - name: Accounts, guest caps and progress
         run: node tools/accounts_probe.js
 

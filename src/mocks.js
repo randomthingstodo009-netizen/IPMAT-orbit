@@ -511,7 +511,12 @@ window.initOrbitMocks = function (deps) {
     const shell = h('div', 'mx-exam');
     const main = h('div', 'mx-exam-main');
     const side = h('aside', 'mx-exam-side');
-    shell.append(main, side);
+    side.id = 'mx-exam-side';
+    side.setAttribute('aria-label', 'Question palette');
+    // Tapping the dimmed area behind the mobile palette closes it.
+    const scrim = h('div', 'mx-exam-scrim');
+    scrim.addEventListener('click', () => toggleMobilePalette(false));
+    shell.append(main, side, scrim);
     body.append(shell);
     renderRunner(paper, main, side);
     startTick(paper);
@@ -568,6 +573,26 @@ window.initOrbitMocks = function (deps) {
     });
   }
 
+  // Mobile palette sheet. On a phone the question owns the screen and the
+  // palette is a dismissible sheet; on desktop these classes are inert because
+  // the media query never hides the sidebar in the first place.
+  function toggleMobilePalette(open) {
+    const shell = document.querySelector('.mx-exam');
+    const toggle = document.getElementById('mx-palette-toggle');
+    if (!shell) return;
+    shell.classList.toggle('palette-open', !!open);
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('mx-no-scroll', !!open);
+  }
+  function updatePaletteCount() {
+    const toggle = document.getElementById('mx-palette-toggle');
+    if (!toggle) return;
+    const items = currentItems();
+    const done = items.filter(it => isAnswered(it)).length;
+    toggle.textContent = `☰ ${done}/${items.length}`;
+    toggle.setAttribute('aria-label', `Question palette, ${done} of ${items.length} answered`);
+  }
+
   function confirmExit(paper) {
     saveDraft(); saveSession();
     const overlay = h('div', 'mx-overlay');
@@ -617,13 +642,19 @@ window.initOrbitMocks = function (deps) {
       tabs.append(b);
     });
     const fsBtn = btn('⛶ Fullscreen', 'mx-btn-fs', () => toggleFullscreen(fsBtn));
+    // On a phone the palette cannot share the screen with the question, so it
+    // opens as a sheet from this button. Desktop never shows it.
+    const sheetBtn = btn('☰ 0/0', 'mx-btn-palette', () => toggleMobilePalette(true));
+    sheetBtn.id = 'mx-palette-toggle';
+    sheetBtn.setAttribute('aria-controls', 'mx-exam-side');
+    sheetBtn.setAttribute('aria-expanded', 'false');
     const timers = h('div', 'mx-timers');
     const secTimer = h('span', 'mx-timer'); secTimer.id = 'mx-sec-timer';
     const totalTimer = h('span', 'mx-total-timer'); totalTimer.id = 'mx-total-timer';
     timers.append(h('span', 'mx-timer-label', pat.locked ? 'Section time' : 'Time left'), secTimer, totalTimer);
     const exitBtn = btn('✕ Exit', 'mx-exam-exit-btn', () => confirmExit(paper));
     timers.append(exitBtn);
-    top.append(backBtn, tabs, fsBtn, timers);
+    top.append(backBtn, tabs, sheetBtn, fsBtn, timers);
     main.append(top);
     // question bar
     const bar = h('div', 'mx-question-bar');
@@ -774,6 +805,7 @@ window.initOrbitMocks = function (deps) {
     const instr = btn('View instructions', 'mx-link', () => showInstructionsOverlay(paper));
     side.append(instr);
     updateTimers(paper);
+    updatePaletteCount();
   }
   function saveDraft() {
     const item = currentItem();

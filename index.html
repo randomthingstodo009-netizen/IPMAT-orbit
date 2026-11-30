@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f5f6f0">
   <meta name="description" content="Your IPMAT, in orbit. A focused space to plan, learn, practice, and build a little progress every day.">
   <title>Orbit — Your IPMAT, in orbit</title>
@@ -2236,6 +2237,578 @@
 
 @media(max-width:56.25rem){.account-label{display:none}.account-button{padding:0.375rem}.guest-banner{flex-direction:column;align-items:flex-start;gap:0.5rem}}
 @media(max-width:42.5rem){.auth-dialog{padding:1.75rem 1.375rem}.auth-dialog h2{font-size:1.5rem}.progress-stats{grid-template-columns:repeat(3,1fr);gap:0.375rem}.progress-stat{padding:0.625rem 0.375rem}.progress-stat-value{font-size:1.1875rem}.progress-stat-label{font-size:0.5rem;letter-spacing:0.03rem}.footer-legal{gap:0.75rem;flex-wrap:wrap;justify-content:flex-end}}
+
+/* ========================================================================== */
+/* Phone layout for the exam runner.
+   This block is last on purpose: the earlier `.mock-dialog.exam-mode .mx-exam`
+   rules pin a 280px sidebar column and outrank the small media query near the
+   top of this file, which is why the palette used to eat the whole screen on a
+   phone. Everything here is inside a max-width query, so the laptop layout is
+   untouched.
+   ========================================================================== */
+
+.mx-btn-palette,
+.mx-exam-scrim { display: none; }
+
+@media (max-width: 56.25rem) {
+  /* One column: the question owns the screen. */
+  .mock-dialog.exam-mode .mx-exam {
+    grid-template-columns: minmax(0, 1fr) !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
+
+  .mock-dialog.exam-mode .mx-exam-main {
+    height: 100dvh !important;
+    border-right: 0 !important;
+  }
+
+  /* Top bar: three tidy rows instead of a vertical stack. */
+  .mock-dialog.exam-mode .mx-exam-top {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "back  tabs   timer"
+      "back  paltog timer";
+    gap: 0.35rem 0.5rem !important;
+    padding: 0.55rem 0.7rem !important;
+    align-items: center !important;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .mock-dialog.exam-mode .mx-exam-back-btn {
+    grid-area: back;
+    padding: 0.4rem 0.55rem !important;
+    font-size: 0.75rem !important;
+    white-space: nowrap;
+  }
+
+  /* Section chips scroll sideways rather than wrapping into a tall stack. */
+  .mock-dialog.exam-mode .mx-section-tabs {
+    grid-area: tabs;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.3rem !important;
+  }
+  .mock-dialog.exam-mode .mx-section-tabs::-webkit-scrollbar { display: none; }
+
+  .mock-dialog.exam-mode .mx-section-tab {
+    padding: 0.3rem 0.6rem !important;
+    font-size: 0.7rem !important;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  .mock-dialog.exam-mode .mx-timers {
+    grid-area: timer;
+    width: auto !important;
+    justify-content: flex-end !important;
+    gap: 0.3rem !important;
+  }
+
+  .mock-dialog.exam-mode .mx-timer,
+  .mock-dialog.exam-mode .mx-total-timer {
+    font-size: 0.8rem !important;
+    padding: 0.2rem 0.4rem !important;
+  }
+
+  /* The timer label is redundant once the clock itself is visible. */
+  .mock-dialog.exam-mode .mx-timer-label { display: none; }
+
+  .mock-dialog.exam-mode .mx-btn-fs { display: none !important; }
+
+  /* Palette button: the only way to the question grid on a phone. */
+  .mock-dialog.exam-mode .mx-btn-palette {
+    grid-area: paltog;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    border-radius: 0.4rem;
+    padding: 0.28rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .mock-dialog.exam-mode .mx-exam-exit-btn {
+    padding: 0.4rem 0.5rem !important;
+    font-size: 0.72rem !important;
+  }
+
+  /* Question bar: wrap the marks line instead of clipping it. */
+  .mock-dialog.exam-mode .mx-question-bar {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    padding: 0.5rem 0.85rem !important;
+  }
+  .mock-dialog.exam-mode .mx-question-bar strong { font-size: 0.85rem !important; }
+  .mock-dialog.exam-mode .mx-question-bar span { font-size: 0.72rem !important; }
+
+  /* The question area scrolls on its own so the action bar stays reachable. */
+  .mock-dialog.exam-mode .mx-question-area {
+    padding: 0.85rem !important;
+    min-height: 0 !important;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mock-dialog.exam-mode .mx-prompt {
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Options get real tap targets. */
+  .mock-dialog.exam-mode .mx-option {
+    padding: 0.85rem 0.7rem !important;
+    font-size: 0.95rem !important;
+    min-height: 3rem;
+  }
+
+  /* Action bar pinned to the bottom, thumb-reachable. */
+  .mock-dialog.exam-mode .mx-actions {
+    flex-wrap: nowrap !important;
+    gap: 0.4rem !important;
+    padding: 0.55rem 0.7rem !important;
+    padding-bottom: calc(0.55rem + env(safe-area-inset-bottom, 0px)) !important;
+    border-top: 1px solid #e2e8f0 !important;
+  }
+
+  .mock-dialog.exam-mode .mx-act-left {
+    gap: 0.35rem !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mock-dialog.exam-mode .mx-act-left::-webkit-scrollbar { display: none; }
+
+  .mock-dialog.exam-mode .mx-actions .secondary-button,
+  .mock-dialog.exam-mode .mx-actions .solid-button {
+    flex: 0 0 auto !important;
+    font-size: 0.78rem !important;
+    padding: 0.6rem 0.7rem !important;
+    white-space: nowrap;
+  }
+
+  /* ---- palette as a sheet ---------------------------------------------- */
+  .mock-dialog.exam-mode .mx-exam-side {
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(21rem, 90vw) !important;
+    height: 100dvh !important;
+    z-index: 60;
+    transform: translateX(105%);
+    transition: transform 0.22s ease;
+    box-shadow: -8px 0 32px rgba(15, 23, 42, 0.28);
+    padding: 1rem !important;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+    border-left: 1px solid #e2e8f0 !important;
+    border-radius: 0 !important;
+  }
+
+  .mock-dialog.exam-mode .mx-exam.palette-open .mx-exam-side {
+    transform: translateX(0);
+  }
+
+  .mock-dialog.exam-mode .mx-exam.palette-open .mx-exam-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 55;
+  }
+
+  /* A close affordance inside the sheet, in addition to the scrim. */
+  .mock-dialog.exam-mode .mx-exam.palette-open .mx-exam-side::before {
+    content: "Question palette";
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+  }
+
+  .mock-dialog.exam-mode .mx-palette {
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 0.45rem !important;
+  }
+
+  .mock-dialog.exam-mode .mx-palette-item {
+    min-height: 2.6rem;
+    font-size: 0.85rem !important;
+    border-radius: 0.5rem !important;
+  }
+
+  .mock-dialog.exam-mode .mx-legend {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.35rem 0.6rem !important;
+  }
+
+  .mock-dialog.exam-mode .mx-submit {
+    position: sticky;
+    bottom: 0;
+    margin-top: 0.85rem !important;
+    padding: 0.8rem !important;
+    font-size: 0.95rem !important;
+  }
+}
+/* The same phone layout, chosen explicitly (a tablet used like a phone, or a
+   laptop the student wants to keep in exam mode). Generated from the block
+   above so the two cannot drift. */
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam{
+    grid-template-columns: minmax(0, 1fr) !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-main{
+    height: 100dvh !important;
+    border-right: 0 !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-top{
+    display: grid !important;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "back  tabs   timer"
+      "back  paltog timer";
+    gap: 0.35rem 0.5rem !important;
+    padding: 0.55rem 0.7rem !important;
+    align-items: center !important;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-back-btn{
+    grid-area: back;
+    padding: 0.4rem 0.55rem !important;
+    font-size: 0.75rem !important;
+    white-space: nowrap;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-section-tabs{
+    grid-area: tabs;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.3rem !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-section-tabs::-webkit-scrollbar{ display: none; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-section-tab{
+    padding: 0.3rem 0.6rem !important;
+    font-size: 0.7rem !important;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-timers{
+    grid-area: timer;
+    width: auto !important;
+    justify-content: flex-end !important;
+    gap: 0.3rem !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-timer, html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-total-timer{
+    font-size: 0.8rem !important;
+    padding: 0.2rem 0.4rem !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-timer-label{ display: none; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-btn-fs{ display: none !important; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-btn-palette{
+    grid-area: paltog;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    border-radius: 0.4rem;
+    padding: 0.28rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-exit-btn{
+    padding: 0.4rem 0.5rem !important;
+    font-size: 0.72rem !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-bar{
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    padding: 0.5rem 0.85rem !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-bar strong{ font-size: 0.85rem !important; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-bar span{ font-size: 0.72rem !important; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-area{
+    padding: 0.85rem !important;
+    min-height: 0 !important;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-prompt{
+    font-size: 1rem !important;
+    line-height: 1.55 !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-option{
+    padding: 0.85rem 0.7rem !important;
+    font-size: 0.95rem !important;
+    min-height: 3rem;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-actions{
+    flex-wrap: nowrap !important;
+    gap: 0.4rem !important;
+    padding: 0.55rem 0.7rem !important;
+    padding-bottom: calc(0.55rem + env(safe-area-inset-bottom, 0px)) !important;
+    border-top: 1px solid #e2e8f0 !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-left{
+    gap: 0.35rem !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-left::-webkit-scrollbar{ display: none; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-actions .secondary-button, html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-actions .solid-button{
+    flex: 0 0 auto !important;
+    font-size: 0.78rem !important;
+    padding: 0.6rem 0.7rem !important;
+    white-space: nowrap;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-side{
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(21rem, 90vw) !important;
+    height: 100dvh !important;
+    z-index: 60;
+    transform: translateX(105%);
+    transition: transform 0.22s ease;
+    box-shadow: -8px 0 32px rgba(15, 23, 42, 0.28);
+    padding: 1rem !important;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+    border-left: 1px solid #e2e8f0 !important;
+    border-radius: 0 !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam.palette-open .mx-exam-side{
+    transform: translateX(0);
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam.palette-open .mx-exam-scrim{
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 55;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam.palette-open .mx-exam-side::before{
+    content: "Question palette";
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-palette{
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 0.45rem !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-palette-item{
+    min-height: 2.6rem;
+    font-size: 0.85rem !important;
+    border-radius: 0.5rem !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-legend{
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.35rem 0.6rem !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-submit{
+    position: sticky;
+    bottom: 0;
+    margin-top: 0.85rem !important;
+    padding: 0.8rem !important;
+    font-size: 0.95rem !important;
+  }
+
+
+/* Short-answer number pad: a comfortable thumb keyboard on a phone. */
+@media (max-width: 56.25rem) {
+  .mx-sa-wrap {
+    max-width: 100% !important;
+    gap: 0.6rem !important;
+  }
+  .mx-sa-wrap .mx-sa-input {
+    font-size: 1.6rem !important;
+    padding: 0.7rem !important;
+    /* iOS zooms the page on focus below 16px; keep it at/above that. */
+    min-height: 3rem;
+  }
+  .mx-numpad {
+    gap: 0.5rem !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  .mx-numpad-key {
+    aspect-ratio: 1.9 !important;
+    font-size: 1.3rem !important;
+    min-height: 3rem;
+    touch-action: manipulation;
+  }
+  .mx-numpad-key.mx-numpad-fn { font-size: 1.05rem !important; }
+}
+
+@media (max-width: 56.25rem) and (prefers-reduced-motion: reduce) {
+  .mock-dialog.exam-mode .mx-exam-side { transition: none; }
+}
+
+body.mx-no-scroll { overflow: hidden; }
+
+/* The dialog itself must use the dynamic viewport height on a phone, or the
+   mobile browser's collapsing address bar hides the action bar. */
+@media (max-width: 56.25rem) {
+  .mock-dialog.exam-mode {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
+  /* Instruction, result and review screens get a readable edge on a phone. */
+  .mock-dialog {
+    max-height: 94dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mx-result-hero { padding: 1rem; }
+  .mx-result-hero strong { font-size: 1.5rem; }
+  .mx-rev-qbar { flex-wrap: wrap; gap: 0.35rem; }
+  .mx-table { display: block; overflow-x: auto; }
+}
+
+/* Very small phones (360px and below). */
+@media (max-width: 22.5rem) {
+  .mock-dialog.exam-mode .mx-timer,
+  .mock-dialog.exam-mode .mx-total-timer { font-size: 0.72rem !important; }
+  .mock-dialog.exam-mode .mx-actions .secondary-button,
+  .mock-dialog.exam-mode .mx-actions .solid-button {
+    font-size: 0.72rem !important;
+    padding: 0.55rem 0.55rem !important;
+  }
+  .mock-dialog.exam-mode .mx-palette { grid-template-columns: repeat(4, 1fr) !important; }
+}
+
+/* ---- one-time "how are you studying?" prompt ------------------------------ */
+.viewmode {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(16, 28, 24, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.viewmode[hidden] { display: none; }
+
+.viewmode-box {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  width: min(26rem, 100%);
+  box-shadow: 0 1.5rem 4rem rgba(16, 28, 24, 0.3);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+.viewmode-box h2 { font-size: 1.35rem; margin: 0 0 0.4rem; color: #0f172a; }
+.viewmode-sub { font-size: 0.85rem; color: #64748b; margin: 0 0 1rem; line-height: 1.5; }
+
+.viewmode-options { display: grid; gap: 0.6rem; }
+
+.viewmode-option {
+  text-align: left;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  border-radius: 0.7rem;
+  padding: 0.85rem 0.9rem;
+  cursor: pointer;
+  display: grid;
+  gap: 0.2rem;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.viewmode-option strong { font-size: 0.95rem; color: #0f172a; }
+.viewmode-option span { font-size: 0.78rem; color: #64748b; line-height: 1.4; }
+.viewmode-option.chosen { border-color: #1e3a2f; background: #eef5ea; }
+.viewmode-option.chosen strong:before { content: "✓ "; color: #16a34a; }
+
+.viewmode-actions { display: flex; gap: 0.6rem; align-items: center; margin-top: 1.1rem; flex-wrap: wrap; }
+.viewmode-actions .solid-button { flex: 1 1 auto; }
+.viewmode-actions .text-button { font-size: 0.8rem; color: #64748b; }
+
+@media (max-width: 56.25rem) {
+  .viewmode-box { padding: 1.25rem; }
+  .viewmode-box h2 { font-size: 1.15rem; }
+  .viewmode-option { padding: 0.75rem; }
+}
+
+/* ---- catalogue, practice shelf and practice runner on a phone ------------- */
+@media (max-width: 56.25rem) {
+  /* Category and section tabs scroll sideways instead of stacking. */
+  .mx-cat-tabs,
+  .mx-stream-tabs,
+  .mx-filters {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+  .mx-cat-tabs::-webkit-scrollbar,
+  .mx-stream-tabs::-webkit-scrollbar,
+  .mx-filters::-webkit-scrollbar { display: none; }
+
+  .mx-cat-tab,
+  .mx-stream-tab,
+  .mx-filter { flex: 0 0 auto; white-space: nowrap; }
+
+  /* Card actions become full-width, thumb-sized targets. */
+  .mx-card .mx-row { flex-direction: column; }
+  .mx-card .mx-row .solid-button,
+  .mx-card .mx-row .secondary-button {
+    width: 100%;
+    min-height: 2.75rem;
+    font-size: 0.9rem;
+  }
+
+  .mx-meta { flex-wrap: wrap; gap: 0.35rem 0.6rem; }
+
+  /* Practice cards: two per row is too tight at 360px, one per row reads better. */
+  .practice-set-grid { grid-template-columns: 1fr !important; }
+  .practice-set { min-height: 4rem; }
+
+  /* The practice runner's options and check button. */
+  .question-option { min-height: 3rem; font-size: 0.95rem; }
+  .dialog-pagination .solid-button,
+  .dialog-pagination .secondary-button { width: 100%; min-height: 2.75rem; }
+}
+
+/* iOS zooms the page when focusing an input below 16px. */
+@media (max-width: 56.25rem) {
+  input, select, textarea { font-size: max(1rem, 16px); }
+}
 </style>
 </head>
 <body>
@@ -2421,6 +2994,27 @@
     <div class="dialog-top"><p class="eyebrow"><svg class="icon"><use href="#i-chat"/></svg>ASK DOUBT</p><button class="icon-button close-dialog" aria-label="Close dialog"><svg class="icon"><use href="#i-close"/></svg></button></div>
     <h2 id="ask-dialog-title">Your question, saved.</h2><p class="dialog-subtitle">Keep it here while you work through it. Doubt answering isn’t connected yet.</p><div class="saved-question" id="saved-question"></div><p class="local-note">Saved only in this browser, on this device.</p><div class="dialog-actions"><button class="secondary-button" id="edit-doubt">Edit question</button><button class="solid-button close-dialog">Done <svg class="icon"><use href="#i-check"/></svg></button></div>
   </dialog>
+  <!-- Asks once whether the student wants the phone or laptop design. -->
+  <div class="viewmode" id="viewmode" hidden>
+    <div class="viewmode-box" role="dialog" aria-modal="true" aria-labelledby="viewmode-title">
+      <h2 id="viewmode-title">How are you studying?</h2>
+      <p class="viewmode-sub">We picked the layout for this screen size. You can change it, and we will remember your choice.</p>
+      <div class="viewmode-options">
+        <button type="button" class="viewmode-option" data-viewmode="phone">
+          <strong>Phone layout</strong>
+          <span>Full-screen questions, palette as a slide-out sheet</span>
+        </button>
+        <button type="button" class="viewmode-option" data-viewmode="desktop">
+          <strong>Laptop layout</strong>
+          <span>Question and palette side by side</span>
+        </button>
+      </div>
+      <div class="viewmode-actions">
+        <button type="button" class="solid-button" id="viewmode-use">Use this layout</button>
+        <button type="button" class="text-button" id="viewmode-reset">Reset to automatic</button>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status"></div>
 
   <!-- ---------- Accounts ---------- -->
@@ -66910,7 +67504,12 @@ window.initOrbitMocks = function (deps) {
     const shell = h('div', 'mx-exam');
     const main = h('div', 'mx-exam-main');
     const side = h('aside', 'mx-exam-side');
-    shell.append(main, side);
+    side.id = 'mx-exam-side';
+    side.setAttribute('aria-label', 'Question palette');
+    // Tapping the dimmed area behind the mobile palette closes it.
+    const scrim = h('div', 'mx-exam-scrim');
+    scrim.addEventListener('click', () => toggleMobilePalette(false));
+    shell.append(main, side, scrim);
     body.append(shell);
     renderRunner(paper, main, side);
     startTick(paper);
@@ -66967,6 +67566,26 @@ window.initOrbitMocks = function (deps) {
     });
   }
 
+  // Mobile palette sheet. On a phone the question owns the screen and the
+  // palette is a dismissible sheet; on desktop these classes are inert because
+  // the media query never hides the sidebar in the first place.
+  function toggleMobilePalette(open) {
+    const shell = document.querySelector('.mx-exam');
+    const toggle = document.getElementById('mx-palette-toggle');
+    if (!shell) return;
+    shell.classList.toggle('palette-open', !!open);
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('mx-no-scroll', !!open);
+  }
+  function updatePaletteCount() {
+    const toggle = document.getElementById('mx-palette-toggle');
+    if (!toggle) return;
+    const items = currentItems();
+    const done = items.filter(it => isAnswered(it)).length;
+    toggle.textContent = `☰ ${done}/${items.length}`;
+    toggle.setAttribute('aria-label', `Question palette, ${done} of ${items.length} answered`);
+  }
+
   function confirmExit(paper) {
     saveDraft(); saveSession();
     const overlay = h('div', 'mx-overlay');
@@ -67016,13 +67635,19 @@ window.initOrbitMocks = function (deps) {
       tabs.append(b);
     });
     const fsBtn = btn('⛶ Fullscreen', 'mx-btn-fs', () => toggleFullscreen(fsBtn));
+    // On a phone the palette cannot share the screen with the question, so it
+    // opens as a sheet from this button. Desktop never shows it.
+    const sheetBtn = btn('☰ 0/0', 'mx-btn-palette', () => toggleMobilePalette(true));
+    sheetBtn.id = 'mx-palette-toggle';
+    sheetBtn.setAttribute('aria-controls', 'mx-exam-side');
+    sheetBtn.setAttribute('aria-expanded', 'false');
     const timers = h('div', 'mx-timers');
     const secTimer = h('span', 'mx-timer'); secTimer.id = 'mx-sec-timer';
     const totalTimer = h('span', 'mx-total-timer'); totalTimer.id = 'mx-total-timer';
     timers.append(h('span', 'mx-timer-label', pat.locked ? 'Section time' : 'Time left'), secTimer, totalTimer);
     const exitBtn = btn('✕ Exit', 'mx-exam-exit-btn', () => confirmExit(paper));
     timers.append(exitBtn);
-    top.append(backBtn, tabs, fsBtn, timers);
+    top.append(backBtn, tabs, sheetBtn, fsBtn, timers);
     main.append(top);
     // question bar
     const bar = h('div', 'mx-question-bar');
@@ -67173,6 +67798,7 @@ window.initOrbitMocks = function (deps) {
     const instr = btn('View instructions', 'mx-link', () => showInstructionsOverlay(paper));
     side.append(instr);
     updateTimers(paper);
+    updatePaletteCount();
   }
   function saveDraft() {
     const item = currentItem();
@@ -68105,6 +68731,13 @@ window.initOrbitMocks = function (deps) {
     const n = Number(t);
     return Number.isFinite(n) ? n : NaN;
   }
+  // A running count of questions attempted, so the layout prompt appears after
+  // the student has actually had to read a question on this device.
+  function noteAnswered() {
+    const n = (Number(storage.get('answeredTotal', '0')) || 0) + 1;
+    storage.set('answeredTotal', String(n));
+    if (n === VIEWMODE_POINTS) maybeOfferViewMode();
+  }
   function renderQuestionRunner(root, entries, label, onFinish, context) {
     const SET_KEY = (context && context.id) || label;
     const SET_AREA = (context && context.area) || '';
@@ -68131,15 +68764,29 @@ window.initOrbitMocks = function (deps) {
       if (isSA(q)) {
         const wrap = element('div', 'question-sa');
         const lab = element('label', 'question-sa-label', 'Enter your answer');
+        // The exam keypad only accepts digits, and every section-paper key is a
+        // positive integer, so those items ask for digits alone. Only the legacy
+        // banked keys that really are fractions or decimals mention them.
+        const legacy = !/^\d+$/.test(String(q.answerText || '').trim());
         const input = element('input', 'question-sa-input');
         input.type = 'text';
-        input.inputMode = 'decimal';
+        input.inputMode = legacy ? 'decimal' : 'numeric';
         input.autocomplete = 'off';
         input.id = 'practice-sa-input-' + index;
-        input.placeholder = 'Number or fraction, e.g. 36/5';
+        input.placeholder = legacy ? 'Number or fraction, e.g. 36/5' : 'Type a whole number';
+        input.pattern = legacy ? '[0-9./]*' : '[0-9]*';
         lab.htmlFor = input.id;
-        input.addEventListener('input', () => { typed = input.value; check.disabled = !typed.trim(); });
-        wrap.append(lab, input, element('p', 'question-sa-note', 'Fractions and decimals are both accepted.'));
+        input.addEventListener('input', () => {
+          // Strip anything the answer could not contain, so a stray letter never
+          // reaches the checker.
+          const clean = input.value.replace(legacy ? /[^0-9./]/g : /[^0-9]/g, '');
+          if (clean !== input.value) input.value = clean;
+          typed = clean;
+          check.disabled = !typed.trim();
+        });
+        wrap.append(lab, input, element('p', 'question-sa-note',
+          legacy ? 'Fractions and decimals are both accepted.'
+                 : 'Positive whole number. Digits only — no sign, decimal point or fraction.'));
         input.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !check.disabled) check.click(); });
         card.append(wrap, feedback);
         controls.replaceChildren();
@@ -68152,6 +68799,7 @@ window.initOrbitMocks = function (deps) {
             const got = parseTyped(typed), want = parseTyped(q.answerText);
             const right = Number.isFinite(got) && Number.isFinite(want) && Math.abs(got - want) < 1e-6;
             if (right) correct++;
+            noteAnswered();
             input.disabled = true;
             input.classList.add(right ? 'correct' : 'incorrect');
             feedback.textContent = (right ? 'That’s right. ' : 'The answer is ' + q.answerText + '. ') + (q.explanation || '');
@@ -68193,6 +68841,7 @@ window.initOrbitMocks = function (deps) {
           answered = true;
           const right = choice === q.answer;
           if (right) correct++;
+          noteAnswered();
           $$('.question-option', options).forEach((button, i) => {
             button.disabled = true;
             if (i === q.answer) { button.classList.add('correct'); button.setAttribute('aria-label', String(q.options[i]) + ' — correct answer'); }
@@ -68236,6 +68885,96 @@ window.initOrbitMocks = function (deps) {
     draw();
     return { score: () => correct, total: questions.length };
   }
+
+  // ---------------------------------------------------------------------- //
+  // View mode. The layout follows the screen size by default; a student can
+  // pin a preference (for example a tablet used like a phone), and we remember
+  // it. `data-viewmode` on <html> is the single switch the CSS reads, so the
+  // exam shell, the number pad and the catalogue all follow it.
+  // ---------------------------------------------------------------------- //
+  const VIEWMODE_KEY = 'viewmode';
+  const VIEWMODE_POINTS = 20;   // questions marked wrong, for the one-time prompt
+
+  function autoViewMode() {
+    // Prefer the real viewport, fall back to the document width, and treat a
+    // coarse pointer (a finger) as a phone signal even on a wide screen.
+    const width = window.innerWidth || document.documentElement.clientWidth || 1024;
+    let coarse = false;
+    try {
+      coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    } catch { coarse = false; }
+    return (coarse || width <= 900) ? 'phone' : 'desktop';
+  }
+
+  function applyViewMode() {
+    const stored = storage.get(VIEWMODE_KEY, '');
+    const mode = stored === 'phone' || stored === 'desktop' ? stored : autoViewMode();
+    document.documentElement.setAttribute('data-viewmode', mode);
+    return mode;
+  }
+
+  function chosenViewMode() {
+    const stored = storage.get(VIEWMODE_KEY, '');
+    return stored === 'phone' || stored === 'desktop' ? stored : '';
+  }
+
+  // Offered once the student has answered enough to have formed a view, and
+  // never again after a choice or a dismissal.
+  function maybeOfferViewMode() {
+    if (storage.get('viewmodePrompted', '')) return;
+    const answered = Number(storage.get('answeredTotal', '0')) || 0;
+    if (answered < VIEWMODE_POINTS) return;
+    const panel = $('#viewmode');
+    if (!panel) return;
+    panel.hidden = false;
+    panel.querySelectorAll('[data-viewmode]').forEach(b => {
+      b.classList.toggle('chosen', b.dataset.viewmode === applyViewMode());
+    });
+    storage.set('viewmodePrompted', '1');
+  }
+
+  function wireViewMode() {
+    applyViewMode();
+    const panel = $('#viewmode');
+    if (!panel) return;
+    let picked = null;
+    panel.querySelectorAll('[data-viewmode]').forEach(b => {
+      b.addEventListener('click', () => {
+        picked = b.dataset.viewmode;
+        panel.querySelectorAll('[data-viewmode]').forEach(o => o.classList.toggle('chosen', o === b));
+      });
+    });
+    $('#viewmode-use').addEventListener('click', () => {
+      if (!picked) picked = autoViewMode();
+      storage.set(VIEWMODE_KEY, picked);
+      panel.hidden = true;
+      applyViewMode();
+      toast(picked === 'phone' ? 'Phone layout on. Open any mock to see it.' : 'Laptop layout on.');
+    });
+    $('#viewmode-reset').addEventListener('click', () => {
+      storage.remove(VIEWMODE_KEY);
+      storage.set('viewmodePrompted', '1');
+      panel.hidden = true;
+      const mode = applyViewMode();
+      toast('Layout follows this screen again: ' + (mode === 'phone' ? 'phone' : 'laptop') + '.');
+    });
+    // Orientation or window changes re-apply the automatic choice only when the
+    // student has not pinned one.
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { if (!chosenViewMode()) applyViewMode(); }, 150);
+    });
+  }
+
+  wireViewMode();
+  maybeOfferViewMode();
+  // The first pass can land before the viewport is final (fonts, address bar),
+  // so re-apply on the next frame unless the student pinned a choice.
+  const reapply = () => { if (!chosenViewMode()) applyViewMode(); };
+  if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(reapply);
+  else setTimeout(reapply, 0);
+  document.addEventListener('DOMContentLoaded', () => { if (!chosenViewMode()) applyViewMode(); });
 
   // Doubts are explicitly local until a real answering service is connected.
   let lastDoubt = storage.get('doubt');

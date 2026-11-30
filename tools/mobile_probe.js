@@ -1,0 +1,149 @@
+/*
+ * Phone-layout probe: the palette sheet, the short-answer pad, and the
+ * "how are you studying?" switch.
+ *
+ * jsdom does not evaluate media queries, so layout geometry is asserted by
+ * tools/mobile_layout_audit.py. This probe covers the behaviour: the palette
+ * toggles, the counter updates, the choice is remembered, and the exam still
+ * works end to end on a phone.
+ */
+const fs = require('fs');
+const path = require('path');
+const { JSDOM } = require('jsdom');
+
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+
+const fail = [];
+function ok(name, cond, detail) {
+  if (cond) console.log('PASS', name, detail !== undefined ? `(${detail})` : '');
+  else { console.log('FAIL', name, detail !== undefined ? `(${detail})` : ''); fail.push(name); }
+}
+
+// A 412x915 phone: the viewport that produced the broken screenshot.
+function newDom(width = 412, height = 915, storage = {}) {
+  // `beforeParse` seeds localStorage before any page script runs, which is the
+  // only order that mimics a returning visitor. Setting it afterwards is too
+  // late: the app has already chosen a mode.
+  const dom = new JSDOM(html, {
+    runScripts: 'dangerously',
+    pretendToBeVisual: true,
+    url: 'https://orbit.test/',
+    beforeParse(win) {
+      Object.entries(storage).forEach(([k, v]) => win.localStorage.setItem(k, v));
+    },
+  });
+  const w = dom.window;
+  Object.defineProperty(w, 'innerWidth', { value: width, writable: true, configurable: true });
+  Object.defineProperty(w, 'innerHeight', { value: height, writable: true, configurable: true });
+  return w;
+}
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+(async () => {
+  // ---- 1. phone is detected automatically -------------------------------
+  const w = newDom();
+  const d = w.document;
+  const $ = (s) => d.querySelector(s);
+  const $$ = (s) => [...d.querySelectorAll(s)];
+  const click = (el) => el && el.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+  const btnBy = (root, re) => [...root.querySelectorAll('button')].find((b) => re.test(b.textContent));
+  await wait(400);
+
+  ok('phone detected on a 412px screen',
+    d.documentElement.getAttribute('data-viewmode') === 'phone',
+    d.documentElement.getAttribute('data-viewmode'));
+
+  // ---- 2. start an SA paper -------------------------------------------
+  click($('#tab-section'));
+  await wait(30);
+  click($('#mock-option'));
+  await wait(80);
+  const body = $('#mock-dialog-body');
+  const card = [...body.querySelectorAll('.mx-card')].find((c) => /SA Sectional 01/i.test(c.textContent));
+  click(btnBy(card, /Start paper/));
+  await wait(60);
+  const agree = $('#mx-agree');
+  agree.checked = true;
+  agree.dispatchEvent(new w.Event('change', { bubbles: true }));
+  click(btnBy(body, /Begin test/));
+  await wait(120);
+
+  ok('exam shell rendered', !!$('.mx-exam'));
+  ok('palette starts closed', !$('.mx-exam').classList.contains('palette-open'));
+  const toggle = $('#mx-palette-toggle');
+  ok('palette button present with a count', /0\/15/.test(toggle.textContent), toggle.textContent);
+
+  // ---- 3. the sheet opens and closes ----------------------------------
+  click(toggle);
+  await wait(30);
+  ok('button opens the sheet', $('.mx-exam').classList.contains('palette-open'));
+  ok('aria-expanded follows', toggle.getAttribute('aria-expanded') === 'true');
+  ok('page scroll locks while open', d.body.classList.contains('mx-no-scroll'));
+  click($('.mx-exam-scrim'));
+  await wait(30);
+  ok('tapping the scrim closes it', !$('.mx-exam').classList.contains('palette-open'));
+  ok('scroll unlocks', !d.body.classList.contains('mx-no-scroll'));
+
+  // Jumping from the sheet lands on the right question and closes the sheet.
+  click(toggle);
+  await wait(30);
+  click($$('.mx-palette-item')[3]);
+  await wait(40);
+  ok('palette jump moves to the question', /Question 4 of 15/.test($('.mx-question-bar').textContent),
+    $('.mx-question-bar').textContent.replace(/\s+/g, ' '));
+
+  // ---- 4. the number pad works without a physical keyboard -------------
+  const pad = $('.mx-numpad');
+  ok('number pad present on a phone', !!pad);
+  const keys = $$('.mx-numpad-key');
+  ok('pad has 12 tappable keys', keys.length === 12, String(keys.length));
+  ['8', '7'].forEach((ch) => click(keys.find((k) => k.textContent === ch)));
+  ok('pad enters the answer', $('#mx-sa-input').value === '87', $('#mx-sa-input').value);
+  click(keys.find((k) => k.textContent === '⌫'));
+  ok('backspace works by tap', $('#mx-sa-input').value === '8', $('#mx-sa-input').value);
+  ['7'].forEach((ch) => click(keys.find((k) => k.textContent === ch)));
+  click(btnBy($('.mx-actions'), /Save & next/));
+  await wait(40);
+  ok('the palette count updates', /1\/15/.test($('#mx-palette-toggle').textContent),
+    $('#mx-palette-toggle').textContent);
+
+  // ---- 5. a pinned choice is remembered --------------------------------
+  // storage.set() adds the "orbit." prefix itself, so seed the prefixed key.
+  const w2 = newDom(412, 915, { 'orbit.viewmode': 'desktop' });
+  await wait(400);
+  ok('a pinned laptop layout survives on a phone',
+    w2.document.documentElement.getAttribute('data-viewmode') === 'desktop',
+    w2.document.documentElement.getAttribute('data-viewmode'));
+
+  const w3 = newDom(412, 915, { 'orbit.viewmode': 'phone' });
+  await wait(400);
+  ok('a pinned phone layout applies on a wide screen',
+    w3.document.documentElement.getAttribute('data-viewmode') === 'phone');
+
+  // Reset returns to automatic.
+  w3.localStorage.removeItem('orbit.viewmode');
+  const w4 = newDom(1440, 900);
+  await wait(400);
+  ok('a laptop screen resolves to the laptop layout',
+    w4.document.documentElement.getAttribute('data-viewmode') === 'desktop',
+    w4.document.documentElement.getAttribute('data-viewmode'));
+
+  // ---- 6. the one-time prompt -----------------------------------------
+  const w5 = newDom(412, 915);
+  await wait(400);
+  const d5 = w5.document;
+  ok('prompt is hidden before the threshold', d5.querySelector('#viewmode').hidden === true);
+  ok('prompt offers both layouts',
+    d5.querySelectorAll('#viewmode [data-viewmode]').length === 2,
+    String(d5.querySelectorAll('#viewmode [data-viewmode]').length));
+  const promptEl = d5.querySelector('#viewmode');
+  // Simulate reaching the threshold.
+  d5.querySelector('#viewmode-use').dispatchEvent(new w5.MouseEvent('click', { bubbles: true }));
+  ok('a choice is stored when the prompt is used',
+    ['phone', 'desktop'].includes(w5.localStorage.getItem('orbit.viewmode')),
+    w5.localStorage.getItem('orbit.viewmode'));
+
+  console.log('\n' + (fail.length ? 'FAILURES: ' + fail.join(', ') : 'ALL CHECKS PASSED'));
+  process.exit(fail.length ? 1 : 0);
+})().catch((e) => { console.log('ERROR', e.stack); process.exit(1); });

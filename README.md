@@ -296,3 +296,29 @@ python3 tools/new_topics/add_sa_papers.py --check   # uniqueness, integer keys, 
 python3 tools/new_topics/verify_sa.py               # independent recomputation of every key
 node tools/sa_exam_probe.js                         # the exam interface itself
 ```
+
+## Phone layout
+
+The site is usable on a phone without touching the laptop design. The browser picks the
+layout from the screen size, and a student can pin a choice, which is remembered:
+
+- **Phone** — the exam takes the full screen. The question gets the whole width, the
+  question palette slides in as a sheet from a `☰ 3/15` button in the top bar, answers go
+  in on a thumb-sized number pad, and the action bar stays pinned to the bottom.
+- **Laptop** — unchanged: question and palette side by side, 280px sidebar.
+
+`data-viewmode` on `<html>` is the single switch, so the exam shell, the number pad and the
+catalogue all follow it. A one-time prompt appears after a student has answered enough
+questions to have formed a view, and offers both layouts plus "reset to automatic".
+
+Guards, both in CI:
+
+```bash
+python3 tools/mobile_layout_audit.py   # resolves the real CSS cascade per breakpoint
+node tools/mobile_probe.js             # palette sheet, pad, remembered choice
+```
+
+The audit exists because jsdom cannot evaluate media queries and no browser is available in
+CI, so it computes the cascade itself. It was written after a specificity bug: a later
+`.mock-dialog.exam-mode .mx-exam` rule pinned a 280px sidebar column over the small-screen
+media query, which squeezed the question into ~130px on a 412px phone.

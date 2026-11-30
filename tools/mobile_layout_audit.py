@@ -1,0 +1,312 @@
+"""Prove the exam shell resolves to the right layout at phone and laptop widths.
+
+The bug this guards against is a cascade problem, not a DOM problem: the exam
+shell was pinned to `minmax(0,1fr) 280px` by a rule that outranked the small
+media query near the top of styles.css, so on a 412px phone the palette kept a
+fixed 280px column and the question was squeezed into the remainder.
+
+jsdom does not evaluate media queries, and no browser is available here, so this
+script resolves the cascade itself: it parses styles.css, keeps the rules whose
+media query matches the viewport, and picks the winner by importance, then
+specificity, then source order — the same order the browser uses.
+
+Exit non-zero if any breakpoint resolves wrongly, so CI catches a regression.
+"""
+
+import re
+import sys
+from pathlib import Path
+
+CSS_PATH = Path(__file__).resolve().parents[1] / "src" / "styles.css"
+
+PHONE = 412      # the screenshot's width, a very common Android viewport
+LAPTOP = 1440
+
+
+# --------------------------------------------------------------------------- #
+# A small CSS reader: enough for flat rules inside @media blocks.
+# --------------------------------------------------------------------------- #
+
+
+def strip_comments(text):
+    return re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+
+
+def top_level_chunks(css):
+    """Split into ('rule'|'media', prelude, body) at brace depth 0."""
+    chunks = []
+    i, n = 0, len(css)
+    buf_start = 0
+    while i < n:
+        if css[i] == "{":
+            prelude = css[buf_start:i].strip()
+            depth, j = 0, i
+            while j < n:
+                if css[j] == "{":
+                    depth += 1
+                elif css[j] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                j += 1
+            body = css[i + 1:j]
+            if prelude.startswith("@media"):
+                chunks.append(("media", prelude[len("@media"):].strip(), body))
+            elif prelude.startswith("@"):
+                chunks.append(("other", prelude, body))
+            else:
+                chunks.append(("rule", prelude, body))
+            i = j + 1
+            buf_start = i
+        else:
+            i += 1
+    return chunks
+
+
+def iter_declarations(body):
+    """Yield (selector, prop, value, important) for the rules directly in body."""
+    for chunk in re.finditer(r"([^{}]+)\{([^{}]*)\}", body):
+        selectors, decl_text = chunk.group(1).strip(), chunk.group(2)
+        if selectors.startswith("@"):
+            continue
+        for decl in decl_text.split(";"):
+            if ":" not in decl:
+                continue
+            prop, _, value = decl.partition(":")
+            prop, value = prop.strip().lower(), value.strip()
+            if not prop or not value:
+                continue
+            important = "!important" in value
+            value = value.replace("!important", "").strip()
+            for one in selectors.split(","):
+                one = " ".join(one.split())
+                if one:
+                    yield one, prop, value, important
+
+
+def media_matches(query, width):
+    """Evaluate the media queries this project actually uses."""
+    q = query.strip().lower()
+    if not q:
+        return True
+    if " and " in q:
+        return all(media_matches(part, width) for part in q.split(" and "))
+    if q.startswith("(prefers-reduced-motion"):
+        return False          # assume motion is allowed
+    m = re.fullmatch(r"\(\s*(min|max)-width\s*:\s*([\d.]+)\s*(rem|px)\s*\)", q)
+    if m:
+        kind, value, unit = m.groups()
+        px = float(value) * (16 if unit == "rem" else 1)
+        return width <= px if kind == "max" else width >= px
+    return None
+
+
+def parse_rules(css, width):
+    """[(specificity, important, order, selector, prop, value)] matching `width`."""
+    css = strip_comments(css)
+    rules = []
+    order = 0
+    unknown = []
+    for kind, prelude, body in top_level_chunks(css):
+        if kind == "media":
+            matched = media_matches(prelude, width)
+            if matched is None:
+                unknown.append(prelude)
+                matched = False
+            if not matched:
+                continue
+            decls = iter_declarations(body)
+        elif kind == "rule":
+            decls = iter_declarations(prelude + "{" + body + "}")
+        else:
+            continue
+        for selector, prop, value, important in decls:
+            rules.append((specificity(selector), important, order, selector, prop, value))
+            order += 1
+    if unknown:
+        raise SystemExit(f"unhandled media query/queries: {unknown}")
+    return rules
+
+
+def specificity(selector):
+    ids = len(re.findall(r"#[\w-]+", selector))
+    classes = len(re.findall(r"\.[\w-]+", selector)) + len(re.findall(r"\[[^\]]+\]", selector))
+    classes += len(re.findall(r":(?!:)(?!not\b)[\w-]+", selector))
+    # element names and pseudo-elements
+    stripped = re.sub(r"#[\w-]+", " ", selector)
+    stripped = re.sub(r"\.[\w-]+", " ", stripped)
+    stripped = re.sub(r"\[[^\]]+\]", " ", stripped)
+    stripped = re.sub(r":{1,2}[\w-]+(\([^)]*\))?", " ", stripped)
+    elements = len(re.findall(r"\b[a-z][a-z0-9]*\b", stripped))
+    return (ids, classes, elements)
+
+
+def compound_matches(compound, classes, tag=None, element_id=None):
+    """Does one compound selector (e.g. `div.mock-dialog.exam-mode`) match?
+
+    An id in the selector only matches an element with that exact id, so
+    `#mock-dialog-title` never applies to the palette button.
+    """
+    ids = re.findall(r"#([\w-]+)", compound)
+    if ids and (element_id is None or ids[0] != element_id):
+        return False
+    tag_match = re.match(r"^([a-z][a-z0-9]*)", compound)
+    if tag_match and tag is not None and tag_match.group(1) != tag:
+        return False
+    needed = re.findall(r"\.([\w-]+)", compound)
+    return all(c in classes for c in needed)
+
+
+def selector_matches(selector, element_classes, element_tag, ancestors=(), element_id=None):
+    """Does `selector` apply to the element, given its ancestors?
+
+    Every compound in the selector must match, in order: the last compound
+    matches the element itself and the earlier ones match its ancestors. This
+    is what makes `.mock-dialog.exam-mode .mx-exam` require BOTH the ancestor
+    class and the element class, instead of accepting either.
+    """
+    parts = selector.split()
+    if not parts:
+        return False
+    if not compound_matches(parts[-1], element_classes, element_tag, element_id):
+        return False
+    # Match the remaining compounds against the ancestor chain, in order.
+    remaining = list(ancestors)
+    for compound in reversed(parts[:-1]):
+        found = False
+        while remaining:
+            if compound_matches(compound, remaining[-1], None):
+                found = True
+                remaining.pop()
+                break
+            remaining.pop()
+        if not found:
+            return False
+    return True
+
+
+def winner(rules, element_classes, element_tag, prop, ancestors=()):
+    best = None
+    for spec, important, order, selector, p, value in rules:
+        if p != prop:
+            continue
+        if not selector_matches(selector, element_classes, element_tag, ancestors):
+            continue
+        key = (1 if important else 0, spec, order)
+        if best is None or key > best[0]:
+            best = (key, value, selector)
+    return best
+
+
+# --------------------------------------------------------------------------- #
+# The assertions
+# --------------------------------------------------------------------------- #
+
+ANCESTORS = [{"mock-dialog", "exam-mode"}, {"mock-dialog"}]
+
+# Class sets are written without dots, matching what classList contains.
+EXAM = {"mx-exam"}
+SIDE = {"mx-exam-side"}
+TOGGLE = {"mx-btn-palette"}
+MAIN = {"mx-exam-main"}
+TOP = {"mx-exam-top"}
+
+
+def check(width):
+    css = CSS_PATH.read_text()
+    rules = parse_rules(css, width)
+    problems = []
+
+    def expect(label, classes, tag, prop, predicate, describe):
+        got = winner(rules, classes, tag, prop, ANCESTORS)
+        if got is None:
+            problems.append(f"[{width}px] {label}: no rule sets {prop}")
+        elif not predicate(got[1]):
+            problems.append(f"[{width}px] {label}: {prop} = {got[1]!r} ({got[2]}), expected {describe}")
+        else:
+            print(f"  [{width}px] {label}: {prop} = {got[1]}")
+
+    return rules, problems, expect
+
+
+def main():
+    print("Phone (412px)")
+    rules, problems, expect = check(PHONE)
+    expect("exam shell is one column", EXAM, "div", "grid-template-columns",
+           lambda v: "280px" not in v and v.count("fr") == 1,
+           "a single column with no fixed palette track")
+    expect("palette becomes a sheet", SIDE, "aside", "position",
+           lambda v: v == "fixed", "fixed")
+    expect("palette is off-screen by default", SIDE, "aside", "transform",
+           lambda v: "translateX(105%)" in v.replace(" ", ""), "translateX(105%)")
+    opened = winner(rules, SIDE, "aside", "transform",
+                    ANCESTORS + [{"mx-exam", "palette-open"}])
+    if opened is None or "translateX(0)" not in opened[1].replace(" ", ""):
+        problems.append(f"opened palette does not slide in "
+                        f"(got {opened[1] if opened else None!r})")
+    else:
+        print(f"  opened palette slides in: transform = {opened[1]}")
+    expect("palette button is shown", TOGGLE, "button", "display",
+           lambda v: v != "none", "a visible display value")
+    expect("question column fills the screen", MAIN, "div", "height",
+           lambda v: "100dvh" in v, "100dvh")
+    expect("top bar is a grid, not a stack", TOP, "div", "display",
+           lambda v: v == "grid", "grid")
+
+    # A phone layout pinned on a wide screen must behave like the phone.
+    print("\nPinned phone mode on a 1440px screen")
+    css = CSS_PATH.read_text()
+    rules_p = parse_rules(css, LAPTOP)
+    pinned_ancestors = [{"mock-dialog", "exam-mode"}, {"mock-dialog"}]
+    pinned_root = 'html[data-viewmode="phone"]'
+
+    def expect_pinned(label, classes, prop, predicate, describe):
+        # The pinned rules carry the html attribute in their first compound; the
+        # auditor matches selectors, so emulate the attribute by matching the
+        # selector text directly.
+        best = None
+        for spec, important, order, selector, p_, value in rules_p:
+            if p_ != prop or pinned_root not in selector:
+                continue
+            tail = selector.split(pinned_root, 1)[1].strip()
+            if not selector_matches(tail, classes, "div", pinned_ancestors):
+                continue
+            key = (1 if important else 0, spec, order)
+            if best is None or key > best[0]:
+                best = (key, value, selector)
+        if best is None:
+            problems.append(f"[pinned phone] {label}: no rule sets {prop}")
+        elif not predicate(best[1]):
+            problems.append(f"[pinned phone] {label}: {prop} = {best[1]!r}, expected {describe}")
+        else:
+            print(f"  [pinned phone] {label}: {prop} = {best[1]}")
+
+    expect_pinned("one column even on a wide screen", EXAM, "grid-template-columns",
+                  lambda v: "280px" not in v, "no fixed palette track")
+    expect_pinned("palette hidden off-screen", SIDE, "transform",
+                  lambda v: "translateX(105%)" in v.replace(" ", ""), "translateX(105%)")
+    expect_pinned("palette is a sheet", SIDE, "position", lambda v: v == "fixed", "fixed")
+
+    print("\nLaptop (1440px)")
+    rules_l, problems_l, expect_l = check(LAPTOP)
+    expect_l("exam shell keeps its sidebar column", EXAM, "div", "grid-template-columns",
+             lambda v: "280px" in v, "the two-column layout with a 280px palette")
+    expect_l("palette is a normal column", SIDE, "aside", "position",
+             lambda v: v in ("sticky", "static", "relative"), "in flow")
+    expect_l("palette button stays hidden", TOGGLE, "button", "display",
+             lambda v: v == "none", "none")
+
+    problems += problems_l
+    print()
+    if problems:
+        print(f"FAILED: {len(problems)} problem(s)")
+        for p in problems:
+            print("  -", p)
+        return 1
+    print("OK: phone resolves to a single-column exam with a palette sheet; "
+          "laptop is unchanged")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
