@@ -38,3 +38,6 @@ __pycache__/
 
 # Vercel static output (built from index.html, never committed)
 _site/
+
+# Downloaded reference material (Drive screenshots, past papers) never ships.
+google_drive/

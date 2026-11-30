@@ -102,6 +102,16 @@ html{font-size:16px}@media(min-width:1080px){html{font-size:clamp(16px,1.481481v
 .mx-sa-label{display:block;font-size:.75rem;font-weight:600;color:#5a6b4f;margin-top:1rem}
 .mx-sa-input{width:100%;max-width:20rem;margin-top:.5rem;border:.0625rem solid #d9e0cf;background:#f7f9f0;border-radius:.5rem;padding:.75rem;font-size:1rem;font-variant-numeric:tabular-nums}
 .mx-sa-note{font-size:.6875rem;color:#93a086;margin-top:.5rem}
+/* Short-answer keypad, styled like the exam's on-screen number pad. */
+.mx-sa-wrap{display:flex;flex-direction:column;gap:.75rem;max-width:22rem}
+.mx-sa-wrap .mx-sa-input{max-width:100%;font-size:1.5rem;font-weight:700;letter-spacing:.08em;text-align:center;background:#fff;border-color:#cbd5e1}
+.mx-sa-wrap .mx-sa-input:focus{outline:.125rem solid #6366f1;outline-offset:.0625rem;background:#fff}
+.mx-numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.mx-numpad-key{aspect-ratio:1.6;border:1px solid #cbd5e1;background:#fff;border-radius:.5rem;font-size:1.0625rem;font-weight:700;color:#0f172a;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .12s,border-color .12s}
+.mx-numpad-key:hover{background:#eef2ff;border-color:#6366f1}
+.mx-numpad-key:active{background:#e0e7ff}
+.mx-numpad-key.mx-numpad-fn{color:#64748b;font-size:.9375rem;background:#f8fafc}
+@media (max-width:40rem){.mx-numpad-key{aspect-ratio:1.4;font-size:1rem}}
 .mx-actions{display:flex;flex-wrap:wrap;gap:.625rem;margin-top:1rem}
 .mx-candidate{display:flex;flex-direction:column;gap:.25rem;font-size:.8125rem;padding-bottom:.75rem;border-bottom:.0625rem solid var(--line)}
 .mx-candidate span{font-size:.6875rem;color:#8a987a}

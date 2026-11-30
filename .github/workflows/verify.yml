@@ -51,6 +51,9 @@ jobs:
       - name: Sectional and practice probe
         run: node tools/sectional_probe.js
 
+      - name: Short-answer exam interface (keypad, no candidate name, +4/0)
+        run: node tools/sa_exam_probe.js
+
       - name: Accounts, guest caps and progress
         run: node tools/accounts_probe.js
 
@@ -90,3 +93,9 @@ jobs:
 
       - name: Re-derive every VARC and LRDI answer
         run: python3 tools/new_topics/verify_varc_lrdi.py
+
+      - name: SA sectionals still unique, integer-keyed and fully explained
+        run: python3 tools/new_topics/add_sa_papers.py --check
+
+      - name: Re-derive every SA sectional key from scratch
+        run: python3 tools/new_topics/verify_sa.py

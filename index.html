@@ -111,6 +111,16 @@
 .mx-sa-label{display:block;font-size:.75rem;font-weight:600;color:#5a6b4f;margin-top:1rem}
 .mx-sa-input{width:100%;max-width:20rem;margin-top:.5rem;border:.0625rem solid #d9e0cf;background:#f7f9f0;border-radius:.5rem;padding:.75rem;font-size:1rem;font-variant-numeric:tabular-nums}
 .mx-sa-note{font-size:.6875rem;color:#93a086;margin-top:.5rem}
+/* Short-answer keypad, styled like the exam's on-screen number pad. */
+.mx-sa-wrap{display:flex;flex-direction:column;gap:.75rem;max-width:22rem}
+.mx-sa-wrap .mx-sa-input{max-width:100%;font-size:1.5rem;font-weight:700;letter-spacing:.08em;text-align:center;background:#fff;border-color:#cbd5e1}
+.mx-sa-wrap .mx-sa-input:focus{outline:.125rem solid #6366f1;outline-offset:.0625rem;background:#fff}
+.mx-numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.mx-numpad-key{aspect-ratio:1.6;border:1px solid #cbd5e1;background:#fff;border-radius:.5rem;font-size:1.0625rem;font-weight:700;color:#0f172a;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .12s,border-color .12s}
+.mx-numpad-key:hover{background:#eef2ff;border-color:#6366f1}
+.mx-numpad-key:active{background:#e0e7ff}
+.mx-numpad-key.mx-numpad-fn{color:#64748b;font-size:.9375rem;background:#f8fafc}
+@media (max-width:40rem){.mx-numpad-key{aspect-ratio:1.4;font-size:1rem}}
 .mx-actions{display:flex;flex-wrap:wrap;gap:.625rem;margin-top:1rem}
 .mx-candidate{display:flex;flex-direction:column;gap:.25rem;font-size:.8125rem;padding-bottom:.75rem;border-bottom:.0625rem solid var(--line)}
 .mx-candidate span{font-size:.6875rem;color:#8a987a}
@@ -3253,6 +3263,30 @@ window.ORBIT_CONFIG = {
       ],
       "sourceIds": [
         "iimb-dbe"
+      ]
+    },
+    "indore-sa": {
+      "key": "indore-sa",
+      "label": "IPMAT Indore — SA sectional",
+      "durationMin": 45,
+      "correct": 4,
+      "negative": 0,
+      "negativeSA": 0,
+      "locked": false,
+      "sections": [
+        {
+          "key": "main",
+          "short": "SA",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "durationMin": 45
+        }
+      ],
+      "notes": [
+        "15 short answers · 60 marks · 45 minutes.",
+        "+4 correct, no negative marking — the same scoring as the real SA block.",
+        "Answers are positive integers entered on the exam keypad."
       ]
     }
   },
@@ -58630,6 +58664,906 @@ window.ORBIT_CONFIG = {
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
       "passage": "A five-day scheduling passage with one fixed start, one fixed end and one consecutive pair."
+    },
+    "sa-p1-q01": {
+      "id": "sa-p1-q01",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "Find the largest integer n for which 2^n divides 40! × 53! exactly.",
+      "answerText": "87",
+      "explanation": "Key Concept: The exponent of a prime p inside N! is Legendre's sum ⌊N/p⌋ + ⌊N/p²⌋ + ⌊N/p³⌋ + …, and exponents add when factorials are multiplied.\nStep-by-Step Solution: For 40! the exponent of 2 is ⌊40/2⌋ + ⌊40/2²⌋ + … = 38. For 53! it is 49. The exponent in the product is the sum, so n = 38 + 49 = 87.\nShortcut: Divide, keep dividing, add the quotients — two columns, one line of addition.\nExam Trap: Computing the exponent of 2 in (40 + 53)! instead of in 40! × 53! answers a different question: two factorials multiplied add their exponents, they do not combine their arguments.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q02": {
+      "id": "sa-p1-q02",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "Find the remainder when 2^100 + 3^100 is divided by 7.",
+      "answerText": "6",
+      "explanation": "Key Concept: Reduce each power modulo the divisor before adding: aⁿ + bⁿ (mod m) is (a mod m)ⁿ + (b mod m)ⁿ reduced again mod m.\nStep-by-Step Solution: 2^100 mod 7 = 2 and 3^100 mod 7 = 4. Adding gives 6, which leaves a remainder of 6 on division by 7.\nShortcut: Use Fermat's little theorem to fold the exponent down to e mod (m−1) before squaring, then add the two reduced residues.\nExam Trap: Reducing only one of the two powers, or reducing after adding the unreduced values, loses the residue: both powers must be reduced first and the sum reduced again.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q03": {
+      "id": "sa-p1-q03",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "For N = 2^5 × 3^3 × 5^2, how many divisors of N are multiples of 12 but not of 90?",
+      "answerText": "20",
+      "explanation": "Key Concept: N = 21600 = 2^5 × 3^3 × 5^2 has 72 divisors. Imposing a divisor of N is the same as fixing a minimum exponent for each prime, so each condition becomes a product of exponent choices.\nStep-by-Step Solution: Multiples of 12 among the divisors number 36. Of those, 16 are also multiples of 90. Subtracting, 36 − 16 = 20.\nShortcut: Count multiples of 12 and subtract multiples of lcm(12, 90) — the inclusion–exclusion step is a single subtraction here.\nExam Trap: Multiplying the two counts instead of subtracting the overlap counts divisors that are multiples of both 12 and 90, which is exactly what was excluded.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q04": {
+      "id": "sa-p1-q04",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "If log_2 x + log_4 x + log_16 x = 14, find x.",
+      "answerText": "256",
+      "explanation": "Key Concept: Convert every logarithm to the smallest base present. Because log_(b^m) x = (log_b x)/m, each term is a known fraction of one unknown logarithm.\nStep-by-Step Solution: Write log_2 x = t. Then log_2 x = t, log_4 x = (1/2)·log_2 x, log_16 x = (1/4)·log_2 x, so the left side equals (7/4)t = 14, giving t = 8. Hence x = 2^8 = 256.\nShortcut: Add the coefficients 7/4, divide 14 by that sum once, raise the base once.\nExam Trap: Reading log_8 x as 8·log_2 x (multiplying by the index instead of dividing) makes the coefficient too big and x absurdly small.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q05": {
+      "id": "sa-p1-q05",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "The 3rd, 14th and 69th terms of an arithmetic progression are three distinct consecutive terms of a geometric progression. The next term of that geometric progression equals some term of the arithmetic progression. Which term number?",
+      "answerText": "344",
+      "explanation": "Key Concept: Three numbers u, v, w are consecutive terms of a geometric progression exactly when v² = uw. Writing each as a + (m−1)d turns that into a linear equation in a/d.\nStep-by-Step Solution: Let t = a/d. The condition (t+13)² = (t+2)(t+68) expands and the t² cancels, leaving -44t = -33, so t = 3/4. Taking d = 4 gives a = 3 and the AP 3, 7, 11, …, whose 3rd, 14th and 69th terms are 11, 55, 275. Their common ratio is 5, so the next GP term is 5 × 275 = 1375. That value equals the AP term A_n, and A_n = 3 + (n−1)4 gives n = 344.\nShortcut: Cancel t² immediately — that is what keeps the equation linear and the problem two lines long.\nExam Trap: Answering 69 + 1 (the next index) instead of locating the actual value: the next GP term is 5 times the third, which jumps far ahead in the AP.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q06": {
+      "id": "sa-p1-q06",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "The roots of x² − 7x + c = 0 are α and β. If α² + β² = 25, find c.",
+      "answerText": "12",
+      "explanation": "Key Concept: By Vieta, α + β = s and αβ = c. Every symmetric expression in the roots can be rewritten using only those two, so no root ever needs to be found.\nStep-by-Step Solution: Here α + β = 7 and αβ = c, so α² + β² equals (α + β)² minus 2αβ, i.e. 7² minus 2c. Setting that equal to 25 gives c = 12. Check: the discriminant 7² − 4(12) = 1 ≥ 0, so real roots exist.\nShortcut: Memorise the two symmetric identities and read c off in one substitution.\nExam Trap: Writing the roots as (s ± √(s²−4c))/2 and cubing both separately turns a one-line identity into a page of algebra.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q07": {
+      "id": "sa-p1-q07",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "There are 7 points on one straight line and 5 points on a line parallel to it, with no point shared. How many triangles have all three vertices among these points?",
+      "answerText": "175",
+      "explanation": "Key Concept: A triangle needs three non-collinear points, so it must take two points from one line and one from the other. Two points from the same line already supply the base.\nStep-by-Step Solution: Two from the first line, one from the second: C(7,2) × 5 = 21 × 5 = 105. One from the first, two from the second: 7 × C(5,2) = 7 × 10 = 70. Total 175.\nShortcut: C(a,2)·b + C(b,2)·a — the two mixed selections, added, never multiplied together.\nExam Trap: Choosing C(12,3) counts every triple, including the C(7,3) + C(5,3) collinear triples that form no triangle at all.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q08": {
+      "id": "sa-p1-q08",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "A right-angled triangle has legs 5 cm and 12 cm. Its incircle has area kπ cm². Find k.",
+      "answerText": "4",
+      "explanation": "Key Concept: For a right triangle the inradius is r = (a + b − c)/2, where c is the hypotenuse. The incircle area is πr², so k = r².\nStep-by-Step Solution: The hypotenuse is √(5² + 12²) = √169 = 13. Then r = (5 + 12 − 13)/2 = 2. So the area is π·2² = 4π, giving k = 4.\nShortcut: Right triangles also give r = (a + b − c)/2 directly and area = r·s — pick whichever you remember, both avoid solving for the touch points.\nExam Trap: Using the circumradius c/2 = 13/2 instead of the inradius confuses the circle inside the triangle with the one through its vertices.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q09": {
+      "id": "sa-p1-q09",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "In a cyclic quadrilateral ABCD, ∠A : ∠B : ∠C = 2 : 3 : 4. Find ∠D in degrees.",
+      "answerText": "90",
+      "explanation": "Key Concept: In a cyclic quadrilateral opposite angles are supplementary, so ∠A + ∠C = 180° and ∠B + ∠D = 180°; all four angles together make 360°.\nStep-by-Step Solution: Write the angles as 2k, 3k, 4k. Then ∠A + ∠C = (2 + 4)k = 180°, so k = 30 and the three angles are 60°, 90°, 120°. Hence ∠D = 360° − (60° + 90° + 120°) = 90°.\nShortcut: Find k from the supplementary pair first, then subtract from 360° once.\nExam Trap: Using ∠A + ∠B = 180° instead of the opposite pair ∠A + ∠C = 180° — adjacent angles in a cyclic quadrilateral are not supplementary.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q10": {
+      "id": "sa-p1-q10",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "Aruna buys apples at ₹12 each and mangoes at ₹15 each. If she sells all the apples at 10% profit and all the mangoes at 20% loss, she makes neither profit nor loss. If instead she sells all the apples at 20% profit and all the mangoes at 10% profit, she makes a net gain of ₹75. How many apples does she buy?",
+      "answerText": "25",
+      "explanation": "Key Concept: Each scenario is one linear equation in the two counts. The break-even scenario fixes the ratio of the counts, and the second scenario then fixes their scale.\nStep-by-Step Solution: Per apple she gains 10% of ₹12 = ₹6/5; per mango she loses 20% of ₹15 = ₹3. Break-even gives 6/5a = 3m, so m = 2/5a. In the second scenario each apple contributes ₹12/5 and each mango ₹3/2, so 12/5a + 3/2m = 75. Substituting m = 2/5a gives 3a = 75, hence a = 25 and m = 10.\nShortcut: Read the ratio off the break-even line first, then substitute once into the second line — two equations, two unknowns, no trial and error.\nExam Trap: Adding the percentages directly, as if ₹12 and ₹15 were equal: profits are computed on the cost price of each commodity, so equal counts rarely cancel equal percentages.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q11": {
+      "id": "sa-p1-q11",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "A and B together finish a task in 12 days, B and C in 15 days, and A and C in 20 days. In how many days will all three working together finish it?",
+      "answerText": "10",
+      "explanation": "Key Concept: Rates add: (A+B) + (B+C) + (A+C) = 2(A+B+C). So the rate of all three is half the sum of the three pair rates.\nStep-by-Step Solution: The pair rates are 1/12, 1/15 and 1/20, which total 1/5. Half of that, 1/10, is the rate of A + B + C, so the work takes 1 ÷ 1/10 = 10 days.\nShortcut: Add the three pair efficiencies and halve — one addition and one division.\nExam Trap: Taking the harmonic mean of the three pair times answers a different question and gives a time that no combination of the workers can achieve.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q12": {
+      "id": "sa-p1-q12",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "The difference between the compound interest and the simple interest on a sum at 10% per annum for 2 years is ₹120. Find the sum, in rupees.",
+      "answerText": "12000",
+      "explanation": "Key Concept: For two years the only difference comes from interest on the first year's interest, so CI − SI = P(r/100)².\nStep-by-Step Solution: P × (10/100)² = 120, i.e. P × 1/100 = 120, so P = 120 ÷ 1/100 = ₹12000.\nShortcut: For two years the gap is P(r/100)² exactly — no compounding series needed.\nExam Trap: using P × (10/100) instead of P × (10/100)² — the gap comes from interest on the first year's interest, so the rate is squared.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q13": {
+      "id": "sa-p1-q13",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "Let A be the 2 × 2 matrix with a₁₂ = 3 and all other entries zero. The matrix (I + A)^14 has a₁₂ = k. Find k.",
+      "answerText": "42",
+      "explanation": "Key Concept: A² = 0 for this nilpotent A, so the binomial expansion of (I + A)^n terminates after two terms: (I + A)^n = I + nA.\nStep-by-Step Solution: A = [[0, 3], [0, 0]] and A² = 0. Hence (I + A)^14 = I + 14A, whose upper-right entry is 14 × 3 = 42.\nShortcut: Nilpotent means the binomial series is finite — read the coefficient off as n × a₁₂.\nExam Trap: Expanding all 14 factors term by term is unnecessary and usually drops the A² = 0 fact, which is what makes the entries collapse.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q14": {
+      "id": "sa-p1-q14",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "In how many ways can the letters of the word MANAGEMENT be arranged so that no two vowels are adjacent? (Identical letters are not distinguished.)",
+      "answerText": "37800",
+      "explanation": "Key Concept: Place the consonants first, which creates gaps between and around them, then choose among those gaps for the vowels. Identical letters must be divided out.\nStep-by-Step Solution: MANAGEMENT has 10 letters with 6 consonants and 4 vowels, and the letter counts are A×2, E×2, G×1, M×2, N×2, T×1. Arranging the consonants opens 7 gaps, and the vowels fill 4 distinct gaps. Counting with the repeated letters divided out (of 226800 distinguishable arrangements in total) leaves 37800.\nShortcut: Consonants first, then distribute the vowels into the gaps — and divide by the factorials of the repeated letters.\nExam Trap: Treating identical letters as distinct, or allowing the vowels to share one gap, both give counts that are not multiples of the correct answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p1-q15": {
+      "id": "sa-p1-q15",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "3 fair 6-faced dice are rolled together. The probability that the sum shown is a prime number is p/q in lowest terms. Find p.",
+      "answerText": "73",
+      "explanation": "Key Concept: With dice the sample space is small and symmetric, so counting ordered outcomes is safer than trying to blend probabilities of overlapping events.\nStep-by-Step Solution: There are 6^3 = 216 ordered outcomes. The prime sums in range are 3, 5, 7, 11, 13, 17. Counting the ordered outcomes for each prime sum and adding gives p = 73 over q = 216.\nShortcut: Count ordered outcomes, not unordered ones — the dice are distinct, so (1,2,1) and (1,1,2) are two different outcomes.\nExam Trap: Counting unordered triples and multiplying by 3! overcounts every triple with a repeated value, so the numerator will not come out as 73.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q01": {
+      "id": "sa-p2-q01",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "For N = 2^4 × 3^4 × 7^2, how many divisors of N are multiples of 18 but not of 84?",
+      "answerText": "18",
+      "explanation": "Key Concept: N = 63504 = 2^4 × 3^4 × 7^2 has 75 divisors. Imposing a divisor of N is the same as fixing a minimum exponent for each prime, so each condition becomes a product of exponent choices.\nStep-by-Step Solution: Multiples of 18 among the divisors number 36. Of those, 18 are also multiples of 84. Subtracting, 36 − 18 = 18.\nShortcut: Count multiples of 18 and subtract multiples of lcm(18, 84) — the inclusion–exclusion step is a single subtraction here.\nExam Trap: Multiplying the two counts instead of subtracting the overlap counts divisors that are multiples of both 18 and 84, which is exactly what was excluded.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q02": {
+      "id": "sa-p2-q02",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many divisors of 2^7 × 3^5 × 7^2 are perfect squares?",
+      "answerText": "24",
+      "explanation": "Key Concept: A divisor is a perfect square exactly when every prime in it has an even exponent, so each exponent e offers the choices 0, 2, 4, … up to the largest even number ≤ e: ⌊e/2⌋ + 1 of them.\nStep-by-Step Solution: The exponents are 7, 5, 2. Each contributes its count of even choices, and the choices multiply: (⌊7/2⌋ + 1) × (⌊5/2⌋ + 1) × (⌊2/2⌋ + 1) = 24. Listing confirms 24 square divisors of 1524096.\nShortcut: Halve every exponent, add one to each, multiply — no listing.\nExam Trap: Using (e + 1) for each prime counts all divisors of N rather than only the square ones, which inflates the answer several times over.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q03": {
+      "id": "sa-p2-q03",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many three-digit numbers have exactly 12 divisors?",
+      "answerText": "92",
+      "explanation": "Key Concept: The divisor count of p^a·q^b·r^c is (a+1)(b+1)(c+1). A fixed count of 12 divisors therefore admits only the exponent patterns whose (a+1, b+1, …) multiply to 12.\nStep-by-Step Solution: Since 12 = 2^2 × 3^1, the admissible exponent shapes are p^0q^11, p^1q^5, p^2q^3, p^3q^2, p^5q^1. Assigning distinct primes and keeping the value three-digit leaves 92 numbers, from 108 to 996.\nShortcut: Factor the divisor count first, then count prime assignments per shape; never sweep 900 numbers in the exam.\nExam Trap: Counting exponent shapes and forgetting the three-digit range: shapes such as p^10 pass the divisor test but blow past 1000 for every prime.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q04": {
+      "id": "sa-p2-q04",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "The roots of x² − 9x + c = 0 are α and β. If α³ + β³ = 189, find c.",
+      "answerText": "20",
+      "explanation": "Key Concept: By Vieta, α + β = s and αβ = c. Every symmetric expression in the roots can be rewritten using only those two, so no root ever needs to be found.\nStep-by-Step Solution: Here α + β = 9 and αβ = c, so α³ + β³ equals (α + β)³ minus 3αβ(α + β), i.e. 9³ minus 27c. Setting that equal to 189 gives c = 20. Check: the discriminant 9² − 4(20) = 1 ≥ 0, so real roots exist.\nShortcut: Memorise the two symmetric identities and read c off in one substitution.\nExam Trap: Writing the roots as (s ± √(s²−4c))/2 and cubing both separately turns a one-line identity into a page of algebra.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q05": {
+      "id": "sa-p2-q05",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "A function f satisfies f(x + y) = f(x) + f(y) + 2xy for all real x and y, and f(1) = 6. Find f(9).",
+      "answerText": "126",
+      "explanation": "Key Concept: A relation of the form f(x+y) = f(x) + f(y) + 2xy is an additive function plus a quadratic correction. Subtracting the correction linearises it.\nStep-by-Step Solution: Put g(x) = f(x) − x². Then g(x+y) = g(x) + g(y), so g is linear through the origin: g(x) = kx with k = g(1) = f(1) − 1 = 5. Hence f(x) = x² + 5x and f(9) = 9² + 5·9 = 126.\nShortcut: Two substitutions (x = y = 1, then x = 2, y = 1) expose k without solving for f.\nExam Trap: Dropping the 2xy term treats f as linear and gives 6·9 = 54 instead of 126.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q06": {
+      "id": "sa-p2-q06",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "List the positive integers that are divisible by neither 4 nor 6, in increasing order. What is the 120th number in this list?",
+      "answerText": "179",
+      "explanation": "Key Concept: Deleting the multiples of 4 and of 6 leaves a pattern that repeats every lcm(4, 6) = 12 integers, because divisibility by 4 and 6 depends only on position within that block.\nStep-by-Step Solution: Of every 12 consecutive integers exactly 8 survive: 1, 2, 3, 5, 7, 9, 10, 11. Now 120 = 14 × 8 + 8, so the 120th survivor is 14 × 12 plus the 8th survivor of the next block, i.e. 168 + 11 = 179.\nShortcut: Count 8 survivors per 12 numbers and never list the sequence out.\nExam Trap: Using 4 × 6 = 24 as the period instead of lcm(4, 6) = 12 stretches the block and overestimates the term.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q07": {
+      "id": "sa-p2-q07",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "In a cyclic quadrilateral ABCD, ∠A : ∠B : ∠C = 1 : 2 : 3. Find ∠D in degrees.",
+      "answerText": "90",
+      "explanation": "Key Concept: In a cyclic quadrilateral opposite angles are supplementary, so ∠A + ∠C = 180° and ∠B + ∠D = 180°; all four angles together make 360°.\nStep-by-Step Solution: Write the angles as 1k, 2k, 3k. Then ∠A + ∠C = (1 + 3)k = 180°, so k = 45 and the three angles are 45°, 90°, 135°. Hence ∠D = 360° − (45° + 90° + 135°) = 90°.\nShortcut: Find k from the supplementary pair first, then subtract from 360° once.\nExam Trap: Using ∠A + ∠B = 180° instead of the opposite pair ∠A + ∠C = 180° — adjacent angles in a cyclic quadrilateral are not supplementary.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q08": {
+      "id": "sa-p2-q08",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "Each interior angle of a regular polygon measures 144°. How many diagonals does the polygon have?",
+      "answerText": "35",
+      "explanation": "Key Concept: Interior and exterior angles at a vertex are supplementary, and the exterior angles of any convex polygon add to 360°, so n = 360/exterior. Diagonals number n(n−3)/2.\nStep-by-Step Solution: The exterior angle is 180° − 144° = 36°, so n = 360/36 = 10. Diagonals = 10(10 − 3)/2 = 10 × 7/2 = 35.\nShortcut: Get n in one division, then use n(n−3)/2 — no need to compute the interior-angle sum.\nExam Trap: Using n(n−1)/2 counts all pairs of vertices, which includes the 10 sides as well as the 35 diagonals.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q09": {
+      "id": "sa-p2-q09",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "A triangle has vertices (1, 2), (7, 2) and (1, 9) in the coordinate plane. Find its area in square units.",
+      "answerText": "21",
+      "explanation": "Key Concept: The shoelace formula gives twice the area as |(x₂−x₁)(y₃−y₁) − (x₃−x₁)(y₂−y₁)|, so the area is half that determinant.\nStep-by-Step Solution: Shifting the first vertex to the origin and using the other two as vectors: (6, 0) and (0, 7). The determinant is (6)(7) − (0)(0) = 42 − 0 = 42. Area = 42/2 = 21.\nShortcut: Translate so one vertex sits at the origin first — the cross product then has two terms instead of six.\nExam Trap: Forgetting the factor ½ in the shoelace formula doubles the answer, which is why the key is 21 and not 42.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q10": {
+      "id": "sa-p2-q10",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "The difference between the compound interest and the simple interest on a sum at 8% per annum for 2 years is ₹64. Find the sum, in rupees.",
+      "answerText": "10000",
+      "explanation": "Key Concept: For two years the only difference comes from interest on the first year's interest, so CI − SI = P(r/100)².\nStep-by-Step Solution: P × (8/100)² = 64, i.e. P × 4/625 = 64, so P = 64 ÷ 4/625 = ₹10000.\nShortcut: For two years the gap is P(r/100)² exactly — no compounding series needed.\nExam Trap: using P × (8/100) instead of P × (8/100)² — the gap comes from interest on the first year's interest, so the rate is squared.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q11": {
+      "id": "sa-p2-q11",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "50 distinct positive integers are chosen, the largest of them being 120. The average of the largest 25 of them exceeds the average of the remaining 25 by exactly 40. What is the greatest possible value of the sum of all 50 integers?",
+      "answerText": "4400",
+      "explanation": "Key Concept: The total is 2k times the top-half average minus k times the gap, so maximising the total means maximising the average of the top half — the largest of the numbers caps it.\nStep-by-Step Solution: Let the top 25 average A, so the bottom 25 average A − 40 and the total is 25A + 25(A − 40) = 50A − 1000. The top 25 distinct values are at most 120, 119, …, 96, whose sum is 2700 and average 108. That forces the bottom average to 68, i.e. a bottom sum of 1700, achievable with 1, 2, 3, 4, 5, 51, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95. So the total is 2700 + 1700 = 4400.\nShortcut: Write the total in terms of the top average, then push the top half to the k largest admissible integers; the bottom half is then determined, not searched.\nExam Trap: Making the bottom half large as well: the gap of 40 fixes it once the top average is chosen, so raising the bottom average would break the stated difference.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q12": {
+      "id": "sa-p2-q12",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "In a 500 m race, Ashok beats Bipin by 200 m, and Bipin would have taken 20 more seconds to finish. In how many seconds does Ashok complete the race?",
+      "answerText": "30",
+      "explanation": "Key Concept: A lead measured in metres converts to a lead in seconds through the loser's speed: speed = metres ÷ seconds. Once Bipin's speed is known, every time in the race follows.\nStep-by-Step Solution: Bipin covers the last 200 m in 20 s, so his speed is 200/20 = 10 m/s. He needs 500 ÷ 10 = 50 s for the whole race. Ashok finishes when Bipin is 200 m short, which takes 300 ÷ 10 = 30 s.\nShortcut: Convert the lead to time once (20 s over 200 m), then scale to the distances actually run.\nExam Trap: Subtracting the lead in seconds from Bipin's time (50 − 20) double-counts the lead: Ashok stops where Bipin was, not where Bipin's clock stands.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q13": {
+      "id": "sa-p2-q13",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "2 fair 8-faced dice are rolled together. The probability that the sum shown is a prime number is p/q in lowest terms. Find p.",
+      "answerText": "23",
+      "explanation": "Key Concept: With dice the sample space is small and symmetric, so counting ordered outcomes is safer than trying to blend probabilities of overlapping events.\nStep-by-Step Solution: There are 8^2 = 64 ordered outcomes. The prime sums in range are 2, 3, 5, 7, 11, 13. Counting the ordered outcomes for each prime sum and adding gives p = 23 over q = 64.\nShortcut: Count ordered outcomes, not unordered ones — the dice are distinct, so (1,2,1) and (1,1,2) are two different outcomes.\nExam Trap: Counting unordered triples and multiplying by 3! overcounts every triple with a repeated value, so the numerator will not come out as 23.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q14": {
+      "id": "sa-p2-q14",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "How many ordered tuples of positive integers (x₁, x₂, …, x5) satisfy x₁ + x₂ + … + x5 = 15?",
+      "answerText": "1001",
+      "explanation": "Key Concept: Count the ways to distribute identical units into distinct boxes: write the total as a row of 1s and choose which of the gaps between them become the barriers.\nStep-by-Step Solution: The total 15 is a row of 15 units, with 14 gaps between them. Choosing 4 of those gaps as separators cuts the row into 5 positive parts, so the count is C(14, 4) = 1001.\nShortcut: Stars and bars in one line: C(n−1, k−1) = C(14, 4).\nExam Trap: Using C(19, 4) is the non-negative version; allowing zero adds the cases the question excludes.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p2-q15": {
+      "id": "sa-p2-q15",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "In a room 30 people have average height 158 cm. Another 15 people with average height 168 cm join them. What is the sum of the heights of all 45 people, in cm?",
+      "answerText": "7260",
+      "explanation": "Key Concept: An average carries a hidden total: a group of n with mean m holds a total of n·m. Totals add; averages do not.\nStep-by-Step Solution: First group total = 30 × 158 = 4740. Second group total = 15 × 168 = 2520. Combined total = 7260, and the combined mean is 7260/45 = 484/3 cm.\nShortcut: Multiply each mean by its count and add — never average the two averages.\nExam Trap: Averaging 158 and 168 gives 163, which ignores that the groups hold different numbers of people (30 against 15).",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q01": {
+      "id": "sa-p3-q01",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many three-digit numbers have exactly 18 divisors?",
+      "answerText": "17",
+      "explanation": "Key Concept: The divisor count of p^a·q^b·r^c is (a+1)(b+1)(c+1). A fixed count of 18 divisors therefore admits only the exponent patterns whose (a+1, b+1, …) multiply to 18.\nStep-by-Step Solution: Since 18 = 2^1 × 3^2, the admissible exponent shapes are p^0q^17, p^1q^8, p^2q^5, p^5q^2, p^8q^1. Assigning distinct primes and keeping the value three-digit leaves 17 numbers, from 180 to 980.\nShortcut: Factor the divisor count first, then count prime assignments per shape; never sweep 900 numbers in the exam.\nExam Trap: Counting exponent shapes and forgetting the three-digit range: shapes such as p^10 pass the divisor test but blow past 1000 for every prime.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q02": {
+      "id": "sa-p3-q02",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "Find the largest integer n for which 5^n divides 60! × 77! exactly.",
+      "answerText": "32",
+      "explanation": "Key Concept: The exponent of a prime p inside N! is Legendre's sum ⌊N/p⌋ + ⌊N/p²⌋ + ⌊N/p³⌋ + …, and exponents add when factorials are multiplied.\nStep-by-Step Solution: For 60! the exponent of 5 is ⌊60/5⌋ + ⌊60/5²⌋ + … = 14. For 77! it is 18. The exponent in the product is the sum, so n = 14 + 18 = 32.\nShortcut: Divide, keep dividing, add the quotients — two columns, one line of addition.\nExam Trap: Computing the exponent of 5 in (60 + 77)! instead of in 60! × 77! answers a different question: two factorials multiplied add their exponents, they do not combine their arguments.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q03": {
+      "id": "sa-p3-q03",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many divisors of 2^5 × 5^5 × 11^2 are perfect squares?",
+      "answerText": "18",
+      "explanation": "Key Concept: A divisor is a perfect square exactly when every prime in it has an even exponent, so each exponent e offers the choices 0, 2, 4, … up to the largest even number ≤ e: ⌊e/2⌋ + 1 of them.\nStep-by-Step Solution: The exponents are 5, 5, 2. Each contributes its count of even choices, and the choices multiply: (⌊5/2⌋ + 1) × (⌊5/2⌋ + 1) × (⌊2/2⌋ + 1) = 18. Listing confirms 18 square divisors of 12100000.\nShortcut: Halve every exponent, add one to each, multiply — no listing.\nExam Trap: Using (e + 1) for each prime counts all divisors of N rather than only the square ones, which inflates the answer several times over.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q04": {
+      "id": "sa-p3-q04",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "List the positive integers that are divisible by neither 2 nor 7, in increasing order. What is the 90th number in this list?",
+      "answerText": "209",
+      "explanation": "Key Concept: Deleting the multiples of 2 and of 7 leaves a pattern that repeats every lcm(2, 7) = 14 integers, because divisibility by 2 and 7 depends only on position within that block.\nStep-by-Step Solution: Of every 14 consecutive integers exactly 6 survive: 1, 3, 5, 9, 11, 13. Now 90 = 14 × 6 + 6, so the 90th survivor is 14 × 14 plus the 6th survivor of the next block, i.e. 196 + 13 = 209.\nShortcut: Count 6 survivors per 14 numbers and never list the sequence out.\nExam Trap: Counting survivors one number at a time, or using 1 − 1/2 − 1/7 without adding back the multiples of both, gives 2 × 7 − 7 − 2 survivors per block instead of the correct 6.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q05": {
+      "id": "sa-p3-q05",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "If log_4 x + log_16 x = 9, find x.",
+      "answerText": "4096",
+      "explanation": "Key Concept: Convert every logarithm to the smallest base present. Because log_(b^m) x = (log_b x)/m, each term is a known fraction of one unknown logarithm.\nStep-by-Step Solution: Write log_4 x = t. Then log_4 x = t, log_16 x = (1/2)·log_4 x, so the left side equals (3/2)t = 9, giving t = 6. Hence x = 4^6 = 4096.\nShortcut: Add the coefficients 3/2, divide 9 by that sum once, raise the base once.\nExam Trap: Reading log_8 x as 8·log_2 x (multiplying by the index instead of dividing) makes the coefficient too big and x absurdly small.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q06": {
+      "id": "sa-p3-q06",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "A function f satisfies f(x + y) = f(x) + f(y) + 2xy for all real x and y, and f(1) = 3. Find f(11).",
+      "answerText": "143",
+      "explanation": "Key Concept: A relation of the form f(x+y) = f(x) + f(y) + 2xy is an additive function plus a quadratic correction. Subtracting the correction linearises it.\nStep-by-Step Solution: Put g(x) = f(x) − x². Then g(x+y) = g(x) + g(y), so g is linear through the origin: g(x) = kx with k = g(1) = f(1) − 1 = 2. Hence f(x) = x² + 2x and f(11) = 11² + 2·11 = 143.\nShortcut: Two substitutions (x = y = 1, then x = 2, y = 1) expose k without solving for f.\nExam Trap: Dropping the 2xy term treats f as linear and gives 3·11 = 33 instead of 143.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q07": {
+      "id": "sa-p3-q07",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "A triangle has vertices (0, 0), (9, 0) and (0, 6) in the coordinate plane. Find its area in square units.",
+      "answerText": "27",
+      "explanation": "Key Concept: The shoelace formula gives twice the area as |(x₂−x₁)(y₃−y₁) − (x₃−x₁)(y₂−y₁)|, so the area is half that determinant.\nStep-by-Step Solution: Shifting the first vertex to the origin and using the other two as vectors: (9, 0) and (0, 6). The determinant is (9)(6) − (0)(0) = 54 − 0 = 54. Area = 54/2 = 27.\nShortcut: Translate so one vertex sits at the origin first — the cross product then has two terms instead of six.\nExam Trap: Forgetting the factor ½ in the shoelace formula doubles the answer, which is why the key is 27 and not 54.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q08": {
+      "id": "sa-p3-q08",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "There are 8 points on one straight line and 4 points on a line parallel to it, with no point shared. How many triangles have all three vertices among these points?",
+      "answerText": "160",
+      "explanation": "Key Concept: A triangle needs three non-collinear points, so it must take two points from one line and one from the other. Two points from the same line already supply the base.\nStep-by-Step Solution: Two from the first line, one from the second: C(8,2) × 4 = 28 × 4 = 112. One from the first, two from the second: 8 × C(4,2) = 8 × 6 = 48. Total 160.\nShortcut: C(a,2)·b + C(b,2)·a — the two mixed selections, added, never multiplied together.\nExam Trap: Choosing C(12,3) counts every triple, including the C(8,3) + C(4,3) collinear triples that form no triangle at all.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q09": {
+      "id": "sa-p3-q09",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "Each interior angle of a regular polygon measures 156°. How many diagonals does the polygon have?",
+      "answerText": "90",
+      "explanation": "Key Concept: Interior and exterior angles at a vertex are supplementary, and the exterior angles of any convex polygon add to 360°, so n = 360/exterior. Diagonals number n(n−3)/2.\nStep-by-Step Solution: The exterior angle is 180° − 156° = 24°, so n = 360/24 = 15. Diagonals = 15(15 − 3)/2 = 15 × 12/2 = 90.\nShortcut: Get n in one division, then use n(n−3)/2 — no need to compute the interior-angle sum.\nExam Trap: Using n(n−1)/2 counts all pairs of vertices, which includes the 15 sides as well as the 90 diagonals.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q10": {
+      "id": "sa-p3-q10",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "In a 600 m race, Ashok beats Bipin by 240 m, and Bipin would have taken 24 more seconds to finish. In how many seconds does Ashok complete the race?",
+      "answerText": "36",
+      "explanation": "Key Concept: A lead measured in metres converts to a lead in seconds through the loser's speed: speed = metres ÷ seconds. Once Bipin's speed is known, every time in the race follows.\nStep-by-Step Solution: Bipin covers the last 240 m in 24 s, so his speed is 240/24 = 10 m/s. He needs 600 ÷ 10 = 60 s for the whole race. Ashok finishes when Bipin is 240 m short, which takes 360 ÷ 10 = 36 s.\nShortcut: Convert the lead to time once (24 s over 240 m), then scale to the distances actually run.\nExam Trap: Subtracting the lead in seconds from Bipin's time (60 − 24) double-counts the lead: Ashok stops where Bipin was, not where Bipin's clock stands.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q11": {
+      "id": "sa-p3-q11",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "Aruna buys apples at ₹25 each and mangoes at ₹20 each. If she sells all the apples at 10% profit and all the mangoes at 20% loss, she makes neither profit nor loss. If instead she sells all the apples at 20% profit and all the mangoes at 20% loss, she makes a net gain of ₹100. How many apples does she buy?",
+      "answerText": "40",
+      "explanation": "Key Concept: Each scenario is one linear equation in the two counts. The break-even scenario fixes the ratio of the counts, and the second scenario then fixes their scale.\nStep-by-Step Solution: Per apple she gains 10% of ₹25 = ₹5/2; per mango she loses 20% of ₹20 = ₹4. Break-even gives 5/2a = 4m, so m = 5/8a. In the second scenario each apple contributes ₹5 and each mango −₹4, so 5a − 4m = 100. Substituting m = 5/8a gives 5/2a = 100, hence a = 40 and m = 25.\nShortcut: Read the ratio off the break-even line first, then substitute once into the second line — two equations, two unknowns, no trial and error.\nExam Trap: Adding the percentages directly, as if ₹25 and ₹20 were equal: profits are computed on the cost price of each commodity, so equal counts rarely cancel equal percentages.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q12": {
+      "id": "sa-p3-q12",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "50 distinct positive integers are chosen, the largest of them being 110. The average of the largest 25 of them exceeds the average of the remaining 25 by exactly 60. What is the greatest possible value of the sum of all 50 integers?",
+      "answerText": "3400",
+      "explanation": "Key Concept: The total is 2k times the top-half average minus k times the gap, so maximising the total means maximising the average of the top half — the largest of the numbers caps it.\nStep-by-Step Solution: Let the top 25 average A, so the bottom 25 average A − 60 and the total is 25A + 25(A − 60) = 50A − 1500. The top 25 distinct values are at most 110, 109, …, 86, whose sum is 2450 and average 98. That forces the bottom average to 38, i.e. a bottom sum of 950, achievable with 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 40, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85. So the total is 2450 + 950 = 3400.\nShortcut: Write the total in terms of the top average, then push the top half to the k largest admissible integers; the bottom half is then determined, not searched.\nExam Trap: Making the bottom half large as well: the gap of 60 fixes it once the top average is chosen, so raising the bottom average would break the stated difference.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q13": {
+      "id": "sa-p3-q13",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "In a room 25 people have average height 164 cm. Another 10 people with average height 175 cm join them. What is the sum of the heights of all 35 people, in cm?",
+      "answerText": "5850",
+      "explanation": "Key Concept: An average carries a hidden total: a group of n with mean m holds a total of n·m. Totals add; averages do not.\nStep-by-Step Solution: First group total = 25 × 164 = 4100. Second group total = 10 × 175 = 1750. Combined total = 5850, and the combined mean is 5850/35 = 1170/7 cm.\nShortcut: Multiply each mean by its count and add — never average the two averages.\nExam Trap: Averaging 164 and 175 gives 339/2, which ignores that the groups hold different numbers of people (25 against 10).",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q14": {
+      "id": "sa-p3-q14",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "Let A be the 2 × 2 matrix with a₁₂ = 2 and all other entries zero. The matrix (I + A)^13 has a₁₂ = k. Find k.",
+      "answerText": "26",
+      "explanation": "Key Concept: A² = 0 for this nilpotent A, so the binomial expansion of (I + A)^n terminates after two terms: (I + A)^n = I + nA.\nStep-by-Step Solution: A = [[0, 2], [0, 0]] and A² = 0. Hence (I + A)^13 = I + 13A, whose upper-right entry is 13 × 2 = 26.\nShortcut: Nilpotent means the binomial series is finite — read the coefficient off as n × a₁₂.\nExam Trap: Expanding all 13 factors term by term is unnecessary and usually drops the A² = 0 fact, which is what makes the entries collapse.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p3-q15": {
+      "id": "sa-p3-q15",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "How many ordered tuples of positive integers (x₁, x₂, …, x3) satisfy x₁ + x₂ + … + x3 = 12?",
+      "answerText": "55",
+      "explanation": "Key Concept: Count the ways to distribute identical units into distinct boxes: write the total as a row of 1s and choose which of the gaps between them become the barriers.\nStep-by-Step Solution: The total 12 is a row of 12 units, with 11 gaps between them. Choosing 2 of those gaps as separators cuts the row into 3 positive parts, so the count is C(11, 2) = 55.\nShortcut: Stars and bars in one line: C(n−1, k−1) = C(11, 2).\nExam Trap: Using C(14, 2) is the non-negative version; allowing zero adds the cases the question excludes.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q01": {
+      "id": "sa-p4-q01",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "Find the remainder when 7^60 + 11^60 is divided by 9.",
+      "answerText": "2",
+      "explanation": "Key Concept: Reduce each power modulo the divisor before adding: aⁿ + bⁿ (mod m) is (a mod m)ⁿ + (b mod m)ⁿ reduced again mod m.\nStep-by-Step Solution: 7^60 mod 9 = 1 and 11^60 mod 9 = 1. Adding gives 2, which leaves a remainder of 2 on division by 9.\nShortcut: Use Fermat's little theorem to fold the exponent down to e mod (m−1) before squaring, then add the two reduced residues.\nExam Trap: Reducing only one of the two powers, or reducing after adding the unreduced values, loses the residue: both powers must be reduced first and the sum reduced again.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q02": {
+      "id": "sa-p4-q02",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many divisors of 3^6 × 2^4 × 5^4 are perfect squares?",
+      "answerText": "36",
+      "explanation": "Key Concept: A divisor is a perfect square exactly when every prime in it has an even exponent, so each exponent e offers the choices 0, 2, 4, … up to the largest even number ≤ e: ⌊e/2⌋ + 1 of them.\nStep-by-Step Solution: The exponents are 6, 4, 4. Each contributes its count of even choices, and the choices multiply: (⌊6/2⌋ + 1) × (⌊4/2⌋ + 1) × (⌊4/2⌋ + 1) = 36. Listing confirms 36 square divisors of 7290000.\nShortcut: Halve every exponent, add one to each, multiply — no listing.\nExam Trap: Using (e + 1) for each prime counts all divisors of N rather than only the square ones, which inflates the answer several times over.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q03": {
+      "id": "sa-p4-q03",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "For N = 3^5 × 2^5 × 7, how many divisors of N are multiples of 24 but not of 108?",
+      "answerText": "12",
+      "explanation": "Key Concept: N = 54432 = 3^5 × 2^5 × 7 has 72 divisors. Imposing a divisor of N is the same as fixing a minimum exponent for each prime, so each condition becomes a product of exponent choices.\nStep-by-Step Solution: Multiples of 24 among the divisors number 30. Of those, 18 are also multiples of 108. Subtracting, 30 − 18 = 12.\nShortcut: Count multiples of 24 and subtract multiples of lcm(24, 108) — the inclusion–exclusion step is a single subtraction here.\nExam Trap: Multiplying the two counts instead of subtracting the overlap counts divisors that are multiples of both 24 and 108, which is exactly what was excluded.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q04": {
+      "id": "sa-p4-q04",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "The 2nd, 6th and 18th terms of an arithmetic progression are three distinct consecutive terms of a geometric progression. The next term of that geometric progression equals some term of the arithmetic progression. Which term number?",
+      "answerText": "54",
+      "explanation": "Key Concept: Three numbers u, v, w are consecutive terms of a geometric progression exactly when v² = uw. Writing each as a + (m−1)d turns that into a linear equation in a/d.\nStep-by-Step Solution: Let t = a/d. The condition (t+5)² = (t+1)(t+17) expands and the t² cancels, leaving -8t = -8, so t = 1. Taking d = 1 gives a = 1 and the AP 1, 2, 3, …, whose 2nd, 6th and 18th terms are 2, 6, 18. Their common ratio is 3, so the next GP term is 3 × 18 = 54. That value equals the AP term A_n, and A_n = 1 + (n−1)1 gives n = 54.\nShortcut: Cancel t² immediately — that is what keeps the equation linear and the problem two lines long.\nExam Trap: Answering 18 + 1 (the next index) instead of locating the actual value: the next GP term is 3 times the third, which jumps far ahead in the AP.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q05": {
+      "id": "sa-p4-q05",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "A function f satisfies f(x + y) = f(x) + f(y) + 2xy for all real x and y, and f(1) = 7. Find f(8).",
+      "answerText": "112",
+      "explanation": "Key Concept: A relation of the form f(x+y) = f(x) + f(y) + 2xy is an additive function plus a quadratic correction. Subtracting the correction linearises it.\nStep-by-Step Solution: Put g(x) = f(x) − x². Then g(x+y) = g(x) + g(y), so g is linear through the origin: g(x) = kx with k = g(1) = f(1) − 1 = 6. Hence f(x) = x² + 6x and f(8) = 8² + 6·8 = 112.\nShortcut: Two substitutions (x = y = 1, then x = 2, y = 1) expose k without solving for f.\nExam Trap: Dropping the 2xy term treats f as linear and gives 7·8 = 56 instead of 112.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q06": {
+      "id": "sa-p4-q06",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "The roots of x² − 13x + c = 0 are α and β. If α³ + β³ = 559, find c.",
+      "answerText": "42",
+      "explanation": "Key Concept: By Vieta, α + β = s and αβ = c. Every symmetric expression in the roots can be rewritten using only those two, so no root ever needs to be found.\nStep-by-Step Solution: Here α + β = 13 and αβ = c, so α³ + β³ equals (α + β)³ minus 3αβ(α + β), i.e. 13³ minus 39c. Setting that equal to 559 gives c = 42. Check: the discriminant 13² − 4(42) = 1 ≥ 0, so real roots exist.\nShortcut: Memorise the two symmetric identities and read c off in one substitution.\nExam Trap: Writing the roots as (s ± √(s²−4c))/2 and cubing both separately turns a one-line identity into a page of algebra.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q07": {
+      "id": "sa-p4-q07",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "A right-angled triangle has legs 9 cm and 40 cm. Its incircle has area kπ cm². Find k.",
+      "answerText": "16",
+      "explanation": "Key Concept: For a right triangle the inradius is r = (a + b − c)/2, where c is the hypotenuse. The incircle area is πr², so k = r².\nStep-by-Step Solution: The hypotenuse is √(9² + 40²) = √1681 = 41. Then r = (9 + 40 − 41)/2 = 4. So the area is π·4² = 16π, giving k = 16.\nShortcut: Right triangles also give r = (a + b − c)/2 directly and area = r·s — pick whichever you remember, both avoid solving for the touch points.\nExam Trap: Using the circumradius c/2 = 41/2 instead of the inradius confuses the circle inside the triangle with the one through its vertices.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q08": {
+      "id": "sa-p4-q08",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "Each interior angle of a regular polygon measures 140°. How many diagonals does the polygon have?",
+      "answerText": "27",
+      "explanation": "Key Concept: Interior and exterior angles at a vertex are supplementary, and the exterior angles of any convex polygon add to 360°, so n = 360/exterior. Diagonals number n(n−3)/2.\nStep-by-Step Solution: The exterior angle is 180° − 140° = 40°, so n = 360/40 = 9. Diagonals = 9(9 − 3)/2 = 9 × 6/2 = 27.\nShortcut: Get n in one division, then use n(n−3)/2 — no need to compute the interior-angle sum.\nExam Trap: Using n(n−1)/2 counts all pairs of vertices, which includes the 9 sides as well as the 27 diagonals.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q09": {
+      "id": "sa-p4-q09",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "In a cyclic quadrilateral ABCD, ∠A : ∠B : ∠C = 2 : 5 : 7. Find ∠D in degrees.",
+      "answerText": "80",
+      "explanation": "Key Concept: In a cyclic quadrilateral opposite angles are supplementary, so ∠A + ∠C = 180° and ∠B + ∠D = 180°; all four angles together make 360°.\nStep-by-Step Solution: Write the angles as 2k, 5k, 7k. Then ∠A + ∠C = (2 + 7)k = 180°, so k = 20 and the three angles are 40°, 100°, 140°. Hence ∠D = 360° − (40° + 100° + 140°) = 80°.\nShortcut: Find k from the supplementary pair first, then subtract from 360° once.\nExam Trap: Using ∠A + ∠B = 180° instead of the opposite pair ∠A + ∠C = 180° — adjacent angles in a cyclic quadrilateral are not supplementary.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q10": {
+      "id": "sa-p4-q10",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "A and B together finish a task in 4 days, B and C in 21 days, and A and C in 28 days. In how many days will all three working together finish it?",
+      "answerText": "6",
+      "explanation": "Key Concept: Rates add: (A+B) + (B+C) + (A+C) = 2(A+B+C). So the rate of all three is half the sum of the three pair rates.\nStep-by-Step Solution: The pair rates are 1/4, 1/21 and 1/28, which total 1/3. Half of that, 1/6, is the rate of A + B + C, so the work takes 1 ÷ 1/6 = 6 days.\nShortcut: Add the three pair efficiencies and halve — one addition and one division.\nExam Trap: Taking the harmonic mean of the three pair times answers a different question and gives a time that no combination of the workers can achieve.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q11": {
+      "id": "sa-p4-q11",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "40 distinct positive integers are chosen, the largest of them being 140. The average of the largest 20 of them exceeds the average of the remaining 20 by exactly 30. What is the greatest possible value of the sum of all 40 integers?",
+      "answerText": "4620",
+      "explanation": "Key Concept: The total is 2k times the top-half average minus k times the gap, so maximising the total means maximising the average of the top half — the largest of the numbers caps it.\nStep-by-Step Solution: Let the top 20 average A, so the bottom 20 average A − 30 and the total is 20A + 20(A − 30) = 40A − 600. The top 20 distinct values are at most 140, 139, …, 121, whose sum is 2610 and average 261/2. That forces the bottom average to 201/2, i.e. a bottom sum of 2010, achievable with 1, 2, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120. So the total is 2610 + 2010 = 4620.\nShortcut: Write the total in terms of the top average, then push the top half to the k largest admissible integers; the bottom half is then determined, not searched.\nExam Trap: Making the bottom half large as well: the gap of 30 fixes it once the top average is chosen, so raising the bottom average would break the stated difference.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q12": {
+      "id": "sa-p4-q12",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "The difference between the compound interest and the simple interest on a sum at 15% per annum for 2 years is ₹90. Find the sum, in rupees.",
+      "answerText": "4000",
+      "explanation": "Key Concept: For two years the only difference comes from interest on the first year's interest, so CI − SI = P(r/100)².\nStep-by-Step Solution: P × (15/100)² = 90, i.e. P × 9/400 = 90, so P = 90 ÷ 9/400 = ₹4000.\nShortcut: For two years the gap is P(r/100)² exactly — no compounding series needed.\nExam Trap: using P × (15/100) instead of P × (15/100)² — the gap comes from interest on the first year's interest, so the rate is squared.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q13": {
+      "id": "sa-p4-q13",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "In how many ways can the letters of the word TRIANGLE be arranged so that no two vowels are adjacent? (Identical letters are not distinguished.)",
+      "answerText": "14400",
+      "explanation": "Key Concept: Place the consonants first, which creates gaps between and around them, then choose among those gaps for the vowels. Identical letters must be divided out.\nStep-by-Step Solution: TRIANGLE has 8 letters with 5 consonants and 3 vowels, and the letter counts are A×1, E×1, G×1, I×1, L×1, N×1, R×1, T×1. Arranging the consonants opens 6 gaps, and the vowels fill 3 distinct gaps. Counting with the repeated letters divided out (of 40320 distinguishable arrangements in total) leaves 14400.\nShortcut: Consonants first, then distribute the vowels into the gaps — and divide by the factorials of the repeated letters.\nExam Trap: Treating identical letters as distinct, or allowing the vowels to share one gap, both give counts that are not multiples of the correct answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q14": {
+      "id": "sa-p4-q14",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "How many ordered tuples of positive integers (x₁, x₂, …, x6) satisfy x₁ + x₂ + … + x6 = 25?",
+      "answerText": "42504",
+      "explanation": "Key Concept: Count the ways to distribute identical units into distinct boxes: write the total as a row of 1s and choose which of the gaps between them become the barriers.\nStep-by-Step Solution: The total 25 is a row of 25 units, with 24 gaps between them. Choosing 5 of those gaps as separators cuts the row into 6 positive parts, so the count is C(24, 5) = 42504.\nShortcut: Stars and bars in one line: C(n−1, k−1) = C(24, 5).\nExam Trap: Using C(30, 5) is the non-negative version; allowing zero adds the cases the question excludes.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p4-q15": {
+      "id": "sa-p4-q15",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "2 fair 12-faced dice are rolled together. The probability that the sum shown is a prime number is p/q in lowest terms. Find p.",
+      "answerText": "51",
+      "explanation": "Key Concept: With dice the sample space is small and symmetric, so counting ordered outcomes is safer than trying to blend probabilities of overlapping events.\nStep-by-Step Solution: There are 12^2 = 144 ordered outcomes. The prime sums in range are 2, 3, 5, 7, 11, 13, 17, 19, 23. Counting the ordered outcomes for each prime sum and adding gives p = 51 over q = 144.\nShortcut: Count ordered outcomes, not unordered ones — the dice are distinct, so (1,2,1) and (1,1,2) are two different outcomes.\nExam Trap: Counting unordered triples and multiplying by 3! overcounts every triple with a repeated value, so the numerator will not come out as 51.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q01": {
+      "id": "sa-p5-q01",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "Find the largest integer n for which 3^n divides 44! × 85! exactly.",
+      "answerText": "60",
+      "explanation": "Key Concept: The exponent of a prime p inside N! is Legendre's sum ⌊N/p⌋ + ⌊N/p²⌋ + ⌊N/p³⌋ + …, and exponents add when factorials are multiplied.\nStep-by-Step Solution: For 44! the exponent of 3 is ⌊44/3⌋ + ⌊44/3²⌋ + … = 19. For 85! it is 41. The exponent in the product is the sum, so n = 19 + 41 = 60.\nShortcut: Divide, keep dividing, add the quotients — two columns, one line of addition.\nExam Trap: Computing the exponent of 3 in (44 + 85)! instead of in 44! × 85! answers a different question: two factorials multiplied add their exponents, they do not combine their arguments.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q02": {
+      "id": "sa-p5-q02",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many three-digit numbers have exactly 9 divisors?",
+      "answerText": "7",
+      "explanation": "Key Concept: The divisor count of p^a·q^b·r^c is (a+1)(b+1)(c+1). A fixed count of 9 divisors therefore admits only the exponent patterns whose (a+1, b+1, …) multiply to 9.\nStep-by-Step Solution: Since 9 = 3^2, the admissible exponent shapes are p^0q^8, p^2q^2. Assigning distinct primes and keeping the value three-digit leaves 7 numbers, from 100 to 676.\nShortcut: Factor the divisor count first, then count prime assignments per shape; never sweep 900 numbers in the exam.\nExam Trap: Counting exponent shapes and forgetting the three-digit range: shapes such as p^10 pass the divisor test but blow past 1000 for every prime.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q03": {
+      "id": "sa-p5-q03",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "Find the remainder when 4^101 + 9^101 is divided by 17.",
+      "answerText": "12",
+      "explanation": "Key Concept: Reduce each power modulo the divisor before adding: aⁿ + bⁿ (mod m) is (a mod m)ⁿ + (b mod m)ⁿ reduced again mod m.\nStep-by-Step Solution: 4^101 mod 17 = 4 and 9^101 mod 17 = 8. Adding gives 12, which leaves a remainder of 12 on division by 17.\nShortcut: Use Fermat's little theorem to fold the exponent down to e mod (m−1) before squaring, then add the two reduced residues.\nExam Trap: Reducing only one of the two powers, or reducing after adding the unreduced values, loses the residue: both powers must be reduced first and the sum reduced again.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q04": {
+      "id": "sa-p5-q04",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "If log_3 x + log_27 x = 4, find x.",
+      "answerText": "27",
+      "explanation": "Key Concept: Convert every logarithm to the smallest base present. Because log_(b^m) x = (log_b x)/m, each term is a known fraction of one unknown logarithm.\nStep-by-Step Solution: Write log_3 x = t. Then log_3 x = t, log_27 x = (1/3)·log_3 x, so the left side equals (4/3)t = 4, giving t = 3. Hence x = 3^3 = 27.\nShortcut: Add the coefficients 4/3, divide 4 by that sum once, raise the base once.\nExam Trap: Reading log_8 x as 8·log_2 x (multiplying by the index instead of dividing) makes the coefficient too big and x absurdly small.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q05": {
+      "id": "sa-p5-q05",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "List the positive integers that are divisible by neither 3 nor 7, in increasing order. What is the 150th number in this list?",
+      "answerText": "262",
+      "explanation": "Key Concept: Deleting the multiples of 3 and of 7 leaves a pattern that repeats every lcm(3, 7) = 21 integers, because divisibility by 3 and 7 depends only on position within that block.\nStep-by-Step Solution: Of every 21 consecutive integers exactly 12 survive: 1, 2, 4, 5, 8, 10, 11, 13, 16, 17, 19, 20. Now 150 = 12 × 12 + 6, so the 150th survivor is 12 × 21 plus the 6th survivor of the next block, i.e. 252 + 10 = 262.\nShortcut: Count 12 survivors per 21 numbers and never list the sequence out.\nExam Trap: Counting survivors one number at a time, or using 1 − 1/3 − 1/7 without adding back the multiples of both, gives 3 × 7 − 7 − 3 survivors per block instead of the correct 12.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q06": {
+      "id": "sa-p5-q06",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "The 2nd, 6th and 24th terms of an arithmetic progression are three distinct consecutive terms of a geometric progression. The next term of that geometric progression equals some term of the arithmetic progression. Which term number?",
+      "answerText": "105",
+      "explanation": "Key Concept: Three numbers u, v, w are consecutive terms of a geometric progression exactly when v² = uw. Writing each as a + (m−1)d turns that into a linear equation in a/d.\nStep-by-Step Solution: Let t = a/d. The condition (t+5)² = (t+1)(t+23) expands and the t² cancels, leaving -14t = -2, so t = 1/7. Taking d = 7 gives a = 1 and the AP 1, 8, 15, …, whose 2nd, 6th and 24th terms are 8, 36, 162. Their common ratio is 9/2, so the next GP term is 9/2 × 162 = 729. That value equals the AP term A_n, and A_n = 1 + (n−1)7 gives n = 105.\nShortcut: Cancel t² immediately — that is what keeps the equation linear and the problem two lines long.\nExam Trap: Answering 24 + 1 (the next index) instead of locating the actual value: the next GP term is 9/2 times the third, which jumps far ahead in the AP.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q07": {
+      "id": "sa-p5-q07",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "There are 6 points on one straight line and 10 points on a line parallel to it, with no point shared. How many triangles have all three vertices among these points?",
+      "answerText": "420",
+      "explanation": "Key Concept: A triangle needs three non-collinear points, so it must take two points from one line and one from the other. Two points from the same line already supply the base.\nStep-by-Step Solution: Two from the first line, one from the second: C(6,2) × 10 = 15 × 10 = 150. One from the first, two from the second: 6 × C(10,2) = 6 × 45 = 270. Total 420.\nShortcut: C(a,2)·b + C(b,2)·a — the two mixed selections, added, never multiplied together.\nExam Trap: Choosing C(16,3) counts every triple, including the C(6,3) + C(10,3) collinear triples that form no triangle at all.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q08": {
+      "id": "sa-p5-q08",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "A triangle has vertices (0, 0), (10, 0) and (0, 6) in the coordinate plane. Find its area in square units.",
+      "answerText": "30",
+      "explanation": "Key Concept: The shoelace formula gives twice the area as |(x₂−x₁)(y₃−y₁) − (x₃−x₁)(y₂−y₁)|, so the area is half that determinant.\nStep-by-Step Solution: Shifting the first vertex to the origin and using the other two as vectors: (10, 0) and (0, 6). The determinant is (10)(6) − (0)(0) = 60 − 0 = 60. Area = 60/2 = 30.\nShortcut: Translate so one vertex sits at the origin first — the cross product then has two terms instead of six.\nExam Trap: Forgetting the factor ½ in the shoelace formula doubles the answer, which is why the key is 30 and not 60.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q09": {
+      "id": "sa-p5-q09",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "A right-angled triangle has legs 20 cm and 21 cm. Its incircle has area kπ cm². Find k.",
+      "answerText": "36",
+      "explanation": "Key Concept: For a right triangle the inradius is r = (a + b − c)/2, where c is the hypotenuse. The incircle area is πr², so k = r².\nStep-by-Step Solution: The hypotenuse is √(20² + 21²) = √841 = 29. Then r = (20 + 21 − 29)/2 = 6. So the area is π·6² = 36π, giving k = 36.\nShortcut: Right triangles also give r = (a + b − c)/2 directly and area = r·s — pick whichever you remember, both avoid solving for the touch points.\nExam Trap: Using the circumradius c/2 = 29/2 instead of the inradius confuses the circle inside the triangle with the one through its vertices.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q10": {
+      "id": "sa-p5-q10",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "Aruna buys apples at ₹12 each and mangoes at ₹15 each. If she sells all the apples at 25% profit and all the mangoes at 10% loss, she makes neither profit nor loss. If instead she sells all the apples at 25% profit and all the mangoes at 10% profit, she makes a net gain of ₹150. How many apples does she buy?",
+      "answerText": "25",
+      "explanation": "Key Concept: Each scenario is one linear equation in the two counts. The break-even scenario fixes the ratio of the counts, and the second scenario then fixes their scale.\nStep-by-Step Solution: Per apple she gains 25% of ₹12 = ₹3; per mango she loses 10% of ₹15 = ₹3/2. Break-even gives 3a = 3/2m, so m = 2a. In the second scenario each apple contributes ₹3 and each mango ₹3/2, so 3a + 3/2m = 150. Substituting m = 2a gives 6a = 150, hence a = 25 and m = 50.\nShortcut: Read the ratio off the break-even line first, then substitute once into the second line — two equations, two unknowns, no trial and error.\nExam Trap: Adding the percentages directly, as if ₹12 and ₹15 were equal: profits are computed on the cost price of each commodity, so equal counts rarely cancel equal percentages.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q11": {
+      "id": "sa-p5-q11",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "In a 800 m race, Ashok beats Bipin by 320 m, and Bipin would have taken 16 more seconds to finish. In how many seconds does Ashok complete the race?",
+      "answerText": "24",
+      "explanation": "Key Concept: A lead measured in metres converts to a lead in seconds through the loser's speed: speed = metres ÷ seconds. Once Bipin's speed is known, every time in the race follows.\nStep-by-Step Solution: Bipin covers the last 320 m in 16 s, so his speed is 320/16 = 20 m/s. He needs 800 ÷ 20 = 40 s for the whole race. Ashok finishes when Bipin is 320 m short, which takes 480 ÷ 20 = 24 s.\nShortcut: Convert the lead to time once (16 s over 320 m), then scale to the distances actually run.\nExam Trap: Subtracting the lead in seconds from Bipin's time (40 − 16) double-counts the lead: Ashok stops where Bipin was, not where Bipin's clock stands.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q12": {
+      "id": "sa-p5-q12",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "A and B together finish a task in 6 days, B and C in 20 days, and A and C in 30 days. In how many days will all three working together finish it?",
+      "answerText": "8",
+      "explanation": "Key Concept: Rates add: (A+B) + (B+C) + (A+C) = 2(A+B+C). So the rate of all three is half the sum of the three pair rates.\nStep-by-Step Solution: The pair rates are 1/6, 1/20 and 1/30, which total 1/4. Half of that, 1/8, is the rate of A + B + C, so the work takes 1 ÷ 1/8 = 8 days.\nShortcut: Add the three pair efficiencies and halve — one addition and one division.\nExam Trap: Taking the harmonic mean of the three pair times answers a different question and gives a time that no combination of the workers can achieve.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q13": {
+      "id": "sa-p5-q13",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "Let A be the 2 × 2 matrix with a₁₂ = 6 and all other entries zero. The matrix (I + A)^12 has a₁₂ = k. Find k.",
+      "answerText": "72",
+      "explanation": "Key Concept: A² = 0 for this nilpotent A, so the binomial expansion of (I + A)^n terminates after two terms: (I + A)^n = I + nA.\nStep-by-Step Solution: A = [[0, 6], [0, 0]] and A² = 0. Hence (I + A)^12 = I + 12A, whose upper-right entry is 12 × 6 = 72.\nShortcut: Nilpotent means the binomial series is finite — read the coefficient off as n × a₁₂.\nExam Trap: Expanding all 12 factors term by term is unnecessary and usually drops the A² = 0 fact, which is what makes the entries collapse.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q14": {
+      "id": "sa-p5-q14",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "In a room 36 people have average height 162 cm. Another 24 people with average height 171 cm join them. What is the sum of the heights of all 60 people, in cm?",
+      "answerText": "9936",
+      "explanation": "Key Concept: An average carries a hidden total: a group of n with mean m holds a total of n·m. Totals add; averages do not.\nStep-by-Step Solution: First group total = 36 × 162 = 5832. Second group total = 24 × 171 = 4104. Combined total = 9936, and the combined mean is 9936/60 = 828/5 cm.\nShortcut: Multiply each mean by its count and add — never average the two averages.\nExam Trap: Averaging 162 and 171 gives 333/2, which ignores that the groups hold different numbers of people (36 against 24).",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p5-q15": {
+      "id": "sa-p5-q15",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "In how many ways can the letters of the word PRACTICE be arranged so that no two vowels are adjacent? (Identical letters are not distinguished.)",
+      "answerText": "7200",
+      "explanation": "Key Concept: Place the consonants first, which creates gaps between and around them, then choose among those gaps for the vowels. Identical letters must be divided out.\nStep-by-Step Solution: PRACTICE has 8 letters with 5 consonants and 3 vowels, and the letter counts are A×1, C×2, E×1, I×1, P×1, R×1, T×1. Arranging the consonants opens 6 gaps, and the vowels fill 3 distinct gaps. Counting with the repeated letters divided out (of 20160 distinguishable arrangements in total) leaves 7200.\nShortcut: Consonants first, then distribute the vowels into the gaps — and divide by the factorials of the repeated letters.\nExam Trap: Treating identical letters as distinct, or allowing the vowels to share one gap, both give counts that are not multiples of the correct answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q01": {
+      "id": "sa-p6-q01",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "How many divisors of 2^7 × 3^6 × 11^2 are perfect squares?",
+      "answerText": "32",
+      "explanation": "Key Concept: A divisor is a perfect square exactly when every prime in it has an even exponent, so each exponent e offers the choices 0, 2, 4, … up to the largest even number ≤ e: ⌊e/2⌋ + 1 of them.\nStep-by-Step Solution: The exponents are 7, 6, 2. Each contributes its count of even choices, and the choices multiply: (⌊7/2⌋ + 1) × (⌊6/2⌋ + 1) × (⌊2/2⌋ + 1) = 32. Listing confirms 32 square divisors of 11290752.\nShortcut: Halve every exponent, add one to each, multiply — no listing.\nExam Trap: Using (e + 1) for each prime counts all divisors of N rather than only the square ones, which inflates the answer several times over.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q02": {
+      "id": "sa-p6-q02",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "For N = 2^3 × 3^5 × 5^3, how many divisors of N are multiples of 30 but not of 150?",
+      "answerText": "15",
+      "explanation": "Key Concept: N = 243000 = 2^3 × 3^5 × 5^3 has 96 divisors. Imposing a divisor of N is the same as fixing a minimum exponent for each prime, so each condition becomes a product of exponent choices.\nStep-by-Step Solution: Multiples of 30 among the divisors number 45. Of those, 30 are also multiples of 150. Subtracting, 45 − 30 = 15.\nShortcut: Count multiples of 30 and subtract multiples of lcm(30, 150) — the inclusion–exclusion step is a single subtraction here.\nExam Trap: Multiplying the two counts instead of subtracting the overlap counts divisors that are multiples of both 30 and 150, which is exactly what was excluded.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q03": {
+      "id": "sa-p6-q03",
+      "topic": "Number System",
+      "qtype": "sa",
+      "prompt": "Find the largest integer n for which 7^n divides 30! × 49! exactly.",
+      "answerText": "12",
+      "explanation": "Key Concept: The exponent of a prime p inside N! is Legendre's sum ⌊N/p⌋ + ⌊N/p²⌋ + ⌊N/p³⌋ + …, and exponents add when factorials are multiplied.\nStep-by-Step Solution: For 30! the exponent of 7 is ⌊30/7⌋ + ⌊30/7²⌋ + … = 4. For 49! it is 8. The exponent in the product is the sum, so n = 4 + 8 = 12.\nShortcut: Divide, keep dividing, add the quotients — two columns, one line of addition.\nExam Trap: Computing the exponent of 7 in (30 + 49)! instead of in 30! × 49! answers a different question: two factorials multiplied add their exponents, they do not combine their arguments.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q04": {
+      "id": "sa-p6-q04",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "A function f satisfies f(x + y) = f(x) + f(y) + 2xy for all real x and y, and f(1) = 8. Find f(10).",
+      "answerText": "170",
+      "explanation": "Key Concept: A relation of the form f(x+y) = f(x) + f(y) + 2xy is an additive function plus a quadratic correction. Subtracting the correction linearises it.\nStep-by-Step Solution: Put g(x) = f(x) − x². Then g(x+y) = g(x) + g(y), so g is linear through the origin: g(x) = kx with k = g(1) = f(1) − 1 = 7. Hence f(x) = x² + 7x and f(10) = 10² + 7·10 = 170.\nShortcut: Two substitutions (x = y = 1, then x = 2, y = 1) expose k without solving for f.\nExam Trap: Dropping the 2xy term treats f as linear and gives 8·10 = 80 instead of 170.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q05": {
+      "id": "sa-p6-q05",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "The roots of x² − 15x + c = 0 are α and β. If α³ + β³ = 855, find c.",
+      "answerText": "56",
+      "explanation": "Key Concept: By Vieta, α + β = s and αβ = c. Every symmetric expression in the roots can be rewritten using only those two, so no root ever needs to be found.\nStep-by-Step Solution: Here α + β = 15 and αβ = c, so α³ + β³ equals (α + β)³ minus 3αβ(α + β), i.e. 15³ minus 45c. Setting that equal to 855 gives c = 56. Check: the discriminant 15² − 4(56) = 1 ≥ 0, so real roots exist.\nShortcut: Memorise the two symmetric identities and read c off in one substitution.\nExam Trap: Writing the roots as (s ± √(s²−4c))/2 and cubing both separately turns a one-line identity into a page of algebra.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q06": {
+      "id": "sa-p6-q06",
+      "topic": "Algebra",
+      "qtype": "sa",
+      "prompt": "If log_5 x + log_25 x + log_125 x = 11, find x.",
+      "answerText": "15625",
+      "explanation": "Key Concept: Convert every logarithm to the smallest base present. Because log_(b^m) x = (log_b x)/m, each term is a known fraction of one unknown logarithm.\nStep-by-Step Solution: Write log_5 x = t. Then log_5 x = t, log_25 x = (1/2)·log_5 x, log_125 x = (1/3)·log_5 x, so the left side equals (11/6)t = 11, giving t = 6. Hence x = 5^6 = 15625.\nShortcut: Add the coefficients 11/6, divide 11 by that sum once, raise the base once.\nExam Trap: Reading log_8 x as 8·log_2 x (multiplying by the index instead of dividing) makes the coefficient too big and x absurdly small.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q07": {
+      "id": "sa-p6-q07",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "Each interior angle of a regular polygon measures 165°. How many diagonals does the polygon have?",
+      "answerText": "252",
+      "explanation": "Key Concept: Interior and exterior angles at a vertex are supplementary, and the exterior angles of any convex polygon add to 360°, so n = 360/exterior. Diagonals number n(n−3)/2.\nStep-by-Step Solution: The exterior angle is 180° − 165° = 15°, so n = 360/15 = 24. Diagonals = 24(24 − 3)/2 = 24 × 21/2 = 252.\nShortcut: Get n in one division, then use n(n−3)/2 — no need to compute the interior-angle sum.\nExam Trap: Using n(n−1)/2 counts all pairs of vertices, which includes the 24 sides as well as the 252 diagonals.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q08": {
+      "id": "sa-p6-q08",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "In a cyclic quadrilateral ABCD, ∠A : ∠B : ∠C = 2 : 3 : 7. Find ∠D in degrees.",
+      "answerText": "120",
+      "explanation": "Key Concept: In a cyclic quadrilateral opposite angles are supplementary, so ∠A + ∠C = 180° and ∠B + ∠D = 180°; all four angles together make 360°.\nStep-by-Step Solution: Write the angles as 2k, 3k, 7k. Then ∠A + ∠C = (2 + 7)k = 180°, so k = 20 and the three angles are 40°, 60°, 140°. Hence ∠D = 360° − (40° + 60° + 140°) = 120°.\nShortcut: Find k from the supplementary pair first, then subtract from 360° once.\nExam Trap: Using ∠A + ∠B = 180° instead of the opposite pair ∠A + ∠C = 180° — adjacent angles in a cyclic quadrilateral are not supplementary.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q09": {
+      "id": "sa-p6-q09",
+      "topic": "Geometry",
+      "qtype": "sa",
+      "prompt": "There are 12 points on one straight line and 5 points on a line parallel to it, with no point shared. How many triangles have all three vertices among these points?",
+      "answerText": "450",
+      "explanation": "Key Concept: A triangle needs three non-collinear points, so it must take two points from one line and one from the other. Two points from the same line already supply the base.\nStep-by-Step Solution: Two from the first line, one from the second: C(12,2) × 5 = 66 × 5 = 330. One from the first, two from the second: 12 × C(5,2) = 12 × 10 = 120. Total 450.\nShortcut: C(a,2)·b + C(b,2)·a — the two mixed selections, added, never multiplied together.\nExam Trap: Choosing C(17,3) counts every triple, including the C(12,3) + C(5,3) collinear triples that form no triangle at all.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q10": {
+      "id": "sa-p6-q10",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "50 distinct positive integers are chosen, the largest of them being 115. The average of the largest 25 of them exceeds the average of the remaining 25 by exactly 55. What is the greatest possible value of the sum of all 50 integers?",
+      "answerText": "3775",
+      "explanation": "Key Concept: The total is 2k times the top-half average minus k times the gap, so maximising the total means maximising the average of the top half — the largest of the numbers caps it.\nStep-by-Step Solution: Let the top 25 average A, so the bottom 25 average A − 55 and the total is 25A + 25(A − 55) = 50A − 1375. The top 25 distinct values are at most 115, 114, …, 91, whose sum is 2575 and average 103. That forces the bottom average to 48, i.e. a bottom sum of 1200, achievable with 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 42, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90. So the total is 2575 + 1200 = 3775.\nShortcut: Write the total in terms of the top average, then push the top half to the k largest admissible integers; the bottom half is then determined, not searched.\nExam Trap: Making the bottom half large as well: the gap of 55 fixes it once the top average is chosen, so raising the bottom average would break the stated difference.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q11": {
+      "id": "sa-p6-q11",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "The difference between the compound interest and the simple interest on a sum at 20% per annum for 2 years is ₹484. Find the sum, in rupees.",
+      "answerText": "12100",
+      "explanation": "Key Concept: For two years the only difference comes from interest on the first year's interest, so CI − SI = P(r/100)².\nStep-by-Step Solution: P × (20/100)² = 484, i.e. P × 1/25 = 484, so P = 484 ÷ 1/25 = ₹12100.\nShortcut: For two years the gap is P(r/100)² exactly — no compounding series needed.\nExam Trap: using P × (20/100) instead of P × (20/100)² — the gap comes from interest on the first year's interest, so the rate is squared.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q12": {
+      "id": "sa-p6-q12",
+      "topic": "Arithmetic",
+      "qtype": "sa",
+      "prompt": "Aruna buys apples at ₹12 each and mangoes at ₹20 each. If she sells all the apples at 30% profit and all the mangoes at 20% loss, she makes neither profit nor loss. If instead she sells all the apples at 10% profit and all the mangoes at 10% profit, she makes a net gain of ₹150. How many apples does she buy?",
+      "answerText": "50",
+      "explanation": "Key Concept: Each scenario is one linear equation in the two counts. The break-even scenario fixes the ratio of the counts, and the second scenario then fixes their scale.\nStep-by-Step Solution: Per apple she gains 30% of ₹12 = ₹18/5; per mango she loses 20% of ₹20 = ₹4. Break-even gives 18/5a = 4m, so m = 9/10a. In the second scenario each apple contributes ₹6/5 and each mango ₹2, so 6/5a + 2m = 150. Substituting m = 9/10a gives 3a = 150, hence a = 50 and m = 45.\nShortcut: Read the ratio off the break-even line first, then substitute once into the second line — two equations, two unknowns, no trial and error.\nExam Trap: Adding the percentages directly, as if ₹12 and ₹20 were equal: profits are computed on the cost price of each commodity, so equal counts rarely cancel equal percentages.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q13": {
+      "id": "sa-p6-q13",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "How many ordered tuples of positive integers (x₁, x₂, …, x7) satisfy x₁ + x₂ + … + x7 = 30?",
+      "answerText": "475020",
+      "explanation": "Key Concept: Count the ways to distribute identical units into distinct boxes: write the total as a row of 1s and choose which of the gaps between them become the barriers.\nStep-by-Step Solution: The total 30 is a row of 30 units, with 29 gaps between them. Choosing 6 of those gaps as separators cuts the row into 7 positive parts, so the count is C(29, 6) = 475020.\nShortcut: Stars and bars in one line: C(n−1, k−1) = C(29, 6).\nExam Trap: Using C(36, 6) is the non-negative version; allowing zero adds the cases the question excludes.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q14": {
+      "id": "sa-p6-q14",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "3 fair 8-faced dice are rolled together. The probability that the sum shown is a prime number is p/q in lowest terms. Find p.",
+      "answerText": "172",
+      "explanation": "Key Concept: With dice the sample space is small and symmetric, so counting ordered outcomes is safer than trying to blend probabilities of overlapping events.\nStep-by-Step Solution: There are 8^3 = 512 ordered outcomes. The prime sums in range are 3, 5, 7, 11, 13, 17, 19, 23. Counting the ordered outcomes for each prime sum and adding gives p = 172 over q = 512.\nShortcut: Count ordered outcomes, not unordered ones — the dice are distinct, so (1,2,1) and (1,1,2) are two different outcomes.\nExam Trap: Counting unordered triples and multiplying by 3! overcounts every triple with a repeated value, so the numerator will not come out as 172.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sa-p6-q15": {
+      "id": "sa-p6-q15",
+      "topic": "Modern Maths",
+      "qtype": "sa",
+      "prompt": "Let A be the 2 × 2 matrix with a₁₂ = 7 and all other entries zero. The matrix (I + A)^10 has a₁₂ = k. Find k.",
+      "answerText": "70",
+      "explanation": "Key Concept: A² = 0 for this nilpotent A, so the binomial expansion of (I + A)^n terminates after two terms: (I + A)^n = I + nA.\nStep-by-Step Solution: A = [[0, 7], [0, 0]] and A² = 0. Hence (I + A)^10 = I + 10A, whose upper-right entry is 10 × 7 = 70.\nShortcut: Nilpotent means the binomial series is finite — read the coefficient off as n × a₁₂.\nExam Trap: Expanding all 10 factors term by term is unnecessary and usually drops the A² = 0 fact, which is what makes the entries collapse.",
+      "section": "QA",
+      "difficulty": "IIM Indore standard · Short answer"
     }
   },
   "papers": [
@@ -60732,7 +61666,368 @@ window.ORBIT_CONFIG = {
       }
     }
   ],
-  "topics": [],
+  "topics": [
+    {
+      "id": "indore-sa-01",
+      "kind": "sectional",
+      "patternKey": "indore-sa",
+      "exam": "IPMAT Indore pattern",
+      "subject": "QA",
+      "title": "IPMAT Indore — SA Sectional 01 · Number System & Extremes",
+      "subtitle": "15 numeric short answers · 60 marks · 45 minutes. Answer on the on-screen number pad; no options, no negative marking.",
+      "durationMin": 45,
+      "questionCount": 15,
+      "difficulty": "IIM Indore standard · Short Answer",
+      "emphasis": "Legendre exponents, divisor counting and an extremal-sum proof",
+      "note": "Opens with divisibility arithmetic, then shifts to algebra and a two-variable profit system.",
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "blueprint": {
+        "main": "3 number system + 3 algebra + 3 geometry + 3 arithmetic + 3 modern maths (Algebra, Arithmetic, Geometry, Modern Maths, Number System). Every key is a positive integer computed from the question, not chosen in advance."
+      },
+      "notes": [
+        "15 questions · 60 marks · 45 minutes · +4 for each correct answer.",
+        "Short answers carry no negative marking, exactly as in the IPMAT Indore SA block.",
+        "Answers are positive integers — type digits only, no fraction, decimal or sign.",
+        "The mix is fixed: three questions from each of the five QA families, so every paper tests the same skills in the same proportion.",
+        "Not an official previous-year paper. The questions are written to the published pattern and benchmarked against IPMAT Indore 2019–2024."
+      ],
+      "sections": [
+        {
+          "key": "main",
+          "short": "SA",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "durationMin": 45,
+          "questionIds": [
+            "sa-p1-q01",
+            "sa-p1-q02",
+            "sa-p1-q03",
+            "sa-p1-q04",
+            "sa-p1-q05",
+            "sa-p1-q06",
+            "sa-p1-q07",
+            "sa-p1-q08",
+            "sa-p1-q09",
+            "sa-p1-q10",
+            "sa-p1-q11",
+            "sa-p1-q12",
+            "sa-p1-q13",
+            "sa-p1-q14",
+            "sa-p1-q15"
+          ]
+        }
+      ],
+      "correct": 4,
+      "negative": 0,
+      "dataVersion": 2
+    },
+    {
+      "id": "indore-sa-02",
+      "kind": "sectional",
+      "patternKey": "indore-sa",
+      "exam": "IPMAT Indore pattern",
+      "subject": "QA",
+      "title": "IPMAT Indore — SA Sectional 02 · Sequences, Logs & Counting",
+      "subtitle": "15 numeric short answers · 60 marks · 45 minutes. Answer on the on-screen number pad; no options, no negative marking.",
+      "durationMin": 45,
+      "questionCount": 15,
+      "difficulty": "IIM Indore standard · Short Answer",
+      "emphasis": "AP-versus-GP interlocks, nested logarithms and counting with constraints",
+      "note": "The most algebra-heavy of the six: three sequence or logarithm items in a row.",
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "blueprint": {
+        "main": "3 number system + 3 algebra + 3 geometry + 3 arithmetic + 3 modern maths (Algebra, Arithmetic, Geometry, Modern Maths, Number System). Every key is a positive integer computed from the question, not chosen in advance."
+      },
+      "notes": [
+        "15 questions · 60 marks · 45 minutes · +4 for each correct answer.",
+        "Short answers carry no negative marking, exactly as in the IPMAT Indore SA block.",
+        "Answers are positive integers — type digits only, no fraction, decimal or sign.",
+        "The mix is fixed: three questions from each of the five QA families, so every paper tests the same skills in the same proportion.",
+        "Not an official previous-year paper. The questions are written to the published pattern and benchmarked against IPMAT Indore 2019–2024."
+      ],
+      "sections": [
+        {
+          "key": "main",
+          "short": "SA",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "durationMin": 45,
+          "questionIds": [
+            "sa-p2-q01",
+            "sa-p2-q02",
+            "sa-p2-q03",
+            "sa-p2-q04",
+            "sa-p2-q05",
+            "sa-p2-q06",
+            "sa-p2-q07",
+            "sa-p2-q08",
+            "sa-p2-q09",
+            "sa-p2-q10",
+            "sa-p2-q11",
+            "sa-p2-q12",
+            "sa-p2-q13",
+            "sa-p2-q14",
+            "sa-p2-q15"
+          ]
+        }
+      ],
+      "correct": 4,
+      "negative": 0,
+      "dataVersion": 2
+    },
+    {
+      "id": "indore-sa-03",
+      "kind": "sectional",
+      "patternKey": "indore-sa",
+      "exam": "IPMAT Indore pattern",
+      "subject": "QA",
+      "title": "IPMAT Indore — SA Sectional 03 · Geometry & Mensuration",
+      "subtitle": "15 numeric short answers · 60 marks · 45 minutes. Answer on the on-screen number pad; no options, no negative marking.",
+      "durationMin": 45,
+      "questionCount": 15,
+      "difficulty": "IIM Indore standard · Short Answer",
+      "emphasis": "Incircles, cyclic quadrilaterals, regular polygons and coordinate area",
+      "note": "Heaviest geometry flavour, with a coordinate-area item that rewards the shoelace shift.",
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "blueprint": {
+        "main": "3 number system + 3 algebra + 3 geometry + 3 arithmetic + 3 modern maths (Algebra, Arithmetic, Geometry, Modern Maths, Number System). Every key is a positive integer computed from the question, not chosen in advance."
+      },
+      "notes": [
+        "15 questions · 60 marks · 45 minutes · +4 for each correct answer.",
+        "Short answers carry no negative marking, exactly as in the IPMAT Indore SA block.",
+        "Answers are positive integers — type digits only, no fraction, decimal or sign.",
+        "The mix is fixed: three questions from each of the five QA families, so every paper tests the same skills in the same proportion.",
+        "Not an official previous-year paper. The questions are written to the published pattern and benchmarked against IPMAT Indore 2019–2024."
+      ],
+      "sections": [
+        {
+          "key": "main",
+          "short": "SA",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "durationMin": 45,
+          "questionIds": [
+            "sa-p3-q01",
+            "sa-p3-q02",
+            "sa-p3-q03",
+            "sa-p3-q04",
+            "sa-p3-q05",
+            "sa-p3-q06",
+            "sa-p3-q07",
+            "sa-p3-q08",
+            "sa-p3-q09",
+            "sa-p3-q10",
+            "sa-p3-q11",
+            "sa-p3-q12",
+            "sa-p3-q13",
+            "sa-p3-q14",
+            "sa-p3-q15"
+          ]
+        }
+      ],
+      "correct": 4,
+      "negative": 0,
+      "dataVersion": 2
+    },
+    {
+      "id": "indore-sa-04",
+      "kind": "sectional",
+      "patternKey": "indore-sa",
+      "exam": "IPMAT Indore pattern",
+      "subject": "QA",
+      "title": "IPMAT Indore — SA Sectional 04 · Arithmetic under Constraints",
+      "subtitle": "15 numeric short answers · 60 marks · 45 minutes. Answer on the on-screen number pad; no options, no negative marking.",
+      "durationMin": 45,
+      "questionCount": 15,
+      "difficulty": "IIM Indore standard · Short Answer",
+      "emphasis": "Mixtures of profit, work rates, races and interest gaps",
+      "note": "Pure arithmetic: every item is a word problem with a single decisive equation.",
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "blueprint": {
+        "main": "3 number system + 3 algebra + 3 geometry + 3 arithmetic + 3 modern maths (Algebra, Arithmetic, Geometry, Modern Maths, Number System). Every key is a positive integer computed from the question, not chosen in advance."
+      },
+      "notes": [
+        "15 questions · 60 marks · 45 minutes · +4 for each correct answer.",
+        "Short answers carry no negative marking, exactly as in the IPMAT Indore SA block.",
+        "Answers are positive integers — type digits only, no fraction, decimal or sign.",
+        "The mix is fixed: three questions from each of the five QA families, so every paper tests the same skills in the same proportion.",
+        "Not an official previous-year paper. The questions are written to the published pattern and benchmarked against IPMAT Indore 2019–2024."
+      ],
+      "sections": [
+        {
+          "key": "main",
+          "short": "SA",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "durationMin": 45,
+          "questionIds": [
+            "sa-p4-q01",
+            "sa-p4-q02",
+            "sa-p4-q03",
+            "sa-p4-q04",
+            "sa-p4-q05",
+            "sa-p4-q06",
+            "sa-p4-q07",
+            "sa-p4-q08",
+            "sa-p4-q09",
+            "sa-p4-q10",
+            "sa-p4-q11",
+            "sa-p4-q12",
+            "sa-p4-q13",
+            "sa-p4-q14",
+            "sa-p4-q15"
+          ]
+        }
+      ],
+      "correct": 4,
+      "negative": 0,
+      "dataVersion": 2
+    },
+    {
+      "id": "indore-sa-05",
+      "kind": "sectional",
+      "patternKey": "indore-sa",
+      "exam": "IPMAT Indore pattern",
+      "subject": "QA",
+      "title": "IPMAT Indore — SA Sectional 05 · Modern Maths & Probability",
+      "subtitle": "15 numeric short answers · 60 marks · 45 minutes. Answer on the on-screen number pad; no options, no negative marking.",
+      "durationMin": 45,
+      "questionCount": 15,
+      "difficulty": "IIM Indore standard · Short Answer",
+      "emphasis": "Matrices, arrangements, dice counting and stars-and-bars",
+      "note": "Counts and probabilities, with one nilpotent-matrix binomial to keep the algebra honest.",
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "blueprint": {
+        "main": "3 number system + 3 algebra + 3 geometry + 3 arithmetic + 3 modern maths (Algebra, Arithmetic, Geometry, Modern Maths, Number System). Every key is a positive integer computed from the question, not chosen in advance."
+      },
+      "notes": [
+        "15 questions · 60 marks · 45 minutes · +4 for each correct answer.",
+        "Short answers carry no negative marking, exactly as in the IPMAT Indore SA block.",
+        "Answers are positive integers — type digits only, no fraction, decimal or sign.",
+        "The mix is fixed: three questions from each of the five QA families, so every paper tests the same skills in the same proportion.",
+        "Not an official previous-year paper. The questions are written to the published pattern and benchmarked against IPMAT Indore 2019–2024."
+      ],
+      "sections": [
+        {
+          "key": "main",
+          "short": "SA",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "durationMin": 45,
+          "questionIds": [
+            "sa-p5-q01",
+            "sa-p5-q02",
+            "sa-p5-q03",
+            "sa-p5-q04",
+            "sa-p5-q05",
+            "sa-p5-q06",
+            "sa-p5-q07",
+            "sa-p5-q08",
+            "sa-p5-q09",
+            "sa-p5-q10",
+            "sa-p5-q11",
+            "sa-p5-q12",
+            "sa-p5-q13",
+            "sa-p5-q14",
+            "sa-p5-q15"
+          ]
+        }
+      ],
+      "correct": 4,
+      "negative": 0,
+      "dataVersion": 2
+    },
+    {
+      "id": "indore-sa-06",
+      "kind": "sectional",
+      "patternKey": "indore-sa",
+      "exam": "IPMAT Indore pattern",
+      "subject": "QA",
+      "title": "IPMAT Indore — SA Sectional 06 · Full-Spectrum Sectional",
+      "subtitle": "15 numeric short answers · 60 marks · 45 minutes. Answer on the on-screen number pad; no options, no negative marking.",
+      "durationMin": 45,
+      "questionCount": 15,
+      "difficulty": "IIM Indore standard · Short Answer",
+      "emphasis": "All five families at exam difficulty, in the real paper's order",
+      "note": "The closest match to sitting the real 15-question block.",
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "blueprint": {
+        "main": "3 number system + 3 algebra + 3 geometry + 3 arithmetic + 3 modern maths (Algebra, Arithmetic, Geometry, Modern Maths, Number System). Every key is a positive integer computed from the question, not chosen in advance."
+      },
+      "notes": [
+        "15 questions · 60 marks · 45 minutes · +4 for each correct answer.",
+        "Short answers carry no negative marking, exactly as in the IPMAT Indore SA block.",
+        "Answers are positive integers — type digits only, no fraction, decimal or sign.",
+        "The mix is fixed: three questions from each of the five QA families, so every paper tests the same skills in the same proportion.",
+        "Not an official previous-year paper. The questions are written to the published pattern and benchmarked against IPMAT Indore 2019–2024."
+      ],
+      "sections": [
+        {
+          "key": "main",
+          "short": "SA",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "durationMin": 45,
+          "questionIds": [
+            "sa-p6-q01",
+            "sa-p6-q02",
+            "sa-p6-q03",
+            "sa-p6-q04",
+            "sa-p6-q05",
+            "sa-p6-q06",
+            "sa-p6-q07",
+            "sa-p6-q08",
+            "sa-p6-q09",
+            "sa-p6-q10",
+            "sa-p6-q11",
+            "sa-p6-q12",
+            "sa-p6-q13",
+            "sa-p6-q14",
+            "sa-p6-q15"
+          ]
+        }
+      ],
+      "correct": 4,
+      "negative": 0,
+      "dataVersion": 2
+    }
+  ],
   "disclaimer": "Curated exam-plus practice questions, not official previous-year papers. Patterns are checked against published official documents; always confirm the latest notification before exam day. Full papers and sectional papers use fixed authored blueprints, not random sampling. The ten-question topic drills live under Practice and draw on the same curated bank.",
   "practice": [
     {
@@ -65018,10 +66313,35 @@ window.ORBIT_CONFIG = {
 
   // Practice is grouped: QA by area, VARC and LRDI by topic. Each group becomes
   // a heading with one card per set. `streams` is what the dialog renders.
+  // Exam-style sectional papers (the IIM Indore short-answer block) are not
+  // topic drills, so they get their own group at the top of the QA shelf.
+  function sectionalGroup(stream) {
+    var papers = (DATA.topics || []).filter(function (p) { return (p.subject || 'QA') === stream; });
+    if (!papers.length) return null;
+    return {
+      title: 'SA sectionals',
+      blurb: '15 numeric answers · 60 marks · 45 minutes · +4, no negative marking',
+      sets: papers.map(function (set) {
+        return {
+          id: set.id,
+          title: set.title,
+          subtitle: set.subtitle,
+          kind: 'sectional',
+          questionCount: set.questionCount,
+          durationMin: set.durationMin,
+          note: set.note,
+          group: 'Short answer',
+          entries: entriesOf(set)
+        };
+      })
+    };
+  }
+
   function groupsFor(stream) {
     var entry = (DATA.practice || []).filter(function (p) { return p.stream === stream; })[0];
-    if (!entry) return [];
-    return (entry.groups || []).map(function (g) {
+    var sectional = sectionalGroup(stream);
+    if (!entry) return sectional ? [sectional] : [];
+    var groups = (entry.groups || []).map(function (g) {
       return {
         title: g.group,
         blurb: g.blurb,
@@ -65040,6 +66360,8 @@ window.ORBIT_CONFIG = {
         })
       };
     });
+    if (sectional) groups.unshift(sectional);
+    return groups;
   }
 
   // Kept for the flat fallback the dialog uses when a subject has no groups.
@@ -65157,6 +66479,11 @@ window.initOrbitMocks = function (deps) {
       areas: ['Arrangements', 'Ranking', 'Scheduling', 'Logical puzzles', 'Data interpretation']
     }
   };
+  // Sectional papers (the SA block) belong to the Sectional tab, not the
+  // full-length library, so every "back to catalogue" path honours that.
+  function catalogueFor(paper) {
+    return (paper.kind === 'topic' || paper.kind === 'sectional') ? 'section' : 'all';
+  }
   function streamOfPaper(paper) {
     const raw = paper.subject || paper.category || 'QA';
     if (raw === 'LR' || raw === 'LRDI' || raw === 'DILR') return 'LRDI';
@@ -65209,6 +66536,13 @@ window.initOrbitMocks = function (deps) {
       return den === 0 ? NaN : Number(f[1]) / den;
     }
     return Number(t);
+  }
+  // Short-answer comparison with the same tolerance the marking uses, so the
+  // review screen agrees with the score instead of throwing on a missing helper.
+  function saMatches(typed, expected) {
+    const got = parseNumeric(typed);
+    const want = parseNumeric(expected);
+    return Number.isFinite(got) && Number.isFinite(want) && Math.abs(got - want) < 1e-6;
   }
   function isAnswered(item) {
     if (item.q.qtype === 'sa') return String(session.typed[item.id] ?? '').trim().length > 0;
@@ -65345,47 +66679,74 @@ window.initOrbitMocks = function (deps) {
       const meta = STREAM_META[curStream];
       const papers = DATA.topics.filter(p => streamOfPaper(p) === curStream);
 
-      // The 47 sectional papers moved to Practice. This tab describes the four
-      // exam sections and says plainly where the papers now live, instead of
-      // showing an empty screen.
-      const card = h('article', 'mx-card mx-card-section');
-      const top = h('div', 'mx-card-top');
-      top.append(h('span', 'mx-badge mx-badge-section', meta.badge + ' · one section'));
-      if (!papers.length) top.append(h('span', 'mx-badge mx-badge-mixed', 'In progress'));
-      card.append(top);
-      card.append(h('h3', '', meta.heading));
-      card.append(h('p', 'mx-difficulty', meta.tagline));
-      card.append(h('p', 'mx-sub', meta.blurb));
-
-      const areaRow = h('div', 'mx-area-chips');
-      meta.areas.forEach(a => areaRow.append(h('span', 'mx-area-chip', a)));
-      card.append(areaRow);
-
-      const where = h('p', 'mx-section-where');
-      where.append(h('strong', '', 'Where the papers are: '),
-        document.createTextNode('these are practice sets, so they live under '),
-        h('strong', '', 'Practice → ' + curStream + '.'));
-      card.append(where);
-
-      const actions = h('div', 'mx-row');
-      actions.append(btn('Open Practice → ' + curStream, 'solid-button',
-        () => { dialog.close(); const b = document.querySelector('[data-mode=practice][data-subject=' + curStream + ']'); if (b) b.click(); }));
-      card.append(actions);
-      grid.append(card);
-
+      // A stream with real sectional papers lists them. A stream that only has
+      // practice drills gets the description card instead, so the tab is never
+      // an empty screen and never pretends papers exist when they do not.
       if (papers.length) {
+        const intro = h('article', 'mx-card mx-card-section');
+        const itop = h('div', 'mx-card-top');
+        itop.append(h('span', 'mx-badge mx-badge-section', meta.badge + ' · one section'));
+        intro.append(itop);
+        intro.append(h('h3', '', meta.heading + ' — sectional papers'));
+        intro.append(h('p', 'mx-difficulty', meta.tagline));
+        intro.append(h('p', 'mx-sub', meta.blurb));
+        const iwhere = h('p', 'mx-section-where');
+        iwhere.append(document.createTextNode(
+          'One section only, timed like the real exam. The papers below are the ' +
+          'IIM Indore short-answer block: 15 numeric answers, 60 marks, 45 minutes.'));
+        intro.append(iwhere);
+        grid.append(intro);
+
         papers.forEach(paper => {
+          const pat = patternFor(paper);
           const pc = h('article', 'mx-card');
           const ptop = h('div', 'mx-card-top');
-          ptop.append(h('span', 'mx-badge mx-badge-drill', meta.badge + ' · ' + (paper.subtopicGroup || 'Sectional')));
+          ptop.append(h('span', 'mx-badge mx-badge-drill', 'SA · 15 questions'));
+          const bestSa = bestFor(paper.id);
+          if (bestSa) ptop.append(h('span', 'mx-best', 'Best ' + fmtScore(bestSa.score) + '/' + fmtScore(bestSa.maxScore)));
           pc.append(ptop);
           pc.append(h('h3', '', paper.title));
+          if (paper.difficulty) pc.append(h('p', 'mx-difficulty', paper.difficulty));
+          if (paper.emphasis) pc.append(h('p', 'mx-sub', paper.emphasis));
           const m = h('div', 'mx-meta');
           m.append(h('span', '', paper.questionCount + ' questions'));
           m.append(h('span', '', paper.durationMin + ' min'));
+          m.append(h('span', '', '+' + fmtScore(pat.correct) + ' · no negative'));
           pc.append(m);
+          if (paper.note) pc.append(h('p', 'mx-sub', paper.note));
+          pc.append(h('p', 'mx-sections',
+            'Number System 3  |  Algebra 3  |  Geometry 3  |  Arithmetic 3  |  Modern Maths 3'));
+          const actions = h('div', 'mx-row');
+          const resume = saved && saved.paperId === paper.id && !saved.finished;
+          actions.append(btn(resume ? 'Resume attempt' : 'Start paper', 'solid-button',
+            () => resume ? resumeSession(saved) : renderInstructions(paper)));
+          const last = getAttempts().find(a => a.paperId === paper.id);
+          if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
+          pc.append(actions);
           grid.append(pc);
         });
+      } else {
+        const card = h('article', 'mx-card mx-card-section');
+        const top = h('div', 'mx-card-top');
+        top.append(h('span', 'mx-badge mx-badge-section', meta.badge + ' · one section'));
+        top.append(h('span', 'mx-badge mx-badge-mixed', 'In progress'));
+        card.append(top);
+        card.append(h('h3', '', meta.heading));
+        card.append(h('p', 'mx-difficulty', meta.tagline));
+        card.append(h('p', 'mx-sub', meta.blurb));
+        const areaRow = h('div', 'mx-area-chips');
+        meta.areas.forEach(a => areaRow.append(h('span', 'mx-area-chip', a)));
+        card.append(areaRow);
+        const where = h('p', 'mx-section-where');
+        where.append(h('strong', '', 'Where the papers are: '),
+          document.createTextNode('these are practice sets, so they live under '),
+          h('strong', '', 'Practice → ' + curStream + '.'));
+        card.append(where);
+        const actions = h('div', 'mx-row');
+        actions.append(btn('Open Practice → ' + curStream, 'solid-button',
+          () => { dialog.close(); const b = document.querySelector('[data-mode=practice][data-subject=' + curStream + ']'); if (b) b.click(); }));
+        card.append(actions);
+        grid.append(card);
       }
     } else {
       // Full length mocks catalogue
@@ -65449,7 +66810,7 @@ window.initOrbitMocks = function (deps) {
     const pat = patternFor(paper);
     setHeader('MOCK / INSTRUCTIONS', paper.title, paper.subtitle || 'Read the instructions before you begin.');
     body.replaceChildren();
-    const back = btn('← Back to catalogue', 'mx-link', () => renderCatalogue(paper.kind === 'topic' ? 'section' : 'all', streamOfPaper(paper)));
+    const back = btn('← Back to catalogue', 'mx-link', () => renderCatalogue(catalogueFor(paper), streamOfPaper(paper)));
     body.append(back);
     const table = h('table', 'mx-table');
     table.innerHTML = '<thead><tr><th>Section</th><th>Type</th><th>Questions</th><th>Time</th><th>Max marks</th></tr></thead>';
@@ -65617,7 +66978,7 @@ window.initOrbitMocks = function (deps) {
     acts.append(btn('Cancel', 'ghost-button', () => overlay.remove()));
     acts.append(btn('Exit to catalogue', 'solid-button', () => {
       overlay.remove();
-      renderCatalogue(paper.kind === 'topic' ? 'section' : 'all', streamOfPaper(paper));
+      renderCatalogue(catalogueFor(paper), streamOfPaper(paper));
     }));
     box.append(acts);
     overlay.append(box);
@@ -65667,7 +67028,12 @@ window.initOrbitMocks = function (deps) {
     const bar = h('div', 'mx-question-bar');
     bar.append(h('strong', '', `Question ${session.currentIndex + 1} of ${items.length}`));
     const neg = item.q.qtype === 'sa' ? pat.negativeSA : pat.negative;
-    bar.append(h('span', '', `${item.q.qtype === 'sa' ? 'Short answer' : 'MCQ'} · +${fmtScore(pat.correct)} / −${fmtScore(neg)} · ${item.q.topic}`));
+    // SA carries no penalty, so the badge reads "+4" rather than the misleading
+    // "−0" the older runner printed.
+    const marks = item.q.qtype === 'sa'
+      ? `+${fmtScore(pat.correct)} · no negative`
+      : `+${fmtScore(pat.correct)} / −${fmtScore(neg)}`;
+    bar.append(h('span', '', `${item.q.qtype === 'sa' ? 'Short answer' : 'MCQ'} · ${marks} · ${item.q.topic}`));
     main.append(bar);
     // passage + question
     const area = h('div', 'mx-question-area' + (item.q.passage ? ' with-passage' : ''));
@@ -65679,14 +67045,60 @@ window.initOrbitMocks = function (deps) {
     const qbox = h('section', 'mx-question-box');
     qbox.append(h('p', 'mx-prompt', item.q.prompt));
     if (item.q.qtype === 'sa') {
-      const lab = h('label', 'mx-sa-label', 'Enter your answer');
+      // Short answers in the real exam are typed into a number pad, not a
+      // free-text box. 50 banked SA keys are legacy fractions/decimals, so the
+      // keypad grows a "/" and "." only when that particular key needs one —
+      // every new paper's keys are plain integers and get the digits alone.
+      const legacy = !/^\d+$/.test(String(item.q.answerText || '').trim());
+      const wrap = h('div', 'mx-sa-wrap');
+      const lab = h('label', 'mx-sa-label', 'Answer (enter a number)');
       const input = h('input', 'mx-sa-input');
-      input.type = 'text'; input.inputMode = 'decimal'; input.autocomplete = 'off'; input.id = 'mx-sa-input';
+      input.type = 'text';
+      input.inputMode = legacy ? 'text' : 'numeric';
+      input.autocomplete = 'off';
+      input.id = 'mx-sa-input';
       input.value = draft.typed;
-      input.placeholder = 'Number or fraction, e.g. 36/5';
-      input.addEventListener('input', () => { draft.typed = input.value; });
+      input.placeholder = legacy ? 'Number, e.g. 36' : 'Type your answer';
+      input.setAttribute('aria-describedby', 'mx-sa-hint');
       lab.htmlFor = 'mx-sa-input';
-      qbox.append(lab, input, h('p', 'mx-sa-note', 'No negative marking for short answers. Fractions and decimals are accepted.'));
+
+      const pad = h('div', 'mx-numpad');
+      pad.setAttribute('role', 'group');
+      pad.setAttribute('aria-label', 'Number pad');
+      const setValue = (v) => {
+        draft.typed = v;
+        input.value = v;
+      };
+      const keys = legacy
+        ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '/']
+        : ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clear', '0', 'back'];
+      keys.forEach(k => {
+        const label = k === 'back' ? '⌫' : k === 'clear' ? 'C' : k;
+        const key = btn(label, 'mx-numpad-key' + (k === 'back' || k === 'clear' ? ' mx-numpad-fn' : ''), () => {
+          const cur = String(draft.typed ?? '');
+          if (k === 'back') setValue(cur.slice(0, -1));
+          else if (k === 'clear') setValue('');
+          else if (cur.length < 12) setValue(cur + k);
+          input.focus();
+        });
+        key.setAttribute('aria-label', k === 'back' ? 'Delete last digit' : k === 'clear' ? 'Clear' : k);
+        pad.append(key);
+      });
+      input.addEventListener('input', () => {
+        // The field accepts only what the pad can produce, so a stray letter
+        // never reaches the answer store.
+        const allowed = legacy ? /[^0-9./]/g : /[^0-9]/g;
+        const clean = input.value.replace(allowed, '');
+        if (clean !== input.value) input.value = clean;
+        draft.typed = clean;
+      });
+      wrap.append(lab, input, pad);
+      const hint = h('p', 'mx-sa-note',
+        legacy
+          ? 'Positive answer. Fractions and decimals are accepted for this question.'
+          : 'Positive whole number. Type digits only — no sign, decimal point or fraction.');
+      hint.id = 'mx-sa-hint';
+      qbox.append(wrap, hint);
     } else {
       const field = h('fieldset', 'mx-options');
       field.append(h('legend', 'sr-only', 'Answer options'));
@@ -65732,14 +67144,9 @@ window.initOrbitMocks = function (deps) {
     actions.append(actLeft, actRight);
     main.append(actions);
     // sidebar
+    // No candidate name or avatar block: the exam shows the paper, the section
+    // and the palette only. Nothing personal is rendered here.
     side.replaceChildren();
-    const cand = h('div', 'mx-candidate-card');
-    const avatar = h('div', 'mx-cand-avatar', 'RA');
-    const candInfo = h('div', 'mx-cand-info');
-    candInfo.append(h('strong', '', 'Rajat Agrawal'), h('span', '', 'Orbit Candidate'));
-    cand.append(avatar, candInfo);
-    side.append(cand);
-
     const secLabel = h('div', 'mx-sec-badge-row');
     secLabel.innerHTML = `<span class="mx-sec-label">SECTIONS</span><span class="mx-sec-pill">${paper.sections[session.currentSection].short}</span>`;
     side.append(secLabel);
@@ -66138,7 +67545,7 @@ window.initOrbitMocks = function (deps) {
 
     // Footer actions
     const actRow = h('div', 'mx-an-actions');
-    actRow.append(btn('Back to catalogue', 'secondary-button', () => renderCatalogue(paper.kind === 'topic' ? 'section' : 'all', streamOfPaper(paper))));
+    actRow.append(btn('Back to catalogue', 'secondary-button', () => renderCatalogue(catalogueFor(paper), streamOfPaper(paper))));
     actRow.append(btn('Retake paper', 'secondary-button', () => renderInstructions(paper)));
     actRow.append(btn('View Questions & Solutions →', 'solid-button', () => renderInteractiveReview(result, paper, 0, 0)));
     body.append(actRow);
@@ -66210,7 +67617,7 @@ window.initOrbitMocks = function (deps) {
       let isOk = false;
       if (answered) {
         if (item.q.qtype === 'sa') {
-          isOk = normSA(result.typed[item.id]) === normSA(item.q.answerText);
+          isOk = saMatches(result.typed[item.id], item.q.answerText);
         } else {
           isOk = result.answers[item.id] === item.q.answer;
         }
@@ -66223,8 +67630,14 @@ window.initOrbitMocks = function (deps) {
       const qBar = h('div', 'mx-rev-qbar');
       const qTag = h('span', 'mx-rev-qtag', `Question ${globalIdx}`);
       const marksGroup = h('div', 'mx-rev-marks');
+      // MCQ is penalised, SA is not, so the negative badge is computed once here
+      // and reused by the answer banner further down.
       const neg = item.q.qtype === 'sa' ? 0 : (pat.negative || 1);
-      marksGroup.innerHTML = `<span class="mx-mark-pos">+${pat.correct}</span> <span class="mx-mark-neg">−${neg}</span>`;
+      // SA carries no penalty, so the badge shows the reward alone rather than
+      // a misleading "−0".
+      marksGroup.innerHTML = item.q.qtype === 'sa'
+        ? `<span class="mx-mark-pos">+${pat.correct}</span> <span class="mx-mark-neg">no negative</span>`
+        : `<span class="mx-mark-pos">+${pat.correct}</span> <span class="mx-mark-neg">−${neg}</span>`;
       qBar.append(qTag, marksGroup);
       revScroll.append(qBar);
 
@@ -66326,10 +67739,8 @@ window.initOrbitMocks = function (deps) {
       // Render Sidebar
       revSide.replaceChildren();
 
-      // Avatar & Name
-      const userBox = h('div', 'mx-rev-user');
-      userBox.innerHTML = `<div class="mx-rev-avatar">RA</div> <div class="mx-rev-uname"><strong>Rajat Agrawal</strong><small>Orbit Candidate</small></div>`;
-      revSide.append(userBox);
+      // No candidate name block here either: the review shows the paper and
+      // the palette, never a fabricated student identity.
 
       // Sections Badge
       const secLabel = h('div', 'mx-rev-sec-ind');
@@ -66348,7 +67759,7 @@ window.initOrbitMocks = function (deps) {
         const itAns = result.answers[it.id] !== undefined || (result.typed[it.id] !== undefined && result.typed[it.id] !== '');
         let itOk = false;
         if (itAns) {
-          if (it.q.qtype === 'sa') itOk = normSA(result.typed[it.id]) === normSA(it.q.answerText);
+          if (it.q.qtype === 'sa') itOk = saMatches(result.typed[it.id], it.q.answerText);
           else itOk = result.answers[it.id] === it.q.answer;
         }
         const stateCls = itOk ? 'ok' : itAns ? 'bad' : 'skp';

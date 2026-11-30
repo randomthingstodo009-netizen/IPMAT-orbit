@@ -80,6 +80,11 @@ window.initOrbitMocks = function (deps) {
       areas: ['Arrangements', 'Ranking', 'Scheduling', 'Logical puzzles', 'Data interpretation']
     }
   };
+  // Sectional papers (the SA block) belong to the Sectional tab, not the
+  // full-length library, so every "back to catalogue" path honours that.
+  function catalogueFor(paper) {
+    return (paper.kind === 'topic' || paper.kind === 'sectional') ? 'section' : 'all';
+  }
   function streamOfPaper(paper) {
     const raw = paper.subject || paper.category || 'QA';
     if (raw === 'LR' || raw === 'LRDI' || raw === 'DILR') return 'LRDI';
@@ -132,6 +137,13 @@ window.initOrbitMocks = function (deps) {
       return den === 0 ? NaN : Number(f[1]) / den;
     }
     return Number(t);
+  }
+  // Short-answer comparison with the same tolerance the marking uses, so the
+  // review screen agrees with the score instead of throwing on a missing helper.
+  function saMatches(typed, expected) {
+    const got = parseNumeric(typed);
+    const want = parseNumeric(expected);
+    return Number.isFinite(got) && Number.isFinite(want) && Math.abs(got - want) < 1e-6;
   }
   function isAnswered(item) {
     if (item.q.qtype === 'sa') return String(session.typed[item.id] ?? '').trim().length > 0;
@@ -268,47 +280,74 @@ window.initOrbitMocks = function (deps) {
       const meta = STREAM_META[curStream];
       const papers = DATA.topics.filter(p => streamOfPaper(p) === curStream);
 
-      // The 47 sectional papers moved to Practice. This tab describes the four
-      // exam sections and says plainly where the papers now live, instead of
-      // showing an empty screen.
-      const card = h('article', 'mx-card mx-card-section');
-      const top = h('div', 'mx-card-top');
-      top.append(h('span', 'mx-badge mx-badge-section', meta.badge + ' · one section'));
-      if (!papers.length) top.append(h('span', 'mx-badge mx-badge-mixed', 'In progress'));
-      card.append(top);
-      card.append(h('h3', '', meta.heading));
-      card.append(h('p', 'mx-difficulty', meta.tagline));
-      card.append(h('p', 'mx-sub', meta.blurb));
-
-      const areaRow = h('div', 'mx-area-chips');
-      meta.areas.forEach(a => areaRow.append(h('span', 'mx-area-chip', a)));
-      card.append(areaRow);
-
-      const where = h('p', 'mx-section-where');
-      where.append(h('strong', '', 'Where the papers are: '),
-        document.createTextNode('these are practice sets, so they live under '),
-        h('strong', '', 'Practice → ' + curStream + '.'));
-      card.append(where);
-
-      const actions = h('div', 'mx-row');
-      actions.append(btn('Open Practice → ' + curStream, 'solid-button',
-        () => { dialog.close(); const b = document.querySelector('[data-mode=practice][data-subject=' + curStream + ']'); if (b) b.click(); }));
-      card.append(actions);
-      grid.append(card);
-
+      // A stream with real sectional papers lists them. A stream that only has
+      // practice drills gets the description card instead, so the tab is never
+      // an empty screen and never pretends papers exist when they do not.
       if (papers.length) {
+        const intro = h('article', 'mx-card mx-card-section');
+        const itop = h('div', 'mx-card-top');
+        itop.append(h('span', 'mx-badge mx-badge-section', meta.badge + ' · one section'));
+        intro.append(itop);
+        intro.append(h('h3', '', meta.heading + ' — sectional papers'));
+        intro.append(h('p', 'mx-difficulty', meta.tagline));
+        intro.append(h('p', 'mx-sub', meta.blurb));
+        const iwhere = h('p', 'mx-section-where');
+        iwhere.append(document.createTextNode(
+          'One section only, timed like the real exam. The papers below are the ' +
+          'IIM Indore short-answer block: 15 numeric answers, 60 marks, 45 minutes.'));
+        intro.append(iwhere);
+        grid.append(intro);
+
         papers.forEach(paper => {
+          const pat = patternFor(paper);
           const pc = h('article', 'mx-card');
           const ptop = h('div', 'mx-card-top');
-          ptop.append(h('span', 'mx-badge mx-badge-drill', meta.badge + ' · ' + (paper.subtopicGroup || 'Sectional')));
+          ptop.append(h('span', 'mx-badge mx-badge-drill', 'SA · 15 questions'));
+          const bestSa = bestFor(paper.id);
+          if (bestSa) ptop.append(h('span', 'mx-best', 'Best ' + fmtScore(bestSa.score) + '/' + fmtScore(bestSa.maxScore)));
           pc.append(ptop);
           pc.append(h('h3', '', paper.title));
+          if (paper.difficulty) pc.append(h('p', 'mx-difficulty', paper.difficulty));
+          if (paper.emphasis) pc.append(h('p', 'mx-sub', paper.emphasis));
           const m = h('div', 'mx-meta');
           m.append(h('span', '', paper.questionCount + ' questions'));
           m.append(h('span', '', paper.durationMin + ' min'));
+          m.append(h('span', '', '+' + fmtScore(pat.correct) + ' · no negative'));
           pc.append(m);
+          if (paper.note) pc.append(h('p', 'mx-sub', paper.note));
+          pc.append(h('p', 'mx-sections',
+            'Number System 3  |  Algebra 3  |  Geometry 3  |  Arithmetic 3  |  Modern Maths 3'));
+          const actions = h('div', 'mx-row');
+          const resume = saved && saved.paperId === paper.id && !saved.finished;
+          actions.append(btn(resume ? 'Resume attempt' : 'Start paper', 'solid-button',
+            () => resume ? resumeSession(saved) : renderInstructions(paper)));
+          const last = getAttempts().find(a => a.paperId === paper.id);
+          if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
+          pc.append(actions);
           grid.append(pc);
         });
+      } else {
+        const card = h('article', 'mx-card mx-card-section');
+        const top = h('div', 'mx-card-top');
+        top.append(h('span', 'mx-badge mx-badge-section', meta.badge + ' · one section'));
+        top.append(h('span', 'mx-badge mx-badge-mixed', 'In progress'));
+        card.append(top);
+        card.append(h('h3', '', meta.heading));
+        card.append(h('p', 'mx-difficulty', meta.tagline));
+        card.append(h('p', 'mx-sub', meta.blurb));
+        const areaRow = h('div', 'mx-area-chips');
+        meta.areas.forEach(a => areaRow.append(h('span', 'mx-area-chip', a)));
+        card.append(areaRow);
+        const where = h('p', 'mx-section-where');
+        where.append(h('strong', '', 'Where the papers are: '),
+          document.createTextNode('these are practice sets, so they live under '),
+          h('strong', '', 'Practice → ' + curStream + '.'));
+        card.append(where);
+        const actions = h('div', 'mx-row');
+        actions.append(btn('Open Practice → ' + curStream, 'solid-button',
+          () => { dialog.close(); const b = document.querySelector('[data-mode=practice][data-subject=' + curStream + ']'); if (b) b.click(); }));
+        card.append(actions);
+        grid.append(card);
       }
     } else {
       // Full length mocks catalogue
@@ -372,7 +411,7 @@ window.initOrbitMocks = function (deps) {
     const pat = patternFor(paper);
     setHeader('MOCK / INSTRUCTIONS', paper.title, paper.subtitle || 'Read the instructions before you begin.');
     body.replaceChildren();
-    const back = btn('← Back to catalogue', 'mx-link', () => renderCatalogue(paper.kind === 'topic' ? 'section' : 'all', streamOfPaper(paper)));
+    const back = btn('← Back to catalogue', 'mx-link', () => renderCatalogue(catalogueFor(paper), streamOfPaper(paper)));
     body.append(back);
     const table = h('table', 'mx-table');
     table.innerHTML = '<thead><tr><th>Section</th><th>Type</th><th>Questions</th><th>Time</th><th>Max marks</th></tr></thead>';
@@ -540,7 +579,7 @@ window.initOrbitMocks = function (deps) {
     acts.append(btn('Cancel', 'ghost-button', () => overlay.remove()));
     acts.append(btn('Exit to catalogue', 'solid-button', () => {
       overlay.remove();
-      renderCatalogue(paper.kind === 'topic' ? 'section' : 'all', streamOfPaper(paper));
+      renderCatalogue(catalogueFor(paper), streamOfPaper(paper));
     }));
     box.append(acts);
     overlay.append(box);
@@ -590,7 +629,12 @@ window.initOrbitMocks = function (deps) {
     const bar = h('div', 'mx-question-bar');
     bar.append(h('strong', '', `Question ${session.currentIndex + 1} of ${items.length}`));
     const neg = item.q.qtype === 'sa' ? pat.negativeSA : pat.negative;
-    bar.append(h('span', '', `${item.q.qtype === 'sa' ? 'Short answer' : 'MCQ'} · +${fmtScore(pat.correct)} / −${fmtScore(neg)} · ${item.q.topic}`));
+    // SA carries no penalty, so the badge reads "+4" rather than the misleading
+    // "−0" the older runner printed.
+    const marks = item.q.qtype === 'sa'
+      ? `+${fmtScore(pat.correct)} · no negative`
+      : `+${fmtScore(pat.correct)} / −${fmtScore(neg)}`;
+    bar.append(h('span', '', `${item.q.qtype === 'sa' ? 'Short answer' : 'MCQ'} · ${marks} · ${item.q.topic}`));
     main.append(bar);
     // passage + question
     const area = h('div', 'mx-question-area' + (item.q.passage ? ' with-passage' : ''));
@@ -602,14 +646,60 @@ window.initOrbitMocks = function (deps) {
     const qbox = h('section', 'mx-question-box');
     qbox.append(h('p', 'mx-prompt', item.q.prompt));
     if (item.q.qtype === 'sa') {
-      const lab = h('label', 'mx-sa-label', 'Enter your answer');
+      // Short answers in the real exam are typed into a number pad, not a
+      // free-text box. 50 banked SA keys are legacy fractions/decimals, so the
+      // keypad grows a "/" and "." only when that particular key needs one —
+      // every new paper's keys are plain integers and get the digits alone.
+      const legacy = !/^\d+$/.test(String(item.q.answerText || '').trim());
+      const wrap = h('div', 'mx-sa-wrap');
+      const lab = h('label', 'mx-sa-label', 'Answer (enter a number)');
       const input = h('input', 'mx-sa-input');
-      input.type = 'text'; input.inputMode = 'decimal'; input.autocomplete = 'off'; input.id = 'mx-sa-input';
+      input.type = 'text';
+      input.inputMode = legacy ? 'text' : 'numeric';
+      input.autocomplete = 'off';
+      input.id = 'mx-sa-input';
       input.value = draft.typed;
-      input.placeholder = 'Number or fraction, e.g. 36/5';
-      input.addEventListener('input', () => { draft.typed = input.value; });
+      input.placeholder = legacy ? 'Number, e.g. 36' : 'Type your answer';
+      input.setAttribute('aria-describedby', 'mx-sa-hint');
       lab.htmlFor = 'mx-sa-input';
-      qbox.append(lab, input, h('p', 'mx-sa-note', 'No negative marking for short answers. Fractions and decimals are accepted.'));
+
+      const pad = h('div', 'mx-numpad');
+      pad.setAttribute('role', 'group');
+      pad.setAttribute('aria-label', 'Number pad');
+      const setValue = (v) => {
+        draft.typed = v;
+        input.value = v;
+      };
+      const keys = legacy
+        ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '/']
+        : ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clear', '0', 'back'];
+      keys.forEach(k => {
+        const label = k === 'back' ? '⌫' : k === 'clear' ? 'C' : k;
+        const key = btn(label, 'mx-numpad-key' + (k === 'back' || k === 'clear' ? ' mx-numpad-fn' : ''), () => {
+          const cur = String(draft.typed ?? '');
+          if (k === 'back') setValue(cur.slice(0, -1));
+          else if (k === 'clear') setValue('');
+          else if (cur.length < 12) setValue(cur + k);
+          input.focus();
+        });
+        key.setAttribute('aria-label', k === 'back' ? 'Delete last digit' : k === 'clear' ? 'Clear' : k);
+        pad.append(key);
+      });
+      input.addEventListener('input', () => {
+        // The field accepts only what the pad can produce, so a stray letter
+        // never reaches the answer store.
+        const allowed = legacy ? /[^0-9./]/g : /[^0-9]/g;
+        const clean = input.value.replace(allowed, '');
+        if (clean !== input.value) input.value = clean;
+        draft.typed = clean;
+      });
+      wrap.append(lab, input, pad);
+      const hint = h('p', 'mx-sa-note',
+        legacy
+          ? 'Positive answer. Fractions and decimals are accepted for this question.'
+          : 'Positive whole number. Type digits only — no sign, decimal point or fraction.');
+      hint.id = 'mx-sa-hint';
+      qbox.append(wrap, hint);
     } else {
       const field = h('fieldset', 'mx-options');
       field.append(h('legend', 'sr-only', 'Answer options'));
@@ -655,14 +745,9 @@ window.initOrbitMocks = function (deps) {
     actions.append(actLeft, actRight);
     main.append(actions);
     // sidebar
+    // No candidate name or avatar block: the exam shows the paper, the section
+    // and the palette only. Nothing personal is rendered here.
     side.replaceChildren();
-    const cand = h('div', 'mx-candidate-card');
-    const avatar = h('div', 'mx-cand-avatar', 'RA');
-    const candInfo = h('div', 'mx-cand-info');
-    candInfo.append(h('strong', '', 'Rajat Agrawal'), h('span', '', 'Orbit Candidate'));
-    cand.append(avatar, candInfo);
-    side.append(cand);
-
     const secLabel = h('div', 'mx-sec-badge-row');
     secLabel.innerHTML = `<span class="mx-sec-label">SECTIONS</span><span class="mx-sec-pill">${paper.sections[session.currentSection].short}</span>`;
     side.append(secLabel);
@@ -1061,7 +1146,7 @@ window.initOrbitMocks = function (deps) {
 
     // Footer actions
     const actRow = h('div', 'mx-an-actions');
-    actRow.append(btn('Back to catalogue', 'secondary-button', () => renderCatalogue(paper.kind === 'topic' ? 'section' : 'all', streamOfPaper(paper))));
+    actRow.append(btn('Back to catalogue', 'secondary-button', () => renderCatalogue(catalogueFor(paper), streamOfPaper(paper))));
     actRow.append(btn('Retake paper', 'secondary-button', () => renderInstructions(paper)));
     actRow.append(btn('View Questions & Solutions →', 'solid-button', () => renderInteractiveReview(result, paper, 0, 0)));
     body.append(actRow);
@@ -1133,7 +1218,7 @@ window.initOrbitMocks = function (deps) {
       let isOk = false;
       if (answered) {
         if (item.q.qtype === 'sa') {
-          isOk = normSA(result.typed[item.id]) === normSA(item.q.answerText);
+          isOk = saMatches(result.typed[item.id], item.q.answerText);
         } else {
           isOk = result.answers[item.id] === item.q.answer;
         }
@@ -1146,8 +1231,14 @@ window.initOrbitMocks = function (deps) {
       const qBar = h('div', 'mx-rev-qbar');
       const qTag = h('span', 'mx-rev-qtag', `Question ${globalIdx}`);
       const marksGroup = h('div', 'mx-rev-marks');
+      // MCQ is penalised, SA is not, so the negative badge is computed once here
+      // and reused by the answer banner further down.
       const neg = item.q.qtype === 'sa' ? 0 : (pat.negative || 1);
-      marksGroup.innerHTML = `<span class="mx-mark-pos">+${pat.correct}</span> <span class="mx-mark-neg">−${neg}</span>`;
+      // SA carries no penalty, so the badge shows the reward alone rather than
+      // a misleading "−0".
+      marksGroup.innerHTML = item.q.qtype === 'sa'
+        ? `<span class="mx-mark-pos">+${pat.correct}</span> <span class="mx-mark-neg">no negative</span>`
+        : `<span class="mx-mark-pos">+${pat.correct}</span> <span class="mx-mark-neg">−${neg}</span>`;
       qBar.append(qTag, marksGroup);
       revScroll.append(qBar);
 
@@ -1249,10 +1340,8 @@ window.initOrbitMocks = function (deps) {
       // Render Sidebar
       revSide.replaceChildren();
 
-      // Avatar & Name
-      const userBox = h('div', 'mx-rev-user');
-      userBox.innerHTML = `<div class="mx-rev-avatar">RA</div> <div class="mx-rev-uname"><strong>Rajat Agrawal</strong><small>Orbit Candidate</small></div>`;
-      revSide.append(userBox);
+      // No candidate name block here either: the review shows the paper and
+      // the palette, never a fabricated student identity.
 
       // Sections Badge
       const secLabel = h('div', 'mx-rev-sec-ind');
@@ -1271,7 +1360,7 @@ window.initOrbitMocks = function (deps) {
         const itAns = result.answers[it.id] !== undefined || (result.typed[it.id] !== undefined && result.typed[it.id] !== '');
         let itOk = false;
         if (itAns) {
-          if (it.q.qtype === 'sa') itOk = normSA(result.typed[it.id]) === normSA(it.q.answerText);
+          if (it.q.qtype === 'sa') itOk = saMatches(result.typed[it.id], it.q.answerText);
           else itOk = result.answers[it.id] === it.q.answer;
         }
         const stateCls = itOk ? 'ok' : itAns ? 'bad' : 'skp';
