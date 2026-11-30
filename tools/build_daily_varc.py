@@ -51,6 +51,7 @@ import wave
 
 ROOT = Path(__file__).resolve().parent.parent
 CLEAN = ROOT / 'tools' / 'daily_source' / 'daily_source.json'
+RC_BANK = ROOT / 'tools' / 'daily_rc' / 'passages.json'
 
 # How the extract was produced (kept here so the step is reproducible):
 #   from pypdf import PdfReader
@@ -625,20 +626,6 @@ def q_odd(taught, pool):
     return None
 
 
-def q_spelling(entry, slot=1):
-    return {
-        'type': 'spell',
-        'q': 'Spell the word you hear. Press play as often as you like.',
-        'spoken': entry['w'],
-        'cue': f'v{(slot % 8) + 1:02d}',
-        'say': pronounce(entry['w']),
-        'answerText': entry['w'],
-        'why': f'{entry["w"]} is spelt {"-".join(entry["w"].upper())}'
-               + (f' and is pronounced roughly {pronounce(entry["w"])}.' if pronounce(entry['w']) else ''),
-        'about': entry['w'],
-    }
-
-
 def accept(q, used, asked, seen_prompts):
     """Accept a question only if it is genuinely new: not the same word with the
     same question type, not the same prompt twice, and never a third question
@@ -665,8 +652,8 @@ def build_paper(taught, pool, size=PAPER_SIZE, older=None):
     words that really do share a meaning."""
     names = [e['w'] for e in taught]
     older = older or []
-    plan = ([('meaning', 7), ('fill1', 4), ('pair', 3), ('synonym', 4),
-             ('odd', 3), ('spell', 6)])   # 27 questions
+    plan = ([('meaning', 9), ('fill1', 6), ('pair', 3), ('synonym', 5),
+             ('odd', 4)])   # 27 questions; no spelling, on request
     order = []
     for kind, count in plan:
         order += [kind] * count
@@ -674,7 +661,6 @@ def build_paper(taught, pool, size=PAPER_SIZE, older=None):
     random.shuffle(order)
 
     questions = []
-    used_spell = set()
     used = set()
     asked = {}
     seen_prompts = set()
@@ -718,20 +704,13 @@ def build_paper(taught, pool, size=PAPER_SIZE, older=None):
             # the three near-synonyms may come from earlier days too, so every
             # paper gets real clusters instead of falling back to a repeat
             q = take(q_odd((taught or []) + older, pool))
-        elif kind == 'spell':
-            pool_here = taught if len(taught) >= 10 else (taught + (older or []))
-            picks = [e for e in pool_here if e['w'] not in used_spell]
-            random.shuffle(picks)
-            picks.sort(key=lambda e: asked.get(e['w'].lower(), 0))
-            if picks:
-                used_spell.add(picks[0]['w'])
-                q = take(q_spelling(picks[0], len(questions)))
         if q:
             questions.append(q)
 
     # A short paper is worse than a slightly repetitive one, so top up to the
     # floor with further meaning questions -- still through the same gate.
-    builder = {'meaning': q_meaning, 'fill1': q_sentence_one, 'synonym': q_synonym, 'pair': q_pair}
+    builder = {'meaning': q_meaning, 'fill1': q_sentence_one,
+               'synonym': q_synonym, 'pair': q_pair}
     guard = 0
     while len(questions) < size and guard < 200:
         guard += 1
@@ -840,6 +819,12 @@ def main():
     idiom_pool = sorted(idioms, key=lambda e: e['i'].lower())
     random.shuffle(idiom_pool)
 
+    # The RC bank is authored prose, one passage per day. It is optional so the
+    # generator still runs before the bank is written.
+    rc_bank = []
+    if RC_BANK.exists():
+        rc_bank = json.loads(RC_BANK.read_text())
+
 
     make_cues(8)
 
@@ -893,13 +878,28 @@ def main():
         taught_words.extend(fresh_words)
         taught_idioms.extend(fresh_idioms)
 
+        rc = None
+        if rc_bank:
+            passage = rc_bank[(day - 1) % len(rc_bank)]
+            rc = {
+                'id': passage['id'],
+                'topic': passage['topic'],
+                'title': passage['title'],
+                'passage': passage['passage'],
+                'words': len(re.findall(r"[A-Za-z'\-]+", ' '.join(passage['passage']))),
+                'questions': [
+                    dict(q, about=q['type']) for q in passage['questions']
+                ],
+            }
+
         lessons.append({
             'day': day,
             'title': f'Day {day}',
-            'words': cards,
-            'idioms': idiom_cards,
-            'paper': paper,
-            'idiomPaper': idiom_paper,
+            'rc': rc,
+            # Three self-contained sections. A student picks the one they want;
+            # the vocabulary block is never mixed into the idiom block.
+            'vocabulary': {'cards': cards, 'paper': paper, 'count': len(cards)},
+            'idioms': {'cards': idiom_cards, 'paper': idiom_paper, 'count': len(idiom_cards)},
             'revision': {
                 'words': [e['w'] for e in rev_words],
                 'idioms': [e['i'] for e in rev_idioms],
@@ -913,12 +913,14 @@ def main():
         'source': ['1000 Vocabulary from The Hindu.pdf', 'Idioms and Phrases IPM.pdf'],
         'totalWords': len(ordered),
         'totalIdioms': len(idiom_pool),
+        'totalRc': len(rc_bank),
         'lessons': lessons,
     }
     js = '/* Generated by tools/build_daily_varc.py — do not edit by hand. */\n'
     js += 'window.ORBIT_DAILY = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n'
     OUT.write_text(js)
-    qcount = sum(len(l['paper']) + len(l['idiomPaper']) for l in lessons)
+    qcount = sum(len(l['vocabulary']['paper']) + len(l['idioms']['paper'])
+                 + (len(l['rc']['questions']) if l.get('rc') else 0) for l in lessons)
     print(f'{len(lessons)} lessons · {len(ordered)} words · {len(idiom_pool)} idioms · '
           f'{qcount} questions (avg {qcount / len(lessons):.0f} a day) · {OUT.stat().st_size / 1024:.0f} KB')
 

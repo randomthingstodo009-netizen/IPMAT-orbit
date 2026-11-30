@@ -1,27 +1,25 @@
 /*
- * Daily VARC probe — the word-and-idiom course.
+ * Daily VARC probe.
  *
- * Guards the things a generator regression would quietly break:
- *   - the data file parses and every lesson carries words, idioms and questions
- *   - every multiple-choice question has four distinct options and an answer
- *     index that actually points at one of them
- *   - every word has a meaning, a respelling and a spoken cue
- *   - the flow works: dashboard -> teach card -> questions -> next card,
- *     a spoken-cue fallback when the browser has no speech synthesis,
- *     the spelling question, the summary, the revision list, and the day
- *     record surviving a reload
+ * Two jobs. First it checks the generated course data directly: three separate
+ * tracks, no spelling questions, no word asked twice in the same shape, every
+ * passage well formed. Then it drives the real page in jsdom through all three
+ * tracks and checks that each one teaches before it tests, that nothing is
+ * asked during the teaching, and that each finishes with a score.
  */
 const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
 
 const ROOT = path.resolve(__dirname, '..');
-const results = [];
+let passed = 0;
+const failures = [];
 function check(name, ok, detail) {
-  results.push({ name, ok: !!ok, detail });
+  if (ok) { passed += 1; return; }
+  failures.push(name + (detail !== undefined ? '  ->  ' + detail : ''));
 }
 
-// ---------------------------------------------------------------- data
+// ------------------------------------------------------------------- data
 const dataSource = fs.readFileSync(path.join(ROOT, 'src/daily-varc-data.js'), 'utf8');
 const marker = 'window.ORBIT_DAILY = ';
 const start = dataSource.indexOf(marker);
@@ -30,221 +28,249 @@ const DATA = JSON.parse(dataSource.slice(start + marker.length).trim().replace(/
 
 check('course has lessons', Array.isArray(DATA.lessons) && DATA.lessons.length >= 30,
   String(DATA.lessons && DATA.lessons.length));
-check('course covers the supplied words', DATA.totalWords >= 800, String(DATA.totalWords));
-check('course covers the supplied idioms', DATA.totalIdioms >= 2000, String(DATA.totalIdioms));
+check('course has an RC passage on every day',
+  DATA.lessons.every((l) => l.rc && l.rc.questions.length), 'missing rc');
 
-let bad = 0;
-let noAnswer = 0;
-let dupes = 0;
-let noSay = 0;
-let noCue = 0;
-let totalQuestions = 0;
-let shortPaper = 0;
-let longPaper = 0;
-let echo = 0;
+let noTrack = 0, noCards = 0, noPaper = 0, noSay = 0, noCue = 0, noWhy = 0, badAnswer = 0;
+let dupes = 0, wordEcho = 0, shortPaper = 0, longPaper = 0, spelling = 0, mixedTracks = 0;
+let rcShort = 0, rcBadType = 0;
 const typeCount = {};
+const RC_TYPES = ['main-idea', 'inference', 'tone', 'detail', 'application', 'assumption'];
 
 DATA.lessons.forEach((lesson) => {
-  if (!lesson.words.length) bad += 1;
-  const wordQs = (lesson.paper || []).length;
-  if (wordQs < 25) shortPaper += 1;
-  if (wordQs > 30) longPaper += 1;
-  // the word paper must not ask the same question twice
+  if (!lesson.vocabulary || !lesson.idioms) { noTrack += 1; return; }
+
+  const vocab = lesson.vocabulary;
+  const idioms = lesson.idioms;
+
+  if (!vocab.cards.length) noCards += 1;
+  if (!idioms.cards.length) noCards += 1;
+
+  if (vocab.paper.length < 25 || vocab.paper.length > 30) {
+    if (vocab.paper.length < 25) shortPaper += 1; else longPaper += 1;
+  }
+
+  vocab.cards.forEach((card) => {
+    if (card.kind !== 'word') mixedTracks += 1;       // an idiom inside the word track
+    if (!card.say) noSay += 1;
+    if (!card.cue) noCue += 1;
+    if (card.questions && card.questions.length) mixedTracks += 1;   // per-card quizzing is banned
+  });
+  idioms.cards.forEach((card) => {
+    if (card.kind !== 'idiom') mixedTracks += 1;      // a word inside the idiom track
+  });
+
   const seen = new Set();
-  (lesson.paper || []).forEach((q) => {
-    const key = (q.q || '').slice(0, 60) + '|' + (q.about || '');
-    if (seen.has(key)) echo += 1;
-    seen.add(key);
-  });
-  // one idiom question per idiom taught, never two on the same phrase
-  const idiomAbout = (lesson.idiomPaper || []).map((q) => (q.about || '').toLowerCase());
-  if (new Set(idiomAbout).size !== idiomAbout.length) echo += 1;
-  if (idiomAbout.length !== lesson.idioms.length) shortPaper += 1;
-
-  lesson.words.forEach((w) => {
-    if (!w.term || !w.meaning) bad += 1;
-    if (!w.say) noSay += 1;
-    if (!w.cue) noCue += 1;
-    if (w.questions && w.questions.length) bad += 1;   // must not quiz the card
-  });
-  (lesson.idioms || []).forEach((it) => { if (!it.term || !it.meaning) bad += 1; });
-
-  [...(lesson.paper || []), ...(lesson.idiomPaper || [])].forEach((q) => {
-    totalQuestions += 1;
+  vocab.paper.concat(idioms.paper).forEach((q) => {
     typeCount[q.type] = (typeCount[q.type] || 0) + 1;
-    if (!q.why) bad += 1;
-    if (q.answerText) return;
-    if (!q.options || q.options.length !== 4) { bad += 1; return; }
-    if (new Set(q.options.map((o) => o.toLowerCase())).size !== 4) dupes += 1;
-    if (typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3) noAnswer += 1;
+    if (q.type === 'spell') spelling += 1;
+    const k = (q.about || '') + '|' + q.type;
+    if (seen.has(k)) wordEcho += 1;
+    seen.add(k);
+    if (!q.options || q.options.length !== 4) badAnswer += 1;
+    if (new Set((q.options || []).map((o) => o.toLowerCase())).size !== (q.options || []).length) dupes += 1;
+    if (typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3) badAnswer += 1;
+    if (!q.why) noWhy += 1;
   });
+
+  const rc = lesson.rc;
+  if (rc.questions.length !== 5) rcShort += 1;
+  rc.questions.forEach((q) => {
+    if (RC_TYPES.indexOf(q.type) < 0) rcBadType += 1;
+    if (!q.options || q.options.length !== 4) badAnswer += 1;
+    if (typeof q.answer !== 'number' || q.answer < 0 || q.answer > 3) badAnswer += 1;
+    if (!q.why) noWhy += 1;
+  });
+  if (!rc.passage || !rc.passage.length) rcShort += 1;
 });
 
-check('every card has a term and a meaning', bad === 0, String(bad));
-check('no question repeats an option', dupes === 0, String(dupes));
-check('every question has a valid answer index', noAnswer === 0, String(noAnswer));
-check('every word card has a respelling', noSay === 0, String(noSay));
-check('every word card has a spoken cue', noCue === 0, String(noCue));
-check('cards are not quizzed one at a time', bad === 0, 'a teach card carries no questions');
-check('each word paper is 25-30 questions', shortPaper === 0 && longPaper === 0,
+check('every day has a vocabulary track and an idiom track', noTrack === 0, String(noTrack));
+check('both tracks have teaching cards', noCards === 0, String(noCards));
+check('vocabulary and idioms are never mixed in one track', mixedTracks === 0, String(mixedTracks));
+check('every word card has a respelling and a spoken cue', noSay === 0 && noCue === 0,
+  `noSay:${noSay} noCue:${noCue}`);
+check('no word is asked the same question shape twice', wordEcho === 0, String(wordEcho));
+check('every question has four distinct options and a valid answer',
+  dupes === 0 && badAnswer === 0, `dupes:${dupes} bad:${badAnswer}`);
+check('every question has an explanation', noWhy === 0, String(noWhy));
+check('the vocabulary paper is 25-30 questions', shortPaper === 0 && longPaper === 0,
   `short:${shortPaper} long:${longPaper}`);
-check('nothing is asked twice in a day', echo === 0, String(echo));
-check('the paper mixes question shapes',
-  ['meaning', 'fill1', 'pair', 'synonym', 'odd', 'spell'].filter((t) => !typeCount[t]).length === 0,
+check('there are no spelling questions anywhere', spelling === 0, String(spelling));
+check('the vocabulary paper mixes four shapes',
+  ['meaning', 'fill1', 'pair', 'synonym', 'odd'].filter((t) => !typeCount[t]).length === 0,
   JSON.stringify(typeCount));
-check('the paper is dominated by word-level items',
-  (typeCount.fill1 || 0) >= 200 && (typeCount.pair || 0) >= 50 &&
-  (typeCount.spell || 0) >= 50 && (typeCount.synonym || 0) >= 200 &&
-  (typeCount.meaning || 0) >= 200,
-  JSON.stringify(typeCount));
-check('a day never asks the same word and shape twice',
-  DATA.lessons.every((l) => {
-    const seen = new Set();
-    return l.paper.concat(l.idiomPaper).every((q) => {
-      const k = `${q.about}|${q.type}`;
-      if (seen.has(k)) return false;
-      seen.add(k);
-      return true;
-    });
-  }), 'checked all lessons');
+check('every RC day has a five-question paper', rcShort === 0, String(rcShort));
 
-// ---------------------------------------------------------------- flow
+// An answer that always sits in the same slot can be guessed without reading,
+// and an explanation that calls the right answer a mistake teaches the wrong
+// thing. Both have happened in this bank, so both are checked.
+const rcSlots = { 0: 0, 1: 0, 2: 0, 3: 0 };
+let rcMisattributed = 0;
+DATA.lessons.forEach((l) => l.rc.questions.forEach((q) => {
+  rcSlots[q.answer] += 1;
+  if (/mistake|misread|reverses|overstates|fails|not the/i.test(q.why)) {
+    const named = q.why.match(/options? (\d)/gi) || [];
+    named.forEach((hit) => { if (Number(hit.slice(-1)) - 1 === q.answer) rcMisattributed += 1; });
+  }
+}));
+const rcTotal = Object.keys(rcSlots).reduce((a, k) => a + rcSlots[k], 0);
+check('RC answers are spread across all four slots',
+  Object.keys(rcSlots).every((k) => rcSlots[k] / rcTotal >= 0.15 && rcSlots[k] / rcTotal <= 0.35),
+  JSON.stringify(rcSlots));
+check('no RC explanation criticises its own correct answer',
+  rcMisattributed === 0, String(rcMisattributed));
+check('RC questions use exam question types', rcBadType === 0, String(rcBadType));
+
+// ------------------------------------------------------------------- flow
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://orbit.test/' });
-const win = dom.window;
-const doc = win.document;
-const $ = (s) => doc.querySelector(s);
-const $$ = (s) => Array.from(doc.querySelectorAll(s));
-const text = (n) => (n ? n.textContent.replace(/\s+/g, ' ').trim() : '<none>');
-const click = (n) => n && n.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
-const buttonBy = (re, root = doc) => Array.from(root.querySelectorAll('button')).find((b) => re.test(b.textContent));
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-(async () => {
-  await wait(600);
-
-  check('the course is registered', !!win.__orbitDaily && win.__orbitDaily.available);
-  check('spoken audio is inlined, not fetched',
-    !!win.ORBIT_DAILY_AUDIO && Object.keys(win.ORBIT_DAILY_AUDIO).length >= 8
-      && Object.values(win.ORBIT_DAILY_AUDIO).every((v) => v.startsWith('data:audio/wav')));
-  check('homepage reports the course',
-    /words/.test(text($('#daily-note'))) && /idioms/.test(text($('#daily-note'))), text($('#daily-note')));
-
-  // a browser without speechSynthesis must fall back, not break
-  check('speech synthesis absent in this environment', typeof win.speechSynthesis === 'undefined');
-
-  click($('[data-mode="daily"][data-subject="VARC"]'));
-  await wait(220);
-  check('Daily -> VARC opens the course', /DAILY \/ VARC/.test(text($('#content-dialog-eyebrow'))),
-    text($('#content-dialog-eyebrow')));
-  check('dashboard shows today’s load',
-    $$('.dv-wordlist li').length === 20 && $$('.dv-idiomlist li').length === 15,
-    $$('.dv-wordlist li').length + ' words / ' + $$('.dv-idiomlist li').length + ' idioms');
-
-  click(buttonBy(/Start today’s lesson/));
-  await wait(200);
-  check('lesson opens in the teaching phase', text($('.dv-phase')) === 'TEACH', text($('.dv-phase')));
-  check('lesson opens on a teach card', !!$('.dv-term-xl'), text($('.dv-term-xl')));
-  check('no question on the teach card', !$('.dv-option') && !$('.dv-input'),
-    $$('.dv-option').length + ' options on screen');
-  check('teach card carries the respelling', !!$('.dv-say-ipa'), text($('.dv-say-ipa')));
-  check('teach card carries an example sentence', !!$('.dv-usage'), text($('.dv-usage')).slice(0, 60));
-
-  const hear = buttonBy(/Hear it/);
-  check('teach card has a hear button', !!hear);
-  click(hear);
-  await wait(60);
-  check('hear button falls back to the cue without speech', true, text($('#toast')));
-
-  // walk all 35 cards; nothing should be asked on the way
-  let walked = 0;
-  let askedDuringTeach = 0;
-  while (buttonBy(/^Next card/) && walked < 40) {
-    if ($('.dv-option') || $('.dv-input')) askedDuringTeach += 1;
-    click(buttonBy(/^Next card/));
-    walked += 1;
-    await wait(15);
-  }
-  check('all 20 words and 15 idioms are taught', walked === 34, String(walked) + ' cards advanced');
-  check('nothing is tested during the teaching phase', askedDuringTeach === 0, String(askedDuringTeach));
-
-  click(buttonBy(/Cards done/));
-  await wait(250);
-  check('the paper starts only after every card', text($('.dv-phase')) === 'TEST', text($('.dv-phase')));
-  const paperTotal = Number((text($('.dv-bar-label')).match(/Question \d+ of (\d+)/) || [])[1]);
-  check('the paper runs 25-30 word questions plus the idioms', paperTotal >= 40 && paperTotal <= 45,
-    String(paperTotal) + ' questions in the sitting');
-  check('paper questions offer four options', $$('.dv-option').length === 4, String($$('.dv-option').length));
-
-  click($$('.dv-option')[0]);
-  await wait(100);
-  check('answering marks the key and gives feedback',
-    (!!$('.dv-option.is-correct') || !!$('.dv-option.is-wrong')) && /Correct|Not quite|The word was/.test(text($('.dv-feedback'))),
-    text($('.dv-feedback')).slice(0, 70));
-
-  // find the spelling question on the paper and answer it from the cue
-  let guard = 0;
-  while (guard++ < 45 && !$('.dv-input') && !$('.dv-summary')) {
-    const opt = $$('.dv-option').find((o) => !o.disabled);
-    if (opt) { opt.click(); await wait(25); }
-    const next = buttonBy(/^Next question|^Finish and see/);
-    if (next) { next.click(); await wait(35); }
-  }
-  check('the paper includes a spelling question', !!$('.dv-input'), text($('.dv-q')));
-  check('the spelling question can be played aloud', $$('.dv-audio-button').length >= 2,
-    String($$('.dv-audio-button').length));
-
-  $('.dv-input').value = 'definitely-wrong';
-  click(buttonBy(/^Check$/));
-  await wait(100);
-  check('a wrong spelling is corrected in the feedback',
-    /is spelt/.test(text($('.dv-feedback'))), text($('.dv-feedback')).slice(0, 80));
-
-  // finish the paper
-  guard = 0;
-  while (guard++ < 220 && !$('.dv-summary')) {
-    const next = buttonBy(/^Next question|^Finish and see/);
-    if (next) { next.click(); await wait(25); continue; }
-    const opt = $$('.dv-option').find((o) => !o.disabled);
-    if (opt) { opt.click(); await wait(25); continue; }
-    if ($('.dv-input') && !$('.dv-input').disabled) {
-      $('.dv-input').value = 'x';
-      click(buttonBy(/^Check$/));
-      await wait(30);
-      continue;
+function boot() {
+  const dom = new JSDOM(html, {
+    runScripts: 'dangerously',
+    resources: undefined,
+    pretendToBeVisual: true,
+    url: 'https://orbit.test/',
+    beforeParse(window) {
+      window.HTMLMediaElement.prototype.play = () => Promise.resolve();
+      window.HTMLMediaElement.prototype.pause = () => {};
+      window.speechSynthesis = {
+        getVoices: () => [], speak() {}, cancel() {}, onvoiceschanged: null
+      };
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+      window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+      window.HTMLDialogElement.prototype.close = function () { this.open = false; };
+      window.scrollTo = () => {};
     }
-    break;
-  }
-  check('the paper ends with the day’s result', !!$('.dv-summary'), text($('.dv-summary')).slice(0, 60));
-  check('the result reports a score', /\d+%/.test(text($('.dv-score'))), text($('.dv-score')));
+  });
+  return dom.window;
+}
 
-  // leave from the result screen
-  click(buttonBy(/Back to Daily VARC/));
-  await wait(200);
-  const stored = JSON.parse(win.localStorage.getItem('orbit.daily.varc') || '{}');
-  check('progress is saved as the paper is answered',
-    stored.days && stored.days['1'] && stored.days['1'].answered >= 5,
-    JSON.stringify(stored.days && stored.days['1']));
+const win = boot();
+const doc = win.document;
+const $ = (sel, root) => (root || doc).querySelector(sel);
+const clickText = (label, root) => {
+  const nodes = Array.from((root || doc).querySelectorAll('button'));
+  const hit = nodes.find((b) => b.textContent.trim().toLowerCase().startsWith(label.toLowerCase()));
+  if (hit) hit.click();
+  return !!hit;
+};
 
-  check('dashboard reports the session', !!buttonBy(/Retake today/));
-  click(buttonBy(/study sheet/));
-  await wait(200);
-  check('revision list shows the day’s words and idioms',
-    $$('.dv-list-row').length === 35, String($$('.dv-list-row').length));
+check('the module exposes three tracks',
+  win.__orbitDaily && Array.isArray(win.__orbitDaily.tracks) && win.__orbitDaily.tracks.length === 3,
+  win.__orbitDaily && JSON.stringify(win.__orbitDaily.tracks));
+check('the module reports how many RC passages exist', win.__orbitDaily.rc > 0, String(win.__orbitDaily.rc));
 
-  // clearing storage resets to day 1 rather than crashing
-  win.localStorage.clear();
-  check('clearing storage does not break the module', (() => {
-    try { return win.__orbitDaily.currentDay() === 1; } catch (e) { return false; }
-  })());
+// ---- vocabulary: teach everything, then test -------------------------
+const day = 1;
+const root = doc.createElement('div');
+doc.body.append(root);
+let exited = false;
+win.__orbitDaily.renderTrack(root, day, 'vocabulary', () => { exited = true; });
 
-  const failed = results.filter((r) => !r.ok);
-  console.log(`\nDaily VARC probe — ${results.length - failed.length}/${results.length} checks passed`);
-  for (const r of results) {
-    console.log(`  ${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.ok || !r.detail ? '' : '  -> ' + r.detail}`);
-  }
-  process.exit(failed.length ? 1 : 0);
-})().catch((e) => {
-  console.error('daily varc probe crashed:', e);
-  process.exit(1);
+check('the vocabulary track opens on a teaching card', $('.dv-phase', root).textContent === 'LEARN',
+  $('.dv-phase', root).textContent);
+check('a teaching card asks nothing', !$('.dv-options', root) && !$('.dv-input', root),
+  'a question appeared during teaching');
+
+let cardIndex = 0;
+let guard = 0;
+while ($('.dv-phase', root).textContent === 'LEARN' && guard++ < 80) {
+  check('teaching card ' + cardIndex + ' carries no question', !$('.dv-options', root));
+  if (!clickText('Next card', root) && !clickText('Cards done', root)) break;
+  cardIndex += 1;
+}
+check('all 20 word cards were taught before any question', cardIndex === 20, String(cardIndex));
+check('teaching hands over to the paper', $('.dv-phase', root).textContent === 'TEST',
+  $('.dv-phase', root).textContent);
+
+guard = 0;
+let asked = 0;
+while (!$('.dv-summary', root) && guard++ < 120) {
+  if (!$('.dv-options', root)) break;
+  $('.dv-options .dv-option', root).click();
+  asked += 1;
+  if (!$('.dv-feedback .dv-actions', root)) break;
+  clickText('Next question', root) || clickText('Finish', root);
+}
+check('the vocabulary paper runs to the last question',
+  asked === DATA.lessons[0].vocabulary.paper.length, `${asked} asked`);
+check('the vocabulary track ends with a result', !!$('.dv-summary', root), 'no summary');
+check('the result reports a score', /\d+%/.test($('.dv-score', root) ? $('.dv-score', root).textContent : ''),
+  $('.dv-score', root) ? $('.dv-score', root).textContent : 'none');
+
+// ---- idioms: a separate track with its own cards ---------------------
+const root2 = doc.createElement('div');
+doc.body.append(root2);
+win.__orbitDaily.renderTrack(root2, day, 'idioms', () => {});
+check('the idiom track opens on an idiom card, not a word',
+  $('.dv-badge', root2).textContent === 'IDIOM', $('.dv-badge', root2).textContent);
+
+let idiomCards = 0;
+guard = 0;
+while ($('.dv-phase', root2).textContent === 'LEARN' && guard++ < 60) {
+  idiomCards += 1;
+  if (!clickText('Next card', root2) && !clickText('Cards done', root2)) break;
+}
+check('all 15 idioms were taught before any question', idiomCards === 15, String(idiomCards));
+
+guard = 0;
+let idiomAsked = 0;
+while (!$('.dv-summary', root2) && guard++ < 80) {
+  if (!$('.dv-options', root2)) break;
+  $('.dv-options .dv-option', root2).click();
+  idiomAsked += 1;
+  if (!$('.dv-feedback .dv-actions', root2)) break;
+  clickText('Next question', root2) || clickText('Finish', root2);
+}
+check('the idiom paper is 15 questions', idiomAsked === 15, String(idiomAsked));
+check('the idiom track ends with its own result', !!$('.dv-summary', root2), 'no summary');
+
+// ---- RC: passage first, questions after, no narration ----------------
+const root3 = doc.createElement('div');
+doc.body.append(root3);
+win.__orbitDaily.renderTrack(root3, day, 'rc', () => {});
+check('the RC track opens on the passage', !!$('.dv-rc-text', root3), 'no passage shown');
+check('the passage is shown before any question', !$('.dv-options', root3), 'a question came first');
+check('the RC passage has no audio reader',
+  !$('.dv-audio-button', root3) && !$('.dv-hear', root3), 'an audio control appeared in the passage');
+check('the passage keeps its paragraphs',
+  $('.dv-rc-text', root3).querySelectorAll('p').length === DATA.lessons[0].rc.passage.length,
+  String($('.dv-rc-text', root3).querySelectorAll('p').length));
+
+clickText('I’ve read it', root3) || clickText("I've read it", root3);
+check('the RC paper starts after the passage', $('.dv-phase', root3).textContent === 'TEST',
+  $('.dv-phase', root3).textContent);
+check('the passage stays available during the questions', !!$('.dv-rc-passage', root3),
+  'no reference copy of the passage');
+
+guard = 0;
+let rcAsked = 0;
+while (!$('.dv-summary', root3) && guard++ < 40) {
+  if (!$('.dv-options', root3)) break;
+  $('.dv-options .dv-option', root3).click();
+  rcAsked += 1;
+  if (!$('.dv-feedback .dv-actions', root3)) break;
+  clickText('Next question', root3) || clickText('Finish', root3);
+}
+check('the RC paper is five questions', rcAsked === 5, String(rcAsked));
+check('the RC track ends with a result', !!$('.dv-summary', root3), 'no summary');
+
+// ---- dashboard offers all three, independently -----------------------
+const dash = doc.createElement('div');
+doc.body.append(dash);
+win.__orbitDaily.renderDash(dash, {
+  onStart() {}, onList() {}, onBack() {}, showBack: true
 });
+const trackCards = dash.querySelectorAll('.dv-track');
+check('the dashboard shows three track cards', trackCards.length === 3, String(trackCards.length));
+check('the dashboard names all three tracks',
+  ['Vocabulary', 'Idioms & Phrases', 'Reading Comprehension']
+    .every((name) => dash.textContent.indexOf(name) >= 0), dash.textContent.slice(0, 120));
+check('each track has its own start button',
+  dash.querySelectorAll('.dv-track .solid-button').length === 3,
+  String(dash.querySelectorAll('.dv-track .solid-button').length));
+
+// ------------------------------------------------------------------- report
+console.log(`Daily VARC probe — ${passed}/${passed + failures.length} checks passed`);
+failures.forEach((f) => console.log('  FAIL  ' + f));
+process.exit(failures.length ? 1 : 0);

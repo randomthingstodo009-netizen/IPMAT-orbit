@@ -3056,3 +3056,33 @@ body.mx-no-scroll { overflow: hidden; }
   .dv-option { min-height: 2.75rem; }
   .dv-audio-button { min-height: 2.4rem; }
 }
+
+/* ---- Daily VARC: three independent tracks ---------------------------- */
+.dv-tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 0.4rem; }
+.dv-track { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.9rem;
+  border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; }
+.dv-track.is-done { border-color: #b7e0c8; background: #f7fcf9; }
+.dv-track-top { display: flex; align-items: center; gap: 0.5rem; }
+.dv-track-icon { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; flex: 0 0 auto;
+  border-radius: 9px; background: #eef6f1; color: #1e3a2f; font-size: 0.8rem; font-weight: 700; }
+.dv-track-name { font-weight: 700; font-size: 0.85rem; color: #1e3a2f; }
+.dv-track-done { margin-left: auto; font-size: 0.68rem; font-weight: 700; color: #1e7a4d; }
+.dv-track-blurb { margin: 0; font-size: 0.78rem; line-height: 1.45; color: #475569; }
+.dv-track-meta { margin: 0; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; }
+.dv-track-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.4rem; }
+.dv-track-actions .solid-button, .dv-track-actions .secondary-button { padding: 0.4rem 0.8rem; font-size: 0.76rem; }
+.dv-dash-foot { margin-top: 0.6rem; align-items: center; }
+
+/* the RC passage itself: plain text, no audio, no reader */
+.dv-rc-card { max-width: 44rem; }
+.dv-rc-title { margin: 0 0 0.6rem; font-size: 1.1rem; color: #1e3a2f; }
+.dv-rc-text p { margin: 0 0 0.8rem; font-size: 0.94rem; line-height: 1.72; color: #1f2937; }
+.dv-rc-text p:last-child { margin-bottom: 1rem; }
+.dv-rc-passage { margin: 0 0 0.9rem; border: 1px solid #e5eaf0; border-radius: 12px; background: #fbfcfd; padding: 0.7rem 0.9rem; }
+.dv-rc-passage summary { cursor: pointer; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.09em; color: #64748b; }
+.dv-rc-passage p { margin: 0.7rem 0 0; font-size: 0.9rem; line-height: 1.68; color: #334155; max-width: 44rem; }
+
+@media (max-width: 860px) {
+  .dv-tracks { grid-template-columns: 1fr; }
+}

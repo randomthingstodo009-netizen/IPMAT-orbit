@@ -57,11 +57,13 @@ jobs:
       - name: Daily VARC course (data integrity, flow, speech fallback)
         run: node tools/daily_varc_probe.js
 
-      - name: Daily VARC data is reproducible from the source PDFs
+      - name: Daily VARC data is reproducible from the source PDFs and the RC bank
         run: |
           pip install --quiet cmudict
           # The committed data file must match what the generator produces, so a
           # hand edit or a stale build cannot slip a wrong answer into a lesson.
+          python3 tools/daily_rc/assemble.py
+          git diff --exit-code tools/daily_rc/passages.json
           python3 tools/build_daily_varc.py
           git diff --exit-code src/daily-varc-data.js
 
