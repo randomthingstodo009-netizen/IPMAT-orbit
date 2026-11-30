@@ -265,33 +265,47 @@
   // dashboard -> lesson (teach card, questions) -> revision list.
   function renderDailyVarc(body) {
     const daily = window.__orbitDaily;
-    $('#content-dialog-eyebrow').textContent = 'DAILY / VARC';
-    $('#content-dialog-title').textContent = 'Words & idioms, every day';
-    $('#content-dialog-subtitle').textContent =
-      'Read the card, hear the word, then answer on it. The words you miss come back tomorrow.';
+    const TITLES = {
+      vocabulary: ['Vocabulary', 'Twenty words, then a paper on them.'],
+      idioms: ['Idioms & phrases', 'Fifteen idioms, then questions on them.'],
+      rc: ['Reading comprehension', 'One passage, five questions.']
+    };
 
     const shell = element('div', 'dv');
     body.append(shell);
 
+    // every screen here is one of the daily module's three tracks, so the
+    // dialog heading follows whatever the module is showing
+    const headed = (eyebrow, title, subtitle) => {
+      $('#content-dialog-eyebrow').textContent = eyebrow;
+      $('#content-dialog-title').textContent = title;
+      $('#content-dialog-subtitle').textContent = subtitle;
+      $('#content-dialog').scrollTop = 0;
+    };
+
     const dash = () => {
       daily.stop();
-      $('#content-dialog-title').textContent = 'Words & idioms, every day';
-      $('#content-dialog-subtitle').textContent = 'Twenty words, then fifteen idioms. Misses come back tomorrow.';
+      headed('DAILY / VARC', 'Word & idiom practice', 'Pick today’s track. Each one teaches first, then asks.');
       daily.renderDash(shell, {
-        onStart(day) {
-          $('#content-dialog-title').textContent = 'Day ' + day;
-          $('#content-dialog-subtitle').textContent = 'Read it, hear it, then answer on it.';
-          daily.renderLesson(shell, day, dash);
+        onStart(day, track) {
+          const meta = TITLES[track] || TITLES.vocabulary;
+          headed('DAILY / VARC / ' + meta[0].toUpperCase(), 'Day ' + day + ' · ' + meta[0], meta[1]);
+          daily.renderTrack(shell, day, track, dash);
         },
-        onReview(day) {
-          $('#content-dialog-title').textContent = 'Day ' + day + ' · revision list';
-          daily.renderList(shell, day, dash);
+        onList(day, track) {
+          const meta = TITLES[track] || TITLES.vocabulary;
+          headed('DAILY / VARC / ' + meta[0].toUpperCase(), 'Day ' + day + ' · study sheet', meta[1]);
+          daily.renderList(shell, day, track, dash);
+        },
+        onBack() {
+          const dialog = $('#content-dialog');
+          if (dialog && dialog.open) dialog.close();
         }
       });
-      $('#content-dialog').scrollTop = 0;
     };
     dash();
   }
+
 
   // Practice is a shelf of sets, grouped by area, not one long question list.
   // Each card opens that set in the practice runner.

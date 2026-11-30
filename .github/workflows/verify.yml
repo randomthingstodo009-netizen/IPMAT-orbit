@@ -57,6 +57,12 @@ jobs:
       - name: Daily VARC course (data integrity, flow, speech fallback)
         run: node tools/daily_varc_probe.js
 
+      # The module probe calls the API directly, so it cannot see a mismatch
+      # between that API and the buttons app.js wires up. This one clicks the
+      # page the way a student does and fails on any uncaught error.
+      - name: Daily VARC buttons are actually wired to the course
+        run: node tools/daily_varc_wiring_probe.js
+
       - name: Daily VARC data is reproducible from the source PDFs and the RC bank
         run: |
           pip install --quiet cmudict
