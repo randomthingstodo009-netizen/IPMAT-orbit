@@ -29,7 +29,7 @@ The Mock card opens a local mock library with:
   - IIM Bangalore UG — 60 questions, 135 minutes
   - IIM Kozhikode BMS — 100 questions, 120 minutes, 300 marks
   - IIM Bangalore BBA DBE — 60 questions, 90 minutes, 60 marks
-- **Practice shelf — 74 topic sets, 1,893 questions**, laid out as a two-step chart
+- **Practice shelf — 80 sets, 1,893 questions** (QA 63, VARC 10, LRDI 7), laid out as a two-step chart
   - Step 1: one tile per area (Arithmetic, Algebra, Geometry, Number System, Modern Maths;
     VARC and LRDI use their own areas), each showing its topic / paper / question counts
   - Step 2: the area's topics as chips — `All (17) · Percentages (2) · Profit & Loss (2) …` —
