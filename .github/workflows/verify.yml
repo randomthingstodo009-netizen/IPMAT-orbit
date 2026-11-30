@@ -78,3 +78,9 @@ jobs:
 
       - name: Fresh papers still unique and fully explained
         run: python3 tools/fresh_papers/add_papers.py --check
+
+      - name: New topic sets still unique and fully explained
+        run: python3 tools/new_topics/add_sets.py --check
+
+      - name: Re-derive every new topic key from scratch
+        run: python3 tools/new_topics/verify_keys.py

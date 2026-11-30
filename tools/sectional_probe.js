@@ -3,8 +3,8 @@
  *
  *   node tools/sectional_probe.js [path/to/index.html]
  *
- * Asserts the shape the app now ships: Practice is a grouped shelf of 58 sets
- * (47 sectional papers + 11 drills), and Mock's Sectional tab offers four exam
+ * Asserts the shape the app now ships: Practice is a grouped shelf of 70 sets
+ * (59 sectional papers + 11 drills), and Mock's Sectional tab offers four exam
  * sections as cards that point at Practice.
  *
  * Requires jsdom:  npm i --no-save jsdom   (dev-only, not needed to run the app)
@@ -36,8 +36,37 @@ setTimeout(()=>{
   ok('groups are the named areas', ['Arithmetic','Algebra','Geometry','Number System','Modern Maths'].every(a=>heads.includes(a)), heads);
   const cards=[...body.querySelectorAll('.practice-set')];
   console.log('   QA set cards:', cards.length);
-  ok('QA has 51 set cards', cards.length===51, cards.length);
+  ok('QA has 63 set cards', cards.length===63, cards.length);
   ok('sectional cards labelled', body.textContent.includes('Sectional'));
+  // the twelve new topic sets must behave exactly like the older ones
+  const newCard = [...body.querySelectorAll('.practice-set')]
+    .find(c => (c.textContent || '').includes('Permutations'));
+  ok('new Modern Maths card present', !!newCard);
+  if (newCard) {
+    newCard.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const ctr = t('.content-counter');
+    ok('new set runs 25 questions', /of 25$/.test(ctr), ctr);
+    const opts = [...$('#content-dialog-body').querySelectorAll('.question-options button, .question-options label')];
+    ok('new set renders four options', opts.length === 4, opts.length);
+    const txt = $('#content-dialog-body').textContent;
+    ok('new set shows a real prompt', txt.length > 120, txt.length);
+    // grade the first question: the correct option must light up as correct
+    const set = w.ORBIT_MOCK_DATA.practice.find(p => p.id === 'practice-QA')
+      .groups.flatMap(g => g.items).find(x => (x.title || '').includes('Permutations'));
+    const first = w.ORBIT_MOCK_DATA.bank[set.sections[0].questionIds[0]];
+    const correctBtn = opts[first.answer];
+    correctBtn.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    const check = [...$('#content-dialog-body').querySelectorAll('button')]
+      .find(b => /Check answer/i.test(b.textContent));
+    if (check) check.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    ok('new set grades the keyed answer as correct',
+       /that.s right|correct/i.test(t('#content-dialog-body .answer-feedback')),
+       t('#content-dialog-body .answer-feedback').slice(0, 120));
+
+    const backNew = [...$('#content-dialog-body').querySelectorAll('button')]
+      .find(b => /All QA practice/.test(b.textContent));
+    if (backNew) backNew.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+  }
   ok('drill cards labelled', body.textContent.includes('Drill'));
 
   // open a sectional set
@@ -51,7 +80,7 @@ setTimeout(()=>{
   const back=[...$('#content-dialog-body').querySelectorAll('button')].find(b=>/All QA practice/.test(b.textContent));
   ok('back link present', !!back);
   back.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  ok('back returns to shelf', $('#content-dialog-body').querySelectorAll('.practice-set').length===51,
+  ok('back returns to shelf', $('#content-dialog-body').querySelectorAll('.practice-set').length===63,
      $('#content-dialog-body').querySelectorAll('.practice-set').length);
 
   // VARC + LRDI still work
@@ -85,7 +114,7 @@ setTimeout(()=>{
   ok('open-practice button', !!go);
   go.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   ok('practice dialog opened from sectional', !!$('#content-dialog').getAttribute('open')||!!$('#content-dialog').open);
-  ok('lands on QA shelf', $('#content-dialog-body').querySelectorAll('.practice-set').length===51,
+  ok('lands on QA shelf', $('#content-dialog-body').querySelectorAll('.practice-set').length===63,
      $('#content-dialog-body').querySelectorAll('.practice-set').length);
 
   console.log('\n'+(fail.length?'FAILURES: '+fail.join(', '):'ALL CHECKS PASSED'));
