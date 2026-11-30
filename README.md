@@ -29,10 +29,15 @@ The Mock card opens a local mock library with:
   - IIM Bangalore UG — 60 questions, 135 minutes
   - IIM Kozhikode BMS — 100 questions, 120 minutes, 300 marks
   - IIM Bangalore BBA DBE — 60 questions, 90 minutes, 60 marks
-- **Practice shelf — 74 topic sets, 1,893 questions**, grouped by area
-  - QA: Arithmetic (16 sectional + 1 drill), Algebra (15 + 1), Geometry (16), Number System (1), Modern Maths (1) = 51 sets
-  - VARC: 4 topic drills · LRDI: 3 topic drills
-  - Each set opens in the practice runner, which handles both MCQ and numeric short answers
+- **Practice shelf — 74 topic sets, 1,893 questions**, laid out as a two-step chart
+  - Step 1: one tile per area (Arithmetic, Algebra, Geometry, Number System, Modern Maths;
+    VARC and LRDI use their own areas), each showing its topic / paper / question counts
+  - Step 2: the area's topics as chips — `All (17) · Percentages (2) · Profit & Loss (2) …` —
+    and only the chosen topic's papers drawn below, so the shelf never becomes one long scroll
+  - Every set runs in the **exam shell**: full-screen, section palette, mark for review,
+    clear response, save & next, a shared timer, and the same analysis screen as a mock
+    (`PRACTICE / ANALYSIS` → rank, section-wise split, graph, View Questions review)
+  - Short-answer sets stay out of this shelf entirely; they live in Mock → Sectional
 - **Mock → Sectional** — four exam sections (QA / VARC / RC / LRDI). The QA tab lists the six
   **short-answer sectionals**: 15 numeric answers, 60 marks, 45 minutes, +4 with no negative
   marking, answered on an on-screen number pad exactly as in the real Indore SA block. Every
@@ -210,10 +215,11 @@ with anything already in the bank, and carry the full 4-tier explanation. Every
 numeric key is *computed* by `tools/fresh_papers/qa_gen.py` rather than typed.
 Mock 05 and 06 are queued and need their own 90 items each.
 
-Practice and Mock are separate shelves. **Practice** holds every set a student
-works through: the 47 sectional papers plus the 11 topic drills, grouped by area
-so 58 sets stay navigable. **Mock** holds the 14 full-length papers, and its
-second tab describes the four exam sections and links into Practice.
+Practice and Mock are separate shelves. **Practice** holds the topic drills and
+the 47 sectional papers, grouped by area and reached through the area → topic
+chart. **Mock** holds the 14 full-length papers and a Sectional library that
+carries the six Indore short-answer papers. A practice set and a mock run on the
+same engine, so both get the palette, mark-for-review and the analysis screen.
 
 Two tools own the data shape:
 

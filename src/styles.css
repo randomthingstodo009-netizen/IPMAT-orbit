@@ -2799,3 +2799,126 @@ body.mx-no-scroll { overflow: hidden; }
 @media (max-width: 56.25rem) {
   input, select, textarea { font-size: max(1rem, 16px); }
 }
+
+/* ========================================================================== */
+/* Practice catalogue: area chart -> topic chips -> papers.
+   Replaces the old one-long-column shelf.
+   ========================================================================== */
+
+.mx-area-chart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.mx-area-tile {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  min-height: 8.5rem;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.mx-area-tile:hover,
+.mx-area-tile:focus-visible {
+  border-color: #1e3a2f;
+  box-shadow: 0 0.5rem 1.5rem rgba(30, 58, 47, 0.12);
+  transform: translateY(-1px);
+}
+
+.mx-area-tile-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.mx-area-tile-stats { display: flex; flex-direction: column; gap: 0.1rem; }
+.mx-area-tile-stats strong { font-size: 0.85rem; color: #1e3a2f; }
+.mx-area-tile-stats span { font-size: 0.75rem; color: #64748b; }
+
+.mx-area-tile-blurb {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  line-height: 1.45;
+  margin-top: auto;
+}
+
+.mx-area-tile-go {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin-top: 0.35rem;
+}
+
+.mx-topic-chips {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.35rem 0 0.6rem;
+  scrollbar-width: none;
+  margin-top: 0.35rem;
+}
+.mx-topic-chips::-webkit-scrollbar { display: none; }
+.mx-topic-chips .mx-filter { flex: 0 0 auto; white-space: nowrap; cursor: pointer; }
+
+.mx-pc-head { margin-top: 0.85rem; }
+.mx-pc-head h3 { font-size: 1.2rem; margin: 0; color: #0f172a; }
+.mx-pc-head p { font-size: 0.8rem; color: #64748b; margin: 0.25rem 0 0; }
+
+.mx-topic-body { margin-top: 0.35rem; }
+
+.mx-pc-card { min-height: 0; }
+.mx-pc-title { font-size: 0.95rem; margin: 0.35rem 0 0; color: #0f172a; }
+.mx-meta-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border-radius: 999px;
+  padding: 0.15rem 0.5rem;
+}
+
+/* A wider canvas for the practice catalogue and the analysis screen. */
+.mock-dialog.is-wide {
+  width: min(76rem, calc(100vw - 2rem)) !important;
+  max-width: min(76rem, calc(100vw - 2rem)) !important;
+}
+
+@media (max-width: 56.25rem) {
+  .mock-dialog.is-wide {
+    width: calc(100vw - 0.5rem) !important;
+    max-width: calc(100vw - 0.5rem) !important;
+    max-height: 96dvh;
+  }
+  .mx-area-chart { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .mx-area-tile { padding: 0.8rem; min-height: 0; gap: 0.3rem; }
+  .mx-area-tile-name { font-size: 0.9rem; }
+  .mx-area-tile-blurb { display: none; }
+  .mx-area-tile-go { margin-top: 0.15rem; font-size: 0.7rem; }
+  .mx-pc-card .mx-row .solid-button { width: 100%; min-height: 2.6rem; }
+}
+
+@media (max-width: 22.5rem) {
+  .mx-area-chart { grid-template-columns: 1fr; }
+}
+
+/* The topic chips keep their own scroll, so mark the row as scrollable. */
+@media (max-width: 56.25rem) {
+  .mx-topic-chips {
+    margin: 0.35rem -0.25rem 0;
+    padding: 0.35rem 0.25rem 0.55rem;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .mx-topic-chips .mx-filter { scroll-snap-align: start; min-height: 2.35rem; }
+  .mx-pc-head h3 { font-size: 1.05rem; }
+  .mx-pc-head p { font-size: 0.75rem; }
+}

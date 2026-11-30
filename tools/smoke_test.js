@@ -287,13 +287,32 @@ const overlayButton = (re) => {
   const toPractice = lrdiCard && buttonByText(lrdiCard, /Open Practice/);
   check('empty stream links to Practice', !!toPractice);
   click(toPractice);
+  await wait(80);
+  // Practice now opens the exam-style catalogue: area chart first.
+  const areas = Array.from(document.querySelectorAll('.mx-area-tile'));
+  check('practice opens the area chart', areas.length >= 3, String(areas.length) + ' area tiles');
+  check('practice chart lives in the mock dialog',
+    /PRACTICE/.test(text(document.querySelector('#mock-dialog-eyebrow'))),
+    text(document.querySelector('#mock-dialog-eyebrow')));
+  const firstArea = areas[0];
+  check('area tile names its topics', /\d+ topics?/.test(text(firstArea)),
+    firstArea ? text(firstArea).slice(0, 60) : '<no tile>');
+  click(firstArea);
   await wait(60);
-  const practiceBody = document.querySelector('#content-dialog-body');
-  check('link opens the practice shelf', practiceBody.querySelectorAll('.practice-set').length > 0,
-    String(practiceBody.querySelectorAll('.practice-set').length) + ' sets in the practice dialog');
-  check('practice shelf is grouped by area',
-    practiceBody.querySelectorAll('.practice-group-head').length >= 3,
-    String(practiceBody.querySelectorAll('.practice-group-head').length) + ' group headings');
+  const chips = document.querySelectorAll('.mx-topic-chips .mx-filter');
+  check('opening an area lists topic chips', chips.length >= 2, String(chips.length));
+  check('the All chip comes first and is active', /^All \(\d+\)/.test(text(chips[0])) && chips[0].classList.contains('active'),
+    text(chips[0]));
+  const allCards = document.querySelectorAll('.mx-pc-card').length;
+  check('All chip shows the whole area', allCards === Number((text(chips[0]).match(/\((\d+)\)/) || [])[1]),
+    allCards + ' cards vs ' + text(chips[0]));
+  const topicChip = Array.from(chips).find(c => !/^All \(/.test(text(c)));
+  click(topicChip);
+  await wait(60);
+  const topicCards = document.querySelectorAll('.mx-pc-card').length;
+  const topicCount = Number((text(topicChip).match(/\((\d+)\)/) || [])[1]);
+  check('a topic chip narrows the shelf to that topic', topicCards === topicCount && topicCards < allCards,
+    topicCards + ' cards for ' + text(topicChip) + ', area had ' + allCards);
 
   // ---- report ---------------------------------------------------------- //
   const failed = results.filter((r) => !r.ok);

@@ -237,6 +237,14 @@
       });
       body.append(list);
     } else if (mode === 'practice') {
+      // Practice now runs in the exam shell (palette, mark for review, analysis).
+      // The old in-dialog runner is kept below only as a fallback.
+      if (window.__orbitMocks && window.__orbitMocks.openPractice) {
+        const cd = $('#content-dialog');
+        if (cd && cd.open) cd.close();
+        window.__orbitMocks.openPractice(subject);
+        return;
+      }
       renderPracticeSets(body, subject);
     } else {
       renderQuestionRunner(body, entries, mode === 'daily' ? 'Daily practice' : 'Practice');

@@ -27,79 +27,69 @@ setTimeout(()=>{
   ok('practice note counts sets', /^\d+ practice sets · \d+ questions$/.test(t('#practice-note')), t('#practice-note'));
   console.log('   practice note:', t('#practice-note'));
 
-  // ---- Practice QA: grouped ----
+  // ---- Practice QA: the area chart -> topic chips -> papers ----
   d.querySelector('[data-mode=practice][data-subject=QA]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  const body=$('#content-dialog-body');
-  const heads=[...body.querySelectorAll('.practice-group-head h3')].map(h=>h.textContent.trim());
-  console.log('   QA groups:', heads);
-  ok('QA shows 6 groups (5 areas + SA sectionals)', heads.length===6, heads);
-  ok('groups are the named areas', ['Arithmetic','Algebra','Geometry','Number System','Modern Maths'].every(a=>heads.includes(a)), heads);
-  ok('SA sectionals group is present', heads.includes('SA sectionals'), heads);
-  const cards=[...body.querySelectorAll('.practice-set')];
-  console.log('   QA set cards:', cards.length);
-  ok('QA has 69 set cards', cards.length===69, cards.length);
-  // The six SA sectionals must be reachable from the Practice shelf too.
-  const saCards=cards.filter(c=>/SA Sectional/i.test(c.textContent));
-  ok('six SA sectional cards on the shelf', saCards.length===6, String(saCards.length));
-  ok('sectional cards labelled', body.textContent.includes('Sectional'));
-  // the twelve new topic sets must behave exactly like the older ones
-  const newCard = [...body.querySelectorAll('.practice-set')]
-    .find(c => (c.textContent || '').includes('Permutations'));
-  ok('new Modern Maths card present', !!newCard);
-  if (newCard) {
-    newCard.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-    const ctr = t('.content-counter');
-    ok('new set runs 25 questions', /of 25$/.test(ctr), ctr);
-    const opts = [...$('#content-dialog-body').querySelectorAll('.question-options button, .question-options label')];
-    ok('new set renders four options', opts.length === 4, opts.length);
-    const txt = $('#content-dialog-body').textContent;
-    ok('new set shows a real prompt', txt.length > 120, txt.length);
-    // grade the first question: the correct option must light up as correct
-    const set = w.ORBIT_MOCK_DATA.practice.find(p => p.id === 'practice-QA')
-      .groups.flatMap(g => g.items).find(x => (x.title || '').includes('Permutations'));
-    const first = w.ORBIT_MOCK_DATA.bank[set.sections[0].questionIds[0]];
-    const correctBtn = opts[first.answer];
-    correctBtn.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-    const check = [...$('#content-dialog-body').querySelectorAll('button')]
-      .find(b => /Check answer/i.test(b.textContent));
-    if (check) check.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-    ok('new set grades the keyed answer as correct',
-       /that.s right|correct/i.test(t('#content-dialog-body .answer-feedback')),
-       t('#content-dialog-body .answer-feedback').slice(0, 120));
+  const mbody=$('#mock-dialog-body');
+  ok('practice opens in the exam-style dialog', /PRACTICE \/ QA/.test(t('#mock-dialog-eyebrow')), t('#mock-dialog-eyebrow'));
+  const tiles=[...mbody.querySelectorAll('.mx-area-tile')];
+  const areas=tiles.map(x=>x.querySelector('.mx-area-tile-name').textContent.trim());
+  console.log('   QA areas:', areas);
+  ok('QA shows five area tiles', tiles.length===5, areas);
+  ok('areas are the named ones',
+     ['Arithmetic','Algebra','Geometry','Number System','Modern Maths'].every(a=>areas.includes(a)), areas);
+  ok('each tile states its topic count',
+     tiles.every(x=>/\d+ topics?/.test(x.textContent)), tiles[0].textContent.slice(0,60));
+  // The SA sectionals must NOT be on the practice shelf (request: keep them out).
+  ok('SA sectionals are not in practice', !/SA Sectional/i.test(mbody.textContent));
 
-    const backNew = [...$('#content-dialog-body').querySelectorAll('button')]
-      .find(b => /All QA practice/.test(b.textContent));
-    if (backNew) backNew.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-  }
-  ok('drill cards labelled', body.textContent.includes('Drill'));
+  // Open Arithmetic and check the topic chips.
+  const arith=tiles.find(x=>/Arithmetic/.test(x.textContent));
+  arith.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  const chips=[...mbody.querySelectorAll('.mx-topic-chips .mx-filter')];
+  console.log('   Arithmetic topics:', chips.map(c=>c.textContent));
+  ok('Arithmetic lists its topics as chips', chips.length>=6, String(chips.length));
+  ok('topic chips name real subtopics',
+     chips.some(c=>/Profit & Loss/.test(c.textContent)) && chips.some(c=>/Time & Work/.test(c.textContent)),
+     chips.map(c=>c.textContent).join(' | '));
+  ok('the All chip opens the whole area', mbody.querySelectorAll('.mx-pc-card').length===17,
+     String(mbody.querySelectorAll('.mx-pc-card').length));
+  const profitChip=chips.find(c=>/^Profit & Loss/.test(c.textContent));
+  profitChip.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok('one topic is expanded at a time', mbody.querySelectorAll('.mx-pc-card').length===2,
+     String(mbody.querySelectorAll('.mx-pc-card').length));
 
-  // open a sectional set (the 30-question MCQ+SA papers, not the new SA block)
-  const secCard=[...body.querySelectorAll('.practice-set')]
-    .find(c=>/Sectional/.test(c.textContent) && !/SA Sectional/i.test(c.textContent));
-  console.log('   opening:', secCard.querySelector('.practice-set-title').textContent);
-  secCard.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  ok('runner opened', !!$('#content-dialog-body .question-options'));
-  console.log('   counter:', t('.content-counter'));
-  ok('30-question sectional', /of 30$/.test(t('.content-counter')), t('.content-counter'));
-  ok('eyebrow shows area', /PRACTICE \/ QA \//.test(t('#content-dialog-eyebrow')), t('#content-dialog-eyebrow'));
-  const back=[...$('#content-dialog-body').querySelectorAll('button')].find(b=>/All QA practice/.test(b.textContent));
-  ok('back link present', !!back);
-  back.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  // 63 topic drills + the 6 new SA sectionals, which sit in their own group.
-  ok('back returns to shelf', $('#content-dialog-body').querySelectorAll('.practice-set').length===69,
-     $('#content-dialog-body').querySelectorAll('.practice-set').length);
-  ok('shelf has the SA sectional group',
-     [...$('#content-dialog-body').querySelectorAll('.practice-group-head h3')]
-       .some(h => /SA sectionals/i.test(h.textContent)),
-     [...$('#content-dialog-body').querySelectorAll('.practice-group-head h3')].map(h=>h.textContent));
+  // A different chip swaps the papers.
+  const plChip=chips.find(c=>/Profit & Loss/.test(c.textContent));
+  plChip.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  const shown=[...mbody.querySelectorAll('.mx-pc-title')].map(x=>x.textContent);
+  console.log('   Profit & Loss papers:', shown);
+  ok('clicking a chip shows only that topic', shown.length===2 && shown.every(t=>/Profit & Loss/.test(t)), shown);
 
-  // VARC + LRDI still work
+  // Start a paper: it must open the exam shell, not the old inline runner.
+  const startPractice=[...mbody.querySelectorAll('.mx-pc-card button')].find(b=>/Start paper/i.test(b.textContent));
+  ok('paper card has a start button', !!startPractice);
+  startPractice.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok('practice reaches the instructions screen', /INSTRUCTIONS/i.test(t('#mock-dialog-eyebrow')), t('#mock-dialog-eyebrow'));
+  const agree=$('#mx-agree'); agree.checked=true; agree.dispatchEvent(new w.Event('change',{bubbles:true}));
+  const begin=[...mbody.querySelectorAll('button')].find(x=>/Begin test/i.test(x.textContent));
+  begin.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok('practice runs in the exam shell', !!$('.mx-exam'));
+  ok('practice question palette is present', $('.mx-palette-item')!==null, String(d.querySelectorAll('.mx-palette-item').length));
+  const acts=[...d.querySelectorAll('.mx-actions button')].map(b=>b.textContent);
+  console.log('   action bar:', acts);
+  ok('mark for review offered', acts.some(x=>/Mark for review/i.test(x)), acts.join(' | '));
+  ok('save and next offered', acts.some(x=>/Save & next/i.test(x)), acts.join(' | '));
+  ok('clear response offered', acts.some(x=>/Clear response/i.test(x)), acts.join(' | '));
+  ok('a timer is running', /\d\d:\d\d/.test(t('#mx-total-timer')), t('#mx-total-timer'));
+  ok('no candidate name in the practice exam', !/Rajat|Orbit Candidate/i.test($('.mx-exam').textContent));
+
+  // VARC + LRDI use the same chart.
   d.querySelector('[data-mode=practice][data-subject=VARC]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  ok('VARC shelf has 10 sets', $('#content-dialog-body').querySelectorAll('.practice-set').length===10,
-     $('#content-dialog-body').querySelectorAll('.practice-set').length);
+  ok('VARC shows area tiles', $('#mock-dialog-body').querySelectorAll('.mx-area-tile').length===4,
+     String($('#mock-dialog-body').querySelectorAll('.mx-area-tile').length));
   d.querySelector('[data-mode=practice][data-subject=LRDI]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  ok('LRDI shelf has 7 sets', $('#content-dialog-body').querySelectorAll('.practice-set').length===7,
-     $('#content-dialog-body').querySelectorAll('.practice-set').length);
+  ok('LRDI shows area tiles', $('#mock-dialog-body').querySelectorAll('.mx-area-tile').length===3,
+     String($('#mock-dialog-body').querySelectorAll('.mx-area-tile').length));
 
   // ---- Mock Sectional ----
   $('#content-dialog').close();
@@ -107,17 +97,17 @@ setTimeout(()=>{
   console.log('   mock desc:', t('#mock-description'), '| note:', t('#mock-note'));
   ok('sectional desc lists sections', /QA · VARC · RC · LRDI/.test(t('#mock-description')), t('#mock-description'));
   $('#mock-option').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  const mbody=$('#mock-dialog-body');
-  const tabs=[...mbody.querySelectorAll('.mx-stream-tab')].map(b=>b.textContent.trim());
+  const mockBody=$('#mock-dialog-body');
+  const tabs=[...mockBody.querySelectorAll('.mx-stream-tab')].map(b=>b.textContent.trim());
   console.log('   section tabs:', tabs);
   ok('4 section tabs', tabs.length===4, tabs);
   ok('tabs are QA/VARC/RC/LRDI', /QA/.test(tabs[0])&&/VARC/.test(tabs[1])&&/RC/.test(tabs[2])&&/LRDI/.test(tabs[3]), tabs);
   // QA now has real papers, so it renders the intro card plus one card per paper.
-  ok('section card rendered', mbody.querySelectorAll('.mx-card-section').length===1);
-  const cardText=mbody.querySelector('.mx-card-section').textContent.replace(/\s+/g,' ');
+  ok('section card rendered', mockBody.querySelectorAll('.mx-card-section').length===1);
+  const cardText=mockBody.querySelector('.mx-card-section').textContent.replace(/\s+/g,' ');
   console.log('   card:', cardText.slice(0,150));
   ok('card announces the SA block', /short-answer block/i.test(cardText), cardText.slice(0,150));
-  const papers=[...mbody.querySelectorAll('.mx-card')].filter(c=>/SA SECTIONAL|SA Sectional/i.test(c.textContent));
+  const papers=[...mockBody.querySelectorAll('.mx-card')].filter(c=>/SA SECTIONAL|SA Sectional/i.test(c.textContent));
   ok('six SA sectionals listed', papers.length===6, String(papers.length));
   ok('each paper card shows the fixed mix',
      papers.every(c=>/Number System 3.*Algebra 3.*Geometry 3.*Arithmetic 3.*Modern Maths 3/.test(c.textContent)));
