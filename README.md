@@ -1,6 +1,6 @@
 # Orbit — IPMAT preparation website
 
-A self-contained, offline-capable IPMAT preparation site. The homepage interface matches the supplied reference; the **Mock** section is filled with curated **exam-plus** practice papers. Learn, Practice and Daily Practice remain placeholders until you supply material.
+A self-contained, offline-capable IPMAT preparation site. The **Mock** section holds the curated **exam-plus** full-length papers plus a **Sectional** library of single-section papers. The **Practice** section holds the topic drills. Learn and Daily Practice remain placeholders until you supply material.
 
 ## Run
 
@@ -23,7 +23,8 @@ The Mock card opens a local mock library with:
   - IIM Bangalore UG — 60 questions, 135 minutes
   - IIM Kozhikode BMS — 100 questions, 120 minutes, 300 marks
   - IIM Bangalore BBA DBE — 60 questions, 90 minutes, 60 marks
-- **12 topic-wise drills** — 10 tough questions, 15 minutes, +4/−1
+- **11 topic drills** under Practice — 10 tough questions, 15 minutes, +4/−1
+- **Sectional library** under Mock — one section, one exam stream (QA / VARC / LRDI), 30 questions in 45 minutes
 - Fixed paper blueprints; no random easy-template sampling
 - Section-locked timers for Indore, Rohtak, IIMB UG and IIMK BMS
 - Shared timers and free section switching for JIPMAT and DBE
@@ -62,7 +63,7 @@ Official pattern sources are linked inside the mock library.
 ## Content model
 
 - `src/content.js` — user-supplied Learn / Practice / Daily content and mock references.
-- `src/mock-data.js` — generated v2 mock bank, papers, topic drills, patterns and sources.
+- `src/mock-data.js` — generated v2 mock bank, full-length papers, sectional papers, practice drills, patterns and sources.
 - `tools/generate_mock_data.py` — deterministic curator/assembler; regenerates `src/mock-data.js`.
 - `tools/hard_qa.py`, `tools/hard_qa_extra.py` — exam-plus QA MCQ/SA items.
 - `tools/hard_di.py`, `tools/hard_di_jipmat.py` — audited data-interpretation sets.
@@ -115,7 +116,7 @@ The delivered build was tested with Playwright for:
 - Navigation, planner, strategy, local doubts and placeholder states
 - Mock catalogue, instructions, section locks, shared timers
 - Indore MCQ/SA scoring, mark/review, resume and auto-advance
-- IIMB negative marking, JIPMAT section switching, topic drills
+- IIMB negative marking, JIPMAT section switching, practice drills
 - Offline standalone `index.html` with embedded fonts, artwork and data
 - v2 data audit: 530 questions, 6 papers, 12 drills, no duplicate options, no duplicate exact questions, balanced MCQ answer positions
 
@@ -128,9 +129,17 @@ key and checks structure, formatting and answer-position balance:
 python3 tools/audit_bank.py --json /tmp/audit.json
 ```
 
-Current state: **2490 questions, 13 papers, 58 topic drills, 360/360 algebra
-items solved, 0 key mismatches, 0 errors, no question repeated anywhere in the
-bank**.
+Current state: **2490 questions, 13 full-length papers, 47 sectional papers,
+11 practice drills, 360/360 algebra items solved, 0 key mismatches, 0 errors, no
+question repeated anywhere in the bank**.
+
+Practice and Mock are separate shelves. The 11 ten-question topic drills are
+practice material and live under **Practice**. Mock keeps the 13 full-length
+papers plus a **Sectional** tab: one section at a time, grouped by exam stream
+(QA / VARC / LRDI), 30 questions in 45 minutes. `tools/restructure.py` moves the
+drills into `practice` and rebuilds each one from questions whose own `topic`
+belongs to that drill, so a drill can no longer pick up a caselet from another
+subject.
 
 ## Repairing content
 

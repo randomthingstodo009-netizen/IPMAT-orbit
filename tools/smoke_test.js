@@ -243,19 +243,22 @@ const overlayButton = (re) => {
   // ---- topic drills (home card -> Topic-wise tab) ----------------------- //
   document.querySelector('#mock-dialog').close();
   await wait(20);
-  click(document.querySelector('#tab-topic'));
+  click(document.querySelector('#tab-section'));
   await wait(20);
   click(document.querySelector('#mock-option'));
   await wait(60);
-  check('topic catalogue opens', /topic/i.test(text(document.querySelector('#mock-dialog-title')) + text(document.querySelector('#mock-dialog-eyebrow'))),
+  check('sectional catalogue opens', /sectional/i.test(text(document.querySelector('#mock-dialog-title')) + text(document.querySelector('#mock-dialog-eyebrow'))),
     text(document.querySelector('#mock-dialog-eyebrow')));
-  check('topic drills listed', body().querySelectorAll('.mx-card').length >= 10,
-    String(body().querySelectorAll('.mx-card').length) + ' cards in the default pillar');
+  check('sectional papers listed', body().querySelectorAll('.mx-card').length >= 10,
+    String(body().querySelectorAll('.mx-card').length) + ' cards in the default stream');
+  check('sectional tabs are exam streams',
+    Array.from(body().querySelectorAll('.mx-stream-tab')).map((b) => text(b).split(' ')[0]).join(',') === 'QA,VARC,LRDI',
+    Array.from(body().querySelectorAll('.mx-stream-tab')).map((b) => text(b)).join(' | '));
   const drillCard = body().querySelector('.mx-card');
   const drillStart = drillCard && buttonByText(drillCard, /Start|Resume/);
   click(drillStart);
   await wait(40);
-  check('drill instructions open', /INSTRUCTIONS/i.test(text(document.querySelector('#mock-dialog-eyebrow'))),
+  check('sectional instructions open', /INSTRUCTIONS/i.test(text(document.querySelector('#mock-dialog-eyebrow'))),
     text(document.querySelector('#mock-dialog-eyebrow')));
 
   // ---- report ---------------------------------------------------------- //
