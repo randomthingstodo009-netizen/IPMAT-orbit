@@ -29,8 +29,11 @@ The Mock card opens a local mock library with:
   - IIM Bangalore UG — 60 questions, 135 minutes
   - IIM Kozhikode BMS — 100 questions, 120 minutes, 300 marks
   - IIM Bangalore BBA DBE — 60 questions, 90 minutes, 60 marks
-- **11 topic drills** under Practice — 10 tough questions, 15 minutes, +4/−1
-- **Sectional library** under Mock — one section, one exam stream (QA / VARC / LRDI), 30 questions in 45 minutes
+- **Practice shelf — 58 sets, 1,520 questions**, grouped by area
+  - QA: Arithmetic (16 sectional + 1 drill), Algebra (15 + 1), Geometry (16), Number System (1), Modern Maths (1) = 51 sets
+  - VARC: 4 topic drills · LRDI: 3 topic drills
+  - Each set opens in the practice runner, which handles both MCQ and numeric short answers
+- **Mock → Sectional** — four exam sections as cards (QA / VARC / RC / LRDI), each stating its format and linking into Practice where the papers live
 - **Newest addition:** IPMAT Indore Mixed Mock 04 — 90 newly authored mixed-difficulty items
 - Fixed paper blueprints; no random easy-template sampling
 - Section-locked timers for Indore, Rohtak, IIMB UG and IIMK BMS
@@ -148,13 +151,20 @@ with anything already in the bank, and carry the full 4-tier explanation. Every
 numeric key is *computed* by `tools/fresh_papers/qa_gen.py` rather than typed.
 Mock 05 and 06 are queued and need their own 90 items each.
 
-Practice and Mock are separate shelves. The 11 ten-question topic drills are
-practice material and live under **Practice**. Mock keeps the 13 full-length
-papers plus a **Sectional** tab: one section at a time, grouped by exam stream
-(QA / VARC / LRDI), 30 questions in 45 minutes. `tools/restructure.py` moves the
-drills into `practice` and rebuilds each one from questions whose own `topic`
-belongs to that drill, so a drill can no longer pick up a caselet from another
-subject.
+Practice and Mock are separate shelves. **Practice** holds every set a student
+works through: the 47 sectional papers plus the 11 topic drills, grouped by area
+so 58 sets stay navigable. **Mock** holds the 14 full-length papers, and its
+second tab describes the four exam sections and links into Practice.
+
+Two tools own the data shape:
+
+- `tools/restructure.py` moved the drills into `practice` and rebuilt each one
+  from questions whose own `topic` belongs to that drill, so a drill can no
+  longer pick up a caselet from another subject.
+- `tools/move_sectional_to_practice.py` moved the 47 sectional papers into
+  `practice`, retagged them `kind: "sectional"`, grouped them under
+  Arithmetic / Algebra / Geometry, and left `topics` empty so Mock no longer
+  lists them.
 
 ## Repairing content
 

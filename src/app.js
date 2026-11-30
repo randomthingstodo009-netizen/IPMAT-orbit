@@ -181,9 +181,13 @@
     $('#mock-title').textContent = title;
     const data = window.ORBIT_MOCK_DATA || { papers: [], topics: [] };
     const count = sectional ? (data.topics || []).length : (data.papers || []).length;
-    $('#mock-description').textContent = count ? (sectional ? `${count} single-section papers · QA, VARC, LRDI` : `${count} exam-plus full-length mocks`) : title + ' mock placeholder';
+    $('#mock-description').textContent = sectional
+      ? 'QA · VARC · RC · LRDI — one section at a time'
+      : count ? `${count} exam-plus full-length mocks` : title + ' mock placeholder';
     $('#mock-panel').setAttribute('aria-labelledby', 'tab-' + format);
-    $('#mock-note').textContent = count ? (sectional ? 'One section, one stream, exam length · timers · marking · solutions' : 'Curated exam-plus · timers · marking · solutions') : 'No mock content added';
+    $('#mock-note').textContent = sectional
+      ? 'Pick an exam section · papers now live under Practice'
+      : count ? 'Curated exam-plus · timers · marking · solutions' : 'No mock content added';
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectMock(tab.dataset.format));
@@ -232,35 +236,146 @@
         list.append(item);
       });
       body.append(list);
+    } else if (mode === 'practice') {
+      renderPracticeSets(body, subject);
     } else {
       renderQuestionRunner(body, entries, mode === 'daily' ? 'Daily practice' : 'Practice');
     }
     openDialog($('#content-dialog'));
   }
+
+  // Practice is a shelf of sets, grouped by area, not one long question list.
+  // Each card opens that set in the practice runner.
+  function renderPracticeSets(root, subject) {
+    const groups = (content.practiceGroups || {})[subject] || [];
+    const totalSets = groups.reduce((n, g) => n + g.sets.length, 0);
+    if (!totalSets) return;
+
+    const loadSet = (group, set) => {
+      root.replaceChildren();
+      $('#content-dialog-eyebrow').textContent = 'PRACTICE / ' + subject + ' / ' + group.title.toUpperCase();
+      $('#content-dialog-title').textContent = set.title;
+      $('#content-dialog-subtitle').textContent =
+        set.questionCount + ' questions · ' + set.durationMin + ' minutes · ' +
+        (set.note || set.subtitle || 'Work through at your own pace.');
+      const back = element('button', 'text-button');
+      back.append(icon('arrow'), document.createTextNode('All ' + subject + ' practice'));
+      back.style.marginTop = '0';
+      back.addEventListener('click', () => showContent('practice', subject));
+      root.append(back);
+      renderQuestionRunner(root, set.entries, set.title);
+      $('#content-dialog').scrollTop = 0;
+    };
+
+    if (groups.length === 1) {
+      groups[0].sets.forEach(set => root.append(practiceSetCard(groups[0], set, loadSet)));
+      return;
+    }
+
+    groups.forEach(group => {
+      if (!group.sets.length) return;
+      const heading = element('div', 'practice-group-head');
+      heading.append(element('h3', '', group.title));
+      const q = group.sets.reduce((n, s) => n + s.questionCount, 0);
+      heading.append(element('p', '', group.sets.length + (group.sets.length === 1 ? ' set · ' : ' sets · ') + q + ' questions'));
+      if (group.blurb) heading.append(element('span', 'practice-group-blurb', group.blurb));
+      root.append(heading);
+      const grid = element('div', 'practice-set-grid');
+      group.sets.forEach(set => grid.append(practiceSetCard(group, set, loadSet)));
+      root.append(grid);
+    });
+  }
+
+  function practiceSetCard(group, set, onOpen) {
+    const card = element('button', 'practice-set');
+    const top = element('span', 'practice-set-top');
+    top.append(element('span', 'practice-set-kind', set.kind === 'sectional' ? 'Sectional' : 'Drill'));
+    top.append(element('span', 'practice-set-meta', set.questionCount + 'q · ' + set.durationMin + 'm'));
+    card.append(top, element('strong', 'practice-set-title', set.title || group.title));
+    if (set.group && set.kind === 'sectional') card.append(element('span', 'practice-set-sub', set.group));
+    card.addEventListener('click', () => onOpen(group, set));
+    return card;
+  }
   $$('[data-mode]').forEach(button => button.addEventListener('click', () => showContent(button.dataset.mode, button.dataset.subject)));
 
-  function validQuestion(q) { return q && typeof q.question === 'string' && Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length; }
+  // A set can mix MCQ and short-answer items: the sectional papers are
+  // 25 MCQ + 5 SA. Both count as valid, so neither is silently dropped.
+  function isSA(q) { return q && q.qtype === 'sa' && typeof q.answerText === 'string' && q.answerText.trim() !== ''; }
+  function validQuestion(q) {
+    if (!q || typeof q.question !== 'string') return false;
+    if (isSA(q)) return true;
+    return Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length;
+  }
+  // Same numeric tolerance the mock engine uses for short answers.
+  function parseTyped(text) {
+    if (text == null) return NaN;
+    const t = String(text).trim().replace(/,/g, '').replace(/\s+/g, '');
+    if (!t) return NaN;
+    const f = t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+    if (f) { const d = Number(f[2]); return d === 0 ? NaN : Number(f[1]) / d; }
+    const n = Number(t);
+    return Number.isFinite(n) ? n : NaN;
+  }
   function renderQuestionRunner(root, entries, label, onFinish) {
     const questions = entries.filter(validQuestion);
     if (!questions.length) { root.append(emptyState('practice', 'Practice content placeholder', 'No complete questions have been added to this set yet.')); return { score: () => 0, total: 0 }; }
-    let index = 0, correct = 0, answered = false, choice = null;
+    let index = 0, correct = 0, answered = false, choice = null, typed = '';
     const counter = element('p', 'content-counter');
     counter.setAttribute('aria-live', 'polite');
     const card = element('article', 'content-item');
     const controls = element('div', 'dialog-pagination');
     root.append(counter, card, controls);
     function draw() {
-      answered = false; choice = null;
+      answered = false; choice = null; typed = '';
       const q = questions[index];
       counter.textContent = label + ' · Question ' + (index + 1) + ' of ' + questions.length;
       card.replaceChildren();
       if (q.passage) card.append(element('p', '', q.passage));
       card.append(element('h3', '', q.question));
+      const feedback = element('div', 'answer-feedback');
+      feedback.setAttribute('role', 'status');
+
+      // Short-answer items get a numeric field instead of options.
+      if (isSA(q)) {
+        const wrap = element('div', 'question-sa');
+        const lab = element('label', 'question-sa-label', 'Enter your answer');
+        const input = element('input', 'question-sa-input');
+        input.type = 'text';
+        input.inputMode = 'decimal';
+        input.autocomplete = 'off';
+        input.id = 'practice-sa-input-' + index;
+        input.placeholder = 'Number or fraction, e.g. 36/5';
+        lab.htmlFor = input.id;
+        input.addEventListener('input', () => { typed = input.value; check.disabled = !typed.trim(); });
+        wrap.append(lab, input, element('p', 'question-sa-note', 'Fractions and decimals are both accepted.'));
+        input.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !check.disabled) check.click(); });
+        card.append(wrap, feedback);
+        controls.replaceChildren();
+        const check = element('button', 'solid-button', 'Check answer');
+        check.disabled = true;
+        check.addEventListener('click', () => {
+          if (!typed.trim()) return;
+          if (!answered) {
+            answered = true;
+            const got = parseTyped(typed), want = parseTyped(q.answerText);
+            const right = Number.isFinite(got) && Number.isFinite(want) && Math.abs(got - want) < 1e-6;
+            if (right) correct++;
+            input.disabled = true;
+            input.classList.add(right ? 'correct' : 'incorrect');
+            feedback.textContent = (right ? 'That’s right. ' : 'The answer is ' + q.answerText + '. ') + (q.explanation || '');
+            check.textContent = index === questions.length - 1 ? 'Finish' : 'Next question';
+            check.append(icon('arrow'));
+          } else if (index < questions.length - 1) { index++; draw(); }
+          else finish();
+        });
+        controls.append(check);
+        input.focus();
+        return;
+      }
+
       const options = element('div', 'question-options');
       options.setAttribute('role', 'group');
       options.setAttribute('aria-label', 'Answer choices');
-      const feedback = element('div', 'answer-feedback');
-      feedback.setAttribute('role', 'status');
       q.options.forEach((option, optionIndex) => {
         const button = element('button', 'question-option');
         button.type = 'button';
@@ -295,17 +410,18 @@
           check.textContent = index === questions.length - 1 ? 'Finish' : 'Next question';
           check.append(icon('arrow'));
         } else if (index < questions.length - 1) { index++; draw(); }
-        else if (onFinish) onFinish(correct, questions.length);
-        else {
-          counter.textContent = label + ' complete';
-          card.replaceChildren(element('h3', '', 'A little progress, every day.'), element('p', '', 'You answered ' + correct + ' of ' + questions.length + ' questions correctly.'));
-          controls.replaceChildren();
-          const restart = element('button', 'solid-button', 'Practice again');
-          restart.addEventListener('click', () => { index = 0; correct = 0; draw(); });
-          controls.append(restart);
-        }
+        else finish();
       });
       controls.append(check);
+    }
+    function finish() {
+      if (onFinish) { onFinish(correct, questions.length); return; }
+      counter.textContent = label + ' complete';
+      card.replaceChildren(element('h3', '', 'A little progress, every day.'), element('p', '', 'You answered ' + correct + ' of ' + questions.length + ' questions correctly.'));
+      controls.replaceChildren();
+      const restart = element('button', 'solid-button', 'Practice again');
+      restart.addEventListener('click', () => { index = 0; correct = 0; draw(); });
+      controls.append(restart);
     }
     draw();
     return { score: () => correct, total: questions.length };
@@ -333,10 +449,12 @@
     if (!count) continue;
     if (mode === 'learn') { $('#' + mode + '-note').textContent = count + ' learning points ready'; continue; }
     if (mode === 'practice') {
-      // Practice is a shelf of timed drills, so name the drills as well as the total.
-      const drills = (window.ORBIT_MOCK_DATA || {}).practice || [];
-      $('#' + mode + '-note').textContent = drills.length
-        ? drills.length + ' topic drills · ' + count + ' questions · 15 min each'
+      // Practice is a shelf of sets: 47 sectional papers plus 11 drills.
+      const groups = (content.practiceGroups || {});
+      const sets = Object.values(groups).reduce(
+        (n, gs) => n + gs.reduce((m, g) => m + g.sets.length, 0), 0);
+      $('#' + mode + '-note').textContent = sets
+        ? sets + ' practice sets · ' + count + ' questions'
         : count + ' practice questions ready';
       continue;
     }
