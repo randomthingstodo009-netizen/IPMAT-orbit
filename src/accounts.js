@@ -278,6 +278,7 @@
 
     if (!res.ok) {
       const message = res.error || 'Something went wrong. Please try again.';
+      if (res.raw) lastRawSignInError = res.raw;
       if (res.field === 'email') setFieldError('auth-email-error', message);
       else if (res.field === 'password') setFieldError('auth-password-error', message);
       else setNotice(message, true);
@@ -693,6 +694,93 @@
       if ($('#auth-dialog').open) $('#auth-dialog').close();
       showLegal(btn.dataset.legal);
     });
+  });
+
+  /* ---------------------------------------------------------------------
+     Troubleshoot sign-in.
+
+     A student cannot open a console, and "it does not work" is not something
+     anyone can act on. This prints the few facts that decide whether sign-in
+     can possibly work — which backend the page is pointed at, whether the
+     account is already signed in, and the RAW error code behind any friendly
+     message — into a box that can be copied in one tap.
+     --------------------------------------------------------------------- */
+
+  let lastRawSignInError = '';
+
+  function diagLines() {
+    const snap = auth.snapshot();
+    const session = snap.session || null;
+    const lines = [];
+    lines.push('WHERE  ' + location.host + location.pathname);
+    lines.push('BUILD  ' + (document.querySelector('meta[name="orbit-build"]')?.content || 'see repo commit'));
+    lines.push('BACKEND ' + (snap.configured ? (window.ORBIT_CONFIG && window.ORBIT_CONFIG.supabaseUrl) || 'configured' : 'NOT CONFIGURED (local only build)'));
+    lines.push('SESSION ' + (session ? 'signed in as ' + (session.user.email || session.user.id) : 'signed out'));
+    if (session) {
+      const providers = auth.accountProviders();
+      lines.push('METHODS ' + (providers.length ? providers.join(', ') : 'unknown'));
+    }
+    lines.push('LAST SIGN-IN ERROR ' + (lastRawSignInError || 'none'));
+    const returned = auth.takeOAuthError ? auth.takeOAuthError() : '';
+    if (returned) lines.push('OAUTH RETURN ' + returned);
+    lines.push('ONLINE  ' + (navigator.onLine === false ? 'no' : 'yes'));
+    return lines.join('\n');
+  }
+
+  function paintDiag(text) {
+    const box = $('#auth-diag-out');
+    if (box) box.textContent = text;
+  }
+
+  function openDiag() {
+    $('#auth-diag').hidden = false;
+    paintDiag(diagLines());
+  }
+
+  $('#auth-diag-toggle').addEventListener('click', () => {
+    const panel = $('#auth-diag');
+    if (panel.hidden) openDiag();
+    else panel.hidden = true;
+  });
+
+  $('#auth-diag-close').addEventListener('click', () => { $('#auth-diag').hidden = true; });
+
+  $('#auth-diag-copy').addEventListener('click', async () => {
+    const text = $('#auth-diag-out').textContent || '';
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Diagnostics copied.');
+    } catch {
+      // Clipboard access is often blocked; select the text so it can be copied
+      // by hand rather than silently doing nothing.
+      const box = $('#auth-diag-out');
+      const range = document.createRange();
+      range.selectNodeContents(box);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      toast('Select-all is done — copy it now.');
+    }
+  });
+
+  /* Actually attempt a password sign-in with whatever is typed, and report the
+     untouched result. This is the only way to see the server's own answer
+     without a console. */
+  $('#auth-diag-test').addEventListener('click', async () => {
+    const email = ($('#auth-email').value || '').trim();
+    const password = $('#auth-password').value || '';
+    if (!email || !password) {
+      paintDiag(diagLines() + '\n\nTEST  type your email and password in the sign-in form first, then press this again.');
+      return;
+    }
+    paintDiag('Testing…');
+    const res = await auth.signInWithPassword(email, password);
+    if (res.ok) {
+      paintDiag(diagLines() + '\n\nTEST  SUCCESS — the server accepted these credentials.');
+      return;
+    }
+    lastRawSignInError = res.raw || res.error || 'unknown';
+    paintDiag(diagLines() + '\n\nTEST  FAILED');
   });
 
   /* ---------------------------------------------------------------------

@@ -651,8 +651,13 @@
     });
     if (error) {
       state.lastError = friendlyAuthError(error.message);
-      return { ok: false, error: state.lastError };
+      // Keep the untouched message: the friendly one is for students, this one
+      // is for diagnosing, and they must not be confused with each other.
+      state.lastRawError = [error.code, error.status, error.message]
+        .filter(Boolean).join(' | ');
+      return { ok: false, error: state.lastError, raw: state.lastRawError };
     }
+    state.lastRawError = '';
     if (data && data.session) await adoptSession(data.session);
     return { ok: true, signedIn: true };
   }

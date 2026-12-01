@@ -3113,3 +3113,21 @@ body.mx-no-scroll { overflow: hidden; }
   opacity: 0.55;
   border-style: dashed;
 }
+
+/* Support diagnostics: deliberately plain, monospace and copyable. */
+.auth-diag { margin: 12px 0; }
+.auth-diag-out {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 220px;
+  overflow: auto;
+}
+.auth-diag-toggle { font-size: 12px; opacity: 0.75; margin-top: 4px; }

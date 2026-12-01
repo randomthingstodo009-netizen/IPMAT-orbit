@@ -104,6 +104,10 @@ jobs:
       - name: The return URL survives until the client has read it
         run: node tools/oauth_url_probe.js
 
+      # A failing sign-in must be reportable without a developer console.
+      - name: In-app sign-in diagnostics
+        run: node tools/diagnostics_probe.js
+
       # A provider can reject a sign-in. The page has to say why, instead of
       # looking like a button that did nothing.
       - name: OAuth failures explain themselves
