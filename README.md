@@ -297,11 +297,14 @@ has **no password**, and this is the only way to give it one — Supabase refuse
 to add a password to an existing account any other way, so "create account again"
 returns *user already registered*.
 
-One catch: this project has **no SMTP server configured**, so Supabase's
-built-in sender is best effort and may refuse or land in spam. If reset email
-does not arrive, set a custom SMTP server (Project Settings → Auth → SMTP) or an
-admin can set a password directly. Signing in with the provider that created the
-account always works.
+Because reset email needs a mail server and this project has **no SMTP
+configured**, the reliable route is the one that needs no email at all: sign in
+with Google or GitHub, open the account panel, and choose **Set a password for
+this account**. The account keeps its provider and gains a password, so either
+method works afterwards. The panel also says which provider you are using.
+
+If you do want reset email, set a custom SMTP server (Project Settings → Auth →
+SMTP). Until then Supabase's built-in sender is best effort and may refuse.
 
 **Progress.** Mocks and practice sets are one row per finished attempt in
 `attempts`. Daily VARC is a different shape — the day you are on plus your score

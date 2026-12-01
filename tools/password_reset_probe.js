@@ -28,9 +28,9 @@ html = html
   .replace(/'__SUPABASE_URL__'/g, "'https://probe.supabase.co'")
   .replace(/'__SUPABASE_PUBLISHABLE_KEY__'/g, "'sb_publishable_probe_key_0123456789abcdef'");
 
-function boot(url) {
+function boot(url, options = {}) {
   const calls = [];
-  let signedIn = false;
+  let signedIn = options.signedIn === true;
   const dom = new JSDOM(html, {
     runScripts: 'dangerously', pretendToBeVisual: true, url,
     beforeParse(w) {
@@ -43,13 +43,18 @@ function boot(url) {
       w.fetch = async () => ({ ok: true, status: 200, json: async () => ({}), text: async () => '' });
       const session = () => ({
         access_token: 't', refresh_token: 'r',
-        user: { id: 'u1', email: 'granthgoyal404@gmail.com', user_metadata: { user_name: 'granth' } },
+        user: {
+          id: 'u1', email: 'granthgoyal404@gmail.com',
+          user_metadata: { user_name: 'granth' },
+          app_metadata: { provider: 'github', providers: ['github'] },
+        },
       });
       w.__orbitFakeClient = {
         auth: new Proxy({}, {
           get(t, k) {
             if (k === 'getSession') return async () => ({ data: { session: signedIn ? session() : null } });
             if (k === 'onAuthStateChange') return () => ({ data: { subscription: { unsubscribe() {} } } });
+            if (k === 'getUser') return async () => ({ data: { user: session().user }, error: null });
             if (k === 'updateUser') return async (attrs) => {
               calls.push('updateUser:' + JSON.stringify(attrs));
               return { data: { user: session().user }, error: null };
@@ -133,6 +138,55 @@ const check = (name, ok, detail) => results.push({ name, ok, detail });
   check('the password is sent to the backend', !!update, calls.join(','));
   check('it sends the password field', !!update && update.includes('"password":"LongEnough123"'), update);
   check('the form closes on success', doc.querySelector('#auth-setform').hidden === true);
+
+  // ---------- 4b. setting a password while signed in (no email involved) ----------
+  // The case that actually blocked this user: a GitHub-created account has no
+  // password, the reset email needs SMTP this project does not have, so the only
+  // workable route is to set one from the signed-in panel.
+  // A real signed-in session whose account has GitHub only and no email
+  // identity — the exact situation the user is in.
+  const signedInBoot = boot('https://orbit.test/index.html', { signedIn: true });
+  const sw = signedInBoot.dom.window, sdoc = sw.document;
+  await sleep(400);
+  check('the probe really is signed in', sw.ORBIT_AUTH.isSignedIn() === true,
+    'mode=' + sw.ORBIT_AUTH.snapshot().mode);
+  sdoc.querySelector('#account-button').click();
+  await sleep(150);
+
+  const setBtn = sdoc.querySelector('#auth-set-password');
+  check('the signed-in panel is shown', sdoc.querySelector('#auth-signedin').hidden === false);
+  check('it says which provider is in use',
+    /github/i.test(sdoc.querySelector('#auth-password-note').textContent),
+    sdoc.querySelector('#auth-password-note').textContent);
+  check('the signed-in panel offers to set a password', !!setBtn && setBtn.hidden === false);
+  check('the set-password form starts hidden',
+    sdoc.querySelector('#auth-setform').hidden === true);
+
+  if (setBtn && !setBtn.hidden) {
+    setBtn.click();
+    await sleep(120);
+    check('clicking it opens the password form without an email',
+      sdoc.querySelector('#auth-setform').hidden === false);
+    check('the signed-in block is hidden while setting',
+      sdoc.querySelector('#auth-signedin').hidden === true);
+    check('the email form is hidden while setting',
+      sdoc.querySelector('#auth-email-form').hidden === true);
+
+    sdoc.querySelector('#auth-new-password').value = 'LongEnough123';
+    sdoc.querySelector('#auth-new-confirm').value = 'LongEnough123';
+    sdoc.querySelector('#auth-new-submit').click();
+    await sleep(300);
+    const update2 = signedInBoot.calls.find(c => c.startsWith('updateUser:'));
+    check('the password is saved for the signed-in account',
+      !!update2 && update2.includes('LongEnough123'), signedInBoot.calls.join(','));
+    check('the form closes afterwards', sdoc.querySelector('#auth-setform').hidden === true);
+  } else {
+    check('clicking it opens the password form without an email', false, 'button hidden - no session in this probe');
+    check('the signed-in block is hidden while setting', false, 'skipped');
+    check('the email form is hidden while setting', false, 'skipped');
+    check('the password is saved for the signed-in account', false, 'skipped');
+    check('the form closes afterwards', false, 'skipped');
+  }
 
   // ---------- 5. a normal load is unaffected ----------
   const plain = boot('https://orbit.test/index.html');
