@@ -3322,6 +3322,40 @@ body.tutor-open { overflow: hidden; }
   .tutor-main { padding: 0.7rem 0.75rem 0.9rem; }
   .tutor-bubble { font-size: 0.84rem; }
 }
+
+/* The floating way into the tutor. Sits above the page on every screen so a
+   student mid-paper does not have to find the header. Hidden while the panel is
+   open, and it never covers the bottom bar of the exam shell. */
+.tutor-fab {
+  position: fixed;
+  right: 1rem;
+  bottom: 1.15rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem 0.6rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: #26203d;
+  color: #f4f1ea;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(20, 14, 40, 0.28);
+}
+.tutor-fab:hover { background: #332a52; }
+.tutor-fab .icon { width: 1rem; height: 1rem; }
+.tutor-fab[hidden] { display: none; }
+
+/* Inside the exam shell the bar is at the bottom; lift the button clear of it. */
+body.is-exam .tutor-fab { bottom: 4.6rem; }
+
+@media (max-width: 46rem) {
+  .tutor-fab { right: 0.7rem; bottom: 0.9rem; padding: 0.55rem 0.8rem; }
+  body.is-exam .tutor-fab { bottom: 5.4rem; }
+}
 </style>
 </head>
 <body>
@@ -3664,6 +3698,13 @@ body.tutor-open { overflow: hidden; }
   <!-- The tutor panel. Opens over whatever the student is doing, so asking a
        question never costs them their place in a paper. The AI key is not in
        this file: the browser calls the Supabase edge function, which holds it. -->
+  <!-- Always-there way in, on every screen: a student mid-paper should not have
+       to scroll to the header to ask a question. -->
+  <button class="tutor-fab" id="tutor-fab" type="button" aria-label="Ask the AI tutor" hidden>
+    <svg class="icon"><use href="#i-spark"/></svg>
+    <span>Ask</span>
+  </button>
+
   <section class="tutor-panel" id="tutor-panel" role="dialog" aria-modal="true" aria-labelledby="tutor-heading" hidden>
     <header class="tutor-head">
       <div class="tutor-head-copy">
@@ -72434,10 +72475,14 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     try {
       const res = await fetch(url, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: 'Bearer ' + bearer,
-        },
+        // Deliberately no Content-Type. 'application/json' is not a
+        // CORS-safelisted value, so it joins the preflight, and the Supabase
+        // gateway's allow-list is only authorization / x-client-info / apikey.
+        // The browser would then refuse the request and fetch would throw a
+        // bare TypeError — a working connection reported as "no internet".
+        // Omitting it makes fetch send text/plain;charset=UTF-8, which is
+        // safelisted, and the function's req.json() parses it either way.
+        headers: { Authorization: 'Bearer ' + bearer },
         body: JSON.stringify({
           chatId: state.chatId,
           messages: state.messages.slice(-20),
@@ -72470,7 +72515,14 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     } catch (err) {
       state.messages.pop();
       state.sending = false;
-      setNotice('No connection to the tutor. Check your internet and try again.');
+      // navigator.onLine is the only thing we actually know. Guessing
+      // "check your internet" when the connection is fine wastes the student's
+      // time and makes the app look broken in a way they cannot fix.
+      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      setNotice(offline
+        ? 'You are offline. Reconnect and ask again — your question is kept.'
+        : 'The tutor could not be reached. This is usually temporary — try again. If it keeps happening, tell the site owner to check the function logs.');
+      if (typeof console !== 'undefined') console.warn('[tutor] request failed', err);
       renderLog();
     }
   }
@@ -72584,6 +72636,7 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     }
 
     p.hidden = false;
+    setFab(false);
     doc.body.classList.add('tutor-open');
     state.open = true;
     renderLog();
@@ -72603,10 +72656,22 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     p.hidden = true;
     doc.body.classList.remove('tutor-open');
     state.open = false;
+    setFab(true);
   }
 
   /* --------------------------------------------------------------- events */
+  function setFab(visible) {
+    const fab = $('#tutor-fab');
+    if (!fab) return;
+    // Only offer it once the app has booted, so it never floats over the
+    // sign-in prompt on first load.
+    const ready = !!(auth() && auth().snapshot().ready);
+    fab.hidden = !visible || !ready;
+  }
+
   function wire() {
+    const fab = $('#tutor-fab');
+    if (fab) fab.addEventListener('click', () => open({ fresh: false }));
     const sendBtn = $('#tutor-send');
     const input = $('#tutor-input');
     if (sendBtn) sendBtn.addEventListener('click', () => send(input.value));
@@ -72703,10 +72768,20 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     state,
   };
 
-  if (doc.readyState === 'loading') {
-    doc.addEventListener('DOMContentLoaded', wire);
-  } else {
+  function boot() {
     wire();
+    setFab(true);
+    // Show/hide with sign-in state, since the tutor needs an account.
+    const a = auth();
+    if (a && a.subscribe) {
+      a.subscribe(() => { if (!state.open) setFab(true); });
+    }
+  }
+
+  if (doc.readyState === 'loading') {
+    doc.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 })();
 </script>

@@ -190,10 +190,14 @@
     try {
       const res = await fetch(url, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: 'Bearer ' + bearer,
-        },
+        // Deliberately no Content-Type. 'application/json' is not a
+        // CORS-safelisted value, so it joins the preflight, and the Supabase
+        // gateway's allow-list is only authorization / x-client-info / apikey.
+        // The browser would then refuse the request and fetch would throw a
+        // bare TypeError — a working connection reported as "no internet".
+        // Omitting it makes fetch send text/plain;charset=UTF-8, which is
+        // safelisted, and the function's req.json() parses it either way.
+        headers: { Authorization: 'Bearer ' + bearer },
         body: JSON.stringify({
           chatId: state.chatId,
           messages: state.messages.slice(-20),
@@ -226,7 +230,14 @@
     } catch (err) {
       state.messages.pop();
       state.sending = false;
-      setNotice('No connection to the tutor. Check your internet and try again.');
+      // navigator.onLine is the only thing we actually know. Guessing
+      // "check your internet" when the connection is fine wastes the student's
+      // time and makes the app look broken in a way they cannot fix.
+      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      setNotice(offline
+        ? 'You are offline. Reconnect and ask again — your question is kept.'
+        : 'The tutor could not be reached. This is usually temporary — try again. If it keeps happening, tell the site owner to check the function logs.');
+      if (typeof console !== 'undefined') console.warn('[tutor] request failed', err);
       renderLog();
     }
   }
@@ -340,6 +351,7 @@
     }
 
     p.hidden = false;
+    setFab(false);
     doc.body.classList.add('tutor-open');
     state.open = true;
     renderLog();
@@ -359,10 +371,22 @@
     p.hidden = true;
     doc.body.classList.remove('tutor-open');
     state.open = false;
+    setFab(true);
   }
 
   /* --------------------------------------------------------------- events */
+  function setFab(visible) {
+    const fab = $('#tutor-fab');
+    if (!fab) return;
+    // Only offer it once the app has booted, so it never floats over the
+    // sign-in prompt on first load.
+    const ready = !!(auth() && auth().snapshot().ready);
+    fab.hidden = !visible || !ready;
+  }
+
   function wire() {
+    const fab = $('#tutor-fab');
+    if (fab) fab.addEventListener('click', () => open({ fresh: false }));
     const sendBtn = $('#tutor-send');
     const input = $('#tutor-input');
     if (sendBtn) sendBtn.addEventListener('click', () => send(input.value));
@@ -459,9 +483,19 @@
     state,
   };
 
-  if (doc.readyState === 'loading') {
-    doc.addEventListener('DOMContentLoaded', wire);
-  } else {
+  function boot() {
     wire();
+    setFab(true);
+    // Show/hide with sign-in state, since the tutor needs an account.
+    const a = auth();
+    if (a && a.subscribe) {
+      a.subscribe(() => { if (!state.open) setFab(true); });
+    }
+  }
+
+  if (doc.readyState === 'loading') {
+    doc.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 })();

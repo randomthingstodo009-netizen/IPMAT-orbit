@@ -149,6 +149,23 @@ const ready = async (w) => {
       !/GEMINI|generativelanguage/.test(w.document.documentElement.innerHTML),
       'a provider key would be public if it were here');
 
+    /* The CORS trap that broke the tutor in production on 2 Dec: the browser
+       refuses a header it was not told is allowed, and fetch then throws a bare
+       TypeError, which reads as "no internet" even though the connection is
+       fine. application/json is NOT CORS-safelisted, so sending it forces the
+       preflight — and the Supabase gateway's allow-list has no content-type.
+       Assert the request stays safelisted instead of trusting it does. */
+    const sent = post ? Object.keys(post.init.headers || {}) : [];
+    check('the request sends no CORS-unsafe Content-Type header',
+      !sent.some((k) => k.toLowerCase() === 'content-type'),
+      'sends: ' + sent.join(', '));
+    check('every header sent is on the gateway allow-list',
+      sent.every((k) => ['authorization', 'apikey', 'x-client-info'].includes(k.toLowerCase())),
+      sent.join(', '));
+    check('the body is still JSON, which is what the function parses',
+      (() => { try { JSON.parse(post.init.body); return true; } catch { return false; } })(),
+      String(post.init.body).slice(0, 60));
+
     const saved = w.__inserts.filter((i) => i.table === 'tutor_messages');
     check('the turn is saved to the account', saved.length === 1 && saved[0].rows.length === 2,
       String(saved.length));
@@ -198,6 +215,27 @@ const ready = async (w) => {
     dom.window.close();
   }
 
+  /* ---------------- 4b. a thrown request is not blamed on the internet ---- */
+  {
+    const { dom } = boot();
+    const w = dom.window, d = w.document;
+    // Simulate the preflight rejection: fetch throws, as it does in a browser.
+    w.fetch = async () => { throw new TypeError('Failed to fetch'); };
+    await ready(w);
+    await sleep(150);
+    w.ORBIT_TUTOR.open({ fresh: true });
+    await sleep(60);
+    d.querySelector('#tutor-input').value = 'Explain ratios';
+    d.querySelector('#tutor-send').click();
+    await sleep(250);
+    const notice = d.querySelector('#tutor-notice').textContent;
+    check('a thrown request does not claim the student is offline',
+      !/check your internet/i.test(notice), notice);
+    check('it says the tutor could not be reached instead',
+      /could not be reached/i.test(notice), notice);
+    dom.window.close();
+  }
+
   /* ---------------- 5. signed out ---------------- */
   {
     const { dom, calls } = boot({ signedIn: false });
@@ -233,6 +271,25 @@ const ready = async (w) => {
     check('and asks the question rather than dropping it',
       calls.some((c) => /functions\/v1\/tutor/.test(c.url)));
     check('the answer lands in the log', /Here you go/.test(d.querySelector('#tutor-log').textContent));
+    dom.window.close();
+  }
+
+  /* ---------------- 6b. the floating button ---------------- */
+  {
+    const { dom } = boot();
+    const w = dom.window, d = w.document;
+    await ready(w);
+    await sleep(150);
+    const fab = d.querySelector('#tutor-fab');
+    check('a floating tutor button exists', !!fab);
+    check('it is visible once the app has booted', fab.hidden === false);
+    fab.click();
+    await sleep(120);
+    check('it opens the panel', d.querySelector('#tutor-panel').hidden === false);
+    check('and the button steps out of the way while open', fab.hidden === true);
+    d.querySelector('#tutor-close').click();
+    await sleep(80);
+    check('closing brings the button back', fab.hidden === false);
     dom.window.close();
   }
 
