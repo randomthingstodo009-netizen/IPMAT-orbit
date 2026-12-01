@@ -42,8 +42,45 @@ jobs:
       - name: Rebuild index.html
         run: python3 build.py
 
+      # The committed page ships with the live project's public URL and
+      # publishable key, so a plain rebuild would differ by exactly those two
+      # values. Neutralise them before comparing: this still catches any real
+      # drift between src/ and index.html, without needing the credentials in
+      # CI and without encouraging anyone to store them here.
       - name: Fail if the committed build is stale
-        run: git diff --exit-code index.html
+        run: |
+          cp index.html "$RUNNER_TEMP/committed.html"
+          python3 build.py
+          python3 - "$RUNNER_TEMP/committed.html" <<'EOF'
+          import re
+          import sys
+          import pathlib
+
+          committed = pathlib.Path(sys.argv[1]).read_text()
+          rebuilt = pathlib.Path('index.html').read_text()
+
+          URL = re.compile(r'https://[a-z0-9]+\.supabase\.co')
+          KEY = re.compile(r'(?:sb_publishable_|eyJ)[A-Za-z0-9_.-]{16,}')
+
+          def normalise(text):
+              text = KEY.sub('<key>', URL.sub('<url>', text))
+              # An unconfigured build keeps the build-time placeholders.
+              return text.replace('__SUPABASE_URL__', '<url>') \
+                         .replace('__SUPABASE_PUBLISHABLE_KEY__', '<key>')
+
+          if normalise(committed) != normalise(rebuilt):
+              print('index.html is out of date with src/ — run python3 build.py')
+              # Show the first differing region to make the fix obvious.
+              a, b = normalise(committed), normalise(rebuilt)
+              for i, (x, y) in enumerate(zip(a, b)):
+                  if x != y:
+                      print('first difference at byte', i)
+                      print('committed:', a[max(0, i - 80):i + 80])
+                      print('rebuilt  :', b[max(0, i - 80):i + 80])
+                      break
+              sys.exit(1)
+          print('index.html matches src/ (modulo the injected credentials)')
+          EOF
 
       - name: UI smoke test
         run: node tools/smoke_test.js
