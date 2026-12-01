@@ -81,6 +81,7 @@
     const recovery = auth.isRecoveryPending();
     const signedIn = auth.isSignedIn();
     if (recovery) {
+      settingPassword = false;
       showPasswordForm();
       return;
     }
@@ -98,6 +99,20 @@
       $('#auth-title').textContent = 'You’re signed in';
       $('#auth-sub').textContent = 'Your scores and accuracy are saved to this account.';
       $('#auth-signedin-name').textContent = 'Hi, ' + name + '.';
+      // Offer a password only while the account does not already have one, and
+      // explain which methods currently work.
+      const providers = auth.accountProviders();
+      const emailAlready = providers.includes('email');
+      const label = providers.filter(p => p !== 'email')
+        .map(p => (p === 'github' ? 'GitHub' : p === 'google' ? 'Google' : p))
+        .join(' and ');
+      $('#auth-set-password').hidden = emailAlready;
+      $('#auth-password-note').hidden = emailAlready;
+      if (!emailAlready) {
+        $('#auth-password-note').textContent = label
+          ? 'You sign in with ' + label + '. Add a password and you can use either method.'
+          : 'Add a password so you can sign in without the provider.';
+      }
       return;
     }
 
@@ -320,12 +335,30 @@
     $('#auth-providers').hidden = true;
     $('#auth-divider').hidden = true;
     $('#auth-forgot').hidden = true;
-    $('#auth-title').textContent = 'Choose a new password';
-    $('#auth-sub').textContent = 'You’re verified. Pick a password and you can sign in with it from now on.';
+    $('#auth-signedin').hidden = true;
+    if (!settingPassword) {
+      $('#auth-title').textContent = 'Choose a new password';
+      $('#auth-sub').textContent = 'You’re verified. Pick a password and you can sign in with it from now on.';
+    }
     setNotice('');
     const field = $('#auth-new-password');
     if (field) field.focus();
   }
+
+  /* Setting a password while already signed in. Same form, but it must be
+     reachable without a recovery email — this project has no SMTP, and an
+     account created through Google or GitHub has no password at all. */
+  let settingPassword = false;
+
+  $('#auth-set-password').addEventListener('click', () => {
+    settingPassword = true;
+    showPasswordForm();
+    $('#auth-title').textContent = 'Set a password';
+    $('#auth-sub').textContent = 'Pick a password for this account. You can keep signing in with '
+      + (auth.accountProviders().filter(p => p !== 'email').join(' or ') || 'your provider')
+      + ' as well.';
+    setNotice('');
+  });
 
   $('#auth-new-reveal').addEventListener('click', () => {
     const input = $('#auth-new-password');
@@ -370,6 +403,9 @@
     $('#auth-mode').hidden = false;
     $('#auth-providers').hidden = false;
     $('#auth-divider').hidden = false;
+    $('#auth-new-error').textContent = '';
+    $('#auth-new-confirm-error').textContent = '';
+    settingPassword = false;
     toast('Password saved. You can sign in with it from now on.');
     renderAuthDialog();
   });

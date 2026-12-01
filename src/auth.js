@@ -474,7 +474,31 @@
       return { ok: false, error: state.lastError };
     }
     clearRecovery();
+    // Supabase updates the user in place; refresh so the dialog can show that a
+    // password now exists alongside the provider.
+    try {
+      const { data } = await db.auth.getUser();
+      if (data && data.user) {
+        state.session = Object.assign({}, state.session, { user: data.user });
+        emit();
+      }
+    } catch {}
     return { ok: true };
+  }
+
+  /* Which sign-in methods this account already has, as far as we can tell.
+     Supabase reports the providers on the user object. */
+  function accountProviders() {
+    const user = (state.session && state.session.user) || null;
+    if (!user) return [];
+    const meta = user.app_metadata || {};
+    const providers = Array.isArray(meta.providers) ? meta.providers.slice() : [];
+    if (meta.provider && !providers.includes(meta.provider)) providers.push(meta.provider);
+    return providers;
+  }
+
+  function hasPassword() {
+    return accountProviders().includes('email');
   }
 
   /* Ask for the reset email. Reports honestly when mail cannot be delivered. */
@@ -819,6 +843,7 @@
     signInWithProvider, signInWithEmail, signOut,
     providerStatus, takeOAuthError,
     isRecoveryPending, clearRecovery, updatePassword, sendPasswordReset,
+    accountProviders, hasPassword,
     signUpWithPassword, signInWithPassword, resetPassword,
     validateEmail, validatePassword, friendlyAuthError,
     daily: { read: readDaily, save: saveDaily },

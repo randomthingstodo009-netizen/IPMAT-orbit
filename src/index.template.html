@@ -304,6 +304,12 @@
         <button type="button" class="secondary-button" id="auth-view-progress">View progress</button>
         <button type="button" class="secondary-button" id="auth-signout"><svg class="icon"><use href="#i-logout"/></svg> Sign out</button>
       </div>
+      <!-- An account created through Google or GitHub has no password, and the
+           reset email needs a mail server this project does not have. Setting
+           one while signed in needs neither. -->
+      <p class="auth-signedin-note" id="auth-password-note">Signed in with a provider?
+        You can add a password and use either method from now on.</p>
+      <button type="button" class="inline-link auth-forgot" id="auth-set-password">Set a password for this account</button>
     </div>
   </dialog>
 
