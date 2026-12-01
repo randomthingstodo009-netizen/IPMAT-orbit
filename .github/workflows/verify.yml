@@ -104,6 +104,13 @@ jobs:
       - name: The return URL survives until the client has read it
         run: node tools/oauth_url_probe.js
 
+      # Opening the tutor FROM INSIDE a modal dialog. A <dialog> opened with
+      # showModal() is in the browser's top layer, which no z-index can beat, so
+      # the panel has to move inside it. Every other probe opens the tutor from a
+      # plain page and cannot see this.
+      - name: Tutor opened from inside a modal dialog
+        run: node tools/toplayer_probe.js
+
       # The tutor on a vocabulary or idiom card: the button, the one-tap ask,
       # and the card mode that makes the function answer in the card format.
       - name: Tutor on a word or idiom card

@@ -762,8 +762,7 @@
               + '\nWords/items to revise: ' + unique(session.wrong).slice(0, 20).join(', ')
               + '\nThe student scored ' + session.correct + ' of ' + session.answers + '.',
             contextLabel: 'Day ' + day + ' · ' + meta.name,
-            prefill: 'Explain these to me simply: ' + unique(session.wrong).slice(0, 4).join(', '),
-            fresh: true
+            prefill: 'Explain these to me simply: ' + unique(session.wrong).slice(0, 4).join(', ')
           });
         });
         card.append(el('div', 'dv-actions', ''));

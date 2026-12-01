@@ -3588,3 +3588,38 @@ body.is-exam .tutor-fab { bottom: 4.6rem; }
 /* The wrong-answer row sits inside the feedback block, which is tinted; drop
    the divider there so it does not read as a section break. */
 .dv-feedback .dv-tutor-row { border-top: 0; padding-top: 0.45rem; margin-top: 0.15rem; }
+
+/* ---------------------------------------------------------------------------
+   The tutor panel when it lives inside a dialog.
+
+   A dialog opened with showModal() sits in the browser's top layer, which is
+   above everything with a z-index. Inside it the panel is an ordinary child, so
+   it needs to fill its host rather than the viewport, and it must not be
+   clipped by the dialog's own overflow.
+   --------------------------------------------------------------------------- */
+dialog > .tutor-panel {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  z-index: 10;
+}
+@media (min-width: 48rem) {
+  dialog > .tutor-panel {
+    inset: 4dvh 4vw;
+    width: auto;
+    height: auto;
+    border: 1px solid #dfe5d6;
+    border-radius: 1rem;
+    box-shadow: 0 1.5rem 4rem rgba(29, 53, 45, 0.28);
+  }
+}
+/* The dialog must not scroll the panel out of view behind it. */
+dialog:has(> .tutor-panel) {
+  overflow: hidden;
+}

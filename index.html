@@ -3598,6 +3598,41 @@ body.is-exam .tutor-fab { bottom: 4.6rem; }
 /* The wrong-answer row sits inside the feedback block, which is tinted; drop
    the divider there so it does not read as a section break. */
 .dv-feedback .dv-tutor-row { border-top: 0; padding-top: 0.45rem; margin-top: 0.15rem; }
+
+/* ---------------------------------------------------------------------------
+   The tutor panel when it lives inside a dialog.
+
+   A dialog opened with showModal() sits in the browser's top layer, which is
+   above everything with a z-index. Inside it the panel is an ordinary child, so
+   it needs to fill its host rather than the viewport, and it must not be
+   clipped by the dialog's own overflow.
+   --------------------------------------------------------------------------- */
+dialog > .tutor-panel {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  z-index: 10;
+}
+@media (min-width: 48rem) {
+  dialog > .tutor-panel {
+    inset: 4dvh 4vw;
+    width: auto;
+    height: auto;
+    border: 1px solid #dfe5d6;
+    border-radius: 1rem;
+    box-shadow: 0 1.5rem 4rem rgba(29, 53, 45, 0.28);
+  }
+}
+/* The dialog must not scroll the panel out of view behind it. */
+dialog:has(> .tutor-panel) {
+  overflow: hidden;
+}
 </style>
 </head>
 <body>
@@ -70886,8 +70921,7 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
               + '\nWords/items to revise: ' + unique(session.wrong).slice(0, 20).join(', ')
               + '\nThe student scored ' + session.correct + ' of ' + session.answers + '.',
             contextLabel: 'Day ' + day + ' · ' + meta.name,
-            prefill: 'Explain these to me simply: ' + unique(session.wrong).slice(0, 4).join(', '),
-            fresh: true
+            prefill: 'Explain these to me simply: ' + unique(session.wrong).slice(0, 4).join(', ')
           });
         });
         card.append(el('div', 'dv-actions', ''));
@@ -73292,13 +73326,56 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     state.messages = [];
     state.context = '';
     state.mode = '';
+    const ctxBox = $('#tutor-context');
+    if (ctxBox) ctxBox.hidden = true;
     setNotice('');
     renderLog();
     const input = $('#tutor-input');
     if (input) input.focus();
   }
 
-  /* -------------------------------------------------------------- opening */
+  /* -------------------------------------------------------------- opening
+     A <dialog> opened with showModal() is in the browser's TOP LAYER. Nothing
+     with a z-index can paint above it — the top layer is not part of the normal
+     stacking order — so the tutor panel, however high its z-index, opened
+     underneath the Daily VARC paper and appeared to do nothing at all.
+
+     jsdom has no top layer, and every probe opened the tutor from a page with no
+     dialog on it, so the tests were green while the button did nothing on a
+     phone. The panel is now moved INTO the open dialog instead: a modal dialog
+     makes everything outside it inert, so a child of it is not just painted
+     above the paper, it is clickable.
+
+     Returns the dialog the panel was adopted by, or null. */
+  function closeHostDialogs(adopted) {
+    if (typeof doc.querySelectorAll !== 'function') return;
+    Array.from(doc.querySelectorAll('dialog[open]')).forEach((d) => {
+      if (d === adopted || d.contains(panel())) return;
+      try { d.close(); } catch { /* already closing */ }
+    });
+  }
+
+  /* A dialog is a modal: everything outside it is inert, so a panel placed
+     outside would be painted over and unclickable. Adopting means the panel is a
+     child of the dialog, which is the only place that works. */
+  function adoptIntoDialog() {
+    const p = panel();
+    if (!p) return null;
+    const top = doc.querySelector('dialog[open]');
+    if (!top) return null;
+    if (p.parentElement !== top) top.appendChild(p);
+    return top;
+  }
+
+  /* Undo the adoption so the panel does not live inside a dialog that is about
+     to be reused for something else. */
+  function releaseFromDialog() {
+    const p = panel();
+    if (!p) return;
+    const host = p.parentElement;
+    if (host && host.tagName === 'DIALOG' && doc.body) doc.body.appendChild(p);
+  }
+
   function open(options) {
     const opts = options || {};
     const p = panel();
@@ -73306,10 +73383,19 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     state.context = opts.context || '';
     state.mode = opts.mode === 'card' ? 'card' : '';
 
-    if (opts.fresh !== false) {
-      // Asking from a question starts a clean thread; asking from the home
-      // screen continues where they left off.
-      if (opts.context) { state.chatId = null; state.messages = []; }
+    /* `fresh` no longer wipes the thread when there is context.
+
+       It used to, so every word card started its own conversation and the next
+       question lost the last one — the opposite of a chat. The tutor is a
+       conversation: asking about "onus" and then "ephemeral" should be one
+       thread with both in it, and the student should be able to say "now give me
+       a sentence using both" and be understood.
+
+       `fresh: true` is still honoured where it means "start over": an explicit
+       New chat. Context only changes what the model is told is on screen. */
+    if (opts.fresh === true && !state.messages.length && opts.reset) {
+      state.chatId = null;
+      state.messages = [];
     }
 
     if (opts.context) {
@@ -73324,6 +73410,11 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
       const ctxBox = $('#tutor-context');
       if (ctxBox) ctxBox.hidden = true;
     }
+
+    // Order matters: adopt first, then close the others. Closing a dialog the
+    // panel currently sits inside would take the panel down with it.
+    const host = adoptIntoDialog();
+    closeHostDialogs(host);
 
     p.hidden = false;
     setFab(false);
@@ -73349,6 +73440,7 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     const p = panel();
     if (!p) return;
     p.hidden = true;
+    releaseFromDialog();
     doc.body.classList.remove('tutor-open');
     state.open = false;
     setFab(true);
@@ -73471,7 +73563,9 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
       ask: idiom
         ? 'Explain this idiom properly with 2 to 4 examples I can use in a sentence.'
         : 'Explain this word properly with 2 to 4 examples I can use in a sentence.',
-      fresh: true,
+      // Continues the conversation: a second word joins the same thread, so
+      // "now use both in one sentence" makes sense.
+      fresh: false,
     });
   }
 
@@ -73486,7 +73580,7 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
       // makes them describe the problem again.
       prefill: options.prefill
         || 'I did not understand the explanation. Please explain it in a simpler way, step by step.',
-      fresh: true,
+      // Continues the thread: a student often comes back to the same question.
     });
   }
 
