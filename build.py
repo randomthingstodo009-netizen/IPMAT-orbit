@@ -4,18 +4,26 @@ Everything that ships is embedded: fonts, artwork, styles, scripts and the
 pinned Supabase client. The page never calls a CDN, so it still loads on a bad
 connection and cannot be broken by a third party going down.
 
-Two values may be injected from the environment:
+Two values configure the accounts backend:
 
     ORBIT_SUPABASE_URL    e.g. https://abcdefghijkl.supabase.co
     ORBIT_SUPABASE_KEY    the publishable (anon) key
 
-Both are safe to publish — they are the browser-side credentials and every
-table is protected by Row Level Security. Service-role keys must never be
-passed here.
+Both are safe to publish — they are the browser-side credentials by design and
+every table is protected by Row Level Security. Service-role keys must never
+be passed here; build.py refuses to build if it sees one.
 
-When the variables are absent the placeholders are kept, the output stays
-byte-identical between runs on the same machine, and the app runs in
-"local only" mode.
+Resolution order, first match wins:
+
+  1. the environment variables above
+  2. supabase/config.json, committed alongside the migrations
+  3. neither: the placeholders are kept and the app runs in "local only" mode
+
+Committing the public pair is deliberate. The alternative — injecting it only
+from CI secrets — means a fork, a local build, or a missing secret silently
+produces a page whose sign-in buttons are disabled, which is exactly the bug
+this arrangement prevents. Keeping it in the repository guarantees that every
+build of this project, by anyone, has working accounts.
 """
 from pathlib import Path
 import base64
@@ -27,6 +35,7 @@ ROOT = Path(__file__).resolve().parent
 
 SUPABASE_URL_PLACEHOLDER = '__SUPABASE_URL__'
 SUPABASE_KEY_PLACEHOLDER = '__SUPABASE_PUBLISHABLE_KEY__'
+PUBLIC_CONFIG = ROOT / 'supabase' / 'config.json'
 
 
 def data_uri(path, mime):
@@ -49,6 +58,17 @@ def daily_audio_map():
 def env_value(name):
     value = (os.environ.get(name) or '').strip()
     return value
+
+
+def committed_config():
+    """The project's public browser credentials, if they have been committed."""
+    if not PUBLIC_CONFIG.exists():
+        return '', ''
+    try:
+        data = json.loads(PUBLIC_CONFIG.read_text())
+    except json.JSONDecodeError as error:
+        raise SystemExit(f'{PUBLIC_CONFIG} is not valid JSON: {error}')
+    return (data.get('url') or '').strip(), (data.get('publishable_key') or '').strip()
 
 
 def validate(url, key):
@@ -94,6 +114,10 @@ def validate(url, key):
 def build():
     url = env_value('ORBIT_SUPABASE_URL')
     key = env_value('ORBIT_SUPABASE_KEY')
+    source = 'environment'
+    if not url and not key:
+        url, key = committed_config()
+        source = 'supabase/config.json'
     injected = validate(url, key)
 
     html = (ROOT / 'src/index.template.html').read_text()
@@ -135,6 +159,8 @@ def build():
     (ROOT / 'index.html').write_text(html)
     mode = 'accounts enabled' if injected else 'local only (no Supabase credentials)'
     print(f'Built index.html ({len(html.encode()):,} bytes), fully self-contained — {mode}.')
+    if injected:
+        print(f'  credentials from {source}')
 
 
 if __name__ == '__main__':

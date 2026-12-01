@@ -1,0 +1,7 @@
+{
+  "_note": "Public browser credentials for Supabase Auth and the app's tables. The publishable key is designed to be shipped to browsers; every table is protected by Row Level Security. Never put a service-role or sb_secret_ key here — build.py refuses to build if one appears.",
+  "url": "https://pwqqmgysmvvjnycnjjel.supabase.co",
+  "publishable_key": "sb_publishable_CL-aQWfQnLi1612rRPyU0A_dWoN8Hz9",
+  "project_ref": "pwqqmgysmvvjnycnjjel",
+  "region": "ap-south-1"
+}

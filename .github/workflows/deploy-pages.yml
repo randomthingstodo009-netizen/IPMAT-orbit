@@ -11,7 +11,8 @@ name: deploy-pages
 #
 # 2. The build is verified before it is published. build.py must reproduce the
 #    committed index.html byte for byte, so a stale or hand-edited file can never
-#    go live.
+#    go live. Because the public Supabase credentials live in supabase/config.json,
+#    a plain build produces a configured page and this check needs no secrets.
 #
 # Pages is configured with build_type "workflow", so the artifact uploaded here is
 # what the site serves; the branch/path setting in the repository only affects the
@@ -44,28 +45,34 @@ jobs:
         with:
           python-version: "3.12"
 
-      # Accounts are enabled by injecting the PUBLIC Supabase credentials at
-      # build time. Only the publishable (anon) key is ever used here — it is
-      # safe in a browser and every table is protected by RLS. If the secrets
-      # are not configured the build still succeeds and the site runs in
-      # local-only mode, so a missing secret can never break the deployment.
-      - name: Build with account credentials
-        env:
-          ORBIT_SUPABASE_URL: ${{ secrets.ORBIT_SUPABASE_URL }}
-          ORBIT_SUPABASE_KEY: ${{ secrets.ORBIT_SUPABASE_KEY }}
-        run: python3 build.py
-
-      - name: Refuse to publish a stale build
+      # Signs of a page that shipped without accounts are treated as a hard
+      # failure: a site whose Sign in button is disabled looks broken, and that
+      # is precisely the failure this workflow exists to prevent.
+      - name: Refuse to publish a stale or unconfigured build
         run: |
-          # Rebuild without credentials so the output is byte-comparable with
-          # the committed file, which never contains real keys.
-          ORBIT_SUPABASE_URL= ORBIT_SUPABASE_KEY= python3 build.py
-          git diff --exit-code index.html
-          # Then rebuild for publication.
+          cp index.html "$RUNNER_TEMP/committed.html"
           python3 build.py
-        env:
-          ORBIT_SUPABASE_URL: ${{ secrets.ORBIT_SUPABASE_URL }}
-          ORBIT_SUPABASE_KEY: ${{ secrets.ORBIT_SUPABASE_KEY }}
+          if ! cmp -s "$RUNNER_TEMP/committed.html" index.html; then
+            echo "index.html is out of date with src/ — run python3 build.py" >&2
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          import sys
+          html = open('index.html', encoding='utf-8').read()
+          if '__SUPABASE_URL__' in html or '__SUPABASE_PUBLISHABLE_KEY__' in html:
+              sys.exit('REFUSING TO PUBLISH: the page still contains build-time '
+                       'placeholders, so sign-in would be disabled. Check '
+                       'supabase/config.json.')
+          if not re.search(r'https://[a-z0-9]+\.supabase\.co', html):
+              sys.exit('REFUSING TO PUBLISH: no Supabase project URL in the page.')
+          # Match a real key value, not the client library's own
+          # `sb_secret_` prefix constant.
+          if re.search(r'sb_secret_[A-Za-z0-9]{20,}', html):
+              sys.exit('REFUSING TO PUBLISH: a secret key value is present in a '
+                       'browser-bound build.')
+          print('Build is configured, current, and free of secret keys.')
+          PY
 
       - name: Assemble the publish folder (app only)
         run: |
@@ -78,6 +85,7 @@ jobs:
           python3 - <<'PY'
           html = open("_site/index.html", encoding="utf-8").read()
           assert "ORBIT_MOCK_DATA" in html, "the built file does not contain the question bank"
+          assert "__SUPABASE_URL__" not in html, "accounts are not configured in the published build"
           assert 'src="http' not in html and 'href="http' not in html, "the app must not load remote assets"
           print(f"index.html {len(html):,} bytes, self-contained")
           PY
