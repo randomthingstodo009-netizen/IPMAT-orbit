@@ -446,16 +446,13 @@
     const type = url.searchParams.get('type') || hash.get('type') || '';
     const code = url.searchParams.get('code') || hash.get('code') || '';
     const tokenHash = hash.get('token_hash') || '';
-    recoveryPending = type === 'recovery' || (!!code && hash.get('type') === 'recovery') || !!tokenHash;
+    recoveryPending = type === 'recovery' || !!tokenHash;
     if (!recoveryPending) return false;
-    // Drop the marker so signing in later does not reopen this screen.
-    try {
-      ['code', 'type', 'token_hash', 'error', 'error_code', 'error_description'].forEach(name => url.searchParams.delete(name));
-      const hashPart = url.hash.replace(/^#/, '');
-      const keep = hashPart.split('&').filter(part => part && !/^(type|code|token_hash|access_token|refresh_token)=/.test(part));
-      window.history.replaceState({}, document.title,
-        url.pathname + (url.searchParams.toString() ? '?' + url.searchParams : '') + (keep.length ? '#' + keep.join('&') : ''));
-    } catch {}
+    /* Deliberately leaves the URL alone. Supabase's client exchanges `?code=`
+       while it is being created, and creating it happens after this runs — so
+       rewriting the address here would hide the code from the client and the
+       sign-in would complete nowhere. The client cleans the URL itself once it
+       has the session. */
     return true;
   }
 
@@ -760,12 +757,40 @@
     const description = pick('error_description') || pick('error');
     if (!code && !description) return '';
     pendingOAuthError = code ? (description + ' ' + code) : description;
-    // Take the reason out of the address bar so a reload does not repeat it.
-    try {
-      ['error', 'error_code', 'error_description', 'state'].forEach(name => url.searchParams.delete(name));
-      window.history.replaceState({}, document.title, url.pathname + (url.searchParams.toString() ? '?' + url.searchParams : '') + url.hash);
-    } catch {}
+    /* Read-only on purpose: the Supabase client reads this URL while it is being
+       created, which happens after this runs. Cleaning happens in
+       cleanReturnUrl(), once init() has resolved. */
     return pendingOAuthError;
+  }
+
+  /* Tidy the address bar after the client has finished with the URL, so a
+     reload does not replay a failure and the student is not left on a URL full
+     of internal parameters. */
+  function cleanReturnUrl() {
+    let url;
+    try { url = new URL(window.location.href); } catch { return; }
+    /* searchParams.delete() mutates `url`, so comparing the result against
+       `url` afterwards can never detect a change — that is exactly how a
+       previous version silently stopped cleaning the address bar. Track it. */
+    let dirty = false;
+    ['error', 'error_code', 'error_description', 'state'].forEach(name => {
+      if (url.searchParams.has(name)) { url.searchParams.delete(name); dirty = true; }
+    });
+    const hashPart = url.hash.replace(/^#/, '');
+    /* On a recovery return the client has already saved the session and fired
+       PASSWORD_RECOVERY, so the tokens in the hash have done their job and
+       should not be left sitting in the address bar. Outside that case the hash
+       is left alone: it belongs to the client. */
+    const drop = recoveryPending
+      ? /^(error|error_code|error_description|state|type|access_token|refresh_token|expires_in|expires_at|token_type|provider_token)=/
+      : /^(error|error_code|error_description|state)=/;
+    const keep = hashPart.split('&').filter(part => part && !drop.test(part));
+    if (keep.length !== hashPart.split('&').filter(Boolean).length) dirty = true;
+    if (!dirty) return;
+    const next = url.pathname
+      + (url.searchParams.toString() ? '?' + url.searchParams : '')
+      + (keep.length ? '#' + keep.join('&') : '');
+    try { window.history.replaceState({}, document.title, next); } catch {}
   }
 
   async function init() {
@@ -782,6 +807,14 @@
     const { data } = await db.auth.getSession();
     await adoptSession(data && data.session);
     db.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        /* The client has exchanged the code and told us this was a reset link.
+           Trusting this event is what makes the ?code= form of the link work:
+           the URL alone cannot say whether a code is a recovery or an OAuth. */
+        recoveryPending = true;
+        emit();
+        return;
+      }
       if (event === 'SIGNED_OUT') { adoptSession(null); return; }
       if (session && (!state.session || state.session.user.id !== session.user.id)) adoptSession(session);
       else if (session) { state.session = session; emit(); }
@@ -841,7 +874,7 @@
     init, subscribe, snapshot,
     isSignedIn, canStart, recordAttempt, summary,
     signInWithProvider, signInWithEmail, signOut,
-    providerStatus, takeOAuthError,
+    providerStatus, takeOAuthError, cleanReturnUrl,
     isRecoveryPending, clearRecovery, updatePassword, sendPasswordReset,
     accountProviders, hasPassword,
     signUpWithPassword, signInWithPassword, resetPassword,

@@ -101,8 +101,12 @@ const check = (name, ok, detail) => results.push({ name, ok, detail });
     doc.querySelector('#auth-title').textContent);
   check('the normal email form is hidden while resetting',
     doc.querySelector('#auth-email-form').hidden === true);
-  check('the recovery marker is taken out of the URL',
-    !/type=recovery/.test(win.location.href), win.location.href);
+  // The Supabase client must be allowed to read the recovery hash itself; the
+  // app cleans the address bar only after init() has resolved. What matters is
+  // that the marker does not survive once the client is done with it.
+  check('the recovery marker is cleaned up after the client has read it',
+    win.ORBIT_AUTH.isRecoveryPending() === true
+      && !/type=recovery/.test(win.location.href), win.location.href);
 
   // ---------- 2. validation before saving ----------
   doc.querySelector('#auth-new-submit').click();

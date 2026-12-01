@@ -714,6 +714,8 @@
 
   paint();
   auth.init().then(() => {
+    // Safe now: the client has read the URL it needs.
+    auth.cleanReturnUrl();
     paint();
     // A failed OAuth return: say why, and open the dialog on the message so the
     // reason is not buried on a page that otherwise looks completely normal.

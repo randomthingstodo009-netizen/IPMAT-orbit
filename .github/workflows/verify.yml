@@ -98,6 +98,12 @@ jobs:
       - name: Email + password auth works end to end
         run: node tools/auth_probe.js
 
+      # The Supabase client exchanges ?code= while it is being created, so the
+      # app must not read or rewrite the return URL before that. Getting this
+      # wrong silently breaks Google and GitHub sign-in.
+      - name: The return URL survives until the client has read it
+        run: node tools/oauth_url_probe.js
+
       # A provider can reject a sign-in. The page has to say why, instead of
       # looking like a button that did nothing.
       - name: OAuth failures explain themselves
