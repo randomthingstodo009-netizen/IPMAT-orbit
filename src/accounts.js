@@ -89,6 +89,21 @@
     box.classList.toggle('error', !!isError);
   }
 
+  /* A reset link is only useful when the password itself was refused. Offering
+     it up front is noise: most people who mistype a password do not need a new
+     one, they need to look at what they typed. */
+  function offerReset() {
+    const forgot = $('#auth-forgot');
+    if (!forgot) return;
+    const mode = $('#auth-mode');
+    const signingIn = !mode || mode.dataset.mode !== 'signup';
+    forgot.hidden = !signingIn;
+  }
+  function hideReset() {
+    const forgot = $('#auth-forgot');
+    if (forgot) forgot.hidden = true;
+  }
+
   function renderAuthDialog() {
     const recovery = auth.isRecoveryPending();
     const signedIn = auth.isSignedIn();
@@ -98,12 +113,22 @@
       return;
     }
     $('#auth-setform').hidden = true;
-    $('#auth-providers').hidden = signedIn;
-    $('#auth-divider').hidden = signedIn;
-    $('#auth-email-form').hidden = signedIn;
+    // Every route that would sign the student in again, or start a second
+    // account, is hidden once they are already signed in. Showing Google,
+    // GitHub and an email form to someone who is signed in invites them to
+    // create a second, empty account by mistake.
+    ['#auth-providers', '#auth-divider', '#auth-email-form', '#auth-mode',
+     '#auth-email-submit', '#auth-forgot', '#auth-hint'].forEach((sel) => {
+      const node = $(sel);
+      if (node) node.hidden = signedIn;
+    });
     $('#auth-signedin').hidden = !signedIn;
     $('#auth-continue-guest').parentElement.hidden = signedIn;
     $('.auth-terms').hidden = signedIn;
+    // The reset form must never sit on screen at the same time as the ordinary
+    // sign-in form. That overlap is exactly what the two-forms screenshot was.
+    const setForm = $('#auth-setform');
+    if (setForm) setForm.hidden = true;
     setNotice('');
 
     if (signedIn) {
@@ -118,6 +143,7 @@
       const label = providers.filter(p => p !== 'email')
         .map(p => (p === 'github' ? 'GitHub' : p === 'google' ? 'Google' : p))
         .join(' and ');
+      renderProfileSummary();
       $('#auth-set-password').hidden = emailAlready;
       $('#auth-password-note').hidden = emailAlready;
       if (!emailAlready) {
@@ -223,6 +249,8 @@
 
   function applyAuthMode(mode) {
     authMode = mode;
+    const modeNode = $('#auth-mode');
+    if (modeNode) modeNode.dataset.mode = mode;
     const signup = mode === 'signup';
     const signinTab = $('#auth-mode-signin');
     const signupTab = $('#auth-mode-signup');
@@ -232,7 +260,11 @@
     signupTab.setAttribute('aria-selected', String(signup));
     $('#auth-confirm-wrap').hidden = !signup;
     $('#auth-email-submit').textContent = signup ? 'Create account' : 'Sign in';
-    $('#auth-forgot').hidden = signup;
+    // Reset is offered only after a refusal, never as a standing link. Switching
+    // mode is a fresh start, so it goes away again.
+    $('#auth-forgot').hidden = true;
+    const hint = $('#auth-hint');
+    if (hint) hint.hidden = true;
     $('#auth-password').setAttribute('autocomplete', signup ? 'new-password' : 'current-password');
     clearAuthErrors();
     if (signup) $('#auth-sub').textContent = 'Create a free account and your scores, accuracy and improvement stay with you on every device.';
@@ -276,6 +308,9 @@
     }
 
     submit.disabled = true;
+    hideReset();
+    const hint = $('#auth-hint');
+    if (hint) hint.hidden = true;
     const label = submit.textContent;
     submit.textContent = signup ? 'Creating account…' : 'Signing in…';
     setNotice(signup ? 'Creating your account…' : 'Signing you in…', false);
@@ -290,6 +325,18 @@
     if (!res.ok) {
       const message = res.error || 'Something went wrong. Please try again.';
       if (res.raw) lastRawSignInError = res.raw;
+      const rejectedPassword = res.raw && /invalid_credentials|invalid.*password|user not found/i.test(String(res.raw));
+      if (rejectedPassword) {
+        offerReset();
+        if (signup) {
+          // Signing up with an email that already exists is the exact path that
+          // has produced empty second accounts. Say so, and point at sign-in.
+          setNotice('An account already exists for this email. Switch to Sign in — '
+            + 'creating a second one would start you with empty progress.', true);
+          const hint = $('#auth-hint');
+          if (hint) { hint.hidden = false; hint.textContent = 'Already have an account? Tap “Sign in” above.'; }
+        }
+      }
       if (res.field === 'email') setFieldError('auth-email-error', message);
       else if (res.field === 'password') setFieldError('auth-password-error', message);
       else setNotice(message, true);
@@ -619,7 +666,10 @@
     $('#guest-banner').hidden = true;
     showAuth();
   });
-  $('#account-button').addEventListener('click', showAuth);
+  $('#account-button').addEventListener('click', () => {
+    // Signed in: this opens the profile. Signed out: it opens the way in.
+    showAuth();
+  });
 
   /* ---------------------------------------------------------------------
      The sign-in window on arrival
@@ -640,6 +690,10 @@
   function shouldPromptOnLoad() {
     if (!auth.snapshot().ready) return false;          // storage not read yet
     if (auth.isSignedIn()) return false;               // already has an account
+    // A stored session that has not finished validating is NOT a signed-out
+    // visitor. Opening the welcome window here put a sign-in form in front of a
+    // returning student, and typing into it created a second, empty account.
+    if (auth.hasStoredSession && auth.hasStoredSession()) return false;
     if (auth.isRecoveryPending()) return false;        // returning from a reset link
     try {
       // New session (new tab): show it again. Same tab, already asked: leave it.
@@ -706,6 +760,152 @@
     if (verdict.allowed) return true;
     showGate(kind === 'daily' ? 'daily' : kind, verdict.reason, label);
     return false;
+  }
+
+  /* ---------------------------------------------------------------------
+     The profile
+
+     What the account actually holds, shown when a signed-in student taps their
+     avatar. Deliberately small: a streak, the numbers they care about, and what
+     changed since they last looked. Anything more is a dashboard, and nobody
+     opened this to read a dashboard.
+     --------------------------------------------------------------------- */
+
+  /* A day counts towards the streak if anything was finished on it. Days are
+     compared as local calendar days, because "yesterday" means the student's
+     yesterday, not UTC's. */
+  function dayKey(value) {
+    const d = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(d.getTime())) return null;
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')
+      + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function streakFrom(dates) {
+    const days = new Set(dates.filter(Boolean));
+    if (!days.size) return { current: 0, best: 0 };
+
+    const today = new Date();
+    let cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    // A streak still counts if the last activity was yesterday: the day is not
+    // over yet, so a student who has not opened the app this morning has not
+    // broken anything.
+    const yesterday = new Date(cursor);
+    yesterday.setDate(yesterday.getDate() - 1);
+    if (!days.has(dayKey(cursor))) {
+      if (!days.has(dayKey(yesterday))) return { current: 0, best: longestRun(days) };
+      cursor = yesterday;
+    }
+    let current = 0;
+    while (days.has(dayKey(cursor))) {
+      current += 1;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return { current, best: Math.max(current, longestRun(days)) };
+  }
+
+  function longestRun(days) {
+    const sorted = Array.from(days).sort();
+    let best = 0, run = 0, prev = null;
+    sorted.forEach((key) => {
+      if (prev) {
+        const gap = (new Date(key) - new Date(prev)) / 86400000;
+        run = gap === 1 ? run + 1 : 1;
+      } else {
+        run = 1;
+      }
+      best = Math.max(best, run);
+      prev = key;
+    });
+    return best;
+  }
+
+  function studyDates() {
+    const dates = [];
+    auth.attempts.forEach((a) => dates.push(dayKey(a.finishedAt || a.createdAt)));
+    const daily = auth.daily ? auth.daily.read() : null;
+    if (daily && daily.days) {
+      Object.keys(daily.days).forEach((day) => {
+        const entry = daily.days[day];
+        if (entry && typeof entry === 'object' && Object.keys(entry).length) {
+          // Daily VARC keys its days by number from a fixed start, so the date
+          // is derived the same way the module does rather than guessed.
+          if (daily.startedOn) {
+            const start = new Date(daily.startedOn);
+            if (!Number.isNaN(start.getTime())) {
+              const d = new Date(start);
+              d.setDate(d.getDate() + (Number(day) - 1));
+              dates.push(dayKey(d));
+            }
+          }
+        }
+      });
+    }
+    return dates;
+  }
+
+  const WHATS_NEW_KEY = 'orbit.whatsNewSeen';
+  const WHATS_NEW = [
+    'The AI tutor: ask anything from the Ask button, or from a question you got wrong.',
+    'Daily VARC now remembers the day you are on across devices.',
+    'Your progress is saved to this account, so it follows you to any device.'
+  ];
+
+  function renderProfileSummary() {
+    const stats = $('#profile-stats');
+    if (!stats) return;
+    const sum = auth.summary();
+    const streak = streakFrom(studyDates());
+
+    stats.replaceChildren();
+    [
+      [sum.attempts, sum.attempts === 1 ? 'paper finished' : 'papers finished'],
+      [sum.mocks || 0, sum.mocks === 1 ? 'mock' : 'mocks'],
+      [sum.accuracy === null || sum.accuracy === undefined ? '—' : sum.accuracy + '%', 'accuracy'],
+      [sum.bestMock === null || sum.bestMock === undefined ? '—' : sum.bestMock + '%', 'best mock']
+    ].forEach(([value, label]) => {
+      const cell = node('div', 'profile-stat');
+      cell.append(node('strong', '', String(value)), node('span', '', label));
+      stats.append(cell);
+    });
+
+    const streakBox = $('#profile-streak');
+    if (streakBox) {
+      streakBox.replaceChildren();
+      streakBox.hidden = false;
+      const line = node('p', 'profile-streak-line');
+      if (streak.current > 0) {
+        line.append(node('strong', '', streak.current + (streak.current === 1 ? ' day' : ' days')));
+        line.append(document.createTextNode(' in a row. Keep it going.'));
+      } else {
+        line.append(node('strong', '', 'No streak yet.'));
+        line.append(document.createTextNode(' Finish one paper today and it starts.'));
+      }
+      streakBox.append(line);
+      if (streak.best > streak.current) {
+        streakBox.append(node('p', 'profile-streak-best', 'Best run: ' + streak.best + ' days'));
+      }
+    }
+
+    const box = $('#profile-whatsnew');
+    const list = $('#profile-whatsnew-list');
+    if (!box || !list) return;
+    let seen = '';
+    try { seen = localStorage.getItem(WHATS_NEW_KEY) || ''; } catch {}
+    list.replaceChildren();
+    WHATS_NEW.forEach((item) => list.append(node('li', '', item)));
+    box.hidden = false;
+    if (seen !== String(WHATS_NEW.length)) {
+      box.classList.add('is-new');
+      const mark = node('button', 'profile-mark-read', 'Got it');
+      mark.type = 'button';
+      mark.addEventListener('click', () => {
+        try { localStorage.setItem(WHATS_NEW_KEY, String(WHATS_NEW.length)); } catch {}
+        box.classList.remove('is-new');
+        mark.remove();
+      });
+      box.append(mark);
+    }
   }
 
   /* ---------------------------------------------------------------------

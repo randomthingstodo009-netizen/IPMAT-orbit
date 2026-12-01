@@ -3454,3 +3454,72 @@ body.is-exam .tutor-fab { bottom: 4.6rem; }
   font-size: 0.72rem;
   color: var(--soft-text, #92968b);
 }
+
+/* ---------------------------------------------------------------------------
+   Profile panel — shown when a signed-in student taps their avatar.
+   Deliberately compact: a streak, four numbers, and what changed.
+   --------------------------------------------------------------------------- */
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin: 0.9rem 0 0.6rem;
+}
+.profile-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.7rem;
+  background: var(--sage, #e8ecdb);
+  border: 1px solid var(--line, #e5e8dc);
+}
+.profile-stat strong {
+  font-family: var(--heading, sans-serif);
+  font-size: 1.05rem;
+  line-height: 1.1;
+  color: var(--deep-green, #315e4c);
+}
+.profile-stat span { font-size: 0.7rem; color: var(--muted, #858a80); }
+
+.profile-streak {
+  margin: 0 0 0.7rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.7rem;
+  background: var(--paper, #fdfef8);
+  border: 1px solid var(--line, #e5e8dc);
+}
+.profile-streak-line { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--ink, #293a30); }
+.profile-streak-line strong { color: var(--deep-green, #315e4c); }
+.profile-streak-best { margin: 0.2rem 0 0; font-size: 0.7rem; color: var(--soft-text, #92968b); }
+
+.profile-whatsnew {
+  margin: 0 0 0.8rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.7rem;
+  background: var(--paper, #fdfef8);
+  border: 1px solid var(--line, #e5e8dc);
+}
+.profile-whatsnew.is-new { border-color: var(--lime, #d9eb91); background: #fbfdf0; }
+.profile-whatsnew-title {
+  display: flex; align-items: center; gap: 0.35rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--green, #32664f);
+}
+.profile-whatsnew-title .icon { width: 0.85rem; height: 0.85rem; }
+.profile-whatsnew-list {
+  margin: 0; padding-left: 1.1rem;
+  font-size: 0.76rem; line-height: 1.6; color: var(--ink, #293a30);
+}
+.profile-mark-read {
+  margin-top: 0.5rem; padding: 0.3rem 0.65rem;
+  border-radius: 999px; border: 1px solid var(--green, #32664f);
+  background: transparent; color: var(--green, #32664f);
+  font: inherit; font-size: 0.72rem; cursor: pointer;
+}
+.auth-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted, #858a80);
+}

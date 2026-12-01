@@ -104,6 +104,10 @@ jobs:
       - name: The return URL survives until the client has read it
         run: node tools/oauth_url_probe.js
 
+      # Signed in: the profile, and the sign-in options that must NOT appear.
+      - name: Signed-in profile, and no twin account
+        run: node tools/profile_probe.js
+
       # The tutor panel: opens in place, renders replies as text, keeps a failed
       # question, refuses a signed-out visitor, and never holds an API key.
       - name: AI tutor panel

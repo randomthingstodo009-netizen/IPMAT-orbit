@@ -3464,6 +3464,75 @@ body.is-exam .tutor-fab { bottom: 4.6rem; }
   font-size: 0.72rem;
   color: var(--soft-text, #92968b);
 }
+
+/* ---------------------------------------------------------------------------
+   Profile panel — shown when a signed-in student taps their avatar.
+   Deliberately compact: a streak, four numbers, and what changed.
+   --------------------------------------------------------------------------- */
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin: 0.9rem 0 0.6rem;
+}
+.profile-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.7rem;
+  background: var(--sage, #e8ecdb);
+  border: 1px solid var(--line, #e5e8dc);
+}
+.profile-stat strong {
+  font-family: var(--heading, sans-serif);
+  font-size: 1.05rem;
+  line-height: 1.1;
+  color: var(--deep-green, #315e4c);
+}
+.profile-stat span { font-size: 0.7rem; color: var(--muted, #858a80); }
+
+.profile-streak {
+  margin: 0 0 0.7rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.7rem;
+  background: var(--paper, #fdfef8);
+  border: 1px solid var(--line, #e5e8dc);
+}
+.profile-streak-line { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--ink, #293a30); }
+.profile-streak-line strong { color: var(--deep-green, #315e4c); }
+.profile-streak-best { margin: 0.2rem 0 0; font-size: 0.7rem; color: var(--soft-text, #92968b); }
+
+.profile-whatsnew {
+  margin: 0 0 0.8rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.7rem;
+  background: var(--paper, #fdfef8);
+  border: 1px solid var(--line, #e5e8dc);
+}
+.profile-whatsnew.is-new { border-color: var(--lime, #d9eb91); background: #fbfdf0; }
+.profile-whatsnew-title {
+  display: flex; align-items: center; gap: 0.35rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--green, #32664f);
+}
+.profile-whatsnew-title .icon { width: 0.85rem; height: 0.85rem; }
+.profile-whatsnew-list {
+  margin: 0; padding-left: 1.1rem;
+  font-size: 0.76rem; line-height: 1.6; color: var(--ink, #293a30);
+}
+.profile-mark-read {
+  margin-top: 0.5rem; padding: 0.3rem 0.65rem;
+  border-radius: 999px; border: 1px solid var(--green, #32664f);
+  background: transparent; color: var(--green, #32664f);
+  font: inherit; font-size: 0.72rem; cursor: pointer;
+}
+.auth-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted, #858a80);
+}
 </style>
 </head>
 <body>
@@ -3719,8 +3788,9 @@ body.is-exam .tutor-fab { bottom: 4.6rem; }
         <p class="form-error" id="auth-confirm-error" role="alert"></p>
       </div>
 
+      <p class="auth-hint" id="auth-hint" hidden></p>
       <button type="submit" class="solid-button auth-submit" id="auth-email-submit">Sign in <svg class="icon"><use href="#i-arrow"/></svg></button>
-      <button type="button" class="inline-link auth-forgot" id="auth-forgot">Forgot your password?</button>
+      <button type="button" class="inline-link auth-forgot" id="auth-forgot" hidden>Forgot your password?</button>
     </form>
 
     <!-- Shown when someone returns from a password-reset email. Without this
@@ -3770,7 +3840,13 @@ body.is-exam .tutor-fab { bottom: 4.6rem; }
 
     <div class="auth-signedin" id="auth-signedin" hidden>
       <p class="auth-signedin-name" id="auth-signedin-name"></p>
-      <p class="auth-signedin-note">You’re signed in. Your progress is being saved to this account.</p>
+      <!-- The profile: what this account actually holds, at a glance. -->
+      <div class="profile-stats" id="profile-stats"></div>
+      <div class="profile-streak" id="profile-streak" hidden></div>
+      <div class="profile-whatsnew" id="profile-whatsnew" hidden>
+        <p class="profile-whatsnew-title"><svg class="icon"><use href="#i-spark"/></svg> What’s new</p>
+        <ul class="profile-whatsnew-list" id="profile-whatsnew-list"></ul>
+      </div>
       <div class="dialog-actions">
         <button type="button" class="secondary-button" id="auth-view-progress">View progress</button>
         <button type="button" class="secondary-button" id="auth-signout"><svg class="icon"><use href="#i-logout"/></svg> Sign out</button>
@@ -4002,6 +4078,23 @@ window.ORBIT_CONFIG = {
   const listeners = new Set();
   function emit() { listeners.forEach(fn => { try { fn(snapshot()); } catch {} }); }
   function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }
+
+  /* True once the browser holds a stored session, even before it has been
+     validated. The welcome prompt and the sign-in dialog must not open while
+     this is true: asking a signed-in student to sign in is how they end up
+     creating a second, empty account. */
+  function hasStoredSession() {
+    try {
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const key = window.localStorage.key(i) || '';
+        if (key === 'orbit.session' || key.endsWith('.auth-token') || /^sb-.*-auth-token$/.test(key)) {
+          const raw = window.localStorage.getItem(key) || '';
+          if (raw && raw.length > 10) return true;
+        }
+      }
+    } catch { /* storage blocked: treat as no session */ }
+    return false;
+  }
 
   function snapshot() {
     return {
@@ -4324,17 +4417,32 @@ window.ORBIT_CONFIG = {
   let recoveryPending = false;
   let recoveryChecked = false;
 
+  /* A recovery return is a one-shot event: the link was used, the password
+     form was shown, and that is the end of it. Holding the flag until a password
+     was saved meant that a later reload put the "Choose a new password" form on
+     screen at the same time as the ordinary sign-in form — two forms, one
+     dialog, and no way to tell which was current. The flag is now forgotten as
+     soon as it has been acted on, and separately expires after a short while so
+     an abandoned tab cannot resurrect it. */
+  const RECOVERY_WINDOW_MS = 15 * 60 * 1000;
+  let recoveryAt = 0;
+
   function readRecoveryReturn() {
     if (recoveryChecked) return recoveryPending;
     recoveryChecked = true;
     let url;
     try { url = new URL(window.location.href); } catch { return false; }
     const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
-    const type = url.searchParams.get('type') || hash.get('type') || '';
-    const code = url.searchParams.get('code') || hash.get('code') || '';
+    const query = url.searchParams;
+    const type = query.get('type') || hash.get('type') || '';
+    const code = query.get('code') || hash.get('code') || '';
     const tokenHash = hash.get('token_hash') || '';
+    // `type=recovery` is unambiguous. A bare token_hash is also a recovery link
+    // in some flows, but only while the hash is actually present — once the
+    // client has consumed and cleaned it, there is nothing left to react to.
     recoveryPending = type === 'recovery' || !!tokenHash;
     if (!recoveryPending) return false;
+    recoveryAt = Date.now();
     /* Deliberately leaves the URL alone. Supabase's client exchanges `?code=`
        while it is being created, and creating it happens after this runs — so
        rewriting the address here would hide the code from the client and the
@@ -4343,8 +4451,15 @@ window.ORBIT_CONFIG = {
     return true;
   }
 
-  function isRecoveryPending() { return recoveryPending; }
-  function clearRecovery() { recoveryPending = false; }
+  function isRecoveryPending() {
+    if (recoveryPending && recoveryAt && Date.now() - recoveryAt > RECOVERY_WINDOW_MS) {
+      // A reset that was started and abandoned should not keep hijacking the
+      // sign-in dialog an hour later.
+      recoveryPending = false;
+    }
+    return recoveryPending;
+  }
+  function clearRecovery() { recoveryPending = false; recoveryAt = 0; }
 
   /* Set a password on the account that just proved it owns the email. */
   async function updatePassword(password) {
@@ -4775,6 +4890,7 @@ window.ORBIT_CONFIG = {
     displayName, avatarUrl, shortLabel,
     GUEST_LIMITS, LOCAL_PREFIX, GUEST_PREFIX,
     client: sb,
+    hasStoredSession,
     get attempts() { return state.attempts; },
     get mode() { return state.mode; },
     get ready() { return state.ready; },
@@ -71488,6 +71604,21 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     box.classList.toggle('error', !!isError);
   }
 
+  /* A reset link is only useful when the password itself was refused. Offering
+     it up front is noise: most people who mistype a password do not need a new
+     one, they need to look at what they typed. */
+  function offerReset() {
+    const forgot = $('#auth-forgot');
+    if (!forgot) return;
+    const mode = $('#auth-mode');
+    const signingIn = !mode || mode.dataset.mode !== 'signup';
+    forgot.hidden = !signingIn;
+  }
+  function hideReset() {
+    const forgot = $('#auth-forgot');
+    if (forgot) forgot.hidden = true;
+  }
+
   function renderAuthDialog() {
     const recovery = auth.isRecoveryPending();
     const signedIn = auth.isSignedIn();
@@ -71497,12 +71628,22 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
       return;
     }
     $('#auth-setform').hidden = true;
-    $('#auth-providers').hidden = signedIn;
-    $('#auth-divider').hidden = signedIn;
-    $('#auth-email-form').hidden = signedIn;
+    // Every route that would sign the student in again, or start a second
+    // account, is hidden once they are already signed in. Showing Google,
+    // GitHub and an email form to someone who is signed in invites them to
+    // create a second, empty account by mistake.
+    ['#auth-providers', '#auth-divider', '#auth-email-form', '#auth-mode',
+     '#auth-email-submit', '#auth-forgot', '#auth-hint'].forEach((sel) => {
+      const node = $(sel);
+      if (node) node.hidden = signedIn;
+    });
     $('#auth-signedin').hidden = !signedIn;
     $('#auth-continue-guest').parentElement.hidden = signedIn;
     $('.auth-terms').hidden = signedIn;
+    // The reset form must never sit on screen at the same time as the ordinary
+    // sign-in form. That overlap is exactly what the two-forms screenshot was.
+    const setForm = $('#auth-setform');
+    if (setForm) setForm.hidden = true;
     setNotice('');
 
     if (signedIn) {
@@ -71517,6 +71658,7 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
       const label = providers.filter(p => p !== 'email')
         .map(p => (p === 'github' ? 'GitHub' : p === 'google' ? 'Google' : p))
         .join(' and ');
+      renderProfileSummary();
       $('#auth-set-password').hidden = emailAlready;
       $('#auth-password-note').hidden = emailAlready;
       if (!emailAlready) {
@@ -71622,6 +71764,8 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
 
   function applyAuthMode(mode) {
     authMode = mode;
+    const modeNode = $('#auth-mode');
+    if (modeNode) modeNode.dataset.mode = mode;
     const signup = mode === 'signup';
     const signinTab = $('#auth-mode-signin');
     const signupTab = $('#auth-mode-signup');
@@ -71631,7 +71775,11 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     signupTab.setAttribute('aria-selected', String(signup));
     $('#auth-confirm-wrap').hidden = !signup;
     $('#auth-email-submit').textContent = signup ? 'Create account' : 'Sign in';
-    $('#auth-forgot').hidden = signup;
+    // Reset is offered only after a refusal, never as a standing link. Switching
+    // mode is a fresh start, so it goes away again.
+    $('#auth-forgot').hidden = true;
+    const hint = $('#auth-hint');
+    if (hint) hint.hidden = true;
     $('#auth-password').setAttribute('autocomplete', signup ? 'new-password' : 'current-password');
     clearAuthErrors();
     if (signup) $('#auth-sub').textContent = 'Create a free account and your scores, accuracy and improvement stay with you on every device.';
@@ -71675,6 +71823,9 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     }
 
     submit.disabled = true;
+    hideReset();
+    const hint = $('#auth-hint');
+    if (hint) hint.hidden = true;
     const label = submit.textContent;
     submit.textContent = signup ? 'Creating account…' : 'Signing in…';
     setNotice(signup ? 'Creating your account…' : 'Signing you in…', false);
@@ -71689,6 +71840,18 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     if (!res.ok) {
       const message = res.error || 'Something went wrong. Please try again.';
       if (res.raw) lastRawSignInError = res.raw;
+      const rejectedPassword = res.raw && /invalid_credentials|invalid.*password|user not found/i.test(String(res.raw));
+      if (rejectedPassword) {
+        offerReset();
+        if (signup) {
+          // Signing up with an email that already exists is the exact path that
+          // has produced empty second accounts. Say so, and point at sign-in.
+          setNotice('An account already exists for this email. Switch to Sign in — '
+            + 'creating a second one would start you with empty progress.', true);
+          const hint = $('#auth-hint');
+          if (hint) { hint.hidden = false; hint.textContent = 'Already have an account? Tap “Sign in” above.'; }
+        }
+      }
       if (res.field === 'email') setFieldError('auth-email-error', message);
       else if (res.field === 'password') setFieldError('auth-password-error', message);
       else setNotice(message, true);
@@ -72018,7 +72181,10 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     $('#guest-banner').hidden = true;
     showAuth();
   });
-  $('#account-button').addEventListener('click', showAuth);
+  $('#account-button').addEventListener('click', () => {
+    // Signed in: this opens the profile. Signed out: it opens the way in.
+    showAuth();
+  });
 
   /* ---------------------------------------------------------------------
      The sign-in window on arrival
@@ -72039,6 +72205,10 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
   function shouldPromptOnLoad() {
     if (!auth.snapshot().ready) return false;          // storage not read yet
     if (auth.isSignedIn()) return false;               // already has an account
+    // A stored session that has not finished validating is NOT a signed-out
+    // visitor. Opening the welcome window here put a sign-in form in front of a
+    // returning student, and typing into it created a second, empty account.
+    if (auth.hasStoredSession && auth.hasStoredSession()) return false;
     if (auth.isRecoveryPending()) return false;        // returning from a reset link
     try {
       // New session (new tab): show it again. Same tab, already asked: leave it.
@@ -72105,6 +72275,152 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     if (verdict.allowed) return true;
     showGate(kind === 'daily' ? 'daily' : kind, verdict.reason, label);
     return false;
+  }
+
+  /* ---------------------------------------------------------------------
+     The profile
+
+     What the account actually holds, shown when a signed-in student taps their
+     avatar. Deliberately small: a streak, the numbers they care about, and what
+     changed since they last looked. Anything more is a dashboard, and nobody
+     opened this to read a dashboard.
+     --------------------------------------------------------------------- */
+
+  /* A day counts towards the streak if anything was finished on it. Days are
+     compared as local calendar days, because "yesterday" means the student's
+     yesterday, not UTC's. */
+  function dayKey(value) {
+    const d = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(d.getTime())) return null;
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')
+      + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function streakFrom(dates) {
+    const days = new Set(dates.filter(Boolean));
+    if (!days.size) return { current: 0, best: 0 };
+
+    const today = new Date();
+    let cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    // A streak still counts if the last activity was yesterday: the day is not
+    // over yet, so a student who has not opened the app this morning has not
+    // broken anything.
+    const yesterday = new Date(cursor);
+    yesterday.setDate(yesterday.getDate() - 1);
+    if (!days.has(dayKey(cursor))) {
+      if (!days.has(dayKey(yesterday))) return { current: 0, best: longestRun(days) };
+      cursor = yesterday;
+    }
+    let current = 0;
+    while (days.has(dayKey(cursor))) {
+      current += 1;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return { current, best: Math.max(current, longestRun(days)) };
+  }
+
+  function longestRun(days) {
+    const sorted = Array.from(days).sort();
+    let best = 0, run = 0, prev = null;
+    sorted.forEach((key) => {
+      if (prev) {
+        const gap = (new Date(key) - new Date(prev)) / 86400000;
+        run = gap === 1 ? run + 1 : 1;
+      } else {
+        run = 1;
+      }
+      best = Math.max(best, run);
+      prev = key;
+    });
+    return best;
+  }
+
+  function studyDates() {
+    const dates = [];
+    auth.attempts.forEach((a) => dates.push(dayKey(a.finishedAt || a.createdAt)));
+    const daily = auth.daily ? auth.daily.read() : null;
+    if (daily && daily.days) {
+      Object.keys(daily.days).forEach((day) => {
+        const entry = daily.days[day];
+        if (entry && typeof entry === 'object' && Object.keys(entry).length) {
+          // Daily VARC keys its days by number from a fixed start, so the date
+          // is derived the same way the module does rather than guessed.
+          if (daily.startedOn) {
+            const start = new Date(daily.startedOn);
+            if (!Number.isNaN(start.getTime())) {
+              const d = new Date(start);
+              d.setDate(d.getDate() + (Number(day) - 1));
+              dates.push(dayKey(d));
+            }
+          }
+        }
+      });
+    }
+    return dates;
+  }
+
+  const WHATS_NEW_KEY = 'orbit.whatsNewSeen';
+  const WHATS_NEW = [
+    'The AI tutor: ask anything from the Ask button, or from a question you got wrong.',
+    'Daily VARC now remembers the day you are on across devices.',
+    'Your progress is saved to this account, so it follows you to any device.'
+  ];
+
+  function renderProfileSummary() {
+    const stats = $('#profile-stats');
+    if (!stats) return;
+    const sum = auth.summary();
+    const streak = streakFrom(studyDates());
+
+    stats.replaceChildren();
+    [
+      [sum.attempts, sum.attempts === 1 ? 'paper finished' : 'papers finished'],
+      [sum.mocks || 0, sum.mocks === 1 ? 'mock' : 'mocks'],
+      [sum.accuracy === null || sum.accuracy === undefined ? '—' : sum.accuracy + '%', 'accuracy'],
+      [sum.bestMock === null || sum.bestMock === undefined ? '—' : sum.bestMock + '%', 'best mock']
+    ].forEach(([value, label]) => {
+      const cell = node('div', 'profile-stat');
+      cell.append(node('strong', '', String(value)), node('span', '', label));
+      stats.append(cell);
+    });
+
+    const streakBox = $('#profile-streak');
+    if (streakBox) {
+      streakBox.replaceChildren();
+      streakBox.hidden = false;
+      const line = node('p', 'profile-streak-line');
+      if (streak.current > 0) {
+        line.append(node('strong', '', streak.current + (streak.current === 1 ? ' day' : ' days')));
+        line.append(document.createTextNode(' in a row. Keep it going.'));
+      } else {
+        line.append(node('strong', '', 'No streak yet.'));
+        line.append(document.createTextNode(' Finish one paper today and it starts.'));
+      }
+      streakBox.append(line);
+      if (streak.best > streak.current) {
+        streakBox.append(node('p', 'profile-streak-best', 'Best run: ' + streak.best + ' days'));
+      }
+    }
+
+    const box = $('#profile-whatsnew');
+    const list = $('#profile-whatsnew-list');
+    if (!box || !list) return;
+    let seen = '';
+    try { seen = localStorage.getItem(WHATS_NEW_KEY) || ''; } catch {}
+    list.replaceChildren();
+    WHATS_NEW.forEach((item) => list.append(node('li', '', item)));
+    box.hidden = false;
+    if (seen !== String(WHATS_NEW.length)) {
+      box.classList.add('is-new');
+      const mark = node('button', 'profile-mark-read', 'Got it');
+      mark.type = 'button';
+      mark.addEventListener('click', () => {
+        try { localStorage.setItem(WHATS_NEW_KEY, String(WHATS_NEW.length)); } catch {}
+        box.classList.remove('is-new');
+        mark.remove();
+      });
+      box.append(mark);
+    }
   }
 
   /* ---------------------------------------------------------------------
