@@ -49,7 +49,7 @@
           <span class="account-avatar" id="account-avatar" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
           <span class="account-label" id="account-label">Sign in</span>
         </button>
-        <a class="ask-button" href="#ask-doubt"><svg class="icon"><use href="#i-chat"/></svg><span>Ask Doubt</span><svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+        <button class="ask-button" type="button" id="tutor-open-header" aria-haspopup="dialog"><svg class="icon"><use href="#i-chat"/></svg><span>Ask Doubt</span><svg class="icon arrow"><use href="#i-arrow"/></svg></button>
         <button class="menu-button icon-button" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
       </div>
     </div>
@@ -159,7 +159,7 @@
     <section class="ask-section shell" id="ask-doubt" aria-labelledby="ask-heading">
       <svg class="ask-orbits" viewBox="0 0 500 320" aria-hidden="true"><ellipse cx="255" cy="165" rx="85" ry="170"/><ellipse cx="255" cy="165" rx="120" ry="170"/><ellipse cx="255" cy="165" rx="160" ry="170"/><ellipse cx="255" cy="165" rx="205" ry="170"/><circle cx="230" cy="127" r="3"/></svg>
       <div class="ask-copy"><p class="eyebrow"><svg class="icon"><use href="#i-chat"/></svg>QUESTIONS ARE PART OF THE PROCESS</p><h2 id="ask-heading">A little stuck?<br>Let’s work through it.</h2><p>Make room for a question. Take your next step with a little more clarity.</p></div>
-      <form class="doubt-form" id="doubt-form"><label for="doubt-input">Your question</label><div class="doubt-input-wrap"><input id="doubt-input" name="question" placeholder="What would you like to ask?" required maxlength="3000" autocomplete="off"><button type="submit" aria-label="Continue with your doubt"><svg class="icon"><use href="#i-arrow"/></svg></button></div><p><svg class="icon"><use href="#i-spark"/></svg>One question at a time.</p></form>
+      <form class="doubt-form" id="doubt-form" data-tutor-form><label for="doubt-input">Your question</label><div class="doubt-input-wrap"><input id="doubt-input" name="question" placeholder="What would you like to ask?" required maxlength="3000" autocomplete="off"><button type="submit" aria-label="Continue with your doubt"><svg class="icon"><use href="#i-arrow"/></svg></button></div><p><svg class="icon"><use href="#i-spark"/></svg>One question at a time.</p></form>
     </section>
   </main>
   <footer class="site-footer shell">
@@ -347,6 +347,40 @@
     <div id="mock-dialog-body"></div>
   </dialog>
 
+  <!-- The tutor panel. Opens over whatever the student is doing, so asking a
+       question never costs them their place in a paper. The AI key is not in
+       this file: the browser calls the Supabase edge function, which holds it. -->
+  <section class="tutor-panel" id="tutor-panel" role="dialog" aria-modal="true" aria-labelledby="tutor-heading" hidden>
+    <header class="tutor-head">
+      <div class="tutor-head-copy">
+        <p class="eyebrow"><svg class="icon"><use href="#i-spark"/></svg>YOUR TUTOR</p>
+        <h2 id="tutor-heading">Ask anything</h2>
+      </div>
+      <div class="tutor-head-actions">
+        <button type="button" class="secondary-button tutor-new" id="tutor-new">New question</button>
+        <button type="button" class="icon-button" id="tutor-close" aria-label="Close the tutor"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+    </header>
+
+    <div class="tutor-body">
+      <aside class="tutor-side">
+        <p class="tutor-side-title">Your conversations</p>
+        <div class="tutor-list" id="tutor-list"></div>
+      </aside>
+      <div class="tutor-main">
+        <p class="tutor-notice" id="tutor-notice" hidden></p>
+        <p class="tutor-context" id="tutor-context" hidden></p>
+        <div class="tutor-log" id="tutor-log" aria-live="polite"></div>
+        <div class="tutor-compose">
+          <label class="visually-hidden" for="tutor-input">Your question</label>
+          <textarea id="tutor-input" rows="1" maxlength="3000" placeholder="Type your question… e.g. why is my answer wrong?" autocomplete="off"></textarea>
+          <button type="button" class="tutor-send" id="tutor-send" aria-label="Send question"><svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="tutor-foot">Answers are saved to your account. The tutor explains, it does not do your homework for you.</p>
+      </div>
+    </div>
+  </section>
+
   <script>/*__SUPABASE_CLIENT__*/</script>
   <script>/*__CONFIG__*/</script>
   <script>/*__AUTH__*/</script>
@@ -358,5 +392,6 @@
   <script>/*__DAILY__*/</script>
   <script>/*__APP__*/</script>
   <script>/*__ACCOUNTS__*/</script>
+  <script>/*__TUTOR__*/</script>
 </body>
 </html>

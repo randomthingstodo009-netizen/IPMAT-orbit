@@ -86,6 +86,11 @@ const check = (name, ok, detail) => results.push({ name, ok, detail });
   check('it names Google and GitHub sign-in', /google/i.test(text) && /github/i.test(text));
   check('it says where data lives (region)', /mumbai|ap-south-1/i.test(text));
   check('it gives a contact address', /@/.test(text), 'no contact email');
+  // The tutor sends questions to a third party; that has to be said out loud.
+  check('it discloses that the AI tutor sends questions to a third party',
+    /tutor/i.test(text) && /gemini|google/i.test(text), 'tutor disclosure missing');
+  check('it says the AI key is not in the browser',
+    /key never reaches your browser|server-side/i.test(text), 'key handling not explained');
   check('it states no advertising or analytics',
     /advertising|analytics/i.test(text));
   check('it states data is not sold', /never sold|not sold|no data resale|resale/i.test(text));

@@ -104,6 +104,11 @@ jobs:
       - name: The return URL survives until the client has read it
         run: node tools/oauth_url_probe.js
 
+      # The tutor panel: opens in place, renders replies as text, keeps a failed
+      # question, refuses a signed-out visitor, and never holds an API key.
+      - name: AI tutor panel
+        run: node tools/tutor_probe.js
+
       # The sign-in window on arrival, and what a guest may do once they close it.
       - name: Sign-in prompt on arrival, and guest limits
         run: node tools/arrival_prompt_probe.js

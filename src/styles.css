@@ -3142,3 +3142,173 @@ body.mx-no-scroll { overflow: hidden; }
   line-height: 1.5;
   color: #9aa28f;
 }
+
+/* ===========================================================================
+   Tutor panel
+
+   Opens over the page rather than navigating away, so a student who is stuck
+   mid-paper does not lose their place. Sits above every dialog.
+   =========================================================================== */
+body.tutor-open { overflow: hidden; }
+
+.tutor-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  background: #0f0c1a;
+  color: #f4f1ea;
+  animation: tutor-in 0.18s ease-out;
+}
+.tutor-panel[hidden] { display: none; }
+
+@keyframes tutor-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.tutor-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex: none;
+}
+.tutor-head h2 { margin: 0.15rem 0 0; font-size: 1.05rem; }
+.tutor-head-copy .eyebrow {
+  display: flex; align-items: center; gap: 0.4rem;
+  margin: 0; font-size: 0.6875rem; letter-spacing: 0.08em; color: #a99fd0;
+}
+.tutor-head-copy .icon { width: 0.9rem; height: 0.9rem; }
+.tutor-head-actions { display: flex; align-items: center; gap: 0.5rem; }
+.tutor-new { padding: 0.4rem 0.8rem; font-size: 0.75rem; }
+
+.tutor-body { display: flex; flex: 1; min-height: 0; }
+
+/* conversation list */
+.tutor-side {
+  width: 15.5rem;
+  flex: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.85rem;
+  overflow-y: auto;
+}
+.tutor-side-title {
+  margin: 0 0 0.6rem; font-size: 0.6875rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: #8d85a8;
+}
+.tutor-list { display: flex; flex-direction: column; gap: 0.25rem; }
+.tutor-list-empty { margin: 0; font-size: 0.75rem; color: #7d7597; line-height: 1.5; }
+.tutor-list-row {
+  display: flex; flex-direction: column; gap: 0.15rem;
+  width: 100%; padding: 0.5rem 0.6rem; border: 0; border-radius: 0.5rem;
+  background: transparent; color: inherit; text-align: left; cursor: pointer;
+  font: inherit;
+}
+.tutor-list-row:hover { background: rgba(255, 255, 255, 0.06); }
+.tutor-list-row.is-current { background: rgba(255, 255, 255, 0.1); }
+.tutor-list-title {
+  font-size: 0.8rem; line-height: 1.35;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.tutor-list-when { font-size: 0.6875rem; color: #8d85a8; }
+
+/* the conversation itself */
+.tutor-main {
+  display: flex; flex-direction: column; flex: 1; min-width: 0;
+  padding: 0.85rem 1rem 1rem;
+}
+.tutor-notice {
+  margin: 0 0 0.6rem; padding: 0.55rem 0.7rem; border-radius: 0.5rem;
+  background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35);
+  font-size: 0.78rem; line-height: 1.45;
+}
+.tutor-context {
+  margin: 0 0 0.6rem; padding: 0.5rem 0.7rem; border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem; line-height: 1.45; color: #c3bcd6;
+}
+.tutor-log {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 0.7rem;
+  padding-right: 0.25rem;
+}
+.tutor-msg { display: flex; }
+.tutor-msg.is-user { justify-content: flex-end; }
+.tutor-bubble {
+  max-width: 46rem; padding: 0.65rem 0.85rem; border-radius: 0.85rem;
+  font-size: 0.875rem; line-height: 1.6; white-space: normal; overflow-wrap: anywhere;
+}
+.tutor-msg.is-assistant .tutor-bubble {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.tutor-msg.is-user .tutor-bubble { background: #4b3f8f; }
+.tutor-bubble strong { color: #fff; }
+.tutor-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82em; padding: 0.05em 0.3em; border-radius: 0.25rem;
+  background: rgba(0, 0, 0, 0.35);
+}
+.tutor-empty { color: #b9b2cc; font-size: 0.85rem; line-height: 1.6; }
+.tutor-empty strong { color: #fff; font-size: 0.95rem; display: block; margin-bottom: 0.3rem; }
+.tutor-ideas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+.tutor-idea {
+  padding: 0.4rem 0.7rem; border-radius: 999px; cursor: pointer; font: inherit;
+  font-size: 0.75rem; color: #ded8ee; background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.tutor-idea:hover { background: rgba(255, 255, 255, 0.13); }
+
+/* "thinking" dots */
+.tutor-dot {
+  display: inline-block; width: 0.35rem; height: 0.35rem; margin-right: 0.25rem;
+  border-radius: 50%; background: #b9b2cc; animation: tutor-blink 1.2s infinite;
+}
+.tutor-dot:nth-child(2) { animation-delay: 0.2s; }
+.tutor-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes tutor-blink { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+
+.tutor-compose {
+  display: flex; align-items: flex-end; gap: 0.5rem;
+  margin-top: 0.75rem; padding: 0.5rem 0.5rem 0.5rem 0.8rem;
+  border-radius: 0.85rem; background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  flex: none;
+}
+.tutor-compose:focus-within { border-color: rgba(255, 255, 255, 0.3); }
+.tutor-compose textarea {
+  flex: 1; min-height: 1.6rem; max-height: 10rem; resize: none;
+  border: 0; background: transparent; color: #f4f1ea;
+  font: inherit; font-size: 0.875rem; line-height: 1.5; outline: none;
+}
+.tutor-compose textarea::placeholder { color: #8d85a8; }
+.tutor-send {
+  flex: none; width: 2.1rem; height: 2.1rem; border: 0; border-radius: 50%;
+  background: #fff; color: #201a33; cursor: pointer;
+  display: grid; place-items: center;
+}
+.tutor-send:hover { background: #ded8ee; }
+.tutor-foot {
+  margin: 0.5rem 0 0; font-size: 0.6875rem; color: #7d7597; text-align: center; flex: none;
+}
+
+/* the in-question button: appears under a solution the student did not follow */
+.ask-tutor-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  margin-top: 0.6rem; padding: 0.45rem 0.8rem;
+  border-radius: 999px; border: 1px solid currentColor; cursor: pointer;
+  background: transparent; color: inherit; font: inherit; font-size: 0.78rem;
+}
+.ask-tutor-btn:hover { background: rgba(0, 0, 0, 0.06); }
+.ask-tutor-btn .icon { width: 0.9rem; height: 0.9rem; }
+
+@media (max-width: 46rem) {
+  .tutor-side { display: none; }
+  .tutor-head { padding: 0.75rem 0.9rem; }
+  .tutor-main { padding: 0.7rem 0.75rem 0.9rem; }
+  .tutor-bubble { font-size: 0.84rem; }
+}

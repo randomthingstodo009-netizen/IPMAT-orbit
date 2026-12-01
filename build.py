@@ -138,6 +138,7 @@ def build():
         '/*__DAILY__*/': 'src/daily-varc.js',
         '/*__APP__*/': 'src/app.js',
         '/*__ACCOUNTS__*/': 'src/accounts.js',
+        '/*__TUTOR__*/': 'src/tutor.js',
     }
     for marker, path in scripts.items():
         if marker not in html:

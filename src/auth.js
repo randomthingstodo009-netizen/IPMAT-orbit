@@ -890,6 +890,7 @@
     daily: { read: readDaily, save: saveDaily },
     displayName, avatarUrl, shortLabel,
     GUEST_LIMITS, LOCAL_PREFIX, GUEST_PREFIX,
+    client: sb,
     get attempts() { return state.attempts; },
     get mode() { return state.mode; },
     get ready() { return state.ready; },
