@@ -119,6 +119,23 @@
   function emit() { listeners.forEach(fn => { try { fn(snapshot()); } catch {} }); }
   function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 
+  /* True once the browser holds a stored session, even before it has been
+     validated. The welcome prompt and the sign-in dialog must not open while
+     this is true: asking a signed-in student to sign in is how they end up
+     creating a second, empty account. */
+  function hasStoredSession() {
+    try {
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const key = window.localStorage.key(i) || '';
+        if (key === 'orbit.session' || key.endsWith('.auth-token') || /^sb-.*-auth-token$/.test(key)) {
+          const raw = window.localStorage.getItem(key) || '';
+          if (raw && raw.length > 10) return true;
+        }
+      }
+    } catch { /* storage blocked: treat as no session */ }
+    return false;
+  }
+
   function snapshot() {
     return {
       ready: state.ready,
@@ -440,17 +457,32 @@
   let recoveryPending = false;
   let recoveryChecked = false;
 
+  /* A recovery return is a one-shot event: the link was used, the password
+     form was shown, and that is the end of it. Holding the flag until a password
+     was saved meant that a later reload put the "Choose a new password" form on
+     screen at the same time as the ordinary sign-in form — two forms, one
+     dialog, and no way to tell which was current. The flag is now forgotten as
+     soon as it has been acted on, and separately expires after a short while so
+     an abandoned tab cannot resurrect it. */
+  const RECOVERY_WINDOW_MS = 15 * 60 * 1000;
+  let recoveryAt = 0;
+
   function readRecoveryReturn() {
     if (recoveryChecked) return recoveryPending;
     recoveryChecked = true;
     let url;
     try { url = new URL(window.location.href); } catch { return false; }
     const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
-    const type = url.searchParams.get('type') || hash.get('type') || '';
-    const code = url.searchParams.get('code') || hash.get('code') || '';
+    const query = url.searchParams;
+    const type = query.get('type') || hash.get('type') || '';
+    const code = query.get('code') || hash.get('code') || '';
     const tokenHash = hash.get('token_hash') || '';
+    // `type=recovery` is unambiguous. A bare token_hash is also a recovery link
+    // in some flows, but only while the hash is actually present — once the
+    // client has consumed and cleaned it, there is nothing left to react to.
     recoveryPending = type === 'recovery' || !!tokenHash;
     if (!recoveryPending) return false;
+    recoveryAt = Date.now();
     /* Deliberately leaves the URL alone. Supabase's client exchanges `?code=`
        while it is being created, and creating it happens after this runs — so
        rewriting the address here would hide the code from the client and the
@@ -459,8 +491,15 @@
     return true;
   }
 
-  function isRecoveryPending() { return recoveryPending; }
-  function clearRecovery() { recoveryPending = false; }
+  function isRecoveryPending() {
+    if (recoveryPending && recoveryAt && Date.now() - recoveryAt > RECOVERY_WINDOW_MS) {
+      // A reset that was started and abandoned should not keep hijacking the
+      // sign-in dialog an hour later.
+      recoveryPending = false;
+    }
+    return recoveryPending;
+  }
+  function clearRecovery() { recoveryPending = false; recoveryAt = 0; }
 
   /* Set a password on the account that just proved it owns the email. */
   async function updatePassword(password) {
@@ -891,6 +930,7 @@
     displayName, avatarUrl, shortLabel,
     GUEST_LIMITS, LOCAL_PREFIX, GUEST_PREFIX,
     client: sb,
+    hasStoredSession,
     get attempts() { return state.attempts; },
     get mode() { return state.mode; },
     get ready() { return state.ready; },

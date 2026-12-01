@@ -263,8 +263,9 @@
         <p class="form-error" id="auth-confirm-error" role="alert"></p>
       </div>
 
+      <p class="auth-hint" id="auth-hint" hidden></p>
       <button type="submit" class="solid-button auth-submit" id="auth-email-submit">Sign in <svg class="icon"><use href="#i-arrow"/></svg></button>
-      <button type="button" class="inline-link auth-forgot" id="auth-forgot">Forgot your password?</button>
+      <button type="button" class="inline-link auth-forgot" id="auth-forgot" hidden>Forgot your password?</button>
     </form>
 
     <!-- Shown when someone returns from a password-reset email. Without this
@@ -314,7 +315,13 @@
 
     <div class="auth-signedin" id="auth-signedin" hidden>
       <p class="auth-signedin-name" id="auth-signedin-name"></p>
-      <p class="auth-signedin-note">You’re signed in. Your progress is being saved to this account.</p>
+      <!-- The profile: what this account actually holds, at a glance. -->
+      <div class="profile-stats" id="profile-stats"></div>
+      <div class="profile-streak" id="profile-streak" hidden></div>
+      <div class="profile-whatsnew" id="profile-whatsnew" hidden>
+        <p class="profile-whatsnew-title"><svg class="icon"><use href="#i-spark"/></svg> What’s new</p>
+        <ul class="profile-whatsnew-list" id="profile-whatsnew-list"></ul>
+      </div>
       <div class="dialog-actions">
         <button type="button" class="secondary-button" id="auth-view-progress">View progress</button>
         <button type="button" class="secondary-button" id="auth-signout"><svg class="icon"><use href="#i-logout"/></svg> Sign out</button>
