@@ -108,6 +108,23 @@ jobs:
             code=$(curl -s -o /tmp/live.html -w "%{http_code}" "$url" || true)
             if [ "$code" = "200" ] && grep -q "ORBIT_MOCK_DATA" /tmp/live.html; then
               echo "OK: the deployed page contains the question bank ($(wc -c < /tmp/live.html) bytes)"
+              # Fetching the real URL is the only proof that what visitors get
+              # has working sign-in: a page that still holds the build-time
+              # placeholders disables every auth control.
+              if grep -q "__SUPABASE_URL__" /tmp/live.html; then
+                echo "The live page still contains build-time placeholders: sign-in is disabled." >&2
+                exit 1
+              fi
+              if ! grep -qE "https://[a-z0-9]+\.supabase\.co" /tmp/live.html; then
+                echo "The live page has no Supabase project URL: sign-in is disabled." >&2
+                exit 1
+              fi
+              if grep -q "auth-password" /tmp/live.html; then
+                echo "OK: the live page is configured and offers email + password sign-in"
+              else
+                echo "The live page has no password sign-in field." >&2
+                exit 1
+              fi
               exit 0
             fi
             echo "  attempt $i: HTTP $code, retrying..."
