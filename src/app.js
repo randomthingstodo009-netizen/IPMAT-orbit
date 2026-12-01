@@ -274,6 +274,10 @@
     const shell = element('div', 'dv');
     body.append(shell);
 
+    // leaving the daily screens must drop the redraw hook, or a later sign-in
+    // would repaint a dialog that is no longer showing
+    $('#content-dialog').addEventListener('close', () => { window.__orbitDailyRedraw = null; }, { once: true });
+
     // every screen here is one of the daily module's three tracks, so the
     // dialog heading follows whatever the module is showing
     const headed = (eyebrow, title, subtitle) => {
@@ -286,6 +290,9 @@
     const dash = () => {
       daily.stop();
       headed('DAILY / VARC', 'Word & idiom practice', 'Pick today’s track. Each one teaches first, then asks.');
+      // signing in or out swaps whose progress is current; the daily module
+      // calls this so the screen on show is redrawn from the new account
+      window.__orbitDailyRedraw = dash;
       daily.renderDash(shell, {
         onStart(day, track) {
           const meta = TITLES[track] || TITLES.vocabulary;

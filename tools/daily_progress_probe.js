@@ -1,0 +1,181 @@
+/* The user's actual complaint: finish a track, reload, progress is gone.
+   This walks it: sign in -> play a track to the summary -> reload the page
+   (fresh JSDOM, same storage + same backend) -> check the dashboard still
+   reports the track as done. */
+const fs = require('fs');
+const { JSDOM } = require(require.resolve('jsdom'));
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+let html = fs.readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
+const start = html.indexOf('<script>var supabase=');
+const end = html.indexOf('</script>', start) + 9;
+html = html.slice(0, start) + '<script>var supabase={createClient:function(){return window.__orbitFakeClient;}};</script>' + html.slice(end);
+
+// ---- backend shared across both page loads (the "server") ----
+const users = new Map();
+const sessions = new Map();
+const daily = new Map();
+let seq = 0;
+const mkSession = (u) => { const t = 'tok' + (++seq); sessions.set(t, u.id); return { access_token: t, refresh_token: 'r', user: { id: u.id, email: u.email, user_metadata: {} } }; };
+const backend = {
+  auth: {
+    async signUp({ email, password }) {
+      if (users.has(email)) return { data: {}, error: { message: 'User already registered' } };
+      const u = { id: 'u' + (++seq), email, password }; users.set(email, u);
+      return { data: { user: u, session: mkSession(u) }, error: null };
+    },
+    async signInWithPassword({ email, password }) {
+      const u = users.get(email);
+      if (!u || u.password !== password) return { data: {}, error: { message: 'Invalid login credentials' } };
+      return { data: { user: u, session: mkSession(u) }, error: null };
+    },
+    async signOut() { sessions.clear(); return { error: null }; },
+    async signInWithOAuth() { return { error: { message: 'disabled' } }; },
+    async signInWithOtp() { return { error: null }; },
+    onAuthStateChange() { return { data: { subscription: { unsubscribe() {} } } }; },
+  },
+  from(table) {
+    const q = { f: {} };
+    q.select = () => q; q.eq = (c, v) => { q.f[c] = v; return q; }; q.order = () => q; q.limit = () => q;
+    q.maybeSingle = async () => {
+      if (table === 'daily_progress') { const d = daily.get(q.f.user_id); return { data: d ? { data: d } : null, error: null }; }
+      if (table === 'profiles') return { data: { display_name: 'Probe Student' }, error: null };
+      return { data: null, error: null };
+    };
+    q.upsert = async (rows) => {
+      const list = Array.isArray(rows) ? rows : [rows];
+      if (table === 'daily_progress') list.forEach(r => daily.set(r.user_id, r.data));
+      return { error: null };
+    };
+    q.then = (res) => Promise.resolve({ data: [], error: null }).then(res);
+    return q;
+  },
+};
+let storage = {};
+
+function boot() {
+  const dom = new JSDOM(html, {
+    runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://orbit.test/',
+    beforeParse(w) {
+      w.HTMLMediaElement.prototype.play = () => Promise.resolve();
+      w.HTMLMediaElement.prototype.pause = () => {};
+      w.speechSynthesis = { getVoices: () => [], speak() {}, cancel() {} };
+      w.SpeechSynthesisUtterance = function (t) { this.text = t; };
+      w.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+      w.HTMLDialogElement.prototype.close = function () { this.open = false; };
+      w.scrollTo = () => {};
+      w.fetch = async () => ({ ok: true, status: 200, json: async () => ({}), text: async () => '' });
+      w.__orbitFakeClient = {
+        auth: new Proxy({}, {
+          get(t, k) {
+            if (k === 'getSession') return async () => {
+              const raw = storage['sb-session'];
+              if (!raw) return { data: { session: null } };
+              return { data: { session: JSON.parse(raw) } };
+            };
+            return async (...args) => {
+              const out = await backend.auth[k](...args);
+              if (out && out.data && out.data.session) storage['sb-session'] = JSON.stringify(out.data.session);
+              if (k === 'signOut') delete storage['sb-session'];
+              return out;
+            };
+          }
+        }),
+        from: backend.from,
+      };
+      // localStorage shared between "page loads" so the tab keeps its session
+      Object.defineProperty(w, 'localStorage', {
+        configurable: true,
+        value: {
+          getItem: (k) => (k in storage ? storage[k] : null),
+          setItem: (k, v) => { storage[k] = String(v); },
+          removeItem: (k) => { delete storage[k]; },
+        },
+      });
+    }
+  });
+  return dom;
+}
+
+const results = [];
+const check = (n, ok, d) => results.push({ n, ok, d });
+
+(async () => {
+  // ---------- load 1: sign up, finish vocabulary ----------
+  const d1 = boot(); const w1 = d1.window, doc1 = w1.document;
+  await sleep(200);
+  const a1 = w1.ORBIT_AUTH;
+  const up = await a1.signUpWithPassword('learner@example.com', 'LongEnough123');
+  check('signup works', up.ok && a1.isSignedIn(), JSON.stringify(up));
+
+  // play the vocabulary track through to its summary
+  doc1.querySelector('[data-mode="daily"][data-subject="VARC"]').click();
+  await sleep(120);
+  const startBtn = doc1.querySelector('#content-dialog .dv-track .solid-button');
+  startBtn.click();
+  await sleep(80);
+  let guard = 0;
+  while (doc1.querySelector('#content-dialog .dv-phase') && doc1.querySelector('#content-dialog .dv-phase').textContent === 'LEARN' && guard++ < 60) {
+    const next = Array.from(doc1.querySelectorAll('#content-dialog .dv-card .solid-button'))
+      .find(b => /next card|cards done/i.test(b.textContent));
+    if (!next) break;
+    next.click(); await sleep(5);
+  }
+  guard = 0;
+  while (!doc1.querySelector('#content-dialog .dv-summary') && guard++ < 80) {
+    const opt = doc1.querySelector('#content-dialog .dv-options .dv-option');
+    if (!opt) break;
+    opt.click(); await sleep(5);
+    const nxt = Array.from(doc1.querySelectorAll('#content-dialog .dv-feedback .solid-button'))[0];
+    if (!nxt) break;
+    nxt.click(); await sleep(5);
+  }
+  const sawSummary = !!doc1.querySelector('#content-dialog .dv-summary');
+  check('the vocabulary track reached its summary', sawSummary);
+  await sleep(800);   // let the debounced push reach the "server"
+
+  const uid = a1.snapshot().session.user.id;
+  const onServer = daily.get(uid);
+  check('progress reached the account', !!onServer && !!onServer.days, JSON.stringify(onServer && Object.keys(onServer.days || {})));
+  const dayKey = onServer && Object.keys(onServer.days || {})[0];
+  check('the vocabulary score was stored',
+    !!dayKey && onServer.days[dayKey].tracks && onServer.days[dayKey].tracks.vocabulary.answered > 0,
+    JSON.stringify(onServer && onServer.days[dayKey] && onServer.days[dayKey].tracks));
+
+  // ---------- load 2: a fresh page, same storage ----------
+  const d2 = boot(); const w2 = d2.window, doc2 = w2.document;
+  await sleep(400);
+  const a2 = w2.ORBIT_AUTH;
+  check('the session survives a reload', a2.isSignedIn() === true,
+    'mode=' + a2.snapshot().mode);
+  check('the student is still the same account', a2.snapshot().session && a2.snapshot().session.user.id === uid);
+
+  doc2.querySelector('[data-mode="daily"][data-subject="VARC"]').click();
+  await sleep(300);
+  const cards = doc2.querySelectorAll('#content-dialog .dv-track');
+  check('the daily dashboard renders after reload', cards.length === 3, String(cards.length));
+  const doneBadges = doc2.querySelectorAll('#content-dialog .dv-track-done');
+  check('the finished track still shows as done after reload', doneBadges.length >= 1,
+    'badges=' + doneBadges.length);
+  check('the done badge reports the score', doneBadges.length >= 1 && /\d+\/\d+/.test(doneBadges[0].textContent),
+    doneBadges.length ? doneBadges[0].textContent : 'none');
+
+  // ---------- logout then back in on a third load ----------
+  await a2.signOut();
+  await sleep(100);
+  check('logout clears the session', a2.isSignedIn() === false);
+  const d3 = boot(); const w3 = d3.window, doc3 = w3.document;
+  await sleep(300);
+  check('after logout a reload stays signed out', w3.ORBIT_AUTH.isSignedIn() === false);
+  const back = await w3.ORBIT_AUTH.signInWithPassword('learner@example.com', 'LongEnough123');
+  check('logging back in works', back.ok && w3.ORBIT_AUTH.isSignedIn(), JSON.stringify(back));
+  const daily3 = w3.ORBIT_AUTH.daily.read();
+  check('the account’s progress comes back after logging in again',
+    !!daily3.days[dayKey] && daily3.days[dayKey].tracks.vocabulary.answered > 0,
+    JSON.stringify(daily3.days));
+
+  const failed = results.filter(r => !r.ok);
+  console.log(`persistence probe — ${results.length - failed.length}/${results.length} checks passed`);
+  failed.forEach(f => console.log('  FAIL  ' + f.n + (f.d !== undefined ? '  ->  ' + f.d : '')));
+  process.exit(failed.length ? 1 : 0);
+})().catch(e => { console.log('PROBE ERROR:', e.message, '\n', e.stack); process.exit(1); });

@@ -44,7 +44,13 @@ setTimeout(() => {
   check('no script errors during boot', errors.length === 0, errors.slice(0, 3).join(' | '));
   check('ORBIT_AUTH exists', !!window.ORBIT_AUTH);
   check('ORBIT_ACCOUNTS exists', !!window.ORBIT_ACCOUNTS);
-  check('auth reports not configured (no keys in this build)', window.ORBIT_AUTH.configured === false);
+  // The build may carry real credentials (production) or placeholders (local).
+  // Either is legitimate; the probe checks that each mode behaves correctly
+  // rather than assuming one.
+  const configured = window.ORBIT_AUTH.configured === true;
+  console.log('  (build mode: ' + (configured ? 'accounts enabled' : 'local only') + ')');
+  check('auth reports its configuration state consistently',
+    typeof window.ORBIT_AUTH.configured === 'boolean');
   check('mode is guest before sign-in', window.ORBIT_AUTH.mode === 'guest');
 
   console.log('\nHeader & banner');
@@ -95,8 +101,23 @@ setTimeout(() => {
   check('Facebook offered', names.some(n => /Facebook/.test(n)));
   check('no phone button (SMS not enabled)', !/phone|mobile number/i.test(adlg.querySelector('.auth-providers').textContent));
   check('email link path present', !!adlg.querySelector('#auth-email-form'));
-  check('providers disabled when unconfigured', [...adlg.querySelectorAll('.auth-provider')].every(b => b.disabled));
-  check('explains accounts are off', /aren’t switched on|aren't switched on/.test(adlg.querySelector('#auth-notice').textContent));
+  if (configured) {
+    // With credentials present the buttons must be live, and password sign-in
+    // must be offered — that is the method that needs no OAuth setup.
+    check('providers enabled when configured',
+      [...adlg.querySelectorAll('.auth-provider')].every(b => !b.disabled));
+    check('the password field is offered', !!adlg.querySelector('#auth-password')
+      && adlg.querySelector('#auth-password').disabled === false);
+    check('sign-in and create-account modes are both offered',
+      !!adlg.querySelector('#auth-mode-signin') && !!adlg.querySelector('#auth-mode-signup'));
+    check('no “accounts are off” notice is shown',
+      !/aren’t switched on|aren't switched on/.test(adlg.querySelector('#auth-notice').textContent));
+  } else {
+    check('providers disabled when unconfigured',
+      [...adlg.querySelectorAll('.auth-provider')].every(b => b.disabled));
+    check('explains accounts are off',
+      /aren’t switched on|aren't switched on/.test(adlg.querySelector('#auth-notice').textContent));
+  }
   check('terms links present', adlg.querySelectorAll('[data-legal]').length >= 2);
 
   console.log('\nLegal pages');
@@ -114,7 +135,13 @@ setTimeout(() => {
   // The vendored Supabase client itself mentions the "sb_secret_" prefix in its
   // own key-detection code, so only treat a real-looking key as a failure.
   check('no sb_secret key value in the build', !/sb_secret_[A-Za-z0-9]{8,}/.test(src));
-  check('no hardcoded project URL yet', !/https:\/\/[a-z0-9]+\.supabase\.co/.test(src));
+  // A project URL is fine — it is public. What must never appear is a secret.
+  const urls = src.match(/https:\/\/[a-z0-9]+\.supabase\.co/g) || [];
+  check('any embedded project URL is a well-formed supabase.co host',
+    urls.every(u => /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(u)), urls.join(','));
+  check('no service-role or secret key value is embedded',
+    !/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}"[^)]*service_role/.test(src)
+    && !/sb_secret_[A-Za-z0-9]{20,}/.test(src));
   check('no CDN script tags', !/<script[^>]+src=["']https?:/.test(src));
   const accountsSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'accounts.js'), 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');

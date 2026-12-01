@@ -3096,6 +3096,25 @@ body.mx-no-scroll { overflow: hidden; }
 @media (max-width: 860px) {
   .dv-tracks { grid-template-columns: 1fr; }
 }
+
+/* ---- Sign-in: mode tabs, password field, inline errors ------------------ */
+.auth-mode{display:flex;gap:0.25rem;padding:0.25rem;background:#f1f4ea;border-radius:0.625rem;margin:0 0 1rem}
+.auth-mode-tab{flex:1;padding:0.5rem 0.75rem;border:0;background:transparent;border-radius:0.4375rem;font:inherit;font-size:0.8125rem;font-weight:600;color:#6b7280;cursor:pointer;transition:background 0.15s,color 0.15s}
+.auth-mode-tab:hover{color:var(--ink)}
+.auth-mode-tab.is-active{background:#fff;color:var(--ink);box-shadow:0 0.0625rem 0.1875rem rgba(31,41,55,0.08)}
+.auth-mode-tab:focus-visible{outline:0.125rem solid var(--accent);outline-offset:0.125rem}
+.auth-password-row{position:relative;display:flex;align-items:center}
+.auth-password-row input{width:100%;padding-right:3.5rem}
+.auth-reveal{position:absolute;right:0.5rem;border:0;background:transparent;font:inherit;font-size:0.6875rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#7c8577;cursor:pointer;padding:0.25rem 0.375rem;border-radius:0.25rem}
+.auth-reveal:hover{color:var(--ink)}
+.auth-reveal:focus-visible{outline:0.125rem solid var(--accent);outline-offset:0.0625rem}
+.auth-confirm{display:grid;gap:0.5rem}
+.auth-confirm[hidden]{display:none}
+.auth-forgot{justify-self:start;margin-top:0.25rem;font-size:0.75rem}
+.auth-email .form-error{margin:0;font-size:0.75rem;color:#b42318}
+.auth-email .form-error[hidden]{display:none}
+.auth-email input:disabled{background:#f4f5ef;color:#9aa093;cursor:not-allowed}
+#auth-forgot[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -3328,11 +3347,34 @@ body.mx-no-scroll { overflow: hidden; }
 
     <div class="auth-divider" id="auth-divider"><span>or use your email</span></div>
 
+    <!-- Email + password. Works with no extra setup, unlike the OAuth buttons
+         above, which need a client id and secret registered with each provider
+         before they can complete a sign-in. -->
+    <div class="auth-mode" id="auth-mode" role="tablist" aria-label="Sign in or create an account">
+      <button type="button" class="auth-mode-tab is-active" id="auth-mode-signin" role="tab" aria-selected="true">Sign in</button>
+      <button type="button" class="auth-mode-tab" id="auth-mode-signup" role="tab" aria-selected="false">Create account</button>
+    </div>
+
     <form class="auth-email" id="auth-email-form" novalidate>
       <label class="field-label" for="auth-email">Email address</label>
       <input type="email" id="auth-email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
       <p class="form-error" id="auth-email-error" role="alert"></p>
-      <button type="submit" class="solid-button auth-submit" id="auth-email-submit">Email me a sign-in link <svg class="icon"><use href="#i-arrow"/></svg></button>
+
+      <label class="field-label" for="auth-password">Password</label>
+      <div class="auth-password-row">
+        <input type="password" id="auth-password" name="password" autocomplete="current-password" placeholder="At least 8 characters" required>
+        <button type="button" class="auth-reveal" id="auth-password-reveal" aria-label="Show password">Show</button>
+      </div>
+      <p class="form-error" id="auth-password-error" role="alert"></p>
+
+      <div class="auth-confirm" id="auth-confirm-wrap" hidden>
+        <label class="field-label" for="auth-password-confirm">Confirm password</label>
+        <input type="password" id="auth-password-confirm" name="password-confirm" autocomplete="new-password" placeholder="Type it again">
+        <p class="form-error" id="auth-confirm-error" role="alert"></p>
+      </div>
+
+      <button type="submit" class="solid-button auth-submit" id="auth-email-submit">Sign in <svg class="icon"><use href="#i-arrow"/></svg></button>
+      <button type="button" class="inline-link auth-forgot" id="auth-forgot">Forgot your password?</button>
     </form>
 
     <div class="auth-notice" id="auth-notice" hidden></div>
@@ -3402,8 +3444,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
    are not switched on yet, and nothing is sent to any server.
    --------------------------------------------------------------------------- */
 window.ORBIT_CONFIG = {
-  supabaseUrl: '__SUPABASE_URL__',
-  supabaseKey: '__SUPABASE_PUBLISHABLE_KEY__',
+  supabaseUrl: 'https://pwqqmgysmvvjnycnjjel.supabase.co',
+  supabaseKey: 'sb_publishable_CL-aQWfQnLi1612rRPyU0A_dWoN8Hz9',
   // Shown in the footer and on the legal pages. Change if you register a
   // different trading name or need a different contact address.
   legal: {
@@ -3441,8 +3483,8 @@ window.ORBIT_CONFIG = {
      the placeholders below keep the app fully functional (as a local-only
      tracker) when no backend is configured.
      --------------------------------------------------------------------- */
-  const SUPABASE_URL = '__SUPABASE_URL__';
-  const SUPABASE_KEY = '__SUPABASE_PUBLISHABLE_KEY__';
+  const SUPABASE_URL = 'https://pwqqmgysmvvjnycnjjel.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_CL-aQWfQnLi1612rRPyU0A_dWoN8Hz9';
 
   const configured = /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(SUPABASE_URL) && SUPABASE_KEY.length > 20;
 
@@ -3495,6 +3537,13 @@ window.ORBIT_CONFIG = {
 
   function guestKey() { return GUEST_PREFIX + 'attempts'; }
   function userKey(userId) { return USER_PREFIX + userId + '.attempts'; }
+
+  /* Daily VARC is a different shape of progress from a finished attempt: it is
+     the day the student is on, and what they scored in each of the three
+     tracks. It is synced as one JSON document rather than a row per event,
+     because it is only ever read and written as a whole. */
+  const DAILY_KEY = 'orbit.daily.varc';
+  function userDailyKey(userId) { return USER_PREFIX + userId + '.daily'; }
 
   /* ---------------------------------------------------------------------
      Supabase client — created lazily, only when configured and only once.
@@ -3616,6 +3665,109 @@ window.ORBIT_CONFIG = {
     return true;
   }
 
+  /* ---------------------------------------------------------------------
+     Daily VARC progress, synced to the account.
+
+     Shape: { startedOn, days: { "1": { tracks: { vocabulary: {...}, ... } } } }
+     Local and remote hold the same shape, so merging is a union: per day and
+     per track, the better score wins and the earliest start date is kept. That
+     way signing in on a second device cannot wipe a higher score earned on the
+     first, and a guest's work is folded in rather than thrown away.
+     --------------------------------------------------------------------- */
+
+  function readDaily() {
+    const value = store.json(DAILY_KEY, null);
+    if (value && typeof value === 'object') {
+      value.days = value.days || {};
+      return value;
+    }
+    return { startedOn: null, days: {} };
+  }
+
+  function writeDaily(value) {
+    store.set(DAILY_KEY, JSON.stringify(value));
+    return value;
+  }
+
+  function betterTrack(a, b) {
+    if (!a) return b;
+    if (!b) return a;
+    const aScore = (a.correct || 0) / Math.max(1, a.answered || 0);
+    const bScore = (b.correct || 0) / Math.max(1, b.answered || 0);
+    const winner = bScore > aScore ? b : a;
+    const loser = winner === a ? b : a;
+    return {
+      ...winner,
+      answered: Math.max(a.answered || 0, b.answered || 0),
+      correct: Math.max(a.correct || 0, b.correct || 0),
+      wrong: [...new Set([...(loser.wrong || []), ...(winner.wrong || [])])].slice(-40)
+    };
+  }
+
+  function mergeDaily(local, remote) {
+    const out = { startedOn: null, days: {} };
+    const starts = [local && local.startedOn, remote && remote.startedOn].filter(Boolean).sort();
+    out.startedOn = starts[0] || null;
+    const days = [local && local.days, remote && remote.days].filter(Boolean);
+    for (const set of days) {
+      for (const [day, record] of Object.entries(set || {})) {
+        const target = out.days[day] || { tracks: {} };
+        target.tracks = target.tracks || {};
+        for (const [track, value] of Object.entries((record && record.tracks) || {})) {
+          target.tracks[track] = betterTrack(target.tracks[track], value);
+        }
+        target.answered = Object.values(target.tracks).reduce((n, t) => n + (t.answered || 0), 0);
+        target.correct = Object.values(target.tracks).reduce((n, t) => n + (t.correct || 0), 0);
+        target.taught = Object.keys(target.tracks).length > 0;
+        out.days[day] = target;
+      }
+    }
+    return out;
+  }
+
+  async function pullDaily() {
+    const db = sb();
+    if (!db || !state.session) return null;
+    const { data, error } = await db
+      .from('daily_progress')
+      .select('data,updated_at')
+      .eq('user_id', state.session.user.id)
+      .maybeSingle();
+    if (error) { state.lastError = error.message; return null; }
+    return data && data.data ? data.data : null;
+  }
+
+  async function pushDaily(value) {
+    const db = sb();
+    if (!db || !state.session) return false;
+    const { error } = await db
+      .from('daily_progress')
+      .upsert({
+        user_id: state.session.user.id,
+        data: value,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'user_id' });
+    if (error) { state.lastError = error.message; return false; }
+    return true;
+  }
+
+  /* Called by the Daily VARC module whenever it changes its own state. Local
+     write happens immediately so the app never blocks on the network; the
+     remote write follows and is safe to repeat. */
+  let pushTimer = null;
+  function saveDaily(value) {
+    writeDaily(value);
+    if (!isSignedIn()) return Promise.resolve(false);
+    clearTimeout(pushTimer);
+    return new Promise(resolve => {
+      pushTimer = setTimeout(async () => {
+        const ok = await pushDaily(value);
+        resolve(ok);
+        emit();
+      }, 400);
+    });
+  }
+
   function mergeById(...lists) {
     const seen = new Map();
     for (const list of lists) {
@@ -3710,6 +3862,114 @@ window.ORBIT_CONFIG = {
     return { ok: true };
   }
 
+  /* ---------------------------------------------------------------------
+     Email + password. This is the method that works with no extra setup:
+     OAuth providers need a client id and secret registered with Google,
+     GitHub or Meta before those buttons can do anything, so password
+     sign-in is what a new project can actually use on day one.
+     --------------------------------------------------------------------- */
+
+  /* Supabase returns its own wording; these are the ones a student can act on. */
+  function friendlyAuthError(message) {
+    const m = (message || '').toLowerCase();
+    if (m.includes('invalid login credentials')) return 'That email and password do not match an account.';
+    if (m.includes('email not confirmed')) return 'Please confirm your email address before signing in.';
+    if (m.includes('user already registered')) return 'An account with that email already exists. Sign in instead.';
+    if (m.includes('password should be at least')) return 'Your password is too short. Use at least 8 characters.';
+    if (m.includes('password') && m.includes('weak')) return 'That password is too common. Choose something harder to guess.';
+    if (m.includes('unable to validate email') || m.includes('invalid email')) return 'That does not look like a valid email address.';
+    if (m.includes('rate limit') || m.includes('too many')) return 'Too many attempts. Please wait a minute and try again.';
+    if (m.includes('signups not allowed') || m.includes('signup is disabled')) return 'New sign-ups are closed on this project.';
+    if (m.includes('failed to fetch') || m.includes('networkerror')) return 'Could not reach the server. Check your connection and try again.';
+    return message || 'Something went wrong. Please try again.';
+  }
+
+  /* Validated on the client so a student gets an answer without a round trip;
+     the server enforces the same rules, so this is convenience, not security. */
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function validateEmail(email) {
+    const value = (email || '').trim();
+    if (!value) return 'Enter your email address.';
+    if (!EMAIL_RE.test(value)) return 'Enter a valid email address, like you@example.com.';
+    if (value.length > 254) return 'That email address is too long.';
+    return '';
+  }
+  function validatePassword(password, { withConfirm } = {}) {
+    const value = password || '';
+    if (!value) return 'Enter a password.';
+    if (value.length < 8) return 'Use at least 8 characters.';
+    if (value.length > 72) return 'Use 72 characters or fewer.';
+    if (withConfirm !== undefined && value !== withConfirm) return 'The two passwords do not match.';
+    return '';
+  }
+
+  function requireClient() {
+    const db = sb();
+    if (!db) {
+      state.lastError = 'Accounts are not configured in this build.';
+      return null;
+    }
+    return db;
+  }
+
+  async function signUpWithPassword(email, password) {
+    const db = requireClient();
+    if (!db) return { ok: false, error: state.lastError };
+    const emailError = validateEmail(email);
+    if (emailError) return { ok: false, error: emailError, field: 'email' };
+    const passwordError = validatePassword(password);
+    if (passwordError) return { ok: false, error: passwordError, field: 'password' };
+    const { data, error } = await db.auth.signUp({
+      email: email.trim().toLowerCase(),
+      password,
+      options: { emailRedirectTo: window.location.origin + window.location.pathname }
+    });
+    if (error) {
+      state.lastError = friendlyAuthError(error.message);
+      return { ok: false, error: state.lastError };
+    }
+    // With confirmation switched off Supabase returns a live session straight
+    // away; with it switched on it returns a user and no session.
+    if (data && data.session) {
+      await adoptSession(data.session);
+      return { ok: true, signedIn: true };
+    }
+    return { ok: true, signedIn: false, needsConfirmation: true };
+  }
+
+  async function signInWithPassword(email, password) {
+    const db = requireClient();
+    if (!db) return { ok: false, error: state.lastError };
+    const emailError = validateEmail(email);
+    if (emailError) return { ok: false, error: emailError, field: 'email' };
+    if (!password) return { ok: false, error: 'Enter your password.', field: 'password' };
+    const { data, error } = await db.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password
+    });
+    if (error) {
+      state.lastError = friendlyAuthError(error.message);
+      return { ok: false, error: state.lastError };
+    }
+    if (data && data.session) await adoptSession(data.session);
+    return { ok: true, signedIn: true };
+  }
+
+  async function resetPassword(email) {
+    const db = requireClient();
+    if (!db) return { ok: false, error: state.lastError };
+    const emailError = validateEmail(email);
+    if (emailError) return { ok: false, error: emailError, field: 'email' };
+    const { error } = await db.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+    if (error) {
+      state.lastError = friendlyAuthError(error.message);
+      return { ok: false, error: state.lastError };
+    }
+    return { ok: true };
+  }
+
   async function signOut() {
     const db = sb();
     if (db) await db.auth.signOut();
@@ -3750,6 +4010,16 @@ window.ORBIT_CONFIG = {
     state.attempts = merged;
     if (guestRows.length) store.remove(guestKey());
     if (merged.length) await pushRemote(merged);
+
+    // Daily VARC progress travels the same way: whatever is on this device
+    // (guest or from a previous session) is merged with the account's copy and
+    // the result is written to both. Nothing a student earned is dropped.
+    const localDaily = readDaily();
+    const remoteDaily = await pullDaily();
+    const mergedDaily = mergeDaily(localDaily, remoteDaily);
+    writeDaily(mergedDaily);
+    await pushDaily(mergedDaily);
+    state.daily = mergedDaily;
     emit();
   }
 
@@ -3810,16 +4080,30 @@ window.ORBIT_CONFIG = {
     };
   }
 
+  /* Reload whatever the account holds. Used when the page is restored from a
+     background tab, where the session may have been refreshed underneath us. */
+  async function refresh() {
+    const db = sb();
+    if (!db) return snapshot();
+    const { data } = await db.auth.getSession();
+    if (data && data.session) await adoptSession(data.session);
+    return snapshot();
+  }
+
   window.ORBIT_AUTH = {
     init, subscribe, snapshot,
     isSignedIn, canStart, recordAttempt, summary,
     signInWithProvider, signInWithEmail, signOut,
+    signUpWithPassword, signInWithPassword, resetPassword,
+    validateEmail, validatePassword, friendlyAuthError,
+    daily: { read: readDaily, save: saveDaily },
     displayName, avatarUrl, shortLabel,
     GUEST_LIMITS, LOCAL_PREFIX, GUEST_PREFIX,
     get attempts() { return state.attempts; },
     get mode() { return state.mode; },
     get ready() { return state.ready; },
-    get configured() { return state.configured; }
+    get configured() { return state.configured; },
+    refresh,
   };
 })();
 </script>
@@ -69004,21 +69288,67 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
   }
 
   // ---------------------------------------------------------------- state
+  // Progress belongs to a person, not a device. When somebody is signed in it
+  // is written through ORBIT_AUTH, which stores it locally and syncs it to the
+  // account, and it is read back from there on sign-in so a second device (or a
+  // refresh) shows the same days. Signed out, it stays on this device only.
+  function auth() { return window.ORBIT_AUTH; }
+  function signedIn() {
+    var a = auth();
+    return !!(a && a.isSignedIn && a.isSignedIn());
+  }
+
   function load() {
+    var candidate = null;
+    var a = auth();
     try {
-      var raw = localStorage.getItem(KEY);
-      var parsed = raw ? JSON.parse(raw) : null;
-      if (parsed && typeof parsed === 'object') {
-        parsed.days = parsed.days || {};
-        return parsed;
-      }
+      if (a && a.daily && a.daily.read) candidate = a.daily.read();
     } catch (e) {}
+    if (!candidate) {
+      try {
+        var raw = localStorage.getItem(KEY);
+        candidate = raw ? JSON.parse(raw) : null;
+      } catch (e) { candidate = null; }
+    }
+    if (candidate && typeof candidate === 'object') {
+      candidate.days = candidate.days || {};
+      return candidate;
+    }
     return { days: {}, startedOn: null };
   }
-  function save(state) {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+
+  function save(next) {
+    var a = auth();
+    try {
+      if (a && a.daily && a.daily.save) { a.daily.save(next); return; }
+    } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) {}
   }
+
   var state = load();
+
+  // Signing in (or out) swaps which progress is current, so reload and redraw.
+  // This module is loaded BEFORE src/auth.js, so the subscription is made as
+  // soon as the auth object exists — either now or on the next tick.
+  function watchAuth() {
+    var a = window.ORBIT_AUTH;
+    if (!a || typeof a.subscribe !== 'function') return false;
+    var lastSignature = signedIn() ? 'user' : 'guest';
+    a.subscribe(function () {
+      var signature = signedIn() ? 'user' : 'guest';
+      if (signature === lastSignature) return;
+      lastSignature = signature;
+      state = load();
+      if (typeof window.__orbitDailyRedraw === 'function') window.__orbitDailyRedraw();
+    });
+    return true;
+  }
+  if (!watchAuth()) {
+    var watchTries = 0;
+    var watchTimer = setInterval(function () {
+      if (watchAuth() || ++watchTries > 40) clearInterval(watchTimer);
+    }, 50);
+  }
 
   function todayKey() {
     var now = new Date();
@@ -69919,6 +70249,10 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     const shell = element('div', 'dv');
     body.append(shell);
 
+    // leaving the daily screens must drop the redraw hook, or a later sign-in
+    // would repaint a dialog that is no longer showing
+    $('#content-dialog').addEventListener('close', () => { window.__orbitDailyRedraw = null; }, { once: true });
+
     // every screen here is one of the daily module's three tracks, so the
     // dialog heading follows whatever the module is showing
     const headed = (eyebrow, title, subtitle) => {
@@ -69931,6 +70265,9 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     const dash = () => {
       daily.stop();
       headed('DAILY / VARC', 'Word & idiom practice', 'Pick today’s track. Each one teaches first, then asks.');
+      // signing in or out swaps whose progress is current; the daily module
+      // calls this so the screen on show is redrawn from the new account
+      window.__orbitDailyRedraw = dash;
       daily.renderDash(shell, {
         onStart(day, track) {
           const meta = TITLES[track] || TITLES.vocabulary;
@@ -70428,12 +70765,21 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
 
     if (!auth.configured) {
       setNotice(
-        'Accounts aren’t switched on in this build yet, so sign-in is unavailable. ' +
-        'Everything you do still works offline. Try one mock and three practice sets as a guest in the meantime.',
+        'Accounts aren’t switched on in this build, so sign-in is unavailable. ' +
+        'Everything you do still works offline and is kept on this device. ' +
+        'Try one mock and three practice sets as a guest in the meantime.',
         false
       );
       providers.forEach(btn => { btn.disabled = true; });
       $('#auth-email-submit').disabled = true;
+      $('#auth-mode').hidden = true;
+      $('#auth-password').disabled = true;
+      $('#auth-password-confirm').disabled = true;
+    } else {
+      $('#auth-mode').hidden = false;
+      $('#auth-password').disabled = false;
+      $('#auth-password-confirm').disabled = false;
+      applyAuthMode(authMode);
     }
   }
 
@@ -70459,28 +70805,127 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     });
   });
 
+  /* ---------------------------------------------------------------------
+     Email + password: sign in, create account, reset.
+
+     The dialog has two modes and switches between them without a reload. Every
+     field is checked on the client first so a student gets an answer instantly,
+     and the server's own message is translated into something actionable when
+     the client check passed but the request still failed.
+     --------------------------------------------------------------------- */
+  let authMode = 'signin';
+
+  function setFieldError(id, message) {
+    const el = $('#' + id);
+    if (!el) return;
+    el.textContent = message || '';
+    el.hidden = !message;
+  }
+
+  function clearAuthErrors() {
+    ['auth-email-error', 'auth-password-error', 'auth-confirm-error'].forEach(id => setFieldError(id, ''));
+    setNotice('');
+  }
+
+  function applyAuthMode(mode) {
+    authMode = mode;
+    const signup = mode === 'signup';
+    const signinTab = $('#auth-mode-signin');
+    const signupTab = $('#auth-mode-signup');
+    signinTab.classList.toggle('is-active', !signup);
+    signupTab.classList.toggle('is-active', signup);
+    signinTab.setAttribute('aria-selected', String(!signup));
+    signupTab.setAttribute('aria-selected', String(signup));
+    $('#auth-confirm-wrap').hidden = !signup;
+    $('#auth-email-submit').textContent = signup ? 'Create account' : 'Sign in';
+    $('#auth-forgot').hidden = signup;
+    $('#auth-password').setAttribute('autocomplete', signup ? 'new-password' : 'current-password');
+    clearAuthErrors();
+    if (signup) $('#auth-sub').textContent = 'Create a free account and your scores, accuracy and improvement stay with you on every device.';
+    else $('#auth-sub').textContent = 'Sign in to pick up your progress on any device.';
+  }
+
+  $('#auth-mode-signin').addEventListener('click', () => applyAuthMode('signin'));
+  $('#auth-mode-signup').addEventListener('click', () => applyAuthMode('signup'));
+
+  $('#auth-password-reveal').addEventListener('click', () => {
+    const input = $('#auth-password');
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    $('#auth-password-reveal').textContent = showing ? 'Show' : 'Hide';
+    $('#auth-password-reveal').setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    input.focus();
+  });
+
   $('#auth-email-form').addEventListener('submit', async event => {
     event.preventDefault();
-    const input = $('#auth-email');
-    const error = $('#auth-email-error');
+    await submitAuth();
+  });
+
+  async function submitAuth() {
     const submit = $('#auth-email-submit');
-    const email = input.value.trim();
-    error.textContent = '';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      error.textContent = 'Enter a valid email address.';
-      input.focus();
+    const email = $('#auth-email').value;
+    const password = $('#auth-password').value;
+    const confirm = $('#auth-password-confirm').value;
+    const signup = authMode === 'signup';
+
+    clearAuthErrors();
+
+    const emailError = auth.validateEmail(email);
+    if (emailError) { setFieldError('auth-email-error', emailError); $('#auth-email').focus(); return; }
+
+    const passwordError = auth.validatePassword(password, signup ? { withConfirm: confirm } : {});
+    if (passwordError) {
+      if (passwordError.includes('match')) { setFieldError('auth-confirm-error', passwordError); $('#auth-password-confirm').focus(); }
+      else { setFieldError('auth-password-error', passwordError); $('#auth-password').focus(); }
       return;
     }
+
     submit.disabled = true;
-    setNotice('Sending your link…', false);
-    const res = await auth.signInWithEmail(email);
-    if (res.ok) {
-      setNotice('Check your inbox — the link signs you in on this device. It can take a minute to arrive; look in spam if it doesn’t.', false);
-      toast('Sign-in link sent. Check your email.');
-    } else {
-      submit.disabled = false;
-      setNotice('Could not send the link. ' + (res.error || ''), true);
+    const label = submit.textContent;
+    submit.textContent = signup ? 'Creating account…' : 'Signing in…';
+    setNotice(signup ? 'Creating your account…' : 'Signing you in…', false);
+
+    const res = signup
+      ? await auth.signUpWithPassword(email, password)
+      : await auth.signInWithPassword(email, password);
+
+    submit.disabled = false;
+    submit.textContent = label;
+
+    if (!res.ok) {
+      const message = res.error || 'Something went wrong. Please try again.';
+      if (res.field === 'email') setFieldError('auth-email-error', message);
+      else if (res.field === 'password') setFieldError('auth-password-error', message);
+      else setNotice(message, true);
+      toast(message);
+      return;
     }
+
+    if (res.needsConfirmation) {
+      setNotice('Account created. Check your inbox for the confirmation link, then sign in.', false);
+      applyAuthMode('signin');
+      toast('Account created — confirm your email to sign in.');
+      return;
+    }
+
+    $('#auth-password').value = '';
+    $('#auth-password-confirm').value = '';
+    renderAuthDialog();
+    toast(signup ? 'Account created. You’re signed in.' : 'Signed in. Your progress is saved.');
+    // a signed-in student may now be allowed things a guest was blocked from
+    // the header, banner and guest caps all read the new session
+  }
+
+  $('#auth-forgot').addEventListener('click', async () => {
+    const email = $('#auth-email').value;
+    const emailError = auth.validateEmail(email);
+    if (emailError) { setFieldError('auth-email-error', emailError); $('#auth-email').focus(); return; }
+    setNotice('Sending a reset link…', false);
+    const res = await auth.resetPassword(email);
+    setNotice(res.ok
+      ? 'If an account exists for that address, a reset link is on its way. Check your inbox.'
+      : 'Could not send the reset link. ' + (res.error || ''), !res.ok);
   });
 
   $('#auth-signout').addEventListener('click', async () => {

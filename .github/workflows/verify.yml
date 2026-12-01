@@ -82,6 +82,17 @@ jobs:
       - name: Accounts, guest caps and progress
         run: node tools/accounts_probe.js
 
+      # Signup, sign-in, sign-out, validation and the error messages. Runs
+      # against a simulated Supabase backend so CI needs no live project and no
+      # real credentials; the app's own auth code is what is exercised.
+      - name: Email + password auth works end to end
+        run: node tools/auth_probe.js
+
+      # The reported bug: progress was lost on refresh. This plays a track,
+      # reloads the page and checks the account still holds the result.
+      - name: Daily progress survives a reload and follows the account
+        run: node tools/daily_progress_probe.js
+
       - name: Guest gating journey
         run: node tools/gate_flow_probe.js
 

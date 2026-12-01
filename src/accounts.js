@@ -104,12 +104,21 @@
 
     if (!auth.configured) {
       setNotice(
-        'Accounts aren’t switched on in this build yet, so sign-in is unavailable. ' +
-        'Everything you do still works offline. Try one mock and three practice sets as a guest in the meantime.',
+        'Accounts aren’t switched on in this build, so sign-in is unavailable. ' +
+        'Everything you do still works offline and is kept on this device. ' +
+        'Try one mock and three practice sets as a guest in the meantime.',
         false
       );
       providers.forEach(btn => { btn.disabled = true; });
       $('#auth-email-submit').disabled = true;
+      $('#auth-mode').hidden = true;
+      $('#auth-password').disabled = true;
+      $('#auth-password-confirm').disabled = true;
+    } else {
+      $('#auth-mode').hidden = false;
+      $('#auth-password').disabled = false;
+      $('#auth-password-confirm').disabled = false;
+      applyAuthMode(authMode);
     }
   }
 
@@ -135,28 +144,127 @@
     });
   });
 
+  /* ---------------------------------------------------------------------
+     Email + password: sign in, create account, reset.
+
+     The dialog has two modes and switches between them without a reload. Every
+     field is checked on the client first so a student gets an answer instantly,
+     and the server's own message is translated into something actionable when
+     the client check passed but the request still failed.
+     --------------------------------------------------------------------- */
+  let authMode = 'signin';
+
+  function setFieldError(id, message) {
+    const el = $('#' + id);
+    if (!el) return;
+    el.textContent = message || '';
+    el.hidden = !message;
+  }
+
+  function clearAuthErrors() {
+    ['auth-email-error', 'auth-password-error', 'auth-confirm-error'].forEach(id => setFieldError(id, ''));
+    setNotice('');
+  }
+
+  function applyAuthMode(mode) {
+    authMode = mode;
+    const signup = mode === 'signup';
+    const signinTab = $('#auth-mode-signin');
+    const signupTab = $('#auth-mode-signup');
+    signinTab.classList.toggle('is-active', !signup);
+    signupTab.classList.toggle('is-active', signup);
+    signinTab.setAttribute('aria-selected', String(!signup));
+    signupTab.setAttribute('aria-selected', String(signup));
+    $('#auth-confirm-wrap').hidden = !signup;
+    $('#auth-email-submit').textContent = signup ? 'Create account' : 'Sign in';
+    $('#auth-forgot').hidden = signup;
+    $('#auth-password').setAttribute('autocomplete', signup ? 'new-password' : 'current-password');
+    clearAuthErrors();
+    if (signup) $('#auth-sub').textContent = 'Create a free account and your scores, accuracy and improvement stay with you on every device.';
+    else $('#auth-sub').textContent = 'Sign in to pick up your progress on any device.';
+  }
+
+  $('#auth-mode-signin').addEventListener('click', () => applyAuthMode('signin'));
+  $('#auth-mode-signup').addEventListener('click', () => applyAuthMode('signup'));
+
+  $('#auth-password-reveal').addEventListener('click', () => {
+    const input = $('#auth-password');
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    $('#auth-password-reveal').textContent = showing ? 'Show' : 'Hide';
+    $('#auth-password-reveal').setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    input.focus();
+  });
+
   $('#auth-email-form').addEventListener('submit', async event => {
     event.preventDefault();
-    const input = $('#auth-email');
-    const error = $('#auth-email-error');
+    await submitAuth();
+  });
+
+  async function submitAuth() {
     const submit = $('#auth-email-submit');
-    const email = input.value.trim();
-    error.textContent = '';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      error.textContent = 'Enter a valid email address.';
-      input.focus();
+    const email = $('#auth-email').value;
+    const password = $('#auth-password').value;
+    const confirm = $('#auth-password-confirm').value;
+    const signup = authMode === 'signup';
+
+    clearAuthErrors();
+
+    const emailError = auth.validateEmail(email);
+    if (emailError) { setFieldError('auth-email-error', emailError); $('#auth-email').focus(); return; }
+
+    const passwordError = auth.validatePassword(password, signup ? { withConfirm: confirm } : {});
+    if (passwordError) {
+      if (passwordError.includes('match')) { setFieldError('auth-confirm-error', passwordError); $('#auth-password-confirm').focus(); }
+      else { setFieldError('auth-password-error', passwordError); $('#auth-password').focus(); }
       return;
     }
+
     submit.disabled = true;
-    setNotice('Sending your link…', false);
-    const res = await auth.signInWithEmail(email);
-    if (res.ok) {
-      setNotice('Check your inbox — the link signs you in on this device. It can take a minute to arrive; look in spam if it doesn’t.', false);
-      toast('Sign-in link sent. Check your email.');
-    } else {
-      submit.disabled = false;
-      setNotice('Could not send the link. ' + (res.error || ''), true);
+    const label = submit.textContent;
+    submit.textContent = signup ? 'Creating account…' : 'Signing in…';
+    setNotice(signup ? 'Creating your account…' : 'Signing you in…', false);
+
+    const res = signup
+      ? await auth.signUpWithPassword(email, password)
+      : await auth.signInWithPassword(email, password);
+
+    submit.disabled = false;
+    submit.textContent = label;
+
+    if (!res.ok) {
+      const message = res.error || 'Something went wrong. Please try again.';
+      if (res.field === 'email') setFieldError('auth-email-error', message);
+      else if (res.field === 'password') setFieldError('auth-password-error', message);
+      else setNotice(message, true);
+      toast(message);
+      return;
     }
+
+    if (res.needsConfirmation) {
+      setNotice('Account created. Check your inbox for the confirmation link, then sign in.', false);
+      applyAuthMode('signin');
+      toast('Account created — confirm your email to sign in.');
+      return;
+    }
+
+    $('#auth-password').value = '';
+    $('#auth-password-confirm').value = '';
+    renderAuthDialog();
+    toast(signup ? 'Account created. You’re signed in.' : 'Signed in. Your progress is saved.');
+    // a signed-in student may now be allowed things a guest was blocked from
+    // the header, banner and guest caps all read the new session
+  }
+
+  $('#auth-forgot').addEventListener('click', async () => {
+    const email = $('#auth-email').value;
+    const emailError = auth.validateEmail(email);
+    if (emailError) { setFieldError('auth-email-error', emailError); $('#auth-email').focus(); return; }
+    setNotice('Sending a reset link…', false);
+    const res = await auth.resetPassword(email);
+    setNotice(res.ok
+      ? 'If an account exists for that address, a reset link is on its way. Check your inbox.'
+      : 'Could not send the reset link. ' + (res.error || ''), !res.ok);
   });
 
   $('#auth-signout').addEventListener('click', async () => {

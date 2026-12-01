@@ -36,21 +36,67 @@
   }
 
   // ---------------------------------------------------------------- state
+  // Progress belongs to a person, not a device. When somebody is signed in it
+  // is written through ORBIT_AUTH, which stores it locally and syncs it to the
+  // account, and it is read back from there on sign-in so a second device (or a
+  // refresh) shows the same days. Signed out, it stays on this device only.
+  function auth() { return window.ORBIT_AUTH; }
+  function signedIn() {
+    var a = auth();
+    return !!(a && a.isSignedIn && a.isSignedIn());
+  }
+
   function load() {
+    var candidate = null;
+    var a = auth();
     try {
-      var raw = localStorage.getItem(KEY);
-      var parsed = raw ? JSON.parse(raw) : null;
-      if (parsed && typeof parsed === 'object') {
-        parsed.days = parsed.days || {};
-        return parsed;
-      }
+      if (a && a.daily && a.daily.read) candidate = a.daily.read();
     } catch (e) {}
+    if (!candidate) {
+      try {
+        var raw = localStorage.getItem(KEY);
+        candidate = raw ? JSON.parse(raw) : null;
+      } catch (e) { candidate = null; }
+    }
+    if (candidate && typeof candidate === 'object') {
+      candidate.days = candidate.days || {};
+      return candidate;
+    }
     return { days: {}, startedOn: null };
   }
-  function save(state) {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+
+  function save(next) {
+    var a = auth();
+    try {
+      if (a && a.daily && a.daily.save) { a.daily.save(next); return; }
+    } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) {}
   }
+
   var state = load();
+
+  // Signing in (or out) swaps which progress is current, so reload and redraw.
+  // This module is loaded BEFORE src/auth.js, so the subscription is made as
+  // soon as the auth object exists — either now or on the next tick.
+  function watchAuth() {
+    var a = window.ORBIT_AUTH;
+    if (!a || typeof a.subscribe !== 'function') return false;
+    var lastSignature = signedIn() ? 'user' : 'guest';
+    a.subscribe(function () {
+      var signature = signedIn() ? 'user' : 'guest';
+      if (signature === lastSignature) return;
+      lastSignature = signature;
+      state = load();
+      if (typeof window.__orbitDailyRedraw === 'function') window.__orbitDailyRedraw();
+    });
+    return true;
+  }
+  if (!watchAuth()) {
+    var watchTries = 0;
+    var watchTimer = setInterval(function () {
+      if (watchAuth() || ++watchTries > 40) clearInterval(watchTimer);
+    }, 50);
+  }
 
   function todayKey() {
     var now = new Date();
