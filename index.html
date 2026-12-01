@@ -2154,6 +2154,23 @@
 .account-avatar.signed-in{background:#d9eb91;color:#33502f}
 .account-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:0.8125rem}
 
+/* ---------------------------------------------------------------------------
+   `hidden` must actually hide.
+
+   The browser's built-in rule for [hidden] is `display:none` at specificity
+   0,1,0 — the same weight as a plain class. So any component styled with
+   `display:grid`, `display:flex` or `display:block` silently defeated it, and
+   elements marked hidden stayed on screen. That is how the sign-in providers,
+   the mode switcher and the reset form kept appearing on top of a signed-in
+   student: the JavaScript was hiding them correctly and the stylesheet was
+   putting them straight back.
+
+   Patching this one selector at a time is what caused the regressions, so it is
+   fixed once here with !important, which is the intended use for a rule that
+   has to beat component styles.
+   --------------------------------------------------------------------------- */
+[hidden]{display:none!important}
+
 .guest-banner{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;margin-top:1.5rem;padding:0.8125rem 1.125rem;background:#f7f4e3;border:0.0625rem solid #e9e3c6;border-radius:0.625rem;font-size:0.75rem;color:#6b6a52;line-height:1.55}
 .guest-banner[hidden]{display:none}
 .guest-banner strong{color:#4e5340;font-weight:700}
