@@ -266,6 +266,26 @@
       <button type="button" class="inline-link auth-forgot" id="auth-forgot">Forgot your password?</button>
     </form>
 
+    <!-- Shown when someone returns from a password-reset email. Without this
+         a reset link signed the student in and never asked for a new password,
+         so "Forgot your password?" was a dead end. -->
+    <form class="auth-email" id="auth-setform" hidden novalidate>
+      <label class="field-label" for="auth-new-password">Choose a new password</label>
+      <div class="auth-password-row">
+        <input type="password" id="auth-new-password" autocomplete="new-password" placeholder="At least 8 characters">
+        <button type="button" class="auth-reveal" id="auth-new-reveal" aria-label="Show password">Show</button>
+      </div>
+      <p class="form-error" id="auth-new-error" role="alert"></p>
+
+      <div class="auth-confirm">
+        <label class="field-label" for="auth-new-confirm">Confirm new password</label>
+        <input type="password" id="auth-new-confirm" autocomplete="new-password" placeholder="Type it again">
+        <p class="form-error" id="auth-new-confirm-error" role="alert"></p>
+      </div>
+
+      <button type="submit" class="solid-button auth-submit" id="auth-new-submit">Save password <svg class="icon"><use href="#i-arrow"/></svg></button>
+    </form>
+
     <div class="auth-notice" id="auth-notice" hidden></div>
 
     <p class="auth-terms">By continuing you agree to our

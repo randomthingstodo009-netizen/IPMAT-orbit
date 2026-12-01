@@ -290,6 +290,19 @@ sign in…"), strips it from the address bar and opens the dialog on the message
 return used to look exactly like a page that did nothing, which is how the
 original "the login button does nothing" report stayed hidden.
 
+**Forgot password.** The reset email is sent by Supabase, and coming back from
+that link now asks for a new password instead of just signing you in. That
+matters more than it sounds: an account first created through Google or GitHub
+has **no password**, and this is the only way to give it one — Supabase refuses
+to add a password to an existing account any other way, so "create account again"
+returns *user already registered*.
+
+One catch: this project has **no SMTP server configured**, so Supabase's
+built-in sender is best effort and may refuse or land in spam. If reset email
+does not arrive, set a custom SMTP server (Project Settings → Auth → SMTP) or an
+admin can set a password directly. Signing in with the provider that created the
+account always works.
+
 **Progress.** Mocks and practice sets are one row per finished attempt in
 `attempts`. Daily VARC is a different shape — the day you are on plus your score
 in each of the three tracks — so it is one `jsonb` document per student in
