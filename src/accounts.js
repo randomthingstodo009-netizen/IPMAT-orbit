@@ -655,16 +655,21 @@
     },
     privacy: {
       title: 'Privacy Policy',
-      short: 'What we store, why, and how to get it removed.',
+      short: 'What we store, where it lives, and how to get it removed.',
       sections: [
-        ['What we store', 'If you create an account we store: the identifier and email address your sign-in provider shares with us, your display name and avatar URL if you have one, and your study records — which paper or set you attempted, your score, accuracy, time taken and when you finished. That is all.'],
-        ['What we do not store', 'We do not ask for your phone number, address, date of birth, payment details, exam registration number or any government identifier. We do not run advertising trackers, and we do not sell or rent data to anyone.'],
-        ['Why we store it', 'Only to show you your own progress, and to keep your history if you switch devices. Your data is not used to train models, build profiles, or target you with advertising.'],
-        ['How it is protected', 'Sign-in is handled by Supabase Auth. Every database table enforces Row Level Security, which means the browser can only read and write rows that belong to the signed-in user — the public key embedded in the page cannot be used to read anyone else’s records. Passwords are never handled by Orbit: with an email link, no password exists at all.'],
-        ['Cookies and local storage', 'We use browser storage to keep you signed in and to remember small preferences such as your exam date. As a guest, your attempts stay in this browser only. We set no advertising or third-party analytics cookies.'],
-        ['Your rights', `You can request a copy of your data or ask for your account and all its records to be deleted by emailing ${legal.contactEmail || 'the address in the footer'}. Deletion removes your profile and every attempt tied to it.`],
-        ['Where your data lives', 'Account and progress data is stored in Supabase infrastructure hosted in the Mumbai region. Sign-in providers process your authentication in their own systems under their own privacy policies.'],
-        ['Children', 'Orbit is intended for students preparing for an entrance examination after Class 12. If you are under 18, please use it with a parent or guardian’s awareness.']
+        ['The short version', 'Orbit stores your study progress and the minimum needed to sign you in. There are no advertising trackers, no analytics scripts, no third-party cookies, and your data is never sold. Everything below is the detail behind that sentence.'],
+        ['What is stored', 'Your account holds: the email address and account identifier your sign-in method provides, a display name and avatar link if your provider shares them, which sign-in methods you have linked (email, Google, GitHub), and when you last signed in. Your study records are the paper or practice set attempted, your score, how many were correct, the time taken, and when you finished. Daily VARC keeps a small record of the day you are on and your score in each track.'],
+        ['What is never asked for', 'No phone number, home address, date of birth, payment or card details, and no exam registration number or government identity number. Orbit has no advertising, no profiling, and no data resale. Your answers are not used to train models.'],
+        ['Why it is stored', 'For one purpose: to show you your own progress and to carry it to another device when you sign in. Scores are used to draw your own history and nothing else.'],
+        ['Who can read it', 'Only you. Every table in the database enforces Row Level Security, and the rule is enforced by the database, not by the page. A signed-in browser can read and write rows bearing its own user id and nothing else; the publishable key embedded in the page cannot be used to reach another student’s records.'],
+        ['Guest mode', 'If you use Orbit without an account, your attempts are kept in this browser’s local storage and never leave the device. If you later create an account or sign in, that guest work is merged into your account rather than discarded, and the guest copy is removed.'],
+        ['Passwords', 'If you sign in with email and password, your password is handled by Supabase Auth and stored only as a bcrypt hash — never in readable form, and never in this page. If you sign in with Google or GitHub, Orbit never sees the password for that account at all.'],
+        ['Cookies and local storage', 'No advertising or analytics cookies are set. Browser storage is used for three things: keeping you signed in, remembering small preferences such as your exam date, and holding guest progress. Clearing site data signs you out and erases guest progress, but not anything saved to an account.'],
+        ['Where the data lives', 'Account and progress data is stored in Supabase infrastructure in the Mumbai region (ap-south-1). Sign-in through Google or GitHub also involves those providers processing your authentication in their own systems under their own privacy policies.'],
+        ['How long it is kept', 'Until you ask for it to be deleted. There is no automatic expiry and no archive copy kept elsewhere.'],
+        ['Your rights', `You can ask for a copy of everything held about you, ask for corrections, or ask for your account and all its records to be deleted. Write to ${legal.contactEmail || 'the address in the footer'} and say which. A deletion request removes your profile, your attempts and your daily progress; it is not reversible.`],
+        ['Children', 'Orbit is intended for students preparing for an entrance examination after Class 12. If you are under 18, please use it with a parent or guardian’s awareness.'],
+        ['Changes to this policy', 'If what is stored or why changes materially, this page will say so before the change takes effect. The date at the foot of the page shows when it was last revised.']
       ]
     }
   };
@@ -688,6 +693,11 @@
     body.append(footnote);
     openDialog($('#legal-dialog'));
   }
+
+  // One source of truth for the contact address: the footer link and the policy
+  // both read it from config, so they cannot drift apart.
+  const contact = $('#footer-contact');
+  if (contact && legal.contactEmail) contact.href = 'mailto:' + legal.contactEmail;
 
   $$('[data-legal]').forEach(btn => {
     btn.addEventListener('click', () => {

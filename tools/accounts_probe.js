@@ -129,7 +129,7 @@ setTimeout(() => {
   check('legal dialog opened', document.getElementById('legal-dialog').open === true);
   check('privacy title shown', document.getElementById('legal-title').textContent === 'Privacy Policy');
   check('mentions Row Level Security', /Row Level Security/.test(legalBody.textContent));
-  check('mentions no phone number collected', /do not ask for your phone number/i.test(legalBody.textContent));
+  check('mentions no phone number collected', /no phone number/i.test(legalBody.textContent));
   check('legal text has sections', legalBody.querySelectorAll('h3').length >= 6);
 
   console.log('\nSafety');
