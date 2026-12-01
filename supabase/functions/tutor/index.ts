@@ -186,7 +186,7 @@ async function callOneModel(
   const modeLine = mode === 'card' ? '\n\n' + CARD_PROMPT : '';
 
   const body = JSON.stringify({
-    systemInstruction: { parts: [{ text: SYSTEM_PROMPT + '\n\n' + SUBJECTS + modeLine + contextLine }] } },
+    systemInstruction: { parts: [{ text: SYSTEM_PROMPT + '\n\n' + SUBJECTS + modeLine + contextLine }] },
     contents,
     // Output length is the single biggest lever on latency: tokens are produced
     // one at a time, so a lower ceiling is directly less waiting. The prompt
