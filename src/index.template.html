@@ -350,6 +350,13 @@
   <!-- The tutor panel. Opens over whatever the student is doing, so asking a
        question never costs them their place in a paper. The AI key is not in
        this file: the browser calls the Supabase edge function, which holds it. -->
+  <!-- Always-there way in, on every screen: a student mid-paper should not have
+       to scroll to the header to ask a question. -->
+  <button class="tutor-fab" id="tutor-fab" type="button" aria-label="Ask the AI tutor" hidden>
+    <svg class="icon"><use href="#i-spark"/></svg>
+    <span>Ask</span>
+  </button>
+
   <section class="tutor-panel" id="tutor-panel" role="dialog" aria-modal="true" aria-labelledby="tutor-heading" hidden>
     <header class="tutor-head">
       <div class="tutor-head-copy">
