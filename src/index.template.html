@@ -192,7 +192,7 @@
 
   <dialog id="ask-dialog" class="app-dialog small-dialog" aria-labelledby="ask-dialog-title">
     <div class="dialog-top"><p class="eyebrow"><svg class="icon"><use href="#i-chat"/></svg>ASK DOUBT</p><button class="icon-button close-dialog" aria-label="Close dialog"><svg class="icon"><use href="#i-close"/></svg></button></div>
-    <h2 id="ask-dialog-title">Your question, saved.</h2><p class="dialog-subtitle">Keep it here while you work through it. Doubt answering isn’t connected yet.</p><div class="saved-question" id="saved-question"></div><p class="local-note">Saved only in this browser, on this device.</p><div class="dialog-actions"><button class="secondary-button" id="edit-doubt">Edit question</button><button class="solid-button close-dialog">Done <svg class="icon"><use href="#i-check"/></svg></button></div>
+    <h2 id="ask-dialog-title">Your question, saved.</h2><p class="dialog-subtitle">Kept here so you can come back to it.</p><div class="saved-question" id="saved-question"></div><p class="local-note">Saved only in this browser, on this device.</p><div class="dialog-actions"><button class="secondary-button" id="edit-doubt">Edit question</button><button class="solid-button close-dialog">Done <svg class="icon"><use href="#i-check"/></svg></button></div>
   </dialog>
   <!-- Asks once whether the student wants the phone or laptop design. -->
   <div class="viewmode" id="viewmode" hidden>
@@ -380,7 +380,7 @@
         <div class="tutor-log" id="tutor-log" aria-live="polite"></div>
         <div class="tutor-compose">
           <label class="visually-hidden" for="tutor-input">Your question</label>
-          <textarea id="tutor-input" rows="1" maxlength="3000" placeholder="Type your question… e.g. why is my answer wrong?" autocomplete="off"></textarea>
+          <textarea id="tutor-input" rows="1" maxlength="3000" placeholder="Type your question… e.g. why is my answer wrong?" autocomplete="off" aria-label="Your question"></textarea>
           <button type="button" class="tutor-send" id="tutor-send" aria-label="Send question"><svg class="icon"><use href="#i-arrow"/></svg></button>
         </div>
         <p class="tutor-foot">Answers are saved to your account. The tutor explains, it does not do your homework for you.</p>

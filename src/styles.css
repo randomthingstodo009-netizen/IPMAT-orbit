@@ -3146,8 +3146,9 @@ body.mx-no-scroll { overflow: hidden; }
 /* ===========================================================================
    Tutor panel
 
-   Opens over the page rather than navigating away, so a student who is stuck
-   mid-paper does not lose their place. Sits above every dialog.
+   Styled from the app's own palette (--paper, --ink, --green, --line), so the
+   tutor reads as part of Orbit rather than a dark box bolted on. It opens over
+   the page instead of navigating away, so a student mid-paper keeps their place.
    =========================================================================== */
 body.tutor-open { overflow: hidden; }
 
@@ -3157,8 +3158,8 @@ body.tutor-open { overflow: hidden; }
   z-index: 120;
   display: flex;
   flex-direction: column;
-  background: #0f0c1a;
-  color: #f4f1ea;
+  background: var(--page, #f5f6f0);
+  color: var(--ink, #293a30);
   animation: tutor-in 0.18s ease-out;
 }
 .tutor-panel[hidden] { display: none; }
@@ -3174,13 +3175,15 @@ body.tutor-open { overflow: hidden; }
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--paper, #fdfef8);
+  border-bottom: 1px solid var(--line, #e5e8dc);
   flex: none;
 }
-.tutor-head h2 { margin: 0.15rem 0 0; font-size: 1.05rem; }
+.tutor-head h2 { margin: 0.15rem 0 0; font-size: 1.05rem; color: var(--ink, #293a30); }
 .tutor-head-copy .eyebrow {
   display: flex; align-items: center; gap: 0.4rem;
-  margin: 0; font-size: 0.6875rem; letter-spacing: 0.08em; color: #a99fd0;
+  margin: 0; font-size: 0.6875rem; letter-spacing: 0.08em;
+  color: var(--green, #32664f);
 }
 .tutor-head-copy .icon { width: 0.9rem; height: 0.9rem; }
 .tutor-head-actions { display: flex; align-items: center; gap: 0.5rem; }
@@ -3192,29 +3195,30 @@ body.tutor-open { overflow: hidden; }
 .tutor-side {
   width: 15.5rem;
   flex: none;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--paper, #fdfef8);
+  border-right: 1px solid var(--line, #e5e8dc);
   padding: 0.85rem;
   overflow-y: auto;
 }
 .tutor-side-title {
   margin: 0 0 0.6rem; font-size: 0.6875rem; letter-spacing: 0.06em;
-  text-transform: uppercase; color: #8d85a8;
+  text-transform: uppercase; color: var(--soft-text, #92968b);
 }
 .tutor-list { display: flex; flex-direction: column; gap: 0.25rem; }
-.tutor-list-empty { margin: 0; font-size: 0.75rem; color: #7d7597; line-height: 1.5; }
+.tutor-list-empty { margin: 0; font-size: 0.75rem; color: var(--muted, #858a80); line-height: 1.5; }
 .tutor-list-row {
   display: flex; flex-direction: column; gap: 0.15rem;
   width: 100%; padding: 0.5rem 0.6rem; border: 0; border-radius: 0.5rem;
   background: transparent; color: inherit; text-align: left; cursor: pointer;
   font: inherit;
 }
-.tutor-list-row:hover { background: rgba(255, 255, 255, 0.06); }
-.tutor-list-row.is-current { background: rgba(255, 255, 255, 0.1); }
+.tutor-list-row:hover { background: var(--sage, #e8ecdb); }
+.tutor-list-row.is-current { background: var(--sage, #e8ecdb); }
 .tutor-list-title {
   font-size: 0.8rem; line-height: 1.35;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.tutor-list-when { font-size: 0.6875rem; color: #8d85a8; }
+.tutor-list-when { font-size: 0.6875rem; color: var(--soft-text, #92968b); }
 
 /* the conversation itself */
 .tutor-main {
@@ -3223,13 +3227,13 @@ body.tutor-open { overflow: hidden; }
 }
 .tutor-notice {
   margin: 0 0 0.6rem; padding: 0.55rem 0.7rem; border-radius: 0.5rem;
-  background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35);
+  background: #fbece5; border: 1px solid #edcab9; color: #8a4230;
   font-size: 0.78rem; line-height: 1.45;
 }
 .tutor-context {
   margin: 0 0 0.6rem; padding: 0.5rem 0.7rem; border-radius: 0.5rem;
-  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.72rem; line-height: 1.45; color: #c3bcd6;
+  background: var(--sage, #e8ecdb); border: 1px solid var(--line, #e5e8dc);
+  font-size: 0.72rem; line-height: 1.45; color: var(--deep-green, #315e4c);
 }
 .tutor-log {
   flex: 1; min-height: 0; overflow-y: auto;
@@ -3243,74 +3247,154 @@ body.tutor-open { overflow: hidden; }
   font-size: 0.875rem; line-height: 1.6; white-space: normal; overflow-wrap: anywhere;
 }
 .tutor-msg.is-assistant .tutor-bubble {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--paper, #fdfef8);
+  border: 1px solid var(--line, #e5e8dc);
+  color: var(--ink, #293a30);
 }
-.tutor-msg.is-user .tutor-bubble { background: #4b3f8f; }
-.tutor-bubble strong { color: #fff; }
+.tutor-msg.is-user .tutor-bubble {
+  background: var(--green, #32664f);
+  color: #fbfdf7;
+}
+.tutor-bubble strong { font-weight: 700; }
+.tutor-msg.is-user .tutor-bubble strong { color: #fff; }
 .tutor-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.82em; padding: 0.05em 0.3em; border-radius: 0.25rem;
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--sage, #e8ecdb); color: var(--deep-green, #315e4c);
 }
-.tutor-empty { color: #b9b2cc; font-size: 0.85rem; line-height: 1.6; }
-.tutor-empty strong { color: #fff; font-size: 0.95rem; display: block; margin-bottom: 0.3rem; }
+.tutor-msg.is-user .tutor-code { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.tutor-empty { color: var(--muted, #858a80); font-size: 0.85rem; line-height: 1.6; }
+.tutor-empty strong { color: var(--ink, #293a30); font-size: 0.95rem; display: block; margin-bottom: 0.3rem; }
 .tutor-ideas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
 .tutor-idea {
   padding: 0.4rem 0.7rem; border-radius: 999px; cursor: pointer; font: inherit;
-  font-size: 0.75rem; color: #ded8ee; background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.75rem; color: var(--deep-green, #315e4c);
+  background: var(--paper, #fdfef8); border: 1px solid var(--line, #e5e8dc);
 }
-.tutor-idea:hover { background: rgba(255, 255, 255, 0.13); }
+.tutor-idea:hover { background: var(--sage, #e8ecdb); }
 
 /* "thinking" dots */
 .tutor-dot {
   display: inline-block; width: 0.35rem; height: 0.35rem; margin-right: 0.25rem;
-  border-radius: 50%; background: #b9b2cc; animation: tutor-blink 1.2s infinite;
+  border-radius: 50%; background: var(--green, #32664f); animation: tutor-blink 1.2s infinite;
 }
 .tutor-dot:nth-child(2) { animation-delay: 0.2s; }
 .tutor-dot:nth-child(3) { animation-delay: 0.4s; }
-@keyframes tutor-blink { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+@keyframes tutor-blink { 0%, 60%, 100% { opacity: 0.2; } 30% { opacity: 1; } }
 
 .tutor-compose {
   display: flex; align-items: flex-end; gap: 0.5rem;
   margin-top: 0.75rem; padding: 0.5rem 0.5rem 0.5rem 0.8rem;
-  border-radius: 0.85rem; background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.85rem; background: var(--paper, #fdfef8);
+  border: 1px solid var(--line, #e5e8dc);
   flex: none;
 }
-.tutor-compose:focus-within { border-color: rgba(255, 255, 255, 0.3); }
+.tutor-compose:focus-within { border-color: var(--green, #32664f); }
 .tutor-compose textarea {
   flex: 1; min-height: 1.6rem; max-height: 10rem; resize: none;
-  border: 0; background: transparent; color: #f4f1ea;
+  border: 0; background: transparent; color: var(--ink, #293a30);
   font: inherit; font-size: 0.875rem; line-height: 1.5; outline: none;
 }
-.tutor-compose textarea::placeholder { color: #8d85a8; }
+.tutor-compose textarea::placeholder { color: var(--soft-text, #92968b); }
+/* The visible label sits inline. The accessible one is off-screen, so screen
+   readers still announce it while the design keeps its single line. */
+.tutor-compose { position: relative; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 .tutor-send {
-  flex: none; width: 2.1rem; height: 2.1rem; border: 0; border-radius: 50%;
-  background: #fff; color: #201a33; cursor: pointer;
+  flex: none; width: 2.3rem; height: 2.3rem; border: 0; border-radius: 50%;
+  background: var(--green, #32664f); color: #fbfdf7; cursor: pointer;
   display: grid; place-items: center;
 }
-.tutor-send:hover { background: #ded8ee; }
+.tutor-send:hover { background: var(--deep-green, #315e4c); }
+.tutor-send .icon { width: 1rem; height: 1rem; }
 .tutor-foot {
-  margin: 0.5rem 0 0; font-size: 0.6875rem; color: #7d7597; text-align: center; flex: none;
+  margin: 0.5rem 0 0; font-size: 0.6875rem; color: var(--soft-text, #92968b);
+  text-align: center; flex: none;
 }
 
 /* the in-question button: appears under a solution the student did not follow */
 .ask-tutor-btn {
   display: inline-flex; align-items: center; gap: 0.4rem;
   margin-top: 0.6rem; padding: 0.45rem 0.8rem;
-  border-radius: 999px; border: 1px solid currentColor; cursor: pointer;
-  background: transparent; color: inherit; font: inherit; font-size: 0.78rem;
+  border-radius: 999px; border: 1px solid var(--green, #32664f); cursor: pointer;
+  background: transparent; color: var(--green, #32664f); font: inherit; font-size: 0.78rem;
 }
-.ask-tutor-btn:hover { background: rgba(0, 0, 0, 0.06); }
+.ask-tutor-btn:hover { background: var(--sage, #e8ecdb); }
 .ask-tutor-btn .icon { width: 0.9rem; height: 0.9rem; }
+
+/* The floating way into the tutor. Sits above the page on every screen so a
+   student mid-paper does not have to find the header. Hidden while the panel is
+   open, and it never covers the bottom bar of the exam shell. */
+.tutor-fab {
+  position: fixed;
+  right: 1rem;
+  bottom: 1.15rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.95rem 0.6rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green, #32664f);
+  color: #fbfdf7;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(49, 94, 76, 0.28);
+}
+.tutor-fab:hover { background: var(--deep-green, #315e4c); }
+.tutor-fab .icon { width: 1rem; height: 1rem; }
+.tutor-fab[hidden] { display: none; }
+
+/* Inside the exam shell the bar is at the bottom; lift the button clear of it. */
+body.is-exam .tutor-fab { bottom: 4.6rem; }
 
 @media (max-width: 46rem) {
   .tutor-side { display: none; }
   .tutor-head { padding: 0.75rem 0.9rem; }
   .tutor-main { padding: 0.7rem 0.75rem 0.9rem; }
   .tutor-bubble { font-size: 0.84rem; }
+  .tutor-fab { right: 0.7rem; bottom: 0.9rem; padding: 0.55rem 0.8rem; }
+  body.is-exam .tutor-fab { bottom: 5.4rem; }
+}
+
+/* The floating way into the tutor. Sits above the page on every screen so a
+   student mid-paper does not have to find the header. Hidden while the panel is
+   open, and it never covers the bottom bar of the exam shell. */
+.tutor-fab {
+  position: fixed;
+  right: 1rem;
+  bottom: 1.15rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem 0.6rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: #26203d;
+  color: #f4f1ea;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(20, 14, 40, 0.28);
+}
+.tutor-fab:hover { background: #332a52; }
+.tutor-fab .icon { width: 1rem; height: 1rem; }
+.tutor-fab[hidden] { display: none; }
+
+/* Inside the exam shell the bar is at the bottom; lift the button clear of it. */
+body.is-exam .tutor-fab { bottom: 4.6rem; }
+
+@media (max-width: 46rem) {
+  .tutor-fab { right: 0.7rem; bottom: 0.9rem; padding: 0.55rem 0.8rem; }
+  body.is-exam .tutor-fab { bottom: 5.4rem; }
 }
 
 /* The floating way into the tutor. Sits above the page on every screen so a

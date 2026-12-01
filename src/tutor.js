@@ -43,6 +43,8 @@
     return svg;
   }
 
+  let lastError = '';
+
   const state = {
     open: false,
     chatId: null,
@@ -159,6 +161,49 @@
     return session && session.access_token ? session.access_token : null;
   }
 
+  /* Ask the function through the Supabase client rather than hand-rolled fetch.
+     The client builds the header set the gateway expects and surfaces Edge
+     Function errors as readable messages instead of a bare TypeError, which is
+     the difference between "could not be reached" and knowing why. */
+  async function callFunction(bodyJson) {
+    const a = auth();
+    const db = a && a.client ? a.client() : null;
+    if (db && typeof db.functions?.invoke === 'function') {
+      const { data, error } = await db.functions.invoke('tutor', { body: bodyJson });
+      if (error) {
+        // FunctionsHttpError carries the response; read the server's own words.
+        let detail = '';
+        try {
+          const ctx = error.context;
+          if (ctx && typeof ctx.json === 'function') {
+            const parsed = await ctx.json();
+            detail = parsed && parsed.error ? parsed.error : '';
+          } else if (ctx && ctx.body) {
+            const parsed = JSON.parse(ctx.body);
+            detail = parsed && parsed.error ? parsed.error : '';
+          }
+        } catch {}
+        const err = new Error(detail || error.message || 'invoke failed');
+        err.status = error.context && error.context.status;
+        throw err;
+      }
+      return data;
+    }
+    // Fallback: no client available (not configured). Straight fetch, no
+    // Content-Type, because that header is what the gateway refuses.
+    const url = endpoint();
+    const bearer = token();
+    if (!url || !bearer) throw new Error('not signed in');
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + bearer },
+      body: JSON.stringify(bodyJson),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { const e = new Error(data.error || 'request failed'); e.status = res.status; throw e; }
+    return data;
+  }
+
   async function send(text) {
     const question = String(text || '').trim();
     if (!question || state.sending) return;
@@ -168,10 +213,8 @@
       return;
     }
 
-    const url = endpoint();
-    const bearer = token();
-    if (!url || !bearer) {
-      setNotice('The tutor is not reachable from this build. Sign in again, or tell the site owner.');
+    if (!token()) {
+      setNotice('Sign in to ask the tutor.');
       return;
     }
 
@@ -188,30 +231,15 @@
     await ensureChat();
 
     try {
-      const res = await fetch(url, {
-        method: 'POST',
-        // Deliberately no Content-Type. 'application/json' is not a
-        // CORS-safelisted value, so it joins the preflight, and the Supabase
-        // gateway's allow-list is only authorization / x-client-info / apikey.
-        // The browser would then refuse the request and fetch would throw a
-        // bare TypeError — a working connection reported as "no internet".
-        // Omitting it makes fetch send text/plain;charset=UTF-8, which is
-        // safelisted, and the function's req.json() parses it either way.
-        headers: { Authorization: 'Bearer ' + bearer },
-        body: JSON.stringify({
-          chatId: state.chatId,
-          messages: state.messages.slice(-20),
-          context: state.context || undefined,
-        }),
+      const data = await callFunction({
+        chatId: state.chatId,
+        messages: state.messages.slice(-20),
+        context: state.context || undefined,
       });
 
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok) {
-        // A refusal is not a dead end: keep the question on screen so it can be
-        // retried, and say what happened in words a student can act on.
+      if (!data || !data.reply) {
         state.messages.pop();
-        setNotice(data.error || 'The tutor could not answer just now. Try again in a moment.');
+        setNotice((data && data.error) || 'The tutor did not answer. Try again.');
         state.sending = false;
         renderLog();
         return;
@@ -230,14 +258,19 @@
     } catch (err) {
       state.messages.pop();
       state.sending = false;
-      // navigator.onLine is the only thing we actually know. Guessing
-      // "check your internet" when the connection is fine wastes the student's
-      // time and makes the app look broken in a way they cannot fix.
       const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      const status = err && err.status ? ' (' + err.status + ')' : '';
+      const message = err && err.message ? err.message : 'unknown error';
+      const serverSaid = /sign in|allowance|too long|not found|switched on/i.test(message);
       setNotice(offline
         ? 'You are offline. Reconnect and ask again — your question is kept.'
-        : 'The tutor could not be reached. This is usually temporary — try again. If it keeps happening, tell the site owner to check the function logs.');
-      if (typeof console !== 'undefined') console.warn('[tutor] request failed', err);
+        : serverSaid
+          ? message
+          : 'The tutor could not be reached' + status + '. Try again in a moment.');
+      // Shown in the panel too: a student can read this out, and it is the only
+      // way a failure that only happens on their device can be diagnosed.
+      if (typeof console !== 'undefined') console.warn('[tutor]', message, err);
+      lastError = message + status;
       renderLog();
     }
   }
@@ -481,6 +514,7 @@
     describeQuestion,
     render: open,
     state,
+    get lastError() { return lastError; },
   };
 
   function boot() {
