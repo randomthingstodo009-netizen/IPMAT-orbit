@@ -104,6 +104,13 @@ jobs:
       - name: The return URL survives until the client has read it
         run: node tools/oauth_url_probe.js
 
+      # The DEPLOYED artefact, not just the client. v9 of the tutor function
+      # shipped with one extra brace: Supabase accepted it, the function failed
+      # to boot, the gateway answered 503 with no CORS headers, and the browser
+      # saw a dead request. No client-side probe could see that.
+      - name: The tutor function parses
+        run: node tools/function_parse_probe.js
+
       # Opening the tutor FROM INSIDE a modal dialog. A <dialog> opened with
       # showModal() is in the browser's top layer, which no z-index can beat, so
       # the panel has to move inside it. Every other probe opens the tutor from a
