@@ -3550,6 +3550,54 @@ body.is-exam .tutor-fab { bottom: 4.6rem; }
   font-size: 0.75rem;
   color: var(--muted, #858a80);
 }
+
+/* ---------------------------------------------------------------------------
+   Tutor on a word or idiom card.
+   Sits below the card's own explanation, above the Next button, so it reads as
+   an addition to what the card taught rather than a replacement for it.
+   --------------------------------------------------------------------------- */
+.dv-tutor-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-top: 0.2rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed #e2e8f0;
+}
+.dv-tutor-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid #b9d3a8;
+  background: #eef5e6;
+  color: #2f5a3f;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.dv-tutor-button:hover { background: #e2eed4; transform: translateY(-1px); }
+.dv-tutor-button:active { transform: translateY(0); }
+.dv-tutor-button:disabled { opacity: 0.65; cursor: default; transform: none; }
+.dv-tutor-button::before {
+  content: '';
+  width: 0.42rem; height: 0.42rem;
+  border-radius: 50%;
+  background: #7c3aed;
+  box-shadow: 0 0 0 3px #7c3aed1f;
+  flex-shrink: 0;
+}
+.dv-tutor-hint {
+  font-size: 0.7rem;
+  color: #8a9384;
+  line-height: 1.4;
+}
+/* The wrong-answer row sits inside the feedback block, which is tinted; drop
+   the divider there so it does not read as a section break. */
+.dv-feedback .dv-tutor-row { border-top: 0; padding-top: 0.45rem; margin-top: 0.15rem; }
 </style>
 </head>
 <body>
@@ -70525,6 +70573,38 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
 
     function setPct(p) { fill.style.width = Math.max(2, Math.min(100, Math.round(p))) + '%'; }
 
+    /* ---------------------------------------------------------- the tutor
+       The AI tutor is an ADDITION here: the card still teaches, still speaks,
+       still asks its questions. The button only appears where a word has been
+       explained, and only when the tutor is present and the student is signed
+       in, because the tutor needs an account. */
+    function tutorReady() {
+      var t = window.ORBIT_TUTOR;
+      var a = window.ORBIT_AUTH;
+      return !!(t && t.askAboutCard && a && a.isSignedIn && a.isSignedIn());
+    }
+
+    function askTutor(btn, card, kind) {
+      var t = window.ORBIT_TUTOR;
+      if (!t || !t.askAboutCard) return;
+      if (!tutorReady()) {
+        toast('Sign in first — the tutor needs an account, and it is free.');
+        return;
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('is-loading');
+        var original = btn.textContent;
+        btn.textContent = 'Opening the tutor…';
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.classList.remove('is-loading');
+          btn.textContent = original;
+        }, 1200);
+      }
+      t.askAboutCard(card, { kind: kind });
+    }
+
     // ---- teaching ---------------------------------------------------------
     function drawCard() {
       speech.stop();
@@ -70570,6 +70650,21 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
         synRow.append(el('span', 'dv-usage-label', isIdiom ? 'Also' : 'Synonyms'));
         item.synonyms.forEach(function (x) { synRow.append(el('span', 'dv-syn', x)); });
         card.append(synRow);
+      }
+
+      /* The card gives a definition and one sentence. That is enough to
+         recognise a word and not enough to use one, which is what the paper
+         asks for. This adds the tutor for the student who wants the rest. */
+      if (tutorReady()) {
+        var tutorRow = el('div', 'dv-tutor-row');
+        var tutorBtn = button(
+          isIdiom ? 'Ask the tutor about this idiom' : 'Ask the tutor about this word',
+          'dv-tutor-button',
+          function () { askTutor(tutorBtn, item, isIdiom ? 'idiom' : 'word'); }
+        );
+        tutorRow.append(tutorBtn);
+        tutorRow.append(el('span', 'dv-tutor-hint', 'Meaning, 2–4 examples, and how it is tested'));
+        card.append(tutorRow);
       }
 
       var actions = el('div', 'dv-actions');
@@ -70706,6 +70801,26 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
 
         feedback.className = 'dv-feedback ' + (ok ? 'is-ok' : 'is-bad');
         feedback.replaceChildren(el('strong', '', ok ? 'Correct. ' : 'Not quite. '), el('span', '', q.why || ''));
+
+        /* A wrong answer is the moment the student most wants to understand the
+           word, so the tutor is offered right there — for vocabulary and idioms
+           only, and only when it is actually available. */
+        if (!ok && tutorReady() && (track === 'vocabulary' || track === 'idioms')) {
+          var wordCard = null;
+          for (var ci = 0; ci < session.cards.length; ci += 1) {
+            var cand = session.cards[ci];
+            var term = (q.about || '').toLowerCase();
+            if (term && String(cand.term || '').toLowerCase() === term) { wordCard = cand; break; }
+          }
+          if (wordCard) {
+            var askRow = el('div', 'dv-tutor-row');
+            var askBtn = button('Ask the tutor why', 'dv-tutor-button', function () {
+              askTutor(askBtn, wordCard, track === 'idioms' ? 'idiom' : 'word');
+            });
+            askRow.append(askBtn);
+            feedback.append(askRow);
+          }
+        }
 
         var actions = el('div', 'dv-actions');
         actions.append(button(qi + 1 === session.questions.length ? 'Finish and see the analysis →' : 'Next question →',
@@ -72795,6 +72910,7 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     messages: [],        // {role, content}
     sending: false,
     context: '',
+    mode: '',            // '' | 'card' — card mode gets the word/idiom format
     loadedList: false,
   };
 
@@ -72860,10 +72976,16 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
       empty.append(el('strong', '', 'Ask anything you are stuck on.'));
       empty.append(el('p', '', 'It explains in simple words, shows the steps, and gives the exam shortcut afterwards. If the explanation does not make sense, say so — it will explain differently, not repeat itself.'));
       const ideas = el('div', 'tutor-ideas');
-      ['Explain factors and multiples with an easy example',
-       'Why is my answer to this wrong?',
-       'Shortcut for percentages in my head',
-       'How do I read a passage faster?'].forEach((text) => {
+      const suggestions = state.mode === 'card'
+        ? ['Give me one more example',
+           'Where have I seen this before?',
+           'How is this tested in the exam?',
+           'A trick to remember it']
+        : ['Explain factors and multiples with an easy example',
+           'Why is my answer to this wrong?',
+           'Shortcut for percentages in my head',
+           'How do I read a passage faster?'];
+      suggestions.forEach((text) => {
         const b = el('button', 'tutor-idea', text);
         b.type = 'button';
         b.addEventListener('click', () => {
@@ -73023,6 +73145,7 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
         chatId: state.chatId,
         messages: state.messages.slice(-20),
         context: state.context || undefined,
+        mode: state.mode || undefined,
       });
 
       if (!data || !data.reply) {
@@ -73168,6 +73291,7 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     state.chatId = null;
     state.messages = [];
     state.context = '';
+    state.mode = '';
     setNotice('');
     renderLog();
     const input = $('#tutor-input');
@@ -73180,6 +73304,7 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     const p = panel();
     if (!p) return;
     state.context = opts.context || '';
+    state.mode = opts.mode === 'card' ? 'card' : '';
 
     if (opts.fresh !== false) {
       // Asking from a question starts a clean thread; asking from the home
@@ -73210,8 +73335,13 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     refreshList();
     const input = $('#tutor-input');
     if (input) {
-      input.value = opts.prefill || '';
-      setTimeout(() => input.focus(), 60);
+      input.value = opts.ask ? '' : (opts.prefill || '');
+      // `ask` means the question is already written and the student only wants
+      // the answer. Typing "Explain the word onus" again after pressing a button
+      // that says Explain is the sort of small friction that makes a feature go
+      // unused, so it is sent for them.
+      if (opts.ask) setTimeout(() => send(opts.ask), 80);
+      else setTimeout(() => input.focus(), 60);
     }
   }
 
@@ -73308,6 +73438,43 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     return lines.join('\n');
   }
 
+  /* A vocabulary or idiom card, described for the model. Deliberately includes
+     the student's own definition as "already shown", so the reply adds to it
+     instead of repeating the card back to them. No marks and no answer key:
+     a Daily VARC paper may still be in progress. */
+  function describeWordCard(card, kind) {
+    if (!card) return '';
+    const idiom = kind === 'idiom';
+    const lines = [];
+    lines.push(idiom ? 'Idiom or phrase: ' + card.term : 'Word: ' + card.term);
+    if (card.pos) lines.push('Part of speech: ' + card.pos);
+    if (!idiom && card.say) lines.push('Pronounced: ' + card.say);
+    lines.push('Kind: ' + (idiom ? 'idiom/phrase' : 'vocabulary word'));
+    if (card.meaning) lines.push('The definition the app has already shown: ' + card.meaning);
+    if (card.usage) lines.push('The example sentence the app has already shown: ' + card.usage);
+    if (card.synonyms && card.synonyms.length) {
+      lines.push((idiom ? 'Similar phrases' : 'Synonyms') + ' already listed: ' + card.synonyms.join(', '));
+    }
+    lines.push('What the student wants: a fuller explanation than the card gives, with 2 to 4 example sentences.');
+    return lines.join('\n');
+  }
+
+  /* Open the tutor on a word or idiom card and ask straight away. */
+  function askAboutCard(card, opts) {
+    const options = opts || {};
+    const idiom = options.kind === 'idiom';
+    open({
+      mode: 'card',
+      context: describeWordCard(card, options.kind),
+      contextLabel: (idiom ? 'the idiom “' : 'the word “') + (card && card.term ? card.term : '') + '”',
+      fast: true,
+      ask: idiom
+        ? 'Explain this idiom properly with 2 to 4 examples I can use in a sentence.'
+        : 'Explain this word properly with 2 to 4 examples I can use in a sentence.',
+      fresh: true,
+    });
+  }
+
   /* Ask about the thing on screen right now. Used by the in-question button. */
   function askAbout(question, opts) {
     const options = opts || {};
@@ -73327,6 +73494,8 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     open,
     close,
     ask: askAbout,
+    askAboutCard,
+    describeWordCard,
     send,
     runSelfCheck,
     describeQuestion,

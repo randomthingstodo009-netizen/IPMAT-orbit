@@ -449,6 +449,38 @@
 
     function setPct(p) { fill.style.width = Math.max(2, Math.min(100, Math.round(p))) + '%'; }
 
+    /* ---------------------------------------------------------- the tutor
+       The AI tutor is an ADDITION here: the card still teaches, still speaks,
+       still asks its questions. The button only appears where a word has been
+       explained, and only when the tutor is present and the student is signed
+       in, because the tutor needs an account. */
+    function tutorReady() {
+      var t = window.ORBIT_TUTOR;
+      var a = window.ORBIT_AUTH;
+      return !!(t && t.askAboutCard && a && a.isSignedIn && a.isSignedIn());
+    }
+
+    function askTutor(btn, card, kind) {
+      var t = window.ORBIT_TUTOR;
+      if (!t || !t.askAboutCard) return;
+      if (!tutorReady()) {
+        toast('Sign in first — the tutor needs an account, and it is free.');
+        return;
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('is-loading');
+        var original = btn.textContent;
+        btn.textContent = 'Opening the tutor…';
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.classList.remove('is-loading');
+          btn.textContent = original;
+        }, 1200);
+      }
+      t.askAboutCard(card, { kind: kind });
+    }
+
     // ---- teaching ---------------------------------------------------------
     function drawCard() {
       speech.stop();
@@ -494,6 +526,21 @@
         synRow.append(el('span', 'dv-usage-label', isIdiom ? 'Also' : 'Synonyms'));
         item.synonyms.forEach(function (x) { synRow.append(el('span', 'dv-syn', x)); });
         card.append(synRow);
+      }
+
+      /* The card gives a definition and one sentence. That is enough to
+         recognise a word and not enough to use one, which is what the paper
+         asks for. This adds the tutor for the student who wants the rest. */
+      if (tutorReady()) {
+        var tutorRow = el('div', 'dv-tutor-row');
+        var tutorBtn = button(
+          isIdiom ? 'Ask the tutor about this idiom' : 'Ask the tutor about this word',
+          'dv-tutor-button',
+          function () { askTutor(tutorBtn, item, isIdiom ? 'idiom' : 'word'); }
+        );
+        tutorRow.append(tutorBtn);
+        tutorRow.append(el('span', 'dv-tutor-hint', 'Meaning, 2–4 examples, and how it is tested'));
+        card.append(tutorRow);
       }
 
       var actions = el('div', 'dv-actions');
@@ -630,6 +677,26 @@
 
         feedback.className = 'dv-feedback ' + (ok ? 'is-ok' : 'is-bad');
         feedback.replaceChildren(el('strong', '', ok ? 'Correct. ' : 'Not quite. '), el('span', '', q.why || ''));
+
+        /* A wrong answer is the moment the student most wants to understand the
+           word, so the tutor is offered right there — for vocabulary and idioms
+           only, and only when it is actually available. */
+        if (!ok && tutorReady() && (track === 'vocabulary' || track === 'idioms')) {
+          var wordCard = null;
+          for (var ci = 0; ci < session.cards.length; ci += 1) {
+            var cand = session.cards[ci];
+            var term = (q.about || '').toLowerCase();
+            if (term && String(cand.term || '').toLowerCase() === term) { wordCard = cand; break; }
+          }
+          if (wordCard) {
+            var askRow = el('div', 'dv-tutor-row');
+            var askBtn = button('Ask the tutor why', 'dv-tutor-button', function () {
+              askTutor(askBtn, wordCard, track === 'idioms' ? 'idiom' : 'word');
+            });
+            askRow.append(askBtn);
+            feedback.append(askRow);
+          }
+        }
 
         var actions = el('div', 'dv-actions');
         actions.append(button(qi + 1 === session.questions.length ? 'Finish and see the analysis →' : 'Next question →',

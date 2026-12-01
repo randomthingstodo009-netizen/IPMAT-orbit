@@ -104,6 +104,11 @@ jobs:
       - name: The return URL survives until the client has read it
         run: node tools/oauth_url_probe.js
 
+      # The tutor on a vocabulary or idiom card: the button, the one-tap ask,
+      # and the card mode that makes the function answer in the card format.
+      - name: Tutor on a word or idiom card
+        run: node tools/card_tutor_probe.js
+
       # Signed in: the profile, and the sign-in options that must NOT appear.
       - name: Signed-in profile, and no twin account
         run: node tools/profile_probe.js
