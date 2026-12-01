@@ -386,12 +386,49 @@
     const db = sb();
     if (!db) { state.lastError = 'Accounts are not configured yet.'; return { ok: false, error: state.lastError }; }
     const redirectTo = window.location.origin + window.location.pathname;
-    const { error } = await db.auth.signInWithOAuth({
-      provider,
-      options: { redirectTo, queryParams: provider === 'google' ? { prompt: 'select_account' } : undefined }
-    });
-    if (error) { state.lastError = error.message; return { ok: false, error: error.message }; }
+    let error = null;
+    try {
+      ({ error } = await db.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo, queryParams: provider === 'google' ? { prompt: 'select_account' } : undefined }
+      }));
+    } catch (thrown) {
+      // A network failure used to escape as an unhandled rejection, leaving the
+      // button stuck on "Opening…" with no message.
+      error = { message: (thrown && thrown.message) || 'Could not reach the sign-in provider.' };
+    }
+    if (error) {
+      const message = friendlyAuthError(error.message);
+      // "not enabled" is a fact about the project, worth remembering. A wrong
+      // password or a closed popup is not.
+      const off = /not enabled|unsupported provider/i.test(error.message || '');
+      if (off) providerState[provider] = { available: false, error: message };
+      state.lastError = message;
+      emit();
+      return { ok: false, error: message, unavailable: off };
+    }
+    delete providerState[provider];
     return { ok: true };  // browser navigates away
+  }
+
+  /* What the dialog should show for a provider: null while unknown. */
+  function providerStatus(provider) {
+    readOAuthReturn();
+    const known = providerState[provider];
+    if (known) return known;
+    if (pendingOAuthError) {
+      const message = friendlyAuthError(pendingOAuthError);
+      // Do not pin the failure on a specific button: the error does not say
+      // which provider was used, only that it failed.
+      return { available: null, error: message };
+    }
+    return null;
+  }
+
+  function takeOAuthError() {
+    const message = readOAuthReturn() ? friendlyAuthError(pendingOAuthError) : '';
+    pendingOAuthError = '';
+    return message;
   }
 
   async function signInWithEmail(email) {
@@ -424,6 +461,28 @@
     if (m.includes('rate limit') || m.includes('too many')) return 'Too many attempts. Please wait a minute and try again.';
     if (m.includes('signups not allowed') || m.includes('signup is disabled')) return 'New sign-ups are closed on this project.';
     if (m.includes('failed to fetch') || m.includes('networkerror')) return 'Could not reach the server. Check your connection and try again.';
+    /* OAuth failures. These are the ones that used to vanish silently: the
+       browser comes back with the reason in the URL and, without this, the
+       student just sees an ordinary signed-out page. */
+    if (m.includes('provider is not enabled') || m.includes('unsupported provider')) {
+      return 'That sign-in method is not switched on for this project yet. Use your email and password instead.';
+    }
+    if (m.includes('redirect_uri_mismatch') || m.includes('redirect uri')) {
+      return 'The sign-in provider rejected our callback address. The redirect URL registered with the provider must match the project exactly.';
+    }
+    if (m.includes('access_denied') || m.includes('access blocked')) {
+      return 'That account was not allowed to sign in. If this is a Google app still in testing, add the account as a test user.';
+    }
+    if (m.includes('invalid_client') || m.includes('client id') || m.includes('client secret') || m.includes('unauthorized_client')) {
+      return 'The provider rejected the app credentials. The client id or secret saved for this provider is wrong or has expired.';
+    }
+    if (m.includes('invalid_grant') || m.includes('code verifier') || m.includes('code challenge')) {
+      return 'That sign-in attempt expired before it finished. Please try again.';
+    }
+    if (m.includes('email not provided') || m.includes('no email')) {
+      return 'The provider did not share an email address. Make it public on that account, or use your email and password.';
+    }
+    if (m.includes('popup')) return 'The sign-in window was closed before it finished.';
     return message || 'Something went wrong. Please try again.';
   }
 
@@ -566,7 +625,48 @@
     emit();
   }
 
+  /* ---------------------------------------------------------------------
+     Which social providers can be started.
+
+     Supabase does not expose the enabled providers to a browser, so the page
+     only LEARNS a provider is off by attempting it and reading the error.
+     Remembering that here is what lets an unavailable button become a
+     one-line explanation instead of a dead-looking control.
+     --------------------------------------------------------------------- */
+  const providerState = {};   // provider -> { available: bool, error: string }
+
+  /* ---------------------------------------------------------------------
+     Returning from an OAuth provider.
+
+     With flowType 'pkce' Supabase reports failures in the query string
+     (?error=…&error_description=…&error_code=…). Without this the message is
+     silently discarded and a failed sign-in is indistinguishable from a
+     page that simply did nothing.
+     --------------------------------------------------------------------- */
+  let pendingOAuthError = '';
+  let oauthReturnAttempted = false;
+
+  function readOAuthReturn() {
+    if (oauthReturnAttempted) return pendingOAuthError;
+    oauthReturnAttempted = true;
+    let url;
+    try { url = new URL(window.location.href); } catch { return ''; }
+    const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
+    const pick = name => url.searchParams.get(name) || hash.get(name) || '';
+    const code = pick('error_code');
+    const description = pick('error_description') || pick('error');
+    if (!code && !description) return '';
+    pendingOAuthError = code ? (description + ' ' + code) : description;
+    // Take the reason out of the address bar so a reload does not repeat it.
+    try {
+      ['error', 'error_code', 'error_description', 'state'].forEach(name => url.searchParams.delete(name));
+      window.history.replaceState({}, document.title, url.pathname + (url.searchParams.toString() ? '?' + url.searchParams : '') + url.hash);
+    } catch {}
+    return pendingOAuthError;
+  }
+
   async function init() {
+    readOAuthReturn();
     const db = sb();
     if (!db) {
       state.mode = 'guest';
@@ -637,6 +737,7 @@
     init, subscribe, snapshot,
     isSignedIn, canStart, recordAttempt, summary,
     signInWithProvider, signInWithEmail, signOut,
+    providerStatus, takeOAuthError,
     signUpWithPassword, signInWithPassword, resetPassword,
     validateEmail, validatePassword, friendlyAuthError,
     daily: { read: readDaily, save: saveDaily },

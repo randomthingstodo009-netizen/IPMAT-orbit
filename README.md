@@ -274,10 +274,21 @@ and password do not match an account"). Sessions persist across refresh and
 reopen because the client stores them and refreshes the token; a signed-in
 student stays signed in until they press Sign out.
 
-The Google / GitHub / Facebook buttons are wired but need each provider to be
-enabled in the Supabase dashboard with a client id and secret, so on a fresh
-project they return a clear "not enabled for this project yet" message rather
-than doing nothing visible.
+The Google and GitHub buttons are wired but need each provider enabled in the
+Supabase dashboard with a client id and secret (Facebook was removed: it needs
+app review before anyone but the app owner can sign in).
+
+Supabase does not expose which providers are enabled to a browser, so the page
+learns a provider is off by attempting it once and reading the error. After
+that the button is marked unavailable and its tooltip carries the reason.
+
+A rejected sign-in is never silent. Whether Supabase reports it in the query
+string or the hash, the page reads the reason, translates it ("The sign-in
+provider rejected our callback address…", "That account was not allowed to
+sign in…"), strips it from the address bar and opens the dialog on the message.
+`tools/oauth_errors_probe.js` covers each of those paths — a failed OAuth
+return used to look exactly like a page that did nothing, which is how the
+original "the login button does nothing" report stayed hidden.
 
 **Progress.** Mocks and practice sets are one row per finished attempt in
 `attempts`. Daily VARC is a different shape — the day you are on plus your score
