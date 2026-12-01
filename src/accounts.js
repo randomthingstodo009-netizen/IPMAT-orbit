@@ -709,6 +709,76 @@
   }
 
   /* ---------------------------------------------------------------------
+     Tutor conversations
+
+     The edge function answers; these four calls are the only writes, and they go
+     straight to Postgres under Row Level Security. Keeping them here rather
+     than in tutor.js means the tutor module never has to know how the database
+     is reached, and a mis-wired function cannot write into someone else's
+     conversation — the policy on the table decides.
+     --------------------------------------------------------------------- */
+
+  function tutorClient() {
+    const db = auth.client ? auth.client() : null;
+    return db;
+  }
+
+  async function tutorCreateChat(origin) {
+    const db = tutorClient();
+    if (!db) return null;
+    const { data, error } = await db
+      .from('tutor_chats')
+      .insert({ user_id: auth.snapshot().session.user.id, origin: origin || 'tutor' })
+      .select('id')
+      .single();
+    if (error) return null;
+    return data.id;
+  }
+
+  async function tutorSaveTurn(chatId, question, answer) {
+    const db = tutorClient();
+    if (!db || !chatId) return false;
+    const userId = auth.snapshot().session.user.id;
+    const rows = [
+      { chat_id: chatId, user_id: userId, role: 'user', content: String(question).slice(0, 12000) },
+      { chat_id: chatId, user_id: userId, role: 'assistant', content: String(answer).slice(0, 12000) },
+    ];
+    const { error } = await db.from('tutor_messages').insert(rows);
+    return !error;
+  }
+
+  async function tutorLoadChat(chatId) {
+    const db = tutorClient();
+    if (!db) return [];
+    const { data, error } = await db
+      .from('tutor_messages')
+      .select('role,content,created_at')
+      .eq('chat_id', chatId)
+      .order('created_at', { ascending: true });
+    if (error) return [];
+    return data || [];
+  }
+
+  async function tutorListChats() {
+    const db = tutorClient();
+    if (!db) return [];
+    const { data, error } = await db
+      .from('tutor_chats')
+      .select('id,title,updated_at')
+      .order('updated_at', { ascending: false })
+      .limit(40);
+    if (error) return [];
+    return data || [];
+  }
+
+  async function tutorDeleteChat(chatId) {
+    const db = tutorClient();
+    if (!db) return false;
+    const { error } = await db.from('tutor_chats').delete().eq('id', chatId);
+    return !error;
+  }
+
+  /* ---------------------------------------------------------------------
      Legal pages
      --------------------------------------------------------------------- */
 
@@ -720,6 +790,7 @@
         ['Accounts and guest access', 'You may browse the whole site without an account. Starting a mock paper, a practice set or a daily track requires an account, because a score that cannot be saved is worse than no score. Accounts are free.'],
         ['Using the site', 'You may use Orbit for your own personal exam preparation. Please do not attempt to copy the question bank for commercial use, scrape the site at volume, interfere with other students’ accounts, or try to access data that is not yours.'],
         ['Your account', 'You are responsible for the sign-in method you choose (Google, GitHub, or an email and password) and for keeping access to that account secure. You may stop using the service and ask for your account to be deleted at any time.'],
+        ['The AI tutor', 'The tutor is an AI, not a teacher. It can be wrong, and it may occasionally give an answer that looks confident and is not. Check anything important against your material and your teachers. Do not rely on it for exam-day decisions, and do not paste personal information about yourself or anyone else into it. Each student has a daily question allowance so the service stays available to everyone.'],
         ['Practice scores are not predictions', 'Questions and mock papers are written to mirror the style and difficulty of the real exam, but they are original material. Percentile equivalents and any score comparisons are indicative only and are not a forecast of your actual result.'],
         ['Availability', 'Orbit is provided as-is, free of charge, without warranty. Features may change, and the service may be unavailable while it is being updated.'],
         ['Changes to these terms', 'If these terms change materially we will note it on this page. Continuing to use the site after a change means you accept the updated terms.']
@@ -737,7 +808,8 @@
         ['Guest mode', 'You can use Orbit without an account. As a guest you may read everything on the site — lessons, topic lists, study sheets and charts — but starting a mock, a practice set or a daily track needs a free account, so no attempt is ever recorded for a guest. Nothing is stored on your device for a guest except your own preferences, such as your exam date. If you later sign in, everything you do from then on is saved to the account.'],
         ['Passwords', 'If you sign in with email and password, your password is handled by Supabase Auth and stored only as a bcrypt hash — never in readable form, and never in this page. If you sign in with Google or GitHub, Orbit never sees the password for that account at all.'],
         ['Cookies and local storage', 'No advertising or analytics cookies are set. Browser storage is used for three things: keeping you signed in, remembering small preferences such as your exam date, and holding guest progress. Clearing site data signs you out and erases guest progress, but not anything saved to an account.'],
-        ['Where the data lives', 'Account and progress data is stored in Supabase infrastructure in the Mumbai region (ap-south-1). Sign-in through Google or GitHub also involves those providers processing your authentication in their own systems under their own privacy policies.'],
+        ['The AI tutor', "When you ask the tutor a question, that question and the recent conversation around it are sent to Google's Gemini API so a reply can be generated. The AI key never reaches your browser — it is held in a server-side function. Your questions and the tutor's replies are saved to your account so you can return to them, and you can ask for them to be deleted at any time. Orbit does not use them for advertising or to train anything. Google's handling of a request is governed by Google's own terms for the Gemini API."],
+        ['Where the data lives', 'Account, progress and tutor-conversation data is stored in Supabase infrastructure in the Mumbai region (ap-south-1). Sign-in through Google or GitHub also involves those providers processing your authentication in their own systems under their own privacy policies.'],
         ['How long it is kept', 'Until you ask for it to be deleted. There is no automatic expiry and no archive copy kept elsewhere.'],
         ['Your rights', `You can ask for a copy of everything held about you, ask for corrections, or ask for your account and all its records to be deleted. Write to ${legal.contactEmail || 'the address in the footer'} and say which. A deletion request removes your profile, your attempts and your daily progress; it is not reversible.`],
         ['Children', 'Orbit is intended for students preparing for an entrance examination after Class 12. If you are under 18, please use it with a parent or guardian’s awareness.'],
@@ -875,6 +947,7 @@
     showProgress,
     recordAttempt: attempt => auth.recordAttempt(attempt),
     isSignedIn: () => auth.isSignedIn(),
+    tutorCreateChat, tutorSaveTurn, tutorLoadChat, tutorListChats, tutorDeleteChat,
     toast
   };
 

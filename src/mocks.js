@@ -1635,6 +1635,21 @@ window.initOrbitMocks = function (deps) {
         if (item.q.trap) {
           solBox.append(h('p', 'mx-rev-trap', '⚠️ Exam Trap: ' + item.q.trap));
         }
+        // The explanation on screen is one explanation. If it did not land, the
+        // tutor will try a different one without leaving the review.
+        const tutor = window.ORBIT_TUTOR;
+        if (tutor) {
+          const ask = h('button', 'ask-tutor-btn', 'Explain this differently');
+          ask.type = 'button';
+          ask.addEventListener('click', () => {
+            tutor.ask(item.q, {
+              label: 'this mock question',
+              extra: 'Paper: ' + (paper.title || paper.id) + (isOk ? '' : ' (the student got it wrong)'),
+              prefill: 'I did not understand the explanation. Please explain it differently, step by step.',
+            });
+          });
+          solBox.append(ask);
+        }
         revScroll.append(solBox);
       }
 

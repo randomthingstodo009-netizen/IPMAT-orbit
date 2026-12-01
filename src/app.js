@@ -16,6 +16,27 @@
     if (text !== undefined) node.textContent = text;
     return node;
   }
+
+  /* "I still don't get it."
+     A student who has just been shown an explanation they did not follow can
+     ask the tutor about that exact question, in place. The panel opens over the
+     screen, so nothing is lost, and the button is only offered on a wrong
+     answer — there is no point offering help to someone who got it right. */
+  function offerTutor(container, question, meta) {
+    const tutor = window.ORBIT_TUTOR;
+    if (!tutor || !container) return;
+    const button = element('button', 'ask-tutor-btn');
+    button.type = 'button';
+    button.append(icon('chat'), document.createTextNode('Explain this differently'));
+    button.addEventListener('click', () => {
+      tutor.ask(question, {
+        label: meta && meta.label ? meta.label : 'this question',
+        extra: meta && meta.topic ? 'Topic: ' + meta.topic : '',
+        prefill: 'I did not understand the explanation. Please explain it differently, in simpler words.',
+      });
+    });
+    container.append(button);
+  }
   function icon(name) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.classList.add('icon');
@@ -466,6 +487,7 @@
             input.disabled = true;
             input.classList.add(right ? 'correct' : 'incorrect');
             feedback.textContent = (right ? 'That’s right. ' : 'The answer is ' + q.answerText + '. ') + (q.explanation || '');
+            if (!right) offerTutor(feedback, q, { subject: set.subject || '', topic: set.topic || set.title, label: 'this question' });
             check.textContent = index === questions.length - 1 ? 'Finish' : 'Next question';
             check.append(icon('arrow'));
           } else if (index < questions.length - 1) { index++; draw(); }
@@ -511,6 +533,7 @@
             else if (i === choice) button.classList.add('incorrect');
           });
           feedback.textContent = (right ? 'That’s right. ' : 'The correct answer is ' + String.fromCharCode(65 + q.answer) + '. ') + (q.explanation || '');
+          if (!right) offerTutor(feedback, q, { subject: set.subject || '', topic: set.topic || set.title, label: 'this question' });
           check.textContent = index === questions.length - 1 ? 'Finish' : 'Next question';
           check.append(icon('arrow'));
         } else if (index < questions.length - 1) { index++; draw(); }

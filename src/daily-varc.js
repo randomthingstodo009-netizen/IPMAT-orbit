@@ -684,6 +684,25 @@
         card.append(chips);
       }
 
+      // A track that went badly is exactly when a student wants to ask "why".
+      // Carry the topic across so the tutor does not start from nothing.
+      var tutor = window.ORBIT_TUTOR;
+      if (tutor && session.wrong.length) {
+        var ask = button('Ask about what I got wrong', 'secondary-button', function () {
+          tutor.open({
+            context: 'Daily VARC, Day ' + day + ', track: ' + meta.name
+              + '.\nTopic: ' + (session.lesson && session.lesson.rc ? session.lesson.rc.topic : meta.name)
+              + '\nWords/items to revise: ' + unique(session.wrong).slice(0, 20).join(', ')
+              + '\nThe student scored ' + session.correct + ' of ' + session.answers + '.',
+            contextLabel: 'Day ' + day + ' · ' + meta.name,
+            prefill: 'Explain these to me simply: ' + unique(session.wrong).slice(0, 4).join(', '),
+            fresh: true
+          });
+        });
+        card.append(el('div', 'dv-actions', ''));
+        card.lastChild.append(ask);
+      }
+
       var actions = el('div', 'dv-actions');
       actions.append(button('Back to today’s tracks', 'solid-button', function () { onExit(); }));
       actions.append(button('Sit it again', 'secondary-button', function () {
