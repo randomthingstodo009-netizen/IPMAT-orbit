@@ -3456,6 +3456,14 @@ body.is-exam .tutor-fab { bottom: 4.6rem; }
   cursor: pointer;
 }
 .tutor-check-btn:hover { background: rgba(0, 0, 0, 0.05); }
+
+/* Proves the tutor is working while a slower model thinks, instead of a still
+   animation that reads as frozen. */
+.tutor-elapsed {
+  margin-left: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--soft-text, #92968b);
+}
 </style>
 </head>
 <body>
@@ -72430,8 +72438,26 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
 
   let lastError = '';
 
+  let ticker = null;
+  function startTicker() {
+    stopTicker();
+    state.elapsed = 0;
+    state.startedAt = Date.now();
+    ticker = setInterval(() => {
+      state.elapsed = Math.floor((Date.now() - state.startedAt) / 1000);
+      const label = $('#tutor-log .tutor-elapsed');
+      if (label) label.textContent = 'Thinking… ' + state.elapsed + 's';
+    }, 250);
+  }
+  function stopTicker() {
+    if (ticker) clearInterval(ticker);
+    ticker = null;
+  }
+
   const state = {
     open: false,
+    elapsed: 0,
+    startedAt: 0,
     chatId: null,
     messages: [],        // {role, content}
     sending: false,
@@ -72524,6 +72550,7 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
       const waiting = el('div', 'tutor-msg is-assistant is-thinking');
       const body = el('div', 'tutor-bubble');
       body.append(el('span', 'tutor-dot'), el('span', 'tutor-dot'), el('span', 'tutor-dot'));
+      body.append(el('span', 'tutor-elapsed', 'Thinking… ' + state.elapsed + 's'));
       waiting.append(body);
       box.append(waiting);
     }
@@ -72647,6 +72674,7 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
 
     state.messages.push({ role: 'user', content: question });
     state.sending = true;
+    startTicker();
     renderLog();
     const input = $('#tutor-input');
     if (input) input.value = '';
@@ -72668,6 +72696,7 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
         state.messages.pop();
         setNotice((data && data.error) || 'The tutor did not answer. Try again.');
         state.sending = false;
+        stopTicker();
         renderLog();
         return;
       }
@@ -72676,6 +72705,13 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
       state.messages.push({ role: 'assistant', content: data.reply || '' });
       setNotice('');
       state.sending = false;
+      stopTicker();
+      state.lastMs = Date.now() - state.startedAt;
+      // The size of the answer is part of why it felt slow; say which model
+      // answered so a slow answer can be traced to the model that took it.
+      if (typeof console !== 'undefined') {
+        console.info('[tutor] answered by ' + (data.model || 'unknown') + ' in ' + state.lastMs + 'ms');
+      }
       renderLog();
       await persistLast();
       if (typeof data.remaining === 'number' && data.remaining <= 5 && data.remaining > 0) {
@@ -72685,6 +72721,7 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     } catch (err) {
       state.messages.pop();
       state.sending = false;
+      stopTicker();
       const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
       const status = err && err.status ? ' (' + err.status + ')' : '';
       const message = err && err.message ? err.message : 'unknown error';

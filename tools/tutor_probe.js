@@ -138,6 +138,8 @@ const ready = async (w) => {
       /prime number/.test(d.querySelector('.tutor-msg.is-user').textContent));
     check('the answer appears in the log',
       /2 is prime/.test(d.querySelector('#tutor-log').textContent));
+    check('the waiting state is gone once the answer arrives',
+      !d.querySelector('.tutor-elapsed'), 'a stale "Thinking…" label would look stuck');
     check('bold from the reply is rendered as a <strong>, not shown raw',
       !!d.querySelector('#tutor-log strong') && !/\*\*/.test(d.querySelector('#tutor-log').textContent));
     check('inline code is rendered as <code>', !!d.querySelector('#tutor-log code'));

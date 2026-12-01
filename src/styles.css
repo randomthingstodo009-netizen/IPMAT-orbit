@@ -3446,3 +3446,11 @@ body.is-exam .tutor-fab { bottom: 4.6rem; }
   cursor: pointer;
 }
 .tutor-check-btn:hover { background: rgba(0, 0, 0, 0.05); }
+
+/* Proves the tutor is working while a slower model thinks, instead of a still
+   animation that reads as frozen. */
+.tutor-elapsed {
+  margin-left: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--soft-text, #92968b);
+}
