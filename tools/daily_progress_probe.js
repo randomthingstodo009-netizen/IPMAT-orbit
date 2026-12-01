@@ -4,12 +4,25 @@
    reports the track as done. */
 const fs = require('fs');
 const { JSDOM } = require(require.resolve('jsdom'));
+// Pin configuration state for this probe. A local or CI build leaves the
+// __SUPABASE_*__ placeholders in place, which makes the app disable sign-in by
+// design; that is not what is under test here. The simulated backend below
+// stands in for the network either way, so force the configured path.
+function forceConfigured(html) {
+  return html
+    .replace(/'__SUPABASE_URL__'/g, "'https://probe.supabase.co'")
+    .replace(/'__SUPABASE_PUBLISHABLE_KEY__'/g, "'sb_publishable_probe_key_0123456789abcdef'")
+    .replace(/"__SUPABASE_URL__"/g, '"https://probe.supabase.co"')
+    .replace(/"__SUPABASE_PUBLISHABLE_KEY__"/g, '"sb_publishable_probe_key_0123456789abcdef"');
+}
+
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 let html = fs.readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
 const start = html.indexOf('<script>var supabase=');
 const end = html.indexOf('</script>', start) + 9;
 html = html.slice(0, start) + '<script>var supabase={createClient:function(){return window.__orbitFakeClient;}};</script>' + html.slice(end);
+html = forceConfigured(html);
 
 // ---- backend shared across both page loads (the "server") ----
 const users = new Map();

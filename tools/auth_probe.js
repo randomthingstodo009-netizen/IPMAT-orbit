@@ -5,6 +5,18 @@ const ROOT = require('path').resolve(__dirname, '..');
 
 let passed = 0; const failures = [];
 const check = (n, ok, d) => { if (ok) passed++; else failures.push(n + (d !== undefined ? '  ->  ' + d : '')); };
+// Pin configuration state for this probe. A local or CI build leaves the
+// __SUPABASE_*__ placeholders in place, which makes the app disable sign-in by
+// design; that is not what is under test here. The simulated backend below
+// stands in for the network either way, so force the configured path.
+function forceConfigured(html) {
+  return html
+    .replace(/'__SUPABASE_URL__'/g, "'https://probe.supabase.co'")
+    .replace(/'__SUPABASE_PUBLISHABLE_KEY__'/g, "'sb_publishable_probe_key_0123456789abcdef'")
+    .replace(/"__SUPABASE_URL__"/g, '"https://probe.supabase.co"')
+    .replace(/"__SUPABASE_PUBLISHABLE_KEY__"/g, '"sb_publishable_probe_key_0123456789abcdef"');
+}
+
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 // ---- a Supabase-shaped backend the page can talk to -------------------
@@ -142,6 +154,7 @@ if (start < 0 || end < start) throw new Error('could not find the vendored clien
 html = html.slice(0, start)
   + '<script>var supabase={createClient:function(){return window.__orbitFakeClient;}};</script>'
   + html.slice(end);
+html = forceConfigured(html);
 global.__ORBIT_FAKE_BACKEND__ = backend;
 
 function boot(storage) {
