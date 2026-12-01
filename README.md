@@ -245,16 +245,26 @@ Two tools own the data shape:
 
 ## Accounts and saved progress
 
-Sign-in is Supabase Auth. The build injects two values at compile time:
+Sign-in is Supabase Auth. The browser credentials live in **`supabase/config.json`**
+(next to the migrations) and `build.py` reads them automatically:
 
-```
-ORBIT_SUPABASE_URL=https://<project-ref>.supabase.co
-ORBIT_SUPABASE_KEY=<publishable key, sb_publishable_... or the legacy anon key>
+```json
+{
+  "url": "https://<project-ref>.supabase.co",
+  "publishable_key": "sb_publishable_..."
+}
 ```
 
-Both are safe to publish; every table is guarded by Row Level Security. A
-**service-role key must never** be passed to `build.py` — it refuses to build if
-it detects one.
+Both values are public by design — they are what every visitor's browser sends —
+and every table is guarded by Row Level Security. A **service-role key must never**
+go here: `build.py` refuses to build if it detects one, and the deploy workflow
+refuses to publish a page that contains one.
+
+Keeping the pair in the repository (rather than only in CI secrets) is
+deliberate: a fork, a local build, or an unset secret then still produces a page
+where sign-in works. `ORBIT_SUPABASE_URL` / `ORBIT_SUPABASE_KEY` in the
+environment override the file, which is useful for pointing a build at a
+different project. With neither present the app falls back to local-only mode.
 
 **Signing in.** Email + password is the method that needs no extra setup:
 `Create account` and `Sign in` are two modes of the same dialog, with
