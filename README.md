@@ -243,6 +243,45 @@ Two tools own the data shape:
   Arithmetic / Algebra / Geometry, and left `topics` empty so Mock no longer
   lists them.
 
+## Accounts and saved progress
+
+Sign-in is Supabase Auth. The build injects two values at compile time:
+
+```
+ORBIT_SUPABASE_URL=https://<project-ref>.supabase.co
+ORBIT_SUPABASE_KEY=<publishable key, sb_publishable_... or the legacy anon key>
+```
+
+Both are safe to publish; every table is guarded by Row Level Security. A
+**service-role key must never** be passed to `build.py` — it refuses to build if
+it detects one.
+
+**Signing in.** Email + password is the method that needs no extra setup:
+`Create account` and `Sign in` are two modes of the same dialog, with
+client-side validation (valid email, 8–72 characters, matching confirmation on
+signup) and Supabase's own errors translated into plain sentences ("That email
+and password do not match an account"). Sessions persist across refresh and
+reopen because the client stores them and refreshes the token; a signed-in
+student stays signed in until they press Sign out.
+
+The Google / GitHub / Facebook buttons are wired but need each provider to be
+enabled in the Supabase dashboard with a client id and secret, so on a fresh
+project they return a clear "not enabled for this project yet" message rather
+than doing nothing visible.
+
+**Progress.** Mocks and practice sets are one row per finished attempt in
+`attempts`. Daily VARC is a different shape — the day you are on plus your score
+in each of the three tracks — so it is one `jsonb` document per student in
+`daily_progress`, read and written whole. On sign-in the device's copy and the
+account's copy are **merged**, not replaced: per day and per track the better
+score wins and the earliest start date is kept, so signing in on a second device
+cannot wipe a better result earned on the first, and work done as a guest is
+folded in rather than discarded. `tools/daily_progress_probe.js` plays a track,
+reloads the page and checks the account still holds the result.
+
+Schema lives in `supabase/migrations/` (idempotent): `0001` for profiles and
+attempts, `0002` for daily progress. Run both once per project.
+
 ## Daily VARC
 
 Daily → VARC opens a dated course rather than a question list. Day 1 is the day

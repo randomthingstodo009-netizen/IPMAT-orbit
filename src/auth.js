@@ -81,6 +81,13 @@
   function guestKey() { return GUEST_PREFIX + 'attempts'; }
   function userKey(userId) { return USER_PREFIX + userId + '.attempts'; }
 
+  /* Daily VARC is a different shape of progress from a finished attempt: it is
+     the day the student is on, and what they scored in each of the three
+     tracks. It is synced as one JSON document rather than a row per event,
+     because it is only ever read and written as a whole. */
+  const DAILY_KEY = 'orbit.daily.varc';
+  function userDailyKey(userId) { return USER_PREFIX + userId + '.daily'; }
+
   /* ---------------------------------------------------------------------
      Supabase client — created lazily, only when configured and only once.
      --------------------------------------------------------------------- */
@@ -201,6 +208,109 @@
     return true;
   }
 
+  /* ---------------------------------------------------------------------
+     Daily VARC progress, synced to the account.
+
+     Shape: { startedOn, days: { "1": { tracks: { vocabulary: {...}, ... } } } }
+     Local and remote hold the same shape, so merging is a union: per day and
+     per track, the better score wins and the earliest start date is kept. That
+     way signing in on a second device cannot wipe a higher score earned on the
+     first, and a guest's work is folded in rather than thrown away.
+     --------------------------------------------------------------------- */
+
+  function readDaily() {
+    const value = store.json(DAILY_KEY, null);
+    if (value && typeof value === 'object') {
+      value.days = value.days || {};
+      return value;
+    }
+    return { startedOn: null, days: {} };
+  }
+
+  function writeDaily(value) {
+    store.set(DAILY_KEY, JSON.stringify(value));
+    return value;
+  }
+
+  function betterTrack(a, b) {
+    if (!a) return b;
+    if (!b) return a;
+    const aScore = (a.correct || 0) / Math.max(1, a.answered || 0);
+    const bScore = (b.correct || 0) / Math.max(1, b.answered || 0);
+    const winner = bScore > aScore ? b : a;
+    const loser = winner === a ? b : a;
+    return {
+      ...winner,
+      answered: Math.max(a.answered || 0, b.answered || 0),
+      correct: Math.max(a.correct || 0, b.correct || 0),
+      wrong: [...new Set([...(loser.wrong || []), ...(winner.wrong || [])])].slice(-40)
+    };
+  }
+
+  function mergeDaily(local, remote) {
+    const out = { startedOn: null, days: {} };
+    const starts = [local && local.startedOn, remote && remote.startedOn].filter(Boolean).sort();
+    out.startedOn = starts[0] || null;
+    const days = [local && local.days, remote && remote.days].filter(Boolean);
+    for (const set of days) {
+      for (const [day, record] of Object.entries(set || {})) {
+        const target = out.days[day] || { tracks: {} };
+        target.tracks = target.tracks || {};
+        for (const [track, value] of Object.entries((record && record.tracks) || {})) {
+          target.tracks[track] = betterTrack(target.tracks[track], value);
+        }
+        target.answered = Object.values(target.tracks).reduce((n, t) => n + (t.answered || 0), 0);
+        target.correct = Object.values(target.tracks).reduce((n, t) => n + (t.correct || 0), 0);
+        target.taught = Object.keys(target.tracks).length > 0;
+        out.days[day] = target;
+      }
+    }
+    return out;
+  }
+
+  async function pullDaily() {
+    const db = sb();
+    if (!db || !state.session) return null;
+    const { data, error } = await db
+      .from('daily_progress')
+      .select('data,updated_at')
+      .eq('user_id', state.session.user.id)
+      .maybeSingle();
+    if (error) { state.lastError = error.message; return null; }
+    return data && data.data ? data.data : null;
+  }
+
+  async function pushDaily(value) {
+    const db = sb();
+    if (!db || !state.session) return false;
+    const { error } = await db
+      .from('daily_progress')
+      .upsert({
+        user_id: state.session.user.id,
+        data: value,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'user_id' });
+    if (error) { state.lastError = error.message; return false; }
+    return true;
+  }
+
+  /* Called by the Daily VARC module whenever it changes its own state. Local
+     write happens immediately so the app never blocks on the network; the
+     remote write follows and is safe to repeat. */
+  let pushTimer = null;
+  function saveDaily(value) {
+    writeDaily(value);
+    if (!isSignedIn()) return Promise.resolve(false);
+    clearTimeout(pushTimer);
+    return new Promise(resolve => {
+      pushTimer = setTimeout(async () => {
+        const ok = await pushDaily(value);
+        resolve(ok);
+        emit();
+      }, 400);
+    });
+  }
+
   function mergeById(...lists) {
     const seen = new Map();
     for (const list of lists) {
@@ -295,6 +405,114 @@
     return { ok: true };
   }
 
+  /* ---------------------------------------------------------------------
+     Email + password. This is the method that works with no extra setup:
+     OAuth providers need a client id and secret registered with Google,
+     GitHub or Meta before those buttons can do anything, so password
+     sign-in is what a new project can actually use on day one.
+     --------------------------------------------------------------------- */
+
+  /* Supabase returns its own wording; these are the ones a student can act on. */
+  function friendlyAuthError(message) {
+    const m = (message || '').toLowerCase();
+    if (m.includes('invalid login credentials')) return 'That email and password do not match an account.';
+    if (m.includes('email not confirmed')) return 'Please confirm your email address before signing in.';
+    if (m.includes('user already registered')) return 'An account with that email already exists. Sign in instead.';
+    if (m.includes('password should be at least')) return 'Your password is too short. Use at least 8 characters.';
+    if (m.includes('password') && m.includes('weak')) return 'That password is too common. Choose something harder to guess.';
+    if (m.includes('unable to validate email') || m.includes('invalid email')) return 'That does not look like a valid email address.';
+    if (m.includes('rate limit') || m.includes('too many')) return 'Too many attempts. Please wait a minute and try again.';
+    if (m.includes('signups not allowed') || m.includes('signup is disabled')) return 'New sign-ups are closed on this project.';
+    if (m.includes('failed to fetch') || m.includes('networkerror')) return 'Could not reach the server. Check your connection and try again.';
+    return message || 'Something went wrong. Please try again.';
+  }
+
+  /* Validated on the client so a student gets an answer without a round trip;
+     the server enforces the same rules, so this is convenience, not security. */
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function validateEmail(email) {
+    const value = (email || '').trim();
+    if (!value) return 'Enter your email address.';
+    if (!EMAIL_RE.test(value)) return 'Enter a valid email address, like you@example.com.';
+    if (value.length > 254) return 'That email address is too long.';
+    return '';
+  }
+  function validatePassword(password, { withConfirm } = {}) {
+    const value = password || '';
+    if (!value) return 'Enter a password.';
+    if (value.length < 8) return 'Use at least 8 characters.';
+    if (value.length > 72) return 'Use 72 characters or fewer.';
+    if (withConfirm !== undefined && value !== withConfirm) return 'The two passwords do not match.';
+    return '';
+  }
+
+  function requireClient() {
+    const db = sb();
+    if (!db) {
+      state.lastError = 'Accounts are not configured in this build.';
+      return null;
+    }
+    return db;
+  }
+
+  async function signUpWithPassword(email, password) {
+    const db = requireClient();
+    if (!db) return { ok: false, error: state.lastError };
+    const emailError = validateEmail(email);
+    if (emailError) return { ok: false, error: emailError, field: 'email' };
+    const passwordError = validatePassword(password);
+    if (passwordError) return { ok: false, error: passwordError, field: 'password' };
+    const { data, error } = await db.auth.signUp({
+      email: email.trim().toLowerCase(),
+      password,
+      options: { emailRedirectTo: window.location.origin + window.location.pathname }
+    });
+    if (error) {
+      state.lastError = friendlyAuthError(error.message);
+      return { ok: false, error: state.lastError };
+    }
+    // With confirmation switched off Supabase returns a live session straight
+    // away; with it switched on it returns a user and no session.
+    if (data && data.session) {
+      await adoptSession(data.session);
+      return { ok: true, signedIn: true };
+    }
+    return { ok: true, signedIn: false, needsConfirmation: true };
+  }
+
+  async function signInWithPassword(email, password) {
+    const db = requireClient();
+    if (!db) return { ok: false, error: state.lastError };
+    const emailError = validateEmail(email);
+    if (emailError) return { ok: false, error: emailError, field: 'email' };
+    if (!password) return { ok: false, error: 'Enter your password.', field: 'password' };
+    const { data, error } = await db.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password
+    });
+    if (error) {
+      state.lastError = friendlyAuthError(error.message);
+      return { ok: false, error: state.lastError };
+    }
+    if (data && data.session) await adoptSession(data.session);
+    return { ok: true, signedIn: true };
+  }
+
+  async function resetPassword(email) {
+    const db = requireClient();
+    if (!db) return { ok: false, error: state.lastError };
+    const emailError = validateEmail(email);
+    if (emailError) return { ok: false, error: emailError, field: 'email' };
+    const { error } = await db.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+    if (error) {
+      state.lastError = friendlyAuthError(error.message);
+      return { ok: false, error: state.lastError };
+    }
+    return { ok: true };
+  }
+
   async function signOut() {
     const db = sb();
     if (db) await db.auth.signOut();
@@ -335,6 +553,16 @@
     state.attempts = merged;
     if (guestRows.length) store.remove(guestKey());
     if (merged.length) await pushRemote(merged);
+
+    // Daily VARC progress travels the same way: whatever is on this device
+    // (guest or from a previous session) is merged with the account's copy and
+    // the result is written to both. Nothing a student earned is dropped.
+    const localDaily = readDaily();
+    const remoteDaily = await pullDaily();
+    const mergedDaily = mergeDaily(localDaily, remoteDaily);
+    writeDaily(mergedDaily);
+    await pushDaily(mergedDaily);
+    state.daily = mergedDaily;
     emit();
   }
 
@@ -395,15 +623,29 @@
     };
   }
 
+  /* Reload whatever the account holds. Used when the page is restored from a
+     background tab, where the session may have been refreshed underneath us. */
+  async function refresh() {
+    const db = sb();
+    if (!db) return snapshot();
+    const { data } = await db.auth.getSession();
+    if (data && data.session) await adoptSession(data.session);
+    return snapshot();
+  }
+
   window.ORBIT_AUTH = {
     init, subscribe, snapshot,
     isSignedIn, canStart, recordAttempt, summary,
     signInWithProvider, signInWithEmail, signOut,
+    signUpWithPassword, signInWithPassword, resetPassword,
+    validateEmail, validatePassword, friendlyAuthError,
+    daily: { read: readDaily, save: saveDaily },
     displayName, avatarUrl, shortLabel,
     GUEST_LIMITS, LOCAL_PREFIX, GUEST_PREFIX,
     get attempts() { return state.attempts; },
     get mode() { return state.mode; },
     get ready() { return state.ready; },
-    get configured() { return state.configured; }
+    get configured() { return state.configured; },
+    refresh,
   };
 })();

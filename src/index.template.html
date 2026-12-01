@@ -240,11 +240,34 @@
 
     <div class="auth-divider" id="auth-divider"><span>or use your email</span></div>
 
+    <!-- Email + password. Works with no extra setup, unlike the OAuth buttons
+         above, which need a client id and secret registered with each provider
+         before they can complete a sign-in. -->
+    <div class="auth-mode" id="auth-mode" role="tablist" aria-label="Sign in or create an account">
+      <button type="button" class="auth-mode-tab is-active" id="auth-mode-signin" role="tab" aria-selected="true">Sign in</button>
+      <button type="button" class="auth-mode-tab" id="auth-mode-signup" role="tab" aria-selected="false">Create account</button>
+    </div>
+
     <form class="auth-email" id="auth-email-form" novalidate>
       <label class="field-label" for="auth-email">Email address</label>
       <input type="email" id="auth-email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
       <p class="form-error" id="auth-email-error" role="alert"></p>
-      <button type="submit" class="solid-button auth-submit" id="auth-email-submit">Email me a sign-in link <svg class="icon"><use href="#i-arrow"/></svg></button>
+
+      <label class="field-label" for="auth-password">Password</label>
+      <div class="auth-password-row">
+        <input type="password" id="auth-password" name="password" autocomplete="current-password" placeholder="At least 8 characters" required>
+        <button type="button" class="auth-reveal" id="auth-password-reveal" aria-label="Show password">Show</button>
+      </div>
+      <p class="form-error" id="auth-password-error" role="alert"></p>
+
+      <div class="auth-confirm" id="auth-confirm-wrap" hidden>
+        <label class="field-label" for="auth-password-confirm">Confirm password</label>
+        <input type="password" id="auth-password-confirm" name="password-confirm" autocomplete="new-password" placeholder="Type it again">
+        <p class="form-error" id="auth-confirm-error" role="alert"></p>
+      </div>
+
+      <button type="submit" class="solid-button auth-submit" id="auth-email-submit">Sign in <svg class="icon"><use href="#i-arrow"/></svg></button>
+      <button type="button" class="inline-link auth-forgot" id="auth-forgot">Forgot your password?</button>
     </form>
 
     <div class="auth-notice" id="auth-notice" hidden></div>
