@@ -70,6 +70,12 @@ var supabase = { createClient: function () {
 
 const results = [];
 const check = (name, ok, detail) => results.push({ name, ok, detail });
+
+/* The element must be hidden the way a student experiences it, which is
+   computedly, not merely by attribute. Checking `.hidden` alone is what let a
+   stylesheet rule (`display:grid` on the class) defeat the attribute in the real
+   browser while this probe stayed green. */
+const isGone = (w, node) => !!node && w.getComputedStyle(node).display === 'none';
 const ready = async (w) => {
   for (let i = 0; i < 80 && !(w.ORBIT_AUTH && w.ORBIT_AUTH.snapshot().ready); i += 1) await sleep(25);
 };
@@ -102,13 +108,21 @@ const ready = async (w) => {
     check('the account panel opens', dialog.open === true);
     check('it says you are signed in', /signed in/i.test(d.querySelector('#auth-title').textContent));
     check('no Google or GitHub buttons are offered',
-      d.querySelector('#auth-providers').hidden === true);
+      isGone(w, d.querySelector('#auth-providers')));
+    check('no "or use your email" divider is offered',
+      isGone(w, d.querySelector('#auth-divider')));
     check('no email sign-in form is offered',
-      d.querySelector('#auth-email-form').hidden === true);
+      isGone(w, d.querySelector('#auth-email-form')));
     check('no sign-in tab switcher is offered',
-      d.querySelector('#auth-mode').hidden === true);
+      isGone(w, d.querySelector('#auth-mode')));
+    check('no sign-in button is offered',
+      isGone(w, d.querySelector('#auth-email-submit')));
     check('the reset form is not on screen',
-      d.querySelector('#auth-setform').hidden === true);
+      isGone(w, d.querySelector('#auth-setform')));
+    check('the signed-in panel is actually visible',
+      !isGone(w, d.querySelector('#auth-signedin')));
+    check('the profile is actually visible',
+      !isGone(w, d.querySelector('#profile-stats')));
     check('the profile shows numbers', d.querySelectorAll('.profile-stat').length === 4,
       String(d.querySelectorAll('.profile-stat').length));
     check('the streak is stated in words',
@@ -168,6 +182,20 @@ const ready = async (w) => {
     check('a brand-new account is told how to start a streak',
       /no streak yet|start/i.test(w.document.querySelector('#profile-streak').textContent),
       w.document.querySelector('#profile-streak').textContent);
+    dom.window.close();
+  }
+
+  /* ---------------- 5. `hidden` always means hidden ---------------------- */
+  {
+    const dom = boot({ signedIn: true });
+    const w = dom.window, d = w.document;
+    await ready(w);
+    await sleep(150);
+    const painted = Array.from(d.querySelectorAll('[hidden]'))
+      .filter((el) => w.getComputedStyle(el).display !== 'none')
+      .map((el) => el.id || el.className);
+    check('every element marked hidden is computed display:none',
+      painted.length === 0, painted.join(', '));
     dom.window.close();
   }
 
