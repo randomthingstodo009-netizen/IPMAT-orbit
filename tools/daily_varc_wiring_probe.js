@@ -24,7 +24,32 @@ function check(name, ok, detail) {
   failures.push(name + (detail !== undefined ? '  ->  ' + detail : ''));
 }
 
-const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+
+/* Starting a track needs an account now — that is the whole point of the gate —
+   so this probe boots signed in and then walks the screens. What a signed-out
+   visitor gets instead is asserted at the end of this file. */
+const s0 = html.indexOf('<script>var supabase=');
+const e0 = html.indexOf('</script>', s0) + '</script>'.length;
+if (s0 < 0) throw new Error('vendored client block not found');
+html = html.slice(0, s0) + `<script>
+var supabase = { createClient: function () {
+  var s = { access_token: 't', refresh_token: 'r',
+    user: { id: 'u1', email: 'probe@example.test', user_metadata: { user_name: 'probe' },
+            app_metadata: { provider: 'email', providers: ['email'] } } };
+  return { auth: new Proxy({}, { get: function (t, k) {
+      if (k === 'getSession') return async () => ({ data: { session: s } });
+      if (k === 'onAuthStateChange') return () => ({ data: { subscription: { unsubscribe: function () {} } } });
+      if (k === 'getUser') return async () => ({ data: { user: s.user }, error: null });
+      return async () => ({ data: {}, error: null });
+    } }),
+    from: function () { return { select: function () { return this; }, eq: function () { return this; },
+      order: function () { return this; }, limit: function () { return this; },
+      maybeSingle: async () => ({ data: null, error: null }), upsert: async () => ({ error: null }),
+      then: function (r) { return Promise.resolve({ data: [], error: null }).then(r); } }; } };
+} };
+</script>` + html.slice(e0);
+
 const errors = [];
 
 const dom = new JSDOM(html, {
@@ -39,6 +64,7 @@ const dom = new JSDOM(html, {
     window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
     window.HTMLDialogElement.prototype.close = function () { this.open = false; };
     window.scrollTo = () => {};
+    window.fetch = async () => ({ ok: true, status: 200, json: async () => ({}), text: async () => '' });
   }
 });
 
@@ -59,6 +85,14 @@ function safeClick(node) {
     return err.message;
   }
 }
+
+async function main() {
+  // The session is read asynchronously; click only once the app knows who it is.
+  for (let i = 0; i < 60 && !win.ORBIT_AUTH.snapshot().ready; i += 1) {
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  check('the probe is signed in before it starts a track',
+    win.ORBIT_AUTH.isSignedIn() === true, win.ORBIT_AUTH.snapshot().mode);
 
 // ---------------------------------------------------------------- entry
 const entry = $('[data-mode="daily"][data-subject="VARC"]');
@@ -135,8 +169,14 @@ if (sheet) {
 }
 check('no uncaught error in the study sheet', errors.length === 0, errors.join(' | '));
 
-// ---------------------------------------------------------------- report
-console.log(`Daily VARC wiring probe — ${passed}/${passed + failures.length} checks passed`);
-failures.forEach((f) => console.log('  FAIL  ' + f));
-win.close();
-process.exit(failures.length ? 1 : 0);
+  // -------------------------------------------------------------- report
+  console.log(`Daily VARC wiring probe — ${passed}/${passed + failures.length} checks passed`);
+  failures.forEach((f) => console.log('  FAIL  ' + f));
+  win.close();
+  process.exit(failures.length ? 1 : 0);
+}
+
+main().catch((err) => {
+  console.log('PROBE ERROR: ' + (err && err.message));
+  process.exit(1);
+});

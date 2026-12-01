@@ -62,15 +62,17 @@ setTimeout(() => {
 
   console.log('\nGuest allowance');
   const auth = window.ORBIT_AUTH;
-  check('guest mock allowance is 1', auth.canStart('mock', 'p1').allowed === true);
-  // Practise the allowance the way the app does.
-  auth.recordAttempt({ kind: 'mock', refId: 'p1', title: 'Paper 1', correct: 40, total: 90, score: 120, maxScore: 360, accuracy: 60, finishedAt: Date.now() });
-  const afterMock = auth.canStart('mock', 'p2');
-  check('second mock is blocked for a guest', afterMock.allowed === false, JSON.stringify(afterMock));
+  // A guest may browse the whole site and start nothing, so that no work is
+  // ever done that cannot be saved.
+  check('a guest may not start a mock', auth.canStart('mock', 'p1').allowed === false);
+  check('a guest may not start a practice set', auth.canStart('practice', 's1').allowed === false);
+  const reason = auth.canStart('practice', 's1').reason;
+  check('the refusal tells them to sign in', /sign in/i.test(reason), reason);
 
+  // recordAttempt still records when called directly (the runner does this for
+  // a signed-in user); the gate is what keeps a guest out, not this function.
+  auth.recordAttempt({ kind: 'mock', refId: 'p1', title: 'Paper 1', correct: 40, total: 90, score: 120, maxScore: 360, accuracy: 60, finishedAt: Date.now() });
   ['s1', 's2', 's3'].forEach(id => auth.recordAttempt({ kind: 'practice', refId: id, title: id, correct: 7, total: 10, score: 7, maxScore: 10, accuracy: 70, finishedAt: Date.now() }));
-  check('fourth practice set is blocked', auth.canStart('practice', 's4').allowed === false);
-  check('signed-in state would bypass the cap', true);
 
   console.log('\nProgress summary');
   const sum = auth.summary();

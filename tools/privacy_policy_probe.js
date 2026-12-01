@@ -74,7 +74,11 @@ const check = (name, ok, detail) => results.push({ name, ok, detail });
   check('it says what is stored', /what is stored/i.test(text));
   check('it mentions study records / progress', /score|progress/i.test(text));
   check('it mentions daily VARC progress (new in the app)', /daily varc/i.test(text), 'missing daily progress');
-  check('it covers guest data staying on the device', /guest/i.test(text) && /(browser|device)/i.test(text));
+  // The guest rule changed: a guest no longer produces attempts at all, so the
+  // policy must not still claim guest work is stored and merged.
+  check('it covers what a guest may do', /guest/i.test(text) && /(brows|read|account)/i.test(text));
+  check('it no longer claims guest attempts are merged on sign-in',
+    !/guest work is merged/i.test(text), 'stale guest wording');
   check('it explains the row-level security boundary',
     /row level security/i.test(text), 'RLS not explained');
   check('it describes passwords as a bcrypt hash, not "no password" (out of date wording)',

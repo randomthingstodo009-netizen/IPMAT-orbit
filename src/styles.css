@@ -3131,3 +3131,14 @@ body.mx-no-scroll { overflow: hidden; }
   overflow: auto;
 }
 .auth-diag-toggle { font-size: 12px; opacity: 0.75; margin-top: 4px; }
+
+/* Under "Continue as guest": one line saying what a guest can do, so the gate
+   on an attempt reads as a reminder rather than a surprise. */
+.auth-guest-note {
+  margin: 0.5rem auto 0;
+  max-width: 34ch;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #9aa28f;
+}

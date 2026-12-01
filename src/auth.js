@@ -31,8 +31,11 @@
 
   const configured = /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(SUPABASE_URL) && SUPABASE_KEY.length > 20;
 
-  /* What a guest may do before being asked to sign in. */
-  const GUEST_LIMITS = Object.freeze({ mocks: 1, practiceSets: 3, history: 0 });
+  /* What a guest may do before being asked to sign in.
+     Zero: a guest may browse the whole site — lessons, topic lists, charts,
+     study sheets — but any attempt that produces a score requires an account.
+     Nothing is recorded for a guest, so nothing can be lost by signing in. */
+  const GUEST_LIMITS = Object.freeze({ mocks: 0, practiceSets: 0, history: 0 });
 
   const LOCAL_PREFIX = 'orbit.';        // existing app keys (examDate, strategy…)
   const GUEST_PREFIX = 'orbit.guest.';  // guest-only progress
@@ -349,14 +352,14 @@
       if (used < GUEST_LIMITS.mocks) return { allowed: true, used, limit: GUEST_LIMITS.mocks, reason: '' };
       return {
         allowed: false, used, limit: GUEST_LIMITS.mocks,
-        reason: `Guest mode includes ${GUEST_LIMITS.mocks} full mock. Create a free account to unlock all 14 papers and keep your scores.`
+        reason: 'Sign in first to sit a mock paper. A free account keeps every score and unlocks all 14 papers.'
       };
     }
     const used = new Set(attempts.filter(a => a.kind === 'practice').map(a => a.refId)).size;
     if (used < GUEST_LIMITS.practiceSets) return { allowed: true, used, limit: GUEST_LIMITS.practiceSets, reason: '' };
     return {
       allowed: false, used, limit: GUEST_LIMITS.practiceSets,
-      reason: `Guest mode includes ${GUEST_LIMITS.practiceSets} practice sets. Create a free account to keep going and track your progress.`
+      reason: 'Sign in first to practise. A free account saves your answers and unlocks every set.'
     };
   }
 

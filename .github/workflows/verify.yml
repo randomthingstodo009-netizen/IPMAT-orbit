@@ -104,6 +104,10 @@ jobs:
       - name: The return URL survives until the client has read it
         run: node tools/oauth_url_probe.js
 
+      # The sign-in window on arrival, and what a guest may do once they close it.
+      - name: Sign-in prompt on arrival, and guest limits
+        run: node tools/arrival_prompt_probe.js
+
       # The privacy policy must match what the code actually does, and be reachable.
       - name: Privacy policy is accurate and reachable
         run: node tools/privacy_policy_probe.js
