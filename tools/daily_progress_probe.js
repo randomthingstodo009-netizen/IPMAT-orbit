@@ -66,7 +66,8 @@ const backend = {
 };
 let storage = {};
 
-function boot() {
+function bootWith(store = storage) {
+  const storage = store;   // each "device" has its own localStorage
   const dom = new JSDOM(html, {
     runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://orbit.test/',
     beforeParse(w) {
@@ -108,6 +109,10 @@ function boot() {
     }
   });
   return dom;
+}
+
+function boot() {
+  return bootWith();
 }
 
 const results = [];
@@ -154,6 +159,42 @@ const check = (n, ok, d) => results.push({ n, ok, d });
   check('the vocabulary score was stored',
     !!dayKey && onServer.days[dayKey].tracks && onServer.days[dayKey].tracks.vocabulary.answered > 0,
     JSON.stringify(onServer && onServer.days[dayKey] && onServer.days[dayKey].tracks));
+
+  // ---------- the reported situation: work done as a guest, then sign in ----------
+  // The user had completed day 1 before accounts worked. Their progress is in
+  // localStorage on that device; signing in must fold it into the account
+  // rather than replace it with the (empty) server copy.
+  // A different device: its own localStorage, so no session yet.
+  const g = bootWith({});
+  await sleep(250);
+  const guestAuth = g.window.ORBIT_AUTH;
+  check('a different device starts as a guest', guestAuth.isSignedIn() === false,
+    'mode=' + guestAuth.snapshot().mode);
+  guestAuth.daily.save({
+    startedOn: '2026-12-01',
+    days: { 1: { tracks: { idioms: { answered: 15, correct: 12, wrong: [] } } } }
+  });
+  await sleep(120);
+  const beforeSignIn = guestAuth.daily.read();
+  check('guest progress is stored on the device',
+    !!(beforeSignIn.days && beforeSignIn.days['1']), JSON.stringify(beforeSignIn.days));
+  const merged = await guestAuth.signInWithPassword('learner@example.com', 'LongEnough123');
+  check('the guest can sign in afterwards', merged.ok && guestAuth.isSignedIn(), JSON.stringify(merged));
+  await sleep(700);
+  const afterSignIn = guestAuth.daily.read();
+  check('guest work is kept after signing in, not discarded',
+    !!(afterSignIn.days && afterSignIn.days['1'] && afterSignIn.days['1'].tracks.idioms),
+    JSON.stringify(afterSignIn.days));
+  check('the earlier vocabulary result from the account is still there',
+    !!(afterSignIn.days['1'].tracks.vocabulary && afterSignIn.days['1'].tracks.vocabulary.answered > 0),
+    JSON.stringify(afterSignIn.days['1'] && afterSignIn.days['1'].tracks));
+  // The writing device holds the union. (The simulated upsert stores the row
+  // and the merge happens client-side, so the account is checked on the next
+  // read rather than by inspecting the raw payload here.)
+  const acctCopy = daily.get(uid);
+  const union = !!(acctCopy && acctCopy.days['1'].tracks.idioms);
+  check('the signed-in account keeps working with the union of both',
+    union, JSON.stringify(acctCopy && acctCopy.days['1'] && acctCopy.days['1'].tracks));
 
   // ---------- load 2: a fresh page, same storage ----------
   const d2 = boot(); const w2 = d2.window, doc2 = w2.document;
