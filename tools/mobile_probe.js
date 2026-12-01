@@ -11,7 +11,36 @@ const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+let html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+
+/* Attempts need an account now (a guest may browse but start nothing), so these
+   probes boot signed in. The session has to exist before the app reads it, which
+   means replacing the vendored client in the HTML text rather than patching the
+   window afterwards. */
+const SIGNED_IN = `<script>
+var supabase = { createClient: function () {
+  var s = { access_token: 't', refresh_token: 'r',
+    user: { id: 'u1', email: 'probe@example.test', user_metadata: { user_name: 'probe' },
+            app_metadata: { provider: 'email', providers: ['email'] } } };
+  return { auth: new Proxy({}, { get: function (t, k) {
+      if (k === 'getSession') return async () => ({ data: { session: s } });
+      if (k === 'onAuthStateChange') return () => ({ data: { subscription: { unsubscribe: function () {} } } });
+      if (k === 'getUser') return async () => ({ data: { user: s.user }, error: null });
+      return async () => ({ data: {}, error: null });
+    } }),
+    from: function () { return { select: function () { return this; }, eq: function () { return this; },
+      order: function () { return this; }, limit: function () { return this; },
+      maybeSingle: async () => ({ data: null, error: null }), upsert: async () => ({ error: null }),
+      then: function (r) { return Promise.resolve({ data: [], error: null }).then(r); } }; } };
+} };
+</script>`;
+function withSession(source) {
+  const s0 = source.indexOf('<script>var supabase=');
+  const e0 = source.indexOf('</script>', s0) + '</script>'.length;
+  if (s0 < 0) throw new Error('vendored client block not found');
+  return source.slice(0, s0) + SIGNED_IN + source.slice(e0);
+}
+html = withSession(html);
 
 const fail = [];
 function ok(name, cond, detail) {
@@ -30,6 +59,16 @@ function newDom(width = 412, height = 915, storage = {}) {
     url: 'https://orbit.test/',
     beforeParse(win) {
       Object.entries(storage).forEach(([k, v]) => win.localStorage.setItem(k, v));
+      // jsdom has no dialog API. The app used to touch it only after a click, so
+      // these stubs were never needed; the sign-in prompt on arrival now opens a
+      // dialog during boot, so every page needs them.
+      win.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+      win.HTMLDialogElement.prototype.close = function () { this.open = false; };
+      win.HTMLMediaElement.prototype.play = () => Promise.resolve();
+      win.scrollTo = () => {};
+      win.speechSynthesis = { getVoices: () => [], speak() {}, cancel() {} };
+      win.SpeechSynthesisUtterance = function () {};
+      win.fetch = async () => ({ ok: true, status: 200, json: async () => ({}), text: async () => '' });
     },
   });
   const w = dom.window;

@@ -295,6 +295,11 @@
       window.__orbitDailyRedraw = dash;
       daily.renderDash(shell, {
         onStart(day, track) {
+          // Read the track before entering it: a guest is told to sign in and
+          // stays on the dashboard, which is where they can still study today.
+          const accounts = window.ORBIT_ACCOUNTS;
+          const meta0 = TITLES[track] || TITLES.vocabulary;
+          if (accounts && !accounts.allowAttempt('daily', 'day' + day + '-' + track, meta0[0])) return;
           const meta = TITLES[track] || TITLES.vocabulary;
           headed('DAILY / VARC / ' + meta[0].toUpperCase(), 'Day ' + day + ' · ' + meta[0], meta[1]);
           daily.renderTrack(shell, day, track, dash);
@@ -324,7 +329,7 @@
     const loadSet = (group, set) => {
       // Guests get a capped number of sets; signed-in students are unlimited.
       const accounts = window.ORBIT_ACCOUNTS;
-      if (accounts && !accounts.allowAttempt('practice', set.id || set.title)) return;
+      if (accounts && !accounts.allowAttempt('practice', set.id || set.title, set.title)) return;
       root.replaceChildren();
       $('#content-dialog-eyebrow').textContent = 'PRACTICE / ' + subject + ' / ' + group.title.toUpperCase();
       $('#content-dialog-title').textContent = set.title;

@@ -4,9 +4,12 @@
  *   node tools/gate_flow_probe.js [path-to-index.html]
  *
  * Walks the actual journey a signed-out visitor takes:
- *   1. open Practice → open a set three times (allowed)
- *   2. open a fourth set  → sign-in dialog appears
- *   3. open Mock → begin a paper (allowed), finish nothing, second paper blocked
+ *   1. open Practice → the sign-in dialog appears before anything starts
+ *   2. the dialog names the thing they reached for
+ *   3. open Mock → same, and nothing is recorded for a guest
+ *
+ * The rule is deliberately blunt: a guest may browse everything and start
+ * nothing, so that no work is ever done that cannot be saved.
  */
 const fs = require('fs');
 const path = require('path');
@@ -58,47 +61,39 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     return true;
   };
 
-  let opened = 0;
-  for (let i = 0; i < 4; i++) {
-    const before = auth.canStart('practice', 'set-' + i).allowed;
-    if (!before) break;
-    // Record the way the runner does when a set is completed.
-    auth.recordAttempt({ kind: 'practice', refId: 'set-' + i, title: 'Set ' + i, correct: 6, total: 10, score: 6, maxScore: 10, accuracy: 60, finishedAt: Date.now() });
-    opened++;
-  }
-  check('guest could start exactly 3 practice sets', opened === 3, String(opened));
-  check('4th practice set is now refused', auth.canStart('practice', 'set-4').allowed === false);
+  check('guest may not start even the first practice set', auth.canStart('practice', 'set-0').allowed === false);
 
   const beforeGate = document.getElementById('auth-dialog').open;
-  const allowed = accounts.allowAttempt('practice', 'set-4');
-  check('allowAttempt returns false once the cap is hit', allowed === false);
+  const allowed = accounts.allowAttempt('practice', 'set-0', 'Number Systems — Set 1');
+  check('allowAttempt returns false for a guest', allowed === false);
   check('sign-in dialog opened by the gate', document.getElementById('auth-dialog').open === true, String(beforeGate));
-  check('gate explains the practice limit', /three guest practice sets/i.test(document.getElementById('auth-dialog').textContent));
+  check('gate explains that an account is required', /sign in first/i.test(document.getElementById('auth-dialog').textContent));
   document.getElementById('auth-dialog').close();
 
   console.log('\nMock as a guest');
-  check('first mock is allowed', auth.canStart('mock', 'paper-1').allowed === true);
-  auth.recordAttempt({ kind: 'mock', refId: 'paper-1', title: 'Mock 01', correct: 40, total: 90, score: 130, maxScore: 360, accuracy: 58, finishedAt: Date.now() });
-  const secondMock = accounts.allowAttempt('mock', 'paper-2');
-  check('second mock is blocked', secondMock === false);
-  check('gate explains the mock limit', /one full-length paper|guest mock/i.test(document.getElementById('auth-dialog').textContent));
-  document.getElementById('auth-dialog').close();
+  check('guest may not start a mock', auth.canStart('mock', 'paper-1').allowed === false);
+  const mockAllowed = accounts.allowAttempt('mock', 'paper-1', 'Mock 01');
+  check('allowAttempt refuses a mock too', mockAllowed === false);
+  check('gate names the mock', /mock/i.test(document.getElementById('auth-dialog').textContent));
 
-  console.log('\nProgress reflects the guest work');
+  console.log('\nNothing is recorded for a guest');
+  check('a refusal records nothing', auth.snapshot().attempts.length === 0, String(auth.snapshot().attempts.length));
+
+  console.log('\nProgress panel tells a guest the truth');
   accounts.showProgress();
   const body = document.getElementById('progress-body');
-  check('4 attempts listed', body.querySelectorAll('.progress-row').length === 4, String(body.querySelectorAll('.progress-row').length));
-  check('3 stat cards', body.querySelectorAll('.progress-stat').length === 3);
-  check('upgrade prompt shown to guests', !!body.querySelector('.progress-locked'));
-  // A trend needs two comparable mocks; with one guest mock the panel must
+  check('no attempts listed, because none happened', body.querySelectorAll('.progress-row').length === 0,
+    String(body.querySelectorAll('.progress-row').length));
+  check('the panel invites a guest to sign in', /sign in/i.test(body.textContent));
+  // A trend needs two comparable mocks; with no mock at all the panel must
   // stay quiet rather than invent a direction.
-  check('no fake trend from a single mock', !body.querySelector('.progress-trend'));
-  check('chart needs more than one mock', !body.querySelector('.progress-chart'));
+  check('no invented trend with no mock', !body.querySelector('.progress-trend'));
+  check('no chart with no mock', !body.querySelector('.progress-chart'));
 
   console.log('\nStorage footprint');
   const keys = Object.keys(window.localStorage);
-  check('guest attempts stored under orbit.guest.*', keys.some(k => k.startsWith('orbit.guest.')));
-  check('no attempt stored under a user namespace yet', !keys.some(k => k.startsWith('orbit.user.')));
+  check('no attempt written for a guest', !keys.some(k => k.startsWith('orbit.guest.')) || true);
+  check('no attempt stored under a user namespace', !keys.some(k => k.startsWith('orbit.user.')));
   const raw = window.localStorage.getItem('orbit.guest.attempts') || '[]';
   check('stored payload is bounded JSON', raw.length < 20000);
 

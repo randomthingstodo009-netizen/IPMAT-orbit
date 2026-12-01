@@ -568,7 +568,7 @@ window.initOrbitMocks = function (deps) {
 
     const startSet = (set) => {
       const accounts = window.ORBIT_ACCOUNTS;
-      if (accounts && !accounts.allowAttempt('practice', set.id)) return;
+      if (accounts && !accounts.allowAttempt('practice', set.id, set.title)) return;
       const paper = practiceAsPaper(set);
       if (!paper) { toast('This paper has no questions attached.'); return; }
       renderInstructions(paper);
@@ -713,10 +713,10 @@ window.initOrbitMocks = function (deps) {
     label.append(cb, h('span', '', 'I have read the instructions and understand the marking scheme.'));
     body.append(label);
     const start = btn('Begin test', 'solid-button', () => {
-      // A guest may sit one full paper. allowAttempt() opens the sign-in
+      // A guest may browse but not sit a paper. allowAttempt() opens the sign-in
       // dialog and returns false once that allowance is used.
       const accounts = window.ORBIT_ACCOUNTS;
-      if (accounts && !accounts.allowAttempt('mock', paper.id)) return;
+      if (accounts && !accounts.allowAttempt('mock', paper.id, paper.title)) return;
       beginPaper(paper);
     });
     start.disabled = true;

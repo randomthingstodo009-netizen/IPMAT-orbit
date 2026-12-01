@@ -12,7 +12,32 @@ const path = require('path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const file = process.argv[2] || path.join(__dirname, '..', 'index.html');
-const html = fs.readFileSync(file, 'utf8');
+let html = fs.readFileSync(file, 'utf8');
+
+/* Starting a paper needs an account now — a guest may browse but start nothing —
+   so the smoke test boots signed in. The session must exist before the app reads
+   it, which means replacing the vendored client in the HTML text. */
+const SIGNED_IN = `<script>
+var supabase = { createClient: function () {
+  var s = { access_token: 't', refresh_token: 'r',
+    user: { id: 'u1', email: 'probe@example.test', user_metadata: { user_name: 'probe' },
+            app_metadata: { provider: 'email', providers: ['email'] } } };
+  return { auth: new Proxy({}, { get: function (t, k) {
+      if (k === 'getSession') return async () => ({ data: { session: s } });
+      if (k === 'onAuthStateChange') return () => ({ data: { subscription: { unsubscribe: function () {} } } });
+      if (k === 'getUser') return async () => ({ data: { user: s.user }, error: null });
+      return async () => ({ data: {}, error: null });
+    } }),
+    from: function () { return { select: function () { return this; }, eq: function () { return this; },
+      order: function () { return this; }, limit: function () { return this; },
+      maybeSingle: async () => ({ data: null, error: null }), upsert: async () => ({ error: null }),
+      then: function (r) { return Promise.resolve({ data: [], error: null }).then(r); } }; } };
+} };
+</script>`;
+const s0 = html.indexOf('<script>var supabase=');
+const e0 = html.indexOf('</script>', s0) + '</script>'.length;
+if (s0 < 0) throw new Error('vendored client block not found');
+html = html.slice(0, s0) + SIGNED_IN + html.slice(e0);
 
 const problems = [];
 const vc = new VirtualConsole();

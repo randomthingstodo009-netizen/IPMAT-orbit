@@ -41,8 +41,20 @@
 
   function openDialog(dialog) {
     if (!dialog) return;
-    $$('dialog[open]').forEach(d => d.close());
-    dialog.showModal();
+    $$('dialog[open]').forEach(d => {
+      if (typeof d.close === 'function') d.close();
+      else d.removeAttribute('open');
+    });
+    // showModal is missing on browsers without dialog support, and in any test
+    // harness that does not stub it. Skipping the call would silently leave the
+    // dialog closed; falling back to the attribute keeps it on screen, which is
+    // the behaviour that matters. The prompt shown on arrival made this the
+    // first thing to run on a page load, so it can no longer be assumed away.
+    if (typeof dialog.showModal === 'function') {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
     dialog.scrollTop = 0;
     document.body.style.overflow = 'hidden';
   }
@@ -139,8 +151,7 @@
     if (!auth.configured) {
       setNotice(
         'Accounts aren’t switched on in this build, so sign-in is unavailable. ' +
-        'Everything you do still works offline and is kept on this device. ' +
-        'Try one mock and three practice sets as a guest in the meantime.',
+        'This copy keeps everything on your own device, and nothing needs an account to work.',
         false
       );
       providers.forEach(btn => { btn.disabled = true; });
@@ -424,6 +435,10 @@
 
   $('#auth-continue-guest').addEventListener('click', () => {
     $('#auth-dialog').close();
+    try { sessionStorage.setItem(GUEST_PROMPT_KEY, '1'); } catch {}
+    // Say once, in passing, what a guest can and cannot do — so the gate later
+    // is a reminder rather than a surprise.
+    toast('Browsing as a guest. Looking around is open; sitting a paper needs an account.');
   });
 
   /* ---------------------------------------------------------------------
@@ -446,13 +461,28 @@
     $('#progress-title').textContent = signedIn ? 'Your progress' : 'Guest progress';
     $('#progress-subtitle').textContent = signedIn
       ? 'Every mock and practice set, saved to your account.'
-      : 'This browser only. Create an account to keep it for good.';
+      : 'Sign in to start recording progress.';
 
     if (!auth.attempts.length) {
       const empty = node('div', 'progress-empty');
       empty.append(node('strong', '', 'Nothing recorded yet.'));
-      empty.append(node('p', '', 'Finish a mock or a practice set and it will appear here.'));
+      // A guest cannot finish anything, so do not tell them to. The empty
+      // state is the natural place to explain what an account is for.
+      empty.append(node('p', '', signedIn
+        ? 'Finish a mock or a practice set and it will appear here.'
+        : 'A guest can look around the whole site. Sign in and every mock and practice set you finish is recorded here and kept across devices.'));
       body.append(empty);
+      if (!signedIn) {
+        const cta = node('div', 'dialog-actions');
+        const signInBtn = node('button', 'solid-button', 'Sign in to start');
+        signInBtn.type = 'button';
+        signInBtn.addEventListener('click', () => {
+          $('#progress-dialog').close();
+          showAuth();
+        });
+        cta.append(signInBtn);
+        empty.append(cta);
+      }
       openDialog($('#progress-dialog'));
       return;
     }
@@ -591,49 +621,90 @@
   });
   $('#account-button').addEventListener('click', showAuth);
 
+  /* ---------------------------------------------------------------------
+     The sign-in window on arrival
+
+     A signed-out visitor sees the sign-in window once when the page loads,
+     and again each time they reload while still a guest — which is what
+     "until they have signed in" means in practice, and it is harmless
+     because the same window holds Continue as guest.
+
+     It does NOT reopen during a visit: a guest who takes a wrong turn three
+     screens deep gets a toast and the gate on the action they tried, not a
+     modal thrown in front of what they were reading. Re-opening on demand
+     would also fight showGate() while a prompt is already on screen.
+     --------------------------------------------------------------------- */
+
+  const GUEST_PROMPT_KEY = 'orbit.guest.promptSeen';
+
+  function shouldPromptOnLoad() {
+    if (!auth.snapshot().ready) return false;          // storage not read yet
+    if (auth.isSignedIn()) return false;               // already has an account
+    if (auth.isRecoveryPending()) return false;        // returning from a reset link
+    try {
+      // New session (new tab): show it again. Same tab, already asked: leave it.
+      if (sessionStorage.getItem(GUEST_PROMPT_KEY)) return false;
+      sessionStorage.setItem(GUEST_PROMPT_KEY, '1');
+    } catch {
+      // No sessionStorage (private mode, old browser): prompt, it is the default.
+    }
+    return true;
+  }
+
+  function promptGuestOnLoad() {
+    if (!shouldPromptOnLoad()) return;
+    $('#auth-title').textContent = 'Sign in to Orbit';
+    $('#auth-sub').textContent = 'Signing in saves your progress, keeps your streak, and lets you carry on from any device. You can look around first if you like — some things need an account before they start.';
+    openDialog($('#auth-dialog'));
+  }
+
   auth.subscribe(paint);
 
   /* ---------------------------------------------------------------------
      Guest gating — used by app.js and mocks.js
      --------------------------------------------------------------------- */
 
+  /* A guest may look at everything and start nothing. The prompt names the
+     exact thing they reached for, so it reads as a reason rather than a wall. */
   const GATE_COPY = {
     mock: {
-      eyebrow: 'ONE MOCK, ON THE HOUSE',
-      title: 'That’s your guest mock.',
-      body: 'Guest mode includes one full-length paper. Create a free account to unlock all 14 mocks, keep every score, and watch your improvement over time.'
+      titleWith: 'Sign in to sit “%s”',
+      title: 'Sign in to sit this mock',
+      body: 'This is a full-length paper and every score is kept against an account, so we know whose it is. Signing in also unlocks all 14 mocks and lets you compare attempts over time.'
     },
     practice: {
-      eyebrow: 'NICE WORK SO FAR',
-      title: 'That’s three guest sets.',
-      body: 'You’ve used your three guest practice sets. Create a free account to open all 80 sets — 1,893 questions — and keep your streaks and accuracy.'
+      titleWith: 'Sign in to start “%s”',
+      title: 'Sign in to start this set',
+      body: 'Answers are saved so you can pick up where you left off and see what you got wrong. A free account opens every practice set and keeps your accuracy across devices.'
+    },
+    daily: {
+      titleWith: 'Sign in to start “%s”',
+      title: 'Sign in to start this track',
+      body: 'Daily VARC remembers the day you are on and how you did in each track. That record needs an account, so sign in to begin — your streak starts today and continues tomorrow.'
     }
   };
 
-  function showGate(kind, reason) {
+  function showGate(kind, reason, label) {
     const copy = GATE_COPY[kind] || GATE_COPY.practice;
-    $('#auth-title').textContent = copy.title;
+    // Naming the thing they reached for is the difference between a reason and
+    // a wall: "Sign in to sit Mock 03" answers the question they just asked.
+    const shown = label ? copy.titleWith.replace('%s', label) : copy.title;
+    $('#auth-title').textContent = shown;
     $('#auth-sub').textContent = copy.body;
     renderAuthDialog();
     // renderAuthDialog resets the copy, so set it again afterwards.
-    $('#auth-title').textContent = copy.title;
+    $('#auth-title').textContent = shown;
     $('#auth-sub').textContent = copy.body;
     if (reason) setNotice(reason, false);
     openDialog($('#auth-dialog'));
   }
 
-  /* Returns true when the attempt may go ahead. */
-  function allowAttempt(kind, refId) {
+  /* Returns true when the attempt may go ahead. Signed-in users always may;
+     a guest never may, and is told which thing they reached for. */
+  function allowAttempt(kind, refId, label) {
     const verdict = auth.canStart(kind, refId);
-    if (verdict.allowed) {
-      if (!auth.isSignedIn() && verdict.used + 1 >= verdict.limit) {
-        toast(kind === 'mock'
-          ? 'This is your guest mock. Sign in next time to keep your scores.'
-          : 'That’s your last guest practice set. Sign in to keep going.');
-      }
-      return true;
-    }
-    showGate(kind, verdict.reason);
+    if (verdict.allowed) return true;
+    showGate(kind === 'daily' ? 'daily' : kind, verdict.reason, label);
     return false;
   }
 
@@ -646,8 +717,9 @@
       title: 'Terms of Use',
       sections: [
         ['Who we are', `${legal.productName || 'Orbit'} is a free study companion for IPMAT preparation. It is an independent project and is not affiliated with, endorsed by, or connected to any Indian Institute of Management or to the official IPMAT conducting body.`],
+        ['Accounts and guest access', 'You may browse the whole site without an account. Starting a mock paper, a practice set or a daily track requires an account, because a score that cannot be saved is worse than no score. Accounts are free.'],
         ['Using the site', 'You may use Orbit for your own personal exam preparation. Please do not attempt to copy the question bank for commercial use, scrape the site at volume, interfere with other students’ accounts, or try to access data that is not yours.'],
-        ['Your account', 'You are responsible for the sign-in method you choose (Google, GitHub, Facebook or an email link) and for keeping access to that account secure. You may stop using the service and ask for your account to be deleted at any time.'],
+        ['Your account', 'You are responsible for the sign-in method you choose (Google, GitHub, or an email and password) and for keeping access to that account secure. You may stop using the service and ask for your account to be deleted at any time.'],
         ['Practice scores are not predictions', 'Questions and mock papers are written to mirror the style and difficulty of the real exam, but they are original material. Percentile equivalents and any score comparisons are indicative only and are not a forecast of your actual result.'],
         ['Availability', 'Orbit is provided as-is, free of charge, without warranty. Features may change, and the service may be unavailable while it is being updated.'],
         ['Changes to these terms', 'If these terms change materially we will note it on this page. Continuing to use the site after a change means you accept the updated terms.']
@@ -662,7 +734,7 @@
         ['What is never asked for', 'No phone number, home address, date of birth, payment or card details, and no exam registration number or government identity number. Orbit has no advertising, no profiling, and no data resale. Your answers are not used to train models.'],
         ['Why it is stored', 'For one purpose: to show you your own progress and to carry it to another device when you sign in. Scores are used to draw your own history and nothing else.'],
         ['Who can read it', 'Only you. Every table in the database enforces Row Level Security, and the rule is enforced by the database, not by the page. A signed-in browser can read and write rows bearing its own user id and nothing else; the publishable key embedded in the page cannot be used to reach another student’s records.'],
-        ['Guest mode', 'If you use Orbit without an account, your attempts are kept in this browser’s local storage and never leave the device. If you later create an account or sign in, that guest work is merged into your account rather than discarded, and the guest copy is removed.'],
+        ['Guest mode', 'You can use Orbit without an account. As a guest you may read everything on the site — lessons, topic lists, study sheets and charts — but starting a mock, a practice set or a daily track needs a free account, so no attempt is ever recorded for a guest. Nothing is stored on your device for a guest except your own preferences, such as your exam date. If you later sign in, everything you do from then on is saved to the account.'],
         ['Passwords', 'If you sign in with email and password, your password is handled by Supabase Auth and stored only as a bcrypt hash — never in readable form, and never in this page. If you sign in with Google or GitHub, Orbit never sees the password for that account at all.'],
         ['Cookies and local storage', 'No advertising or analytics cookies are set. Browser storage is used for three things: keeping you signed in, remembering small preferences such as your exam date, and holding guest progress. Clearing site data signs you out and erases guest progress, but not anything saved to an account.'],
         ['Where the data lives', 'Account and progress data is stored in Supabase infrastructure in the Mumbai region (ap-south-1). Sign-in through Google or GitHub also involves those providers processing your authentication in their own systems under their own privacy policies.'],
@@ -827,6 +899,9 @@
       setNotice('Signing in did not complete. ' + returnError, true);
       return;
     }
+    // Nothing went wrong and nobody is signed in: this is someone arriving.
+    promptGuestOnLoad();
+
     // A friendly confirmation after returning from an OAuth redirect.
     if (auth.isSignedIn()) {
       const key = 'orbit.justSignedIn';

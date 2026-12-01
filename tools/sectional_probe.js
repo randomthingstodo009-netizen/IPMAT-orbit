@@ -10,8 +10,34 @@
  * Requires jsdom:  npm i --no-save jsdom   (dev-only, not needed to run the app)
  */
 const fs=require('fs');const path=require('path');const {JSDOM}=require('jsdom');
-const html=fs.readFileSync(process.argv[2]||path.join(__dirname,'..','index.html'),'utf8');
-const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.test/',pretendToBeVisual:true});
+let html=fs.readFileSync(process.argv[2]||path.join(__dirname,'..','index.html'),'utf8');
+// Attempts need an account now — a guest may browse but not start a paper —
+// so the probe boots as a signed-in user and tests the shelf, not the gate.
+// (tools/gate_flow_probe.js covers what a guest is refused.)
+const s0=html.indexOf('<script>var supabase=');
+const e0=html.indexOf('</script>',s0)+'</script>'.length;
+if(s0<0)throw new Error('vendored client block not found');
+const fake=`<script>
+var supabase={createClient:function(){var s={access_token:'t',refresh_token:'r',
+  user:{id:'u1',email:'probe@example.test',user_metadata:{user_name:'probe'},
+    app_metadata:{provider:'email',providers:['email']}}};
+ return {auth:new Proxy({},{get:function(t,k){
+   if(k==='getSession')return async()=>({data:{session:s}});
+   if(k==='onAuthStateChange')return()=>({data:{subscription:{unsubscribe:function(){}}}});
+   if(k==='getUser')return async()=>({data:{user:s.user},error:null});
+   return async()=>({data:{},error:null});}}),
+  from:function(){return {select:function(){return this;},eq:function(){return this;},
+   order:function(){return this;},limit:function(){return this;},
+   maybeSingle:async()=>({data:null,error:null}),upsert:async()=>({error:null}),
+   then:function(r){return Promise.resolve({data:[],error:null}).then(r);}};}};
+}};
+</script>`;
+html=html.slice(0,s0)+fake+html.slice(e0);
+const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.test/',pretendToBeVisual:true,
+ beforeParse(w){w.HTMLMediaElement.prototype.play=()=>Promise.resolve();
+  w.speechSynthesis={getVoices:()=>[],speak(){},cancel(){}};
+  w.SpeechSynthesisUtterance=function(){};
+  w.fetch=async()=>({ok:true,status:200,json:async()=>({}),text:async()=>''});}});
 const w=dom.window;
 w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};
 w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
