@@ -98,6 +98,11 @@ jobs:
       - name: Email + password auth works end to end
         run: node tools/auth_probe.js
 
+      # A provider can reject a sign-in. The page has to say why, instead of
+      # looking like a button that did nothing.
+      - name: OAuth failures explain themselves
+        run: node tools/oauth_errors_probe.js
+
       # The reported bug: progress was lost on refresh. This plays a track,
       # reloads the page and checks the account still holds the result.
       - name: Daily progress survives a reload and follows the account

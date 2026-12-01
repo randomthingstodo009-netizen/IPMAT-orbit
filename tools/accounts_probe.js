@@ -94,11 +94,14 @@ setTimeout(() => {
   window.ORBIT_ACCOUNTS.showAuth();
   const adlg = document.getElementById('auth-dialog');
   check('auth dialog opened', adlg.open === true);
-  check('three social providers offered', adlg.querySelectorAll('.auth-provider').length === 3);
+  // Google and GitHub only: Facebook needs app review before anyone but the
+  // owner can sign in, so it was removed at the user's request.
+  check('the two supported providers are offered', adlg.querySelectorAll('.auth-provider').length === 2);
+  check('no Facebook button', !adlg.querySelector('[data-provider="facebook"]'));
   const names = [...adlg.querySelectorAll('.auth-provider span:last-child')].map(n => n.textContent);
   check('Google offered', names.some(n => /Google/.test(n)));
   check('GitHub offered', names.some(n => /GitHub/.test(n)));
-  check('Facebook offered', names.some(n => /Facebook/.test(n)));
+  check('Facebook no longer offered', !names.some(n => /Facebook/.test(n)));
   check('no phone button (SMS not enabled)', !/phone|mobile number/i.test(adlg.querySelector('.auth-providers').textContent));
   check('email link path present', !!adlg.querySelector('#auth-email-form'));
   if (configured) {

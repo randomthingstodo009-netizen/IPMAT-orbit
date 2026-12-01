@@ -102,6 +102,19 @@
     providers.forEach(btn => { btn.disabled = false; });
     $('#auth-email-submit').disabled = false;
 
+    /* Mark any provider this browser has already proved is switched off. The
+       button stays visible (the design asked for all of them) but stops
+       pretending it can start a sign-in. */
+    providers.forEach(btn => {
+      const status = auth.providerStatus(btn.dataset.provider);
+      const label = btn.querySelector('span:last-child');
+      btn.classList.toggle('is-unavailable', !!(status && status.available === false));
+      if (status && status.available === false && label) {
+        btn.title = status.error;
+        btn.setAttribute('aria-describedby', 'auth-notice');
+      }
+    });
+
     if (!auth.configured) {
       setNotice(
         'Accounts aren’t switched on in this build, so sign-in is unavailable. ' +
@@ -127,19 +140,29 @@
     openDialog($('#auth-dialog'));
   }
 
+  const providerName = {
+    google: 'Google', github: 'GitHub', facebook: 'Facebook',
+  };
+
   $$('[data-provider]').forEach(btn => {
     btn.addEventListener('click', async () => {
       const provider = btn.dataset.provider;
+      const name = providerName[provider] || provider;
+      const known = auth.providerStatus(provider);
+      if (known && known.available === false) {
+        setNotice(name + ' sign-in is not available. ' + known.error, true);
+        return;
+      }
       btn.disabled = true;
-      setNotice('Opening ' + provider + '…', false);
+      setNotice('Opening ' + name + '…', false);
       const res = await auth.signInWithProvider(provider);
       if (!res.ok) {
         btn.disabled = false;
-        setNotice(
-          'Could not start ' + provider + ' sign-in. ' + (res.error || '') +
-          ' This usually means the provider is not enabled for this project yet.',
-          true
-        );
+        setNotice('Could not sign in with ' + name + '. ' + (res.error || ''), true);
+        if (res.unavailable) {
+          btn.classList.add('is-unavailable');
+          btn.title = res.error;
+        }
       }
     });
   });
@@ -572,6 +595,14 @@
   paint();
   auth.init().then(() => {
     paint();
+    // A failed OAuth return: say why, and open the dialog on the message so the
+    // reason is not buried on a page that otherwise looks completely normal.
+    const returnError = auth.takeOAuthError();
+    if (returnError) {
+      showAuth();
+      setNotice('Signing in did not complete. ' + returnError, true);
+      return;
+    }
     // A friendly confirmation after returning from an OAuth redirect.
     if (auth.isSignedIn()) {
       const key = 'orbit.justSignedIn';

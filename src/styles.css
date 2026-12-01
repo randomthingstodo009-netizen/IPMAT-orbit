@@ -3105,3 +3105,11 @@ body.mx-no-scroll { overflow: hidden; }
 .auth-email .form-error[hidden]{display:none}
 .auth-email input:disabled{background:#f4f5ef;color:#9aa093;cursor:not-allowed}
 #auth-forgot[hidden]{display:none}
+
+/* A provider this browser has already proved is switched off. The button stays
+   visible — the design keeps all of them — but stops looking clickable, and its
+   tooltip carries the reason. */
+.auth-provider.is-unavailable {
+  opacity: 0.55;
+  border-style: dashed;
+}
