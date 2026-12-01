@@ -293,6 +293,19 @@
       <button type="button" class="inline-link" data-legal="privacy">Privacy Policy</button>.
       We store only your study progress and the details your sign-in provider shares.
     </p>
+    <!-- Support tool. Shows what the page is actually talking to and the raw
+         error code behind a friendly message, so a failure can be reported in
+         one line instead of a round of guesses. -->
+    <div class="auth-diag" id="auth-diag" hidden>
+      <pre class="auth-diag-out" id="auth-diag-out" tabindex="0"></pre>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-button" id="auth-diag-copy">Copy</button>
+        <button type="button" class="secondary-button" id="auth-diag-test">Test sign-in now</button>
+        <button type="button" class="secondary-button" id="auth-diag-close">Close</button>
+      </div>
+    </div>
+    <button type="button" class="inline-link auth-diag-toggle" id="auth-diag-toggle">Troubleshoot sign-in</button>
+
     <div class="auth-guest-row">
       <button type="button" class="text-button close-dialog" id="auth-continue-guest">Continue as guest <svg class="icon"><use href="#i-arrow"/></svg></button>
     </div>
