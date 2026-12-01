@@ -103,6 +103,12 @@ jobs:
       - name: OAuth failures explain themselves
         run: node tools/oauth_errors_probe.js
 
+      # "Forgot your password?" used to send a link that signed you in and never
+      # asked for a new password — the only way to give a password to an account
+      # first created through Google or GitHub.
+      - name: Password reset and setting a password
+        run: node tools/password_reset_probe.js
+
       # The reported bug: progress was lost on refresh. This plays a track,
       # reloads the page and checks the account still holds the result.
       - name: Daily progress survives a reload and follows the account

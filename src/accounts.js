@@ -78,7 +78,13 @@
   }
 
   function renderAuthDialog() {
+    const recovery = auth.isRecoveryPending();
     const signedIn = auth.isSignedIn();
+    if (recovery) {
+      showPasswordForm();
+      return;
+    }
+    $('#auth-setform').hidden = true;
     $('#auth-providers').hidden = signedIn;
     $('#auth-divider').hidden = signedIn;
     $('#auth-email-form').hidden = signedIn;
@@ -284,10 +290,88 @@
     const emailError = auth.validateEmail(email);
     if (emailError) { setFieldError('auth-email-error', emailError); $('#auth-email').focus(); return; }
     setNotice('Sending a reset link…', false);
-    const res = await auth.resetPassword(email);
-    setNotice(res.ok
-      ? 'If an account exists for that address, a reset link is on its way. Check your inbox.'
-      : 'Could not send the reset link. ' + (res.error || ''), !res.ok);
+    const res = await auth.sendPasswordReset(email);
+    if (res.ok) {
+      // Do not promise an email that cannot arrive: this project has no SMTP
+      // configured, so Supabase's built-in sender is best effort and often
+      // refuses. Saying so is more useful than a hopeful message that leads
+      // to an empty inbox and another round of confusion.
+      setNotice('If an account exists for that address, a reset link has been sent. '
+        + 'If nothing arrives within a minute, email delivery is not set up on this project — '
+        + 'use the same provider you signed up with, or ask for an admin reset.', false);
+    } else {
+      setNotice('Could not send the reset link. ' + (res.error || ''), true);
+    }
+  });
+
+  /* ---------------------------------------------------------------------
+     Returning from a reset link: ask for a new password.
+
+     This is the only way to give a password to an account that was first
+     created through Google or GitHub — Supabase will not add one any other
+     way. It used to be a dead end: the link signed you in and asked for
+     nothing.
+     --------------------------------------------------------------------- */
+
+  function showPasswordForm() {
+    $('#auth-setform').hidden = false;
+    $('#auth-email-form').hidden = true;
+    $('#auth-mode').hidden = true;
+    $('#auth-providers').hidden = true;
+    $('#auth-divider').hidden = true;
+    $('#auth-forgot').hidden = true;
+    $('#auth-title').textContent = 'Choose a new password';
+    $('#auth-sub').textContent = 'You’re verified. Pick a password and you can sign in with it from now on.';
+    setNotice('');
+    const field = $('#auth-new-password');
+    if (field) field.focus();
+  }
+
+  $('#auth-new-reveal').addEventListener('click', () => {
+    const input = $('#auth-new-password');
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    $('#auth-new-reveal').textContent = showing ? 'Show' : 'Hide';
+  });
+
+  $('#auth-setform').addEventListener('submit', async event => {
+    event.preventDefault();
+    const password = $('#auth-new-password').value;
+    const confirm = $('#auth-new-confirm').value;
+    const field = $('#auth-new-error');
+    const confirmField = $('#auth-new-confirm-error');
+    field.textContent = ''; confirmField.textContent = '';
+
+    const problem = auth.validatePassword(password, { withConfirm: confirm });
+    if (problem) {
+      const target = problem.includes('match') ? confirmField : field;
+      target.textContent = problem;
+      (problem.includes('match') ? $('#auth-new-confirm') : $('#auth-new-password')).focus();
+      return;
+    }
+
+    const submit = $('#auth-new-submit');
+    submit.disabled = true;
+    const label = submit.textContent;
+    submit.textContent = 'Saving…';
+    const res = await auth.updatePassword(password);
+    submit.disabled = false;
+    submit.textContent = label;
+
+    if (!res.ok) {
+      if (res.field === 'password') field.textContent = res.error;
+      else setNotice(res.error || 'Could not save the password.', true);
+      return;
+    }
+    $('#auth-new-password').value = '';
+    $('#auth-new-confirm').value = '';
+    $('#auth-setform').hidden = true;
+    $('#auth-email-form').hidden = false;
+    $('#auth-mode').hidden = false;
+    $('#auth-providers').hidden = false;
+    $('#auth-divider').hidden = false;
+    toast('Password saved. You can sign in with it from now on.');
+    renderAuthDialog();
   });
 
   $('#auth-signout').addEventListener('click', async () => {
@@ -597,6 +681,10 @@
     paint();
     // A failed OAuth return: say why, and open the dialog on the message so the
     // reason is not buried on a page that otherwise looks completely normal.
+    if (auth.isRecoveryPending()) {
+      showAuth();
+      return;
+    }
     const returnError = auth.takeOAuthError();
     if (returnError) {
       showAuth();

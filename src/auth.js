@@ -425,6 +425,78 @@
     return null;
   }
 
+  /* ---------------------------------------------------------------------
+     Returning from a password-reset email.
+
+     Supabase puts a recovery marker in the URL (a `type=recovery` hash, a
+     `code`, or a `?code=` token exchange). Detect it, remember it, and the
+     dialog can ask for a new password. Without this the reset link signed the
+     student in and asked for nothing — the one way to give a password to an
+     account first created through Google or GitHub simply did not work.
+     --------------------------------------------------------------------- */
+  let recoveryPending = false;
+  let recoveryChecked = false;
+
+  function readRecoveryReturn() {
+    if (recoveryChecked) return recoveryPending;
+    recoveryChecked = true;
+    let url;
+    try { url = new URL(window.location.href); } catch { return false; }
+    const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
+    const type = url.searchParams.get('type') || hash.get('type') || '';
+    const code = url.searchParams.get('code') || hash.get('code') || '';
+    const tokenHash = hash.get('token_hash') || '';
+    recoveryPending = type === 'recovery' || (!!code && hash.get('type') === 'recovery') || !!tokenHash;
+    if (!recoveryPending) return false;
+    // Drop the marker so signing in later does not reopen this screen.
+    try {
+      ['code', 'type', 'token_hash', 'error', 'error_code', 'error_description'].forEach(name => url.searchParams.delete(name));
+      const hashPart = url.hash.replace(/^#/, '');
+      const keep = hashPart.split('&').filter(part => part && !/^(type|code|token_hash|access_token|refresh_token)=/.test(part));
+      window.history.replaceState({}, document.title,
+        url.pathname + (url.searchParams.toString() ? '?' + url.searchParams : '') + (keep.length ? '#' + keep.join('&') : ''));
+    } catch {}
+    return true;
+  }
+
+  function isRecoveryPending() { return recoveryPending; }
+  function clearRecovery() { recoveryPending = false; }
+
+  /* Set a password on the account that just proved it owns the email. */
+  async function updatePassword(password) {
+    const db = requireClient();
+    if (!db) return { ok: false, error: state.lastError };
+    const passwordError = validatePassword(password);
+    if (passwordError) return { ok: false, error: passwordError, field: 'password' };
+    const { error } = await db.auth.updateUser({ password });
+    if (error) {
+      state.lastError = friendlyAuthError(error.message);
+      return { ok: false, error: state.lastError };
+    }
+    clearRecovery();
+    return { ok: true };
+  }
+
+  /* Ask for the reset email. Reports honestly when mail cannot be delivered. */
+  async function sendPasswordReset(email) {
+    const db = requireClient();
+    if (!db) return { ok: false, error: state.lastError };
+    const emailError = validateEmail(email);
+    if (emailError) return { ok: false, error: emailError, field: 'email' };
+    try {
+      const { error } = await db.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      if (error) {
+        state.lastError = friendlyAuthError(error.message);
+        return { ok: false, error: state.lastError };
+      }
+    } catch (thrown) {
+      return { ok: false, error: (thrown && thrown.message) || 'Could not reach the server.' };
+    }
+    return { ok: true };
+  }
+
   function takeOAuthError() {
     const message = readOAuthReturn() ? friendlyAuthError(pendingOAuthError) : '';
     pendingOAuthError = '';
@@ -452,9 +524,16 @@
   /* Supabase returns its own wording; these are the ones a student can act on. */
   function friendlyAuthError(message) {
     const m = (message || '').toLowerCase();
-    if (m.includes('invalid login credentials')) return 'That email and password do not match an account.';
+    if (m.includes('invalid login credentials')) {
+      return 'That email and password do not match an account. If you first signed in with '
+        + 'Google or GitHub, that account has no password yet — use “Forgot your password?” '
+        + 'to set one, or sign in with that provider.';
+    }
     if (m.includes('email not confirmed')) return 'Please confirm your email address before signing in.';
-    if (m.includes('user already registered')) return 'An account with that email already exists. Sign in instead.';
+    if (m.includes('user already registered')) {
+      return 'An account with that email already exists. Sign in instead — or if you first '
+        + 'signed in with Google or GitHub, use “Forgot your password?” to set a password on it.';
+    }
     if (m.includes('password should be at least')) return 'Your password is too short. Use at least 8 characters.';
     if (m.includes('password') && m.includes('weak')) return 'That password is too common. Choose something harder to guess.';
     if (m.includes('unable to validate email') || m.includes('invalid email')) return 'That does not look like a valid email address.';
@@ -667,6 +746,7 @@
 
   async function init() {
     readOAuthReturn();
+    readRecoveryReturn();
     const db = sb();
     if (!db) {
       state.mode = 'guest';
@@ -738,6 +818,7 @@
     isSignedIn, canStart, recordAttempt, summary,
     signInWithProvider, signInWithEmail, signOut,
     providerStatus, takeOAuthError,
+    isRecoveryPending, clearRecovery, updatePassword, sendPasswordReset,
     signUpWithPassword, signInWithPassword, resetPassword,
     validateEmail, validatePassword, friendlyAuthError,
     daily: { read: readDaily, save: saveDaily },

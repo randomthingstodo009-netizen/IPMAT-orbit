@@ -3381,6 +3381,26 @@ body.mx-no-scroll { overflow: hidden; }
       <button type="button" class="inline-link auth-forgot" id="auth-forgot">Forgot your password?</button>
     </form>
 
+    <!-- Shown when someone returns from a password-reset email. Without this
+         a reset link signed the student in and never asked for a new password,
+         so "Forgot your password?" was a dead end. -->
+    <form class="auth-email" id="auth-setform" hidden novalidate>
+      <label class="field-label" for="auth-new-password">Choose a new password</label>
+      <div class="auth-password-row">
+        <input type="password" id="auth-new-password" autocomplete="new-password" placeholder="At least 8 characters">
+        <button type="button" class="auth-reveal" id="auth-new-reveal" aria-label="Show password">Show</button>
+      </div>
+      <p class="form-error" id="auth-new-error" role="alert"></p>
+
+      <div class="auth-confirm">
+        <label class="field-label" for="auth-new-confirm">Confirm new password</label>
+        <input type="password" id="auth-new-confirm" autocomplete="new-password" placeholder="Type it again">
+        <p class="form-error" id="auth-new-confirm-error" role="alert"></p>
+      </div>
+
+      <button type="submit" class="solid-button auth-submit" id="auth-new-submit">Save password <svg class="icon"><use href="#i-arrow"/></svg></button>
+    </form>
+
     <div class="auth-notice" id="auth-notice" hidden></div>
 
     <p class="auth-terms">By continuing you agree to our
@@ -3886,6 +3906,78 @@ window.ORBIT_CONFIG = {
     return null;
   }
 
+  /* ---------------------------------------------------------------------
+     Returning from a password-reset email.
+
+     Supabase puts a recovery marker in the URL (a `type=recovery` hash, a
+     `code`, or a `?code=` token exchange). Detect it, remember it, and the
+     dialog can ask for a new password. Without this the reset link signed the
+     student in and asked for nothing — the one way to give a password to an
+     account first created through Google or GitHub simply did not work.
+     --------------------------------------------------------------------- */
+  let recoveryPending = false;
+  let recoveryChecked = false;
+
+  function readRecoveryReturn() {
+    if (recoveryChecked) return recoveryPending;
+    recoveryChecked = true;
+    let url;
+    try { url = new URL(window.location.href); } catch { return false; }
+    const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
+    const type = url.searchParams.get('type') || hash.get('type') || '';
+    const code = url.searchParams.get('code') || hash.get('code') || '';
+    const tokenHash = hash.get('token_hash') || '';
+    recoveryPending = type === 'recovery' || (!!code && hash.get('type') === 'recovery') || !!tokenHash;
+    if (!recoveryPending) return false;
+    // Drop the marker so signing in later does not reopen this screen.
+    try {
+      ['code', 'type', 'token_hash', 'error', 'error_code', 'error_description'].forEach(name => url.searchParams.delete(name));
+      const hashPart = url.hash.replace(/^#/, '');
+      const keep = hashPart.split('&').filter(part => part && !/^(type|code|token_hash|access_token|refresh_token)=/.test(part));
+      window.history.replaceState({}, document.title,
+        url.pathname + (url.searchParams.toString() ? '?' + url.searchParams : '') + (keep.length ? '#' + keep.join('&') : ''));
+    } catch {}
+    return true;
+  }
+
+  function isRecoveryPending() { return recoveryPending; }
+  function clearRecovery() { recoveryPending = false; }
+
+  /* Set a password on the account that just proved it owns the email. */
+  async function updatePassword(password) {
+    const db = requireClient();
+    if (!db) return { ok: false, error: state.lastError };
+    const passwordError = validatePassword(password);
+    if (passwordError) return { ok: false, error: passwordError, field: 'password' };
+    const { error } = await db.auth.updateUser({ password });
+    if (error) {
+      state.lastError = friendlyAuthError(error.message);
+      return { ok: false, error: state.lastError };
+    }
+    clearRecovery();
+    return { ok: true };
+  }
+
+  /* Ask for the reset email. Reports honestly when mail cannot be delivered. */
+  async function sendPasswordReset(email) {
+    const db = requireClient();
+    if (!db) return { ok: false, error: state.lastError };
+    const emailError = validateEmail(email);
+    if (emailError) return { ok: false, error: emailError, field: 'email' };
+    try {
+      const { error } = await db.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      if (error) {
+        state.lastError = friendlyAuthError(error.message);
+        return { ok: false, error: state.lastError };
+      }
+    } catch (thrown) {
+      return { ok: false, error: (thrown && thrown.message) || 'Could not reach the server.' };
+    }
+    return { ok: true };
+  }
+
   function takeOAuthError() {
     const message = readOAuthReturn() ? friendlyAuthError(pendingOAuthError) : '';
     pendingOAuthError = '';
@@ -3913,9 +4005,16 @@ window.ORBIT_CONFIG = {
   /* Supabase returns its own wording; these are the ones a student can act on. */
   function friendlyAuthError(message) {
     const m = (message || '').toLowerCase();
-    if (m.includes('invalid login credentials')) return 'That email and password do not match an account.';
+    if (m.includes('invalid login credentials')) {
+      return 'That email and password do not match an account. If you first signed in with '
+        + 'Google or GitHub, that account has no password yet — use “Forgot your password?” '
+        + 'to set one, or sign in with that provider.';
+    }
     if (m.includes('email not confirmed')) return 'Please confirm your email address before signing in.';
-    if (m.includes('user already registered')) return 'An account with that email already exists. Sign in instead.';
+    if (m.includes('user already registered')) {
+      return 'An account with that email already exists. Sign in instead — or if you first '
+        + 'signed in with Google or GitHub, use “Forgot your password?” to set a password on it.';
+    }
     if (m.includes('password should be at least')) return 'Your password is too short. Use at least 8 characters.';
     if (m.includes('password') && m.includes('weak')) return 'That password is too common. Choose something harder to guess.';
     if (m.includes('unable to validate email') || m.includes('invalid email')) return 'That does not look like a valid email address.';
@@ -4128,6 +4227,7 @@ window.ORBIT_CONFIG = {
 
   async function init() {
     readOAuthReturn();
+    readRecoveryReturn();
     const db = sb();
     if (!db) {
       state.mode = 'guest';
@@ -4199,6 +4299,7 @@ window.ORBIT_CONFIG = {
     isSignedIn, canStart, recordAttempt, summary,
     signInWithProvider, signInWithEmail, signOut,
     providerStatus, takeOAuthError,
+    isRecoveryPending, clearRecovery, updatePassword, sendPasswordReset,
     signUpWithPassword, signInWithPassword, resetPassword,
     validateEmail, validatePassword, friendlyAuthError,
     daily: { read: readDaily, save: saveDaily },
@@ -70844,7 +70945,13 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
   }
 
   function renderAuthDialog() {
+    const recovery = auth.isRecoveryPending();
     const signedIn = auth.isSignedIn();
+    if (recovery) {
+      showPasswordForm();
+      return;
+    }
+    $('#auth-setform').hidden = true;
     $('#auth-providers').hidden = signedIn;
     $('#auth-divider').hidden = signedIn;
     $('#auth-email-form').hidden = signedIn;
@@ -71050,10 +71157,88 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     const emailError = auth.validateEmail(email);
     if (emailError) { setFieldError('auth-email-error', emailError); $('#auth-email').focus(); return; }
     setNotice('Sending a reset link…', false);
-    const res = await auth.resetPassword(email);
-    setNotice(res.ok
-      ? 'If an account exists for that address, a reset link is on its way. Check your inbox.'
-      : 'Could not send the reset link. ' + (res.error || ''), !res.ok);
+    const res = await auth.sendPasswordReset(email);
+    if (res.ok) {
+      // Do not promise an email that cannot arrive: this project has no SMTP
+      // configured, so Supabase's built-in sender is best effort and often
+      // refuses. Saying so is more useful than a hopeful message that leads
+      // to an empty inbox and another round of confusion.
+      setNotice('If an account exists for that address, a reset link has been sent. '
+        + 'If nothing arrives within a minute, email delivery is not set up on this project — '
+        + 'use the same provider you signed up with, or ask for an admin reset.', false);
+    } else {
+      setNotice('Could not send the reset link. ' + (res.error || ''), true);
+    }
+  });
+
+  /* ---------------------------------------------------------------------
+     Returning from a reset link: ask for a new password.
+
+     This is the only way to give a password to an account that was first
+     created through Google or GitHub — Supabase will not add one any other
+     way. It used to be a dead end: the link signed you in and asked for
+     nothing.
+     --------------------------------------------------------------------- */
+
+  function showPasswordForm() {
+    $('#auth-setform').hidden = false;
+    $('#auth-email-form').hidden = true;
+    $('#auth-mode').hidden = true;
+    $('#auth-providers').hidden = true;
+    $('#auth-divider').hidden = true;
+    $('#auth-forgot').hidden = true;
+    $('#auth-title').textContent = 'Choose a new password';
+    $('#auth-sub').textContent = 'You’re verified. Pick a password and you can sign in with it from now on.';
+    setNotice('');
+    const field = $('#auth-new-password');
+    if (field) field.focus();
+  }
+
+  $('#auth-new-reveal').addEventListener('click', () => {
+    const input = $('#auth-new-password');
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    $('#auth-new-reveal').textContent = showing ? 'Show' : 'Hide';
+  });
+
+  $('#auth-setform').addEventListener('submit', async event => {
+    event.preventDefault();
+    const password = $('#auth-new-password').value;
+    const confirm = $('#auth-new-confirm').value;
+    const field = $('#auth-new-error');
+    const confirmField = $('#auth-new-confirm-error');
+    field.textContent = ''; confirmField.textContent = '';
+
+    const problem = auth.validatePassword(password, { withConfirm: confirm });
+    if (problem) {
+      const target = problem.includes('match') ? confirmField : field;
+      target.textContent = problem;
+      (problem.includes('match') ? $('#auth-new-confirm') : $('#auth-new-password')).focus();
+      return;
+    }
+
+    const submit = $('#auth-new-submit');
+    submit.disabled = true;
+    const label = submit.textContent;
+    submit.textContent = 'Saving…';
+    const res = await auth.updatePassword(password);
+    submit.disabled = false;
+    submit.textContent = label;
+
+    if (!res.ok) {
+      if (res.field === 'password') field.textContent = res.error;
+      else setNotice(res.error || 'Could not save the password.', true);
+      return;
+    }
+    $('#auth-new-password').value = '';
+    $('#auth-new-confirm').value = '';
+    $('#auth-setform').hidden = true;
+    $('#auth-email-form').hidden = false;
+    $('#auth-mode').hidden = false;
+    $('#auth-providers').hidden = false;
+    $('#auth-divider').hidden = false;
+    toast('Password saved. You can sign in with it from now on.');
+    renderAuthDialog();
   });
 
   $('#auth-signout').addEventListener('click', async () => {
@@ -71363,6 +71548,10 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     paint();
     // A failed OAuth return: say why, and open the dialog on the message so the
     // reason is not buried on a page that otherwise looks completely normal.
+    if (auth.isRecoveryPending()) {
+      showAuth();
+      return;
+    }
     const returnError = auth.takeOAuthError();
     if (returnError) {
       showAuth();
