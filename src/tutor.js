@@ -451,13 +451,56 @@
     state.messages = [];
     state.context = '';
     state.mode = '';
+    const ctxBox = $('#tutor-context');
+    if (ctxBox) ctxBox.hidden = true;
     setNotice('');
     renderLog();
     const input = $('#tutor-input');
     if (input) input.focus();
   }
 
-  /* -------------------------------------------------------------- opening */
+  /* -------------------------------------------------------------- opening
+     A <dialog> opened with showModal() is in the browser's TOP LAYER. Nothing
+     with a z-index can paint above it — the top layer is not part of the normal
+     stacking order — so the tutor panel, however high its z-index, opened
+     underneath the Daily VARC paper and appeared to do nothing at all.
+
+     jsdom has no top layer, and every probe opened the tutor from a page with no
+     dialog on it, so the tests were green while the button did nothing on a
+     phone. The panel is now moved INTO the open dialog instead: a modal dialog
+     makes everything outside it inert, so a child of it is not just painted
+     above the paper, it is clickable.
+
+     Returns the dialog the panel was adopted by, or null. */
+  function closeHostDialogs(adopted) {
+    if (typeof doc.querySelectorAll !== 'function') return;
+    Array.from(doc.querySelectorAll('dialog[open]')).forEach((d) => {
+      if (d === adopted || d.contains(panel())) return;
+      try { d.close(); } catch { /* already closing */ }
+    });
+  }
+
+  /* A dialog is a modal: everything outside it is inert, so a panel placed
+     outside would be painted over and unclickable. Adopting means the panel is a
+     child of the dialog, which is the only place that works. */
+  function adoptIntoDialog() {
+    const p = panel();
+    if (!p) return null;
+    const top = doc.querySelector('dialog[open]');
+    if (!top) return null;
+    if (p.parentElement !== top) top.appendChild(p);
+    return top;
+  }
+
+  /* Undo the adoption so the panel does not live inside a dialog that is about
+     to be reused for something else. */
+  function releaseFromDialog() {
+    const p = panel();
+    if (!p) return;
+    const host = p.parentElement;
+    if (host && host.tagName === 'DIALOG' && doc.body) doc.body.appendChild(p);
+  }
+
   function open(options) {
     const opts = options || {};
     const p = panel();
@@ -465,10 +508,19 @@
     state.context = opts.context || '';
     state.mode = opts.mode === 'card' ? 'card' : '';
 
-    if (opts.fresh !== false) {
-      // Asking from a question starts a clean thread; asking from the home
-      // screen continues where they left off.
-      if (opts.context) { state.chatId = null; state.messages = []; }
+    /* `fresh` no longer wipes the thread when there is context.
+
+       It used to, so every word card started its own conversation and the next
+       question lost the last one — the opposite of a chat. The tutor is a
+       conversation: asking about "onus" and then "ephemeral" should be one
+       thread with both in it, and the student should be able to say "now give me
+       a sentence using both" and be understood.
+
+       `fresh: true` is still honoured where it means "start over": an explicit
+       New chat. Context only changes what the model is told is on screen. */
+    if (opts.fresh === true && !state.messages.length && opts.reset) {
+      state.chatId = null;
+      state.messages = [];
     }
 
     if (opts.context) {
@@ -483,6 +535,11 @@
       const ctxBox = $('#tutor-context');
       if (ctxBox) ctxBox.hidden = true;
     }
+
+    // Order matters: adopt first, then close the others. Closing a dialog the
+    // panel currently sits inside would take the panel down with it.
+    const host = adoptIntoDialog();
+    closeHostDialogs(host);
 
     p.hidden = false;
     setFab(false);
@@ -508,6 +565,7 @@
     const p = panel();
     if (!p) return;
     p.hidden = true;
+    releaseFromDialog();
     doc.body.classList.remove('tutor-open');
     state.open = false;
     setFab(true);
@@ -630,7 +688,9 @@
       ask: idiom
         ? 'Explain this idiom properly with 2 to 4 examples I can use in a sentence.'
         : 'Explain this word properly with 2 to 4 examples I can use in a sentence.',
-      fresh: true,
+      // Continues the conversation: a second word joins the same thread, so
+      // "now use both in one sentence" makes sense.
+      fresh: false,
     });
   }
 
@@ -645,7 +705,7 @@
       // makes them describe the problem again.
       prefill: options.prefill
         || 'I did not understand the explanation. Please explain it in a simpler way, step by step.',
-      fresh: true,
+      // Continues the thread: a student often comes back to the same question.
     });
   }
 
