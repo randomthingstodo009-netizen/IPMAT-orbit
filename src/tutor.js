@@ -45,8 +45,26 @@
 
   let lastError = '';
 
+  let ticker = null;
+  function startTicker() {
+    stopTicker();
+    state.elapsed = 0;
+    state.startedAt = Date.now();
+    ticker = setInterval(() => {
+      state.elapsed = Math.floor((Date.now() - state.startedAt) / 1000);
+      const label = $('#tutor-log .tutor-elapsed');
+      if (label) label.textContent = 'Thinking… ' + state.elapsed + 's';
+    }, 250);
+  }
+  function stopTicker() {
+    if (ticker) clearInterval(ticker);
+    ticker = null;
+  }
+
   const state = {
     open: false,
+    elapsed: 0,
+    startedAt: 0,
     chatId: null,
     messages: [],        // {role, content}
     sending: false,
@@ -139,6 +157,7 @@
       const waiting = el('div', 'tutor-msg is-assistant is-thinking');
       const body = el('div', 'tutor-bubble');
       body.append(el('span', 'tutor-dot'), el('span', 'tutor-dot'), el('span', 'tutor-dot'));
+      body.append(el('span', 'tutor-elapsed', 'Thinking… ' + state.elapsed + 's'));
       waiting.append(body);
       box.append(waiting);
     }
@@ -262,6 +281,7 @@
 
     state.messages.push({ role: 'user', content: question });
     state.sending = true;
+    startTicker();
     renderLog();
     const input = $('#tutor-input');
     if (input) input.value = '';
@@ -283,6 +303,7 @@
         state.messages.pop();
         setNotice((data && data.error) || 'The tutor did not answer. Try again.');
         state.sending = false;
+        stopTicker();
         renderLog();
         return;
       }
@@ -291,6 +312,13 @@
       state.messages.push({ role: 'assistant', content: data.reply || '' });
       setNotice('');
       state.sending = false;
+      stopTicker();
+      state.lastMs = Date.now() - state.startedAt;
+      // The size of the answer is part of why it felt slow; say which model
+      // answered so a slow answer can be traced to the model that took it.
+      if (typeof console !== 'undefined') {
+        console.info('[tutor] answered by ' + (data.model || 'unknown') + ' in ' + state.lastMs + 'ms');
+      }
       renderLog();
       await persistLast();
       if (typeof data.remaining === 'number' && data.remaining <= 5 && data.remaining > 0) {
@@ -300,6 +328,7 @@
     } catch (err) {
       state.messages.pop();
       state.sending = false;
+      stopTicker();
       const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
       const status = err && err.status ? ' (' + err.status + ')' : '';
       const message = err && err.message ? err.message : 'unknown error';
