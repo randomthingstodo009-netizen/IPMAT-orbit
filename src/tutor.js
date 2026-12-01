@@ -161,47 +161,89 @@
     return session && session.access_token ? session.access_token : null;
   }
 
-  /* Ask the function through the Supabase client rather than hand-rolled fetch.
-     The client builds the header set the gateway expects and surfaces Edge
-     Function errors as readable messages instead of a bare TypeError, which is
-     the difference between "could not be reached" and knowing why. */
-  async function callFunction(bodyJson) {
+  /* Ask the function with as little CORS surface as possible.
+     The Supabase gateway's preflight allows exactly this list:
+
+       access-control-allow-headers: authorization, x-client-info, apikey
+
+     and nothing else. `Content-Type: application/json` is NOT on it, and it is
+     not CORS-safelisted either, so sending it makes the browser refuse the
+     request before it leaves — which surfaces as a dead fetch with no status,
+     not as an error anyone can read. supabase-js `functions.invoke` sets that
+     header unconditionally, so it cannot be used here.
+
+     So: no Content-Type (the body is still JSON and the function parses it
+     either way), and the apikey goes in the query string rather than a header,
+     leaving `Authorization` as the only non-safelisted header in the preflight. */
+  function functionUrl(name) {
+    const cfg = root.ORBIT_CONFIG || {};
     const a = auth();
-    const db = a && a.client ? a.client() : null;
-    if (db && typeof db.functions?.invoke === 'function') {
-      const { data, error } = await db.functions.invoke('tutor', { body: bodyJson });
-      if (error) {
-        // FunctionsHttpError carries the response; read the server's own words.
-        let detail = '';
-        try {
-          const ctx = error.context;
-          if (ctx && typeof ctx.json === 'function') {
-            const parsed = await ctx.json();
-            detail = parsed && parsed.error ? parsed.error : '';
-          } else if (ctx && ctx.body) {
-            const parsed = JSON.parse(ctx.body);
-            detail = parsed && parsed.error ? parsed.error : '';
-          }
-        } catch {}
-        const err = new Error(detail || error.message || 'invoke failed');
-        err.status = error.context && error.context.status;
-        throw err;
-      }
-      return data;
-    }
-    // Fallback: no client available (not configured). Straight fetch, no
-    // Content-Type, because that header is what the gateway refuses.
-    const url = endpoint();
+    const snap = a ? a.snapshot() : null;
+    const base = (cfg.supabaseUrl || snap && snap.url || '').replace(/\/$/, '');
+    if (!base) return null;
+    const key = cfg.supabaseKey ? '?apikey=' + encodeURIComponent(cfg.supabaseKey) : '';
+    return base + '/functions/v1/' + name + key;
+  }
+
+  async function callFunction(bodyJson) {
+    const url = functionUrl('tutor');
     const bearer = token();
     if (!url || !bearer) throw new Error('not signed in');
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + bearer },
-      body: JSON.stringify(bodyJson),
-    });
+
+    let res;
+    try {
+      res = await fetch(url, {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + bearer },
+        body: JSON.stringify(bodyJson),
+      });
+    } catch (netErr) {
+      // No response at all: the browser gave up before or during the request.
+      const e = new Error('no response from the server');
+      e.network = true;
+      throw e;
+    }
+
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) { const e = new Error(data.error || 'request failed'); e.status = res.status; throw e; }
+    if (!res.ok) {
+      const e = new Error((data && data.error) || 'the server refused the request');
+      e.status = res.status;
+      throw e;
+    }
     return data;
+  }
+
+  /* A one-tap check that separates three causes which all look the same on a
+     phone: no connection, the function not running, or the browser refusing
+     the request. It calls a throwaway endpoint that needs no sign-in and no
+     custom headers, so a success here proves the path works and the problem is
+     above it. */
+  async function runSelfCheck() {
+    const load = (msg) => setNotice(msg);
+    load('Checking…');
+    const url = functionUrl('tutor-ping');
+    if (!url) { load('This build has no backend address configured.'); return; }
+
+    let res, text;
+    try {
+      res = await fetch(url, { method: 'POST', body: '{"check":1}' });
+      text = await res.text();
+    } catch (err) {
+      load('Connection check failed: the browser could not reach Supabase at all. '
+        + 'That is a network, DNS or content-blocker problem on this device.');
+      return;
+    }
+
+    if (!res.ok) {
+      load('Connection check: Supabase answered but the function did not (' + res.status + '). '
+        + 'The function needs redeploying.');
+      return;
+    }
+
+    load('Connection check passed — Supabase is reachable from this device and the '
+      + 'function platform is healthy. If asking still fails, the problem is the '
+      + 'signed-in call rather than the network.');
+    if (typeof console !== 'undefined') console.info('[tutor] self-check', res.status, text);
   }
 
   async function send(text) {
@@ -261,12 +303,20 @@
       const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
       const status = err && err.status ? ' (' + err.status + ')' : '';
       const message = err && err.message ? err.message : 'unknown error';
-      const serverSaid = /sign in|allowance|too long|not found|switched on/i.test(message);
+      const serverSaid = /sign in|allowance|too long|not found|switched on|internal error|not configured/i.test(message);
+      // Three distinguishable failures, because they have three different
+      // causes and guessing between them has already cost several rounds:
+      //   no status        -> the request never reached the function
+      //   status present   -> the function answered, the app did not like it
+      //   offline          -> genuinely no connection
+      const shape = err && err.status
+        ? 'The tutor answered with an error' + status + '. ' + message
+        : 'The request did not reach the tutor — no response at all. ' +
+          'That usually means the function is not running. Please tell the site owner.';
       setNotice(offline
         ? 'You are offline. Reconnect and ask again — your question is kept.'
-        : serverSaid
-          ? message
-          : 'The tutor could not be reached' + status + '. Try again in a moment.');
+        : serverSaid ? message : shape);
+      showCheckButton(!offline && !serverSaid);
       // Shown in the panel too: a student can read this out, and it is the only
       // way a failure that only happens on their device can be diagnosed.
       if (typeof console !== 'undefined') console.warn('[tutor]', message, err);
@@ -278,8 +328,20 @@
   function setNotice(text) {
     const note = $('#tutor-notice');
     if (!note) return;
-    note.textContent = text || '';
+    note.replaceChildren();
+    if (text) note.append(doc.createTextNode(text));
     note.hidden = !text;
+  }
+
+  /* Offered only when the failure is unexplained, so a student can turn "it
+     does not work" into one sentence that says which layer is broken. */
+  function showCheckButton(visible) {
+    const note = $('#tutor-notice');
+    if (!note || !visible) return;
+    const button = el('button', 'tutor-check-btn', 'Run a connection check');
+    button.type = 'button';
+    button.addEventListener('click', runSelfCheck);
+    note.append(button);
   }
 
   /* ---------------------------------------------------------- conversation
@@ -511,6 +573,7 @@
     close,
     ask: askAbout,
     send,
+    runSelfCheck,
     describeQuestion,
     render: open,
     state,

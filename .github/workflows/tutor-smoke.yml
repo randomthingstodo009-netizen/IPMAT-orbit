@@ -1,0 +1,46 @@
+# Ask the deployed tutor a real question, from a machine that can reach the
+# internet, and print exactly what comes back.
+#
+# Why this exists: the tutor was reported broken three times while every check
+# available here passed, because nothing in the loop could make a signed-in call.
+# A GitHub runner can reach the internet and can hold a student's session token
+# as a secret, so it can make the same call the browser makes.
+#
+# Run it by hand:  Actions → Tutor smoke test → Run workflow
+#
+#   TUTOR_SMOKE_URL       required, e.g. https://<ref>.supabase.co
+#   TUTOR_SMOKE_ANON      required, the publishable key
+#   TUTOR_SMOKE_TOKEN     optional, a student access token. Without it the run
+#                         still checks deployment, CORS and the refusal path.
+#
+# It never prints a token or a key, and it does not fail the build while the
+# feature is being brought up: its job is to report, in one place, what the
+# server actually says.
+
+name: Tutor smoke test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'supabase/functions/tutor/**'
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ask the tutor
+        env:
+          URL: ${{ secrets.TUTOR_SMOKE_URL }}
+          ANON: ${{ secrets.TUTOR_SMOKE_ANON }}
+          TOKEN: ${{ secrets.TUTOR_SMOKE_TOKEN }}
+        run: |
+          node --version
+          if [ -z "$URL" ] || [ -z "$ANON" ]; then
+            echo "TUTOR_SMOKE_URL / TUTOR_SMOKE_ANON are not set."
+            echo "Add them under Settings -> Secrets -> Actions, then run this again."
+            exit 0
+          fi
+          node tools/tutor_smoke.js

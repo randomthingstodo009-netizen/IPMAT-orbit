@@ -71,6 +71,9 @@ var supabase = { createClient: function () {
       w.scrollTo = () => {};
       w.fetch = async (url, init) => {
         calls.push({ url: String(url), init });
+        if (/functions\/v1\/tutor-ping/.test(String(url))) {
+          return { ok: true, status: 200, text: async () => JSON.stringify({ ok: true }) };
+        }
         if (/functions\/v1\/tutor/.test(String(url))) {
           return {
             ok, status,
@@ -162,6 +165,9 @@ const ready = async (w) => {
     check('every header sent is on the gateway allow-list',
       sent.every((k) => ['authorization', 'apikey', 'x-client-info'].includes(k.toLowerCase())),
       sent.join(', '));
+    check('the apikey is in the query string, not a header',
+      /apikey=/.test(post.url) && !sent.some((k) => k.toLowerCase() === 'apikey'),
+      post.url.slice(0, 80));
     check('the body is still JSON, which is what the function parses',
       (() => { try { JSON.parse(post.init.body); return true; } catch { return false; } })(),
       String(post.init.body).slice(0, 60));
@@ -231,8 +237,30 @@ const ready = async (w) => {
     const notice = d.querySelector('#tutor-notice').textContent;
     check('a thrown request does not claim the student is offline',
       !/check your internet/i.test(notice), notice);
-    check('it says the tutor could not be reached instead',
-      /could not be reached/i.test(notice), notice);
+    check('it says the request did not reach the tutor, rather than blaming the student',
+      /did not reach the tutor/i.test(notice) && !/check your internet/i.test(notice), notice);
+    check('it offers a connection check to find out which layer failed',
+      !!d.querySelector('.tutor-check-btn'));
+    dom.window.close();
+  }
+
+  /* ---------------- 4c. the connection check ---------------- */
+  {
+    const { dom, calls } = boot();
+    const w = dom.window, d = w.document;
+    await ready(w);
+    await sleep(150);
+
+    await w.ORBIT_TUTOR.runSelfCheck();
+    await sleep(120);
+    const ping = calls.find((c) => /tutor-ping/.test(c.url));
+    check('the check calls an endpoint that needs no sign-in', !!ping,
+      calls.map((c) => c.url.split('/').pop()).join(' | '));
+    check('the check sends no Authorization header of its own',
+      !ping || !ping.init || !ping.init.headers);
+    check('a healthy platform is reported as healthy',
+      /passed/i.test(d.querySelector('#tutor-notice').textContent),
+      d.querySelector('#tutor-notice').textContent);
     dom.window.close();
   }
 
