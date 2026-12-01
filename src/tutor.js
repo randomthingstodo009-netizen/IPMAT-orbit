@@ -69,6 +69,7 @@
     messages: [],        // {role, content}
     sending: false,
     context: '',
+    mode: '',            // '' | 'card' — card mode gets the word/idiom format
     loadedList: false,
   };
 
@@ -134,10 +135,16 @@
       empty.append(el('strong', '', 'Ask anything you are stuck on.'));
       empty.append(el('p', '', 'It explains in simple words, shows the steps, and gives the exam shortcut afterwards. If the explanation does not make sense, say so — it will explain differently, not repeat itself.'));
       const ideas = el('div', 'tutor-ideas');
-      ['Explain factors and multiples with an easy example',
-       'Why is my answer to this wrong?',
-       'Shortcut for percentages in my head',
-       'How do I read a passage faster?'].forEach((text) => {
+      const suggestions = state.mode === 'card'
+        ? ['Give me one more example',
+           'Where have I seen this before?',
+           'How is this tested in the exam?',
+           'A trick to remember it']
+        : ['Explain factors and multiples with an easy example',
+           'Why is my answer to this wrong?',
+           'Shortcut for percentages in my head',
+           'How do I read a passage faster?'];
+      suggestions.forEach((text) => {
         const b = el('button', 'tutor-idea', text);
         b.type = 'button';
         b.addEventListener('click', () => {
@@ -297,6 +304,7 @@
         chatId: state.chatId,
         messages: state.messages.slice(-20),
         context: state.context || undefined,
+        mode: state.mode || undefined,
       });
 
       if (!data || !data.reply) {
@@ -442,6 +450,7 @@
     state.chatId = null;
     state.messages = [];
     state.context = '';
+    state.mode = '';
     setNotice('');
     renderLog();
     const input = $('#tutor-input');
@@ -454,6 +463,7 @@
     const p = panel();
     if (!p) return;
     state.context = opts.context || '';
+    state.mode = opts.mode === 'card' ? 'card' : '';
 
     if (opts.fresh !== false) {
       // Asking from a question starts a clean thread; asking from the home
@@ -484,8 +494,13 @@
     refreshList();
     const input = $('#tutor-input');
     if (input) {
-      input.value = opts.prefill || '';
-      setTimeout(() => input.focus(), 60);
+      input.value = opts.ask ? '' : (opts.prefill || '');
+      // `ask` means the question is already written and the student only wants
+      // the answer. Typing "Explain the word onus" again after pressing a button
+      // that says Explain is the sort of small friction that makes a feature go
+      // unused, so it is sent for them.
+      if (opts.ask) setTimeout(() => send(opts.ask), 80);
+      else setTimeout(() => input.focus(), 60);
     }
   }
 
@@ -582,6 +597,43 @@
     return lines.join('\n');
   }
 
+  /* A vocabulary or idiom card, described for the model. Deliberately includes
+     the student's own definition as "already shown", so the reply adds to it
+     instead of repeating the card back to them. No marks and no answer key:
+     a Daily VARC paper may still be in progress. */
+  function describeWordCard(card, kind) {
+    if (!card) return '';
+    const idiom = kind === 'idiom';
+    const lines = [];
+    lines.push(idiom ? 'Idiom or phrase: ' + card.term : 'Word: ' + card.term);
+    if (card.pos) lines.push('Part of speech: ' + card.pos);
+    if (!idiom && card.say) lines.push('Pronounced: ' + card.say);
+    lines.push('Kind: ' + (idiom ? 'idiom/phrase' : 'vocabulary word'));
+    if (card.meaning) lines.push('The definition the app has already shown: ' + card.meaning);
+    if (card.usage) lines.push('The example sentence the app has already shown: ' + card.usage);
+    if (card.synonyms && card.synonyms.length) {
+      lines.push((idiom ? 'Similar phrases' : 'Synonyms') + ' already listed: ' + card.synonyms.join(', '));
+    }
+    lines.push('What the student wants: a fuller explanation than the card gives, with 2 to 4 example sentences.');
+    return lines.join('\n');
+  }
+
+  /* Open the tutor on a word or idiom card and ask straight away. */
+  function askAboutCard(card, opts) {
+    const options = opts || {};
+    const idiom = options.kind === 'idiom';
+    open({
+      mode: 'card',
+      context: describeWordCard(card, options.kind),
+      contextLabel: (idiom ? 'the idiom “' : 'the word “') + (card && card.term ? card.term : '') + '”',
+      fast: true,
+      ask: idiom
+        ? 'Explain this idiom properly with 2 to 4 examples I can use in a sentence.'
+        : 'Explain this word properly with 2 to 4 examples I can use in a sentence.',
+      fresh: true,
+    });
+  }
+
   /* Ask about the thing on screen right now. Used by the in-question button. */
   function askAbout(question, opts) {
     const options = opts || {};
@@ -601,6 +653,8 @@
     open,
     close,
     ask: askAbout,
+    askAboutCard,
+    describeWordCard,
     send,
     runSelfCheck,
     describeQuestion,

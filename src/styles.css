@@ -3540,3 +3540,51 @@ body.is-exam .tutor-fab { bottom: 4.6rem; }
   font-size: 0.75rem;
   color: var(--muted, #858a80);
 }
+
+/* ---------------------------------------------------------------------------
+   Tutor on a word or idiom card.
+   Sits below the card's own explanation, above the Next button, so it reads as
+   an addition to what the card taught rather than a replacement for it.
+   --------------------------------------------------------------------------- */
+.dv-tutor-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-top: 0.2rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed #e2e8f0;
+}
+.dv-tutor-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid #b9d3a8;
+  background: #eef5e6;
+  color: #2f5a3f;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.dv-tutor-button:hover { background: #e2eed4; transform: translateY(-1px); }
+.dv-tutor-button:active { transform: translateY(0); }
+.dv-tutor-button:disabled { opacity: 0.65; cursor: default; transform: none; }
+.dv-tutor-button::before {
+  content: '';
+  width: 0.42rem; height: 0.42rem;
+  border-radius: 50%;
+  background: #7c3aed;
+  box-shadow: 0 0 0 3px #7c3aed1f;
+  flex-shrink: 0;
+}
+.dv-tutor-hint {
+  font-size: 0.7rem;
+  color: #8a9384;
+  line-height: 1.4;
+}
+/* The wrong-answer row sits inside the feedback block, which is tinted; drop
+   the divider there so it does not read as a section break. */
+.dv-feedback .dv-tutor-row { border-top: 0; padding-top: 0.45rem; margin-top: 0.15rem; }
