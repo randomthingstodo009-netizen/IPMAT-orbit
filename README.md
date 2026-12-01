@@ -319,6 +319,21 @@ reloads the page and checks the account still holds the result.
 Schema lives in `supabase/migrations/` (idempotent): `0001` for profiles and
 attempts, `0002` for daily progress. Run both once per project.
 
+## Legal pages
+
+`Terms of Use` and `Privacy Policy` live in `src/accounts.js` (`LEGAL`) and open
+in a dialog from the footer and from the sign-in form. The contact address comes
+from `src/config.js` (`legal.contactEmail`) and is used by the footer link and
+the policy itself, so the two cannot drift apart.
+
+The privacy policy is written against what the code actually does — including
+the facts that a paragraph of it once got wrong: passwords are stored as bcrypt
+hashes (not "no password exists"), Google and GitHub sign-in means those
+providers process authentication, daily VARC progress is stored, and guest work
+stays on the device until sign-in merges it. `tools/privacy_policy_probe.js`
+asserts those claims and that the policy is reachable from both entry points, so
+the text cannot silently fall behind the implementation again.
+
 ## Daily VARC
 
 Daily → VARC opens a dated course rather than a question list. Day 1 is the day
