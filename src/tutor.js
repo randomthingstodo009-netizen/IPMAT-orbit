@@ -705,6 +705,12 @@
       // makes them describe the problem again.
       prefill: options.prefill
         || 'I did not understand the explanation. Please explain it in a simpler way, step by step.',
+      /* `send` asks immediately instead of dropping the words into the box.
+         Only the explanation buttons in mocks and practice set it: there the
+         student has just pressed "ask" and has nothing to add, so making them
+         press send as well is a second tap for no reason. Every existing
+         caller is untouched and still lands in the box with focus. */
+      ask: options.send ? options.prefill : undefined,
       // Continues the thread: a student often comes back to the same question.
     });
   }

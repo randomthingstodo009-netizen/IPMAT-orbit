@@ -25,6 +25,56 @@ window.initOrbitMocks = function (deps) {
   let reviewFilter = 'all';
 
   function h(tag, cls, text) { return element(tag, cls, text); }
+
+  /* The AI tutor, on the explanation itself.
+
+     Every solution in a mock or a practice set ends with this control, so the
+     same help is in the same place wherever a student is reviewing. It carries
+     the Orbit spark so it reads as the tutor and not as another review button,
+     and the explanation above it stays exactly as it was — this is added
+     alongside the solution, never in place of it.
+
+     Options are described rather than carried around, so the question's own
+     text, the paper, the section and whether the student got it right all
+     reach the tutor and it can answer about this exact question. */
+  function tutorButton(question, opts) {
+    const options = opts || {};
+    const wrap = h('div', 'orbit-ai-explain');
+    const label = h('p', 'orbit-ai-label');
+    label.append((icon ? icon('spark') : document.createTextNode('')),
+      document.createTextNode('Orbit AI'));
+    const button = h('button', 'orbit-ai-btn');
+    button.type = 'button';
+    button.append((icon ? icon('chat') : document.createTextNode('')),
+      document.createTextNode('Ask for a detailed explanation'));
+    const note = h('p', 'orbit-ai-note', 'The tutor explains this question step by step, in its own words.');
+    wrap.append(label, button, note);
+
+    button.addEventListener('click', () => {
+      const tutor = window.ORBIT_TUTOR;
+      if (!tutor) {
+        toast('The tutor is not available on this page.');
+        return;
+      }
+      const status = options.correct === true ? 'answered correctly'
+        : options.correct === false ? 'answered this wrongly'
+        : 'has not answered this one';
+      const extra = [
+        'Paper: ' + (options.paper || 'practice'),
+        options.section ? 'Section: ' + options.section : '',
+        'Question ' + (options.number || '?') + ' of ' + (options.of || '?'),
+        'The student ' + status + '.',
+      ].filter(Boolean).join('\n');
+      tutor.ask(question, {
+        label: options.label || 'this question',
+        extra,
+        prefill: 'Explain this question in full detail — the reasoning step by step, the idea being tested, '
+          + 'the trap to avoid, and a shortcut I could use under time pressure.',
+        send: true,
+      });
+    });
+    return wrap;
+  }
   function btn(text, cls, onClick) {
     const b = h('button', cls || 'secondary-button', text);
     b.type = 'button';
@@ -1770,20 +1820,15 @@ window.initOrbitMocks = function (deps) {
           solBox.append(h('p', 'mx-rev-trap', '⚠️ Exam Trap: ' + item.q.trap));
         }
         // The explanation on screen is one explanation. If it did not land, the
-        // tutor will try a different one without leaving the review.
-        const tutor = window.ORBIT_TUTOR;
-        if (tutor) {
-          const ask = h('button', 'ask-tutor-btn', 'Explain this differently');
-          ask.type = 'button';
-          ask.addEventListener('click', () => {
-            tutor.ask(item.q, {
-              label: 'this mock question',
-              extra: 'Paper: ' + (paper.title || paper.id) + (isOk ? '' : ' (the student got it wrong)'),
-              prefill: 'I did not understand the explanation. Please explain it differently, step by step.',
-            });
-          });
-          solBox.append(ask);
-        }
+        // tutor explains this exact question without leaving the review.
+        solBox.append(tutorButton(item.q, {
+          paper: paper.title || paper.id,
+          section: getSectionItems(revSi).length ? (paper.sections && paper.sections[revSi] ? paper.sections[revSi].name : '') : '',
+          number: revQi + 1,
+          of: getSectionItems(revSi).length,
+          correct: answered ? isOk : null,
+          label: 'this mock question',
+        }));
         revScroll.append(solBox);
       }
 
