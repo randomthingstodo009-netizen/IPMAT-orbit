@@ -25,6 +25,7 @@
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 1 1 19.4 13Z"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 3 7.6 7 9.5 4-1.9 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2"/><path d="M11 12h10m-3.5-3.5L21 12l-3.5 3.5"/></symbol>
     <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17l5-5 3.5 2.5L20 6"/><path d="M15 6h5v5"/></symbol>
@@ -167,6 +168,9 @@
     <a href="#home" class="footer-brand">orbit<span>.</span></a>
     <p>A little progress, every day.</p>
     <div class="footer-legal">
+      <button type="button" class="footer-link footer-thanks" data-thanks data-thanks-open>
+        <svg class="icon"><use href="#i-heart"/></svg>Say thanks
+      </button>
       <button type="button" class="footer-link" data-legal="terms">Terms</button>
       <button type="button" class="footer-link" data-legal="privacy">Privacy</button>
       <a class="footer-link" id="footer-contact" href="mailto:orbit.ipmat@gmail.com">Contact</a>
@@ -333,6 +337,13 @@
       <p class="auth-signedin-note" id="auth-password-note">Signed in with a provider?
         You can add a password and use either method from now on.</p>
       <button type="button" class="inline-link auth-forgot" id="auth-set-password">Set a password for this account</button>
+      <!-- Optional, and worded so it cannot read as a charge. -->
+      <div class="profile-thanks" id="profile-thanks" data-thanks>
+        <p class="profile-thanks-lead">Orbit is free, and stays free. If the resources here have helped, you can say thanks with a UPI payment — completely optional.</p>
+        <button type="button" class="profile-thanks-button" data-thanks-open>
+          <svg class="icon"><use href="#i-heart"/></svg>Say thanks
+        </button>
+      </div>
     </div>
   </dialog>
 
@@ -347,6 +358,13 @@
     <div class="dialog-top"><p class="eyebrow"><svg class="icon"><use href="#i-shield"/></svg>YOUR DATA</p><button class="icon-button close-dialog" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
     <h2 id="legal-title">Terms</h2>
     <div id="legal-body" class="legal-body"></div>
+  </dialog>
+  <dialog id="thanks-dialog" class="app-dialog thanks-dialog" aria-labelledby="thanks-title" data-thanks>
+    <div class="dialog-top"><p class="eyebrow"><svg class="icon"><use href="#i-heart"/></svg>ENTIRELY OPTIONAL</p><button class="icon-button close-dialog" aria-label="Close" type="button"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <h2 id="thanks-title">Say thanks</h2>
+    <p class="dialog-subtitle">A voluntary thank-you for the resources. Not a payment for anything, and not required to use Orbit.</p>
+    <div id="thanks-body" class="thanks-body"></div>
+    <div class="dialog-actions"><button type="button" class="secondary-button close-dialog" id="thanks-close">No thanks, just studying</button></div>
   </dialog>
   <dialog id="mock-dialog" class="app-dialog mock-dialog" aria-labelledby="mock-dialog-title">
     <div class="dialog-top"><p class="eyebrow" id="mock-dialog-eyebrow">MOCK</p><button class="icon-button close-dialog" aria-label="Close mock dialog"><svg class="icon"><use href="#i-close"/></svg></button></div>
@@ -405,8 +423,10 @@
   <script>/*__DAILY_AUDIO__*/</script>
   <script>/*__DAILY_DATA__*/</script>
   <script>/*__DAILY__*/</script>
+  <script>/*__QRCODE__*/</script>
   <script>/*__APP__*/</script>
   <script>/*__ACCOUNTS__*/</script>
   <script>/*__TUTOR__*/</script>
+  <script>/*__THANKS__*/</script>
 </body>
 </html>
