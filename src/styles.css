@@ -1994,11 +1994,39 @@ html{font-size:16px}@media(min-width:1080px){html{font-size:clamp(16px,1.481481v
   border-radius: 0.75rem;
   padding: 1rem;
 }
-.mx-stream-tabs, .mx-pillar-tabs {
+.mx-stream-tabs, .mx-pillar-tabs, .mx-block-tabs {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
   align-items: center;
+}
+/* The QA section is examined in two blocks. This row is the second level of
+   navigation inside the Sectional tab, so it sits under the stream row and
+   reads as a sub-choice rather than a competing set of tabs. */
+.mx-block-tabs {
+  padding-top: 0.65rem;
+  border-top: 1px dashed #e2e8f0;
+}
+.mx-block-tab {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.mx-block-tab:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+.mx-block-tab.active {
+  background: #5b21b6;
+  border-color: #5b21b6;
+  color: #ffffff;
+  font-weight: 700;
 }
 .mx-tab-label {
   font-size: 0.75rem;

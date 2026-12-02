@@ -277,8 +277,13 @@ const overlayButton = (re) => {
   await wait(60);
   check('sectional catalogue opens', /sectional/i.test(text(document.querySelector('#mock-dialog-title')) + text(document.querySelector('#mock-dialog-eyebrow'))),
     text(document.querySelector('#mock-dialog-eyebrow')));
+  // RC is not a section of the exam — it sits inside VARC — so it has no tab.
+  // QA is examined in two blocks, and the block row below the tabs is what
+  // makes the MCQ sectionals reachable.
   const sectionTabs = Array.from(body().querySelectorAll('.mx-stream-tab')).map((b) => text(b).split(' ')[0]);
-  check('four exam sections offered', sectionTabs.join(',') === 'QA,VARC,RC,LRDI', sectionTabs.join(','));
+  check('three exam sections offered', sectionTabs.join(',') === 'QA,VARC,LRDI', sectionTabs.join(','));
+  const blockTabs = Array.from(body().querySelectorAll('.mx-block-tab')).map((b) => text(b).split(' ')[0]);
+  check('QA splits into SA and MCQ blocks', blockTabs.join(',') === 'SA,MCQ', blockTabs.join(','));
   const sectionCard = body().querySelector('.mx-card-section');
   check('section card renders', !!sectionCard);
   // QA now has real papers, so the tab lists them instead of pointing at

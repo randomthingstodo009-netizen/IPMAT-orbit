@@ -201,13 +201,22 @@
     const title = sectional ? 'Sectional' : 'All IIMs';
     $('#mock-title').textContent = title;
     const data = window.ORBIT_MOCK_DATA || { papers: [], topics: [] };
-    const count = sectional ? (data.topics || []).length : (data.papers || []).length;
+    // The Sectional tab holds the SA block plus the MCQ sectionals on the
+    // practice shelf, so its count has to be the sum, not DATA.topics.length.
+    const sectionalCount = sectional
+      ? (data.topics || []).length + (data.practice || []).reduce((n, entry) =>
+          n + (entry.groups || []).reduce((m, g) =>
+            m + (g.items || []).filter(it => it.kind === 'sectional'
+              && (it.sections || []).map(sec => sec.qtype).join(',') === 'mcq'
+              && (it.questionCount || 0) >= 25).length, 0), 0)
+      : 0;
+    const count = sectional ? sectionalCount : (data.papers || []).length;
     $('#mock-description').textContent = sectional
-      ? 'QA · VARC · RC · LRDI — one section at a time'
+      ? 'QA · VARC · LRDI — one section at a time'
       : count ? `${count} exam-plus full-length mocks` : title + ' mock placeholder';
     $('#mock-panel').setAttribute('aria-labelledby', 'tab-' + format);
     $('#mock-note').textContent = sectional
-      ? 'Pick an exam section · papers now live under Practice'
+      ? 'Pick a section, then a block · SA and MCQ papers'
       : count ? 'Curated exam-plus · timers · marking · solutions' : 'No mock content added';
   }
   tabs.forEach((tab, index) => {

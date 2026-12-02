@@ -155,6 +155,37 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok('no email address in the sidebar', !/probe@example/.test(sideText));
   ok('no sign-in provider in the sidebar', !/email|google|github/i.test(sideText));
 
+  // ---- 5. the same papers must also be reachable from the Sectional tab ----
+  // This is the regression the user reported: the six papers existed on the
+  // Practice shelf but the Sectional tab only knew about the SA block.
+  click($('#tab-section'));
+  await wait(60);
+  click($('#mock-option'));
+  await wait(200);
+  const catBody = $('#mock-dialog-body');
+  const streams = $$('.mx-stream-tab').map((t) => t.textContent.split(' ')[0]);
+  ok('the sectional tab offers QA, VARC and LRDI', streams.join(',') === 'QA,VARC,LRDI', streams.join(','));
+  ok('RC is not a section of its own', !streams.includes('RC'));
+  const blocks = $$('.mx-block-tab').map((t) => t.textContent.split(' ')[0]);
+  ok('QA is split into its SA and MCQ blocks', blocks.join(',') === 'SA,MCQ', blocks.join(','));
+  const mcqTab = $$('.mx-block-tab').find((t) => /MCQ/.test(t.textContent));
+  click(mcqTab);
+  await wait(250);
+  const sectionCards = $$('.mx-card').filter((c) => /Sectional QA 0[1-6]/.test(c.textContent));
+  ok('the MCQ block lists the six papers', sectionCards.length === 6, sectionCards.length);
+  ok('each lists 30 questions at 40 minutes',
+    sectionCards.every((c) => /30 questions/.test(c.textContent) && /40 min/.test(c.textContent)));
+  const fromTab = sectionCards.find((c) => /Sectional QA 01/.test(c.textContent));
+  click([...fromTab.querySelectorAll('button')].find((b) => /Start paper/.test(b.textContent)));
+  await wait(250);
+  const agree2 = $('#mx-agree');
+  if (agree2) { agree2.checked = true; agree2.dispatchEvent(new w.Event('change', { bubbles: true })); }
+  click([...catBody.querySelectorAll('button')].find((b) => /Begin test/.test(b.textContent)));
+  await wait(300);
+  ok('a paper started from the tab opens the exam', !!$('.mx-exam'));
+  ok('it still carries the candidate block',
+    !!$('.mx-candidate-name') && /Rajat Agrawal/.test($('.mx-candidate-name').textContent));
+
   console.log('\n' + (fail.length ? `FAILED (${fail.length}): ${fail.join(', ')}` : 'sectional QA probe — all checks passed'));
   process.exit(fail.length ? 1 : 0);
 })();

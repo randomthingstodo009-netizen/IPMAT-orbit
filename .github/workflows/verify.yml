@@ -61,6 +61,13 @@ jobs:
       - name: Sectional and practice probe
         run: node tools/sectional_probe.js
 
+      # The six sectional QA papers: on the Practice shelf AND reachable from the
+      # Sectional tab's MCQ block. They shipped on the shelf but not in the tab,
+      # because the tab only knew about the SA block — a missing probe let that
+      # through, so this one drives both routes.
+      - name: Sectional QA papers are reachable from the Sectional tab
+        run: node tools/sectional_qa_probe.js
+
       - name: Short-answer exam interface (keypad, no candidate name, +4/0)
         run: node tools/sa_exam_probe.js
 
