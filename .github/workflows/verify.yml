@@ -175,6 +175,9 @@ jobs:
       - name: Say thanks (optional UPI tip, QR decodes)
         run: node tools/thanks_probe.js
 
+      - name: AI tutor on every mock and practice solution
+        run: node tools/mock_tutor_probe.js
+
       - name: No secrets in a browser-bound build
         run: |
           set -e

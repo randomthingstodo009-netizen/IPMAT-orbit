@@ -3972,3 +3972,65 @@ dialog:has(> .tutor-panel) {
   .profile-thanks-lead { font-size: 0.78rem; }
   .profile-thanks-qr .thanks-qr { width: 12.5rem; height: 12.5rem; }
 }
+
+/* ---------------------------------------------------------------------------
+   "Ask for a detailed explanation" — the AI tutor, on every solution.
+
+   One control, in mocks and in practice alike, at the foot of the explanation.
+   It carries the Orbit spark and the words "Orbit AI" so it reads as the tutor
+   rather than as another review button, and the explanation above it is left
+   exactly as it was: this is an addition beside the solution, not a
+   replacement for it. Colours stay inside the site's own green/sage palette.
+   --------------------------------------------------------------------------- */
+.orbit-ai-explain {
+  margin-top: 1rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 0.7rem;
+  border: 1px solid #dce6cd;
+  background: linear-gradient(180deg, #f8fbef 0%, #f2f7e6 100%);
+}
+.orbit-ai-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4d6b52;
+}
+.orbit-ai-label .icon { width: 0.85rem; height: 0.85rem; color: var(--green, #32664f); }
+.orbit-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  justify-content: center;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--green, #32664f);
+  background: var(--green, #32664f);
+  color: #f7fbef;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.orbit-ai-btn:hover { background: #28573f; transform: translateY(-0.0625rem); }
+.orbit-ai-btn .icon { width: 0.95rem; height: 0.95rem; }
+.orbit-ai-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: #7d8b70;
+  text-align: center;
+}
+/* In the mock review the question text sits on white cards, so the label only
+   needs to stay quiet there. */
+.mx-rev-sol-box .orbit-ai-explain { background: #f7faf0; border-color: #dfe8cf; }
+@media (max-width: 42.5rem) {
+  .orbit-ai-btn { font-size: 0.78rem; padding: 0.55rem 0.75rem; }
+  .orbit-ai-note { font-size: 0.65rem; }
+}

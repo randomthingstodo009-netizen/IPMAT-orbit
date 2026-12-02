@@ -25,17 +25,30 @@
   function offerTutor(container, question, meta) {
     const tutor = window.ORBIT_TUTOR;
     if (!tutor || !container) return;
-    const button = element('button', 'ask-tutor-btn');
+    // Same control as the one in mock review: the tutor's spark, the tutor's
+    // words, and the same place at the foot of the explanation. Practice and
+    // mocks should not offer the same help in two different shapes.
+    const wrap = element('div', 'orbit-ai-explain');
+    const label = element('p', 'orbit-ai-label');
+    label.append(icon('spark'), document.createTextNode('Orbit AI'));
+    const button = element('button', 'orbit-ai-btn');
     button.type = 'button';
-    button.append(icon('chat'), document.createTextNode('Explain this differently'));
+    button.append(icon('chat'), document.createTextNode('Ask for a detailed explanation'));
+    const note = element('p', 'orbit-ai-note',
+      'The tutor explains this question step by step, in its own words.');
     button.addEventListener('click', () => {
       tutor.ask(question, {
         label: meta && meta.label ? meta.label : 'this question',
-        extra: meta && meta.topic ? 'Topic: ' + meta.topic : '',
-        prefill: 'I did not understand the explanation. Please explain it differently, in simpler words.',
+        extra: [meta && meta.topic ? 'Topic: ' + meta.topic : '',
+          meta && meta.subject ? 'Section: ' + meta.subject : '',
+          'The student got this one wrong.'].filter(Boolean).join('\n'),
+        prefill: 'Explain this question in full detail — the reasoning step by step, the idea being tested, '
+          + 'the trap to avoid, and a shortcut I could use under time pressure.',
+        send: true,
       });
     });
-    container.append(button);
+    wrap.append(label, button, note);
+    container.append(wrap);
   }
   function icon(name) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

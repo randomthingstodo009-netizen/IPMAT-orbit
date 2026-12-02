@@ -3982,6 +3982,68 @@ dialog:has(> .tutor-panel) {
   .profile-thanks-lead { font-size: 0.78rem; }
   .profile-thanks-qr .thanks-qr { width: 12.5rem; height: 12.5rem; }
 }
+
+/* ---------------------------------------------------------------------------
+   "Ask for a detailed explanation" — the AI tutor, on every solution.
+
+   One control, in mocks and in practice alike, at the foot of the explanation.
+   It carries the Orbit spark and the words "Orbit AI" so it reads as the tutor
+   rather than as another review button, and the explanation above it is left
+   exactly as it was: this is an addition beside the solution, not a
+   replacement for it. Colours stay inside the site's own green/sage palette.
+   --------------------------------------------------------------------------- */
+.orbit-ai-explain {
+  margin-top: 1rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 0.7rem;
+  border: 1px solid #dce6cd;
+  background: linear-gradient(180deg, #f8fbef 0%, #f2f7e6 100%);
+}
+.orbit-ai-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4d6b52;
+}
+.orbit-ai-label .icon { width: 0.85rem; height: 0.85rem; color: var(--green, #32664f); }
+.orbit-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  justify-content: center;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--green, #32664f);
+  background: var(--green, #32664f);
+  color: #f7fbef;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.orbit-ai-btn:hover { background: #28573f; transform: translateY(-0.0625rem); }
+.orbit-ai-btn .icon { width: 0.95rem; height: 0.95rem; }
+.orbit-ai-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: #7d8b70;
+  text-align: center;
+}
+/* In the mock review the question text sits on white cards, so the label only
+   needs to stay quiet there. */
+.mx-rev-sol-box .orbit-ai-explain { background: #f7faf0; border-color: #dfe8cf; }
+@media (max-width: 42.5rem) {
+  .orbit-ai-btn { font-size: 0.78rem; padding: 0.55rem 0.75rem; }
+  .orbit-ai-note { font-size: 0.65rem; }
+}
 </style>
 </head>
 <body>
@@ -72987,6 +73049,56 @@ window.initOrbitMocks = function (deps) {
   let reviewFilter = 'all';
 
   function h(tag, cls, text) { return element(tag, cls, text); }
+
+  /* The AI tutor, on the explanation itself.
+
+     Every solution in a mock or a practice set ends with this control, so the
+     same help is in the same place wherever a student is reviewing. It carries
+     the Orbit spark so it reads as the tutor and not as another review button,
+     and the explanation above it stays exactly as it was — this is added
+     alongside the solution, never in place of it.
+
+     Options are described rather than carried around, so the question's own
+     text, the paper, the section and whether the student got it right all
+     reach the tutor and it can answer about this exact question. */
+  function tutorButton(question, opts) {
+    const options = opts || {};
+    const wrap = h('div', 'orbit-ai-explain');
+    const label = h('p', 'orbit-ai-label');
+    label.append((icon ? icon('spark') : document.createTextNode('')),
+      document.createTextNode('Orbit AI'));
+    const button = h('button', 'orbit-ai-btn');
+    button.type = 'button';
+    button.append((icon ? icon('chat') : document.createTextNode('')),
+      document.createTextNode('Ask for a detailed explanation'));
+    const note = h('p', 'orbit-ai-note', 'The tutor explains this question step by step, in its own words.');
+    wrap.append(label, button, note);
+
+    button.addEventListener('click', () => {
+      const tutor = window.ORBIT_TUTOR;
+      if (!tutor) {
+        toast('The tutor is not available on this page.');
+        return;
+      }
+      const status = options.correct === true ? 'answered correctly'
+        : options.correct === false ? 'answered this wrongly'
+        : 'has not answered this one';
+      const extra = [
+        'Paper: ' + (options.paper || 'practice'),
+        options.section ? 'Section: ' + options.section : '',
+        'Question ' + (options.number || '?') + ' of ' + (options.of || '?'),
+        'The student ' + status + '.',
+      ].filter(Boolean).join('\n');
+      tutor.ask(question, {
+        label: options.label || 'this question',
+        extra,
+        prefill: 'Explain this question in full detail — the reasoning step by step, the idea being tested, '
+          + 'the trap to avoid, and a shortcut I could use under time pressure.',
+        send: true,
+      });
+    });
+    return wrap;
+  }
   function btn(text, cls, onClick) {
     const b = h('button', cls || 'secondary-button', text);
     b.type = 'button';
@@ -74732,20 +74844,15 @@ window.initOrbitMocks = function (deps) {
           solBox.append(h('p', 'mx-rev-trap', '⚠️ Exam Trap: ' + item.q.trap));
         }
         // The explanation on screen is one explanation. If it did not land, the
-        // tutor will try a different one without leaving the review.
-        const tutor = window.ORBIT_TUTOR;
-        if (tutor) {
-          const ask = h('button', 'ask-tutor-btn', 'Explain this differently');
-          ask.type = 'button';
-          ask.addEventListener('click', () => {
-            tutor.ask(item.q, {
-              label: 'this mock question',
-              extra: 'Paper: ' + (paper.title || paper.id) + (isOk ? '' : ' (the student got it wrong)'),
-              prefill: 'I did not understand the explanation. Please explain it differently, step by step.',
-            });
-          });
-          solBox.append(ask);
-        }
+        // tutor explains this exact question without leaving the review.
+        solBox.append(tutorButton(item.q, {
+          paper: paper.title || paper.id,
+          section: getSectionItems(revSi).length ? (paper.sections && paper.sections[revSi] ? paper.sections[revSi].name : '') : '',
+          number: revQi + 1,
+          of: getSectionItems(revSi).length,
+          correct: answered ? isOk : null,
+          label: 'this mock question',
+        }));
         revScroll.append(solBox);
       }
 
@@ -77966,17 +78073,30 @@ var qrcode = function() {
   function offerTutor(container, question, meta) {
     const tutor = window.ORBIT_TUTOR;
     if (!tutor || !container) return;
-    const button = element('button', 'ask-tutor-btn');
+    // Same control as the one in mock review: the tutor's spark, the tutor's
+    // words, and the same place at the foot of the explanation. Practice and
+    // mocks should not offer the same help in two different shapes.
+    const wrap = element('div', 'orbit-ai-explain');
+    const label = element('p', 'orbit-ai-label');
+    label.append(icon('spark'), document.createTextNode('Orbit AI'));
+    const button = element('button', 'orbit-ai-btn');
     button.type = 'button';
-    button.append(icon('chat'), document.createTextNode('Explain this differently'));
+    button.append(icon('chat'), document.createTextNode('Ask for a detailed explanation'));
+    const note = element('p', 'orbit-ai-note',
+      'The tutor explains this question step by step, in its own words.');
     button.addEventListener('click', () => {
       tutor.ask(question, {
         label: meta && meta.label ? meta.label : 'this question',
-        extra: meta && meta.topic ? 'Topic: ' + meta.topic : '',
-        prefill: 'I did not understand the explanation. Please explain it differently, in simpler words.',
+        extra: [meta && meta.topic ? 'Topic: ' + meta.topic : '',
+          meta && meta.subject ? 'Section: ' + meta.subject : '',
+          'The student got this one wrong.'].filter(Boolean).join('\n'),
+        prefill: 'Explain this question in full detail — the reasoning step by step, the idea being tested, '
+          + 'the trap to avoid, and a shortcut I could use under time pressure.',
+        send: true,
       });
     });
-    container.append(button);
+    wrap.append(label, button, note);
+    container.append(wrap);
   }
   function icon(name) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -80588,6 +80708,12 @@ var qrcode = function() {
       // makes them describe the problem again.
       prefill: options.prefill
         || 'I did not understand the explanation. Please explain it in a simpler way, step by step.',
+      /* `send` asks immediately instead of dropping the words into the box.
+         Only the explanation buttons in mocks and practice set it: there the
+         student has just pressed "ask" and has nothing to add, so making them
+         press send as well is a second tap for no reason. Every existing
+         caller is untouched and still lands in the box with focus. */
+      ask: options.send ? options.prefill : undefined,
       // Continues the thread: a student often comes back to the same question.
     });
   }
