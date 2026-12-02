@@ -897,6 +897,35 @@ window.initOrbitMocks = function (deps) {
     dialog.append(overlay);
   }
 
+  /* Who is sitting the paper.
+
+     The reference exam screen shows a small candidate block in the sidebar —
+     initials in a circle and the name, nothing else. The name comes from the
+     accounts module when it is present; when the app is opened without it (a
+     probe, or a build with accounts disabled) the block is simply absent, so
+     nothing here can break the exam shell. No email and no sign-in method is
+     rendered: the exam screen needs the person, not their account. */
+  function candidateBlock() {
+    const box = h('div', 'mx-candidate');
+    let name = '';
+    try {
+      const auth = window.ORBIT_AUTH;
+      if (auth && auth.snapshot && auth.displayName) {
+        const snap = auth.snapshot();
+        if (snap && snap.mode === 'user') name = auth.displayName(snap.session, snap.profile) || '';
+      }
+    } catch { name = ''; }
+    name = String(name || '').trim();
+    if (!name || name === 'Guest') return null;
+    const parts = name.split(/\s+/).filter(Boolean);
+    const initials = (parts.length > 1
+      ? parts[0].charAt(0) + parts[parts.length - 1].charAt(0)
+      : parts[0].slice(0, 2)).toUpperCase();
+    box.append(h('span', 'mx-candidate-avatar', initials));
+    box.append(h('span', 'mx-candidate-name', name));
+    return box;
+  }
+
   function renderRunner(paper, main, side) {
     const pat = patternFor(paper);
     const items = currentItems();
@@ -1065,6 +1094,8 @@ window.initOrbitMocks = function (deps) {
     // No candidate name or avatar block: the exam shows the paper, the section
     // and the palette only. Nothing personal is rendered here.
     side.replaceChildren();
+    const who = candidateBlock();
+    if (who) side.append(who);
     const secLabel = h('div', 'mx-sec-badge-row');
     secLabel.innerHTML = `<span class="mx-sec-label">SECTIONS</span><span class="mx-sec-pill">${paper.sections[session.currentSection].short}</span>`;
     side.append(secLabel);
