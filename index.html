@@ -3749,6 +3749,38 @@ dialog:has(> .tutor-panel) {
   outline: 2px solid #6d28d9 !important;
   outline-offset: 2px !important;
 }
+
+/* ---------------------------------------------------------------------------
+   The layout switch in the header.
+
+   A student on a Windows touchscreen laptop was handed the phone layout and had
+   no visible way out: the only chooser appeared after 20 answered questions.
+   This is that way out. It reads as a quiet text control, not a second button.
+   --------------------------------------------------------------------------- */
+.layout-toggle {
+  margin-top: 0;
+  font-size: 0.75rem;
+  color: #6b7f63;
+  white-space: nowrap;
+  border: 1px solid #e0e4d8;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  background: transparent;
+}
+.layout-toggle:hover {
+  color: #203e2c;
+  border-color: #b9c4ab;
+}
+/* On a narrow screen the header already carries the brand, account and the
+   ask button; the switch keeps its place but loses its padding so nothing
+   overflows. The phone layout is what a narrow screen gets anyway. */
+@media (max-width: 42.5rem) {
+  .layout-toggle {
+    font-size: 0.625rem;
+    padding: 0.35rem 0.45rem;
+    border-radius: 0.375rem;
+  }
+}
 </style>
 </head>
 <body>
@@ -3791,6 +3823,7 @@ dialog:has(> .tutor-panel) {
           <span class="account-label" id="account-label">Sign in</span>
         </button>
         <button class="ask-button" type="button" id="tutor-open-header" aria-haspopup="dialog"><svg class="icon"><use href="#i-chat"/></svg><span>Ask Doubt</span><svg class="icon arrow"><use href="#i-arrow"/></svg></button>
+        <button class="text-button layout-toggle" type="button" id="layout-toggle" aria-pressed="false" title="Switch between the laptop exam layout and the phone layout">Layout: Laptop</button>
         <button class="menu-button icon-button" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
       </div>
     </div>
@@ -75954,20 +75987,28 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
   const VIEWMODE_POINTS = 20;   // questions marked wrong, for the one-time prompt
 
   function autoViewMode() {
-    // Prefer the real viewport, fall back to the document width, and treat a
-    // coarse pointer (a finger) as a phone signal even on a wide screen.
+    // SCREEN WIDTH DECIDES — nothing else.
+    //
+    // This used to treat a coarse pointer as a phone signal even on a wide
+    // screen, which is wrong: a Windows touchscreen laptop, and Chrome on
+    // Android tablets in some modes, report `pointer: coarse` on a 1366px
+    // display. Those students were handed the phone layout on a real keyboard.
+    // A finger does not make the screen small; width does.
     const width = window.innerWidth || document.documentElement.clientWidth || 1024;
-    let coarse = false;
-    try {
-      coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-    } catch { coarse = false; }
-    return (coarse || width <= 900) ? 'phone' : 'desktop';
+    return width <= 900 ? 'phone' : 'desktop';
   }
 
   function applyViewMode() {
     const stored = storage.get(VIEWMODE_KEY, '');
     const mode = stored === 'phone' || stored === 'desktop' ? stored : autoViewMode();
     document.documentElement.setAttribute('data-viewmode', mode);
+    // Keep the header switch honest about which layout is on, whichever way it
+    // was chosen.
+    const toggle = document.getElementById('layout-toggle');
+    if (toggle) {
+      toggle.textContent = mode === 'phone' ? 'Layout: Phone' : 'Layout: Laptop';
+      toggle.setAttribute('aria-pressed', String(mode === 'phone'));
+    }
     return mode;
   }
 
@@ -75993,6 +76034,22 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
 
   function wireViewMode() {
     applyViewMode();
+    // One visible control, always available. The one-time panel below only
+    // appears after 20 questions, so a student who landed on the wrong layout
+    // on a touchscreen laptop had no way to fix it — that is exactly what
+    // happened, so the switch now lives in the header.
+    const toggle = $('#layout-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const next = (document.documentElement.getAttribute('data-viewmode') === 'phone')
+          ? 'desktop' : 'phone';
+        storage.set(VIEWMODE_KEY, next);
+        applyViewMode();
+        toast(next === 'phone'
+          ? 'Phone layout on: full-screen questions, palette as a sheet.'
+          : 'Laptop layout on: question and palette side by side.');
+      });
+    }
     const panel = $('#viewmode');
     if (!panel) return;
     let picked = null;

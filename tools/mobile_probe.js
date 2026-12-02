@@ -49,7 +49,10 @@ function ok(name, cond, detail) {
 }
 
 // A 412x915 phone: the viewport that produced the broken screenshot.
-function newDom(width = 412, height = 915, storage = {}) {
+// `coarse` simulates a touchscreen: a Windows touchscreen laptop reports
+// pointer:coarse on a 1366px display, which used to be enough to hand it the
+// phone layout. That regression is what the user photographed.
+function newDom(width = 412, height = 915, storage = {}, coarse = false) {
   // `beforeParse` seeds localStorage before any page script runs, which is the
   // only order that mimics a returning visitor. Setting it afterwards is too
   // late: the app has already chosen a mode.
@@ -59,6 +62,13 @@ function newDom(width = 412, height = 915, storage = {}) {
     url: 'https://orbit.test/',
     beforeParse(win) {
       Object.entries(storage).forEach(([k, v]) => win.localStorage.setItem(k, v));
+      // jsdom has no real matchMedia query results, so the pointer type is
+      // supplied here. Width alone must decide the layout.
+      win.matchMedia = (query) => ({
+        matches: coarse && /pointer:\s*coarse/.test(query),
+        media: query,
+        addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}
+      });
       // jsdom has no dialog API. The app used to touch it only after a click, so
       // these stubs were never needed; the sign-in prompt on arrival now opens a
       // dialog during boot, so every page needs them.
@@ -167,6 +177,45 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok('a laptop screen resolves to the laptop layout',
     w4.document.documentElement.getAttribute('data-viewmode') === 'desktop',
     w4.document.documentElement.getAttribute('data-viewmode'));
+
+  // The reported bug: a Windows touchscreen laptop (1366px, pointer:coarse)
+  // was being given the phone layout because a finger counted as "phone".
+  // A finger does not make the screen small; width decides.
+  const touchLaptop = newDom(1366, 768, {}, true);
+  await wait(400);
+  ok('a touchscreen laptop gets the laptop layout',
+    touchLaptop.document.documentElement.getAttribute('data-viewmode') === 'desktop',
+    touchLaptop.document.documentElement.getAttribute('data-viewmode'));
+  ok('the switch says which layout is on',
+    /Laptop/.test(touchLaptop.document.querySelector('#layout-toggle').textContent),
+    touchLaptop.document.querySelector('#layout-toggle').textContent);
+
+  // A phone with a finger on a small screen is still a phone.
+  const touchPhone = newDom(412, 915, {}, true);
+  await wait(400);
+  ok('a touchscreen phone still gets the phone layout',
+    touchPhone.document.documentElement.getAttribute('data-viewmode') === 'phone',
+    touchPhone.document.documentElement.getAttribute('data-viewmode'));
+
+  // And the header switch must actually change it, in both directions.
+  const sw = newDom(1366, 768, {}, true);
+  await wait(400);
+  const swDoc = sw.document;
+  const swBtn = () => swDoc.querySelector('#layout-toggle');
+  ok('the switch starts on Laptop', /Laptop/.test(swBtn().textContent), swBtn().textContent);
+  swBtn().dispatchEvent(new sw.MouseEvent('click', { bubbles: true }));
+  await wait(60);
+  ok('tapping it switches to the phone layout',
+    swDoc.documentElement.getAttribute('data-viewmode') === 'phone',
+    swDoc.documentElement.getAttribute('data-viewmode'));
+  ok('the switch label follows', /Phone/.test(swBtn().textContent), swBtn().textContent);
+  ok('the choice is remembered',
+    sw.localStorage.getItem('orbit.viewmode') === 'phone', sw.localStorage.getItem('orbit.viewmode'));
+  swBtn().dispatchEvent(new sw.MouseEvent('click', { bubbles: true }));
+  await wait(60);
+  ok('tapping again returns to the laptop layout',
+    swDoc.documentElement.getAttribute('data-viewmode') === 'desktop',
+    swDoc.documentElement.getAttribute('data-viewmode'));
 
   // ---- 6. the one-time prompt -----------------------------------------
   const w5 = newDom(412, 915);

@@ -591,20 +591,28 @@
   const VIEWMODE_POINTS = 20;   // questions marked wrong, for the one-time prompt
 
   function autoViewMode() {
-    // Prefer the real viewport, fall back to the document width, and treat a
-    // coarse pointer (a finger) as a phone signal even on a wide screen.
+    // SCREEN WIDTH DECIDES — nothing else.
+    //
+    // This used to treat a coarse pointer as a phone signal even on a wide
+    // screen, which is wrong: a Windows touchscreen laptop, and Chrome on
+    // Android tablets in some modes, report `pointer: coarse` on a 1366px
+    // display. Those students were handed the phone layout on a real keyboard.
+    // A finger does not make the screen small; width does.
     const width = window.innerWidth || document.documentElement.clientWidth || 1024;
-    let coarse = false;
-    try {
-      coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-    } catch { coarse = false; }
-    return (coarse || width <= 900) ? 'phone' : 'desktop';
+    return width <= 900 ? 'phone' : 'desktop';
   }
 
   function applyViewMode() {
     const stored = storage.get(VIEWMODE_KEY, '');
     const mode = stored === 'phone' || stored === 'desktop' ? stored : autoViewMode();
     document.documentElement.setAttribute('data-viewmode', mode);
+    // Keep the header switch honest about which layout is on, whichever way it
+    // was chosen.
+    const toggle = document.getElementById('layout-toggle');
+    if (toggle) {
+      toggle.textContent = mode === 'phone' ? 'Layout: Phone' : 'Layout: Laptop';
+      toggle.setAttribute('aria-pressed', String(mode === 'phone'));
+    }
     return mode;
   }
 
@@ -630,6 +638,22 @@
 
   function wireViewMode() {
     applyViewMode();
+    // One visible control, always available. The one-time panel below only
+    // appears after 20 questions, so a student who landed on the wrong layout
+    // on a touchscreen laptop had no way to fix it — that is exactly what
+    // happened, so the switch now lives in the header.
+    const toggle = $('#layout-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const next = (document.documentElement.getAttribute('data-viewmode') === 'phone')
+          ? 'desktop' : 'phone';
+        storage.set(VIEWMODE_KEY, next);
+        applyViewMode();
+        toast(next === 'phone'
+          ? 'Phone layout on: full-screen questions, palette as a sheet.'
+          : 'Laptop layout on: question and palette side by side.');
+      });
+    }
     const panel = $('#viewmode');
     if (!panel) return;
     let picked = null;
