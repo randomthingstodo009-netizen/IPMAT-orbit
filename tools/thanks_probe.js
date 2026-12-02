@@ -157,11 +157,15 @@ async function main() {
   check('the profile copy says it is optional', /optional/i.test(profileBlock.textContent),
     profileBlock.textContent.trim().slice(0, 80));
   check('the profile copy promises the site stays free', /free/i.test(profileBlock.textContent));
+  check('the profile thanks the student for the materials and resources',
+    /thank/i.test(profileBlock.textContent) && /material|resource/i.test(profileBlock.textContent));
+  check('the message the student sees is not the same sentence twice',
+    (profileBlock.textContent.match(/free/gi) || []).length <= 2);
 
   /* ---- 3. Nothing is requested until the student asks ------------------ */
   const dialog = d.querySelector('#thanks-dialog');
   check('the dialog exists but is closed on arrival', !!dialog && dialog.open !== true);
-  check('no QR is built before it is needed', !d.querySelector('#thanks-body .thanks-qr'));
+  check('no QR is built in the dialog before it is needed', !d.querySelector('#thanks-body .thanks-qr'));
 
   /* ---- 4. Opening it builds a code that really scans ------------------- */
   footerLink.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
@@ -215,21 +219,54 @@ async function main() {
     (d.querySelector('#thanks-body .thanks-id') || {}).textContent === UPI);
   check('a copy control is offered', !!d.querySelector('#thanks-body .thanks-copy'));
 
+  /* ---- 5b. The profile card leads the panel and shows the code itself -- */
+  const signed = boot({ signedIn: true });
+  const sw = signed.window;
+  const sd = sw.document;
+  await sleep(600);
+  sw.ORBIT_ACCOUNTS.showAuth();
+  await sleep(150);
+  const panel = sd.querySelector('#auth-signedin');
+  const card = sd.querySelector('#profile-thanks');
+  check('the thanks card is inside the signed-in profile', !!card && !!panel && panel.contains(card));
+  /* "Make it on top so a student can easily see it" — so it must precede the
+     stats, the streak and What's new, not follow them. */
+  const cardComesFirst = card && sd.querySelector('#auth-signedin-name').compareDocumentPosition(card)
+    & sw.Node.DOCUMENT_POSITION_FOLLOWING;
+  check('the card sits at the top of the panel, above the stats', !!cardComesFirst);
+  const whatsNew = sd.querySelector('#profile-whatsnew');
+  const precedes = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & sw.Node.DOCUMENT_POSITION_FOLLOWING));
+  check('it comes before What’s new as well', precedes(card, whatsNew));
+  check('the stats are still reachable below the card', precedes(card, sd.querySelector('#profile-stats')));
+
+  const cardQr = sd.querySelector('#profile-thanks-qr .thanks-qr');
+  check('the profile card shows the QR itself, with no click needed', !!cardQr);
+  check('the card QR has a size that is actually visible',
+    !!cardQr && /11\.5rem|12\.5rem/.test(
+      (SOURCE.match(/\.profile-thanks-qr \.thanks-qr \{[^}]*\}/) || [''])[0]),
+    (SOURCE.match(/\.profile-thanks-qr \.thanks-qr \{[^}]*\}/) || [''])[0]);
+  check('the card prints the UPI ID in full', /@/.test(
+    (sd.querySelector('#profile-thanks [data-thanks-vpa]') || {}).textContent || ''));
+  check('the card offers a copy button', !!sd.querySelector('#profile-thanks-copy'));
+
+  /* The code shown in the profile must be the same, scannable code — not a
+     decorative image that happens to look like one. */
+  let cardDecoded = null;
+  try { cardDecoded = decodeSvg(cardQr); } catch (err) { check('the card QR rasterised', false, err.message); }
+  if (cardDecoded) {
+    const params = new URLSearchParams((cardDecoded.payload || '').split('?')[1] || '');
+    check('the code in the profile scans to the right UPI ID', params.get('pa') === UPI,
+      String(cardDecoded.payload));
+    check('the code in the profile also sets no amount', !params.has('am'));
+  }
+
   /* ---- 6. It closes cleanly ------------------------------------------- */
   d.querySelector('#thanks-close').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
   await sleep(100);
   check('the "no thanks" button closes it', dialog.open !== true);
 
   /* ---- 7. The profile entry point works, and is only in the profile ---- */
-  const signed = boot({ signedIn: true });
-  const sw = signed.window;
-  const sd = sw.document;
-  await sleep(600);
-  // The profile lives inside the account dialog, so open it the way a student
-  // does rather than reading a hidden node.
-  sw.ORBIT_ACCOUNTS.showAuth();
-  await sleep(150);
-  const panel = sd.querySelector('#auth-signedin');
+  // Same signed-in page as above; the account dialog is already open.
   const profileBtn = panel ? panel.querySelector('[data-thanks-open]') : null;
   check('the signed-in profile has the entry point', !!profileBtn);
   check('the account dialog is open with the profile visible',
@@ -240,7 +277,17 @@ async function main() {
     await sleep(300);
     check('opening it from the profile swaps the sign-in panel for the code',
       sd.querySelector('#thanks-dialog').open === true && sd.querySelector('#auth-dialog').open !== true);
-    check('the profile path draws the same code', !!sd.querySelector('#thanks-body .thanks-qr'));
+    check('the profile path shows the same code', !!sd.querySelector('#thanks-body .thanks-qr'));
+    check('the dialog copy decodes to the same address',
+      (() => {
+        try { return decodeSvg(sd.querySelector('#thanks-body .thanks-qr')).payload === (cardDecoded || {}).payload; }
+        catch (e) { return false; }
+      })());
+    check('closing the dialog leaves the card’s code in place',
+      (() => {
+        sd.querySelector('#thanks-close').dispatchEvent(new sw.MouseEvent('click', { bubbles: true }));
+        return !!sd.querySelector('#profile-thanks-qr .thanks-qr');
+      })());
   }
 
   /* ---- 8. Without a UPI ID the feature disappears entirely ------------- */

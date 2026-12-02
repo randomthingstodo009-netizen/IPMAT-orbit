@@ -10,6 +10,8 @@
      * no amount is set, so the student chooses — or chooses nothing;
      * nothing is tracked, logged or stored: no "seen", no "clicked", no row in
        the database, no analytics. There is nothing to record;
+     * the code is drawn once, into the profile card, and that same drawing is
+       moved (not re-made) into the dialog when it opens;
      * the copy says plainly that it is optional, and thanks them either way.
 
    The UPI ID comes from `support` in src/config.js, not from here, so changing
@@ -129,6 +131,33 @@
     return svg;
   }
 
+  /* The one drawing of the code, so the profile and the dialog can never show
+     two different pictures — or, worse, two different addresses. */
+  let thanksCode = null;
+
+  function wireProfileCopy() {
+    const button = $('#profile-thanks-copy');
+    const id = $('#profile-thanks [data-thanks-vpa]');
+    if (!button) return;
+    button.addEventListener('click', () => {
+      Promise.resolve()
+        .then(() => copyText(vpa))
+        .then(() => {
+          button.textContent = 'Copied';
+          setTimeout(() => { button.textContent = 'Copy UPI ID'; }, 2000);
+        })
+        .catch(() => {
+          button.textContent = 'Select it';
+          if (id) {
+            const range = document.createRange();
+            range.selectNodeContents(id);
+            const sel = window.getSelection && window.getSelection();
+            if (sel) { sel.removeAllRanges(); sel.addRange(range); }
+          }
+        });
+    });
+  }
+
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text);
@@ -161,7 +190,16 @@
     const card = node('div', 'thanks-card');
 
     const figure = node('figure', 'thanks-figure');
-    figure.append(qrSvg(link));
+    // A copy of the profile's drawing, so both can never show different
+    // pictures. Cloned rather than moved: moving it would empty the profile
+    // card the moment the dialog closed.
+    if (thanksCode) {
+      figure.append(thanksCode.cloneNode(true));
+    } else {
+      try { figure.append(qrSvg(link)); } catch (err) {
+        figure.append(node('p', 'thanks-hint', 'The QR could not be drawn — use the UPI ID below.'));
+      }
+    }
     figure.append(node('figcaption', '', 'Scan with any UPI app'));
     card.append(figure);
 
@@ -236,11 +274,21 @@
     }
     // Keep the printed address honest even if the markup ever drifts.
     $$('[data-thanks-vpa]').forEach((el) => { el.textContent = vpa; });
-    const dialog = $('#thanks-dialog');
-    if (dialog) {
-      const title = $('#thanks-title');
-      if (title && payee) title.textContent = 'Say thanks';
+
+    // The profile card shows the code outright — no click needed to see it —
+    // so it is built once, here, and reused by the dialog.
+    let code = null;
+    try { code = qrSvg(upiLink()); } catch (err) {
+      if (window.console && console.warn) console.warn('[thanks] the QR could not be drawn:', err.message);
     }
+    if (code) {
+      const slot = $('#profile-thanks-qr');
+      if (slot) slot.append(code);
+      wireProfileCopy();
+      thanksCode = code;
+    }
+
+    const dialog = $('#thanks-dialog');
     // Close buttons are already wired for every dialog by accounts.js; adding
     // a second listener here would close the dialog twice.
     wireDialog();
