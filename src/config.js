@@ -29,6 +29,11 @@ window.ORBIT_CONFIG = {
   support: {
     upiId: '9981594647@fam',
     payeeName: 'Orbit',
-    note: 'Thanks for the resources'
+    note: 'Thanks for the resources',
+    // The number the UPI ID belongs to. Paytm and PhonePe offer "Pay via
+    // Mobile Number" precisely when a link-opened payment is refused by their
+    // risk policy, so showing the same number gives the student the route the
+    // app is asking them to take. Shown as given, copied as digits only.
+    payeeMobile: '9981594647'
   }
 };

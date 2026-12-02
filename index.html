@@ -4044,6 +4044,83 @@ dialog:has(> .tutor-panel) {
   .orbit-ai-btn { font-size: 0.78rem; padding: 0.55rem 0.75rem; }
   .orbit-ai-note { font-size: 0.65rem; }
 }
+
+/* ---------------------------------------------------------------------------
+   The payment route, written for the moment it is needed.
+
+   Students were backing out of the payment because Paytm shows "this payment
+   may fail as per UPI Risk Policy" when a link opens a payment to a personal
+   UPI ID. That warning is the app's own safety check, and the two ways past it
+   are the ones it names: scan the code, or pay by mobile number. Both are now
+   printed here, so nobody has to guess.
+   --------------------------------------------------------------------------- */
+.thanks-mobile-row { margin-top: 0.55rem; }
+.thanks-mobile-row .thanks-micro { margin: 0; width: 100%; }
+
+.thanks-warn {
+  margin-top: 1rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.7rem;
+  background: #fff8ec;
+  border: 1px solid #f0dcbb;
+}
+.thanks-warn-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #8a5a1e;
+}
+.thanks-warn-body {
+  margin: 0 0 0.45rem;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: #7d6a4a;
+}
+.thanks-warn-steps {
+  margin: 0 0 0.45rem;
+  padding-left: 1.1rem;
+  font-size: 0.74rem;
+  line-height: 1.65;
+  color: #6f5c3e;
+}
+.thanks-warn-steps li { margin-bottom: 0.2rem; }
+.thanks-warn-foot {
+  margin: 0;
+  font-size: 0.68rem;
+  color: #9a8a6d;
+}
+
+/* Step 2: the student confirms, and the loop closes with a thank-you rather
+   than a second ask. Purely local — nothing is sent anywhere. */
+.thanks-done { margin-top: 1rem; }
+.thanks-done-btn {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid #cfdcb2;
+  background: #eef4dd;
+  color: #3a5a41;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.thanks-done-btn:hover {
+  background: #e6efcf;
+  border-color: #b9caa0;
+  transform: translateY(-0.0625rem);
+}
+.thanks-done-thanks {
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.6rem;
+  background: #f3f8e6;
+  border: 1px solid #dbe7c4;
+  font-size: 0.76rem;
+  line-height: 1.65;
+  color: #4d6b52;
+}
 </style>
 </head>
 <body>
@@ -4500,7 +4577,12 @@ window.ORBIT_CONFIG = {
   support: {
     upiId: '9981594647@fam',
     payeeName: 'Orbit',
-    note: 'Thanks for the resources'
+    note: 'Thanks for the resources',
+    // The number the UPI ID belongs to. Paytm and PhonePe offer "Pay via
+    // Mobile Number" precisely when a link-opened payment is refused by their
+    // risk policy, so showing the same number gives the student the route the
+    // app is asking them to take. Shown as given, copied as digits only.
+    payeeMobile: '9981594647'
   }
 };
 </script>
@@ -80783,6 +80865,8 @@ var qrcode = function() {
   const vpa = String(support.upiId || '').trim();
   const payee = String(support.payeeName || 'Orbit').trim();
   const note = String(support.note || '').trim();
+  const mobile = String(support.payeeMobile || '').trim();
+  const mobileDigits = mobile.replace(/\D/g, '');
 
   /* The section is decoration on a page that must work without it, so its own
      wiring can never throw and take the rest of the site down with it. */
@@ -80797,6 +80881,15 @@ var qrcode = function() {
   }
 
   const $ = (sel) => document.querySelector(sel);
+
+  /* This browser only. Kept deliberately separate from any account: whether a
+     student said thanks is nobody's business but theirs, so it never leaves the
+     device and is never read by the app. */
+  const DONE_KEY = 'orbit.thanksDone';
+  const storage = {
+    get(key) { try { return window.localStorage.getItem(key) || ''; } catch (e) { return ''; } },
+    set(key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* private mode */ } },
+  };
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
   function node(tag, className, text) {
@@ -80938,8 +81031,11 @@ var qrcode = function() {
       + 'preparation matters far more than this.');
     body.append(intro);
 
+    /* ---- Step 1: the code, first and largest -----------------------------
+       Scanning is the route every app accepts. The link-based route below is
+       the one UPI apps have become cautious about, so it is offered as a
+       choice rather than pushed as the main way. */
     const card = node('div', 'thanks-card');
-
     const figure = node('figure', 'thanks-figure');
     // A copy of the profile's drawing, so both can never show different
     // pictures. Cloned rather than moved: moving it would empty the profile
@@ -80951,11 +81047,11 @@ var qrcode = function() {
         figure.append(node('p', 'thanks-hint', 'The QR could not be drawn — use the UPI ID below.'));
       }
     }
-    figure.append(node('figcaption', '', 'Scan with any UPI app'));
+    figure.append(node('figcaption', '', 'Step 1 · Scan this with any UPI app'));
     card.append(figure);
 
     const side = node('div', 'thanks-side');
-    side.append(node('p', 'thanks-micro', 'UPI ID'));
+    side.append(node('p', 'thanks-micro', 'Or pay to this UPI ID'));
     const idRow = node('div', 'thanks-id-row');
     const id = node('code', 'thanks-id', vpa);
     const copy = node('button', 'thanks-copy', 'Copy');
@@ -80968,19 +81064,86 @@ var qrcode = function() {
     });
     idRow.append(id, copy);
     side.append(idRow);
+
+    /* The mobile number. Paytm's own warning in the screenshot offers exactly
+       this, so it is printed here rather than left for the student to find. */
+    if (mobileDigits) {
+      const numRow = node('div', 'thanks-id-row thanks-mobile-row');
+      numRow.append(node('p', 'thanks-micro', 'Or by mobile number'));
+      const num = node('code', 'thanks-id', mobile);
+      const copyNum = node('button', 'thanks-copy', 'Copy number');
+      copyNum.type = 'button';
+      copyNum.addEventListener('click', () => {
+        Promise.resolve()
+          .then(() => copyText(mobileDigits))
+          .then(() => { copyNum.textContent = 'Copied'; setTimeout(() => { copyNum.textContent = 'Copy number'; }, 2000); })
+          .catch(() => { copyNum.textContent = 'Select it'; num.focus(); });
+      });
+      numRow.append(num, copyNum);
+      side.append(numRow);
+    }
+
     side.append(node('p', 'thanks-hint',
-      'No amount is set — put in whatever you like, or nothing at all. Works with GPay, PhonePe, '
-      + 'Paytm and any other UPI app.'));
+      'No amount is set — put in whatever you like, or nothing at all.'));
     if (note) side.append(node('p', 'thanks-note', note));
     card.append(side);
     body.append(card);
 
-    const open = node('a', 'thanks-app', 'Open in your UPI app');
+    /* ---- The risk-policy route -------------------------------------------
+       A student who has just seen "this payment may fail as per UPI Risk
+       Policy" needs a way forward in one tap, in the app's own words. This
+       panel is written to be read at exactly that moment. */
+    const warn = node('div', 'thanks-warn');
+    warn.append(node('p', 'thanks-warn-title', 'If your UPI app says the payment may fail'));
+    warn.append(node('p', 'thanks-warn-body',
+      'That is a safety check on the app’s side, not an error. Nothing has gone wrong and '
+      + 'nothing has been charged. Two ways through it:'));
+    const steps = node('ol', 'thanks-warn-steps');
+    steps.append(node('li', '', 'Scan the QR above — the payment starts inside your app, which is what it is asking for.'));
+    steps.append(node('li', '', 'Or choose "Pay via Mobile Number" in the app and paste ' + (mobile || vpa) + '.'));
+    warn.append(steps);
+    warn.append(node('p', 'thanks-warn-foot',
+      'Works the same in GPay, PhonePe, Paytm and every other UPI app.'));
+    body.append(warn);
+
+    /* ---- Step 2: did it go through? --------------------------------------
+       Not a record of anything: it is this browser's memory only, so the same
+       student is not asked again on this device. Nothing is sent anywhere. */
+    const done = node('div', 'thanks-done');
+    const doneBtn = node('button', 'thanks-done-btn', 'I’ve sent it — thank you');
+    doneBtn.type = 'button';
+    doneBtn.addEventListener('click', () => {
+      storage.set(DONE_KEY, '1');
+      const thanksLine = node('p', 'thanks-done-thanks',
+        'Thank you — genuinely. Every rupee goes back into more questions, more mocks '
+        + 'and better explanations for the next student.');
+      done.replaceChildren(thanksLine);
+      setTimeout(() => {
+        const dialog = $('#thanks-dialog');
+        if (dialog && typeof dialog.close === 'function') dialog.close();
+      }, 2200);
+    });
+    // Already said thanks on this device: show the thank-you, not the prompt
+    // again. The card stays where it is, so sending again is still possible.
+    if (storage.get(DONE_KEY)) {
+      done.append(node('p', 'thanks-done-thanks',
+        'You have already said thanks on this device — thank you. This stays here in case '
+        + 'you ever want to again.'));
+    } else {
+      done.append(doneBtn);
+    }
+    body.append(done);
+
+    /* The link is still offered, but named for what it is: the route that some
+       apps warn about. Kept last, and never the primary action. */
+    const open = node('a', 'thanks-app', 'Or open your UPI app with the amount ready');
     open.href = link;
+    open.rel = 'noopener';
     body.append(open);
 
     body.append(node('p', 'thanks-foot',
       'Nothing about this is recorded — not that you opened this, and not what you chose. '
+      + 'Your browser only remembers that you have already said thanks on this device. '
       + 'Thank you for studying here, whether or not you send anything.'));
 
     body.dataset.built = 'yes';
