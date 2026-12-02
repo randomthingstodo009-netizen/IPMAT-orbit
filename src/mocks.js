@@ -53,23 +53,26 @@ window.initOrbitMocks = function (deps) {
       heading: 'Quantitative Ability',
       tagline: '30 questions · 45 minutes · 120 marks',
       blurb: 'Arithmetic, algebra, geometry, number system and modern maths, one area at a time.',
-      areas: ['Arithmetic', 'Algebra', 'Geometry', 'Number System', 'Modern Maths']
+      areas: ['Arithmetic', 'Algebra', 'Geometry', 'Number System', 'Modern Maths'],
+      // The real Indore QA section is part short-answer, part MCQ. Both blocks
+      // are QA: the SA block is the six numeric papers, the MCQ block is the
+      // six 30-question sectionals. RC is not a section of the paper at all —
+      // it is part of VARC, so it has no stream of its own.
+      sections: [
+        { key: 'sa', short: 'SA', label: 'Short-answer', qtype: 'sa', blurb: '15 numeric answers · 60 marks · 45 minutes' },
+        { key: 'mcq', short: 'MCQ', label: 'Multiple choice', qtype: 'mcq', blurb: '30 questions · 40 minutes · +4 / −1' }
+      ]
     },
     VARC: {
       tab: 'VARC · Verbal Ability',
       badge: 'VARC',
       heading: 'Verbal Ability',
       tagline: '45 questions · 40 minutes · 180 marks',
-      blurb: 'Grammar, vocabulary, idioms and verbal logic — the non-passage half of the verbal section.',
-      areas: ['Grammar', 'Vocabulary', 'Idioms', 'Para-jumbles', 'Critical Reasoning']
-    },
-    RC: {
-      tab: 'RC · Reading Comprehension',
-      badge: 'RC',
-      heading: 'Reading Comprehension',
-      tagline: 'Passage sets · 6 questions per passage',
-      blurb: 'Dense analytical passages with inference, tone and vocabulary-in-context questions.',
-      areas: ['Inference', 'Main idea', 'Tone & attitude', 'Vocabulary in context']
+      blurb: 'Passages, grammar, vocabulary and verbal logic — the whole verbal section.',
+      areas: ['Reading Comprehension', 'Grammar', 'Vocabulary', 'Idioms', 'Para-jumbles', 'Critical Reasoning'],
+      sections: [
+        { key: 'mcq', short: 'VARC', label: 'Verbal ability', qtype: 'mcq', blurb: 'Mixed verbal practice' }
+      ]
     },
     LRDI: {
       tab: 'LRDI · Logic & Data',
@@ -77,7 +80,10 @@ window.initOrbitMocks = function (deps) {
       heading: 'Logic & Data Interpretation',
       tagline: 'Caselets & puzzles · 5 questions per set',
       blurb: 'Arrangements, ranking, scheduling, logical puzzles and data caselets.',
-      areas: ['Arrangements', 'Ranking', 'Scheduling', 'Logical puzzles', 'Data interpretation']
+      areas: ['Arrangements', 'Ranking', 'Scheduling', 'Logical puzzles', 'Data interpretation'],
+      sections: [
+        { key: 'mcq', short: 'LRDI', label: 'Logic & data', qtype: 'mcq', blurb: 'Caselets and puzzles' }
+      ]
     }
   };
   // Sectional papers (the SA block) belong to the Sectional tab, not the
@@ -252,7 +258,42 @@ window.initOrbitMocks = function (deps) {
   }
 
   // ---------- Catalogue ----------
-  function renderCatalogue(format, streamFilter, subFilter, subtopicFilter) {
+  /* The MCQ sectional papers are practice sets, so they live in the practice
+     shelf and are rendered by the practice catalogue. The Sectional tab reads
+     the same data and points its cards at the same `renderPracticeCatalogue`
+     path, so a paper started from here is the same paper, with the same id,
+     the same session and the same result history. Nothing is copied. */
+  function sectionalMcqSets(stream) {
+    const entry = (DATA.practice || []).find(p => p.stream === stream);
+    if (!entry) return [];
+    const out = [];
+    (entry.groups || []).forEach(group => {
+      (group.items || []).forEach(set => {
+        if (set.kind !== 'sectional') return;
+        // A sectional covers a whole exam section; a topic paper covers one
+        // subtopic and already has its own chip on the Practice shelf. So only
+        // pure-MCQ or pure-SA papers of a full section length (25+) are listed
+        // here — 'mixed' sets and the 6-8 question topic papers stay on the
+        // Practice shelf, where they are already grouped by topic.
+        const qtype = (set.sections || []).map(sec => sec.qtype).join(',');
+        if (qtype !== 'mcq' && qtype !== 'sa') return;
+        if ((set.questionCount || 0) < 25) return;
+        out.push({ set, group, block: qtype });
+      });
+    });
+    return out;
+  }
+
+  // Every sectional paper in the app: the SA block plus the MCQ sectionals that
+  // live on the practice shelf. The tab is labelled with this, so it can never
+  // undercount again.
+  function sectionalCount() {
+    const sa = (DATA.topics || []).filter(p => (p.sections || []).some(sec => sec.qtype === 'sa')).length;
+    const mcq = ['QA', 'VARC', 'LRDI'].reduce((n, stream) => n + sectionalMcqSets(stream).length, 0);
+    return sa + mcq;
+  }
+
+  function renderCatalogue(format, streamFilter, blockFilter, subtopicFilter) {
     stopTick();
     dialog.classList.remove('exam-mode');
     const curCat = (format === 'topic' || format === 'section') ? 'section' : (format || 'all');
@@ -263,9 +304,17 @@ window.initOrbitMocks = function (deps) {
     // Which exam section the sectional library is showing. Declared here because
     // the category tabs read it to preserve the student's stream.
     const curStream = STREAM_META[streamFilter] ? streamFilter : 'QA';
+    // Which block of the chosen section is on show: QA has a short-answer
+    // block and an MCQ block, and they hold different papers. The block is
+    // carried through every navigation call so switching tabs never lands the
+    // student back on the wrong half of the section.
+    const streamSections = STREAM_META[curStream].sections || [];
+    const curBlock = streamSections.some(b => b.key === blockFilter)
+      ? blockFilter
+      : (streamSections[0] ? streamSections[0].key : null);
     setHeader('MOCK / ' + (curCat === 'section' ? 'SECTIONAL' : 'ALL IIMS'),
       curCat === 'section' ? 'Sectional papers' : 'Full-length mock library',
-      curCat === 'section' ? 'One section, one stream — 45 minutes on a single area, exactly like sitting a real exam section. Pick your stream, then a paper.' : 'Curated exam-plus papers in each exam’s published format. Fixed blueprints, multi-step questions, no random easy-template sampling. Not official previous-year papers.');
+      curCat === 'section' ? 'One section, one stream, one block — exactly like sitting a real exam section. Pick the section, then the block, then a paper.' : 'Curated exam-plus papers in each exam’s published format. Fixed blueprints, multi-step questions, no random easy-template sampling. Not official previous-year papers.');
     body.replaceChildren();
 
     // Category Tabs: All Mocks, exam groups, then the sectional library
@@ -282,7 +331,7 @@ window.initOrbitMocks = function (deps) {
       { id: 'jipmat', label: 'JIPMAT (' + jipmatCount + ' Mocks)' },
       { id: 'iimb-ug', label: 'IIM Bangalore UG (' + iimbCount + ' Mocks)' },
       { id: 'other', label: 'Other IIMs (' + otherCount + ')' },
-      { id: 'section', label: 'Sectional (' + DATA.topics.length + ')' }
+      { id: 'section', label: 'Sectional (' + sectionalCount() + ')' }
     ];
     tabsDef.forEach(t => {
       // Changing exam group resets the sectional filter; changing the sectional
@@ -304,6 +353,18 @@ window.initOrbitMocks = function (deps) {
         row.append(b);
       });
       nav.append(row);
+      // QA is examined in two blocks, and the papers for each are different.
+      // Without this row the MCQ sectionals were unreachable from here.
+      if (streamSections.length > 1) {
+        const blockRow = h('div', 'mx-block-tabs');
+        blockRow.append(h('span', 'mx-tab-label', 'Block:'));
+        streamSections.forEach(sec => {
+          const label = sec.short + ' · ' + sec.label;
+          blockRow.append(btn(label, 'mx-block-tab' + (curBlock === sec.key ? ' active' : ''),
+            () => renderCatalogue('section', curStream, sec.key)));
+        });
+        nav.append(blockRow);
+      }
       body.append(nav);
     }
 
@@ -325,23 +386,32 @@ window.initOrbitMocks = function (deps) {
 
     if (curCat === 'section') {
       const meta = STREAM_META[curStream];
-      const papers = DATA.topics.filter(p => streamOfPaper(p) === curStream);
+      const blockMeta = streamSections.find(b => b.key === curBlock) || null;
+      const blockQtype = blockMeta ? blockMeta.qtype : null;
+      const papers = DATA.topics
+        .filter(p => streamOfPaper(p) === curStream)
+        .filter(p => !blockQtype || (p.sections || []).some(sec => sec.qtype === blockQtype));
+      const practiceSets = sectionalMcqSets(curStream)
+        .filter(entry => !blockQtype || entry.block === blockQtype)
+        .filter(entry => entry.set.questionCount > 0);
 
-      // A stream with real sectional papers lists them. A stream that only has
-      // practice drills gets the description card instead, so the tab is never
-      // an empty screen and never pretends papers exist when they do not.
-      if (papers.length) {
+      // A section with real papers lists them. A section that only has practice
+      // drills gets the description card instead, so the tab is never an empty
+      // screen and never pretends papers exist when they do not.
+      if (papers.length || practiceSets.length) {
         const intro = h('article', 'mx-card mx-card-section');
         const itop = h('div', 'mx-card-top');
         itop.append(h('span', 'mx-badge mx-badge-section', meta.badge + ' · one section'));
         intro.append(itop);
-        intro.append(h('h3', '', meta.heading + ' — sectional papers'));
-        intro.append(h('p', 'mx-difficulty', meta.tagline));
+        intro.append(h('h3', '', meta.heading +
+          (blockMeta && streamSections.length > 1 ? ' — ' + blockMeta.label + ' block' : ' — sectional papers')));
+        intro.append(h('p', 'mx-difficulty', blockMeta && streamSections.length > 1 ? blockMeta.blurb : meta.tagline));
         intro.append(h('p', 'mx-sub', meta.blurb));
         const iwhere = h('p', 'mx-section-where');
         iwhere.append(document.createTextNode(
-          'One section only, timed like the real exam. The papers below are the ' +
-          'IIM Indore short-answer block: 15 numeric answers, 60 marks, 45 minutes.'));
+          blockMeta
+            ? 'One section only, timed like the real exam. ' + blockMeta.blurb + '.'
+            : 'One section only, timed like the real exam.'));
         intro.append(iwhere);
         grid.append(intro);
 
@@ -370,6 +440,39 @@ window.initOrbitMocks = function (deps) {
             () => resume ? resumeSession(saved) : renderInstructions(paper)));
           const last = getAttempts().find(a => a.paperId === paper.id);
           if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
+          pc.append(actions);
+          grid.append(pc);
+        });
+
+        // The MCQ block of the section: the 30-question papers. They are
+        // practice sets, so the cards start them through the practice route
+        // (`practiceAsPaper`), which keeps the session id, the marking and the
+        // analysis identical to starting from the Practice shelf.
+        practiceSets.forEach(({ set }) => {
+          const pc = h('article', 'mx-card');
+          const ptop = h('div', 'mx-card-top');
+          ptop.append(h('span', 'mx-badge mx-badge-drill', 'MCQ · ' + set.questionCount + ' questions'));
+          const bestMcq = bestFor('practice:' + set.id);
+          if (bestMcq) ptop.append(h('span', 'mx-best', 'Best ' + fmtScore(bestMcq.score) + '/' + fmtScore(bestMcq.maxScore)));
+          pc.append(ptop);
+          pc.append(h('h3', '', set.title));
+          if (set.difficulty) pc.append(h('p', 'mx-difficulty', set.difficulty));
+          const m = h('div', 'mx-meta');
+          m.append(h('span', '', set.questionCount + ' questions'));
+          m.append(h('span', '', set.durationMin + ' min'));
+          m.append(h('span', '', '+' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative || 1)));
+          pc.append(m);
+          if (set.note) pc.append(h('p', 'mx-sub', set.note));
+          const actions = h('div', 'mx-row');
+          actions.append(btn('Start paper', 'solid-button', () => {
+            const accounts = window.ORBIT_ACCOUNTS;
+            if (accounts && !accounts.allowAttempt('practice', set.id, set.title)) return;
+            const paper = practiceAsPaper(set);
+            if (!paper) { toast('This paper has no questions attached.'); return; }
+            renderInstructions(paper);
+          }));
+          const last = getAttempts().find(a => a.paperId === 'practice:' + set.id);
+          if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, practiceAsPaper(set))));
           pc.append(actions);
           grid.append(pc);
         });
@@ -897,6 +1000,35 @@ window.initOrbitMocks = function (deps) {
     dialog.append(overlay);
   }
 
+  /* Who is sitting the paper.
+
+     The reference exam screen shows a small candidate block in the sidebar —
+     initials in a circle and the name, nothing else. The name comes from the
+     accounts module when it is present; when the app is opened without it (a
+     probe, or a build with accounts disabled) the block is simply absent, so
+     nothing here can break the exam shell. No email and no sign-in method is
+     rendered: the exam screen needs the person, not their account. */
+  function candidateBlock() {
+    const box = h('div', 'mx-candidate');
+    let name = '';
+    try {
+      const auth = window.ORBIT_AUTH;
+      if (auth && auth.snapshot && auth.displayName) {
+        const snap = auth.snapshot();
+        if (snap && snap.mode === 'user') name = auth.displayName(snap.session, snap.profile) || '';
+      }
+    } catch { name = ''; }
+    name = String(name || '').trim();
+    if (!name || name === 'Guest') return null;
+    const parts = name.split(/\s+/).filter(Boolean);
+    const initials = (parts.length > 1
+      ? parts[0].charAt(0) + parts[parts.length - 1].charAt(0)
+      : parts[0].slice(0, 2)).toUpperCase();
+    box.append(h('span', 'mx-candidate-avatar', initials));
+    box.append(h('span', 'mx-candidate-name', name));
+    return box;
+  }
+
   function renderRunner(paper, main, side) {
     const pat = patternFor(paper);
     const items = currentItems();
@@ -1065,6 +1197,8 @@ window.initOrbitMocks = function (deps) {
     // No candidate name or avatar block: the exam shows the paper, the section
     // and the palette only. Nothing personal is rendered here.
     side.replaceChildren();
+    const who = candidateBlock();
+    if (who) side.append(who);
     const secLabel = h('div', 'mx-sec-badge-row');
     secLabel.innerHTML = `<span class="mx-sec-label">SECTIONS</span><span class="mx-sec-pill">${paper.sections[session.currentSection].short}</span>`;
     side.append(secLabel);

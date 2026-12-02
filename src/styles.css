@@ -1994,11 +1994,39 @@ html{font-size:16px}@media(min-width:1080px){html{font-size:clamp(16px,1.481481v
   border-radius: 0.75rem;
   padding: 1rem;
 }
-.mx-stream-tabs, .mx-pillar-tabs {
+.mx-stream-tabs, .mx-pillar-tabs, .mx-block-tabs {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
   align-items: center;
+}
+/* The QA section is examined in two blocks. This row is the second level of
+   navigation inside the Sectional tab, so it sits under the stream row and
+   reads as a sub-choice rather than a competing set of tabs. */
+.mx-block-tabs {
+  padding-top: 0.65rem;
+  border-top: 1px dashed #e2e8f0;
+}
+.mx-block-tab {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.mx-block-tab:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+.mx-block-tab.active {
+  background: #5b21b6;
+  border-color: #5b21b6;
+  color: #ffffff;
+  font-weight: 700;
 }
 .mx-tab-label {
   font-size: 0.75rem;
@@ -3622,4 +3650,92 @@ dialog > .tutor-panel {
 /* The dialog must not scroll the panel out of view behind it. */
 dialog:has(> .tutor-panel) {
   overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   Exam screen — alignment with the real Indore paper
+
+   The blocks above already establish the shell (dark top bar, white question
+   card, circular palette, green answered state). What was still missing against
+   the reference is the candidate block in the sidebar and the exact option row:
+   a solid letter block on the left, a green tick pinned right on the chosen
+   row. These rules only apply inside .exam-mode, so the rest of the app is
+   untouched.
+   --------------------------------------------------------------------------- */
+
+.mock-dialog.exam-mode .mx-candidate {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.65rem !important;
+  padding: 0 0 0.85rem !important;
+  margin-bottom: 0.85rem !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.mock-dialog.exam-mode .mx-candidate-avatar {
+  width: 2.15rem !important;
+  height: 2.15rem !important;
+  border-radius: 50% !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #6d28d9 !important;
+  color: #ffffff !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+  flex-shrink: 0 !important;
+}
+
+.mock-dialog.exam-mode .mx-candidate-name {
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  line-height: 1.25 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* The letter block is a solid tile, and the chosen row keeps the tick on the
+   right of the label rather than pushing the text around. */
+.mock-dialog.exam-mode .mx-option {
+  position: relative !important;
+  padding: 0.8rem 1rem !important;
+  gap: 0.85rem !important;
+}
+
+.mock-dialog.exam-mode .mx-option input[type="radio"] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.mock-dialog.exam-mode .mx-option::after {
+  content: "";
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-left: auto;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.mock-dialog.exam-mode .mx-option.chosen::after {
+  content: "✓";
+  border-color: #22c55e;
+  background: #22c55e;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  line-height: 1.15rem;
+  text-align: center;
+}
+
+/* Keyboard focus must stay visible now that the radio is visually hidden. */
+.mock-dialog.exam-mode .mx-option:focus-within {
+  outline: 2px solid #6d28d9 !important;
+  outline-offset: 2px !important;
 }

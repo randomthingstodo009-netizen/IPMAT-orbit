@@ -170,8 +170,18 @@ const check = (n, ok, d) => results.push({ n, ok, d });
   const guestAuth = g.window.ORBIT_AUTH;
   check('a different device starts as a guest', guestAuth.isSignedIn() === false,
     'mode=' + guestAuth.snapshot().mode);
+  // The date must be TODAY, computed — not a fixed string. currentDay() advances
+  // with the calendar, so a hardcoded start date silently stops pointing at day 1
+  // the moment the clock passes it, and then the reload checks below look for a
+  // finished track on a day that was never done. That is a bug in the probe, and
+  // it is what turned this green test red overnight with no code change.
+  const todayKey = (() => {
+    const d = new Date();
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'),
+      String(d.getDate()).padStart(2, '0')].join('-');
+  })();
   guestAuth.daily.save({
-    startedOn: '2026-12-01',
+    startedOn: todayKey,
     days: { 1: { tracks: { idioms: { answered: 15, correct: 12, wrong: [] } } } }
   });
   await sleep(120);

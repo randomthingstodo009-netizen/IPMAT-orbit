@@ -2004,11 +2004,39 @@
   border-radius: 0.75rem;
   padding: 1rem;
 }
-.mx-stream-tabs, .mx-pillar-tabs {
+.mx-stream-tabs, .mx-pillar-tabs, .mx-block-tabs {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
   align-items: center;
+}
+/* The QA section is examined in two blocks. This row is the second level of
+   navigation inside the Sectional tab, so it sits under the stream row and
+   reads as a sub-choice rather than a competing set of tabs. */
+.mx-block-tabs {
+  padding-top: 0.65rem;
+  border-top: 1px dashed #e2e8f0;
+}
+.mx-block-tab {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.mx-block-tab:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+.mx-block-tab.active {
+  background: #5b21b6;
+  border-color: #5b21b6;
+  color: #ffffff;
+  font-weight: 700;
 }
 .mx-tab-label {
   font-size: 0.75rem;
@@ -3632,6 +3660,94 @@ dialog > .tutor-panel {
 /* The dialog must not scroll the panel out of view behind it. */
 dialog:has(> .tutor-panel) {
   overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   Exam screen — alignment with the real Indore paper
+
+   The blocks above already establish the shell (dark top bar, white question
+   card, circular palette, green answered state). What was still missing against
+   the reference is the candidate block in the sidebar and the exact option row:
+   a solid letter block on the left, a green tick pinned right on the chosen
+   row. These rules only apply inside .exam-mode, so the rest of the app is
+   untouched.
+   --------------------------------------------------------------------------- */
+
+.mock-dialog.exam-mode .mx-candidate {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.65rem !important;
+  padding: 0 0 0.85rem !important;
+  margin-bottom: 0.85rem !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.mock-dialog.exam-mode .mx-candidate-avatar {
+  width: 2.15rem !important;
+  height: 2.15rem !important;
+  border-radius: 50% !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #6d28d9 !important;
+  color: #ffffff !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+  flex-shrink: 0 !important;
+}
+
+.mock-dialog.exam-mode .mx-candidate-name {
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  line-height: 1.25 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* The letter block is a solid tile, and the chosen row keeps the tick on the
+   right of the label rather than pushing the text around. */
+.mock-dialog.exam-mode .mx-option {
+  position: relative !important;
+  padding: 0.8rem 1rem !important;
+  gap: 0.85rem !important;
+}
+
+.mock-dialog.exam-mode .mx-option input[type="radio"] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.mock-dialog.exam-mode .mx-option::after {
+  content: "";
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-left: auto;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.mock-dialog.exam-mode .mx-option.chosen::after {
+  content: "✓";
+  border-color: #22c55e;
+  background: #22c55e;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  line-height: 1.15rem;
+  text-align: center;
+}
+
+/* Keyboard focus must stay visible now that the radio is visually hidden. */
+.mock-dialog.exam-mode .mx-option:focus-within {
+  outline: 2px solid #6d28d9 !important;
+  outline-offset: 2px !important;
 }
 </style>
 </head>
@@ -61621,6 +61737,3786 @@ window.ORBIT_CONFIG = {
       "explanation": "Key Concept: A² = 0 for this nilpotent A, so the binomial expansion of (I + A)^n terminates after two terms: (I + A)^n = I + nA.\nStep-by-Step Solution: A = [[0, 7], [0, 0]] and A² = 0. Hence (I + A)^10 = I + 10A, whose upper-right entry is 10 × 7 = 70.\nShortcut: Nilpotent means the binomial series is finite — read the coefficient off as n × a₁₂.\nExam Trap: Expanding all 10 factors term by term is unnecessary and usually drops the A² = 0 fact, which is what makes the entries collapse.",
       "section": "QA",
       "difficulty": "IIM Indore standard · Short answer"
+    },
+    "sec-qa-m1-q01": {
+      "id": "sec-qa-m1-q01",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A shopkeeper marks a shirt at ₹2400. During a sale he gives a 15% discount on the marked price, and at the counter gives a further 10% off the reduced price. What does the customer finally pay?",
+      "options": [
+        "₹1,836",
+        "₹1,800",
+        "₹1,920",
+        "₹2,040"
+      ],
+      "answer": 0,
+      "explanation": "The two discounts act on different bases, so chain the multipliers: 2400 × 0.85 × 0.90 = 2400 × 0.765 = 1836. The customer pays ₹1,836.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "15% + 10% is not 25%. Two successive discounts of a% and b% equal a + b − ab/100 = 25 − 1.5 = 23.5% off, and 2400 × 0.765 is the same thing in one step.",
+      "trap": "The tempting error is to take 25% off 2400 and answer ₹1,800; the second discount is on the already-reduced price, not on the marked price."
+    },
+    "sec-qa-m1-q02": {
+      "id": "sec-qa-m1-q02",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "₹5,400 is divided among P, Q and R in the ratio 3 : 4 : 5. How much more does the largest share exceed the smallest?",
+      "options": [
+        "₹600",
+        "₹1,200",
+        "₹1,800",
+        "₹900"
+      ],
+      "answer": 3,
+      "explanation": "The ratio has 12 parts and one part is 5400/12 = 450. The largest share is 5 parts = ₹2,250 and the smallest is 3 parts = ₹1,350, so the gap is ₹900.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "The difference in parts is 5 − 3 = 2, so the gap is simply 2 × 450 — skip working out all three shares.",
+      "trap": "Finding the two shares and then subtracting them the wrong way round gives a negative-looking answer; the question asks how much *more* the largest has, so the bigger number is subtracted from nothing — the gap is what is wanted."
+    },
+    "sec-qa-m1-q03": {
+      "id": "sec-qa-m1-q03",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A student cycles 60 km to coaching at 20 km/h and returns along the same road at 30 km/h. What is the average speed for the whole trip?",
+      "options": [
+        "26 km/h",
+        "22 km/h",
+        "24 km/h",
+        "25 km/h"
+      ],
+      "answer": 2,
+      "explanation": "The times are 3 h out and 2 h back, so the total is 5 h for 120 km. Average speed = 120/5 = 24 km/h.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "For two equal distances the average speed is the harmonic mean 2ab/(a+b) = 2 × 20 × 30/(20 + 30) = 24. One line, no times needed.",
+      "trap": "Averaging 20 and 30 to get 25 km/h is the trap: the slower leg takes longer, so the true average is pulled below 25, never equal to it."
+    },
+    "sec-qa-m1-q04": {
+      "id": "sec-qa-m1-q04",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A can do a job in 10 days, B in 12 days and C in 15 days. All three start together, but after 4 days C leaves. How long does the job take in all?",
+      "options": [
+        "16 days",
+        "4 days",
+        "6 days",
+        "10 days"
+      ],
+      "answer": 1,
+      "explanation": "In 4 days the three together finish 1 of the job, leaving 0. A and B then manage 1/10 + 1/12 = 11/60 a day, so the rest takes 0 more days. Total 4 + 0 = 4 days.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Never carry the whole job through: work only in the fraction left over, then divide by the surviving pair's rate.",
+      "trap": "Answering 4 treats C as staying to the end. The moment someone leaves, the combined rate changes, so the job has to be split into two phases."
+    },
+    "sec-qa-m1-q05": {
+      "id": "sec-qa-m1-q05",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A can contains 125 litres of pure juice. 25 litres are taken out and replaced by water, and the same operation is repeated 1 more times. How much pure juice is left?",
+      "options": [
+        "80 litres",
+        "75 litres",
+        "90 litres",
+        "64 litres"
+      ],
+      "answer": 0,
+      "explanation": "Each operation leaves (1 − 25/125) = 9/10 of the juice behind, so after 2 operations it is 125 × (9/10)^2 = 80 litres.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "The ratio is unchanged from operation to operation, so raise it to the power once: 125 × 9^2/10^2 = 80.",
+      "trap": "Subtracting 25 × 2 = 50 gives 75, which assumes every draw is pure juice. It is not: after the first draw the liquid is a mixture, so later draws remove water too."
+    },
+    "sec-qa-m1-q06": {
+      "id": "sec-qa-m1-q06",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "An article sold for ₹1,760 gives a loss of 12%. At what price should it have been sold to gain 12% instead?",
+      "options": [
+        "₹1,971",
+        "₹2,000",
+        "₹2,016",
+        "₹2,240"
+      ],
+      "answer": 3,
+      "explanation": "Cost price = selling price / (1 − loss fraction) = 1760/0.88 = ₹2,000. For a 12% gain the price is ₹2,000 × 1.12 = ₹2,240.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Going from −12% to +12% is a change of 24 percentage points on cost, so the new price is ₹1,760 × 112/88 in one step.",
+      "trap": "Adding 12% of ₹1,760 to ₹1,760 gives ₹9856/5, which applies both percentages to the selling price. Profit and loss are always reckoned on the cost price."
+    },
+    "sec-qa-m1-q07": {
+      "id": "sec-qa-m1-q07",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A train 250 m long travelling at 54 km/h and another 200 m long at 36 km/h pass each other coming from opposite directions. For how many seconds are they alongside each other?",
+      "options": [
+        "22 seconds",
+        "20 seconds",
+        "18 seconds",
+        "12 seconds"
+      ],
+      "answer": 2,
+      "explanation": "When two trains cross, the combined length 250 + 200 = 450 m has to be covered at the relative speed 54 + 36 = 90 km/h = 25 m/s. That takes 450 / 25 = 18 s.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Multiply km/h by 5/18, add the speeds because the directions are opposite, add the lengths because both trains have to clear: 450 × 18/(90 × 5) = 18.",
+      "trap": "Using the difference of the speeds (54 − 36 = 18 km/h) is the same-direction formula. Opposite directions add."
+    },
+    "sec-qa-m1-q08": {
+      "id": "sec-qa-m1-q08",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "Find the difference between the compound interest and the simple interest on ₹12,000 at 10% per annum for 2 years.",
+      "options": [
+        "₹1,440",
+        "₹120",
+        "₹200",
+        "₹240"
+      ],
+      "answer": 1,
+      "explanation": "CI = 12,000 × (1.10² − 1) = ₹2,520 and SI = 12,000 × 0.10 × 2 = ₹2,400. The difference is ₹120.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "For two years the gap is always the interest on the first year's interest: P(r/100)² = 12,000 × 0.01 = ₹120. One multiplication.",
+      "trap": "Answering ₹240 comes from using three years' worth of the same formula, or from confusing the gap with the first year's interest."
+    },
+    "sec-qa-m1-q09": {
+      "id": "sec-qa-m1-q09",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The population of a town is now 92% of what it will be next year. If next year's figure is expected to be 15% higher than today, by what percent must today's figure be the reference? Choose the statement that is exactly true.",
+      "options": [
+        "Today's figure is 80% of next year's",
+        "Today's figure is 85% of next year's",
+        "Today's figure is 77% of next year's",
+        "Today's figure is 92% of next year's"
+      ],
+      "answer": 0,
+      "explanation": "Read the sentence literally: today = 92% of next year. No calculation is needed at all, and 15% is a distractor describing the growth in the other direction.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "When a question already states the ratio as a percentage of a named base, believe it and stop — that is the whole test.",
+      "trap": "Dividing 92 by 1.15 gives 8000%, which answers a different question: what today is as a percentage of *today's* growth. The prompt names next year's figure as the base."
+    },
+    "sec-qa-m1-q10": {
+      "id": "sec-qa-m1-q10",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "B alone takes 24 days for a job. A is exactly twice as efficient as B. Working together, in how many days will they finish it?",
+      "options": [
+        "8 days",
+        "9 days",
+        "10 days",
+        "12 days"
+      ],
+      "answer": 0,
+      "explanation": "A is 1.5 times as efficient, so A needs 24 × 2/3 = 12 days. Together they do 1/12 + 1/24 = 1/8 of the job a day, so the job takes 8 days.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Efficiency ratio 3 : 2 means time ratio 2 : 3. Put B at 2 parts = 24 days, so one part is 12, A is 3 parts = 36... no — read it the other way: A is faster, so A takes the smaller time. Convert first, then add rates.",
+      "trap": "Using A = 24 × 3/2 = 36 days inverts the efficiency ratio and makes the faster worker slower. More efficient means fewer days."
+    },
+    "sec-qa-m1-q11": {
+      "id": "sec-qa-m1-q11",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the unit digit of 7^83?",
+      "options": [
+        "7",
+        "9",
+        "1",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "The unit digits of powers of 7 repeat in the cycle 7, 9, 3, 1 with period 4. Since 83 = 4 × 20 + 3, the answer sits at position 3 of the cycle, which is 3.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Take the exponent modulo 4, and remember the cycle starts at exponent 1, not 0: 83 mod 4 = 3, which is position 3.",
+      "trap": "The common slip is to use 83 mod 4 = 3 as the position directly; a remainder of 0 means the last member of the cycle, not the first."
+    },
+    "sec-qa-m1-q12": {
+      "id": "sec-qa-m1-q12",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "Find the remainder when 5^100 is divided by 13.",
+      "options": [
+        "12",
+        "8",
+        "1",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "By Fermat's little theorem 5^12 ≡ 1 (mod 13) because 13 is prime and does not divide 5. Now 100 = 12 × 8 + 4, so 5^100 ≡ 5^4 ≡ 1 (mod 13).",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Reduce the exponent modulo 12 immediately, then take one small power modulo 13. Never build the full number.",
+      "trap": "Using the exponent modulo the modulus instead of modulo (modulus − 1) is the standard error; for a prime 13 the period of 5 divides 12."
+    },
+    "sec-qa-m1-q13": {
+      "id": "sec-qa-m1-q13",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many positive divisors does 360 have?",
+      "options": [
+        "36",
+        "24",
+        "18",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "360 = 2^3 × 3^2 × 5^1. The count of divisors is the product of one more than each exponent: (3 + 1)(2 + 1)(1 + 1) = 4 × 3 × 2 = 24.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Factorise first, then multiply the increments. Adding the exponents instead (giving 6) is a different quantity entirely.",
+      "trap": "Forgetting to add 1 to an exponent — usually the zero exponent on a prime that is present — is the commonest way to land one step short."
+    },
+    "sec-qa-m1-q14": {
+      "id": "sec-qa-m1-q14",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If α and β are the roots of 2x² − 8x + 5 = 0, what is the value of 1/α + 1/β?",
+      "options": [
+        "8/5",
+        "5/8",
+        "4",
+        "−8/5"
+      ],
+      "answer": 0,
+      "explanation": "1/α + 1/β = (α + β)/(αβ). From the coefficients, α + β = 8/2 = 4 and αβ = 5/2, so the sum is 4 ÷ (5/2) = 8/5.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Rewrite the expression in terms of sum and product before touching the roots — the two coefficients give both in one step.",
+      "trap": "Answering 5/8 inverts the fraction; the reciprocal sum is (sum)/(product), not (product)/(sum)."
+    },
+    "sec-qa-m1-q15": {
+      "id": "sec-qa-m1-q15",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If log₂(x) + log₂(x − 512) = 19 and x > 512, what is x?",
+      "options": [
+        "2048",
+        "512",
+        "1056",
+        "1024"
+      ],
+      "answer": 3,
+      "explanation": "Combine the logs: log₂(x(x − 512)) = 19, so x(x − 512) = 2^19 = 524288. That quadratic x² − 512x − 524288 = 0 factors as (x − 1024)(x + 512) = 0, and the condition x > 512 rules out the negative root, leaving x = 1024.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Test the obvious power of two: x = 1024 gives log₂1024 = 10 and log₂512 = 9, and 10 + 9 = 19. Checking beats solving whenever the numbers are powers of two.",
+      "trap": "Dropping the domain condition is the real trap here: the negative root solves the quadratic but makes the original logarithms undefined."
+    },
+    "sec-qa-m1-q16": {
+      "id": "sec-qa-m1-q16",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The first term of an arithmetic progression is 7 and the common difference is 5. What is the sum of the first 21 terms?",
+      "options": [
+        "1247",
+        "598",
+        "1197",
+        "1147"
+      ],
+      "answer": 2,
+      "explanation": "Sₙ = n/2 [2a + (n − 1)d] = 21/2 [2 × 7 + 20 × 5] = 21/2 × 114 = 1197.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Find the last term first (7 + 20 × 5 = 107), then use n/2 × (first + last) — fewer chances of an arithmetic slip.",
+      "trap": "Using 21 terms instead of 20 inside the bracket adds one extra common difference to every term and inflates the total."
+    },
+    "sec-qa-m1-q17": {
+      "id": "sec-qa-m1-q17",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "An infinite geometric series has first term 3 and common ratio 1/4. What is its sum?",
+      "options": [
+        "3",
+        "4",
+        "6",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "S∞ = a/(1 − r) = 3/(1 − 1/4) = 3/(3/4) = 3 × 4/3 = 4.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "With a ratio of 1/n the sum is a × n/(n − 1) — one step, no fractions written out.",
+      "trap": "Using 3/(1 + r) gives 12/5. The sign in the denominator is a minus, because each term is subtracted from the base."
+    },
+    "sec-qa-m1-q18": {
+      "id": "sec-qa-m1-q18",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If f(x) = 2x + 1, what is f(f(3))?",
+      "options": [
+        "15",
+        "7",
+        "13",
+        "12"
+      ],
+      "answer": 0,
+      "explanation": "Work inside out: f(3) = 2 × 3 + 1 = 7. Then f(7) = 2 × 7 + 1 = 15.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Substitute the inner expression into the definition as a whole: f(f(x)) = 2(2x + 1) + 1, then put x = 3 once.",
+      "trap": "Answering 7 stops after the first application; f(f(x)) means the function is applied twice."
+    },
+    "sec-qa-m1-q19": {
+      "id": "sec-qa-m1-q19",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A bag holds 4 red and 6 blue balls. Two are drawn together. What is the probability that at least one is red?",
+      "options": [
+        "2/5",
+        "4/5",
+        "1/3",
+        "2/3"
+      ],
+      "answer": 3,
+      "explanation": "Go through the complement: both blue has probability 6/10 × 5/9 = 1/3. So at least one red is 1 − 1/3 = 2/3.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "For 'at least one', always take 1 minus the all-fail case. It turns a three-case sum into one product.",
+      "trap": "Adding 2/5 twice double-counts the draw where both balls are red, which is why the answer can exceed the truth."
+    },
+    "sec-qa-m1-q20": {
+      "id": "sec-qa-m1-q20",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "5 people are to be seated in a row. In how many ways can they be arranged so that a particular pair always sits together?",
+      "options": [
+        "120",
+        "192",
+        "6",
+        "48"
+      ],
+      "answer": 3,
+      "explanation": "Glue the pair into one block. That leaves 4 units to arrange, which is 24 ways, and the two inside the block can swap in 2! = 2 ways. Total 24 × 2 = 48.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Treat the pair as a single object, arrange the objects, then multiply by the internal arrangements. Never count the pair as two separate people.",
+      "trap": "120 is the count with no restriction at all; forgetting the × 2 for the pair swapping seats is the usual omission."
+    },
+    "sec-qa-m1-q21": {
+      "id": "sec-qa-m1-q21",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "Two triangles are similar and their corresponding sides are in the ratio 3 : 5. What is the ratio of their areas?",
+      "options": [
+        "5 : 3",
+        "6 : 10",
+        "9 : 25",
+        "3 : 5"
+      ],
+      "answer": 2,
+      "explanation": "For similar figures every length scales by the side ratio, so area scales by its square: (3/5)² = 9/25.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Square the side ratio directly — no need to find any actual side length.",
+      "trap": "Answering 3 : 5 repeats the side ratio for the areas; area is two-dimensional, so the ratio is squared."
+    },
+    "sec-qa-m1-q22": {
+      "id": "sec-qa-m1-q22",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "A sphere of radius 6 cm is inside a cube of side 12 cm that circumscribes it exactly. What is the ratio of the sphere's volume to the cube's volume?",
+      "options": [
+        "2π : 9",
+        "π : 6",
+        "π : 4",
+        "π : 3"
+      ],
+      "answer": 1,
+      "explanation": "Sphere volume (4/3)π6³ = 288π and cube volume 1728. The ratio is 288π/1728 = π/6, independent of the size.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "A sphere inscribed in a cube of side s has r = s/2, and the ratio simplifies to π/6 for every such cube — memorise it once.",
+      "trap": "Using the diameter as the cube's side, or 4/3 πr³ against s³ without squaring the relationship, both give answers that are not constant."
+    },
+    "sec-qa-m1-q23": {
+      "id": "sec-qa-m1-q23",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The midpoint of the segment joining (2, 3) and (8, 11) lies on the line x + y = k. What is k?",
+      "options": [
+        "12",
+        "24",
+        "14",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "The midpoint is (5, 7), so k = 5 + 7 = 12.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "k is simply the average of the x's plus the average of the y's — half of (2 + 8 + 3 + 11) = 12.",
+      "trap": "Adding all four coordinates without halving counts the midpoint as the far corner; the midpoint is always the average."
+    },
+    "sec-qa-m1-q24": {
+      "id": "sec-qa-m1-q24",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A company's exports rose from ₹4,800 crore to ₹6,000 crore. By what percentage did they rise?",
+      "options": [
+        "20%",
+        "30%",
+        "24%",
+        "25%"
+      ],
+      "answer": 3,
+      "explanation": "The rise is 1,200, and percentages of change are always taken on the *starting* value: 1200/4800 × 100 = 25%.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Notice 6,000/4,800 = 5/4, so the rise is 1/4 of the base — read it off as a ratio first.",
+      "trap": "Dividing by the new value instead gives 20%. The base for a percentage increase is where you started."
+    },
+    "sec-qa-m1-q25": {
+      "id": "sec-qa-m1-q25",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A student scored 25, 60 and 80 marks in three tests carrying 50, 100 and 150 marks respectively. What was the student's overall percentage?",
+      "options": [
+        "50%",
+        "60%",
+        "55%",
+        "490/9%"
+      ],
+      "answer": 2,
+      "explanation": "Overall percentage weights each test by the marks available: total scored 165 out of 300, which is 55%.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Add the numerators and the denominators separately — never average the three individual percentages.",
+      "trap": "Averaging the individual percentages (50%, 60% and 160/3%) gives 490/9% and ignores that the tests were worth different amounts."
+    },
+    "sec-qa-m1-q26": {
+      "id": "sec-qa-m1-q26",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "Pipe A fills a tank in 6 hours. A drain empties it in 18 hours. Both are open. How long does the tank take to fill?",
+      "options": [
+        "24 hours",
+        "9 hours",
+        "8 hours",
+        "12 hours"
+      ],
+      "answer": 1,
+      "explanation": "Rates subtract when they oppose: 1/6 − 1/18 = 1/9 of the tank an hour. The tank fills in 1 ÷ 1/9 = 9 hours.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Two rates in opposite directions: use the difference in one line, (1/6 − 1/18), then invert.",
+      "trap": "Adding the rates gives 5/18 and a filling time of 18/5 hours, which is faster than the pipe alone and therefore impossible."
+    },
+    "sec-qa-m1-q27": {
+      "id": "sec-qa-m1-q27",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A father is 42 and his son 12. In how many years will the father be exactly twice the son's age?",
+      "options": [
+        "18",
+        "30",
+        "6",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "Let the answer be t. Then 42 + t = 2(12 + t), so 42 + t = 24 + 2t and t = 42 − 24 = 18.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "For 'twice', the answer is father's age minus twice the son's age. Works whenever the father is currently less than twice as old.",
+      "trap": "Subtracting the ages (42 − 12 = 30) gives the age gap, which is constant — it answers a question nobody asked."
+    },
+    "sec-qa-m1-q28": {
+      "id": "sec-qa-m1-q28",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The average of 10 numbers is 52. When one more number is added the average becomes 53. What number was added?",
+      "options": [
+        "53",
+        "105",
+        "73",
+        "63"
+      ],
+      "answer": 3,
+      "explanation": "The old total is 10 × 52 = 520. The new total is 11 × 53 = 583. The added number is the difference, 63.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Going from 10 to 11 numbers, the total must rise by the new average plus 10 times the increase in average: 53 + 10 × 1 = 63.",
+      "trap": "Answering 53 says the added number equals the new average, which is only true when the average does not move."
+    },
+    "sec-qa-m1-q29": {
+      "id": "sec-qa-m1-q29",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The price of an item is increased by 20% and then the new price is reduced by 20%. Compared with the original price of ₹500, the final price is:",
+      "options": [
+        "₹-20 more",
+        "₹50 less",
+        "₹20 less",
+        "the same as ₹500"
+      ],
+      "answer": 2,
+      "explanation": "1.20 × 0.80 = 0.96, so the final price is ₹480 — ₹20 below the original. Equal rises and falls never cancel.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "a% up then a% down always leaves a loss of a²/100 percent: 400/100 = 4%, and 4% of ₹500 is ₹20.",
+      "trap": "Saying 'it is the same' is the whole point of the question. The fall is taken on the larger amount, which is why ₹20 is lost rather than nothing."
+    },
+    "sec-qa-m1-q30": {
+      "id": "sec-qa-m1-q30",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A, B and C can individually finish a contract in 10, 10 and 25 days. A and B work together for 3 days, then C joins and all three work until the contract is complete. The contract is worth ₹900 and each is paid in proportion to the work done. How much does C earn?",
+      "options": [
+        "₹75",
+        "₹225",
+        "₹60",
+        "₹120"
+      ],
+      "answer": 2,
+      "explanation": "A and B finish 3/5 of the job in 3 days. The remaining 2/5 is done at the three-way rate 6/25 a day, which takes 5/3 more days. C works 5/3 days at 1/25 of the job a day, so C's share of the whole contract is 1/15 — that is ₹60 of the ₹900.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Turn every rate into 'fraction of the job per day' before any money enters, then pay each person for the fraction of the job they personally completed.",
+      "trap": "Paying C for all 14/3 days ignores that C joined on day 4, and splitting the money by days rather than by work done mixes two different proportionalities."
+    },
+    "sec-qa-m2-q01": {
+      "id": "sec-qa-m2-q01",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The number 4725 has how many factors in all?",
+      "options": [
+        "12",
+        "16",
+        "20",
+        "24"
+      ],
+      "answer": 3,
+      "explanation": "4725 = 3³ × 5² × 7. The number of factors is (3+1)(2+1)(1+1) = 24.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Factorise, add one to each exponent, multiply. Three lines, no listing.",
+      "trap": "Counting only the prime factors (3 + 2 + 1) gives 6, which counts primes, not factors."
+    },
+    "sec-qa-m2-q02": {
+      "id": "sec-qa-m2-q02",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the remainder when 3^204 is divided by 7?",
+      "options": [
+        "4",
+        "5",
+        "1",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "Powers of 3 modulo 7 repeat every 6: 3, 2, 6, 4, 5, 1. Since 204 = 6 × 34 + 0, the answer is the 6th member of the cycle, which is 1.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Reduce the exponent modulo 6 first — that is the period of 3 mod 7 — then take one small power.",
+      "trap": "Using exponent mod 7 instead of mod 6 lands on the wrong member of the cycle. The period divides 6, not 7."
+    },
+    "sec-qa-m2-q03": {
+      "id": "sec-qa-m2-q03",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The HCF and LCM of 84 and 126 differ by how much?",
+      "options": [
+        "168",
+        "210",
+        "252",
+        "42"
+      ],
+      "answer": 1,
+      "explanation": "HCF = 42 and LCM = 84 × 126 / 42 = 252. The difference is 252 − 42 = 210.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "For two numbers, HCF × LCM = product. Find the HCF once, divide, done.",
+      "trap": "Reporting 252 alone gives the LCM, not the gap; the question asks how far apart they are."
+    },
+    "sec-qa-m2-q04": {
+      "id": "sec-qa-m2-q04",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "A number leaves a remainder of 29 when divided by 42. What remainder does the number 7 more than it leave when divided by 42?",
+      "options": [
+        "36",
+        "8",
+        "2",
+        "29"
+      ],
+      "answer": 0,
+      "explanation": "Remainders add: (29 + 7) mod 42 = 36 mod 42 = 36. The quotient does not change because 36 is still below 42.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Work entirely with the remainders — the number itself is never needed.",
+      "trap": "Adding 7 to 58 treats the original remainder as the number. Remainder arithmetic is its own system."
+    },
+    "sec-qa-m2-q05": {
+      "id": "sec-qa-m2-q05",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many 5-digit numbers can be formed from the digits 0, 1, 3, 5 and 7 using each digit exactly once?",
+      "options": [
+        "120",
+        "100",
+        "48",
+        "96"
+      ],
+      "answer": 3,
+      "explanation": "Five digits hold five places, but 0 cannot lead. The first place has 4 choices, then the remaining four places take the rest in 4! ways: 4 × 24 = 96.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Handle the restricted digit first, then let the others fall into place with a factorial.",
+      "trap": "Answering 5! = 120 treats 0 as a valid leading digit, which would create 4-digit numbers."
+    },
+    "sec-qa-m2-q06": {
+      "id": "sec-qa-m2-q06",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the smallest digit that can replace the × in the number 124×5 so that it is divisible by 9?",
+      "options": [
+        "3",
+        "9",
+        "6",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "The digit sum must be a multiple of 9. Without the missing digit the sum is 1 + 2 + 4 + 5 = 12, so the digit must be 6 to reach 18. Checking: 12465 ÷ 9 = 1385 exactly.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Add the known digits, then find the smallest digit that lifts the total to the next multiple of 9.",
+      "trap": "Starting from 12 and adding 9 gives 21 — that is two multiples of 9 away, not the smallest."
+    },
+    "sec-qa-m2-q07": {
+      "id": "sec-qa-m2-q07",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A shop buys 2 pens at ₹12 each and 3 pencils at ₹12 each, then sells everything for ₹75. What is the profit percentage?",
+      "options": [
+        "15%",
+        "25%",
+        "30%",
+        "20%"
+      ],
+      "answer": 1,
+      "explanation": "Cost = 2 × 12 + 3 × 12 = 60. Profit = 75 − 60 = 15, and profit % is on cost: 15/60 × 100 = 25%.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Profit percentage = (selling − cost)/cost × 100. The denominator is always the cost.",
+      "trap": "Dividing by 75 instead gives 20%, which takes the selling price as the base."
+    },
+    "sec-qa-m2-q08": {
+      "id": "sec-qa-m2-q08",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "Two successive discounts of 25% and 20% are equivalent to a single discount of what percentage?",
+      "options": [
+        "40%",
+        "45%",
+        "38%",
+        "42%"
+      ],
+      "answer": 0,
+      "explanation": "0.75 × 0.80 = 0.60, so the customer pays 60% and the single equivalent discount is 40%.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "The single discount is a + b − ab/100 = 25 + 20 − 5.0 = 40. One line.",
+      "trap": "Adding to 45% overstates the discount, because the second one applies to an already reduced price."
+    },
+    "sec-qa-m2-q09": {
+      "id": "sec-qa-m2-q09",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A car covers half of a 120 km journey at 40 km/h and the second half at 60 km/h. What is its average speed for the whole journey?",
+      "options": [
+        "50 km/h",
+        "52 km/h",
+        "55 km/h",
+        "48 km/h"
+      ],
+      "answer": 3,
+      "explanation": "Each half is 60 km, taking 3/2 h and 1 h. Average speed = 120/5/2 = 48 km/h.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Equal distances give the harmonic mean 2uv/(u+v) = 2 × 40 × 60/100 = 48.",
+      "trap": "The arithmetic mean 50 km/h is the trap: the slower half occupies more time, so the true average is lower, never the midpoint."
+    },
+    "sec-qa-m2-q10": {
+      "id": "sec-qa-m2-q10",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A student has watched 12 of 40 episodes and now watches 3 a day. In how many days will 80% of the series be watched?",
+      "options": [
+        "7 days",
+        "9 days",
+        "12 days",
+        "7"
+      ],
+      "answer": 3,
+      "explanation": "80% of 40 is 32 episodes. That is 20 more than 12, and at 3 a day it takes 7 full days.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Round *up* the division — a partly watched day still counts as a day.",
+      "trap": "Rounding down gives one day too few, because the last episode finishes mid-day but the day has still been spent."
+    },
+    "sec-qa-m2-q11": {
+      "id": "sec-qa-m2-q11",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "Find the compound interest on ₹8,000 at 5% per annum for 3 years, compounded annually.",
+      "options": [
+        "₹1,361",
+        "₹1,061",
+        "₹1,261",
+        "₹1,200"
+      ],
+      "answer": 2,
+      "explanation": "Amount = 8,000 × 1.05³ = ₹9,261, so CI = ₹1,261.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Multiply by 1.05 once per year, then subtract the principal at the very end. Never add percentages.",
+      "trap": "Simple interest (₹1,200) is the classic wrong answer; compounding earns interest on interest."
+    },
+    "sec-qa-m2-q12": {
+      "id": "sec-qa-m2-q12",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "In a town of 5,000 people the ratio of men to women is 5 : 4. If the number of women rises by 25% and the number of men stays the same, what is the new ratio of men to women?",
+      "options": [
+        "6 : 4",
+        "1 : 1",
+        "5 : 4",
+        "5 : 5"
+      ],
+      "answer": 1,
+      "explanation": "A ratio only needs the parts, so the population figure is never used. Women rise from 4 parts to 5 parts, and 5 : 5 reduces to 1 : 1.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "A ratio only needs the parts — the actual population is there to be ignored.",
+      "trap": "Recomputing with 5,000 and mixing in the 20% of the total rather than 20% of the women's share is the usual error."
+    },
+    "sec-qa-m2-q13": {
+      "id": "sec-qa-m2-q13",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "12 workers finish a wall in 15 days. After 6 days, 4 workers leave. How many more days will the remaining workers need?",
+      "options": [
+        "14",
+        "9 days",
+        "12 days",
+        "15 days"
+      ],
+      "answer": 0,
+      "explanation": "Total work = 12 × 15 = 180 worker-days. In 6 days they do 72, leaving 108. With 8 workers that takes 108/8 = 27/2 days.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Convert everything to worker-days. Work remaining divided by workers left is the whole method.",
+      "trap": "Answering 9 ignores that the crew shrank, so the remaining work takes longer than it would have."
+    },
+    "sec-qa-m2-q14": {
+      "id": "sec-qa-m2-q14",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A boat covers 14 km/h downstream and 8 km/h upstream. What is the speed of the stream?",
+      "options": [
+        "11 km/h",
+        "6 km/h",
+        "2 km/h",
+        "3 km/h"
+      ],
+      "answer": 3,
+      "explanation": "Stream speed = (downstream − upstream)/2 = (14 − 8)/2 = 3 km/h. Boat speed in still water would be (14 + 8)/2 = 11 km/h.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Difference halved is the stream; sum halved is the boat. Learn the pair together.",
+      "trap": "Reporting 6 km/h gives the difference, which is twice the stream speed."
+    },
+    "sec-qa-m2-q15": {
+      "id": "sec-qa-m2-q15",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "If 6 men build a shed in 24 days, how many men are needed to build it in 8 days?",
+      "options": [
+        "6",
+        "24",
+        "18",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "One shed = 6 × 24 = 144 man-days. To finish that much work in 8 days you need 144/8 = 18 men.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "For the same job, men × days is constant: multiply the known pair, divide by the new days.",
+      "trap": "Answering 6 keeps the head count and shrinks the days, which builds only 48 man-days instead of 144."
+    },
+    "sec-qa-m2-q16": {
+      "id": "sec-qa-m2-q16",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "Two numbers are in the ratio 5 : 7 and add up to 96. What is the smaller number?",
+      "options": [
+        "76",
+        "40",
+        "56",
+        "48"
+      ],
+      "answer": 1,
+      "explanation": "One part = 96/12 = 8, so the smaller is 5 parts = 40.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Total ÷ sum of parts gives one part; multiply by the part you want.",
+      "trap": "Taking 5 parts of the total directly (giving 480) treats the ratio as a fraction of the total."
+    },
+    "sec-qa-m2-q17": {
+      "id": "sec-qa-m2-q17",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The side of a square is 10 cm. What is the square of its diagonal, in cm²?",
+      "options": [
+        "200",
+        "100",
+        "20",
+        "400"
+      ],
+      "answer": 0,
+      "explanation": "Diagonal = side × √2 = 10√2, so its square is 10² × 2 = 200.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "The square of the diagonal is always twice the square of the side — no need for the √2 at all.",
+      "trap": "100 is the area of the square, not the square of the diagonal; the two differ by exactly a factor of two."
+    },
+    "sec-qa-m2-q18": {
+      "id": "sec-qa-m2-q18",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A die is rolled twice. What is the probability that the sum of the two outcomes is exactly 7?",
+      "options": [
+        "1/9",
+        "1/12",
+        "7/36",
+        "1/6"
+      ],
+      "answer": 3,
+      "explanation": "There are 36 equally likely pairs, and 6 of them sum to 7 — (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). So the probability is 6/36 = 1/6.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "For two dice the sum 7 is the most likely outcome and always has exactly six favourable pairs.",
+      "trap": "Counting only three pairs gives 1/12, which forgets that order matters — (1,6) and (6,1) are different rolls."
+    },
+    "sec-qa-m2-q19": {
+      "id": "sec-qa-m2-q19",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In how many ways can the letters of the word 'ORBIT' be arranged so that the vowels are never together? (ORBIT has O and I as its only vowels.)",
+      "options": [
+        "120",
+        "24",
+        "72",
+        "48"
+      ],
+      "answer": 2,
+      "explanation": "All arrangements are 5! = 120. Treating O and I as one block gives 4! × 2 = 48 with the vowels together. So the count with vowels apart is 120 − 48 = 72.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Count the complement. 'Never together' is always total minus 'always together'.",
+      "trap": "Subtracting 48 from 5! is right; trying to place the vowels one at a time with casework is where the arithmetic usually goes wrong."
+    },
+    "sec-qa-m2-q20": {
+      "id": "sec-qa-m2-q20",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If the mean of five numbers is 20 and one number is removed, the mean of the remaining four becomes 18. What number was removed?",
+      "options": [
+        "16",
+        "20",
+        "28",
+        "22"
+      ],
+      "answer": 2,
+      "explanation": "The original total is 5 × 20 = 100 and the new total is 4 × 18 = 72, so the removed number is 100 − 72 = 28.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Compare totals, never averages. The removed value is old total minus new total.",
+      "trap": "Subtracting the averages (20 − 18 = 2) gives the change in the mean, not the value removed."
+    },
+    "sec-qa-m2-q21": {
+      "id": "sec-qa-m2-q21",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "If 3/4 of a class of 60 students play cricket and 1/3 of the remaining play football, how many play neither?",
+      "options": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "Cricket is 3/4 × 60 = 45, leaving 15. A third of those is 5, so 10 play neither.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Work in stages: find the remainder first, then take the fraction of the remainder. Never take a fraction of the original twice.",
+      "trap": "Taking 1/3 of 60 instead of 1/3 of the remainder gives 20, which overcounts the footballers."
+    },
+    "sec-qa-m2-q22": {
+      "id": "sec-qa-m2-q22",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The least number which when divided by 5, 6, 7 and 8 leaves a remainder of 3 in each case is:",
+      "options": [
+        "843",
+        "1683",
+        "840",
+        "846"
+      ],
+      "answer": 0,
+      "explanation": "The LCM of 5, 6, 7 and 8 is 840. Every such number is 840k + 3, and the smallest positive one is 843.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "For a common remainder r, the number is (LCM) × k + r. Put k = 1 for the least value.",
+      "trap": "Answering 840 forgets that a number *divisible* by all four leaves remainder 0, not 3."
+    },
+    "sec-qa-m2-q23": {
+      "id": "sec-qa-m2-q23",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the largest two-digit number that leaves a remainder of 4 when divided by 9?",
+      "options": [
+        "99",
+        "96",
+        "92",
+        "94"
+      ],
+      "answer": 3,
+      "explanation": "Numbers of the form 9k + 4 below 100: the largest is 9 × 10 + 4 = 94. Check: 94 = 9 × 10 + 4.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Take the largest multiple of 9 under 100 (which is 99) and go *down* by 9 − 4 = 5.",
+      "trap": "Answering 99 gives remainder 0, and 96 gives remainder 6 — both are multiples questions, not remainder-4 questions."
+    },
+    "sec-qa-m2-q24": {
+      "id": "sec-qa-m2-q24",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If x + 1/x = 3, then x² + 1/x² equals:",
+      "options": [
+        "11",
+        "6",
+        "7",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "Square both sides: (x + 1/x)² = x² + 2 + 1/x² = 9, so x² + 1/x² = 9 − 2 = 7.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Square the given sum and subtract 2. The cross term is always exactly 2.",
+      "trap": "Answering 9 forgets to subtract the cross term, which is 2 × x × 1/x = 2, not zero."
+    },
+    "sec-qa-m2-q25": {
+      "id": "sec-qa-m2-q25",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If 2x + 3y = 12 and 3x + 2y = 13, what is x + y?",
+      "options": [
+        "25",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "Adding the equations gives 5x + 5y = 25, so x + y = 5. No need to solve for either variable.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "When both equations have the same coefficients swapped, add them: the sum falls out immediately.",
+      "trap": "Solving fully gives x = 3 and y = 2, which is correct but slower; answering 6 or 4 usually comes from a sign slip in that longer route."
+    },
+    "sec-qa-m2-q26": {
+      "id": "sec-qa-m2-q26",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The 15th term of an AP whose first term is 5 and common difference is 3 is:",
+      "options": [
+        "47",
+        "44",
+        "50",
+        "15"
+      ],
+      "answer": 0,
+      "explanation": "aₙ = a + (n − 1)d = 5 + 14 × 3 = 47.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "The (n − 1) is the only thing to get right; multiply before adding.",
+      "trap": "Using n instead of n − 1 gives 50, which is the 16th term."
+    },
+    "sec-qa-m2-q27": {
+      "id": "sec-qa-m2-q27",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If x² − 5x + 6 = 0, the roots are:",
+      "options": [
+        "−2 and −3",
+        "1 and 6",
+        "−1 and −6",
+        "2 and 3"
+      ],
+      "answer": 3,
+      "explanation": "We need two numbers multiplying to +6 and adding to +5: those are 2 and 3. Factorised, (x − 2)(x − 3) = 0.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "For x² − Sx + P = 0, look for factors of P that add to S. Signs follow the coefficients.",
+      "trap": "Choosing −2 and −3 multiplies to +6 but adds to −5, the wrong sign for the middle term."
+    },
+    "sec-qa-m2-q28": {
+      "id": "sec-qa-m2-q28",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The angles of a triangle are in the ratio 2 : 3 : 4. The largest angle is:",
+      "options": [
+        "72°",
+        "60°",
+        "80°",
+        "90°"
+      ],
+      "answer": 2,
+      "explanation": "The parts are 2 + 3 + 4 = 9 and the angles total 180°, so one part is 20°. The largest is 4 parts = 80°.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Divide 180 by the sum of the ratio parts, then multiply by the largest part.",
+      "trap": "Answering 90° assumes the triangle is right-angled; nothing in a 2 : 3 : 4 split produces a right angle."
+    },
+    "sec-qa-m2-q29": {
+      "id": "sec-qa-m2-q29",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In a class of 40 students, 25 play chess, 20 play carrom and 10 play both. How many play neither?",
+      "options": [
+        "45",
+        "5",
+        "10",
+        "15"
+      ],
+      "answer": 1,
+      "explanation": "By inclusion–exclusion, at least one game is played by 25 + 20 − 10 = 35 students, leaving 40 − 35 = 5 who play neither.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Always subtract the overlap once: |A ∪ B| = |A| + |B| − |A ∩ B|.",
+      "trap": "Adding 25 + 20 = 45 and stopping there gives a number larger than the class, which is impossible — the overlap has been counted twice."
+    },
+    "sec-qa-m2-q30": {
+      "id": "sec-qa-m2-q30",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A sum doubles itself in 8 years at simple interest. In how many years will it become four times itself at the same rate?",
+      "options": [
+        "12 years",
+        "24 years",
+        "16 years",
+        "32 years"
+      ],
+      "answer": 1,
+      "explanation": "Doubling means the interest earned equals the principal, so 8 years of interest = 100% of P. Four times means 300% of P in interest, which is three such periods: 3 × 8 = 24 years.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "In simple interest, time scales with the interest earned. Doubling takes 8 years, so each further 100% adds another 8.",
+      "trap": "Answering 16 years assumes simple interest compounds; at simple interest, quadrupling is 3 × the doubling time, not 2 ×."
+    },
+    "sec-qa-m3-q01": {
+      "id": "sec-qa-m3-q01",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If f(x) = 2x² − 3x + 1, what is f(−2)?",
+      "options": [
+        "11",
+        "−1",
+        "15",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "f(−2) = 2(4) − 3(−2) + 1 = 8 + 6 + 1 = 15.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Square before multiplying, and watch the double negative on the middle term.",
+      "trap": "Writing −3(−2) as −6 instead of +6 gives 3, the commonest slip with a negative input."
+    },
+    "sec-qa-m3-q02": {
+      "id": "sec-qa-m3-q02",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The minimum value of x² − 6x + 13 is:",
+      "options": [
+        "3",
+        "4",
+        "13",
+        "9"
+      ],
+      "answer": 1,
+      "explanation": "Complete the square: x² − 6x + 13 = (x − 3)² + 4. The square is never negative, so the minimum is 4, at x = 3.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "For x² + bx + c, the minimum is c − b²/4. Here 13 − 36/4 = 4.",
+      "trap": "Answering 13 uses the constant as the minimum, ignoring that the square term shifts the vertex."
+    },
+    "sec-qa-m3-q03": {
+      "id": "sec-qa-m3-q03",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If log₁₀ 2 = 0.3010, then log₁₀ 8 equals:",
+      "options": [
+        "0.9030",
+        "0.6020",
+        "1.2040",
+        "2.4080"
+      ],
+      "answer": 0,
+      "explanation": "8 = 2³, so log 8 = 3 × log 2 = 3 × 0.3010 = 0.9030.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Turn the number into a power of the one you know, then multiply.",
+      "trap": "Multiplying 0.3010 by 4 instead of 3 gives 1.2040, which is log 16 — the exponent of the power is what multiplies, not the base."
+    },
+    "sec-qa-m3-q04": {
+      "id": "sec-qa-m3-q04",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The value of log₂ 32 + log₃ 27 is:",
+      "options": [
+        "5",
+        "6",
+        "9",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "log₂ 32 = 5 because 2⁵ = 32, and log₃ 27 = 3 because 3³ = 27. Their sum is 8.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Read each logarithm as 'the exponent I need'. Five and three, added.",
+      "trap": "Multiplying 32 and 27, or adding the bases, gives numbers that are not even close to any option."
+    },
+    "sec-qa-m3-q05": {
+      "id": "sec-qa-m3-q05",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If the roots of x² + kx + 12 = 0 are in the ratio 1 : 3, then k equals:",
+      "options": [
+        "8",
+        "16",
+        "±8",
+        "±7"
+      ],
+      "answer": 2,
+      "explanation": "Let the roots be r and 3r. Their product 3r² = 12, so r² = 4 and r = ±2. The sum is 4r = −k, giving k = −4r = ∓8, so k = ±8.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Use product first (it is unsigned), then the sum. The ratio fixes everything.",
+      "trap": "Answering 8 drops the negative root case: the ratio 1 : 3 is satisfied by −2 and −6 as well as 2 and 6."
+    },
+    "sec-qa-m3-q06": {
+      "id": "sec-qa-m3-q06",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "For what value of x is 3^(x+1) = 27^(x−1)?",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "Write 27 as 3³, so the right side becomes 3^(3x − 3). Equal bases mean equal exponents: x + 1 = 3x − 3, giving 4 = 2x and x = 2. Check both sides at x = 2: 3³ = 27 and 27¹ = 27.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Rewrite the larger base as a power of the smaller one, then drop the bases. One linear equation is left.",
+      "trap": "Equating x + 1 to 27 directly (reading 27^(x−1) as if the exponent were 1) gives x = 26, which fails on substitution."
+    },
+    "sec-qa-m3-q07": {
+      "id": "sec-qa-m3-q07",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The sum of the first 15 terms of the series 1 + 3 + 5 + 7 + ... is:",
+      "options": [
+        "225",
+        "120",
+        "240",
+        "196"
+      ],
+      "answer": 0,
+      "explanation": "The sum of the first n odd numbers is n², so 15² = 225.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Consecutive odd numbers from 1 always add to a perfect square — no formula needed beyond n².",
+      "trap": "Answering 120 uses n(n + 1)/2, the formula for the first n *natural* numbers, not the odd ones."
+    },
+    "sec-qa-m3-q08": {
+      "id": "sec-qa-m3-q08",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "How many terms of the AP 3, 7, 11, ... are needed to reach a sum of 300?",
+      "options": [
+        "10",
+        "15",
+        "14",
+        "12"
+      ],
+      "answer": 3,
+      "explanation": "Sₙ = n/2[2(3) + (n − 1)4] = n/2(4n + 2) = n(2n + 1). Setting n(2n + 1) = 300 gives 2n² + n − 300 = 0, and n = 12 satisfies it: 12 × 25 = 300.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Build the sum formula first and simplify before substituting the target; the quadratic then factors easily.",
+      "trap": "Trying n = 10 first gives 10 × 21 = 210, so 10 is short — the quadratic is the safe route, not trial and error."
+    },
+    "sec-qa-m3-q09": {
+      "id": "sec-qa-m3-q09",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If a, b, c are in AP, then 2b equals:",
+      "options": [
+        "ac",
+        "(a + c)/2",
+        "a + c",
+        "a − c"
+      ],
+      "answer": 2,
+      "explanation": "Three terms in AP satisfy the middle one is the average of its neighbours: b = (a + c)/2, so 2b = a + c.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "AP means equal gaps — write b − a = c − b and rearrange in one line.",
+      "trap": "Dividing by 2 instead of multiplying gives (a + c)/2, which is b itself, not 2b."
+    },
+    "sec-qa-m3-q10": {
+      "id": "sec-qa-m3-q10",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The 3rd term of a GP is 12 and the 6th is 96. What is the common ratio?",
+      "options": [
+        "3",
+        "8",
+        "2",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Term 6 / term 3 = r³ = 96/12 = 8, so r = 2.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "The ratio of terms three places apart is r³. Take a cube root, not a square root.",
+      "trap": "Answering 8 gives r³ rather than r; the common ratio itself is the cube root."
+    },
+    "sec-qa-m3-q11": {
+      "id": "sec-qa-m3-q11",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If x − 1/x = 2, then x³ − 1/x³ is:",
+      "options": [
+        "6",
+        "14",
+        "8",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "Use a³ − b³ = (a − b)³ + 3ab(a − b) with ab = 1: x³ − 1/x³ = 2³ + 3(1)(2) = 8 + 6 = 14.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Cube the difference and add three times the product times the difference. Since x · (1/x) = 1, the correction is 3 × 2.",
+      "trap": "Cubing 2 and stopping at 8 omits the cross term, which contributes 6 here."
+    },
+    "sec-qa-m3-q12": {
+      "id": "sec-qa-m3-q12",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The solution set of 2x − 5 < 3x + 1 is:",
+      "options": [
+        "x > −6",
+        "x < −6",
+        "x > 6",
+        "x < 6"
+      ],
+      "answer": 0,
+      "explanation": "Subtract 2x from both sides: −5 < x + 1, so x > −6.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Collect x on the side that keeps its coefficient positive; then there is no sign flip to remember.",
+      "trap": "Moving x the other way forces a sign flip, and forgetting it gives x < −6 — the opposite region."
+    },
+    "sec-qa-m3-q13": {
+      "id": "sec-qa-m3-q13",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If |2x − 3| = 7, the sum of all possible values of x is:",
+      "options": [
+        "5",
+        "−2",
+        "7",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "Either 2x − 3 = 7 giving x = 5, or 2x − 3 = −7 giving x = −2. The sum is 5 + (−2) = 3.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "An absolute-value equation always splits into two cases. Sum both solutions.",
+      "trap": "Reporting only x = 5 misses the negative case; the question asks for the sum of *all* values."
+    },
+    "sec-qa-m3-q14": {
+      "id": "sec-qa-m3-q14",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The number of real roots of x² + 4x + 5 = 0 is:",
+      "options": [
+        "2",
+        "4",
+        "0",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "The discriminant is b² − 4ac = 16 − 20 = −4, which is negative, so there are no real roots.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Check b² − 4ac before factoring anything. One subtraction decides the answer.",
+      "trap": "Answering 2 assumes every quadratic has two real roots; a negative discriminant means the roots are complex."
+    },
+    "sec-qa-m3-q15": {
+      "id": "sec-qa-m3-q15",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If f(x) = x² + 1 and g(x) = 3x + 1, then f(g(1)) equals:",
+      "options": [
+        "4",
+        "17",
+        "7",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "Work inside out: g(1) = 3(1) + 1 = 4, and then f(4) = 4² + 1 = 17.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "The inner function is evaluated first and its output becomes the input of the outer one — never the other way round.",
+      "trap": "Answering 7 computes g(f(1)) instead: f(1) = 2 and g(2) = 7. Composition is not commutative."
+    },
+    "sec-qa-m3-q16": {
+      "id": "sec-qa-m3-q16",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The product of the roots of 2x² − 7x + 3 = 0 is:",
+      "options": [
+        "3/2",
+        "7/2",
+        "−3/2",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "For ax² + bx + c, the product of roots is c/a = 3/2.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Product is c/a and sum is −b/a — memorise the pair and note that the leading coefficient matters.",
+      "trap": "Answering 3 uses c alone and ignores the 2 in front of x²."
+    },
+    "sec-qa-m3-q17": {
+      "id": "sec-qa-m3-q17",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If 5^x = 125 and 5^y = 25, what is x + y?",
+      "options": [
+        "4",
+        "6",
+        "15",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "5³ = 125 so x = 3, and 5² = 25 so y = 2. Their sum is 5.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Read each equation as an exponent question on the same base.",
+      "trap": "Multiplying 125 × 25 = 3125 = 5⁵ is a legitimate shortcut here, but reading the two exponents off separately is faster and cannot miscarry."
+    },
+    "sec-qa-m3-q18": {
+      "id": "sec-qa-m3-q18",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The value of √(6 + √(6 + √(6 + ...))) continuing infinitely is:",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "Let the value be y. Then y = √(6 + y), so y² = 6 + y and y² − y − 6 = 0, giving (y − 3)(y + 2) = 0. Since y is a square root it is positive, so y = 3.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "For an infinite nested radical, set the whole expression equal to y and square once — it becomes a quadratic.",
+      "trap": "The negative root −2 solves the quadratic but a nested square root cannot be negative."
+    },
+    "sec-qa-m3-q19": {
+      "id": "sec-qa-m3-q19",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If a + b = 10 and ab = 21, then a² + b² equals:",
+      "options": [
+        "42",
+        "58",
+        "100",
+        "79"
+      ],
+      "answer": 1,
+      "explanation": "(a + b)² = a² + 2ab + b², so a² + b² = 100 − 42 = 58.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Square the sum and subtract twice the product. Two lines, no solving.",
+      "trap": "Answering 100 forgets that the square of the sum includes the cross term."
+    },
+    "sec-qa-m3-q20": {
+      "id": "sec-qa-m3-q20",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If one root of x² − 7x + k = 0 is 2, then k equals:",
+      "options": [
+        "−10",
+        "10",
+        "14",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "Substitute x = 2: 4 − 14 + k = 0, so k = 10. Check: the roots are 2 and 5, and 2 × 5 = 10.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "If a root is given, substitute it — never build the full quadratic.",
+      "trap": "Using the sum of roots (7) and subtracting 2 gives 5, which is the other root, not k."
+    },
+    "sec-qa-m3-q21": {
+      "id": "sec-qa-m3-q21",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The domain of 1/√(x − 4) is:",
+      "options": [
+        "x > 4",
+        "x ≥ 4",
+        "x < 4",
+        "x ≠ 4"
+      ],
+      "answer": 0,
+      "explanation": "The square root needs x − 4 ≥ 0, but it sits in a denominator, so it cannot be zero: x − 4 > 0, that is x > 4.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Two conditions at once — non-negative *and* non-zero. The stricter one wins.",
+      "trap": "Answering x ≥ 4 allows x = 4, which makes the denominator zero."
+    },
+    "sec-qa-m3-q22": {
+      "id": "sec-qa-m3-q22",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If x + y = 7 and xy = 10, what are x and y?",
+      "options": [
+        "6 and 1",
+        "7 and 0",
+        "10 and −3",
+        "5 and 2"
+      ],
+      "answer": 3,
+      "explanation": "The numbers adding to 7 and multiplying to 10 are 5 and 2. They are also the roots of t² − 7t + 10 = 0.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Sum and product pair immediately into a quadratic in t; factor it.",
+      "trap": "6 and 1 add correctly but multiply to 6, not 10 — always check both conditions."
+    },
+    "sec-qa-m3-q23": {
+      "id": "sec-qa-m3-q23",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The value of 7⁰ + 7¹ + 7² is:",
+      "options": [
+        "63",
+        "56",
+        "57",
+        "49"
+      ],
+      "answer": 2,
+      "explanation": "7⁰ = 1, 7¹ = 7 and 7² = 49. Their sum is 57.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Anything to the power zero is 1, including a base other than 10 — that is the only subtlety here.",
+      "trap": "Writing 7⁰ as 0 instead of 1 gives 56, the commonest error with index zero."
+    },
+    "sec-qa-m3-q24": {
+      "id": "sec-qa-m3-q24",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If 2^(x−1) = 8, then x equals:",
+      "options": [
+        "9",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "8 = 2³, so x − 1 = 3 and x = 4. Check: 2³ = 8.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Rewrite the right side on the same base, then equate exponents — do not forget the −1.",
+      "trap": "Answering 3 reads 8 = 2³ and stops, forgetting that the exponent on the left is x − 1, not x."
+    },
+    "sec-qa-m3-q25": {
+      "id": "sec-qa-m3-q25",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The sum of the roots of 3x² − 12x + 7 = 0 is:",
+      "options": [
+        "4",
+        "−4",
+        "12",
+        "7/3"
+      ],
+      "answer": 0,
+      "explanation": "Sum of roots = −b/a = 12/3 = 4.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Sum is −b/a. The leading coefficient divides, and the two negatives cancel.",
+      "trap": "Answering 12 forgets to divide by the leading coefficient 3."
+    },
+    "sec-qa-m3-q26": {
+      "id": "sec-qa-m3-q26",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If log(x + 3) + log(x − 3) = log 16, then x equals:",
+      "options": [
+        "4",
+        "±5",
+        "7",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "Combine the left side: log((x + 3)(x − 3)) = log(x² − 9) = log 16, so x² − 9 = 16 and x² = 25. The domain needs x > 3, so x = 5.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Combine the logs into one product, then drop the logarithms. Check the domain at the end.",
+      "trap": "Both ±5 solve x² = 25, but x = −5 makes x − 3 negative and the logarithm undefined."
+    },
+    "sec-qa-m3-q27": {
+      "id": "sec-qa-m3-q27",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If the polynomial x³ − 6x² + 11x − 6 is divided by (x − 1), the quotient is:",
+      "options": [
+        "x² − 6x + 11",
+        "x² − 5x − 6",
+        "x² − 5x + 6",
+        "x² + 5x + 6"
+      ],
+      "answer": 2,
+      "explanation": "x³ − 6x² + 11x − 6 = (x − 1)(x² − 5x + 6), which factorises further to (x − 1)(x − 2)(x − 3).",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "The roots 1, 2, 3 are visible by inspection, so the quotient must be (x − 2)(x − 3) = x² − 5x + 6.",
+      "trap": "x² + 5x + 6 multiplies back to give +6x² and −11x, the wrong signs on both middle terms."
+    },
+    "sec-qa-m3-q28": {
+      "id": "sec-qa-m3-q28",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The maximum value of 5 − (x − 2)² is:",
+      "options": [
+        "9",
+        "5",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "A square is never negative, so 5 minus a square is at most 5, reached when x = 2.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Identify the square term and give it its smallest possible value (zero).",
+      "trap": "Answering 2 takes the x-value at the maximum as the maximum itself."
+    },
+    "sec-qa-m3-q29": {
+      "id": "sec-qa-m3-q29",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If x² = 4, then x³ can be:",
+      "options": [
+        "8 or −8",
+        "8 only",
+        "4 or −4",
+        "16"
+      ],
+      "answer": 0,
+      "explanation": "x² = 4 gives x = 2 or x = −2, so x³ = 8 or −8.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "A squared equation has two roots. Cube each one separately.",
+      "trap": "Answering 8 only takes the positive root; squaring hides the sign, and cubing does not restore it."
+    },
+    "sec-qa-m3-q30": {
+      "id": "sec-qa-m3-q30",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If the quadratic x² − (k + 1)x + k = 0 has equal roots, then k equals:",
+      "options": [
+        "1",
+        "0",
+        "−1",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "Equal roots need b² − 4ac = 0: (k + 1)² − 4k = 0, so k² − 2k + 1 = 0 and (k − 1)² = 0, giving k = 1.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "The discriminant condition collapses to a perfect square here, so there is exactly one value of k.",
+      "trap": "Expanding (k + 1)² to k² + 1 (forgetting 2k) leaves no real solution and usually sends a student back to guess k = 0."
+    },
+    "sec-qa-m4-q01": {
+      "id": "sec-qa-m4-q01",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "In a triangle the sides are 7 cm, 24 cm and 25 cm. The area of the triangle is:",
+      "options": [
+        "96 cm²",
+        "84 cm²",
+        "168 cm²",
+        "150 cm²"
+      ],
+      "answer": 1,
+      "explanation": "7-24-25 is a Pythagorean triple (49 + 576 = 625), so the triangle is right-angled with the legs 7 and 24. Area = ½ × 7 × 24 = 84 cm².",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Spot the triple and use half the product of the two shorter sides — no Heron's formula needed.",
+      "trap": "Answering 168 forgets the half in the triangle-area formula and gives the area of the enclosing rectangle."
+    },
+    "sec-qa-m4-q02": {
+      "id": "sec-qa-m4-q02",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The circumference of a circle is 44 cm. Its area, in cm², is: (take π = 22/7)",
+      "options": [
+        "154",
+        "44",
+        "308",
+        "77"
+      ],
+      "answer": 0,
+      "explanation": "2πr = 44 gives r = 7. Area = πr² = 22/7 × 49 = 154 cm².",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "With π = 22/7, the circumference 2πr becomes 44 when r = 7 — a pair worth recognising on sight.",
+      "trap": "Reporting 44 repeats the circumference; 308 is 2 × area, the same slip as the half-forgotten factor."
+    },
+    "sec-qa-m4-q03": {
+      "id": "sec-qa-m4-q03",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The diagonal of a cube is 6√3 cm. Its total surface area is:",
+      "options": [
+        "108 cm²",
+        "144 cm²",
+        "324 cm²",
+        "216 cm²"
+      ],
+      "answer": 3,
+      "explanation": "For a cube, diagonal = side × √3, so the side is 6 cm. Total surface area = 6 × 6² = 216 cm².",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Cube diagonal is side√3; once the side is out, the surface area is 6a².",
+      "trap": "Answering 108 uses 3a² instead of 6a², counting only three of the six faces."
+    },
+    "sec-qa-m4-q04": {
+      "id": "sec-qa-m4-q04",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "A cone has radius 7 cm and height 24 cm. Its slant height is:",
+      "options": [
+        "24 cm",
+        "17 cm",
+        "25 cm",
+        "31 cm"
+      ],
+      "answer": 2,
+      "explanation": "l = √(r² + h²) = √(49 + 576) = √625 = 25 cm.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Radius, height and slant height form a right triangle: 7-24-25 is a triple worth memorising.",
+      "trap": "Adding 7 and 24 to get 31 treats the slant height as a sum, but it is a hypotenuse."
+    },
+    "sec-qa-m4-q05": {
+      "id": "sec-qa-m4-q05",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The volume of a cylinder of radius 7 cm and height 10 cm, in cm³, is: (π = 22/7)",
+      "options": [
+        "220",
+        "1540",
+        "440",
+        "3080"
+      ],
+      "answer": 1,
+      "explanation": "V = πr²h = 22/7 × 49 × 10 = 22 × 7 × 10 = 1540 cm³.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Cancel the 7 in 22/7 against the 49 before multiplying — it stays in whole numbers.",
+      "trap": "Using 2πrh instead (440) gives the curved surface area, which has the same numbers rearranged but is an area, not a volume."
+    },
+    "sec-qa-m4-q06": {
+      "id": "sec-qa-m4-q06",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The sum of the interior angles of a regular hexagon is:",
+      "options": [
+        "720°",
+        "360°",
+        "540°",
+        "900°"
+      ],
+      "answer": 0,
+      "explanation": "For a polygon with n sides the sum is (n − 2) × 180°. With n = 6 that is 4 × 180° = 720°, so each interior angle of a regular hexagon is 120°.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Use (n − 2) × 180° for the sum and divide by n only when you want one angle.",
+      "trap": "Answering 540° is the pentagon; each extra side adds another 180°."
+    },
+    "sec-qa-m4-q07": {
+      "id": "sec-qa-m4-q07",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "Two circles of radii 8 cm and 3 cm touch externally. The distance between their centres is:",
+      "options": [
+        "5 cm",
+        "24 cm",
+        "8 cm",
+        "11 cm"
+      ],
+      "answer": 3,
+      "explanation": "Circles touching externally sit outside each other, so the gap between centres is r₁ + r₂ = 8 + 3 = 11 cm.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "External contact adds the radii; internal contact subtracts them. Read which one is asked.",
+      "trap": "Answering 5 subtracts the radii, which is the internal-tangency case, not external."
+    },
+    "sec-qa-m4-q08": {
+      "id": "sec-qa-m4-q08",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The radius of a circle is doubled. Its area becomes:",
+      "options": [
+        "3 times",
+        "8 times",
+        "4 times",
+        "2 times"
+      ],
+      "answer": 2,
+      "explanation": "Area = πr², so doubling r multiplies the area by 2² = 4.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Any linear scale factor k scales area by k² — no calculation needed.",
+      "trap": "Answering 2 times applies the linear scaling to an area; areas grow as the square of the scale."
+    },
+    "sec-qa-m4-q09": {
+      "id": "sec-qa-m4-q09",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "A chord of length 16 cm is 6 cm from the centre of a circle. The radius of the circle is:",
+      "options": [
+        "14 cm",
+        "10 cm",
+        "8 cm",
+        "12 cm"
+      ],
+      "answer": 1,
+      "explanation": "The perpendicular from the centre bisects the chord, giving an 8 cm half-chord. Then r = √(8² + 6²) = √100 = 10 cm.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Half the chord, the distance to the centre and the radius form a right triangle: 6-8-10.",
+      "trap": "Using the whole chord (16) with 6 gives √292, which is not an option — the perpendicular always halves the chord."
+    },
+    "sec-qa-m4-q10": {
+      "id": "sec-qa-m4-q10",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The diagonals of a rhombus are 10 cm and 24 cm. Its perimeter is:",
+      "options": [
+        "48 cm",
+        "52 cm",
+        "34 cm",
+        "120 cm"
+      ],
+      "answer": 1,
+      "explanation": "The diagonals bisect at right angles, so each side is √(5² + 12²) = 13 cm. The perimeter is 4 × 13 = 52 cm.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Halve both diagonals, use Pythagoras once for the side, then multiply by 4.",
+      "trap": "Answering 120 uses ½ × 10 × 24, which is the area in cm², not the perimeter in cm."
+    },
+    "sec-qa-m4-q11": {
+      "id": "sec-qa-m4-q11",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "A square and an equilateral triangle stand on the same base. The ratio of their areas is:",
+      "options": [
+        "4 : √3",
+        "1 : 1",
+        "2 : √3",
+        "4 : 3"
+      ],
+      "answer": 0,
+      "explanation": "Let the base be a. The square's area is a² and the triangle's is (√3/4)a², so the ratio is 1 : √3/4, that is 4 : √3.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Divide the two standard formulas and cancel a²; only the constants survive.",
+      "trap": "Answering 4 : 3 squares the √3 by mistake, which changes the ratio by a factor of √3."
+    },
+    "sec-qa-m4-q12": {
+      "id": "sec-qa-m4-q12",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The point (3, 4) lies on a circle centred at the origin. The radius of the circle is:",
+      "options": [
+        "7",
+        "25",
+        "4",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "The radius is the distance from the origin: √(3² + 4²) = √25 = 5.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Distance from the origin is just the 3-4-5 triple whenever the coordinates allow it.",
+      "trap": "Answering 25 gives the squared radius — the distance formula ends in a square root."
+    },
+    "sec-qa-m4-q13": {
+      "id": "sec-qa-m4-q13",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The slope of the line joining (2, 3) and (6, 11) is:",
+      "options": [
+        "8",
+        "4",
+        "2",
+        "1/2"
+      ],
+      "answer": 2,
+      "explanation": "Slope = (11 − 3)/(6 − 2) = 8/4 = 2.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Change in y over change in x, keeping the points in the same order.",
+      "trap": "Answering 1/2 inverts the fraction; 8 is the rise alone, with no run."
+    },
+    "sec-qa-m4-q14": {
+      "id": "sec-qa-m4-q14",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many diagonals does a hexagon have?",
+      "options": [
+        "15",
+        "9",
+        "6",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "The count is n(n − 3)/2 = 6 × 3/2 = 9.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Every vertex joins to n − 3 others, and each diagonal is counted twice.",
+      "trap": "Answering 15 counts every pair of vertices, sides included; 12 comes from n(n − 2), which double counts every diagonal."
+    },
+    "sec-qa-m4-q15": {
+      "id": "sec-qa-m4-q15",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In how many ways can 3 people be chosen from 8?",
+      "options": [
+        "56",
+        "336",
+        "24",
+        "112"
+      ],
+      "answer": 0,
+      "explanation": "Order does not matter, so this is 8C3 = 8 × 7 × 6/(3 × 2 × 1) = 56.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Split the factorial expression into r terms on top and r! on the bottom; the rest cancels.",
+      "trap": "Answering 336 uses 8P3, which counts every group six times — once for each ordering."
+    },
+    "sec-qa-m4-q16": {
+      "id": "sec-qa-m4-q16",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A bag has 5 white and 3 black balls. Two are drawn at random without replacement. The probability that both are white is:",
+      "options": [
+        "25/64",
+        "5/8",
+        "1/2",
+        "5/14"
+      ],
+      "answer": 3,
+      "explanation": "The first white has probability 5/8, and then 4 white remain among 7 balls, so the second is 4/7. The product is 20/56 = 5/14.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Without replacement, the second probability uses the reduced counts — multiply the two fractions.",
+      "trap": "Answering 25/64 treats the draws as independent, as they would be *with* replacement."
+    },
+    "sec-qa-m4-q17": {
+      "id": "sec-qa-m4-q17",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The number of ways to arrange the letters of the word 'LEVEL' is:",
+      "options": [
+        "60",
+        "20",
+        "30",
+        "120"
+      ],
+      "answer": 2,
+      "explanation": "'LEVEL' has 5 letters with L twice and E twice, so the count is 5!/(2! 2!) = 120/4 = 30.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Divide the factorial of the length by the factorial of each repeated letter's count.",
+      "trap": "Answering 120 treats the two Ls and two Es as distinguishable, which overcounts four times."
+    },
+    "sec-qa-m4-q18": {
+      "id": "sec-qa-m4-q18",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A sum of ₹5,000 earns 8% per annum compounded annually. What is the amount after 2 years?",
+      "options": [
+        "₹6,400",
+        "₹5,832",
+        "₹5,800",
+        "₹5,400"
+      ],
+      "answer": 1,
+      "explanation": "Amount = 5000 × 1.08² = 5000 × 1.1664 = ₹5,832.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Square the growth factor once for two years — 1.1664 is worth remembering as 8% for 2 years.",
+      "trap": "Answering ₹5,800 is simple interest; compounding adds the extra ₹32 of interest on the first year's interest."
+    },
+    "sec-qa-m4-q19": {
+      "id": "sec-qa-m4-q19",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A mixture of 60 litres has milk and water in the ratio 2 : 1. How much water must be added to make the ratio 1 : 1?",
+      "options": [
+        "20 litres",
+        "30 litres",
+        "10 litres",
+        "15 litres"
+      ],
+      "answer": 0,
+      "explanation": "Milk is 2/3 × 60 = 40 litres and water is 20 litres. For a 1 : 1 ratio the water must also be 40 litres, so 20 more litres are needed.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "The milk never changes in a dilution problem — fix the milk and solve for the water.",
+      "trap": "Answering 30 makes the total 90 and the water 50 against 40 of milk, which is not 1 : 1."
+    },
+    "sec-qa-m4-q20": {
+      "id": "sec-qa-m4-q20",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The average age of 5 friends is 22 years. A sixth friend joins and the average becomes 21. What is the sixth friend's age?",
+      "options": [
+        "16 years",
+        "21 years",
+        "20 years",
+        "18 years"
+      ],
+      "answer": 0,
+      "explanation": "The first five total 110 and the six together total 126, so the sixth friend is 126 − 110 = 16 years old.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Work with totals: new total minus old total is the value added.",
+      "trap": "Answering 20 subtracts the averages (22 − 21) and treats that difference as the age."
+    },
+    "sec-qa-m4-q21": {
+      "id": "sec-qa-m4-q21",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If 40% of a number is 96, what is 60% of the same number?",
+      "options": [
+        "120",
+        "160",
+        "136",
+        "144"
+      ],
+      "answer": 3,
+      "explanation": "The number is 96/0.4 = 240, and 60% of 240 is 144. Directly: 96 × 60/40 = 144.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Scale the known percentage by the ratio of the percentages — 60/40 = 1.5.",
+      "trap": "Answering 160 multiplies 96 by 5/3 by mistake; the ratio is 6/4 = 1.5."
+    },
+    "sec-qa-m4-q22": {
+      "id": "sec-qa-m4-q22",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A trader marks his goods 40% above cost and gives a discount of 25% on the marked price. His profit percentage is:",
+      "options": [
+        "10%",
+        "0%",
+        "5%",
+        "15%"
+      ],
+      "answer": 2,
+      "explanation": "Take cost as 100: the marked price is 140, and a 25% discount leaves 140 × 0.75 = 105. That is a 5% profit.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Set cost to 100 and carry the percentages through one multiplication.",
+      "trap": "Answering 15% subtracts the discount from the markup directly, which ignores that the discount applies to the marked price."
+    },
+    "sec-qa-m4-q23": {
+      "id": "sec-qa-m4-q23",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The ratio of the ages of A and B is 4 : 5. Five years ago it was 3 : 4. What is B's present age?",
+      "options": [
+        "24 years",
+        "25 years",
+        "20 years",
+        "30 years"
+      ],
+      "answer": 1,
+      "explanation": "Let the ages be 4x and 5x. Then (4x − 5)/(5x − 5) = 3/4, so 16x − 20 = 15x − 15 and x = 5. B is 5 × 5 = 25.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Put a single x on both ages, then cross-multiply the earlier ratio — one equation solves it.",
+      "trap": "Answering 20 takes x = 4 from the ratio itself; the ratio is 4 : 5, so x is a multiplier, not an age."
+    },
+    "sec-qa-m4-q24": {
+      "id": "sec-qa-m4-q24",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A sum invested at simple interest doubles in 10 years. What annual rate of interest is being paid?",
+      "options": [
+        "10%",
+        "20%",
+        "5%",
+        "12%"
+      ],
+      "answer": 0,
+      "explanation": "Doubling means earning 100% of the principal as interest. Over 10 years that is 10% a year, since simple interest pays the same amount each year.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "For simple interest, r = 100/t when the money doubles.",
+      "trap": "Answering 20% assumes the interest is only on half the principal, which is not how simple interest works."
+    },
+    "sec-qa-m4-q25": {
+      "id": "sec-qa-m4-q25",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A shopkeeper sells two articles at ₹1,000 each, one at a gain of 25% and one at a loss of 25%. His overall result is:",
+      "options": [
+        "no profit, no loss",
+        "a gain of 6.25%",
+        "a loss of 12.5%",
+        "a loss of 6.25%"
+      ],
+      "answer": 3,
+      "explanation": "The first costs 1000/1.25 = 800 and the second costs 1000/0.75 = 1333.33. Total cost is 2133.33 against 2000 received, a loss of 133.33, which is 6.25% of cost.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Equal selling prices with equal gain and loss percentages always produce a loss of x²/100 percent, here 625/100 = 6.25%.",
+      "trap": "Answering 'no profit, no loss' cancels +25 against −25, but the two percentages apply to different cost prices, so the average cannot come out even."
+    },
+    "sec-qa-m4-q26": {
+      "id": "sec-qa-m4-q26",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The area of an equilateral triangle of side 6 cm is:",
+      "options": [
+        "36√3 cm²",
+        "9 cm²",
+        "9√3 cm²",
+        "18√3 cm²"
+      ],
+      "answer": 2,
+      "explanation": "Area = (√3/4) × 6² = (√3/4) × 36 = 9√3 cm².",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "The formula is (√3/4)a² — square the side first, then take a quarter.",
+      "trap": "Answering 36√3 omits the /4, and 18√3 halves instead of quartering."
+    },
+    "sec-qa-m4-q27": {
+      "id": "sec-qa-m4-q27",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "In a right triangle the two legs are 9 cm and 12 cm. The length of the altitude to the hypotenuse is:",
+      "options": [
+        "6 cm",
+        "7.2 cm",
+        "10.5 cm",
+        "15 cm"
+      ],
+      "answer": 1,
+      "explanation": "The hypotenuse is √(81 + 144) = 15 cm. Area = ½ × 9 × 12 = 54, and also ½ × 15 × h, so h = 108/15 = 7.2 cm.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Equate the two area expressions for the same triangle — that gives the altitude in one line.",
+      "trap": "Answering 15 is the hypotenuse itself; the altitude is always shorter than either leg's projection."
+    },
+    "sec-qa-m4-q28": {
+      "id": "sec-qa-m4-q28",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The number of subsets of a set with 6 elements is:",
+      "options": [
+        "64",
+        "32",
+        "12",
+        "36"
+      ],
+      "answer": 0,
+      "explanation": "Each element is either in or out, so there are 2⁶ = 64 subsets.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Subsets double with each new element: 2ⁿ.",
+      "trap": "Answering 32 uses 2⁵, i.e. it forgets one element — or forgets the empty set."
+    },
+    "sec-qa-m4-q29": {
+      "id": "sec-qa-m4-q29",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If two dice are thrown together, the probability of getting a doublet is:",
+      "options": [
+        "1/36",
+        "1/12",
+        "1/3",
+        "1/6"
+      ],
+      "answer": 3,
+      "explanation": "A doublet is any of (1,1), (2,2) up to (6,6) — six outcomes out of 36, so 1/6.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Six favourable outcomes against 36 is the pattern for any 'both dice show the same' question.",
+      "trap": "Answering 1/36 counts only (6,6)-style single outcomes instead of all six doublets."
+    },
+    "sec-qa-m4-q30": {
+      "id": "sec-qa-m4-q30",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A tap fills a tank in 12 hours and a second tap in 18 hours. Working together, they fill it in:",
+      "options": [
+        "6 hours",
+        "15 hours",
+        "9 hours",
+        "7 1/5 hours"
+      ],
+      "answer": 3,
+      "explanation": "Combined rate = 1/12 + 1/18 = 5/36 of the tank an hour, so the time is 36/5 = 7 1/5 hours.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Add the rates as fractions and invert once at the end. Never average the times.",
+      "trap": "Answering 15 averages 12 and 18, which is always too slow — two pipes together must beat the faster pipe alone."
+    },
+    "sec-qa-m5-q01": {
+      "id": "sec-qa-m5-q01",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The price of rice falls by 20%. By what percentage can a family increase its consumption so that its expenditure stays the same?",
+      "options": [
+        "25%",
+        "20%",
+        "24%",
+        "30%"
+      ],
+      "answer": 0,
+      "explanation": "The new price is 0.8 of the old, so consumption must be 1/0.8 = 1.25 of the old amount — a 25% increase.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "x% fall needs 100x/(100 − x)% increase. For 20% that is 100 × 20/80 = 25%.",
+      "trap": "Answering 20% assumes the percentage reverses exactly, but a fall and a rise of the same size do not cancel."
+    },
+    "sec-qa-m5-q02": {
+      "id": "sec-qa-m5-q02",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A student scores 30% and fails by 27 marks. Another scores 40% and gets 27 marks more than the pass mark. The maximum marks are:",
+      "options": [
+        "270",
+        "500",
+        "600",
+        "540"
+      ],
+      "answer": 3,
+      "explanation": "The gap between 30% and 40% is 10%, and it covers 27 + 27 = 54 marks, so 10% is 54 and the maximum is 540.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "The distance between the two scores spans the pass mark twice — add the two shortfalls before dividing.",
+      "trap": "Answering 270 uses only one 27; the two students are on opposite sides of the pass mark."
+    },
+    "sec-qa-m5-q03": {
+      "id": "sec-qa-m5-q03",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A pipe fills a tank in 20 hours. Because of a leak it takes 25 hours. How long would the leak alone take to empty a full tank?",
+      "options": [
+        "45 hours",
+        "50 hours",
+        "100 hours",
+        "5 hours"
+      ],
+      "answer": 2,
+      "explanation": "Rates: fill 1/20, net 1/25, so the leak is 1/20 − 1/25 = 1/100 of a tank an hour, i.e. 100 hours to empty it.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Fill rate minus net rate is the leak rate; the answer is its reciprocal.",
+      "trap": "Answering 5 uses the difference of the *times* rather than the difference of the rates."
+    },
+    "sec-qa-m5-q04": {
+      "id": "sec-qa-m5-q04",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The average of 10 numbers is 15. If each number is increased by 3, the new average is:",
+      "options": [
+        "30",
+        "18",
+        "15",
+        "45"
+      ],
+      "answer": 1,
+      "explanation": "Adding a constant to every observation moves the mean by exactly that constant: 15 + 3 = 18.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Uniform shifts pass straight through to the mean; only the total changes.",
+      "trap": "Answering 45 multiplies the shift by 10 — that would be the change in the total, not the mean."
+    },
+    "sec-qa-m5-q05": {
+      "id": "sec-qa-m5-q05",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A sum becomes ₹6,600 in 2 years at 5% per annum compounded annually. The original sum was:",
+      "options": [
+        "₹5,986.39",
+        "₹6,000",
+        "₹5,940",
+        "₹5,800"
+      ],
+      "answer": 0,
+      "explanation": "Divide rather than multiply: 6600/1.05² = 6600/1.1025 = ₹5,986.39 (to the nearest paisa).",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "To go backwards in compounding, divide by the growth factor once per year.",
+      "trap": "Answering ₹6,000 subtracts the two years' interest (₹300 a year), which is simple interest."
+    },
+    "sec-qa-m5-q06": {
+      "id": "sec-qa-m5-q06",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "In a class of 50, 60% are girls. If 20% of the girls and 30% of the boys wear spectacles, how many students wear spectacles?",
+      "options": [
+        "15",
+        "10",
+        "8",
+        "12"
+      ],
+      "answer": 3,
+      "explanation": "There are 30 girls and 20 boys. Spectacles: 20% of 30 = 6 and 30% of 20 = 6, totalling 12.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Split the class first, then apply each percentage to its own subgroup — never to the whole.",
+      "trap": "Answering 15 takes 30% of 50, ignoring that the two percentages apply to different-sized groups."
+    },
+    "sec-qa-m5-q07": {
+      "id": "sec-qa-m5-q07",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The ratio of two numbers is 3 : 5, and their difference is 30. The larger number is:",
+      "options": [
+        "50",
+        "90",
+        "75",
+        "45"
+      ],
+      "answer": 2,
+      "explanation": "The difference in parts is 5 − 3 = 2, and 2 parts = 30, so one part is 15 and the larger number is 5 × 15 = 75.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Use the difference of the parts — not the sum — when the difference is given.",
+      "trap": "Answering 45 confuses the smaller number with the larger, or uses 3 parts of the wrong total."
+    },
+    "sec-qa-m5-q08": {
+      "id": "sec-qa-m5-q08",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A man rows 12 km downstream in 2 hours and returns in 3 hours. The speed of the stream is:",
+      "options": [
+        "6 km/h",
+        "1 km/h",
+        "2 km/h",
+        "5 km/h"
+      ],
+      "answer": 1,
+      "explanation": "Downstream is 6 km/h and upstream is 4 km/h, so the stream is (6 − 4)/2 = 1 km/h.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Find both speeds by dividing distance by time, then halve the difference.",
+      "trap": "Answering 2 subtracts the speeds but forgets to halve — the difference is twice the stream."
+    },
+    "sec-qa-m5-q09": {
+      "id": "sec-qa-m5-q09",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The unit digit of 9^99 is:",
+      "options": [
+        "9",
+        "1",
+        "3",
+        "7"
+      ],
+      "answer": 0,
+      "explanation": "Powers of 9 alternate 9, 1, 9, 1, ... so an odd exponent gives 9.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Cycles of unit digits are at most four long; write the first few and read the parity.",
+      "trap": "Answering 1 takes the even-exponent case; 99 is odd, so the cycle sits on 9."
+    },
+    "sec-qa-m5-q10": {
+      "id": "sec-qa-m5-q10",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The number 1,00,000 written as a power of 10 is:",
+      "options": [
+        "10^5",
+        "10^4",
+        "10^6",
+        "5^10"
+      ],
+      "answer": 0,
+      "explanation": "One lakh is 1 followed by five zeros, which is 10⁵.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Count the zeros after the 1 — that count is the exponent.",
+      "trap": "Answering 10⁴ drops a zero, which is 10,000, not a lakh."
+    },
+    "sec-qa-m5-q11": {
+      "id": "sec-qa-m5-q11",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The smallest prime number greater than 50 is:",
+      "options": [
+        "51",
+        "55",
+        "57",
+        "53"
+      ],
+      "answer": 3,
+      "explanation": "51 = 3 × 17 and 55 = 5 × 11 are composite; 53 has no factor up to √53 ≈ 7.3, so it is prime.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Test divisibility by 2, 3, 5 and 7 only — beyond √n there are no new factors.",
+      "trap": "Answering 51 looks odd-prime-like but its digits sum to 6, so it is divisible by 3."
+    },
+    "sec-qa-m5-q12": {
+      "id": "sec-qa-m5-q12",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The number of factors of 2⁵ × 3² is:",
+      "options": [
+        "7",
+        "12",
+        "18",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "Add one to each exponent and multiply: (5 + 1)(2 + 1) = 18.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "The exponent-plus-one rule handles any prime factorisation in one line.",
+      "trap": "Answering 7 adds the exponents, or 10 adds one only to the first — both count the wrong thing."
+    },
+    "sec-qa-m5-q13": {
+      "id": "sec-qa-m5-q13",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "If a number is divisible by both 8 and 12, it must be divisible by:",
+      "options": [
+        "6 only",
+        "24",
+        "96",
+        "36"
+      ],
+      "answer": 1,
+      "explanation": "The LCM of 8 and 12 is 24, and any common multiple is a multiple of the LCM.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Divisibility by two numbers implies divisibility by their LCM — never their product.",
+      "trap": "Answering 96 multiplies 8 × 12, but the shared factor 4 should be counted once, giving 24."
+    },
+    "sec-qa-m5-q14": {
+      "id": "sec-qa-m5-q14",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A shopkeeper's sale rises from 400 units to 500 units. The percentage increase is:",
+      "options": [
+        "25%",
+        "20%",
+        "100%",
+        "125%"
+      ],
+      "answer": 0,
+      "explanation": "The increase is 100 units on a base of 400, so 100/400 × 100 = 25%.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Percentage change is on the *original* figure, never the new one.",
+      "trap": "Answering 20% divides by 500, the new value, which is the classic inversion."
+    },
+    "sec-qa-m5-q15": {
+      "id": "sec-qa-m5-q15",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "Three pipes fill a tank in 6, 8 and 12 hours. All three together fill it in:",
+      "options": [
+        "3 hours",
+        "4 hours",
+        "2 hours",
+        "2 2/3 hours"
+      ],
+      "answer": 3,
+      "explanation": "The rates are 1/6, 1/8 and 1/12, summing to 4/24 + 3/24 + 2/24 = 9/24 = 3/8. The time is 8/3 = 2 2/3 hours.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Bring the three fractions to a common denominator, add, then invert.",
+      "trap": "Answering 3 averages 6, 8 and 12 loosely; three pipes together must be faster than the fastest single pipe."
+    },
+    "sec-qa-m5-q16": {
+      "id": "sec-qa-m5-q16",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A train 120 m long crosses a pole in 6 seconds. Its speed is:",
+      "options": [
+        "60 km/h",
+        "80 km/h",
+        "72 km/h",
+        "20 km/h"
+      ],
+      "answer": 2,
+      "explanation": "Crossing a pole means covering its own length: 120/6 = 20 m/s, and 20 × 18/5 = 72 km/h.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "To go from m/s to km/h multiply by 18/5 — the single most useful conversion in TSD.",
+      "trap": "Answering 20 km/h forgets to convert, leaving the speed in metres per second."
+    },
+    "sec-qa-m5-q17": {
+      "id": "sec-qa-m5-q17",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A can complete a job in 10 days and B in 15. They work together for 4 days, after which A leaves. How many more days does B need?",
+      "options": [
+        "3 days",
+        "5 days",
+        "4 days",
+        "6 days"
+      ],
+      "answer": 1,
+      "explanation": "One day of joint work is 1/10 + 1/15 = 1/6, so 4 days covers 2/3 of the job and 1/3 remains. B alone does 1/15 a day, needing 5 days.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Track the fraction of work done, not the days — the remainder divided by B's rate is the answer.",
+      "trap": "Answering 6 takes the joint rate for the remainder, but A has left, so only B's own rate applies."
+    },
+    "sec-qa-m5-q18": {
+      "id": "sec-qa-m5-q18",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The compound interest on ₹1,000 at 10% per annum for 2 years, compounded annually, is:",
+      "options": [
+        "₹210",
+        "₹200",
+        "₹220",
+        "₹100"
+      ],
+      "answer": 0,
+      "explanation": "Amount = 1000 × 1.21 = ₹1,210, so CI = ₹210.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "1.1² = 1.21 is worth memorising: 10% for two years always gives 21% of the principal in interest.",
+      "trap": "Answering ₹200 is the simple interest — compounding adds ₹10 of interest on the first year's interest."
+    },
+    "sec-qa-m5-q19": {
+      "id": "sec-qa-m5-q19",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If x + y = 12 and x − y = 4, then xy equals:",
+      "options": [
+        "16",
+        "24",
+        "48",
+        "32"
+      ],
+      "answer": 3,
+      "explanation": "Adding gives 2x = 16 so x = 8, and then y = 4. Their product is 32.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Adding and subtracting the two equations gives each variable directly.",
+      "trap": "Answering 48 comes from taking x = 12 and y = 4, reading the sum as x alone."
+    },
+    "sec-qa-m5-q20": {
+      "id": "sec-qa-m5-q20",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The solution of 5x − 7 = 3x + 9 is:",
+      "options": [
+        "x = 1",
+        "x = 4",
+        "x = −8",
+        "x = 8"
+      ],
+      "answer": 3,
+      "explanation": "5x − 3x = 9 + 7, so 2x = 16 and x = 8. Check: 33 = 33.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Collect x on the side where its coefficient stays positive, then divide.",
+      "trap": "Answering x = 1 comes from subtracting 9 and 7 the wrong way, giving 2x = 2."
+    },
+    "sec-qa-m5-q21": {
+      "id": "sec-qa-m5-q21",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If x² = 49, then x³ equals:",
+      "options": [
+        "49 or −49",
+        "2401",
+        "343 or −343",
+        "343 only"
+      ],
+      "answer": 2,
+      "explanation": "x = 7 or x = −7, so x³ is 343 or −343.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Square roots come in pairs; cube each root separately to get both answers.",
+      "trap": "Answering 343 only takes the positive root and forgets that squaring hid the sign."
+    },
+    "sec-qa-m5-q22": {
+      "id": "sec-qa-m5-q22",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The 10th term of the sequence 2, 6, 10, 14, ... is:",
+      "options": [
+        "40",
+        "38",
+        "42",
+        "36"
+      ],
+      "answer": 1,
+      "explanation": "This is an AP with a = 2 and d = 4, so a₁₀ = 2 + 9 × 4 = 38.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Identify a and d first, then use a + (n − 1)d. The ninth gap, not the tenth.",
+      "trap": "Answering 42 uses n = 10 gaps instead of 9, adding one d too many."
+    },
+    "sec-qa-m5-q23": {
+      "id": "sec-qa-m5-q23",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In how many ways can a committee of 2 be formed from 6 people?",
+      "options": [
+        "15",
+        "30",
+        "12",
+        "36"
+      ],
+      "answer": 0,
+      "explanation": "Order does not matter, so 6C2 = 6 × 5/2 = 15.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Choosing a pair is always n(n − 1)/2 — the fastest combination there is.",
+      "trap": "Answering 30 counts each pair twice by treating the two seats as distinct."
+    },
+    "sec-qa-m5-q24": {
+      "id": "sec-qa-m5-q24",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A fair coin is tossed 3 times. The probability of getting at least one head is:",
+      "options": [
+        "1/8",
+        "1/2",
+        "3/8",
+        "7/8"
+      ],
+      "answer": 3,
+      "explanation": "The only way to avoid a head is three tails, with probability 1/8, so at least one head has probability 1 − 1/8 = 7/8.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "'At least one' is almost always faster as 1 minus 'none'.",
+      "trap": "Answering 1/8 is the probability of *no* heads — the complement of what was asked."
+    },
+    "sec-qa-m5-q25": {
+      "id": "sec-qa-m5-q25",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The number of diagonals in an octagon is:",
+      "options": [
+        "8",
+        "28",
+        "20",
+        "16"
+      ],
+      "answer": 2,
+      "explanation": "n(n − 3)/2 with n = 8 gives 8 × 5/2 = 20.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Every vertex reaches n − 3 non-adjacent vertices, and each diagonal is counted twice.",
+      "trap": "Answering 28 counts every pair of the 8 vertices, which includes the 8 sides; subtracting those leaves the 20 diagonals."
+    },
+    "sec-qa-m5-q26": {
+      "id": "sec-qa-m5-q26",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The perimeter of a rectangle is 40 cm and its length is 12 cm. Its area is:",
+      "options": [
+        "80 cm²",
+        "96 cm²",
+        "48 cm²",
+        "120 cm²"
+      ],
+      "answer": 1,
+      "explanation": "Half the perimeter is 20, so the breadth is 20 − 12 = 8 cm. Area = 12 × 8 = 96 cm².",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Divide the perimeter by 2 first: length plus breadth is what that gives.",
+      "trap": "Answering 120 multiplies 12 by 10, taking half the perimeter as the breadth instead of subtracting."
+    },
+    "sec-qa-m5-q27": {
+      "id": "sec-qa-m5-q27",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The volume of a sphere of radius 3 cm, in cm³, is: (π = 3.14)",
+      "options": [
+        "113.04",
+        "37.68",
+        "28.26",
+        "339.12"
+      ],
+      "answer": 0,
+      "explanation": "V = 4/3 πr³ = 4/3 × 3.14 × 27 = 4 × 3.14 × 9 = 113.04 cm³.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "The 27 in r³ cancels neatly with the 3 in the denominator — do that first.",
+      "trap": "Answering 37.68 is the surface area (4πr²); here the two differ by a factor of r/3 = 3."
+    },
+    "sec-qa-m5-q28": {
+      "id": "sec-qa-m5-q28",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "In a cyclic quadrilateral, one angle is 80°. The angle opposite to it is:",
+      "options": [
+        "80°",
+        "90°",
+        "160°",
+        "100°"
+      ],
+      "answer": 3,
+      "explanation": "Opposite angles of a cyclic quadrilateral are supplementary, so the opposite angle is 180° − 80° = 100°.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Cyclic quadrilateral means opposite angles add to 180° — nothing else is needed.",
+      "trap": "Answering 80° assumes a parallelogram, where opposite angles are equal; on a circle they are supplementary."
+    },
+    "sec-qa-m5-q29": {
+      "id": "sec-qa-m5-q29",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If the mean of 4, 7, x and 9 is 8, then x is:",
+      "options": [
+        "8",
+        "14",
+        "12",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "The total must be 4 × 8 = 32, and 4 + 7 + 9 = 20, so x = 12.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Convert the mean into a total first: total = mean × count.",
+      "trap": "Answering 8 assumes x equals the mean, which is only true if the other values already average to 8."
+    },
+    "sec-qa-m5-q30": {
+      "id": "sec-qa-m5-q30",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A sum of money trebles itself in 16 years at simple interest. In how many years will it double?",
+      "options": [
+        "10 years",
+        "12 years",
+        "8 years",
+        "16 years"
+      ],
+      "answer": 2,
+      "explanation": "Trebling means 200% interest in 16 years, so 100% takes 8 years — and doubling is exactly 100% interest.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "In simple interest, interest is proportional to time: halving the required interest halves the time.",
+      "trap": "Answering 10 years divides 16 by some other ratio; the interest needed for double is exactly half that for treble."
+    },
+    "sec-qa-m6-q01": {
+      "id": "sec-qa-m6-q01",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The price of a shirt is first increased by 20% and then reduced by 20%. The final price compared with the original is:",
+      "options": [
+        "the same",
+        "4% more",
+        "20% less",
+        "4% less"
+      ],
+      "answer": 3,
+      "explanation": "0.8 × 1.2 = 0.96, so the final price is 96% of the original — a 4% fall.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Percentages applied one after another multiply as factors; they never add.",
+      "trap": "Answering 'the same' adds +20 and −20, but each percentage is taken on a different base."
+    },
+    "sec-qa-m6-q02": {
+      "id": "sec-qa-m6-q02",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A and B together can do a job in 12 days. A alone takes 20 days. B alone takes:",
+      "options": [
+        "32 days",
+        "24 days",
+        "30 days",
+        "8 days"
+      ],
+      "answer": 2,
+      "explanation": "Rates: 1/12 − 1/20 = 5/60 − 3/60 = 2/60 = 1/30, so B needs 30 days.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Subtract the known rate from the combined rate, then invert.",
+      "trap": "Answering 8 subtracts the days (20 − 12), which mixes rates with durations."
+    },
+    "sec-qa-m6-q03": {
+      "id": "sec-qa-m6-q03",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A 150 m train running at 72 km/h crosses a 250 m bridge in:",
+      "options": [
+        "18 seconds",
+        "20 seconds",
+        "12.5 seconds",
+        "25 seconds"
+      ],
+      "answer": 1,
+      "explanation": "72 km/h is 20 m/s. The train must clear its own length plus the bridge: 400 m at 20 m/s takes 20 s.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Convert speed first, then divide total distance by speed once.",
+      "trap": "Answering 12.5 seconds uses only the bridge and forgets that the engine has to travel its own length as well."
+    },
+    "sec-qa-m6-q04": {
+      "id": "sec-qa-m6-q04",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "In what ratio must tea costing ₹240 per kg be mixed with tea costing ₹300 per kg so that the mixture costs ₹255 per kg?",
+      "options": [
+        "3 : 1",
+        "1 : 3",
+        "4 : 1",
+        "2 : 1"
+      ],
+      "answer": 0,
+      "explanation": "Alligation: the cheaper tea is 15 below the mean and the dearer is 45 above, so the ratio is 45 : 15 = 3 : 1.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Alligation gives the ratio as the *differences* from the mean, taken crosswise.",
+      "trap": "Answering 1 : 3 inverts the crosswise difference and loads the mixture with the expensive tea."
+    },
+    "sec-qa-m6-q05": {
+      "id": "sec-qa-m6-q05",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The average of 5 consecutive odd numbers is 27. The largest of them is:",
+      "options": [
+        "29",
+        "33",
+        "35",
+        "31"
+      ],
+      "answer": 3,
+      "explanation": "Consecutive odd numbers are symmetric about their mean, so they run 23, 25, 27, 29, 31.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "For evenly spaced numbers the mean *is* the middle term — step two places either side for five terms.",
+      "trap": "Answering 29 reaches only one step from the middle; five terms need two steps each way."
+    },
+    "sec-qa-m6-q06": {
+      "id": "sec-qa-m6-q06",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A borrowed ₹12,000 at 10% simple interest. After 2 years he repaid ₹10,000. How much does he still owe?",
+      "options": [
+        "₹14,400",
+        "₹2,400",
+        "₹4,400",
+        "₹2,000"
+      ],
+      "answer": 2,
+      "explanation": "Interest for 2 years is 12,000 × 10/100 × 2 = ₹2,400, so the debt is ₹14,400. After repaying ₹10,000 he owes ₹4,400.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Grow the principal by the full interest first, then subtract the repayment — order matters.",
+      "trap": "Answering ₹2,400 stops at the interest and ignores the outstanding principal."
+    },
+    "sec-qa-m6-q07": {
+      "id": "sec-qa-m6-q07",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The third proportional to 4 and 12 is:",
+      "options": [
+        "6",
+        "36",
+        "16",
+        "48"
+      ],
+      "answer": 1,
+      "explanation": "4 : 12 = 12 : x, so 4x = 144 and x = 36.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Third proportional means the middle term repeats: a : b = b : x.",
+      "trap": "Answering 48 assumes 4 : 12 = 12 : 48 by adding a constant, but proportion multiplies."
+    },
+    "sec-qa-m6-q08": {
+      "id": "sec-qa-m6-q08",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A man walks at 5 km/h and reaches office 10 minutes late. At 6 km/h he reaches 10 minutes early. The distance to his office is:",
+      "options": [
+        "10 km",
+        "5 km",
+        "12 km",
+        "8 km"
+      ],
+      "answer": 0,
+      "explanation": "The time gap between the two speeds is 20 minutes = 1/3 hour. With d for the distance, d/5 − d/6 = 1/3, so d/30 = 1/3 and d = 10 km.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Late plus early gives the *total* time difference — add the two, do not subtract.",
+      "trap": "Answering 5 km uses a 10-minute gap instead of 20, which halves the distance."
+    },
+    "sec-qa-m6-q09": {
+      "id": "sec-qa-m6-q09",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "₹8,400 is divided between A and B in the ratio 5 : 7. How much more does B get than A?",
+      "options": [
+        "₹3,500",
+        "₹4,900",
+        "₹700",
+        "₹1,400"
+      ],
+      "answer": 3,
+      "explanation": "Twelve parts total, so one part is ₹700. B has 7 parts and A has 5, a difference of 2 parts = ₹1,400.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "For a 'how much more' question use the *difference* of the parts, not the parts themselves.",
+      "trap": "Answering ₹4,900 gives B's whole share instead of the excess over A."
+    },
+    "sec-qa-m6-q10": {
+      "id": "sec-qa-m6-q10",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The population of a town is 8,000. It grows 10% in the first year and 20% in the second. The population after 2 years is:",
+      "options": [
+        "9,600",
+        "10,400",
+        "11,200",
+        "10,560"
+      ],
+      "answer": 3,
+      "explanation": "8000 × 1.1 × 1.2 = 8000 × 1.32 = 10,560.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Multiply the growth factors; successive percentages never add to 30%.",
+      "trap": "Answering 9,600 applies a flat 20%, and 11,200 adds 10 + 20 as if growth were linear."
+    },
+    "sec-qa-m6-q11": {
+      "id": "sec-qa-m6-q11",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "For any positive integer n, the remainder when n³ − n is divided by 6 is:",
+      "options": [
+        "2",
+        "It depends on n",
+        "0",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "n³ − n = n(n − 1)(n + 1), the product of three consecutive integers. One of them is divisible by 3 and at least one is even, so the product is always divisible by 6. Try n = 4: 64 − 4 = 60, and 60/6 = 10 exactly.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Factorise the expression before substituting — a product of consecutive integers is the standard divisibility shortcut.",
+      "trap": "Answering 'it depends on n' is the trap: it holds for every n, which is exactly what 'for any positive integer' promised."
+    },
+    "sec-qa-m6-q12": {
+      "id": "sec-qa-m6-q12",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The number 15! ends in how many zeros?",
+      "options": [
+        "5",
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Zeros come from factors of 10, i.e. pairs of 2 and 5. Count fives: ⌊15/5⌋ = 3, and ⌊15/25⌋ = 0, so there are 3 zeros.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Count the fives, never the twos — twos are always in surplus.",
+      "trap": "Answering 5 counts the multiples of 3 or the first five integers; only factors of 5 matter."
+    },
+    "sec-qa-m6-q13": {
+      "id": "sec-qa-m6-q13",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The sum of the digits of a two-digit number is 9. Reversing the digits increases the number by 27. The number is:",
+      "options": [
+        "36",
+        "63",
+        "45",
+        "54"
+      ],
+      "answer": 0,
+      "explanation": "With digits a and b: a + b = 9 and (10b + a) − (10a + b) = 9(b − a) = 27, so b − a = 3. Then a = 3, b = 6 and the number is 36.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "The gain from reversing is always 9 × (digit difference) — that single fact halves the work.",
+      "trap": "Answering 63 reverses the right answer: 63 reversed is 36, which is a decrease, not an increase."
+    },
+    "sec-qa-m6-q14": {
+      "id": "sec-qa-m6-q14",
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The least number that must be added to 2,380 to make it a perfect square is:",
+      "options": [
+        "76",
+        "60",
+        "84",
+        "21"
+      ],
+      "answer": 3,
+      "explanation": "48² = 2304 and 49² = 2401. Since 2380 lies between them, the next perfect square is 2401 and the number to add is 2401 − 2380 = 21.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Bracket the number between consecutive squares, then take the gap to the upper one.",
+      "trap": "Answering 76 takes the gap to the lower square (2380 − 2304); adding is what was asked, so the upper square is the one to reach."
+    },
+    "sec-qa-m6-q15": {
+      "id": "sec-qa-m6-q15",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A sum amounts to ₹11,236 in 2 years at 6% per annum compounded annually. The principal is:",
+      "options": [
+        "₹9,800",
+        "₹10,240",
+        "₹10,000",
+        "₹10,500"
+      ],
+      "answer": 2,
+      "explanation": "11236/1.06² = 11236/1.1236 = ₹10,000 exactly — 1.06² = 1.1236 was chosen for that reason.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "To reverse two years of compounding, divide twice by 1.06.",
+      "trap": "Answering ₹10,500 subtracts two years of interest (₹618) as if it were simple interest."
+    },
+    "sec-qa-m6-q16": {
+      "id": "sec-qa-m6-q16",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If f(x) = x² − 4x + 3, then f(2) equals:",
+      "options": [
+        "−3",
+        "−1",
+        "3",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "f(2) = 4 − 8 + 3 = −1.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Substitute and simplify term by term, keeping the signs.",
+      "trap": "Answering 3 drops the middle term, and 1 comes from evaluating at x = 0 instead of x = 2."
+    },
+    "sec-qa-m6-q17": {
+      "id": "sec-qa-m6-q17",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If 3^x = 81, then 3^(x+1) equals:",
+      "options": [
+        "243",
+        "82",
+        "27",
+        "324"
+      ],
+      "answer": 0,
+      "explanation": "3^x = 81 = 3⁴, so x = 4 and 3^(x+1) = 3⁵ = 243.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Once the exponent is known, add one and read the power — no logarithms needed.",
+      "trap": "Answering 82 adds 1 to 81; the exponent is what increments, not the value."
+    },
+    "sec-qa-m6-q18": {
+      "id": "sec-qa-m6-q18",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "The value of √(0.0081) is:",
+      "options": [
+        "0.9",
+        "0.009",
+        "0.081",
+        "0.09"
+      ],
+      "answer": 3,
+      "explanation": "0.0081 = 81/10000, and its square root is 9/100 = 0.09.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Take the square root of the digit part and halve the number of decimal places.",
+      "trap": "Answering 0.9 halves the decimal places only once; 0.0081 has four, so the root has two."
+    },
+    "sec-qa-m6-q19": {
+      "id": "sec-qa-m6-q19",
+      "topic": "Algebra",
+      "qtype": "mcq",
+      "prompt": "If x = 2 + √3, then x + 1/x equals:",
+      "options": [
+        "2√3",
+        "6",
+        "4",
+        "4√3"
+      ],
+      "answer": 2,
+      "explanation": "1/x = 2 − √3 after rationalising, so x + 1/x = (2 + √3) + (2 − √3) = 4.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Rationalise the reciprocal — the surd flips sign and cancels in the sum.",
+      "trap": "Answering 2√3 adds only the surd parts and drops the 2s, which survive in both terms."
+    },
+    "sec-qa-m6-q20": {
+      "id": "sec-qa-m6-q20",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The angle between the hands of a clock at 3:30 is:",
+      "options": [
+        "60°",
+        "85°",
+        "75°",
+        "90°"
+      ],
+      "answer": 2,
+      "explanation": "The hour hand is at 3.5 × 30° = 105° and the minute hand at 180°, so the gap is 75°.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Use 30° per hour for the hour hand plus 0.5° per minute — it is not stuck on 3.",
+      "trap": "Answering 90° ignores the hour hand's movement of 15° during the half hour."
+    },
+    "sec-qa-m6-q21": {
+      "id": "sec-qa-m6-q21",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The number of sides of a regular polygon whose each interior angle is 144° is:",
+      "options": [
+        "9",
+        "10",
+        "8",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "An exterior angle of 180° − 144° = 36°, and 360/36 = 10 sides.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Exterior angles always total 360° — one division finishes the question.",
+      "trap": "Answering 8 assumes 45° exterior, which would need an interior angle of 135°."
+    },
+    "sec-qa-m6-q22": {
+      "id": "sec-qa-m6-q22",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The length of the longest side of a right triangle with legs 5 cm and 12 cm is:",
+      "options": [
+        "13 cm",
+        "17 cm",
+        "7 cm",
+        "60 cm"
+      ],
+      "answer": 0,
+      "explanation": "The hypotenuse is √(25 + 144) = √169 = 13 cm.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "5-12-13 is a standard triple; recognise it instead of computing the root.",
+      "trap": "Answering 17 adds the legs, which is only valid along a straight line, never across a right angle."
+    },
+    "sec-qa-m6-q23": {
+      "id": "sec-qa-m6-q23",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "A rectangular field is 60 m by 40 m. A path of width 2 m runs inside it along all four sides. The area of the path is:",
+      "options": [
+        "400 m²",
+        "3840 m²",
+        "192 m²",
+        "384 m²"
+      ],
+      "answer": 3,
+      "explanation": "The inner rectangle is 56 × 36 = 2016 m² and the field is 2400 m², so the path is 2400 − 2016 = 384 m².",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Subtract areas — the outer rectangle minus the inner one. Do not add four strips.",
+      "trap": "Answering 400 doubles the width at each side incorrectly, or adds 2 to each side's length as 4 × 100."
+    },
+    "sec-qa-m6-q24": {
+      "id": "sec-qa-m6-q24",
+      "topic": "Geometry",
+      "qtype": "mcq",
+      "prompt": "The area of a triangle with base 12 cm and height 7 cm is:",
+      "options": [
+        "19 cm²",
+        "21 cm²",
+        "42 cm²",
+        "84 cm²"
+      ],
+      "answer": 2,
+      "explanation": "Area = ½ × 12 × 7 = 42 cm².",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Halve the base times the height — the most-used formula in the paper.",
+      "trap": "Answering 84 omits the half, which gives the rectangle of the same base and height."
+    },
+    "sec-qa-m6-q25": {
+      "id": "sec-qa-m6-q25",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "Two cards are drawn from a pack of 52 without replacement. The probability that both are aces is:",
+      "options": [
+        "2/221",
+        "1/221",
+        "1/169",
+        "1/13"
+      ],
+      "answer": 1,
+      "explanation": "The first ace has probability 4/52 = 1/13 and the second 3/51 = 1/17. Their product is 1/221.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Without replacement, the second count drops by one in both numerator and denominator.",
+      "trap": "Answering 1/169 squares 1/13, which is the *with* replacement answer."
+    },
+    "sec-qa-m6-q26": {
+      "id": "sec-qa-m6-q26",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In how many ways can the letters of 'INDORE' be arranged so that all the vowels come together?",
+      "options": [
+        "144",
+        "48",
+        "576",
+        "720"
+      ],
+      "answer": 0,
+      "explanation": "'INDORE' has 6 distinct letters with vowels I, O, E. Treating the three vowels as one block gives 4 units, arranged in 4! = 24 ways, and the vowels inside the block in 3! = 6 ways. The total is 144.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Block the group, arrange the blocks, then arrange inside the block — multiply the two factorials.",
+      "trap": "Answering 48 forgets the internal arrangement (3!), and 720 is the unrestricted 6!."
+    },
+    "sec-qa-m6-q27": {
+      "id": "sec-qa-m6-q27",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "The value of ⁷C₀ + ⁷C₇ is:",
+      "options": [
+        "1",
+        "7",
+        "14",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "⁷C₀ = 1 and ⁷C₇ = 1, so the sum is 2.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "The two end terms of any binomial row are always 1.",
+      "trap": "Answering 1 assumes the two ends are the same term; they are two terms that happen to be equal."
+    },
+    "sec-qa-m6-q28": {
+      "id": "sec-qa-m6-q28",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If the median of 3, 5, 7, 9, 11, 13 is m, then m equals:",
+      "options": [
+        "9",
+        "6",
+        "8",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "With six values the median is the mean of the two middle ones: (7 + 9)/2 = 8.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "An even count means averaging the third and fourth values after sorting.",
+      "trap": "Answering 7 or 9 takes a single middle value, which is only right for an odd count."
+    },
+    "sec-qa-m6-q29": {
+      "id": "sec-qa-m6-q29",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "A can do a job in 12 days and B in 24 days. They work together for 8 days. What fraction of the job is left?",
+      "options": [
+        "1/3",
+        "0",
+        "1/6",
+        "1/4"
+      ],
+      "answer": 1,
+      "explanation": "Their joint rate is 1/12 + 1/24 = 3/24 = 1/8, so in 8 days they finish exactly the whole job. Nothing is left.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Check whether the joint rate times the days equals 1 before computing remainders.",
+      "trap": "Answering 1/6 assumes the joint rate is 1/12 + 1/24 = 1/36 by adding denominators."
+    },
+    "sec-qa-m6-q30": {
+      "id": "sec-qa-m6-q30",
+      "topic": "Arithmetic",
+      "qtype": "mcq",
+      "prompt": "The average of 3 numbers is 20, and the average of 2 of them is 15. The third number is:",
+      "options": [
+        "35",
+        "30",
+        "25",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "The total is 60 and the known pair totals 30, so the third number is 30.",
+      "section": "QA",
+      "difficulty": "exam-plus",
+      "tags": [
+        "Arithmetic"
+      ],
+      "shortcut": "Convert both averages to totals before subtracting anything.",
+      "trap": "Answering 25 adds the averages (20 + 15) instead of comparing the totals."
     }
   },
   "papers": [
@@ -67666,6 +71562,372 @@ window.ORBIT_CONFIG = {
               "stream": "QA"
             }
           ]
+        },
+        {
+          "group": "Sectional Mocks",
+          "blurb": "Six full-length sectionals: 30 MCQs, 40 minutes each, IIM Indore level, +4 / −1.",
+          "items": [
+            {
+              "id": "sec-qa-mock-01",
+              "kind": "sectional",
+              "title": "Sectional QA 01 — Arithmetic Core",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Mixed",
+              "subtopicGroup": "Full QA Sectionals",
+              "durationMin": 40,
+              "questionCount": 30,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Percentages, ratio, work and mixtures, with a short measured tail of number-system and algebra items.",
+              "difficulty": "Sectional · IIM Indore level · MCQ only",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Sectional QA 01 — Arithmetic Core",
+                  "qtype": "mcq",
+                  "count": 30,
+                  "durationMin": 40,
+                  "questionIds": [
+                    "sec-qa-m1-q01",
+                    "sec-qa-m1-q02",
+                    "sec-qa-m1-q03",
+                    "sec-qa-m1-q04",
+                    "sec-qa-m1-q05",
+                    "sec-qa-m1-q06",
+                    "sec-qa-m1-q07",
+                    "sec-qa-m1-q08",
+                    "sec-qa-m1-q09",
+                    "sec-qa-m1-q10",
+                    "sec-qa-m1-q11",
+                    "sec-qa-m1-q12",
+                    "sec-qa-m1-q13",
+                    "sec-qa-m1-q14",
+                    "sec-qa-m1-q15",
+                    "sec-qa-m1-q16",
+                    "sec-qa-m1-q17",
+                    "sec-qa-m1-q18",
+                    "sec-qa-m1-q19",
+                    "sec-qa-m1-q20",
+                    "sec-qa-m1-q21",
+                    "sec-qa-m1-q22",
+                    "sec-qa-m1-q23",
+                    "sec-qa-m1-q24",
+                    "sec-qa-m1-q25",
+                    "sec-qa-m1-q26",
+                    "sec-qa-m1-q27",
+                    "sec-qa-m1-q28",
+                    "sec-qa-m1-q29",
+                    "sec-qa-m1-q30"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "sec-qa-mock-02",
+              "kind": "sectional",
+              "title": "Sectional QA 02 — Number System & Arithmetic",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Mixed",
+              "subtopicGroup": "Full QA Sectionals",
+              "durationMin": 40,
+              "questionCount": 30,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Factors, remainders and digit rules first, then the arithmetic that Indore leans on hardest.",
+              "difficulty": "Sectional · IIM Indore level · MCQ only",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Sectional QA 02 — Number System & Arithmetic",
+                  "qtype": "mcq",
+                  "count": 30,
+                  "durationMin": 40,
+                  "questionIds": [
+                    "sec-qa-m2-q01",
+                    "sec-qa-m2-q02",
+                    "sec-qa-m2-q03",
+                    "sec-qa-m2-q04",
+                    "sec-qa-m2-q05",
+                    "sec-qa-m2-q06",
+                    "sec-qa-m2-q07",
+                    "sec-qa-m2-q08",
+                    "sec-qa-m2-q09",
+                    "sec-qa-m2-q10",
+                    "sec-qa-m2-q11",
+                    "sec-qa-m2-q12",
+                    "sec-qa-m2-q13",
+                    "sec-qa-m2-q14",
+                    "sec-qa-m2-q15",
+                    "sec-qa-m2-q16",
+                    "sec-qa-m2-q17",
+                    "sec-qa-m2-q18",
+                    "sec-qa-m2-q19",
+                    "sec-qa-m2-q20",
+                    "sec-qa-m2-q21",
+                    "sec-qa-m2-q22",
+                    "sec-qa-m2-q23",
+                    "sec-qa-m2-q24",
+                    "sec-qa-m2-q25",
+                    "sec-qa-m2-q26",
+                    "sec-qa-m2-q27",
+                    "sec-qa-m2-q28",
+                    "sec-qa-m2-q29",
+                    "sec-qa-m2-q30"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "sec-qa-mock-03",
+              "kind": "sectional",
+              "title": "Sectional QA 03 — Algebra & Functions",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Mixed",
+              "subtopicGroup": "Full QA Sectionals",
+              "durationMin": 40,
+              "questionCount": 30,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Quadratics, logs, progressions and functions — the section candidates skip most often and should not.",
+              "difficulty": "Sectional · IIM Indore level · MCQ only",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Sectional QA 03 — Algebra & Functions",
+                  "qtype": "mcq",
+                  "count": 30,
+                  "durationMin": 40,
+                  "questionIds": [
+                    "sec-qa-m3-q01",
+                    "sec-qa-m3-q02",
+                    "sec-qa-m3-q03",
+                    "sec-qa-m3-q04",
+                    "sec-qa-m3-q05",
+                    "sec-qa-m3-q06",
+                    "sec-qa-m3-q07",
+                    "sec-qa-m3-q08",
+                    "sec-qa-m3-q09",
+                    "sec-qa-m3-q10",
+                    "sec-qa-m3-q11",
+                    "sec-qa-m3-q12",
+                    "sec-qa-m3-q13",
+                    "sec-qa-m3-q14",
+                    "sec-qa-m3-q15",
+                    "sec-qa-m3-q16",
+                    "sec-qa-m3-q17",
+                    "sec-qa-m3-q18",
+                    "sec-qa-m3-q19",
+                    "sec-qa-m3-q20",
+                    "sec-qa-m3-q21",
+                    "sec-qa-m3-q22",
+                    "sec-qa-m3-q23",
+                    "sec-qa-m3-q24",
+                    "sec-qa-m3-q25",
+                    "sec-qa-m3-q26",
+                    "sec-qa-m3-q27",
+                    "sec-qa-m3-q28",
+                    "sec-qa-m3-q29",
+                    "sec-qa-m3-q30"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "sec-qa-mock-04",
+              "kind": "sectional",
+              "title": "Sectional QA 04 — Geometry & Modern Maths",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Mixed",
+              "subtopicGroup": "Full QA Sectionals",
+              "durationMin": 40,
+              "questionCount": 30,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Mensuration, circles, coordinate geometry, counting and probability in one paper, because Indore mixes them.",
+              "difficulty": "Sectional · IIM Indore level · MCQ only",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Sectional QA 04 — Geometry & Modern Maths",
+                  "qtype": "mcq",
+                  "count": 30,
+                  "durationMin": 40,
+                  "questionIds": [
+                    "sec-qa-m4-q01",
+                    "sec-qa-m4-q02",
+                    "sec-qa-m4-q03",
+                    "sec-qa-m4-q04",
+                    "sec-qa-m4-q05",
+                    "sec-qa-m4-q06",
+                    "sec-qa-m4-q07",
+                    "sec-qa-m4-q08",
+                    "sec-qa-m4-q09",
+                    "sec-qa-m4-q10",
+                    "sec-qa-m4-q11",
+                    "sec-qa-m4-q12",
+                    "sec-qa-m4-q13",
+                    "sec-qa-m4-q14",
+                    "sec-qa-m4-q15",
+                    "sec-qa-m4-q16",
+                    "sec-qa-m4-q17",
+                    "sec-qa-m4-q18",
+                    "sec-qa-m4-q19",
+                    "sec-qa-m4-q20",
+                    "sec-qa-m4-q21",
+                    "sec-qa-m4-q22",
+                    "sec-qa-m4-q23",
+                    "sec-qa-m4-q24",
+                    "sec-qa-m4-q25",
+                    "sec-qa-m4-q26",
+                    "sec-qa-m4-q27",
+                    "sec-qa-m4-q28",
+                    "sec-qa-m4-q29",
+                    "sec-qa-m4-q30"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "sec-qa-mock-05",
+              "kind": "sectional",
+              "title": "Sectional QA 05 — Percentage, Ratio & Data",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Mixed",
+              "subtopicGroup": "Full QA Sectionals",
+              "durationMin": 40,
+              "questionCount": 30,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Percentage change, ratio, rates and averages — the highest-yield arithmetic in the paper.",
+              "difficulty": "Sectional · IIM Indore level · MCQ only",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Sectional QA 05 — Percentage, Ratio & Data",
+                  "qtype": "mcq",
+                  "count": 30,
+                  "durationMin": 40,
+                  "questionIds": [
+                    "sec-qa-m5-q01",
+                    "sec-qa-m5-q02",
+                    "sec-qa-m5-q03",
+                    "sec-qa-m5-q04",
+                    "sec-qa-m5-q05",
+                    "sec-qa-m5-q06",
+                    "sec-qa-m5-q07",
+                    "sec-qa-m5-q08",
+                    "sec-qa-m5-q09",
+                    "sec-qa-m5-q10",
+                    "sec-qa-m5-q11",
+                    "sec-qa-m5-q12",
+                    "sec-qa-m5-q13",
+                    "sec-qa-m5-q14",
+                    "sec-qa-m5-q15",
+                    "sec-qa-m5-q16",
+                    "sec-qa-m5-q17",
+                    "sec-qa-m5-q18",
+                    "sec-qa-m5-q19",
+                    "sec-qa-m5-q20",
+                    "sec-qa-m5-q21",
+                    "sec-qa-m5-q22",
+                    "sec-qa-m5-q23",
+                    "sec-qa-m5-q24",
+                    "sec-qa-m5-q25",
+                    "sec-qa-m5-q26",
+                    "sec-qa-m5-q27",
+                    "sec-qa-m5-q28",
+                    "sec-qa-m5-q29",
+                    "sec-qa-m5-q30"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            },
+            {
+              "id": "sec-qa-mock-06",
+              "kind": "sectional",
+              "title": "Sectional QA 06 — Exam Day Mix",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Mixed",
+              "subtopicGroup": "Full QA Sectionals",
+              "durationMin": 40,
+              "questionCount": 30,
+              "correct": 4,
+              "negative": 1,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "A broad paper in exam order, with the long multi-step items placed where a real paper puts them.",
+              "difficulty": "Sectional · IIM Indore level · MCQ only",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Sectional QA 06 — Exam Day Mix",
+                  "qtype": "mcq",
+                  "count": 30,
+                  "durationMin": 40,
+                  "questionIds": [
+                    "sec-qa-m6-q01",
+                    "sec-qa-m6-q02",
+                    "sec-qa-m6-q03",
+                    "sec-qa-m6-q04",
+                    "sec-qa-m6-q05",
+                    "sec-qa-m6-q06",
+                    "sec-qa-m6-q07",
+                    "sec-qa-m6-q08",
+                    "sec-qa-m6-q09",
+                    "sec-qa-m6-q10",
+                    "sec-qa-m6-q11",
+                    "sec-qa-m6-q12",
+                    "sec-qa-m6-q13",
+                    "sec-qa-m6-q14",
+                    "sec-qa-m6-q15",
+                    "sec-qa-m6-q16",
+                    "sec-qa-m6-q17",
+                    "sec-qa-m6-q18",
+                    "sec-qa-m6-q19",
+                    "sec-qa-m6-q20",
+                    "sec-qa-m6-q21",
+                    "sec-qa-m6-q22",
+                    "sec-qa-m6-q23",
+                    "sec-qa-m6-q24",
+                    "sec-qa-m6-q25",
+                    "sec-qa-m6-q26",
+                    "sec-qa-m6-q27",
+                    "sec-qa-m6-q28",
+                    "sec-qa-m6-q29",
+                    "sec-qa-m6-q30"
+                  ]
+                }
+              ],
+              "stream": "QA"
+            }
+          ]
         }
       ]
     },
@@ -68485,23 +72747,26 @@ window.initOrbitMocks = function (deps) {
       heading: 'Quantitative Ability',
       tagline: '30 questions · 45 minutes · 120 marks',
       blurb: 'Arithmetic, algebra, geometry, number system and modern maths, one area at a time.',
-      areas: ['Arithmetic', 'Algebra', 'Geometry', 'Number System', 'Modern Maths']
+      areas: ['Arithmetic', 'Algebra', 'Geometry', 'Number System', 'Modern Maths'],
+      // The real Indore QA section is part short-answer, part MCQ. Both blocks
+      // are QA: the SA block is the six numeric papers, the MCQ block is the
+      // six 30-question sectionals. RC is not a section of the paper at all —
+      // it is part of VARC, so it has no stream of its own.
+      sections: [
+        { key: 'sa', short: 'SA', label: 'Short-answer', qtype: 'sa', blurb: '15 numeric answers · 60 marks · 45 minutes' },
+        { key: 'mcq', short: 'MCQ', label: 'Multiple choice', qtype: 'mcq', blurb: '30 questions · 40 minutes · +4 / −1' }
+      ]
     },
     VARC: {
       tab: 'VARC · Verbal Ability',
       badge: 'VARC',
       heading: 'Verbal Ability',
       tagline: '45 questions · 40 minutes · 180 marks',
-      blurb: 'Grammar, vocabulary, idioms and verbal logic — the non-passage half of the verbal section.',
-      areas: ['Grammar', 'Vocabulary', 'Idioms', 'Para-jumbles', 'Critical Reasoning']
-    },
-    RC: {
-      tab: 'RC · Reading Comprehension',
-      badge: 'RC',
-      heading: 'Reading Comprehension',
-      tagline: 'Passage sets · 6 questions per passage',
-      blurb: 'Dense analytical passages with inference, tone and vocabulary-in-context questions.',
-      areas: ['Inference', 'Main idea', 'Tone & attitude', 'Vocabulary in context']
+      blurb: 'Passages, grammar, vocabulary and verbal logic — the whole verbal section.',
+      areas: ['Reading Comprehension', 'Grammar', 'Vocabulary', 'Idioms', 'Para-jumbles', 'Critical Reasoning'],
+      sections: [
+        { key: 'mcq', short: 'VARC', label: 'Verbal ability', qtype: 'mcq', blurb: 'Mixed verbal practice' }
+      ]
     },
     LRDI: {
       tab: 'LRDI · Logic & Data',
@@ -68509,7 +72774,10 @@ window.initOrbitMocks = function (deps) {
       heading: 'Logic & Data Interpretation',
       tagline: 'Caselets & puzzles · 5 questions per set',
       blurb: 'Arrangements, ranking, scheduling, logical puzzles and data caselets.',
-      areas: ['Arrangements', 'Ranking', 'Scheduling', 'Logical puzzles', 'Data interpretation']
+      areas: ['Arrangements', 'Ranking', 'Scheduling', 'Logical puzzles', 'Data interpretation'],
+      sections: [
+        { key: 'mcq', short: 'LRDI', label: 'Logic & data', qtype: 'mcq', blurb: 'Caselets and puzzles' }
+      ]
     }
   };
   // Sectional papers (the SA block) belong to the Sectional tab, not the
@@ -68684,7 +72952,42 @@ window.initOrbitMocks = function (deps) {
   }
 
   // ---------- Catalogue ----------
-  function renderCatalogue(format, streamFilter, subFilter, subtopicFilter) {
+  /* The MCQ sectional papers are practice sets, so they live in the practice
+     shelf and are rendered by the practice catalogue. The Sectional tab reads
+     the same data and points its cards at the same `renderPracticeCatalogue`
+     path, so a paper started from here is the same paper, with the same id,
+     the same session and the same result history. Nothing is copied. */
+  function sectionalMcqSets(stream) {
+    const entry = (DATA.practice || []).find(p => p.stream === stream);
+    if (!entry) return [];
+    const out = [];
+    (entry.groups || []).forEach(group => {
+      (group.items || []).forEach(set => {
+        if (set.kind !== 'sectional') return;
+        // A sectional covers a whole exam section; a topic paper covers one
+        // subtopic and already has its own chip on the Practice shelf. So only
+        // pure-MCQ or pure-SA papers of a full section length (25+) are listed
+        // here — 'mixed' sets and the 6-8 question topic papers stay on the
+        // Practice shelf, where they are already grouped by topic.
+        const qtype = (set.sections || []).map(sec => sec.qtype).join(',');
+        if (qtype !== 'mcq' && qtype !== 'sa') return;
+        if ((set.questionCount || 0) < 25) return;
+        out.push({ set, group, block: qtype });
+      });
+    });
+    return out;
+  }
+
+  // Every sectional paper in the app: the SA block plus the MCQ sectionals that
+  // live on the practice shelf. The tab is labelled with this, so it can never
+  // undercount again.
+  function sectionalCount() {
+    const sa = (DATA.topics || []).filter(p => (p.sections || []).some(sec => sec.qtype === 'sa')).length;
+    const mcq = ['QA', 'VARC', 'LRDI'].reduce((n, stream) => n + sectionalMcqSets(stream).length, 0);
+    return sa + mcq;
+  }
+
+  function renderCatalogue(format, streamFilter, blockFilter, subtopicFilter) {
     stopTick();
     dialog.classList.remove('exam-mode');
     const curCat = (format === 'topic' || format === 'section') ? 'section' : (format || 'all');
@@ -68695,9 +72998,17 @@ window.initOrbitMocks = function (deps) {
     // Which exam section the sectional library is showing. Declared here because
     // the category tabs read it to preserve the student's stream.
     const curStream = STREAM_META[streamFilter] ? streamFilter : 'QA';
+    // Which block of the chosen section is on show: QA has a short-answer
+    // block and an MCQ block, and they hold different papers. The block is
+    // carried through every navigation call so switching tabs never lands the
+    // student back on the wrong half of the section.
+    const streamSections = STREAM_META[curStream].sections || [];
+    const curBlock = streamSections.some(b => b.key === blockFilter)
+      ? blockFilter
+      : (streamSections[0] ? streamSections[0].key : null);
     setHeader('MOCK / ' + (curCat === 'section' ? 'SECTIONAL' : 'ALL IIMS'),
       curCat === 'section' ? 'Sectional papers' : 'Full-length mock library',
-      curCat === 'section' ? 'One section, one stream — 45 minutes on a single area, exactly like sitting a real exam section. Pick your stream, then a paper.' : 'Curated exam-plus papers in each exam’s published format. Fixed blueprints, multi-step questions, no random easy-template sampling. Not official previous-year papers.');
+      curCat === 'section' ? 'One section, one stream, one block — exactly like sitting a real exam section. Pick the section, then the block, then a paper.' : 'Curated exam-plus papers in each exam’s published format. Fixed blueprints, multi-step questions, no random easy-template sampling. Not official previous-year papers.');
     body.replaceChildren();
 
     // Category Tabs: All Mocks, exam groups, then the sectional library
@@ -68714,7 +73025,7 @@ window.initOrbitMocks = function (deps) {
       { id: 'jipmat', label: 'JIPMAT (' + jipmatCount + ' Mocks)' },
       { id: 'iimb-ug', label: 'IIM Bangalore UG (' + iimbCount + ' Mocks)' },
       { id: 'other', label: 'Other IIMs (' + otherCount + ')' },
-      { id: 'section', label: 'Sectional (' + DATA.topics.length + ')' }
+      { id: 'section', label: 'Sectional (' + sectionalCount() + ')' }
     ];
     tabsDef.forEach(t => {
       // Changing exam group resets the sectional filter; changing the sectional
@@ -68736,6 +73047,18 @@ window.initOrbitMocks = function (deps) {
         row.append(b);
       });
       nav.append(row);
+      // QA is examined in two blocks, and the papers for each are different.
+      // Without this row the MCQ sectionals were unreachable from here.
+      if (streamSections.length > 1) {
+        const blockRow = h('div', 'mx-block-tabs');
+        blockRow.append(h('span', 'mx-tab-label', 'Block:'));
+        streamSections.forEach(sec => {
+          const label = sec.short + ' · ' + sec.label;
+          blockRow.append(btn(label, 'mx-block-tab' + (curBlock === sec.key ? ' active' : ''),
+            () => renderCatalogue('section', curStream, sec.key)));
+        });
+        nav.append(blockRow);
+      }
       body.append(nav);
     }
 
@@ -68757,23 +73080,32 @@ window.initOrbitMocks = function (deps) {
 
     if (curCat === 'section') {
       const meta = STREAM_META[curStream];
-      const papers = DATA.topics.filter(p => streamOfPaper(p) === curStream);
+      const blockMeta = streamSections.find(b => b.key === curBlock) || null;
+      const blockQtype = blockMeta ? blockMeta.qtype : null;
+      const papers = DATA.topics
+        .filter(p => streamOfPaper(p) === curStream)
+        .filter(p => !blockQtype || (p.sections || []).some(sec => sec.qtype === blockQtype));
+      const practiceSets = sectionalMcqSets(curStream)
+        .filter(entry => !blockQtype || entry.block === blockQtype)
+        .filter(entry => entry.set.questionCount > 0);
 
-      // A stream with real sectional papers lists them. A stream that only has
-      // practice drills gets the description card instead, so the tab is never
-      // an empty screen and never pretends papers exist when they do not.
-      if (papers.length) {
+      // A section with real papers lists them. A section that only has practice
+      // drills gets the description card instead, so the tab is never an empty
+      // screen and never pretends papers exist when they do not.
+      if (papers.length || practiceSets.length) {
         const intro = h('article', 'mx-card mx-card-section');
         const itop = h('div', 'mx-card-top');
         itop.append(h('span', 'mx-badge mx-badge-section', meta.badge + ' · one section'));
         intro.append(itop);
-        intro.append(h('h3', '', meta.heading + ' — sectional papers'));
-        intro.append(h('p', 'mx-difficulty', meta.tagline));
+        intro.append(h('h3', '', meta.heading +
+          (blockMeta && streamSections.length > 1 ? ' — ' + blockMeta.label + ' block' : ' — sectional papers')));
+        intro.append(h('p', 'mx-difficulty', blockMeta && streamSections.length > 1 ? blockMeta.blurb : meta.tagline));
         intro.append(h('p', 'mx-sub', meta.blurb));
         const iwhere = h('p', 'mx-section-where');
         iwhere.append(document.createTextNode(
-          'One section only, timed like the real exam. The papers below are the ' +
-          'IIM Indore short-answer block: 15 numeric answers, 60 marks, 45 minutes.'));
+          blockMeta
+            ? 'One section only, timed like the real exam. ' + blockMeta.blurb + '.'
+            : 'One section only, timed like the real exam.'));
         intro.append(iwhere);
         grid.append(intro);
 
@@ -68802,6 +73134,39 @@ window.initOrbitMocks = function (deps) {
             () => resume ? resumeSession(saved) : renderInstructions(paper)));
           const last = getAttempts().find(a => a.paperId === paper.id);
           if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
+          pc.append(actions);
+          grid.append(pc);
+        });
+
+        // The MCQ block of the section: the 30-question papers. They are
+        // practice sets, so the cards start them through the practice route
+        // (`practiceAsPaper`), which keeps the session id, the marking and the
+        // analysis identical to starting from the Practice shelf.
+        practiceSets.forEach(({ set }) => {
+          const pc = h('article', 'mx-card');
+          const ptop = h('div', 'mx-card-top');
+          ptop.append(h('span', 'mx-badge mx-badge-drill', 'MCQ · ' + set.questionCount + ' questions'));
+          const bestMcq = bestFor('practice:' + set.id);
+          if (bestMcq) ptop.append(h('span', 'mx-best', 'Best ' + fmtScore(bestMcq.score) + '/' + fmtScore(bestMcq.maxScore)));
+          pc.append(ptop);
+          pc.append(h('h3', '', set.title));
+          if (set.difficulty) pc.append(h('p', 'mx-difficulty', set.difficulty));
+          const m = h('div', 'mx-meta');
+          m.append(h('span', '', set.questionCount + ' questions'));
+          m.append(h('span', '', set.durationMin + ' min'));
+          m.append(h('span', '', '+' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative || 1)));
+          pc.append(m);
+          if (set.note) pc.append(h('p', 'mx-sub', set.note));
+          const actions = h('div', 'mx-row');
+          actions.append(btn('Start paper', 'solid-button', () => {
+            const accounts = window.ORBIT_ACCOUNTS;
+            if (accounts && !accounts.allowAttempt('practice', set.id, set.title)) return;
+            const paper = practiceAsPaper(set);
+            if (!paper) { toast('This paper has no questions attached.'); return; }
+            renderInstructions(paper);
+          }));
+          const last = getAttempts().find(a => a.paperId === 'practice:' + set.id);
+          if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, practiceAsPaper(set))));
           pc.append(actions);
           grid.append(pc);
         });
@@ -69329,6 +73694,35 @@ window.initOrbitMocks = function (deps) {
     dialog.append(overlay);
   }
 
+  /* Who is sitting the paper.
+
+     The reference exam screen shows a small candidate block in the sidebar —
+     initials in a circle and the name, nothing else. The name comes from the
+     accounts module when it is present; when the app is opened without it (a
+     probe, or a build with accounts disabled) the block is simply absent, so
+     nothing here can break the exam shell. No email and no sign-in method is
+     rendered: the exam screen needs the person, not their account. */
+  function candidateBlock() {
+    const box = h('div', 'mx-candidate');
+    let name = '';
+    try {
+      const auth = window.ORBIT_AUTH;
+      if (auth && auth.snapshot && auth.displayName) {
+        const snap = auth.snapshot();
+        if (snap && snap.mode === 'user') name = auth.displayName(snap.session, snap.profile) || '';
+      }
+    } catch { name = ''; }
+    name = String(name || '').trim();
+    if (!name || name === 'Guest') return null;
+    const parts = name.split(/\s+/).filter(Boolean);
+    const initials = (parts.length > 1
+      ? parts[0].charAt(0) + parts[parts.length - 1].charAt(0)
+      : parts[0].slice(0, 2)).toUpperCase();
+    box.append(h('span', 'mx-candidate-avatar', initials));
+    box.append(h('span', 'mx-candidate-name', name));
+    return box;
+  }
+
   function renderRunner(paper, main, side) {
     const pat = patternFor(paper);
     const items = currentItems();
@@ -69497,6 +73891,8 @@ window.initOrbitMocks = function (deps) {
     // No candidate name or avatar block: the exam shows the paper, the section
     // and the palette only. Nothing personal is rendered here.
     side.replaceChildren();
+    const who = candidateBlock();
+    if (who) side.append(who);
     const secLabel = h('div', 'mx-sec-badge-row');
     secLabel.innerHTML = `<span class="mx-sec-label">SECTIONS</span><span class="mx-sec-pill">${paper.sections[session.currentSection].short}</span>`;
     side.append(secLabel);
@@ -71168,13 +75564,22 @@ window.ORBIT_DAILY = {"generated":"tools/build_daily_varc.py","source":["1000 Vo
     const title = sectional ? 'Sectional' : 'All IIMs';
     $('#mock-title').textContent = title;
     const data = window.ORBIT_MOCK_DATA || { papers: [], topics: [] };
-    const count = sectional ? (data.topics || []).length : (data.papers || []).length;
+    // The Sectional tab holds the SA block plus the MCQ sectionals on the
+    // practice shelf, so its count has to be the sum, not DATA.topics.length.
+    const sectionalCount = sectional
+      ? (data.topics || []).length + (data.practice || []).reduce((n, entry) =>
+          n + (entry.groups || []).reduce((m, g) =>
+            m + (g.items || []).filter(it => it.kind === 'sectional'
+              && (it.sections || []).map(sec => sec.qtype).join(',') === 'mcq'
+              && (it.questionCount || 0) >= 25).length, 0), 0)
+      : 0;
+    const count = sectional ? sectionalCount : (data.papers || []).length;
     $('#mock-description').textContent = sectional
-      ? 'QA · VARC · RC · LRDI — one section at a time'
+      ? 'QA · VARC · LRDI — one section at a time'
       : count ? `${count} exam-plus full-length mocks` : title + ' mock placeholder';
     $('#mock-panel').setAttribute('aria-labelledby', 'tab-' + format);
     $('#mock-note').textContent = sectional
-      ? 'Pick an exam section · papers now live under Practice'
+      ? 'Pick a section, then a block · SA and MCQ papers'
       : count ? 'Curated exam-plus · timers · marking · solutions' : 'No mock content added';
   }
   tabs.forEach((tab, index) => {

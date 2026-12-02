@@ -3,9 +3,11 @@
  *
  *   node tools/sectional_probe.js [path/to/index.html]
  *
- * Asserts the shape the app now ships: Practice is a grouped shelf of 80 sets
- * (59 sectional papers + 11 drills), and Mock's Sectional tab offers four exam
- * sections as cards that point at Practice.
+ * Asserts the shape the app now ships: Practice is a grouped shelf of 75 sets
+ * (69 sectional papers + drills), and Mock's Sectional tab offers the three exam
+ * sections — QA, VARC, LRDI — with QA split into its two real blocks, short
+ * answer and multiple choice. RC is not a section of the paper (it belongs to
+ * VARC), so it has no tab of its own.
  *
  * Requires jsdom:  npm i --no-save jsdom   (dev-only, not needed to run the app)
  */
@@ -60,7 +62,7 @@ setTimeout(()=>{
   const tiles=[...mbody.querySelectorAll('.mx-area-tile')];
   const areas=tiles.map(x=>x.querySelector('.mx-area-tile-name').textContent.trim());
   console.log('   QA areas:', areas);
-  ok('QA shows five area tiles', tiles.length===5, areas);
+  ok('QA shows the five topic areas plus the sectional area', tiles.length===6, areas);
   ok('areas are the named ones',
      ['Arithmetic','Algebra','Geometry','Number System','Modern Maths'].every(a=>areas.includes(a)), areas);
   ok('each tile states its topic count',
@@ -121,18 +123,38 @@ setTimeout(()=>{
   $('#content-dialog').close();
   $('#tab-section').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   console.log('   mock desc:', t('#mock-description'), '| note:', t('#mock-note'));
-  ok('sectional desc lists sections', /QA · VARC · RC · LRDI/.test(t('#mock-description')), t('#mock-description'));
+  ok('sectional desc lists the three sections', /QA · VARC · LRDI/.test(t('#mock-description')), t('#mock-description'));
+  // \bRC\b, not /RC/: "VARC" contains those two letters.
+  ok('RC is not offered as a section', !/\bRC\b/.test(t('#mock-description')), t('#mock-description'));
   $('#mock-option').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   const mockBody=$('#mock-dialog-body');
   const tabs=[...mockBody.querySelectorAll('.mx-stream-tab')].map(b=>b.textContent.trim());
   console.log('   section tabs:', tabs);
-  ok('4 section tabs', tabs.length===4, tabs);
-  ok('tabs are QA/VARC/RC/LRDI', /QA/.test(tabs[0])&&/VARC/.test(tabs[1])&&/RC/.test(tabs[2])&&/LRDI/.test(tabs[3]), tabs);
+  ok('3 section tabs', tabs.length===3, tabs);
+  ok('tabs are QA/VARC/LRDI', /QA/.test(tabs[0])&&/VARC/.test(tabs[1])&&/LRDI/.test(tabs[2]), tabs);
+  // QA is examined in two blocks; the MCQ block is where the six 30-question
+  // sectionals live, and it has to be reachable from this tab.
+  const blocks=[...mockBody.querySelectorAll('.mx-block-tab')].map(b=>b.textContent.trim());
+  ok('QA offers its two blocks', blocks.length===2, blocks);
+  ok('blocks are short answer and MCQ', /SA/.test(blocks[0])&&/MCQ/.test(blocks[1]), blocks);
   // QA now has real papers, so it renders the intro card plus one card per paper.
   ok('section card rendered', mockBody.querySelectorAll('.mx-card-section').length===1);
   const cardText=mockBody.querySelector('.mx-card-section').textContent.replace(/\s+/g,' ');
   console.log('   card:', cardText.slice(0,150));
   ok('card announces the SA block', /short-answer block/i.test(cardText), cardText.slice(0,150));
+  // Switching to MCQ must show exactly the six sectional papers, and they must
+  // be startable from here — this is the regression that shipped in PR #40.
+  const mcqTab=[...mockBody.querySelectorAll('.mx-block-tab')].find(b=>/MCQ/.test(b.textContent));
+  mcqTab.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  const mcqCards=[...mockBody.querySelectorAll('.mx-card')].filter(c=>/Sectional QA 0\d/.test(c.textContent));
+  ok('the MCQ block lists the six sectionals', mcqCards.length===6, String(mcqCards.length));
+  ok('each MCQ card offers Start paper',
+     mcqCards.length>0 && mcqCards.every(c=>[...c.querySelectorAll('button')].some(b=>/Start paper/.test(b.textContent))));
+  ok('MCQ cards are 30 questions at 40 minutes',
+     mcqCards.every(c=>/30 questions/.test(c.textContent)&&/40 min/.test(c.textContent)));
+  // back to SA for the rest of the probe
+  [...mockBody.querySelectorAll('.mx-block-tab')].find(b=>/SA/.test(b.textContent))
+    .dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   const papers=[...mockBody.querySelectorAll('.mx-card')].filter(c=>/SA SECTIONAL|SA Sectional/i.test(c.textContent));
   ok('six SA sectionals listed', papers.length===6, String(papers.length));
   ok('each paper card shows the fixed mix',
