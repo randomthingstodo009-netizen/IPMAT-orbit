@@ -38,6 +38,8 @@ const upiMatch = /upiId:\s*'([^']*)'/.exec(configSrc);
 const UPI = upiMatch ? upiMatch[1] : '';
 const payeeMatch = /payeeName:\s*'([^']*)'/.exec(configSrc);
 const PAYEE = payeeMatch ? payeeMatch[1] : 'Orbit';
+const mobileMatch = /payeeMobile:\s*'([^']*)'/.exec(configSrc);
+const MOBILE = mobileMatch ? mobileMatch[1] : '';
 
 function boot({ signedIn = false } = {}) {
   let html = SOURCE;
@@ -218,6 +220,57 @@ async function main() {
   check('the UPI ID is printed so it can be paid without the camera',
     (d.querySelector('#thanks-body .thanks-id') || {}).textContent === UPI);
   check('a copy control is offered', !!d.querySelector('#thanks-body .thanks-copy'));
+
+  /* ---- 5a. The payment route that gets past the risk warning ---------- */
+  /* Paytm shows "this payment may fail as per UPI Risk Policy" when a link
+     opens a payment to a personal UPI ID. The two ways past it are the ones it
+     names: scan the code, or pay by mobile number. A student who sees the
+     warning must find both, in words, without leaving the dialog. */
+  const warn = d.querySelector('#thanks-body .thanks-warn');
+  check('the dialog explains the risk-policy warning instead of leaving it a dead end', !!warn,
+    warn ? '' : 'no .thanks-warn');
+  if (warn) {
+    const warnText = warn.textContent;
+    check('it names the warning the student will actually see',
+      /may fail|risk policy/i.test(warnText), warnText.slice(0, 80));
+    check('it says nothing has gone wrong or been charged',
+      /nothing has gone wrong|not an error/i.test(warnText));
+    check('it gives scanning as the first way through', /scan/i.test(warnText));
+    check('it gives the mobile number as the second way through',
+      /mobile number/i.test(warnText));
+    check('it names the apps it works in',
+      /gpay|phonepe|paytm/i.test(warnText));
+  }
+  // `document.textContent` is null in jsdom; read the body.
+  const dialogBodyText = d.body.textContent;
+  check('scanning is presented as the main route, not the link',
+    /step 1 · scan this with any upi app/i.test(dialogBodyText),
+    (dialogBodyText.match(/step 1[^.]{0,40}/i) || ['not found'])[0]);
+
+  /* The mobile number, in the dialog and readable. */
+  check('a payee mobile number is configured', /\d{10}/.test(MOBILE.replace(/\D/g, '')), MOBILE || 'empty');
+  const shownNumber = d.querySelector('#thanks-body .thanks-mobile-row code');
+  check('the mobile number is printed so it can be typed into a UPI app',
+    !!shownNumber && shownNumber.textContent.trim() === MOBILE,
+    shownNumber ? shownNumber.textContent : 'missing');
+  check('the number can be copied as digits only',
+    !!d.querySelector('#thanks-body .thanks-mobile-row .thanks-copy'));
+
+  /* Step 2: confirming closes the loop with a thank-you, not another ask. */
+  const doneBtn = d.querySelector('#thanks-body .thanks-done-btn');
+  check('the student can say the payment went through', !!doneBtn);
+  if (doneBtn) {
+    doneBtn.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    await sleep(150);
+    const doneBox = d.querySelector('#thanks-body .thanks-done');
+    check('confirming thanks them instead of asking again',
+      !!doneBox && /thank you/i.test(doneBox.textContent), (doneBox || {}).textContent);
+    check('it is remembered on this device only',
+      w.localStorage.getItem('orbit.thanksDone') === '1',
+      w.localStorage.getItem('orbit.thanksDone'));
+    check('nothing about the payment is written to the account',
+      !/insert|upsert/.test(fs.readFileSync(path.join(ROOT, 'src', 'thanks.js'), 'utf8')));
+  }
 
   /* ---- 5b. The profile card leads the panel and shows the code itself -- */
   const signed = boot({ signedIn: true });

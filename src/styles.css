@@ -4034,3 +4034,80 @@ dialog:has(> .tutor-panel) {
   .orbit-ai-btn { font-size: 0.78rem; padding: 0.55rem 0.75rem; }
   .orbit-ai-note { font-size: 0.65rem; }
 }
+
+/* ---------------------------------------------------------------------------
+   The payment route, written for the moment it is needed.
+
+   Students were backing out of the payment because Paytm shows "this payment
+   may fail as per UPI Risk Policy" when a link opens a payment to a personal
+   UPI ID. That warning is the app's own safety check, and the two ways past it
+   are the ones it names: scan the code, or pay by mobile number. Both are now
+   printed here, so nobody has to guess.
+   --------------------------------------------------------------------------- */
+.thanks-mobile-row { margin-top: 0.55rem; }
+.thanks-mobile-row .thanks-micro { margin: 0; width: 100%; }
+
+.thanks-warn {
+  margin-top: 1rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.7rem;
+  background: #fff8ec;
+  border: 1px solid #f0dcbb;
+}
+.thanks-warn-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #8a5a1e;
+}
+.thanks-warn-body {
+  margin: 0 0 0.45rem;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: #7d6a4a;
+}
+.thanks-warn-steps {
+  margin: 0 0 0.45rem;
+  padding-left: 1.1rem;
+  font-size: 0.74rem;
+  line-height: 1.65;
+  color: #6f5c3e;
+}
+.thanks-warn-steps li { margin-bottom: 0.2rem; }
+.thanks-warn-foot {
+  margin: 0;
+  font-size: 0.68rem;
+  color: #9a8a6d;
+}
+
+/* Step 2: the student confirms, and the loop closes with a thank-you rather
+   than a second ask. Purely local — nothing is sent anywhere. */
+.thanks-done { margin-top: 1rem; }
+.thanks-done-btn {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid #cfdcb2;
+  background: #eef4dd;
+  color: #3a5a41;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.thanks-done-btn:hover {
+  background: #e6efcf;
+  border-color: #b9caa0;
+  transform: translateY(-0.0625rem);
+}
+.thanks-done-thanks {
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.6rem;
+  background: #f3f8e6;
+  border: 1px solid #dbe7c4;
+  font-size: 0.76rem;
+  line-height: 1.65;
+  color: #4d6b52;
+}
