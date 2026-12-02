@@ -3796,42 +3796,110 @@ dialog:has(> .tutor-panel) {
 }
 .footer-thanks .icon { width: 0.85rem; height: 0.85rem; color: var(--coral, #c9744f); }
 
+/* The card leads the panel, so it carries a little more weight than the rest:
+   the lime tint the site already uses for "new", a coral heart, and the code
+   itself at a size that reads from a phone held at arm's length. It still
+   sits below the greeting, so a student is greeted first and asked second. */
 .profile-thanks {
-  margin: 1.3rem 0 0;
-  padding: 0.85rem 0.9rem;
-  border-radius: 0.7rem;
-  background: var(--paper, #fdfef8);
-  border: 1px solid var(--line, #e5e8dc);
+  position: relative;
+  margin: 1.1rem 0 1.2rem;
+  padding: 1.15rem 1.1rem 1.2rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(180deg, #fbfdf0 0%, #f6f9ea 100%);
+  border: 1px solid #dde8c0;
+  box-shadow: 0 0.5rem 1.4rem #3d5a2a0f;
   text-align: left;
 }
+.profile-thanks-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #53705a;
+}
+.profile-thanks-eyebrow .icon { width: 0.85rem; height: 0.85rem; color: var(--coral, #c9744f); }
+.profile-thanks-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--heading);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 750;
+  color: #2b4636;
+  text-align: center;
+}
 .profile-thanks-lead {
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.65;
-  color: var(--muted, #858a80);
+  margin: 0 0 0.95rem;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: #6f7d67;
+  text-align: center;
+}
+/* A white plate, because a QR needs its own quiet zone and real contrast. */
+.profile-thanks-qr {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 0.7rem;
+  padding: 0.55rem;
+  width: fit-content;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  border: 1px solid #e8ecdd;
+  box-shadow: 0 0.25rem 0.75rem #3d5a2a12;
+}
+.profile-thanks-qr .thanks-qr {
+  width: 11.5rem;
+  height: 11.5rem;
+}
+.profile-thanks-vpa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin: 0 0 0.9rem;
+}
+.profile-thanks-vpa code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  color: var(--deep-green, #315e4c);
+  user-select: all;
 }
 .profile-thanks-button {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.7rem;
-  padding: 0.4rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid var(--line, #e0e6d5);
-  background: #f4f6eb;
-  color: #6b7f63;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid #cfdcb2;
+  background: #eef4dd;
+  color: #3a5a41;
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
 }
-.profile-thanks-button:hover { background: #edf1e0; border-color: #c9d3b9; color: #35513f; }
-.profile-thanks-button .icon { width: 0.9rem; height: 0.9rem; color: var(--coral, #c9744f); }
+.profile-thanks-button:hover {
+  background: #e6efcf;
+  border-color: #b9caa0;
+  color: #2b4636;
+  transform: translateY(-0.0625rem);
+}
+.profile-thanks-button .icon { width: 1rem; height: 1rem; color: var(--coral, #c9744f); }
 
-.thanks-dialog { max-width: 33rem; }
+.thanks-dialog { max-width: 35rem; }
 .thanks-lead {
   margin: 0 0 1.1rem;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   line-height: 1.75;
   color: var(--soft-text, #6f7d67);
 }
@@ -3847,8 +3915,8 @@ dialog:has(> .tutor-panel) {
 .thanks-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; flex-shrink: 0; }
 /* The code itself is always dark on white — a themed QR stops scanning. */
 .thanks-qr {
-  width: 10.5rem;
-  height: 10.5rem;
+  width: 12.5rem;
+  height: 12.5rem;
   display: block;
   border-radius: 0.35rem;
   background: #ffffff;
@@ -3908,7 +3976,11 @@ dialog:has(> .tutor-panel) {
   .thanks-card { flex-direction: column; align-items: stretch; text-align: center; }
   .thanks-figure { align-self: center; }
   .thanks-id-row { justify-content: center; }
-  .thanks-qr { width: 11.5rem; height: 11.5rem; }
+  .thanks-qr { width: 13rem; height: 13rem; }
+  .profile-thanks { padding: 1rem 0.9rem 1.05rem; }
+  .profile-thanks-title { font-size: 1rem; }
+  .profile-thanks-lead { font-size: 0.78rem; }
+  .profile-thanks-qr .thanks-qr { width: 12.5rem; height: 12.5rem; }
 }
 </style>
 </head>
@@ -4222,6 +4294,21 @@ dialog:has(> .tutor-panel) {
 
     <div class="auth-signedin" id="auth-signedin" hidden>
       <p class="auth-signedin-name" id="auth-signedin-name"></p>
+      <!-- Optional, at the top so it is easy to find, and worded so it can
+           never read as a charge. -->
+      <section class="profile-thanks" id="profile-thanks" data-thanks aria-labelledby="profile-thanks-title">
+        <p class="profile-thanks-eyebrow"><svg class="icon"><use href="#i-heart"/></svg>Entirely optional</p>
+        <h3 class="profile-thanks-title" id="profile-thanks-title">Thank you for the materials and resources</h3>
+        <p class="profile-thanks-lead">Every note, question and mock here is free, and stays free. If these resources have helped your preparation, you can say thanks with a UPI payment — nothing is expected of you, and nothing changes if you would rather not.</p>
+        <div class="profile-thanks-qr" id="profile-thanks-qr"></div>
+        <p class="profile-thanks-vpa">
+          <code data-thanks-vpa>9981594647@fam</code>
+          <button type="button" class="thanks-copy" id="profile-thanks-copy">Copy UPI ID</button>
+        </p>
+        <button type="button" class="profile-thanks-button" data-thanks-open>
+          <svg class="icon"><use href="#i-heart"/></svg>Say thanks
+        </button>
+      </section>
       <!-- The profile: what this account actually holds, at a glance. -->
       <div class="profile-stats" id="profile-stats"></div>
       <div class="profile-streak" id="profile-streak" hidden></div>
@@ -4239,13 +4326,6 @@ dialog:has(> .tutor-panel) {
       <p class="auth-signedin-note" id="auth-password-note">Signed in with a provider?
         You can add a password and use either method from now on.</p>
       <button type="button" class="inline-link auth-forgot" id="auth-set-password">Set a password for this account</button>
-      <!-- Optional, and worded so it cannot read as a charge. -->
-      <div class="profile-thanks" id="profile-thanks" data-thanks>
-        <p class="profile-thanks-lead">Orbit is free, and stays free. If the resources here have helped, you can say thanks with a UPI payment — completely optional.</p>
-        <button type="button" class="profile-thanks-button" data-thanks-open>
-          <svg class="icon"><use href="#i-heart"/></svg>Say thanks
-        </button>
-      </div>
     </div>
   </dialog>
 
@@ -80555,6 +80635,8 @@ var qrcode = function() {
      * no amount is set, so the student chooses — or chooses nothing;
      * nothing is tracked, logged or stored: no "seen", no "clicked", no row in
        the database, no analytics. There is nothing to record;
+     * the code is drawn once, into the profile card, and that same drawing is
+       moved (not re-made) into the dialog when it opens;
      * the copy says plainly that it is optional, and thanks them either way.
 
    The UPI ID comes from `support` in src/config.js, not from here, so changing
@@ -80674,6 +80756,33 @@ var qrcode = function() {
     return svg;
   }
 
+  /* The one drawing of the code, so the profile and the dialog can never show
+     two different pictures — or, worse, two different addresses. */
+  let thanksCode = null;
+
+  function wireProfileCopy() {
+    const button = $('#profile-thanks-copy');
+    const id = $('#profile-thanks [data-thanks-vpa]');
+    if (!button) return;
+    button.addEventListener('click', () => {
+      Promise.resolve()
+        .then(() => copyText(vpa))
+        .then(() => {
+          button.textContent = 'Copied';
+          setTimeout(() => { button.textContent = 'Copy UPI ID'; }, 2000);
+        })
+        .catch(() => {
+          button.textContent = 'Select it';
+          if (id) {
+            const range = document.createRange();
+            range.selectNodeContents(id);
+            const sel = window.getSelection && window.getSelection();
+            if (sel) { sel.removeAllRanges(); sel.addRange(range); }
+          }
+        });
+    });
+  }
+
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text);
@@ -80706,7 +80815,16 @@ var qrcode = function() {
     const card = node('div', 'thanks-card');
 
     const figure = node('figure', 'thanks-figure');
-    figure.append(qrSvg(link));
+    // A copy of the profile's drawing, so both can never show different
+    // pictures. Cloned rather than moved: moving it would empty the profile
+    // card the moment the dialog closed.
+    if (thanksCode) {
+      figure.append(thanksCode.cloneNode(true));
+    } else {
+      try { figure.append(qrSvg(link)); } catch (err) {
+        figure.append(node('p', 'thanks-hint', 'The QR could not be drawn — use the UPI ID below.'));
+      }
+    }
     figure.append(node('figcaption', '', 'Scan with any UPI app'));
     card.append(figure);
 
@@ -80781,11 +80899,21 @@ var qrcode = function() {
     }
     // Keep the printed address honest even if the markup ever drifts.
     $$('[data-thanks-vpa]').forEach((el) => { el.textContent = vpa; });
-    const dialog = $('#thanks-dialog');
-    if (dialog) {
-      const title = $('#thanks-title');
-      if (title && payee) title.textContent = 'Say thanks';
+
+    // The profile card shows the code outright — no click needed to see it —
+    // so it is built once, here, and reused by the dialog.
+    let code = null;
+    try { code = qrSvg(upiLink()); } catch (err) {
+      if (window.console && console.warn) console.warn('[thanks] the QR could not be drawn:', err.message);
     }
+    if (code) {
+      const slot = $('#profile-thanks-qr');
+      if (slot) slot.append(code);
+      wireProfileCopy();
+      thanksCode = code;
+    }
+
+    const dialog = $('#thanks-dialog');
     // Close buttons are already wired for every dialog by accounts.js; adding
     // a second listener here would close the dialog twice.
     wireDialog();

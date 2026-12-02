@@ -320,6 +320,21 @@
 
     <div class="auth-signedin" id="auth-signedin" hidden>
       <p class="auth-signedin-name" id="auth-signedin-name"></p>
+      <!-- Optional, at the top so it is easy to find, and worded so it can
+           never read as a charge. -->
+      <section class="profile-thanks" id="profile-thanks" data-thanks aria-labelledby="profile-thanks-title">
+        <p class="profile-thanks-eyebrow"><svg class="icon"><use href="#i-heart"/></svg>Entirely optional</p>
+        <h3 class="profile-thanks-title" id="profile-thanks-title">Thank you for the materials and resources</h3>
+        <p class="profile-thanks-lead">Every note, question and mock here is free, and stays free. If these resources have helped your preparation, you can say thanks with a UPI payment — nothing is expected of you, and nothing changes if you would rather not.</p>
+        <div class="profile-thanks-qr" id="profile-thanks-qr"></div>
+        <p class="profile-thanks-vpa">
+          <code data-thanks-vpa>9981594647@fam</code>
+          <button type="button" class="thanks-copy" id="profile-thanks-copy">Copy UPI ID</button>
+        </p>
+        <button type="button" class="profile-thanks-button" data-thanks-open>
+          <svg class="icon"><use href="#i-heart"/></svg>Say thanks
+        </button>
+      </section>
       <!-- The profile: what this account actually holds, at a glance. -->
       <div class="profile-stats" id="profile-stats"></div>
       <div class="profile-streak" id="profile-streak" hidden></div>
@@ -337,13 +352,6 @@
       <p class="auth-signedin-note" id="auth-password-note">Signed in with a provider?
         You can add a password and use either method from now on.</p>
       <button type="button" class="inline-link auth-forgot" id="auth-set-password">Set a password for this account</button>
-      <!-- Optional, and worded so it cannot read as a charge. -->
-      <div class="profile-thanks" id="profile-thanks" data-thanks>
-        <p class="profile-thanks-lead">Orbit is free, and stays free. If the resources here have helped, you can say thanks with a UPI payment — completely optional.</p>
-        <button type="button" class="profile-thanks-button" data-thanks-open>
-          <svg class="icon"><use href="#i-heart"/></svg>Say thanks
-        </button>
-      </div>
     </div>
   </dialog>
 
