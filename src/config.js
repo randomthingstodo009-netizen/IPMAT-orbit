@@ -22,5 +22,13 @@ window.ORBIT_CONFIG = {
     productName: 'Orbit',
     contactEmail: 'orbit.ipmat@gmail.com',
     jurisdiction: 'India'
+  },
+  // An optional "say thanks" tip, offered in the profile and by one quiet link
+  // in the footer. Nothing is owed and nothing is required; with `upiId` empty
+  // the whole feature removes itself from the page.
+  support: {
+    upiId: '9981594647@fam',
+    payeeName: 'Orbit',
+    note: 'Thanks for the resources'
   }
 };

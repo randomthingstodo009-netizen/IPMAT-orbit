@@ -3771,3 +3771,132 @@ dialog:has(> .tutor-panel) {
     border-radius: 0.375rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   "Say thanks" — the optional UPI tip.
+
+   It has to look like a footnote, not an offer: a quiet line in the profile, a
+   quiet link in the footer, and a dialog whose first sentence says it is not
+   required. Nothing here uses the accent colour reserved for real actions.
+   --------------------------------------------------------------------------- */
+.footer-thanks {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.footer-thanks .icon { width: 0.85rem; height: 0.85rem; color: var(--coral, #c9744f); }
+
+.profile-thanks {
+  margin: 1.3rem 0 0;
+  padding: 0.85rem 0.9rem;
+  border-radius: 0.7rem;
+  background: var(--paper, #fdfef8);
+  border: 1px solid var(--line, #e5e8dc);
+  text-align: left;
+}
+.profile-thanks-lead {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.65;
+  color: var(--muted, #858a80);
+}
+.profile-thanks-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, #e0e6d5);
+  background: #f4f6eb;
+  color: #6b7f63;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.profile-thanks-button:hover { background: #edf1e0; border-color: #c9d3b9; color: #35513f; }
+.profile-thanks-button .icon { width: 0.9rem; height: 0.9rem; color: var(--coral, #c9744f); }
+
+.thanks-dialog { max-width: 33rem; }
+.thanks-lead {
+  margin: 0 0 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--soft-text, #6f7d67);
+}
+.thanks-card {
+  display: flex;
+  gap: 1.1rem;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 0.8rem;
+  background: #ffffff;
+  border: 1px solid var(--line, #e5e8dc);
+}
+.thanks-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+/* The code itself is always dark on white — a themed QR stops scanning. */
+.thanks-qr {
+  width: 10.5rem;
+  height: 10.5rem;
+  display: block;
+  border-radius: 0.35rem;
+  background: #ffffff;
+}
+.thanks-figure figcaption {
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, #9aa28f);
+}
+.thanks-side { min-width: 0; flex: 1; }
+.thanks-micro {
+  margin: 0 0 0.3rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted, #9aa28f);
+}
+.thanks-id-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.thanks-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+  color: var(--deep-green, #315e4c);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.thanks-copy {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, #e0e6d5);
+  background: #f4f6eb;
+  color: #6b7f63;
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.thanks-copy:hover { background: #edf1e0; }
+.thanks-hint { margin: 0.65rem 0 0; font-size: 0.72rem; line-height: 1.6; color: var(--muted, #858a80); }
+.thanks-note { margin: 0.4rem 0 0; font-size: 0.7rem; color: var(--muted, #9aa28f); }
+.thanks-app {
+  display: inline-block;
+  margin-top: 0.85rem;
+  font-size: 0.75rem;
+  color: var(--green, #32664f);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.thanks-foot {
+  margin: 1rem 0 0;
+  font-size: 0.68rem;
+  line-height: 1.65;
+  color: var(--muted, #9aa28f);
+}
+.thanks-copy-field { position: fixed; top: -1000px; left: -1000px; opacity: 0; }
+
+@media (max-width: 42.5rem) {
+  .thanks-card { flex-direction: column; align-items: stretch; text-align: center; }
+  .thanks-figure { align-self: center; }
+  .thanks-id-row { justify-content: center; }
+  .thanks-qr { width: 11.5rem; height: 11.5rem; }
+}

@@ -19,8 +19,10 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install jsdom (dev-only, for the UI smoke test)
-        run: npm install --no-save jsdom
+      # jsdom to drive the page, jsqr to read the "say thanks" QR code back the
+      # way a phone camera would.
+      - name: Install jsdom and a QR decoder (dev-only)
+        run: npm install --no-save jsdom jsqr
 
       - name: Audit the question bank
         run: |
@@ -169,6 +171,9 @@ jobs:
 
       - name: Guest gating journey
         run: node tools/gate_flow_probe.js
+
+      - name: Say thanks (optional UPI tip, QR decodes)
+        run: node tools/thanks_probe.js
 
       - name: No secrets in a browser-bound build
         run: |

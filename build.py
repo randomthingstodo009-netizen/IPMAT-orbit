@@ -139,6 +139,8 @@ def build():
         '/*__APP__*/': 'src/app.js',
         '/*__ACCOUNTS__*/': 'src/accounts.js',
         '/*__TUTOR__*/': 'src/tutor.js',
+        '/*__QRCODE__*/': 'assets/vendor/qrcode-2.0.4.js',
+        '/*__THANKS__*/': 'src/thanks.js',
     }
     for marker, path in scripts.items():
         if marker not in html:
