@@ -30,8 +30,10 @@ import base64
 import json
 import os
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'tools'))
 
 SUPABASE_URL_PLACEHOLDER = '__SUPABASE_URL__'
 SUPABASE_KEY_PLACEHOLDER = '__SUPABASE_PUBLISHABLE_KEY__'
@@ -99,7 +101,7 @@ def canonical_tags():
     return '\n'.join(lines) + '\n'
 
 
-def crawler_files():
+def crawler_files(pages=()):
     """robots.txt and sitemap.xml for the canonical host.
 
     The app itself is one indexable page: everything behind sign-in is built in
@@ -109,19 +111,22 @@ def crawler_files():
     url = canonical_url()
     origin = url.rstrip('/')
     robots = (
-        '# Orbit is a single-page app; the homepage is the only crawlable URL.\n'
-        '# Content behind sign-in is rendered in the browser and is not indexed.\n'
+        '# Orbit has a homepage plus one page per content area.\n'
+        '# Mocks and questions behind sign-in are rendered in the browser, so the\n'
+        '# pages below are what a crawler can read.\n'
         'User-agent: *\n'
         'Allow: /\n'
         f'\nSitemap: {origin}/sitemap.xml\n'
     )
-    sitemap = (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f'  <url><loc>{url}</loc><changefreq>weekly</changefreq>'
-        '<priority>1.0</priority></url>\n'
-        '</urlset>\n'
-    )
+    entries = [f'  <url><loc>{url}</loc><changefreq>weekly</changefreq>'
+               '<priority>1.0</priority></url>']
+    for slug, _title, _size in pages:
+        entries.append(
+            f'  <url><loc>{url}{slug}/</loc><changefreq>monthly</changefreq>'
+            '<priority>0.8</priority></url>')
+    sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+               + '\n'.join(entries) + '\n</urlset>\n')
     return {'robots.txt': robots, 'sitemap.xml': sitemap}
 
 
@@ -248,13 +253,20 @@ def build():
         html = html.replace(SUPABASE_KEY_PLACEHOLDER, key)
 
     (ROOT / 'index.html').write_text(html)
+
+    # The crawlable description pages are generated from the same data the app
+    # uses, so a page can never claim a paper count that does not exist.
+    from build_pages import build as build_pages
+    pages = build_pages(canonical_url())
+
     # The crawler files are generated here, not hand-written, so they cannot
-    # drift from the canonical URL in src/config.js.
-    for name, body in crawler_files().items():
+    # drift from the canonical URL in src/config.js or from the page list.
+    for name, body in crawler_files(pages).items():
         (ROOT / name).write_text(body, encoding='utf-8')
     mode = 'accounts enabled' if injected else 'local only (no Supabase credentials)'
     print(f'Built index.html ({len(html.encode()):,} bytes), fully self-contained — {mode}.')
-    print(f'Canonical URL: {canonical_url()} (robots.txt and sitemap.xml written)')
+    print(f'Canonical URL: {canonical_url()}')
+    print(f'Content pages: {len(pages)} (robots.txt and sitemap.xml written)')
     if injected:
         print(f'  credentials from {source}')
 

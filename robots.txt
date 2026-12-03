@@ -1,5 +1,6 @@
-# Orbit is a single-page app; the homepage is the only crawlable URL.
-# Content behind sign-in is rendered in the browser and is not indexed.
+# Orbit has a homepage plus one page per content area.
+# Mocks and questions behind sign-in are rendered in the browser, so the
+# pages below are what a crawler can read.
 User-agent: *
 Allow: /
 

@@ -100,6 +100,10 @@ jobs:
             fi
             cp "$f" "_site/$f"
           done
+          # The crawlable content pages, one folder each.
+          if [ -d pages ]; then
+            cp -r pages/. _site/
+            echo "content pages:"; ls _site | grep -v '\.' 
           echo "Publishing:"
           ls -la _site
           python3 - <<'PY'
