@@ -76,6 +76,42 @@ jobs:
               print(f"{path.name}: {body}")
           PY
 
+      # Orbit is published to two hosts (Vercel and GitHub Pages). One canonical
+      # address keeps them from competing as duplicate content, and the crawler
+      # files must agree with it — a stale sitemap sends Google to a dead host.
+      - name: Check the canonical URL and crawler files
+        run: |
+          python3 - <<'PY'
+          import re
+          import pathlib
+
+          config = pathlib.Path("src/config.js").read_text(encoding="utf-8")
+          url = re.search(r"canonicalUrl:\s*'([^']+)'", config).group(1)
+          if not url.endswith("/"):
+              url += "/"
+          origin = url.rstrip("/")
+          print(f"canonical URL: {url}")
+
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          assert f'<link rel="canonical" href="{url}">' in html, \
+              "index.html is missing the canonical link"
+          assert f'<meta property="og:url" content="{url}">' in html, \
+              "index.html is missing the og:url tag"
+          assert f'content="{origin}/og-image.png"' in html, \
+              "the social preview image is not an absolute URL"
+          assert "\"@type\": \"WebSite\"" in html, "missing WebSite structured data"
+
+          robots = pathlib.Path("robots.txt").read_text(encoding="utf-8")
+          assert f"Sitemap: {origin}/sitemap.xml" in robots, \
+              "robots.txt points at the wrong sitemap"
+
+          sitemap = pathlib.Path("sitemap.xml").read_text(encoding="utf-8")
+          assert f"<loc>{url}</loc>" in sitemap, "sitemap does not list the canonical URL"
+          assert sitemap.count("<url>") == 1, \
+              "the sitemap must list only the single crawlable page"
+          print("canonical link, robots.txt and sitemap.xml agree")
+          PY
+
       - name: UI smoke test
         run: node tools/smoke_test.js
 

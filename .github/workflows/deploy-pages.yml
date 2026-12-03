@@ -38,10 +38,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Files that must be served from the site root but are not part of the app
-  # build. Each one is copied into _site by name, and the copy step fails if a
-  # listed file is missing, so a rename cannot silently break site verification.
-  SITE_ROOT_FILES: google25cccd242822c25e.html
+  # Files copied into the published folder by name. Each one is listed
+  # explicitly so the repository root — tools/, src/, build.py — is never
+  # published wholesale, and the copy fails loudly if a file goes missing.
+  SITE_ROOT_FILES: google25cccd242822c25e.html robots.txt sitemap.xml og-image.png
 
 jobs:
   deploy:
@@ -91,7 +91,7 @@ jobs:
           cp index.html _site/index.html
           # Stop GitHub's Jekyll pipeline from touching the file at all.
           touch _site/.nojekyll
-          # Site-verification files, by name only — never the repository root.
+          # Crawler and verification files, by name only — never the root.
           for f in $SITE_ROOT_FILES; do
             if [ ! -f "$f" ]; then
               echo "missing published root file: $f" >&2
