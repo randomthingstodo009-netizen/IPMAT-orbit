@@ -230,9 +230,103 @@ async function callOneModel(
   return { retry: `upstream ${res.status}`, status: res.status };
 }
 
+/* ---- OpenRouter ---------------------------------------------------------
+   A second provider so one provider's bad day is not the student's bad day.
+   Gemini's quota is per key and per project; OpenRouter's is per account, and
+   its free models are rate-limited hard. Neither is reliable alone.
+
+   Two differences from Gemini worth knowing:
+
+   1. OpenRouter speaks the OpenAI chat format: one `messages` array with a
+      system role, not `systemInstruction` plus `contents`. The prompt text is
+      identical, so answers should read the same.
+   2. An OpenRouter response can be content-FILTERED. It returns 200 with a
+      null content and a `finish_reason` of "content_filter". That is not an
+      error the student should see as a crash, and it is not a retry either —
+      the same question will be filtered again. It is reported plainly.
+
+   The key is read from the environment by the caller. It is never sent to the
+   browser and never appears in this file. */
+
+async function callOpenRouter(
+  key: string,
+  model: string,
+  messages: Msg[],
+  context?: string,
+  mode?: string,
+): Promise<Attempt> {
+  const contextLine = context
+    ? `\n\nThe student is asking from inside the app. The material they are looking at:\n${context}\n`
+    : '';
+  const modeLine = mode === 'card' ? '\n\n' + CARD_PROMPT : '';
+
+  const body = JSON.stringify({
+    model,
+    messages: [
+      { role: 'system', content: SYSTEM_PROMPT + '\n\n' + SUBJECTS + modeLine + contextLine },
+      ...messages.map((m) => ({ role: m.role, content: m.content })),
+    ],
+    temperature: 0.35,
+    max_tokens: 700,
+    top_p: 0.95,
+  });
+
+  let res: Response;
+  try {
+    res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${key}`,
+        // OpenRouter uses these for attribution only; no student data is in them.
+        'HTTP-Referer': 'https://ipmatorbit1.vercel.app/',
+        'X-Title': 'Orbit',
+      },
+      body,
+    });
+  } catch (err) {
+    return { retry: err instanceof Error ? err.message : String(err) };
+  }
+
+  if (res.ok) {
+    const data = await res.json();
+    const choice = data?.choices?.[0];
+    const text = choice?.message?.content ?? '';
+    if (choice?.finish_reason === 'content_filter') {
+      return { error: 'That question was blocked by the model provider. Try rephrasing it.' };
+    }
+    if (typeof text === 'string' && text.trim()) return { text, model };
+    return { retry: 'empty answer' };
+  }
+
+  const detail = await res.text();
+
+  if (res.status === 429) return { retry: 'quota', status: 429 };
+  if (res.status === 402) {
+    // No credit on the account. Retrying other models cannot fix that.
+    return { retry: 'quota', status: 402 };
+  }
+  if (res.status === 404) return { retry: 'model-gone', status: 404 };
+  if (res.status === 401 || res.status === 403) {
+    return {
+      error: 'The tutor is not configured correctly (provider key rejected). Please tell the site owner.',
+      fatal: true,
+    };
+  }
+  // 400 usually means the model rejected the request shape; treat as model-gone
+  // so the next model in the list gets a turn instead of failing the request.
+  if (res.status === 400) return { retry: 'model-gone', status: 400 };
+  return { retry: `upstream ${res.status} (${detail.slice(0, 80)})`, status: res.status };
+}
+
+type Provider = {
+  name: 'gemini' | 'openrouter';
+  keys: string[];
+  models: string[];
+};
+
 async function callTutor(
-  keys: string[],
-  models: string[],
+  providers: Provider[],
   messages: Msg[],
   context?: string,
   mode?: string,
@@ -241,14 +335,19 @@ async function callTutor(
   let sawModelGone = false;
   let lastDetail = '';
 
-  for (let k = 0; k < keys.length; k += 1) {
-    for (let m = 0; m < models.length; m += 1) {
-      const out = await callOneModel(keys[k], models[m], messages, context, mode);
-      if ('text' in out) return out;
-      if ('error' in out) return { error: out.error };
-      if (out.retry === 'quota') sawQuota = true;
-      if (out.retry === 'model-gone') sawModelGone = true;
-      lastDetail = out.retry;
+  for (const provider of providers) {
+    for (let k = 0; k < provider.keys.length; k += 1) {
+      for (let m = 0; m < provider.models.length; m += 1) {
+        const model = provider.models[m];
+        const out = provider.name === 'openrouter'
+          ? await callOpenRouter(provider.keys[k], model, messages, context, mode)
+          : await callOneModel(provider.keys[k], model, messages, context, mode);
+        if ('text' in out) return out;
+        if ('error' in out) return { error: out.error };
+        if (out.retry === 'quota') sawQuota = true;
+        if (out.retry === 'model-gone') sawModelGone = true;
+        lastDetail = out.retry;
+      }
     }
   }
 
@@ -277,13 +376,14 @@ Deno.serve(async (req: Request) => {
     if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
     if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
-    const keys = (Deno.env.get('GEMINI_API_KEY') ?? '')
-      .split(',')
-      .map((k) => k.trim())
-      .filter(Boolean);
+    const splitList = (name: string): string[] =>
+      (Deno.env.get(name) ?? '').split(',').map((v) => v.trim()).filter(Boolean);
+
+    const geminiKeys = splitList('GEMINI_API_KEY');
+    const openRouterKeys = splitList('OPENROUTER_API_KEY');
 
     const override = (Deno.env.get('TUTOR_MODEL') ?? '').trim();
-    const models = override
+    const geminiModels = override
       ? [override]
       : (Deno.env.get('TUTOR_MODELS')
           // Lite first. The full flash runs an internal reasoning pass before it
@@ -295,7 +395,30 @@ Deno.serve(async (req: Request) => {
         .map((m) => m.trim())
         .filter(Boolean);
 
-    if (!keys.length) {
+    // OpenRouter models are namespaced and change more often than Gemini's, so
+    // the list is a secret rather than a constant: swapping a retired model is
+    // an environment edit, not a redeploy. Without the secret this provider is
+    // simply absent and behaviour is exactly as before.
+    const openRouterModels = splitList('TUTOR_OPENROUTER_MODELS');
+
+    // Order is a product decision, not an accident. Gemini leads because its
+    // quota is a working paid-tier arrangement; OpenRouter's free models are
+    // rate-limited hard enough that a student could see a 429. Setting
+    // TUTOR_PROVIDER_ORDER=openrouter,gemini flips it for an experiment.
+    const wanted = (Deno.env.get('TUTOR_PROVIDER_ORDER') ?? 'gemini,openrouter')
+      .split(',').map((v) => v.trim()).filter(Boolean);
+
+    const available: Provider[] = [];
+    for (const name of wanted) {
+      if (name === 'gemini' && geminiKeys.length && geminiModels.length) {
+        available.push({ name: 'gemini', keys: geminiKeys, models: geminiModels });
+      }
+      if (name === 'openrouter' && openRouterKeys.length && openRouterModels.length) {
+        available.push({ name: 'openrouter', keys: openRouterKeys, models: openRouterModels });
+      }
+    }
+
+    if (!available.length) {
       return json({
         error: 'The tutor is not switched on yet. The site owner needs to add a GEMINI_API_KEY secret.',
       }, 503);
@@ -349,8 +472,7 @@ Deno.serve(async (req: Request) => {
     // trusted: anything else falls back to the ordinary tutor.
     const mode = payload.mode === 'card' ? 'card' : undefined;
     const result = await callTutor(
-      keys,
-      models,
+      available,
       trimHistory(messages),
       payload.context?.slice(0, 3000),
       mode,
