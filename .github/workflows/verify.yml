@@ -41,6 +41,12 @@ jobs:
       - name: Brute-force check every puzzle key
         run: python3 tools/verify_puzzles.py
 
+      # CI runs the workflow YAML but never parsed the shell inside it, so a
+      # deploy-only syntax error could pass every check here and fail on main,
+      # where the deploy actually runs. This parses every run: block.
+      - name: Check the workflow shell parses
+        run: python3 tools/check_workflows.py
+
       - name: Rebuild index.html
         run: python3 build.py
 
