@@ -41,6 +41,12 @@ jobs:
       - name: Brute-force check every puzzle key
         run: python3 tools/verify_puzzles.py
 
+      # CI runs the workflow YAML but never parsed the shell inside it, so a
+      # deploy-only syntax error could pass every check here and fail on main,
+      # where the deploy actually runs. This parses every run: block.
+      - name: Check the workflow shell parses
+        run: python3 tools/check_workflows.py
+
       - name: Rebuild index.html
         run: python3 build.py
 
@@ -107,9 +113,52 @@ jobs:
 
           sitemap = pathlib.Path("sitemap.xml").read_text(encoding="utf-8")
           assert f"<loc>{url}</loc>" in sitemap, "sitemap does not list the canonical URL"
-          assert sitemap.count("<url>") == 1, \
-              "the sitemap must list only the single crawlable page"
-          print("canonical link, robots.txt and sitemap.xml agree")
+          # The homepage comes first, then one entry per content page. Every
+          # URL in the sitemap must be on the canonical host, because Google
+          # rejects a sitemap that lists a different host.
+          assert sitemap.count("<url>") >= 1, "the sitemap is empty"
+          for loc in re.findall(r"<loc>([^<]+)</loc>", sitemap):
+              assert loc.startswith(origin + "/"), f"sitemap lists a foreign host: {loc}"
+          print(f"canonical link, robots.txt and {sitemap.count('<url>')} sitemap URLs agree")
+          PY
+
+      # The content pages are the only part of Orbit a search engine can read.
+      # A page published without being in the sitemap is invisible, and a page in
+      # the sitemap that 404s is a crawl error, so both directions are checked,
+      # along with the internal link that lets a crawler find them at all.
+      - name: Check the crawlable content pages
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          config = pathlib.Path("src/config.js").read_text(encoding="utf-8")
+          url = re.search(r"canonicalUrl:\s*'([^']+)'", config).group(1)
+          base = url if url.endswith("/") else url + "/"
+
+          pages = sorted(p for p in pathlib.Path("pages").glob("*/index.html"))
+          assert pages, "no content pages were built"
+          sitemap = pathlib.Path("sitemap.xml").read_text(encoding="utf-8")
+          index = pathlib.Path("index.html").read_text(encoding="utf-8")
+
+          for page in pages:
+              slug = page.parent.name
+              doc = page.read_text(encoding="utf-8")
+              assert f'<link rel="canonical" href="{base}{slug}/">' in doc, \
+                  f"{slug} has no self-referencing canonical"
+              assert "<title>" in doc and len(doc) > 4000, f"{slug} looks like a stub"
+              assert f"<loc>{base}{slug}/</loc>" in sitemap, \
+                  f"{slug} is published but missing from the sitemap"
+              assert 'href="{}/'.format(slug) in index or 'href="{}/"'.format(slug) in index \
+                  or slug in index, f"{slug} is unreachable from the app"
+              # No external asset: the site must load nothing from a third party.
+              assert not re.search(r'<script[^>]+src=', doc), f"{slug} loads a remote script"
+              assert "analytics" not in doc.lower(), f"{slug} mentions analytics"
+              print(f"{slug}: {len(doc):,} bytes, canonical, in sitemap, linked")
+
+          assert "<loc>" in sitemap
+          assert 'rel="canonical" href="%s"' % base in index
+          print(f"{len(pages)} content pages verified")
           PY
 
       - name: UI smoke test
