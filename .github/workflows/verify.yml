@@ -113,9 +113,13 @@ jobs:
 
           sitemap = pathlib.Path("sitemap.xml").read_text(encoding="utf-8")
           assert f"<loc>{url}</loc>" in sitemap, "sitemap does not list the canonical URL"
-          assert sitemap.count("<url>") == 1, \
-              "the sitemap must list only the single crawlable page"
-          print("canonical link, robots.txt and sitemap.xml agree")
+          # The homepage comes first, then one entry per content page. Every
+          # URL in the sitemap must be on the canonical host, because Google
+          # rejects a sitemap that lists a different host.
+          assert sitemap.count("<url>") >= 1, "the sitemap is empty"
+          for loc in re.findall(r"<loc>([^<]+)</loc>", sitemap):
+              assert loc.startswith(origin + "/"), f"sitemap lists a foreign host: {loc}"
+          print(f"canonical link, robots.txt and {sitemap.count('<url>')} sitemap URLs agree")
           PY
 
       # The content pages are the only part of Orbit a search engine can read.
