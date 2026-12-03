@@ -222,10 +222,9 @@ async function callOneModel(
     return { retry: 'model-gone', status: 404 };
   }
   if (res.status === 400 || res.status === 403) {
-    return {
-      error: `The tutor is not configured correctly (${res.status}). Please tell the site owner.`,
-      fatal: true,
-    };
+    // Same rule as OpenRouter below: this is about the key, not the question.
+    // With one key the next key is Gemini's, which is a real second chance.
+    return { retry: 'key-bad', status: res.status };
   }
   return { retry: `upstream ${res.status}`, status: res.status };
 }
@@ -308,10 +307,13 @@ async function callOpenRouter(
   }
   if (res.status === 404) return { retry: 'model-gone', status: 404 };
   if (res.status === 401 || res.status === 403) {
-    return {
-      error: 'The tutor is not configured correctly (provider key rejected). Please tell the site owner.',
-      fatal: true,
-    };
+    /* A rejected key is the KEY's problem, not the tutor's.
+       OPENROUTER_API_KEY is a comma-separated list, and a key can be revoked
+       long before anyone notices. Stopping here would let one dead key disable
+       the tutor even though the next key — or Gemini — would have answered.
+       So this is marked "key-bad": the caller moves on to the next key, and
+       only escalates if every key in the list is rejected. */
+    return { retry: 'key-bad', status: res.status };
   }
   // 400 usually means the model rejected the request shape; treat as model-gone
   // so the next model in the list gets a turn instead of failing the request.
@@ -333,24 +335,56 @@ async function callTutor(
 ): Promise<{ text: string; model: string } | { error: string }> {
   let sawQuota = false;
   let sawModelGone = false;
+  let sawBadKey = false;
   let lastDetail = '';
 
   for (const provider of providers) {
+    /* A model that came back 400/404 is retired for the whole provider, not for
+       one key, so this lives outside the key loop and is remembered across keys.
+       Without it, two keys times three retired models is six dead upstream
+       requests per question before the student sees an answer — and a question
+       that sits that long is exactly what produced the "dead request" reports
+       in the browser. */
+    const deadModels = new Set<string>();
+
     for (let k = 0; k < provider.keys.length; k += 1) {
       for (let m = 0; m < provider.models.length; m += 1) {
         const model = provider.models[m];
+        if (deadModels.has(model)) continue;
         const out = provider.name === 'openrouter'
           ? await callOpenRouter(provider.keys[k], model, messages, context, mode)
           : await callOneModel(provider.keys[k], model, messages, context, mode);
         if ('text' in out) return out;
         if ('error' in out) return { error: out.error };
-        if (out.retry === 'quota') sawQuota = true;
-        if (out.retry === 'model-gone') sawModelGone = true;
+        if (out.retry === 'key-bad') {
+          // The key is no good. Every model would say the same thing, so give
+          // up on this key and try the next one rather than burning the loop.
+          sawBadKey = true;
+          lastDetail = out.retry;
+          break;
+        }
+        if (out.retry === 'quota') {
+          sawQuota = true;
+          lastDetail = out.retry;
+          // Once a key is out of allowance, the rest of its models share that
+          // allowance. Next key.
+          break;
+        }
+        if (out.retry === 'model-gone') {
+          sawModelGone = true;
+          deadModels.add(model);
+        }
         lastDetail = out.retry;
       }
     }
   }
 
+  if (sawBadKey && !sawQuota && !sawModelGone) {
+    return {
+      error:
+        'The tutor is not configured correctly (its provider key was rejected). Please tell the site owner — a key needs replacing.',
+    };
+  }
   if (sawModelGone && !sawQuota) {
     return {
       error:

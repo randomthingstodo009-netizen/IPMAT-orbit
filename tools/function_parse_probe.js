@@ -179,6 +179,27 @@ FILES.forEach((rel) => {
     check(rel + ' still contains ' + label, re.test(src));
   });
 
+  /* The provider fallback has to survive a bad key. Two keys are configured in
+     production; if a rejected key ended the loop, one revoked key would take
+     the tutor down even though the next key — or Gemini — would have answered.
+     That is a silent failure: the student sees a setup error and the owner has
+     no reason to look. Assert on the shape, not on a comment. */
+  [
+    ['a rejected key is skipped, not fatal', /retry:\s*'key-bad'/],
+    ['the loop moves on when a key is bad', /out\.retry === 'key-bad'/],
+    ['the key loop keeps going after a bad key', /break\s*;/],
+    ['retired models are remembered per provider', /deadModels/],
+    ['OpenRouter is still wired in', /callOpenRouter/],
+    ['the provider order is still read', /TUTOR_PROVIDER_ORDER/],
+  ].forEach(([label, re]) => {
+    check(rel + ' has ' + label, re.test(src));
+  });
+
+  // A key must never be written into the function itself. Enforced here as well
+  // as in the secret scan, because this file is the one that is allowed to talk
+  // to a provider and so is the tempting place to paste one.
+  check(rel + ' contains no provider key', !/sk-or-v1-|sk-proj-|sk-ant-|AIza[0-9A-Za-z_-]{30}/.test(src));
+
   // Every `mode` the client can send must be one the function knows about.
   const clientModes = fs.readFileSync(path.join(ROOT, 'src/tutor.js'), 'utf8');
   const sent = (clientModes.match(/mode:\s*state\.mode/g) || []).length > 0;
