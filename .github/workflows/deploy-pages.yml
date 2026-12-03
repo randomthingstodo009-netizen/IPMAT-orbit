@@ -105,6 +105,17 @@ jobs:
           import re
 
           html = open("_site/index.html", encoding="utf-8").read()
+
+          # The Pages copy is NOT the canonical host. Serving a self-referencing
+          # canonical here made Google choose Pages over Vercel — it indexed the
+          # Pages URL as a duplicate and rejected Vercel's canonical. This copy
+          # must declare the Vercel address instead, which is what the build
+          # already emits, so the check is that Vercel's tags survived.
+          assert 'rel="canonical" href="https://ipmatorbit1.vercel.app/"' in html, \
+              "the Pages copy must point its canonical at the Vercel host"
+          assert 'rel="canonical" href="https://randomthingstodo' not in html, \
+              "the Pages copy must not claim itself as canonical"
+
           assert "ORBIT_MOCK_DATA" in html, "the built file does not contain the question bank"
           assert "__SUPABASE_URL__" not in html, "accounts are not configured in the published build"
           # The page must not FETCH anything from another host: no remote scripts,
