@@ -41,7 +41,8 @@ env:
   # Files copied into the published folder by name. Each one is listed
   # explicitly so the repository root — tools/, src/, build.py — is never
   # published wholesale, and the copy fails loudly if a file goes missing.
-  SITE_ROOT_FILES: google25cccd242822c25e.html robots.txt sitemap.xml og-image.png
+  # Google issues one file per property, so this grows as properties are added.
+  SITE_ROOT_FILES: google25cccd242822c25e.html google78c571f4b5b804e9.html robots.txt sitemap.xml og-image.png
 
 jobs:
   deploy:
@@ -136,8 +137,9 @@ jobs:
           # truncated copy fails verification with no useful error message, so
           # check the exact wording before publishing.
           import pathlib
-          for name in "google25cccd242822c25e.html".split():
-              body = pathlib.Path("_site", name).read_text(encoding="utf-8").strip()
+          for path in sorted(pathlib.Path("_site").glob("google*.html")):
+              name = path.name
+              body = path.read_text(encoding="utf-8").strip()
               assert body.startswith("google-site-verification: google"), \
                   f"{name} is not a Google site-verification file"
               print(f"{name} {len(body)} bytes, verification token present")
