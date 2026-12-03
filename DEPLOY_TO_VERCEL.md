@@ -17,6 +17,29 @@ This build is a self-contained static app. It can be published with no backend a
 
 A change made in this Arena workspace does not automatically sync to GitHub or Vercel. After we update Orbit here, download the new `index.html`, replace the file in the GitHub repository, and commit the change. Vercel will automatically build a new deployment from that commit; the same Vercel URL will then serve the new version. If Chrome shows an old version, refresh or clear that site's cache.
 
+## One canonical address
+
+Orbit is published to two hosts. `https://ipmatorbit1.vercel.app/` is the official
+one, and it is the only value to change if the address ever moves:
+
+- `src/config.js` → `canonicalUrl`
+- `build.py` derives the canonical `<link>`, the social preview tags, the
+  `WebSite` structured data, `robots.txt` and `sitemap.xml` from it, so those
+  files cannot drift apart, and `verify.yml` fails the build if they ever do.
+
+Two settings in `vercel.json` exist for search engines, not for looks:
+
+- `cleanUrls` is **off**. It rewrites `*.html` to extensionless URLs with a 308
+  redirect, so `/google25cccd242822c25e.html` (the Search Console verification
+  file) would answer at `/google25cccd242822c25e` instead. Google's verifier
+  fetches the exact filename, so that redirect fails verification.
+- `trailingSlash` is **off**, matching the canonical URL's no-trailing-slash
+  form for files, while the homepage canonical keeps its `/`.
+
+The GitHub Pages copy stays live and carries the same canonical link, so search
+engines consolidate both onto the Vercel address rather than treating them as
+duplicate sites.
+
 ## Supabase
 
 Supabase powers optional accounts and cross-device progress. Follow [`ACCOUNTS_SETUP.md`](ACCOUNTS_SETUP.md) for the full sequence (project in Mumbai, run the migration, enable Google/GitHub/Facebook, set redirect URLs, add the two public environment variables).
