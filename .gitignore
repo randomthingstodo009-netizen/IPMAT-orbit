@@ -41,3 +41,13 @@ _site/
 
 # Downloaded reference material (Drive screenshots, past papers) never ships.
 google_drive/
+
+# Never commit secrets. The real protection is that provider keys live in
+# Supabase's secret store and are read with Deno.env.get at runtime, so they are
+# never in the repository at all. These patterns are the backstop for a key that
+# gets written to a local file by mistake.
+.env
+.env.*
+!.env.example
+*.key
+secrets.json

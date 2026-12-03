@@ -47,6 +47,12 @@ jobs:
       - name: Check the workflow shell parses
         run: python3 tools/check_workflows.py
 
+      # A provider key must never reach a browser. This fails the build on a
+      # key-shaped string in anything that publishes, so "the key is hidden"
+      # is checked rather than assumed.
+      - name: Check no API key is published
+        run: python3 tools/secret_scan.py
+
       - name: Rebuild index.html
         run: python3 build.py
 
