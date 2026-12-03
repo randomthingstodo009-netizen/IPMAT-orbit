@@ -4,10 +4,15 @@ name: deploy-pages
 #
 # Two things matter here:
 #
-# 1. ONLY index.html is published. The repository root also holds tools/, src/,
+# 1. ONLY the app is published. The repository root also holds tools/, src/,
 #    build.py and internal audit notes; a branch-sourced Pages build would expose
 #    all of that as the live site. The artifact is assembled from a clean folder
 #    that contains the app and nothing else.
+#
+#    The one deliberate exception is the file in SITE_ROOT_FILES below: Google
+#    Search Console proves ownership of the site by fetching a file that lives at
+#    the site root. It is added to the published folder by name, never by
+#    publishing the repository root, so tools/ and src/ stay private.
 #
 # 2. The build is verified before it is published. build.py must reproduce the
 #    committed index.html byte for byte, so a stale or hand-edited file can never
@@ -31,6 +36,12 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: false
+
+env:
+  # Files that must be served from the site root but are not part of the app
+  # build. Each one is copied into _site by name, and the copy step fails if a
+  # listed file is missing, so a rename cannot silently break site verification.
+  SITE_ROOT_FILES: google25cccd242822c25e.html
 
 jobs:
   deploy:
@@ -80,6 +91,14 @@ jobs:
           cp index.html _site/index.html
           # Stop GitHub's Jekyll pipeline from touching the file at all.
           touch _site/.nojekyll
+          # Site-verification files, by name only — never the repository root.
+          for f in $SITE_ROOT_FILES; do
+            if [ ! -f "$f" ]; then
+              echo "missing published root file: $f" >&2
+              exit 1
+            fi
+            cp "$f" "_site/$f"
+          done
           echo "Publishing:"
           ls -la _site
           python3 - <<'PY'
@@ -88,6 +107,16 @@ jobs:
           assert "__SUPABASE_URL__" not in html, "accounts are not configured in the published build"
           assert 'src="http' not in html and 'href="http' not in html, "the app must not load remote assets"
           print(f"index.html {len(html):,} bytes, self-contained")
+
+          # Google fetches this file to prove we own the site; an empty or
+          # truncated copy fails verification with no useful error message, so
+          # check the exact wording before publishing.
+          import pathlib
+          for name in "google25cccd242822c25e.html".split():
+              body = pathlib.Path("_site", name).read_text(encoding="utf-8").strip()
+              assert body.startswith("google-site-verification: google"), \
+                  f"{name} is not a Google site-verification file"
+              print(f"{name} {len(body)} bytes, verification token present")
           PY
 
       - uses: actions/configure-pages@v5

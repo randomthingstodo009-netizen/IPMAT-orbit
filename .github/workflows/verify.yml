@@ -57,6 +57,25 @@ jobs:
           fi
           echo "index.html matches src/"
 
+      # Google Search Console fetches this file from the site root to prove we
+      # own the site. It is published by deploy-pages.yml; if it is deleted or
+      # renamed, verification silently breaks and search visibility is lost, so
+      # the pattern is checked here rather than discovered later.
+      - name: Check the site-verification file
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          files = sorted(pathlib.Path(".").glob("google*.html"))
+          assert files, "no google site-verification file in the repository root"
+          for path in files:
+              body = path.read_text(encoding="utf-8").strip()
+              assert re.fullmatch(
+                  r"google-site-verification: google[0-9a-f]+\.html", body
+              ), f"{path.name} does not contain a Google verification token"
+              print(f"{path.name}: {body}")
+          PY
+
       - name: UI smoke test
         run: node tools/smoke_test.js
 
