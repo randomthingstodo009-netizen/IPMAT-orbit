@@ -35,236 +35,326 @@
   var PAPERS = [
     {
       id: "sec-varc-mock-01",
-      title: "Sectional VARC 01 — Attention, Prediction & Public Reasoning",
-      subtitle: "Four passages on attention, predictive policing, metric fixation and inherited technology, plus vocabulary, grammar and reasoning",
-      note: "Full VARC sectional in the Indore shape: 30 MCQs, 40 minutes, +4 / −1. Four original passages carrying 17 questions, nine standalone verbal items and four paragraph orderings. Answers, explanations and the quoted evidence for every RC key are authored, not generated.",
+      title: "Sectional VARC 01 — Markets, Instruments & Precaution",
+      subtitle: "Hayek and the limits of prices, instrumentation in science, and the precautionary principle",
+      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs at +4 / −1, then 5 typed para-jumbles with no negative marking. Three passages carrying 18 questions, then 22 standalone verbal items. Every reading key is anchored to a sentence quoted from its passage.",
       durationMin: 40,
       ids: [
-        "v1-p1-q1",
-        "v1-p1-q2",
-        "v1-p1-q3",
-        "v1-p2-q1",
-        "v1-p2-q2",
-        "v1-p2-q3",
-        "v1-p3-q1",
-        "v1-p3-q2",
-        "v1-p3-q3",
-        "v1-p4-q1",
-        "v1-p4-q2",
-        "v1-p4-q3",
-        "v1-vocab-q1",
-        "v1-vocab-q2",
-        "v1-vocab-q3",
-        "v1-vocab-q4",
-        "v1-vocab-q5",
-        "v1-vocab-q6",
-        "v1-gram-q1",
-        "v1-gram-q2",
-        "v1-gram-q3",
-        "v1-gram-q4",
-        "v1-cr-q1",
-        "v1-cr-q2",
-        "v1-cr-q3",
-        "v1-cr-q4",
-        "v1-pj-q1",
-        "v1-pj-q2",
-        "v1-pj-q3",
-        "v1-pj-q4"
+        "va1-a1",
+        "va1-a2",
+        "va1-a3",
+        "va1-a4",
+        "va1-a5",
+        "va1-a6",
+        "va1-b1",
+        "va1-b2",
+        "va1-b3",
+        "va1-b4",
+        "va1-b5",
+        "va1-b6",
+        "va1-c1",
+        "va1-c2",
+        "va1-c3",
+        "va1-c4",
+        "va1-c5",
+        "va1-c6",
+        "va1-s01",
+        "va1-s02",
+        "va1-s03",
+        "va1-s04",
+        "va1-s05",
+        "va1-s06",
+        "va1-s07",
+        "va1-s08",
+        "va1-s09",
+        "va1-s10",
+        "va1-s11",
+        "va1-g01",
+        "va1-g02",
+        "va1-g03",
+        "va1-g04",
+        "va1-g05",
+        "va1-g06",
+        "va1-r01",
+        "va1-r02",
+        "va1-r03",
+        "va1-r04",
+        "va1-r05",
+        "va1-j1",
+        "va1-j2",
+        "va1-j3",
+        "va1-j4",
+        "va1-j5"
       ]
     },
     {
       id: "sec-varc-mock-02",
-      title: "Sectional VARC 02 — Repair, Memory & Translation",
-      subtitle: "Passages on the repair economy, eyewitness confidence and the choices translators make, then vocabulary, grammar and reasoning",
-      note: "Full VARC sectional: 30 MCQs, 40 minutes, +4 / −1, same blueprint as Mock 01 — twelve reading questions across three passages and eighteen standalone items. Every reading key is anchored to a quoted sentence.",
+      title: "Sectional VARC 02 — Resilience, Peer Review & Simplicity",
+      subtitle: "What resilience hides, the two different jobs called peer review, and the costs of the simple life",
+      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs at +4 / −1 and 5 typed para-jumbles at +4 / 0. Three passages carrying 18 questions, then 22 standalone items weighted towards idioms, phrasal verbs and sentence correction.",
       durationMin: 40,
       ids: [
-        "v2-p1-q1",
-        "v2-p1-q2",
-        "v2-p1-q3",
-        "v2-p1-q4",
-        "v2-p2-q1",
-        "v2-p2-q2",
-        "v2-p2-q3",
-        "v2-p2-q4",
-        "v2-p3-q1",
-        "v2-p3-q2",
-        "v2-p3-q3",
-        "v2-p3-q4",
-        "v2-vocab-q1",
-        "v2-vocab-q2",
-        "v2-vocab-q3",
-        "v2-vocab-q4",
-        "v2-vocab-q5",
-        "v2-vocab-q6",
-        "v2-gram-q1",
-        "v2-gram-q2",
-        "v2-gram-q3",
-        "v2-gram-q4",
-        "v2-cr-q1",
-        "v2-cr-q2",
-        "v2-cr-q3",
-        "v2-cr-q4",
-        "v2-pj-q1",
-        "v2-pj-q2",
-        "v2-pj-q3",
-        "v2-pj-q4"
+        "va2-a1",
+        "va2-a2",
+        "va2-a3",
+        "va2-a4",
+        "va2-a5",
+        "va2-a6",
+        "va2-b1",
+        "va2-b2",
+        "va2-b3",
+        "va2-b4",
+        "va2-b5",
+        "va2-b6",
+        "va2-c1",
+        "va2-c2",
+        "va2-c3",
+        "va2-c4",
+        "va2-c5",
+        "va2-c6",
+        "va2-s01",
+        "va2-s02",
+        "va2-s03",
+        "va2-s04",
+        "va2-s05",
+        "va2-s06",
+        "va2-s07",
+        "va2-s08",
+        "va2-s09",
+        "va2-s10",
+        "va2-s11",
+        "va2-s12",
+        "va2-s13",
+        "va2-s14",
+        "va2-s15",
+        "va2-s16",
+        "va2-s17",
+        "va2-s18",
+        "va2-s19",
+        "va2-s20",
+        "va2-s21",
+        "va2-s22",
+        "va2-j1",
+        "va2-j2",
+        "va2-j3",
+        "va2-j4",
+        "va2-j5"
       ]
     },
     {
       id: "sec-varc-mock-03",
-      title: "Sectional VARC 03 — Assessment, Museums & Reproducibility",
-      subtitle: "Passages on what measurement changes, what a museum is really doing, and what a failed replication tells us",
-      note: "Full VARC sectional: 30 MCQs, 40 minutes, +4 / −1. Three original passages with four questions each, then eighteen standalone items. Explanations name the trap in the wrong options rather than only restating the right one.",
+      title: "Sectional VARC 03 — Metrics, Nature & Attention",
+      subtitle: "What counting does to judgement, the two jobs of “natural”, and the price of distraction",
+      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs at +4 / −1 and 5 typed para-jumbles at +4 / 0. The passages are longer and more argumentative than a drill set; the standalone block covers vocabulary, idioms, grammar and verbal logic.",
       durationMin: 40,
       ids: [
-        "v3-p1-q1",
-        "v3-p1-q2",
-        "v3-p1-q3",
-        "v3-p1-q4",
-        "v3-p2-q1",
-        "v3-p2-q2",
-        "v3-p2-q3",
-        "v3-p2-q4",
-        "v3-p3-q1",
-        "v3-p3-q2",
-        "v3-p3-q3",
-        "v3-p3-q4",
-        "v3-vocab-q1",
-        "v3-vocab-q2",
-        "v3-vocab-q3",
-        "v3-vocab-q4",
-        "v3-vocab-q5",
-        "v3-vocab-q6",
-        "v3-gram-q1",
-        "v3-gram-q2",
-        "v3-gram-q3",
-        "v3-gram-q4",
-        "v3-cr-q1",
-        "v3-cr-q2",
-        "v3-cr-q3",
-        "v3-cr-q4",
-        "v3-pj-q1",
-        "v3-pj-q2",
-        "v3-pj-q3",
-        "v3-pj-q4"
+        "va3-a1",
+        "va3-a2",
+        "va3-a3",
+        "va3-a4",
+        "va3-a5",
+        "va3-a6",
+        "va3-b1",
+        "va3-b2",
+        "va3-b3",
+        "va3-b4",
+        "va3-b5",
+        "va3-b6",
+        "va3-c1",
+        "va3-c2",
+        "va3-c3",
+        "va3-c4",
+        "va3-c5",
+        "va3-c6",
+        "va3-s01",
+        "va3-s02",
+        "va3-s03",
+        "va3-s04",
+        "va3-s05",
+        "va3-s06",
+        "va3-s07",
+        "va3-s08",
+        "va3-s09",
+        "va3-s10",
+        "va3-s11",
+        "va3-s12",
+        "va3-s13",
+        "va3-s14",
+        "va3-s15",
+        "va3-s16",
+        "va3-s17",
+        "va3-s18",
+        "va3-s19",
+        "va3-s20",
+        "va3-s21",
+        "va3-s22",
+        "va3-j1",
+        "va3-j2",
+        "va3-j3",
+        "va3-j4",
+        "va3-j5"
       ]
     },
     {
       id: "sec-varc-mock-04",
-      title: "Sectional VARC 04 — Sleep, Queues & Natural Experiments",
-      subtitle: "Passages on what sleep advice measures, why queues survive, and the limits of natural experiments",
-      note: "Full VARC sectional: 30 MCQs, 40 minutes, +4 / −1. Three passages with four questions each, then six vocabulary, four grammar, four critical reasoning and four paragraph-ordering items. Several questions test the difference between a stated claim and a stronger one.",
+      title: "Sectional VARC 04 — Numbers, Forgetting & Repair",
+      subtitle: "Misleading true statistics, what search did to publication, and why legislation cannot redesign a phone",
+      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs at +4 / −1 and 5 typed para-jumbles at +4 / 0. Stem variety is deliberate: inference, tone, function of an example, and “which would the author accept” items, not just factual recall.",
       durationMin: 40,
       ids: [
-        "v4-p1-q1",
-        "v4-p1-q2",
-        "v4-p1-q3",
-        "v4-p1-q4",
-        "v4-p2-q1",
-        "v4-p2-q2",
-        "v4-p2-q3",
-        "v4-p2-q4",
-        "v4-p3-q1",
-        "v4-p3-q2",
-        "v4-p3-q3",
-        "v4-p3-q4",
-        "v4-vocab-q1",
-        "v4-vocab-q2",
-        "v4-vocab-q3",
-        "v4-vocab-q4",
-        "v4-vocab-q5",
-        "v4-vocab-q6",
-        "v4-gram-q1",
-        "v4-gram-q2",
-        "v4-gram-q3",
-        "v4-gram-q4",
-        "v4-cr-q1",
-        "v4-cr-q2",
-        "v4-cr-q3",
-        "v4-cr-q4",
-        "v4-pj-q1",
-        "v4-pj-q2",
-        "v4-pj-q3",
-        "v4-pj-q4"
+        "va4-a1",
+        "va4-a2",
+        "va4-a3",
+        "va4-a4",
+        "va4-a5",
+        "va4-a6",
+        "va4-b1",
+        "va4-b2",
+        "va4-b3",
+        "va4-b4",
+        "va4-b5",
+        "va4-b6",
+        "va4-c1",
+        "va4-c2",
+        "va4-c3",
+        "va4-c4",
+        "va4-c5",
+        "va4-c6",
+        "va4-s01",
+        "va4-s02",
+        "va4-s03",
+        "va4-s04",
+        "va4-s05",
+        "va4-s06",
+        "va4-s07",
+        "va4-s08",
+        "va4-s09",
+        "va4-s10",
+        "va4-s11",
+        "va4-s12",
+        "va4-s13",
+        "va4-s14",
+        "va4-s15",
+        "va4-s16",
+        "va4-s17",
+        "va4-s18",
+        "va4-s19",
+        "va4-s20",
+        "va4-s21",
+        "va4-s22",
+        "va4-j1",
+        "va4-j2",
+        "va4-j3",
+        "va4-j4",
+        "va4-j5"
       ]
     },
     {
       id: "sec-varc-mock-05",
-      title: "Sectional VARC 05 — Deadlines, Crisis & Second Languages",
-      subtitle: "Passages on whose week a rule assumes, what the word crisis does, and why adults avoid speaking",
-      note: "Full VARC sectional: 30 MCQs, 40 minutes, +4 / −1. Three passages with four questions each, then eighteen standalone items. The verbal logic items include a flaw question and an inference that turns on a distinction made inside a single sentence.",
+      title: "Sectional VARC 05 — Translation, Reading & Institutional Memory",
+      subtitle: "Why fidelity is a decision, what surveys of reading actually measure, and how institutions forget",
+      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs at +4 / −1 and 5 typed para-jumbles at +4 / 0. The passages reward close reading of concessions and scope words; several stems turn on a single clause.",
       durationMin: 40,
       ids: [
-        "v5-p1-q1",
-        "v5-p1-q2",
-        "v5-p1-q3",
-        "v5-p1-q4",
-        "v5-p2-q1",
-        "v5-p2-q2",
-        "v5-p2-q3",
-        "v5-p2-q4",
-        "v5-p3-q1",
-        "v5-p3-q2",
-        "v5-p3-q3",
-        "v5-p3-q4",
-        "v5-vocab-q1",
-        "v5-vocab-q2",
-        "v5-vocab-q3",
-        "v5-vocab-q4",
-        "v5-vocab-q5",
-        "v5-vocab-q6",
-        "v5-gram-q1",
-        "v5-gram-q2",
-        "v5-gram-q3",
-        "v5-gram-q4",
-        "v5-cr-q1",
-        "v5-cr-q2",
-        "v5-cr-q3",
-        "v5-cr-q4",
-        "v5-pj-q1",
-        "v5-pj-q2",
-        "v5-pj-q3",
-        "v5-pj-q4"
+        "va5-a1",
+        "va5-a2",
+        "va5-a3",
+        "va5-a4",
+        "va5-a5",
+        "va5-a6",
+        "va5-b1",
+        "va5-b2",
+        "va5-b3",
+        "va5-b4",
+        "va5-b5",
+        "va5-b6",
+        "va5-c1",
+        "va5-c2",
+        "va5-c3",
+        "va5-c4",
+        "va5-c5",
+        "va5-c6",
+        "va5-s01",
+        "va5-s02",
+        "va5-s03",
+        "va5-s04",
+        "va5-s05",
+        "va5-s06",
+        "va5-s07",
+        "va5-s08",
+        "va5-s09",
+        "va5-s10",
+        "va5-s11",
+        "va5-s12",
+        "va5-s13",
+        "va5-s14",
+        "va5-s15",
+        "va5-s16",
+        "va5-s17",
+        "va5-s18",
+        "va5-s19",
+        "va5-s20",
+        "va5-s21",
+        "va5-s22",
+        "va5-j1",
+        "va5-j2",
+        "va5-j3",
+        "va5-j4",
+        "va5-j5"
       ]
     },
     {
       id: "sec-varc-mock-06",
-      title: "Sectional VARC 06 — Expertise, Class Size & Exam Day Mix",
-      subtitle: "Passages on deferring to experts and on what class size actually buys, followed by a mixed verbal set",
-      note: "Full VARC sectional: 30 MCQs, 40 minutes, +4 / −1. Two original passages with four questions each, four questions from the first Mock’s passages so the paper covers a wider spread of subjects, then eighteen standalone items. The final paper in the block, and the closest to a full-section rehearsal.",
+      title: "Sectional VARC 06 — Prediction, Nature & Consensus",
+      subtitle: "What a market price and a poll each report, the unearned work of “artificial”, and when agreement is evidence",
+      note: "Indore VARC shape: 45 questions in 40 minutes. 40 MCQs at +4 / −1 and 5 typed para-jumbles at +4 / 0. Several items test the author’s qualifications, which is where the real paper separates candidates.",
       durationMin: 40,
       ids: [
-        "v6-p1-q1",
-        "v6-p1-q2",
-        "v6-p1-q3",
-        "v6-p1-q4",
-        "v6-p2-q1",
-        "v6-p2-q2",
-        "v6-p2-q3",
-        "v6-p2-q4",
-        "v1-p1-q4",
-        "v1-p2-q4",
-        "v1-p3-q4",
-        "v1-p4-q4",
-        "v6-vocab-q1",
-        "v6-vocab-q2",
-        "v6-vocab-q3",
-        "v6-vocab-q4",
-        "v6-vocab-q5",
-        "v6-vocab-q6",
-        "v6-gram-q1",
-        "v6-gram-q2",
-        "v6-gram-q3",
-        "v6-gram-q4",
-        "v6-cr-q1",
-        "v6-cr-q2",
-        "v6-cr-q3",
-        "v6-cr-q4",
-        "v6-pj-q1",
-        "v6-pj-q2",
-        "v6-pj-q3",
-        "v6-pj-q4"
+        "va6-a1",
+        "va6-a2",
+        "va6-a3",
+        "va6-a4",
+        "va6-a5",
+        "va6-a6",
+        "va6-b1",
+        "va6-b2",
+        "va6-b3",
+        "va6-b4",
+        "va6-b5",
+        "va6-b6",
+        "va6-c1",
+        "va6-c2",
+        "va6-c3",
+        "va6-c4",
+        "va6-c5",
+        "va6-c6",
+        "va6-s01",
+        "va6-s02",
+        "va6-s03",
+        "va6-s04",
+        "va6-s05",
+        "va6-s06",
+        "va6-s07",
+        "va6-s08",
+        "va6-s09",
+        "va6-s10",
+        "va6-s11",
+        "va6-s12",
+        "va6-s13",
+        "va6-s14",
+        "va6-s15",
+        "va6-s16",
+        "va6-s17",
+        "va6-s18",
+        "va6-s19",
+        "va6-s20",
+        "va6-s21",
+        "va6-s22",
+        "va6-j1",
+        "va6-j2",
+        "va6-j3",
+        "va6-j4",
+        "va6-j5"
       ]
     }
   ];
@@ -273,1857 +363,2516 @@
   /* MARKER:BANK */
   var BANK = {};
 
-  BANK["v1-p1-q1"] = {
-    id: "v1-p1-q1", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-a1"] = {
+    id: "va1-a1", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "The author calls attention \"not a resource\" primarily because:",
-    options: ["attention, unlike a resource, cannot be measured", "what a resource does when spent, namely run out, is not what attention reliably does", "resources are shared while attention is private", "attention is spent only on difficult tasks"],
+    prompt: "The author’s description of a price as a “compressed report” is used to make the point that:",
+    options: ["prices are accurate because they are based on complete information", "a price transmits dispersed knowledge without requiring anyone to reconstruct it", "prices are unreliable because compression loses detail", "markets cannot function without a central authority to interpret prices"],
     answer: 1,
-    explanation: "Key Concept: The opening denies the metaphor on one precise point, namely depletion by use.\nStep-by-Step Solution: \"A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others.\" The objection is that use can either enlarge or impoverish attention, so the behaviour a resource is defined by does not transfer.\nExam Trap: The passage never says attention is unmeasurable; option 1 imports that. Options 3 and 4 appear nowhere in the text.",
-    evidence: "A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others.",
-    passage: "Attention is often described as a resource, but the metaphor is incomplete. A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others. Reading a difficult poem slowly leaves a reader better able to read the next one; scrolling leaves the same reader less able to. The difference is not moral but mechanical: one activity rehearses the capacity it draws on, the other erodes it.\n\nOnce attention is seen this way, the familiar complaint about 'attention spans' looks misdirected. A span is a length of time, and time is not what is being lost. What changes is the habit of returning to a task before it has finished. A reader interrupted every ninety seconds does not lose the ninety seconds; the reader loses the practice of staying.\n\nThis also explains why the usual remedy fails. Advice to 'focus harder' treats attention as a quantity that can be summoned by will. But if attention is a capacity trained by use, then the remedy is not effort but environment: the conditions under which staying is possible. A student surrounded by notifications is not weak-willed; the student is practising something else, very effectively.\n\nNone of this denies that will matters. It denies that will is what is mainly doing the work. The social question, on which the individual advice is silent, is who gets to design the environments in which other people practise."
+    explanation: "Key Concept: The phrase describes a mechanism, and the sentence after it states the mechanism’s virtue.\nStep-by-Step Solution: “its virtue is precisely that no single mind needs to reconstruct them”. Compression here is the feature, not a loss, because the point of the price is to be usable without being unpacked.\nExam Trap: Option 1 reverses the passage: Hayek’s claim is that nobody holds the complete information. Option 3 reads “compression” as censorship, which is the opposite of what the sentence says.",
+    evidence: "Each price is a compressed report on millions of decisions, and its virtue is precisely that no single mind needs to reconstruct them.",
+    passage: "The claim that markets aggregate information rests on a condition that is rarely stated: that the information is already held by someone, in a form that can be acted upon. Hayek's argument was not that prices conjure knowledge but that they transmit the dispersed knowledge of participants who never meet. Each price is a compressed report on millions of decisions, and its virtue is precisely that no single mind needs to reconstruct them.\n\nThe argument is often extended beyond what it will carry. If prices compress dispersed knowledge, the extension runs, then anything with a price has been judged by a competent crowd. But a price reports only what people were willing to act on, and people act on what they can see. Where the consequences of a decision fall on parties who are not present at the transaction - the downstream river, the next decade, the patient who will need the drug after the patent expires - their knowledge has no route into the price. The compression is not biased against them; it is simply silent about them, and the silence is indistinguishable from a judgement that they do not matter.\n\nThis is why the discovery of externalities is so often described in the language of surprise. The price was working exactly as advertised; what failed was the assumption that the relevant knowledge had a route to the market. Economists then speak of an information problem, which is accurate, and of market failure, which is a misleading name for a mismatch between the boundary of the transaction and the boundary of the consequence.\n\nNone of this makes central planning superior, and Hayek's deeper point survives: no authority could gather what the price system transmits, because much of it is not a fact that exists until someone acts. But a defence of markets that treats every price as a verdict has stopped defending the argument and started worshipping its output. The useful posture is narrower and more uncomfortable: prices are extraordinary devices for aggregating what participants know, and they are structurally silent about what participants cannot see. Both halves are part of the same mechanism."
   };
 
-  BANK["v1-p1-q2"] = {
-    id: "v1-p1-q2", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-a2"] = {
+    id: "va1-a2", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "In the second paragraph, the author argues that \"a span is a length of time, and time is not what is being lost\" in order to:",
-    options: ["prove that attention spans are genetically fixed", "shift the discussion from the duration of attention to the habit of returning to a task", "rebut the claim that scrolling is harmful", "argue that difficult reading takes more time than scrolling"],
+    prompt: "The author argues that the price mechanism is “silent” about parties outside a transaction because:",
+    options: ["those parties are deliberately excluded by traders", "their knowledge has no route into a transaction whose consequences fall on them", "they lack the technical expertise to express a preference", "prices are set by regulators who ignore them"],
     answer: 1,
-    explanation: "Key Concept: Function questions ask what a sentence does in the movement of the argument.\nStep-by-Step Solution: The paragraph first calls the usual complaint \"misdirected\", then names what is actually lost, \"the practice of staying\". The sentence moves the discussion off duration and onto habit.\nExam Trap: Option 1 sounds decisive but the passage says nothing about genetics. The objection is to the frame, not to the claim that scrolling harms.",
-    evidence: "What changes is the habit of returning to a task before it has finished.",
-    passage: "Attention is often described as a resource, but the metaphor is incomplete. A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others. Reading a difficult poem slowly leaves a reader better able to read the next one; scrolling leaves the same reader less able to. The difference is not moral but mechanical: one activity rehearses the capacity it draws on, the other erodes it.\n\nOnce attention is seen this way, the familiar complaint about 'attention spans' looks misdirected. A span is a length of time, and time is not what is being lost. What changes is the habit of returning to a task before it has finished. A reader interrupted every ninety seconds does not lose the ninety seconds; the reader loses the practice of staying.\n\nThis also explains why the usual remedy fails. Advice to 'focus harder' treats attention as a quantity that can be summoned by will. But if attention is a capacity trained by use, then the remedy is not effort but environment: the conditions under which staying is possible. A student surrounded by notifications is not weak-willed; the student is practising something else, very effectively.\n\nNone of this denies that will matters. It denies that will is what is mainly doing the work. The social question, on which the individual advice is silent, is who gets to design the environments in which other people practise."
+    explanation: "Key Concept: The paragraph lists the examples and then states the common reason.\nStep-by-Step Solution: “their knowledge has no route into the price” — the mechanism is not hostile but structurally uninformed, and “the silence is indistinguishable from a judgement that they do not matter”.\nExam Trap: Option 1 is the natural inference from “silent” and is exactly what the author denies: “The compression is not biased against them.”",
+    evidence: "their knowledge has no route into the price",
+    passage: "The claim that markets aggregate information rests on a condition that is rarely stated: that the information is already held by someone, in a form that can be acted upon. Hayek's argument was not that prices conjure knowledge but that they transmit the dispersed knowledge of participants who never meet. Each price is a compressed report on millions of decisions, and its virtue is precisely that no single mind needs to reconstruct them.\n\nThe argument is often extended beyond what it will carry. If prices compress dispersed knowledge, the extension runs, then anything with a price has been judged by a competent crowd. But a price reports only what people were willing to act on, and people act on what they can see. Where the consequences of a decision fall on parties who are not present at the transaction - the downstream river, the next decade, the patient who will need the drug after the patent expires - their knowledge has no route into the price. The compression is not biased against them; it is simply silent about them, and the silence is indistinguishable from a judgement that they do not matter.\n\nThis is why the discovery of externalities is so often described in the language of surprise. The price was working exactly as advertised; what failed was the assumption that the relevant knowledge had a route to the market. Economists then speak of an information problem, which is accurate, and of market failure, which is a misleading name for a mismatch between the boundary of the transaction and the boundary of the consequence.\n\nNone of this makes central planning superior, and Hayek's deeper point survives: no authority could gather what the price system transmits, because much of it is not a fact that exists until someone acts. But a defence of markets that treats every price as a verdict has stopped defending the argument and started worshipping its output. The useful posture is narrower and more uncomfortable: prices are extraordinary devices for aggregating what participants know, and they are structurally silent about what participants cannot see. Both halves are part of the same mechanism."
   };
 
-  BANK["v1-p1-q3"] = {
-    id: "v1-p1-q3", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-a3"] = {
+    id: "va1-a3", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "The author's attitude towards the advice to \"focus harder\" is:",
-    options: ["contemptuous of those who follow it", "accepting of its premise while doubting that it is enough", "rejecting both the advice and any role for will", "indifferent about how students spend their time"],
+    prompt: "The author calls “market failure” a “misleading name” because the phenomenon described is really:",
+    options: ["a failure of competition between firms", "a mismatch between the boundary of the transaction and the boundary of the consequence", "a failure of economists to measure prices correctly", "an argument for replacing markets with planning"],
     answer: 1,
-    explanation: "Key Concept: Attitude questions reward an accurate reading of degree.\nStep-by-Step Solution: The author disputes the premise that attention \"can be summoned by will\", but the final paragraph opens \"None of this denies that will matters\" and settles for \"will is not what is mainly doing the work\". That is doubt about sufficiency, not a rejection of will.\nExam Trap: Option 3 overstates. The last paragraph explicitly concedes will. Option 1 imputes contempt, but the author blames the environment and never insults the student.",
-    evidence: "It denies that will is what is mainly doing the work.",
-    passage: "Attention is often described as a resource, but the metaphor is incomplete. A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others. Reading a difficult poem slowly leaves a reader better able to read the next one; scrolling leaves the same reader less able to. The difference is not moral but mechanical: one activity rehearses the capacity it draws on, the other erodes it.\n\nOnce attention is seen this way, the familiar complaint about 'attention spans' looks misdirected. A span is a length of time, and time is not what is being lost. What changes is the habit of returning to a task before it has finished. A reader interrupted every ninety seconds does not lose the ninety seconds; the reader loses the practice of staying.\n\nThis also explains why the usual remedy fails. Advice to 'focus harder' treats attention as a quantity that can be summoned by will. But if attention is a capacity trained by use, then the remedy is not effort but environment: the conditions under which staying is possible. A student surrounded by notifications is not weak-willed; the student is practising something else, very effectively.\n\nNone of this denies that will matters. It denies that will is what is mainly doing the work. The social question, on which the individual advice is silent, is who gets to design the environments in which other people practise."
+    explanation: "Key Concept: The passage supplies the alternative description in the same sentence as the criticism.\nStep-by-Step Solution: “a misleading name for a mismatch between the boundary of the transaction and the boundary of the consequence”.\nExam Trap: Option 4 is the inference many readers supply, and the next paragraph rules it out: “None of this makes central planning superior.”",
+    evidence: "which is a misleading name for a mismatch between the boundary of the transaction and the boundary of the consequence",
+    passage: "The claim that markets aggregate information rests on a condition that is rarely stated: that the information is already held by someone, in a form that can be acted upon. Hayek's argument was not that prices conjure knowledge but that they transmit the dispersed knowledge of participants who never meet. Each price is a compressed report on millions of decisions, and its virtue is precisely that no single mind needs to reconstruct them.\n\nThe argument is often extended beyond what it will carry. If prices compress dispersed knowledge, the extension runs, then anything with a price has been judged by a competent crowd. But a price reports only what people were willing to act on, and people act on what they can see. Where the consequences of a decision fall on parties who are not present at the transaction - the downstream river, the next decade, the patient who will need the drug after the patent expires - their knowledge has no route into the price. The compression is not biased against them; it is simply silent about them, and the silence is indistinguishable from a judgement that they do not matter.\n\nThis is why the discovery of externalities is so often described in the language of surprise. The price was working exactly as advertised; what failed was the assumption that the relevant knowledge had a route to the market. Economists then speak of an information problem, which is accurate, and of market failure, which is a misleading name for a mismatch between the boundary of the transaction and the boundary of the consequence.\n\nNone of this makes central planning superior, and Hayek's deeper point survives: no authority could gather what the price system transmits, because much of it is not a fact that exists until someone acts. But a defence of markets that treats every price as a verdict has stopped defending the argument and started worshipping its output. The useful posture is narrower and more uncomfortable: prices are extraordinary devices for aggregating what participants know, and they are structurally silent about what participants cannot see. Both halves are part of the same mechanism."
   };
 
-  BANK["v1-p1-q4"] = {
-    id: "v1-p1-q4", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-a4"] = {
+    id: "va1-a4", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "It can be inferred that the \"social question\" raised at the end is directed at:",
-    options: ["students who refuse to change their habits", "the people who design the environments in which others practise", "researchers who measure attention spans", "parents who buy their children phones"],
+    prompt: "In the final paragraph, “stopped defending the argument and started worshipping its output” suggests that some defenders of markets:",
+    options: ["have abandoned markets in favour of planning", "treat every price as a correct verdict rather than as a limited instrument", "have misunderstood Hayek’s views on information", "have become hostile to economic theory"],
     answer: 1,
-    explanation: "Key Concept: An inference must be licensed by the text, not merely consistent with it.\nStep-by-Step Solution: The question is \"who gets to design the environments in which other people practise\", and the author notes the individual advice is \"silent\" about them. That is the party being addressed.\nExam Trap: Every wrong option blames a party the passage excuses or never mentions. The paragraph immediately before tells us the student \"is not weak-willed\".",
-    evidence: "The social question, on which the individual advice is silent, is who gets to design the environments in which other people practise.",
-    passage: "Attention is often described as a resource, but the metaphor is incomplete. A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others. Reading a difficult poem slowly leaves a reader better able to read the next one; scrolling leaves the same reader less able to. The difference is not moral but mechanical: one activity rehearses the capacity it draws on, the other erodes it.\n\nOnce attention is seen this way, the familiar complaint about 'attention spans' looks misdirected. A span is a length of time, and time is not what is being lost. What changes is the habit of returning to a task before it has finished. A reader interrupted every ninety seconds does not lose the ninety seconds; the reader loses the practice of staying.\n\nThis also explains why the usual remedy fails. Advice to 'focus harder' treats attention as a quantity that can be summoned by will. But if attention is a capacity trained by use, then the remedy is not effort but environment: the conditions under which staying is possible. A student surrounded by notifications is not weak-willed; the student is practising something else, very effectively.\n\nNone of this denies that will matters. It denies that will is what is mainly doing the work. The social question, on which the individual advice is silent, is who gets to design the environments in which other people practise."
+    explanation: "Key Concept: The metaphor contrasts a defence with a veneration.\nStep-by-Step Solution: The sentence is preceded by “a defence of markets that treats every price as a verdict”. The failure is treating an instrument as an oracle.\nExam Trap: Option 3 is close but too narrow: the criticism is of a posture towards prices, not of a misreading of one author.",
+    evidence: "a defence of markets that treats every price as a verdict",
+    passage: "The claim that markets aggregate information rests on a condition that is rarely stated: that the information is already held by someone, in a form that can be acted upon. Hayek's argument was not that prices conjure knowledge but that they transmit the dispersed knowledge of participants who never meet. Each price is a compressed report on millions of decisions, and its virtue is precisely that no single mind needs to reconstruct them.\n\nThe argument is often extended beyond what it will carry. If prices compress dispersed knowledge, the extension runs, then anything with a price has been judged by a competent crowd. But a price reports only what people were willing to act on, and people act on what they can see. Where the consequences of a decision fall on parties who are not present at the transaction - the downstream river, the next decade, the patient who will need the drug after the patent expires - their knowledge has no route into the price. The compression is not biased against them; it is simply silent about them, and the silence is indistinguishable from a judgement that they do not matter.\n\nThis is why the discovery of externalities is so often described in the language of surprise. The price was working exactly as advertised; what failed was the assumption that the relevant knowledge had a route to the market. Economists then speak of an information problem, which is accurate, and of market failure, which is a misleading name for a mismatch between the boundary of the transaction and the boundary of the consequence.\n\nNone of this makes central planning superior, and Hayek's deeper point survives: no authority could gather what the price system transmits, because much of it is not a fact that exists until someone acts. But a defence of markets that treats every price as a verdict has stopped defending the argument and started worshipping its output. The useful posture is narrower and more uncomfortable: prices are extraordinary devices for aggregating what participants know, and they are structurally silent about what participants cannot see. Both halves are part of the same mechanism."
   };
 
-  BANK["v1-p1-q5"] = {
-    id: "v1-p1-q5", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-a5"] = {
+    id: "va1-a5", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Which of the following is most analogous to the author's claim about attention?",
-    options: ["A battery loses charge with each use and must be recharged.", "A muscle weakens through disuse and strengthens through training.", "A bank account earns interest only when left untouched.", "A machine works at full efficiency until it breaks down."],
+    prompt: "Which of the following, if true, would most strengthen the author’s argument?",
+    options: ["Firms that pollute a river are usually unaware of the damage they cause.", "Where downstream users hold enforceable rights, prices for water use begin to reflect their losses.", "Central planners have historically collected more information than markets.", "Consumers frequently ignore price signals when making purchases."],
     answer: 1,
-    explanation: "Key Concept: An analogy must preserve the passage's mechanism, which is that use can improve or damage the capacity.\nStep-by-Step Solution: \"Reading a difficult poem slowly leaves a reader better able to read the next one; scrolling leaves the same reader less able to.\" That is training in one direction and erosion in the other, which is the muscle case.\nExam Trap: Option 1 is the battery metaphor the author spends the first paragraph refuting. Choosing it inverts the argument.",
-    evidence: "one activity rehearses the capacity it draws on, the other erodes it",
-    passage: "Attention is often described as a resource, but the metaphor is incomplete. A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others. Reading a difficult poem slowly leaves a reader better able to read the next one; scrolling leaves the same reader less able to. The difference is not moral but mechanical: one activity rehearses the capacity it draws on, the other erodes it.\n\nOnce attention is seen this way, the familiar complaint about 'attention spans' looks misdirected. A span is a length of time, and time is not what is being lost. What changes is the habit of returning to a task before it has finished. A reader interrupted every ninety seconds does not lose the ninety seconds; the reader loses the practice of staying.\n\nThis also explains why the usual remedy fails. Advice to 'focus harder' treats attention as a quantity that can be summoned by will. But if attention is a capacity trained by use, then the remedy is not effort but environment: the conditions under which staying is possible. A student surrounded by notifications is not weak-willed; the student is practising something else, very effectively.\n\nNone of this denies that will matters. It denies that will is what is mainly doing the work. The social question, on which the individual advice is silent, is who gets to design the environments in which other people practise."
+    explanation: "Key Concept: Confirm the mechanism the author names, which is that excluded parties have no route into the price.\nStep-by-Step Solution: If giving those parties a route causes the price to change, the silence was caused by the absence of a route rather than by the parties having nothing to say.\nExam Trap: Option 1 is consistent with the passage but explains nothing about prices. Option 3 would count against Hayek and the author does not accept it.",
+    evidence: "their knowledge has no route into the price",
+    passage: "The claim that markets aggregate information rests on a condition that is rarely stated: that the information is already held by someone, in a form that can be acted upon. Hayek's argument was not that prices conjure knowledge but that they transmit the dispersed knowledge of participants who never meet. Each price is a compressed report on millions of decisions, and its virtue is precisely that no single mind needs to reconstruct them.\n\nThe argument is often extended beyond what it will carry. If prices compress dispersed knowledge, the extension runs, then anything with a price has been judged by a competent crowd. But a price reports only what people were willing to act on, and people act on what they can see. Where the consequences of a decision fall on parties who are not present at the transaction - the downstream river, the next decade, the patient who will need the drug after the patent expires - their knowledge has no route into the price. The compression is not biased against them; it is simply silent about them, and the silence is indistinguishable from a judgement that they do not matter.\n\nThis is why the discovery of externalities is so often described in the language of surprise. The price was working exactly as advertised; what failed was the assumption that the relevant knowledge had a route to the market. Economists then speak of an information problem, which is accurate, and of market failure, which is a misleading name for a mismatch between the boundary of the transaction and the boundary of the consequence.\n\nNone of this makes central planning superior, and Hayek's deeper point survives: no authority could gather what the price system transmits, because much of it is not a fact that exists until someone acts. But a defence of markets that treats every price as a verdict has stopped defending the argument and started worshipping its output. The useful posture is narrower and more uncomfortable: prices are extraordinary devices for aggregating what participants know, and they are structurally silent about what participants cannot see. Both halves are part of the same mechanism."
   };
 
-  BANK["v1-p1-q6"] = {
-    id: "v1-p1-q6", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-a6"] = {
+    id: "va1-a6", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Which of the following, if true, would most weaken the author's argument?",
-    options: ["Students who deliberately restrict notifications read more difficult texts per week.", "Short-form video use has risen sharply among school students.", "Attention cannot be durably altered by how it is used.", "Readers who stay longest on a task report the least pleasure in completing it."],
-    answer: 2,
-    explanation: "Key Concept: The author's remedy depends on attention being trainable by use.\nStep-by-Step Solution: The argument is that \"attention is a capacity trained by use\", which is why \"the remedy is not effort but environment\". If use cannot durably alter the capacity, neither practice nor its opposite would matter and the mechanism collapses. That attacks the load-bearing claim rather than an example.\nExam Trap: Option 1 supports the argument. Option 2 is the background trend the author already accepts. Option 4 concerns pleasure, and the author explicitly says the difference is \"not moral but mechanical\".",
-    evidence: "if attention is a capacity trained by use, then the remedy is not effort but environment",
-    passage: "Attention is often described as a resource, but the metaphor is incomplete. A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others. Reading a difficult poem slowly leaves a reader better able to read the next one; scrolling leaves the same reader less able to. The difference is not moral but mechanical: one activity rehearses the capacity it draws on, the other erodes it.\n\nOnce attention is seen this way, the familiar complaint about 'attention spans' looks misdirected. A span is a length of time, and time is not what is being lost. What changes is the habit of returning to a task before it has finished. A reader interrupted every ninety seconds does not lose the ninety seconds; the reader loses the practice of staying.\n\nThis also explains why the usual remedy fails. Advice to 'focus harder' treats attention as a quantity that can be summoned by will. But if attention is a capacity trained by use, then the remedy is not effort but environment: the conditions under which staying is possible. A student surrounded by notifications is not weak-willed; the student is practising something else, very effectively.\n\nNone of this denies that will matters. It denies that will is what is mainly doing the work. The social question, on which the individual advice is silent, is who gets to design the environments in which other people practise."
-  };
-
-  BANK["v1-p2-q1"] = {
-    id: "v1-p2-q1", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The phrase \"return on surveillance\" (paragraph 2) refers to:",
-    options: ["the cost of installing cameras in a neighbourhood", "the further police presence that logged offences bring about", "the number of arrests a patrol makes in one shift", "the public support that policing earns from residents"],
+    prompt: "The passage’s overall stance can best be described as:",
+    options: ["a rejection of the price system as a source of information", "a defence of the price system that insists on its limits", "a neutral summary of competing views on market efficiency", "a defence of central planning against Hayek"],
     answer: 1,
-    explanation: "Key Concept: Reference questions send you to the sentence and the one before it.\nStep-by-Step Solution: The data \"are a record of police attention\"; patrols sent to logged areas find more offences; \"those offences are logged, and they justify the next patrol\". The return is more of the same attention.\nExam Trap: Option 3 is the tempting loop, but the passage's phrase is about logged attention justifying the next patrol, not about a patrol's output per shift.",
-    evidence: "Patrols sent to those areas find more offences; those offences are logged, and they justify the next patrol.",
-    passage: "Predictive policing systems are often defended as tools that send officers where crime is likely to occur. But the data they learn from are not a neutral record of crime; they are a record of police attention. A neighbourhood that has been patrolled heavily appears in the data more often than one that has not, whether or not more crime occurs there. The model learns the difference and reproduces it as a forecast.\n\nThis is not a defect that more data repairs, because the loop is in how the data is produced. Patrols sent to those areas find more offences; those offences are logged, and they justify the next patrol. The system's return on surveillance is therefore built into its own training set. To ask it to predict where crime will happen is to ask it to predict where officers have already been sent, and then to call that answer a prediction about the future.\n\nDefenders reply that the systems are audited for accuracy. Accuracy against what? If the benchmark is arrest records, the audit measures agreement with the same attention it was meant to correct. A model can be perfectly accurate about the past and systematically wrong about the present, because the past is what it was given.\n\nThe systems may still be useful. The error is in the description. A tool that forecasts where police will be needed is a scheduling instrument, not a statement about the world, and it should be named as one. A city that cannot bring itself to say so will keep mistaking its own footprint for the shape of the problem."
+    explanation: "Key Concept: Stance is assembled from what is affirmed and what is criticised.\nStep-by-Step Solution: The author calls prices “extraordinary devices” and says Hayek’s “deeper point survives”, while insisting they are “structurally silent” about some things. Both halves are affirmed.\nExam Trap: Option 1 seizes on the criticism and discards the defence; option 3 ignores the author’s clear commitments.",
+    evidence: "prices are extraordinary devices for aggregating what participants know, and they are structurally silent about what participants cannot see",
+    passage: "The claim that markets aggregate information rests on a condition that is rarely stated: that the information is already held by someone, in a form that can be acted upon. Hayek's argument was not that prices conjure knowledge but that they transmit the dispersed knowledge of participants who never meet. Each price is a compressed report on millions of decisions, and its virtue is precisely that no single mind needs to reconstruct them.\n\nThe argument is often extended beyond what it will carry. If prices compress dispersed knowledge, the extension runs, then anything with a price has been judged by a competent crowd. But a price reports only what people were willing to act on, and people act on what they can see. Where the consequences of a decision fall on parties who are not present at the transaction - the downstream river, the next decade, the patient who will need the drug after the patent expires - their knowledge has no route into the price. The compression is not biased against them; it is simply silent about them, and the silence is indistinguishable from a judgement that they do not matter.\n\nThis is why the discovery of externalities is so often described in the language of surprise. The price was working exactly as advertised; what failed was the assumption that the relevant knowledge had a route to the market. Economists then speak of an information problem, which is accurate, and of market failure, which is a misleading name for a mismatch between the boundary of the transaction and the boundary of the consequence.\n\nNone of this makes central planning superior, and Hayek's deeper point survives: no authority could gather what the price system transmits, because much of it is not a fact that exists until someone acts. But a defence of markets that treats every price as a verdict has stopped defending the argument and started worshipping its output. The useful posture is narrower and more uncomfortable: prices are extraordinary devices for aggregating what participants know, and they are structurally silent about what participants cannot see. Both halves are part of the same mechanism."
   };
 
-  BANK["v1-p2-q2"] = {
-    id: "v1-p2-q2", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-b1"] = {
+    id: "va1-b1", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "The author's main purpose is to:",
-    options: ["argue that predictive policing should be banned outright", "show that the systems' training data records police decisions rather than crime itself", "explain how machine-learning models are trained and validated", "compare predictive policing with other uses of statistics in government"],
+    prompt: "The author’s central claim about instruments is that they:",
+    options: ["are neutral tools whose influence on research is minimal", "determine what a discipline can ask, and therefore what it can discover", "are studied by historians only when ideas fail to explain change", "have replaced ideas as the subject matter of the history of science"],
     answer: 1,
-    explanation: "Key Concept: Main purpose is the whole text, not its strongest sentence.\nStep-by-Step Solution: The claim is stated in paragraph one (\"not a neutral record of crime\"), explained by the loop in paragraph two, and concluded as a limit of description in paragraph three.\nExam Trap: Option 1 is stronger than the text. The author says the systems \"may still be useful\" and asks for the error to be named, not for a ban.",
-    evidence: "they are a record of police attention",
-    passage: "Predictive policing systems are often defended as tools that send officers where crime is likely to occur. But the data they learn from are not a neutral record of crime; they are a record of police attention. A neighbourhood that has been patrolled heavily appears in the data more often than one that has not, whether or not more crime occurs there. The model learns the difference and reproduces it as a forecast.\n\nThis is not a defect that more data repairs, because the loop is in how the data is produced. Patrols sent to those areas find more offences; those offences are logged, and they justify the next patrol. The system's return on surveillance is therefore built into its own training set. To ask it to predict where crime will happen is to ask it to predict where officers have already been sent, and then to call that answer a prediction about the future.\n\nDefenders reply that the systems are audited for accuracy. Accuracy against what? If the benchmark is arrest records, the audit measures agreement with the same attention it was meant to correct. A model can be perfectly accurate about the past and systematically wrong about the present, because the past is what it was given.\n\nThe systems may still be useful. The error is in the description. A tool that forecasts where police will be needed is a scheduling instrument, not a statement about the world, and it should be named as one. A city that cannot bring itself to say so will keep mistaking its own footprint for the shape of the problem."
+    explanation: "Key Concept: The first paragraph states the claim and then restates it as a chain.\nStep-by-Step Solution: “What a discipline can see is decided by what it can measure, and what it can measure is decided by what it has built.” The claim is causal, from building to inquiry.\nExam Trap: Option 4 confuses a change in what historians study with the author’s claim about what instruments do.",
+    evidence: "What a discipline can see is decided by what it can measure, and what it can measure is decided by what it has built.",
+    passage: "For most of the twentieth century, the history of a discipline was written as a history of its ideas, with instruments relegated to a chapter on method. The instruments were thought to be neutral: a telescope does not have opinions. Recent scholarship has reversed the priority, and the reversal is more interesting than a change of fashion. What a discipline can see is decided by what it can measure, and what it can measure is decided by what it has built.\n\nConsider the transition from the descriptive to the experimental in the study of vision. Once a stimulus could be presented for forty milliseconds and the subject's response timed to the millisecond, a whole class of questions - about what is perceived before it is identified, about the order in which features are bound - became askable. They had not been unasked because nobody thought of them. They had been unaskable, because the apparatus to ask them did not exist, and a question that cannot be answered is quickly reclassified as uninteresting.\n\nThis has an uncomfortable consequence for how we read the past. A discipline's failures look, in retrospect, like failures of imagination. More often they were failures of instrumentation, and the imagination was present but idle because it had nothing to work with. We congratulate ourselves on seeing what our predecessors missed, when the honest description is that we are standing on equipment they did not have.\n\nThe consequence for the present is harder to accept. The questions our own instruments cannot reach are invisible to us in a way that no amount of cleverness repairs, and we cannot enumerate them, because enumerating them would require the very apparatus we lack. The most we can do is notice where our questions cluster around what our machines do well, and treat that clustering as a warning rather than a research programme."
   };
 
-  BANK["v1-p2-q3"] = {
-    id: "v1-p2-q3", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-b2"] = {
+    id: "va1-b2", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "It can be inferred that the author would regard a model trained on victim-reported crime surveys, rather than police records, as:",
-    options: ["valuable only if it predicts arrests as accurately as the current system", "worth testing, because its input is less shaped by where patrols already go", "pointless, because surveys are self-reported and therefore unreliable", "equivalent, since all data about crime is biased in some way"],
+    prompt: "The vision-research example is used to show that some questions were:",
+    options: ["uninteresting to earlier researchers", "unaskable because the apparatus to answer them did not exist", "answered by accident before they were formulated", "abandoned because they required subjects to be deceived"],
     answer: 1,
-    explanation: "Key Concept: Application questions extend a stated mechanism to a new case.\nStep-by-Step Solution: The defect identified is that the data is \"a record of where officers have been\", not a record of crime. Surveys are collected independently of patrol location, so they address the exact defect the passage names.\nExam Trap: Option 4 abuses the passage. The author specifies a particular bias with a particular source, which is precisely why a source free of it would matter.",
-    evidence: "But the data they learn from are not a neutral record of crime; they are a record of police attention.",
-    passage: "Predictive policing systems are often defended as tools that send officers where crime is likely to occur. But the data they learn from are not a neutral record of crime; they are a record of police attention. A neighbourhood that has been patrolled heavily appears in the data more often than one that has not, whether or not more crime occurs there. The model learns the difference and reproduces it as a forecast.\n\nThis is not a defect that more data repairs, because the loop is in how the data is produced. Patrols sent to those areas find more offences; those offences are logged, and they justify the next patrol. The system's return on surveillance is therefore built into its own training set. To ask it to predict where crime will happen is to ask it to predict where officers have already been sent, and then to call that answer a prediction about the future.\n\nDefenders reply that the systems are audited for accuracy. Accuracy against what? If the benchmark is arrest records, the audit measures agreement with the same attention it was meant to correct. A model can be perfectly accurate about the past and systematically wrong about the present, because the past is what it was given.\n\nThe systems may still be useful. The error is in the description. A tool that forecasts where police will be needed is a scheduling instrument, not a statement about the world, and it should be named as one. A city that cannot bring itself to say so will keep mistaking its own footprint for the shape of the problem."
+    explanation: "Key Concept: The paragraph itself corrects the “uninteresting” reading.\nStep-by-Step Solution: “They had not been unasked because nobody thought of them. They had been unaskable, because the apparatus to ask them did not exist.”\nExam Trap: Option 1 is the explanation the sentence explicitly rejects.",
+    evidence: "They had been unaskable, because the apparatus to ask them did not exist",
+    passage: "For most of the twentieth century, the history of a discipline was written as a history of its ideas, with instruments relegated to a chapter on method. The instruments were thought to be neutral: a telescope does not have opinions. Recent scholarship has reversed the priority, and the reversal is more interesting than a change of fashion. What a discipline can see is decided by what it can measure, and what it can measure is decided by what it has built.\n\nConsider the transition from the descriptive to the experimental in the study of vision. Once a stimulus could be presented for forty milliseconds and the subject's response timed to the millisecond, a whole class of questions - about what is perceived before it is identified, about the order in which features are bound - became askable. They had not been unasked because nobody thought of them. They had been unaskable, because the apparatus to ask them did not exist, and a question that cannot be answered is quickly reclassified as uninteresting.\n\nThis has an uncomfortable consequence for how we read the past. A discipline's failures look, in retrospect, like failures of imagination. More often they were failures of instrumentation, and the imagination was present but idle because it had nothing to work with. We congratulate ourselves on seeing what our predecessors missed, when the honest description is that we are standing on equipment they did not have.\n\nThe consequence for the present is harder to accept. The questions our own instruments cannot reach are invisible to us in a way that no amount of cleverness repairs, and we cannot enumerate them, because enumerating them would require the very apparatus we lack. The most we can do is notice where our questions cluster around what our machines do well, and treat that clustering as a warning rather than a research programme."
   };
 
-  BANK["v1-p2-q4"] = {
-    id: "v1-p2-q4", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-b3"] = {
+    id: "va1-b3", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "The \"error\" the author says must be named is best described as:",
-    options: ["a coding mistake in the model's implementation", "a systematic misdescription of the model's output as a prediction of crime", "an overestimate of how many officers a city needs", "a failure to keep the training data confidential"],
+    prompt: "“A question that cannot be answered is quickly reclassified as uninteresting” is best read as:",
+    options: ["a claim about how research communities come to describe their own limits", "evidence that researchers avoid difficult work", "a defence of the view that some questions are meaningless", "a criticism of the vision researchers"],
     answer: 1,
-    explanation: "Key Concept: Distinguish a technical fault from a conceptual one.\nStep-by-Step Solution: The sentence contrasts accuracy with description. The systems \"may still be useful\", but \"The error is in the description.\" What is wrong is calling the output a prediction of crime when it forecasts attention.\nExam Trap: Option 1 is the reflex reading of \"error\" in a passage about software, but nothing in the text alleges a bug.",
-    evidence: "The systems may still be useful. The error is in the description.",
-    passage: "Predictive policing systems are often defended as tools that send officers where crime is likely to occur. But the data they learn from are not a neutral record of crime; they are a record of police attention. A neighbourhood that has been patrolled heavily appears in the data more often than one that has not, whether or not more crime occurs there. The model learns the difference and reproduces it as a forecast.\n\nThis is not a defect that more data repairs, because the loop is in how the data is produced. Patrols sent to those areas find more offences; those offences are logged, and they justify the next patrol. The system's return on surveillance is therefore built into its own training set. To ask it to predict where crime will happen is to ask it to predict where officers have already been sent, and then to call that answer a prediction about the future.\n\nDefenders reply that the systems are audited for accuracy. Accuracy against what? If the benchmark is arrest records, the audit measures agreement with the same attention it was meant to correct. A model can be perfectly accurate about the past and systematically wrong about the present, because the past is what it was given.\n\nThe systems may still be useful. The error is in the description. A tool that forecasts where police will be needed is a scheduling instrument, not a statement about the world, and it should be named as one. A city that cannot bring itself to say so will keep mistaking its own footprint for the shape of the problem."
+    explanation: "Key Concept: The sentence explains a social process by which a technical limit becomes an intellectual judgement.\nStep-by-Step Solution: The reclassification turns a limit of apparatus into a verdict about significance, which is why later generations misread their predecessors.\nExam Trap: Option 2 attributes motive to individuals; the sentence describes a collective drift.",
+    evidence: "and a question that cannot be answered is quickly reclassified as uninteresting",
+    passage: "For most of the twentieth century, the history of a discipline was written as a history of its ideas, with instruments relegated to a chapter on method. The instruments were thought to be neutral: a telescope does not have opinions. Recent scholarship has reversed the priority, and the reversal is more interesting than a change of fashion. What a discipline can see is decided by what it can measure, and what it can measure is decided by what it has built.\n\nConsider the transition from the descriptive to the experimental in the study of vision. Once a stimulus could be presented for forty milliseconds and the subject's response timed to the millisecond, a whole class of questions - about what is perceived before it is identified, about the order in which features are bound - became askable. They had not been unasked because nobody thought of them. They had been unaskable, because the apparatus to ask them did not exist, and a question that cannot be answered is quickly reclassified as uninteresting.\n\nThis has an uncomfortable consequence for how we read the past. A discipline's failures look, in retrospect, like failures of imagination. More often they were failures of instrumentation, and the imagination was present but idle because it had nothing to work with. We congratulate ourselves on seeing what our predecessors missed, when the honest description is that we are standing on equipment they did not have.\n\nThe consequence for the present is harder to accept. The questions our own instruments cannot reach are invisible to us in a way that no amount of cleverness repairs, and we cannot enumerate them, because enumerating them would require the very apparatus we lack. The most we can do is notice where our questions cluster around what our machines do well, and treat that clustering as a warning rather than a research programme."
   };
 
-  BANK["v1-p2-q5"] = {
-    id: "v1-p2-q5", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-b4"] = {
+    id: "va1-b4", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Which statement, if true, would most strengthen the author's argument?",
-    options: ["Models retrained on data from neighbourhoods with no recent patrols predict crime there poorly.", "Predictive policing software is expensive to license.", "Police departments that adopt the systems report higher morale.", "Crime rates in the studied cities have fallen since the systems were introduced."],
-    answer: 0,
-    explanation: "Key Concept: Strengthen by confirming the mechanism the author names.\nStep-by-Step Solution: If patrol history drives what the model learns, then a place with no patrol history should yield poor predictions. That is the loop made visible exactly where its input is missing.\nExam Trap: Option 4 suggests the systems work, which does not address the claim. A model can be useful and still be misdescribed.",
-    evidence: "The system's return on surveillance is therefore built into its own training set.",
-    passage: "Predictive policing systems are often defended as tools that send officers where crime is likely to occur. But the data they learn from are not a neutral record of crime; they are a record of police attention. A neighbourhood that has been patrolled heavily appears in the data more often than one that has not, whether or not more crime occurs there. The model learns the difference and reproduces it as a forecast.\n\nThis is not a defect that more data repairs, because the loop is in how the data is produced. Patrols sent to those areas find more offences; those offences are logged, and they justify the next patrol. The system's return on surveillance is therefore built into its own training set. To ask it to predict where crime will happen is to ask it to predict where officers have already been sent, and then to call that answer a prediction about the future.\n\nDefenders reply that the systems are audited for accuracy. Accuracy against what? If the benchmark is arrest records, the audit measures agreement with the same attention it was meant to correct. A model can be perfectly accurate about the past and systematically wrong about the present, because the past is what it was given.\n\nThe systems may still be useful. The error is in the description. A tool that forecasts where police will be needed is a scheduling instrument, not a statement about the world, and it should be named as one. A city that cannot bring itself to say so will keep mistaking its own footprint for the shape of the problem."
-  };
-
-  BANK["v1-p3-q1"] = {
-    id: "v1-p3-q1", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The passage suggests that the deepest problem with a single metric is that it:",
-    options: ["is too difficult for most managers to interpret", "becomes the definition of the service rather than a proxy for it", "cannot be measured often enough to guide decisions", "rewards employees who are already high performers"],
+    prompt: "The author says we should read past failures as failures of instrumentation rather than imagination because:",
+    options: ["imagination is not distributed evenly between generations", "the imagination was present but had nothing to work with", "instruments are more expensive than ideas", "history of science is written by instrument makers"],
     answer: 1,
-    explanation: "Key Concept: The first sentence states the thesis and the examples illustrate it.\nStep-by-Step Solution: \"When a public service is judged by a single metric, the metric tends to become the service.\" The hospitals, schools and police forces each substitute the measured quantity for the purpose.\nExam Trap: Option 3 sounds like the measurement problem the author sets aside when they say the fault \"is not in the measure\".",
-    evidence: "the metric tends to become the service",
-    passage: "When a public service is judged by a single metric, the metric tends to become the service. Hospitals optimise waiting times, schools optimise test scores, and police forces optimise clearance rates. In each case the number was introduced as a proxy for something harder to see, and in each case the proxy gradually displaced the thing it stood for.\n\nThe usual objection is that the measure must be wrong, and that a better measure would fix the problem. A better measure can help, but it does not touch the structure of the difficulty. The fault is not in the measure but in the fact that it is the only one. A single number cannot carry a purpose; it can only carry a quantity. When an institution has nothing else to report, the quantity becomes the purpose by default.\n\nThis is why reform usually produces a new number rather than a better service. The reformer replaces one proxy with another, the staff learn the new one as quickly as they learned the old, and the underlying arrangement, in which a single figure stands for a complex good, is left exactly where it was. It is when the metric suppresses the information that would let anyone notice that the arrangement becomes unsafe, and by then the information has no route into the institution at all.\n\nNone of this is an argument against measurement. The only sustainable answer is to name what it systematically hides, and to keep a channel for the information the metric cannot carry. That channel has to be independent of the metric, or it becomes one more thing to be optimised, and it has to be attended to by someone who is not rewarded by the number."
+    explanation: "Key Concept: The correction has a precise form.\nStep-by-Step Solution: “More often they were failures of instrumentation, and the imagination was present but idle because it had nothing to work with.”\nExam Trap: Option 4 is a cynical reading the passage does not support; its complaint is about how we interpret the past, not about who writes it.",
+    evidence: "the imagination was present but idle because it had nothing to work with",
+    passage: "For most of the twentieth century, the history of a discipline was written as a history of its ideas, with instruments relegated to a chapter on method. The instruments were thought to be neutral: a telescope does not have opinions. Recent scholarship has reversed the priority, and the reversal is more interesting than a change of fashion. What a discipline can see is decided by what it can measure, and what it can measure is decided by what it has built.\n\nConsider the transition from the descriptive to the experimental in the study of vision. Once a stimulus could be presented for forty milliseconds and the subject's response timed to the millisecond, a whole class of questions - about what is perceived before it is identified, about the order in which features are bound - became askable. They had not been unasked because nobody thought of them. They had been unaskable, because the apparatus to ask them did not exist, and a question that cannot be answered is quickly reclassified as uninteresting.\n\nThis has an uncomfortable consequence for how we read the past. A discipline's failures look, in retrospect, like failures of imagination. More often they were failures of instrumentation, and the imagination was present but idle because it had nothing to work with. We congratulate ourselves on seeing what our predecessors missed, when the honest description is that we are standing on equipment they did not have.\n\nThe consequence for the present is harder to accept. The questions our own instruments cannot reach are invisible to us in a way that no amount of cleverness repairs, and we cannot enumerate them, because enumerating them would require the very apparatus we lack. The most we can do is notice where our questions cluster around what our machines do well, and treat that clustering as a warning rather than a research programme."
   };
 
-  BANK["v1-p3-q2"] = {
-    id: "v1-p3-q2", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-b5"] = {
+    id: "va1-b5", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "The author mentions \"the usual objection\" that the measure \"must be wrong\" in order to:",
-    options: ["agree that measurement is the source of the failure", "set aside a weaker explanation so that a deeper one can be offered", "show that no metric can ever be improved", "introduce a counter-argument that the passage later endorses"],
+    prompt: "The final paragraph suggests that the questions our instruments cannot reach are:",
+    options: ["fewer than the ones they can reach", "impossible for us to enumerate, because listing them would need the apparatus we lack", "the most important questions in a discipline", "a problem that better funding would solve"],
     answer: 1,
-    explanation: "Key Concept: Concession sentences do structural work, namely clearing space.\nStep-by-Step Solution: The author names the standard complaint, then rejects it as the whole story: \"A better measure can help, but it does not touch the structure of the difficulty.\"\nExam Trap: Option 4 inverts the move. The passage never endorses the usual objection; it supersedes it.",
-    evidence: "A better measure can help, but it does not touch the structure of the difficulty.",
-    passage: "When a public service is judged by a single metric, the metric tends to become the service. Hospitals optimise waiting times, schools optimise test scores, and police forces optimise clearance rates. In each case the number was introduced as a proxy for something harder to see, and in each case the proxy gradually displaced the thing it stood for.\n\nThe usual objection is that the measure must be wrong, and that a better measure would fix the problem. A better measure can help, but it does not touch the structure of the difficulty. The fault is not in the measure but in the fact that it is the only one. A single number cannot carry a purpose; it can only carry a quantity. When an institution has nothing else to report, the quantity becomes the purpose by default.\n\nThis is why reform usually produces a new number rather than a better service. The reformer replaces one proxy with another, the staff learn the new one as quickly as they learned the old, and the underlying arrangement, in which a single figure stands for a complex good, is left exactly where it was. It is when the metric suppresses the information that would let anyone notice that the arrangement becomes unsafe, and by then the information has no route into the institution at all.\n\nNone of this is an argument against measurement. The only sustainable answer is to name what it systematically hides, and to keep a channel for the information the metric cannot carry. That channel has to be independent of the metric, or it becomes one more thing to be optimised, and it has to be attended to by someone who is not rewarded by the number."
+    explanation: "Key Concept: The paragraph reasons about a limit that cannot be surveyed from inside.\nStep-by-Step Solution: “we cannot enumerate them, because enumerating them would require the very apparatus we lack”.\nExam Trap: Option 1 is a quantitative claim the passage never makes, and option 3 asserts a value judgement it carefully avoids.",
+    evidence: "we cannot enumerate them, because enumerating them would require the very apparatus we lack",
+    passage: "For most of the twentieth century, the history of a discipline was written as a history of its ideas, with instruments relegated to a chapter on method. The instruments were thought to be neutral: a telescope does not have opinions. Recent scholarship has reversed the priority, and the reversal is more interesting than a change of fashion. What a discipline can see is decided by what it can measure, and what it can measure is decided by what it has built.\n\nConsider the transition from the descriptive to the experimental in the study of vision. Once a stimulus could be presented for forty milliseconds and the subject's response timed to the millisecond, a whole class of questions - about what is perceived before it is identified, about the order in which features are bound - became askable. They had not been unasked because nobody thought of them. They had been unaskable, because the apparatus to ask them did not exist, and a question that cannot be answered is quickly reclassified as uninteresting.\n\nThis has an uncomfortable consequence for how we read the past. A discipline's failures look, in retrospect, like failures of imagination. More often they were failures of instrumentation, and the imagination was present but idle because it had nothing to work with. We congratulate ourselves on seeing what our predecessors missed, when the honest description is that we are standing on equipment they did not have.\n\nThe consequence for the present is harder to accept. The questions our own instruments cannot reach are invisible to us in a way that no amount of cleverness repairs, and we cannot enumerate them, because enumerating them would require the very apparatus we lack. The most we can do is notice where our questions cluster around what our machines do well, and treat that clustering as a warning rather than a research programme."
   };
 
-  BANK["v1-p3-q3"] = {
-    id: "v1-p3-q3", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-b6"] = {
+    id: "va1-b6", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "The word \"suppresses\" in the third paragraph is closest in meaning to:",
-    options: ["reports", "keeps from view", "delays", "downgrades"],
+    prompt: "Which of the following best captures the warning in the last sentence?",
+    options: ["Instruments should be replaced more frequently.", "A research programme that clusters where machines are strong may be avoiding what is invisible.", "Researchers should state their instruments neutrally.", "The history of a discipline should not mention its equipment."],
     answer: 1,
-    explanation: "Key Concept: Read the word in its sentence; a dictionary sense alone will not settle it.\nStep-by-Step Solution: \"It is when the metric suppresses the information that would let anyone notice.\" The information is made unavailable to observers, so the sense is kept from view.\nExam Trap: \"Delays\" borrows a mild sense that does not fit. The point is that the information never surfaces, not that it arrives late.",
-    evidence: "It is when the metric suppresses the information that would let anyone notice that the arrangement becomes unsafe, and by then the information has no route into the institution at all.",
-    passage: "When a public service is judged by a single metric, the metric tends to become the service. Hospitals optimise waiting times, schools optimise test scores, and police forces optimise clearance rates. In each case the number was introduced as a proxy for something harder to see, and in each case the proxy gradually displaced the thing it stood for.\n\nThe usual objection is that the measure must be wrong, and that a better measure would fix the problem. A better measure can help, but it does not touch the structure of the difficulty. The fault is not in the measure but in the fact that it is the only one. A single number cannot carry a purpose; it can only carry a quantity. When an institution has nothing else to report, the quantity becomes the purpose by default.\n\nThis is why reform usually produces a new number rather than a better service. The reformer replaces one proxy with another, the staff learn the new one as quickly as they learned the old, and the underlying arrangement, in which a single figure stands for a complex good, is left exactly where it was. It is when the metric suppresses the information that would let anyone notice that the arrangement becomes unsafe, and by then the information has no route into the institution at all.\n\nNone of this is an argument against measurement. The only sustainable answer is to name what it systematically hides, and to keep a channel for the information the metric cannot carry. That channel has to be independent of the metric, or it becomes one more thing to be optimised, and it has to be attended to by someone who is not rewarded by the number."
+    explanation: "Key Concept: “Treat that clustering as a warning” needs unpacking, and the warning is about what clustering hides.\nStep-by-Step Solution: Questions cluster around what the machines do well; the danger is that the cluster looks like the whole field rather than like the edge of what can be seen.\nExam Trap: Option 1 is a plausible response but not the point, which concerns noticing a pattern rather than a remedy.",
+    evidence: "treat that clustering as a warning rather than a research programme",
+    passage: "For most of the twentieth century, the history of a discipline was written as a history of its ideas, with instruments relegated to a chapter on method. The instruments were thought to be neutral: a telescope does not have opinions. Recent scholarship has reversed the priority, and the reversal is more interesting than a change of fashion. What a discipline can see is decided by what it can measure, and what it can measure is decided by what it has built.\n\nConsider the transition from the descriptive to the experimental in the study of vision. Once a stimulus could be presented for forty milliseconds and the subject's response timed to the millisecond, a whole class of questions - about what is perceived before it is identified, about the order in which features are bound - became askable. They had not been unasked because nobody thought of them. They had been unaskable, because the apparatus to ask them did not exist, and a question that cannot be answered is quickly reclassified as uninteresting.\n\nThis has an uncomfortable consequence for how we read the past. A discipline's failures look, in retrospect, like failures of imagination. More often they were failures of instrumentation, and the imagination was present but idle because it had nothing to work with. We congratulate ourselves on seeing what our predecessors missed, when the honest description is that we are standing on equipment they did not have.\n\nThe consequence for the present is harder to accept. The questions our own instruments cannot reach are invisible to us in a way that no amount of cleverness repairs, and we cannot enumerate them, because enumerating them would require the very apparatus we lack. The most we can do is notice where our questions cluster around what our machines do well, and treat that clustering as a warning rather than a research programme."
   };
 
-  BANK["v1-p3-q4"] = {
-    id: "v1-p3-q4", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-c1"] = {
+    id: "va1-c1", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "The recommendation in the final paragraph can best be summarised as:",
-    options: ["replace every single metric with three or four better ones", "name what each headline metric hides, and keep an independent channel for what it cannot carry", "stop measuring public services until a perfect metric exists", "let employees choose which metric they are judged by"],
+    prompt: "The author’s main objection to the precautionary principle as usually stated is that it:",
+    options: ["demands too much evidence before any decision", "has no stopping rule, and therefore becomes a rule about inaction", "is supported only by people who distrust science", "cannot be applied to drugs"],
     answer: 1,
-    explanation: "Key Concept: Recommendations are usually two-part, and both parts must appear in the answer.\nStep-by-Step Solution: \"name what it systematically hides, and to keep a channel for the information the metric cannot carry\", with the channel \"independent\" of the metric and attended to by someone \"not rewarded by the number\".\nExam Trap: Option 1 keeps the single-number habit the passage has just shown to be the problem. Adding metrics is not the same as preserving an unmeasured channel.",
-    evidence: "The only sustainable answer is to name what it systematically hides, and to keep a channel for the information the metric cannot carry.",
-    passage: "When a public service is judged by a single metric, the metric tends to become the service. Hospitals optimise waiting times, schools optimise test scores, and police forces optimise clearance rates. In each case the number was introduced as a proxy for something harder to see, and in each case the proxy gradually displaced the thing it stood for.\n\nThe usual objection is that the measure must be wrong, and that a better measure would fix the problem. A better measure can help, but it does not touch the structure of the difficulty. The fault is not in the measure but in the fact that it is the only one. A single number cannot carry a purpose; it can only carry a quantity. When an institution has nothing else to report, the quantity becomes the purpose by default.\n\nThis is why reform usually produces a new number rather than a better service. The reformer replaces one proxy with another, the staff learn the new one as quickly as they learned the old, and the underlying arrangement, in which a single figure stands for a complex good, is left exactly where it was. It is when the metric suppresses the information that would let anyone notice that the arrangement becomes unsafe, and by then the information has no route into the institution at all.\n\nNone of this is an argument against measurement. The only sustainable answer is to name what it systematically hides, and to keep a channel for the information the metric cannot carry. That channel has to be independent of the metric, or it becomes one more thing to be optimised, and it has to be attended to by someone who is not rewarded by the number."
+    explanation: "Key Concept: The objection is stated in the first paragraph and named precisely.\nStep-by-Step Solution: “applied without a stopping rule, is not a rule about action at all but a rule about inaction, and inaction has consequences too”.\nExam Trap: Option 1 is the opposite complaint — that the principle asks for too little evidence in some cases — and the passage does not make it.",
+    evidence: "is not a rule about action at all but a rule about inaction, and inaction has consequences too",
+    passage: "The precautionary principle is usually stated as a rule about action: where the consequences of an activity are uncertain and potentially serious, the burden of proof falls on those who would proceed. Stated this way it sounds like caution, and caution is hard to argue with. The difficulty is that the principle, applied without a stopping rule, is not a rule about action at all but a rule about inaction, and inaction has consequences too.\n\nA regulator who refuses to approve a drug avoids the harm the drug might do and accepts the harm the disease will do. The second harm is not hypothetical and it is not borne by a diffuse public; it is borne by identifiable patients, on a schedule. Yet the asymmetry of the two harms in public argument is nearly total, because the harm from acting can be attributed to a decision while the harm from not acting is attributed to nature. This is a fact about how blame is assigned, not about which harm is larger.\n\nThe principle is most defensible where it is least often invoked in that form: as a rule about evidence rather than about permission. Where the costs of being wrong are irreversible, it is reasonable to demand more evidence before proceeding, and to say what evidence would be sufficient. That version has a stopping rule, because it names the condition under which proceeding becomes justified. The version that names no such condition cannot distinguish between a situation that needs more study and one that needs a decision now.\n\nNone of this is an argument for confidence. The point is structural: a principle that only ever counsels delay will systematically favour the status quo, and the status quo is not neutral merely because it is already in place. Whatever harm the present arrangement is doing is being done continuously, and a framework that cannot weigh it is not cautious. It is merely slow, and slow is a choice."
   };
 
-  BANK["v1-p3-q5"] = {
-    id: "v1-p3-q5", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-c2"] = {
+    id: "va1-c2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The drug example is used to show that:",
+    options: ["drug regulators are excessively cautious", "the harms of inaction are real, identifiable and distributed over time", "pharmaceutical companies should not be regulated", "public argument is usually irrational"],
+    answer: 1,
+    explanation: "Key Concept: The example supplies the two features the argument needs.\nStep-by-Step Solution: “it is borne by identifiable patients, on a schedule”, in contrast with the harm from acting, which the passage has already conceded.\nExam Trap: Option 1 overstates the target, and option 3 is the deregulatory inference the author never draws.",
+    evidence: "it is borne by identifiable patients, on a schedule",
+    passage: "The precautionary principle is usually stated as a rule about action: where the consequences of an activity are uncertain and potentially serious, the burden of proof falls on those who would proceed. Stated this way it sounds like caution, and caution is hard to argue with. The difficulty is that the principle, applied without a stopping rule, is not a rule about action at all but a rule about inaction, and inaction has consequences too.\n\nA regulator who refuses to approve a drug avoids the harm the drug might do and accepts the harm the disease will do. The second harm is not hypothetical and it is not borne by a diffuse public; it is borne by identifiable patients, on a schedule. Yet the asymmetry of the two harms in public argument is nearly total, because the harm from acting can be attributed to a decision while the harm from not acting is attributed to nature. This is a fact about how blame is assigned, not about which harm is larger.\n\nThe principle is most defensible where it is least often invoked in that form: as a rule about evidence rather than about permission. Where the costs of being wrong are irreversible, it is reasonable to demand more evidence before proceeding, and to say what evidence would be sufficient. That version has a stopping rule, because it names the condition under which proceeding becomes justified. The version that names no such condition cannot distinguish between a situation that needs more study and one that needs a decision now.\n\nNone of this is an argument for confidence. The point is structural: a principle that only ever counsels delay will systematically favour the status quo, and the status quo is not neutral merely because it is already in place. Whatever harm the present arrangement is doing is being done continuously, and a framework that cannot weigh it is not cautious. It is merely slow, and slow is a choice."
+  };
+
+  BANK["va1-c3"] = {
+    id: "va1-c3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“The harm from not acting is attributed to nature” implies that our perceptions of the two harms differ because of:",
+    options: ["the sizes involved", "how blame is assigned rather than how large the harms are", "the number of people affected", "the scientific uncertainty attached to each"],
+    answer: 1,
+    explanation: "Key Concept: The sentence after it tells you what the difference is a fact about.\nStep-by-Step Solution: “This is a fact about how blame is assigned, not about which harm is larger.”\nExam Trap: Option 1 is what the author is explicitly setting aside.",
+    evidence: "This is a fact about how blame is assigned, not about which harm is larger.",
+    passage: "The precautionary principle is usually stated as a rule about action: where the consequences of an activity are uncertain and potentially serious, the burden of proof falls on those who would proceed. Stated this way it sounds like caution, and caution is hard to argue with. The difficulty is that the principle, applied without a stopping rule, is not a rule about action at all but a rule about inaction, and inaction has consequences too.\n\nA regulator who refuses to approve a drug avoids the harm the drug might do and accepts the harm the disease will do. The second harm is not hypothetical and it is not borne by a diffuse public; it is borne by identifiable patients, on a schedule. Yet the asymmetry of the two harms in public argument is nearly total, because the harm from acting can be attributed to a decision while the harm from not acting is attributed to nature. This is a fact about how blame is assigned, not about which harm is larger.\n\nThe principle is most defensible where it is least often invoked in that form: as a rule about evidence rather than about permission. Where the costs of being wrong are irreversible, it is reasonable to demand more evidence before proceeding, and to say what evidence would be sufficient. That version has a stopping rule, because it names the condition under which proceeding becomes justified. The version that names no such condition cannot distinguish between a situation that needs more study and one that needs a decision now.\n\nNone of this is an argument for confidence. The point is structural: a principle that only ever counsels delay will systematically favour the status quo, and the status quo is not neutral merely because it is already in place. Whatever harm the present arrangement is doing is being done continuously, and a framework that cannot weigh it is not cautious. It is merely slow, and slow is a choice."
+  };
+
+  BANK["va1-c4"] = {
+    id: "va1-c4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The version of the principle the author endorses is described as “about evidence rather than about permission” because it:",
+    options: ["forbids action wherever any risk exists", "demands more evidence before proceeding and states what evidence would be sufficient", "treats permission as a formality", "applies only where the costs of being wrong are reversible"],
+    answer: 1,
+    explanation: "Key Concept: The endorsed version is defined by what distinguishes it from the criticised one: a stopping rule.\nStep-by-Step Solution: “it is reasonable to demand more evidence before proceeding, and to say what evidence would be sufficient. That version has a stopping rule”.\nExam Trap: Option 4 reverses the condition: the author invokes the principle where costs are irreversible.",
+    evidence: "it is reasonable to demand more evidence before proceeding, and to say what evidence would be sufficient",
+    passage: "The precautionary principle is usually stated as a rule about action: where the consequences of an activity are uncertain and potentially serious, the burden of proof falls on those who would proceed. Stated this way it sounds like caution, and caution is hard to argue with. The difficulty is that the principle, applied without a stopping rule, is not a rule about action at all but a rule about inaction, and inaction has consequences too.\n\nA regulator who refuses to approve a drug avoids the harm the drug might do and accepts the harm the disease will do. The second harm is not hypothetical and it is not borne by a diffuse public; it is borne by identifiable patients, on a schedule. Yet the asymmetry of the two harms in public argument is nearly total, because the harm from acting can be attributed to a decision while the harm from not acting is attributed to nature. This is a fact about how blame is assigned, not about which harm is larger.\n\nThe principle is most defensible where it is least often invoked in that form: as a rule about evidence rather than about permission. Where the costs of being wrong are irreversible, it is reasonable to demand more evidence before proceeding, and to say what evidence would be sufficient. That version has a stopping rule, because it names the condition under which proceeding becomes justified. The version that names no such condition cannot distinguish between a situation that needs more study and one that needs a decision now.\n\nNone of this is an argument for confidence. The point is structural: a principle that only ever counsels delay will systematically favour the status quo, and the status quo is not neutral merely because it is already in place. Whatever harm the present arrangement is doing is being done continuously, and a framework that cannot weigh it is not cautious. It is merely slow, and slow is a choice."
+  };
+
+  BANK["va1-c5"] = {
+    id: "va1-c5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The claim that “the status quo is not neutral merely because it is already in place” is used to argue that:",
+    options: ["change should be resisted until it is proven safe", "a framework that cannot weigh ongoing harm is not cautious but merely slow", "existing arrangements are always harmful", "regulators are biased in favour of industry"],
+    answer: 1,
+    explanation: "Key Concept: The sentence is the premise for the final judgement.\nStep-by-Step Solution: “Whatever harm the present arrangement is doing is being done continuously, and a framework that cannot weigh it is not cautious.”\nExam Trap: Option 3 turns a claim about neutrality into a claim about harm, which is stronger than the text.",
+    evidence: "Whatever harm the present arrangement is doing is being done continuously, and a framework that cannot weigh it is not cautious.",
+    passage: "The precautionary principle is usually stated as a rule about action: where the consequences of an activity are uncertain and potentially serious, the burden of proof falls on those who would proceed. Stated this way it sounds like caution, and caution is hard to argue with. The difficulty is that the principle, applied without a stopping rule, is not a rule about action at all but a rule about inaction, and inaction has consequences too.\n\nA regulator who refuses to approve a drug avoids the harm the drug might do and accepts the harm the disease will do. The second harm is not hypothetical and it is not borne by a diffuse public; it is borne by identifiable patients, on a schedule. Yet the asymmetry of the two harms in public argument is nearly total, because the harm from acting can be attributed to a decision while the harm from not acting is attributed to nature. This is a fact about how blame is assigned, not about which harm is larger.\n\nThe principle is most defensible where it is least often invoked in that form: as a rule about evidence rather than about permission. Where the costs of being wrong are irreversible, it is reasonable to demand more evidence before proceeding, and to say what evidence would be sufficient. That version has a stopping rule, because it names the condition under which proceeding becomes justified. The version that names no such condition cannot distinguish between a situation that needs more study and one that needs a decision now.\n\nNone of this is an argument for confidence. The point is structural: a principle that only ever counsels delay will systematically favour the status quo, and the status quo is not neutral merely because it is already in place. Whatever harm the present arrangement is doing is being done continuously, and a framework that cannot weigh it is not cautious. It is merely slow, and slow is a choice."
+  };
+
+  BANK["va1-c6"] = {
+    id: "va1-c6", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
     prompt: "The tone of the passage is best described as:",
-    options: ["hostile to all forms of measurement", "analytical, treating measurement as necessary but insufficient", "resigned, accepting that gaming cannot be avoided", "celebratory of the reforms it describes"],
+    options: ["advocating deregulation", "analytical, pressing a distinction rather than taking a side on caution itself", "polemical against those who invoke precaution", "resigned to the impossibility of rational regulation"],
     answer: 1,
-    explanation: "Key Concept: Tone is built from concessions as much as from criticism.\nStep-by-Step Solution: The passage criticises single-metric judgement while insisting the fault \"is not in the measure\", and recommends measuring better rather than stopping. That is analysis.\nExam Trap: Option 3 misreads \"unsafe\". The author thinks the present arrangement is dangerous, not that nothing can be done about it.",
-    evidence: "The fault is not in the measure but in the fact that it is the only one.",
-    passage: "When a public service is judged by a single metric, the metric tends to become the service. Hospitals optimise waiting times, schools optimise test scores, and police forces optimise clearance rates. In each case the number was introduced as a proxy for something harder to see, and in each case the proxy gradually displaced the thing it stood for.\n\nThe usual objection is that the measure must be wrong, and that a better measure would fix the problem. A better measure can help, but it does not touch the structure of the difficulty. The fault is not in the measure but in the fact that it is the only one. A single number cannot carry a purpose; it can only carry a quantity. When an institution has nothing else to report, the quantity becomes the purpose by default.\n\nThis is why reform usually produces a new number rather than a better service. The reformer replaces one proxy with another, the staff learn the new one as quickly as they learned the old, and the underlying arrangement, in which a single figure stands for a complex good, is left exactly where it was. It is when the metric suppresses the information that would let anyone notice that the arrangement becomes unsafe, and by then the information has no route into the institution at all.\n\nNone of this is an argument against measurement. The only sustainable answer is to name what it systematically hides, and to keep a channel for the information the metric cannot carry. That channel has to be independent of the metric, or it becomes one more thing to be optimised, and it has to be attended to by someone who is not rewarded by the number."
+    explanation: "Key Concept: Distinguish a structural criticism from a policy position.\nStep-by-Step Solution: The author opens “None of this is an argument for confidence” and criticises a logical form — the missing stopping rule — not caution itself.\nExam Trap: Option 1 is what the drug example might suggest, but the passage repeatedly declines the conclusion that more risk-taking is warranted.",
+    evidence: "None of this is an argument for confidence.",
+    passage: "The precautionary principle is usually stated as a rule about action: where the consequences of an activity are uncertain and potentially serious, the burden of proof falls on those who would proceed. Stated this way it sounds like caution, and caution is hard to argue with. The difficulty is that the principle, applied without a stopping rule, is not a rule about action at all but a rule about inaction, and inaction has consequences too.\n\nA regulator who refuses to approve a drug avoids the harm the drug might do and accepts the harm the disease will do. The second harm is not hypothetical and it is not borne by a diffuse public; it is borne by identifiable patients, on a schedule. Yet the asymmetry of the two harms in public argument is nearly total, because the harm from acting can be attributed to a decision while the harm from not acting is attributed to nature. This is a fact about how blame is assigned, not about which harm is larger.\n\nThe principle is most defensible where it is least often invoked in that form: as a rule about evidence rather than about permission. Where the costs of being wrong are irreversible, it is reasonable to demand more evidence before proceeding, and to say what evidence would be sufficient. That version has a stopping rule, because it names the condition under which proceeding becomes justified. The version that names no such condition cannot distinguish between a situation that needs more study and one that needs a decision now.\n\nNone of this is an argument for confidence. The point is structural: a principle that only ever counsels delay will systematically favour the status quo, and the status quo is not neutral merely because it is already in place. Whatever harm the present arrangement is doing is being done continuously, and a framework that cannot weigh it is not cautious. It is merely slow, and slow is a choice."
   };
 
-  BANK["v1-p4-q1"] = {
-    id: "v1-p4-q1", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-s01"] = {
+    id: "va1-s01", topic: "Vocabulary & Idioms", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "According to the passage, a technology's residue is best understood as:",
-    options: ["the physical waste produced when a machine is scrapped", "the habits, regulations and inequalities built around a technology that outlast it", "the patents that prevent a technology from being improved", "the nostalgia users feel for a superseded device"],
+    prompt: "The committee’s report was praised for its candour but criticised for its ______: it named every failure and proposed nothing.",
+    options: ["frankness", "sterility", "brevity", "partiality"],
     answer: 1,
-    explanation: "Key Concept: A definition in the first paragraph is usually where the key comes from.\nStep-by-Step Solution: \"They leave behind infrastructures, habits, regulations and inequalities that outlive their original purpose.\"\nExam Trap: Option 1 takes \"residue\" literally. The passage is explicit about what the remainder consists of.",
-    evidence: "They leave behind infrastructures, habits, regulations and inequalities that outlive their original purpose.",
-    passage: "Technologies rarely disappear cleanly. They leave behind infrastructures, habits, regulations and inequalities that outlive their original purpose. A city built around the automobile does not become car-neutral when the cars change. The roads, the parking rules and the assumption that a journey begins at a driveway all remain, and each of them keeps making decisions long after the technology that produced it has been superseded.\n\nThese remnants are usually invisible precisely because they are working. A rule that no one has questioned for thirty years looks less like a decision than like the way things are. The residue is the part of a technology that has stopped being discussed, and for that reason it is the part that keeps deciding.\n\nReplacement is the strategy everyone reaches for, and it is the one that leaves the residue untouched. A new system installed on old arrangements inherits the arrangements. The forms are digital now, but the categories on them were designed for a paper process, and the person filling them in still has to answer questions that made sense only to the clerk who wrote them.\n\nWhat would it mean to take the residue seriously? It would mean asking, of any change, not only what it adds but what it assumes. A reform that leaves the assumptions in place has changed the surface and kept the structure, and the structure is where the behaviour lives. This is a slower question than 'what shall we replace it with', which is one reason it is so rarely asked."
+    explanation: "Key Concept: “But” sets up a contrast with candour, and the colon supplies the evidence for the blank.\nStep-by-Step Solution: Naming every failure and proposing nothing is a thoroughness that produces nothing, which is what sterility names. The blank must be a fault, and a fault that coexists with frankness.\nExam Trap: “Brevity” is the reflex choice when a sentence says “nothing was done”, but brevity is about length and the report is described as naming every failure, which suggests the opposite.",
   };
 
-  BANK["v1-p4-q2"] = {
-    id: "v1-p4-q2", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va1-s02"] = {
+    id: "va1-s02", topic: "Vocabulary & Idioms", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "The example of the city built around the automobile is used to show that:",
-    options: ["cars are more convenient than public transport", "a design that served one technology quietly dictates later choices", "urban planning is impossible without accurate forecasting", "old infrastructures should always be demolished"],
-    answer: 1,
-    explanation: "Key Concept: Examples carry the claim they follow.\nStep-by-Step Solution: \"A city built around the automobile does not become car-neutral when the cars change.\" The layout keeps shaping decisions after the technology that produced it has been superseded.\nExam Trap: Option 1 is a comparison the passage never makes. The example is about the permanence of arrangements, not about which mode is better.",
-    evidence: "A city built around the automobile does not become car-neutral when the cars change.",
-    passage: "Technologies rarely disappear cleanly. They leave behind infrastructures, habits, regulations and inequalities that outlive their original purpose. A city built around the automobile does not become car-neutral when the cars change. The roads, the parking rules and the assumption that a journey begins at a driveway all remain, and each of them keeps making decisions long after the technology that produced it has been superseded.\n\nThese remnants are usually invisible precisely because they are working. A rule that no one has questioned for thirty years looks less like a decision than like the way things are. The residue is the part of a technology that has stopped being discussed, and for that reason it is the part that keeps deciding.\n\nReplacement is the strategy everyone reaches for, and it is the one that leaves the residue untouched. A new system installed on old arrangements inherits the arrangements. The forms are digital now, but the categories on them were designed for a paper process, and the person filling them in still has to answer questions that made sense only to the clerk who wrote them.\n\nWhat would it mean to take the residue seriously? It would mean asking, of any change, not only what it adds but what it assumes. A reform that leaves the assumptions in place has changed the surface and kept the structure, and the structure is where the behaviour lives. This is a slower question than 'what shall we replace it with', which is one reason it is so rarely asked."
-  };
-
-  BANK["v1-p4-q3"] = {
-    id: "v1-p4-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author's attitude towards \"replacement\" as a strategy is:",
-    options: ["enthusiastic, since it is the only reliable route to change", "sceptical, because replacement leaves the surrounding arrangements intact", "neutral, since the passage offers no judgement", "alarmed, because replacement is more expensive than repair"],
-    answer: 1,
-    explanation: "Key Concept: Attitude follows from the limitation the passage states.\nStep-by-Step Solution: \"Replacement is the strategy everyone reaches for, and it is the one that leaves the residue untouched.\" The objection is that it addresses the artefact and not the arrangements.\nExam Trap: Option 4 imports cost, which the passage never mentions. Option 3 is wrong because the sentence plainly evaluates replacement.",
-    evidence: "Replacement is the strategy everyone reaches for, and it is the one that leaves the residue untouched.",
-    passage: "Technologies rarely disappear cleanly. They leave behind infrastructures, habits, regulations and inequalities that outlive their original purpose. A city built around the automobile does not become car-neutral when the cars change. The roads, the parking rules and the assumption that a journey begins at a driveway all remain, and each of them keeps making decisions long after the technology that produced it has been superseded.\n\nThese remnants are usually invisible precisely because they are working. A rule that no one has questioned for thirty years looks less like a decision than like the way things are. The residue is the part of a technology that has stopped being discussed, and for that reason it is the part that keeps deciding.\n\nReplacement is the strategy everyone reaches for, and it is the one that leaves the residue untouched. A new system installed on old arrangements inherits the arrangements. The forms are digital now, but the categories on them were designed for a paper process, and the person filling them in still has to answer questions that made sense only to the clerk who wrote them.\n\nWhat would it mean to take the residue seriously? It would mean asking, of any change, not only what it adds but what it assumes. A reform that leaves the assumptions in place has changed the surface and kept the structure, and the structure is where the behaviour lives. This is a slower question than 'what shall we replace it with', which is one reason it is so rarely asked."
-  };
-
-  BANK["v1-p4-q4"] = {
-    id: "v1-p4-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "It can be inferred that the author would regard \"a new app for the same old workflow\" as:",
-    options: ["a genuine improvement, because the workflow is unchanged", "a change that leaves the residue, and therefore much of the behaviour, in place", "irrelevant, because apps are not technologies", "harmful in proportion to how widely it is adopted"],
-    answer: 1,
-    explanation: "Key Concept: Apply the mechanism to a case the passage does not name.\nStep-by-Step Solution: If the lasting effects live in habits, rules and infrastructures rather than in the device, a new app on an unchanged workflow swaps the artefact and leaves the arrangements where they were.\nExam Trap: Option 1 adopts exactly the view the passage rejects. Option 3 contradicts the passage, which treats software as part of what technology leaves behind.",
-    evidence: "The residue is the part of a technology that has stopped being discussed, and for that reason it is the part that keeps deciding.",
-    passage: "Technologies rarely disappear cleanly. They leave behind infrastructures, habits, regulations and inequalities that outlive their original purpose. A city built around the automobile does not become car-neutral when the cars change. The roads, the parking rules and the assumption that a journey begins at a driveway all remain, and each of them keeps making decisions long after the technology that produced it has been superseded.\n\nThese remnants are usually invisible precisely because they are working. A rule that no one has questioned for thirty years looks less like a decision than like the way things are. The residue is the part of a technology that has stopped being discussed, and for that reason it is the part that keeps deciding.\n\nReplacement is the strategy everyone reaches for, and it is the one that leaves the residue untouched. A new system installed on old arrangements inherits the arrangements. The forms are digital now, but the categories on them were designed for a paper process, and the person filling them in still has to answer questions that made sense only to the clerk who wrote them.\n\nWhat would it mean to take the residue seriously? It would mean asking, of any change, not only what it adds but what it assumes. A reform that leaves the assumptions in place has changed the surface and kept the structure, and the structure is where the behaviour lives. This is a slower question than 'what shall we replace it with', which is one reason it is so rarely asked."
-  };
-
-  BANK["v1-p4-q5"] = {
-    id: "v1-p4-q5", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Which of the following best completes the author's argument?",
-    options: ["Design should therefore aim at the arrangements, not only at the device.", "Design should therefore be left to engineers.", "Technology should therefore be adopted more slowly.", "The history of technology should therefore be abandoned."],
+    prompt: "Flying this simple aeroplane is a ______ for an experienced pilot.",
+    options: ["piece of cake", "left-handed game", "slice of cake", "child’s toy"],
     answer: 0,
-    explanation: "Key Concept: A completion must follow from the passage's own conclusion.\nStep-by-Step Solution: Replacement leaves the residue \"untouched\", and \"the structure is where the behaviour lives\". The upshot is to design the arrangements, not merely the artefact.\nExam Trap: Option 3 is a claim about pace that the passage never makes. The objection is to what replacement targets, not to how fast it happens.",
-    evidence: "the structure is where the behaviour lives",
-    passage: "Technologies rarely disappear cleanly. They leave behind infrastructures, habits, regulations and inequalities that outlive their original purpose. A city built around the automobile does not become car-neutral when the cars change. The roads, the parking rules and the assumption that a journey begins at a driveway all remain, and each of them keeps making decisions long after the technology that produced it has been superseded.\n\nThese remnants are usually invisible precisely because they are working. A rule that no one has questioned for thirty years looks less like a decision than like the way things are. The residue is the part of a technology that has stopped being discussed, and for that reason it is the part that keeps deciding.\n\nReplacement is the strategy everyone reaches for, and it is the one that leaves the residue untouched. A new system installed on old arrangements inherits the arrangements. The forms are digital now, but the categories on them were designed for a paper process, and the person filling them in still has to answer questions that made sense only to the clerk who wrote them.\n\nWhat would it mean to take the residue seriously? It would mean asking, of any change, not only what it adds but what it assumes. A reform that leaves the assumptions in place has changed the surface and kept the structure, and the structure is where the behaviour lives. This is a slower question than 'what shall we replace it with', which is one reason it is so rarely asked."
+    explanation: "Key Concept: Idioms have fixed forms, and a substitution that is close in meaning is still wrong.\nStep-by-Step Solution: “A piece of cake” is the established idiom for something effortless. The task is easy, and this is how the idiom records it.\nExam Trap: “Slice of cake” sounds equivalent and is not an idiom at all; this exact confusion is used in real papers because it tests recognition rather than inference.",
   };
 
-  BANK["v1-vocab-q1"] = {
-    id: "v1-vocab-q1", topic: "Vocabulary & Idioms", qtype: "mcq",
+  BANK["va1-s03"] = {
+    id: "va1-s03", topic: "Vocabulary & Idioms", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "The committee's report was ______: it praised the scheme in public while documenting, in an appendix, that the scheme had never met a single target.",
-    options: ["unequivocal", "discreet", "duplicitous", "perfunctory"],
+    prompt: "Leela is always inconsiderate with her colleagues; now that she has a rude superior, she is getting ______.",
+    options: ["a spoon of her own medicine", "a taste of her own medicine", "an unpleasant medicine dose", "a dose of bitter medicine"],
+    answer: 1,
+    explanation: "Key Concept: The idiom is fixed, and the wrong versions are plausible paraphrases.\nStep-by-Step Solution: “A taste of her own medicine” is the established form for receiving the treatment one has given others.\nExam Trap: “A spoon of” and “a dose of bitter medicine” both convey the meaning and neither is the idiom; examiners use this because meaning alone will not select the answer.",
+  };
+
+  BANK["va1-s04"] = {
+    id: "va1-s04", topic: "Vocabulary & Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The company’s new policy was introduced to ______ the worst abuses, not to eliminate them.",
+    options: ["exacerbate", "mitigate", "condone", "enumerate"],
+    answer: 1,
+    explanation: "Key Concept: The contrast “not to eliminate them” fixes how strong the missing verb can be.\nStep-by-Step Solution: The policy is meant to reduce the severity of the abuses without removing them, which is mitigation.\nExam Trap: “Condone” is tempting because both words appear in policy discussions, but to condone is to accept an offence, which no policy is introduced to do.",
+  };
+
+  BANK["va1-s05"] = {
+    id: "va1-s05", topic: "Vocabulary & Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word closest in meaning to “ephemeral” as used of a public mood.",
+    options: ["widespread", "short-lived", "exaggerated", "unpredictable"],
+    answer: 1,
+    explanation: "Key Concept: The word names a duration, not a distribution or an intensity.\nStep-by-Step Solution: Ephemeral means lasting a very short time, which is the sense in which a mood passes quickly.\nExam Trap: “Unpredictable” is often confused with it because ephemeral things are hard to plan around, but duration and predictability are different properties.",
+  };
+
+  BANK["va1-s06"] = {
+    id: "va1-s06", topic: "Vocabulary & Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "One word for “a person who pretends to have beliefs or abilities they do not possess”:",
+    options: ["pedant", "charlatan", "recluse", "zealot"],
+    answer: 1,
+    explanation: "Key Concept: One-word substitution questions turn on a single defining feature.\nStep-by-Step Solution: A charlatan claims knowledge or skill they lack; the pretence is the defining feature.\nExam Trap: A pedant is over-precise about detail and need not pretend; a zealot is fervent and usually sincere, which is the opposite of the pretence tested here.",
+  };
+
+  BANK["va1-s07"] = {
+    id: "va1-s07", topic: "Vocabulary & Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The two words “affected” and “effected” are most often confused because they:",
+    options: ["mean opposite things in formal writing", "differ in grammatical role: one is usually a verb meaning to influence, the other a verb meaning to bring about", "are pronounced differently but look identical", "belong to different registers, one formal and one informal"],
+    answer: 1,
+    explanation: "Key Concept: Confusables are tested on the rule that separates them.\nStep-by-Step Solution: To affect is to influence; to effect is to bring about, and effect is also the noun for a result. The confusion is grammatical as much as semantic.\nExam Trap: Option 4 is a plausible-sounding distinction that does not exist; both words appear in formal prose.",
+  };
+
+  BANK["va1-s08"] = {
+    id: "va1-s08", topic: "Vocabulary & Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The investigation was ______ after new evidence emerged, and the file reopened within a week.",
+    options: ["called off", "drawn up", "put off", "taken up"],
+    answer: 0,
+    explanation: "Key Concept: The second clause fixes the meaning: the investigation stopped.\nStep-by-Step Solution: To call off is to cancel. The file was reopened a week later, so it must first have been closed.\nExam Trap: “Put off” also means to postpone and is the strongest distractor; postponing leaves the investigation open, so a reopening would not follow.",
+  };
+
+  BANK["va1-s09"] = {
+    id: "va1-s09", topic: "Vocabulary & Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Both members of the panel ______ the chair’s summary, though for entirely different reasons.",
+    options: ["took issue with", "took exception at", "took stock of", "took part in"],
+    answer: 0,
+    explanation: "Key Concept: The clause about different reasons tells you they disagreed, and idiom form decides the rest.\nStep-by-Step Solution: “Take issue with” is the fixed form for disputing something. “Take exception to” is the other idiom that means to object, and it takes “to”, not “at”.\nExam Trap: “Took exception at” is the examiner’s trap: the meaning is right and the preposition is wrong.",
+  };
+
+  BANK["va1-s10"] = {
+    id: "va1-s10", topic: "Vocabulary & Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“The minister’s answer was so ______ that the chair asked him to answer the question he had been asked.”",
+    options: ["circumlocutory", "succinct", "cursory", "obsequious"],
+    answer: 0,
+    explanation: "Key Concept: The consequence clause describes the fault.\nStep-by-Step Solution: Being asked to answer the actual question means the answer went around it, which is what circumlocutory describes.\nExam Trap: “Cursory” suggests haste and is a real criticism of an answer, but a hasty answer is still an answer.",
+  };
+
+  BANK["va1-s11"] = {
+    id: "va1-s11", topic: "Vocabulary & Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“To bell the cat” is used of a plan that:",
+    options: ["is easy to propose but dangerous to carry out", "requires the cooperation of an enemy", "is elegant but expensive", "has already been attempted and failed"],
+    answer: 0,
+    explanation: "Key Concept: The idiom comes from the fable and carries its whole moral.\nStep-by-Step Solution: All the mice agree that a bell should be hung on the cat and none will do it. The plan is agreed and unexecutable because execution is dangerous.\nExam Trap: Option 2 is a detail of the fable, not the idiom’s use, which is about the gap between proposing and doing.",
+  };
+
+  BANK["va1-g01"] = {
+    id: "va1-g01", topic: "Grammar & Usage", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the grammatically correct sentence.",
+    options: ["Neither the professor nor the students was aware that the deadline had been advanced.", "Neither the professor nor the students were aware that the deadline had been advanced.", "Neither the professor or the students were aware that the deadline had been advanced.", "Neither the professor nor the students was being aware that the deadline had been advanced."],
+    answer: 1,
+    explanation: "Key Concept: With “neither … nor” the verb agrees with the nearer subject, here “students”.\nStep-by-Step Solution: The nearer subject is plural, so “were” is correct. The past perfect “had been advanced” is also right, because the change preceded their awareness.\nExam Trap: Option 1 is the commonest slip: agreement with the first subject rather than the nearer one.",
+  };
+
+  BANK["va1-g02"] = {
+    id: "va1-g02", topic: "Grammar & Usage", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Identify the error, if any, in: “Having been postponed twice, the committee finally approved the proposal with the revised figures.”",
+    options: ["“Having been postponed” should be “Having postponed”", "The opening phrase describes the proposal, but the main clause subject is the committee, so it dangles", "“with the revised figures” should be “with revised figures”", "There is no error"],
+    answer: 1,
+    explanation: "Key Concept: A fronted participial phrase attaches to the subject of the main clause.\nStep-by-Step Solution: As written, the committee was postponed twice. What was postponed is the proposal, so the main clause must be recast.\nExam Trap: Option 3 is a real stylistic point but not an error; the definiteness of “the revised figures” is fine once the figures have been mentioned.",
+  };
+
+  BANK["va1-g03"] = {
+    id: "va1-g03", topic: "Grammar & Usage", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Identify the error, if any, in: “The number of applicants for the programme have risen by a fifth, although the quality of the pool has not changed.”",
+    options: ["“The number of applicants” should be “A number of applicants”", "“have risen” should be “has risen”, since the subject is “the number”", "“quality of the pool” should be “quality in the pool”", "There is no error"],
+    answer: 1,
+    explanation: "Key Concept: “The number of” is singular; “a number of” is plural.\nStep-by-Step Solution: The subject is “the number”, which is singular, so the verb is “has risen”. The plural noun after “of” is part of the modifier.\nExam Trap: Option 1 destroys the meaning: “a number of applicants have risen” would describe individuals rising, not a count increasing.",
+  };
+
+  BANK["va1-g04"] = {
+    id: "va1-g04", topic: "Grammar & Usage", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the option that best completes the sentence: “Not until the audit was published ______ the scale of the shortfall.”",
+    options: ["the board understood", "did the board understand", "the board did understand", "understood the board"],
+    answer: 1,
+    explanation: "Key Concept: A negative adverbial at the start of a clause triggers subject-auxiliary inversion.\nStep-by-Step Solution: “Not until … did the board understand …” is the inverted form, and the auxiliary carries the tense.\nExam Trap: Option 3 has the auxiliary but keeps it after the subject, which is not inversion, only emphasis.",
+  };
+
+  BANK["va1-g05"] = {
+    id: "va1-g05", topic: "Grammar & Usage", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Identify the error, if any, in: “The manager insisted that the invoice is paid before the goods leave the warehouse.”",
+    options: ["“insisted” should be “insists”", "“is” should be “be”, because “insisted that” takes the subjunctive here", "“leave” should be “will leave”", "There is no error"],
+    answer: 1,
+    explanation: "Key Concept: After verbs of demanding or insisting on an action, formal English uses the subjunctive.\nStep-by-Step Solution: “insisted that the invoice be paid” is the standard form. The indicative “is” is what the exam tests here.\nExam Trap: Option 3 is wrong: time clauses use the present simple for future events, so “before the goods leave” is correct.",
+  };
+
+  BANK["va1-g06"] = {
+    id: "va1-g06", topic: "Grammar & Usage", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the most appropriate option: “If the panel ______ the evidence more carefully, the error ______ before publication.”",
+    options: ["had examined; would have been caught", "examined; would have been caught", "had examined; would be caught", "examined; would be caught"],
+    answer: 0,
+    explanation: "Key Concept: An unreal past condition takes the past perfect, and its result takes “would have”.\nStep-by-Step Solution: The error was not caught, so both halves are counterfactual in the past: “had examined … would have been caught”.\nExam Trap: Option 2 is the commonest mistake, using the simple past in the condition of an unreal past.",
+  };
+
+  BANK["va1-r01"] = {
+    id: "va1-r01", topic: "Paragraph Completion", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the sentence that best completes the paragraph.\n\n“The museum’s catalogue lists every object it holds, with date, provenance and material. It is an impressive document. What it does not record is the reasoning behind each acquisition: which offer was declined, which donor was placated, which object was bought to fill a gap in a story the curator wanted to tell. ______”",
+    options: ["The catalogue is therefore unreliable as a record of the collection.", "A complete inventory is not the same thing as an account of a collection.", "Museums should publish their acquisition policies in full.", "Provenance is the most difficult thing to establish."],
+    answer: 1,
+    explanation: "Key Concept: The paragraph sets up an inventory accurate about what it holds and silent about why, so the completion must name that distinction rather than propose a remedy.\nStep-by-Step Solution: The contrast is between recording objects and accounting for choices, which is exactly the distinction option 2 draws.\nExam Trap: Option 1 is too strong: the catalogue is not unreliable about what it does record, and the paragraph says it is “impressive”.",
+  };
+
+  BANK["va1-r02"] = {
+    id: "va1-r02", topic: "Paragraph Completion", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the sentence that best completes the paragraph.\n\n“Every organisation claims to value candour, and most punish it. The punishment is rarely formal; it takes the form of a meeting that is not scheduled, a draft that is not circulated, a question that is answered slowly. ______”",
+    options: ["Organisations should therefore ban informal meetings.", "A value that is only ever asserted, and never rewarded, is a decoration rather than a policy.", "Employees who speak up are usually wrong about the facts.", "Formal punishment is the most damaging kind."],
+    answer: 1,
+    explanation: "Key Concept: The paragraph has described a value contradicted by small, informal penalties, so the completion should name what that combination amounts to.\nStep-by-Step Solution: Asserted and never rewarded is decoration, which is the conclusion the examples are building.\nExam Trap: Option 4 contradicts the paragraph’s own emphasis on informal penalties being the effective ones.",
+  };
+
+  BANK["va1-r03"] = {
+    id: "va1-r03", topic: "Verbal Ability", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Four of these five sentences belong together. Which one does not fit?\n\nA. Anecdotes are persuasive because they are concrete.\nB. A single case can make a risk feel real in a way that a rate cannot.\nC. Statistics are collected by institutions with their own interests.\nD. The vividness of one story outweighs a table of a thousand outcomes.\nE. This is why a rare event that is easy to picture is feared more than a common one that is not.",
+    options: ["A", "C", "D", "E"],
+    answer: 1,
+    explanation: "Key Concept: The odd sentence is the one whose subject is different, even where the topic is adjacent.\nStep-by-Step Solution: A, B, D and E are all about vividness and its effect on perception, with E referring back to the mechanism. C is about the reliability of statistics, which is a different argument.\nExam Trap: It is tempting to keep C because it is about evidence, the paragraph’s topic. The test is the sentence’s contribution to this paragraph, not its relevance to the theme.",
+  };
+
+  BANK["va1-r04"] = {
+    id: "va1-r04", topic: "Verbal Ability", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Which of the following best summarises the argument below?\n\n“A firm that cuts costs by reducing maintenance saves money this quarter and borrows against next year. The saving is real and appears in the accounts; the borrowing does not, because the machinery still works. By the time the machinery stops working, the manager who made the decision has been promoted, and the manager who inherits the problem will be blamed for the breakdown. Nothing in the accounting system records the transfer.”",
+    options: ["Maintenance budgets are usually cut too aggressively.", "When a cost is deferred rather than avoided, the accounts can reward the decision and punish its successor.", "Managers are promoted too quickly.", "Machinery should be replaced rather than repaired."],
+    answer: 1,
+    explanation: "Key Concept: A summary must carry the mechanism, not just the subject.\nStep-by-Step Solution: The paragraph’s point is the asymmetry between a saving that appears and a cost that does not, and the incentive that follows from it.\nExam Trap: Options 1 and 3 are judgements the passage illustrates but does not argue; neither captures the accounting mechanism that makes the argument work.",
+  };
+
+  BANK["va1-r05"] = {
+    id: "va1-r05", topic: "Verbal Ability", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the sentence that best completes the paragraph.\n\n“The proposal was rejected for the wrong reason. The committee objected that it was expensive, which it is, and passed a cheaper alternative that achieves less than half as much. ______”",
+    options: ["The proposal was therefore badly designed.", "A correct objection can still produce a worse decision when it is the only one considered.", "The committee should have consulted the finance office.", "Expense is never a valid objection to a proposal."],
+    answer: 1,
+    explanation: "Key Concept: The first sentence tells you the reason was wrong, and the rest shows what the wrongness consists of.\nStep-by-Step Solution: The objection was true and the outcome was worse, which is the distinction the paragraph needs named.\nExam Trap: Option 3 offers a procedural remedy that the paragraph does not point towards, and option 4 overstates: cost is a legitimate objection, just not a sufficient one.",
+  };
+
+  BANK["va1-j1"] = {
+    id: "va1-j1", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. The second is that a forecast is a claim about the world, and claims can be scored.\nB. Two things distinguish a forecast from an opinion.\nC. The first is that it is made in advance, with a date attached.\nD. Organisations that insist on the first and neglect the second are collecting promises.\nE. Scoring is unpopular precisely because it makes the difference visible.\nF. Only the first is routinely insisted upon.",
+    answerText: "BCAFDE",
+    traps: ["ECAFDB", "BCAEDF", "BCDFAE"],
+    explanation: "The trap is DCA (agreeing with an earlier draft): it puts the second distinction before the first, so B’s promised order is reversed.",
+  };
+
+  BANK["va1-j2"] = {
+    id: "va1-j2", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. The text, on this view, is complete before anyone decides whether to act on it.\nB. Drafters often treat a rule’s text as the substance and its enforcement as a matter of will.\nC. Enforcement is therefore not a supplement to a rule; it is part of what the rule means.\nD. That assumption survives because the failures of unenforced rules are dispersed and attributed to individuals.\nE. A rule that is only ever enforced against the careless will be obeyed by the careful and ignored otherwise.\nF. This is why an unenforced rule does more harm than no rule: it teaches that rules are negotiable.",
+    answerText: "BDACEF",
+    traps: ["BFACED", "ADBCEF", "BCADEF"],
+    explanation: "The trap is CEFDAB: it puts the consequence before the reasoning that produces it, leaving B dangling after D.",
+  };
+
+  BANK["va1-j3"] = {
+    id: "va1-j3", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. The result is a literature in which every claim is cautious and no claim is useful.\nB. Reviewers reward conclusions that cannot be attacked.\nC. The incentive is not dishonest and it does not require anyone to intend the outcome.\nD. A hedged conclusion is harder to attack than a bold one.\nE. So the safest strategy for an author is to hedge, regardless of what the evidence supports.\nF. It follows from a series of individually defensible decisions.",
+    answerText: "BDECAF",
+    traps: ["BDFCAE", "DBECAF", "BDEFAC"],
+    explanation: "The trap is BCEDFA: it ends on the mechanism rather than on the outcome the paragraph has been building towards.",
+  };
+
+  BANK["va1-j4"] = {
+    id: "va1-j4", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. This is not a criticism of any particular regime.\nB. Naming it as a decision is the first step towards arguing about it.\nC. Every regulatory regime depends on a line between what it will examine and what it will not.\nD. The point is that the line is a decision, and decisions can be revisited in a way that judgements about relevance rarely are.\nE. The line is usually described as a matter of scientific judgement about relevance.\nF. In practice the boundary is drawn by whichever authority has the power to draw it.",
+    answerText: "CEFADB",
+    traps: ["CEFDAB", "CAFEDB", "CEBADF"],
+    explanation: "The trap is BDAECF: it separates C from the claim it protects, so the disclaimer arrives after the accusation it was meant to soften.",
+  };
+
+  BANK["va1-j5"] = {
+    id: "va1-j5", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. A patient told that a treatment works for most people has been told something true and unhelpful.\nB. The difficulty is not statistical; it is that the useful question and the available answer are different questions.\nC. This is why the most careful clinicians ask for the trial that resembles their patient rather than the largest trial.\nD. Whether it works for this patient depends on which part of the distribution they are in.\nE. Medicine is unusual in how often it must act on that kind of information anyway.\nF. Averages are useful precisely because they discard the distribution.",
+    answerText: "FADEBC",
+    traps: ["FBDEAC", "EADFBC", "FADCBE"],
+    explanation: "The trap is ABDCFE: it puts the remedy before the difficulty it answers, so the paragraph prescribes before it diagnoses.",
+  };
+
+  BANK["va2-a1"] = {
+    id: "va2-a1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author objects to the migration of “resilience” into social policy because the word:",
+    options: ["is too technical for policy use", "carries an idea of success as restoration, which a changed community has not achieved", "was coined by engineers with no interest in communities", "implies that communities cannot change at all"],
+    answer: 1,
+    explanation: "Key Concept: The objection is about what the metaphor smuggles in, and the second paragraph states it.\nStep-by-Step Solution: “The metaphor imports a conservatism nobody argued for: the good outcome is defined as the restoration of what was there before.”\nExam Trap: Option 4 overstates: the author says communities do change, and that the change is often the point.",
+    evidence: "the good outcome is defined as the restoration of what was there before",
+    passage: "The word \"resilience\" has migrated from engineering, where it names the capacity of a material to return to its original shape, into social policy, where it names something the original definition cannot support. A material that returns to its shape has not changed. A community that survives a shock by reorganising itself has changed, and the change is often the point. The metaphor imports a conservatism nobody argued for: the good outcome is defined as the restoration of what was there before.\n\nThe consequence is that resilience, so defined, cannot distinguish between two very different successes. A neighbourhood that recovers from a flood because its residents already knew one another is displaying a strength that predates the flood. A neighbourhood that recovers because it built a mutual-aid network in the aftermath has done something harder, and the network will not show up in any measure that asks only whether the pre-flood level was regained.\n\nPolicy has an interest in the first kind of story, because it is cheaper to praise an existing strength than to fund the building of a new one. It is also, for the same reason, liable to mistake the absence of recovery for a failure of character. If the assumption is that resilient communities recover by themselves, then a community that does not recover is read as deficient, and the question of what it was never given goes unasked.\n\nA more honest use of the word would drop the connotation of return. What matters after a shock is not whether a place gets back to where it was, since where it was may be exactly what left it exposed, but whether it can become something that would survive the next one. That is a different question, it has different answers, and it cannot be answered by a measurement taken before the shock.\n\nNone of this is an argument against the study of resilience. It is an argument against borrowing a word from materials science and then being surprised that it smuggles in a material's idea of success."
+  };
+
+  BANK["va2-a2"] = {
+    id: "va2-a2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The two neighbourhoods are contrasted in order to show that resilience, as usually defined, cannot:",
+    options: ["measure how quickly a community recovers", "distinguish an existing strength from a strength built in response to the shock", "compare communities of different sizes", "account for the role of local government"],
+    answer: 1,
+    explanation: "Key Concept: The contrast names two mechanisms, and the paragraph says what the measure misses.\nStep-by-Step Solution: “the network will not show up in any measure that asks only whether the pre-flood level was regained”, so a measure of return cannot separate predating strength from created strength.\nExam Trap: Option 1 is a real limitation of many measures but not the one this example demonstrates.",
+    evidence: "the network will not show up in any measure that asks only whether the pre-flood level was regained",
+    passage: "The word \"resilience\" has migrated from engineering, where it names the capacity of a material to return to its original shape, into social policy, where it names something the original definition cannot support. A material that returns to its shape has not changed. A community that survives a shock by reorganising itself has changed, and the change is often the point. The metaphor imports a conservatism nobody argued for: the good outcome is defined as the restoration of what was there before.\n\nThe consequence is that resilience, so defined, cannot distinguish between two very different successes. A neighbourhood that recovers from a flood because its residents already knew one another is displaying a strength that predates the flood. A neighbourhood that recovers because it built a mutual-aid network in the aftermath has done something harder, and the network will not show up in any measure that asks only whether the pre-flood level was regained.\n\nPolicy has an interest in the first kind of story, because it is cheaper to praise an existing strength than to fund the building of a new one. It is also, for the same reason, liable to mistake the absence of recovery for a failure of character. If the assumption is that resilient communities recover by themselves, then a community that does not recover is read as deficient, and the question of what it was never given goes unasked.\n\nA more honest use of the word would drop the connotation of return. What matters after a shock is not whether a place gets back to where it was, since where it was may be exactly what left it exposed, but whether it can become something that would survive the next one. That is a different question, it has different answers, and it cannot be answered by a measurement taken before the shock.\n\nNone of this is an argument against the study of resilience. It is an argument against borrowing a word from materials science and then being surprised that it smuggles in a material's idea of success."
+  };
+
+  BANK["va2-a3"] = {
+    id: "va2-a3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“Policy has an interest in the first kind of story” because such stories:",
+    options: ["are easier to verify with data", "allow existing strengths to be praised instead of new ones being funded", "involve fewer residents", "are more common after a flood"],
+    answer: 1,
+    explanation: "Key Concept: The sentence gives the reason immediately after it.\nStep-by-Step Solution: “because it is cheaper to praise an existing strength than to fund the building of a new one”.\nExam Trap: Option 1 is plausible in general and unsupported here; the passage’s reason is about cost, not evidence.",
+  };
+
+  BANK["va2-a4"] = {
+    id: "va2-a4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author argues that the usual use of the word tends to:",
+    options: ["overestimate the resources available to poor communities", "convert a lack of provision into a failure of community character", "ignore the role of infrastructure entirely", "reward communities that recover slowly"],
+    answer: 1,
+    explanation: "Key Concept: Follow the conditional the author builds: if recovery is assumed, non-recovery becomes a defect.\nStep-by-Step Solution: “a community that does not recover is read as deficient, and the question of what it was never given goes unasked”.\nExam Trap: Option 3 is the opposite of the author’s point, which is that provision is precisely what goes unasked.",
+    evidence: "a community that does not recover is read as deficient, and the question of what it was never given goes unasked",
+    passage: "The word \"resilience\" has migrated from engineering, where it names the capacity of a material to return to its original shape, into social policy, where it names something the original definition cannot support. A material that returns to its shape has not changed. A community that survives a shock by reorganising itself has changed, and the change is often the point. The metaphor imports a conservatism nobody argued for: the good outcome is defined as the restoration of what was there before.\n\nThe consequence is that resilience, so defined, cannot distinguish between two very different successes. A neighbourhood that recovers from a flood because its residents already knew one another is displaying a strength that predates the flood. A neighbourhood that recovers because it built a mutual-aid network in the aftermath has done something harder, and the network will not show up in any measure that asks only whether the pre-flood level was regained.\n\nPolicy has an interest in the first kind of story, because it is cheaper to praise an existing strength than to fund the building of a new one. It is also, for the same reason, liable to mistake the absence of recovery for a failure of character. If the assumption is that resilient communities recover by themselves, then a community that does not recover is read as deficient, and the question of what it was never given goes unasked.\n\nA more honest use of the word would drop the connotation of return. What matters after a shock is not whether a place gets back to where it was, since where it was may be exactly what left it exposed, but whether it can become something that would survive the next one. That is a different question, it has different answers, and it cannot be answered by a measurement taken before the shock.\n\nNone of this is an argument against the study of resilience. It is an argument against borrowing a word from materials science and then being surprised that it smuggles in a material's idea of success."
+  };
+
+  BANK["va2-a5"] = {
+    id: "va2-a5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Which of the following would the author most likely accept as a good measure of recovery?",
+    options: ["The speed with which pre-shock conditions are re-established.", "Whether the community can now withstand a shock of the same kind.", "The number of residents who remained in the area throughout.", "The amount of external aid received after the shock."],
+    answer: 1,
+    explanation: "Key Concept: The final substantive paragraph names the question the author prefers.\nStep-by-Step Solution: “whether it can become something that would survive the next one”, explicitly contrasted with getting back to where it was.\nExam Trap: Option 1 is the definition the whole passage is arguing against.",
+  };
+
+  BANK["va2-a6"] = {
+    id: "va2-a6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The final sentence is best read as:",
+    options: ["a rejection of resilience research altogether", "a warning about inheriting a metaphor without examining its assumptions", "a defence of materials science against social scientists", "a prediction that the term will fall out of use"],
+    answer: 1,
+    explanation: "Key Concept: The closing sentence restates the criticism in a compressed form.\nStep-by-Step Solution: “It is an argument against borrowing a word from materials science and then being surprised that it smuggles in a material’s idea of success.”\nExam Trap: Option 1 is ruled out in the same paragraph: “None of this is an argument against the study of resilience.”",
+    evidence: "and then being surprised that it smuggles in a material's idea of success",
+    passage: "The word \"resilience\" has migrated from engineering, where it names the capacity of a material to return to its original shape, into social policy, where it names something the original definition cannot support. A material that returns to its shape has not changed. A community that survives a shock by reorganising itself has changed, and the change is often the point. The metaphor imports a conservatism nobody argued for: the good outcome is defined as the restoration of what was there before.\n\nThe consequence is that resilience, so defined, cannot distinguish between two very different successes. A neighbourhood that recovers from a flood because its residents already knew one another is displaying a strength that predates the flood. A neighbourhood that recovers because it built a mutual-aid network in the aftermath has done something harder, and the network will not show up in any measure that asks only whether the pre-flood level was regained.\n\nPolicy has an interest in the first kind of story, because it is cheaper to praise an existing strength than to fund the building of a new one. It is also, for the same reason, liable to mistake the absence of recovery for a failure of character. If the assumption is that resilient communities recover by themselves, then a community that does not recover is read as deficient, and the question of what it was never given goes unasked.\n\nA more honest use of the word would drop the connotation of return. What matters after a shock is not whether a place gets back to where it was, since where it was may be exactly what left it exposed, but whether it can become something that would survive the next one. That is a different question, it has different answers, and it cannot be answered by a measurement taken before the shock.\n\nNone of this is an argument against the study of resilience. It is an argument against borrowing a word from materials science and then being surprised that it smuggles in a material's idea of success."
+  };
+
+  BANK["va2-b1"] = {
+    id: "va2-b1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author’s central claim is that the two kinds of peer review:",
+    options: ["should be merged into a single process", "answer different questions, one about the present and one about the future", "differ mainly in the seniority of their reviewers", "are equally unreliable"],
+    answer: 1,
+    explanation: "Key Concept: The first paragraph sets out the difference and then names the two questions.\nStep-by-Step Solution: “Reviewing a paper asks whether a claim is supported… Reviewing a proposal asks whether a claim is worth the money required to find out, which is a question about the future.”\nExam Trap: Option 1 is the opposite of the author’s conclusion, which is to separate rather than merge.",
+    evidence: "which is a question about the future and cannot be settled by evidence that does not yet exist",
+    passage: "The peer review of a scientific paper and the peer review of a grant application are usually discussed as the same institution. They share a name, a vocabulary and a pool of reviewers, and they do opposite kinds of work. Reviewing a paper asks whether a claim is supported by the evidence presented. Reviewing a proposal asks whether a claim is worth the money required to find out, which is a question about the future and cannot be settled by evidence that does not yet exist.\n\nThe confusion has costs. A proposal is judged by panels who must imagine the result, and imagination is governed by familiarity: a project that resembles work the panel already admires is easier to imagine succeeding. This is not bias in the sense of prejudice against individuals. It is a structural preference for the recognisable, and it operates most strongly on the proposals that would be hardest to predict, which are the ones a funder might most want to find.\n\nThe asymmetry runs the other way as well. A paper can be reviewed by anyone competent in its method, and usually is, because the claim is on the page. A proposal can only be reviewed by someone who can form a view about a person's likelihood of doing something they have not done, which means the reviewer is partly assessing the applicant. The two institutions look alike and are asking different questions about different objects.\n\nReform proposals usually try to fix this by changing the reviewers, on the theory that a more diverse panel will imagine more broadly. That helps at the margin. It does not touch the deeper problem, which is that a decision about a future is being made with the apparatus of a decision about a present, and no panel composition changes the apparatus.\n\nThe more promising direction is to separate the two functions rather than to improve the mixture: judge the track record where a track record exists, and judge the proposal on whether its plan could produce a decisive answer, including if that answer is negative. The second is a technical question and can be reviewed as one. It is the first that has been smuggled in, unexamined, under the heading of scientific merit."
+  };
+
+  BANK["va2-b2"] = {
+    id: "va2-b2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“Imagination is governed by familiarity” is used to explain why panels:",
+    options: ["prefer applications from people they know personally", "find recognisable proposals easier to imagine succeeding", "cannot read technical proposals at all", "fund too many projects at once"],
+    answer: 1,
+    explanation: "Key Concept: The claim about familiarity is followed at once by its effect.\nStep-by-Step Solution: “a project that resembles work the panel already admires is easier to imagine succeeding”.\nExam Trap: Option 1 converts a structural preference into personal favouritism, which the author explicitly distinguishes: “not bias in the sense of prejudice against individuals”.",
+  };
+
+  BANK["va2-b3"] = {
+    id: "va2-b3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author says the asymmetry “runs the other way as well” to point out that:",
+    options: ["papers are harder to review than proposals", "a proposal reviewer is inevitably making some assessment of the applicant", "funders should not ask for track records", "papers are usually reviewed by friends of the authors"],
+    answer: 1,
+    explanation: "Key Concept: The paragraph explains what a proposal reviewer must do that a paper reviewer need not.\nStep-by-Step Solution: “the reviewer is partly assessing the applicant”, because the question is about someone’s likelihood of doing something they have not yet done.\nExam Trap: Option 1 reverses the point: the paragraph opens by saying a paper can be reviewed by anyone competent in its method.",
+  };
+
+  BANK["va2-b4"] = {
+    id: "va2-b4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author’s view of “changing the reviewers” is that it:",
+    options: ["would solve the problem if panels were large enough", "helps a little but leaves the underlying apparatus untouched", "is the most important reform available", "would make review less reliable"],
+    answer: 1,
+    explanation: "Key Concept: Concessions in this passage are carefully bounded.\nStep-by-Step Solution: “That helps at the margin. It does not touch the deeper problem, which is that a decision about a future is being made with the apparatus of a decision about a present.”\nExam Trap: Option 3 reads the concession as endorsement, which the next sentence cancels.",
+    evidence: "It does not touch the deeper problem, which is that a decision about a future is being made with the apparatus of a decision about a present",
+    passage: "The peer review of a scientific paper and the peer review of a grant application are usually discussed as the same institution. They share a name, a vocabulary and a pool of reviewers, and they do opposite kinds of work. Reviewing a paper asks whether a claim is supported by the evidence presented. Reviewing a proposal asks whether a claim is worth the money required to find out, which is a question about the future and cannot be settled by evidence that does not yet exist.\n\nThe confusion has costs. A proposal is judged by panels who must imagine the result, and imagination is governed by familiarity: a project that resembles work the panel already admires is easier to imagine succeeding. This is not bias in the sense of prejudice against individuals. It is a structural preference for the recognisable, and it operates most strongly on the proposals that would be hardest to predict, which are the ones a funder might most want to find.\n\nThe asymmetry runs the other way as well. A paper can be reviewed by anyone competent in its method, and usually is, because the claim is on the page. A proposal can only be reviewed by someone who can form a view about a person's likelihood of doing something they have not done, which means the reviewer is partly assessing the applicant. The two institutions look alike and are asking different questions about different objects.\n\nReform proposals usually try to fix this by changing the reviewers, on the theory that a more diverse panel will imagine more broadly. That helps at the margin. It does not touch the deeper problem, which is that a decision about a future is being made with the apparatus of a decision about a present, and no panel composition changes the apparatus.\n\nThe more promising direction is to separate the two functions rather than to improve the mixture: judge the track record where a track record exists, and judge the proposal on whether its plan could produce a decisive answer, including if that answer is negative. The second is a technical question and can be reviewed as one. It is the first that has been smuggled in, unexamined, under the heading of scientific merit."
+  };
+
+  BANK["va2-b5"] = {
+    id: "va2-b5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author proposes judging a proposal “on whether its plan could produce a decisive answer”, which includes:",
+    options: ["a guarantee that the project will succeed", "the possibility that the answer turns out negative", "a cost-benefit analysis of the institution", "evidence that the applicant has published recently"],
+    answer: 1,
+    explanation: "Key Concept: The qualification is inside the sentence the author proposes.\nStep-by-Step Solution: “whether its plan could produce a decisive answer, including if that answer is negative”.\nExam Trap: Option 1 substitutes the project’s success for the plan’s informativeness, which is what the author wants to replace.",
+  };
+
+  BANK["va2-b6"] = {
+    id: "va2-b6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The phrase “smuggled in, unexamined, under the heading of scientific merit” suggests that:",
+    options: ["applicants conceal their track records", "judgements about people enter proposal review without being acknowledged as such", "scientific merit has no meaning", "panels are dishonest about their criteria"],
+    answer: 1,
+    explanation: "Key Concept: The phrase describes an unnoticed substitution, not a deception.\nStep-by-Step Solution: The paragraph distinguishes the two functions and says it is “the first that has been smuggled in” — the track-record judgement, operating under the other name.\nExam Trap: Option 4 turns an unexamined practice into deliberate concealment, which the passage does not allege.",
+  };
+
+  BANK["va2-c1"] = {
+    id: "va2-c1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author’s main criticism of writing about the simple life is that it:",
+    options: ["advocates poverty", "presents a redistribution of effort as a reduction in activity", "is written only by wealthy people", "ignores the environmental costs of consumption"],
+    answer: 1,
+    explanation: "Key Concept: The passage repeatedly reframes simplicity as a different allocation of work.\nStep-by-Step Solution: “A household that grows its own food, repairs its own tools and mends its own clothes is not living simply in the sense of doing less”, and later “not a return to less, but a different distribution of effort”.\nExam Trap: Option 3 is the ad hominem version of the author’s point; the criticism offered is structural, not about the writers’ income.",
+  };
+
+  BANK["va2-c2"] = {
+    id: "va2-c2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The observation that the hours are “frequently the hours of women” is used to show that:",
+    options: ["men are more likely to write about simplicity", "the costs of a simpler life fall unevenly, which the vocabulary conceals", "households should divide labour equally", "simplicity is impossible in cities"],
+    answer: 1,
+    explanation: "Key Concept: The observation is introduced as a cost, and the paragraph ends by naming what it is a cost of.\nStep-by-Step Solution: “The hours are frequently the hours of women, which is a fact the literature has been slow to notice and slower to count.” It is an incidence of cost.\nExam Trap: Option 3 is a policy conclusion the author does not draw; the observation is about accounting, not prescription.",
+  };
+
+  BANK["va2-c3"] = {
+    id: "va2-c3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The argument about the sewing-machine repairer is intended to establish that:",
+    options: ["self-sufficiency requires expensive tools", "specialist skill is a product of the division of labour that simplicity would strand", "craft knowledge is no longer worth preserving", "repair is more valuable than manufacture"],
+    answer: 1,
+    explanation: "Key Concept: The example is followed by the claim it supports.\nStep-by-Step Solution: “they are living inside a division of labour that made their skill possible… Simplicity at scale would not preserve that skill, it would strand it.”\nExam Trap: Option 1 takes the machine as the subject when the passage’s subject is the skill that maintains it.",
+  };
+
+  BANK["va2-c4"] = {
+    id: "va2-c4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author says the critique of excess is “not wrong” in order to:",
+    options: ["endorse its policy proposals", "separate the diagnosis, which is valuable, from the alternative proposed, which is under-argued", "suggest that its writers are insincere", "show that consumption cannot be reduced"],
+    answer: 1,
+    explanation: "Key Concept: Grants are usually followed by a restriction of what they support.\nStep-by-Step Solution: “the writers who name them are doing something valuable. The point is narrower: the alternative they propose is not a return to less…”\nExam Trap: Option 3 contradicts the passage, which says the writers are “doing something valuable”.",
+  };
+
+  BANK["va2-c5"] = {
+    id: "va2-c5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Which of the following would the author consider a serious defence of the simple life?",
+    options: ["An account of the pleasure of owning fewer objects.", "An account of who performs the added labour and what specialist knowledge is lost.", "A proof that consumption does not increase welfare.", "A history of the movement’s most influential writers."],
+    answer: 1,
+    explanation: "Key Concept: The final paragraph states what such a defence would have to do.\nStep-by-Step Solution: “A serious defence of the simple life would have to say who does the work it requires, and what is lost when the specialist is dispensed with.”\nExam Trap: Option 1 is the register the author finds agreeable but insufficient.",
+  };
+
+  BANK["va2-c6"] = {
+    id: "va2-c6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“A less attractive essay and a more useful one” implies that:",
+    options: ["useful writing is usually badly written", "the attractive form of this genre depends on leaving its costs out", "the author intends to write such an essay", "moral writing should avoid all persuasion"],
+    answer: 1,
+    explanation: "Key Concept: The comparative is doing an argumentative job, not a stylistic one.\nStep-by-Step Solution: The preceding sentence asks for an accounting of costs, and the closing line says that accounting would spoil the appeal — which locates the appeal in the omission.\nExam Trap: Option 1 generalises beyond the passage, which contrasts two forms of one genre rather than making a claim about writing at large.",
+    evidence: "A serious defence of the simple life would have to say who does the work it requires, and what is lost when the specialist is dispensed with.",
+    passage: "The desire for a simpler life is one of the oldest themes in moral writing and one of the least examined. It is usually presented as a rejection of excess, and it is usually expressed by someone whose livelihood does not depend on the excess being sold. This is not hypocrisy, but it is a position, and the position has consequences that the writing rarely follows through.\n\nConsider what simplicity requires. A household that grows its own food, repairs its own tools and mends its own clothes is not living simply in the sense of doing less; it is performing, itself, a great deal of work that a division of labour performs elsewhere. The simplicity is real in the sense that fewer transactions occur, and it is paid for in hours. The hours are frequently the hours of women, which is a fact the literature has been slow to notice and slower to count.\n\nThere is a second cost, less discussed. A society organised around self-sufficiency has less use for the specialist, and the specialist is where much of the accumulated knowledge of a craft lives. The person who can repair a sewing machine is not living simply; they are living inside a division of labour that made their skill possible. Simplicity at scale would not preserve that skill, it would strand it.\n\nNone of this makes the critique of excess wrong. Consumption that produces no welfare, work that exists to justify a salary, and the conversion of every hour into a transaction are real losses, and the writers who name them are doing something valuable. The point is narrower: the alternative they propose is not a return to less, but a different distribution of effort, and its costs fall unevenly in ways that the moral vocabulary of simplicity is designed to make invisible.\n\nA serious defence of the simple life would have to say who does the work it requires, and what is lost when the specialist is dispensed with. It would be a less attractive essay and a more useful one."
+  };
+
+  BANK["va2-s01"] = {
+    id: "va2-s01", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word closest in meaning to OBDURATE:",
+    options: ["stubborn", "obsolete", "overbearing", "hesitant"],
+    answer: 0,
+    explanation: "Key Concept: OBDURATE means refusing to change one’s opinion or course.\nStep-by-Step Solution: “Stubborn” captures the refusal to yield. The root is the Latin obdurare, to harden.\nExam Trap: “Overbearing” is about manner, not about refusing to be moved.",
+  };
+
+  BANK["va2-s02"] = {
+    id: "va2-s02", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word closest in meaning to LACONIC:",
+    options: ["verbose", "terse", "lenient", "mournful"],
+    answer: 1,
+    explanation: "Key Concept: Laconic means using very few words, from Laconia, the region of Sparta.\nStep-by-Step Solution: “Terse” is the nearest match.\nExam Trap: “Lenient” is a false friend in sound, not in meaning. “Verbose” is the exact antonym.",
+  };
+
+  BANK["va2-s03"] = {
+    id: "va2-s03", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word most nearly opposite to EBULLIENT:",
+    options: ["exuberant", "subdued", "bubbling", "spontaneous"],
+    answer: 1,
+    explanation: "Key Concept: Ebullient means overflowing with enthusiasm.\nStep-by-Step Solution: The opposite is low in energy and expression, so “subdued”.\nExam Trap: Options 1 and 3 are near-synonyms, not opposites. Read whether the stem asks for the opposite.",
+  };
+
+  BANK["va2-s04"] = {
+    id: "va2-s04", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The word PUSILLANIMOUS would most likely describe someone who:",
+    options: ["takes bold risks without calculation", "avoids conflict out of fear", "is generous with money", "argues in bad faith"],
+    answer: 1,
+    explanation: "Key Concept: Pusillanimous means showing a lack of courage.\nStep-by-Step Solution: The root animus, spirit, plus pusillus, very small: small-spirited. Option 2 fits.\nExam Trap: “Arguments in bad faith” describes dishonesty; the word describes timidity.",
+  };
+
+  BANK["va2-s05"] = {
+    id: "va2-s05", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "In “his apology was merely a sop to the committee”, SOP means:",
+    options: ["a detailed account", "a token gesture meant to pacify", "a refusal", "a legal admission"],
+    answer: 1,
+    explanation: "Key Concept: A sop is something given to quiet someone rather than to address a complaint.\nStep-by-Step Solution: “Merely” signals that the apology is insufficient and offered for effect.\nExam Trap: Option 4 assumes a legal context the sentence does not establish.",
+  };
+
+  BANK["va2-s06"] = {
+    id: "va2-s06", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the sentence in which TENABLE is used correctly:",
+    options: ["The tenable roof leaked after the storm.", "The argument is tenable only if we accept its first premise.", "She tenable the offer within a week.", "His tenable manner put the panel at ease."],
+    answer: 1,
+    explanation: "Key Concept: Tenable means defensible, able to be maintained against objection. It describes positions, not roofs or manners.\nStep-by-Step Solution: Only option 2 gives it a proposition to describe, and the conditional is the kind of thing one says of a position.\nExam Trap: Option 3 treats it as a verb; option 4 as a personality adjective.",
+  };
+
+  BANK["va2-s07"] = {
+    id: "va2-s07", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The word INCHOATE most nearly means:",
+    options: ["half-formed", "chaotic beyond repair", "deliberately obscure", "recently completed"],
+    answer: 0,
+    explanation: "Key Concept: Inchoate means just begun and so not fully formed.\nStep-by-Step Solution: “Half-formed”. The word carries no judgement about repairability.\nExam Trap: “Chaotic beyond repair” imports hopelessness; inchoate describes a stage, not a verdict.",
+  };
+
+  BANK["va2-s08"] = {
+    id: "va2-s08", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The phrase “to take something with a pinch of salt” means to:",
+    options: ["accept it with caution", "add flavour to a claim", "reject it outright", "repeat it carelessly"],
+    answer: 0,
+    explanation: "Key Concept: The idiom urges scepticism about the reliability of what is said, not outright dismissal.\nStep-by-Step Solution: “With caution” captures the reserve.\nExam Trap: Option 3 is stronger than the idiom; you still take it, just not wholly.",
+  };
+
+  BANK["va2-s09"] = {
+    id: "va2-s09", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "In “the committee buried its head in the sand”, the writer suggests the committee:",
+    options: ["acted secretly", "refused to face an obvious problem", "worked very hard", "lost its authority"],
+    answer: 1,
+    explanation: "Key Concept: The idiom is about wilful avoidance.\nStep-by-Step Solution: The image is of refusing to see what is in plain view.\nExam Trap: “Acted secretly” misreads the image as concealment from others rather than from oneself.",
+  };
+
+  BANK["va2-s10"] = {
+    id: "va2-s10", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The expression “to cut corners” most nearly means to:",
+    options: ["save effort by doing something less thoroughly", "shorten a route deliberately", "end an argument abruptly", "reduce costs by negotiating"],
+    answer: 0,
+    explanation: "Key Concept: The idiom carries disapproval: something necessary was skipped.\nStep-by-Step Solution: “Less thoroughly”. Option 2 is the literal sense and misses the censure.\nExam Trap: Option 4 describes a legitimate practice; the idiom is about quality, not price.",
+  };
+
+  BANK["va2-s11"] = {
+    id: "va2-s11", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "In “the report was damning with faint praise”, the praise was:",
+    options: ["sincere but understated", "so weak that it implied criticism", "withheld entirely", "given reluctantly by a rival"],
+    answer: 1,
+    explanation: "Key Concept: To damn with faint praise is to praise so mildly that the mildness itself is the judgement.\nStep-by-Step Solution: The effect is criticism by degree.\nExam Trap: Option 1 takes the praise at face value; the idiom is ironic.",
+  };
+
+  BANK["va2-s12"] = {
+    id: "va2-s12", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“To leave no stone unturned” means to:",
+    options: ["abandon a search", "try every possible means", "make a mess of a task", "overturn a decision"],
+    answer: 1,
+    explanation: "Key Concept: The idiom describes exhaustive effort.\nStep-by-Step Solution: “Every possible means”.\nExam Trap: Option 4 confuses the literal image of an overturned stone with a decision being reversed.",
+  };
+
+  BANK["va2-s13"] = {
+    id: "va2-s13", topic: "Phrasal Verbs", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The meeting was ___ because too few members attended.",
+    options: ["called for", "called off", "called on", "called up"],
+    answer: 1,
+    explanation: "Key Concept: Call off means to cancel.\nStep-by-Step Solution: Too few members means it did not happen, so “called off”.\nExam Trap: “Called for” means demanded or required, and reads plausibly but not with “because too few attended”.",
+  };
+
+  BANK["va2-s14"] = {
+    id: "va2-s14", topic: "Phrasal Verbs", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "She managed to ___ her argument despite the interruptions.",
+    options: ["put across", "put off", "put down", "put up with"],
+    answer: 0,
+    explanation: "Key Concept: Put across means to communicate successfully.\nStep-by-Step Solution: The sentence is about getting an argument understood.\nExam Trap: “Put up with” takes an object of the thing tolerated, and would mean she tolerated her own argument.",
+  };
+
+  BANK["va2-s15"] = {
+    id: "va2-s15", topic: "Phrasal Verbs", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The new evidence ___ the earlier explanation, which no longer held.",
+    options: ["backed up", "broke down", "brought about", "blew over"],
+    answer: 1,
+    explanation: "Key Concept: Break down here means to collapse or fail.\nStep-by-Step Solution: “Which no longer held” tells you the explanation failed.\nExam Trap: “Backed up” reverses the meaning; watch the second clause for the direction of the effect.",
+  };
+
+  BANK["va2-s16"] = {
+    id: "va2-s16", topic: "Phrasal Verbs", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "They had to ___ the plan when the funding fell through.",
+    options: ["carry off", "fall back on", "scale back", "hold out"],
     answer: 2,
-    explanation: "Key Concept: The colon restates the blank in concrete terms, so the illustration defines the word.\nStep-by-Step Solution: Praising in public while recording failure in an appendix is two-faced, which is what duplicitous names.\nExam Trap: \"Discreet\" tempts because the criticism is buried, but discretion is about not attracting attention. It does not describe contradicting oneself in public.",
+    explanation: "Key Concept: Scale back means to reduce in size or ambition.\nStep-by-Step Solution: Losing funding does not end the plan necessarily; it reduces it. “Scale back” fits “had to”.\nExam Trap: “Fall back on” requires an alternative as its object, and none is named.",
   };
 
-  BANK["v1-vocab-q2"] = {
-    id: "v1-vocab-q2", topic: "Vocabulary & Idioms", qtype: "mcq",
+  BANK["va2-s17"] = {
+    id: "va2-s17", topic: "Grammar", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "\"The new rules were introduced to ______ the worst abuses, not to eliminate them.\"",
-    options: ["eradicate", "curb", "condone", "exacerbate"],
+    prompt: "Neither the supervisor nor the assistants ___ willing to sign the report.",
+    options: ["was", "were", "has been", "is"],
     answer: 1,
-    explanation: "Key Concept: The contrast clause, \"not to eliminate them\", fixes the strength of the missing word.\nStep-by-Step Solution: The blank must be weaker than eliminate. To curb is to restrain or limit, which fits the contrast exactly.\nExam Trap: \"Eradicate\" is the word most students reach for because the sentence sounds like a crusade, but the second half rules out total removal.",
+    explanation: "Key Concept: With “neither… nor…”, the verb agrees with the nearer subject.\nStep-by-Step Solution: The nearer subject is “assistants”, plural, so “were”.\nExam Trap: The first noun (“supervisor”) is singular and tempts “was”; proximity, not position, decides.",
   };
 
-  BANK["v1-vocab-q3"] = {
-    id: "v1-vocab-q3", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "To \"cut corners\" most nearly means to:",
-    options: ["reduce expenditure in a visible way", "do something more cheaply or quickly by skipping what is required", "take a shorter route than the one planned", "work quickly but carefully"],
-    answer: 1,
-    explanation: "Key Concept: Idioms are tested for their idiomatic meaning, not their literal one.\nStep-by-Step Solution: Cutting corners is doing a job less thoroughly than it should be done, usually to save time or money, with the implication that something necessary was skipped.\nExam Trap: Option 4 smuggles in \"carefully\", which is the opposite of the idiom's connotation. Option 1 names only one motive for it.",
-  };
-
-  BANK["v1-gram-q1"] = {
-    id: "v1-gram-q1", topic: "Grammar & Usage", qtype: "mcq",
+  BANK["va2-s18"] = {
+    id: "va2-s18", topic: "Grammar", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
     prompt: "Choose the grammatically correct sentence.",
-    options: ["One of the reasons cited for the delay were a shortage of staff.", "One of the reasons cited for the delay was a shortage of staff.", "One of the reason cited for the delay were a shortage of staff.", "One of the reasons cited for the delay are a shortage of staff."],
+    options: ["Walking through the archive, the file was found by me.", "Walking through the archive, I found the file.", "Walking through the archive, the file found me.", "The file, walking through the archive, was found."],
     answer: 1,
-    explanation: "Key Concept: \"One of the\" plus a plural noun takes a singular verb. The verb agrees with \"one\".\nStep-by-Step Solution: The subject is \"one\", so the verb is \"was\". \"Reasons\" is the object of \"of\" and cannot govern the verb.\nExam Trap: Proximity pulls the ear towards \"reasons\", which is why \"were\" feels correct and is not.",
+    explanation: "Key Concept: A participial phrase must attach to the subject that performs the action.\nStep-by-Step Solution: The walker is “I”, so “I” must be the subject of the main clause.\nExam Trap: Option 1 is the classic dangling modifier: it makes the file walk.",
   };
 
-  BANK["v1-gram-q2"] = {
-    id: "v1-gram-q2", topic: "Grammar & Usage", qtype: "mcq",
+  BANK["va2-s19"] = {
+    id: "va2-s19", topic: "Grammar", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Identify the error, if any, in: \"Having read the draft twice, the gaps in the argument were obvious to the reviewer.\"",
-    options: ["\"Having read\" should be \"Having been read\"", "The opening participial phrase has no subject it can attach to, so it dangles", "\"obvious\" should be \"obviously\"", "There is no error"],
+    prompt: "A large number of applications ___ received, and the number of shortlisted candidates ___ small.",
+    options: ["was / were", "were / is", "were / are", "was / is"],
     answer: 1,
-    explanation: "Key Concept: A participial phrase at the start of a sentence describes the subject of the main clause.\nStep-by-Step Solution: The main clause's subject is \"the gaps\", which cannot have read a draft. The intended reader is the reviewer, so the phrase dangles.\nExam Trap: Option 1 fixes nothing and makes the sentence worse. The repair is to name the reviewer as the main subject.",
+    explanation: "Key Concept: “A number of” takes a plural verb; “the number of” takes a singular one.\nStep-by-Step Solution: “A large number of applications were…” and “the number… is small”.\nExam Trap: The two constructions look identical and behave oppositely.",
   };
 
-  BANK["v1-gram-q3"] = {
-    id: "v1-gram-q3", topic: "Grammar & Usage", qtype: "mcq",
+  BANK["va2-s20"] = {
+    id: "va2-s20", topic: "Grammar", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Choose the correct option: \"Neither the students nor the teacher ______ of the change.\"",
-    options: ["were informed", "was informed", "were being informed", "have informed"],
-    answer: 1,
-    explanation: "Key Concept: With \"neither ... nor\", the verb agrees with the nearer subject.\nStep-by-Step Solution: \"The teacher\" is nearer and singular, so the verb is \"was informed\".\nExam Trap: \"Were\" matches the subject mentioned first and sounds natural with a plural nearby, which is precisely the trap.",
-  };
-
-  BANK["v1-cr-q1"] = {
-    id: "v1-cr-q1", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A city introduced late-night bus services on three routes. After a year, complaints about safety at night rose sharply on those routes, and the transport authority concluded that the buses had made the streets less safe.\n\nWhich of the following, if true, most weakens the conclusion?",
-    options: ["The three routes were chosen because they already had the highest footfall.", "Before the buses ran, few people walked those streets at night; more people now do, so more people are present to be victims of crime and to report it.", "Late-night bus services cost the city more than they recovered in fares.", "Complaints about safety rose across the city as a whole."],
-    answer: 1,
-    explanation: "Key Concept: When an outcome rises after an intervention, ask whether the intervention changed what is being counted.\nStep-by-Step Solution: Option 2 supplies a denominator effect. More people out at night means more incidents and more reports without any rise in the danger faced by each person. The conclusion infers a change in safety from a change in complaints.\nExam Trap: Option 4 looks like an alternative cause, but a citywide rise does not explain a sharper rise on these three routes, whereas option 2 explains the rise by the counting itself.",
-  };
-
-  BANK["v1-cr-q2"] = {
-    id: "v1-cr-q2", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A school found that students who joined the debating society scored higher in the final examination than those who did not, and the principal concluded that debating improves examination performance.\n\nThe conclusion depends on which assumption?",
-    options: ["Debating is more demanding than most other school activities.", "Students who chose debating were not, before joining, already the stronger students.", "The examination tests skills that debating also tests.", "Every student was free to join the debating society."],
-    answer: 1,
-    explanation: "Key Concept: A causal conclusion drawn from a self-selected group needs the groups to be otherwise comparable.\nStep-by-Step Solution: If strong students are the ones who join debating, the higher scores were already there and the society merely attracted them. Option 2 rules that out.\nExam Trap: Option 3 proposes a mechanism, but a mechanism is not needed for the inference to hold. The confound in option 2 is what would actually destroy it.",
-  };
-
-  BANK["v1-cr-q3"] = {
-    id: "v1-cr-q3", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A hospital claims its new discharge process is safe because, in the six months since it began, no patient discharged through it has been readmitted within a week.\n\nWhich of the following most seriously undermines the claim?",
-    options: ["The new process is more expensive than the old one.", "Patients discharged early are given a follow-up appointment at which a readmission is not recorded as one.", "Other hospitals use a different discharge process.", "Readmissions in the hospital overall have not fallen."],
-    answer: 1,
-    explanation: "Key Concept: To attack a measure used as evidence, attack how the measure was collected.\nStep-by-Step Solution: The claim rests on a count of zero readmissions. Option 2 explains how a readmission would fail to appear in that count, which breaks the link between the evidence and what it is taken to show.\nExam Trap: Option 4 is compatible with safety. Readmissions overall need not fall for this process to be safe, and it does not explain the zero.",
-  };
-
-  BANK["v1-pj-q1"] = {
-    id: "v1-pj-q1", topic: "Para-jumbles", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. The result is that two careful readers can disagree completely about the same text while both remaining faithful to it.\nB. Interpretation is constrained by the text, but not determined by it.\nC. Constraints of evidence and coherence still rule some readings out.\nD. What remains is a range of defensible readings rather than a single correct one.",
-    options: ["B C D A", "B D C A", "C B A D", "A B C D"],
-    answer: 0,
-    explanation: "B states the thesis: constrained but not determined. C spells out the constraint half. D draws out the non-determination. A states the consequence of D, and \"The result is\" in A promises a conclusion that D supplies.",
-  };
-
-  BANK["v1-pj-q2"] = {
-    id: "v1-pj-q2", topic: "Para-jumbles", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. Yet the map's usefulness depends on exactly that distortion.\nB. No map can show every feature of the ground it represents.\nC. A map that tried to would become as large and as complex as the territory.\nD. Selection is therefore not a flaw in cartography but its method.",
-    options: ["B C A D", "B A C D", "C B A D", "A B C D"],
-    answer: 0,
-    explanation: "B states the limitation. C continues B's \"no map\" with \"a map that tried to\", so it must follow. A turns with \"Yet\" against the implication that distortion is a defect, and D delivers the conclusion that resolves the turn. Putting D anywhere earlier leaves \"Yet\" with nothing to turn against.",
-  };
-
-  BANK["v1-pj-q3"] = {
-    id: "v1-pj-q3", topic: "Para-jumbles", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. Small farmers, meanwhile, absorbed the risk without the capital to do so.\nB. The reform was designed to make agricultural markets more efficient.\nC. Prices became more responsive, which was the stated aim.\nD. Responsiveness and security, it turned out, were not independent.",
-    options: ["B C A D", "B C D A", "C B A D", "B A C D"],
-    answer: 0,
-    explanation: "B names the reform and its aim. C reports the aim being met. A introduces the cost, and \"meanwhile\" signals a parallel development. D delivers the lesson that the responsiveness bought in C came at a price in security, and it needs A to have been stated first.",
-  };
-
-  BANK["v1-pj-q4"] = {
-    id: "v1-pj-q4", topic: "Para-jumbles", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. A prediction that cannot fail is not a prediction.\nB. Forecasters often protect themselves by hedging every claim with a wide range of possibilities.\nC. The practice presents itself as humility.\nD. It is better described as insurance against being wrong.",
-    options: ["B C D A", "B D C A", "C B D A", "A B C D"],
-    answer: 0,
-    explanation: "B introduces the behaviour. C gives the charitable reading of it. D replaces that reading with a less flattering one, and A supplies the general principle that makes D matter. \"It\" in D can only refer back to the practice named in C.",
-  };
-
-  BANK["v1-vocab-q4"] = {
-    id: "v1-vocab-q4", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"The minister's apology was so ______ that even his supporters could not tell what he was apologising for.\"",
-    options: ["candid", "circumlocutory", "abject", "tardy"],
-    answer: 1,
-    explanation: "Key Concept: The clause after \"that\" explains the blank: nobody could tell what he meant.\nStep-by-Step Solution: Circumlocutory speech talks around the point instead of stating it, which is exactly why the subject of the apology is unclear.\nExam Trap: \"Candid\" is the opposite, and \"abject\" names the depth of an apology, not its clarity.",
-  };
-
-  BANK["v1-vocab-q5"] = {
-    id: "v1-vocab-q5", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A \"pyrrhic victory\" is one that:",
-    options: ["is won without any opposition", "costs the winner so much that it is barely a gain", "is reversed by a higher authority", "is won by a narrow but comfortable margin"],
-    answer: 1,
-    explanation: "Key Concept: This idiom names a win whose cost destroys its value.\nStep-by-Step Solution: It comes from Pyrrhus, whose victories against Rome cost him more men than he could replace. The cost, not the margin, is what makes it pyrrhic.\nExam Trap: Option 4 tempts because narrowness feels related, but a narrow win that leaves the winner strong is simply a narrow win.",
-  };
-
-  BANK["v1-vocab-q6"] = {
-    id: "v1-vocab-q6", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "In the sentence \"The report's conclusions were studiously vague\", the word \"studiously\" suggests that the vagueness was:",
-    options: ["accidental", "deliberate", "unavoidable", "uncharacteristic"],
-    answer: 1,
-    explanation: "Key Concept: An adverb of manner can carry the author's judgement about intent.\nStep-by-Step Solution: Studiously means with careful attention, so applying it to vagueness implies care was taken to stay vague, which points to intent.\nExam Trap: \"Unavoidable\" reads the sentence as a defence of the report, but studiously is a criticism, not an excuse.",
-  };
-
-  BANK["v1-gram-q4"] = {
-    id: "v1-gram-q4", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Choose the most appropriate option: \"The data collected in the first phase ______ incomplete, and the team ______ since revised its method.\"",
-    options: ["were; has", "was; have", "were; have", "was; has"],
-    answer: 0,
-    explanation: "Key Concept: Two clauses, two verbs, and the number of each subject has to be settled separately.\nStep-by-Step Solution: \"Data\" is a plural in careful formal usage, so \"were\" is correct in the first clause. \"The team\" acts as a single body revising its method, so the singular \"has\" is correct in the second.\nExam Trap: Option 4 is the common slip: it treats data as singular and then gets the team right, mixing one convention with another. Consistency of register matters more than either choice alone.",
-  };
-
-  BANK["v1-cr-q4"] = {
-    id: "v1-cr-q4", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A library found that footfall rose by 40 per cent in the year after it installed coffee machines, and concluded that the machines were responsible.\n\nWhich of the following, if true, most weakens the conclusion?",
-    options: ["The machines cost more to run than the coffee they sold recovered.", "In the same year the library extended its opening hours to include evenings for the first time.", "Surveys show that visitors enjoy having coffee available.", "Footfall at libraries nationally rose by 5 per cent that year."],
-    answer: 1,
-    explanation: "Key Concept: When two changes are introduced at once, the effect cannot be credited to one of them.\nStep-by-Step Solution: Evening opening is a plausible and larger cause of extra visits, and it arrived in the same period. The conclusion attributes the whole rise to the machines without ruling this out.\nExam Trap: Option 4 is the classic distractor because it offers a rival explanation, but a 5 per cent national rise leaves most of a 40 per cent local rise unexplained, whereas option 2 gives a direct local cause.",
-  };
-
-  BANK["v2-p1-q1"] = {
-    id: "v2-p1-q1", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author argues that what changed about repair was:",
-    options: ["that objects became harder to mend", "that replacement became cheap enough to redefine what counts as sensible", "that people lost the patience to wait for repairs", "that spare parts stopped being manufactured"],
-    answer: 1,
-    explanation: "Key Concept: The first paragraph sets up a change and then explicitly corrects the obvious account of it.\nStep-by-Step Solution: \"What changed was not that things became harder to repair but that they became cheaper to replace\", and the cheaper replacement \"quietly redefines the sensible thing to do\".\nExam Trap: Option 3 is a plausible story about attitudes, but the passage locates the change in relative cost, not in patience.",
-    evidence: "What changed was not that things became harder to repair but that they became cheaper to replace, and a cheaper replacement quietly redefines the sensible thing to do.",
-    passage: "Repair was once the default. Clothes were mended, radios were fixed, and a broken object was a problem to be solved rather than a decision to be taken. What changed was not that things became harder to repair but that they became cheaper to replace, and a cheaper replacement quietly redefines the sensible thing to do.\n\nThe economic case for this is real and is usually made honestly. A repair business needs skilled labour, spare parts and a customer willing to wait. A replacement needs a factory, a lorry and a payment. Where labour is expensive and goods are cheap, replacement wins on almost every measure a firm is asked to report.\n\nWhat those measures leave out is that repair is a skill as well as a service. Someone who repairs a thing learns how it works, and that knowledge spreads: the neighbour who is asked to look, the child who watches. A society that replaces instead does not merely lose the repaired object; it loses the population of people who could have repaired it, and that loss is invisible in every account that records only transactions.\n\nThis is why the current enthusiasm for repair is so often frustrated. Subsidies for repair shops treat the problem as one of price, when the price was only ever the visible part. A subsidy can pay for a repair, but it cannot reconstitute a competence that has already gone, and a generation that has never opened a device cannot be hired at any wage the subsidy will bear.\n\nThe honest conclusion is uncomfortable for both sides. The cheap-replacement economy delivers real benefits to people who could not otherwise afford the goods, and it does so by spending down a stock of skill that no one is accounting for. Naming that stock is the first step towards deciding how much of it we are willing to spend."
-  };
-
-  BANK["v2-p1-q2"] = {
-    id: "v2-p1-q2", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The \"stock of skill\" the author refers to is best understood as:",
-    options: ["the number of qualified repair technicians currently employed", "the accumulated competence of people who can repair things, held by a society rather than a firm", "the inventory of spare parts kept by manufacturers", "the money saved by not paying for repairs"],
-    answer: 1,
-    explanation: "Key Concept: The phrase's meaning is built by the paragraph that introduces it.\nStep-by-Step Solution: \"A society that replaces instead does not merely lose the repaired object; it loses the population of people who could have repaired it.\" The stock is that population and its knowledge, and it is \"spent down\" without being counted.\nExam Trap: Option 1 narrows the idea to paid employment, but the passage counts the neighbour and the watching child, who are not technicians.",
-    evidence: "it loses the population of people who could have repaired it",
-    passage: "Repair was once the default. Clothes were mended, radios were fixed, and a broken object was a problem to be solved rather than a decision to be taken. What changed was not that things became harder to repair but that they became cheaper to replace, and a cheaper replacement quietly redefines the sensible thing to do.\n\nThe economic case for this is real and is usually made honestly. A repair business needs skilled labour, spare parts and a customer willing to wait. A replacement needs a factory, a lorry and a payment. Where labour is expensive and goods are cheap, replacement wins on almost every measure a firm is asked to report.\n\nWhat those measures leave out is that repair is a skill as well as a service. Someone who repairs a thing learns how it works, and that knowledge spreads: the neighbour who is asked to look, the child who watches. A society that replaces instead does not merely lose the repaired object; it loses the population of people who could have repaired it, and that loss is invisible in every account that records only transactions.\n\nThis is why the current enthusiasm for repair is so often frustrated. Subsidies for repair shops treat the problem as one of price, when the price was only ever the visible part. A subsidy can pay for a repair, but it cannot reconstitute a competence that has already gone, and a generation that has never opened a device cannot be hired at any wage the subsidy will bear.\n\nThe honest conclusion is uncomfortable for both sides. The cheap-replacement economy delivers real benefits to people who could not otherwise afford the goods, and it does so by spending down a stock of skill that no one is accounting for. Naming that stock is the first step towards deciding how much of it we are willing to spend."
-  };
-
-  BANK["v2-p1-q3"] = {
-    id: "v2-p1-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author's view of repair subsidies is that they:",
-    options: ["are the most effective policy available", "misdiagnose the problem as one of price and cannot restore a lost competence", "are too expensive to be worth considering", "should be replaced by taxes on replacement goods"],
-    answer: 1,
-    explanation: "Key Concept: The criticism of a policy names both the mistake and the limit.\nStep-by-Step Solution: Subsidies \"treat the problem as one of price, when the price was only ever the visible part\", and \"a subsidy can pay for a repair, but it cannot reconstitute a competence that has already gone\".\nExam Trap: Option 3 imputes a cost objection the passage never makes. The objection is to what the subsidy can and cannot buy, not to its expense.",
-    evidence: "A subsidy can pay for a repair, but it cannot reconstitute a competence that has already gone",
-    passage: "Repair was once the default. Clothes were mended, radios were fixed, and a broken object was a problem to be solved rather than a decision to be taken. What changed was not that things became harder to repair but that they became cheaper to replace, and a cheaper replacement quietly redefines the sensible thing to do.\n\nThe economic case for this is real and is usually made honestly. A repair business needs skilled labour, spare parts and a customer willing to wait. A replacement needs a factory, a lorry and a payment. Where labour is expensive and goods are cheap, replacement wins on almost every measure a firm is asked to report.\n\nWhat those measures leave out is that repair is a skill as well as a service. Someone who repairs a thing learns how it works, and that knowledge spreads: the neighbour who is asked to look, the child who watches. A society that replaces instead does not merely lose the repaired object; it loses the population of people who could have repaired it, and that loss is invisible in every account that records only transactions.\n\nThis is why the current enthusiasm for repair is so often frustrated. Subsidies for repair shops treat the problem as one of price, when the price was only ever the visible part. A subsidy can pay for a repair, but it cannot reconstitute a competence that has already gone, and a generation that has never opened a device cannot be hired at any wage the subsidy will bear.\n\nThe honest conclusion is uncomfortable for both sides. The cheap-replacement economy delivers real benefits to people who could not otherwise afford the goods, and it does so by spending down a stock of skill that no one is accounting for. Naming that stock is the first step towards deciding how much of it we are willing to spend."
-  };
-
-  BANK["v2-p1-q4"] = {
-    id: "v2-p1-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The final paragraph is best described as:",
-    options: ["a call to abandon cheap goods", "a balanced statement of costs and benefits that asks for the hidden cost to be accounted for", "a defence of manufacturers' pricing decisions", "a prediction that repair will return on its own"],
-    answer: 1,
-    explanation: "Key Concept: Note the structure of the last paragraph before judging its tone.\nStep-by-Step Solution: It concedes that cheap replacement delivers \"real benefits to people who could not otherwise afford the goods\" and then says this happens \"by spending down a stock of skill that no one is accounting for\", before asking that the stock be named.\nExam Trap: Option 1 is stronger than the text, which grants the benefits; option 3 ignores the criticism.",
-    evidence: "it does so by spending down a stock of skill that no one is accounting for",
-    passage: "Repair was once the default. Clothes were mended, radios were fixed, and a broken object was a problem to be solved rather than a decision to be taken. What changed was not that things became harder to repair but that they became cheaper to replace, and a cheaper replacement quietly redefines the sensible thing to do.\n\nThe economic case for this is real and is usually made honestly. A repair business needs skilled labour, spare parts and a customer willing to wait. A replacement needs a factory, a lorry and a payment. Where labour is expensive and goods are cheap, replacement wins on almost every measure a firm is asked to report.\n\nWhat those measures leave out is that repair is a skill as well as a service. Someone who repairs a thing learns how it works, and that knowledge spreads: the neighbour who is asked to look, the child who watches. A society that replaces instead does not merely lose the repaired object; it loses the population of people who could have repaired it, and that loss is invisible in every account that records only transactions.\n\nThis is why the current enthusiasm for repair is so often frustrated. Subsidies for repair shops treat the problem as one of price, when the price was only ever the visible part. A subsidy can pay for a repair, but it cannot reconstitute a competence that has already gone, and a generation that has never opened a device cannot be hired at any wage the subsidy will bear.\n\nThe honest conclusion is uncomfortable for both sides. The cheap-replacement economy delivers real benefits to people who could not otherwise afford the goods, and it does so by spending down a stock of skill that no one is accounting for. Naming that stock is the first step towards deciding how much of it we are willing to spend."
-  };
-
-  BANK["v2-p2-q1"] = {
-    id: "v2-p2-q1", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The central claim of the passage is that eyewitness confidence:",
-    options: ["is a reliable but frequently ignored signal", "is a feeling about a memory rather than a measurement of its accuracy", "is entirely unrelated to whether a witness is telling the truth", "can be trained to track accuracy closely"],
-    answer: 1,
-    explanation: "Key Concept: The claim is stated in the middle paragraph and prepared for in the second.\nStep-by-Step Solution: \"Confidence is a feeling about a memory, not a measurement of it, and a feeling can be moved by a conversation.\"\nExam Trap: Option 3 goes further than the text. The author says the relationship is \"weaker than intuition suggests\", not that confidence tells us nothing about honesty.",
-    evidence: "Confidence is a feeling about a memory, not a measurement of it, and a feeling can be moved by a conversation.",
-    passage: "Courts have long treated eyewitness confidence as a rough guide to eyewitness accuracy, and juries respond to it. A witness who says 'I am certain' is believed more than one who says 'I think so'. The trouble is that the two are not the same quantity, and the relationship between them is weaker than intuition suggests.\n\nMemory is not a recording that is played back. It is reconstructed, and the reconstruction is sensitive to what happened after the event. A witness asked to pick a suspect from a line-up in which all the faces resemble one another may leave with a strengthened memory of a face they had barely registered. The confidence that follows is genuine; the accuracy it implies is not.\n\nThe experiments that established this are simple and have been replicated many times. Participants watch a staged event, then some are given confirming feedback, and the feedback alone raises their confidence without improving their identification. Confidence is a feeling about a memory, not a measurement of it, and a feeling can be moved by a conversation.\n\nNone of this means eyewitnesses should be ignored. It means confidence should not be collected the way it usually is. A witness who gives a confidence rating immediately, before any conversation with police or other witnesses, is telling us something; a witness who gives a high rating after learning that a line-up contained a suspect has told us something about the conversation.\n\nThe practical remedy is procedural rather than psychological. Take the rating early, record it, and stop treating a confident witness as a solved case. The point is not to distrust memory, which would make courts impossible. It is to stop asking memory to answer a question it was never built to answer."
-  };
-
-  BANK["v2-p2-q2"] = {
-    id: "v2-p2-q2", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The line-up example is used to show that:",
-    options: ["line-ups should be abolished", "the procedure itself can strengthen a memory that was weak", "witnesses are usually dishonest about what they saw", "all faces in a line-up are indistinguishable"],
-    answer: 1,
-    explanation: "Key Concept: An example illustrates the mechanism named just before it.\nStep-by-Step Solution: \"A witness asked to pick a suspect from a line-up in which all the faces resemble one another may leave with a strengthened memory of a face they had barely registered.\" The procedure, not the witness, produces the change.\nExam Trap: Option 3 turns a claim about memory into a claim about honesty, which the passage never makes.",
-    evidence: "may leave with a strengthened memory of a face they had barely registered",
-    passage: "Courts have long treated eyewitness confidence as a rough guide to eyewitness accuracy, and juries respond to it. A witness who says 'I am certain' is believed more than one who says 'I think so'. The trouble is that the two are not the same quantity, and the relationship between them is weaker than intuition suggests.\n\nMemory is not a recording that is played back. It is reconstructed, and the reconstruction is sensitive to what happened after the event. A witness asked to pick a suspect from a line-up in which all the faces resemble one another may leave with a strengthened memory of a face they had barely registered. The confidence that follows is genuine; the accuracy it implies is not.\n\nThe experiments that established this are simple and have been replicated many times. Participants watch a staged event, then some are given confirming feedback, and the feedback alone raises their confidence without improving their identification. Confidence is a feeling about a memory, not a measurement of it, and a feeling can be moved by a conversation.\n\nNone of this means eyewitnesses should be ignored. It means confidence should not be collected the way it usually is. A witness who gives a confidence rating immediately, before any conversation with police or other witnesses, is telling us something; a witness who gives a high rating after learning that a line-up contained a suspect has told us something about the conversation.\n\nThe practical remedy is procedural rather than psychological. Take the rating early, record it, and stop treating a confident witness as a solved case. The point is not to distrust memory, which would make courts impossible. It is to stop asking memory to answer a question it was never built to answer."
-  };
-
-  BANK["v2-p2-q3"] = {
-    id: "v2-p2-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author's proposed remedy focuses on:",
-    options: ["the psychology of individual witnesses", "the procedure by which confidence is collected and recorded", "the training of defence lawyers", "the abolition of jury trials"],
-    answer: 1,
-    explanation: "Key Concept: Follow the author's own label for the remedy.\nStep-by-Step Solution: \"The practical remedy is procedural rather than psychological. Take the rating early, record it, and stop treating a confident witness as a solved case.\"\nExam Trap: Option 1 is exactly what the author rules out with the phrase \"rather than psychological\".",
-    evidence: "The practical remedy is procedural rather than psychological.",
-    passage: "Courts have long treated eyewitness confidence as a rough guide to eyewitness accuracy, and juries respond to it. A witness who says 'I am certain' is believed more than one who says 'I think so'. The trouble is that the two are not the same quantity, and the relationship between them is weaker than intuition suggests.\n\nMemory is not a recording that is played back. It is reconstructed, and the reconstruction is sensitive to what happened after the event. A witness asked to pick a suspect from a line-up in which all the faces resemble one another may leave with a strengthened memory of a face they had barely registered. The confidence that follows is genuine; the accuracy it implies is not.\n\nThe experiments that established this are simple and have been replicated many times. Participants watch a staged event, then some are given confirming feedback, and the feedback alone raises their confidence without improving their identification. Confidence is a feeling about a memory, not a measurement of it, and a feeling can be moved by a conversation.\n\nNone of this means eyewitnesses should be ignored. It means confidence should not be collected the way it usually is. A witness who gives a confidence rating immediately, before any conversation with police or other witnesses, is telling us something; a witness who gives a high rating after learning that a line-up contained a suspect has told us something about the conversation.\n\nThe practical remedy is procedural rather than psychological. Take the rating early, record it, and stop treating a confident witness as a solved case. The point is not to distrust memory, which would make courts impossible. It is to stop asking memory to answer a question it was never built to answer."
-  };
-
-  BANK["v2-p2-q4"] = {
-    id: "v2-p2-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "It can be inferred that the author would regard a police interview held before any line-up as:",
-    options: ["irrelevant to the accuracy of a later identification", "significant, because it can shape the confidence the witness later reports", "the main cause of wrongful convictions", "necessary only when the witness seems uncertain"],
-    answer: 1,
-    explanation: "Key Concept: Apply the stated mechanism to a step the passage does not name.\nStep-by-Step Solution: \"a witness who gives a high rating after learning that a line-up contained a suspect has told us something about the conversation\". An earlier interview is another such conversation.\nExam Trap: Option 1 contradicts the passage, whose point is that what happens after the event moves both memory and confidence.",
-    evidence: "a witness who gives a high rating after learning that a line-up contained a suspect has told us something about the conversation",
-    passage: "Courts have long treated eyewitness confidence as a rough guide to eyewitness accuracy, and juries respond to it. A witness who says 'I am certain' is believed more than one who says 'I think so'. The trouble is that the two are not the same quantity, and the relationship between them is weaker than intuition suggests.\n\nMemory is not a recording that is played back. It is reconstructed, and the reconstruction is sensitive to what happened after the event. A witness asked to pick a suspect from a line-up in which all the faces resemble one another may leave with a strengthened memory of a face they had barely registered. The confidence that follows is genuine; the accuracy it implies is not.\n\nThe experiments that established this are simple and have been replicated many times. Participants watch a staged event, then some are given confirming feedback, and the feedback alone raises their confidence without improving their identification. Confidence is a feeling about a memory, not a measurement of it, and a feeling can be moved by a conversation.\n\nNone of this means eyewitnesses should be ignored. It means confidence should not be collected the way it usually is. A witness who gives a confidence rating immediately, before any conversation with police or other witnesses, is telling us something; a witness who gives a high rating after learning that a line-up contained a suspect has told us something about the conversation.\n\nThe practical remedy is procedural rather than psychological. Take the rating early, record it, and stop treating a confident witness as a solved case. The point is not to distrust memory, which would make courts impossible. It is to stop asking memory to answer a question it was never built to answer."
-  };
-
-  BANK["v2-p3-q1"] = {
-    id: "v2-p3-q1", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author treats the impossibility of a complete translation as:",
-    options: ["a failure of translators' skill", "a complaint that distracts from what translations reveal about cultural priorities", "a reason to read only in the original language", "a problem that better dictionaries would solve"],
-    answer: 1,
-    explanation: "Key Concept: The passage names a common framing and then reassigns its significance.\nStep-by-Step Solution: The complaint is \"presented as a complaint\", but the author calls it a pretence that \"hides the interesting part\": translators' choices show \"what a culture thinks a book is for\".\nExam Trap: Option 3 is a real position, but not this author's; the passage finds the choices informative rather than disqualifying.",
-    evidence: "the translator's choices are the most legible record we have of what a culture thinks a book is for",
-    passage: "Every translation is an argument about what in a text matters. This is usually presented as a complaint, as though a translation that captured everything were possible and its absence a failure of skill. It is not possible, and pretending otherwise hides the interesting part: the translator's choices are the most legible record we have of what a culture thinks a book is for.\n\nConsider how differently two traditions handle a proverb. One translator finds an equivalent that lands with the same force in the target language and loses the image. Another keeps the image and accepts that the sentence will sound strange. Neither is wrong, because they are answering different questions: what does this line do, and what does it say?\n\nThe stakes rise with poetry, where sound is part of sense. A rhymed translation may preserve the pleasure of the original at the cost of the meaning of a line; a literal one may preserve the meaning at the cost of the pleasure. Readers who complain about either are usually asking for a third thing that does not exist.\n\nWhat follows is not that judgement is impossible. It is that judgement has to be about purpose. A translation for a courtroom and a translation for a bedside are working to different standards, and a criticism that applies one standard to both is not rigorous but merely unfair. The useful question is never whether a translation is faithful, but faithful to what.\n\nThis also explains why older translations stay in print after better ones appear. A translation is not superseded the way an error is corrected; it is superseded when a new generation wants different things from the text, and the old version then becomes evidence about what the previous generation wanted."
-  };
-
-  BANK["v2-p3-q2"] = {
-    id: "v2-p3-q2", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The two approaches to translating a proverb differ because they:",
-    options: ["are aimed at different readerships of different ages", "answer different questions about what the line should preserve", "reflect different levels of linguistic competence", "cannot both be defended on any grounds"],
-    answer: 1,
-    explanation: "Key Concept: The passage states the difference explicitly rather than leaving it to be inferred.\nStep-by-Step Solution: \"Neither is wrong, because they are answering different questions: what does this line do, and what does it say?\"\nExam Trap: Option 4 is the reflex of students trained to find one right answer; the passage says plainly that neither is wrong.",
-    evidence: "they are answering different questions: what does this line do, and what does it say?",
-    passage: "Every translation is an argument about what in a text matters. This is usually presented as a complaint, as though a translation that captured everything were possible and its absence a failure of skill. It is not possible, and pretending otherwise hides the interesting part: the translator's choices are the most legible record we have of what a culture thinks a book is for.\n\nConsider how differently two traditions handle a proverb. One translator finds an equivalent that lands with the same force in the target language and loses the image. Another keeps the image and accepts that the sentence will sound strange. Neither is wrong, because they are answering different questions: what does this line do, and what does it say?\n\nThe stakes rise with poetry, where sound is part of sense. A rhymed translation may preserve the pleasure of the original at the cost of the meaning of a line; a literal one may preserve the meaning at the cost of the pleasure. Readers who complain about either are usually asking for a third thing that does not exist.\n\nWhat follows is not that judgement is impossible. It is that judgement has to be about purpose. A translation for a courtroom and a translation for a bedside are working to different standards, and a criticism that applies one standard to both is not rigorous but merely unfair. The useful question is never whether a translation is faithful, but faithful to what.\n\nThis also explains why older translations stay in print after better ones appear. A translation is not superseded the way an error is corrected; it is superseded when a new generation wants different things from the text, and the old version then becomes evidence about what the previous generation wanted."
-  };
-
-  BANK["v2-p3-q3"] = {
-    id: "v2-p3-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The word \"superseded\" in the final paragraph is used to argue that:",
-    options: ["newer translations are always more accurate", "a translation is replaced when readers want something different from the text", "old translations contain errors that are eventually corrected", "translation is a field with no standards"],
-    answer: 1,
-    explanation: "Key Concept: The author defines a familiar word more narrowly than usual, and the argument turns on the redefinition.\nStep-by-Step Solution: \"it is superseded when a new generation wants different things from the text\", which is explicitly contrasted with an error being corrected.\nExam Trap: Option 3 is the sense the author is rejecting, which is the whole reason the word is put in quotes of implication.",
-    evidence: "it is superseded when a new generation wants different things from the text, and the old version then becomes evidence about what the previous generation wanted",
-    passage: "Every translation is an argument about what in a text matters. This is usually presented as a complaint, as though a translation that captured everything were possible and its absence a failure of skill. It is not possible, and pretending otherwise hides the interesting part: the translator's choices are the most legible record we have of what a culture thinks a book is for.\n\nConsider how differently two traditions handle a proverb. One translator finds an equivalent that lands with the same force in the target language and loses the image. Another keeps the image and accepts that the sentence will sound strange. Neither is wrong, because they are answering different questions: what does this line do, and what does it say?\n\nThe stakes rise with poetry, where sound is part of sense. A rhymed translation may preserve the pleasure of the original at the cost of the meaning of a line; a literal one may preserve the meaning at the cost of the pleasure. Readers who complain about either are usually asking for a third thing that does not exist.\n\nWhat follows is not that judgement is impossible. It is that judgement has to be about purpose. A translation for a courtroom and a translation for a bedside are working to different standards, and a criticism that applies one standard to both is not rigorous but merely unfair. The useful question is never whether a translation is faithful, but faithful to what.\n\nThis also explains why older translations stay in print after better ones appear. A translation is not superseded the way an error is corrected; it is superseded when a new generation wants different things from the text, and the old version then becomes evidence about what the previous generation wanted."
-  };
-
-  BANK["v2-vocab-q1"] = {
-    id: "v2-vocab-q1", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"The committee's findings were ______: three members had signed a document none of them had read.\"",
-    options: ["meticulous", "unanimous", "tentative", "redundant"],
-    answer: 1,
-    explanation: "Key Concept: The colon supplies the evidence for the blank, so the blank must name what the evidence shows.\nStep-by-Step Solution: Three signatures on one document is agreement on paper, which is what unanimous states; the irony is that the agreement is empty.\nExam Trap: \"Tentative\" describes uncertainty, but the finding here is formally settled even if substantively hollow.",
-  };
-
-  BANK["v2-vocab-q2"] = {
-    id: "v2-vocab-q2", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "To \"beg the question\" in careful usage means to:",
-    options: ["raise an obvious question that follows from what was said", "assume the truth of the very thing one is trying to prove", "avoid answering by changing the subject", "ask a question that has no possible answer"],
-    answer: 1,
-    explanation: "Key Concept: This is a term with a strict logical meaning that ordinary speech has blurred.\nStep-by-Step Solution: Begging the question is circular reasoning: the conclusion is smuggled into a premise. The popular sense, raising a question, is option 1.\nExam Trap: Option 1 is how the phrase is used in most newspapers, which is exactly why the exam tests the technical sense.",
-  };
-
-  BANK["v2-vocab-q3"] = {
-    id: "v2-vocab-q3", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"Austerity\" in economic writing is closest in meaning to:",
-    options: ["harshness of manner", "deliberate reduction of public spending", "severe physical hardship", "strictness of moral standards"],
-    answer: 1,
-    explanation: "Key Concept: Choose the sense the context supplies, not the commonest dictionary sense.\nStep-by-Step Solution: In economic writing austerity names a policy of cutting public expenditure, usually to reduce a deficit.\nExam Trap: Options 1 and 3 are the everyday senses, and they are why the word feels harsher than the policy it describes.",
-  };
-
-  BANK["v2-vocab-q4"] = {
-    id: "v2-vocab-q4", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"The two accounts are ______; it is not that one is wrong, but that each tells half.\"",
-    options: ["irreconcilable", "complementary", "superfluous", "identical"],
-    answer: 1,
-    explanation: "Key Concept: The clause after the semicolon defines the blank.\nStep-by-Step Solution: Each supplying a half means they complete one another, which is what complementary states.\nExam Trap: \"Irreconcilable\" is tempting when two accounts differ, but the sentence says the difference is not a contradiction.",
-  };
-
-  BANK["v2-vocab-q5"] = {
-    id: "v2-vocab-q5", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "An \"anodyne\" remark is one that is:",
-    options: ["deliberately offensive", "inoffensive to the point of being bland", "deeply insightful", "factually incorrect"],
-    answer: 1,
-    explanation: "Key Concept: Anodyne comes from a word for a pain-killing medicine, which is the clue to its modern sense.\nStep-by-Step Solution: An anodyne statement soothes by avoiding anything that could provoke. It is inoffensive, usually to the point of saying very little.\nExam Trap: Option 1 inverts the word. Anodyne remarks are criticised for being too safe, never for being provocative.",
-  };
-
-  BANK["v2-vocab-q6"] = {
-    id: "v2-vocab-q6", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "In \"the policy was a palliative, not a cure\", the word \"palliative\" implies that the policy:",
-    options: ["was completely ineffective", "eased the symptoms while leaving the cause untouched", "was more expensive than a cure", "caused unforeseen harm"],
-    answer: 1,
-    explanation: "Key Concept: The contrast with \"cure\" is doing the defining.\nStep-by-Step Solution: A palliative relieves suffering without removing its cause, which is why it is set against a cure rather than against failure.\nExam Trap: Option 1 overstates. The sentence allows the policy to have helped, which is different from having done nothing.",
-  };
-
-  BANK["v2-gram-q1"] = {
-    id: "v2-gram-q1", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Choose the grammatically correct sentence.",
-    options: ["The number of applicants have risen sharply this year.", "The number of applicants has risen sharply this year.", "A number of applicants has risen sharply this year.", "The number of applicant has risen sharply this year."],
-    answer: 1,
-    explanation: "Key Concept: \"The number of\" takes a singular verb; \"a number of\" takes a plural one.\nStep-by-Step Solution: The subject is \"the number\", which is singular, so \"has risen\" is correct. In \"a number of applicants\", the subject is the applicants, which is why that construction takes a plural verb.\nExam Trap: Option 3 applies the plural rule to the singular construction; the two phrases look alike and behave oppositely.",
-  };
-
-  BANK["v2-gram-q2"] = {
-    id: "v2-gram-q2", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Identify the error, if any, in: \"Neither of the two proposals address the shortage of trained staff.\"",
-    options: ["\"Neither\" should be \"None\"", "\"address\" should be \"addresses\", because \"neither\" is singular", "\"trained\" should be \"training\"", "There is no error"],
-    answer: 1,
-    explanation: "Key Concept: \"Neither of\" is singular and takes a singular verb.\nStep-by-Step Solution: The subject is \"neither\", not \"proposals\", so the verb is \"addresses\".\nExam Trap: The plural noun immediately before the verb pulls the ear towards \"address\", which is why this error survives careful writers.",
-  };
-
-  BANK["v2-gram-q3"] = {
-    id: "v2-gram-q3", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Choose the most appropriate option: \"The scientist, together with her two colleagues, ______ the findings at the conference next week.\"",
-    options: ["are presenting", "is presenting", "have presented", "were presenting"],
-    answer: 1,
-    explanation: "Key Concept: A phrase introduced by \"together with\" does not change the number of the subject.\nStep-by-Step Solution: The subject is \"the scientist\", singular, so the verb is \"is presenting\". \"Together with\" adds information without making the subject plural.\nExam Trap: Options 1 and 3 agree with the colleagues rather than the scientist, and option 4 misplaces the event in time.",
-  };
-
-  BANK["v2-gram-q4"] = {
-    id: "v2-gram-q4", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Identify the error, if any, in: \"Each of the students were asked to submit their assignment by Friday.\"",
-    options: ["\"Each\" should be \"All\"", "\"were\" should be \"was\", because \"each\" is singular", "\"their\" should be \"his or her\", with no alternative permitted", "There is no error"],
-    answer: 1,
-    explanation: "Key Concept: The grammatical error is in the verb, and only there.\nStep-by-Step Solution: \"Each\" is singular, so \"was asked\" is required. The pronoun question is separate: singular \"they\" is standard in modern usage and is not the fault being tested.\nExam Trap: Option 3 is a common overcorrection. The exam tests agreement in the verb, and rejecting singular \"they\" is a style preference rather than a rule.",
-  };
-
-  BANK["v2-cr-q1"] = {
-    id: "v2-cr-q1", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A company found that employees who took part in its optional mentoring scheme were promoted at twice the rate of those who did not, and concluded that the scheme causes promotion.\n\nWhich of the following, if true, most weakens the conclusion?",
-    options: ["The scheme is expensive to run and its budget was cut last year.", "Participation was voluntary and managers nominated the employees they considered most promising.", "Promoted employees reported higher satisfaction with the scheme.", "The company promoted fewer people overall than in previous years."],
-    answer: 1,
-    explanation: "Key Concept: A voluntary scheme in which someone else selects the participants is not a random sample.\nStep-by-Step Solution: If managers nominated those they already judged promising, the promoted group was identified in advance of the scheme, so the scheme may have marked candidates rather than made them.\nExam Trap: Option 3 reverses the direction of causation but relies on a satisfaction survey; option 2 attacks the selection itself, which is the stronger and more direct objection.",
-  };
-
-  BANK["v2-cr-q2"] = {
-    id: "v2-cr-q2", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Reading speed applications claim that users double their reading speed within two weeks. A reviewer notes that the apps measure speed by counting words, and that users report understanding less of what they read.\n\nThe reviewer's point depends on the assumption that:",
-    options: ["reading speed cannot be improved by any method", "comprehension is part of what it means to read faster", "the applications are badly designed", "users were tested before they began using the applications"],
-    answer: 1,
-    explanation: "Key Concept: An objection that invokes comprehension must assume comprehension belongs in the measure.\nStep-by-Step Solution: If speed counts only words passed over, the apps can be truthful while the reviewer's complaint stands only if reading faster should include understanding. That is the assumption.\nExam Trap: Option 4 concerns a control that would matter for a different objection, namely whether any improvement occurred at all.",
-  };
-
-  BANK["v2-cr-q3"] = {
-    id: "v2-cr-q3", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A city banned plastic bags and reported a 70 per cent fall in bags found in street litter surveys. Retailers reported a sharp rise in sales of heavier reusable bags.\n\nWhich conclusion is best supported?",
-    options: ["The ban eliminated plastic waste in the city.", "The bag count fell as intended, but the total environmental effect is not established by that count alone.", "Reusable bags are more harmful than plastic bags.", "Consumers opposed the ban."],
-    answer: 1,
-    explanation: "Key Concept: Distinguish what the evidence measured from what it is often taken to show.\nStep-by-Step Solution: The survey counts bags in street litter, and that count fell. Heavier bags appearing in sales are outside that count, so the wider effect is not settled either way.\nExam Trap: Option 1 is the claim the data most invites and cannot support; option 3 asserts the opposite conclusion, which the evidence does not establish either.",
-  };
-
-  BANK["v2-cr-q4"] = {
-    id: "v2-cr-q4", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A study finds that students who eat breakfast score higher on morning tests. Which of the following is the most useful additional information for judging whether breakfast causes the difference?",
-    options: ["The average cost of the breakfasts eaten.", "Whether the students who ate breakfast also slept longer and arrived earlier.", "The subjects in which the tests were taken.", "The total number of students in the study."],
-    answer: 1,
-    explanation: "Key Concept: To judge a causal claim, look for confounders, not for descriptive detail.\nStep-by-Step Solution: Sleep and arriving early are plausible causes of both breakfast-eating and test performance, so they could produce the association without breakfast doing anything.\nExam Trap: Options 1, 3 and 4 are interesting descriptions but none of them explains why the two groups differ.",
-  };
-
-  BANK["v2-pj-q1"] = {
-    id: "v2-pj-q1", topic: "Para-jumbles", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. The same is true of institutions, which is why reform is slower than the arguments for it.\nB. Habits are cheap to follow and expensive to examine.\nC. Examining one means noticing what it costs, and then finding the courage to price it.\nD. Most people would rather not.",
-    options: ["B C D A", "B D C A", "D B C A", "A B C D"],
-    answer: 0,
-    explanation: "B states the asymmetry between following and examining. C explains what examining involves. D answers C with the predictable response, and A extends the point from people to institutions. A cannot come earlier because \"the same\" needs something to refer back to.",
-  };
-
-  BANK["v2-pj-q2"] = {
-    id: "v2-pj-q2", topic: "Para-jumbles", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. A library that discards nothing eventually becomes unusable.\nB. Selection is therefore unavoidable, and the only question is who does it and on what grounds.\nC. But a library that discards carelessly loses the very record it exists to protect.\nD. The tension is not resolved by refusing to choose.",
-    options: ["A C B D", "A B C D", "C A B D", "B A C D"],
-    answer: 0,
-    explanation: "A states one failure. C turns with \"But\" to the opposite failure. B draws the conclusion that selection must happen. D closes by ruling out the evasion. \"But\" in C requires A before it, and B cannot precede the two failures it concludes from.",
-  };
-
-  BANK["v2-pj-q3"] = {
-    id: "v2-pj-q3", topic: "Para-jumbles", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. Criticism of the metric then becomes criticism of the staff, which most people avoid.\nB. Once a number is published, it acquires an authority that its method never earned.\nC. Questions about how it was computed come to seem like excuses.\nD. The result is a figure that is hard to argue with and easy to game.",
-    options: ["B C A D", "B A C D", "C B A D", "B C D A"],
-    answer: 0,
-    explanation: "B introduces the acquisition of authority. C gives the first consequence, that methodological questions look like excuses. A gives the second, that criticising the number looks like criticising people. D summarises both consequences, so it comes last.",
-  };
-
-  BANK["v2-pj-q4"] = {
-    id: "v2-pj-q4", topic: "Para-jumbles", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. A question that can be answered by a machine is, by that fact, no longer a test of judgement.\nB. Examinations tend to drift towards whatever is easy to mark.\nC. This is not a failure of examiners but of arithmetic: judgement is expensive to grade.\nD. Over time the curriculum follows the examination, and judgement drops out of what is taught.",
-    options: ["B C A D", "B A C D", "C B A D", "D B C A"],
-    answer: 0,
-    explanation: "B states the tendency. C pre-empts the blame and gives the reason. A states the consequence for what counts as a test. D extends it to the curriculum, which must follow A, since judgement has to have dropped out of the tests before it can drop out of teaching.",
-  };
-
-  BANK["v2-p3-q4"] = {
-    id: "v2-p3-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author would most likely agree that criticising a translation for its choices is:",
-    options: ["pointless, since all translations are equally valid", "meaningful only when the critic states what the translation was trying to do", "best done by comparing it with the original word by word", "impossible for anyone who does not read the source language"],
-    answer: 1,
-    explanation: "Key Concept: The passage rejects relativism and asks for purpose instead.\nStep-by-Step Solution: \"judgement has to be about purpose\" and \"The useful question is never whether a translation is faithful, but faithful to what.\"\nExam Trap: Option 1 overstates. The author holds that judgement is possible without a stated purpose being absent, and the essay is itself a judgement.",
-    evidence: "The useful question is never whether a translation is faithful, but faithful to what.",
-    passage: "Every translation is an argument about what in a text matters. This is usually presented as a complaint, as though a translation that captured everything were possible and its absence a failure of skill. It is not possible, and pretending otherwise hides the interesting part: the translator's choices are the most legible record we have of what a culture thinks a book is for.\n\nConsider how differently two traditions handle a proverb. One translator finds an equivalent that lands with the same force in the target language and loses the image. Another keeps the image and accepts that the sentence will sound strange. Neither is wrong, because they are answering different questions: what does this line do, and what does it say?\n\nThe stakes rise with poetry, where sound is part of sense. A rhymed translation may preserve the pleasure of the original at the cost of the meaning of a line; a literal one may preserve the meaning at the cost of the pleasure. Readers who complain about either are usually asking for a third thing that does not exist.\n\nWhat follows is not that judgement is impossible. It is that judgement has to be about purpose. A translation for a courtroom and a translation for a bedside are working to different standards, and a criticism that applies one standard to both is not rigorous but merely unfair. The useful question is never whether a translation is faithful, but faithful to what.\n\nThis also explains why older translations stay in print after better ones appear. A translation is not superseded the way an error is corrected; it is superseded when a new generation wants different things from the text, and the old version then becomes evidence about what the previous generation wanted."
-  };
-
-  BANK["v3-p1-q1"] = {
-    id: "v3-p1-q1", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The comparison with a window is introduced in order to:",
-    options: ["endorse the view that assessment reveals existing knowledge", "state a view of assessment that the passage then rejects", "explain why classrooms need natural light", "argue that assessment should be invisible to students"],
-    answer: 1,
-    explanation: "Key Concept: A comparison in the first sentence can be the position under attack, not the author's own.\nStep-by-Step Solution: The window is offered as the common view, and the very next sentence denies it: \"A window does not change the room it looks into. Assessment does.\" The rest of the passage develops the denial.\nExam Trap: Option 1 takes the metaphor as the author's, which is the opposite of what happens; the passage begins by setting it up to knock it down.",
-    evidence: "A window does not change the room it looks into. Assessment does",
-    passage: "Assessment is often spoken of as though it were a window: something that lets a teacher see what a student knows. A window does not change the room it looks into. Assessment does, and the change is not incidental. Anything that will be measured is practised, and anything practised long enough is changed, so the act of measuring alters the thing measured.\n\nThis is not a scandal and it is not new. A student who knows that an essay will be marked on structure writes with more structure than one who is writing for a friend. The knowledge is real, produced by the prospect of assessment rather than merely revealed by it. The mistake is to read the resulting performance as a pre-existing fact, and then to be surprised when the performance does not survive the removal of the examination.\n\nTwo responses are common and both are unsatisfactory. The first is to defend assessment, pointing out that the change it produces is usually a change towards the skills we wanted to teach. Sometimes it is. But the defence concedes the point being made, which is that the measure is not neutral, and it offers no protection against the case where what is measured is not what was wanted.\n\nThe second response is to reduce assessment, on the theory that less measurement means less distortion. This confuses the amount of assessment with the kind. A single high-stakes examination distorts a year of teaching; a term of low-stakes checking may distort very little while telling a teacher a great deal more. The variable that matters is not how often we look, but what we make the looking count for.\n\nWhat follows is a discipline rather than a rule. Before choosing a measure, ask what a student will do differently once they know it exists, and whether that difference is one you wanted. If the answer is comfortable, the measure is doing two jobs at once, which is the ordinary case and a good one."
-  };
-
-  BANK["v3-p1-q2"] = {
-    id: "v3-p1-q2", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author says the mistake is to \"read the resulting performance as a pre-existing fact\". This means treating:",
-    options: ["the essay written for assessment as evidence of what the student could always do", "the assessment as too difficult for the student", "the student's improvement as a side effect of teaching", "the teacher's judgement as more reliable than the mark"],
-    answer: 0,
-    explanation: "Key Concept: Unpack the phrase by returning to the example that precedes it.\nStep-by-Step Solution: The essay \"written with more structure\" was produced by the prospect of being marked. Reading that performance as \"pre-existing\" means assuming the structure was there before the assessment prompted it.\nExam Trap: Option 3 inverts the point: the author says improvement is real and produced by assessment, not a mere side effect being misread.",
-    evidence: "A student who knows that an essay will be marked on structure writes with more structure than one who is writing for a friend.",
-    passage: "Assessment is often spoken of as though it were a window: something that lets a teacher see what a student knows. A window does not change the room it looks into. Assessment does, and the change is not incidental. Anything that will be measured is practised, and anything practised long enough is changed, so the act of measuring alters the thing measured.\n\nThis is not a scandal and it is not new. A student who knows that an essay will be marked on structure writes with more structure than one who is writing for a friend. The knowledge is real, produced by the prospect of assessment rather than merely revealed by it. The mistake is to read the resulting performance as a pre-existing fact, and then to be surprised when the performance does not survive the removal of the examination.\n\nTwo responses are common and both are unsatisfactory. The first is to defend assessment, pointing out that the change it produces is usually a change towards the skills we wanted to teach. Sometimes it is. But the defence concedes the point being made, which is that the measure is not neutral, and it offers no protection against the case where what is measured is not what was wanted.\n\nThe second response is to reduce assessment, on the theory that less measurement means less distortion. This confuses the amount of assessment with the kind. A single high-stakes examination distorts a year of teaching; a term of low-stakes checking may distort very little while telling a teacher a great deal more. The variable that matters is not how often we look, but what we make the looking count for.\n\nWhat follows is a discipline rather than a rule. Before choosing a measure, ask what a student will do differently once they know it exists, and whether that difference is one you wanted. If the answer is comfortable, the measure is doing two jobs at once, which is the ordinary case and a good one."
-  };
-
-  BANK["v3-p1-q3"] = {
-    id: "v3-p1-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author's objection to the first response is that it:",
-    options: ["relies on evidence that has never been collected", "concedes that the measure is not neutral while offering no protection when the wrong thing is measured", "is made only by people who do not teach", "ignores the cost of assessment"],
-    answer: 1,
-    explanation: "Key Concept: The objection has two parts, and both must appear.\nStep-by-Step Solution: \"the defence concedes the point being made, which is that the measure is not neutral, and it offers no protection against the case where what is measured is not what was wanted.\"\nExam Trap: Option 4 is a cost argument the passage never makes; the author's concern is distortion, not expense.",
-    evidence: "the defence concedes the point being made, which is that the measure is not neutral",
-    passage: "Assessment is often spoken of as though it were a window: something that lets a teacher see what a student knows. A window does not change the room it looks into. Assessment does, and the change is not incidental. Anything that will be measured is practised, and anything practised long enough is changed, so the act of measuring alters the thing measured.\n\nThis is not a scandal and it is not new. A student who knows that an essay will be marked on structure writes with more structure than one who is writing for a friend. The knowledge is real, produced by the prospect of assessment rather than merely revealed by it. The mistake is to read the resulting performance as a pre-existing fact, and then to be surprised when the performance does not survive the removal of the examination.\n\nTwo responses are common and both are unsatisfactory. The first is to defend assessment, pointing out that the change it produces is usually a change towards the skills we wanted to teach. Sometimes it is. But the defence concedes the point being made, which is that the measure is not neutral, and it offers no protection against the case where what is measured is not what was wanted.\n\nThe second response is to reduce assessment, on the theory that less measurement means less distortion. This confuses the amount of assessment with the kind. A single high-stakes examination distorts a year of teaching; a term of low-stakes checking may distort very little while telling a teacher a great deal more. The variable that matters is not how often we look, but what we make the looking count for.\n\nWhat follows is a discipline rather than a rule. Before choosing a measure, ask what a student will do differently once they know it exists, and whether that difference is one you wanted. If the answer is comfortable, the measure is doing two jobs at once, which is the ordinary case and a good one."
-  };
-
-  BANK["v3-p1-q4"] = {
-    id: "v3-p1-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The passage's conclusion is best summarised as:",
-    options: ["assessment should be abolished because it always distorts", "what matters is what the measurement is made to count for, not how often it happens", "students should be told as little as possible about how they will be marked", "low-stakes assessment is always preferable to high-stakes assessment"],
-    answer: 1,
-    explanation: "Key Concept: The final third states the variable that actually matters.\nStep-by-Step Solution: \"The variable that matters is not how often we look, but what we make the looking count for\", followed by the instruction to ask what a student will do differently once they know the measure exists.\nExam Trap: Option 4 is close but too strong, since the passage compares distortion by kind and does not rule out high stakes in every case.",
-    evidence: "The variable that matters is not how often we look, but what we make the looking count for.",
-    passage: "Assessment is often spoken of as though it were a window: something that lets a teacher see what a student knows. A window does not change the room it looks into. Assessment does, and the change is not incidental. Anything that will be measured is practised, and anything practised long enough is changed, so the act of measuring alters the thing measured.\n\nThis is not a scandal and it is not new. A student who knows that an essay will be marked on structure writes with more structure than one who is writing for a friend. The knowledge is real, produced by the prospect of assessment rather than merely revealed by it. The mistake is to read the resulting performance as a pre-existing fact, and then to be surprised when the performance does not survive the removal of the examination.\n\nTwo responses are common and both are unsatisfactory. The first is to defend assessment, pointing out that the change it produces is usually a change towards the skills we wanted to teach. Sometimes it is. But the defence concedes the point being made, which is that the measure is not neutral, and it offers no protection against the case where what is measured is not what was wanted.\n\nThe second response is to reduce assessment, on the theory that less measurement means less distortion. This confuses the amount of assessment with the kind. A single high-stakes examination distorts a year of teaching; a term of low-stakes checking may distort very little while telling a teacher a great deal more. The variable that matters is not how often we look, but what we make the looking count for.\n\nWhat follows is a discipline rather than a rule. Before choosing a measure, ask what a student will do differently once they know it exists, and whether that difference is one you wanted. If the answer is comfortable, the measure is doing two jobs at once, which is the ordinary case and a good one."
-  };
-
-  BANK["v3-p2-q1"] = {
-    id: "v3-p2-q1", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author's main point about the word \"preserved\" is that it:",
-    options: ["is too technical for most visitors", "makes a continuous series of choices sound like a passive state", "applies only to objects made of fragile materials", "was invented by nineteenth-century curators"],
-    answer: 1,
-    explanation: "Key Concept: The first paragraph contrasts a word with what the word hides.\nStep-by-Step Solution: \"Preservation is a continuous activity, and each of its decisions is a judgement about the future.\" The word suggests a state; the reality is a stream of interventions.\nExam Trap: Option 4 is a detail about galleries that the passage mentions later; it is not the claim about the word.",
-    evidence: "Preservation is a continuous activity, and each of its decisions is a judgement about the future.",
-    passage: "A museum object is usually described as something preserved. The word hides a busier reality. An object in a collection is looked after, and looking after means intervening: cleaning, lighting, moving, cataloguing, lending and refusing to lend. Preservation is a continuous activity, and each of its decisions is a judgement about the future.\n\nThe judgement is often invisible because it was made long ago. A gallery arranged in the nineteenth century still decides where visitors walk, which objects are seen first, and what the journey through the building appears to say. Nobody chose that narrative recently. It survives because changing it would require an argument that nobody is currently funded to have.\n\nCollecting has the same character. A collection is always a statement about what was worth keeping, and the statement was made by whoever had the resources and the inclination to make it. This is why the history of a museum is a more useful document than its catalogue: the catalogue tells you what is there, and the history tells you what the institution was able to notice.\n\nNone of this is an argument that museums should stop preserving. An institution that preserves nothing has abandoned the only thing that makes it a museum. The argument is that the ordinary language of preservation, which presents the institution as a neutral custodian, does the institution and its visitors a disservice, because it makes choices look like facts.\n\nThe alternative is not less activity but more candour. A label that says what an object is and also why it is here, chosen by whom and in place of what, costs almost nothing and changes the visit. It turns a display into a claim, which is what it always was."
-  };
-
-  BANK["v3-p2-q2"] = {
-    id: "v3-p2-q2", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The claim that \"the history of a museum is a more useful document than its catalogue\" rests on the idea that:",
-    options: ["catalogues are frequently inaccurate", "a catalogue records contents while the history reveals what the institution was able to notice", "historians are more trustworthy than curators", "catalogues are too expensive to maintain"],
-    answer: 1,
-    explanation: "Key Concept: The comparison is stated with its reason attached.\nStep-by-Step Solution: \"the catalogue tells you what is there, and the history tells you what the institution was able to notice.\"\nExam Trap: Option 1 imports inaccuracy, which is a different and stronger claim; the author says the catalogue is limited in what it can show, not that it is wrong.",
-    evidence: "the catalogue tells you what is there, and the history tells you what the institution was able to notice",
-    passage: "A museum object is usually described as something preserved. The word hides a busier reality. An object in a collection is looked after, and looking after means intervening: cleaning, lighting, moving, cataloguing, lending and refusing to lend. Preservation is a continuous activity, and each of its decisions is a judgement about the future.\n\nThe judgement is often invisible because it was made long ago. A gallery arranged in the nineteenth century still decides where visitors walk, which objects are seen first, and what the journey through the building appears to say. Nobody chose that narrative recently. It survives because changing it would require an argument that nobody is currently funded to have.\n\nCollecting has the same character. A collection is always a statement about what was worth keeping, and the statement was made by whoever had the resources and the inclination to make it. This is why the history of a museum is a more useful document than its catalogue: the catalogue tells you what is there, and the history tells you what the institution was able to notice.\n\nNone of this is an argument that museums should stop preserving. An institution that preserves nothing has abandoned the only thing that makes it a museum. The argument is that the ordinary language of preservation, which presents the institution as a neutral custodian, does the institution and its visitors a disservice, because it makes choices look like facts.\n\nThe alternative is not less activity but more candour. A label that says what an object is and also why it is here, chosen by whom and in place of what, costs almost nothing and changes the visit. It turns a display into a claim, which is what it always was."
-  };
-
-  BANK["v3-p2-q3"] = {
-    id: "v3-p2-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The label the author proposes at the end would:",
-    options: ["replace the existing description of the object", "add the reason for the object's presence, and who chose it, to the existing description", "make the display more expensive to maintain", "remove the need for catalogues altogether"],
-    answer: 1,
-    explanation: "Key Concept: Read what the proposal adds, and what it leaves alone.\nStep-by-Step Solution: \"A label that says what an object is and also why it is here, chosen by whom and in place of what\" — the existing description stays and the reasons are added. It \"costs almost nothing and changes the visit\".\nExam Trap: Option 1 misreads \"and also\" as \"instead of\", and option 3 contradicts the explicit \"costs almost nothing\".",
-    evidence: "A label that says what an object is and also why it is here, chosen by whom and in place of what, costs almost nothing and changes the visit.",
-    passage: "A museum object is usually described as something preserved. The word hides a busier reality. An object in a collection is looked after, and looking after means intervening: cleaning, lighting, moving, cataloguing, lending and refusing to lend. Preservation is a continuous activity, and each of its decisions is a judgement about the future.\n\nThe judgement is often invisible because it was made long ago. A gallery arranged in the nineteenth century still decides where visitors walk, which objects are seen first, and what the journey through the building appears to say. Nobody chose that narrative recently. It survives because changing it would require an argument that nobody is currently funded to have.\n\nCollecting has the same character. A collection is always a statement about what was worth keeping, and the statement was made by whoever had the resources and the inclination to make it. This is why the history of a museum is a more useful document than its catalogue: the catalogue tells you what is there, and the history tells you what the institution was able to notice.\n\nNone of this is an argument that museums should stop preserving. An institution that preserves nothing has abandoned the only thing that makes it a museum. The argument is that the ordinary language of preservation, which presents the institution as a neutral custodian, does the institution and its visitors a disservice, because it makes choices look like facts.\n\nThe alternative is not less activity but more candour. A label that says what an object is and also why it is here, chosen by whom and in place of what, costs almost nothing and changes the visit. It turns a display into a claim, which is what it always was."
-  };
-
-  BANK["v3-p2-q4"] = {
-    id: "v3-p2-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author's attitude towards museums is best described as:",
-    options: ["contemptuous of the institution's purposes", "critical of its self-description while affirming its central purpose", "indifferent to how collections are formed", "anxious that museums will stop collecting"],
-    answer: 1,
-    explanation: "Key Concept: Separate the criticism from the target of the criticism.\nStep-by-Step Solution: \"An institution that preserves nothing has abandoned the only thing that makes it a museum\" affirms the purpose; the criticism is aimed at \"the ordinary language of preservation, which presents the institution as a neutral custodian\".\nExam Trap: Option 1 is too strong. The author defends what a museum is for and attacks only how it describes itself.",
-    evidence: "An institution that preserves nothing has abandoned the only thing that makes it a museum.",
-    passage: "A museum object is usually described as something preserved. The word hides a busier reality. An object in a collection is looked after, and looking after means intervening: cleaning, lighting, moving, cataloguing, lending and refusing to lend. Preservation is a continuous activity, and each of its decisions is a judgement about the future.\n\nThe judgement is often invisible because it was made long ago. A gallery arranged in the nineteenth century still decides where visitors walk, which objects are seen first, and what the journey through the building appears to say. Nobody chose that narrative recently. It survives because changing it would require an argument that nobody is currently funded to have.\n\nCollecting has the same character. A collection is always a statement about what was worth keeping, and the statement was made by whoever had the resources and the inclination to make it. This is why the history of a museum is a more useful document than its catalogue: the catalogue tells you what is there, and the history tells you what the institution was able to notice.\n\nNone of this is an argument that museums should stop preserving. An institution that preserves nothing has abandoned the only thing that makes it a museum. The argument is that the ordinary language of preservation, which presents the institution as a neutral custodian, does the institution and its visitors a disservice, because it makes choices look like facts.\n\nThe alternative is not less activity but more candour. A label that says what an object is and also why it is here, chosen by whom and in place of what, costs almost nothing and changes the visit. It turns a display into a claim, which is what it always was."
-  };
-
-  BANK["v3-p3-q1"] = {
-    id: "v3-p3-q1", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author describes the slogan \"a result that cannot be reproduced is not a result\" as:",
-    options: ["simply false", "useful but too clean", "outdated", "never applied in practice"],
-    answer: 1,
-    explanation: "Key Concept: Note the author's own words before paraphrasing them.\nStep-by-Step Solution: \"The slogan is useful and slightly too clean.\" The rest of the passage explains what it leaves out: the situation the claim depends on.\nExam Trap: Option 1 overstates. The author does not reject the slogan, only the tidiness of it.",
-    passage: "A result that cannot be reproduced is not a result, or so the current argument runs. The slogan is useful and slightly too clean. Reproducibility is a property of a claim, a method and a situation taken together, and the situation is part of the claim whether or not anyone writes it down.\n\nConsider a study of a teaching method in a particular city, in classes of a particular size, with teachers trained in a particular way. When a second team fails to reproduce the effect somewhere else, what has been shown? Not that the first study was wrong, and not quite that the effect is absent. What has been shown is that the effect depends on more than the paper said, which is a finding in its own right and one the original authors were in the best position to supply.\n\nThis is why the most valuable part of a methods section is the part nobody prizes: the list of things the team did not think mattered. Those details are usually omitted because they seem like local colour, and they are exactly the details a replicator needs when the effect does not appear.\n\nThere is a harsher implication. If the conditions belong to the claim, then a field that rewards clean, portable findings will reliably produce papers that are true about a place and false about everywhere. The incentive is not to lie; it is to describe a local result in the general voice, because the general voice is what gets published.\n\nThe remedy is duller than the crisis it responds to. Report the conditions, keep the awkward details, and treat a failure to reproduce as information rather than as an accusation. A field that can only read replication as scandal will learn less from it than one that reads it as correspondence."
-  };
-
-  BANK["v3-p3-q2"] = {
-    id: "v3-p3-q2", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "When a second team fails to reproduce an effect, the author's view is that this shows:",
-    options: ["the first study was fraudulent", "the effect does not exist anywhere", "the effect depends on conditions the original paper did not fully report", "the second team made a methodological error"],
-    answer: 2,
-    explanation: "Key Concept: The passage answers the question it poses in the second paragraph.\nStep-by-Step Solution: \"What has been shown is that the effect depends on more than the paper said, which is a finding in its own right\".\nExam Trap: Option 1 is the accusation the author later says a field should stop making, and option 4 is the mirror of it.",
-    evidence: "What has been shown is that the effect depends on more than the paper said, which is a finding in its own right",
-    passage: "A result that cannot be reproduced is not a result, or so the current argument runs. The slogan is useful and slightly too clean. Reproducibility is a property of a claim, a method and a situation taken together, and the situation is part of the claim whether or not anyone writes it down.\n\nConsider a study of a teaching method in a particular city, in classes of a particular size, with teachers trained in a particular way. When a second team fails to reproduce the effect somewhere else, what has been shown? Not that the first study was wrong, and not quite that the effect is absent. What has been shown is that the effect depends on more than the paper said, which is a finding in its own right and one the original authors were in the best position to supply.\n\nThis is why the most valuable part of a methods section is the part nobody prizes: the list of things the team did not think mattered. Those details are usually omitted because they seem like local colour, and they are exactly the details a replicator needs when the effect does not appear.\n\nThere is a harsher implication. If the conditions belong to the claim, then a field that rewards clean, portable findings will reliably produce papers that are true about a place and false about everywhere. The incentive is not to lie; it is to describe a local result in the general voice, because the general voice is what gets published.\n\nThe remedy is duller than the crisis it responds to. Report the conditions, keep the awkward details, and treat a failure to reproduce as information rather than as an accusation. A field that can only read replication as scandal will learn less from it than one that reads it as correspondence."
-  };
-
-  BANK["v3-p3-q3"] = {
-    id: "v3-p3-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The \"harsher implication\" in the fourth paragraph concerns:",
-    options: ["the cost of running replication studies", "an incentive to describe local findings in a general voice", "the declining quality of statistics teaching", "the unwillingness of journals to publish anything"],
-    answer: 1,
-    explanation: "Key Concept: Follow the causal chain the paragraph lays out.\nStep-by-Step Solution: \"a field that rewards clean, portable findings will reliably produce papers that are true about a place and false about everywhere. The incentive is not to lie; it is to describe a local result in the general voice.\"\nExam Trap: Option 1 is a practical obstacle, but the paragraph is about incentives and language, not budgets.",
-    evidence: "The incentive is not to lie; it is to describe a local result in the general voice, because the general voice is what gets published.",
-    passage: "A result that cannot be reproduced is not a result, or so the current argument runs. The slogan is useful and slightly too clean. Reproducibility is a property of a claim, a method and a situation taken together, and the situation is part of the claim whether or not anyone writes it down.\n\nConsider a study of a teaching method in a particular city, in classes of a particular size, with teachers trained in a particular way. When a second team fails to reproduce the effect somewhere else, what has been shown? Not that the first study was wrong, and not quite that the effect is absent. What has been shown is that the effect depends on more than the paper said, which is a finding in its own right and one the original authors were in the best position to supply.\n\nThis is why the most valuable part of a methods section is the part nobody prizes: the list of things the team did not think mattered. Those details are usually omitted because they seem like local colour, and they are exactly the details a replicator needs when the effect does not appear.\n\nThere is a harsher implication. If the conditions belong to the claim, then a field that rewards clean, portable findings will reliably produce papers that are true about a place and false about everywhere. The incentive is not to lie; it is to describe a local result in the general voice, because the general voice is what gets published.\n\nThe remedy is duller than the crisis it responds to. Report the conditions, keep the awkward details, and treat a failure to reproduce as information rather than as an accusation. A field that can only read replication as scandal will learn less from it than one that reads it as correspondence."
-  };
-
-  BANK["v3-p3-q4"] = {
-    id: "v3-p3-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The final sentence suggests that a field which treats replication as scandal will:",
-    options: ["publish fewer papers", "learn less from replication than it could", "abandon the idea of replication", "gain public trust more slowly"],
-    answer: 1,
-    explanation: "Key Concept: The sentence is a comparison, and comparisons usually predict a difference.\nStep-by-Step Solution: \"A field that can only read replication as scandal will learn less from it than one that reads it as correspondence.\"\nExam Trap: Option 3 misreads the sentence as a prediction of abandonment; the author wants replication read differently, not given up.",
-    passage: "A result that cannot be reproduced is not a result, or so the current argument runs. The slogan is useful and slightly too clean. Reproducibility is a property of a claim, a method and a situation taken together, and the situation is part of the claim whether or not anyone writes it down.\n\nConsider a study of a teaching method in a particular city, in classes of a particular size, with teachers trained in a particular way. When a second team fails to reproduce the effect somewhere else, what has been shown? Not that the first study was wrong, and not quite that the effect is absent. What has been shown is that the effect depends on more than the paper said, which is a finding in its own right and one the original authors were in the best position to supply.\n\nThis is why the most valuable part of a methods section is the part nobody prizes: the list of things the team did not think mattered. Those details are usually omitted because they seem like local colour, and they are exactly the details a replicator needs when the effect does not appear.\n\nThere is a harsher implication. If the conditions belong to the claim, then a field that rewards clean, portable findings will reliably produce papers that are true about a place and false about everywhere. The incentive is not to lie; it is to describe a local result in the general voice, because the general voice is what gets published.\n\nThe remedy is duller than the crisis it responds to. Report the conditions, keep the awkward details, and treat a failure to reproduce as information rather than as an accusation. A field that can only read replication as scandal will learn less from it than one that reads it as correspondence."
-  };
-
-  BANK["v3-vocab-q1"] = {
-    id: "v3-vocab-q1", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"The findings were ______: the authors had tested only the cases that supported them.\"",
-    options: ["conclusive", "tendentious", "exhaustive", "provisional"],
-    answer: 1,
-    explanation: "Key Concept: The colon explains why the word applies.\nStep-by-Step Solution: Testing only supporting cases is selection in the service of a conclusion, which is what tendentious means.\nExam Trap: \"Provisional\" names uncertainty, but the fault here is partiality, not doubt.",
-  };
-
-  BANK["v3-vocab-q2"] = {
-    id: "v3-vocab-q2", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "To describe a claim as \"specious\" is to say that it is:",
-    options: ["superficially convincing but actually wrong", "based on careful measurement", "unusually well supported", "too vague to assess"],
-    answer: 0,
-    explanation: "Key Concept: Specious combines apparent merit with real defect.\nStep-by-Step Solution: A specious argument looks sound and is not; the appearance of plausibility is part of the meaning.\nExam Trap: Option 4 is merely vague, which is a different failing; a specious claim can be perfectly precise.",
-  };
-
-  BANK["v3-vocab-q3"] = {
-    id: "v3-vocab-q3", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"The reform was ______ by its own supporters, who had promised it would cost nothing.\"",
-    options: ["championed", "undermined", "ratified", "postponed"],
-    answer: 1,
-    explanation: "Key Concept: The relative clause supplies the irony the blank needs.\nStep-by-Step Solution: Supporters who promised no cost are the ones whose promise damages the reform once costs appear; to undermine is to weaken from an unexpected quarter.\nExam Trap: \"Championed\" fits the grammar and not the irony; the sentence is describing damage done by friends.",
-  };
-
-  BANK["v3-vocab-q4"] = {
-    id: "v3-vocab-q4", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"Anecdotal evidence\" is best described as:",
-    options: ["evidence collected by a professional body", "evidence from individual cases rather than systematic sampling", "evidence that has been reviewed by peers", "evidence too old to be relevant"],
-    answer: 1,
-    explanation: "Key Concept: The word names a source, not a verdict.\nStep-by-Step Solution: Anecdotal evidence consists of individual accounts. It may be true and it may be unrepresentative, which is why it is treated with caution.\nExam Trap: Option 4 confuses anecdotal with outdated; age is a separate question.",
-  };
-
-  BANK["v3-vocab-q5"] = {
-    id: "v3-vocab-q5", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "To \"take something with a pinch of salt\" is to:",
-    options: ["treat it as certainly true", "accept it while allowing that it may be inaccurate", "reject it outright", "add detail to make it credible"],
-    answer: 1,
-    explanation: "Key Concept: The idiom is about qualification, not rejection.\nStep-by-Step Solution: You take a claim with a pinch of salt when you accept it provisionally, keeping in mind that it may need correction.\nExam Trap: Option 3 is the common misreading. The phrase does not mean refusing to believe something.",
-  };
-
-  BANK["v3-vocab-q6"] = {
-    id: "v3-vocab-q6", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "In \"the committee's report was long on diagnosis and short on remedy\", the phrase means the report:",
-    options: ["explained the problem well but proposed little to fix it", "was written quickly and carelessly", "understated the seriousness of the problem", "recommended too many remedies"],
-    answer: 0,
-    explanation: "Key Concept: \"Long on\" and \"short on\" are a matched pair about proportion.\nStep-by-Step Solution: Plenty of diagnosis, little remedy, which is exactly option 1.\nExam Trap: Option 3 reverses the sentence; the diagnosis is what there is a lot of.",
-  };
-
-  BANK["v3-gram-q1"] = {
-    id: "v3-gram-q1", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Choose the grammatically correct sentence.",
-    options: ["The team, which was exhausted after the flight, were unable to train.", "The team, which was exhausted after the flight, was unable to train.", "The team, which were exhausted after the flight, was unable to train.", "The team, which was exhausted after the flight, was unable training."],
-    answer: 1,
-    explanation: "Key Concept: Keep the number of the subject consistent through the relative clause and the main verb.\nStep-by-Step Solution: The team is treated as a single unit here, so both verbs are singular: \"which was exhausted\" and \"was unable to train\".\nExam Trap: Option 3 mixes the conventions, making the relative clause plural while the main verb stays singular.",
-  };
-
-  BANK["v3-gram-q2"] = {
-    id: "v3-gram-q2", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Identify the error, if any, in: \"Hardly had the results been announced when the criticisms began.\"",
-    options: ["\"Hardly\" should be \"Hardy\"", "\"when\" should be \"than\"", "\"had ... been announced\" should be \"were announced\"", "There is no error"],
+    prompt: "Identify the sentence with an error.",
+    options: ["Hardly had the results been announced when the funding was withdrawn.", "No sooner had she spoken than the room fell silent.", "Scarcely had the vote passed when the protests began.", "Not only he resigned, but he also left the country."],
     answer: 3,
-    explanation: "Key Concept: Two negative-adverb constructions take different conjunctions.\nStep-by-Step Solution: \"Hardly ... when\" and \"no sooner ... than\" are both correct. The inversion after \"hardly\" is also correct, so the sentence is faultless.\nExam Trap: Option 2 is the trap for students who have memorised \"no sooner ... than\" and apply it to \"hardly\", which takes \"when\".",
+    explanation: "Key Concept: Negative adverbials at the head of a clause require inversion, and “not only” is one of them.\nStep-by-Step Solution: Option 4 should read “Not only did he resign, but he also left the country.”\nExam Trap: Options 1–3 use inversion correctly, so they look wrong to a reader who has learned the pattern only by sound.",
   };
 
-  BANK["v3-gram-q3"] = {
-    id: "v3-gram-q3", topic: "Grammar & Usage", qtype: "mcq",
+  BANK["va2-s21"] = {
+    id: "va2-s21", topic: "Critical Reasoning", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Choose the most appropriate option: \"By the time the report ______, the committee ______ its conclusion twice.\"",
-    options: ["is published; had changed", "was published; had changed", "is published; changed", "was published; has changed"],
+    prompt: "Most students who attend the evening revision sessions improve their scores. The department concludes that the sessions cause the improvement. Which finding would most weaken this?",
+    options: ["Some students who attended did not improve.", "Students who attend are those already most likely to improve.", "The sessions are taught by the most experienced staff.", "Attendance was voluntary."],
     answer: 1,
-    explanation: "Key Concept: One event is in the past and the other is earlier still, which requires the past perfect.\nStep-by-Step Solution: The report was published (simple past), and the changing of the conclusion happened before that (past perfect, \"had changed\").\nExam Trap: Option 4 uses the present perfect after a past event, which breaks the sequence of tenses.",
+    explanation: "Key Concept: A causal claim from a correlation is weakened by a confound: a pre-existing difference between the groups.\nStep-by-Step Solution: If attenders were already the likeliest to improve, the sessions add nothing, and the correlation is explained by selection.\nExam Trap: Option 1 weakens only a universal claim, and the premise was “most”. Option 4 matters only if voluntariness implies self-selection, which option 2 states directly.",
   };
 
-  BANK["v3-gram-q4"] = {
-    id: "v3-gram-q4", topic: "Grammar & Usage", qtype: "mcq",
+  BANK["va2-s22"] = {
+    id: "va2-s22", topic: "Critical Reasoning", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Identify the error, if any, in: \"The reasons for the delay is unclear, and the ministry has declined to comment.\"",
-    options: ["\"The reasons\" should be \"The reason\" or \"is\" should be \"are\"", "\"declined\" should be \"declines\"", "\"for the delay\" should be \"of the delay\"", "There is no error"],
+    prompt: "The city’s buses ran on time on every day it did not rain last month. Therefore rain causes delays. The reasoning is flawed because it:",
+    options: ["assumes buses are the only transport", "ignores that late buses on dry days would never appear in the evidence described", "overestimates the number of rainy days", "confuses correlation with causation in both directions"],
+    answer: 1,
+    explanation: "Key Concept: The premise is a statement about dry days only; late buses could also have occurred then.\nStep-by-Step Solution: “Ran on time on every day it did not rain” does not report what happened on those days in full, and the conclusion needs a comparison with dry-day delays.\nExam Trap: Option 4 is the vocabulary of the usual answer but not the actual defect, which is an incomplete base of evidence.",
+  };
+
+  BANK["va2-j1"] = {
+    id: "va2-j1", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. It is not that the measurement was inaccurate; it is that accuracy is not the same as relevance.\nB. Measurement is often proposed as the answer to disagreement, on the ground that a number settles what an argument cannot.\nC. What this view leaves out is that a number answers only the question it was built to ask.\nD. The precision of the instrument is what makes the mistake so hard to see.\nE. Every further decision made on that figure inherits the limitation, whatever its precision.\nF. A city that counts waiting times at its clinics will learn how long patients wait and nothing at all about whether the care was any good.",
+    answerText: "BCFAED",
+    traps: ["ACFBED", "ECFABD", "BCFADE"],
+    explanation: "Exam Trap: B before A reads smoothly but loses the turn that A exists to make, leaving C with nothing to expose.",
+  };
+
+  BANK["va2-j2"] = {
+    id: "va2-j2", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. The temptation to frame a claim this way is understandable, because a claim that cannot fail cannot be embarrassed.\nB. But an unfalsifiable claim cannot be relied on either, since it will be equally consistent with the next observation as with the last.\nC. The difficulty is not that such a hypothesis is false, but that it forbids nothing.\nD. A theory that survives every test has not been confirmed; it has been excused from being tested.\nE. This is the oldest objection in the philosophy of science and it remains the hardest to answer in practice.\nF. A hypothesis that explains every possible observation explains nothing in particular.",
+    answerText: "FECDAB",
+    traps: ["DECFAB", "EFCDAB", "BECDAF"],
+    explanation: "Exam Trap: D first collapses the paragraph, because the wording “the difficulty” has no difficulty to refer back to.",
+  };
+
+  BANK["va2-j3"] = {
+    id: "va2-j3", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. Yet the empirical record gives this assumption much less support than its popularity suggests.\nB. In one study of expert panels, six additional hours of discussion changed the final recommendation in roughly one case in twenty.\nC. Groups asked to deliberate longer tend to converge on the view held with most confidence before the discussion began.\nD. What it rarely does is revise the judgement the group was already inclined to make.\nE. The discussion is not pointless, since it can surface information the group did not have.\nF. It is widely assumed that a longer deliberation produces a better decision.",
+    answerText: "FACBED",
+    traps: ["FACEBD", "FCABED", "FDCBEA"],
+    explanation: "Exam Trap: F before C leaves the evidence supporting a claim the paragraph has not yet made.",
+  };
+
+  BANK["va2-j4"] = {
+    id: "va2-j4", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. A colleague who is quietly not invited again has been sanctioned, and no procedure was followed.\nB. But a design that ignores them will keep producing them accidentally, which is worse than producing them deliberately.\nC. A rule specifies what will happen to you if you do a certain thing; a norm specifies what will be thought of you.\nD. A norm is not the same thing as a rule, although the two are constantly confused in institutional writing.\nE. The objection is that such informal penalties are too vague to count as institutional design.\nF. This distinction matters because sanctions of the second kind are administered by people who are not aware of administering them.",
+    answerText: "DCFAEB",
+    traps: ["DCBAEF", "DCAFEB", "FCDAEB"],
+    explanation: "Exam Trap: F before B presents an example of a significance that has not been claimed yet.",
+  };
+
+  BANK["va2-j5"] = {
+    id: "va2-j5", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. This is not dishonest, and it is not even avoidable, since the historian knows how the story ends.\nB. A choice that happened to work is remembered as a choice that was wise.\nC. The result is a narrative in which each early decision looks like a step towards an outcome that nobody at the time could have named.\nD. The history of a successful institution is usually written backwards from its success.\nE. What it does produce is a systematic overestimate of how much of the outcome was intended.\nF. The lesson for anyone reading such an account is to ask, at each decision, what the alternatives looked like before the ending was known.",
+    answerText: "DCBAEF",
+    traps: ["BCDAEF", "DFBAEC", "DABCEF"],
+    explanation: "Exam Trap: C before B inserts a defence of the historian before the charge has been made.",
+  };
+
+  BANK["va3-a1"] = {
+    id: "va3-a1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author says the pattern of metric-then-management is “not a story about bad faith” because:",
+    options: ["the people who build metrics are usually incompetent", "the drift happens through ordinary use rather than through anyone’s intention", "hospitals are unusually honest institutions", "the public demands metrics"],
+    answer: 1,
+    explanation: "Key Concept: The phrase is explained by the sentence that follows it.\nStep-by-Step Solution: A hospital that counts waiting times “in order to reassure the public” ends up managed against the count. The motive is respectable; the outcome is structural.\nExam Trap: Option 1 confuses bad faith with error; the author is describing neither, but drift.",
+    evidence: "in order to reassure the public",
+    passage: "Every profession that has been asked to justify itself has produced a metric, and every metric has then become the thing the profession is managed against. The pattern is old enough to be a law, and it is worth noticing that it is not a story about bad faith. A hospital that begins counting waiting times in order to reassure the public will, within a decade, be a hospital whose waiting times are the object of management, and whose clinicians have learned which of their judgements are legible to the count and which are not.\n\nThe interesting question is not whether this happens but what is lost when it does. A clinician treating two patients with the same condition may reasonably give more time to the one whose situation is more complicated, and this is a judgement that no count of average waiting time can see. When the count becomes binding, the judgement does not disappear; it becomes a deviation that has to be justified, and the clinician learns that justifying it is expensive.\n\nThere is a tempting response, which is to say that the metric should be more sophisticated. Add a severity adjustment, a case-mix index, a weighted score. This improves the count, and it does not solve the problem, because the problem is structural: whatever the count includes, someone is doing work that the count does not describe, and is now doing it against the current.\n\nNone of this is an argument for abolishing measurement. A profession that cannot say what it does is not in a strong position to defend its judgement against a manager who has a spreadsheet. The argument is narrower and, unfortunately, less useful for a slogan: a metric is a description of work, and the moment it becomes a description of the worker, it stops being able to see the thing it was built for."
+  };
+
+  BANK["va3-a2"] = {
+    id: "va3-a2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The clinician example is used to show that:",
+    options: ["doctors prefer complicated cases", "some clinical judgements are invisible to a count and become costly when the count binds", "waiting times are a poor measure of quality", "average measures are always misleading"],
+    answer: 1,
+    explanation: "Key Concept: The example illustrates a specific mechanism, not a general scepticism about averages.\nStep-by-Step Solution: “the judgement does not disappear; it becomes a deviation that has to be justified, and the clinician learns that justifying it is expensive.”\nExam Trap: Option 3 is true in a loose sense but is not what the example demonstrates, which is about the cost of acting outside the count.",
+  };
+
+  BANK["va3-a3"] = {
+    id: "va3-a3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Why does the author say that a more sophisticated metric “does not solve the problem”?",
+    options: ["because sophisticated metrics are too expensive", "because whatever is counted, some work remains undescribed", "because managers cannot understand them", "because clinicians resist all measurement"],
+    answer: 1,
+    explanation: "Key Concept: The reason given is explicitly structural.\nStep-by-Step Solution: “whatever the count includes, someone is doing work that the count does not describe, and is now doing it against the current.”\nExam Trap: Option 4 contradicts the passage, which says clinicians adapt to counts rather than resist them.",
+  };
+
+  BANK["va3-a4"] = {
+    id: "va3-a4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author’s attitude to abolishing measurement is:",
+    options: ["supportive, since metrics distort professional judgement", "opposed, because measurement strengthens a profession’s position", "neutral, since the question is empirical", "ambivalent, since measurement helps and harms equally"],
+    answer: 1,
+    explanation: "Key Concept: The concession in the final paragraph is a reason against abolition.\nStep-by-Step Solution: “A profession that cannot say what it does is not in a strong position to defend its judgement against a manager who has a spreadsheet.”\nExam Trap: Option 4 flattens the argument; the author is not weighing equally, but rejecting abolition while criticising the metric.",
+  };
+
+  BANK["va3-a5"] = {
+    id: "va3-a5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“A metric is a description of work… a description of the worker” is a contrast between:",
+    options: ["accurate and inaccurate data", "an account of a process and a judgement of a person", "public and private information", "quantitative and qualitative research"],
+    answer: 1,
+    explanation: "Key Concept: The shift described is one of object, not of precision.\nStep-by-Step Solution: Once the count is read as a verdict on the person, it can no longer register the work the person is doing outside it.\nExam Trap: Option 1 is the more familiar metric debate, and the author is not making it.",
+  };
+
+  BANK["va3-a6"] = {
+    id: "va3-a6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Which of the following best states the author’s thesis?",
+    options: ["Metrics should be designed by clinicians.", "Metrics are useful descriptions that become harmful when used to evaluate those they describe.", "Metric design has improved considerably in recent years.", "Professionals should refuse to be counted."],
+    answer: 1,
+    explanation: "Key Concept: A thesis sentence must cover the whole passage, including its concession.\nStep-by-Step Solution: The closing sentence says exactly this, and the middle paragraphs supply the mechanism.\nExam Trap: Option 4 is the position the author explicitly refuses in paragraph four.",
+    evidence: "a metric is a description of work, and the moment it becomes a description of the worker, it stops being able to see the thing it was built for",
+    passage: "Every profession that has been asked to justify itself has produced a metric, and every metric has then become the thing the profession is managed against. The pattern is old enough to be a law, and it is worth noticing that it is not a story about bad faith. A hospital that begins counting waiting times in order to reassure the public will, within a decade, be a hospital whose waiting times are the object of management, and whose clinicians have learned which of their judgements are legible to the count and which are not.\n\nThe interesting question is not whether this happens but what is lost when it does. A clinician treating two patients with the same condition may reasonably give more time to the one whose situation is more complicated, and this is a judgement that no count of average waiting time can see. When the count becomes binding, the judgement does not disappear; it becomes a deviation that has to be justified, and the clinician learns that justifying it is expensive.\n\nThere is a tempting response, which is to say that the metric should be more sophisticated. Add a severity adjustment, a case-mix index, a weighted score. This improves the count, and it does not solve the problem, because the problem is structural: whatever the count includes, someone is doing work that the count does not describe, and is now doing it against the current.\n\nNone of this is an argument for abolishing measurement. A profession that cannot say what it does is not in a strong position to defend its judgement against a manager who has a spreadsheet. The argument is narrower and, unfortunately, less useful for a slogan: a metric is a description of work, and the moment it becomes a description of the worker, it stops being able to see the thing it was built for."
+  };
+
+  BANK["va3-b1"] = {
+    id: "va3-b1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author’s central objection to appeals to nature is that they:",
+    options: ["are usually made by people who do not understand science", "slide from a description of a baseline to a standard for what should be preserved", "are always false as descriptions", "reject all intervention"],
+    answer: 1,
+    explanation: "Key Concept: The first paragraph names the slide; the second says why it fails.\nStep-by-Step Solution: “moving from the first to the second without making the move visible”, and “a baseline is not a standard”.\nExam Trap: Option 3 is too strong: the author grants that the descriptive claim may be true.",
+    evidence: "moving from the first to the second without making the move visible",
+    passage: "The claim that something is natural is doing two different jobs in ordinary argument, and separating them makes the argument much weaker than it first appears. The first job is descriptive: this is how the thing is found, prior to any intervention. The second is evaluative: this is how the thing ought to be, and altering it is therefore suspect. Almost every appeal to nature relies on moving from the first to the second without making the move visible.\n\nThe move is illegitimate for a simple reason. The descriptive claim, even when true, tells us only about a baseline, and a baseline is not a standard. Smallpox was, in the relevant sense, natural; so was the mortality rate that made it a catastrophe. If the descriptive fact were a guide to what should be preserved, we would have to preserve both, and nobody does.\n\nDefenders of the notion sometimes reply that they mean something narrower: not what exists without intervention, but what belongs to the thing’s proper functioning. This is a much better idea and it is no longer an argument from nature. It requires an account of what the thing is for, and such an account can be argued about on its merits, which is exactly what the appeal to nature was designed to avoid.\n\nNone of this shows that interventions are wise. Most of them are not, and the suspicion that attaches to them has a long record of being right. But the suspicion needs a better defence than the one it usually gets, because an argument that cannot be examined cannot be answered, and an argument that cannot be answered does not persuade anyone who was not already persuaded."
+  };
+
+  BANK["va3-b2"] = {
+    id: "va3-b2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The smallpox example works because it shows that:",
+    options: ["natural things are often dangerous", "the same descriptive fact supports preserving a disease and preserving the deaths it caused", "science has eliminated natural threats", "appeals to nature are unscientific"],
+    answer: 1,
+    explanation: "Key Concept: The example is chosen for the parallel it forces, not for its danger.\nStep-by-Step Solution: “If the descriptive fact were a guide to what should be preserved, we would have to preserve both, and nobody does.”\nExam Trap: Option 1 is true but inert; the argument needs the reducibility of the position, not a fact about risk.",
+  };
+
+  BANK["va3-b3"] = {
+    id: "va3-b3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The “narrower” defence the author considers is:",
+    options: ["stronger, but no longer an appeal to nature", "weaker, because it depends on biology", "equivalent to the original claim", "unintelligible outside theology"],
     answer: 0,
-    explanation: "Key Concept: Subject and verb must agree in number, and the noun phrase here is plural.\nStep-by-Step Solution: The subject is \"the reasons\", which is plural, so the verb must be \"are\". The sentence as written pairs a plural subject with a singular verb.\nExam Trap: Option 2 mistakes a correct present perfect (\"has declined\") for an error; the reported speech is in the past, and the auxiliary is what carries it.",
+    explanation: "Key Concept: The paragraph grants the improvement and removes the label.\nStep-by-Step Solution: “This is a much better idea and it is no longer an argument from nature. It requires an account of what the thing is for.”\nExam Trap: Option 3 misses the author’s point that a teleological argument is a different argument.",
   };
 
-  BANK["v3-cr-q1"] = {
-    id: "v3-cr-q1", topic: "Critical Reasoning", qtype: "mcq",
+  BANK["va3-b4"] = {
+    id: "va3-b4", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "A hospital reduced the maximum stay for a common procedure from four days to two, and reported that patient satisfaction scores rose. It concluded that shorter stays improve satisfaction.\n\nWhich of the following, if true, most weakens the conclusion?",
-    options: ["The shorter stays reduced costs for the hospital.", "Only patients recovering unusually quickly were offered the two-day option.", "Satisfaction was measured by a questionnaire given at discharge.", "The procedure is common across the country."],
-    answer: 1,
-    explanation: "Key Concept: An intervention offered selectively to the patients most likely to do well cannot be assessed by comparing their outcomes with everyone else's.\nStep-by-Step Solution: If only the fastest recoverers were offered the short stay, their satisfaction may reflect their recovery rather than the length of the stay.\nExam Trap: Option 3 raises a measurement issue, but a discharge questionnaire is not obviously biased for or against the shorter group; option 2 attacks the selection that produced the groups.",
-  };
-
-  BANK["v3-cr-q2"] = {
-    id: "v3-cr-q2", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A city's cycling accident figures doubled in the year after it built 40 km of new cycle lanes. A newspaper concluded that the lanes made cycling more dangerous.\n\nWhich of the following most seriously undermines the newspaper's conclusion?",
-    options: ["The lanes were built mostly in the city centre.", "There were no cycling accident figures for the year before the lanes were built.", "The number of people cycling more than tripled that year.", "Some of the lanes were criticised by motorists."],
-    answer: 2,
-    explanation: "Key Concept: A count of accidents is not a rate. To judge danger, you need the number of people exposed.\nStep-by-Step Solution: If the cycling population more than tripled while accidents doubled, the risk per cyclist fell. The raw count rose and the danger did not.\nExam Trap: Option 2 sounds promising but makes the comparison unavailable rather than showing the conclusion is wrong; option 3 explains the rise in counts directly.",
-  };
-
-  BANK["v3-cr-q3"] = {
-    id: "v3-cr-q3", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A firm introduced a four-day week. Output per employee rose slightly over six months. The firm concluded that a shorter week increases productivity.\n\nWhich of the following is the most important question to ask before accepting the conclusion?",
-    options: ["Did employees report higher job satisfaction?", "Did the firm simultaneously change its production process or reduce headcount?", "How many weeks of holiday do employees receive?", "Is a four-day week legal in the firm's country?"],
-    answer: 1,
-    explanation: "Key Concept: When a single change is credited with an effect, ask what else changed.\nStep-by-Step Solution: A new process or a smaller workforce could raise output per employee without the shorter week doing anything. Output per employee divides by headcount, which makes headcount changes decisive.\nExam Trap: Option 1 is the most interesting-sounding question and is irrelevant to the productivity claim.",
-  };
-
-  BANK["v3-cr-q4"] = {
-    id: "v3-cr-q4", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Two schools had identical average test scores. School A spent twice as much per student. A report concluded that the extra spending produced no benefit.\n\nThe conclusion assumes that:",
-    options: ["test scores are the only measure of school quality", "the two schools were comparable in the needs of their students before spending", "School B had better teachers", "spending per student is easy to calculate"],
-    answer: 1,
-    explanation: "Key Concept: Equality of outcomes can mean efficiency in one school or offsetting disadvantage in the other.\nStep-by-Step Solution: If School A's students started further behind, the same scores indicate that the spending bought something. The conclusion needs comparable starting points.\nExam Trap: Option 1 is a different criticism of the report and does not concern the inference it draws about spending.",
-  };
-
-  BANK["v3-pj-q1"] = {
-    id: "v3-pj-q1", topic: "Para-jumbles", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. A standard that cannot be met is not a standard; it is a wish.\nB. Declarations of principle are cheap to make and hard to verify.\nC. The useful question is therefore not what an institution says it values, but what it gives up for that value.\nD. Cost is the only evidence of commitment that cannot be faked.",
-    options: ["B C D A", "B A C D", "C B D A", "A B C D"],
+    prompt: "The author’s view of interventions is that:",
+    options: ["they are usually unwise, but the argument against them is usually bad", "they should be evaluated by whether they are natural", "they are usually wise and opposed for no reason", "they cannot be evaluated at all"],
     answer: 0,
-    explanation: "B states the problem with declarations. C draws the consequence, that the question must shift to what is sacrificed. D says why: cost cannot be faked. A closes by generalising the point about standards. A must come last because it generalises the cost argument, and C cannot open the paragraph before the problem in B is stated.",
+    explanation: "Key Concept: The final paragraph concedes the conclusion while attacking the reasoning offered for it.\nStep-by-Step Solution: “Most of them are not [wise]… But the suspicion needs a better defence than the one it usually gets.”\nExam Trap: Option 2 is the fallacy the passage is written against.",
   };
 
-  BANK["v3-pj-q2"] = {
-    id: "v3-pj-q2", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va3-b5"] = {
+    id: "va3-b5", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. The difference is that a novel has one reader at a time and a language has all of us.\nB. Writers change the language, and the language changes them.\nC. This looks like the ordinary freedom of any writer to invent.\nD. In the end the second effect dominates: the innovations that survive are the ones readers can use.",
-    options: ["B C A D", "B A C D", "C B A D", "B D C A"],
+    prompt: "The phrase “an argument that cannot be examined cannot be answered” implies that the appeal to nature:",
+    options: ["is examined too closely", "is protected from scrutiny by its own form", "is answered too easily", "should be made more often"],
+    answer: 1,
+    explanation: "Key Concept: The sentence links unfalsifiability to rhetorical failure.\nStep-by-Step Solution: The rhetorical question “what the thing is for” is arguable, and the appeal to nature exists “to avoid” precisely that.\nExam Trap: Option 3 reverses it: something unanswerable is not thereby easy to answer.",
+  };
+
+  BANK["va3-b6"] = {
+    id: "va3-b6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Which best describes the structure of the passage?",
+    options: ["A defence of a position followed by its withdrawal", "a distinction, an objection, a concession, and a restatement of the objection’s limits", "a history of an idea and its decline", "two examples followed by a general principle"],
+    answer: 1,
+    explanation: "Key Concept: Track the paragraphs: distinguish (1), refute (2), consider a reply (3), concede and restate (4).\nStep-by-Step Solution: Option 2 follows that sequence, including the concession that interventions are usually unwise.\nExam Trap: Option 1 misreads the concession as surrender.",
+  };
+
+  BANK["va3-c1"] = {
+    id: "va3-c1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author’s main move is to replace an explanation in terms of:",
+    options: ["technology with one in terms of economics", "character with one in terms of the cost of interruption", "biology with one in terms of culture", "education with one in terms of attention"],
+    answer: 1,
+    explanation: "Key Concept: The second paragraph states the substitution directly.\nStep-by-Step Solution: “What has changed is not the capacity but the price.”\nExam Trap: Option 1 is nearby but imprecise: the device is the means by which the price fell, not the explanation itself.",
+  };
+
+  BANK["va3-c2"] = {
+    id: "va3-c2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The village reader is mentioned to make the point that:",
+    options: ["village life was intellectually richer", "a stable environment, not a stable character, once did the work of discipline", "reading four books is enough", "people in the past concentrated harder"],
+    answer: 1,
+    explanation: "Key Concept: The example is offered as a case of a structural, not personal, condition.\nStep-by-Step Solution: “had a stable environment whether or not he had a stable character”.\nExam Trap: Option 4 is the claim under attack; the author is explaining it away.",
+    evidence: "had a stable environment whether or not he had a stable character",
+    passage: "The complaint that a generation has lost the ability to concentrate is usually accompanied by a comparison with an earlier generation that had it. The comparison is almost never examined, and it would not survive examination in the form it is usually made. The earlier generation read long books because there were fewer books, fewer channels, and a physical cost to interrupting oneself that no longer exists.\n\nWhat has changed is not the capacity but the price. Sustained attention has always required an environment that makes interruption expensive, and such environments were once supplied by scarcity rather than by discipline. A reader in a village with four books had a stable environment whether or not he had a stable character. Remove the scarcity and the discipline is being asked to do work it was never asked to do before.\n\nThis reframing matters because it changes what would help. If the problem is a defect of character, the remedy is exhortation, and no exhortation has ever worked on a structural problem. If the problem is that the cost of interruption has fallen to nearly zero, the remedy is to raise it deliberately: remove the device, choose a room, set a boundary. These are unglamorous measures, and they are what people who do concentrate actually do.\n\nThere is a cost to saying this. It is more flattering to describe the problem as a decline in a generation than as a change in the price of a distraction, because the first implies that the past was better and the second implies only that the present is differently furnished. The second is the less romantic claim, and it has the advantage of being actionable."
+  };
+
+  BANK["va3-c3"] = {
+    id: "va3-c3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author argues that if the problem is one of character, then:",
+    options: ["exhortation is the right remedy and it will work", "exhortation is the only remedy available, and it has never worked on this kind of problem", "the problem is insoluble", "discipline is unnecessary"],
+    answer: 1,
+    explanation: "Key Concept: The conditional is used to show the first diagnosis leads to a remedy that fails.\nStep-by-Step Solution: “the remedy is exhortation, and no exhortation has ever worked on a structural problem”.\nExam Trap: Option 1 stops reading halfway through the sentence.",
+  };
+
+  BANK["va3-c4"] = {
+    id: "va3-c4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Why is the author’s preferred explanation described as “less romantic”?",
+    options: ["because it has less evidence behind it", "because it does not imply that the past was superior", "because it concerns furniture", "because it is harder to act on"],
+    answer: 1,
+    explanation: "Key Concept: The last paragraph gives the reason in the clause that follows.\nStep-by-Step Solution: “the first implies that the past was better and the second implies only that the present is differently furnished”.\nExam Trap: Option 1 confuses unromantic with unsupported.",
+  };
+
+  BANK["va3-c5"] = {
+    id: "va3-c5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Which of the following would the author regard as a genuine remedy?",
+    options: ["A campaign urging students to focus harder.", "A reading room in which phones are not permitted.", "A lecture on the neuroscience of attention.", "A comparison of reading habits across generations."],
+    answer: 1,
+    explanation: "Key Concept: The remedies the author endorses raise the price of interruption rather than urging effort.\nStep-by-Step Solution: “remove the device, choose a room, set a boundary” — option 2 is exactly this.\nExam Trap: Options 1 and 3 address the diagnosis of character and understanding respectively, neither of which is the author’s.",
+  };
+
+  BANK["va3-c6"] = {
+    id: "va3-c6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author’s claim that the comparison with an earlier generation “would not survive examination” rests on:",
+    options: ["data about reading speeds", "the observation that the earlier generation’s concentration was supported by scarcity", "the decline of publishing", "the claim that attention cannot be trained"],
+    answer: 1,
+    explanation: "Key Concept: The comparison fails because the two situations differ in a variable the comparison ignores.\nStep-by-Step Solution: “the earlier generation read long books because there were fewer books, fewer channels”.\nExam Trap: Option 4 is stronger than the passage, which recommends measures rather than denying that attention can be trained.",
+    evidence: "The earlier generation read long books because there were fewer books, fewer channels, and a physical cost to interrupting oneself that no longer exists.",
+    passage: "The complaint that a generation has lost the ability to concentrate is usually accompanied by a comparison with an earlier generation that had it. The comparison is almost never examined, and it would not survive examination in the form it is usually made. The earlier generation read long books because there were fewer books, fewer channels, and a physical cost to interrupting oneself that no longer exists.\n\nWhat has changed is not the capacity but the price. Sustained attention has always required an environment that makes interruption expensive, and such environments were once supplied by scarcity rather than by discipline. A reader in a village with four books had a stable environment whether or not he had a stable character. Remove the scarcity and the discipline is being asked to do work it was never asked to do before.\n\nThis reframing matters because it changes what would help. If the problem is a defect of character, the remedy is exhortation, and no exhortation has ever worked on a structural problem. If the problem is that the cost of interruption has fallen to nearly zero, the remedy is to raise it deliberately: remove the device, choose a room, set a boundary. These are unglamorous measures, and they are what people who do concentrate actually do.\n\nThere is a cost to saying this. It is more flattering to describe the problem as a decline in a generation than as a change in the price of a distraction, because the first implies that the past was better and the second implies only that the present is differently furnished. The second is the less romantic claim, and it has the advantage of being actionable."
+  };
+
+  BANK["va3-s01"] = {
+    id: "va3-s01", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word closest in meaning to PERFUNCTORY:",
+    options: ["thorough", "done as a routine without care", "reluctant", "permanent"],
+    answer: 1,
+    explanation: "Key Concept: Perfunctory describes an act carried out with the minimum of effort or interest.\nStep-by-Step Solution: The root is the Latin perfungi, to get through a duty. The emphasis is on getting through.\nExam Trap: “Reluctant” describes unwillingness; a perfunctory act may be performed quite willingly.",
+  };
+
+  BANK["va3-s02"] = {
+    id: "va3-s02", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word closest in meaning to INIMICAL:",
+    options: ["harmful", "unfriendly in manner", "identical", "inimitable"],
     answer: 0,
-    explanation: "B states the two-way relationship. C makes the tempting comparison. A distinguishes the case of language from that of a novel on the ground C raises. D states which direction finally wins. A cannot come first because \"the difference\" needs the comparison in C.",
+    explanation: "Key Concept: Inimical means tending to obstruct or harm.\nStep-by-Step Solution: “Conditions inimical to growth” is the standard collocation: it is about conditions, not people.\nExam Trap: Option 2 confuses it with “inimitable”, which means matchless, and with the unrelated “unfriendly”.",
   };
 
-  BANK["v3-pj-q3"] = {
-    id: "v3-pj-q3", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va3-s03"] = {
+    id: "va3-s03", topic: "Vocabulary", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. An explanation that explains everything explains nothing.\nB. Some accounts of social change are built so broadly that no evidence could contradict them.\nC. The trouble is not that they are false, but that they cannot be tested.\nD. Such accounts are usually praised for their breadth.",
-    options: ["B C A D", "B A C D", "D B C A", "C B A D"],
+    prompt: "Choose the word most nearly opposite to PROFLIGATE:",
+    options: ["wasteful", "frugal", "prolific", "profligate in speech"],
+    answer: 1,
+    explanation: "Key Concept: Profligate means recklessly extravagant.\nStep-by-Step Solution: The antonym is careful with resources, so “frugal”.\nExam Trap: “Prolific” is a sound-alike; it means producing a great deal.",
+  };
+
+  BANK["va3-s04"] = {
+    id: "va3-s04", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "A decision described as CAPRICIOUS is one that is:",
+    options: ["made after long deliberation", "subject to sudden change without good reason", "required by law", "popular with the majority"],
+    answer: 1,
+    explanation: "Key Concept: Caprice is a sudden change of mind.\nStep-by-Step Solution: “Sudden change without good reason”. The word carries censure because the reason is absent, not because the change is frequent.\nExam Trap: Option 1 is its opposite; capricious decisions are the classic complaint against arbitrary authority.",
+  };
+
+  BANK["va3-s05"] = {
+    id: "va3-s05", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "In “the proposal was stillborn”, the writer means that it:",
+    options: ["was never formally presented", "failed at the outset", "was delayed for years", "was withdrawn after criticism"],
+    answer: 1,
+    explanation: "Key Concept: Stillborn is used figuratively of anything that fails from the beginning.\nStep-by-Step Solution: “Failed at the outset” preserves the timing, which is the point of the metaphor.\nExam Trap: Option 4 gives a cause the sentence does not supply.",
+  };
+
+  BANK["va3-s06"] = {
+    id: "va3-s06", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the sentence in which ENDEMIC is used correctly:",
+    options: ["The endemic traffic made him late again.", "The disease is endemic to the region and returns each year.", "Her endemic enthusiasm tired the others.", "He endemically refused to answer."],
+    answer: 1,
+    explanation: "Key Concept: Endemic describes a disease or condition regularly present in a population or place.\nStep-by-Step Solution: Option 2 gives both the place and the regularity the word requires.\nExam Trap: The other options substitute “constant”, which loses the technical sense; “endemic” is not a general intensifier.",
+  };
+
+  BANK["va3-s07"] = {
+    id: "va3-s07", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The word INTRANSIGENT most nearly means:",
+    options: ["refusing to compromise", "travelling secretly", "difficult to understand", "temporarily suspended"],
     answer: 0,
-    explanation: "B names the accounts. C identifies the fault, distinguishing untestability from falsity. A delivers the principle, and D adds the observation that praise attaches to exactly the feature that is the fault. D cannot come early because \"such accounts\" needs B.",
+    explanation: "Key Concept: Intransigence is the refusal to abandon a position.\nStep-by-Step Solution: “Refusing to compromise”, from the Spanish intransigente, applied to parties that would not come to terms.\nExam Trap: “Difficult to understand” confuses it with “unintelligible”, a different and unrelated word.",
   };
 
-  BANK["v3-pj-q4"] = {
-    id: "v3-pj-q4", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va3-s08"] = {
+    id: "va3-s08", topic: "Idioms", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. Notice what the argument promises and what it quietly assumes.\nB. Advice is cheap, which is why most advice is worth what it cost.\nC. The promises are usually stated; the assumptions are not.\nD. Learning to tell them apart is most of what critical reading consists of.",
-    options: ["B C A D", "B A C D", "C A B D", "B D C A"],
+    prompt: "“To throw down the gauntlet” means to:",
+    options: ["admit defeat", "issue a challenge", "abandon a plan", "ask for permission"],
+    answer: 1,
+    explanation: "Key Concept: The gauntlet is a glove, thrown to challenge someone to combat.\nStep-by-Step Solution: The meaning survives the medieval setting: an open challenge.\nExam Trap: “Run the gauntlet” looks similar but means to endure criticism; the two idioms are distinct.",
+  };
+
+  BANK["va3-s09"] = {
+    id: "va3-s09", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "In “the proposal was given short shrift”, it was:",
+    options: ["accepted without discussion", "rejected with little consideration", "postponed indefinitely", "revised extensively"],
+    answer: 1,
+    explanation: "Key Concept: Shrift is confession; short shrift was the brief time allowed before execution. The idiom now means minimal attention.\nStep-by-Step Solution: Given little consideration, and in practice dismissed.\nExam Trap: Option 3 is the tempting hedge, but the idiom implies a decision made, not deferred.",
+  };
+
+  BANK["va3-s10"] = {
+    id: "va3-s10", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The phrase “to hedge one’s bets” means to:",
+    options: ["gamble recklessly", "protect against loss by supporting more than one outcome", "avoid all commitment to any view", "change one’s mind often"],
+    answer: 1,
+    explanation: "Key Concept: Hedging is insurance, not indecision.\nStep-by-Step Solution: Two positions held deliberately, to limit exposure to either failing.\nExam Trap: Option 3 describes vacillation; hedging is a deliberate strategy and is perfectly compatible with conviction.",
+  };
+
+  BANK["va3-s11"] = {
+    id: "va3-s11", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“The report was long on rhetoric and short on substance” means the report:",
+    options: ["was brief but forceful", "was wordy and said little of consequence", "contained too many statistics", "was written by committee"],
+    answer: 1,
+    explanation: "Key Concept: The pair “long on / short on” sets up a proportion between form and content.\nStep-by-Step Solution: Plenty of rhetorically impressive language, little verifiable content.\nExam Trap: Option 1 reads “short” as a length of document rather than a shortage of substance.",
+  };
+
+  BANK["va3-s12"] = {
+    id: "va3-s12", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“To take a leaf out of someone’s book” means to:",
+    options: ["criticise the person", "imitate their approach", "borrow their belongings", "read what they have written"],
+    answer: 1,
+    explanation: "Key Concept: The leaf is a page; the idiom is about copying a practice.\nStep-by-Step Solution: “Imitate their approach”, which survives the metaphor of copying a page out of a book.\nExam Trap: Option 4 is the literal reading again; the idiom never means reading.",
+  };
+
+  BANK["va3-s13"] = {
+    id: "va3-s13", topic: "Phrasal Verbs", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The report ___ the need for better record-keeping.",
+    options: ["brings up", "brings about", "brings in", "brings off"],
     answer: 0,
-    explanation: "B introduces the scepticism about advice. C sets up the distinction between promises and assumptions. A turns the distinction into an instruction, and D closes by naming the skill. A must follow C, because the instruction depends on the distinction.",
+    explanation: "Key Concept: Bring up, of a document or speaker, means to raise or draw attention to.\nStep-by-Step Solution: The report raises the need; “brings up”.\nExam Trap: “Brings about” means causes, which would claim the report produced the need.",
   };
 
-  BANK["v4-p1-q1"] = {
-    id: "v4-p1-q1", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va3-s14"] = {
+    id: "va3-s14", topic: "Phrasal Verbs", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "The author says the framing of sleep as a quantity is \"convenient\" because:",
-    options: ["it is the only framing supported by evidence", "hours can be counted, and institutions already treat time as a budget", "it is easier for patients to understand than regularity", "researchers prefer simple measures"],
+    prompt: "Two members of the panel ___ at the last minute, leaving three to decide.",
+    options: ["dropped in", "dropped out", "dropped by", "dropped off"],
     answer: 1,
-    explanation: "Key Concept: \"Convenient\" is a claim about fit, not about truth.\nStep-by-Step Solution: \"hours can be counted and reported, and it fits the way institutions already think about time: as a budget\".\nExam Trap: Option 3 sounds sympathetic but the passage locates the convenience in counting and institutional habit, not in patient comprehension.",
-    evidence: "hours can be counted and reported, and it fits the way institutions already think about time: as a budget",
-    passage: "Sleep is usually discussed as a quantity. How many hours, how many nights, how much lost. The framing is convenient because hours can be counted and reported, and it fits the way institutions already think about time: as a budget that can be spent, borrowed against and repaid.\n\nBut the evidence points at regularity as much as at duration. A student who sleeps six hours at the same time each night and one who sleeps eight hours at unpredictable times are not simply two hours apart. The second is repeatedly resetting a system that works on anticipation, and the cost appears not in a single night's performance but in the slow loss of the system's ability to predict when it will next be asked to work.\n\nThis matters because the language of catching up obscures it. If sleep were a budget, a long weekend would settle the debt. Studies of shift workers suggest otherwise: a return to the previous schedule is followed by a return of the old problems, which is what one would expect of a habit rather than a balance.\n\nThe practical implication is not that duration is irrelevant, but that advice which measures only duration is measuring the thing that is easiest to report. A student can report hours. A student cannot easily report how much their schedule moves, and a doctor with eight minutes cannot measure it. So the advice defaults to what the two of them can count together, and the advice is weaker than it looks.\n\nNone of this requires a new discovery. It requires noticing that a measurement which is easy to collect tends to become the definition of the problem, and that this is not a mistake anyone has to make. It is a consequence of who is in the room and how long they have."
+    explanation: "Key Concept: Drop out means to withdraw from a group or activity.\nStep-by-Step Solution: The arithmetic matters: five members minus two leaves three, so the two withdrew.\nExam Trap: “Dropped off” suggests falling asleep, which would leave the panel larger.",
   };
 
-  BANK["v4-p1-q2"] = {
-    id: "v4-p1-q2", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va3-s15"] = {
+    id: "va3-s15", topic: "Phrasal Verbs", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "The comparison between six regular hours and eight irregular hours is used to show that:",
-    options: ["duration is the only thing that matters", "regularity affects a predictive system in a way that hours alone do not capture", "eight hours is always better than six", "shift work is unavoidable for students"],
-    answer: 1,
-    explanation: "Key Concept: The comparison is introduced with \"not simply two hours apart\", which warns against a duration reading.\nStep-by-Step Solution: The second sleeper is \"repeatedly resetting a system that works on anticipation\", and the cost is \"the slow loss of the system's ability to predict\".\nExam Trap: Option 1 is the position under attack. Option 3 reverses the example: the eight-hour sleeper is the one with the problem.",
-    evidence: "the cost appears not in a single night's performance but in the slow loss of the system's ability to predict when it will next be asked to work",
-    passage: "Sleep is usually discussed as a quantity. How many hours, how many nights, how much lost. The framing is convenient because hours can be counted and reported, and it fits the way institutions already think about time: as a budget that can be spent, borrowed against and repaid.\n\nBut the evidence points at regularity as much as at duration. A student who sleeps six hours at the same time each night and one who sleeps eight hours at unpredictable times are not simply two hours apart. The second is repeatedly resetting a system that works on anticipation, and the cost appears not in a single night's performance but in the slow loss of the system's ability to predict when it will next be asked to work.\n\nThis matters because the language of catching up obscures it. If sleep were a budget, a long weekend would settle the debt. Studies of shift workers suggest otherwise: a return to the previous schedule is followed by a return of the old problems, which is what one would expect of a habit rather than a balance.\n\nThe practical implication is not that duration is irrelevant, but that advice which measures only duration is measuring the thing that is easiest to report. A student can report hours. A student cannot easily report how much their schedule moves, and a doctor with eight minutes cannot measure it. So the advice defaults to what the two of them can count together, and the advice is weaker than it looks.\n\nNone of this requires a new discovery. It requires noticing that a measurement which is easy to collect tends to become the definition of the problem, and that this is not a mistake anyone has to make. It is a consequence of who is in the room and how long they have."
-  };
-
-  BANK["v4-p1-q3"] = {
-    id: "v4-p1-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The phrase \"the language of catching up\" is introduced in order to:",
-    options: ["prove that weekends are restorative", "identify a metaphor whose implications the evidence does not support", "describe how shift workers plan their rest", "show that budgets are a useful model for sleep"],
-    answer: 1,
-    explanation: "Key Concept: A metaphor can be named so that its implications can be examined.\nStep-by-Step Solution: \"If sleep were a budget, a long weekend would settle the debt\", and the shift-work evidence is offered as the reason it does not. The metaphor is named to be tested.\nExam Trap: Option 4 takes the metaphor as endorsed, but the passage ends the paragraph describing the pattern as \"a habit rather than a balance\".",
-    evidence: "which is what one would expect of a habit rather than a balance",
-    passage: "Sleep is usually discussed as a quantity. How many hours, how many nights, how much lost. The framing is convenient because hours can be counted and reported, and it fits the way institutions already think about time: as a budget that can be spent, borrowed against and repaid.\n\nBut the evidence points at regularity as much as at duration. A student who sleeps six hours at the same time each night and one who sleeps eight hours at unpredictable times are not simply two hours apart. The second is repeatedly resetting a system that works on anticipation, and the cost appears not in a single night's performance but in the slow loss of the system's ability to predict when it will next be asked to work.\n\nThis matters because the language of catching up obscures it. If sleep were a budget, a long weekend would settle the debt. Studies of shift workers suggest otherwise: a return to the previous schedule is followed by a return of the old problems, which is what one would expect of a habit rather than a balance.\n\nThe practical implication is not that duration is irrelevant, but that advice which measures only duration is measuring the thing that is easiest to report. A student can report hours. A student cannot easily report how much their schedule moves, and a doctor with eight minutes cannot measure it. So the advice defaults to what the two of them can count together, and the advice is weaker than it looks.\n\nNone of this requires a new discovery. It requires noticing that a measurement which is easy to collect tends to become the definition of the problem, and that this is not a mistake anyone has to make. It is a consequence of who is in the room and how long they have."
-  };
-
-  BANK["v4-p1-q4"] = {
-    id: "v4-p1-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The passage's final paragraph suggests that weak advice persists because:",
-    options: ["nobody has studied sleep properly", "what is easy to measure becomes the definition of the problem", "patients ignore what doctors tell them", "institutions refuse to change"],
-    answer: 1,
-    explanation: "Key Concept: The conclusion generalises the earlier example.\nStep-by-Step Solution: \"a measurement which is easy to collect tends to become the definition of the problem\", and what can be counted in an eight-minute consultation is hours.\nExam Trap: Option 1 contradicts the passage, which says \"None of this requires a new discovery\".",
-    passage: "Sleep is usually discussed as a quantity. How many hours, how many nights, how much lost. The framing is convenient because hours can be counted and reported, and it fits the way institutions already think about time: as a budget that can be spent, borrowed against and repaid.\n\nBut the evidence points at regularity as much as at duration. A student who sleeps six hours at the same time each night and one who sleeps eight hours at unpredictable times are not simply two hours apart. The second is repeatedly resetting a system that works on anticipation, and the cost appears not in a single night's performance but in the slow loss of the system's ability to predict when it will next be asked to work.\n\nThis matters because the language of catching up obscures it. If sleep were a budget, a long weekend would settle the debt. Studies of shift workers suggest otherwise: a return to the previous schedule is followed by a return of the old problems, which is what one would expect of a habit rather than a balance.\n\nThe practical implication is not that duration is irrelevant, but that advice which measures only duration is measuring the thing that is easiest to report. A student can report hours. A student cannot easily report how much their schedule moves, and a doctor with eight minutes cannot measure it. So the advice defaults to what the two of them can count together, and the advice is weaker than it looks.\n\nNone of this requires a new discovery. It requires noticing that a measurement which is easy to collect tends to become the definition of the problem, and that this is not a mistake anyone has to make. It is a consequence of who is in the room and how long they have."
-  };
-
-  BANK["v4-p2-q1"] = {
-    id: "v4-p2-q1", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author argues that a queue can be valuable to a business because it:",
-    options: ["keeps costs down", "signals that the service is in demand, in a way that is costly to fake", "reduces the number of customers", "allows staff to work more slowly"],
-    answer: 1,
-    explanation: "Key Concept: The value is informational, and its credibility comes from cost.\nStep-by-Step Solution: \"A visible queue tells the arriving customer that the service is wanted\" and \"statements are expensive to fake, which is exactly what makes them useful\".\nExam Trap: Option 1 is the usual view of queues, which the passage grants in one sense before complicating.",
-    evidence: "statements are expensive to fake, which is exactly what makes them useful",
-    passage: "A queue is often described as a waste, and in one sense it is: time that produces nothing. But a queue also carries information, and the information is usually the reason it persists. A visible queue tells the arriving customer that the service is wanted; a price that produced no queue would tell them nothing.\n\nRestaurants exploit this deliberately. A wait at the door is a signal of quality, and establishments that could expand seating sometimes choose not to, because a short wait raises the value of the table. Airlines do something similar with tiers: the queue is not only a cost of the service but a product being sold alongside it.\n\nThis is not irrationality. It is what happens when the thing being sold is partly a judgement about the thing being sold. The queue is a public statement, and statements are expensive to fake, which is exactly what makes them useful. A restaurant cannot quietly pretend to be popular without also absorbing the cost of looking popular.\n\nThe cost falls unevenly. A queue is cheap for someone whose time is cheap and expensive for someone whose time is not, and so the same signal sorts customers by income while appearing to sort them by patience. This is not a conspiracy, and no one needs to intend it. It follows from the fact that the price of waiting is a price, charged in a currency that the establishment does not collect.\n\nNone of this makes queues good. It makes them informative, which is different, and it explains why removing one often produces an unexpected result: the information disappears with the waste, and customers who relied on it must find something else to trust."
-  };
-
-  BANK["v4-p2-q2"] = {
-    id: "v4-p2-q2", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The observation about airlines' tiers is used to support the claim that:",
-    options: ["queues are always inefficient", "the queue is sometimes a product sold alongside the service rather than only a cost of it", "loyalty programmes reduce waiting time", "customers prefer a longer wait"],
-    answer: 1,
-    explanation: "Key Concept: Examples in this paragraph are parallel illustrations of one idea.\nStep-by-Step Solution: \"the queue is not only a cost of the service but a product being sold alongside it\"; the restaurant example made the same point about the wait at the door.\nExam Trap: Option 4 is too strong; the passage says the wait is valued as a signal, not that waiting is enjoyed for its own sake.",
-    evidence: "the queue is not only a cost of the service but a product being sold alongside it",
-    passage: "A queue is often described as a waste, and in one sense it is: time that produces nothing. But a queue also carries information, and the information is usually the reason it persists. A visible queue tells the arriving customer that the service is wanted; a price that produced no queue would tell them nothing.\n\nRestaurants exploit this deliberately. A wait at the door is a signal of quality, and establishments that could expand seating sometimes choose not to, because a short wait raises the value of the table. Airlines do something similar with tiers: the queue is not only a cost of the service but a product being sold alongside it.\n\nThis is not irrationality. It is what happens when the thing being sold is partly a judgement about the thing being sold. The queue is a public statement, and statements are expensive to fake, which is exactly what makes them useful. A restaurant cannot quietly pretend to be popular without also absorbing the cost of looking popular.\n\nThe cost falls unevenly. A queue is cheap for someone whose time is cheap and expensive for someone whose time is not, and so the same signal sorts customers by income while appearing to sort them by patience. This is not a conspiracy, and no one needs to intend it. It follows from the fact that the price of waiting is a price, charged in a currency that the establishment does not collect.\n\nNone of this makes queues good. It makes them informative, which is different, and it explains why removing one often produces an unexpected result: the information disappears with the waste, and customers who relied on it must find something else to trust."
-  };
-
-  BANK["v4-p2-q3"] = {
-    id: "v4-p2-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author says the cost of a queue \"falls unevenly\" in order to point out that:",
-    options: ["queues are unfair to the establishment", "waiting charges a price in time, so a queue sorts customers by income while appearing to sort them by patience", "rich customers never queue", "patience is a virtue that can be taught"],
-    answer: 1,
-    explanation: "Key Concept: The \"unevenly\" paragraph explains a sorting effect, not a moral failing of any person.\nStep-by-Step Solution: \"the same signal sorts customers by income while appearing to sort them by patience… the price of waiting is a price, charged in a currency that the establishment does not collect.\"\nExam Trap: Option 3 overstates. The passage describes an effect on the group, not a rule about every individual.",
-    evidence: "the same signal sorts customers by income while appearing to sort them by patience",
-    passage: "A queue is often described as a waste, and in one sense it is: time that produces nothing. But a queue also carries information, and the information is usually the reason it persists. A visible queue tells the arriving customer that the service is wanted; a price that produced no queue would tell them nothing.\n\nRestaurants exploit this deliberately. A wait at the door is a signal of quality, and establishments that could expand seating sometimes choose not to, because a short wait raises the value of the table. Airlines do something similar with tiers: the queue is not only a cost of the service but a product being sold alongside it.\n\nThis is not irrationality. It is what happens when the thing being sold is partly a judgement about the thing being sold. The queue is a public statement, and statements are expensive to fake, which is exactly what makes them useful. A restaurant cannot quietly pretend to be popular without also absorbing the cost of looking popular.\n\nThe cost falls unevenly. A queue is cheap for someone whose time is cheap and expensive for someone whose time is not, and so the same signal sorts customers by income while appearing to sort them by patience. This is not a conspiracy, and no one needs to intend it. It follows from the fact that the price of waiting is a price, charged in a currency that the establishment does not collect.\n\nNone of this makes queues good. It makes them informative, which is different, and it explains why removing one often produces an unexpected result: the information disappears with the waste, and customers who relied on it must find something else to trust."
-  };
-
-  BANK["v4-p2-q4"] = {
-    id: "v4-p2-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The final sentence warns that removing a queue may:",
-    options: ["reduce profits without any compensating gain", "also remove information that customers were relying on", "make the service slower", "require the business to raise prices"],
-    answer: 1,
-    explanation: "Key Concept: The close follows from the informational argument built earlier.\nStep-by-Step Solution: \"the information disappears with the waste, and customers who relied on it must find something else to trust\".\nExam Trap: Option 3 confuses the removal of the queue with a slower process; the passage says nothing about speed after removal.",
-    evidence: "the information disappears with the waste, and customers who relied on it must find something else to trust",
-    passage: "A queue is often described as a waste, and in one sense it is: time that produces nothing. But a queue also carries information, and the information is usually the reason it persists. A visible queue tells the arriving customer that the service is wanted; a price that produced no queue would tell them nothing.\n\nRestaurants exploit this deliberately. A wait at the door is a signal of quality, and establishments that could expand seating sometimes choose not to, because a short wait raises the value of the table. Airlines do something similar with tiers: the queue is not only a cost of the service but a product being sold alongside it.\n\nThis is not irrationality. It is what happens when the thing being sold is partly a judgement about the thing being sold. The queue is a public statement, and statements are expensive to fake, which is exactly what makes them useful. A restaurant cannot quietly pretend to be popular without also absorbing the cost of looking popular.\n\nThe cost falls unevenly. A queue is cheap for someone whose time is cheap and expensive for someone whose time is not, and so the same signal sorts customers by income while appearing to sort them by patience. This is not a conspiracy, and no one needs to intend it. It follows from the fact that the price of waiting is a price, charged in a currency that the establishment does not collect.\n\nNone of this makes queues good. It makes them informative, which is different, and it explains why removing one often produces an unexpected result: the information disappears with the waste, and customers who relied on it must find something else to trust."
-  };
-
-  BANK["v4-p3-q1"] = {
-    id: "v4-p3-q1", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The \"qualification\" the author emphasises is that:",
-    options: ["natural experiments are rarely conducted properly", "the change must be unrelated to the outcome, which is a claim about the world", "social science cannot use experiments", "researchers must obtain ethical approval"],
-    answer: 1,
-    explanation: "Key Concept: The passage says the qualification does most of the work, then defines it.\nStep-by-Step Solution: \"The change must be unrelated to the outcome, and that is a claim about the world rather than about the researcher's intentions.\"\nExam Trap: Option 1 turns a logical point into a complaint about practice, which the passage does not make.",
-    evidence: "The change must be unrelated to the outcome, and that is a claim about the world rather than about the researcher's intentions.",
-    passage: "The natural experiment is one of the more useful ideas in the social sciences and one of the easiest to overclaim. The idea is simple. When something changes for reasons unrelated to the outcome being studied, the change can stand in for the controlled comparison that would otherwise be impossible to arrange.\n\nThe qualification is doing most of the work. The change must be unrelated to the outcome, and that is a claim about the world rather than about the researcher's intentions. A border drawn for administrative reasons may still have been drawn where the populations differed. A lottery that decided who received a service may be run in a way that lets the well-informed enter more often. The design does not enforce its own assumptions; it only makes them explicit enough to argue about.\n\nWhat makes the approach valuable is that it forces the argument out into the open. A study that assumes its comparison is clean has to say so, and a reader who disagrees can say where. This is a modest virtue and a real one.\n\nWhat makes it dangerous is that the language of experiment travels better than the qualification does. A paper title can say \"natural experiment\" in eight words and spend a footnote on the assumption. Readers who take the title and skip the footnote will carry away a causal claim that the authors would have been more careful about, and the authors cannot control what a reader does with a title.\n\nThe remedy is not to stop using the method. It is to be suspicious of the phrase whenever it is used without its assumption attached, in the same way one is suspicious of an engineering diagram with no scale."
-  };
-
-  BANK["v4-p3-q2"] = {
-    id: "v4-p3-q2", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The border and lottery examples show that:",
-    options: ["natural experiments are worthless", "a design cannot enforce its own assumptions, only make them arguable", "administrative decisions are always biased", "lotteries are the gold standard in research"],
-    answer: 1,
-    explanation: "Key Concept: Both examples are offered to illustrate the same limitation.\nStep-by-Step Solution: \"The design does not enforce its own assumptions; it only makes them explicit enough to argue about.\"\nExam Trap: Option 1 overstates. The author calls the approach valuable and asks for the assumption to travel with the claim.",
-    evidence: "The design does not enforce its own assumptions; it only makes them explicit enough to argue about.",
-    passage: "The natural experiment is one of the more useful ideas in the social sciences and one of the easiest to overclaim. The idea is simple. When something changes for reasons unrelated to the outcome being studied, the change can stand in for the controlled comparison that would otherwise be impossible to arrange.\n\nThe qualification is doing most of the work. The change must be unrelated to the outcome, and that is a claim about the world rather than about the researcher's intentions. A border drawn for administrative reasons may still have been drawn where the populations differed. A lottery that decided who received a service may be run in a way that lets the well-informed enter more often. The design does not enforce its own assumptions; it only makes them explicit enough to argue about.\n\nWhat makes the approach valuable is that it forces the argument out into the open. A study that assumes its comparison is clean has to say so, and a reader who disagrees can say where. This is a modest virtue and a real one.\n\nWhat makes it dangerous is that the language of experiment travels better than the qualification does. A paper title can say \"natural experiment\" in eight words and spend a footnote on the assumption. Readers who take the title and skip the footnote will carry away a causal claim that the authors would have been more careful about, and the authors cannot control what a reader does with a title.\n\nThe remedy is not to stop using the method. It is to be suspicious of the phrase whenever it is used without its assumption attached, in the same way one is suspicious of an engineering diagram with no scale."
-  };
-
-  BANK["v4-p3-q3"] = {
-    id: "v4-p3-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The \"modest virtue\" the author identifies is that the method:",
-    options: ["produces definitive causal answers", "makes the comparison's assumption visible enough for a reader to dispute", "is cheaper than a controlled trial", "requires no data collection"],
-    answer: 1,
-    explanation: "Key Concept: Note the author's own adjective and then find what it modifies.\nStep-by-Step Solution: \"A study that assumes its comparison is clean has to say so, and a reader who disagrees can say where. This is a modest virtue and a real one.\"\nExam Trap: Option 1 is exactly what the passage denies elsewhere, when it warns about causal claims travelling further than the qualification.",
-    evidence: "A study that assumes its comparison is clean has to say so, and a reader who disagrees can say where.",
-    passage: "The natural experiment is one of the more useful ideas in the social sciences and one of the easiest to overclaim. The idea is simple. When something changes for reasons unrelated to the outcome being studied, the change can stand in for the controlled comparison that would otherwise be impossible to arrange.\n\nThe qualification is doing most of the work. The change must be unrelated to the outcome, and that is a claim about the world rather than about the researcher's intentions. A border drawn for administrative reasons may still have been drawn where the populations differed. A lottery that decided who received a service may be run in a way that lets the well-informed enter more often. The design does not enforce its own assumptions; it only makes them explicit enough to argue about.\n\nWhat makes the approach valuable is that it forces the argument out into the open. A study that assumes its comparison is clean has to say so, and a reader who disagrees can say where. This is a modest virtue and a real one.\n\nWhat makes it dangerous is that the language of experiment travels better than the qualification does. A paper title can say \"natural experiment\" in eight words and spend a footnote on the assumption. Readers who take the title and skip the footnote will carry away a causal claim that the authors would have been more careful about, and the authors cannot control what a reader does with a title.\n\nThe remedy is not to stop using the method. It is to be suspicious of the phrase whenever it is used without its assumption attached, in the same way one is suspicious of an engineering diagram with no scale."
-  };
-
-  BANK["v4-p3-q4"] = {
-    id: "v4-p3-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The comparison with \"an engineering diagram with no scale\" suggests the author wants readers to:",
-    options: ["distrust all engineering", "treat a causal claim without its assumption as incomplete rather than usable", "demand shorter paper titles", "prefer diagrams to statistics"],
-    answer: 1,
-    explanation: "Key Concept: An analogy at the close usually states the required habit of mind.\nStep-by-Step Solution: A diagram without a scale is not false, it is unusable for the purpose it appears to serve. So a causal claim without its assumption is incomplete.\nExam Trap: Option 3 mistakes the surface detail (titles) for the point, which is about what a claim needs in order to be usable.",
-    passage: "The natural experiment is one of the more useful ideas in the social sciences and one of the easiest to overclaim. The idea is simple. When something changes for reasons unrelated to the outcome being studied, the change can stand in for the controlled comparison that would otherwise be impossible to arrange.\n\nThe qualification is doing most of the work. The change must be unrelated to the outcome, and that is a claim about the world rather than about the researcher's intentions. A border drawn for administrative reasons may still have been drawn where the populations differed. A lottery that decided who received a service may be run in a way that lets the well-informed enter more often. The design does not enforce its own assumptions; it only makes them explicit enough to argue about.\n\nWhat makes the approach valuable is that it forces the argument out into the open. A study that assumes its comparison is clean has to say so, and a reader who disagrees can say where. This is a modest virtue and a real one.\n\nWhat makes it dangerous is that the language of experiment travels better than the qualification does. A paper title can say \"natural experiment\" in eight words and spend a footnote on the assumption. Readers who take the title and skip the footnote will carry away a causal claim that the authors would have been more careful about, and the authors cannot control what a reader does with a title.\n\nThe remedy is not to stop using the method. It is to be suspicious of the phrase whenever it is used without its assumption attached, in the same way one is suspicious of an engineering diagram with no scale."
-  };
-
-  BANK["v4-vocab-q1"] = {
-    id: "v4-vocab-q1", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"The two explanations are not rivals; they are ______, each describing a different layer of the same process.\"",
-    options: ["contradictory", "orthogonal", "redundant", "equivalent"],
-    answer: 1,
-    explanation: "Key Concept: The semicolon explains the blank, and the clause rules out rivalry.\nStep-by-Step Solution: Orthogonal describes things that vary independently, which is what different layers of one process do.\nExam Trap: \"Equivalent\" would make one of them unnecessary, which contradicts \"each describing a different layer\".",
-  };
-
-  BANK["v4-vocab-q2"] = {
-    id: "v4-vocab-q2", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "To call a policy \"regressive\" in economic writing is to say that it:",
-    options: ["reverses an earlier policy", "falls hardest on those with less ability to pay", "has been tried before and failed", "returns to a traditional method"],
-    answer: 1,
-    explanation: "Key Concept: Choose the technical sense the context implies.\nStep-by-Step Solution: A regressive tax or charge takes a larger share of a smaller income, so its burden falls most on those least able to bear it.\nExam Trap: Option 1 is the everyday sense and is wrong here; regressive does not mean reversed.",
-  };
-
-  BANK["v4-vocab-q3"] = {
-    id: "v4-vocab-q3", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"Her objection was ______: she raised it only after the decision had been made and could not be changed.\"",
-    options: ["timely", "academic", "fervent", "decisive"],
-    answer: 1,
-    explanation: "Key Concept: The colon supplies a fact that reframes the objection.\nStep-by-Step Solution: An objection raised after the decision cannot affect it, so it is academic in the sense of having no practical consequence.\nExam Trap: \"Timely\" is the opposite; the whole point is that it came too late.",
-  };
-
-  BANK["v4-vocab-q4"] = {
-    id: "v4-vocab-q4", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A \"straw man\" argument is one that:",
-    options: ["is made by someone with no authority", "attacks a weakened version of an opponent's position instead of the position itself", "relies on statistics that are out of date", "is accepted by everyone without question"],
-    answer: 1,
-    explanation: "Key Concept: The term names a substitution, not a weakness of the arguer.\nStep-by-Step Solution: The straw man is easier to knock down than the real opponent, which is why it is substituted.\nExam Trap: Option 1 confuses the metaphor with the person making the argument.",
-  };
-
-  BANK["v4-vocab-q5"] = {
-    id: "v4-vocab-q5", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "In \"the report is careful to hedge its forecasts\", \"hedge\" means to:",
-    options: ["invest in a way that reduces risk", "qualify a claim so that it will not be wrong outright", "refuse to make any claim at all", "repeat a claim for emphasis"],
-    answer: 1,
-    explanation: "Key Concept: Pick the sense that fits the object, which here is forecasts.\nStep-by-Step Solution: Hedging a forecast is qualifying it, so that a range of outcomes remains defensible. The financial sense in option 1 is real but does not fit \"forecasts\".\nExam Trap: Option 3 overstates; hedging is qualification, not silence.",
-  };
-
-  BANK["v4-vocab-q6"] = {
-    id: "v4-vocab-q6", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"The scheme's benefits were diffuse, its costs concentrated.\" This sentence suggests that the scheme is:",
-    options: ["easy to defend politically, because everyone gains", "hard to defend politically, because the losers are easy to identify and the winners are not", "certain to be withdrawn quickly", "poorly understood by economists"],
-    answer: 1,
-    explanation: "Key Concept: Read the contrast and then ask what follows from it for action.\nStep-by-Step Solution: Concentrated costs create an identifiable group with a strong motive to oppose; diffuse benefits create many people with a weak motive to defend.\nExam Trap: Options 3 and 4 add claims the sentence does not support; the inference is about political difficulty, not inevitability or ignorance.",
-  };
-
-  BANK["v4-gram-q1"] = {
-    id: "v4-gram-q1", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Choose the grammatically correct sentence.",
-    options: ["Neither the report nor its appendices was published on time.", "Neither the report nor its appendices were published on time.", "Neither the report or its appendices were published on time.", "Neither the report nor its appendix were published on time."],
-    answer: 1,
-    explanation: "Key Concept: With \"neither … nor\", the verb agrees with the nearer subject.\nStep-by-Step Solution: \"Appendices\" is nearer and plural, so \"were\" is correct. Option 3 also breaks the pairing, since neither takes nor.\nExam Trap: Option 4 has the nearer subject singular but uses a plural verb, which is the reverse error.",
-  };
-
-  BANK["v4-gram-q2"] = {
-    id: "v4-gram-q2", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Identify the error, if any, in: \"The percentage of students who fail has fallen, but the number of failures have not.\"",
-    options: ["\"who fail\" should be \"who fails\"", "\"have not\" should be \"has not\", because the subject is \"the number\"", "\"percentage\" should be \"percent\"", "There is no error"],
-    answer: 1,
-    explanation: "Key Concept: \"The number of\" is singular even when it is followed by a plural noun.\nStep-by-Step Solution: The subject of the second clause is \"the number\", so the verb is \"has not\". The first clause's \"who fail\" is correct, because the relative pronoun refers to students.\nExam Trap: Option 1 is the overcorrection: \"students who fail\" is right because students is plural.",
-  };
-
-  BANK["v4-gram-q3"] = {
-    id: "v4-gram-q3", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Choose the most appropriate option: \"The committee will announce its decision once the members ______ the evidence.\"",
-    options: ["has reviewed", "have reviewed", "will have reviewed", "reviews"],
-    answer: 1,
-    explanation: "Key Concept: In a time clause introduced by \"once\", use the present perfect rather than the future perfect.\nStep-by-Step Solution: \"Members\" is plural, so \"have reviewed\". English does not use \"will\" inside a subordinate clause of future time.\nExam Trap: Option 3 is the literal translation of the intended meaning, which is exactly why it is wrong.",
-  };
-
-  BANK["v4-gram-q4"] = {
-    id: "v4-gram-q4", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Identify the error, if any, in: \"Being a strict vegetarian, the waiter assured her that the soup contained no stock.\"",
-    options: ["\"Being\" should be \"To be\"", "The opening phrase describes the waiter, but the intended subject is her, so it dangles", "\"contained\" should be \"contains\"", "There is no error"],
-    answer: 1,
-    explanation: "Key Concept: A fronted participial phrase attaches to the subject of the main clause.\nStep-by-Step Solution: As written, the waiter is the vegetarian. The person who is a vegetarian is \"her\", so the sentence needs restructuring.\nExam Trap: Option 3 confuses reported speech with tense error; the backshift is correct here.",
-  };
-
-  BANK["v4-cr-q1"] = {
-    id: "v4-cr-q1", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A supermarket placed fruit at the front of the store and found that fruit sales rose by a third. It concluded that the position caused the increase.\n\nWhich of the following, if true, most weakens the conclusion?",
-    options: ["The supermarket also cut fruit prices by 20 per cent in the same week.", "Fruit is more profitable than most other goods.", "Some customers said they had not noticed the change.", "The store is in a residential area."],
+    prompt: "It took her a week to ___ the documents she had inherited.",
+    options: ["go through", "go over", "go in for", "go along with"],
     answer: 0,
-    explanation: "Key Concept: Credit for an effect cannot be given to one change when another plausible change happened at the same time.\nStep-by-Step Solution: A price cut independently explains a rise in sales, so the position may have contributed nothing.\nExam Trap: Option 3 is weak evidence; some customers not noticing does not explain a third of the increase.",
+    explanation: "Key Concept: Go through means to examine or search a collection in order.\nStep-by-Step Solution: A week of examining papers is “go through”.\nExam Trap: “Go over” means review and is used of a plan or an argument, not of a pile of unsorted documents.",
   };
 
-  BANK["v4-cr-q2"] = {
-    id: "v4-cr-q2", topic: "Critical Reasoning", qtype: "mcq",
+  BANK["va3-s16"] = {
+    id: "va3-s16", topic: "Phrasal Verbs", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Researchers found that people who drink coffee live longer, on average, than those who do not. They concluded that coffee is beneficial.\n\nWhich of the following most seriously undermines the conclusion?",
-    options: ["Coffee drinkers were also more likely to exercise regularly and to see a doctor annually.", "Coffee is expensive in some countries.", "Some people avoid coffee because they dislike the taste.", "Coffee consumption has risen over the past fifty years."],
+    prompt: "The negotiations ___ because neither side would move on the inspection clause.",
+    options: ["fell through", "fell for", "fell in", "fell out"],
     answer: 0,
-    explanation: "Key Concept: Observational comparisons must rule out other differences between the groups.\nStep-by-Step Solution: Exercise and regular check-ups are strong independent predictors of longevity and are unevenly distributed between the two groups.\nExam Trap: Option 3 gives a reason for not drinking coffee that has nothing to do with health, so it does not explain the difference in lifespan.",
+    explanation: "Key Concept: Fall through means to fail to be completed.\nStep-by-Step Solution: The cause clause explains a failure, so “fell through”.\nExam Trap: “Fell out” means quarrelled, which is possible in spirit but requires the people, not the negotiations, as subject.",
   };
 
-  BANK["v4-cr-q3"] = {
-    id: "v4-cr-q3", topic: "Critical Reasoning", qtype: "mcq",
+  BANK["va3-s17"] = {
+    id: "va3-s17", topic: "Grammar", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "A school banned mobile phones during lessons and reported a fall in reported incidents of bullying. Which of the following would most strengthen the claim that the ban caused the fall?",
-    options: ["Teachers reported that lessons were quieter.", "A comparable school that did not ban phones saw no change in reported incidents over the same period.", "Most students opposed the ban.", "The ban was introduced after a consultation with parents."],
+    prompt: "Choose the correct sentence.",
+    options: ["The committee, after reviewing the evidence for months, have produced a split verdict.", "The committee, having reviewed the evidence for months, has produced a verdict.", "The committee, reviewed the evidence for months, has produced a verdict.", "The committee has reviewed the evidence for months and produced a verdict, splitting."],
     answer: 1,
-    explanation: "Key Concept: A control group is the strongest support for a causal claim.\nStep-by-Step Solution: A similar school with no ban and no change removes the alternative explanation that incidents were falling everywhere.\nExam Trap: Option 1 is consistent with the claim but is also consistent with the ban simply making classrooms quieter without affecting bullying.",
+    explanation: "Key Concept: A multi-word modifier should be a complete participle phrase, and “committee” as a body takes a singular verb.\nStep-by-Step Solution: Option 2 uses “having reviewed” correctly and agrees “has” with the body.\nExam Trap: Option 1 is defensible in British usage only where the members act individually, and it also muddles the modifier.",
   };
 
-  BANK["v4-cr-q4"] = {
-    id: "v4-cr-q4", topic: "Critical Reasoning", qtype: "mcq",
+  BANK["va3-s18"] = {
+    id: "va3-s18", topic: "Grammar", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "An airline began charging for checked bags. Revenue rose. The airline concluded that the charge was profitable.\n\nWhich of the following, if true, most weakens the conclusion?",
-    options: ["Passengers carried more hand luggage, which slowed boarding and increased turnaround costs.", "Other airlines introduced similar charges.", "Some passengers complained on social media.", "The charge was announced well in advance."],
+    prompt: "Fill in: The fewer resources a department has, ___.",
+    options: ["the more carefully it must plan", "it plans more carefully", "more carefully it plans", "the more careful it plans"],
     answer: 0,
-    explanation: "Key Concept: Revenue is not profit. A charge that raises revenue can destroy value elsewhere.\nStep-by-Step Solution: Slower boarding and higher turnaround costs are costs on the same account, so the revenue gain may be outweighed.\nExam Trap: Option 2 says nothing about this airline's profitability; competitors doing the same neither adds nor removes costs.",
+    explanation: "Key Concept: The “the fewer… the more…” construction requires “the” before both comparatives.\nStep-by-Step Solution: “the more carefully it must plan”.\nExam Trap: Option 2 drops the second “the”, which breaks the correlative pair.",
   };
 
-  BANK["v4-pj-q1"] = {
-    id: "v4-pj-q1", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va3-s19"] = {
+    id: "va3-s19", topic: "Grammar", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. The map is not the territory, but the territory we can act on is the one the map describes.\nB. Every institution runs on a simplified picture of the world it manages.\nC. The simplification is not a defect to be removed but a condition of acting at all.\nD. What matters is whether the picture is revised when the world pushes back.",
-    options: ["B C A D", "B A C D", "C B A D", "A B C D"],
+    prompt: "Identify the error: “The data collected over the ten years suggest that the pattern is more complicated than was previously believed by researchers in the field.”",
+    options: ["that the pattern is more complicated", "than was previously believed", "by researchers in the field", "no error"],
+    answer: 3,
+    explanation: "Key Concept: “Data” as a plural takes “suggest”, and the passive “than was previously believed” is elliptical and correct.\nStep-by-Step Solution: Each part is standard; the sentence is grammatical.\nExam Trap: “Data” with a plural verb attracts doubt, but the usage is correct and increasingly standard, and no other part fails.",
+  };
+
+  BANK["va3-s20"] = {
+    id: "va3-s20", topic: "Grammar", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the sentence with correct subjunctive use.",
+    options: ["It is essential that he attends every meeting.", "It is essential that he attend every meeting.", "It is essential that he will attend every meeting.", "It is essential for him that he attends every meeting."],
+    answer: 1,
+    explanation: "Key Concept: After “it is essential that”, formal usage takes the bare subjunctive.\nStep-by-Step Solution: “that he attend”.\nExam Trap: Option 1 is common in speech but not the required form where the subjunctive is being tested.",
+  };
+
+  BANK["va3-s21"] = {
+    id: "va3-s21", topic: "Critical Reasoning", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "A library reports that lending fell by a fifth after it extended its opening hours. It concludes that longer hours make books less attractive. Which is the most serious flaw?",
+    options: ["The library may have miscalculated its lending figures.", "Extending hours may have attracted visitors who came to read on site rather than borrow.", "Some borrowers may have moved away.", "Lending figures do not measure reading."],
+    answer: 1,
+    explanation: "Key Concept: The alternative explanation must be one the evidence itself supports.\nStep-by-Step Solution: If longer hours brought in a different population, the fall in borrowing need not reflect a loss of interest in books at all.\nExam Trap: Option 4 is true and too general: it does not explain a change in the figures. Option 1 attacks the data without any basis.",
+  };
+
+  BANK["va3-s22"] = {
+    id: "va3-s22", topic: "Critical Reasoning", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The argument: “Every candidate we have hired from that university has performed well. So we should hire more of them.” The reasoning is weakest because:",
+    options: ["it generalises from a small, self-selected sample", "it is impossible to know how a candidate will perform", "the university may be expensive to recruit from", "past performance is irrelevant to hiring"],
     answer: 0,
-    explanation: "B introduces the simplified picture. C pre-empts the objection that simplification is a flaw. A states the consequence, that we act on the described territory. D turns to the question that actually matters, which presupposes A.",
+    explanation: "Key Concept: A conclusion about a population drawn from a handful of hires ignores the base rate and the selection that produced them.\nStep-by-Step Solution: The hires already passed the firm’s own filter, so their success is partly the filter’s, and “every” says nothing about how many there were.\nExam Trap: Option 2 is too strong; hiring always predicts, and the defect is the sample, not the attempt to predict.",
   };
 
-  BANK["v4-pj-q2"] = {
-    id: "v4-pj-q2", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va3-j1"] = {
+    id: "va3-j1", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. Nobody decided that the humanities were less valuable; a number was published and the decisions followed.\nB. That silence is the whole problem, and it is invisible in the figure itself.\nC. Departments that are cheap to run and weak in earnings data quietly lose ground to departments that are expensive and strong in it.\nD. A ranking of universities by graduate salary will, within a few years, be a ranking that universities manage themselves towards.\nE. The mechanism is not corruption but attention: what is measured becomes what is discussed, and what is discussed becomes what is funded.\nF. The number was accurate about salaries and silent about everything else a degree does.",
+    answerText: "DECAFB",
+    traps: ["DBCAFE", "DECBFA", "DECFAB"],
+    explanation: "Exam Trap: B first is tempting, but the mechanism has no outcome to explain until D is stated.",
+  };
+
+  BANK["va3-j2"] = {
+    id: "va3-j2", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. If passion precedes work, the choice is a matter of introspection; if it follows, the choice is a matter of trying something.\nB. The second account is less comforting and gives much better advice.\nC. In most biographies the passion appears late, after years of indifferent work in an adjacent field.\nD. Advice to “follow your passion” assumes that a passion exists before the work that would reveal it.\nE. The difference matters for anyone choosing between two options now.\nF. What looks like a discovery of vocation is usually a recognition, on finally doing the thing, that one is good at it.",
+    answerText: "DCFEAB",
+    traps: ["DCFAEB", "ACFEDB", "DCEFAB"],
+    explanation: "Exam Trap: A before C explains a consequence that has not been drawn yet.",
+  };
+
+  BANK["va3-j3"] = {
+    id: "va3-j3", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. The study found that face-to-face interaction fell when walls were removed, and the finding was widely reported as the opposite.\nB. The case for open-plan offices rested on an experiment whose results were published in the wrong direction.\nC. A useful error is harder to correct than a useless one, because correcting it costs money that has already been spent.\nD. The error propagated because it was useful: open plan was cheaper, and a study supported it.\nE. It was not a fabrication; the paper’s conclusion described an increase in “electronic interaction” and readers took that for conversation.\nF. By the time the correction was published, the design had been installed in several hundred buildings.",
+    answerText: "BAEDFC",
+    traps: ["EABDFC", "BAEDCF", "BFEDAC"],
+    explanation: "Exam Trap: B before D narrates the uptake before the explanation of why uptake was easy.",
+  };
+
+  BANK["va3-j4"] = {
+    id: "va3-j4", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. But the same is true of two engineers describing a bridge, one of whom thinks it will hold.\nB. Two people can give identical descriptions of a painting and disagree about whether it is good.\nC. A reason about structural load can be examined; a reason about a painting can be examined too, only not in the same way.\nD. This is usually taken to show that judgements of taste are merely preferences.\nE. Agreement about the description does not settle the evaluation in either case, and it does not follow that neither evaluation is arguable.\nF. What distinguishes the cases is not certainty but the kind of reason that can be offered.",
+    answerText: "BDAEFC",
+    traps: ["DBAEFC", "BEADFC", "FDAEBC"],
+    explanation: "Exam Trap: E before F states the difference before the argument has established that there is one.",
+  };
+
+  BANK["va3-j5"] = {
+    id: "va3-j5", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. This distinction matters because it changes what documentation can achieve.\nB. What rescues a language is a reason for children to speak it, which is a question about schools, work and status, not about recording.\nC. A grammar and a dictionary recorded from a fluent elderly speaker preserve the language as a description, not as a practice.\nD. A language dies when the last speaker stops using it in ordinary conversation, not when the last speaker dies.\nE. That is still worth doing, and it is not the same as keeping the language alive.\nF. The expectation that archives can rescue a language is therefore a category error, and a consoling one.",
+    answerText: "DACEFB",
+    traps: ["DAFECB", "BACEFD", "DFCEAB"],
+    explanation: "Exam Trap: C before A concedes a point whose limit has not yet been described, so the concession reads as agreement.",
+  };
+
+  BANK["va4-a1"] = {
+    id: "va4-a1", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. A measurement that flatters is repeated; one that does not is quietly retired.\nB. Institutions choose their indicators, and they choose them more than once.\nC. Over time the surviving indicators describe an organisation that is doing better than it is.\nD. This is not fraud; it is the ordinary effect of selecting what to report.",
-    options: ["B A D C", "B D A C", "A B D C", "B A C D"],
+    prompt: "The author says the three properties are “independent” in order to explain:",
+    options: ["why statistical claims are usually false", "why arguments about numbers can continue without either side being refuted", "why raw data should never be published", "why hospitals report survival rates"],
+    answer: 1,
+    explanation: "Key Concept: The independence is offered as the cause of a particular conversational deadlock.\nStep-by-Step Solution: “a defender can answer a criticism of its importance by restating its truth… Neither moves.”\nExam Trap: Option 1 is a stronger claim than the passage makes: the claims discussed are true.",
+    evidence: "Neither moves",
+    passage: "A statistical claim can be true, important and misleading at the same time, and the three properties are independent. The independence is what makes public argument about numbers so frustrating: a defender of the claim can answer a criticism of its importance by restating its truth, and a critic can answer a defence of its truth by restating that it is unimportant. Neither moves.\n\nThe most common form of misleading truth is the choice of comparison. A hospital that reports its survival rate as high as the national average may be reporting success in a population that was younger than average, or failure in one that was older. The figure is true; the comparison is what does the work, and the comparison is almost never in the figure.\n\nThis is why the demand for raw data, sensible as it is, does not settle disagreements of this kind. The data are not hidden; they are uninterpreted. What would settle the disagreement is an argument about which comparison is the relevant one, and that argument cannot be conducted in numbers, because it is an argument about what the numbers are supposed to represent.\n\nNone of this supports the lazy conclusion that statistics can prove anything. They cannot, and the people who say so usually mean that they have lost an argument they could have won by asking a better question. The useful discipline is narrower: ask what comparison the claim is making, and whether the comparison was chosen before or after the result was known."
+  };
+
+  BANK["va4-a2"] = {
+    id: "va4-a2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "In the hospital example, what “does the work” of misleading the reader?",
+    options: ["the survival rate itself", "the choice of the comparison group", "the size of the hospital", "the national average"],
+    answer: 1,
+    explanation: "Key Concept: The passage locates the misleading element outside the figure.\nStep-by-Step Solution: “The figure is true; the comparison is what does the work, and the comparison is almost never in the figure.”\nExam Trap: Option 4 is part of the comparison but not the choice being made about it.",
+  };
+
+  BANK["va4-a3"] = {
+    id: "va4-a3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Why does the author think raw data will not settle the disagreement?",
+    options: ["because the data are usually withheld", "because the data are uninterpreted and the dispute is about relevance", "because raw data are too technical for the public", "because hospitals refuse to share them"],
+    answer: 1,
+    explanation: "Key Concept: The distinction drawn is between having and interpreting.\nStep-by-Step Solution: “The data are not hidden; they are uninterpreted.” What is needed is “an argument about which comparison is the relevant one”.\nExam Trap: Option 1 is exactly what the author denies.",
+  };
+
+  BANK["va4-a4"] = {
+    id: "va4-a4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author’s attitude to the claim that “statistics can prove anything” is:",
+    options: ["agreement, since numbers are easily manipulated", "dismissal, since it usually rationalises a lost argument", "indifference, since the question is semantic", "qualified agreement, since it is true of medical statistics"],
+    answer: 1,
+    explanation: "Key Concept: The final paragraph labels the conclusion “lazy” and diagnoses the motive.\nStep-by-Step Solution: “the people who say so usually mean that they have lost an argument they could have won by asking a better question”.\nExam Trap: Option 4 picks up a single example and generalises it into the author’s view.",
+  };
+
+  BANK["va4-a5"] = {
+    id: "va4-a5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The recommended discipline is to ask:",
+    options: ["whether the source is reliable and the method sound", "which comparison is being made and when it was chosen", "whether the sample was large enough", "who funded the study"],
+    answer: 1,
+    explanation: "Key Concept: The final sentence states the discipline; the timing clause is easy to skim past.\nStep-by-Step Solution: “ask what comparison the claim is making, and whether the comparison was chosen before or after the result was known”.\nExam Trap: Options 1, 3 and 4 are sound general habits and are not the author’s specific proposal.",
+  };
+
+  BANK["va4-a6"] = {
+    id: "va4-a6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The passage would be weakened if it were shown that:",
+    options: ["some statistical claims are false", "choosing a comparison always precedes knowing the result", "hospitals rarely publish survival rates", "the public is uninterested in statistics"],
+    answer: 1,
+    explanation: "Key Concept: The author’s final proposal assumes the timing of the comparison can be examined and can be wrong.\nStep-by-Step Solution: If comparison choice could never follow the result, the discipline would have no target, though the earlier argument about independence would survive.\nExam Trap: Option 1 is compatible with everything in the passage.",
+  };
+
+  BANK["va4-b1"] = {
+    id: "va4-b1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author says the usual framing of the right to be forgotten is “not wrong” but obscures:",
+    options: ["the technical difficulty of search engines", "the difference between a statement made now and an old record made easy to find", "the cost of litigation", "the interests of newspapers"],
+    answer: 1,
+    explanation: "Key Concept: The first paragraph sets up a contrast the rest of the passage depends on.\nStep-by-Step Solution: “the harm of something said ten years ago remaining as easy to find as something said this morning”.\nExam Trap: Option 4 names a party without naming the distinction, which is what the author is after.",
+    evidence: "It is the harm of something said ten years ago remaining as easy to find as something said this morning",
+    passage: "The right to be forgotten is usually discussed as a conflict between privacy and free expression, and this framing, while not wrong, obscures the more interesting difficulty. A news archive is not a speaker in the ordinary sense. It is a record that happens to be readable, and the harm it does is not the harm of someone saying something today. It is the harm of something said ten years ago remaining as easy to find as something said this morning.\n\nSearch has changed the character of that harm without changing the archive at all. A photograph published in 2009 was, in 2009, one item in an edition read once. The same photograph, indexed and ranked, is now the first thing a prospective employer sees. The publisher did nothing different; the cost of retrieval fell to zero, and the meaning of publication changed underneath it.\n\nThis matters for how the remedy is designed. If the harm is the archive, the remedy is deletion, and deletion is both heavy-handed and destructive: the historical record loses the very material that shows how norms once worked. If the harm is the ease of retrieval, the remedy can be narrower — delisting from a name search while leaving the record in place — and the objection that this is censorship of the archive is met, since nothing has been removed from it.\n\nThat design has costs of its own, and they are not trivial. Delisting is administered by private companies applying rules they did not write, deciding what the public can find when it looks for a person. The question is not whether this is a power worth worrying about; it evidently is. The question is whether it is worse than the alternative, which is that every minor error a person made at twenty remains a permanent first impression."
+  };
+
+  BANK["va4-b2"] = {
+    id: "va4-b2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The photograph example is used to show that:",
+    options: ["photographs are more damaging than text", "publication can change meaning without the publisher doing anything different", "editors were careless in 2009", "search engines should be regulated"],
+    answer: 1,
+    explanation: "Key Concept: The example isolates a change in circumstances from a change in conduct.\nStep-by-Step Solution: “The publisher did nothing different; the cost of retrieval fell to zero, and the meaning of publication changed underneath it.”\nExam Trap: Option 3 asserts negligent conduct where the passage asserts no change at all.",
+  };
+
+  BANK["va4-b3"] = {
+    id: "va4-b3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author prefers delisting to deletion chiefly because delisting:",
+    options: ["is cheaper to administer", "preserves the historical record while reducing the specific harm", "is required by law", "removes the material from the archive entirely"],
+    answer: 1,
+    explanation: "Key Concept: The advantage is stated as a pair: narrower harm, record intact.\nStep-by-Step Solution: “leaving the record in place — and the objection that this is censorship of the archive is met, since nothing has been removed from it”.\nExam Trap: Option 4 is the definition of deletion; the answer reverses it.",
+  };
+
+  BANK["va4-b4"] = {
+    id: "va4-b4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author concedes that delisting:",
+    options: ["is easily evaded", "gives private companies power over what the public can find about a person", "cannot work in practice", "is unconstitutional"],
+    answer: 1,
+    explanation: "Key Concept: The concession occupies most of the final paragraph.\nStep-by-Step Solution: “Delisting is administered by private companies applying rules they did not write… The question is not whether this is a power worth worrying about; it evidently is.”\nExam Trap: Option 3 goes further than the author, who accepts the design while naming its cost.",
+  };
+
+  BANK["va4-b5"] = {
+    id: "va4-b5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The final sentence suggests the author regards the comparison as:",
+    options: ["a choice between two acceptable options", "a choice in which one side is clearly worse, despite real costs on both", "a question that cannot be decided", "a matter for the courts rather than for analysis"],
+    answer: 1,
+    explanation: "Key Concept: “Whether it is worse than the alternative” presupposes that the costs of the alternative are larger.\nStep-by-Step Solution: The alternative is that every minor error remains a permanent first impression, which the author presents as the more serious harm.\nExam Trap: Option 1 misreads the concession as neutrality.",
+  };
+
+  BANK["va4-b6"] = {
+    id: "va4-b6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The phrase “a record that happens to be readable” is doing which kind of work?",
+    options: ["describing a legal status", "recharacterising a publisher as a recorder, which changes what the free-expression objection is about", "praising archivists", "distinguishing print from digital media"],
+    answer: 1,
+    explanation: "Key Concept: The phrase is a reframing, and the paragraph then uses it to attack the usual framing.\nStep-by-Step Solution: If the archive is a recorder rather than a speaker, the conflict is between privacy and retrieval, not between privacy and expression.\nExam Trap: Option 4 is a media distinction the passage explicitly declines, since the archive is unchanged by digitisation.",
+  };
+
+  BANK["va4-c1"] = {
+    id: "va4-c1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The designer’s decisions are described as “individually rational” to make the point that:",
+    options: ["the outcome is the product of sensible choices rather than a conspiracy", "manufacturers do not understand their products", "consumers are irrational", "regulation is unnecessary"],
     answer: 0,
-    explanation: "B states the repeated choosing. A gives the pattern of choice. D names it accurately and rules out the accusation of fraud. C states the accumulated result, which needs both A and D to have been established.",
+    explanation: "Key Concept: The phrase distinguishes an aggregate outcome from an intention.\nStep-by-Step Solution: “Each decision is defensible in isolation, and their sum is a device that is replaced rather than mended.”\nExam Trap: Option 4 is the reverse of the author’s conclusion, which recommends a regulatory change.",
   };
 
-  BANK["v4-pj-q3"] = {
-    id: "v4-pj-q3", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va4-c2"] = {
+    id: "va4-c2", topic: "Reading Comprehension", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. The result is a conversation in which each side has evidence and neither has a shared question.\nB. Experts and the public frequently talk past one another on technical questions.\nC. The public asks whether a risk is acceptable; the expert answers whether it is small.\nD. Acceptability and size are different questions, and neither settles the other.",
-    options: ["B C D A", "B D C A", "C B A D", "B C A D"],
+    prompt: "The “awkward objection” to a legal right to repair is that:",
+    options: ["repair requires skills most people lack", "a sealed design cannot be made repairable by law, only by redesign that competition punishes", "manufacturers would ignore the law", "the law would raise prices for consumers"],
+    answer: 1,
+    explanation: "Key Concept: The objection has two halves: feasibility and incentive.\nStep-by-Step Solution: “a device designed to be sealed cannot be made repairable by legislation, only by redesign, and redesign costs money that a competitive market punishes”.\nExam Trap: Option 4 states a consequence the passage never mentions, and misses the mechanism.",
+  };
+
+  BANK["va4-c3"] = {
+    id: "va4-c3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The proposed remedy operates on “the comparison rather than on the product” by:",
+    options: ["banning non-repairable devices", "requiring repairability to be disclosed alongside weight and battery life", "subsidising repairable designs", "requiring manufacturers to publish repair manuals"],
+    answer: 1,
+    explanation: "Key Concept: The remedy is disclosure, and the passage names the shelf it belongs on.\nStep-by-Step Solution: “If repairability were reported in the same place as weight and battery life… not a prohibition, but a change in what has to be disclosed.”\nExam Trap: Option 1 is exactly what the author rules out.",
+  };
+
+  BANK["va4-c4"] = {
+    id: "va4-c4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author’s view of consumers who buy sealed devices is that they:",
+    options: ["choose badly and should be corrected", "may be choosing reasonably on incomplete information", "do not care about repair", "are the main cause of the problem"],
+    answer: 1,
+    explanation: "Key Concept: The final paragraph explicitly refuses to blame the choice.\nStep-by-Step Solution: “not that people are choosing wrongly, but that they are choosing on incomplete information”.\nExam Trap: Option 1 is the position the author is at pains to reject.",
+  };
+
+  BANK["va4-c5"] = {
+    id: "va4-c5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Why does the author call the intervention “modest” but effective?",
+    options: ["because it is cheap to enforce", "because changing what must be disclosed can change what firms compete on", "because it avoids legislation entirely", "because consumers already prefer repairable goods"],
+    answer: 1,
+    explanation: "Key Concept: The claim about markets is in the sentence after “modest”.\nStep-by-Step Solution: “it is the kind that actually changes markets: not a prohibition, but a change in what has to be disclosed”, which lets a firm compete on repair without losing the thickness contest.\nExam Trap: Option 3 is wrong: disclosure would itself be legislated.",
+  };
+
+  BANK["va4-c6"] = {
+    id: "va4-c6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author leaves open whether consumers would choose repairable devices because:",
+    options: ["the evidence is unavailable to the author", "the argument concerns the information available at the point of choice, not the choice itself", "the question is a matter of taste", "manufacturers would not comply"],
+    answer: 1,
+    explanation: "Key Concept: The open question is deliberately outside the scope of the claim.\nStep-by-Step Solution: “not one the argument needs to answer”, since the complaint is about choosing on incomplete information.\nExam Trap: Option 1 supplies an evidential gap where the author is making a scope distinction.",
+    evidence: "Whether consumers would then choose repairable devices is an open question and not one the argument needs to answer.",
+    passage: "Manufacturers have spent thirty years learning to make products that cannot be repaired, and they have done so for reasons that are individually rational. A sealed battery allows a thinner phone. A proprietary screw deters a competitor’s parts. A glued screen survives a drop better than a clipped one. Each decision is defensible in isolation, and their sum is a device that is replaced rather than mended.\n\nThe standard remedy proposed is a legal right to repair, and it faces an awkward objection: a device designed to be sealed cannot be made repairable by legislation, only by redesign, and redesign costs money that a competitive market punishes. A manufacturer who unilaterally makes a thicker, repairable phone will lose the comparison on thickness in every review, and the reviewer will not be wrong to say so.\n\nThis suggests the remedy has to operate on the comparison rather than on the product. If repairability were reported in the same place as weight and battery life, the trade-off would at least be visible to the person making it, and a manufacturer could compete on it without losing the only contest anyone scores. This is a modest intervention, and it is the kind that actually changes markets: not a prohibition, but a change in what has to be disclosed.\n\nWhether consumers would then choose repairable devices is an open question and not one the argument needs to answer. The complaint being made is not that people are choosing wrongly, but that they are choosing on incomplete information and then discovering, two years later, that the choice was not the one they thought they were making."
+  };
+
+  BANK["va4-s01"] = {
+    id: "va4-s01", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word closest in meaning to EQUIVOCAL:",
+    options: ["ambiguous in a way that misleads", "evenly balanced", "identical in meaning", "loudly stated"],
     answer: 0,
-    explanation: "B states the phenomenon. C gives the concrete mismatch that produces it. D explains why the mismatch is a mismatch. A states the result. A must come last because \"the result\" summarises C and D together.",
+    explanation: "Key Concept: Equivocal applies to language that can be read two ways, usually to avoid commitment.\nStep-by-Step Solution: “Ambiguous in a way that misleads”. The censure is part of the word.\nExam Trap: “Evenly balanced” is “equable”, a different word.",
   };
 
-  BANK["v4-pj-q4"] = {
-    id: "v4-pj-q4", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va4-s02"] = {
+    id: "va4-s02", topic: "Vocabulary", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. Such a claim is not wrong so much as unfalsifiable.\nB. Some theories are defended by explaining every possible outcome as consistent with them.\nC. A theory that cannot be wrong cannot be learned from.\nD. Its defenders mistake this for strength.",
-    options: ["B D A C", "B A D C", "D B A C", "B D C A"],
+    prompt: "Choose the word closest in meaning to VITIATE:",
+    options: ["to speed up", "to impair the quality or validity of", "to make lively", "to criticise sharply"],
+    answer: 1,
+    explanation: "Key Concept: To vitiate is to spoil or make ineffective, especially of an argument or a contract.\nStep-by-Step Solution: A flaw that vitiates a study renders it invalid rather than merely weak.\nExam Trap: “Make lively” confuses it with “invigorate”; the two share a root and nothing else.",
+  };
+
+  BANK["va4-s03"] = {
+    id: "va4-s03", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word most nearly opposite to MENDACIOUS:",
+    options: ["dishonest", "truthful", "mendicant", "careful"],
+    answer: 1,
+    explanation: "Key Concept: Mendacious means lying or given to lying.\nStep-by-Step Solution: The opposite is “truthful”.\nExam Trap: “Mendicant” means begging and is a sound-alike, not an antonym.",
+  };
+
+  BANK["va4-s04"] = {
+    id: "va4-s04", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "A GLIB answer is one that is:",
+    options: ["fluent and insincere", "slow and considered", "hostile in tone", "supported by evidence"],
     answer: 0,
-    explanation: "B names the theory. D reports how its defenders see it. A corrects that view with a precise label. C states the consequence for learning, which is the paragraph's conclusion.",
+    explanation: "Key Concept: Glibness is surface fluency that substitutes for thought.\nStep-by-Step Solution: “Fluent and insincere” captures both halves; fluency alone would be a compliment.\nExam Trap: Option 2 is the opposite; a considered answer is precisely what glibness is not.",
   };
 
-  BANK["v5-p1-q1"] = {
-    id: "v5-p1-q1", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va4-s05"] = {
+    id: "va4-s05", topic: "Vocabulary", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "The author concedes that deadlines allocate a scarce resource in order to:",
-    options: ["defend deadlines as neutral", "grant the obvious point before examining the form the allocation takes", "argue that attention is not really finite", "propose that editors should publish more"],
-    answer: 1,
-    explanation: "Key Concept: A concession at the start of an argument narrows what is actually being disputed.\nStep-by-Step Solution: \"there is truth in this… Nobody sensible objects to choosing. What is worth examining is the particular form the choosing takes.\" The concession sets the target.\nExam Trap: Option 1 makes the concession into the author's conclusion, which the rest of the passage contradicts.",
-    evidence: "Nobody sensible objects to choosing. What is worth examining is the particular form the choosing takes.",
-    passage: "Deadlines are usually defended as a way of allocating a scarce resource, and there is truth in this. Attention is finite, time is finite, and an editor with fifty submissions and four pages must choose. Nobody sensible objects to choosing. What is worth examining is the particular form the choosing takes.\n\nA deadline is not only a filter on the work. It is a filter on the people who can do the work, because it silently assumes a certain relationship with time. Someone with childcare, a second job or an unreliable connection does not have less talent and does not necessarily have less ambition. They have less ability to predict which hours will be theirs, and a deadline punishes unpredictability twice: once when the work is late and once, earlier, when it is never started because the hours were not reliable enough to plan around.\n\nThe defence is that the alternative is worse. Some standard has to be applied, and any standard will favour somebody. This is true and it is not an argument for keeping the standard unexamined, because the size of the disadvantage varies enormously with the form the standard takes. A deadline that is announced six months ahead and enforced to the minute favours people whose six months look like everyone else's. A window of a week, with an extension available on request, costs an editor almost nothing and distributes the cost of unpredictability differently.\n\nNone of this is a claim about who deserves what. It is a claim about what a rule is doing in addition to what it says. A deadline says: finish by Friday. It also does: sorts applicants by the shape of their week, a fact that appears in no part of the announcement and is invisible to anyone whose week has a predictable shape.\n\nThe useful response is not to abolish deadlines but to notice, of any rule that looks neutral, whose week it presupposes. That question is cheap to ask and is rarely asked, because the people who write the rules are usually the people whose weeks fit them."
-  };
-
-  BANK["v5-p1-q2"] = {
-    id: "v5-p1-q2", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author says a deadline punishes unpredictability \"twice\" because it:",
-    options: ["delays work and increases its cost", "penalises late work and prevents work being planned at all", "excludes parents and then excludes the young", "discourages applicants and then discourages editors"],
-    answer: 1,
-    explanation: "Key Concept: The two punishments are given in the same sentence, in order.\nStep-by-Step Solution: \"once when the work is late and once, earlier, when it is never started because the hours were not reliable enough to plan around.\"\nExam Trap: Option 1 keeps only the visible first punishment and invents a cost the passage never mentions.",
-    evidence: "once when the work is late and once, earlier, when it is never started because the hours were not reliable enough to plan around",
-    passage: "Deadlines are usually defended as a way of allocating a scarce resource, and there is truth in this. Attention is finite, time is finite, and an editor with fifty submissions and four pages must choose. Nobody sensible objects to choosing. What is worth examining is the particular form the choosing takes.\n\nA deadline is not only a filter on the work. It is a filter on the people who can do the work, because it silently assumes a certain relationship with time. Someone with childcare, a second job or an unreliable connection does not have less talent and does not necessarily have less ambition. They have less ability to predict which hours will be theirs, and a deadline punishes unpredictability twice: once when the work is late and once, earlier, when it is never started because the hours were not reliable enough to plan around.\n\nThe defence is that the alternative is worse. Some standard has to be applied, and any standard will favour somebody. This is true and it is not an argument for keeping the standard unexamined, because the size of the disadvantage varies enormously with the form the standard takes. A deadline that is announced six months ahead and enforced to the minute favours people whose six months look like everyone else's. A window of a week, with an extension available on request, costs an editor almost nothing and distributes the cost of unpredictability differently.\n\nNone of this is a claim about who deserves what. It is a claim about what a rule is doing in addition to what it says. A deadline says: finish by Friday. It also does: sorts applicants by the shape of their week, a fact that appears in no part of the announcement and is invisible to anyone whose week has a predictable shape.\n\nThe useful response is not to abolish deadlines but to notice, of any rule that looks neutral, whose week it presupposes. That question is cheap to ask and is rarely asked, because the people who write the rules are usually the people whose weeks fit them."
-  };
-
-  BANK["v5-p1-q3"] = {
-    id: "v5-p1-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The proposal about extensions is offered as evidence that:",
-    options: ["deadlines should be abolished", "the scale of a disadvantage depends on the form a standard takes", "editors are indifferent to fairness", "applicants cannot be relied on to meet deadlines"],
-    answer: 1,
-    explanation: "Key Concept: The example is introduced by the principle it serves.\nStep-by-Step Solution: \"the size of the disadvantage varies enormously with the form the standard takes\", then a window with extensions \"costs an editor almost nothing and distributes the cost of unpredictability differently\".\nExam Trap: Option 1 is explicitly ruled out: \"The useful response is not to abolish deadlines\".",
-    evidence: "the size of the disadvantage varies enormously with the form the standard takes",
-    passage: "Deadlines are usually defended as a way of allocating a scarce resource, and there is truth in this. Attention is finite, time is finite, and an editor with fifty submissions and four pages must choose. Nobody sensible objects to choosing. What is worth examining is the particular form the choosing takes.\n\nA deadline is not only a filter on the work. It is a filter on the people who can do the work, because it silently assumes a certain relationship with time. Someone with childcare, a second job or an unreliable connection does not have less talent and does not necessarily have less ambition. They have less ability to predict which hours will be theirs, and a deadline punishes unpredictability twice: once when the work is late and once, earlier, when it is never started because the hours were not reliable enough to plan around.\n\nThe defence is that the alternative is worse. Some standard has to be applied, and any standard will favour somebody. This is true and it is not an argument for keeping the standard unexamined, because the size of the disadvantage varies enormously with the form the standard takes. A deadline that is announced six months ahead and enforced to the minute favours people whose six months look like everyone else's. A window of a week, with an extension available on request, costs an editor almost nothing and distributes the cost of unpredictability differently.\n\nNone of this is a claim about who deserves what. It is a claim about what a rule is doing in addition to what it says. A deadline says: finish by Friday. It also does: sorts applicants by the shape of their week, a fact that appears in no part of the announcement and is invisible to anyone whose week has a predictable shape.\n\nThe useful response is not to abolish deadlines but to notice, of any rule that looks neutral, whose week it presupposes. That question is cheap to ask and is rarely asked, because the people who write the rules are usually the people whose weeks fit them."
-  };
-
-  BANK["v5-p1-q4"] = {
-    id: "v5-p1-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The final sentence implies that rules go unexamined because:",
-    options: ["they are too complex for most people to understand", "the people who write them are the people whose circumstances fit them", "reviewing rules is expensive", "applicants do not complain"],
-    answer: 1,
-    explanation: "Key Concept: The sentence gives a reason, and the reason is about who asks.\nStep-by-Step Solution: \"the people who write the rules are usually the people whose weeks fit them\". The question is cheap, so the obstacle is not cost but the position of the questioner.\nExam Trap: Option 3 is contradicted directly by \"That question is cheap to ask\".",
-    evidence: "That question is cheap to ask and is rarely asked, because the people who write the rules are usually the people whose weeks fit them.",
-    passage: "Deadlines are usually defended as a way of allocating a scarce resource, and there is truth in this. Attention is finite, time is finite, and an editor with fifty submissions and four pages must choose. Nobody sensible objects to choosing. What is worth examining is the particular form the choosing takes.\n\nA deadline is not only a filter on the work. It is a filter on the people who can do the work, because it silently assumes a certain relationship with time. Someone with childcare, a second job or an unreliable connection does not have less talent and does not necessarily have less ambition. They have less ability to predict which hours will be theirs, and a deadline punishes unpredictability twice: once when the work is late and once, earlier, when it is never started because the hours were not reliable enough to plan around.\n\nThe defence is that the alternative is worse. Some standard has to be applied, and any standard will favour somebody. This is true and it is not an argument for keeping the standard unexamined, because the size of the disadvantage varies enormously with the form the standard takes. A deadline that is announced six months ahead and enforced to the minute favours people whose six months look like everyone else's. A window of a week, with an extension available on request, costs an editor almost nothing and distributes the cost of unpredictability differently.\n\nNone of this is a claim about who deserves what. It is a claim about what a rule is doing in addition to what it says. A deadline says: finish by Friday. It also does: sorts applicants by the shape of their week, a fact that appears in no part of the announcement and is invisible to anyone whose week has a predictable shape.\n\nThe useful response is not to abolish deadlines but to notice, of any rule that looks neutral, whose week it presupposes. That question is cheap to ask and is rarely asked, because the people who write the rules are usually the people whose weeks fit them."
-  };
-
-  BANK["v5-p2-q1"] = {
-    id: "v5-p2-q1", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author's central claim about the word \"crisis\" is that it:",
-    options: ["is almost always used dishonestly", "does work in an argument independent of whether the situation is severe", "has no meaning in public debate", "should be replaced by \"emergency\""],
-    answer: 1,
-    explanation: "Key Concept: The first two sentences separate the word's effect from the user's honesty.\nStep-by-Step Solution: \"It is a move in an argument, and it does work… None of that has to be dishonest for it to be consequential.\"\nExam Trap: Option 1 is the cynicism the author later explicitly declines: \"The appropriate response is not cynicism\".",
-    evidence: "None of that has to be dishonest for it to be consequential.",
-    passage: "Declaring a crisis is not a neutral description. It is a move in an argument, and it does work. A crisis compresses the time available for deliberation, justifies extraordinary measures, and reassigns authority from the ordinary to the exceptional. None of that has to be dishonest for it to be consequential.\n\nThis is why the same facts can support very different responses. A rise in hospital waiting lists is a crisis, a trend, or a predictable consequence of a decision taken five years ago, and the choice between those descriptions determines whether the response is emergency funding, a review, or a reconsideration of the earlier decision.\n\nThe rhetoric is also hard to audit. Claims of crisis are usually made by people who are also asking for something, which does not make them wrong and does make them interested. The appropriate response is not cynicism, since some situations are crises and the cost of failing to see one is severe. It is to ask a narrower question: what specifically would have to be true for this to be an ordinary problem, and is that true?\n\nWhat follows is not that we should be slower. It is that speed should be an argued consequence of the situation rather than a feature of the word used to describe it. A genuine crisis can carry the argument for urgency; a word should not.\n\nThis is a modest proposal and it is routinely ignored, because the word crisis is doing useful work for the person using it. That is exactly why its use is worth a second look from everyone else."
-  };
-
-  BANK["v5-p2-q2"] = {
-    id: "v5-p2-q2", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The list of possible descriptions of rising waiting lists is used to show that:",
-    options: ["waiting lists are always a consequence of past decisions", "the description chosen determines which response is thought appropriate", "hospitals are badly managed", "statistics can be made to say anything"],
-    answer: 1,
-    explanation: "Key Concept: The example ends with the consequence for action.\nStep-by-Step Solution: \"the choice between those descriptions determines whether the response is emergency funding, a review, or a reconsideration of the earlier decision.\"\nExam Trap: Option 4 overstates; the passage says descriptions carry responses, not that evidence is meaningless.",
-    evidence: "the choice between those descriptions determines whether the response is emergency funding, a review, or a reconsideration of the earlier decision",
-    passage: "Declaring a crisis is not a neutral description. It is a move in an argument, and it does work. A crisis compresses the time available for deliberation, justifies extraordinary measures, and reassigns authority from the ordinary to the exceptional. None of that has to be dishonest for it to be consequential.\n\nThis is why the same facts can support very different responses. A rise in hospital waiting lists is a crisis, a trend, or a predictable consequence of a decision taken five years ago, and the choice between those descriptions determines whether the response is emergency funding, a review, or a reconsideration of the earlier decision.\n\nThe rhetoric is also hard to audit. Claims of crisis are usually made by people who are also asking for something, which does not make them wrong and does make them interested. The appropriate response is not cynicism, since some situations are crises and the cost of failing to see one is severe. It is to ask a narrower question: what specifically would have to be true for this to be an ordinary problem, and is that true?\n\nWhat follows is not that we should be slower. It is that speed should be an argued consequence of the situation rather than a feature of the word used to describe it. A genuine crisis can carry the argument for urgency; a word should not.\n\nThis is a modest proposal and it is routinely ignored, because the word crisis is doing useful work for the person using it. That is exactly why its use is worth a second look from everyone else."
-  };
-
-  BANK["v5-p2-q3"] = {
-    id: "v5-p2-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The question the author recommends asking is designed to:",
-    options: ["establish who benefits from the claim", "test whether the situation could equally be an ordinary problem", "measure how severe the situation really is", "decide whether the speaker is trustworthy"],
-    answer: 1,
-    explanation: "Key Concept: Note what the recommended question asks about.\nStep-by-Step Solution: \"what specifically would have to be true for this to be an ordinary problem, and is that true?\"\nExam Trap: Option 1 is a different and easier move, which the author does not recommend; interest is noted but not treated as decisive.",
-    evidence: "what specifically would have to be true for this to be an ordinary problem, and is that true?",
-    passage: "Declaring a crisis is not a neutral description. It is a move in an argument, and it does work. A crisis compresses the time available for deliberation, justifies extraordinary measures, and reassigns authority from the ordinary to the exceptional. None of that has to be dishonest for it to be consequential.\n\nThis is why the same facts can support very different responses. A rise in hospital waiting lists is a crisis, a trend, or a predictable consequence of a decision taken five years ago, and the choice between those descriptions determines whether the response is emergency funding, a review, or a reconsideration of the earlier decision.\n\nThe rhetoric is also hard to audit. Claims of crisis are usually made by people who are also asking for something, which does not make them wrong and does make them interested. The appropriate response is not cynicism, since some situations are crises and the cost of failing to see one is severe. It is to ask a narrower question: what specifically would have to be true for this to be an ordinary problem, and is that true?\n\nWhat follows is not that we should be slower. It is that speed should be an argued consequence of the situation rather than a feature of the word used to describe it. A genuine crisis can carry the argument for urgency; a word should not.\n\nThis is a modest proposal and it is routinely ignored, because the word crisis is doing useful work for the person using it. That is exactly why its use is worth a second look from everyone else."
-  };
-
-  BANK["v5-p2-q4"] = {
-    id: "v5-p2-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The passage's attitude to urgency is that it should be:",
-    options: ["rejected, since urgency always crowds out deliberation", "a conclusion argued from the situation rather than carried by a word", "reserved for official announcements", "determined by those with the most information"],
-    answer: 1,
-    explanation: "Key Concept: The distinction is between speed as an argument and speed as a vocabulary.\nStep-by-Step Solution: \"speed should be an argued consequence of the situation rather than a feature of the word used to describe it. A genuine crisis can carry the argument for urgency; a word should not.\"\nExam Trap: Option 1 is too strong; the author says some situations are crises and that failing to see one is costly.",
-    evidence: "A genuine crisis can carry the argument for urgency; a word should not.",
-    passage: "Declaring a crisis is not a neutral description. It is a move in an argument, and it does work. A crisis compresses the time available for deliberation, justifies extraordinary measures, and reassigns authority from the ordinary to the exceptional. None of that has to be dishonest for it to be consequential.\n\nThis is why the same facts can support very different responses. A rise in hospital waiting lists is a crisis, a trend, or a predictable consequence of a decision taken five years ago, and the choice between those descriptions determines whether the response is emergency funding, a review, or a reconsideration of the earlier decision.\n\nThe rhetoric is also hard to audit. Claims of crisis are usually made by people who are also asking for something, which does not make them wrong and does make them interested. The appropriate response is not cynicism, since some situations are crises and the cost of failing to see one is severe. It is to ask a narrower question: what specifically would have to be true for this to be an ordinary problem, and is that true?\n\nWhat follows is not that we should be slower. It is that speed should be an argued consequence of the situation rather than a feature of the word used to describe it. A genuine crisis can carry the argument for urgency; a word should not.\n\nThis is a modest proposal and it is routinely ignored, because the word crisis is doing useful work for the person using it. That is exactly why its use is worth a second look from everyone else."
-  };
-
-  BANK["v5-p3-q1"] = {
-    id: "v5-p3-q1", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The comparison between child and adult learners is described as misleading because it:",
-    options: ["understates how hard children work at language", "compares learning with very different amounts of exposure and social tolerance", "assumes adults have better memories", "ignores the role of schooling"],
-    answer: 1,
-    explanation: "Key Concept: The paragraph lists the specific factors the comparison leaves out.\nStep-by-Step Solution: Children acquire languages \"with tens of thousands of hours of exposure, unlimited patience from their interlocutors and no fear of appearing foolish\", none of which is about capacity.\nExam Trap: Option 3 inverts the passage, which credits adults with knowing how to learn.",
-    passage: "Learning a second language as an adult is often described as a losing race against children, who are said to acquire languages effortlessly. The comparison is misleading in a way that discourages people who would otherwise try. Children do not acquire languages effortlessly; they acquire them with tens of thousands of hours of exposure, unlimited patience from their interlocutors and no fear of appearing foolish.\n\nAdults, by contrast, bring advantages the comparison ignores. They already know how to learn: how to look up a rule, how to keep a list, how to notice their own errors. They understand what they are being asked to do. A study comparing adult and child learners that controls for hours of contact finds the gap narrower than the folk account predicts, and narrower still when motivation is taken into account.\n\nThe real obstacle for most adults is not capacity but tolerance. An adult speaking badly in a second language is doing something a child does all day, and the adult's reason for avoiding it is social rather than cognitive. The fear is not of making a mistake but of appearing to be a person who makes mistakes, which is a very different thing.\n\nThis explains why the most effective interventions are often social. A learner with one patient conversation partner improves faster than a learner with an expensive course. This is not because the course is poor, but because a conversation partner supplies what the classroom has limited capacity to supply: the willingness to be someone the learner is not afraid to be wrong in front of.\n\nThe claim that adults cannot learn languages is therefore doubly unfortunate. It is partly false, and it has the effect of making itself true by giving adults a reason to read their own discomfort as incapacity."
-  };
-
-  BANK["v5-p3-q2"] = {
-    id: "v5-p3-q2", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author claims that the real obstacle for adults is:",
-    options: ["cognitive decline", "social fear of appearing foolish", "lack of time", "poor teaching materials"],
-    answer: 1,
-    explanation: "Key Concept: The passage names the obstacle and then distinguishes it from a nearby one.\nStep-by-Step Solution: \"The real obstacle for most adults is not capacity but tolerance… the adult's reason for avoiding it is social rather than cognitive.\"\nExam Trap: Option 3 is a plausible adult problem that the passage does not identify as the obstacle.",
-    passage: "Learning a second language as an adult is often described as a losing race against children, who are said to acquire languages effortlessly. The comparison is misleading in a way that discourages people who would otherwise try. Children do not acquire languages effortlessly; they acquire them with tens of thousands of hours of exposure, unlimited patience from their interlocutors and no fear of appearing foolish.\n\nAdults, by contrast, bring advantages the comparison ignores. They already know how to learn: how to look up a rule, how to keep a list, how to notice their own errors. They understand what they are being asked to do. A study comparing adult and child learners that controls for hours of contact finds the gap narrower than the folk account predicts, and narrower still when motivation is taken into account.\n\nThe real obstacle for most adults is not capacity but tolerance. An adult speaking badly in a second language is doing something a child does all day, and the adult's reason for avoiding it is social rather than cognitive. The fear is not of making a mistake but of appearing to be a person who makes mistakes, which is a very different thing.\n\nThis explains why the most effective interventions are often social. A learner with one patient conversation partner improves faster than a learner with an expensive course. This is not because the course is poor, but because a conversation partner supplies what the classroom has limited capacity to supply: the willingness to be someone the learner is not afraid to be wrong in front of.\n\nThe claim that adults cannot learn languages is therefore doubly unfortunate. It is partly false, and it has the effect of making itself true by giving adults a reason to read their own discomfort as incapacity."
-  };
-
-  BANK["v5-p3-q3"] = {
-    id: "v5-p3-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The advantage of a conversation partner over a course is said to be that the partner:",
-    options: ["knows more grammar", "supplies a setting in which the learner is not afraid to be wrong", "is cheaper", "corrects errors more accurately"],
-    answer: 1,
-    explanation: "Key Concept: The comparison is explained rather than asserted.\nStep-by-Step Solution: \"a conversation partner supplies what the classroom has limited capacity to supply: the willingness to be someone the learner is not afraid to be wrong in front of.\"\nExam Trap: Option 3 is mentioned as a contrast with an \"expensive course\", but the reason given for the advantage is social, not financial.",
-    passage: "Learning a second language as an adult is often described as a losing race against children, who are said to acquire languages effortlessly. The comparison is misleading in a way that discourages people who would otherwise try. Children do not acquire languages effortlessly; they acquire them with tens of thousands of hours of exposure, unlimited patience from their interlocutors and no fear of appearing foolish.\n\nAdults, by contrast, bring advantages the comparison ignores. They already know how to learn: how to look up a rule, how to keep a list, how to notice their own errors. They understand what they are being asked to do. A study comparing adult and child learners that controls for hours of contact finds the gap narrower than the folk account predicts, and narrower still when motivation is taken into account.\n\nThe real obstacle for most adults is not capacity but tolerance. An adult speaking badly in a second language is doing something a child does all day, and the adult's reason for avoiding it is social rather than cognitive. The fear is not of making a mistake but of appearing to be a person who makes mistakes, which is a very different thing.\n\nThis explains why the most effective interventions are often social. A learner with one patient conversation partner improves faster than a learner with an expensive course. This is not because the course is poor, but because a conversation partner supplies what the classroom has limited capacity to supply: the willingness to be someone the learner is not afraid to be wrong in front of.\n\nThe claim that adults cannot learn languages is therefore doubly unfortunate. It is partly false, and it has the effect of making itself true by giving adults a reason to read their own discomfort as incapacity."
-  };
-
-  BANK["v5-p3-q4"] = {
-    id: "v5-p3-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The phrase \"making itself true\" refers to the claim that adults cannot learn languages:",
-    options: ["becoming more accurate as people age", "causing adults to interpret discomfort as incapacity and so to stop trying", "being proven by new research", "spreading through textbooks"],
-    answer: 1,
-    explanation: "Key Concept: A self-fulfilling claim works through its effect on those who believe it.\nStep-by-Step Solution: \"it has the effect of making itself true by giving adults a reason to read their own discomfort as incapacity.\"\nExam Trap: Option 1 confuses the phrase with the claim's content; the mechanism is discouragement, not ageing.",
-    evidence: "it has the effect of making itself true by giving adults a reason to read their own discomfort as incapacity",
-    passage: "Learning a second language as an adult is often described as a losing race against children, who are said to acquire languages effortlessly. The comparison is misleading in a way that discourages people who would otherwise try. Children do not acquire languages effortlessly; they acquire them with tens of thousands of hours of exposure, unlimited patience from their interlocutors and no fear of appearing foolish.\n\nAdults, by contrast, bring advantages the comparison ignores. They already know how to learn: how to look up a rule, how to keep a list, how to notice their own errors. They understand what they are being asked to do. A study comparing adult and child learners that controls for hours of contact finds the gap narrower than the folk account predicts, and narrower still when motivation is taken into account.\n\nThe real obstacle for most adults is not capacity but tolerance. An adult speaking badly in a second language is doing something a child does all day, and the adult's reason for avoiding it is social rather than cognitive. The fear is not of making a mistake but of appearing to be a person who makes mistakes, which is a very different thing.\n\nThis explains why the most effective interventions are often social. A learner with one patient conversation partner improves faster than a learner with an expensive course. This is not because the course is poor, but because a conversation partner supplies what the classroom has limited capacity to supply: the willingness to be someone the learner is not afraid to be wrong in front of.\n\nThe claim that adults cannot learn languages is therefore doubly unfortunate. It is partly false, and it has the effect of making itself true by giving adults a reason to read their own discomfort as incapacity."
-  };
-
-  BANK["v5-vocab-q1"] = {
-    id: "v5-vocab-q1", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"The proposal was ______: it had been discussed for a decade and everyone knew it would pass.\"",
-    options: ["contentious", "academic", "formidable", "novel"],
-    answer: 1,
-    explanation: "Key Concept: The colon supplies the facts that make the word apply.\nStep-by-Step Solution: A decade of discussion and a known outcome mean the matter is settled in practice, which is the \"academic\" sense of having no live consequence.\nExam Trap: \"Contentious\" is the opposite: the sentence says everyone knew the result.",
-  };
-
-  BANK["v5-vocab-q2"] = {
-    id: "v5-vocab-q2", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "To \"paper over\" a disagreement is to:",
-    options: ["document it thoroughly", "conceal it with a superficial agreement", "escalate it deliberately", "settle it permanently"],
-    answer: 1,
-    explanation: "Key Concept: The idiom comes from covering a crack with paper, which names the mechanism.\nStep-by-Step Solution: Papering over hides a problem without resolving it, so the appearance of agreement substitutes for agreement.\nExam Trap: Option 4 is the tempting confusion with \"settle\"; the idiom implies the opposite of a permanent fix.",
-  };
-
-  BANK["v5-vocab-q3"] = {
-    id: "v5-vocab-q3", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "An \"incipient\" problem is one that is:",
-    options: ["already severe", "beginning to develop", "impossible to solve", "widely recognised"],
-    answer: 1,
-    explanation: "Key Concept: Incipient marks an early stage, not a degree of severity.\nStep-by-Step Solution: The word describes something in its first stages, which is why it is used to recommend early action.\nExam Trap: Option 4 is unrelated; an incipient problem is typically the opposite of widely recognised.",
-  };
-
-  BANK["v5-vocab-q4"] = {
-    id: "v5-vocab-q4", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"The data are suggestive but not ______.\"",
-    options: ["indicative", "conclusive", "relevant", "available"],
-    answer: 1,
-    explanation: "Key Concept: \"But not\" requires a word stronger than suggestive.\nStep-by-Step Solution: The contrast is between a hint and a proof, so conclusive fits.\nExam Trap: \"Indicative\" is close in meaning to suggestive, which would make the contrast empty.",
-  };
-
-  BANK["v5-vocab-q5"] = {
-    id: "v5-vocab-q5", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "In \"a policy that is attractive in the abstract but unworkable in practice\", the phrase \"in the abstract\" means:",
-    options: ["in summary form", "considered apart from the conditions of application", "in legal language", "in a shortened version"],
-    answer: 1,
-    explanation: "Key Concept: The phrase is defined by its contrast with \"in practice\".\nStep-by-Step Solution: Abstract here means separated from the details of implementation, which is where the difficulty appears.\nExam Trap: Option 1 is a real but different sense of abstract, and it does not fit the contrast.",
-  };
-
-  BANK["v5-vocab-q6"] = {
-    id: "v5-vocab-q6", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"Her criticism was not of the decision but of the ______ with which it was reached.\"",
-    options: ["alacrity", "haste", "clarity", "reluctance"],
-    answer: 1,
-    explanation: "Key Concept: The blank must name a quality of the process, and the sentence contrasts it with the decision itself.\nStep-by-Step Solution: Haste is the speed of a process carried out too quickly, which is a criticism of how a decision was reached rather than what was decided.\nExam Trap: \"Alacrity\" also means speed, but it carries approval, which would make the sentence a compliment.",
-  };
-
-  BANK["v5-gram-q1"] = {
-    id: "v5-gram-q1", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Choose the grammatically correct sentence.",
-    options: ["Scarcely had she left the room than the phone rang.", "Scarcely had she left the room when the phone rang.", "Scarcely she had left the room when the phone rang.", "Scarcely had she left the room then the phone rang."],
-    answer: 1,
-    explanation: "Key Concept: \"Scarcely ... when\" is the fixed pairing, and the negative adverb triggers inversion.\nStep-by-Step Solution: \"Scarcely had she left ... when ...\" is correct on both counts.\nExam Trap: Option 1 applies \"than\", which belongs with \"no sooner\".",
-  };
-
-  BANK["v5-gram-q2"] = {
-    id: "v5-gram-q2", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Identify the error, if any, in: \"The proposal, along with the amendments it attracted, were rejected.\"",
-    options: ["\"along with\" should be \"along to\"", "\"were\" should be \"was\", because the subject is \"the proposal\"", "\"attracted\" should be \"attracting\"", "There is no error"],
-    answer: 1,
-    explanation: "Key Concept: A phrase beginning \"along with\" does not make a singular subject plural.\nStep-by-Step Solution: The subject is \"the proposal\", so the verb is \"was rejected\".\nExam Trap: The long interrupting phrase is exactly what makes the error hard to hear.",
-  };
-
-  BANK["v5-gram-q3"] = {
-    id: "v5-gram-q3", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Choose the most appropriate option: \"If the committee ______ the proposal last month, we ______ the funds by now.\"",
-    options: ["approved; would have secured", "had approved; would have secured", "approved; would secure", "had approved; would secure"],
-    answer: 1,
-    explanation: "Key Concept: A past condition that did not happen takes the past perfect, and the result takes \"would have\".\nStep-by-Step Solution: \"If the committee had approved ... we would have secured ...\" is the standard third conditional.\nExam Trap: Option 1 is the commonest slip, using the simple past in the condition clause of an unreal past.",
-  };
-
-  BANK["v5-gram-q4"] = {
-    id: "v5-gram-q4", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Identify the error, if any, in: \"Neither of the candidates have submitted the required documents.\"",
-    options: ["\"Neither\" should be \"Either\"", "\"have\" should be \"has\", because \"neither\" is singular", "\"required\" should be \"requiring\"", "There is no error"],
-    answer: 1,
-    explanation: "Key Concept: \"Neither of\" is a singular subject.\nStep-by-Step Solution: The subject is \"neither\", so \"has submitted\" is required.\nExam Trap: The plural noun after \"of\" pulls the verb into the plural, and this error survives in a great deal of formal writing.",
-  };
-
-  BANK["v5-cr-q1"] = {
-    id: "v5-cr-q1", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A tutor claims that students who attend every session score higher, and concludes that attendance causes higher scores.\n\nWhich of the following, if true, most weakens the conclusion?",
-    options: ["The sessions are held in the evening.", "Students who expect to score well are the ones most likely to attend every session.", "The tutor has taught for ten years.", "Attendance is recorded by the tutor."],
-    answer: 1,
-    explanation: "Key Concept: An expectation that predicts both behaviour and outcome accounts for the association.\nStep-by-Step Solution: If confident students attend, their scores would be higher whether or not the sessions helped. The cause runs to attendance rather than from it.\nExam Trap: Option 4 raises a data-quality question but gives no reason to think the records are wrong.",
-  };
-
-  BANK["v5-cr-q2"] = {
-    id: "v5-cr-q2", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A report notes that countries with more television per person have higher literacy rates, and suggests television improves literacy.\n\nWhich of the following best explains the pattern without television having any effect?",
-    options: ["Television programmes in those countries are educational.", "Wealthier countries can afford both more televisions and more schooling.", "Some countries have banned television in schools.", "Literacy is measured differently in each country."],
-    answer: 1,
-    explanation: "Key Concept: Look for a common cause of both variables.\nStep-by-Step Solution: Wealth drives both television ownership and schooling, producing the correlation with no causal path from television to literacy.\nExam Trap: Option 1 concedes the causal claim rather than explaining it away.",
-  };
-
-  BANK["v5-cr-q3"] = {
-    id: "v5-cr-q3", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A hospital argues that its high death rate reflects how sick its patients are, not the quality of its care. Which of the following, if true, would most support the hospital's argument?",
-    options: ["The hospital treats a higher proportion of emergency cases than comparable hospitals.", "The hospital's staff are well trained.", "Death rates across the region have risen.", "The hospital has recently been inspected."],
+    prompt: "In “the claim is not merely tendentious but false”, TENDENTIOUS means:",
+    options: ["expressed to promote a particular view", "tending to be true", "carefully hedged", "difficult to verify"],
     answer: 0,
-    explanation: "Key Concept: To support a claim, supply the mechanism it asserts.\nStep-by-Step Solution: The hospital claims its patients are sicker. A higher share of emergency cases is direct evidence of that, and case mix is what drives death rates.\nExam Trap: Option 2 supports quality of care, which is a different claim from the one being defended.",
+    explanation: "Key Concept: Tendentious describes an argument shaped by a purpose it does not declare.\nStep-by-Step Solution: “Not merely” tells you the first charge is weaker than the second, and a charge of bias is weaker than a charge of falsity.\nExam Trap: Option 3 is what a tendentious claim pretends to be, not what the word means.",
   };
 
-  BANK["v5-cr-q4"] = {
-    id: "v5-cr-q4", topic: "Critical Reasoning", qtype: "mcq",
+  BANK["va4-s06"] = {
+    id: "va4-s06", topic: "Vocabulary", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "A council replaced its bin collection with a monthly schedule and reported a doubling of recycling. A resident group argues the change has not improved recycling behaviour.\n\nWhich of the following, if true, most supports the resident group?",
-    options: ["Total household waste collected fell over the same period.", "Households began putting non-recyclable rubbish into recycling bins to avoid a full bin.", "The council saved money on collection.", "Other councils have made similar changes."],
+    prompt: "Choose the sentence in which SALIENT is used correctly:",
+    options: ["The salient was too salty for the soup.", "The most salient feature of the report is the omission of costs.", "He saliented the argument with an example.", "Her salient manner offended the panel."],
     answer: 1,
-    explanation: "Key Concept: A rise in a measured quantity can reflect a change in what is being counted.\nStep-by-Step Solution: Contaminated recycling inflates the measured rate without any change in behaviour of the kind claimed.\nExam Trap: Option 3 concerns cost and is irrelevant to the behaviour claim.",
+    explanation: "Key Concept: Salient means most noticeable or important.\nStep-by-Step Solution: A feature of a report can be salient; it describes prominence, not taste or manners.\nExam Trap: Option 3 invents a verb; option 4 misuses the adjective as a description of behaviour.",
   };
 
-  BANK["v5-pj-q1"] = {
-    id: "v5-pj-q1", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va4-s07"] = {
+    id: "va4-s07", topic: "Vocabulary", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. The advice assumes a reader with a quiet room and an unbroken hour.\nB. Most study advice is written for an ideal student.\nC. For everyone else the advice fails, and the failure is read as a personal one.\nD. What is needed is advice written for the conditions people actually have.",
-    options: ["B A C D", "B C A D", "A B C D", "B A D C"],
+    prompt: "The word DESULTORY most nearly means:",
+    options: ["lacking a plan or purpose", "insulting", "thorough", "abandoned"],
     answer: 0,
-    explanation: "B states the general claim. A specifies the assumption it makes. C gives the consequence for those outside the assumption. D states the remedy, which needs C to have been established.",
+    explanation: "Key Concept: Desultory describes activity that jumps about without method.\nStep-by-Step Solution: A desultory conversation moves from subject to subject without direction.\nExam Trap: “Insulting” confuses it with “derisory”, which is unrelated in meaning.",
   };
 
-  BANK["v5-pj-q2"] = {
-    id: "v5-pj-q2", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va4-s08"] = {
+    id: "va4-s08", topic: "Idioms", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. Institutions are therefore better understood as arguments than as machines.\nB. A machine behaves as it is designed to; an institution does not.\nC. Its members disagree about what it is for, and the disagreement is not a malfunction.\nD. The disagreement is the institution working as well as it ever does.",
-    options: ["B C A D", "B A C D", "C B A D", "B C D A"],
+    prompt: "“To call a spade a spade” means to:",
+    options: ["speak plainly about something unpleasant", "use the wrong tool", "exaggerate a problem", "avoid the central issue"],
     answer: 0,
-    explanation: "B states the contrast. C explains why the contrast holds. A draws the conclusion from it. D makes the final point that disagreement is not failure, which depends on C.",
+    explanation: "Key Concept: The idiom praises directness of naming.\nStep-by-Step Solution: “Speak plainly”, including and especially about what others soften.\nExam Trap: Option 4 is the inverse; softening a name is what the idiom opposes.",
   };
 
-  BANK["v5-pj-q3"] = {
-    id: "v5-pj-q3", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va4-s09"] = {
+    id: "va4-s09", topic: "Idioms", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. Every generation believes its own predicament is unprecedented.\nB. This is not vanity; each generation faces something genuinely new.\nC. The difficulty is that novelty is easy to claim and hard to demonstrate.\nD. Making the claim well requires saying precisely what is new and why it matters.",
-    options: ["A B C D", "A C B D", "B A C D", "A B D C"],
+    prompt: "In “the committee sat on the fence for six months”, it:",
+    options: ["delayed deliberately", "refused to take sides", "inspected the site", "met infrequently"],
+    answer: 1,
+    explanation: "Key Concept: Fence-sitting is the refusal to commit to either side.\nStep-by-Step Solution: The duration emphasises sustained non-commitment rather than the frequency of meetings.\nExam Trap: Option 1 is possible in practice but is not what the image asserts.",
+  };
+
+  BANK["va4-s10"] = {
+    id: "va4-s10", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“The figures were massaged” most nearly means the figures were:",
+    options: ["manipulated to look better", "recalculated carefully", "published late", "checked by hand"],
     answer: 0,
-    explanation: "A states the tendency. B defends it against the charge of vanity. C turns to the difficulty in the claim. D states what meeting that difficulty requires. D cannot come earlier because it answers C.",
+    explanation: "Key Concept: To massage figures is to present them favourably without outright falsifying them.\nStep-by-Step Solution: “Manipulated to look better”; the word implies selection and framing, not invention.\nExam Trap: Option 2 is the innocent reading and misses the idiom’s censure.",
   };
 
-  BANK["v5-pj-q4"] = {
-    id: "v5-pj-q4", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va4-s11"] = {
+    id: "va4-s11", topic: "Idioms", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. A forecast that is never checked is a story with numbers attached.\nB. Forecasting is a discipline only where forecasts are scored.\nC. Scoring is unpopular because it makes failure visible.\nD. Visibility is nonetheless the whole point.",
-    options: ["B C D A", "B A C D", "C B D A", "B C A D"],
+    prompt: "“To bury the lede” means to:",
+    options: ["conceal the most important point", "publish an obituary", "end an argument", "begin with a summary"],
     answer: 0,
-    explanation: "B states the condition for forecasting being a discipline. C explains why the condition is often unmet. D rejects that objection. A delivers the conclusion, which requires D to have restored the value of checking.",
+    explanation: "Key Concept: The lede is the opening, and by extension the main point, of a news story.\nStep-by-Step Solution: To bury it is to place it low or omit it, weakening the reader’s grasp of the story.\nExam Trap: Option 4 is the opposite practice; a summary lead is the conventional alternative.",
   };
 
-  BANK["v6-p1-q1"] = {
-    id: "v6-p1-q1", topic: "Reading Comprehension", qtype: "mcq",
+  BANK["va4-s12"] = {
+    id: "va4-s12", topic: "Idioms", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "The distinction the passage draws at the start is between:",
-    options: ["expert knowledge and common sense", "no one having privileged access to the truth and everyone having an equal claim on it", "empirical work and theoretical work", "people who are heard and people who are not"],
-    answer: 1,
-    explanation: "Key Concept: The opening sentence names two ideas that are then separated.\nStep-by-Step Solution: \"The first is that no one has privileged access to the truth. The second is that everyone has an equal claim on it.\"\nExam Trap: Option 1 is a related but different contrast, and the passage says nothing about common sense.",
-    evidence: "The first is that no one has privileged access to the truth. The second is that everyone has an equal claim on it.",
-    passage: "Two ideas are routinely confused in discussions of expertise. The first is that no one has privileged access to the truth. The second is that everyone has an equal claim on it. The first is a permanent feature of empirical work; the second is a rule about who should be heard, and it cannot be derived from the first.\n\nEvidence for the second is usually drawn from cases where experts have been wrong. Those cases are real and they matter, but they have a structure the slogan misses. In almost every well-documented failure, the experts were wrong in a way that other experts could identify: the sample was too small, the replication failed, the incentives were badly placed. The correction came from inside a field that had standards for saying so.\n\nThis is why the ordinary citizen, faced with a contested technical claim, is in a genuinely difficult position. Not because the citizen is unable to reason, but because the information needed to adjudicate is technical and the relevant community is the only place it exists. Deference is uncomfortable and is sometimes warranted; the question is what kind of deference, and to whom.\n\nThe useful distinction is between deference to a person and deference to a process. Deferring to a person means accepting whatever the appointed expert says, which is fragile, because people are fallible and loyalty to a person survives evidence against them. Deferring to a process means accepting the answers of a group that has mechanisms for being corrected, which is a different and better-founded posture.\n\nThe slogan that everyone has an equal claim collapses this distinction and leaves no basis for preferring the corrected to the uncorrected. That is not a defence of ordinary people. It is a way of making their reasonable questions unanswerable."
-  };
-
-  BANK["v6-p1-q2"] = {
-    id: "v6-p1-q2", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author says that well-documented failures of expertise have a structure. That structure is that:",
-    options: ["experts are usually dishonest", "the error was identifiable by other experts using the field's own standards", "the failures were caused by the public", "no one could have known at the time"],
-    answer: 1,
-    explanation: "Key Concept: The paragraph lists what the failures have in common.\nStep-by-Step Solution: \"In almost every well-documented failure, the experts were wrong in a way that other experts could identify… The correction came from inside a field that had standards for saying so.\"\nExam Trap: Option 1 is the conclusion the passage is arguing against, not the structure of the evidence.",
-    evidence: "The correction came from inside a field that had standards for saying so.",
-    passage: "Two ideas are routinely confused in discussions of expertise. The first is that no one has privileged access to the truth. The second is that everyone has an equal claim on it. The first is a permanent feature of empirical work; the second is a rule about who should be heard, and it cannot be derived from the first.\n\nEvidence for the second is usually drawn from cases where experts have been wrong. Those cases are real and they matter, but they have a structure the slogan misses. In almost every well-documented failure, the experts were wrong in a way that other experts could identify: the sample was too small, the replication failed, the incentives were badly placed. The correction came from inside a field that had standards for saying so.\n\nThis is why the ordinary citizen, faced with a contested technical claim, is in a genuinely difficult position. Not because the citizen is unable to reason, but because the information needed to adjudicate is technical and the relevant community is the only place it exists. Deference is uncomfortable and is sometimes warranted; the question is what kind of deference, and to whom.\n\nThe useful distinction is between deference to a person and deference to a process. Deferring to a person means accepting whatever the appointed expert says, which is fragile, because people are fallible and loyalty to a person survives evidence against them. Deferring to a process means accepting the answers of a group that has mechanisms for being corrected, which is a different and better-founded posture.\n\nThe slogan that everyone has an equal claim collapses this distinction and leaves no basis for preferring the corrected to the uncorrected. That is not a defence of ordinary people. It is a way of making their reasonable questions unanswerable."
-  };
-
-  BANK["v6-p1-q3"] = {
-    id: "v6-p1-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The distinction between deferring to a person and deferring to a process is used to argue that:",
-    options: ["all deference is misplaced", "deference to a corrected community is better founded than deference to an individual", "processes are slower than people", "loyalty is always a virtue"],
-    answer: 1,
-    explanation: "Key Concept: The paragraph evaluates the two postures rather than merely listing them.\nStep-by-Step Solution: Deference to a person is \"fragile, because people are fallible\"; deference to a process is \"a different and better-founded posture\".\nExam Trap: Option 1 rejects both, which the passage does not; the point is to choose between kinds of deference.",
-    evidence: "Deferring to a process means accepting the answers of a group that has mechanisms for being corrected, which is a different and better-founded posture.",
-    passage: "Two ideas are routinely confused in discussions of expertise. The first is that no one has privileged access to the truth. The second is that everyone has an equal claim on it. The first is a permanent feature of empirical work; the second is a rule about who should be heard, and it cannot be derived from the first.\n\nEvidence for the second is usually drawn from cases where experts have been wrong. Those cases are real and they matter, but they have a structure the slogan misses. In almost every well-documented failure, the experts were wrong in a way that other experts could identify: the sample was too small, the replication failed, the incentives were badly placed. The correction came from inside a field that had standards for saying so.\n\nThis is why the ordinary citizen, faced with a contested technical claim, is in a genuinely difficult position. Not because the citizen is unable to reason, but because the information needed to adjudicate is technical and the relevant community is the only place it exists. Deference is uncomfortable and is sometimes warranted; the question is what kind of deference, and to whom.\n\nThe useful distinction is between deference to a person and deference to a process. Deferring to a person means accepting whatever the appointed expert says, which is fragile, because people are fallible and loyalty to a person survives evidence against them. Deferring to a process means accepting the answers of a group that has mechanisms for being corrected, which is a different and better-founded posture.\n\nThe slogan that everyone has an equal claim collapses this distinction and leaves no basis for preferring the corrected to the uncorrected. That is not a defence of ordinary people. It is a way of making their reasonable questions unanswerable."
-  };
-
-  BANK["v6-p1-q4"] = {
-    id: "v6-p1-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The closing sentence suggests that the slogan is:",
-    options: ["a useful defence of ordinary people", "harmful because it removes any way to distinguish corrected knowledge from uncorrected", "too technical for public debate", "the only position consistent with humility"],
-    answer: 1,
-    explanation: "Key Concept: The last two sentences are a pair, and the second explains the first.\nStep-by-Step Solution: The slogan \"leaves no basis for preferring the corrected to the uncorrected\", and this is \"a way of making their reasonable questions unanswerable\".\nExam Trap: Option 1 reads the slogan charitably, but the sentence says it fails to defend ordinary people rather than defending them.",
-    passage: "Two ideas are routinely confused in discussions of expertise. The first is that no one has privileged access to the truth. The second is that everyone has an equal claim on it. The first is a permanent feature of empirical work; the second is a rule about who should be heard, and it cannot be derived from the first.\n\nEvidence for the second is usually drawn from cases where experts have been wrong. Those cases are real and they matter, but they have a structure the slogan misses. In almost every well-documented failure, the experts were wrong in a way that other experts could identify: the sample was too small, the replication failed, the incentives were badly placed. The correction came from inside a field that had standards for saying so.\n\nThis is why the ordinary citizen, faced with a contested technical claim, is in a genuinely difficult position. Not because the citizen is unable to reason, but because the information needed to adjudicate is technical and the relevant community is the only place it exists. Deference is uncomfortable and is sometimes warranted; the question is what kind of deference, and to whom.\n\nThe useful distinction is between deference to a person and deference to a process. Deferring to a person means accepting whatever the appointed expert says, which is fragile, because people are fallible and loyalty to a person survives evidence against them. Deferring to a process means accepting the answers of a group that has mechanisms for being corrected, which is a different and better-founded posture.\n\nThe slogan that everyone has an equal claim collapses this distinction and leaves no basis for preferring the corrected to the uncorrected. That is not a defence of ordinary people. It is a way of making their reasonable questions unanswerable."
-  };
-
-  BANK["v6-p2-q1"] = {
-    id: "v6-p2-q1", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author's view of the intuition behind smaller classes is that it:",
-    options: ["is false about attention and false about learning", "is sound about attention but weak as a claim about learning", "is stronger about learning than about attention", "should be abandoned entirely"],
-    answer: 1,
-    explanation: "Key Concept: The first paragraph separates two things the intuition supports.\nStep-by-Step Solution: \"The intuition is sound about attention. It is much weaker as a claim about learning.\"\nExam Trap: Option 1 denies what the passage grants; the author accepts the intuition about attention.",
-    evidence: "The intuition is sound about attention. It is much weaker as a claim about learning.",
-    passage: "The argument for smaller classes rests on an intuition that is hard to dislodge: a teacher with twenty students can give each more attention than a teacher with thirty-five. The intuition is sound about attention. It is much weaker as a claim about learning.\n\nThe problem is that attention is only one of the things a classroom produces. A class is also a set of relationships between students, and the shape of those relationships depends on numbers in ways that are not obvious. Smaller classes have fewer possible pairings; a class of forty has 780 pairs and a class of twenty has 190. Peer effects do not simply scale with attention.\n\nEvidence on the matter is noisy for a reason that is rarely stated. Reducing class size is a policy a school can only change once in a while and cannot change quietly, so the schools that adopt it are usually already doing several other things. Studies that find an effect struggle to separate the extra teacher from the extra effort that comes with being studied.\n\nThen there is the arithmetic that no one likes. If a system has a fixed teaching budget, a class of twenty means fewer classes and therefore more teachers per student but fewer options per student, or it means the same number of teachers paid less. Some of the apparent benefit of small classes is bought from a budget line that appears nowhere in the study.\n\nThe defensible position is narrower than the slogan and more useful. Class size matters most for young children and for the students who struggle, where individual attention is doing work that no amount of planning can replace. For everyone else the claim is contested, and treating it as settled spends money that competing reforms could use."
-  };
-
-  BANK["v6-p2-q2"] = {
-    id: "v6-p2-q2", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The calculation about 780 pairs and 190 pairs is offered to show that:",
-    options: ["larger classes are better for students", "peer relationships do not scale in proportion to attention", "pairings should be limited in classrooms", "mathematics is relevant to education policy"],
-    answer: 1,
-    explanation: "Key Concept: The numbers serve the sentence that follows them.\nStep-by-Step Solution: \"Peer effects do not simply scale with attention.\" The change in the count of pairs is not proportional to the change in class size, which is the point.\nExam Trap: Option 1 overstates; the passage does not conclude that larger classes are better, only that attention is not the only mechanism.",
-    evidence: "Peer effects do not simply scale with attention.",
-    passage: "The argument for smaller classes rests on an intuition that is hard to dislodge: a teacher with twenty students can give each more attention than a teacher with thirty-five. The intuition is sound about attention. It is much weaker as a claim about learning.\n\nThe problem is that attention is only one of the things a classroom produces. A class is also a set of relationships between students, and the shape of those relationships depends on numbers in ways that are not obvious. Smaller classes have fewer possible pairings; a class of forty has 780 pairs and a class of twenty has 190. Peer effects do not simply scale with attention.\n\nEvidence on the matter is noisy for a reason that is rarely stated. Reducing class size is a policy a school can only change once in a while and cannot change quietly, so the schools that adopt it are usually already doing several other things. Studies that find an effect struggle to separate the extra teacher from the extra effort that comes with being studied.\n\nThen there is the arithmetic that no one likes. If a system has a fixed teaching budget, a class of twenty means fewer classes and therefore more teachers per student but fewer options per student, or it means the same number of teachers paid less. Some of the apparent benefit of small classes is bought from a budget line that appears nowhere in the study.\n\nThe defensible position is narrower than the slogan and more useful. Class size matters most for young children and for the students who struggle, where individual attention is doing work that no amount of planning can replace. For everyone else the claim is contested, and treating it as settled spends money that competing reforms could use."
-  };
-
-  BANK["v6-p2-q3"] = {
-    id: "v6-p2-q3", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The author says evidence on class size is \"noisy\" because:",
-    options: ["teachers do not report class sizes honestly", "the change cannot be made quietly, so adopting schools are usually changing other things too", "the studies are too small to detect anything", "class size is measured inconsistently"],
-    answer: 1,
-    explanation: "Key Concept: The reason given is about the situation of the schools being studied.\nStep-by-Step Solution: \"Reducing class size is a policy a school can only change once in a while and cannot change quietly… the extra effort that comes with being studied\".\nExam Trap: Option 3 is a statistical complaint the passage never makes; its worry is confounding, not power.",
-    passage: "The argument for smaller classes rests on an intuition that is hard to dislodge: a teacher with twenty students can give each more attention than a teacher with thirty-five. The intuition is sound about attention. It is much weaker as a claim about learning.\n\nThe problem is that attention is only one of the things a classroom produces. A class is also a set of relationships between students, and the shape of those relationships depends on numbers in ways that are not obvious. Smaller classes have fewer possible pairings; a class of forty has 780 pairs and a class of twenty has 190. Peer effects do not simply scale with attention.\n\nEvidence on the matter is noisy for a reason that is rarely stated. Reducing class size is a policy a school can only change once in a while and cannot change quietly, so the schools that adopt it are usually already doing several other things. Studies that find an effect struggle to separate the extra teacher from the extra effort that comes with being studied.\n\nThen there is the arithmetic that no one likes. If a system has a fixed teaching budget, a class of twenty means fewer classes and therefore more teachers per student but fewer options per student, or it means the same number of teachers paid less. Some of the apparent benefit of small classes is bought from a budget line that appears nowhere in the study.\n\nThe defensible position is narrower than the slogan and more useful. Class size matters most for young children and for the students who struggle, where individual attention is doing work that no amount of planning can replace. For everyone else the claim is contested, and treating it as settled spends money that competing reforms could use."
-  };
-
-  BANK["v6-p2-q4"] = {
-    id: "v6-p2-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The \"arithmetic that no one likes\" refers to the fact that, in a fixed budget, smaller classes:",
-    options: ["make teachers redundant", "must be paid for elsewhere, in fewer options or lower pay", "are cheaper for schools", "increase the number of teachers needed without any cost"],
-    answer: 1,
-    explanation: "Key Concept: The paragraph lists what the fixed budget forces.\nStep-by-Step Solution: \"a class of twenty means fewer classes and therefore more teachers per student but fewer options per student, or it means the same number of teachers paid less.\"\nExam Trap: Option 4 misses the constraint; the whole point is that nothing in a fixed budget is free.",
-    passage: "The argument for smaller classes rests on an intuition that is hard to dislodge: a teacher with twenty students can give each more attention than a teacher with thirty-five. The intuition is sound about attention. It is much weaker as a claim about learning.\n\nThe problem is that attention is only one of the things a classroom produces. A class is also a set of relationships between students, and the shape of those relationships depends on numbers in ways that are not obvious. Smaller classes have fewer possible pairings; a class of forty has 780 pairs and a class of twenty has 190. Peer effects do not simply scale with attention.\n\nEvidence on the matter is noisy for a reason that is rarely stated. Reducing class size is a policy a school can only change once in a while and cannot change quietly, so the schools that adopt it are usually already doing several other things. Studies that find an effect struggle to separate the extra teacher from the extra effort that comes with being studied.\n\nThen there is the arithmetic that no one likes. If a system has a fixed teaching budget, a class of twenty means fewer classes and therefore more teachers per student but fewer options per student, or it means the same number of teachers paid less. Some of the apparent benefit of small classes is bought from a budget line that appears nowhere in the study.\n\nThe defensible position is narrower than the slogan and more useful. Class size matters most for young children and for the students who struggle, where individual attention is doing work that no amount of planning can replace. For everyone else the claim is contested, and treating it as settled spends money that competing reforms could use."
-  };
-
-  BANK["v1-p1-q4"] = {
-    id: "v1-p1-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "It can be inferred that the \"social question\" raised at the end is directed at:",
-    options: ["students who refuse to change their habits", "the people who design the environments in which others practise", "researchers who measure attention spans", "parents who buy their children phones"],
-    answer: 1,
-    explanation: "Key Concept: An inference must be licensed by the text, not merely consistent with it.\nStep-by-Step Solution: The question is \"who gets to design the environments in which other people practise\", and the author notes the individual advice is \"silent\" about them. That is the party being addressed.\nExam Trap: Every wrong option blames a party the passage excuses or never mentions. The paragraph immediately before tells us the student \"is not weak-willed\".",
-    evidence: "The social question, on which the individual advice is silent, is who gets to design the environments in which other people practise.",
-    passage: "Attention is often described as a resource, but the metaphor is incomplete. A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others. Reading a difficult poem slowly leaves a reader better able to read the next one; scrolling leaves the same reader less able to. The difference is not moral but mechanical: one activity rehearses the capacity it draws on, the other erodes it.\n\nOnce attention is seen this way, the familiar complaint about 'attention spans' looks misdirected. A span is a length of time, and time is not what is being lost. What changes is the habit of returning to a task before it has finished. A reader interrupted every ninety seconds does not lose the ninety seconds; the reader loses the practice of staying.\n\nThis also explains why the usual remedy fails. Advice to 'focus harder' treats attention as a quantity that can be summoned by will. But if attention is a capacity trained by use, then the remedy is not effort but environment: the conditions under which staying is possible. A student surrounded by notifications is not weak-willed; the student is practising something else, very effectively.\n\nNone of this denies that will matters. It denies that will is what is mainly doing the work. The social question, on which the individual advice is silent, is who gets to design the environments in which other people practise."
-  };
-
-  BANK["v1-p2-q4"] = {
-    id: "v1-p2-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The \"error\" the author says must be named is best described as:",
-    options: ["a coding mistake in the model's implementation", "a systematic misdescription of the model's output as a prediction of crime", "an overestimate of how many officers a city needs", "a failure to keep the training data confidential"],
-    answer: 1,
-    explanation: "Key Concept: Distinguish a technical fault from a conceptual one.\nStep-by-Step Solution: The sentence contrasts accuracy with description. The systems \"may still be useful\", but \"The error is in the description.\" What is wrong is calling the output a prediction of crime when it forecasts attention.\nExam Trap: Option 1 is the reflex reading of \"error\" in a passage about software, but nothing in the text alleges a bug.",
-    evidence: "The systems may still be useful. The error is in the description.",
-    passage: "Predictive policing systems are often defended as tools that send officers where crime is likely to occur. But the data they learn from are not a neutral record of crime; they are a record of police attention. A neighbourhood that has been patrolled heavily appears in the data more often than one that has not, whether or not more crime occurs there. The model learns the difference and reproduces it as a forecast.\n\nThis is not a defect that more data repairs, because the loop is in how the data is produced. Patrols sent to those areas find more offences; those offences are logged, and they justify the next patrol. The system's return on surveillance is therefore built into its own training set. To ask it to predict where crime will happen is to ask it to predict where officers have already been sent, and then to call that answer a prediction about the future.\n\nDefenders reply that the systems are audited for accuracy. Accuracy against what? If the benchmark is arrest records, the audit measures agreement with the same attention it was meant to correct. A model can be perfectly accurate about the past and systematically wrong about the present, because the past is what it was given.\n\nThe systems may still be useful. The error is in the description. A tool that forecasts where police will be needed is a scheduling instrument, not a statement about the world, and it should be named as one. A city that cannot bring itself to say so will keep mistaking its own footprint for the shape of the problem."
-  };
-
-  BANK["v1-p3-q4"] = {
-    id: "v1-p3-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "The recommendation in the final paragraph can best be summarised as:",
-    options: ["replace every single metric with three or four better ones", "name what each headline metric hides, and keep an independent channel for what it cannot carry", "stop measuring public services until a perfect metric exists", "let employees choose which metric they are judged by"],
-    answer: 1,
-    explanation: "Key Concept: Recommendations are usually two-part, and both parts must appear in the answer.\nStep-by-Step Solution: \"name what it systematically hides, and to keep a channel for the information the metric cannot carry\", with the channel \"independent\" of the metric and attended to by someone \"not rewarded by the number\".\nExam Trap: Option 1 keeps the single-number habit the passage has just shown to be the problem. Adding metrics is not the same as preserving an unmeasured channel.",
-    evidence: "The only sustainable answer is to name what it systematically hides, and to keep a channel for the information the metric cannot carry.",
-    passage: "When a public service is judged by a single metric, the metric tends to become the service. Hospitals optimise waiting times, schools optimise test scores, and police forces optimise clearance rates. In each case the number was introduced as a proxy for something harder to see, and in each case the proxy gradually displaced the thing it stood for.\n\nThe usual objection is that the measure must be wrong, and that a better measure would fix the problem. A better measure can help, but it does not touch the structure of the difficulty. The fault is not in the measure but in the fact that it is the only one. A single number cannot carry a purpose; it can only carry a quantity. When an institution has nothing else to report, the quantity becomes the purpose by default.\n\nThis is why reform usually produces a new number rather than a better service. The reformer replaces one proxy with another, the staff learn the new one as quickly as they learned the old, and the underlying arrangement, in which a single figure stands for a complex good, is left exactly where it was. It is when the metric suppresses the information that would let anyone notice that the arrangement becomes unsafe, and by then the information has no route into the institution at all.\n\nNone of this is an argument against measurement. The only sustainable answer is to name what it systematically hides, and to keep a channel for the information the metric cannot carry. That channel has to be independent of the metric, or it becomes one more thing to be optimised, and it has to be attended to by someone who is not rewarded by the number."
-  };
-
-  BANK["v1-p4-q4"] = {
-    id: "v1-p4-q4", topic: "Reading Comprehension", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "It can be inferred that the author would regard \"a new app for the same old workflow\" as:",
-    options: ["a genuine improvement, because the workflow is unchanged", "a change that leaves the residue, and therefore much of the behaviour, in place", "irrelevant, because apps are not technologies", "harmful in proportion to how widely it is adopted"],
-    answer: 1,
-    explanation: "Key Concept: Apply the mechanism to a case the passage does not name.\nStep-by-Step Solution: If the lasting effects live in habits, rules and infrastructures rather than in the device, a new app on an unchanged workflow swaps the artefact and leaves the arrangements where they were.\nExam Trap: Option 1 adopts exactly the view the passage rejects. Option 3 contradicts the passage, which treats software as part of what technology leaves behind.",
-    evidence: "The residue is the part of a technology that has stopped being discussed, and for that reason it is the part that keeps deciding.",
-    passage: "Technologies rarely disappear cleanly. They leave behind infrastructures, habits, regulations and inequalities that outlive their original purpose. A city built around the automobile does not become car-neutral when the cars change. The roads, the parking rules and the assumption that a journey begins at a driveway all remain, and each of them keeps making decisions long after the technology that produced it has been superseded.\n\nThese remnants are usually invisible precisely because they are working. A rule that no one has questioned for thirty years looks less like a decision than like the way things are. The residue is the part of a technology that has stopped being discussed, and for that reason it is the part that keeps deciding.\n\nReplacement is the strategy everyone reaches for, and it is the one that leaves the residue untouched. A new system installed on old arrangements inherits the arrangements. The forms are digital now, but the categories on them were designed for a paper process, and the person filling them in still has to answer questions that made sense only to the clerk who wrote them.\n\nWhat would it mean to take the residue seriously? It would mean asking, of any change, not only what it adds but what it assumes. A reform that leaves the assumptions in place has changed the surface and kept the structure, and the structure is where the behaviour lives. This is a slower question than 'what shall we replace it with', which is one reason it is so rarely asked."
-  };
-
-  BANK["v6-vocab-q1"] = {
-    id: "v6-vocab-q1", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"The evidence was ______: it pointed in two directions at once.\"",
-    options: ["ambiguous", "sparse", "conclusive", "fabricated"],
+    prompt: "“To draw a line under something” means to:",
+    options: ["regard it as settled", "underline its importance", "postpone it", "investigate it further"],
     answer: 0,
-    explanation: "Key Concept: The colon describes what ambiguity consists of.\nStep-by-Step Solution: Evidence that supports more than one reading is ambiguous, in the plain sense of admitting two meanings.\nExam Trap: \"Sparse\" describes quantity, not the conflict in direction the sentence names.",
+    explanation: "Key Concept: Drawing a line under an entry closes the account.\nStep-by-Step Solution: “Regard it as settled”, usually after a dispute.\nExam Trap: Option 2 confuses a line under with an underline.",
   };
 
-  BANK["v6-vocab-q2"] = {
-    id: "v6-vocab-q2", topic: "Vocabulary & Idioms", qtype: "mcq",
+  BANK["va4-s13"] = {
+    id: "va4-s13", topic: "Phrasal Verbs", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "To \"sugar-coat\" a message is to:",
-    options: ["deliver it without preparation", "make it more palatable while keeping the substance", "refuse to deliver it", "repeat it until it is accepted"],
-    answer: 1,
-    explanation: "Key Concept: The metaphor is about coating, not about changing what is inside.\nStep-by-Step Solution: Sugar-coating softens the delivery of something unpleasant; the substance remains.\nExam Trap: Option 3 confuses softening with withholding. The message is still delivered.",
-  };
-
-  BANK["v6-vocab-q3"] = {
-    id: "v6-vocab-q3", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A \"salutary\" lesson is one that is:",
-    options: ["painful but useful", "pleasant and easy", "irrelevant to the present", "learned too late to matter"],
+    prompt: "The evidence does not ___ the conclusion the report reaches.",
+    options: ["bear out", "bear up", "bear on", "bear with"],
     answer: 0,
-    explanation: "Key Concept: Salutary is about benefit, and the benefit usually comes at a cost.\nStep-by-Step Solution: A salutary lesson teaches something worth knowing, often through an uncomfortable experience.\nExam Trap: Option 2 takes the word's link to health as pleasantness; the useful part is often precisely the discomfort.",
+    explanation: "Key Concept: Bear out means to confirm or support.\nStep-by-Step Solution: Evidence supports a conclusion, so “bear out”. Note the negative: it does not support it.\nExam Trap: “Bear on” means to be relevant to, which would make the sentence incoherent, since relevance is not what is denied.",
   };
 
-  BANK["v6-vocab-q4"] = {
-    id: "v6-vocab-q4", topic: "Vocabulary & Idioms", qtype: "mcq",
+  BANK["va4-s14"] = {
+    id: "va4-s14", topic: "Phrasal Verbs", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "\"The committee's reasoning was sound but its conclusion ______ its own premises.\"",
-    options: ["depended on", "contradicted", "expanded", "duplicated"],
-    answer: 1,
-    explanation: "Key Concept: \"But\" requires the second clause to oppose the first.\nStep-by-Step Solution: If the reasoning is sound and the conclusion is nonetheless faulty, it must be at odds with the premises, so contradicted fits the turn.\nExam Trap: \"Depended on\" removes the contrast and makes the sentence incoherent.",
-  };
-
-  BANK["v6-vocab-q5"] = {
-    id: "v6-vocab-q5", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "In \"the author's tone is one of measured scepticism\", \"measured\" implies that the scepticism is:",
-    options: ["extreme", "restrained and considered", "uncertain in its basis", "secretly hostile"],
-    answer: 1,
-    explanation: "Key Concept: Measured is a compliment in critical prose.\nStep-by-Step Solution: It describes something kept within limits, implying care rather than heat.\nExam Trap: Option 1 is the opposite; measured is used precisely to distinguish reasoned doubt from attack.",
-  };
-
-  BANK["v6-vocab-q6"] = {
-    id: "v6-vocab-q6", topic: "Vocabulary & Idioms", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "\"A bedrock assumption\" is one that is:",
-    options: ["openly contested", "so basic that it is rarely examined", "recently added", "held only by specialists"],
-    answer: 1,
-    explanation: "Key Concept: Bedrock names something at the base, which is why it goes unexamined.\nStep-by-Step Solution: The metaphor implies a foundation that other beliefs rest on and that is therefore seldom questioned.\nExam Trap: Option 4 is unrelated: bedrock assumptions are often held widely rather than by experts alone.",
-  };
-
-  BANK["v6-gram-q1"] = {
-    id: "v6-gram-q1", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Choose the grammatically correct sentence.",
-    options: ["Being the youngest member, the committee asked her to speak first.", "Being the youngest member, she was asked by the committee to speak first.", "Being the youngest member, the speaking was done by her first.", "Being the youngest member, it was her who the committee asked to speak first."],
-    answer: 1,
-    explanation: "Key Concept: The fronted phrase must describe the subject of the main clause.\nStep-by-Step Solution: Only in option 2 is the main clause subject \"she\", the person who is the youngest member.\nExam Trap: Option 1 is the classic dangle: as written, the committee is the youngest member.",
-  };
-
-  BANK["v6-gram-q2"] = {
-    id: "v6-gram-q2", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Identify the error, if any, in: \"The manager insisted that the report is submitted by Friday.\"",
-    options: ["\"insisted\" should be \"insists\"", "\"is\" should be \"be\", because \"insisted that\" can require the subjunctive", "\"by\" should be \"until\"", "There is no error"],
-    answer: 1,
-    explanation: "Key Concept: After verbs of demanding or insisting, English uses the subjunctive: that + base verb.\nStep-by-Step Solution: \"insisted that the report be submitted\" is the standard formal form; the indicative \"is\" is the error being tested.\nExam Trap: Option 3 is a preposition confusion unrelated to the tested point, and \"by Friday\" is correct for a deadline.",
-  };
-
-  BANK["v6-gram-q3"] = {
-    id: "v6-gram-q3", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Choose the most appropriate option: \"Not only ______ the deadline, but the report was also incomplete.\"",
-    options: ["the team missed", "did the team miss", "the team had missed", "missed the team"],
-    answer: 1,
-    explanation: "Key Concept: \"Not only\" at the start of a clause triggers inversion.\nStep-by-Step Solution: \"Not only did the team miss the deadline\" is the correct inverted form.\nExam Trap: Option 4 inverts the wrong element, giving a question-like order that does not fit declarative prose.",
-  };
-
-  BANK["v6-gram-q4"] = {
-    id: "v6-gram-q4", topic: "Grammar & Usage", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Identify the error, if any, in: \"The reason the plan failed was because no one had costed it properly.\"",
-    options: ["\"failed\" should be \"had failed\"", "\"was because\" is redundant; the sentence should read \"was that no one had costed it\"", "\"costed\" should be \"cost\"", "There is no error"],
-    answer: 1,
-    explanation: "Key Concept: \"The reason ... was because\" duplicates the causal link that \"the reason\" already supplies.\nStep-by-Step Solution: The standard form is \"The reason ... was that ...\".\nExam Trap: Option 3 is tempting, but \"costed\" is a legitimate verb form when it means calculated the cost of something.",
-  };
-
-  BANK["v6-cr-q1"] = {
-    id: "v6-cr-q1", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A city installed brighter street lighting on its busiest pedestrian crossings and reported a fall in night-time accidents there. Which of the following most weakens the claim that the lighting caused the fall?",
-    options: ["The lights were installed in summer, when nights are short.", "The same crossings had been resurfaced and given new signage in the same month.", "Drivers complained that the lights were too bright.", "The city has a large pedestrian population."],
-    answer: 1,
-    explanation: "Key Concept: When several changes arrive together, none can be credited alone.\nStep-by-Step Solution: Resurfacing and signage are independent and plausible causes of fewer accidents, so the lighting may have contributed nothing.\nExam Trap: Option 1 describes conditions and does not explain a fall by itself as directly as option 2 does.",
-  };
-
-  BANK["v6-cr-q2"] = {
-    id: "v6-cr-q2", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A company found that teams using its new planning software delivered 15 per cent more projects on time. It concluded that the software improves delivery.\n\nWhich of the following is the most important question to ask?",
-    options: ["Whether the software is easy to learn", "Whether the teams that adopted the software were already the better-performing teams", "How much the software costs per seat", "Whether competitors use similar software"],
-    answer: 1,
-    explanation: "Key Concept: Adoption is often self-selected, and self-selection can carry the effect.\nStep-by-Step Solution: If stronger teams chose the software, on-time delivery would be higher regardless of the tool, so the comparison needs to be controlled.\nExam Trap: Option 3 is a business question, not a question about whether the causal claim is true.",
-  };
-
-  BANK["v6-cr-q3"] = {
-    id: "v6-cr-q3", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A government increased a tax on sugary drinks by 20 per cent and reported a 12 per cent fall in sales of those drinks. Which conclusion is best supported?",
-    options: ["Consumers became healthier.", "Sales of the taxed drinks fell, though total sugar consumption is not established by this figure.", "The tax raised no revenue.", "Producers reformulated all their products."],
-    answer: 1,
-    explanation: "Key Concept: State exactly what the evidence shows, and no more.\nStep-by-Step Solution: The evidence is sales of the taxed drinks. It says nothing directly about health, revenue or substitution.\nExam Trap: Option 1 is the claim advocates want and the data cannot support; consumers may have switched to other sugary products.",
-  };
-
-  BANK["v6-cr-q4"] = {
-    id: "v6-cr-q4", topic: "Critical Reasoning", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "A researcher finds that students who take notes by hand remember more than those who type their notes, and concludes that handwriting improves memory.\n\nWhich of the following, if true, most weakens the conclusion?",
-    options: ["Handwriting is slower than typing.", "Students who choose to take handwritten notes differ in prior attainment from those who type, and it is prior attainment that predicts recall.", "Typing produces longer notes.", "Some students use tablets with styluses."],
-    answer: 1,
-    explanation: "Key Concept: The comparison is between groups that selected themselves.\nStep-by-Step Solution: If prior attainment drives both the choice of method and later recall, the method may be doing nothing.\nExam Trap: Option 3 explains a mechanism that would, if anything, count against typing without addressing the confound.",
-  };
-
-  BANK["v6-pj-q1"] = {
-    id: "v6-pj-q1", topic: "Para-jumbles", qtype: "mcq",
-    difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. The temptation is to respond by demanding more evidence.\nB. Uncertainty is uncomfortable, and the discomfort is not a good guide to what to do.\nC. But waiting for certainty is itself a decision, and it has costs of its own.\nD. The question is which costs we are choosing, not whether there are any.",
-    options: ["B A C D", "B C A D", "A B C D", "B A D C"],
+    prompt: "The editor asked him to ___ the final paragraph, which was too long.",
+    options: ["cut down", "cut in", "cut across", "cut up"],
     answer: 0,
-    explanation: "B states the discomfort and warns against it. A names the response it produces. C turns against that response by pointing out its cost. D reframes the choice, which requires C to have established that both options cost something.",
+    explanation: "Key Concept: Cut down means to reduce in length or quantity.\nStep-by-Step Solution: Too long points to shortening, so “cut down”.\nExam Trap: “Cut up” means to divide into pieces, which would lose the paragraph rather than shorten it.",
   };
 
-  BANK["v6-pj-q2"] = {
-    id: "v6-pj-q2", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va4-s15"] = {
+    id: "va4-s15", topic: "Phrasal Verbs", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. A rule that works in one setting is often copied into another where its assumptions do not hold.\nB. Institutions borrow practices more readily than they borrow reasoning.\nC. The practice then appears to fail, and the failure is attributed to the people applying it.\nD. What travels well is the form; what travels badly is the reason for it.",
-    options: ["B D A C", "B A D C", "D B A C", "B D C A"],
+    prompt: "After the scandal the minister ___ from public life for a year.",
+    options: ["stepped aside", "stepped in", "stepped up", "stepped on"],
     answer: 0,
-    explanation: "B states the asymmetry. D makes it precise. A gives the consequence in a new setting, and C gives the consequence for those blamed, which must follow A.",
+    explanation: "Key Concept: Step aside means to withdraw from a role, usually under pressure.\nStep-by-Step Solution: The scandal and the duration signal withdrawal, so “stepped aside”.\nExam Trap: “Stepped up” means to increase effort, which reverses the sense.",
   };
 
-  BANK["v6-pj-q3"] = {
-    id: "v6-pj-q3", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va4-s16"] = {
+    id: "va4-s16", topic: "Phrasal Verbs", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. Precision is often mistaken for accuracy, and the mistake is expensive.\nB. A figure given to two decimal places looks more trustworthy than one given as a range.\nC. The decimals describe the reporting, not the certainty of the thing reported.\nD. The range is usually the more honest of the two.",
-    options: ["A B C D", "B A C D", "A C B D", "B C A D"],
+    prompt: "The two accounts of the meeting ___ in almost every detail.",
+    options: ["tally", "tally up", "tally with", "tally against"],
     answer: 0,
-    explanation: "A states the confusion and its cost. B gives the concrete case. C explains the error in it. D states the conclusion. D depends on C for the reason the range is more honest.",
+    explanation: "Key Concept: Tally, as an intransitive verb, means to correspond or agree.\nStep-by-Step Solution: “The accounts tally” requires no particle; “in every detail” specifies the correspondence.\nExam Trap: “Tally with” needs an object of comparison, and here the two accounts are the joint subject.",
   };
 
-  BANK["v6-pj-q4"] = {
-    id: "v6-pj-q4", topic: "Para-jumbles", qtype: "mcq",
+  BANK["va4-s17"] = {
+    id: "va4-s17", topic: "Grammar", qtype: "mcq",
     difficulty: "Sectional · IIM Indore level",
-    prompt: "Arrange the sentences into a coherent paragraph.\nA. Criticism is cheap; criticism that survives contact with the constraints is not.\nB. Anyone can say that a decision was wrong.\nC. Saying what should have been done instead requires knowing what the decision-maker could actually do.\\D. That is why the second kind of criticism is worth listening to.",
-    options: ["B A C D", "A B C D", "B C A D", "B A D C"],
+    prompt: "Choose the correct sentence.",
+    options: ["Neither of the proposals were acceptable to the board.", "Neither of the proposals was acceptable to the board.", "Neither of the proposals are acceptable to the board.", "Neither of the proposal was acceptable to the board."],
+    answer: 1,
+    explanation: "Key Concept: “Neither of” plus a plural noun takes a singular verb in formal usage.\nStep-by-Step Solution: “Neither of the proposals was…”, since neither refers to one of the two.\nExam Trap: The plural noun next to the verb pulls the agreement astray.",
+  };
+
+  BANK["va4-s18"] = {
+    id: "va4-s18", topic: "Grammar", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Fill in: Hardly ___ the announcement when the questions began.",
+    options: ["had he made", "he had made", "did he made", "he made"],
     answer: 0,
-    explanation: "B states the easy case. A contrasts it with the demanding one. C names what the demanding kind requires. D draws the conclusion, which depends on both A and C.",
+    explanation: "Key Concept: A negative adverb at the head of a clause triggers inversion, and “hardly… when” fixes the tense sequence.\nStep-by-Step Solution: “Hardly had he made… when…”.\nExam Trap: Option 2 is the uninverted form, which is grammatical in speech but fails the construction being tested.",
+  };
+
+  BANK["va4-s19"] = {
+    id: "va4-s19", topic: "Grammar", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Identify the error: “The number of students applying to the programme have risen sharply since the fee was reduced.”",
+    options: ["The number of students", "have risen", "since the fee", "was reduced"],
+    answer: 1,
+    explanation: "Key Concept: “The number of” is singular and takes “has”.\nStep-by-Step Solution: Replace “have risen” with “has risen”.\nExam Trap: “Students” sits immediately before the verb and pulls it into the plural.",
+  };
+
+  BANK["va4-s20"] = {
+    id: "va4-s20", topic: "Grammar", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the sentence that is grammatically correct.",
+    options: ["Being a difficult problem, we approached it carefully.", "It being a difficult problem, we approached it carefully.", "Being difficult, we approached the problem carefully.", "A difficult problem, we approached it carefully."],
+    answer: 1,
+    explanation: "Key Concept: A participial phrase must be attached to a subject that can bear it.\nStep-by-Step Solution: Option 2 supplies an explicit subject (“it”) for the participle, removing the dangler.\nExam Trap: Option 1 makes “we” the difficult problem.",
+  };
+
+  BANK["va4-s21"] = {
+    id: "va4-s21", topic: "Critical Reasoning", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "A study finds that towns with more bookshops have higher average incomes. A council concludes that opening bookshops would raise incomes. The reasoning is flawed because it:",
+    options: ["confuses a correlation with a cause and ignores that income may support bookshops", "assumes all towns are alike", "uses average rather than median income", "ignores online bookselling"],
+    answer: 0,
+    explanation: "Key Concept: Reverse causation is the standard alternative explanation for a positive correlation between a facility and income.\nStep-by-Step Solution: Higher incomes may create demand for bookshops, in which case opening one would not raise income.\nExam Trap: Options 2 and 3 are real methodological points but do not defeat the specific inference drawn.",
+  };
+
+  BANK["va4-s22"] = {
+    id: "va4-s22", topic: "Critical Reasoning", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The argument: “Our competitors cut prices and lost market share, so cutting prices must not work.” The argument assumes that:",
+    options: ["the competitors’ price cuts were the only relevant change in their position", "prices are the most important factor in the market", "market share is the right measure of success", "competitors always act rationally"],
+    answer: 0,
+    explanation: "Key Concept: The inference selects one cause among many without argument.\nStep-by-Step Solution: If the competitors also changed quality, service or distribution, the price cut might have helped while the other changes hurt.\nExam Trap: Option 2 is a general claim about importance; the flaw is the isolation of a single cause.",
+  };
+
+  BANK["va4-j1"] = {
+    id: "va4-j1", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. What distinguishes the two is not the presence of evidence but the kind that is admitted.\nB. The first is vivid, unrepresentative and fast; the second is dull, representative and slow.\nC. The phrase “evidence-based policy” implies that policy is otherwise made without evidence, which is rarely true.\nD. Until it is, the slogan will be used to close arguments it was meant to open.\nE. A minister who has visited three schools has evidence; a trial has different evidence.\nF. The phrase is therefore less a description than a preference, and the preference has to be argued for.",
+    answerText: "CAEBFD",
+    traps: ["CAEDFB", "CABEFD", "CBEAFD"],
+    explanation: "Exam Trap: F before B presents instances before the distinction they illustrate.",
+  };
+
+  BANK["va4-j2"] = {
+    id: "va4-j2", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. Transparency would let us see the variables; accountability would let us ask someone to answer for the decision.\nB. A machine-learning model that predicts recidivism accurately and a judge who predicts it accurately are not doing the same thing.\nC. The model can be asked what variables it weighted, and the answer tells you nothing about what it took them to mean.\nD. Only the second is available for a judge, and only the first is available for a model.\nE. This is usually presented as a problem of transparency, and it is better described as a problem of accountability.\nF. The judge can be asked why, and the answer, even when wrong, can be examined.",
+    answerText: "BFCEAD",
+    traps: ["DFCEAB", "BFCDAE", "BFCEDA"],
+    explanation: "Exam Trap: E before C renames a problem whose two halves have not both been described.",
+  };
+
+  BANK["va4-j3"] = {
+    id: "va4-j3", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. The trouble with this response is arithmetic: adding measures does not resolve a disagreement about weight.\nB. A country that scores well on income and badly on leisure can be ranked either way depending on a coefficient nobody voted for.\nC. This is not an argument against indexes, which are more informative than a single figure and usually more honest than a speech.\nD. Every index of national wellbeing has been criticised for what it leaves out, and each criticism has been answered by adding a column.\nE. It is an argument for publishing the weights alongside the result, since the weights are the argument.\nF. The ranking therefore conceals a political judgement inside what looks like a measurement.",
+    answerText: "DABFCE",
+    traps: ["DABFEC", "DFBACE", "EABFCD"],
+    explanation: "Exam Trap: A before F states the conclusion before the example that generates it.",
+  };
+
+  BANK["va4-j4"] = {
+    id: "va4-j4", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. The criticism that interviews are unscientific therefore misses a real function, even as it correctly identifies the weakness.\nB. An interview is a poor instrument for predicting performance and an excellent one for establishing rapport.\nC. What follows is not that interviews should be abandoned, but that they should stop being asked to do a job they are bad at.\nD. Doing both, and keeping the evidence separate, is more work than doing one badly and calling it a decision.\nE. Firms keep using it because rapport is what a hiring manager will have to live with, and no test measures it.\nF. Structured tests can rank candidates on the skills a job requires; an interview can establish whether the candidate can be worked with.",
+    answerText: "BEACFD",
+    traps: ["BDACFE", "BECAFD", "BFACED"],
+    explanation: "Exam Trap: B before D praises a function before the criticism that overlooks it has been made.",
+  };
+
+  BANK["va4-j5"] = {
+    id: "va4-j5", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. Critics who attack the doctrine as greedy are answered easily, because greed is not what it recommends.\nB. The convenience is real, and it is also a transfer of authority: the judgement moves from the board to the share price.\nC. It became dominant in the 1970s, largely because it gave managers a single number to defend.\nD. A single number is easier to report than a balance of obligations, and it makes a board’s decisions look like arithmetic.\nE. The idea that a company exists to maximise shareholder value is younger than most of the companies that now cite it.\nF. The serious objection is that it removes a decision from the people who were appointed to make it.",
+    answerText: "ECDBAF",
+    traps: ["ECBDAF", "ECDBFA", "FCDBAE"],
+    explanation: "Exam Trap: F before B answers a criticism that the paragraph has not yet set aside.",
+  };
+
+  BANK["va5-a1"] = {
+    id: "va5-a1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author’s main criticism of literal translation is that it:",
+    options: ["uses words that are too difficult", "preserves vocabulary at the cost of the argument’s movement", "takes too long to produce", "is impossible between unrelated languages"],
+    answer: 1,
+    explanation: "Key Concept: The first paragraph names what is lost and why.\nStep-by-Step Solution: “A literal rendering preserves the words and loses the order of the argument… will still not know what the author was doing.”\nExam Trap: Option 4 overstates: the author claims it is unhelpful, not impossible.",
+    evidence: "A literal rendering preserves the words and loses the order of the argument",
+    passage: "The complaint that a translation is unfaithful often means only that it is not literal, which is the one thing a translation of a difficult text cannot usefully be. A literal rendering preserves the words and loses the order of the argument, because the languages organise the same thought differently. The reader of a literal translation can check the words against a dictionary and will still not know what the author was doing.\n\nWhat is preserved in a good translation is not the sentence but the movement of the sentence: the concession that arrives a clause later than it does in English, the term that has to be repeated because the target language has no pronoun that can carry it. These are decisions, they are arguable, and a translator who makes none has not been neutral. He has reproduced the foreign syntax and called the result fidelity.\n\nThere is a real cost to accepting this. If translation is decision, then a translator’s politics, period and purposes are in the text, and the reader who wants the author unmediated has been offered something else. But that reader was always being offered something else. The choice is between a mediation that is visible and can be discussed and one that hides inside the appearance of literalism.\n\nThe practical consequence is that a translation should be reviewed the way an argument is reviewed: not by checking whether each word has an equivalent, but by asking what the author was doing at each turn, and whether the move survives. The first method can be applied by anyone with a dictionary. The second requires knowing the subject, which is why the best translations are usually made by people who did not begin as translators."
+  };
+
+  BANK["va5-a2"] = {
+    id: "va5-a2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“A translator who makes none has not been neutral” because:",
+    options: ["he has chosen to reproduce the foreign syntax and called it fidelity", "he has refused to translate at all", "he has consulted the author", "he has used too many footnotes"],
+    answer: 0,
+    explanation: "Key Concept: The sentence is answered by the one before and the one after it.\nStep-by-Step Solution: The second paragraph lists decisions a translator must make; the man who makes none has made the decision to follow the syntax.\nExam Trap: Option 2 misreads “makes none” as producing no translation.",
+  };
+
+  BANK["va5-a3"] = {
+    id: "va5-a3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The “real cost” the author accepts is that:",
+    options: ["translations are expensive to commission", "the translator’s context enters the text, so the reader does not receive the author unmediated", "some texts cannot be translated", "readers prefer literal translations"],
+    answer: 1,
+    explanation: "Key Concept: The cost is a consequence of the view just established, not an unrelated drawback.\nStep-by-Step Solution: “a translator’s politics, period and purposes are in the text”.\nExam Trap: Option 4 contradicts the passage, which says readers want the author unmediated, not literal prose.",
+  };
+
+  BANK["va5-a4"] = {
+    id: "va5-a4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“That reader was always being offered something else” is an argument that:",
+    options: ["readers should trust translators more", "the alternative to visible mediation is hidden mediation, not no mediation", "translation should be abandoned", "readers cannot understand foreign texts"],
+    answer: 1,
+    explanation: "Key Concept: The sentence denies that there is a neutral option.\nStep-by-Step Solution: “The choice is between a mediation that is visible and can be discussed and one that hides inside the appearance of literalism.”\nExam Trap: Option 1 draws a practical conclusion the author states later and differently: discussion, not trust.",
+  };
+
+  BANK["va5-a5"] = {
+    id: "va5-a5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The recommended method of reviewing a translation is to ask:",
+    options: ["whether every word has an equivalent", "what the author was doing at each turn and whether the move survives", "whether the translator is a native speaker", "how many editions it has sold"],
+    answer: 1,
+    explanation: "Key Concept: The final paragraph contrasts two methods, and endorses the second.\nStep-by-Step Solution: “not by checking whether each word has an equivalent, but by asking what the author was doing at each turn”.\nExam Trap: Option 3 is a credential the author never mentions, and in fact argues against by praising non-translators.",
+  };
+
+  BANK["va5-a6"] = {
+    id: "va5-a6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The claim that the best translators “did not begin as translators” supports the author’s view that translation requires:",
+    options: ["formal training in linguistics", "knowledge of the subject matter, not only of the languages", "a literal method", "the author’s approval"],
+    answer: 1,
+    explanation: "Key Concept: The clause explains why the second method is harder.\nStep-by-Step Solution: “The second requires knowing the subject, which is why the best translations are usually made by people who did not begin as translators.”\nExam Trap: Option 4 imports a requirement the passage never raises.",
+  };
+
+  BANK["va5-b1"] = {
+    id: "va5-b1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author’s central point about reading surveys is that they:",
+    options: ["are conducted dishonestly", "ask about a container that is no longer the only one for long texts", "have been declining in response rates", "measure speed rather than comprehension"],
+    answer: 1,
+    explanation: "Key Concept: The second paragraph names the instrument problem.\nStep-by-Step Solution: “The survey was designed when a book was the only portable container… and it has kept asking about the container.”\nExam Trap: Option 1 converts a design flaw into misconduct, which the passage does not allege.",
+    evidence: "it has kept asking about the container",
+    passage: "The decline of reading is usually measured by asking people whether they read books, and the answers have been getting worse for fifty years. It is worth asking what the question is measuring, because a culture that reads intensively on screens and reports itself as not reading books is not the same as a culture that has stopped reading.\n\nThe confusion is one of instrument. The survey was designed when a book was the only portable container for a long text, and it has kept asking about the container. A reader who finishes a hundred thousand words of long-form journalism in a year, in instalments delivered to a phone, will answer the question honestly in the negative and be counted as a non-reader.\n\nThis is not an argument that nothing has changed. Something clearly has: the attention given to a single text has shortened, and the practice of reading one book over several weeks, with the memory of where one was in it, is less common than it was. That practice has properties no feed reproduces, chiefly that it requires the reader to hold the structure in mind without assistance.\n\nBut the diagnosis matters for the remedy. If the problem is that people have stopped reading, the remedy is to give them books. If the problem is that long-form reading has become one option among many, and the option that builds a particular kind of memory is losing, the remedy is to protect the practice rather than to distribute the object. The second is harder, and it is the one the evidence supports."
+  };
+
+  BANK["va5-b2"] = {
+    id: "va5-b2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The long-form reader who answers “no” to the survey question is described as:",
+    options: ["dishonest", "counted as a non-reader despite reading a great deal", "unusual", "reading only short texts"],
+    answer: 1,
+    explanation: "Key Concept: The example is a reductio of the instrument.\nStep-by-Step Solution: “will answer the question honestly in the negative and be counted as a non-reader”.\nExam Trap: Option 1 misreads “honestly”, which the passage asserts.",
+  };
+
+  BANK["va5-b3"] = {
+    id: "va5-b3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Which of the following does the author accept has genuinely changed?",
+    options: ["The number of words people read each year.", "The length of attention given to a single text, and the practice of holding a book’s structure in mind.", "The availability of books.", "The honesty of survey respondents."],
+    answer: 1,
+    explanation: "Key Concept: The third paragraph opens with a concession, and its content is specific.\nStep-by-Step Solution: “the attention given to a single text has shortened, and the practice of reading one book over several weeks… is less common”.\nExam Trap: Option 1 is the claim the author has just shown the surveys cannot support.",
+  };
+
+  BANK["va5-b4"] = {
+    id: "va5-b4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The distinction between “distributing the object” and “protecting the practice” is used to argue that:",
+    options: ["books should be cheaper", "the remedy depends on which diagnosis is correct, and the evidence supports the second", "reading cannot be taught", "screens are harmful"],
+    answer: 1,
+    explanation: "Key Concept: The final paragraph ties remedy to diagnosis and states which one is supported.\nStep-by-Step Solution: “If the problem is that people have stopped reading, the remedy is to give them books… The second is harder, and it is the one the evidence supports.”\nExam Trap: Option 4 is never asserted; the passage is careful about screens.",
+  };
+
+  BANK["va5-b5"] = {
+    id: "va5-b5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The tone of the passage towards the survey evidence is best described as:",
+    options: ["contemptuous", "corrective but not dismissive", "enthusiastic", "indifferent"],
+    answer: 1,
+    explanation: "Key Concept: Tone questions turn on how the author handles the target, not on the target’s existence.\nStep-by-Step Solution: The survey is explained as an outdated instrument (corrective), and the author still uses evidence to reach a conclusion (not dismissive).\nExam Trap: “Contemptuous” is too strong; the author grants that something has changed.",
+  };
+
+  BANK["va5-b6"] = {
+    id: "va5-b6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Which claim would the author be most likely to reject?",
+    options: ["Reading practices can be measured by more than one instrument.", "Nothing about reading has changed except the technology.", "Long-form reading builds a kind of memory that feeds do not.", "Surveys can be well designed and still answer the wrong question."],
+    answer: 1,
+    explanation: "Key Concept: “Most likely to reject” targets a claim that contradicts an explicit concession.\nStep-by-Step Solution: The author concedes that attention spans and the practice of long reading have changed, so option 2 is denied directly.\nExam Trap: Option 4 restates the author’s own view, so it cannot be the rejection.",
+  };
+
+  BANK["va5-c1"] = {
+    id: "va5-c1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "According to the author, a procedure becomes vulnerable when:",
+    options: ["it is written down in too much detail", "the people who know why it exists have left", "it is reviewed too often", "it is documented but not archived"],
+    answer: 1,
+    explanation: "Key Concept: The first paragraph sets out the mechanism and its trigger.\nStep-by-Step Solution: “When the last person who remembers the reason retires… the first person to propose changing it has no way to know which parts are load-bearing.”\nExam Trap: Option 3 reverses the argument: reviews are where the danger becomes visible.",
+    evidence: "no way to know which parts are load-bearing",
+    passage: "An institution’s memory is not stored in its archives but in the people who know why a procedure exists. The archives record what the procedure is. When the last person who remembers the reason retires, the procedure continues, and the first person to propose changing it has no way to know which parts are load-bearing.\n\nThis is why reorganisations are so often followed by the rediscovery of problems that were solved a decade earlier. The solution was never written down, because the people who understood it did not think of it as a solution; they thought of it as how the work is done. Knowledge of that kind is invisible precisely because it is not contested.\n\nThe usual response is to write more down, and it helps less than expected. A manual can record that a step must be performed, not why; and a step whose reason is unknown will be removed by the first efficiency review that finds it redundant. What protects such a step is not documentation but a person who can say, in the meeting, that removing it will break something in six months.\n\nThis suggests that the relevant investment is not in records but in overlap: periods when the person who knows and the person who will need to know are working on the same thing. Overlap is expensive, it looks like duplication to anyone measuring output, and it is the only mechanism that transfers a reason rather than a rule."
+  };
+
+  BANK["va5-c2"] = {
+    id: "va5-c2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The reason tacit knowledge is “invisible” is that it is:",
+    options: ["kept secret deliberately", "not contested, and so not thought of as knowledge at all", "too complex to explain", "held only by senior staff"],
+    answer: 1,
+    explanation: "Key Concept: The explanation is at the end of the second paragraph.\nStep-by-Step Solution: “Knowledge of that kind is invisible precisely because it is not contested.”\nExam Trap: Option 4 is an incidental feature, not the reason offered.",
+  };
+
+  BANK["va5-c3"] = {
+    id: "va5-c3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Why does writing more down help less than expected?",
+    options: ["Manuals are expensive and rarely read.", "A manual can record that a step is performed but not why, so the step looks redundant to a reviewer.", "Staff do not follow written procedures.", "Archives are often lost."],
+    answer: 1,
+    explanation: "Key Concept: The third paragraph gives a specific failure mode.\nStep-by-Step Solution: “a step whose reason is unknown will be removed by the first efficiency review that finds it redundant”.\nExam Trap: Option 1 is a general complaint about cost and does not explain the specific weakness.",
+  };
+
+  BANK["va5-c4"] = {
+    id: "va5-c4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The phrase “in the meeting” is important because it shows that the protection of a step depends on:",
+    options: ["a document being available at the right time", "a person being present to make the argument when a decision is taken", "the meeting being minuted", "seniority rather than knowledge"],
+    answer: 1,
+    explanation: "Key Concept: The contrast is between a record and a presence.\nStep-by-Step Solution: “What protects such a step is not documentation but a person who can say, in the meeting, that removing it will break something in six months.”\nExam Trap: Option 3 is a documentation remedy in disguise, which the sentence is arguing against.",
+  };
+
+  BANK["va5-c5"] = {
+    id: "va5-c5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author recommends overlap because it:",
+    options: ["is cheaper than documentation", "transfers a reason rather than a rule", "makes output easier to measure", "reduces the number of procedures"],
+    answer: 1,
+    explanation: "Key Concept: The final sentence names exactly what overlap does.\nStep-by-Step Solution: “it is the only mechanism that transfers a reason rather than a rule”.\nExam Trap: Option 1 is directly contradicted: overlap is called expensive.",
+  };
+
+  BANK["va5-c6"] = {
+    id: "va5-c6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author says overlap “looks like duplication to anyone measuring output” in order to explain:",
+    options: ["why it is popular", "why it is under-provided despite being necessary", "why output measures are inaccurate", "why institutions reorganise"],
+    answer: 1,
+    explanation: "Key Concept: The clause links a measurement problem to an incentive.\nStep-by-Step Solution: Something necessary that appears as waste to a measurer will be cut, which is why it must be argued for rather than assumed.\nExam Trap: Option 3 broadens the claim: the point is about this practice’s visibility, not about the general accuracy of output measures.",
+    evidence: "Overlap is expensive, it looks like duplication to anyone measuring output, and it is the only mechanism that transfers a reason rather than a rule.",
+    passage: "An institution’s memory is not stored in its archives but in the people who know why a procedure exists. The archives record what the procedure is. When the last person who remembers the reason retires, the procedure continues, and the first person to propose changing it has no way to know which parts are load-bearing.\n\nThis is why reorganisations are so often followed by the rediscovery of problems that were solved a decade earlier. The solution was never written down, because the people who understood it did not think of it as a solution; they thought of it as how the work is done. Knowledge of that kind is invisible precisely because it is not contested.\n\nThe usual response is to write more down, and it helps less than expected. A manual can record that a step must be performed, not why; and a step whose reason is unknown will be removed by the first efficiency review that finds it redundant. What protects such a step is not documentation but a person who can say, in the meeting, that removing it will break something in six months.\n\nThis suggests that the relevant investment is not in records but in overlap: periods when the person who knows and the person who will need to know are working on the same thing. Overlap is expensive, it looks like duplication to anyone measuring output, and it is the only mechanism that transfers a reason rather than a rule."
+  };
+
+  BANK["va5-s01"] = {
+    id: "va5-s01", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word closest in meaning to RECONDITE:",
+    options: ["obscure and known to few", "recently discovered", "rebuilt", "contradictory"],
+    answer: 0,
+    explanation: "Key Concept: Recondite describes material that is difficult and understood by specialists.\nStep-by-Step Solution: “Obscure and known to few”. The word is neutral about worth.\nExam Trap: “Rebuilt” is a sound-alike from “reconditioned”; the meanings are unrelated.",
+  };
+
+  BANK["va5-s02"] = {
+    id: "va5-s02", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word closest in meaning to PROPITIOUS:",
+    options: ["favourable", "prophetic", "proportional", "reluctant"],
+    answer: 0,
+    explanation: "Key Concept: Propitious means giving a good chance of success, of circumstances or timing.\nStep-by-Step Solution: “Propitious weather for a launch”: favourable.\nExam Trap: “Prophetic” shares a sound and a Roman origin but means foretelling, not favouring.",
+  };
+
+  BANK["va5-s03"] = {
+    id: "va5-s03", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word most nearly opposite to TACITURN:",
+    options: ["reserved", "talkative", "tactful", "gloomy"],
+    answer: 1,
+    explanation: "Key Concept: A taciturn person says little by disposition.\nStep-by-Step Solution: The antonym is a person who says a great deal: “talkative”.\nExam Trap: “Tactful” is a sound-alike and belongs to a different quality entirely.",
+  };
+
+  BANK["va5-s04"] = {
+    id: "va5-s04", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "A UBIQUITOUS practice is one that is:",
+    options: ["found everywhere", "rarely permitted", "recently introduced", "widely criticised"],
+    answer: 0,
+    explanation: "Key Concept: Ubiquity is presence everywhere at once.\nStep-by-Step Solution: “Found everywhere”. Frequency of criticism is unrelated.\nExam Trap: Option 4 confuses being common with being contested, which are independent.",
+  };
+
+  BANK["va5-s05"] = {
+    id: "va5-s05", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "In “the minister’s statement was studiously vague”, STUDIOUSLY suggests:",
+    options: ["the vagueness was accidental", "the vagueness was deliberate and careful", "the statement was academic", "the statement was brief"],
+    answer: 1,
+    explanation: "Key Concept: Studiously with a negative quality signals deliberate effort.\nStep-by-Step Solution: “Studiously vague” implies evasion maintained with care.\nExam Trap: Option 1 treats the adverb as filler, when it is the whole accusation.",
+  };
+
+  BANK["va5-s06"] = {
+    id: "va5-s06", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the sentence in which SANCTION is used correctly.",
+    options: ["The committee sanctioned the report for being late.", "The committee sanctioned the expenditure, allowing it to proceed.", "The sanction of the room was pleasant.", "He was sanctioned by the view."],
+    answer: 1,
+    explanation: "Key Concept: Sanction as a verb means to authorise; as a noun it can also mean a penalty, so context must disambiguate.\nStep-by-Step Solution: “Sanctioned the expenditure, allowing it to proceed” supplies the approving sense.\nExam Trap: Option 1 uses it to mean penalise, and the verb does not carry that meaning in standard usage.",
+  };
+
+  BANK["va5-s07"] = {
+    id: "va5-s07", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The word PARSIMONIOUS most nearly means:",
+    options: ["excessively frugal", "fair-minded", "long-winded", "partly true"],
+    answer: 0,
+    explanation: "Key Concept: Parsimony is extreme economy, and the adjective usually carries disapproval.\nStep-by-Step Solution: “Excessively frugal” preserves the excess that makes it a criticism.\nExam Trap: “Fair-minded” is “impartial”; the shared sound is a coincidence.",
+  };
+
+  BANK["va5-s08"] = {
+    id: "va5-s08", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“To play devil’s advocate” means to:",
+    options: ["argue a position one does not hold, to test it", "defend someone unpopular", "act dishonestly", "refuse to take a view"],
+    answer: 0,
+    explanation: "Key Concept: The role is to test an argument by opposing it.\nStep-by-Step Solution: “Argue a position one does not hold”. The purpose, testing, is part of the idiom.\nExam Trap: Option 4 is close in appearance: the advocate does take a view, temporarily.",
+  };
+
+  BANK["va5-s09"] = {
+    id: "va5-s09", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "In “the plan was still up in the air”, it was:",
+    options: ["decided", "undecided", "abandoned", "announced"],
+    answer: 1,
+    explanation: "Key Concept: The idiom means unresolved.\nStep-by-Step Solution: “Undecided”, not yet settled one way or the other.\nExam Trap: Option 3 goes too far; undecided is not abandoned.",
+  };
+
+  BANK["va5-s10"] = {
+    id: "va5-s10", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“To cut to the chase” means to:",
+    options: ["get to the point", "end a conversation rudely", "change the subject", "begin a story"],
+    answer: 0,
+    explanation: "Key Concept: The idiom asks for the main point without preliminaries.\nStep-by-Step Solution: “Get to the point”, from film editing.\nExam Trap: Option 2 reads urgency as rudeness; the idiom is neutral about manners.",
+  };
+
+  BANK["va5-s11"] = {
+    id: "va5-s11", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“A Pyrrhic victory” is one that:",
+    options: ["is won easily", "costs the winner so much that it is barely a win", "is won by default", "is disputed afterwards"],
+    answer: 1,
+    explanation: "Key Concept: The phrase comes from Pyrrhus, whose victories destroyed his army.\nStep-by-Step Solution: The cost to the victor is what qualifies the win.\nExam Trap: Option 4 describes a contested result, which is a different problem.",
+  };
+
+  BANK["va5-s12"] = {
+    id: "va5-s12", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“To know something by heart” means to:",
+    options: ["understand it deeply", "have memorised it exactly", "care about it personally", "have learned it recently"],
+    answer: 1,
+    explanation: "Key Concept: The idiom is about memorisation, not comprehension.\nStep-by-Step Solution: A poem known by heart can be recited whether or not it is understood, which is the distinction the idiom preserves.\nExam Trap: Option 1 is the tempting upgrade: understanding is not what the phrase claims.",
+  };
+
+  BANK["va5-s13"] = {
+    id: "va5-s13", topic: "Phrasal Verbs", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The historian ___ the myth that the treaty was signed in the palace.",
+    options: ["disposed of", "dispensed with", "disposed to", "dispensed of"],
+    answer: 0,
+    explanation: "Key Concept: Dispose of means to get rid of, and of an argument, to refute it.\nStep-by-Step Solution: The historian removed the myth by showing where the signing happened, so “disposed of”.\nExam Trap: “Dispensed with” means did without, which would mean the historian avoided the myth rather than refuted it.",
+  };
+
+  BANK["va5-s14"] = {
+    id: "va5-s14", topic: "Phrasal Verbs", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The committee was asked to ___ the proposal before the deadline.",
+    options: ["look into", "look up to", "look out for", "look down on"],
+    answer: 0,
+    explanation: "Key Concept: Look into means to investigate.\nStep-by-Step Solution: A proposal awaiting examination is “looked into”.\nExam Trap: “Look out for” means watch for something not yet present, which does not fit a proposal already received.",
+  };
+
+  BANK["va5-s15"] = {
+    id: "va5-s15", topic: "Phrasal Verbs", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Her argument ___ on the assumption that the data are complete.",
+    options: ["stands or falls", "stands in", "stands for", "stands by"],
+    answer: 0,
+    explanation: "Key Concept: The compound “stands or falls on” means depends entirely for success or failure.\nStep-by-Step Solution: The assumption carries the whole argument, as the compound requires.\nExam Trap: “Stands for” means represents, which is a different relation entirely.",
+  };
+
+  BANK["va5-s16"] = {
+    id: "va5-s16", topic: "Phrasal Verbs", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "They had to ___ the meeting because the chair was ill.",
+    options: ["put off", "put on", "put up", "put through"],
+    answer: 0,
+    explanation: "Key Concept: Put off means to postpone.\nStep-by-Step Solution: Illness and “had to” together imply deferral, so “put off”.\nExam Trap: “Put through” means connected by telephone, which would require a caller.",
+  };
+
+  BANK["va5-s17"] = {
+    id: "va5-s17", topic: "Grammar", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the correct sentence.",
+    options: ["The report, which was published in March, and which ran to forty pages, was widely read.", "The report which was published in March and ran to forty pages was widely read.", "The report, published in March, running to forty pages, widely read.", "The report was published in March and forty pages widely read."],
+    answer: 0,
+    explanation: "Key Concept: Parallel relative clauses must be parallel in form; option 0 keeps “which… and which…”.\nStep-by-Step Solution: Option 1 drops the second “which” and so mismatches a clause with a bare verb phrase.\nExam Trap: Option 1 is perfectly comprehensible, and examiners test form rather than comprehensibility.",
+  };
+
+  BANK["va5-s18"] = {
+    id: "va5-s18", topic: "Grammar", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Fill in: So difficult ___ the passage that half the candidates left it blank.",
+    options: ["was", "it was", "has been", "were"],
+    answer: 0,
+    explanation: "Key Concept: “So + adjective” at the head of a clause requires inversion of the verb and subject.\nStep-by-Step Solution: “So difficult was the passage that…”.\nExam Trap: Option 2 is the uninverted order, which cannot follow “so difficult” in this construction.",
+  };
+
+  BANK["va5-s19"] = {
+    id: "va5-s19", topic: "Grammar", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Identify the error: “Having been told the results, the decision to postpone the announcement seemed wise to us.”",
+    options: ["Having been told the results", "the decision to postpone", "seemed wise to us", "no error"],
+    answer: 1,
+    explanation: "Key Concept: The participial phrase must attach to the subject of the main clause, which here is “the decision”.\nStep-by-Step Solution: Decisions cannot be told results; the sentence needs “we thought the decision wise”.\nExam Trap: The rest of the sentence is flawless, which draws attention away from the subject of the main clause.",
+  };
+
+  BANK["va5-s20"] = {
+    id: "va5-s20", topic: "Grammar", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the sentence with correct use of the unreal past.",
+    options: ["If I was Prime Minister, I would abolish the tax.", "If I were Prime Minister, I would abolish the tax.", "If I would be Prime Minister, I abolished the tax.", "If I am Prime Minister, I would abolish the tax."],
+    answer: 1,
+    explanation: "Key Concept: Hypothetical present conditions take “were” in formal usage.\nStep-by-Step Solution: “If I were… I would…”.\nExam Trap: Option 1 is common in informal speech and is still not the form this question tests.",
+  };
+
+  BANK["va5-s21"] = {
+    id: "va5-s21", topic: "Critical Reasoning", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "A firm finds that employees who attend its optional training sessions are promoted more often. It concludes that the training causes promotion. Which assumption is required for the conclusion to hold?",
+    options: ["All employees want promotion.", "Those who attend are not already more likely to be promoted for other reasons.", "The training is well designed.", "Promotion decisions are made by managers."],
+    answer: 1,
+    explanation: "Key Concept: A causal conclusion from a voluntary programme requires that selection not explain the correlation.\nStep-by-Step Solution: If ambitious or well-connected staff both attend and get promoted, the training is incidental.\nExam Trap: Option 3 is about quality and cannot be assessed from the evidence; the argument fails earlier than that.",
+  };
+
+  BANK["va5-s22"] = {
+    id: "va5-s22", topic: "Critical Reasoning", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The argument: “Our journal rejects ninety per cent of submissions, therefore its standards are high.” The reasoning is weak because:",
+    options: ["a high rejection rate may reflect the volume or quality of submissions rather than the standard applied", "rejection rates are not usually published", "standards cannot be measured", "most journals reject more than they accept"],
+    answer: 0,
+    explanation: "Key Concept: A ratio has two terms, and the argument fixes on one.\nStep-by-Step Solution: A journal attracting thousands of weak submissions rejects most of them with modest standards; the rate alone says nothing about the threshold.\nExam Trap: Option 4 is a true generalisation that gives no reason to doubt this instance.",
+  };
+
+  BANK["va5-j1"] = {
+    id: "va5-j1", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. A critic who says a film is not art is making a claim about a category, and the ordinary use of the word will not settle it.\nB. This is the difficulty with the ordinary use of “art”, which is applied to a novel, a shampoo advertisement and a child’s drawing alike.\nC. The word is not therefore meaningless, but its meaning has to be recovered from the way it is used, not from what it is applied to.\nD. A definition that fits every case is usually a definition that has stopped distinguishing anything.\nE. What settles it is an argument about what the category is for, which is a question the dictionary was never asked.\nF. Appealing to usage, in such an argument, is a way of changing the subject without appearing to.",
+    answerText: "DBCAEF",
+    traps: ["DBCAFE", "CBDAEF", "DBACEF"],
+    explanation: "Exam Trap: C before B answers a question the critic has not yet raised.",
+  };
+
+  BANK["va5-j2"] = {
+    id: "va5-j2", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. Critics objected that recording usage without judging it would license error.\nB. The idea that a dictionary should record the language as it is spoken came later, and it was contested.\nC. Johnson’s dictionary was commissioned by booksellers, and its purpose was commercial: readers needed to understand the books they were buying.\nD. The first dictionaries were not attempts to fix a language but to explain words that readers were likely to find difficult.\nE. What replaced it was a division of labour: dictionaries record, and the judgement is left to the reader.\nF. The objection has never been fully answered, and it has been quietly abandoned rather than resolved.",
+    answerText: "DCBAFE",
+    traps: ["BCDAFE", "DCABFE", "DBCAFE"],
+    explanation: "Exam Trap: E before D objects to a principle that has not yet been stated.",
+  };
+
+  BANK["va5-j3"] = {
+    id: "va5-j3", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. The second count is larger, less certain and much harder to put in an annual report.\nB. A museum that returns an object to its country of origin loses an exhibit and gains a relationship.\nC. They are measuring the thing the report measures, and the report was designed before restitution was a question.\nD. The difference is between counting what is held and counting what can be borrowed.\nE. This is why restitution is resisted by institutions that are not, in any ordinary sense, acting in bad faith.\nF. This is a poor trade in the accounting of a museum and a good one in the accounting of a collection.",
+    answerText: "BFDAEC",
+    traps: ["BFEADC", "CFDAEB", "BDFAEC"],
+    explanation: "Exam Trap: F before B explains the resistance before the second count has been described.",
+  };
+
+  BANK["va5-j4"] = {
+    id: "va5-j4", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. A subject is added and nothing is removed, so the hours available to every existing subject quietly fall.\nB. Making the cost visible, by requiring a subject to be removed whenever one is added, would improve the argument and make it much harder to win.\nC. Nobody proposes this, and everybody votes for it.\nD. Most arguments about school curricula are arguments about time, disguised as arguments about content.\nE. The disguise works because content is easy to argue about and time is not.\nF. The result is that each subject is taught more thinly than its syllabus claims.",
+    answerText: "DACFEB",
+    traps: ["DFCAEB", "DAFCEB", "DABFEC"],
+    explanation: "Exam Trap: F before D comments on voting before the consequence of the votes is stated.",
+  };
+
+  BANK["va5-j5"] = {
+    id: "va5-j5", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. The most reliable sign that a field is mature is not the number of its journals but the number of its failed replications.\nB. Replication is unattractive work: it is slow, it is rarely cited, and it cannot produce a novel finding.\nC. A field that never reports a failure is either very lucky or not trying.\nD. Journals that publish replications, and funders that pay for them, are doing more for a field than any number of new outlets.\nE. The remedy is institutional rather than individual, since no single researcher is rewarded for doing it.\nF. This is why it is under-supplied, and why its absence is not evidence of rigour.",
+    answerText: "ACBFED",
+    traps: ["DCBFEA", "ACBFDE", "AEBFCD"],
+    explanation: "Exam Trap: B before A proposes a remedy before the shortage has been explained.",
+  };
+
+  BANK["va6-a1"] = {
+    id: "va6-a1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author says the difference between a poll and a market is “not accuracy… but information” because:",
+    options: ["polls are always less accurate", "the two instruments aggregate different kinds of thing, one of which costs the respondent something", "markets are illegal in some countries", "polls cannot be repeated"],
+    answer: 1,
+    explanation: "Key Concept: The second half of the first paragraph defines the distinction.\nStep-by-Step Solution: “the market price aggregates convictions that people have paid to hold, and the poll aggregates answers that cost nothing to give”.\nExam Trap: Option 1 is the comparison the author explicitly sets aside.",
+    evidence: "aggregates answers that cost nothing to give",
+    passage: "A prediction market and an opinion poll can produce the same number and mean entirely different things. A poll reports what people say when asked; a market reports what people do when they have something at stake. The difference is not accuracy, which can be compared, but information, which cannot: the market price aggregates convictions that people have paid to hold, and the poll aggregates answers that cost nothing to give.\n\nThis distinction is usually deployed to defend markets, and it cuts both ways. A price is informative only about what is tradeable. The market on an election outcome reflects people’s willingness to bet on a candidate, which is closely related to their expectation and only loosely related to their reasons. If a large number of participants are betting on the same outcome for unrelated reasons, the price is high and says nothing about why.\n\nThe poll has the opposite weakness: it can ask why, and the answers are cheap and therefore unreliable, since a person asked to justify a view will produce a justification whether or not they had one. Neither instrument is better; they answer different questions, and the common practice of treating the cheaper one as the more scientific is an artefact of arithmetic rather than of evidence.\n\nWhat follows for the reader is modest and useful. When a market price is reported, ask what was tradeable. When a poll is reported, ask what the question allowed. The number in each case is the least interesting thing about it."
+  };
+
+  BANK["va6-a2"] = {
+    id: "va6-a2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The point that a price “is informative only about what is tradeable” is directed against:",
+    options: ["the use of polls in elections", "the defence of markets as superior information aggregators", "the regulation of prediction markets", "statistical sampling methods"],
+    answer: 1,
+    explanation: "Key Concept: The paragraph says the distinction “is usually deployed to defend markets” and then limits it.\nStep-by-Step Solution: The limit is on what a price can report, which undercuts the general claim that markets know better.\nExam Trap: Option 3 is a policy question the passage does not raise.",
+  };
+
+  BANK["va6-a3"] = {
+    id: "va6-a3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Why is a high price uninformative when many participants bet for unrelated reasons?",
+    options: ["because the market is manipulated", "because the price reflects the volume of expectation but not the reasons behind it", "because betting is irrational", "because polls would give a different answer"],
+    answer: 1,
+    explanation: "Key Concept: The example isolates aggregation from explanation.\nStep-by-Step Solution: “the price is high and says nothing about why”.\nExam Trap: Option 1 adds a cause the passage does not mention.",
+  };
+
+  BANK["va6-a4"] = {
+    id: "va6-a4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The weakness the author finds in polls is that:",
+    options: ["samples are too small", "they can ask for reasons, but the reasons are cheap and therefore unreliable", "people refuse to answer them", "they are conducted by telephone"],
+    answer: 1,
+    explanation: "Key Concept: Note the structure: the poll’s strength and weakness are the same feature.\nStep-by-Step Solution: “it can ask why, and the answers are cheap and therefore unreliable, since a person asked to justify a view will produce a justification whether or not they had one”.\nExam Trap: Option 1 is a familiar survey objection that the passage does not make.",
+  };
+
+  BANK["va6-a5"] = {
+    id: "va6-a5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“Treating the cheaper one as the more scientific” is described as an artefact of arithmetic because:",
+    options: ["numbers are cheaper than words", "a precise figure is mistaken for stronger evidence", "markets charge fees", "scientists prefer polls"],
+    answer: 1,
+    explanation: "Key Concept: The phrase criticises a confusion between precision and warrant.\nStep-by-Step Solution: A price has more decimal places and no more claim to represent reasons; the arithmetic of the instrument is mistaken for the strength of the evidence.\nExam Trap: Option 1 takes “cheaper” literally, when it refers to the cost of obtaining the data.",
+  };
+
+  BANK["va6-a6"] = {
+    id: "va6-a6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The advice in the final paragraph is best summarised as:",
+    options: ["trust neither instrument", "interrogate what each instrument could possibly represent before reading its number", "prefer markets where stakes are high", "use both and average them"],
+    answer: 1,
+    explanation: "Key Concept: The two questions are given as the reader’s task, and the number is subordinated to them.\nStep-by-Step Solution: “ask what was tradeable… ask what the question allowed. The number in each case is the least interesting thing about it.”\nExam Trap: Option 4 is a plausible-sounding synthesis that the passage never proposes.",
+  };
+
+  BANK["va6-b1"] = {
+    id: "va6-b1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author’s first objection to the word “artificial” is that:",
+    options: ["it is too technical for public use", "its literal sense would condemn things nobody means to condemn", "it is used mainly by advertisers", "it has no dictionary definition"],
+    answer: 1,
+    explanation: "Key Concept: The first paragraph tests the word against its own definition.\nStep-by-Step Solution: “bread, anaesthesia and the English language together, and nobody who uses the word as a warning means to warn against all three”.\nExam Trap: Option 3 attributes a motive that the passage locates in rhetoric rather than in any group.",
+    evidence: "and nobody who uses the word as a warning means to warn against all three",
+    passage: "The word “artificial” does a great deal of unearned work in arguments about food, intelligence and medicine. Its literal meaning is made by human beings, which would classify bread, anaesthesia and the English language together, and nobody who uses the word as a warning means to warn against all three.\n\nWhat the warning usually means is that the thing in question differs from some baseline in a way that matters. That is a claim about the difference, and it has to be made rather than assumed. A laboratory-grown sweetener and a honeybee’s honey are both produced by a process; the question is whether the process introduces a difference that is worth caring about, which requires knowing which differences matter to health.\n\nThe rhetorical power of the word comes from its second, unstated move: from made by humans to therefore worse. Nothing licenses that step. Anaesthesia is artificial and better than the alternative; a splint is artificial and better than an unset bone. The step survives because the examples that would refute it are not the ones that come to mind when the word is used.\n\nThe remedy is to refuse the word and ask for the difference. If a food additive is harmful, say which effect and at what dose. If a technology is dehumanising, say which human practice it displaces. The request is not a demand for proof, which would be unreasonable; it is a demand for a claim that could be examined, and the word “artificial” exists partly to spare the speaker from making one."
+  };
+
+  BANK["va6-b2"] = {
+    id: "va6-b2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The comparison of a sweetener with honey is used to show that:",
+    options: ["natural foods are healthier", "both are produced by a process, so “made by humans” does not separate them usefully", "honey is artificial", "sweeteners should be avoided"],
+    answer: 1,
+    explanation: "Key Concept: The example removes the feature the word relies on.\nStep-by-Step Solution: “both produced by a process; the question is whether the process introduces a difference that is worth caring about”.\nExam Trap: Option 1 is the conclusion the passage is arguing cannot be reached from this distinction.",
+  };
+
+  BANK["va6-b3"] = {
+    id: "va6-b3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The “second, unstated move” is the step from:",
+    options: ["natural to healthy", "made by humans to therefore worse", "artificial to recent", "food to medicine"],
+    answer: 1,
+    explanation: "Key Concept: The phrase names a logical slide, quoted by the author.\nStep-by-Step Solution: “from made by humans to therefore worse. Nothing licenses that step.”\nExam Trap: Option 1 reverses the direction of the argument being criticised.",
+  };
+
+  BANK["va6-b4"] = {
+    id: "va6-b4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The examples of anaesthesia and a splint are effective because they:",
+    options: ["are familiar and indisputable cases where the artificial is better", "come from medicine, which is authoritative", "show that nature is harmful", "are recent inventions"],
+    answer: 0,
+    explanation: "Key Concept: The examples are chosen to be undeniable, not to appeal to expertise.\nStep-by-Step Solution: Both are made by humans and obviously preferable to the alternative, which refutes the inference directly.\nExam Trap: Option 3 generalises from two cases to nature as a whole, which the passage does not do.",
+  };
+
+  BANK["va6-b5"] = {
+    id: "va6-b5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author says the request for a specific difference “is not a demand for proof” in order to:",
+    options: ["weaken the standard of evidence he is applying", "distinguish asking for an examinable claim from asking for certainty", "concede that his argument cannot be tested", "criticise scientists"],
+    answer: 1,
+    explanation: "Key Concept: Qualifications of this kind usually pre-empt an over-reading of the demand.\nStep-by-Step Solution: The next sentence defines what is being asked for: “a claim that could be examined”.\nExam Trap: Option 1 mistakes a clarification of the standard for a lowering of it.",
+  };
+
+  BANK["va6-b6"] = {
+    id: "va6-b6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The phrase “exists partly to spare the speaker from making one” suggests that the word functions as:",
+    options: ["a technical term", "a way of appearing to argue while avoiding a claim", "a legal category", "a recent coinage"],
+    answer: 1,
+    explanation: "Key Concept: The phrase attributes a rhetorical function, not a meaning.\nStep-by-Step Solution: “spare the speaker from making” a claim that could be examined: the word does the work of an argument without supplying one.\nExam Trap: Option 1 takes the word at its own valuation, which the passage is written to refuse.",
+  };
+
+  BANK["va6-c1"] = {
+    id: "va6-c1", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The author’s position on “consensus is not evidence” is that it is:",
+    options: ["false", "true but of little use in deciding what to believe", "true only of the natural sciences", "a claim made only by non-scientists"],
+    answer: 1,
+    explanation: "Key Concept: The first sentence concedes the technical point and disputes its significance.\nStep-by-Step Solution: “technically correct and useless in practice”, and the rest of the paragraph explains the invalid inference drawn from it.\nExam Trap: Option 1 denies the concession the author makes.",
+    evidence: "technically correct and useless in practice",
+    passage: "The claim that a scientific consensus is not evidence is technically correct and useless in practice. A consensus is not a proof; it is a summary of what a large number of people who have examined a question currently believe, and they can be wrong. But the inference from “a consensus can be wrong” to “a consensus carries no information” is invalid, and it is the inference that most public scepticism depends on.\n\nThe information a consensus carries is conditional. If a field is one in which errors are detectable and careers are made by detecting them, then a settled view is informative precisely because so many people had an incentive to unsettle it. If a field is one in which errors are hard to detect and dissent is expensive, agreement tells you much less. The question is never “is there a consensus?” but “what would it have taken to break it?”.\n\nThis gives a way of reading dissent that is more useful than either deference or suspicion. A dissenter who has examined the strongest version of the consensus view, and who has produced a specific reason to doubt it, is doing the work the field depends on. A dissenter who has not read the consensus, and whose objection would apply equally to the evidence that supports it, is not.\n\nNone of this makes agreement a proof, and the temptation to treat it as one is real, since it saves the effort of the conditional judgement described above. The saving is an illusion: someone still has to make that judgement, and if the reader will not, they are relying on a summary of other people’s judgements without asking what the summary was for."
+  };
+
+  BANK["va6-c2"] = {
+    id: "va6-c2", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "A consensus is informative where:",
+    options: ["everyone in the field agrees", "errors are detectable and detecting them is rewarded", "the field is old", "the public trusts it"],
+    answer: 1,
+    explanation: "Key Concept: The condition is stated as a pair of properties of the field.\nStep-by-Step Solution: “a field is one in which errors are detectable and careers are made by detecting them”.\nExam Trap: Option 1 states agreement itself, which is the thing whose value the paragraph is qualifying.",
+  };
+
+  BANK["va6-c3"] = {
+    id: "va6-c3", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The question “what would it have taken to break it?” is recommended because it:",
+    options: ["tests whether the consensus is popular", "turns agreement into evidence by asking whether the field had incentives and means to dissent", "measures how long the consensus has lasted", "identifies the most senior researchers"],
+    answer: 1,
+    explanation: "Key Concept: The question converts a static fact into a conditional judgement.\nStep-by-Step Solution: The paragraph contrasts fields where errors are detectable and dissent is cheap with those where they are not.\nExam Trap: Option 3 substitutes duration for the incentive structure, which the paragraph distinguishes.",
+  };
+
+  BANK["va6-c4"] = {
+    id: "va6-c4", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "A dissenter who “has not read the consensus” is criticised because:",
+    options: ["his objection is impolite", "his objection would equally undermine the evidence he relies on", "he has no qualifications", "his view is unpopular"],
+    answer: 1,
+    explanation: "Key Concept: The criterion is symmetric: does the objection discriminate?\nStep-by-Step Solution: “whose objection would apply equally to the evidence that supports it”, which means it is not an argument about the claim at all.\nExam Trap: Option 3 imports a credential test the passage never uses.",
+  };
+
+  BANK["va6-c5"] = {
+    id: "va6-c5", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The final paragraph warns against treating consensus as proof because:",
+    options: ["proof is impossible in science", "it appears to save the reader a judgement that still has to be made by someone", "consensus changes too quickly", "readers are not qualified"],
+    answer: 1,
+    explanation: "Key Concept: The warning concerns where the judgement goes, not whether it exists.\nStep-by-Step Solution: “someone still has to make that judgement, and if the reader will not, they are relying on a summary… without asking what the summary was for”.\nExam Trap: Option 1 is a general scepticism the passage does not hold, having just defended the evidential value of agreement.",
+  };
+
+  BANK["va6-c6"] = {
+    id: "va6-c6", topic: "Reading Comprehension", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The overall structure of the passage is best described as:",
+    options: ["a refutation of a claim, followed by an alternative", "a concession, a condition under which the concession matters, and a criterion for applying it", "a history of an idea and its critics", "a defence of expertise against the public"],
+    answer: 1,
+    explanation: "Key Concept: The passage grants the technical point first, so a structure that begins with refutation misdescribes it.\nStep-by-Step Solution: Paragraph one concedes; paragraph two supplies the conditional; paragraph three gives the criterion and its two cases.\nExam Trap: Option 4 misreads deference to experts as the author’s position, when the author insists the reader make the conditional judgement.",
+    evidence: "But the inference from “a consensus can be wrong” to “a consensus carries no information” is invalid",
+    passage: "The claim that a scientific consensus is not evidence is technically correct and useless in practice. A consensus is not a proof; it is a summary of what a large number of people who have examined a question currently believe, and they can be wrong. But the inference from “a consensus can be wrong” to “a consensus carries no information” is invalid, and it is the inference that most public scepticism depends on.\n\nThe information a consensus carries is conditional. If a field is one in which errors are detectable and careers are made by detecting them, then a settled view is informative precisely because so many people had an incentive to unsettle it. If a field is one in which errors are hard to detect and dissent is expensive, agreement tells you much less. The question is never “is there a consensus?” but “what would it have taken to break it?”.\n\nThis gives a way of reading dissent that is more useful than either deference or suspicion. A dissenter who has examined the strongest version of the consensus view, and who has produced a specific reason to doubt it, is doing the work the field depends on. A dissenter who has not read the consensus, and whose objection would apply equally to the evidence that supports it, is not.\n\nNone of this makes agreement a proof, and the temptation to treat it as one is real, since it saves the effort of the conditional judgement described above. The saving is an illusion: someone still has to make that judgement, and if the reader will not, they are relying on a summary of other people’s judgements without asking what the summary was for."
+  };
+
+  BANK["va6-s01"] = {
+    id: "va6-s01", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word closest in meaning to OBFUSCATE:",
+    options: ["to make unclear deliberately", "to object strongly", "to repeat exactly", "to make obsolete"],
+    answer: 0,
+    explanation: "Key Concept: Obfuscation is the deliberate clouding of meaning.\nStep-by-Step Solution: “Make unclear deliberately”; the intention is part of the word.\nExam Trap: “Obsolete” is a sound-alike; “obfuscate” is about clarity, not currency.",
+  };
+
+  BANK["va6-s02"] = {
+    id: "va6-s02", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word closest in meaning to INEXORABLE:",
+    options: ["impossible to stop", "impossible to excuse", "inexpensive", "not to be trusted"],
+    answer: 0,
+    explanation: "Key Concept: Inexorable describes a process that cannot be halted or persuaded.\nStep-by-Step Solution: “Impossible to stop”, as in an inexorable rise.\nExam Trap: “Impossible to excuse” is “inexcusable”, an unrelated adjective with a similar shape.",
+  };
+
+  BANK["va6-s03"] = {
+    id: "va6-s03", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the word most nearly opposite to PRODIGAL:",
+    options: ["wasteful", "thrifty", "prodigious", "prodigy"],
+    answer: 1,
+    explanation: "Key Concept: Prodigal means recklessly wasteful, especially of money.\nStep-by-Step Solution: The opposite is careful with resources: “thrifty”.\nExam Trap: “Prodigious” means enormous and is not a synonym.",
+  };
+
+  BANK["va6-s04"] = {
+    id: "va6-s04", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "A SOPORIFIC speech is one that is:",
+    options: ["tending to send listeners to sleep", "extremely technical", "full of praise", "delivered without notes"],
+    answer: 0,
+    explanation: "Key Concept: Soporific means inducing drowsiness.\nStep-by-Step Solution: “Tending to send listeners to sleep”. The word is a criticism of effect, not of content.\nExam Trap: Option 2 may cause the effect but is not what the word means.",
+  };
+
+  BANK["va6-s05"] = {
+    id: "va6-s05", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "In “a nugatory objection”, the objection is:",
+    options: ["trivial, of no consequence", "forceful", "unexpected", "repeated"],
+    answer: 0,
+    explanation: "Key Concept: Nugatory means of no value or importance, especially of a legal or formal act.\nStep-by-Step Solution: “Trivial”, and the connotation is dismissive.\nExam Trap: The word’s sound suggests “nugget”, which has nothing to do with its meaning.",
+  };
+
+  BANK["va6-s06"] = {
+    id: "va6-s06", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the sentence in which CANDOUR is used correctly:",
+    options: ["He spoke with candour about his own mistake.", "The candour of the room made photography difficult.", "She candoured the minutes before the meeting.", "His candour was a delicious dessert."],
+    answer: 0,
+    explanation: "Key Concept: Candour is frankness of expression.\nStep-by-Step Solution: Speaking frankly about one’s own mistake is the standard use.\nExam Trap: “Candour” is not a light source despite its resemblance to “candle” and “candela”.",
+  };
+
+  BANK["va6-s07"] = {
+    id: "va6-s07", topic: "Vocabulary", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The word ASSIDUOUS most nearly means:",
+    options: ["showing great care and persistence", "flattering", "hasty", "doubtful"],
+    answer: 0,
+    explanation: "Key Concept: Assiduous describes steady, attentive effort.\nStep-by-Step Solution: “Care and persistence”. It is a term of praise where diligence is wanted.\nExam Trap: “Hasty” is its opposite; assiduous work is slow precisely by design.",
+  };
+
+  BANK["va6-s08"] = {
+    id: "va6-s08", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“To bite the bullet” means to:",
+    options: ["accept something unpleasant that cannot be avoided", "speak recklessly", "act without thinking", "refuse an offer"],
+    answer: 0,
+    explanation: "Key Concept: The idiom is about facing an unavoidable difficulty.\nStep-by-Step Solution: “Accept something unpleasant”, usually after delay.\nExam Trap: Option 3 confuses acceptance of the inevitable with impulsiveness.",
+  };
+
+  BANK["va6-s09"] = {
+    id: "va6-s09", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "In “the proposal was dead in the water”, it:",
+    options: ["had no chance of succeeding", "was still being discussed", "had been leaked", "had been approved"],
+    answer: 0,
+    explanation: "Key Concept: The image is of a vessel without means of propulsion.\nStep-by-Step Solution: “No chance of succeeding”. The idiom reports a state, not a decision.\nExam Trap: Option 4 reverses it entirely.",
+  };
+
+  BANK["va6-s10"] = {
+    id: "va6-s10", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“To have a finger in every pie” means to:",
+    options: ["be involved in many activities", "bake professionally", "interfere without authority", "take credit for others’ work"],
+    answer: 0,
+    explanation: "Key Concept: The idiom reports wide involvement, which may or may not be resented.\nStep-by-Step Solution: “Involved in many activities”. The censure, when present, comes from context.\nExam Trap: Option 3 adds criticism the idiom does not itself carry.",
+  };
+
+  BANK["va6-s11"] = {
+    id: "va6-s11", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“To give someone a wide berth” means to:",
+    options: ["keep a generous distance from them", "offer them a seat", "assign them more space", "praise them publicly"],
+    answer: 0,
+    explanation: "Key Concept: From berthing a ship at a distance; the idiom is about avoidance.\nStep-by-Step Solution: “Keep a generous distance”, usually because the person is difficult.\nExam Trap: Options 2 and 3 read the noun “berth” literally as accommodation.",
+  };
+
+  BANK["va6-s12"] = {
+    id: "va6-s12", topic: "Idioms", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "“The policy was a stopgap” means it was:",
+    options: ["a temporary measure", "a permanent solution", "a complete failure", "an unannounced change"],
+    answer: 0,
+    explanation: "Key Concept: A stopgap fills a gap until something better is available.\nStep-by-Step Solution: “Temporary measure”. It carries no judgement about whether it worked.\nExam Trap: Option 3 confuses the temporary with the unsuccessful.",
+  };
+
+  BANK["va6-s13"] = {
+    id: "va6-s13", topic: "Phrasal Verbs", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The committee could not ___ the two accounts of the event.",
+    options: ["reconcile", "reconcile with", "reconcile to", "reconcile against"],
+    answer: 0,
+    explanation: "Key Concept: Reconcile is transitive when it means to make consistent.\nStep-by-Step Solution: Two accounts are reconciled, with no particle required.\nExam Trap: “Reconciled to” means resigned to, which would mean the committee accepted both accounts rather than harmonised them.",
+  };
+
+  BANK["va6-s14"] = {
+    id: "va6-s14", topic: "Phrasal Verbs", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The scheme was ___ after the audit revealed the shortfall.",
+    options: ["wound up", "wound down", "wound on", "wound through"],
+    answer: 0,
+    explanation: "Key Concept: Wind up means to bring to an end, especially a company or scheme.\nStep-by-Step Solution: An audit revealing a shortfall leads to closure, so “wound up”.\nExam Trap: “Wound down” means reduced gradually, which would not follow so directly from a revelation.",
+  };
+
+  BANK["va6-s15"] = {
+    id: "va6-s15", topic: "Phrasal Verbs", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "We must ___ the possibility that the data were misreported.",
+    options: ["allow for", "allow of", "allow in", "allow up"],
+    answer: 0,
+    explanation: "Key Concept: Allow for means to take into account.\nStep-by-Step Solution: “Allow for the possibility” is the standard collocation for making provision.\nExam Trap: “Allow of” means permit, and takes a thing permitted rather than a possibility to be considered.",
+  };
+
+  BANK["va6-s16"] = {
+    id: "va6-s16", topic: "Phrasal Verbs", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "His account of the meeting does not ___ with the minutes.",
+    options: ["square", "square up", "square off", "square away"],
+    answer: 0,
+    explanation: "Key Concept: Square with means to agree or be consistent with.\nStep-by-Step Solution: “Does not square with the minutes”; the bare verb plus “with” is required.\nExam Trap: “Square up” means to prepare for a fight or settle a debt, which reverses the sense.",
+  };
+
+  BANK["va6-s17"] = {
+    id: "va6-s17", topic: "Grammar", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the correct sentence.",
+    options: ["The lecturer, together with her two assistants, were asked to revise the module.", "The lecturer, together with her two assistants, was asked to revise the module.", "The lecturer together with her two assistants were asked revising the module.", "The lecturer along with her assistants were asked to revise."],
+    answer: 1,
+    explanation: "Key Concept: “Together with” is a parenthetical addition and does not change the number of the subject.\nStep-by-Step Solution: The subject is “the lecturer”, singular, so “was”.\nExam Trap: The intervening plural phrase pulls the verb into the plural.",
+  };
+
+  BANK["va6-s18"] = {
+    id: "va6-s18", topic: "Grammar", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Fill in: No sooner ___ the results than the queries began.",
+    options: ["were published", "they were published", "had they published", "did publish they"],
+    answer: 0,
+    explanation: "Key Concept: “No sooner… than” requires inversion with the auxiliary, and the publication is passive.\nStep-by-Step Solution: “No sooner were the results published than…”.\nExam Trap: Option 3 makes the results the publisher, which reverses the roles.",
+  };
+
+  BANK["va6-s19"] = {
+    id: "va6-s19", topic: "Grammar", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Identify the error: “Each of the candidates were given fifteen minutes to present their case to the panel.”",
+    options: ["Each of the candidates", "were given", "to present their case", "no error"],
+    answer: 1,
+    explanation: "Key Concept: “Each of” takes a singular verb.\nStep-by-Step Solution: “Each of the candidates was given…”.\nExam Trap: The plural noun after “of” again decides the verb by proximity, and “their” later in the sentence reinforces the error.",
+  };
+
+  BANK["va6-s20"] = {
+    id: "va6-s20", topic: "Grammar", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "Choose the sentence that is grammatically correct.",
+    options: ["Scarcely had he arrived when he was asked to leave.", "Scarcely he had arrived when he was asked to leave.", "Scarcely had he arrived than he was asked to leave.", "Scarcely he arrived when asked to leave."],
+    answer: 0,
+    explanation: "Key Concept: “Scarcely… when” pairs with inversion; “no sooner… than” is the other pairing.\nStep-by-Step Solution: Option 1 has both the inversion and the correct conjunction.\nExam Trap: Option 3 is the classic trap: it uses “than”, which belongs with “no sooner”.",
+  };
+
+  BANK["va6-s21"] = {
+    id: "va6-s21", topic: "Critical Reasoning", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "A hospital’s infection rate fell after it introduced a hand-washing campaign. It concludes that the campaign caused the fall. Which finding would most weaken this?",
+    options: ["The campaign was unpopular with staff.", "A new sterilisation protocol was introduced in the same month.", "Hand-washing rates were not measured.", "The infection rate was already low."],
+    answer: 1,
+    explanation: "Key Concept: A competing cause introduced at the same time is the strongest kind of alternative explanation.\nStep-by-Step Solution: If sterilisation changed simultaneously, the fall cannot be attributed to hand-washing alone.\nExam Trap: Option 3 is a gap in evidence, but it does not supply a different explanation of the fall.",
+  };
+
+  BANK["va6-s22"] = {
+    id: "va6-s22", topic: "Critical Reasoning", qtype: "mcq",
+    difficulty: "Sectional · IIM Indore level",
+    prompt: "The argument: “We should not teach grammar because students who never learned it write just as well.” The argument assumes that:",
+    options: ["writing well and knowing grammar are unrelated in every case", "the comparison group received no grammar instruction at all, including incidentally", "grammar is difficult to teach", "students enjoy grammar lessons"],
+    answer: 1,
+    explanation: "Key Concept: The evidential claim is about a group that “never learned it”, and the strength of the conclusion depends on that description being accurate.\nStep-by-Step Solution: Students may have learned grammar incidentally, in which case the comparison does not test instruction at all.\nExam Trap: Option 1 is stronger than the argument needs, and attacking a stronger claim leaves the argument intact.",
+  };
+
+  BANK["va6-j1"] = {
+    id: "va6-j1", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. The interesting disputes are the ones where the objectives are shared and the data are contested, since those can be settled.\nB. Learning to tell the two apart is most of what economic literacy consists of.\nC. A policy that maximises growth and one that maximises employment can use identical data.\nD. Two economists can agree on every figure in a report and disagree about what should be done.\nE. This is usually treated as a sign that economics is not a science.\nF. It is a sign instead that the figures do not determine the objective, and disagreement about objectives is not a disagreement about facts.",
+    answerText: "DEFCAB",
+    traps: ["DAFCEB", "DEACFB", "DEFBAC"],
+    explanation: "Exam Trap: C before F offers an explanation before the misdiagnosis it answers.",
+  };
+
+  BANK["va6-j2"] = {
+    id: "va6-j2", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. This requires a judgement, and a judgement requires that the reviewer risk being wrong.\nB. A review that lists everything a book contains is not a review but a description.\nC. The reviewer’s task is to say what the book attempts and whether the attempt succeeds.\nD. Most reviewing avoids the risk by summarising, which cannot be wrong and cannot be useful.\nE. The exception is the review that quarrels with a book on its own terms, which is the only kind an author reads twice.\nF. Readers would be better served by fewer reviews of that kind than by more of the other.",
+    answerText: "BCADEF",
+    traps: ["BCAFED", "BCAEDF", "DCABEF"],
+    explanation: "Exam Trap: A before C demands a risk before the task that creates it has been described.",
+  };
+
+  BANK["va6-j3"] = {
+    id: "va6-j3", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. The reason is that the new capacity makes the city reachable at a greater distance, and people move further out.\nB. Induced demand is not a paradox; it is what happens when a system is measured at one point and optimised at that point.\nC. The same model is applied to hospital beds and to airport terminals, with the same result.\nD. A city that builds more roads to reduce congestion usually finds congestion unchanged a decade later.\nE. This is not a failure of engineering but of a model that treats demand as fixed.\nF. The traffic returns to the level the roads were built to relieve, having spread over a larger area.",
+    answerText: "DAFECB",
+    traps: ["DAFEBC", "CAFEDB", "DAEFCB"],
+    explanation: "Exam Trap: B before A reports the effect before the cause that explains it.",
+  };
+
+  BANK["va6-j4"] = {
+    id: "va6-j4", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. A fact-check can establish that a number is wrong and cannot establish that a policy is unwise.\nB. This is a selection effect, and it flatters one side of an argument without anyone intending it.\nC. A verdict that is silent about its own scope is read as a verdict on everything.\nD. Campaigns therefore tend to check the claims that are checkable, which are rarely the claims that matter most.\nE. The remedy is not to abandon checking but to say plainly which claims were not checked and why.\nF. The idea of a fact-check is older than the phrase and narrower than the practice.",
+    answerText: "FADBEC",
+    traps: ["FAEBDC", "FCDBEA", "FEDBAC"],
+    explanation: "Exam Trap: C before B praises the remedy before the problem it addresses is described.",
+  };
+
+  BANK["va6-j5"] = {
+    id: "va6-j5", topic: "Para-jumbles", qtype: "sa",
+    difficulty: "Sectional · IIM Indore level · typed answer",
+    prompt: "Arrange the six sentences into a coherent paragraph. Type the order as six letters, for example C A B E F D.\n\nA. Both choices are defensible, and neither is neutral.\nB. Where they diverge, the choice is a decision about the reader rather than about the text.\nC. A translation that reads smoothly in English and a translation that is accurate are frequently the same translation, and sometimes they are not.\nD. A rougher version transfers the difficulty to the reader, who may then mistake difficulty for fidelity.\nE. The error is to present one of them as the text itself, rather than as one reading of it.\nF. A smoother version asks less of its reader and conceals more of the original’s difficulty.",
+    answerText: "CBFDAE",
+    traps: ["CDFBAE", "CEFDAB", "BCFDAE"],
+    explanation: "Exam Trap: A before D presents a choice before the divergence that generates it.",
   };
 
   /* END:BANK */
@@ -2191,7 +2940,11 @@
         key: 'main',
         short: 'VARC',
         label: paper.title,
-        qtype: 'mcq',
+        // 40 MCQs at +4 / -1, then 5 typed para-jumbles at +4 / 0, which is how
+        // the Indore verbal section is actually marked. Declared 'mixed' so the
+        // engine offers a text box for the typed items and the Sectional tab
+        // lists the paper as a mixed block rather than as pure MCQ.
+        qtype: 'mixed',
         count: paper.ids.length,
         durationMin: paper.durationMin || 40,
         questionIds: paper.ids

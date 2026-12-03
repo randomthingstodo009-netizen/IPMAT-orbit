@@ -220,7 +220,7 @@
       ? (data.topics || []).length + (data.practice || []).reduce((n, entry) =>
           n + (entry.groups || []).reduce((m, g) =>
             m + (g.items || []).filter(it => it.kind === 'sectional'
-              && (it.sections || []).map(sec => sec.qtype).join(',') === 'mcq'
+              && ['mcq', 'mixed'].includes((it.sections || []).map(sec => sec.qtype).join(','))
               && (it.questionCount || 0) >= 25).length, 0), 0)
       : 0;
     const count = sectional ? sectionalCount : (data.papers || []).length;

@@ -242,7 +242,15 @@ window.initOrbitMocks = function (deps) {
   function saMatches(typed, expected) {
     const got = parseNumeric(typed);
     const want = parseNumeric(expected);
-    return Number.isFinite(got) && Number.isFinite(want) && Math.abs(got - want) < 1e-6;
+    if (Number.isFinite(got) && Number.isFinite(want)) return Math.abs(got - want) < 1e-6;
+    // Not a number on both sides: the answer is a sequence or a word. The Indore
+    // paper answers its last para-jumbles by typing the order, so "CDAB" and
+    // "c d a b" have to be the same answer. Separators and case are ignored;
+    // nothing else is, because a reordering is wrong if it is a different order.
+    const norm = (v) => String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const a = norm(typed);
+    const b = norm(expected);
+    return a !== '' && a === b;
   }
   function isAnswered(item) {
     if (item.q.qtype === 'sa') return String(session.typed[item.id] ?? '').trim().length > 0;
@@ -250,11 +258,7 @@ window.initOrbitMocks = function (deps) {
   }
   function isCorrect(item) {
     const q = item.q;
-    if (q.qtype === 'sa') {
-      const got = parseNumeric(session.typed[item.id]);
-      const want = parseNumeric(q.answerText);
-      return Number.isFinite(got) && Number.isFinite(want) && Math.abs(got - want) < 1e-6;
-    }
+    if (q.qtype === 'sa') return saMatches(session.typed[item.id], q.answerText);
     return session.answers[item.id] === q.answer;
   }
   function statusOf(item) {
@@ -326,9 +330,21 @@ window.initOrbitMocks = function (deps) {
         // here — 'mixed' sets and the 6-8 question topic papers stay on the
         // Practice shelf, where they are already grouped by topic.
         const qtype = (set.sections || []).map(sec => sec.qtype).join(',');
-        if (qtype !== 'mcq' && qtype !== 'sa') return;
+        // A mixed paper is a mixed block. The Indore VARC section is 40 MCQs
+        // followed by 5 typed para-jumbles, so excluding 'mixed' here would hide
+        // the most exam-faithful papers in the app from the Sectional tab.
+        if (qtype !== 'mcq' && qtype !== 'sa' && qtype !== 'mixed') return;
         if ((set.questionCount || 0) < 25) return;
-        out.push({ set, group, block: qtype });
+        // A paper is filed under every block it actually contains, not under one
+        // exact label. A mixed paper carries MCQs and typed answers, so it
+        // belongs in both; without this it matched no block filter and was
+        // counted on the tab but never shown.
+        const types = [];
+        (set.sections || []).forEach(sec => {
+          if (sec.qtype === 'mixed') { types.push('mcq', 'sa'); }
+          else types.push(sec.qtype);
+        });
+        out.push({ set, group, block: qtype, types });
       });
     });
     return out;
@@ -442,7 +458,7 @@ window.initOrbitMocks = function (deps) {
         .filter(p => streamOfPaper(p) === curStream)
         .filter(p => !blockQtype || (p.sections || []).some(sec => sec.qtype === blockQtype));
       const practiceSets = sectionalMcqSets(curStream)
-        .filter(entry => !blockQtype || entry.block === blockQtype)
+        .filter(entry => !blockQtype || (entry.types || [entry.block]).includes(blockQtype))
         .filter(entry => entry.set.questionCount > 0);
 
       // A section with real papers lists them. A section that only has practice
@@ -1146,19 +1162,26 @@ window.initOrbitMocks = function (deps) {
     qbox.append(h('p', 'mx-prompt', item.q.prompt));
     if (item.q.qtype === 'sa') {
       // Short answers in the real exam are typed into a number pad, not a
-      // free-text box. 50 banked SA keys are legacy fractions/decimals, so the
+      // free-text box. Some banked SA keys are legacy fractions/decimals, so the
       // keypad grows a "/" and "." only when that particular key needs one —
-      // every new paper's keys are plain integers and get the digits alone.
-      const legacy = !/^\d+$/.test(String(item.q.answerText || '').trim());
+      // most keys are plain integers and get the digits alone.
+      // Two kinds of typed answer exist in this app. A numeric answer is typed on
+      // a number pad, exactly like the exam. A sequence answer, used by the
+      // Indore para-jumbles, needs letters, so that question gets a text box and
+      // no pad rather than a pad whose digits mean nothing.
+      const rawKey = String(item.q.answerText || '').trim();
+      const sequence = /[A-Za-z]/.test(rawKey);
+      const legacy = !sequence && !/^\d+$/.test(rawKey);
       const wrap = h('div', 'mx-sa-wrap');
-      const lab = h('label', 'mx-sa-label', 'Answer (enter a number)');
+      const lab = h('label', 'mx-sa-label',
+        sequence ? 'Answer (type the six letters in order, e.g. CABEFD)' : 'Answer (enter a number)');
       const input = h('input', 'mx-sa-input');
       input.type = 'text';
-      input.inputMode = legacy ? 'text' : 'numeric';
+      input.inputMode = sequence || legacy ? 'text' : 'numeric';
       input.autocomplete = 'off';
       input.id = 'mx-sa-input';
       input.value = draft.typed;
-      input.placeholder = legacy ? 'Number, e.g. 36' : 'Type your answer';
+      input.placeholder = sequence ? 'e.g. CABEFD' : legacy ? 'Number, e.g. 36' : 'Type your answer';
       input.setAttribute('aria-describedby', 'mx-sa-hint');
       lab.htmlFor = 'mx-sa-input';
 
@@ -1185,18 +1208,25 @@ window.initOrbitMocks = function (deps) {
         pad.append(key);
       });
       input.addEventListener('input', () => {
-        // The field accepts only what the pad can produce, so a stray letter
-        // never reaches the answer store.
-        const allowed = legacy ? /[^0-9./]/g : /[^0-9]/g;
-        const clean = input.value.replace(allowed, '');
+        // The field accepts only what the answer can be. For a number that is
+        // what the pad produces; for a sequence it is letters, and a stray
+        // digit never reaches the answer store.
+        const allowed = sequence ? /[^A-Za-z]/g : legacy ? /[^0-9./]/g : /[^0-9]/g;
+        const clean = sequence
+          ? input.value.replace(allowed, '').toUpperCase()
+          : input.value.replace(allowed, '');
         if (clean !== input.value) input.value = clean;
         draft.typed = clean;
       });
-      wrap.append(lab, input, pad);
+      wrap.append(lab, input);
+      // A number pad is offered only where digits are the answer.
+      if (!sequence) wrap.append(pad);
       const hint = h('p', 'mx-sa-note',
-        legacy
-          ? 'Positive answer. Fractions and decimals are accepted for this question.'
-          : 'Positive whole number. Type digits only — no sign, decimal point or fraction.');
+        sequence
+          ? 'Type the order of the sentences as letters, for example CDAB. The order must match exactly.'
+          : legacy
+            ? 'Fractions and decimals are accepted for this question.'
+            : 'Whole number. Type digits only — no sign, decimal point or fraction.');
       hint.id = 'mx-sa-hint';
       qbox.append(wrap, hint);
     } else {
