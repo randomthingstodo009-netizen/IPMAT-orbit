@@ -144,10 +144,20 @@ jobs:
           for page in pages:
               slug = page.parent.name
               doc = page.read_text(encoding="utf-8")
-              assert f'<link rel="canonical" href="{base}{slug}/">' in doc, \
+              # No trailing slash: vercel.json serves the folder without one,
+              # so a canonical ending in "/" would point at a 308 redirect and
+              # be ignored by search engines.
+              assert f'<link rel="canonical" href="{base}{slug}">' in doc, \
                   f"{slug} has no self-referencing canonical"
+              assert f'<link rel="canonical" href="{base}{slug}/">' not in doc, \
+                  f"{slug} canonical ends in a slash, which is a redirect"
+              # Named entities must render, not print as source text. A literal
+              # "&amp;" is correct HTML (an escaped ampersand in a section name);
+              # "&amp;ndash;" is the bug — an entity escaped before it rendered.
+              assert not re.search(r"&amp;[a-zA-Z]+;", doc), \
+                  f"{slug} prints an escaped HTML entity instead of rendering it"
               assert "<title>" in doc and len(doc) > 4000, f"{slug} looks like a stub"
-              assert f"<loc>{base}{slug}/</loc>" in sitemap, \
+              assert f"<loc>{base}{slug}</loc>" in sitemap, \
                   f"{slug} is published but missing from the sitemap"
               assert 'href="{}/'.format(slug) in index or 'href="{}/"'.format(slug) in index \
                   or slug in index, f"{slug} is unreachable from the app"
