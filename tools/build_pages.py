@@ -415,11 +415,31 @@ def page_previous_papers(mocks):
     source_rows = ''.join(
         f'<tr><td>{esc(s["label"])}</td><td><a href="{esc(s["url"])}" rel="nofollow noopener">'
         f'official document</a></td></tr>' for s in mocks['sources'])
+    # One row per distinct exam pattern. Taking the first six papers instead
+    # printed IPMAT Indore four times and omitted JIPMAT and Rohtak entirely —
+    # which the prose below then referred to anyway.
+    seen_patterns, pattern_papers = set(), []
+    for paper in mocks['papers']:
+        key = paper.get('patternKey') or paper['id']
+        if key in seen_patterns:
+            continue
+        seen_patterns.add(key)
+        pattern_papers.append(paper)
     pattern_rows = ''.join(
         f'<tr><td>{esc(p["title"].split("—")[0].strip())}</td>'
         f'<td class="num">{p["questionCount"]}</td><td class="num">{p["durationMin"]} min</td>'
         f'<td>{esc(section_list(p))}</td></tr>'
-        for p in mocks['papers'][:6]
+        for p in pattern_papers
+    )
+    fastest = min(pattern_papers, key=lambda p: p['durationMin'] / max(p['questionCount'], 1))
+    slowest = max(pattern_papers, key=lambda p: p['durationMin'] / max(p['questionCount'], 1))
+    def exam_name(paper):
+        return esc(paper['title'].split('\u2014')[0].strip())
+
+    pace_contrast = (
+        f"{exam_name(fastest)} gives {fastest['questionCount']} questions in "
+        f"{fastest['durationMin']} minutes, while {exam_name(slowest)} gives "
+        f"{slowest['questionCount']} in {slowest['durationMin']}"
     )
     body = f"""
 <h1>IPMAT previous year papers &mdash; what is actually available, and what to practise</h1>
@@ -430,7 +450,7 @@ def page_previous_papers(mocks):
 <table><thead><tr><th>Document</th><th>Link</th></tr></thead><tbody>{source_rows}</tbody></table>
 <h2>The pattern, institute by institute</h2>
 <table><thead><tr><th>Paper</th><th>Questions</th><th>Time</th><th>Sections</th></tr></thead><tbody>{pattern_rows}</tbody></table>
-<p>Two things follow from that table and are worth internalising. First, IIM Indore&rsquo;s paper has a <strong>short-answer section</strong> with no options and no negative marking &mdash; a format most practice material never touches. Second, the times differ a lot: JIPMAT gives 100 questions in 150 minutes, while Rohtak gives 120 in 120. Practising at the wrong pace trains the wrong instinct.</p>
+<p>Two things follow from that table and are worth internalising. First, IIM Indore&rsquo;s paper has a <strong>short-answer section</strong> with no options and no negative marking &mdash; a format most practice material never touches. Second, the pace differs enormously: {pace_contrast}. Practising at the wrong pace trains the wrong instinct.</p>
 <h2>How to practise without official papers</h2>
 <ol>
 <li><strong>Work the pattern, not the archive.</strong> A paper built to the same blueprint tests the same skills as the real one. Sitting five of them beats hunting for a leaked PDF.</li>
