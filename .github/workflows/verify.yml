@@ -156,6 +156,20 @@ jobs:
               # "&amp;ndash;" is the bug — an entity escaped before it rendered.
               assert not re.search(r"&amp;[a-zA-Z]+;", doc), \
                   f"{slug} prints an escaped HTML entity instead of rendering it"
+              # Links must be page-relative, not root-absolute. The same files
+              # are served at / on Vercel and at /IPMAT-orbit/ on GitHub Pages,
+              # so href="/" resolves to the wrong place on the Pages copy and
+              # every menu link 404s.
+              body = doc.split("</style>", 1)[1]
+              for href in re.findall(r'href="(/[^"/][^"]*)"', body):
+                  raise AssertionError(f"{slug} has a root-absolute link: {href}")
+              # Resolve every relative link the way a browser would.
+              seen = set()
+              for href in re.findall(r'href="(\.[^"]*)"', body):
+                  target = (page.parent / href).resolve()
+                  seen.add(str(target))
+                  assert target.exists() or (target.parent / "index.html").exists(), \
+                      f"{slug} links to a missing target: {href}"
               assert "<title>" in doc and len(doc) > 4000, f"{slug} looks like a stub"
               assert f"<loc>{base}{slug}</loc>" in sitemap, \
                   f"{slug} is published but missing from the sitemap"

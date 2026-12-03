@@ -142,12 +142,15 @@ def render_question(mocks, qid, label):
 
 def page_shell(*, slug, title, description, canonical, body, nav_items):
     """One self-contained page: inline CSS, no external asset, no analytics."""
+    # Links are relative to the page folder, not to the site root: the same
+    # files are served at / on Vercel and at /IPMAT-orbit/ on GitHub Pages, so
+    # an absolute href="/..." would 404 on the Pages copy.
     nav = ''.join(
-        '<a href="{h}"{cur}>{label}</a>'.format(
+        '<a href="../{h}"{cur}>{label}</a>'.format(
             h=href, cur=' aria-current="page"' if href == slug else '', label=esc(label))
         for href, label in nav_items
     )
-    footer_nav = ''.join(f'<a href="{href}">{esc(label)}</a>' for href, label in nav_items)
+    footer_nav = ''.join(f'<a href="../{href}">{esc(label)}</a>' for href, label in nav_items)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -167,7 +170,7 @@ def page_shell(*, slug, title, description, canonical, body, nav_items):
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="/">orbit<span>.</span></a>
+<a class="brand" href="../">orbit<span>.</span></a>
 <nav aria-label="Content pages">{nav}</nav>
 </div></header>
 <main><div class="wrap">
@@ -176,7 +179,7 @@ def page_shell(*, slug, title, description, canonical, body, nav_items):
 <footer class="site"><div class="wrap">
 <nav aria-label="Footer">{footer_nav}</nav>
 <p>Orbit &mdash; free IPMAT preparation. Every question, mock and word list here is free and stays free.
-<a href="/">Open Orbit</a></p>
+<a href="../">Open Orbit</a></p>
 </div></footer>
 </body>
 </html>
@@ -222,8 +225,8 @@ def page_mock_tests(mocks, by_section, by_type):
 <li>Read the solutions for everything you got wrong <em>and</em> everything that took too long.</li>
 <li>Drill that topic in Practice, then sit the next paper a week later.</li>
 </ol>
-<p><a class="cta" href="/">Start a mock in Orbit</a></p>
-<p>Prefer one section at a time? See <a href="ipmat-sectional-mocks">sectional mocks</a>. Want volume instead of full papers? <a href="ipmat-practice-questions">Practice</a> has 2,000+ questions by topic.</p>
+<p><a class="cta" href="../">Start a mock in Orbit</a></p>
+<p>Prefer one section at a time? See <a href="../ipmat-sectional-mocks">sectional mocks</a>. Want volume instead of full papers? <a href="../ipmat-practice-questions">Practice</a> has 2,000+ questions by topic.</p>
 """
     return ('IPMAT Mock Tests — 14 free full-length papers with solutions',
             f'Fourteen free full-length IPMAT mocks for IIM Indore, Rohtak, JIPMAT, IIM Bangalore and Kozhikode. '
@@ -268,8 +271,8 @@ def page_sectional(mocks):
 <li>One section is dragging your total down and you know which one.</li>
 <li>You are two weeks out and want accuracy under time, not stamina.</li>
 </ul>
-<p><a class="cta" href="/">Sit a sectional in Orbit</a></p>
-<p>Full papers live under <a href="ipmat-mock-tests">mock tests</a>; topic drills live under <a href="ipmat-practice-questions">practice questions</a>.</p>
+<p><a class="cta" href="../">Sit a sectional in Orbit</a></p>
+<p>Full papers live under <a href="../ipmat-mock-tests">mock tests</a>; topic drills live under <a href="../ipmat-practice-questions">practice questions</a>.</p>
 """
     return ('IPMAT Sectional Mocks — free timed section practice with solutions',
             f'{len(sa) + len(mcq)} free IPMAT sectional papers: numeric short-answer sectionals and 30-question '
@@ -303,8 +306,8 @@ def page_practice(mocks, by_section, by_type):
 <h2>Why topic drills work</h2>
 <p>A mock gives you a score. A drill gives you a diagnosis. Twenty percentages questions in a row expose whether you actually know successive-change arithmetic or have been guessing your way through it &mdash; and the shortcut note on each question shows the method that fits in 40 seconds.</p>
 <p class="note">Practice sets are marked the way the section they belong to is marked: +4 / &minus;1 for MCQ, no negative marking for numeric answers.</p>
-<p><a class="cta" href="/">Open the practice shelf</a></p>
-<p>Want the whole paper? <a href="ipmat-mock-tests">Mock tests</a>. Want one section under time? <a href="ipmat-sectional-mocks">Sectional mocks</a>. Building vocabulary? <a href="ipmat-vocabulary">Vocabulary</a>.</p>
+<p><a class="cta" href="../">Open the practice shelf</a></p>
+<p>Want the whole paper? <a href="../ipmat-mock-tests">Mock tests</a>. Want one section under time? <a href="../ipmat-sectional-mocks">Sectional mocks</a>. Building vocabulary? <a href="../ipmat-vocabulary">Vocabulary</a>.</p>
 """
     return ('IPMAT Practice Questions — exam-level drills with explanations',
             f'{total_qs:,} free exam-level IPMAT practice questions in {total_sets} timed sets across '
@@ -339,8 +342,8 @@ def page_daily(vocab):
 <table><thead><tr><th>Idiom</th><th>Meaning</th></tr></thead><tbody>{idiom_list}</tbody></table>
 <h2>Why a fixed dose</h2>
 <p>Fifteen minutes a day for {len(lessons)} days beats a four-hour session before the exam, because vocabulary rewards exposure over intensity. The quiz at the end of each day pulls in items from previous days, so the list is revised rather than merely visited.</p>
-<p><a class="cta" href="/">Start today&rsquo;s practice</a></p>
-<p>The whole list is browsable on the <a href="ipmat-vocabulary">vocabulary page</a>.</p>
+<p><a class="cta" href="../">Start today&rsquo;s practice</a></p>
+<p>The whole list is browsable on the <a href="../ipmat-vocabulary">vocabulary page</a>.</p>
 """
     return ('IPMAT Daily Practice — words, idioms and RC, fifteen minutes a day',
             f'{vocab["totalWords"]:,} words, {vocab["totalIdioms"]:,} idioms and {vocab["totalRc"]} RC passages '
@@ -390,8 +393,8 @@ def page_vocabulary(vocab):
 <li>Meet the twenty words, then close the list and take the quiz.</li>
 <li>Come back the next day &mdash; the quiz pulls in older items on purpose.</li>
 </ol>
-<p><a class="cta" href="/">Try a day&rsquo;s practice</a></p>
-<p>The full routine is described on the <a href="ipmat-daily-practice">daily practice page</a>.</p>
+<p><a class="cta" href="../">Try a day&rsquo;s practice</a></p>
+<p>The full routine is described on the <a href="../ipmat-daily-practice">daily practice page</a>.</p>
 """
     return (f'IPMAT Vocabulary List — {vocab["totalWords"]:,} words and {vocab["totalIdioms"]:,} idioms',
             f'Free IPMAT vocabulary: {vocab["totalWords"]:,} words and {vocab["totalIdioms"]:,} idioms in daily '
@@ -458,10 +461,10 @@ def page_previous_papers(mocks):
 <li><strong>Mark to the real scheme.</strong> +4 / &minus;1 changes guessing strategy; practising without negative marking teaches you to guess.</li>
 <li><strong>Read the official documents once a year.</strong> Eligibility, dates and section counts change, and a confirmable source is the only thing worth trusting.</li>
 </ol>
-<p><a class="cta" href="/">Sit a pattern-accurate mock</a></p>
-<p>Ready to practise: <a href="ipmat-mock-tests">full mocks</a> &middot;
-<a href="ipmat-sectional-mocks">sectionals</a> &middot;
-<a href="ipmat-practice-questions">topic practice</a>.</p>
+<p><a class="cta" href="../">Sit a pattern-accurate mock</a></p>
+<p>Ready to practise: <a href="../ipmat-mock-tests">full mocks</a> &middot;
+<a href="../ipmat-sectional-mocks">sectionals</a> &middot;
+<a href="../ipmat-practice-questions">topic practice</a>.</p>
 """
     return ('IPMAT Previous Year Papers — official sources and how to practise',
             'IPMAT previous year papers are only partly published. Official documents for Indore, Rohtak, JIPMAT, '
