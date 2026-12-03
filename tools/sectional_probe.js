@@ -113,8 +113,16 @@ setTimeout(()=>{
 
   // VARC + LRDI use the same chart.
   d.querySelector('[data-mode=practice][data-subject=VARC]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  ok('VARC shows area tiles', $('#mock-dialog-body').querySelectorAll('.mx-area-tile').length===4,
-     String($('#mock-dialog-body').querySelectorAll('.mx-area-tile').length));
+  const varcTiles=[...$('#mock-dialog-body').querySelectorAll('.mx-area-tile')];
+  const varcAreas=varcTiles.map(x=>x.querySelector('.mx-area-tile-name').textContent.trim());
+  // Five areas: the four topic groups plus the full-section block. The sectionals
+  // are an area on the shelf in exactly the way QA's "Sectional Mocks" is, and the
+  // Sectional tab reads the same sets through the same ids.
+  ok('VARC shows its four topic areas plus the sectional area', varcTiles.length===5, varcAreas);
+  ok('VARC topic areas are the named ones',
+     ['Reading comprehension','Grammar & usage','Vocabulary & idioms','Verbal logic'].every(a=>varcAreas.includes(a)),
+     varcAreas);
+  ok('VARC sectionals have their own area', varcAreas.includes('Full VARC Sectionals'), varcAreas);
   d.querySelector('[data-mode=practice][data-subject=LRDI]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   ok('LRDI shows area tiles', $('#mock-dialog-body').querySelectorAll('.mx-area-tile').length===3,
      String($('#mock-dialog-body').querySelectorAll('.mx-area-tile').length));
