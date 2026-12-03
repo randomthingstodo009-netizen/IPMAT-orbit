@@ -184,7 +184,12 @@ def page_shell(*, slug, title, description, canonical, body, nav_items):
 
 
 def facts(*pairs):
-    cells = ''.join(f'<div class="fact"><b>{esc(value)}</b><span>{esc(label)}</span></div>'
+    """Big-number summary cells.
+
+    The value is NOT escaped: callers pass markup such as &ndash; for ranges,
+    and escaping it printed the entity source text on the page.
+    """
+    cells = ''.join(f'<div class="fact"><b>{value}</b><span>{esc(label)}</span></div>'
                     for value, label in pairs)
     return f'<div class="facts">{cells}</div>'
 
@@ -454,6 +459,7 @@ def build(canonical_url):
     by_section, by_type = bank_counts(mocks)
     base = canonical_url if canonical_url.endswith('/') else canonical_url + '/'
     nav_items = NAV
+    base = base.rstrip('/') + '/'
 
     pages = [
         ('ipmat-mock-tests', lambda: page_mock_tests(mocks, by_section, by_type)),
@@ -468,7 +474,7 @@ def build(canonical_url):
     for slug, make in pages:
         title, description, body = make()
         doc = page_shell(slug=slug, title=title, description=description,
-                         canonical=f'{base}{slug}/', body=body, nav_items=nav_items)
+                         canonical=f'{base}{slug}', body=body, nav_items=nav_items)
         target = ROOT / OUT_DIR / slug
         target.mkdir(parents=True, exist_ok=True)
         (target / 'index.html').write_text(doc, encoding='utf-8')
