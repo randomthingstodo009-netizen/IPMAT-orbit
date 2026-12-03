@@ -16,6 +16,12 @@
 window.ORBIT_CONFIG = {
   supabaseUrl: '__SUPABASE_URL__',
   supabaseKey: '__SUPABASE_PUBLISHABLE_KEY__',
+  // The official address of the site, used for the canonical link, the social
+  // preview tags and the sitemap. Orbit is served from two places (Vercel and
+  // GitHub Pages); without this the two copies look like duplicate content and
+  // search engines have to guess which one is real. Vercel is the canonical
+  // host; see vercel.json for the redirect that sends the Pages copy here.
+  canonicalUrl: 'https://ipmatorbit1.vercel.app/',
   // Shown in the footer and on the legal pages. Change if you register a
   // different trading name or need a different contact address.
   legal: {

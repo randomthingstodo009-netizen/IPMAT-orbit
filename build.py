@@ -37,6 +37,93 @@ SUPABASE_URL_PLACEHOLDER = '__SUPABASE_URL__'
 SUPABASE_KEY_PLACEHOLDER = '__SUPABASE_PUBLISHABLE_KEY__'
 PUBLIC_CONFIG = ROOT / 'supabase' / 'config.json'
 
+# The official address of the site, read from src/config.js so there is one
+# place to change it. Everything below is derived from it: the canonical link,
+# the social preview tags, robots.txt and the sitemap.
+CANONICAL_FALLBACK = 'https://ipmatorbit1.vercel.app/'
+
+
+def canonical_url():
+    """Read canonicalUrl out of src/config.js, or fall back to the known host."""
+    source = (ROOT / 'src' / 'config.js').read_text(encoding='utf-8')
+    match = re.search(r"canonicalUrl:\s*'([^']+)'", source)
+    if not match:
+        return CANONICAL_FALLBACK
+    url = match.group(1)
+    if not url.endswith('/'):
+        url += '/'
+    return url
+
+
+def canonical_tags():
+    """The head tags that point every copy of the site at one address.
+
+    Orbit is published to Vercel and to GitHub Pages. Without a canonical link
+    the two are duplicate content and search engines pick a winner themselves;
+    with it, the Pages copy explicitly defers to Vercel.
+    """
+    url = canonical_url()
+    # Strip only the trailing slash: 'https://host/'.rstrip('/') == 'https://host'.
+    origin = url.rstrip('/')
+    icon = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "
+            "viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' "
+            "fill='%23f5f6f0'/%3E%3Ccircle cx='24' cy='24' r='15' fill='none' "
+            "stroke='%23306450' stroke-width='2'/%3E%3Ccircle cx='24' cy='24' "
+            "r='3' fill='%23306450'/%3E%3Cellipse cx='11' cy='24' rx='3' ry='6' "
+            "fill='none' stroke='%23dc987b' stroke-width='2'/%3E%3C/svg%3E")
+    title = 'Orbit — Your IPMAT, in orbit'
+    description = ('Your IPMAT, in orbit. Plan your preparation, practise with a '
+                   '3,000+ question bank and 14 full-length mocks, and build a '
+                   'little progress every day.')
+    # Structured data lets Google show the site name rather than the raw URL.
+    structured = json.dumps({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        'name': 'Orbit',
+        'url': url,
+    }, ensure_ascii=False)
+    lines = [
+        f'<link rel="canonical" href="{url}">',
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:url" content="{url}">',
+        '<meta property="og:site_name" content="Orbit">',
+        f'<meta property="og:title" content="{title}">',
+        f'<meta property="og:description" content="{description}">',
+        f'<meta property="og:image" content="{origin}/og-image.png">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{title}">',
+        f'<meta name="twitter:description" content="{description}">',
+        f'<meta name="twitter:image" content="{origin}/og-image.png">',
+        f'<script type="application/ld+json">{structured}</script>',
+    ]
+    return '\n'.join(lines) + '\n'
+
+
+def crawler_files():
+    """robots.txt and sitemap.xml for the canonical host.
+
+    The app itself is one indexable page: everything behind sign-in is built in
+    the browser and cannot be crawled, so the sitemap names the homepage only
+    rather than advertising hundreds of URLs that do not exist.
+    """
+    url = canonical_url()
+    origin = url.rstrip('/')
+    robots = (
+        '# Orbit is a single-page app; the homepage is the only crawlable URL.\n'
+        '# Content behind sign-in is rendered in the browser and is not indexed.\n'
+        'User-agent: *\n'
+        'Allow: /\n'
+        f'\nSitemap: {origin}/sitemap.xml\n'
+    )
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f'  <url><loc>{url}</loc><changefreq>weekly</changefreq>'
+        '<priority>1.0</priority></url>\n'
+        '</urlset>\n'
+    )
+    return {'robots.txt': robots, 'sitemap.xml': sitemap}
+
 
 def data_uri(path, mime):
     return f'data:{mime};base64,' + base64.b64encode((ROOT / path).read_bytes()).decode()
@@ -126,6 +213,7 @@ def build():
     css = css.replace('__FONT_JAKARTA__', data_uri('assets/fonts/plus-jakarta-sans-latin.woff2', 'font/woff2'))
     html = html.replace('/*__STYLES__*/', css)
     html = html.replace('__ILLUSTRATION__', data_uri('assets/study-illustration.png', 'image/png'))
+    html = html.replace('<!--__CANONICAL__-->', canonical_tags())
 
     scripts = {
         '/*__SUPABASE_CLIENT__*/': 'assets/vendor/supabase-2.119.2.js',
@@ -160,8 +248,13 @@ def build():
         html = html.replace(SUPABASE_KEY_PLACEHOLDER, key)
 
     (ROOT / 'index.html').write_text(html)
+    # The crawler files are generated here, not hand-written, so they cannot
+    # drift from the canonical URL in src/config.js.
+    for name, body in crawler_files().items():
+        (ROOT / name).write_text(body, encoding='utf-8')
     mode = 'accounts enabled' if injected else 'local only (no Supabase credentials)'
     print(f'Built index.html ({len(html.encode()):,} bytes), fully self-contained — {mode}.')
+    print(f'Canonical URL: {canonical_url()} (robots.txt and sitemap.xml written)')
     if injected:
         print(f'  credentials from {source}')
 

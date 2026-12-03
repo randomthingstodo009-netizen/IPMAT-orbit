@@ -1,0 +1,6 @@
+# Orbit is a single-page app; the homepage is the only crawlable URL.
+# Content behind sign-in is rendered in the browser and is not indexed.
+User-agent: *
+Allow: /
+
+Sitemap: https://ipmatorbit1.vercel.app/sitemap.xml
