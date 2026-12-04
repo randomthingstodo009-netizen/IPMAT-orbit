@@ -62470,7 +62470,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation — Table",
       "difficulty": "Easy",
-      "passage": "di2",
+      "passage": "The table gives, for each city, the number of students who applied, the number who were called for interview, and the number who finally received an offer.\n\n| City | Applied | Called for interview | Offers made |\n| --- | --- | --- | --- |\n| Mumbai | 4000 | 1000 | 250 |\n| Pune | 3000 | 600 | 150 |\n| Bengaluru | 5000 | 1250 | 500 |\n| Hyderabad | 2000 | 500 | 75 |",
       "prompt": "In which city was the proportion of applicants who were called for interview the lowest?",
       "options": [
         "Pune",
@@ -62489,7 +62489,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation — Table",
       "difficulty": "Hard",
-      "passage": "di2",
+      "passage": "The table gives, for each city, the number of students who applied, the number who were called for interview, and the number who finally received an offer.\n\n| City | Applied | Called for interview | Offers made |\n| --- | --- | --- | --- |\n| Mumbai | 4000 | 1000 | 250 |\n| Pune | 3000 | 600 | 150 |\n| Bengaluru | 5000 | 1250 | 500 |\n| Hyderabad | 2000 | 500 | 75 |",
       "prompt": "In which city was the proportion of candidates called for interview who received an offer the highest?",
       "options": [
         "Mumbai",
@@ -62508,7 +62508,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation — Table",
       "difficulty": "Medium",
-      "passage": "di2",
+      "passage": "The table gives, for each city, the number of students who applied, the number who were called for interview, and the number who finally received an offer.\n\n| City | Applied | Called for interview | Offers made |\n| --- | --- | --- | --- |\n| Mumbai | 4000 | 1000 | 250 |\n| Pune | 3000 | 600 | 150 |\n| Bengaluru | 5000 | 1250 | 500 |\n| Hyderabad | 2000 | 500 | 75 |",
       "prompt": "The number of offers made in Mumbai was what percentage of the number of candidates called for interview in Mumbai?",
       "options": [
         "16%",
@@ -62527,7 +62527,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation — Table",
       "difficulty": "Hard",
-      "passage": "di2",
+      "passage": "The table gives, for each city, the number of students who applied, the number who were called for interview, and the number who finally received an offer.\n\n| City | Applied | Called for interview | Offers made |\n| --- | --- | --- | --- |\n| Mumbai | 4000 | 1000 | 250 |\n| Pune | 3000 | 600 | 150 |\n| Bengaluru | 5000 | 1250 | 500 |\n| Hyderabad | 2000 | 500 | 75 |",
       "prompt": "If Hyderabad had called the same proportion of its applicants for interview as Mumbai did, how many more candidates would it have called?",
       "options": [
         "200",
@@ -62546,7 +62546,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation — Table",
       "difficulty": "Medium",
-      "passage": "di2",
+      "passage": "The table gives, for each city, the number of students who applied, the number who were called for interview, and the number who finally received an offer.\n\n| City | Applied | Called for interview | Offers made |\n| --- | --- | --- | --- |\n| Mumbai | 4000 | 1000 | 250 |\n| Pune | 3000 | 600 | 150 |\n| Bengaluru | 5000 | 1250 | 500 |\n| Hyderabad | 2000 | 500 | 75 |",
       "prompt": "What percentage of all the applicants across the four cities received an offer? Give the value as a percentage of total applicants, correct to one decimal place.",
       "options": [
         "6.0%",

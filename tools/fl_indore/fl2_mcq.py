@@ -18,6 +18,18 @@ DI_TABLE = {
     ],
 }
 
+
+def _render_table(table):
+    """The caselet is shown as text above its five questions, so the table has to
+    live in the passage itself, not in a separate object the app never reads."""
+    head = "| " + " | ".join(table["columns"]) + " |"
+    rule = "|" + "|".join(" --- " for _ in table["columns"]) + "|"
+    body = "\n".join("| " + " | ".join(row) + " |" for row in table["rows"])
+    return f"{table['note']}\n\n{head}\n{rule}\n{body}"
+
+
+PASSAGE = _render_table(DI_TABLE)
+
 ITEMS = [
     # ---------------------------------------------------------------- modern maths 8
     dict(
@@ -396,7 +408,7 @@ ITEMS = [
     # ---------------------------------------------------------------- DI caselet, always last
     dict(
         id="fl2-di-01", section="qa-di", qtype="mcq", topic="Data Interpretation — Table",
-        difficulty="Easy", passage="di2",
+        difficulty="Easy", passage=PASSAGE,
         prompt=(
             "In which city was the proportion of applicants who were called for interview the lowest?"
         ),
@@ -412,7 +424,7 @@ ITEMS = [
     ),
     dict(
         id="fl2-di-02", section="qa-di", qtype="mcq", topic="Data Interpretation — Table",
-        difficulty="Hard", passage="di2",
+        difficulty="Hard", passage=PASSAGE,
         prompt=(
             "In which city was the proportion of candidates called for interview who received an offer the "
             "highest?"
@@ -429,7 +441,7 @@ ITEMS = [
     ),
     dict(
         id="fl2-di-03", section="qa-di", qtype="mcq", topic="Data Interpretation — Table",
-        difficulty="Medium", passage="di2",
+        difficulty="Medium", passage=PASSAGE,
         prompt=(
             "The number of offers made in Mumbai was what percentage of the number of candidates called for "
             "interview in Mumbai?"
@@ -445,7 +457,7 @@ ITEMS = [
     ),
     dict(
         id="fl2-di-04", section="qa-di", qtype="mcq", topic="Data Interpretation — Table",
-        difficulty="Hard", passage="di2",
+        difficulty="Hard", passage=PASSAGE,
         prompt=(
             "If Hyderabad had called the same proportion of its applicants for interview as Mumbai did, how "
             "many more candidates would it have called?"
@@ -462,7 +474,7 @@ ITEMS = [
     ),
     dict(
         id="fl2-di-05", section="qa-di", qtype="mcq", topic="Data Interpretation — Table",
-        difficulty="Medium", passage="di2",
+        difficulty="Medium", passage=PASSAGE,
         prompt=(
             "What percentage of all the applicants across the four cities received an offer? Give the value "
             "as a percentage of total applicants, correct to one decimal place."
