@@ -144,7 +144,13 @@
       session: state.session,
       profile: state.profile,
       attempts: state.attempts.slice(),
-      limits: state.mode === 'guest' ? GUEST_LIMITS : null
+      limits: state.mode === 'guest' ? GUEST_LIMITS : null,
+      /* True while this browser still holds a saved session. A guest mode with
+         a stored session means the token exists but has not been read yet (or
+         could not be refreshed), which is a different situation from being
+         signed out, and the UI says so rather than repeating "sign in". */
+      storedSession: hasStoredSession(),
+      lastError: state.lastError
     };
   }
 

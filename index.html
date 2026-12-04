@@ -4757,7 +4757,13 @@ window.ORBIT_CONFIG = {
       session: state.session,
       profile: state.profile,
       attempts: state.attempts.slice(),
-      limits: state.mode === 'guest' ? GUEST_LIMITS : null
+      limits: state.mode === 'guest' ? GUEST_LIMITS : null,
+      /* True while this browser still holds a saved session. A guest mode with
+         a stored session means the token exists but has not been read yet (or
+         could not be refreshed), which is a different situation from being
+         signed out, and the UI says so rather than repeating "sign in". */
+      storedSession: hasStoredSession(),
+      lastError: state.lastError
     };
   }
 
@@ -92891,6 +92897,54 @@ var qrcode = function() {
     return session && session.access_token ? session.access_token : null;
   }
 
+  /* Ask the auth layer to re-read the stored session.
+     The tutor panel can be opened on a page that has been sitting in a
+     background tab, in which case the token in memory is whatever the last
+     refresh left there. refresh() re-reads getSession(), which also refreshes
+     an expired token, and adoptSession() republishes the result — so this is the
+     one call that can turn a stale token into a usable one. */
+  async function refreshSession() {
+    const a = auth();
+    if (!a || typeof a.refresh !== 'function') return null;
+    try { await a.refresh(); } catch { /* fall through to whatever we have */ }
+    return token();
+  }
+
+  /* Work out a usable token, refreshing once, and report the exact reason when
+     there is none.
+
+     The previous version collapsed every cause into "sign in", which is wrong
+     in three of the four cases below and sends a signed-in student round a
+     sign-in loop that cannot fix anything.
+
+     One refresh covers two of those causes at once: it awaits the client's
+     getSession(), which reads storage on a cold load AND exchanges a refresh
+     token that has expired. Polling for readiness instead would park a student
+     with a lapsed session in front of a dead panel for seconds before telling
+     them anything, which is a second fault of its own. */
+  async function resolveToken() {
+    if (token()) return { token: token(), reason: '' };
+
+    const fresh = await refreshSession();
+    if (fresh) return { token: fresh, reason: '' };
+
+    const snap = auth() ? auth().snapshot() : null;
+    if (!snap || !snap.ready) return { token: null, reason: 'not-ready' };
+    /* A session is saved on this device but no usable token came back: it has
+       expired or been revoked and the client could not refresh it. The honest
+       instruction differs from a plain sign-out. */
+    if (snap.storedSession) return { token: null, reason: 'expired' };
+    return { token: null, reason: 'signed-out' };
+  }
+
+  const TOKEN_REASON = {
+    'not-ready': 'The tutor is still loading your account. Give it a moment and ask again.',
+    'expired': 'Your sign-in has expired on this device. Open Account and sign in once more — '
+      + 'your saved scores and conversations are kept.',
+    'signed-out': 'Sign in to ask the tutor. It is free, and your conversation is saved so you '
+      + 'can come back to it.',
+  };
+
   /* Ask the function with as little CORS surface as possible.
      The Supabase gateway's preflight allows exactly this list:
 
@@ -92915,11 +92969,7 @@ var qrcode = function() {
     return base + '/functions/v1/' + name + key;
   }
 
-  async function callFunction(bodyJson) {
-    const url = functionUrl('tutor');
-    const bearer = token();
-    if (!url || !bearer) throw new Error('not signed in');
-
+  async function post(url, bearer, bodyJson) {
     let res;
     try {
       res = await fetch(url, {
@@ -92932,6 +92982,31 @@ var qrcode = function() {
       const e = new Error('no response from the server');
       e.network = true;
       throw e;
+    }
+    return res;
+  }
+
+  async function callFunction(bodyJson) {
+    const url = functionUrl('tutor');
+    const bearer = token();
+    if (!url || !bearer) throw new Error('not signed in');
+
+    let res = await post(url, bearer, bodyJson);
+
+    /* A 401 here means the function's own check of /auth/v1/user did not accept
+       the token. That is the one failure a student cannot do anything about,
+       and it is also the one that can be repaired without them noticing: the
+       client can refresh the session and the request simply works. Retry once,
+       and only when the token actually changed — retrying with the same dead
+       token would just burn a second round trip. */
+    if (res.status === 401 || res.status === 403) {
+      const fresh = await refreshSession();
+      if (fresh && fresh !== bearer) {
+        res = await post(url, fresh, bodyJson);
+        if (res.ok) {
+          if (typeof console !== 'undefined') console.info('[tutor] token refreshed and the retry succeeded');
+        }
+      }
     }
 
     const data = await res.json().catch(() => ({}));
@@ -92980,13 +93055,18 @@ var qrcode = function() {
     const question = String(text || '').trim();
     if (!question || state.sending) return;
 
-    if (!signedIn()) {
-      setNotice('Sign in to ask the tutor. It is free, and your conversation is saved so you can come back to it.');
-      return;
-    }
-
-    if (!token()) {
-      setNotice('Sign in to ask the tutor.');
+    const resolved = await resolveToken();
+    if (!resolved.token) {
+      setNotice(TOKEN_REASON[resolved.reason] || TOKEN_REASON['signed-out']);
+      /* Both "signed out" and "session expired" end the same way — a sign-in —
+         so both get the button. Only a boot that has not finished is left
+         alone: nothing is wrong there and a sign-in would be pointless. */
+      if (resolved.reason === 'signed-out' || resolved.reason === 'expired') {
+        showSignInButton(true);
+      }
+      if (typeof console !== 'undefined') {
+        console.info('[tutor] no token: ' + resolved.reason);
+      }
       return;
     }
 
@@ -93045,6 +93125,25 @@ var qrcode = function() {
       const status = err && err.status ? ' (' + err.status + ')' : '';
       const message = err && err.message ? err.message : 'unknown error';
       const serverSaid = /sign in|allowance|too long|not found|switched on|internal error|not configured/i.test(message);
+      /* A 401/403 means the function did not accept our bearer token, even
+         though the app believed it was signed in. Refreshing once is the only
+         fix that can work silently; if it still fails the token is genuinely
+         dead and the student needs to sign in again. Echoing the server's own
+         "Sign in" line at someone who IS signed in is what produced the loop
+         this replaced. */
+      const authRefused = err && (err.status === 401 || err.status === 403);
+      if (authRefused) {
+        /* callFunction already tried a refresh and a retry, so reaching here
+           means the token could not be made acceptable. Say what is actually
+           wrong: the sign-in on this device has lapsed. */
+        setNotice('The tutor could not verify this sign-in — it has lapsed on this device. '
+          + 'Open Account and sign in once more; your scores and saved conversations are kept.');
+        showSignInButton(true);
+        showCheckButton(false);
+        lastError = message + status;
+        renderLog();
+        return;
+      }
       // Three distinguishable failures, because they have three different
       // causes and guessing between them has already cost several rounds:
       //   no status        -> the request never reached the function
@@ -93082,6 +93181,24 @@ var qrcode = function() {
     const button = el('button', 'tutor-check-btn', 'Run a connection check');
     button.type = 'button';
     button.addEventListener('click', runSelfCheck);
+    note.append(button);
+  }
+
+  /* A real way out instead of an instruction. When the answer is "sign in",
+     the note should contain something that signs them in; the Account panel is
+     where the auth UI already lives, so open it rather than duplicating a form
+     inside the tutor. */
+  function showSignInButton(visible) {
+    const note = $('#tutor-notice');
+    if (!note || !visible) return;
+    const button = el('button', 'tutor-check-btn', 'Open sign-in');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      const a = accounts();
+      if (a && typeof a.showAuth === 'function') { a.showAuth(); return; }
+      const dialog = $('#auth-dialog');
+      if (dialog && dialog.showModal) dialog.showModal();
+    });
     note.append(button);
   }
 
