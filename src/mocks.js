@@ -392,7 +392,8 @@ window.initOrbitMocks = function (deps) {
     const otherCount = DATA.papers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug').length;
     const tabsDef = [
       { id: 'all', label: 'All Mocks (' + DATA.papers.length + ')' },
-      { id: 'indore', label: 'IIM Indore (' + indoreCount + ' Mocks)' },
+      // These are practice papers, not IIM-published mocks, so the tab says so.
+      { id: 'indore', label: 'IPMAT Indore pattern (' + indoreCount + ' practice)' },
       { id: 'rohtak', label: 'IPMAT Rohtak (' + rohtakCount + ' Mocks)' },
       { id: 'jipmat', label: 'JIPMAT (' + jipmatCount + ' Mocks)' },
       { id: 'iimb-ug', label: 'IIM Bangalore UG (' + iimbCount + ' Mocks)' },

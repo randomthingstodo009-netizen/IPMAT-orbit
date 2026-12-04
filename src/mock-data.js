@@ -86,7 +86,7 @@ window.ORBIT_MOCK_DATA = {
       "notes": [
         "90 questions · 360 marks · 120 minutes. Three 40-minute sections in a fixed order.",
         "+4 correct, −1 wrong MCQ; short answers have no negative marking.",
-        "Section order: QA-MCQ → QA-SA → VARC. Advanced mock calibrated tougher than the actual IPMAT Indore exam."
+        "Section order in this practice mock: QA-MCQ → QA-SA → VARC. The real paper runs QA-SA first; this one does not."
       ],
       "routes": [
         "IIM Indore"
@@ -60408,8 +60408,8 @@ window.ORBIT_MOCK_DATA = {
       "kind": "full",
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
-      "title": "IPMAT Indore — Advanced Mock 01",
-      "subtitle": "Full-length 90-question advanced mock with 40-minute sectional locks.",
+      "title": "Full Length Practice Mock 01",
+      "subtitle": "Full-length 90-question practice mock with 40-minute sectional locks. Practice only — not calibrated to the real paper.",
       "durationMin": 120,
       "questionCount": 90,
       "sections": [
@@ -60537,8 +60537,8 @@ window.ORBIT_MOCK_DATA = {
       "notes": [
         "90 questions · 360 marks · 120 minutes. Three 40-minute sections in a fixed order.",
         "+4 correct, −1 wrong MCQ; short answers have no negative marking.",
-        "Section order: QA-MCQ → QA-SA → VARC. Advanced mock calibrated tougher than the actual IPMAT Indore exam.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+        "Section order in this practice mock: QA-MCQ → QA-SA → VARC. The real paper runs QA-SA first; this one does not.",
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Indore"
@@ -60546,7 +60546,7 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [
         "indore"
       ],
-      "difficulty": "Exam-plus · curated",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "qa-mcq": "30 exam-isomorphic MCQs: higher math, functional equations, logs, combinatorics, geometry, and an authentic electoral constituency DI caselet.",
         "qa-sa": "15 authentic numeric short-answer items: weighted medians, AP-to-GP, step DP, matrix powers, extremal bounds.",
@@ -60558,8 +60558,8 @@ window.ORBIT_MOCK_DATA = {
       "kind": "full",
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
-      "title": "IPMAT Indore — Advanced Mock 02",
-      "subtitle": "Full-length 90-question advanced mock with 40-minute sectional locks. Uncompromising multi-concept questions strictly calibrated to real exam rigor.",
+      "title": "Full Length Practice Mock 02",
+      "subtitle": "Full-length 90-question practice mock with 40-minute sectional locks. Practice only — not calibrated to the real paper. Uncompromising multi-concept questions strictly calibrated to real exam rigor.",
       "durationMin": 120,
       "questionCount": 90,
       "sections": [
@@ -60687,8 +60687,8 @@ window.ORBIT_MOCK_DATA = {
       "notes": [
         "90 questions · 360 marks · 120 minutes. Three 40-minute sections in a fixed order.",
         "+4 correct, −1 wrong MCQ; short answers have no negative marking.",
-        "Section order: QA-MCQ → QA-SA → VARC. Advanced mock calibrated tougher than the actual IPMAT Indore exam.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+        "Section order in this practice mock: QA-MCQ → QA-SA → VARC. The real paper runs QA-SA first; this one does not.",
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Indore"
@@ -60696,7 +60696,7 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [
         "indore"
       ],
-      "difficulty": "Exam-plus · curated",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "qa-mcq": "30 uncompromising MCQs: director circles, functional involutions, telescoping trig products, Cayley-Hamilton powers, AM-GM bounds, and a 4-team football tournament caselet.",
         "qa-sa": "15 multi-concept numeric items: Simon factoring trick, Newton sums, floor roots, telescoping factorials, orthocenters, Euler totients, and derangements.",
@@ -60708,8 +60708,8 @@ window.ORBIT_MOCK_DATA = {
       "kind": "full",
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
-      "title": "IPMAT Indore — Advanced Mock 03",
-      "subtitle": "Full-length 90-question advanced mock with 40-minute sectional locks. High-velocity analytical standard targeting IIM Indore cutoffs.",
+      "title": "Full Length Practice Mock 03",
+      "subtitle": "Full-length 90-question practice mock with 40-minute sectional locks. Practice only — not calibrated to the real paper. High-velocity analytical standard targeting IIM Indore cutoffs.",
       "durationMin": 120,
       "questionCount": 90,
       "sections": [
@@ -60837,8 +60837,8 @@ window.ORBIT_MOCK_DATA = {
       "notes": [
         "90 questions · 360 marks · 120 minutes. Three 40-minute sections in a fixed order.",
         "+4 correct, −1 wrong MCQ; short answers have no negative marking.",
-        "Section order: QA-MCQ → QA-SA → VARC. Advanced mock calibrated tougher than the actual IPMAT Indore exam.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+        "Section order in this practice mock: QA-MCQ → QA-SA → VARC. The real paper runs QA-SA first; this one does not.",
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Indore"
@@ -60846,7 +60846,7 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [
         "indore"
       ],
-      "difficulty": "Exam-plus · curated",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "qa-mcq": "30 high-rigor MCQs: hyperbola director circles, functional reflection systems, symmetric binomial sums, odd/even definite integrals, Bayes probability, and a multi-product manufacturing caselet.",
         "qa-sa": "15 authentic numeric short-answer items: Vieta cubic products, base-12 trailing zeros, fractional-part integrals, constrained stars-and-bars, angle bisectors, and matrix trace powers.",
@@ -60858,8 +60858,8 @@ window.ORBIT_MOCK_DATA = {
       "kind": "full",
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
-      "title": "IPMAT Indore — Mixed Mock 04",
-      "subtitle": "Full-length 90-question paper: mixed difficulty, no warm-up section.",
+      "title": "Full Length Practice Mock 04",
+      "subtitle": "Full-length 90-question practice mock: mixed difficulty, no warm-up section. Practice only — not calibrated to the real paper.",
       "durationMin": 120,
       "questionCount": 90,
       "sections": [
@@ -60987,8 +60987,8 @@ window.ORBIT_MOCK_DATA = {
       "notes": [
         "90 questions · 360 marks · 120 minutes. Three 40-minute sections in a fixed order.",
         "+4 correct, −1 wrong MCQ; short answers have no negative marking.",
-        "Section order: QA-MCQ → QA-SA → VARC.",
-        "Difficulty: mixed. Arithmetic, algebra, geometry, number theory and modern maths are interleaved rather than grouped, so the section never settles into one comfortable area, and no question in it is a one-step substitution."
+        "Section order in this practice mock: QA-MCQ → QA-SA → VARC. The real paper runs QA-SA first; this one does not.",
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Indore"
@@ -60996,7 +60996,7 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [
         "indore"
       ],
-      "difficulty": "Exam-plus · mixed difficulty · newly authored",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "qa-mcq": "30 exam-isomorphic MCQs spanning Arithmetic 16, Algebra 10, Geometry 6, Number System 4, Permutations & Combinations 3, each requiring at least two steps.",
         "qa-sa": "15 numeric short-answer items: weighted medians, percentage chains, AP/GP sums, surd simplification, log chains and circle geometry, all with exact rational answers.",
@@ -61114,7 +61114,7 @@ window.ORBIT_MOCK_DATA = {
         "60 MCQs · 60 marks · 90 minutes. Shared timer; section distribution follows the official 2024 published paper (20/20/10/10).",
         "+1 correct, 0 wrong, 0 unattempted (official 2024 paper marking).",
         "Separate BBA DBE route. Confirm the latest brochure for future cycles.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Bangalore BBA DBE"
@@ -61122,7 +61122,7 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [
         "iimb-dbe"
       ],
-      "difficulty": "Exam-plus · curated",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "varc": "2 RC sets (12 questions) + 8 standalone verbal items.",
         "qadi": "4 business DI sets (20 questions).",
@@ -61235,7 +61235,7 @@ window.ORBIT_MOCK_DATA = {
         "60 MCQs · 135 minutes. Section times: QADI 60, LR 45, VARC 30.",
         "Practice scoring uses +1 correct and −1/3 wrong, reflecting the published one-third negative marking; the 2027 FAQ confirms negative marking but does not restate per-question marks.",
         "For B.Sc. (Hons) Data Science / Economics. This is not the BBA DBE test.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Bangalore UG (B.Sc.)"
@@ -61244,7 +61244,7 @@ window.ORBIT_MOCK_DATA = {
         "iimb-faq",
         "iimb-process"
       ],
-      "difficulty": "Exam-plus · curated",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "qadi": "6 DI sets (30 questions) with weighted averages, growth, ratios and conditional changes.",
         "lr": "2 LR sets (10) + 5 standalone data-sufficiency / reasoning items.",
@@ -61356,7 +61356,7 @@ window.ORBIT_MOCK_DATA = {
         "60 MCQs · 135 minutes. Section times: QADI 60, LR 45, VARC 30.",
         "Practice scoring uses +1 correct and −1/3 wrong, reflecting the published one-third negative marking; the 2027 FAQ confirms negative marking but does not restate per-question marks.",
         "For B.Sc. (Hons) Data Science / Economics. This is not the BBA DBE test.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Bangalore UG (B.Sc.)"
@@ -61365,7 +61365,7 @@ window.ORBIT_MOCK_DATA = {
         "iimb-faq",
         "iimb-process"
       ],
-      "difficulty": "Exam-plus · curated",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "qadi": "3 high-rigor DI sets (energy grid, algo slippage, clinical recovery) + 15 standalone math items (Bayesian channels, matrix eigenvalues, marginal cost optimization).",
         "lr": "2 analytical puzzles (cloud scheduling, venture capital ranking) + 5 critical reasoning and data sufficiency items.",
@@ -61477,7 +61477,7 @@ window.ORBIT_MOCK_DATA = {
         "60 MCQs · 135 minutes. Section times: QADI 60, LR 45, VARC 30.",
         "Practice scoring uses +1 correct and −1/3 wrong, reflecting the published one-third negative marking; the 2027 FAQ confirms negative marking but does not restate per-question marks.",
         "For B.Sc. (Hons) Data Science / Economics. This is not the BBA DBE test.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Bangalore UG (B.Sc.)"
@@ -61486,7 +61486,7 @@ window.ORBIT_MOCK_DATA = {
         "iimb-faq",
         "iimb-process"
       ],
-      "difficulty": "Exam-plus · curated",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "qadi": "3 high-rigor DI sets (semiconductor yields, recommendation A/B test, sovereign wealth fund returns) + 15 standalone math items (geometric distribution, matrix rank, ellipse area, AM-GM).",
         "lr": "2 analytical puzzles (neural network throughput, forensic audit timeline) + 5 data sufficiency and syllogisms.",
@@ -61635,7 +61635,7 @@ window.ORBIT_MOCK_DATA = {
         "100 MCQs · 400 marks · 150 minutes. One shared timer; you may switch sections.",
         "+4 correct, −1 wrong, 0 unattempted.",
         "For IIM Jammu and IIM Bodh Gaya.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Jammu",
@@ -61644,7 +61644,7 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [
         "jipmat"
       ],
-      "difficulty": "Exam-plus · curated",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "qa": "18 standalone QA + 3 DI sets (15 questions), class-10 ceiling.",
         "dilr": "2 LR sets (10) + 3 DI sets (15) + 8 standalone LR items.",
@@ -61793,7 +61793,7 @@ window.ORBIT_MOCK_DATA = {
         "100 MCQs · 400 marks · 150 minutes. One shared timer; you may switch sections.",
         "+4 correct, −1 wrong, 0 unattempted.",
         "For IIM Jammu and IIM Bodh Gaya.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Jammu",
@@ -61802,7 +61802,7 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [
         "jipmat"
       ],
-      "difficulty": "Exam-plus · curated",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "qa": "23 standalone arithmetic, algebra, geometry & modern math items + 2 high-yield DI sets (Rooftop solar net metering, transit ridership fare elasticity).",
         "dilr": "2 DI sets (Hospital bed turnover, telecom spectrum churn) + 3 analytical puzzles (8-person circle, 7-story building, 8-person parallel rows) + 8 standalone reasoning items.",
@@ -61944,7 +61944,7 @@ window.ORBIT_MOCK_DATA = {
         "100 MCQs · 300 marks · 120 minutes. Two 60-minute sections: VA then QA.",
         "+3 correct, −1 wrong, 0 unattempted.",
         "Separate BMS entrance, not IPMAT. Pattern follows IIMK’s published BMS-AT format.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Kozhikode (BMS)"
@@ -61952,7 +61952,7 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [
         "kozhikode"
       ],
-      "difficulty": "Exam-plus · curated",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "va": "4 RC sets (24 questions) + 26 standalone verbal items.",
         "qa": "25 standalone QA + 5 DI sets (25 questions)."
@@ -62123,7 +62123,7 @@ window.ORBIT_MOCK_DATA = {
         "120 MCQs · 480 marks · 120 minutes. 40 questions and 40 minutes per section.",
         "+4 correct, −1 wrong, 0 unattempted.",
         "Dedicated mock for IIM Rohtak.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Rohtak"
@@ -62132,7 +62132,7 @@ window.ORBIT_MOCK_DATA = {
         "rohtak",
         "rohtak-faq"
       ],
-      "difficulty": "Exam-plus · curated",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "qa": "30 standalone QA + 2 DI sets (10 questions), class-10 ceiling but multi-step.",
         "lr": "5 constraint sets (25 questions) + 15 standalone LR items.",
@@ -62304,7 +62304,7 @@ window.ORBIT_MOCK_DATA = {
         "120 MCQs · 480 marks · 120 minutes. 40 questions and 40 minutes per section.",
         "+4 correct, −1 wrong, 0 unattempted.",
         "Dedicated mock for IIM Rohtak.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Rohtak"
@@ -62313,7 +62313,7 @@ window.ORBIT_MOCK_DATA = {
         "rohtak",
         "rohtak-faq"
       ],
-      "difficulty": "Exam-plus · curated",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "qa": "2 high-yield DI sets (E-commerce delivery logistics, EV battery chemistry costs) + 30 standalone arithmetic, algebra, geometry, modern math.",
         "lr": "4 analytical puzzles (8-person inside/outside circular, 7-floor building, 8-person linear row, team sprint scheduling) + 20 standalone reasoning items.",
@@ -62485,7 +62485,7 @@ window.ORBIT_MOCK_DATA = {
         "120 MCQs · 480 marks · 120 minutes. 40 questions and 40 minutes per section.",
         "+4 correct, −1 wrong, 0 unattempted.",
         "Dedicated mock for IIM Rohtak.",
-        "Difficulty: curated exam-plus. Multi-step questions, dense passages and constraint sets; no random easy-template sampling."
+        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
       ],
       "routes": [
         "IIM Rohtak"
@@ -62494,7 +62494,7 @@ window.ORBIT_MOCK_DATA = {
         "rohtak",
         "rohtak-faq"
       ],
-      "difficulty": "Exam-plus · curated",
+      "difficulty": "Practice mock · not exam-calibrated",
       "blueprint": {
         "qa": "2 high-yield DI sets (Microgrid storage BESS cycles, 5G spectrum auction capex) + 30 standalone arithmetic, algebra, coordinate geometry, modern math.",
         "lr": "4 analytical puzzles (8-person circular table, 8-person bi-directional parallel rows, 7-box vertical stack, keynote conference scheduling) + 20 standalone reasoning items.",
