@@ -1527,6 +1527,35 @@
     }
   ];
 
+  /* ---------------------------------------------------------------------
+   * Retire the old Reading comprehension shelf.
+   *
+   * It carried 22 questions on passages of 215-278 words. The exam's RC block is
+   * two passages of six at ~500 words, so the shelf was not a smaller version of
+   * the same product; it was a different and easier exercise wearing the same
+   * name, and a student choosing it was calibrating against the wrong thing.
+   *
+   * The CARDS are removed and the bank items are left alone, deliberately: ten of
+   * those 22 items are also used by two full papers (iimb-ug-02 carries six,
+   * iimb-ug-03 carries four) whose VARC sections declare fifteen questions. Delete
+   * the items and both papers silently start declaring questions they cannot
+   * deliver. Removing the shelf is a catalogue decision; deleting the items would
+   * be a content decision with a bill attached.
+   * ------------------------------------------------------------------- */
+  var RETIRED = ['drill-rc', 'topic-varc-rc-maple', 'topic-varc-rc-anchor'];
+  for (var sgi = 0; sgi < stream.groups.length; sgi++) {
+    var grp = stream.groups[sgi];
+    if (grp.group !== 'Reading comprehension') continue;
+    grp.items = (grp.items || []).filter(function (it) {
+      return RETIRED.indexOf(it.id) === -1;
+    });
+  }
+  // If that emptied the area, drop the area too. It should not: this file puts a
+  // shelf above it, and the check below says so rather than trusting it.
+  stream.groups = stream.groups.filter(function (grp) {
+    return !(grp.group === 'Reading comprehension' && (!grp.items || grp.items.length === 0));
+  });
+
   // The new shelf goes to the TOP: the newest block is the one to sit next, and
   // the existing shelves keep their order underneath.
   var shelf = null;

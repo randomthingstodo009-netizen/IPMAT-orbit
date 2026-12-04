@@ -120,20 +120,23 @@ setTimeout(()=>{
   // products and a student should be able to choose rather than discover halfway
   // through that a paper was a warm-up. The Sectional tab reads the same sets
   // through the same ids.
-  // Four topic areas plus four shelves now: the 12-question RC exam blocks, the
-  // exam-standard papers, the easy warm-up paper and the starter six are four
-  // different products. The RC block shelf is first because it is the newest and
-  // the one to sit next; the seven areas that existed before it must all still be
-  // present, which the check below pins.
-  ok('VARC shows its four topic areas plus four shelves', varcTiles.length===8, varcAreas);
-  ok('the new RC block shelf is first and the older seven still follow',
+  // Eight areas now. The 12-question RC exam block shelf replaced the old
+  // Reading comprehension shelf, which was retired: 22 questions on passages of
+  // 215-278 words is not a smaller version of a two-passage block at ~500 words,
+  // it is a different and easier exercise, and offering it as the same thing
+  // calibrated students against the wrong standard. Advanced RC is a second,
+  // deliberately different RC product (4 passages of 4) and sits beneath it.
+  ok('VARC shows three topic areas plus five shelves', varcTiles.length===8, varcAreas);
+  ok('the RC block shelf is first, Advanced RC second, the rest after',
      varcAreas[0]==='Reading Comprehension \u2014 12-Question Exam Blocks' &&
-     ['Reading comprehension','Grammar & usage','Vocabulary & idioms','Verbal logic',
+     varcAreas[1]==='Advanced RC' &&
+     ['Grammar & usage','Vocabulary & idioms','Verbal logic',
       'IPMAT Indore VARC \u2014 Exam Standard','VARC Easy Practice \u2014 Warm-up',
       'VARC Sectionals \u2014 Starter'].every(a=>varcAreas.includes(a)),
      varcAreas);
+  ok('the retired Reading comprehension shelf is gone', !varcAreas.includes('Reading comprehension'), varcAreas);
   ok('VARC topic areas are the named ones',
-     ['Reading comprehension','Grammar & usage','Vocabulary & idioms','Verbal logic'].every(a=>varcAreas.includes(a)),
+     ['Grammar & usage','Vocabulary & idioms','Verbal logic'].every(a=>varcAreas.includes(a)),
      varcAreas);
   ok('VARC sectionals have their own areas',
      varcAreas.includes('IPMAT Indore VARC \u2014 Exam Standard') &&

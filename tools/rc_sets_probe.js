@@ -111,14 +111,73 @@ const GROUP = 'Reading Comprehension — 12-Question Exam Blocks';
 
   // ---------- existing shelves are intact and still below ----------
   const names = groups.map((g) => g.group);
-  ['Reading comprehension', 'Grammar & usage', 'Vocabulary & idioms', 'Verbal logic',
+  ['Grammar & usage', 'Vocabulary & idioms', 'Verbal logic',
    'IPMAT Indore VARC — Exam Standard'].forEach((n) => {
     check('existing shelf preserved: ' + n, names.indexOf(n) > 0,
       'index ' + names.indexOf(n));
   });
+  // The old Reading comprehension shelf was retired on purpose. This asserts the
+  // retirement rather than a removal that happened by accident.
+  check('the retired Reading comprehension shelf is gone',
+    names.indexOf('Reading comprehension') === -1, names.join(' | '));
+  check('every bank item the retired cards used is still present',
+    ['drill-rc', 'topic-varc-rc-maple', 'topic-varc-rc-anchor'].every((id) => {
+      const it = (DATA.practice || []).some((p) => (p.groups || []).some((g) =>
+        (g.items || []).some((x) => x.id === id)));
+      return !it;
+    }), 'a retired card is still on a shelf');
 
   const shelf = groups.find((g) => g.group === GROUP) || { items: [] };
   check('the shelf carries at least one set', shelf.items.length >= 1, String(shelf.items.length));
+
+  // Advanced RC is a SECOND product, not more of the first: 4 passages of 4 at a
+  // harder reading load per mark. It sits directly under the exam blocks so the
+  // paper's own shape is still the first thing on the shelf.
+  const adv = groups.find((g) => g.group === 'Advanced RC') || { items: [] };
+  check('Advanced RC has its own shelf', !!groups.find((g) => g.group === 'Advanced RC'), names.join(' | '));
+  check('Advanced RC sits directly below the exam blocks',
+    names.indexOf('Advanced RC') === names.indexOf(GROUP) + 1,
+    names.slice(0, 4).join(' | '));
+  check('the two RC products are not merged into one shelf',
+    shelf.items.every((i) => /^rc-set-/.test(i.id)) && adv.items.every((i) => /^adv-rc-/.test(i.id)),
+    'ids crossed between shelves');
+
+  adv.items.forEach((item) => {
+    const ids = item.sections[0].questionIds;
+    check(item.id + ': 16 questions', ids.length === 16, String(ids.length));
+    const items = ids.map((q) => DATA.bank[q]);
+    check(item.id + ': every question id resolves', items.every(Boolean),
+      ids.filter((q) => !DATA.bank[q]).join(','));
+    const byPassage = {};
+    items.forEach((q) => { if (q) byPassage[q.passage] = (byPassage[q.passage] || 0) + 1; });
+    const pas = Object.keys(byPassage);
+    check(item.id + ': four passages', pas.length === 4, String(pas.length));
+    check(item.id + ': four questions per passage',
+      pas.every((x) => byPassage[x] === 4), JSON.stringify(byPassage));
+    pas.forEach((x, i) => {
+      const w = x.split(/\s+/).length;
+      check(item.id + ': passage ' + (i + 1) + ' is 400-520 words', w >= 400 && w <= 520, w + ' words');
+    });
+    const topics = items.map((q) => String(q && q.topic));
+    ['Purpose', 'Inference', 'EXCEPT'].forEach((t) => {
+      check(item.id + ': covers ' + t, topics.some((x) => x.indexOf(t) >= 0), '');
+    });
+    check(item.id + ': covers weaken or tone',
+      topics.some((x) => /Weaken|Tone/.test(x)), '');
+    const spread = [0, 1, 2, 3].map((i) => items.filter((q) => q && q.answer === i).length);
+    check(item.id + ': keys spread across A-D (no slot holds more than 6 of 16)',
+      Math.max.apply(null, spread) <= 6, JSON.stringify(spread));
+    check(item.id + ': every slot A-D is used at least twice',
+      spread.every((n) => n >= 2), JSON.stringify(spread));
+    items.forEach((q) => {
+      if (!q) return;
+      check(q.id + ': evidence line occurs in its passage',
+        typeof q.evidence === 'string' && q.evidence.length > 10 && q.passage.indexOf(q.evidence) >= 0,
+        q.evidence ? q.evidence.slice(0, 50) : '<none>');
+      check(q.id + ': no two options are identical',
+        new Set(q.options.map((o) => String(o).trim().toLowerCase())).size === 4, '');
+    });
+  });
 
   // ---------- every set is a real 12-question block of two passages of six ----------
   shelf.items.forEach((item) => {
