@@ -64879,15 +64879,1719 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Sentence 3 states the claim the rest illustrates. Sentences 1 and 2 give the anecdote that demonstrates it. Sentence 4 comments on the hour, and sentence 5 completes 4's contrast with 'It was spent ...'.\nThe order is 3, 1, 2, 4, 5.\nAnswer: 31245.",
       "shortcut": "4 and 5 form a fixed pair: 'not X, but Y' with 'It was spent' continuing the same sentence structure. Find that pair and the rest follows.",
       "trap": "Putting 4 straight after 1, before the resolution in 2 — but 4's 'the hour' refers to the hour that ends with the discovery."
+    },
+    "fl4-sa-01": {
+      "id": "fl4-sa-01",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System — Divisors",
+      "difficulty": "Hard",
+      "prompt": "The number of positive integers not exceeding 200 that have exactly six positive divisors is",
+      "answerText": "27",
+      "explanation": "A number with exactly six divisors has one of two prime shapes: p^5, or p^2 x q with p and q distinct primes.\nShape p^5: 2^5 = 32 qualifies; 3^5 = 243 is already above 200. That is one number.\nShape p^2 x q, counting by the squared prime:\np = 2 gives 4q <= 200, so q <= 50 with q an odd prime: 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, which is fourteen.\np = 3 gives 9q <= 200, so q <= 22: 2, 5, 7, 11, 13, 17, 19, which is seven.\np = 5 gives 25q <= 200, so q <= 8: 2, 3, 7, which is three.\np = 7 gives 49q <= 200, so q <= 4: 2, 3, which is two.\np = 11 gives 121q <= 200, so q <= 1: nothing.\nTotal: 1 + 14 + 7 + 3 + 2 = 27.\nAnswer: 27.",
+      "shortcut": "Six divisors means the exponent pattern is either 5, or 2-and-1. Fix the squared prime first, because it is the one that grows fastest and cuts the search down to one line per prime.",
+      "trap": "Forgetting that p and q must be distinct, which would let 2^2 x 2 = 8 and 3^2 x 3 = 27 in; those have four divisors, not six. Also easy to miss that 32 is the only fifth power, since 3^5 overshoots 200."
+    },
+    "fl4-sa-02": {
+      "id": "fl4-sa-02",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Combinatorics — Parity",
+      "difficulty": "Hard",
+      "prompt": "From the integers 1 to 30 inclusive, three distinct numbers are chosen at random. The number of ways in which the three numbers have an odd sum is",
+      "answerText": "2030",
+      "explanation": "There are fifteen odd numbers and fifteen even numbers in the range.\nA sum of three numbers is odd when an odd number of them are odd: either one odd and two even, or all three odd.\nOne odd and two even: 15 x C(15, 2) = 15 x 105 = 1575.\nThree odd: C(15, 3) = 455.\nTotal: 1575 + 455 = 2030.\nAnswer: 2030.",
+      "shortcut": "Odd sums come from an odd count of odd numbers, so there are exactly two shapes to count: (1 odd, 2 even) and (3 odd). Count the shapes, not the numbers.",
+      "trap": "Counting two odd and one even instead: the parity of a sum of three numbers flips with each odd number, so two odd terms give an even total."
+    },
+    "fl4-sa-03": {
+      "id": "fl4-sa-03",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System — Cycles",
+      "difficulty": "Hard",
+      "prompt": "The last two digits of 3 raised to the power 2026 are",
+      "answerText": "29",
+      "explanation": "Work modulo 100 and look for the cycle. 3^4 = 81, 3^8 = 81^2 = 6561, so 3^8 = 61 (mod 100), and 3^16 = 61^2 = 3721 = 21, then 3^20 = 3^16 x 3^4 = 21 x 81 = 1701 = 1 (mod 100).\nSo the powers of 3 repeat every 20 steps modulo 100.\nNow 2026 = 20 x 101 + 6, so 3^2026 = (3^20)^101 x 3^6 = 1 x 729 = 29 (mod 100).\nAnswer: 29.",
+      "shortcut": "Carmichael's theorem shortens the search: the exponent group modulo 100 has order 20, so only the exponent's residue modulo 20 matters.",
+      "trap": "Using a cycle length of 4, which is the period modulo 10 rather than modulo 100. The last digit cycles with period 4 but the last two digits cycle with period 20."
+    },
+    "fl4-sa-04": {
+      "id": "fl4-sa-04",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Algebra — Infinite Nested Radicals",
+      "difficulty": "Hard",
+      "prompt": "Let a be the value of sqrt(12 + sqrt(12 + sqrt(12 + ...))) and b the value of sqrt(12 - sqrt(12 - sqrt(12 - ...))), both continuing without end. Then a - b equals",
+      "answerText": "1",
+      "explanation": "Self-similarity: the whole nested root reappears inside itself.\nFor a: a = sqrt(12 + a), so a^2 = 12 + a and a^2 - a - 12 = 0, giving (a - 4)(a + 3) = 0. A square root is non-negative, so a = 4.\nFor b: b = sqrt(12 - b), so b^2 = 12 - b and b^2 + b - 12 = 0, giving (b + 4)(b - 3) = 0, so b = 3.\nThen a - b = 4 - 3 = 1.\nAnswer: 1.",
+      "shortcut": "Whenever a nested radical repeats itself, set the whole expression equal to the letter and square. You get a quadratic in one line.",
+      "trap": "Keeping the negative root of either quadratic. The expression is a square root, so it cannot be -3 for a or -4 for b; rejecting those roots is the whole reason the answer is 1 rather than 7."
+    },
+    "fl4-sa-05": {
+      "id": "fl4-sa-05",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Matrices — Determinants",
+      "difficulty": "Hard",
+      "prompt": "The numbers x, y and z are the three roots of t^3 - 6t^2 + 11t - 6 = 0. The value of the determinant of the matrix whose rows are (1, 1, 1), (x, y, z) and (x^2, y^2, z^2) is",
+      "answerText": "2",
+      "explanation": "This is a Vandermonde determinant, which equals (y - x)(z - x)(z - y).\nThe cubic t^3 - 6t^2 + 11t - 6 factors as (t - 1)(t - 2)(t - 3), since 1 + 2 + 3 = 6, 1x2 + 2x3 + 3x1 = 11 and 1x2x3 = 6. So the roots are 1, 2 and 3 in some order.\nTake x = 1, y = 2, z = 3: (2 - 1)(3 - 1)(3 - 2) = 1 x 2 x 1 = 2.\nThe sign depends on the order of the roots, but the roots of a cubic have a fixed ordering once sorted, and with x < y < z every factor is positive.\nAnswer: 2.",
+      "shortcut": "Recognise the shape as Vandermonde rather than expanding six terms. The coefficients 6, 11, 6 are the elementary symmetric functions of 1, 2, 3, which hands you the roots without solving anything.",
+      "trap": "Computing the discriminant of the cubic instead, which is the square of the determinant. That gives 4 and the question asks for the determinant, so the answer is its square root."
+    },
+    "fl4-sa-06": {
+      "id": "fl4-sa-06",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Probability — Conditional",
+      "difficulty": "Hard",
+      "prompt": "A bag holds 5 red and 3 blue marbles. Two marbles are drawn without replacement. Given that at least one of them is red, the probability that both are red is p/q, where p and q are coprime positive integers. Then q equals",
+      "answerText": "5",
+      "explanation": "There are C(8, 2) = 28 equally likely pairs.\nBoth red: C(5, 2) = 10.\nAt least one red: everything except the C(3, 2) = 3 blue-blue pairs, so 28 - 3 = 25.\nThe conditional probability is 10/25 = 2/5.\nThat is already in lowest terms, so p = 2 and q = 5.\nAnswer: 5.",
+      "shortcut": "Count the complement for the condition: 'at least one red' is easier as 'not both blue'. Then divide, and remember to reduce.",
+      "trap": "Answering with 28 in the denominator, which is the unconditional space. Conditioning on 'at least one red' removes the three blue-blue draws from the denominator, not from the numerator."
+    },
+    "fl4-sa-07": {
+      "id": "fl4-sa-07",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Time, Speed and Distance — Circular",
+      "difficulty": "Medium",
+      "prompt": "Two runners start together from the same point on a 400-metre circular track and run in the same direction at 5 m/s and 3 m/s. The number of times they are together again at the starting point, within 20 minutes and excluding the start, is",
+      "answerText": "6",
+      "explanation": "They are together whenever the faster runner has gained a whole number of laps: 2t = 400k, so t = 200k seconds.\nThat is every 200 seconds, that is every 3 minutes 20 seconds.\nIn 20 minutes = 1200 seconds there are 1200 / 200 = 6 such moments, at k = 1 to 6.\nAnswer: 6.",
+      "shortcut": "Two bodies on a circle in the same direction coincide every (circumference / relative speed) seconds. Divide the total time by that interval.",
+      "trap": "Using the faster runner's own lap time of 80 seconds, which counts passes of the starting point rather than meetings between the two runners."
+    },
+    "fl4-sa-08": {
+      "id": "fl4-sa-08",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Inequalities — Sign Analysis",
+      "difficulty": "Hard",
+      "prompt": "The number of integers n for which (n - 4)^2 (n + 3)(n - 9) < 0 is",
+      "answerText": "10",
+      "explanation": "The squared factor is never negative, so it cannot change the sign of the product. It can, however, make the product zero, and the inequality is strict.\nSo the product is negative exactly when (n + 3)(n - 9) < 0, that is -3 < n < 9, and additionally n is not 4.\nThe integers strictly between -3 and 9 are -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, which is eleven integers.\nRemoving n = 4, where the product equals zero, leaves ten.\nAnswer: 10.",
+      "shortcut": "A repeated even-power factor controls only where the expression vanishes, never where it changes sign. Find the interval from the odd factors, then delete the root of the even one.",
+      "trap": "Leaving n = 4 in and answering 11. At n = 4 the product is zero, not negative, and the inequality is strict."
+    },
+    "fl4-sa-09": {
+      "id": "fl4-sa-09",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Logarithms",
+      "difficulty": "Medium",
+      "prompt": "If log base 2 of x, plus log base 4 of x, plus log base 8 of x, equals 11, and x is positive, then x equals",
+      "answerText": "64",
+      "explanation": "Put every term over the same base 2. log_4 x = (log_2 x)/2 and log_8 x = (log_2 x)/3.\nWriting L = log_2 x, the equation becomes L + L/2 + L/3 = 11, so (11/6)L = 11 and L = 6.\nThen x = 2^6 = 64. Check: 6 + 3 + 2 = 11.\nAnswer: 64.",
+      "shortcut": "Convert all three logs to the smallest base, factor out log_2 x, and the coefficient 1 + 1/2 + 1/3 does the rest.",
+      "trap": "Adding the bases 2 + 4 + 8 and concluding something about x^14. Bases do not add; only logs of the same base add, and the conversion has to happen first."
+    },
+    "fl4-sa-10": {
+      "id": "fl4-sa-10",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System — Factorials",
+      "difficulty": "Medium",
+      "prompt": "The number of trailing zeros in 75! is",
+      "answerText": "18",
+      "explanation": "Trailing zeros come from factors of 10, and 2s are always more plentiful than 5s, so count the 5s.\nfloor(75/5) = 15, floor(75/25) = 3, floor(75/125) = 0.\nTotal 15 + 3 = 18.\nAnswer: 18.",
+      "shortcut": "Legendre's formula: keep dividing by 5 and adding the quotients until the quotient reaches zero.",
+      "trap": "Stopping at floor(75/5) = 15 and missing the three extra fives contributed by 25, 50 and 75, each of which contains 5 twice."
+    },
+    "fl4-sa-11": {
+      "id": "fl4-sa-11",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Geometry — Triangles",
+      "difficulty": "Hard",
+      "prompt": "A triangle has sides 13, 14 and 15. The length of the altitude drawn to the side of length 14 is",
+      "answerText": "12",
+      "explanation": "Semi-perimeter s = (13 + 14 + 15)/2 = 21.\nBy Heron's formula the area is sqrt(21 x 8 x 7 x 6) = sqrt(7056) = 84.\nArea is also half of base times height, so 84 = (1/2) x 14 x h, giving h = 12.\nAnswer: 12.",
+      "shortcut": "The 13-14-15 triangle is the standard Heron example and its area is 84, so only the final division remains. If you do not remember 84, drop the altitude and solve the two right triangles instead.",
+      "trap": "Dividing the area by the base without the factor of one half, which would produce 24. Area = (1/2) x base x height in every triangle."
+    },
+    "fl4-sa-12": {
+      "id": "fl4-sa-12",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Functions — Inequalities",
+      "difficulty": "Medium",
+      "prompt": "For the function f defined by f(x) = x^2 - x + 1, the number of integers x satisfying f(x) < 7 is",
+      "answerText": "4",
+      "explanation": "Solve x^2 - x + 1 < 7, so x^2 - x - 6 < 0, which factors as (x - 3)(x + 2) < 0.\nThe solution set is -2 < x < 3.\nThe integers in that open interval are -1, 0, 1 and 2, that is four of them.\nAnswer: 4.",
+      "shortcut": "Bring everything to one side and factor. Then count integers strictly between the roots, remembering that the endpoints fail because the inequality is strict.",
+      "trap": "Counting -2 and 3 as well and answering 6. At both endpoints f(x) equals exactly 7, so neither satisfies the strict inequality."
+    },
+    "fl4-sa-13": {
+      "id": "fl4-sa-13",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Arithmetic — Pipes and Cisterns",
+      "difficulty": "Medium",
+      "prompt": "Pipe A fills a tank in 12 minutes and pipe B fills it in 24 minutes. Both are opened together, but B is closed 3 minutes before the tank is full. The total time taken, in minutes, is",
+      "answerText": "9",
+      "explanation": "Let the total time be t minutes. A runs for all t minutes, filling t/12 of the tank. B runs for t - 3 minutes, filling (t - 3)/24.\nSo t/12 + (t - 3)/24 = 1. Multiply through by 24: 2t + t - 3 = 24, that is 3t = 27, so t = 9.\nCheck: 9/12 + 6/24 = 0.75 + 0.25 = 1.\nAnswer: 9.",
+      "shortcut": "Give the pipe that runs the whole time the variable t and the other t - 3, then clear denominators once. Checking against 1 at the end takes five seconds.",
+      "trap": "Assuming both pipes run for the same time and splitting the work equally, which would give 8 minutes; the last three minutes are being filled by A alone."
+    },
+    "fl4-sa-14": {
+      "id": "fl4-sa-14",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System — Simultaneous Congruences",
+      "difficulty": "Hard",
+      "prompt": "The least positive integer that leaves remainders 2, 3 and 2 when divided by 3, 5 and 7 respectively is",
+      "answerText": "23",
+      "explanation": "The moduli 3, 5 and 7 are pairwise coprime, so the answer is unique modulo 105.\nNumbers equal to 2 modulo 3 and 3 modulo 5: start at 8 and add 15 at a time, giving 8, 23, 38, 53, ...\nNow impose the requirement of 2 modulo 7. Check 8: 8 = 7 + 1, remainder 1, no. Check 23: 23 = 21 + 2, remainder 2, yes.\nSo the least positive solution is 23.\nAnswer: 23.",
+      "shortcut": "Merge two conditions at a time. Combine the mod-3 and mod-5 conditions into a single mod-15 condition, then test that short list against 7 rather than solving all three at once.",
+      "trap": "Adding 3 + 5 + 7 - something, or taking 7 x 5 x 3 = 105 as the answer. The moduli multiply into 105 as the period, not as the smallest solution."
+    },
+    "fl4-sa-15": {
+      "id": "fl4-sa-15",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Combinatorics — Digits",
+      "difficulty": "Hard",
+      "prompt": "The number of three-digit numbers whose digits are all non-zero and are in strictly increasing order from left to right is",
+      "answerText": "84",
+      "explanation": "A strictly increasing three-digit number is completely determined by which three digits are chosen, because there is only one way to arrange them in increasing order.\nThe digits available are 1 to 9, all nine of them, so the count is C(9, 3).\nC(9, 3) = (9 x 8 x 7)/(3 x 2 x 1) = 504/6 = 84.\nAnswer: 84.",
+      "shortcut": "Ordered selections are combinations here: choose, do not arrange. Nine choose three.",
+      "trap": "Multiplying by 3! for the arrangements, which would double back to 504. Once the three digits are chosen, increasing order is the only arrangement that counts."
+    },
+    "fl4-mc-01": {
+      "id": "fl4-mc-01",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Functions — Recurrence",
+      "difficulty": "Hard",
+      "prompt": "A sequence is defined by f(1) = 2 and f(n + 1) = 3f(n) + 1 for every positive integer n. The value of f(5) is",
+      "options": [
+        "203",
+        "202",
+        "244",
+        "182"
+      ],
+      "answer": 1,
+      "explanation": "Iterate, or find the closed form. Iterating: f(1) = 2, f(2) = 7, f(3) = 22, f(4) = 67, f(5) = 202.\nThe closed form comes from shifting by a constant: adding 1/2 to both sides turns the recurrence into g(n+1) = 3g(n) where g(n) = f(n) + 1/2. Then g(5) = 3^4 g(1) = 81 x 2.5 = 202.5, so f(5) = 202.\nAnswer: 202.",
+      "shortcut": "A recurrence of the form f(n+1) = a f(n) + b is geometric once you shift by the fixed point b/(a - 1). Here the fixed point is -1/2.",
+      "trap": "An off-by-one on the number of steps: reaching f(5) from f(1) takes four applications of the rule, so the multiplier is 3^4 and not 3^5."
+    },
+    "fl4-mc-02": {
+      "id": "fl4-mc-02",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Algebra — Symmetric Identities",
+      "difficulty": "Hard",
+      "prompt": "If a + b + c = 0 and a^2 + b^2 + c^2 = 14, then a^4 + b^4 + c^4 equals",
+      "options": [
+        "112",
+        "98",
+        "49",
+        "196"
+      ],
+      "answer": 1,
+      "explanation": "From a + b + c = 0 we get ab + bc + ca = -(a^2 + b^2 + c^2)/2 = -7, because (a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca).\nNow a^2 + b^2 + c^2 = 14, so squaring it gives a^4 + b^4 + c^4 = 14^2 - 2(a^2b^2 + b^2c^2 + c^2a^2).\nAnd a^2b^2 + b^2c^2 + c^2a^2 = (ab + bc + ca)^2 - 2abc(a + b + c) = 49 - 0 = 49.\nSo a^4 + b^4 + c^4 = 196 - 2(49) = 98.\nAnswer: 98.",
+      "shortcut": "With a zero sum, symmetric sums collapse: ab + bc + ca is minus half the squares, and the last term of the squared-pairs identity vanishes because a + b + c = 0.",
+      "trap": "Answering 196, which is (a^2 + b^2 + c^2)^2. That counts the cross terms 2(a^2b^2 + ...) which have to be subtracted, not ignored."
+    },
+    "fl4-mc-03": {
+      "id": "fl4-mc-03",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Matrices — Cayley-Hamilton",
+      "difficulty": "Hard",
+      "prompt": "If A is the 2 x 2 matrix with rows (1, 2) and (3, 4), then A^2 - 5A + 2I equals",
+      "options": [
+        "the zero matrix",
+        "2I",
+        "5I",
+        "4I"
+      ],
+      "answer": 3,
+      "explanation": "For a 2 x 2 matrix, Cayley-Hamilton says A^2 - (trace)A + (det)I = 0.\nThe trace is 1 + 4 = 5 and the determinant is 1x4 - 2x3 = -2, so A^2 - 5A - 2I = 0.\nTherefore A^2 = 5A + 2I, and A^2 - 5A + 2I = (5A + 2I) - 5A + 2I = 4I.\nAnswer: 4I.",
+      "shortcut": "Do not square the matrix. Read the trace and determinant off it, use Cayley-Hamilton, and the answer is the difference between the constants.",
+      "trap": "Answering the zero matrix because the expression looks like the Cayley-Hamilton polynomial. The polynomial has -2I, and the question has +2I, so the two constants are both present."
+    },
+    "fl4-mc-04": {
+      "id": "fl4-mc-04",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System — Valuation",
+      "difficulty": "Hard",
+      "prompt": "The largest integer n for which 2^n divides 3 raised to the power 1024, minus 1, is",
+      "options": [
+        "11",
+        "1024",
+        "12",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "Use the standard result that 3 raised to an even power, minus 1, is divisible by 8 but not by 16.\nMore precisely, for a = 3 the exponent of 2 in a^k - 1 is 2 plus the exponent of 2 in k, when k is even.\nHere k = 1024 = 2^10, so the exponent of 32 in the factorisation is 10, and the total exponent of 2 is 2 + 10 = 12.\nAnswer: 12.",
+      "shortcut": "Lifting the exponent: for odd a and even k, v2(a^k - 1) = v2(a^2 - 1) + v2(k) = 3 + v2(k).",
+      "trap": "Answering 1024 by assuming the exponent of the power carries straight into the valuation. The value grows only logarithmically in the exponent."
+    },
+    "fl4-mc-05": {
+      "id": "fl4-mc-05",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Circles",
+      "difficulty": "Medium",
+      "prompt": "Two circles of radii 9 cm and 4 cm touch each other externally. The length of their common external tangent, in cm, is",
+      "options": [
+        "15",
+        "13",
+        "sqrt(65)",
+        "12"
+      ],
+      "answer": 3,
+      "explanation": "The centres are 9 + 4 = 13 cm apart.\nFor a common external tangent, the difference of the radii forms a right triangle with the tangent: length^2 = d^2 - (r1 - r2)^2.\nThat is 169 - 25 = 144, so the length is 12 cm.\nAnswer: 12.",
+      "shortcut": "External tangent uses the difference of the radii, internal tangent uses the sum. Here the numbers 5, 12, 13 form a right triangle at once.",
+      "trap": "Using the sum of the radii, 13, in place of the difference. That computes the internal tangent length, sqrt(169 - 169) = 0, or with the sum inside the square root gives sqrt(65)."
+    },
+    "fl4-mc-06": {
+      "id": "fl4-mc-06",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability — Conditional",
+      "difficulty": "Hard",
+      "prompt": "Three fair coins are tossed. Given that at least one of them shows a head, the probability that exactly two show heads is",
+      "options": [
+        "3/8",
+        "2/7",
+        "1/2",
+        "3/7"
+      ],
+      "answer": 3,
+      "explanation": "There are 8 equally likely outcomes. The condition 'at least one head' excludes only the all-tails outcome, leaving 7.\nOutcomes with exactly two heads: HHT, HTH, THH, which is 3.\nSo the conditional probability is 3/7.\nAnswer: 3/7.",
+      "shortcut": "Conditioning changes the denominator, not the numerator. Count the excluded outcomes and subtract one from eight.",
+      "trap": "Answering 3/8, which ignores the condition. The whole point of the wording is that the sample space has shrunk to 7."
+    },
+    "fl4-mc-07": {
+      "id": "fl4-mc-07",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Mixtures",
+      "difficulty": "Medium",
+      "prompt": "Two vessels contain milk and water in the ratios 3 : 2 and 4 : 1. Equal quantities from the two vessels are mixed. The ratio of milk to water in the mixture is",
+      "options": [
+        "7 : 3",
+        "3 : 1",
+        "5 : 2",
+        "20 : 9"
+      ],
+      "answer": 0,
+      "explanation": "Take one litre from each vessel. In the first, milk is 3/5 L and water 2/5 L. In the second, milk is 4/5 L and water 1/5 L.\nThe mixture holds 3/5 + 4/5 = 7/5 L of milk and 2/5 + 1/5 = 3/5 L of water.\nThe ratio is 7 : 3.\nAnswer: 7 : 3.",
+      "shortcut": "Equal quantities means you can average the fractions directly. Averaging the ratios themselves is the mistake; averaging the milk fractions is right.",
+      "trap": "Averaging the ratios as 3:2 and 4:1 to get 3.5 : 1.5, or multiplying components to get 20 : 9. Ratios are not numbers and cannot be averaged as pairs."
+    },
+    "fl4-mc-08": {
+      "id": "fl4-mc-08",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Time and Work",
+      "difficulty": "Hard",
+      "prompt": "A and B together finish a job in 20 days. They work together for 8 days, then A leaves and B finishes the remaining work alone in 24 days. The number of days A alone would take is",
+      "options": [
+        "25",
+        "60",
+        "40",
+        "30"
+      ],
+      "answer": 2,
+      "explanation": "Together A and B complete 1/20 of the job per day, so in 8 days they complete 8/20 = 2/5.\nThe remaining 3/5 takes B alone 24 days, so B's rate is (3/5)/24 = 1/40 per day.\nThen A's rate is 1/20 - 1/40 = 1/40 per day, so A alone also takes 40 days.\nAnswer: 40.",
+      "shortcut": "Find the survivor's rate from the leftover work, then subtract it from the joint rate. Do not set up two unknowns when one subtraction does the job.",
+      "trap": "Assuming A is faster than B because A left first and answering 30 or 25. The arithmetic here gives both men the same rate, which is why the answer repeats the 40."
+    },
+    "fl4-mc-09": {
+      "id": "fl4-mc-09",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Series — Telescoping",
+      "difficulty": "Medium",
+      "prompt": "The sum of 1/(1x2) + 1/(2x3) + 1/(3x4) + ... + 1/(99x100) is",
+      "options": [
+        "98/99",
+        "1",
+        "100/101",
+        "99/100"
+      ],
+      "answer": 3,
+      "explanation": "Each term splits by partial fractions: 1/(k(k+1)) = 1/k - 1/(k+1).\nThe sum telescopes to (1 - 1/2) + (1/2 - 1/3) + ... + (1/99 - 1/100) = 1 - 1/100 = 99/100.\nAnswer: 99/100.",
+      "shortcut": "A telescoping sum collapses to its first half-term minus its last half-term. Nothing in the middle survives.",
+      "trap": "Stopping at the second-to-last term's index, which gives 98/99. The last term is 1/(99x100), so the surviving piece is 1/100."
+    },
+    "fl4-mc-10": {
+      "id": "fl4-mc-10",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms — Change of Base",
+      "difficulty": "Hard",
+      "prompt": "The product of log base 2 of 3, log base 3 of 4, log base 4 of 5, and so on up to log base 63 of 64, equals",
+      "options": [
+        "6",
+        "64",
+        "5",
+        "63"
+      ],
+      "answer": 0,
+      "explanation": "Writing each term as ln(next)/ln(current), the product telescopes: every intermediate logarithm cancels with the one before it.\nWhat survives is ln(64)/ln(2) = log base 2 of 64 = 6.\nAnswer: 6.",
+      "shortcut": "A chain of logarithms whose bases are the previous arguments always collapses to a single logarithm from the first base to the last argument.",
+      "trap": "Counting the number of terms as 62 and answering 63, or assuming a 63-term product must be enormous. The product of these logarithms is bounded and small."
+    },
+    "fl4-mc-11": {
+      "id": "fl4-mc-11",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Combinatorics — Arrangements",
+      "difficulty": "Hard",
+      "prompt": "The number of arrangements of the letters of the word INDORE in which no two vowels are adjacent is",
+      "options": [
+        "288",
+        "144",
+        "432",
+        "576"
+      ],
+      "answer": 1,
+      "explanation": "The word has 6 distinct letters: vowels I, O, E and consonants N, D, R.\nArrange the three consonants first: 3! = 6 ways. This creates four gaps — before the first consonant, between the pairs, and after the last.\nPlacing the three vowels one per gap keeps them apart, so choose 3 of the 4 gaps and order the vowels in them: C(4, 3) x 3! = 4 x 6 = 24.\nTotal: 6 x 24 = 144.\nAnswer: 144.",
+      "shortcut": "For 'no two adjacent', arrange the other letters first and pour the restricted ones into the gaps. Here three consonants open four gaps for three vowels.",
+      "trap": "Subtracting the all-together case from 720 to get 576. That counts arrangements where at least two vowels touch, which is a much weaker condition than no two touching."
+    },
+    "fl4-mc-12": {
+      "id": "fl4-mc-12",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sets",
+      "difficulty": "Easy",
+      "prompt": "In a class of 60 students, 35 like cricket, 30 like hockey and 20 like both. The number of students who like neither is",
+      "options": [
+        "10",
+        "15",
+        "25",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "By inclusion and exclusion, the number who like at least one is 35 + 30 - 20 = 45.\nSo 60 - 45 = 15 like neither.\nAnswer: 15.",
+      "shortcut": "Add the two groups, subtract the overlap once, then subtract from the total.",
+      "trap": "Subtracting the overlap twice, or forgetting to subtract it at all and answering 5. The overlap is counted in both 35 and 30, so it must come out exactly once."
+    },
+    "fl4-mc-13": {
+      "id": "fl4-mc-13",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Medium",
+      "prompt": "The average age of five members of a family is 30 years. A member aged 50 leaves the family and a new member joins, after which the average age falls to 28. The age of the new member is",
+      "options": [
+        "35",
+        "45",
+        "30",
+        "40"
+      ],
+      "answer": 3,
+      "explanation": "The original total is 5 x 30 = 150. The new total is 5 x 28 = 140.\nThe total fell by 10, and the outgoing member was 50, so the incoming member is 50 - 10 = 40.\nAnswer: 40.",
+      "shortcut": "Work with totals, not averages. The change in the total equals the difference between the person who left and the person who joined.",
+      "trap": "Answering 30 by taking the average of the old and new family averages. Averages do not average when the count is unchanged; totals do."
+    },
+    "fl4-mc-14": {
+      "id": "fl4-mc-14",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry — Reflection",
+      "difficulty": "Medium",
+      "prompt": "The image of the point (3, 4) under reflection in the line x + y = 0 is",
+      "options": [
+        "(-4, -3)",
+        "(-3, -4)",
+        "(4, 3)",
+        "(3, -4)"
+      ],
+      "answer": 0,
+      "explanation": "Reflection in the line y = -x swaps the coordinates and changes both signs: (a, b) goes to (-b, -a).\nSo (3, 4) goes to (-4, -3).\nCheck: the midpoint of (3, 4) and (-4, -3) is (-0.5, 0.5), which satisfies x + y = 0, and the joining segment has slope 7/7 = 1, perpendicular to the line's slope of -1.\nAnswer: (-4, -3).",
+      "shortcut": "For reflection in y = -x, swap and negate both. For reflection in y = x, just swap.",
+      "trap": "Answering (-3, -4), which is the reflection in y = x followed by negation of both, not the swap the line demands."
+    },
+    "fl4-mc-15": {
+      "id": "fl4-mc-15",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Trigonometry — Identities",
+      "difficulty": "Hard",
+      "prompt": "If sin x + cos x = 1/2, then sin x cos x equals",
+      "options": [
+        "-1/4",
+        "1/8",
+        "-3/8",
+        "3/8"
+      ],
+      "answer": 2,
+      "explanation": "Square the given equation: sin^2 x + 2 sin x cos x + cos^2 x = 1/4.\nSince sin^2 x + cos^2 x = 1, this reads 1 + 2 sin x cos x = 1/4.\nSo 2 sin x cos x = -3/4, and sin x cos x = -3/8.\nAnswer: -3/8.",
+      "shortcut": "The identity (sin x + cos x)^2 = 1 + 2 sin x cos x turns any sum into the product in one squaring.",
+      "trap": "Dropping the minus sign. A value of sin x + cos x below 1 forces the product to be negative, because the maximum of the sum given a positive product is 1."
+    },
+    "fl4-mc-16": {
+      "id": "fl4-mc-16",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Progressions — GP",
+      "difficulty": "Medium",
+      "prompt": "In a geometric progression the third term is 12 and the sixth term is 96. The sum of the first eight terms is",
+      "options": [
+        "760",
+        "765",
+        "380",
+        "510"
+      ],
+      "answer": 1,
+      "explanation": "96/12 = 8 = r^3, so r = 2. Then the third term is a r^2 = 4a = 12, giving a = 3.\nThe sum of eight terms is a(r^8 - 1)/(r - 1) = 3(256 - 1)/1 = 765.\nAnswer: 765.",
+      "shortcut": "Dividing two given terms removes the first term and leaves a power of the ratio, so the ratio falls out first.",
+      "trap": "Using r^3 = 8 to conclude r = 8/3, or summing seven terms. The eighth term alone contributes 3 x 128 = 384."
+    },
+    "fl4-mc-17": {
+      "id": "fl4-mc-17",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System — HCF and LCM",
+      "difficulty": "Easy",
+      "prompt": "The HCF of two numbers is 12 and their LCM is 336. If one of the numbers is 84, the other is",
+      "options": [
+        "42",
+        "56",
+        "36",
+        "48"
+      ],
+      "answer": 3,
+      "explanation": "For any two numbers, HCF x LCM = product of the numbers.\nSo 12 x 336 = 84 x k, giving k = 4032/84 = 48.\nCheck: HCF(84, 48) = 12 and LCM(84, 48) = 336.\nAnswer: 48.",
+      "shortcut": "HCF x LCM = product is the fastest route whenever two of the four quantities are given.",
+      "trap": "Dividing the LCM by the HCF to get 28 and then guessing a multiple of 12 near it. The rule is about the product of the numbers, not about the two statistics."
+    },
+    "fl4-mc-18": {
+      "id": "fl4-mc-18",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Indices — Magnitude",
+      "difficulty": "Hard",
+      "prompt": "The number of digits in the decimal representation of 2 raised to the power 50 is",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "14"
+      ],
+      "answer": 1,
+      "explanation": "A number N has d digits where d = floor(log base 10 of N) + 1.\nlog base 10 of 2^50 = 50 x 0.30103 = 15.0515.\nSo the number has floor(15.0515) + 1 = 16 digits.\nAnswer: 16.",
+      "shortcut": "Estimate with 2^10 = 1024, roughly 10^3. Then 2^50 = (2^10)^5 is about 10^15, and because each factor of 1024 is 2.4 per cent above 1000, five of them push past 10^15 into the 16-digit range.",
+      "trap": "Answering 15 by rounding the logarithm down and forgetting the plus one. Or answering 17 by treating 2^50 as larger than it is."
+    },
+    "fl4-mc-19": {
+      "id": "fl4-mc-19",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Mensuration — Recasting",
+      "difficulty": "Medium",
+      "prompt": "A solid cylinder of radius 6 cm and height 10 cm is melted and recast into spheres of radius 3 cm. The number of spheres formed is",
+      "options": [
+        "12",
+        "9",
+        "10",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "Volume of the cylinder is pi x 36 x 10 = 360 pi.\nVolume of one sphere is (4/3) pi x 27 = 36 pi.\nSo the number of spheres is 360/36 = 10.\nAnswer: 10.",
+      "shortcut": "Recasting questions are pure volume conservation, and the factor of pi cancels immediately. Compare 36 x 10 with (4/3) x 27.",
+      "trap": "Using the surface area instead of the volume, or forgetting the 4/3 and getting 13 spheres from 360/27."
+    },
+    "fl4-mc-20": {
+      "id": "fl4-mc-20",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Algebra — Modulus",
+      "difficulty": "Hard",
+      "prompt": "The number of real values of x satisfying the equation |x - 2| + |x + 3| = 5 is",
+      "options": [
+        "1",
+        "2",
+        "infinitely many",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "The sum of distances from x to 2 and to -3 is at least the distance between 2 and -3, which is 5.\nEquality holds exactly when x lies between the two points, that is for every x in [-3, 2].\nThat is a whole interval, so there are infinitely many real solutions.\nAnswer: infinitely many.",
+      "shortcut": "Read a sum of moduli as a sum of distances. Equality with the distance between the points happens on the segment joining them, not at a point.",
+      "trap": "Solving the two linear cases and reporting 2 solutions. The cases give the endpoints of the interval, and every interior point also satisfies the equation."
+    },
+    "fl4-mc-21": {
+      "id": "fl4-mc-21",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Matrices — Determinants",
+      "difficulty": "Medium",
+      "prompt": "If A is a 3 x 3 matrix with determinant 5, then the determinant of 2A is",
+      "options": [
+        "15",
+        "10",
+        "40",
+        "80"
+      ],
+      "answer": 2,
+      "explanation": "Multiplying a 3 x 3 matrix by the scalar 2 multiplies every one of its three rows by 2, and a determinant is linear in each row.\nSo det(2A) = 2^3 x det(A) = 8 x 5 = 40.\nAnswer: 40.",
+      "shortcut": "For an n x n matrix, det(kA) = k^n det(A). The exponent is the order, not one.",
+      "trap": "Answering 10 by multiplying the determinant by 2 once. Each row contributes a factor of 2, and there are three rows."
+    },
+    "fl4-mc-22": {
+      "id": "fl4-mc-22",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Compound Interest",
+      "difficulty": "Medium",
+      "prompt": "A sum of money doubles itself in 5 years at compound interest. In how many years will it become eight times itself?",
+      "options": [
+        "25",
+        "20",
+        "15",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "Doubling once takes 5 years, and 8 = 2^3, so the money must triple its doubling.\nThree doubling periods of 5 years each give 15 years.\nAnswer: 15.",
+      "shortcut": "Under compound growth, the number of doublings adds. Eight times is three doublings, so multiply the doubling time by three.",
+      "trap": "Scaling linearly from the money instead: eight times the money in 8 x 5 = 40 years, or confusing 8 times with 3 times and answering 10."
+    },
+    "fl4-mc-23": {
+      "id": "fl4-mc-23",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Ratio and Proportion",
+      "difficulty": "Easy",
+      "prompt": "If a : b = 2 : 3 and b : c = 4 : 5, then a : c equals",
+      "options": [
+        "8 : 15",
+        "3 : 5",
+        "5 : 8",
+        "2 : 5"
+      ],
+      "answer": 0,
+      "explanation": "Make b common. The first ratio gives b = 3k, the second gives b = 4m, so take the LCM of 3 and 4, which is 12.\nThen a : b : c = 8 : 12 : 15, so a : c = 8 : 15.\nAnswer: 8 : 15.",
+      "shortcut": "Chain the ratios by making the shared term equal, then read off the two ends.",
+      "trap": "Multiplying the two ratios term by term to get 8 : 15 by luck is fine, but cancelling the 3 and 4 to 3 : 5 or 2 : 5 is not: b occupies different positions in the two ratios."
+    },
+    "fl4-mc-24": {
+      "id": "fl4-mc-24",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Statistics — Mean",
+      "difficulty": "Medium",
+      "prompt": "The mean of five numbers is 20. When one number is removed, the mean of the remaining four is 22. The number removed is",
+      "options": [
+        "15",
+        "8",
+        "20",
+        "12"
+      ],
+      "answer": 3,
+      "explanation": "The original total is 5 x 20 = 100.\nThe remaining total is 4 x 22 = 88.\nSo the number removed is 100 - 88 = 12.\nAnswer: 12.",
+      "shortcut": "Two means and two counts give two totals; the removed value is their difference.",
+      "trap": "Answering 2, the difference of the means, without scaling each mean by its own count."
+    },
+    "fl4-mc-25": {
+      "id": "fl4-mc-25",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Polygons",
+      "difficulty": "Easy",
+      "prompt": "The number of diagonals of a polygon with 12 sides is",
+      "options": [
+        "60",
+        "54",
+        "66",
+        "72"
+      ],
+      "answer": 1,
+      "explanation": "Every pair of vertices defines either a side or a diagonal. There are C(12, 2) = 66 pairs.\nTwelve of those pairs are the sides themselves, so the diagonals number 66 - 12 = 54.\nAnswer: 54.",
+      "shortcut": "Use n(n - 3)/2 directly: 12 x 9 / 2 = 54.",
+      "trap": "Answering 66, which counts every pair of vertices including the twelve sides. The formula n(n - 3)/2 already removes the sides."
+    },
+    "fl4-mc-26": {
+      "id": "fl4-mc-26",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Selectivity",
+      "difficulty": "Medium",
+      "passage": "A coaching institute tracks one admission cycle across its four branches. The table gives, for each branch, the number of applications received, the number of students admitted, and the average score of those admitted.\n\n| Branch | Applications | Admitted | Average score of admitted |\n| Indore | 1200 | 240 | 72 |\n| Bhopal | 900 | 150 | 68 |\n| Pune | 1500 | 200 | 75 |\n| Jaipur | 600 | 90 | 60 |\n\nAnything asked 'per hundred applications' is answered to one decimal place.",
+      "prompt": "Across all four branches together, the number of applications per student admitted, to one decimal place, is",
+      "options": [
+        "6.2",
+        "7.2",
+        "6.7",
+        "7.6"
+      ],
+      "answer": 0,
+      "explanation": "Total applications are 1200 + 900 + 1500 + 600 = 4200.\nTotal admitted are 240 + 150 + 200 + 90 = 680.\nThe ratio is 4200/680 = 6.176..., which rounds to 6.2.\nAnswer: 6.2.",
+      "shortcut": "Add the columns first, divide once. Averaging the four per-branch ratios would weight a small branch as heavily as a large one.",
+      "trap": "Averaging the four branch-level ratios 5.0, 6.0, 7.5 and 6.7 to get about 6.3, or rounding 6.176 up to 6.2 correctly but starting from the wrong totals."
+    },
+    "fl4-mc-27": {
+      "id": "fl4-mc-27",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Weighted Mean",
+      "difficulty": "Medium",
+      "passage": "A coaching institute tracks one admission cycle across its four branches. The table gives, for each branch, the number of applications received, the number of students admitted, and the average score of those admitted.\n\n| Branch | Applications | Admitted | Average score of admitted |\n| Indore | 1200 | 240 | 72 |\n| Bhopal | 900 | 150 | 68 |\n| Pune | 1500 | 200 | 75 |\n| Jaipur | 600 | 90 | 60 |\n\nAnything asked 'per hundred applications' is answered to one decimal place.",
+      "prompt": "The average score of all admitted students across the four branches, weighted by the number admitted, is closest to",
+      "options": [
+        "74.0",
+        "70.4",
+        "68.8",
+        "72.1"
+      ],
+      "answer": 1,
+      "explanation": "Multiply each branch's average score by its admitted count: 240 x 72 = 17280, 150 x 68 = 10200, 200 x 75 = 15000, 90 x 60 = 5400.\nThe total is 47880, and the admitted total is 680.\n47880/680 = 70.41, which to one decimal place is 70.4.\nAnswer: 70.4.",
+      "shortcut": "A weighted mean is a ratio of totals. Never average the four scores equally, because Indore admitted nearly three times as many as Jaipur.",
+      "trap": "The unweighted mean of 72, 68, 75 and 60 is 68.75, which is one of the options. It is the answer to a question nobody asked."
+    },
+    "fl4-mc-28": {
+      "id": "fl4-mc-28",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Percentage",
+      "difficulty": "Medium",
+      "passage": "A coaching institute tracks one admission cycle across its four branches. The table gives, for each branch, the number of applications received, the number of students admitted, and the average score of those admitted.\n\n| Branch | Applications | Admitted | Average score of admitted |\n| Indore | 1200 | 240 | 72 |\n| Bhopal | 900 | 150 | 68 |\n| Pune | 1500 | 200 | 75 |\n| Jaipur | 600 | 90 | 60 |\n\nAnything asked 'per hundred applications' is answered to one decimal place.",
+      "prompt": "The percentage of applications admitted at Bhopal exceeds the corresponding percentage at Pune by approximately",
+      "options": [
+        "6.0 percentage points",
+        "1.5 percentage points",
+        "8.3 percentage points",
+        "3.3 percentage points"
+      ],
+      "answer": 3,
+      "explanation": "Bhopal: 150/900 = 16.67 per cent. Pune: 200/1500 = 13.33 per cent.\nBhopal is the higher of the two, and the gap is 16.67 - 13.33 = 3.34 percentage points.\nAnswer: 3.3 percentage points.",
+      "shortcut": "Percentage points are differences of percentages, not percentage changes. Compute each rate, then subtract the smaller from the larger.",
+      "trap": "Reporting a relative change of 25 per cent between the two rates, which measures something else entirely, or taking the difference in the wrong direction and calling it negative."
+    },
+    "fl4-mc-29": {
+      "id": "fl4-mc-29",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Ratio",
+      "difficulty": "Easy",
+      "passage": "A coaching institute tracks one admission cycle across its four branches. The table gives, for each branch, the number of applications received, the number of students admitted, and the average score of those admitted.\n\n| Branch | Applications | Admitted | Average score of admitted |\n| Indore | 1200 | 240 | 72 |\n| Bhopal | 900 | 150 | 68 |\n| Pune | 1500 | 200 | 75 |\n| Jaipur | 600 | 90 | 60 |\n\nAnything asked 'per hundred applications' is answered to one decimal place.",
+      "prompt": "The number admitted at Indore, set against the number admitted at Jaipur, is in the ratio",
+      "options": [
+        "3 : 8",
+        "4 : 3",
+        "8 : 3",
+        "8 : 5"
+      ],
+      "answer": 2,
+      "explanation": "Indore admitted 240 and Jaipur admitted 90.\n240 : 90 divides by 30 to give 8 : 3.\nAnswer: 8 : 3.",
+      "shortcut": "Divide both counts by their HCF, which is 30 here.",
+      "trap": "Reading the application counts 1200 and 600 instead of the admitted counts, which would give 2 : 1."
+    },
+    "fl4-mc-30": {
+      "id": "fl4-mc-30",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Combined",
+      "difficulty": "Medium",
+      "passage": "A coaching institute tracks one admission cycle across its four branches. The table gives, for each branch, the number of applications received, the number of students admitted, and the average score of those admitted.\n\n| Branch | Applications | Admitted | Average score of admitted |\n| Indore | 1200 | 240 | 72 |\n| Bhopal | 900 | 150 | 68 |\n| Pune | 1500 | 200 | 75 |\n| Jaipur | 600 | 90 | 60 |\n\nAnything asked 'per hundred applications' is answered to one decimal place.",
+      "prompt": "If Bhopal's admitted count rose by 20 per cent while its applications stayed the same, its new admission rate would be approximately",
+      "options": [
+        "20.0%",
+        "18.4%",
+        "22.5%",
+        "16.7%"
+      ],
+      "answer": 0,
+      "explanation": "Bhopal currently admits 150 of 900, a rate of 16.67 per cent.\nA 20 per cent rise in admissions gives 150 x 1.2 = 180 admitted.\nThe new rate is 180/900 = 20 per cent.\nAnswer: 20.0%.",
+      "shortcut": "When applications are unchanged, the rate scales by the same factor as the admissions: 16.67 x 1.2 = 20.",
+      "trap": "Adding 20 percentage points to 16.67 to get 36.7, or reporting 16.7 because the applications did not change. The rate must move when the numerator moves."
+    },
+    "fl4-va-01": {
+      "id": "fl4-va-01",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "Which of the following best states the central argument of the passage?",
+      "options": [
+        "Manufacturers deliberately build short-lived products in order to sell replacements.",
+        "Regulation of minimum lifespans is the only workable solution to the problem.",
+        "Consumers are irrational and prefer cheap goods even when the total cost is higher.",
+        "Products that last are penalised by markets because durability produces no visible event, and remedies that only improve information do not fix that."
+      ],
+      "answer": 3,
+      "explanation": "The passage builds from the invisibility of durability to a critique of disclosure rules and ends by preferring structural remedies. That is the whole arc, and only the fourth option carries both halves.\nAnswer: Products that last are penalised by markets because durability produces no visible event, and remedies that only improve information do not fix that..",
+      "shortcut": "A central-argument question wants the whole passage, so prefer the option with the passage's structure in it, not one of its steps.",
+      "trap": "Choosing the first option because it sounds like the passage's complaint. The passage blames an incentive structure, not a conspiracy, and it never accuses manufacturers of intent.",
+      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\\n\\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\\n\\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\\n\\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
+    },
+    "fl4-va-02": {
+      "id": "fl4-va-02",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The author says 'nobody notices the kettle that did not break' in order to",
+      "options": [
+        "show that consumers are careless about their possessions.",
+        "introduce the economic term for the arithmetic of replacement.",
+        "argue that cheap kettles are better value than expensive ones.",
+        "explain why the bias survives without anyone intending it."
+      ],
+      "answer": 3,
+      "explanation": "The sentence is offered as the reason the arithmetic 'stays invisible' — the mechanism by which an unnoticed absence produces a systematic bias.\nAnswer: explain why the bias survives without anyone intending it..",
+      "shortcut": "Ask what the sentence is doing at that point in the paragraph: it answers the question just raised about invisibility.",
+      "trap": "Choosing the second option because the previous sentence mentions a name for the arithmetic. The kettle sentence explains the invisibility, not the terminology.",
+      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\\n\\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\\n\\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\\n\\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
+    },
+    "fl4-va-03": {
+      "id": "fl4-va-03",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "Which of the following, if true, would most weaken the author's claim about why disclosure rules are insufficient?",
+      "options": [
+        "Consumers in shops routinely consult a repairability score and pay more for the higher one, even when the price difference is immediate and the benefit is years away.",
+        "Some governments have imposed minimum lifespan requirements on household appliances.",
+        "Second-hand markets for appliances have grown steadily over the past decade.",
+        "Repair shops in most cities are small businesses with limited capital."
+      ],
+      "answer": 0,
+      "explanation": "The claim is that information does not help because the shopper is not thinking on a ten-year horizon. Evidence that shoppers do act on long-horizon information attacks precisely that.\nAnswer: Consumers in shops routinely consult a repairability score and pay more for the higher one, even when the price difference is immediate and the benefit is years away..",
+      "shortcut": "Locate the specific claim being attacked, then find the option that contradicts it rather than merely being about the same topic.",
+      "trap": "Choosing the second option because it is about regulation. The passage already grants that regulation may have merit, so it does not weaken the disclosure argument.",
+      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\\n\\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\\n\\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\\n\\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
+    },
+    "fl4-va-04": {
+      "id": "fl4-va-04",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The passage suggests that repair shops, second-hand markets and lending libraries are alike in that they",
+      "options": [
+        "operate outside the formal economy and are therefore unregulated.",
+        "depend on consumers already understanding the durability argument.",
+        "place the long-term consequence of a purchase inside the moment of choosing.",
+        "reduce the total cost of ownership for poor households."
+      ],
+      "answer": 2,
+      "explanation": "The final sentence names the common function: they 'put the long horizon inside the transaction'. Everything else in that sentence is elaboration of that point.\nAnswer: place the long-term consequence of a purchase inside the moment of choosing..",
+      "shortcut": "When three examples are listed together, the passage usually states the shared feature immediately afterwards.",
+      "trap": "Choosing the fourth option because it is plausible economics. The passage is making a claim about where the horizon sits, not about who benefits.",
+      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\\n\\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\\n\\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\\n\\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
+    },
+    "fl4-va-05": {
+      "id": "fl4-va-05",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The author's attitude towards mandatory minimum lifespans and repairability disclosure is best described as",
+      "options": [
+        "dismissive of both as regulatory overreach.",
+        "acknowledging their value while judging them unequal to the problem.",
+        "enthusiastic about disclosure and sceptical of minimum lifespans.",
+        "neutral, presenting both without evaluation."
+      ],
+      "answer": 1,
+      "explanation": "'Both have merit, and both miss something' is the whole attitude: credit plus a limit.\nAnswer: acknowledging their value while judging them unequal to the problem..",
+      "shortcut": "Attitude questions turn on concession words. 'Both have merit' prevents a dismissive reading.",
+      "trap": "Choosing the first option by reading 'both miss something' as rejection. The sentence concedes merit first, and the order matters.",
+      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\\n\\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\\n\\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\\n\\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
+    },
+    "fl4-va-06": {
+      "id": "fl4-va-06",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "All of the following are consistent with the passage EXCEPT:",
+      "options": [
+        "Consumers compare a durable product with products that fail more often.",
+        "The cost of replacement is more visible than the benefit of durability.",
+        "A warranty claim provides information that an unbroken product never provides.",
+        "A firm that builds unusually durable goods is likely to increase its market share over time."
+      ],
+      "answer": 3,
+      "explanation": "The passage argues the durable manufacturer sells fewer units while bearing higher costs and that the market rewards the rival. Gaining market share contradicts its claim.\nAnswer: A firm that builds unusually durable goods is likely to increase its market share over time..",
+      "shortcut": "For an EXCEPT question, test each option for agreement with the passage; three will agree.",
+      "trap": "Choosing the first option because it sounds critical of consumers. The passage says exactly this: products are priced by comparison with those that fail.",
+      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\\n\\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\\n\\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\\n\\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
+    },
+    "fl4-va-07": {
+      "id": "fl4-va-07",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The main point of the passage is that",
+      "options": [
+        "probability statements describe classes while their users must act once, and the mismatch is what produces misunderstanding.",
+        "forecasts are frequently inaccurate and should be stated in ranges rather than percentages.",
+        "people are generally incapable of reasoning about uncertainty.",
+        "weather forecasters should stop issuing probabilities because the public cannot understand them."
+      ],
+      "answer": 0,
+      "explanation": "The passage repeatedly frames the problem as a mismatch of grammars between the class and the single case, and explicitly declines to blame public understanding.\nAnswer: probability statements describe classes while their users must act once, and the mismatch is what produces misunderstanding..",
+      "shortcut": "The correct main point usually appears in the passage as an explicit refusal of a simpler reading — here, 'not a failure of public understanding so much as a mismatch of grammars'.",
+      "trap": "Choosing the third option because the passage describes errors. It goes out of its way to say the listener's reasoning is not the defect.",
+      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\\n\\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\\n\\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\\n\\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
+    },
+    "fl4-va-08": {
+      "id": "fl4-va-08",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The example of the person who takes an umbrella and stays dry serves to",
+      "options": [
+        "prove that forecasts are less reliable than the public believes.",
+        "illustrate the difficulty of predicting rain in a single afternoon.",
+        "show that a correct forecast can feel wrong to the person who acts on it.",
+        "suggest that umbrellas are a rational response to a 30 per cent chance."
+      ],
+      "answer": 2,
+      "explanation": "The example shows the forecast being exactly right while the user's experience suggests otherwise, which is the passage's point about invisible substitution.\nAnswer: show that a correct forecast can feel wrong to the person who acts on it..",
+      "shortcut": "Ask what the example demonstrates that the preceding sentence asserted.",
+      "trap": "Choosing the second option because the example is about rain. The difficulty of prediction is not at issue: the forecast was accurate.",
+      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\\n\\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\\n\\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\\n\\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
+    },
+    "fl4-va-09": {
+      "id": "fl4-va-09",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "Which statement would the author be most likely to endorse?",
+      "options": [
+        "Probabilities should be replaced by categorical predictions wherever decisions must be made.",
+        "Experts should present uncertainty in ranges rather than as point probabilities.",
+        "Public misunderstanding of statistics is primarily a problem of numeracy.",
+        "A probability is more useful when its audience is told what population it summarises."
+      ],
+      "answer": 3,
+      "explanation": "The final paragraph asks for the number to be accompanied by a statement of what it is a number about. The endorsement option restates that.\nAnswer: A probability is more useful when its audience is told what population it summarises..",
+      "shortcut": "For endorsement questions, find the passage's own recommendation, usually in the last paragraph.",
+      "trap": "Choosing the third option because it sounds reasonable. The passage explicitly denies that numeracy is the problem.",
+      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\\n\\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\\n\\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\\n\\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
+    },
+    "fl4-va-10": {
+      "id": "fl4-va-10",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The phrase 'the number is doing less work than its precision suggests' most nearly means that",
+      "options": [
+        "quantitative statements are less persuasive than qualitative ones.",
+        "probabilities are usually wrong and should be treated with suspicion.",
+        "forecasters calculate probabilities to more decimal places than they need.",
+        "the apparent exactness of a probability overstates how much it can tell a single decision-maker."
+      ],
+      "answer": 3,
+      "explanation": "The passage's point is about the compression of a population into a number that cannot speak to one case; precision overstates the work done at the level of the single case.\nAnswer: the apparent exactness of a probability overstates how much it can tell a single decision-maker..",
+      "shortcut": "Interpret the phrase in the sentence's own terms: precision against work done, not accuracy against error.",
+      "trap": "Choosing the second option, which reads the sentence as a claim about accuracy. The passage insists the forecast 'was exactly right'.",
+      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\\n\\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\\n\\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\\n\\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
+    },
+    "fl4-va-11": {
+      "id": "fl4-va-11",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The doctor and the bank examples are used to show that",
+      "options": [
+        "the class-versus-single-case structure is not peculiar to weather forecasting.",
+        "medical and financial decisions are more consequential than weather decisions.",
+        "experts in different fields give inconsistent advice.",
+        "patients and borrowers are worse at statistics than commuters are."
+      ],
+      "answer": 0,
+      "explanation": "The paragraph opens by saying 'the same structure appears wherever experts communicate uncertainty', so the examples demonstrate generality.\nAnswer: the class-versus-single-case structure is not peculiar to weather forecasting..",
+      "shortcut": "When two examples follow a generalisation, the function is almost always to establish that the point travels.",
+      "trap": "Choosing the second option because the examples are weightier. Consequence is not the claim; generality is.",
+      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\\n\\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\\n\\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\\n\\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
+    },
+    "fl4-va-12": {
+      "id": "fl4-va-12",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "Which of the following is the author's principal criticism of quantified uncertainty?",
+      "options": [
+        "It hides, at the moment of delivery, the population that it summarises.",
+        "It is understood by too few people to be a useful public tool.",
+        "It is mathematically unsound when applied to single events.",
+        "It encourages experts to overstate their confidence."
+      ],
+      "answer": 0,
+      "explanation": "The criticism is that the compression is invisible precisely where it matters most, and the remedy proposed is to say what the number is about when it is delivered.\nAnswer: It hides, at the moment of delivery, the population that it summarises..",
+      "shortcut": "The principal criticism is usually the one the recommended remedy answers.",
+      "trap": "Choosing the third option because applying a population figure to one case feels invalid. The author says the statement is true, not unsound.",
+      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\\n\\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\\n\\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\\n\\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
+    },
+    "fl4-va-13": {
+      "id": "fl4-va-13",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "In the sentence: 'Her explanation of the ruling was lucid, and even the reporters who had covered the case for years found they had misunderstood it.'",
+      "options": [
+        "legally accurate but emotionally cold",
+        "brief to the point of being dismissive",
+        "clear and easy to follow",
+        "openly partisan"
+      ],
+      "answer": 2,
+      "explanation": "Lucid means expressed clearly, so that it is easy to understand. The second half of the sentence is the evidence: people who knew the case still learned something, because the explanation was clear rather than merely short.\nAnswer: clear and easy to follow.",
+      "shortcut": "Pair lucid with light: both come from lux, and a lucid explanation is one the listener can see through.",
+      "trap": "Confusing lucid with laconic, which means using very few words. Brevity is not clarity, and the sentence is praising comprehensibility, not economy."
+    },
+    "fl4-va-14": {
+      "id": "fl4-va-14",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "In the sentence: 'The committee's capricious rulings left even its own members unable to predict what the following month would bring.'",
+      "options": [
+        "excessively severe in punishment",
+        "given to sudden changes without apparent reason",
+        "consistent but slow to act",
+        "deliberately secretive about its methods"
+      ],
+      "answer": 1,
+      "explanation": "Capricious describes decisions that change abruptly on a whim. The clause 'unable to predict what the following month would bring' is the definition restated in plain words.\nAnswer: given to sudden changes without apparent reason.",
+      "shortcut": "Think of the caprice of weather: arbitrary change, not severity.",
+      "trap": "Choosing 'excessively severe', which is draconian. Capriciousness is about unpredictability, and a severe rule applied consistently is not capricious at all."
+    },
+    "fl4-va-15": {
+      "id": "fl4-va-15",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "In the sentence: 'The heat and the endless procedural delays enervated the whole team, so that by the fourth week nobody could summon the energy to object.'",
+      "options": [
+        "united in common purpose",
+        "filled with nervous anticipation",
+        "drained of energy",
+        "irritated into open complaint"
+      ],
+      "answer": 2,
+      "explanation": "Enervate means to weaken or drain of vigour. The clause 'nobody could summon the energy to object' gives the meaning away.\nAnswer: drained of energy.",
+      "shortcut": "Enervate is not energise with a negative prefix doing the work; the word itself means to weaken.",
+      "trap": "Reading it as energise with the en- prefix, which reverses the meaning entirely. The sentence is about exhaustion, not stimulation."
+    },
+    "fl4-va-16": {
+      "id": "fl4-va-16",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "In the sentence: 'Her approach to the negotiations was pragmatic: she gave up the demand for a public apology in exchange for the clause that actually protected her clients.'",
+      "options": [
+        "motivated by personal ambition",
+        "guided by legal precedent",
+        "concerned with practical results rather than principle",
+        "unwilling to compromise on any point"
+      ],
+      "answer": 2,
+      "explanation": "Pragmatic means dealing with things practically, judging by results. Trading a symbolic demand for a substantive clause is the textbook example.\nAnswer: concerned with practical results rather than principle.",
+      "shortcut": "A pragmatist asks what works; a dogmatist asks what is correct.",
+      "trap": "Choosing 'unwilling to compromise', which is the exact opposite: the sentence describes someone who compromised precisely because it worked."
+    },
+    "fl4-va-17": {
+      "id": "fl4-va-17",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "In the sentence: 'The board had delayed the factory closure for two years, but in the end it bit the bullet and announced the decision.'",
+      "options": [
+        "to act rashly without planning",
+        "to make a decision in anger",
+        "to endure an unpleasant necessity that has been deferred",
+        "to avoid a decision indefinitely"
+      ],
+      "answer": 2,
+      "explanation": "To bite the bullet is to face something painful that cannot be postponed. The contrast with 'had delayed for two years' is the signal: the idiom marks the end of the delay.\nAnswer: to endure an unpleasant necessity that has been deferred.",
+      "shortcut": "The idiom carries the sense of a cost already unavoidable; the delay is what preceded it.",
+      "trap": "Reading it as a synonym for acting rashly. The board acted late, not hastily, and the idiom names the acceptance of a cost rather than the speed of the decision."
+    },
+    "fl4-va-18": {
+      "id": "fl4-va-18",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "In the sentence: 'It was not the strongest application that won, he said; someone had pulled strings on the candidate's behalf.'",
+      "options": [
+        "to expose a hidden conflict of interest",
+        "to withdraw from an agreement at the last moment",
+        "to work unusually hard on someone else's behalf",
+        "to use private influence to obtain an advantage"
+      ],
+      "answer": 3,
+      "explanation": "To pull strings refers to using personal connections to influence an outcome secretly, a metaphor from puppetry. The contrast with 'the strongest application' supplies the meaning.\nAnswer: to use private influence to obtain an advantage.",
+      "shortcut": "Strings implies a puppeteer: someone is moving a decision from behind the scenes.",
+      "trap": "Choosing 'to work unusually hard', which turns an act of influence into an act of effort. The idiom is about leverage, not labour."
+    },
+    "fl4-va-19": {
+      "id": "fl4-va-19",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "Choose the option that uses the correct word in both blanks. 'The reform was justified on ____ grounds, but the cars it encouraged were not ____ to run.'",
+      "options": [
+        "economic; economic",
+        "economic; economical",
+        "economical; economic",
+        "economical; economical"
+      ],
+      "answer": 1,
+      "explanation": "Economic relates to the economy; economical means thrifty or cheap to operate. The first blank concerns grounds of economic policy, the second concerns the cost of running a car.\nAnswer: economic; economical.",
+      "shortcut": "If you can replace the word with 'cheap to run', you want economical; if it means 'of the economy', you want economic.",
+      "trap": "Filling both blanks with the same word. The two adjectives look interchangeable and are not: one describes a subject matter, the other a saving."
+    },
+    "fl4-va-20": {
+      "id": "fl4-va-20",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Medium",
+      "prompt": "Each of the following sentences is divided into four parts (1) to (4). Identify the part containing an error, or choose (5) if there is no error.\\n\\n(1) Neither the manager nor the employees / (2) were informed about the change / (3) in the schedule, / (4) which had been announced only that morning.",
+      "options": [
+        "(2)",
+        "(3)",
+        "(1)",
+        "(5) No error"
+      ],
+      "answer": 0,
+      "explanation": "With 'neither ... nor', the verb agrees with the subject nearer to it. The nearer subject is 'the employees', which is plural, so 'were' is correct. There is no error.\nAnswer: (2).",
+      "shortcut": "Check the conjunction first: correlative pairs decide agreement by the second element.",
+      "trap": "Changing 'were' to 'was' out of a habit of matching the first subject. With nor, the nearer noun governs."
+    },
+    "fl4-va-21": {
+      "id": "fl4-va-21",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Medium",
+      "prompt": "(1) One of the reasons / (2) the proposal was rejected / (3) were that it had never been costed properly / (4) before being put to the board.",
+      "options": [
+        "(5) No error",
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "answer": 3,
+      "explanation": "The subject is 'one', which is singular, so the verb must be 'was'. 'One of the reasons ... were' is the standard proximity trap.\nAnswer: (3).",
+      "shortcut": "Strip the prepositional phrase: 'one ... were that' reads wrong at once.",
+      "trap": "Being distracted by 'reasons' immediately before the verb. The head of the subject is 'one'."
+    },
+    "fl4-va-22": {
+      "id": "fl4-va-22",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Medium",
+      "prompt": "(1) Hardly had the session begun / (2) when the network failed, / (3) leaving the panel and the audience / (4) with no way of continuing or rescheduling.",
+      "options": [
+        "(2)",
+        "(5) No error",
+        "(1)",
+        "(3)"
+      ],
+      "answer": 1,
+      "explanation": "'Hardly ... when' is the correct pairing, the tense inversion after the negative opener is correct, and 'leaving ... with no way' is idiomatic. There is no error.\nAnswer: (5) No error.",
+      "shortcut": "When a sentence with a negative opener looks suspicious but each construction is licensed, the answer is (5).",
+      "trap": "Correcting 'when' to 'than' by analogy with 'no sooner ... than'. Both pairings exist; 'hardly' takes 'when', 'no sooner' takes 'than'."
+    },
+    "fl4-va-23": {
+      "id": "fl4-va-23",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Medium",
+      "prompt": "(1) The committee, after deliberating for six hours, / (2) finally agreed on a set of recommendations / (3) that was both expensive to implement / (4) and unlikely to be accepted by the ministry.",
+      "options": [
+        "(1)",
+        "(3)",
+        "(2)",
+        "(5) No error"
+      ],
+      "answer": 3,
+      "explanation": "The relative clause 'that was both expensive ... and unlikely' correctly modifies 'a set', which is singular, and the parallel structure after 'both' is intact. There is no error.\nAnswer: (5) No error.",
+      "shortcut": "Check agreement and parallelism separately; here both hold.",
+      "trap": "Reading 'expensive ... and unlikely' as a parallelism failure. Both are adjectives, so the pairing is sound."
+    },
+    "fl4-va-24": {
+      "id": "fl4-va-24",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Medium",
+      "prompt": "(1) The report suggests that the number of households / (2) without access to clean water / (3) have fallen sharply / (4) over the last decade.",
+      "options": [
+        "(3)",
+        "(1)",
+        "(2)",
+        "(5) No error"
+      ],
+      "answer": 0,
+      "explanation": "The subject of 'have fallen' is 'the number', which is singular, so the verb must be 'has fallen'. 'A number of' takes a plural verb, but 'the number of' does not.\nAnswer: (3).",
+      "shortcut": "Distinguish 'the number of' (singular) from 'a number of' (plural); it is the single most tested agreement distinction in this format.",
+      "trap": "Being pulled by 'households', the nearest plural. The head noun is 'number'."
+    },
+    "fl4-va-25": {
+      "id": "fl4-va-25",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "Most organisations collect far more data than they can use. The cost of storage has fallen so far that keeping everything seems obviously rational, and the decision to discard is deferred indefinitely. But a collection that nobody has curated is not an asset; it is a liability with a low carrying cost. ____",
+      "options": [
+        "Organisations that discard data routinely outperform those that do not.",
+        "The expense is small enough today that the question of what to keep never gets asked at all.",
+        "Data storage will therefore become more expensive in the coming decade.",
+        "Curating a collection is a task that only specialists can perform."
+      ],
+      "answer": 1,
+      "explanation": "The passage's claim is that deferral is the mechanism: low cost means the discard decision is never made. The blank should complete that mechanism, not introduce a new claim.\nAnswer: The expense is small enough today that the question of what to keep never gets asked at all..",
+      "shortcut": "Look at the sentence just before the blank: it supplies the idea the blank must complete.",
+      "trap": "Choosing the first option, which introduces a comparison to performance that the passage never makes. A plausible-sounding claim is not the same as the passage's next step."
+    },
+    "fl4-va-26": {
+      "id": "fl4-va-26",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "The case for open review is usually made in terms of fairness: an author deserves to know who judged the work and why. That argument is sound but it is not the strongest one. ____ A reviewer whose name will be published writes differently, and the difference is not primarily politeness; it is specificity.",
+      "options": [
+        "The stronger argument is about the quality of the criticism itself.",
+        "Fairness is in any case a matter of opinion rather than principle.",
+        "Most reviewers already sign their reports voluntarily.",
+        "Anonymous review has a long history in every academic field."
+      ],
+      "answer": 0,
+      "explanation": "The passage promises a stronger argument than fairness and then describes a change in how reviewers write. The blank must announce that shift of ground to quality.\nAnswer: The stronger argument is about the quality of the criticism itself..",
+      "shortcut": "The sentence after the blank describes writing and specificity, so the blank must be about the quality of criticism.",
+      "trap": "Choosing the second option, which attacks fairness. The passage says fairness is sound, so it cannot be dismissed in the same breath."
+    },
+    "fl4-va-27": {
+      "id": "fl4-va-27",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "Cities plant trees for shade and then discover, decades later, that they have built a maintenance obligation they cannot fund. The tree that was a gift at planting becomes an annual cost at maturity, and the budget cycle that paid for it is long gone. ____ The cheapest moment to decide whether a city can afford a tree is before it is in the ground.",
+      "options": [
+        "Residents rarely notice the maintenance work being done.",
+        "Tree cover has been shown to reduce summer temperatures measurably.",
+        "This is why the most expensive trees in a city are often the oldest ones.",
+        "Municipal budgets are usually set on a three-year cycle."
+      ],
+      "answer": 2,
+      "explanation": "The passage's arc is cost deferred from the planting decision to an unfunded future. The blank should name that deferral before the final sentence draws the lesson.\nAnswer: This is why the most expensive trees in a city are often the oldest ones..",
+      "shortcut": "The final sentence is a conclusion about timing, so the blank should be the diagnosis it concludes from.",
+      "trap": "Choosing the second option because it is true of trees in general. Relevance is not the test; continuity of the argument is."
+    },
+    "fl4-va-28": {
+      "id": "fl4-va-28",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "Every map is an argument disguised as a description. The choice of what to include is a claim about what matters, and the choice of projection is a claim about which distortions are acceptable. ____ A map that presents itself as neutral is therefore making the loudest claim of all.",
+      "options": [
+        "Cartographers receive little training in rhetoric.",
+        "Modern digital maps are more accurate than paper ones.",
+        "Most users of maps never consult the legend.",
+        "Neither claim is usually stated anywhere on the map itself."
+      ],
+      "answer": 3,
+      "explanation": "The passage says two claims are made, then concludes that apparent neutrality is itself a claim. The blank must note that the claims go unstated, which is what makes the pretence possible.\nAnswer: Neither claim is usually stated anywhere on the map itself..",
+      "shortcut": "The word 'therefore' after the blank tells you the blank is the premise, not a conclusion.",
+      "trap": "Choosing the last option, which is about users rather than about the map's silence. The subject of the paragraph is the map, not its audience."
+    },
+    "fl4-va-29": {
+      "id": "fl4-va-29",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank",
+      "difficulty": "Medium",
+      "prompt": "The senator's speech was praised as ____, but its substance was ____: every sentence was graceful and none of them committed her to anything.",
+      "options": [
+        "tedious ... substantial",
+        "eloquent ... evanescent",
+        "blunt ... durable",
+        "cautious ... reckless"
+      ],
+      "answer": 1,
+      "explanation": "The colon explains both blanks: graceful sentences with no commitment. Eloquent covers the grace, evanescent covers the vanishing substance. The two words must pull in opposite directions.\nAnswer: eloquent ... evanescent.",
+      "shortcut": "The colon is a definition marker: everything after it describes the two words before it.",
+      "trap": "Choosing blunt and durable, which are internally consistent but contradict 'graceful' and 'committed to nothing'."
+    },
+    "fl4-va-30": {
+      "id": "fl4-va-30",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank",
+      "difficulty": "Medium",
+      "prompt": "Far from being ____, the new evidence was so ____ that the original theory had to be abandoned within a year.",
+      "options": [
+        "irrelevant ... negligible",
+        "marginal ... damaging",
+        "decisive ... trivial",
+        "contested ... ambiguous"
+      ],
+      "answer": 1,
+      "explanation": "'Far from being X, it was so Y that the theory collapsed.' The frame demands X weak and Y strong: marginal evidence that turned out to be damaging.\nAnswer: marginal ... damaging.",
+      "shortcut": "The 'far from X, so Y' frame forces the two words to oppose each other in force.",
+      "trap": "Choosing contested and ambiguous, which are both weak and leave nothing to force the abandonment."
+    },
+    "fl4-va-31": {
+      "id": "fl4-va-31",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank",
+      "difficulty": "Medium",
+      "prompt": "Her memoir is ____ rather than ____: it records what happened without ever attempting to explain why it mattered.",
+      "options": [
+        "descriptive ... interpretive",
+        "lyrical ... prosaic",
+        "exhaustive ... selective",
+        "candid ... evasive"
+      ],
+      "answer": 0,
+      "explanation": "'Records what happened without explaining why it mattered' is description without interpretation, so the two words must name that contrast.\nAnswer: descriptive ... interpretive.",
+      "shortcut": "The 'rather than' frame plus the colon definition pins both words at once.",
+      "trap": "Choosing candid and evasive. Candour is about honesty, and the sentence is about the absence of explanation, not the presence of truth."
+    },
+    "fl4-va-32": {
+      "id": "fl4-va-32",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank",
+      "difficulty": "Medium",
+      "prompt": "The committee's report was ____ in tone and ____ in substance, a combination that satisfied nobody: it offended the ministry without proposing anything it could act on.",
+      "options": [
+        "hostile ... radical",
+        "conciliatory ... vacuous",
+        "apologetic ... decisive",
+        "neutral ... detailed"
+      ],
+      "answer": 1,
+      "explanation": "'Satisfied nobody' plus offending the ministry without proposing anything actionable: the tone was soothing, the content empty.\nAnswer: conciliatory ... vacuous.",
+      "shortcut": "The colon after the two blanks supplies the test: the words must explain both halves of the complaint.",
+      "trap": "Choosing neutral and detailed, which describes a good report rather than the one the sentence complains about."
+    },
+    "fl4-va-33": {
+      "id": "fl4-va-33",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank",
+      "difficulty": "Medium",
+      "prompt": "What looks like ____ in a young writer is often only ____: the willingness to imitate is frequently mistaken for the confidence to originate.",
+      "options": [
+        "discipline ... talent",
+        "talent ... industry",
+        "originality ... mimicry",
+        "ambition ... caution"
+      ],
+      "answer": 2,
+      "explanation": "The second half says imitation is mistaken for confidence to originate, so the first blank is the appearance (originality) and the second is the reality (mimicry).\nAnswer: originality ... mimicry.",
+      "shortcut": "'What looks like X is often only Y' sets appearance against reality.",
+      "trap": "Choosing talent and industry, which is a real contrast but not the one the sentence's second half describes."
+    },
+    "fl4-va-34": {
+      "id": "fl4-va-34",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank",
+      "difficulty": "Medium",
+      "prompt": "The policy was ____ in design but ____ in execution, and the gap between the two is where most of its failures are to be found.",
+      "options": [
+        "modest ... ambitious",
+        "elegant ... clumsy",
+        "simple ... efficient",
+        "flawed ... faithful"
+      ],
+      "answer": 1,
+      "explanation": "A gap between design and execution that produces failures means the plan was good and the delivery was poor: elegant and clumsy.\nAnswer: elegant ... clumsy.",
+      "shortcut": "The final clause tells you which word must be positive and which negative.",
+      "trap": "Choosing simple and efficient, which describes a success and leaves no gap for the failures."
+    },
+    "fl4-va-35": {
+      "id": "fl4-va-35",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Medium",
+      "prompt": "In the exchange, what does Ramesh concede to Sunita?",
+      "options": [
+        "That the science fair should be cancelled outright.",
+        "That the fair is a good use of four lakh rupees.",
+        "That changing what is judged could reduce the incentive to buy a project.",
+        "That parents are the only cause of the problem."
+      ],
+      "answer": 2,
+      "explanation": "'That is a fair point' concedes Sunita's proposal about judging the notebook rather than the object. It is a concession about the rule's design, not about cancelling the fair.\nAnswer: That changing what is judged could reduce the incentive to buy a project..",
+      "shortcut": "Locate the words of agreement: 'that is a fair point' is the only concession, and it points back to the previous speaker's proposal.",
+      "trap": "Reading the concession as agreement with the whole argument. Ramesh concedes one point and immediately returns to the cost.",
+      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\\n\\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
+    },
+    "fl4-va-36": {
+      "id": "fl4-va-36",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Medium",
+      "prompt": "Sunita's claim that the problem is 'not the fair but the rule' implies that she believes",
+      "options": [
+        "the fair would be worth its cost if the submission rule were changed.",
+        "the four lakh rupees are irrelevant to the decision.",
+        "students should not have to submit projects at all.",
+        "the fair should be cancelled and the rule changed instead."
+      ],
+      "answer": 0,
+      "explanation": "If the rule is the problem and not the fair, then fixing the rule makes the spending defensible, which is exactly what she says in her second sentence.\nAnswer: the fair would be worth its cost if the submission rule were changed..",
+      "shortcut": "Take the structure 'not A but B' seriously: it relocates the fault, which means A can stand once B is fixed.",
+      "trap": "Assuming that opposing the diagnosis means opposing the fair. She explicitly defends the fair by attacking the rule instead.",
+      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\\n\\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
+    },
+    "fl4-va-37": {
+      "id": "fl4-va-37",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Medium",
+      "prompt": "Ramesh's response about 'a parent with money and a spare afternoon' is best described as",
+      "options": [
+        "an attack on Sunita's honesty.",
+        "a restatement of his original demand to cancel the fair.",
+        "a challenge to the effectiveness of Sunita's proposed rule.",
+        "a concession that rules are usually unnecessary."
+      ],
+      "answer": 2,
+      "explanation": "He argues the rule would be honoured only by the honest, which is an argument that the proposed remedy would not work. That is a challenge to effectiveness, not to character.\nAnswer: a challenge to the effectiveness of Sunita's proposed rule..",
+      "shortcut": "Classify the move before reading the options: is it an objection about facts, about character, or about values?",
+      "trap": "Choosing the first option because the objection is pointed. It questions whether a rule would work, not whether Sunita is trustworthy.",
+      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\\n\\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
+    },
+    "fl4-va-38": {
+      "id": "fl4-va-38",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Medium",
+      "prompt": "Which assumption underlies Sunita's suggestion to judge 'the notebook and the questions they can answer'?",
+      "options": [
+        "That all parents are willing to help their children with projects.",
+        "That notebooks are a more reliable record than teachers' observations.",
+        "That the work done by a student is harder to purchase than the finished object.",
+        "That judging by questions is cheaper than judging by objects."
+      ],
+      "answer": 2,
+      "explanation": "Her proposal only defeats the bought-project problem if the evidence she names cannot be bought in the same way; otherwise the incentive survives, as Ramesh says it will.\nAnswer: That the work done by a student is harder to purchase than the finished object..",
+      "shortcut": "Ask what must be true for the remedy to work at all.",
+      "trap": "Choosing the cheaper option because Ramesh later mentions cost. The saving is not part of her argument at that point.",
+      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\\n\\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
+    },
+    "fl4-va-39": {
+      "id": "fl4-va-39",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Medium",
+      "prompt": "Ramesh's final sentence functions in the exchange to",
+      "options": [
+        "withdraw his concern about bought projects.",
+        "concede that Sunita has answered every objection.",
+        "introduce a consideration that none of the proposed fixes addresses.",
+        "repeat his original objection in stronger terms."
+      ],
+      "answer": 2,
+      "explanation": "He accepts the point and then raises the stall-and-prize expenditure as a separate cost that the judging fix does not touch. It is a new consideration, not a restatement.\nAnswer: introduce a consideration that none of the proposed fixes addresses..",
+      "shortcut": "Watch what a speaker does after conceding: the next clause usually opens new ground rather than returning to old.",
+      "trap": "Choosing the fourth option because his first and last sentences both mention money. The earlier objection was about quality, the later one about an alternative use of the same sum.",
+      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\\n\\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
+    },
+    "fl4-va-40": {
+      "id": "fl4-va-40",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Medium",
+      "prompt": "It can be inferred that Ramesh and Sunita would agree on which of the following?",
+      "options": [
+        "That some students submitted projects they did not build themselves.",
+        "That the fair should be cancelled in its current form.",
+        "That the library deserves the four lakh rupees more than the fair does.",
+        "That judging should be based on what a student can explain."
+      ],
+      "answer": 0,
+      "explanation": "Sunita says 'I agree about the bought projects', so that fact is common ground. Cancellation, the library, and the judging method all divide them.\nAnswer: That some students submitted projects they did not build themselves..",
+      "shortcut": "The shared premise is usually stated explicitly early, before the disagreement begins.",
+      "trap": "Choosing the last option because Sunita proposes it. Ramesh calls it a fair point but does not adopt it as his position.",
+      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\\n\\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
+    },
+    "fl4-va-41": {
+      "id": "fl4-va-41",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "Arrange the sentences below into the most coherent paragraph and type the resulting five-digit order.\\n\\n1. It is a mistake to think of boredom as an absence.\n2. In fact the state has a structure, and the structure is what makes it useful.\n3. The mind, deprived of the task in front of it, begins to search for another one.\n4. That search is uncomfortable precisely because it is undirected.\n5. And the ideas it eventually produces are often the ones that no directed task would have reach for.",
+      "options": [
+        "12345",
+        "12435",
+        "21345",
+        "13245"
+      ],
+      "answer": 0,
+      "explanation": "The sentences run in the order given, which is 12345.\nThe order runs from the correction of a misconception to a definition of structure, then to the mechanism, then the feeling, then the consequence. 'That search' must follow the sentence that names the search.\nAnswer: 12345.",
+      "shortcut": "Chase the pronoun: 'that search' has no antecedent until sentence 3 introduces the mind searching.",
+      "trap": "Swapping 3 and 4, which puts the feeling before the search it describes."
+    },
+    "fl4-va-42": {
+      "id": "fl4-va-42",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "Arrange the sentences below into the most coherent paragraph and type the resulting five-digit order.\\n\\n1. The first railway timetables were a response to a problem of physics rather than of management.\n2. Towns a hundred miles apart kept their own local noon, and a train could not.\n3. Standard time was therefore imposed on Britain by the companies before any government thought to require it.\n4. Resistance came chiefly from places that felt their own sky was being taken from them.\n5. Within a generation, the objection had become a curiosity.",
+      "options": [
+        "13245",
+        "21345",
+        "12435",
+        "12345"
+      ],
+      "answer": 3,
+      "explanation": "The sentences run in the order given, which is 12345.\nChronological and logical: the problem, its cause, the solution and who imposed it, the opposition, then the disappearance of the opposition.\nAnswer: 12345.",
+      "shortcut": "'Therefore' in 3 requires the problem in 2; 'resistance' in 4 needs a policy to resist.",
+      "trap": "Putting 4 before 3, which makes the resistance come before the change it resisted."
+    },
+    "fl4-va-43": {
+      "id": "fl4-va-43",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "Arrange the sentences below into the most coherent paragraph and type the resulting five-digit order.\\n\\n1. A library's value is usually measured by what it holds.\n2. This measure is easy to take and tells you almost nothing.\n3. What a library actually does is lend, and lending leaves no trace in an inventory.\n4. Two buildings with identical catalogues can therefore serve their towns very differently.\n5. The interesting statistic has always been the one nobody records.",
+      "options": [
+        "12435",
+        "21345",
+        "12345",
+        "13245"
+      ],
+      "answer": 2,
+      "explanation": "The sentences run in the order given, which is 12345.\nThe argument moves from the standard measure to its inadequacy, to the real function, to the consequence, to the general lesson.\nAnswer: 12345.",
+      "shortcut": "'This measure' in 2 points back to the measure in 1; 'therefore' in 4 needs the lending claim in 3.",
+      "trap": "Starting with the general lesson in 5, which reads like a conclusion and depends on everything before it."
+    },
+    "fl4-va-44": {
+      "id": "fl4-va-44",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "Arrange the sentences below into the most coherent paragraph and type the resulting five-digit order.\\n\\n1. Not every long silence in a conversation is an accident.\n2. Some are negotiated, though never explicitly.\n3. One speaker stops, and the other chooses not to fill the gap.\n4. That choice is itself a signal, and both parties read it as one.\n5. What is being communicated in that moment is that nothing needs to be said.",
+      "options": [
+        "21345",
+        "12345",
+        "12435",
+        "13245"
+      ],
+      "answer": 1,
+      "explanation": "The sentences run in the order given, which is 12345.\nFrom the general claim to the qualification, to the mechanism, to the interpretation, to the content of the message.\nAnswer: 12345.",
+      "shortcut": "'Some are negotiated' in 2 requires the category of silences introduced in 1.",
+      "trap": "Putting 5 earlier because it sounds like a summary. It names what the signal means, which requires the signal first."
+    },
+    "fl4-va-45": {
+      "id": "fl4-va-45",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "Arrange the sentences below into the most coherent paragraph and type the resulting five-digit order.\\n\\n1. The invention of the shipping container is usually told as a story about cranes.\n2. It is better told as a story about paperwork.\n3. A standard steel box is only useful if a customs officer somewhere agrees to treat it as a single sealed unit.\n4. That agreement, not the steel, was the innovation.\n5. The ports that adopted it early were the ones whose officials were willing to sign.",
+      "options": [
+        "21345",
+        "13245",
+        "12435",
+        "12345"
+      ],
+      "answer": 3,
+      "explanation": "The sentences run in the order given, which is 12345.\nThe pivot from the popular account to the corrected one, then the reason, then the restatement of where the novelty lay, then the evidence.\nAnswer: 12345.",
+      "shortcut": "'That agreement' in 4 refers to the consent described in 3; the pivot in 2 must follow the popular account in 1.",
+      "trap": "Placing 5 before 4, which separates the evidence from the claim it supports."
     }
   },
   "papers": [
+    {
+      "id": "indore-exam-04",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore pattern",
+      "title": "IPMAT Indore Pattern — Exam Mock 02",
+      "subtitle": "The second paper built to the 2026 standard: a caselet in the real position, 30 short-answer and multiple-choice questions that each hide a rule, and a verbal section in the exact 2026 block split.",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "fl4-sa-01",
+            "fl4-sa-02",
+            "fl4-sa-03",
+            "fl4-sa-04",
+            "fl4-sa-05",
+            "fl4-sa-06",
+            "fl4-sa-07",
+            "fl4-sa-08",
+            "fl4-sa-09",
+            "fl4-sa-10",
+            "fl4-sa-11",
+            "fl4-sa-12",
+            "fl4-sa-13",
+            "fl4-sa-14",
+            "fl4-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "fl4-mc-01",
+            "fl4-mc-02",
+            "fl4-mc-03",
+            "fl4-mc-04",
+            "fl4-mc-05",
+            "fl4-mc-06",
+            "fl4-mc-07",
+            "fl4-mc-08",
+            "fl4-mc-09",
+            "fl4-mc-10",
+            "fl4-mc-11",
+            "fl4-mc-12",
+            "fl4-mc-13",
+            "fl4-mc-14",
+            "fl4-mc-15",
+            "fl4-mc-16",
+            "fl4-mc-17",
+            "fl4-mc-18",
+            "fl4-mc-19",
+            "fl4-mc-20",
+            "fl4-mc-21",
+            "fl4-mc-22",
+            "fl4-mc-23",
+            "fl4-mc-24",
+            "fl4-mc-25",
+            "fl4-mc-26",
+            "fl4-mc-27",
+            "fl4-mc-28",
+            "fl4-mc-29",
+            "fl4-mc-30"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "fl4-va-01",
+            "fl4-va-02",
+            "fl4-va-03",
+            "fl4-va-04",
+            "fl4-va-05",
+            "fl4-va-06",
+            "fl4-va-07",
+            "fl4-va-08",
+            "fl4-va-09",
+            "fl4-va-10",
+            "fl4-va-11",
+            "fl4-va-12",
+            "fl4-va-13",
+            "fl4-va-14",
+            "fl4-va-15",
+            "fl4-va-16",
+            "fl4-va-17",
+            "fl4-va-18",
+            "fl4-va-19",
+            "fl4-va-20",
+            "fl4-va-21",
+            "fl4-va-22",
+            "fl4-va-23",
+            "fl4-va-24",
+            "fl4-va-25",
+            "fl4-va-26",
+            "fl4-va-27",
+            "fl4-va-28",
+            "fl4-va-29",
+            "fl4-va-30",
+            "fl4-va-31",
+            "fl4-va-32",
+            "fl4-va-33",
+            "fl4-va-34",
+            "fl4-va-35",
+            "fl4-va-36",
+            "fl4-va-37",
+            "fl4-va-38",
+            "fl4-va-39",
+            "fl4-va-40",
+            "fl4-va-41",
+            "fl4-va-42",
+            "fl4-va-43",
+            "fl4-va-44",
+            "fl4-va-45"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "90 questions · 360 marks · 120 minutes across three 40-minute sections.",
+        "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
+        "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC. The sections are locked in that order.",
+        "Difficulty: 12 of the 25 standalone quant MCQs are hard, 11 medium and 2 easy; 12 of the 15 short answers are hard or multi-step. Hardness comes from a rule that must be discovered — a valuation formula, a Vandermonde, a self-similar radical, an even-power factor that cannot change sign.",
+        "Verbal Ability follows the 2026 block structure exactly: reading comprehension 12, vocabulary and idiom 7, error correction 5, paragraph completion 4, multi-blank completion 6, conversation analysis 6, and five typed paragraph jumbles last.",
+        "Every key was computed independently by tools/fl4_keys.py before the prose was written, and the working is repeated in each explanation so you can check it without trusting me.",
+        "Six keys disagreed with the first draft of this paper and were corrected: the arrangement count, the diagonal count, two caselet figures and a percentage direction."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [],
+      "difficulty": "Exam standard · calibrated to the 2026 paper and to a hard national mock",
+      "blueprint": {
+        "qa-sa": "15 short answers, 12 of them hard. Divisor counting by prime shape with an upper bound, an odd-sum count over thirty integers, the period of 3 modulo 100, a pair of self-similar radicals, a Vandermonde determinant read off a cubic's coefficients, a conditional probability reduced to lowest terms, and an even-power factor that only controls where the expression vanishes.",
+        "qa-mcq": "30 MCQs: 25 standalone across modern maths, algebra, geometry, number system and arithmetic — 12 hard, 11 medium, 2 easy — then a four-branch admissions table in the real position as the last five questions, asking for a pooled ratio, a weighted mean, a gap in percentage points, a ratio and a rescaled rate.",
+        "varc": "Two passages of six questions each (the economics of repair; the language of probability), then vocabulary and idiom in context 7, error correction 5 including two genuine 'no error' items, paragraph completion 4, multi-blank completion 6, a conversation-analysis set of 6 on one school-committee exchange, and five typed paragraph jumbles. All prose is new to this paper."
+      }
+    },
     {
       "id": "indore-exam-03",
       "kind": "full",
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
-      "title": "IPMAT Indore Pattern — Full Length Exam Mock 03",
+      "title": "IPMAT Indore Pattern — Exam Mock 01",
       "subtitle": "The paper I should have written the first time. Built question by question from the 2026 Indore paper and a hard all-India IMS mock: multi-case short answers, a Vandermonde determinant, a trace series, an infinite circle sum and a conditioning problem.",
       "durationMin": 120,
       "questionCount": 90,

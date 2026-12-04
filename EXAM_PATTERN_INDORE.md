@@ -77,7 +77,9 @@ Do not build it as the hardest part of the paper.
 
 ## 6. Where each paper stands
 
-- **Paper 03 (`indore-exam-03`)** — built from this analysis. Reference standard.
+- **Exam Mock 02 (`indore-exam-04`)** — the second paper built to this standard. Same
+  block split, six keys corrected against an independent script before shipping.
+- **Exam Mock 01 (`indore-exam-03`)** — the first paper built from this analysis.
 - **Starters 01–02 (`indore-exam-01/02`)** — single-step items, below the real paper,
   kept for interface and timing practice.
 - **Foundation 01–04 (`indore-01` … `indore-mixed-01`)** — original generation, written

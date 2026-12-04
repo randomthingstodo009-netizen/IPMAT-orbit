@@ -20,8 +20,9 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "papers"
 
 PAPERS = {
-    # The exam-standard paper first: it is the one worth printing and sitting.
-    "indore-exam-03": ("ipmat-indore-exam-03", "Exam Mock 03"),
+    # The exam-standard papers first, newest first: they are the ones worth printing.
+    "indore-exam-04": ("ipmat-indore-exam-04", "Exam Mock 02"),
+    "indore-exam-03": ("ipmat-indore-exam-03", "Exam Mock 01"),
     "indore-exam-01": ("ipmat-indore-mock-01", "Starter Mock 01"),
     "indore-exam-02": ("ipmat-indore-mock-02", "Starter Mock 02"),
 }
