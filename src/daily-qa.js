@@ -87,15 +87,38 @@
     return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
   }
 
-  // Day 1 is the first day the student opened the course. The record is shared
-  // with Daily VARC, so state.startedOn may already be set by the VARC track —
-  // which is the point: both courses stay in step.
+  // ------------------------------------------------------------------ the day
+  // The day number follows the student's work, not the wall clock. Day 1 stays
+  // day 1 until its set is finished; the next day unlocks the moment you
+  // complete one, and a missed day is simply still there tomorrow. A calendar
+  // cursor punished anyone who skipped a day and rewarded leaving the tab open.
+  // It is also personalised per account, because progress is per account.
+  function isDayDone(day) {
+    var rec = state.days[String(day)];
+    if (!rec || !rec.tracks) return false;
+    var keys = Object.keys(rec.tracks);
+    for (var i = 0; i < keys.length; i++) {
+      var t = rec.tracks[keys[i]];
+      if (t && (t.answered || 0) > 0) return true;
+    }
+    return false;
+  }
+
+  // The first day that has not been finished. Clamped so a student who has
+  // done everything rests on the last day rather than asking for a day 61.
   function currentDay() {
-    if (!state.startedOn) return 1;
-    var a = new Date(state.startedOn + 'T00:00:00');
-    var b = new Date(todayKey() + 'T00:00:00');
-    var diff = Math.round((b - a) / 86400000);
-    return Math.max(1, Math.min(DATA.days.length, 1 + Math.max(0, diff)));
+    var total = DATA.days.length;
+    for (var d = 1; d <= total; d++) {
+      if (!isDayDone(d)) return d;
+    }
+    return total;
+  }
+
+  function lastCompletedDay() {
+    for (var d = currentDay() - 1; d >= 1; d--) {
+      if (isDayDone(d)) return d;
+    }
+    return 0;
   }
 
   function dayFor(day) { return DATA.days[day - 1] || DATA.days[0]; }
@@ -132,12 +155,14 @@
   }
 
   // The streak counts consecutive calendar days with at least one answer.
+  // Consecutive FINISHED days counting back from the most recent one. It used
+  // to start at currentDay(), which is now the first unfinished day — so it
+  // always counted zero. The streak is about work done, which is exactly what
+  // this change made the day number mean.
   function streak() {
-    var day = currentDay();
     var count = 0;
-    for (var d = day; d >= 1; d--) {
-      var rec = trackRecord(d);
-      if (!rec || !rec.answered) break;
+    for (var d = lastCompletedDay(); d >= 1; d--) {
+      if (!isDayDone(d)) break;
       count++;
     }
     return count;
@@ -175,6 +200,10 @@
       return n + ((rec.tracks[k] && rec.tracks[k].correct) || 0);
     }, 0);
     rec.taught = true;
+    // The date is recorded here, not derived later. The day number no longer
+    // tracks the calendar, so "day 3" could have been finished in week 4;
+    // anything that wants the real date must read this.
+    if (!rec.doneOn) rec.doneOn = todayKey();
     state.days[String(day)] = rec;
     save(state);
   }
@@ -182,7 +211,9 @@
   // ------------------------------------------------------------ dashboard
   function renderDash(root, opts) {
     opts = opts || {};
-    var day = currentDay();
+    // A specific day can be asked for, so the open/finished rows below can
+    // bring the student back to a day that is not the current one.
+    var day = opts.day || currentDay();
     var lesson = dayFor(day);
     var rec = trackRecord(day);
     var stats = courseStats();
@@ -192,7 +223,7 @@
 
     var head = el('div', 'dv-head');
     head.append(el('p', 'dv-eyebrow', 'DAILY QA · DAY ' + day));
-    head.append(el('h3', 'dv-title', rec ? 'Today is done' : 'Today’s four questions'));
+    head.append(el('h3', 'dv-title', isDayDone(day) ? 'Day ' + day + ' is done' : 'Day ' + day + ' · four questions'));
     head.append(el('p', 'dv-sub', rec
       ? 'You scored ' + rec.correct + ' of ' + rec.answered + ' today. Sit it again if you want a better score, or move on — the next day is waiting.'
       : 'Four questions from three topics, about twelve minutes. No negative marking, so attempt all of them.'));
@@ -214,7 +245,7 @@
     // What today actually covers, so the student knows before starting.
     var card = el('div', 'dv-card');
     var top = el('div', 'dv-card-top');
-    top.append(el('span', 'dv-badge', 'TODAY’S MIX'));
+    top.append(el('span', 'dv-badge', 'THIS DAY’S MIX'));
     lesson.topics.forEach(function (t) { top.append(el('span', 'dv-pos-pill', t)); });
     card.append(top);
     card.append(el('p', 'dv-meaning', lesson.note));
@@ -222,7 +253,7 @@
       + DATA.minutesPerDay + ' minutes · one topic at a time'));
 
     var actions = el('div', 'dv-actions');
-    actions.append(button(rec ? 'Sit it again →' : 'Start today’s set →', 'solid-button', function () {
+    actions.append(button(rec ? 'Sit it again →' : 'Start day ' + day + ' →', 'solid-button', function () {
       markStarted();
       if (opts.onStart) opts.onStart(day);
     }));
@@ -234,17 +265,50 @@
     card.append(actions);
     root.append(card);
 
-    // The days already behind us, newest first, so a missed day is one tap away.
-    var back = [];
-    for (var d = day - 1; d >= 1 && back.length < 7; d--) {
-      var r = trackRecord(d);
-      if (!r) continue;
-      back.push('Day ' + d + ' ' + r.correct + '/' + r.answered);
+    // Every day is always reachable, because the day number follows work done
+    // rather than the calendar: skip a day and it stays open above you. This
+    // is also how a student finishes a day they left half-done.
+    var open = [];
+    for (var d = 1; d <= DATA.days.length; d++) {
+      if (isDayDone(d)) continue;
+      open.push(d);
+      if (open.length >= 6) break;
     }
-    if (back.length) {
+    if (open.length > 1) {
+      var next = el('div', 'dv-head');
+      next.append(el('p', 'dv-list-title', 'OPEN DAYS'));
+      var row = el('div', 'dv-actions');
+      open.forEach(function (d) {
+        var r = trackRecord(d);
+        var label = 'Day ' + d + (r && r.answered ? ' · ' + r.correct + '/' + r.answered : '');
+        row.append(button(label, 'secondary-button', function () {
+          markStarted();
+          if (opts.onStart) opts.onStart(d);
+        }));
+      });
+      next.append(row);
+      root.append(next);
+    }
+
+    // Days already finished, newest first. They stay reopenable: a student may
+    // want to see where they lost marks, or sit the set again for a better one.
+    var done = [];
+    for (var b = DATA.days.length; b >= 1 && done.length < 6; b--) {
+      if (!isDayDone(b)) continue;
+      done.push(b);
+    }
+    if (done.length) {
       var recent = el('div', 'dv-head');
-      recent.append(el('p', 'dv-list-title', 'RECENT DAYS'));
-      recent.append(el('p', 'dv-sub', back.join(' · ')));
+      recent.append(el('p', 'dv-list-title', 'FINISHED DAYS'));
+      var doneRow = el('div', 'dv-actions');
+      done.forEach(function (b) {
+        var rec2 = trackRecord(b);
+        doneRow.append(button('Day ' + b + ' · ' + rec2.correct + '/' + rec2.answered,
+          'secondary-button', function () {
+            if (opts.onPickDay) opts.onPickDay(b);
+          }));
+      });
+      recent.append(doneRow);
       root.append(recent);
     }
 
@@ -346,7 +410,7 @@
           : 'Below half. That is fine on a first pass: the explanation is where the topic gets taught.'));
 
       var actions = el('div', 'dv-actions');
-      actions.append(button('Back to today →', 'solid-button', onExit));
+      actions.append(button('Back to the days →', 'solid-button', onExit));
       actions.append(button('Sit it again', 'secondary-button', function () {
         root.replaceChildren();
         renderDay(root, day, onExit);

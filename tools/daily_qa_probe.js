@@ -168,7 +168,7 @@ const buttonByText = (root, re) => [...root.querySelectorAll('button')].find((b)
   check('today’s topics are shown before starting', topicsShown, lesson.topics.join(', '));
 
   // ---- sit the whole set ----------------------------------------------- //
-  const start = buttonByText(body(), /Start today’s set|Sit it again/i);
+  const start = buttonByText(body(), /Start day |Sit it again/i);
   check('start button present', !!start, start ? text(start) : 'none');
   click(start);
   await wait(30);
@@ -198,13 +198,31 @@ const buttonByText = (root, re) => [...root.querySelectorAll('button')].find((b)
   check('result screen shows the score', new RegExp(`${total} / ${total}`).test(doneText), doneText.slice(0, 100));
 
   // ---- progress is remembered ------------------------------------------ //
-  const back = buttonByText(body(), /Back to today/i);
+  const back = buttonByText(body(), /Back to the days/i);
   check('back-to-today button present', !!back);
   click(back);
   await wait(30);
   const afterText = text(body());
-  check('day is marked done after the set', /Today is done/i.test(afterText), afterText.slice(0, 120));
-  check('streak is now at least one day', /1 day|2 days|3 days/i.test(afterText));
+
+  // THE POINT OF THIS CHANGE: the day number follows work done, not the clock.
+  // Finishing day 1 must unlock day 2 immediately, on the same calendar day.
+  const nowDay = window.__orbitDailyQa.currentDay();
+  check('finishing a day unlocks the next one straight away', nowDay === 2,
+    'currentDay=' + nowDay);
+  check('the dashboard now shows day 2', /DAY 2/.test(afterText), afterText.slice(0, 100));
+  // Day 1 is finished, so it must not appear in the OPEN DAYS row. (Checking
+  // the row itself, not the whole screen: "Day 1" also appears in RECENT DAYS,
+  // which is correct and is how a student reviews it.)
+  const openRow = [...document.querySelectorAll('#content-dialog .dv-head')]
+    .find((h) => /OPEN DAYS/.test(h.textContent));
+  const openText = openRow ? text(openRow) : '';
+  check('day 1 is no longer offered as open', !/Day 1\b/.test(openText), openText || 'no open row');
+
+  // And the day that was finished is still readable, with the real date on it.
+  const saved = JSON.parse(window.localStorage.getItem('orbit.daily.varc') || '{}');
+  check('the finished day records the calendar date it was done',
+    !!(saved.days && saved.days['1'] && saved.days['1'].doneOn), JSON.stringify(saved.days && saved.days['1'] && saved.days['1'].doneOn));
+  check('streak is now at least one day', /1 day|2 days|3 days/i.test(afterText), afterText.slice(0,120));
 
   const stored = window.localStorage.getItem('orbit.daily.varc');
   check('progress written to the daily record', !!stored && /"qa"/.test(stored), String(stored && stored.length));

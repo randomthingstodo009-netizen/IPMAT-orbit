@@ -341,7 +341,7 @@
 
     const dash = () => {
       daily.stop();
-      headed('DAILY / VARC', 'Word & idiom practice', 'Pick today’s track. Each one teaches first, then asks.');
+      headed('DAILY / VARC', 'Word & idiom practice', 'Pick a track. Each one teaches first, then asks.');
       // signing in or out swaps whose progress is current; the daily module
       // calls this so the screen on show is redrawn from the new account
       window.__orbitDailyRedraw = dash;
@@ -355,6 +355,28 @@
           const meta = TITLES[track] || TITLES.vocabulary;
           headed('DAILY / VARC / ' + meta[0].toUpperCase(), 'Day ' + day + ' · ' + meta[0], meta[1]);
           daily.renderTrack(shell, day, track, dash);
+        },
+        // Opened from the OPEN DAYS row: a day that is still unfinished, so
+        // the student can go back and finish a track they skipped.
+        onPickDay(day) {
+          const accounts = window.ORBIT_ACCOUNTS;
+          if (accounts && !accounts.allowAttempt('daily', 'pick' + day, 'Day ' + day)) return;
+          headed('DAILY / VARC / DAY ' + day, 'Day ' + day, 'Pick a track from this day.');
+          daily.renderDash(shell, {
+            showBack: false,
+            day: day,
+            onStart(day2, track2) {
+              const meta2 = TITLES[track2] || TITLES.vocabulary;
+              headed('DAILY / VARC / ' + meta2[0].toUpperCase(), 'Day ' + day2 + ' · ' + meta2[0], meta2[1]);
+              daily.renderTrack(shell, day2, track2, dash);
+            },
+            onList(day2, track2) {
+              const meta2 = TITLES[track2] || TITLES.vocabulary;
+              headed('DAILY / VARC / ' + meta2[0].toUpperCase(), 'Day ' + day2 + ' · study sheet', meta2[1]);
+              daily.renderList(shell, day2, track2, dash);
+            },
+            onPickDay() {}
+          });
         },
         onList(day, track) {
           const meta = TITLES[track] || TITLES.vocabulary;
@@ -401,6 +423,23 @@
           headed('DAILY / QA / DAY ' + day, 'Day ' + day + ' · four questions',
             'Attempt all four. The explanation appears after each answer, right or wrong.');
           qa.renderDay(shell, day, dash);
+        },
+        // Back to a day that is not the current one, from either the open or
+        // the finished list.
+        onPickDay(day) {
+          headed('DAILY / QA / DAY ' + day, 'Day ' + day, 'Four questions from this day.');
+          qa.renderDash(shell, {
+            day: day,
+            onStart(day2) {
+              const accounts = window.ORBIT_ACCOUNTS;
+              if (accounts && !accounts.allowAttempt('daily', 'day' + day2 + '-qa', 'QA daily set')) return;
+              headed('DAILY / QA / DAY ' + day2, 'Day ' + day2 + ' · four questions',
+                'Attempt all four. The explanation appears after each answer, right or wrong.');
+              qa.renderDay(shell, day2, dash);
+            },
+            onReview(day2) { qa.renderDay(shell, day2, dash); },
+            onPickDay(day3) { dash(); }
+          });
         },
         onReview(day) { headed('DAILY / QA / DAY ' + day, 'Day ' + day, 'Review what you missed.'); qa.renderDay(shell, day, dash); },
         onBack() {

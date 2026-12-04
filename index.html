@@ -87786,15 +87786,38 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
     return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
   }
 
-  // Day 1 is the first day the student opened the course. The record is shared
-  // with Daily VARC, so state.startedOn may already be set by the VARC track —
-  // which is the point: both courses stay in step.
+  // ------------------------------------------------------------------ the day
+  // The day number follows the student's work, not the wall clock. Day 1 stays
+  // day 1 until its set is finished; the next day unlocks the moment you
+  // complete one, and a missed day is simply still there tomorrow. A calendar
+  // cursor punished anyone who skipped a day and rewarded leaving the tab open.
+  // It is also personalised per account, because progress is per account.
+  function isDayDone(day) {
+    var rec = state.days[String(day)];
+    if (!rec || !rec.tracks) return false;
+    var keys = Object.keys(rec.tracks);
+    for (var i = 0; i < keys.length; i++) {
+      var t = rec.tracks[keys[i]];
+      if (t && (t.answered || 0) > 0) return true;
+    }
+    return false;
+  }
+
+  // The first day that has not been finished. Clamped so a student who has
+  // done everything rests on the last day rather than asking for a day 61.
   function currentDay() {
-    if (!state.startedOn) return 1;
-    var a = new Date(state.startedOn + 'T00:00:00');
-    var b = new Date(todayKey() + 'T00:00:00');
-    var diff = Math.round((b - a) / 86400000);
-    return Math.max(1, Math.min(DATA.days.length, 1 + Math.max(0, diff)));
+    var total = DATA.days.length;
+    for (var d = 1; d <= total; d++) {
+      if (!isDayDone(d)) return d;
+    }
+    return total;
+  }
+
+  function lastCompletedDay() {
+    for (var d = currentDay() - 1; d >= 1; d--) {
+      if (isDayDone(d)) return d;
+    }
+    return 0;
   }
 
   function dayFor(day) { return DATA.days[day - 1] || DATA.days[0]; }
@@ -87831,12 +87854,14 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
   }
 
   // The streak counts consecutive calendar days with at least one answer.
+  // Consecutive FINISHED days counting back from the most recent one. It used
+  // to start at currentDay(), which is now the first unfinished day — so it
+  // always counted zero. The streak is about work done, which is exactly what
+  // this change made the day number mean.
   function streak() {
-    var day = currentDay();
     var count = 0;
-    for (var d = day; d >= 1; d--) {
-      var rec = trackRecord(d);
-      if (!rec || !rec.answered) break;
+    for (var d = lastCompletedDay(); d >= 1; d--) {
+      if (!isDayDone(d)) break;
       count++;
     }
     return count;
@@ -87874,6 +87899,10 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
       return n + ((rec.tracks[k] && rec.tracks[k].correct) || 0);
     }, 0);
     rec.taught = true;
+    // The date is recorded here, not derived later. The day number no longer
+    // tracks the calendar, so "day 3" could have been finished in week 4;
+    // anything that wants the real date must read this.
+    if (!rec.doneOn) rec.doneOn = todayKey();
     state.days[String(day)] = rec;
     save(state);
   }
@@ -87881,7 +87910,9 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
   // ------------------------------------------------------------ dashboard
   function renderDash(root, opts) {
     opts = opts || {};
-    var day = currentDay();
+    // A specific day can be asked for, so the open/finished rows below can
+    // bring the student back to a day that is not the current one.
+    var day = opts.day || currentDay();
     var lesson = dayFor(day);
     var rec = trackRecord(day);
     var stats = courseStats();
@@ -87891,7 +87922,7 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
 
     var head = el('div', 'dv-head');
     head.append(el('p', 'dv-eyebrow', 'DAILY QA · DAY ' + day));
-    head.append(el('h3', 'dv-title', rec ? 'Today is done' : 'Today’s four questions'));
+    head.append(el('h3', 'dv-title', isDayDone(day) ? 'Day ' + day + ' is done' : 'Day ' + day + ' · four questions'));
     head.append(el('p', 'dv-sub', rec
       ? 'You scored ' + rec.correct + ' of ' + rec.answered + ' today. Sit it again if you want a better score, or move on — the next day is waiting.'
       : 'Four questions from three topics, about twelve minutes. No negative marking, so attempt all of them.'));
@@ -87913,7 +87944,7 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
     // What today actually covers, so the student knows before starting.
     var card = el('div', 'dv-card');
     var top = el('div', 'dv-card-top');
-    top.append(el('span', 'dv-badge', 'TODAY’S MIX'));
+    top.append(el('span', 'dv-badge', 'THIS DAY’S MIX'));
     lesson.topics.forEach(function (t) { top.append(el('span', 'dv-pos-pill', t)); });
     card.append(top);
     card.append(el('p', 'dv-meaning', lesson.note));
@@ -87921,7 +87952,7 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
       + DATA.minutesPerDay + ' minutes · one topic at a time'));
 
     var actions = el('div', 'dv-actions');
-    actions.append(button(rec ? 'Sit it again →' : 'Start today’s set →', 'solid-button', function () {
+    actions.append(button(rec ? 'Sit it again →' : 'Start day ' + day + ' →', 'solid-button', function () {
       markStarted();
       if (opts.onStart) opts.onStart(day);
     }));
@@ -87933,17 +87964,50 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
     card.append(actions);
     root.append(card);
 
-    // The days already behind us, newest first, so a missed day is one tap away.
-    var back = [];
-    for (var d = day - 1; d >= 1 && back.length < 7; d--) {
-      var r = trackRecord(d);
-      if (!r) continue;
-      back.push('Day ' + d + ' ' + r.correct + '/' + r.answered);
+    // Every day is always reachable, because the day number follows work done
+    // rather than the calendar: skip a day and it stays open above you. This
+    // is also how a student finishes a day they left half-done.
+    var open = [];
+    for (var d = 1; d <= DATA.days.length; d++) {
+      if (isDayDone(d)) continue;
+      open.push(d);
+      if (open.length >= 6) break;
     }
-    if (back.length) {
+    if (open.length > 1) {
+      var next = el('div', 'dv-head');
+      next.append(el('p', 'dv-list-title', 'OPEN DAYS'));
+      var row = el('div', 'dv-actions');
+      open.forEach(function (d) {
+        var r = trackRecord(d);
+        var label = 'Day ' + d + (r && r.answered ? ' · ' + r.correct + '/' + r.answered : '');
+        row.append(button(label, 'secondary-button', function () {
+          markStarted();
+          if (opts.onStart) opts.onStart(d);
+        }));
+      });
+      next.append(row);
+      root.append(next);
+    }
+
+    // Days already finished, newest first. They stay reopenable: a student may
+    // want to see where they lost marks, or sit the set again for a better one.
+    var done = [];
+    for (var b = DATA.days.length; b >= 1 && done.length < 6; b--) {
+      if (!isDayDone(b)) continue;
+      done.push(b);
+    }
+    if (done.length) {
       var recent = el('div', 'dv-head');
-      recent.append(el('p', 'dv-list-title', 'RECENT DAYS'));
-      recent.append(el('p', 'dv-sub', back.join(' · ')));
+      recent.append(el('p', 'dv-list-title', 'FINISHED DAYS'));
+      var doneRow = el('div', 'dv-actions');
+      done.forEach(function (b) {
+        var rec2 = trackRecord(b);
+        doneRow.append(button('Day ' + b + ' · ' + rec2.correct + '/' + rec2.answered,
+          'secondary-button', function () {
+            if (opts.onPickDay) opts.onPickDay(b);
+          }));
+      });
+      recent.append(doneRow);
       root.append(recent);
     }
 
@@ -88045,7 +88109,7 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
           : 'Below half. That is fine on a first pass: the explanation is where the topic gets taught.'));
 
       var actions = el('div', 'dv-actions');
-      actions.append(button('Back to today →', 'solid-button', onExit));
+      actions.append(button('Back to the days →', 'solid-button', onExit));
       actions.append(button('Sit it again', 'secondary-button', function () {
         root.replaceChildren();
         renderDay(root, day, onExit);
@@ -88183,15 +88247,38 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
     return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
   }
 
-  // Day 1 is the first day the student opens the course. After that the day
-  // number advances with the calendar, so "Day 9" always means "your ninth
-  // day", and a missed day simply stays available.
+  // The day number follows work done, not the calendar. Day 1 stays open until
+  // the student finishes one of its tracks; the next day unlocks then, and a
+  // skipped day is still waiting rather than lost. A calendar cursor punished
+  // anyone who missed a Tuesday and rewarded leaving the tab open overnight.
+  //
+  // VARC has three tracks and they are meant to be independent, so a day
+  // counts as done when ANY one track on it is finished. The other two stay
+  // reachable through the previous-days list and the study sheet.
+  function isDayDone(day) {
+    var rec = state.days[String(day)];
+    if (!rec || !rec.tracks) return false;
+    var keys = TRACKS.map(function (t) { return t.id; });
+    for (var i = 0; i < keys.length; i++) {
+      var t = rec.tracks[keys[i]];
+      if (t && (t.answered || 0) > 0) return true;
+    }
+    return false;
+  }
+
   function currentDay() {
-    if (!state.startedOn) return 1;
-    var a = new Date(state.startedOn + 'T00:00:00');
-    var b = new Date(todayKey() + 'T00:00:00');
-    var diff = Math.round((b - a) / 86400000);
-    return Math.max(1, Math.min(DATA.lessons.length, 1 + Math.max(0, diff)));
+    var total = DATA.lessons.length;
+    for (var d = 1; d <= total; d++) {
+      if (!isDayDone(d)) return d;
+    }
+    return total;
+  }
+
+  function lastCompletedDay() {
+    for (var d = currentDay() - 1; d >= 1; d--) {
+      if (isDayDone(d)) return d;
+    }
+    return 0;
   }
 
   function lessonFor(day) {
@@ -88363,7 +88450,9 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
   // ---------------------------------------------------------------- dashboard
   function renderDash(root, opts) {
     opts = opts || {};
-    var day = currentDay();
+    // A specific day can be asked for: the FINISHED DAYS and OPEN DAYS rows
+    // are how a student returns to a day that is not the current one.
+    var day = opts.day || currentDay();
     var lesson = lessonFor(day);
     var record = dayRecord(day);
 
@@ -88371,7 +88460,7 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
 
     var head = el('div', 'dv-head');
     head.append(el('p', 'dv-eyebrow', 'DAILY VARC · DAY ' + day));
-    head.append(el('h3', 'dv-title', 'Pick today’s track'));
+    head.append(el('h3', 'dv-title', 'Pick a track to finish day ' + day));
     var done = TRACKS.filter(function (t) { return trackRecord(day, t.id); }).length;
     head.append(el('p', 'dv-sub', done
       ? done + ' of 3 done today. Each track teaches its own material and then tests it — sit whichever one you want.'
@@ -88410,6 +88499,45 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
       grid.append(card);
     });
     root.append(grid);
+
+    // Days are no longer time-limited, so show every day still open. Without
+    // this, finishing vocabulary on day 4 would strand day 3's RC passage.
+    var open = [];
+    for (var od = 1; od <= DATA.lessons.length; od++) {
+      if (isDayDone(od)) continue;
+      open.push(od);
+      if (open.length >= 6) break;
+    }
+    if (open.length > 1) {
+      var openWrap = el('div', 'dv-head');
+      openWrap.append(el('p', 'dv-list-title', 'OPEN DAYS'));
+      var openRow = el('div', 'dv-actions');
+      open.forEach(function (d) {
+        var r = trackRecord(d);
+        openRow.append(button('Day ' + d, 'secondary-button', function () { opts.onPickDay(d); }));
+      });
+      openWrap.append(openRow);
+      root.append(openWrap);
+    }
+
+    // A finished day is not a closed day: it carries three tracks and any one
+    // of them finishes the day, so the other two must stay open. This row is
+    // how a student returns to sit them, or to look at what they scored.
+    var done = [];
+    for (var dd = DATA.lessons.length; dd >= 1 && done.length < 6; dd--) {
+      if (!isDayDone(dd)) continue;
+      done.push(dd);
+    }
+    if (done.length) {
+      var doneWrap = el('div', 'dv-head');
+      doneWrap.append(el('p', 'dv-list-title', 'FINISHED DAYS'));
+      var doneRow = el('div', 'dv-actions');
+      done.forEach(function (d) {
+        doneRow.append(button('Day ' + d, 'secondary-button', function () { opts.onPickDay(d); }));
+      });
+      doneWrap.append(doneRow);
+      root.append(doneWrap);
+    }
 
     var foot = el('div', 'dv-actions dv-dash-foot');
     foot.append(button('Everything today', 'secondary-button', function () { opts.onList(day, 'all'); }));
@@ -88473,7 +88601,7 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
       papers.append(el('h4', 'dv-list-title', 'What the papers asked'));
       papers.append(el('p', 'dv-sub', (lesson.vocabulary ? lesson.vocabulary.paper.length : 0)
         + ' vocabulary questions and ' + (lesson.idioms ? lesson.idioms.paper.length : 0)
-        + ' idiom questions. Retake any of it from today’s screen.'));
+        + ' idiom questions. Retake any of it from this screen.'));
       root.append(papers);
     }
   }
@@ -88523,6 +88651,10 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
         + (rec.tracks.idioms ? rec.tracks.idioms.correct : 0)
         + (rec.tracks.rc ? rec.tracks.rc.correct : 0);
       rec.taught = true;
+      // The real calendar date is stored, not derived. The day number no longer
+      // tracks the clock, so "day 3" could have been finished in week 4 and
+      // anything that needs the date has to read it from here.
+      if (!rec.doneOn) rec.doneOn = todayKey();
       state.days[String(day)] = rec;
       save(state);
     }
@@ -88850,7 +88982,7 @@ window.ORBIT_DAILY_QA = {"generated":"tools/build_daily_qa.py","source":"src/moc
       }
 
       var actions = el('div', 'dv-actions');
-      actions.append(button('Back to today’s tracks', 'solid-button', function () { onExit(); }));
+      actions.append(button('Back to the tracks', 'solid-button', function () { onExit(); }));
       actions.append(button('Sit it again', 'secondary-button', function () {
         speech.stop();
         root.replaceChildren();
@@ -91539,7 +91671,7 @@ var qrcode = function() {
 
     const dash = () => {
       daily.stop();
-      headed('DAILY / VARC', 'Word & idiom practice', 'Pick today’s track. Each one teaches first, then asks.');
+      headed('DAILY / VARC', 'Word & idiom practice', 'Pick a track. Each one teaches first, then asks.');
       // signing in or out swaps whose progress is current; the daily module
       // calls this so the screen on show is redrawn from the new account
       window.__orbitDailyRedraw = dash;
@@ -91553,6 +91685,28 @@ var qrcode = function() {
           const meta = TITLES[track] || TITLES.vocabulary;
           headed('DAILY / VARC / ' + meta[0].toUpperCase(), 'Day ' + day + ' · ' + meta[0], meta[1]);
           daily.renderTrack(shell, day, track, dash);
+        },
+        // Opened from the OPEN DAYS row: a day that is still unfinished, so
+        // the student can go back and finish a track they skipped.
+        onPickDay(day) {
+          const accounts = window.ORBIT_ACCOUNTS;
+          if (accounts && !accounts.allowAttempt('daily', 'pick' + day, 'Day ' + day)) return;
+          headed('DAILY / VARC / DAY ' + day, 'Day ' + day, 'Pick a track from this day.');
+          daily.renderDash(shell, {
+            showBack: false,
+            day: day,
+            onStart(day2, track2) {
+              const meta2 = TITLES[track2] || TITLES.vocabulary;
+              headed('DAILY / VARC / ' + meta2[0].toUpperCase(), 'Day ' + day2 + ' · ' + meta2[0], meta2[1]);
+              daily.renderTrack(shell, day2, track2, dash);
+            },
+            onList(day2, track2) {
+              const meta2 = TITLES[track2] || TITLES.vocabulary;
+              headed('DAILY / VARC / ' + meta2[0].toUpperCase(), 'Day ' + day2 + ' · study sheet', meta2[1]);
+              daily.renderList(shell, day2, track2, dash);
+            },
+            onPickDay() {}
+          });
         },
         onList(day, track) {
           const meta = TITLES[track] || TITLES.vocabulary;
@@ -91599,6 +91753,23 @@ var qrcode = function() {
           headed('DAILY / QA / DAY ' + day, 'Day ' + day + ' · four questions',
             'Attempt all four. The explanation appears after each answer, right or wrong.');
           qa.renderDay(shell, day, dash);
+        },
+        // Back to a day that is not the current one, from either the open or
+        // the finished list.
+        onPickDay(day) {
+          headed('DAILY / QA / DAY ' + day, 'Day ' + day, 'Four questions from this day.');
+          qa.renderDash(shell, {
+            day: day,
+            onStart(day2) {
+              const accounts = window.ORBIT_ACCOUNTS;
+              if (accounts && !accounts.allowAttempt('daily', 'day' + day2 + '-qa', 'QA daily set')) return;
+              headed('DAILY / QA / DAY ' + day2, 'Day ' + day2 + ' · four questions',
+                'Attempt all four. The explanation appears after each answer, right or wrong.');
+              qa.renderDay(shell, day2, dash);
+            },
+            onReview(day2) { qa.renderDay(shell, day2, dash); },
+            onPickDay(day3) { dash(); }
+          });
         },
         onReview(day) { headed('DAILY / QA / DAY ' + day, 'Day ' + day, 'Review what you missed.'); qa.renderDay(shell, day, dash); },
         onBack() {
@@ -92837,9 +93008,16 @@ var qrcode = function() {
       Object.keys(daily.days).forEach((day) => {
         const entry = daily.days[day];
         if (entry && typeof entry === 'object' && Object.keys(entry).length) {
-          // Daily VARC keys its days by number from a fixed start, so the date
-          // is derived the same way the module does rather than guessed.
-          if (daily.startedOn) {
+          // Daily used to key its days to the calendar, so the date could be
+          // derived as startedOn + (day - 1). It no longer does: a day advances
+          // when the work is finished, so "day 3" might have been done in week
+          // 4 and that arithmetic now invents dates that were never studied.
+          // The modules record the real date (doneOn); read it, and fall back
+          // to the old derivation only for records written before it existed.
+          if (entry.doneOn) {
+            const done = new Date(entry.doneOn + 'T00:00:00');
+            if (!Number.isNaN(done.getTime())) dates.push(dayKey(done));
+          } else if (daily.startedOn) {
             const start = new Date(daily.startedOn);
             if (!Number.isNaN(start.getTime())) {
               const d = new Date(start);

@@ -270,6 +270,12 @@ jobs:
       - name: Daily QA is wired, and a full set can be sat
         run: node tools/daily_qa_probe.js
 
+      # The day number follows work done, not the calendar. This pins that: a
+      # stale start date must not advance the course, and finishing a day must
+      # unlock the next one on the same calendar day.
+      - name: Daily advances on completed work, not on the clock
+        run: node tools/daily_pacing_probe.js
+
       # The committed QA data must match what the generator produces, so a hand
       # edit cannot slip an unanswered or unexplained question into a day.
       - name: Daily QA data is reproducible from the bank
