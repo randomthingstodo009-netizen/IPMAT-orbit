@@ -70,9 +70,10 @@ jobs:
           echo "index.html matches src/"
 
       # Google Search Console fetches this file from the site root to prove we
-      # own the site. It is published by deploy-pages.yml; if it is deleted or
-      # renamed, verification silently breaks and search visibility is lost, so
-      # the pattern is checked here rather than discovered later.
+      # own the site. It is published by Vercel (see the buildCommand in
+      # vercel.json); if it is deleted or renamed, verification silently breaks
+      # and search visibility is lost, so the pattern is checked here rather
+      # than discovered later.
       - name: Check the site-verification file
         run: |
           python3 - <<'PY'
@@ -126,6 +127,51 @@ jobs:
           for loc in re.findall(r"<loc>([^<]+)</loc>", sitemap):
               assert loc.startswith(origin + "/"), f"sitemap lists a foreign host: {loc}"
           print(f"canonical link, robots.txt and {sitemap.count('<url>')} sitemap URLs agree")
+          PY
+
+      # Orbit used to be served from two hosts, and Google chose the GitHub
+      # Pages copy over the Vercel one that every page declared. Pages is now
+      # retired, so there must be exactly one address: no second host in any
+      # published file, and no leftover workflow that could republish one.
+      - name: Exactly one host is published
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          # Every HTML file the build publishes, plus the crawler files.
+          targets = [pathlib.Path("index.html"), pathlib.Path("robots.txt"),
+                     pathlib.Path("sitemap.xml")]
+          targets += sorted(pathlib.Path(".").glob("pages/*/index.html"))
+          targets += sorted(pathlib.Path(".").glob("papers/*.html"))
+
+          offenders = []
+          for path in targets:
+              text = path.read_text(encoding="utf-8")
+              if "github.io" in text:
+                  offenders.append(str(path))
+          assert not offenders, (
+              "a retired GitHub Pages address is still published in: "
+              + ", ".join(offenders))
+
+          # A second deploy workflow would silently recreate the mirror.
+          workflows = {p.name for p in pathlib.Path(".github/workflows").glob("*.yml")}
+          assert "deploy-pages.yml" not in workflows, (
+              "deploy-pages.yml is back; it republishes the GitHub Pages mirror "
+              "that Google was choosing instead of the canonical host")
+
+          # The canonical must be static markup, not written by script: a
+          # crawler that does not run JavaScript would never see it.
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          head = html[:html.index("</head>")]
+          canonicals = re.findall(r'<link[^>]+rel="canonical"[^>]*>', head)
+          assert len(canonicals) == 1, (
+              f"index.html has {len(canonicals)} canonical tags in <head>, expected 1")
+          body_scripts = html[html.index("</head>"):]
+          assert "rel=\"canonical\"" not in body_scripts, (
+              "a canonical tag is being injected outside <head>")
+          print(f"one host only: {len(targets)} files checked, "
+                f"{len(canonicals)} static canonical tag")
           PY
 
       # The content pages are the only part of Orbit a search engine can read.
