@@ -262,6 +262,21 @@ jobs:
       - name: Daily VARC buttons are actually wired to the course
         run: node tools/daily_varc_wiring_probe.js
 
+      # Daily QA is the other half of the same dialog. The failure mode it
+      # guards against is the one that shipped for months: the QA tab answered
+      # "no questions have been added for QA yet" because nothing handed the
+      # dialog over to the module. A data-only test would not have caught it,
+      # so this one presses the same buttons a student presses.
+      - name: Daily QA is wired, and a full set can be sat
+        run: node tools/daily_qa_probe.js
+
+      # The committed QA data must match what the generator produces, so a hand
+      # edit cannot slip an unanswered or unexplained question into a day.
+      - name: Daily QA data is reproducible from the bank
+        run: |
+          python3 tools/build_daily_qa.py
+          git diff --exit-code src/daily-qa-data.js
+
       - name: Daily VARC data is reproducible from the source PDFs and the RC bank
         run: |
           pip install --quiet cmudict

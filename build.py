@@ -230,6 +230,8 @@ def build():
         '/*__MOCKS__*/': 'src/mocks.js',
         '/*__DAILY_DATA__*/': 'src/daily-varc-data.js',
         '/*__DAILY__*/': 'src/daily-varc.js',
+        '/*__DAILY_QA_DATA__*/': 'src/daily-qa-data.js',
+        '/*__DAILY_QA__*/': 'src/daily-qa.js',
         '/*__APP__*/': 'src/app.js',
         '/*__ACCOUNTS__*/': 'src/accounts.js',
         '/*__TUTOR__*/': 'src/tutor.js',
