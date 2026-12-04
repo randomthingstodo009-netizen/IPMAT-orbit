@@ -857,8 +857,26 @@
       emit();
       return snapshot();
     }
-    const { data } = await db.auth.getSession();
-    await adoptSession(data && data.session);
+    let session = null;
+    try {
+      const { data } = await db.auth.getSession();
+      session = (data && data.session) || null;
+    } catch { session = null; }
+
+    /* A token is in storage but the client would not hand back a session: it is
+       stale, was revoked, or the machine was asleep across a rotation. Ask for
+       one refresh before deciding this visitor is signed out. Without this the
+       student was quietly demoted to guest on a cold start and shown "sign in
+       with Google" again — every time a tab was closed for a few minutes. */
+    if (!session && hasStoredSession()) {
+      try {
+        const { data } = await db.auth.refreshSession();
+        session = (data && data.session) || null;
+      } catch { session = null; }
+    }
+
+    await adoptSession(session);
+
     db.auth.onAuthStateChange((event, session) => {
       if (event === 'PASSWORD_RECOVERY') {
         /* The client has exchanged the code and told us this was a reset link.
@@ -868,13 +886,38 @@
         emit();
         return;
       }
-      if (event === 'SIGNED_OUT') { adoptSession(null); return; }
-      if (session && (!state.session || state.session.user.id !== session.user.id)) adoptSession(session);
-      else if (session) { state.session = session; emit(); }
+      /* Everything below touches the network, so it must not run inside this
+         callback. Supabase keeps its auth lock held for the duration of the
+         handler, and adoptSession() issues queries (profiles, attempts,
+         daily_progress) that wait on the same lock: the two deadlock, the
+         session is never adopted, and a returning student is treated as a
+         guest. Deferring by one turn lets the lock go first. */
+      setTimeout(() => applyAuthEvent(event, session), 0);
     });
+
+    /* Coming back from a background tab or a sleeping phone: the access token
+       may have expired while nothing was running. Re-read it once so the next
+       action does not fail as "signed out". */
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible') return;
+        if (!hasStoredSession()) return;
+        refresh().catch(() => {});
+      });
+    }
+
     state.ready = true;
     emit();
     return snapshot();
+  }
+
+  /* Auth events are applied here rather than inside the client's callback, so
+     no database query runs while Supabase holds the auth lock. */
+  function applyAuthEvent(event, session) {
+    if (event === 'SIGNED_OUT') { adoptSession(null); return; }
+    if (!session) return;
+    if (!state.session || state.session.user.id !== session.user.id) adoptSession(session);
+    else { state.session = session; emit(); }
   }
 
   /* ---------------------------------------------------------------------
@@ -918,8 +961,18 @@
   async function refresh() {
     const db = sb();
     if (!db) return snapshot();
-    const { data } = await db.auth.getSession();
-    if (data && data.session) await adoptSession(data.session);
+    let session = null;
+    try {
+      const { data } = await db.auth.getSession();
+      session = (data && data.session) || null;
+    } catch { session = null; }
+    if (!session && hasStoredSession()) {
+      try {
+        const { data } = await db.auth.refreshSession();
+        session = (data && data.session) || null;
+      } catch { session = null; }
+    }
+    if (session) await adoptSession(session);
     return snapshot();
   }
 
