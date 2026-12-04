@@ -3004,6 +3004,12 @@ body.mx-no-scroll { overflow: hidden; }
 /* progress bar */
 .dv-bar { display: flex; align-items: center; gap: 0.7rem; }
 .dv-bar-label { font-size: 0.72rem; font-weight: 700; color: #475569; white-space: nowrap; }
+/* Referenced by both daily modules (VARC and QA) but never styled, so the
+   phase tag rendered as bare text next to the progress bar. */
+.dv-phase {
+  font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; color: #1e3a2f;
+  background: #eef4f0; border-radius: 999px; padding: 0.12rem 0.5rem; white-space: nowrap;
+}
 .dv-progress { flex: 1; height: 0.4rem; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
 .dv-progress-fill { height: 100%; width: 0; background: #1e3a2f; border-radius: 999px; transition: width 0.2s ease; }
 

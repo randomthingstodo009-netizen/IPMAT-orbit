@@ -276,6 +276,15 @@
       openDialog($('#content-dialog'));
       return;
     }
+    // Daily QA is the quantitative half of the same ritual: four questions a
+    // day from the bank, sharing the day number and the progress record with
+    // Daily VARC so both tracks stay in step.
+    if (mode === 'daily' && subject === 'QA' && window.__orbitDailyQa && window.__orbitDailyQa.available) {
+      $('#content-dialog').classList.add('daily-varc-dialog');
+      renderDailyQa(body);
+      openDialog($('#content-dialog'));
+      return;
+    }
     const entries = content[mode]?.[subject] || [];
     if (!entries.length) {
       body.append(emptyState(mode, mode === 'learn' ? 'Learning content placeholder' : mode === 'daily' ? 'Daily practice content placeholder' : 'Practice content placeholder', 'This space is ready for your material. No ' + (mode === 'learn' ? 'lessons' : 'questions') + ' have been added for ' + subject + ' yet.'));
@@ -352,6 +361,48 @@
           headed('DAILY / VARC / ' + meta[0].toUpperCase(), 'Day ' + day + ' · study sheet', meta[1]);
           daily.renderList(shell, day, track, dash);
         },
+        onBack() {
+          const dialog = $('#content-dialog');
+          if (dialog && dialog.open) dialog.close();
+        }
+      });
+    };
+    dash();
+  }
+
+  // ---- Daily QA: four questions a day from the quantitative bank ---------
+  // The module owns its two screens (dashboard, day), the same way the VARC
+  // course owns its three. This function only sets the dialog headings and
+  // hands over the redraw hook so a sign-in repaints the screen on show.
+  function renderDailyQa(body) {
+    const qa = window.__orbitDailyQa;
+    if (!qa || !qa.available) return;
+
+    const shell = element('div', 'dv');
+    body.append(shell);
+
+    $('#content-dialog').addEventListener('close', () => { window.__orbitDailyQaRedraw = null; }, { once: true });
+
+    const headed = (eyebrow, title, subtitle) => {
+      $('#content-dialog-eyebrow').textContent = eyebrow;
+      $('#content-dialog-title').textContent = title;
+      $('#content-dialog-subtitle').textContent = subtitle;
+      $('#content-dialog').scrollTop = 0;
+    };
+
+    const dash = () => {
+      headed('DAILY / QA', 'Four questions, every day',
+        'Four questions from three topics. About twelve minutes, and no negative marking.');
+      window.__orbitDailyQaRedraw = dash;
+      qa.renderDash(shell, {
+        onStart(day) {
+          const accounts = window.ORBIT_ACCOUNTS;
+          if (accounts && !accounts.allowAttempt('daily', 'day' + day + '-qa', 'QA daily set')) return;
+          headed('DAILY / QA / DAY ' + day, 'Day ' + day + ' · four questions',
+            'Attempt all four. The explanation appears after each answer, right or wrong.');
+          qa.renderDay(shell, day, dash);
+        },
+        onReview(day) { headed('DAILY / QA / DAY ' + day, 'Day ' + day, 'Review what you missed.'); qa.renderDay(shell, day, dash); },
         onBack() {
           const dialog = $('#content-dialog');
           if (dialog && dialog.open) dialog.close();
