@@ -103,21 +103,22 @@ async function main() {
   // hold 45 questions in 40 minutes, so the checks below run over each shelf
   // with its own expected reading count.
   const SHELVES = [
-    { name: 'IPMAT Indore VARC \u2014 Exam Standard', papers: 2, rcPerPaper: 12, readings: 2 },
+    { name: 'IPMAT Indore VARC \u2014 Exam Standard', papers: 5, rcPerPaper: 12, readings: 2 },
+    { name: 'VARC Easy Practice \u2014 Warm-up', papers: 1, rcPerPaper: 12, readings: 2 },
     { name: 'VARC Sectionals \u2014 Starter', papers: 6, rcPerPaper: 18, readings: 3 },
   ];
 
   /* ---- 1. merged into the app ---------------------------------------- */
   check('the sectional module loaded', !!w.ORBIT_VARC_SECTIONAL);
-  check('eight papers are registered: two exam-standard and six starter',
-    report.papers === 8, String(report.papers));
-  check('the file contributed every question', report.questions >= 360, String(report.questions));
+  check('twelve papers are registered: five exam-standard, one warm-up and six starter',
+    report.papers === 12, String(report.papers));
+  check('the file contributed every question', report.questions >= 540, String(report.questions));
 
   const stream = (DATA.practice || []).find((p) => p.stream === 'VARC');
   const group = stream && (stream.groups || []).find((g) => g.group === 'IPMAT Indore VARC \u2014 Exam Standard');
   check('the shelf has a Full VARC Sectionals group', !!group);
   const items = (group && group.items) || [];
-  check('the exam-standard shelf holds its papers', items.length === 2, String(items.length));
+  check('the exam-standard shelf holds its papers', items.length === 5, String(items.length));
 
   // 270 question slots, and no question serving two papers: a student who sits
   // all six must not meet the same item twice.
@@ -267,7 +268,7 @@ async function main() {
     const ids = (it.sections || [])[0].questionIds || [];
     const t = {};
     ids.forEach((qid) => { const topic = (DATA.bank[qid] || {}).topic || '?'; t[topic] = (t[topic] || 0) + 1; });
-    if (it.mix === 'legacy') { legacy.push(it.id + ' [' + ids.length + ']'); return; }
+    if (it.mix === 'easy') { legacy.push(it.id + ' [' + ids.length + ']'); return; }
     Object.keys(MIX_GATE).forEach((block) => {
       if ((t[block] || 0) < MIX_GATE[block]) {
         mixFails.push(it.id + ': ' + block + ' ' + (t[block] || 0) + '<' + MIX_GATE[block]);
@@ -276,16 +277,29 @@ async function main() {
     if ((t['Reading Comprehension'] || 0) !== 12) mixFails.push(it.id + ': RC ' + (t['Reading Comprehension'] || 0));
     if ((t['Para-jumbles'] || 0) !== 5) mixFails.push(it.id + ': jumbles ' + (t['Para-jumbles'] || 0));
   });
-  check('every paper either meets the mix gate or is marked legacy',
-    legacy.length === 1, legacy.join(',') || 'none marked legacy');
-  check('every non-legacy paper carries the full block mix', mixFails.length === 0,
+  // Exactly one paper on the shelf is allowed to be an easy practice set, and it
+  // must be labelled as one. Everything else either meets the mix gate or fails
+  // the probe, with no third category.
+  // The warm-up paper is on a different shelf, so it is checked where it lives
+  // rather than by looking for it among the exam papers.
+  const warmGroup = (stream.groups || []).find((g) => g.group === 'VARC Easy Practice \u2014 Warm-up');
+  const warmItems = (warmGroup && warmGroup.items) || [];
+  check('the previous paper is on the warm-up shelf and labelled as easy practice',
+    warmItems.length === 1 && warmItems[0].mix === 'easy' && /Easy Practice/.test(warmItems[0].title),
+    warmItems.map((x) => x.id + '/' + x.mix + '/' + x.title).join(',') || 'no warm-up paper');
+  check('all five papers on the exam-standard shelf meet the mix gate',
+    items.length === 5 && items.every((it) => it.mix === 'exam'),
+    items.map((it) => it.id + ':' + it.mix).join(' '));
+  check('the warm-up paper is not presented as exam standard',
+    warmItems.length === 1 && !/Exam Standard/.test(warmItems[0].title), warmItems[0] && warmItems[0].title);
+  check('every exam-standard paper carries the full block mix', mixFails.length === 0,
     mixFails.slice(0, 6).join(' | ') || 'clean');
 
   // Multi-blank fillers, counted per paper from the gap markers in the prompt,
   // because that is what a candidate sees: the 2024 double filler and the 2026
   // four-word matrix.
   items.forEach((it) => {
-    if (it.mix === 'legacy') return;
+    if (it.mix === 'easy') return;
     const ids = (it.sections || [])[0].questionIds || [];
     const gappy = ids.map((qid) => DATA.bank[qid] || {})
       .map((q) => ({ id: q.id, runs: ((q.prompt || '').match(/_{3,}/g) || []).length, q: q }))
@@ -309,7 +323,7 @@ async function main() {
     });
     const total = tally.reduce((a, b) => a + b, 0);
     const worst = Math.max.apply(null, tally);
-    check(it.id + (it.mix === 'legacy' ? ' (legacy) ' : ' ') + 'keys are spread across all four positions',
+    check(it.id + (it.mix === 'easy' ? ' (easy) ' : ' ') + 'keys are spread across all four positions',
       total > 0 && worst / total <= 0.34, tally.join('/') + ' of ' + total);
   });
 
@@ -322,7 +336,7 @@ async function main() {
 
   /* ---- 5. the Sectional tab lists them ------------------------------- */
   const sets = (w.ORBIT_CONTENT.practiceGroups.VARC || []).find((g) => g.title === 'IPMAT Indore VARC \u2014 Exam Standard');
-  check('the practice shelf exposes them as sets', !!sets && sets.sets.length === 2,
+  check('the practice shelf exposes them as sets', !!sets && sets.sets.length === 5,
     sets ? String(sets.sets.length) : 'no sets');
   check('each set carries its questions, not just its title',
     !!sets && sets.sets.every((s) => s.entries.length === 45),
@@ -334,7 +348,7 @@ async function main() {
     await sleep(300);
     const body = $('#mock-dialog-body');
     const text = body ? body.textContent : '';
-    check('the VARC sectional catalogue lists a paper', /IPMAT Indore VARC 0[12]|Exam Standard/.test(text), text.slice(0, 120));
+    check('the VARC sectional catalogue lists a paper', /IPMAT Indore VARC 0[2-6]|Exam Standard/.test(text), text.slice(0, 120));
     const start = body && Array.from(body.querySelectorAll('button')).find((b) => /Start paper/i.test(b.textContent || ''));
     check('a VARC sectional can be started', !!start);
     if (start) {
@@ -348,8 +362,9 @@ async function main() {
       check('the paper opens in the exam shell', !!$('.mx-exam'));
       const pal = d.querySelectorAll('.mx-palette-item');
       check('the palette lists all 45 questions', pal.length === 45, String(pal.length));
-      check('the catalogue offers both exam-standard papers',
-        /IPMAT Indore VARC 01/.test(text) && /IPMAT Indore VARC 02/.test(text), text.slice(0, 160));
+      check('the catalogue offers all five exam-standard papers',
+        ['02', '03', '04', '05', '06'].every((n) => new RegExp('IPMAT Indore VARC ' + n).test(text)),
+        text.slice(0, 200));
 
       // The typed questions are last; open one and check the input the engine
       // offers, because a letter answer in a number pad is unanswerable.
