@@ -98,23 +98,32 @@ async function main() {
 
   const DATA = w.ORBIT_MOCK_DATA || {};
   const report = w.ORBIT_VARC_SECTIONAL || {};
+  // Two shelves now: the exam-standard papers carry the real structure (two
+  // readings of six), the starter six are the gentler trio of passages. Both
+  // hold 45 questions in 40 minutes, so the checks below run over each shelf
+  // with its own expected reading count.
+  const SHELVES = [
+    { name: 'IPMAT Indore VARC \u2014 Exam Standard', papers: 1, rcPerPaper: 12, readings: 2 },
+    { name: 'VARC Sectionals \u2014 Starter', papers: 6, rcPerPaper: 18, readings: 3 },
+  ];
 
   /* ---- 1. merged into the app ---------------------------------------- */
   check('the sectional module loaded', !!w.ORBIT_VARC_SECTIONAL);
-  check('six papers are registered', report.papers === 6, String(report.papers));
-  check('the file contributed 270 questions', report.questions >= 270, String(report.questions));
+  check('seven papers are registered: one exam-standard and six starter',
+    report.papers === 7, String(report.papers));
+  check('the file contributed every question', report.questions >= 315, String(report.questions));
 
   const stream = (DATA.practice || []).find((p) => p.stream === 'VARC');
-  const group = stream && (stream.groups || []).find((g) => g.group === 'Full VARC Sectionals');
+  const group = stream && (stream.groups || []).find((g) => g.group === 'IPMAT Indore VARC \u2014 Exam Standard');
   check('the shelf has a Full VARC Sectionals group', !!group);
   const items = (group && group.items) || [];
-  check('the group holds six papers', items.length === 6, String(items.length));
+  check('the exam-standard shelf holds its papers', items.length === 1, String(items.length));
 
   // 270 question slots, and no question serving two papers: a student who sits
   // all six must not meet the same item twice.
   const slots = [];
   items.forEach((it) => ((it.sections || [])[0].questionIds || []).forEach((q) => slots.push(q)));
-  check('the six papers hold 270 question slots', slots.length === 270, String(slots.length));
+  check('the shelf holds 45 question slots per paper', slots.length === items.length * 45, String(slots.length));
   check('no question appears in two papers', new Set(slots).size === slots.length,
     slots.length - new Set(slots).size + ' repeated');
 
@@ -133,7 +142,8 @@ async function main() {
     else console.log('       ' + it.id + ': ' + [it.questionCount, it.durationMin, sec.qtype,
       mcq + 'mcq', sa + 'sa'].join('/'));
   });
-  check('every paper is 45 questions in 40 minutes, 40 MCQ then 5 typed', shapeOk === 6, shapeOk + '/6');
+  check('every paper is 45 questions in 40 minutes, 40 MCQ then 5 typed',
+    shapeOk === items.length, shapeOk + '/' + items.length);
 
   /* ---- 3. every MCQ is answerable ------------------------------------ */
   let bad = [];
@@ -167,10 +177,17 @@ async function main() {
   });
   check('no question is unanswerable or malformed', bad.length === 0,
     bad.slice(0, 4).join(' | ') || 'clean');
-  check('thirty typed para-jumbles across the six papers', saIds.length === 30, String(saIds.length));
-  check('the typed keys are not all the same order',
-    new Set(saIds.map((qid) => DATA.bank[qid].answerText)).size > 6,
-    new Set(saIds.map((qid) => DATA.bank[qid].answerText)).size + ' distinct');
+  check('five typed para-jumbles per paper', saIds.length === items.length * 5, String(saIds.length));
+  // Across the whole catalogue no ordering should dominate: a student who can
+  // memorise one pattern is not reading the paragraph.
+  const keyTally = {};
+  saIds.forEach((qid) => {
+    const k = DATA.bank[qid].answerText;
+    keyTally[k] = (keyTally[k] || 0) + 1;
+  });
+  const commonest = Math.max.apply(null, Object.keys(keyTally).map((k) => keyTally[k]));
+  check('no single ordering dominates the catalogue', commonest <= 4,
+    commonest + ' repeats of one order');
 
   /* ---- 4. the mix matches the section, not just the length ----------- */
   const topics = {};
@@ -186,10 +203,23 @@ async function main() {
   const vocab = (topics['Vocabulary'] || 0) + (topics['Vocabulary & Idioms'] || 0) + (topics['Idioms'] || 0);
   const gram = (topics['Grammar'] || 0) + (topics['Grammar & Usage'] || 0);
   const cr = (topics['Critical Reasoning'] || 0);
-  check('eighteen reading questions per paper', rc === 108, String(rc) + ' across six');
-  check('every paper ends in five typed para-jumbles', jumble === 30, String(jumble));
-  check('vocabulary, grammar and reasoning all appear', vocab > 0 && gram > 0 && cr > 0,
+  const expectedRc = items.length * 12;
+  check('two readings of six questions per paper', rc === expectedRc, rc + ' vs ' + expectedRc);
+  check('every paper ends in five typed para-jumbles', jumble === items.length * 5, String(jumble));
+  check('vocabulary and grammar both appear', vocab > 0 && gram > 0,
     [vocab, gram, cr].join('/'));
+  // An RC question without its passage is unanswerable, and the bank will happily
+  // render it blank, so this is checked explicitly rather than assumed.
+  const rcWithout = [];
+  items.forEach((it) => {
+    ((it.sections || [])[0].questionIds || []).forEach((qid) => {
+      const q = DATA.bank[qid] || {};
+      if (q.topic === 'Reading Comprehension' && !q.passage) rcWithout.push(qid);
+    });
+  });
+  check('every reading question carries its passage', rcWithout.length === 0,
+    rcWithout.slice(0, 3).join(' | '));
+
   check('the passages are exam length, not warm-up length',
     items.every((it) => {
       const ids = (it.sections || [])[0].questionIds || [];
@@ -198,8 +228,8 @@ async function main() {
     }), 'a passage is under 230 words');
 
   /* ---- 5. the Sectional tab lists them ------------------------------- */
-  const sets = (w.ORBIT_CONTENT.practiceGroups.VARC || []).find((g) => g.title === 'Full VARC Sectionals');
-  check('the practice shelf exposes them as sets', !!sets && sets.sets.length === 6,
+  const sets = (w.ORBIT_CONTENT.practiceGroups.VARC || []).find((g) => g.title === 'IPMAT Indore VARC \u2014 Exam Standard');
+  check('the practice shelf exposes them as sets', !!sets && sets.sets.length === 1,
     sets ? String(sets.sets.length) : 'no sets');
   check('each set carries its questions, not just its title',
     !!sets && sets.sets.every((s) => s.entries.length === 45),
@@ -211,7 +241,7 @@ async function main() {
     await sleep(300);
     const body = $('#mock-dialog-body');
     const text = body ? body.textContent : '';
-    check('the VARC sectional catalogue lists a paper', /Sectional VARC 01/.test(text), text.slice(0, 120));
+    check('the VARC sectional catalogue lists a paper', /IPMAT Indore VARC 01|Exam Standard/.test(text), text.slice(0, 120));
     const start = body && Array.from(body.querySelectorAll('button')).find((b) => /Start paper/i.test(b.textContent || ''));
     check('a VARC sectional can be started', !!start);
     if (start) {

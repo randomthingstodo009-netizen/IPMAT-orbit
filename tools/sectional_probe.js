@@ -115,14 +115,18 @@ setTimeout(()=>{
   d.querySelector('[data-mode=practice][data-subject=VARC]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   const varcTiles=[...$('#mock-dialog-body').querySelectorAll('.mx-area-tile')];
   const varcAreas=varcTiles.map(x=>x.querySelector('.mx-area-tile-name').textContent.trim());
-  // Five areas: the four topic groups plus the full-section block. The sectionals
-  // are an area on the shelf in exactly the way QA's "Sectional Mocks" is, and the
-  // Sectional tab reads the same sets through the same ids.
-  ok('VARC shows its four topic areas plus the sectional area', varcTiles.length===5, varcAreas);
+  // Six areas: the four topic groups plus two sectional shelves. The papers are
+  // split by difficulty — exam-standard and starter — because they are different
+  // products and a student should be able to choose rather than discover halfway
+  // through that a paper was a warm-up. The Sectional tab reads the same sets
+  // through the same ids.
+  ok('VARC shows its four topic areas plus both sectional shelves', varcTiles.length===6, varcAreas);
   ok('VARC topic areas are the named ones',
      ['Reading comprehension','Grammar & usage','Vocabulary & idioms','Verbal logic'].every(a=>varcAreas.includes(a)),
      varcAreas);
-  ok('VARC sectionals have their own area', varcAreas.includes('Full VARC Sectionals'), varcAreas);
+  ok('VARC sectionals have their own areas',
+     varcAreas.includes('IPMAT Indore VARC \u2014 Exam Standard') && varcAreas.includes('VARC Sectionals \u2014 Starter'),
+     varcAreas);
   d.querySelector('[data-mode=practice][data-subject=LRDI]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   ok('LRDI shows area tiles', $('#mock-dialog-body').querySelectorAll('.mx-area-tile').length===3,
      String($('#mock-dialog-body').querySelectorAll('.mx-area-tile').length));
