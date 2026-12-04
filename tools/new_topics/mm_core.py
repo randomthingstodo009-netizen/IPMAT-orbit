@@ -791,7 +791,7 @@ def matrices():
         "If A is 3 × 3 with det(A) = 4, what is det(adj A)?",
         16, 4, 64, 8,
         "For an n × n matrix, det(adj A) = det(A)ⁿ⁻¹.",
-        "det(adj A) = 4^(3−1) = 16.",
+        "det(adj A) = 4³⁻¹ = 16.",
         "Adjust A = |A|ⁿ⁻¹ A⁻¹ gives the result directly.",
         "64 uses the exponent 3 instead of 2."))
 

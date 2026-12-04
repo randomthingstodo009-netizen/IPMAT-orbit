@@ -125,6 +125,24 @@ def _convert_carets(text: str, unresolved: list) -> str:
             i += 1
             continue
 
+        # ^{ ... } (LaTeX style) is the same group as ^( ... ).
+        if nxt == "{":
+            close_brace = text.find("}", i + 2)
+            if close_brace > 0:
+                inner = _convert_carets(text[i + 2:close_brace], unresolved)
+                out.append(_sup_or_group(inner))
+                i = close_brace + 1
+                continue
+
+        # A power whose base or exponent is a bracketed expression cannot be
+        # superscripted with Unicode, so it is written with words instead.
+        m_expr = re.match(r"\^\((?:[^()]*)\)", text[i:])
+        if m_expr:
+            unresolved.append(m_expr.group())
+            out.append(" raised to the power " + m_expr.group()[1:])
+            i += len(m_expr.group())
+            continue
+
         # ^( ... ) with balanced parentheses.
         if nxt == "(":
             depth = 0
@@ -164,7 +182,7 @@ def _convert_carets(text: str, unresolved: list) -> str:
             out.append(_sup_or_group(nxt + text[i + 2]))
             i += 3
             continue
-        if nxt.isalnum():
+        if re.fullmatch(r"[A-Za-z0-9]", nxt):
             out.append(_sup_or_group(nxt))
             i += 2
             continue
@@ -237,15 +255,44 @@ def _pi(text: str) -> str:
     return re.sub(r"(?<![A-Za-z])pi(?![A-Za-z])", "π", text)
 
 
+# Words that are quantities rather than prose when they sit beside a number:
+# "6 x Rs. 20" and "1/2 x base" are multiplication, "an x in the text" is not.
+_TIME_NOUNS = (
+    r"Rs\.?|₹|base|height|breadth|radius|diameter|det|principal|rate|time|"
+    r"price|cost|profit|salary|total|initial|average|suits"
+)
+
+# A left operand is a number (optionally with a % or a factorial), a closing
+# bracket, a capital letter, a superscript, π, or one of the quantity nouns; a
+# right operand starts with a number, an opening bracket, a capital, π, or one
+# of those nouns. A lowercase x sitting in prose ("for x in [0,8]") matches
+# neither side and is left alone.
+_TIMES_LEFT = (
+    r"(?<![A-Za-z])((?:\d[\d,]*(?:\.\d+)?%?|\d+!|\)|\]|[A-Z]|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+|π|"
+    + _TIME_NOUNS
+    + r"))"
+)
+_TIMES_RIGHT = r"(?=\s?(?:[\d(\[A-Z]|π|" + _TIME_NOUNS + r")(?![A-Za-z]))"
+
+
 def _times(text: str) -> str:
-    """Digit x digit -> digit × digit, except when describing a matrix order."""
-    def fix(m):
-        a, b = m.group(1), m.group(2)
-        tail = text[m.end():m.end() + 14]
-        if re.match(r"\s*(matrix|matrices)", tail, re.I):
+    """' x ' -> ' × ' when both sides are mathematical operands.
+
+    The letter x is far more often the unknown than a multiplication sign:
+    "for x in [0,8]", "log₂ x", "8x2y6". So a conversion needs evidence on both
+    sides -- an operand on the left, and an operand or quantity noun on the
+    right. "18 x 10", "C(5,1) x C(5,2)", "6 x Rs. 20", "A x A" and
+    "1/2 x base x height" all convert; every algebraic x survives.
+    """
+    def repl(m):
+        # The lookahead does not consume the right operand, so test the text
+        # after it by hand: that is how "2 x 2 matrix" is recognised as a matrix
+        # order and deliberately left as it is.
+        if re.match(r"\s?[\d.]+\s+(?:matrix|matrices)\b", text[m.end():], re.I):
             return m.group(0)
-        return a + " × " + b
-    return re.sub(r"(?<=\d)\s*x\s*(?=\d)", " × ", text)
+        return f"{m.group(1)} × "
+
+    return re.sub(_TIMES_LEFT + r" x " + _TIMES_RIGHT, repl, text)
 
 
 def _inequalities(text: str) -> str:
