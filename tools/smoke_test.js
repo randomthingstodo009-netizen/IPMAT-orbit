@@ -121,9 +121,15 @@ const overlayButton = (re) => {
   const cards = body().querySelectorAll('.mx-card');
   check('catalogue shows all papers', cards.length >= data.papers.length, `${cards.length} cards`);
 
-  // ---- open the Indore paper ------------------------------------------- //
-  const indoreCard = [...cards].find((c) => /Indore/.test(text(c)));
-  check('Indore paper card present', !!indoreCard);
+  // ---- open an Indore paper that starts with the MCQ section ----------- //
+  // Selected by the section line, not by card position. The shelf order is a
+  // product decision and changes; the runner test needs a paper whose FIRST
+  // section is MCQ, which is what the rest of this file drives.
+  const indoreCard = [...cards].find((c) => {
+    const secs = text(c.querySelector('.mx-sections') || c);
+    return /Indore/.test(text(c)) && /^QA \(MCQ\)/.test(secs);
+  });
+  check('Indore paper starting with MCQ present', !!indoreCard);
   const startPaper = indoreCard && buttonByText(indoreCard, /Start paper|Resume attempt/);
   click(startPaper);
   await wait(30);
