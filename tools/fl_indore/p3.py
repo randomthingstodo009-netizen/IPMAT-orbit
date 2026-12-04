@@ -2,7 +2,7 @@
 
 PAPER = dict(
     id="indore-exam-03",
-    title="IPMAT Indore Pattern — Full Length Exam Mock 03",
+    title="IPMAT Indore Pattern — Exam Mock 01",
     subtitle=(
         "The paper I should have written the first time. Built question by question from the 2026 "
         "Indore paper and a hard all-India IMS mock: multi-case short answers, a Vandermonde "
