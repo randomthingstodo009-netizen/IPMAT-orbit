@@ -243,6 +243,14 @@ jobs:
       - name: Sectional and practice probe
         run: node tools/sectional_probe.js
 
+      # The 12-question RC exam block, which is a different object from the 45
+      # question sectional: two passages of six, 20 minutes, on its own shelf at
+      # the top of Practice -> VARC. This drives the shelf, the card, the
+      # instructions and the first question, because an RC item that renders
+      # without its passage is a broken question that every data check passes.
+      - name: RC exam blocks are reachable, correctly shaped and sittable
+        run: node tools/rc_sets_probe.js
+
       # The six sectional QA papers: on the Practice shelf AND reachable from the
       # Sectional tab's MCQ block. They shipped on the shelf but not in the tab,
       # because the tab only knew about the SA block — a missing probe let that

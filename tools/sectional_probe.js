@@ -120,9 +120,18 @@ setTimeout(()=>{
   // products and a student should be able to choose rather than discover halfway
   // through that a paper was a warm-up. The Sectional tab reads the same sets
   // through the same ids.
-  // Four topic areas plus three shelves now: the exam-standard papers, the easy
-  // warm-up paper and the starter six are three different products.
-  ok('VARC shows its four topic areas plus three sectional shelves', varcTiles.length===7, varcAreas);
+  // Four topic areas plus four shelves now: the 12-question RC exam blocks, the
+  // exam-standard papers, the easy warm-up paper and the starter six are four
+  // different products. The RC block shelf is first because it is the newest and
+  // the one to sit next; the seven areas that existed before it must all still be
+  // present, which the check below pins.
+  ok('VARC shows its four topic areas plus four shelves', varcTiles.length===8, varcAreas);
+  ok('the new RC block shelf is first and the older seven still follow',
+     varcAreas[0]==='Reading Comprehension \u2014 12-Question Exam Blocks' &&
+     ['Reading comprehension','Grammar & usage','Vocabulary & idioms','Verbal logic',
+      'IPMAT Indore VARC \u2014 Exam Standard','VARC Easy Practice \u2014 Warm-up',
+      'VARC Sectionals \u2014 Starter'].every(a=>varcAreas.includes(a)),
+     varcAreas);
   ok('VARC topic areas are the named ones',
      ['Reading comprehension','Grammar & usage','Vocabulary & idioms','Verbal logic'].every(a=>varcAreas.includes(a)),
      varcAreas);
