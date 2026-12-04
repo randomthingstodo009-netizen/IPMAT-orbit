@@ -120,12 +120,16 @@ setTimeout(()=>{
   // products and a student should be able to choose rather than discover halfway
   // through that a paper was a warm-up. The Sectional tab reads the same sets
   // through the same ids.
-  ok('VARC shows its four topic areas plus both sectional shelves', varcTiles.length===6, varcAreas);
+  // Four topic areas plus three shelves now: the exam-standard papers, the easy
+  // warm-up paper and the starter six are three different products.
+  ok('VARC shows its four topic areas plus three sectional shelves', varcTiles.length===7, varcAreas);
   ok('VARC topic areas are the named ones',
      ['Reading comprehension','Grammar & usage','Vocabulary & idioms','Verbal logic'].every(a=>varcAreas.includes(a)),
      varcAreas);
   ok('VARC sectionals have their own areas',
-     varcAreas.includes('IPMAT Indore VARC \u2014 Exam Standard') && varcAreas.includes('VARC Sectionals \u2014 Starter'),
+     varcAreas.includes('IPMAT Indore VARC \u2014 Exam Standard') &&
+     varcAreas.includes('VARC Easy Practice \u2014 Warm-up') &&
+     varcAreas.includes('VARC Sectionals \u2014 Starter'),
      varcAreas);
   d.querySelector('[data-mode=practice][data-subject=LRDI]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   ok('LRDI shows area tiles', $('#mock-dialog-body').querySelectorAll('.mx-area-tile').length===3,
