@@ -158,6 +158,43 @@ five in one pass.
    below". Do you want me to (a) leave it, (b) also fill those 18 passages in this
    work, or (c) flag it as a separate fix?
 
+## 5a. Decisions taken, and what is now built
+
+Confirmed: **5 sets × 12 = 60 questions**, keys balanced, **EXCEPT and weaken in every
+set with the rest of the mix varying**, and the new shelf goes **on top**.
+
+Shipped: five sets on the shelf, ten passages, 60 questions.
+
+| Set | Passages | Words | Thesis / concession |
+| --- | --- | --- | --- |
+| 01 | Reference ranges · Best practice | 486 / 470 | Statistical authority misread as clinical · the surface travels, the mechanism does not |
+| 02 | Transparency · The permanent collection | 496 / 495 | Publication substitutes criteria for judgement · which promise a sale breaks |
+| 03 | Lost languages · Birth order | 480 / 488 | An archive is not a succession of speakers · a real effect, wrongly explained |
+| 04 | Prediction · The double-blind trial | 466 / 473 | A forecast is not evidence about a cause · the trial controls bias without hiding |
+| 05 | Photography · Screening | 468 / 510 | A medium invents a category of subject · accuracy is not a programme's value |
+
+Key spread across the 60: **A 18, B 17, C 14, D 11**. `tools/rc_sets_probe.js`
+runs 413 checks and is wired into CI.
+
+## 5b. Removal and rework — outstanding
+
+Agreed, in this order, and **not yet done**:
+
+1. **Remove the old Reading comprehension shelf** (`drill-rc`, `topic-varc-rc-maple`,
+   `topic-varc-rc-anchor` — 22 questions, passages 215–278 words). The reason to wait
+   is that this shelf *is* the VARC "Reading comprehension" area in the Practice chart;
+   deleting it before a replacement exists would leave three areas where there were four.
+2. **Rework the sectional and Daily RC lengths.** Sectionals average 352 words across 30
+   passages; Daily averages 435 across 60. Both are under the exam's ~500. This rewrites
+   content across 12 papers and 60 days and needs its own generator change, because
+   `src/daily-varc-data.js` is checked for reproducibility against
+   `tools/daily_rc/assemble.py`.
+
+**Blocker recorded for step 1:** 10 of those 22 items are also used by full papers —
+`iimb-ug-02` carries 6 of them, `iimb-ug-03` carries 4, each declaring a 15-question VARC
+section. Deleting the bank items outright would break both papers' declared counts.
+Deleting only the three Practice cards is safe and leaves the papers intact.
+
 ## 6. Recommended order of work
 
 1. You answer §5 items 1–5 (6 can wait).
