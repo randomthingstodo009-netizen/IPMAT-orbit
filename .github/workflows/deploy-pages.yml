@@ -105,6 +105,11 @@ jobs:
             cp -r pages/. _site/
             echo "content pages:"; ls _site | grep -v '\.'
           fi
+          # Printable question papers and keys, linked from the mock-tests page.
+          if [ -d papers ]; then
+            cp -r papers _site/papers
+            echo "printable papers:"; ls _site/papers
+          fi
           echo "Publishing:"
           ls -la _site
           python3 - <<'PY'

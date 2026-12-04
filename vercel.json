@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "python3 build.py && mkdir -p _site && cp index.html robots.txt sitemap.xml og-image.png google*.html _site/ && cp -r pages/* _site/ && touch _site/.nojekyll",
+  "buildCommand": "python3 build.py && mkdir -p _site && cp index.html robots.txt sitemap.xml og-image.png google*.html _site/ && cp -r pages/* _site/ && cp -r papers _site/papers && touch _site/.nojekyll",
   "outputDirectory": "_site",
   "installCommand": "",
   "cleanUrls": false,
