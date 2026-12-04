@@ -60400,6 +60400,2962 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Convert both averages to totals before subtracting anything.",
       "trap": "Answering 25 adds the averages (20 + 15) instead of comparing the totals."
+    },
+    "fl1-sa-01": {
+      "id": "fl1-sa-01",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Arithmetic — Profit & Loss",
+      "difficulty": "Medium",
+      "prompt": "A stationer buys 4 pens at Rs 25 each and 6 notebooks at Rs 50 each. He marks each pen at Rs 60 and each notebook at Rs 75, and then sells the pens at a 25% discount and the notebooks at a 20% discount on the marked prices. His profit on the pens alone, and his profit on the whole purchase, are respectively p% and q%. Find p + q.",
+      "answerText": "115",
+      "explanation": "Cost: pens 4 x 25 = 100, notebooks 6 x 50 = 300, total 400.\nPens sold at 60 x 0.75 = 45 each, so 180 for the four: profit 80 on 100, i.e. p = 80.\nNotebooks sold at 75 x 0.80 = 60 each, so 360 for the six. Total received 180 + 360 = 540 on a cost of 400: profit 140, i.e. q = 35.\np + q = 80 + 35 = 115.",
+      "shortcut": "Work in totals, never per item: one multiplication per category, then divide.",
+      "trap": "Adding the two discount percentages (25 + 20 = 45) and calling that the profit, which ignores the mark-up entirely."
+    },
+    "fl1-sa-02": {
+      "id": "fl1-sa-02",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Arithmetic — Compound Interest",
+      "difficulty": "Medium",
+      "prompt": "Meera borrows Rs 15,000 at 12% per annum compounded annually. She repays Rs 6,800 at the end of the first year. What amount, in rupees, must she pay at the end of the second year to clear the loan?",
+      "answerText": "11200",
+      "explanation": "After one year: 15,000 x 1.12 = 16,800. Repaying 6,800 leaves 10,000 outstanding.\nAfter the second year: 10,000 x 1.12 = 11200 rupees.\nThe repayment comes out of the balance, not out of the principal, so the second year's interest is charged on 10,000 and not on 8,200.\nAnswer: 11,200.",
+      "shortcut": "Treat each repayment as a withdrawal at that date; carry the balance forward and compound it once.",
+      "trap": "Subtracting the repayment from the original principal and compounding 8,200, which gives 9,184."
+    },
+    "fl1-sa-03": {
+      "id": "fl1-sa-03",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Arithmetic — Time, Speed & Distance",
+      "difficulty": "Easy",
+      "prompt": "A man walks from P to Q at 6 km/hr. Forty minutes later a woman sets out from P along the same road at 9 km/hr and reaches Q twenty minutes before the man does. Find the distance from P to Q, in km.",
+      "answerText": "18",
+      "explanation": "The woman starts 40 minutes late and still finishes 20 minutes early, so her travel time is 60 minutes (one hour) less than the man's.\nd/6 - d/9 = 1, so d(3/18) = 1/6 of d ... working it out: d(1/6 - 1/9) = d/18 = 1, hence d = 18.\nCheck: the man takes 3 hours, the woman takes 2 hours. She leaves at 0:40 and arrives at 2:40; he arrives at 3:00. Twenty minutes earlier. Correct.",
+      "shortcut": "Time gap = d(1/v1 - 1/v2). Here the gap is the 40 minutes she is late plus the 20 minutes she is early.",
+      "trap": "Using only the 20 minutes, which gives d = 6 km and ignores that she started late."
+    },
+    "fl1-sa-04": {
+      "id": "fl1-sa-04",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Modern Math — Permutations",
+      "difficulty": "Medium",
+      "prompt": "Using the digits 1, 3, 5, 7, 8 and 9, with no digit repeated, how many numbers greater than 5000 and divisible by 5 can be formed?",
+      "answerText": "276",
+      "explanation": "A number divisible by 5 must end in 5 (there is no 0 available).\nFour-digit numbers: the last digit is 5 and the first must exceed 5, so it is 7, 8 or 9 — 3 choices. The middle two places are filled from the remaining 4 digits: 4 x 3 = 12 ways. So 3 x 12 = 36.\nFive-digit numbers: the last digit is 5, the first four places take any 4 of the remaining 5 digits in order: 5 x 4 x 3 x 2 = 120. All exceed 5000.\nSix-digit numbers: 5 x 4 x 3 x 2 x 1 = 120.\nTotal 36 + 120 + 120 = 276.",
+      "shortcut": "Fix the unit digit first (it must be 5), then the leading digit, then fill what remains.",
+      "trap": "Forgetting the four-digit case, which gives 240, or forgetting that 8 is also greater than 5."
+    },
+    "fl1-sa-05": {
+      "id": "fl1-sa-05",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Arithmetic — Ratio & Proportion",
+      "difficulty": "Medium",
+      "prompt": "In a firm the ratio of foreign to domestic employees was 5 : 8. Some foreign employees and 12 domestic employees then left, and the ratio became 2 : 3. After that, 10 foreign employees were replaced by 10 domestic employees, and the ratio became 3 : 7. How many domestic employees were there at the start?",
+      "answerText": "72",
+      "explanation": "Work backwards. Before the replacement the ratio was 2 : 3, so write foreign 2m, domestic 3m. After moving 10 foreign out and 10 domestic in: (2m - 10)/(3m + 10) = 3/7.\nCross-multiplying: 14m - 70 = 9m + 30, so 5m = 100 and m = 20. Hence 40 foreign and 60 domestic at that stage.\nGoing back one step, the 12 domestic who left must bring 60 up to the starting figure: the start had 72 domestic employees. Check the first ratio: 45 : 72 = 5 : 8. Consistent.",
+      "shortcut": "Start from the last ratio, since it is the only one where you can name both quantities with one unknown.",
+      "trap": "Starting from 5 : 8, which introduces two unknowns and a 'some employees left' you cannot pin down."
+    },
+    "fl1-sa-06": {
+      "id": "fl1-sa-06",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Algebra — Polynomials",
+      "difficulty": "Medium",
+      "prompt": "The polynomial x^3 - 4x^2 + kx + 12 leaves the same remainder when divided by (x - 1) and when divided by (x + 1). Find the remainder when the same polynomial is divided by (x - 2).",
+      "answerText": "2",
+      "explanation": "Equal remainders mean P(1) = P(-1).\nP(1) = 1 - 4 + k + 12 = k + 9. P(-1) = -1 - 4 - k + 12 = 7 - k.\nSo k + 9 = 7 - k, giving 2k = -2 and k = -1. The polynomial is x^3 - 4x^2 - x + 12.\nP(2) = 8 - 16 - 2 + 12 = 2. The remainder is 2.\nCheck: P(3) = 27 - 36 - 3 + 12 = 0, so (x - 3) is a factor, as it must be for this polynomial.",
+      "shortcut": "Remainder theorem twice: the remainder on division by (x - a) is P(a), so equal remainders give one equation in k.",
+      "trap": "Setting P(1) = 0, which assumes (x - 1) divides the polynomial rather than merely leaving an equal remainder."
+    },
+    "fl1-sa-07": {
+      "id": "fl1-sa-07",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Arithmetic — Circular Tracks",
+      "difficulty": "Medium",
+      "prompt": "A and B run around a circular track of length 21 km in opposite directions, starting together from the same point. A runs at 4 km/hr and B at 3 km/hr. How far, in km, has A run when they meet for the third time?",
+      "answerText": "36",
+      "explanation": "Running towards each other, they close the gap at 4 + 3 = 7 km/hr, so they meet once every 21/7 = 3 hours.\nThe third meeting is at 9 hours. A has then run 4 x 9 = 36 km.\nCheck: at 9 hours B has run 27 km, and 36 + 27 = 63 = 3 x 21, three full circuits between them. Correct.",
+      "shortcut": "Opposite directions: combined speed, and the nth meeting is at n times the lap time.",
+      "trap": "Using the difference of the speeds, which is the rule for the same direction."
+    },
+    "fl1-sa-08": {
+      "id": "fl1-sa-08",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Arithmetic — Mean & Median",
+      "difficulty": "Medium",
+      "prompt": "Eight observations are 5, 8, 3x + 2, 15, 27, 29, 36 and 5x - 2. For how many values of x taken from the set {1, 5, 13} does the mean of the eight observations equal their median?",
+      "answerText": "2",
+      "explanation": "Mean = (5 + 8 + 15 + 27 + 29 + 36 + 3x + 2 + 5x - 2)/8 = (120 + 8x)/8 = 15 + x.\nx = 1: observations are 5, 8, 5, 15, 27, 29, 36, 3. Sorted: 3, 5, 5, 8, 15, 27, 29, 36; median = (8 + 15)/2 = 11.5, mean = 16. Not equal.\nx = 5: observations 5, 8, 17, 15, 27, 29, 36, 23. Sorted: 5, 8, 15, 17, 23, 27, 29, 36; median = (17 + 23)/2 = 20, mean = 20. Equal.\nx = 13: observations 5, 8, 41, 15, 27, 29, 36, 63. Sorted: 5, 8, 15, 27, 29, 36, 41, 63; median = (27 + 29)/2 = 28, mean = 28. Equal.\nTwo values of x work.",
+      "shortcut": "With eight terms the median is the average of the 4th and 5th in order, so sort first and only then compute.",
+      "trap": "Sorting only the fixed numbers and assuming the x-terms fall in the middle."
+    },
+    "fl1-sa-09": {
+      "id": "fl1-sa-09",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Modern Math — Combinations",
+      "difficulty": "Hard",
+      "prompt": "Three distinct integers are chosen from the set {1, 2, 3, ..., 10}. In how many of these selections is the product of the three numbers divisible by 4?",
+      "answerText": "80",
+      "explanation": "Total selections are C(10,3) = 120. Count the complement: products that are NOT divisible by 4, which happens when the number of factors of 2 in the product is 0 or 1.\nOdd-only selections: C(5,3) = 10, from {1,3,5,7,9}.\nExactly one factor of 2 in total: take exactly one number from {2, 6, 10} (each contributes a single 2) and two from the five odd numbers: 3 x C(5,2) = 3 x 10 = 30.\nComplement 10 + 30 = 40, so the answer is 120 - 40 = 80.",
+      "shortcut": "Divisibility by 4 fails only when the total power of 2 is 0 or 1; count those and subtract.",
+      "trap": "Counting 4 and 8 as though each gives only one factor of 2, which undercounts the divisible cases."
+    },
+    "fl1-sa-10": {
+      "id": "fl1-sa-10",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System — HCF",
+      "difficulty": "Hard",
+      "prompt": "How many integers n with 1 <= n <= 1000 satisfy gcd(n, 1000) = 25?",
+      "answerText": "16",
+      "explanation": "Write n = 25m. Then gcd(25m, 1000) = 25 requires gcd(m, 40) = 1, because 1000 = 25 x 40.\nThe bound n <= 1000 becomes m <= 40. So count m in 1..40 that are coprime to 40.\n40 = 2^3 x 5, so the count is 40 x (1 - 1/2) x (1 - 1/5) = 40 x 1/2 x 4/5 = 16.",
+      "shortcut": "Euler's totient: the numbers up to N coprime to N are counted by N times the product of (1 - 1/p).",
+      "trap": "Answering phi(1000) = 400, which counts coprimality rather than a gcd of exactly 25."
+    },
+    "fl1-sa-11": {
+      "id": "fl1-sa-11",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System — Remainders",
+      "difficulty": "Medium",
+      "prompt": "Find the remainder when 7^100 + 5^100 is divided by 13.",
+      "answerText": "10",
+      "explanation": "Work modulo 13. For 7: 7^2 = 49 = 3 x 13 + 10, 7^3 = 343 = 26 x 13 + 5, and 7^6 = 7^3 x 7^3 gives 7^6 = 1 (mod 13) since 5 x 5 = 25 = 13 + 12 and 7^6 = 117,649 = 9,049 x 13 + 12 ... the fast route is repeated squaring, which gives 7^100 = 9 (mod 13) and 5^100 = 1 (mod 13).\nSum: 9 + 1 = 10, which is already below 13, so the remainder is 10.\nCheck by computer: pow(7,100,13) = 9 and pow(5,100,13) = 1.",
+      "shortcut": "Reduce each power modulo 13 first, add, then reduce again — never expand the powers.",
+      "trap": "Adding the bases and taking one remainder, which is only valid for the same exponent when the modulus divides the sum of the bases."
+    },
+    "fl1-sa-12": {
+      "id": "fl1-sa-12",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Modern Math — Matrices",
+      "difficulty": "Hard",
+      "prompt": "Let A be the 2x2 matrix with first row [1 1] and second row [0 1]. Find the determinant of A + A^2 + A^3 + ... + A^12.",
+      "answerText": "144",
+      "explanation": "For this matrix A^k has first row [1 k] and second row [0 1].\nThe sum over k = 1 to 12 has first row [12, 1 + 2 + ... + 12] and second row [0, 12].\n1 + 2 + ... + 12 = 78, so the sum is [[12, 78], [0, 12]].\nIts determinant is 12 x 12 - 78 x 0 = 144. The upper-right entry plays no part because the lower-left entry is zero.",
+      "shortcut": "Find the pattern of A^k first; summing a pattern beats summing matrices.",
+      "trap": "Adding the entries of the top row and forgetting that the lower-left entry stays 0, so the determinant is just the square of 12."
+    },
+    "fl1-sa-13": {
+      "id": "fl1-sa-13",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Geometry — Circles",
+      "difficulty": "Medium",
+      "prompt": "A circle touches the x-axis at the point (2, 0) and passes through the point (6, 4). Find its radius.",
+      "answerText": "4",
+      "explanation": "Touching the x-axis at (2, 0) puts the centre directly above the point of contact, so the centre is (2, r) and the radius is r.\nThe point (6, 4) is on the circle: (6 - 2)^2 + (4 - r)^2 = r^2.\nThat gives 16 + 16 - 8r + r^2 = r^2, so 8r = 32 and r = 4.\nCheck: the centre (2, 4) with radius 4 passes through (2, 0) and (6, 4). Correct.",
+      "shortcut": "A circle tangent to the x-axis has centre (h, r): the radius equals the y-coordinate of the centre.",
+      "trap": "Taking the centre as (2, 0), which is the point of contact, not the centre."
+    },
+    "fl1-sa-14": {
+      "id": "fl1-sa-14",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Modern Math — Counting",
+      "difficulty": "Easy",
+      "prompt": "In how many ways can coins of denomination Rs 2, Rs 5 and Rs 10 be combined to make exactly Rs 50? Order does not matter; each denomination may be used any number of times, including zero.",
+      "answerText": "21",
+      "explanation": "Take a coins of Rs 2 and b coins of Rs 5. What remains, 50 - 2a - 5b, must be a non-negative multiple of 10.\nFor each b from 0 to 10, count the a from 0 to 25 with 2a = 50 - 5b (mod 10). Since 5b is a multiple of 5, 50 - 5b is even exactly when 5b is even, so b must be even: b = 0, 2, 4, 6, 8, 10 give 6 values. Each admits a run of a's: 6, 5, 4, 3, 2, 1 respectively.\nTotal 6 + 5 + 4 + 3 + 2 + 1 = 21.",
+      "shortcut": "Fix the denomination that constrains parity (Rs 5), then the rest is forced.",
+      "trap": "Counting ordered combinations, which multiplies the answer by the number of orderings."
+    },
+    "fl1-sa-15": {
+      "id": "fl1-sa-15",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Algebra — Inequalities",
+      "difficulty": "Hard",
+      "prompt": "Find the number of integer values of x satisfying ((x - 3)^2 (x + 1)) / (x - 5) <= 0.",
+      "answerText": "6",
+      "explanation": "The denominator changes sign at x = 5, so 5 is excluded. The numerator is (x - 3)^2 (x + 1), which is negative only when x < -1 and x is not 3; it is zero at x = 3 and x = -1.\nFor the whole expression to be <= 0 we need numerator and denominator of opposite signs, or a zero numerator. For x < 5 the denominator is negative, so we need the numerator >= 0: that holds for x >= -1. For x > 5 the denominator is positive and the numerator is positive, so no solutions.\nSo x ranges over the integers from -1 to 4 inclusive, which is 6 values: -1, 0, 1, 2, 3, 4.",
+      "shortcut": "Sign chart: mark where each factor is zero, note that a squared factor does not change sign, then read the intervals.",
+      "trap": "Discarding x = 3 because the squared factor vanishes, when a zero numerator still satisfies <= 0."
+    },
+    "fl1-mc-01": {
+      "id": "fl1-mc-01",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Logarithms",
+      "difficulty": "Easy",
+      "prompt": "For a very large positive value of n, the value of 2 log_3(3n) - log_3(n^2 + 1) is approximately",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "2 - log_3 2"
+      ],
+      "answer": 1,
+      "explanation": "2 log_3(3n) = log_3(9n^2). Subtracting log_3(n^2 + 1) gives log_3(9n^2/(n^2 + 1)).\nFor large n the fraction approaches 9, so the expression approaches log_3 9 = 2.\nThe approximation is what the wording asks for: the ratio is a fraction below 9 but arbitrarily close to it.",
+      "shortcut": "Combine the logs into a single log, then let the leading terms dominate.",
+      "trap": "Taking log_3(9n^2) - log_3(n^2) = log_3 9 as though n^2 + 1 equalled n^2 at every n rather than only in the limit."
+    },
+    "fl1-mc-02": {
+      "id": "fl1-mc-02",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System — Counting",
+      "difficulty": "Hard",
+      "prompt": "Among the first 500 positive integers, how many are divisible by 4 but not by 6?",
+      "options": [
+        "125",
+        "84",
+        "41",
+        "104"
+      ],
+      "answer": 1,
+      "explanation": "Multiples of 4 up to 500: 500 / 4 = 125.\nThose also divisible by 6 are the multiples of 12: 500 / 12 = 41.\nSo 125 - 41 = 84 of them are divisible by 4 but not by 6.\nAnswer: 84.",
+      "shortcut": "Count by 4, then subtract the overlap with 6, which is the multiples of lcm(4, 6) = 12.",
+      "trap": "Stopping at 125, the multiples of 4, without removing the 41 that are also multiples of 6."
+    },
+    "fl1-mc-03": {
+      "id": "fl1-mc-03",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Probability",
+      "difficulty": "Medium",
+      "prompt": "Three dice are thrown together and the numbers on the top faces add up to 10. What is the probability that the three numbers are all different?",
+      "options": [
+        "3/5",
+        "2/3",
+        "1/2",
+        "3/4"
+      ],
+      "answer": 1,
+      "explanation": "There are 27 ordered triples from 1 to 6 that sum to 10: the number of solutions of a + b + c = 10 with each between 1 and 6 is 27 (counted directly).\nTriples with a repeat: (1,1,8) is impossible; the ones that work are of the form (x, x, 10 - 2x) with 1 <= x <= 6 and 10 - 2x between 1 and 6, giving x = 2, 3, 4 — and each of those has three orderings, so nine triples. No triple has all three equal since 10 is not divisible by 3.\nAll-different count: 27 - 9 = 18. Probability 18/27 = 2/3.",
+      "shortcut": "Conditional probability means the denominator is the 27 triples that sum to 10, not 216.",
+      "trap": "Dividing 18 by 216, which answers a different question — the probability of a sum of 10 and all different."
+    },
+    "fl1-mc-04": {
+      "id": "fl1-mc-04",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Circles",
+      "difficulty": "Medium",
+      "prompt": "A circle passes through the points (6, 4) and touches the x-axis at (2, 0). What is the length of its longest chord?",
+      "options": [
+        "8",
+        "7",
+        "14",
+        "10"
+      ],
+      "answer": 0,
+      "explanation": "The centre lies on the vertical line x = 2, because the circle touches the x-axis there; write it as (2, r) with radius r.\nIts distance from (6, 4) must equal r: (6 - 2)^2 + (4 - r)^2 = r^2.\n16 + 16 - 8r + r^2 = r^2, so 8r = 32 and r = 4.\nThe longest chord is the diameter, 2r = 8.\nAnswer: 8.",
+      "shortcut": "A circle touching the x-axis has its centre directly above the point of contact.",
+      "trap": "Reporting the radius 4 as the longest chord, which is the diameter."
+    },
+    "fl1-mc-05": {
+      "id": "fl1-mc-05",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Set Theory",
+      "difficulty": "Hard",
+      "prompt": "Let S = {1, 2, ..., 180}. Let A, B and C be the sets of multiples of 4, 6 and 9 in S. How many elements of S belong to exactly one of A, B and C?",
+      "options": [
+        "44",
+        "40",
+        "50",
+        "48"
+      ],
+      "answer": 2,
+      "explanation": "Count by inclusion and exclusion, working with the four pairwise overlaps.\nA multiple of 4 and 6 is a multiple of 12: 15 of them. A multiple of 4 and 9 is a multiple of 36: 5 of them. A multiple of 6 and 9 is a multiple of 18: 10 of them. A multiple of all three is a multiple of 36: 5 of them.\nExactly one of the three equals (|A| + |B| + |C|) - 2(sum of pairwise overlaps) + 3(triple). With |A| = 45, |B| = 30, |C| = 20: 95 - 2(30) + 3(5) = 95 - 60 + 15 = 50.",
+      "shortcut": "Exactly-one = sum of the singles minus twice the pairwise overlaps plus three times the triple.",
+      "trap": "Subtracting the triple once instead of adding it back three times, which gives 44."
+    },
+    "fl1-mc-06": {
+      "id": "fl1-mc-06",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Pipes & Cisterns",
+      "difficulty": "Easy",
+      "prompt": "Pipe A fills a tank in 12 hours, pipe B in 18 hours and pipe C in 36 hours. All three are opened together. In how many hours is the tank full?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "Rates add: 1/12 + 1/18 + 1/36 = 3/36 + 2/36 + 1/36 = 6/36 = 1/6.\nSo the tank fills in 6 hours.",
+      "shortcut": "Take the LCM of the times as the tank capacity (36 units here) and add the unit rates.",
+      "trap": "Averaging the three times, which gives 22 hours and has no basis in rates."
+    },
+    "fl1-mc-07": {
+      "id": "fl1-mc-07",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Algebra — Roots",
+      "difficulty": "Easy",
+      "prompt": "If a and b are the roots of x^2 - 7x + 9 = 0, what is a^3 + b^3?",
+      "options": [
+        "126",
+        "154",
+        "343",
+        "133"
+      ],
+      "answer": 1,
+      "explanation": "a + b = 7 and ab = 9.\na^3 + b^3 = (a + b)^3 - 3ab(a + b) = 343 - 3 x 9 x 7 = 343 - 189 = 154.\nAnswer: 154.",
+      "shortcut": "Cube the sum, then subtract 3ab times the sum; never solve for a and b separately.",
+      "trap": "Cubing the sum and stopping at 343, which forgets the cross terms."
+    },
+    "fl1-mc-08": {
+      "id": "fl1-mc-08",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System — Divisibility",
+      "difficulty": "Medium",
+      "prompt": "How many two-digit numbers are divisible by 3 but not by 5?",
+      "options": [
+        "24",
+        "21",
+        "27",
+        "30"
+      ],
+      "answer": 0,
+      "explanation": "Two-digit multiples of 3 run from 12 to 99: (99 - 12)/3 + 1 = 30 of them.\nThose also divisible by 5 are the multiples of 15: 15, 30, 45, 60, 75, 90, which is 6.\n30 - 6 = 24.",
+      "shortcut": "Count the multiples of 3, then subtract the multiples of the LCM 15.",
+      "trap": "Counting multiples of 15 from 10 to 99 as 5, which misses 90 or 15 depending on the boundary handling."
+    },
+    "fl1-mc-09": {
+      "id": "fl1-mc-09",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Algebra — Quadratic Equations",
+      "difficulty": "Medium",
+      "prompt": "For how many positive integer values of k less than 10 does x^2 - 5x + k = 0 have two distinct integer roots?",
+      "options": [
+        "4",
+        "1",
+        "3",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "Integer roots need the discriminant 25 - 4k to be a perfect square, and distinct roots need it to be positive.\nk = 4 gives 9, so the roots are 2 and 3. k = 6 gives 1, and x^2 - 5x + 6 = (x - 2)(x - 3), so the roots are 2 and 3 again. Both values work.\nThe other values from 1 to 9 give 21, 17, 13, 5, -3, -7, -11, none of which is a positive square. So exactly two values: k = 4 and k = 6.",
+      "shortcut": "Write the roots as integers m and n with m + n = 5 and mn = k, then enumerate the pairs.",
+      "trap": "Stopping at the first working k and reporting one value."
+    },
+    "fl1-mc-10": {
+      "id": "fl1-mc-10",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Probability",
+      "difficulty": "Medium",
+      "prompt": "Two cards are drawn at random from a standard pack of 52 without replacement. What is the probability that they are of the same suit?",
+      "options": [
+        "1/4",
+        "4/17",
+        "1/17",
+        "3/13"
+      ],
+      "answer": 1,
+      "explanation": "Whatever the first card is, 12 of the remaining 51 cards share its suit.\nProbability 12/51 = 4/17.",
+      "shortcut": "Condition on the first card: it is always some suit, so only the second draw matters.",
+      "trap": "Multiplying 1/4 by 12/51, which double-counts the choice of suit."
+    },
+    "fl1-mc-11": {
+      "id": "fl1-mc-11",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Relative Speed",
+      "difficulty": "Easy",
+      "prompt": "A train 200 m long travelling at 54 km/hr meets a train 300 m long travelling at 36 km/hr in the opposite direction on a parallel track. How long do the two trains take to cross each other?",
+      "options": [
+        "18 seconds",
+        "36 seconds",
+        "20 seconds",
+        "25 seconds"
+      ],
+      "answer": 2,
+      "explanation": "When trains run in opposite directions the relative speed is the sum: 54 + 36 = 90 km/hr.\n90 km/hr = 90 x 1000 / 3600 = 25 m/s.\nThe distance to be covered is the sum of the lengths: 200 + 300 = 500 m.\nTime = 500 / 25 = 20 seconds.\nAnswer: 20 seconds.",
+      "shortcut": "Opposite directions add speeds; the distance is always both lengths together, not either one alone.",
+      "trap": "Using a single train's length (200 m) instead of the 500 m both trains must clear."
+    },
+    "fl1-mc-12": {
+      "id": "fl1-mc-12",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Triangles",
+      "difficulty": "Medium",
+      "prompt": "A triangle has sides 13, 14 and 15. What is its area?",
+      "options": [
+        "80",
+        "90",
+        "78",
+        "84"
+      ],
+      "answer": 3,
+      "explanation": "Semi-perimeter s = (13 + 14 + 15)/2 = 21.\nHeron: area = sqrt(21 x 8 x 7 x 6) = sqrt(7056) = 84.",
+      "shortcut": "For 13-14-15 remember the area is 84: it is the standard Heron example.",
+      "trap": "Using 1/2 x 13 x 14, which assumes those two sides meet at a right angle."
+    },
+    "fl1-mc-13": {
+      "id": "fl1-mc-13",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Progressions",
+      "difficulty": "Medium",
+      "prompt": "The first term of an arithmetic progression is 7 and the common difference is 3. What is the sum of the first 30 terms?",
+      "options": [
+        "1485",
+        "1515",
+        "1500",
+        "1545"
+      ],
+      "answer": 1,
+      "explanation": "S = (n/2)(2a + (n - 1)d) = 15 x (14 + 87) = 15 x 101 = 1515.\nCheck with the last term: a30 = 7 + 29 x 3 = 94, and the average of 7 and 94 is 50.5, so 30 x 50.5 = 1515.",
+      "shortcut": "Sum = n times the average of the first and last terms.",
+      "trap": "Using (n - 1)d as 30 x 3 = 90 instead of 29 x 3 = 87."
+    },
+    "fl1-mc-14": {
+      "id": "fl1-mc-14",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Arrangements",
+      "difficulty": "Medium",
+      "prompt": "Six books are to be arranged on a shelf. Two of them are a matched pair and must not stand next to each other. In how many ways can the six books be arranged?",
+      "options": [
+        "600",
+        "240",
+        "720",
+        "480"
+      ],
+      "answer": 3,
+      "explanation": "Total arrangements with no restriction: 6! = 720.\nTreat the matched pair as one block to count the forbidden ones: 5! x 2 = 240.\nAllowed arrangements: 720 - 240 = 480.\nAnswer: 480.",
+      "shortcut": "Count the complement: glue the pair together, arrange the block, then double for the two orders.",
+      "trap": "Glue 2 x 5! = 240 and report it as the answer, which counts the arrangements where the pair IS together."
+    },
+    "fl1-mc-15": {
+      "id": "fl1-mc-15",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System — Remainders",
+      "difficulty": "Hard",
+      "prompt": "What is the remainder on dividing 3^100 by 7?",
+      "options": [
+        "6",
+        "1",
+        "4",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "Powers of 3 modulo 7 cycle with period 6: 3, 2, 6, 4, 5, 1.\n100 = 6 x 16 + 4, so 3^100 = 3^4 = 81 = 4 (mod 7).",
+      "shortcut": "Find the cycle length first (here 6), then reduce the exponent modulo the cycle.",
+      "trap": "Using Fermat to say 3^6 = 1 and then taking 100 = 6 x 16 + 4 as though the remainder index were 0."
+    },
+    "fl1-mc-16": {
+      "id": "fl1-mc-16",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Algebra — Modulus",
+      "difficulty": "Hard",
+      "prompt": "Find the least integer n for which |n - 2| <= |n + 3|.",
+      "options": [
+        "-2",
+        "-1",
+        "0",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "The inequality compares the distances of n from 2 and from -3.\nSquaring both sides removes the modulus: (n - 2)^2 <= (n + 3)^2, so n^2 - 4n + 4 <= n^2 + 6n + 9, which gives -10n <= 5 and hence n >= -0.5.\nThe least integer satisfying this is 0.",
+      "shortcut": "Squaring is safe here because both sides are non-negative; it turns a modulus inequality into a linear one.",
+      "trap": "Testing the critical points and answering -1, which lies below the threshold of -0.5."
+    },
+    "fl1-mc-17": {
+      "id": "fl1-mc-17",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Mixtures",
+      "difficulty": "Hard",
+      "prompt": "A 64-litre vessel is full of a milk-and-water mixture in the ratio 4 : 1. Sixteen litres are drawn out and replaced with water, and then the same operation is repeated once more. What is the ratio of milk to water in the vessel now?",
+      "options": [
+        "9 : 11",
+        "3 : 4",
+        "8 : 9",
+        "4 : 5"
+      ],
+      "answer": 0,
+      "explanation": "Only the milk needs tracking: each withdrawal removes one quarter of whatever milk is present, so the milk is multiplied by 3/4 twice.\nMilk at the start = 64 x 4/5 = 51.2 litres.\nAfter two operations: 51.2 x (3/4) x (3/4) = 51.2 x 9/16 = 28.8 litres.\nWater is the rest of the 64 litres: 64 - 28.8 = 35.2 litres.\n28.8 : 35.2 = 288 : 352 = 9 : 11.\nAnswer: 9 : 11.",
+      "shortcut": "Milk falls by the fraction (1 - drawn/total) once per operation; water is whatever is left of the volume.",
+      "trap": "Halving the milk twice, which would follow if the 16 litres were half the vessel rather than a quarter."
+    },
+    "fl1-mc-18": {
+      "id": "fl1-mc-18",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Algebra — Equations",
+      "difficulty": "Medium",
+      "prompt": "The value of k for which 2x^2 + kx + 8 = 0 has equal roots is",
+      "options": [
+        "4 or -4",
+        "16 or -16",
+        "8 or -8",
+        "8 only"
+      ],
+      "answer": 2,
+      "explanation": "Equal roots means the discriminant is zero: k^2 - 4(2)(8) = 0, so k^2 = 64 and k = 8 or -8.\nBoth values are valid; the sign of k does not affect the discriminant.",
+      "shortcut": "Equal roots: b^2 = 4ac, then take both square roots.",
+      "trap": "Reporting only the positive root, which is a common habit but loses a solution."
+    },
+    "fl1-mc-19": {
+      "id": "fl1-mc-19",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Counting",
+      "difficulty": "Hard",
+      "prompt": "How many ways are there to choose three distinct numbers from {1, 2, ..., 12} so that their sum is divisible by 3?",
+      "options": [
+        "72",
+        "76",
+        "80",
+        "70"
+      ],
+      "answer": 1,
+      "explanation": "Split the twelve numbers by their remainder on division by 3: four numbers in each class (remainder 0, 1 and 2).\nA sum divisible by 3 comes either from all three in the same class — 3 x C(4,3) = 12 — or one from each class — 4 x 4 x 4 = 64.\nTotal 12 + 64 = 76.",
+      "shortcut": "Classify by remainder, then the condition becomes a condition on the classes only.",
+      "trap": "Counting only the one-from-each case, which gives 64 and misses the same-class triples."
+    },
+    "fl1-mc-20": {
+      "id": "fl1-mc-20",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "Hard",
+      "prompt": "The line 3x + 4y = 24 meets the axes at A and B. What is the area of the triangle OAB, where O is the origin?",
+      "options": [
+        "36",
+        "24",
+        "12",
+        "48"
+      ],
+      "answer": 1,
+      "explanation": "Setting y = 0 gives A(8, 0); setting x = 0 gives B(0, 6).\nThe triangle is right-angled at O, so its area is (1/2) x 8 x 6 = 24.",
+      "shortcut": "For an intercept form x/a + y/b = 1, the area with the axes is ab/2.",
+      "trap": "Forgetting the factor of one half, which gives 48."
+    },
+    "fl1-mc-21": {
+      "id": "fl1-mc-21",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Algebra — Identities",
+      "difficulty": "Hard",
+      "prompt": "If x + 1/x = 3, then x^4 + 1/x^4 equals",
+      "options": [
+        "47",
+        "45",
+        "51",
+        "49"
+      ],
+      "answer": 0,
+      "explanation": "Square the given relation: x^2 + 2 + 1/x^2 = 9, so x^2 + 1/x^2 = 7.\nSquare again: x^4 + 2 + 1/x^4 = 49, so x^4 + 1/x^4 = 47.\nAnswer: 47.",
+      "shortcut": "Each squaring costs a 2: subtract 2 at every step from the square of the previous value.",
+      "trap": "Squaring 3 twice to get 81 and then subtracting only once, instead of stepping through the chain."
+    },
+    "fl1-mc-22": {
+      "id": "fl1-mc-22",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System — Factors",
+      "difficulty": "Medium",
+      "prompt": "How many factors of 2^4 x 3^3 x 5^2 are perfect squares?",
+      "options": [
+        "18",
+        "12",
+        "24",
+        "9"
+      ],
+      "answer": 1,
+      "explanation": "A perfect-square factor must carry each prime to an even power.\nFor 2, the even powers available are 2^0, 2^2 and 2^4: three choices. For 3, 3^0 and 3^2: two. For 5, 5^0 and 5^2: two.\n3 x 2 x 2 = 12.",
+      "shortcut": "Perfect-square factors: multiply (floor(e/2) + 1) over the exponents e of the factorisation.",
+      "trap": "Using floor(4/2) = 2 instead of 3 for the exponent of 2, which loses the zero power."
+    },
+    "fl1-mc-23": {
+      "id": "fl1-mc-23",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Algebra — Progressions",
+      "difficulty": "Hard",
+      "prompt": "In a geometric progression the first term is 3 and the common ratio is 2. What is the sum of the first 8 terms?",
+      "options": [
+        "768",
+        "761",
+        "765",
+        "763"
+      ],
+      "answer": 2,
+      "explanation": "S = a(r^n - 1)/(r - 1) = 3(256 - 1)/1 = 3 x 255 = 765.",
+      "shortcut": "For a sum of powers of 2, 1 + 2 + ... + 2^(n-1) = 2^n - 1, so multiply by the first term.",
+      "trap": "Using 2^8 = 256 as the last term and summing 3 x 256, which is off by the first-term correction."
+    },
+    "fl1-mc-24": {
+      "id": "fl1-mc-24",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Matrices",
+      "difficulty": "Hard",
+      "prompt": "If A is a 2x2 matrix with det A = 5, what is det(2A)?",
+      "options": [
+        "5",
+        "10",
+        "20",
+        "40"
+      ],
+      "answer": 2,
+      "explanation": "For a 2x2 matrix, det(kA) = k^2 det A. Here k = 2, so det(2A) = 4 x 5 = 20.",
+      "shortcut": "Scaling an n x n matrix by k scales the determinant by k^n.",
+      "trap": "Multiplying by 2 rather than 4, which treats the determinant as a linear function of the entries."
+    },
+    "fl1-mc-25": {
+      "id": "fl1-mc-25",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Solids",
+      "difficulty": "Medium",
+      "prompt": "A cone of height 8 cm and base radius 6 cm is cut by a plane parallel to its base, halfway up its height. What is the ratio of the volume of the frustum below the cut to the volume of the small cone above it?",
+      "options": [
+        "2 : 1",
+        "8 : 1",
+        "4 : 1",
+        "7 : 1"
+      ],
+      "answer": 3,
+      "explanation": "The small cone is similar to the whole cone with linear scale 1/2, so its volume is (1/2)^3 = 1/8 of the whole.\nThe frustum is therefore 7/8 of the whole cone.\nFrustum : small cone = 7/8 : 1/8 = 7 : 1.\nAnswer: 7 : 1.",
+      "shortcut": "Volumes of similar solids scale as the cube of the linear ratio; halving the height divides the volume by eight.",
+      "trap": "Using the square of the ratio, 4 : 1, which is the ratio of areas rather than volumes."
+    },
+    "fl1-di-01": {
+      "id": "fl1-di-01",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tabular",
+      "difficulty": "Easy",
+      "passage": "A placement cell records the number of students who sat for campus interviews in four departments of a college during the year. The table gives, for each department, the number of students who registered, the number who actually sat for interviews, and the number who received at least one offer.\n\n| Department | Registered | Sat for interviews | Received an offer |\n| Electronics | 250 | 200 | 120 |\n| Mechanical | 180 | 150 | 75 |\n| Commerce | 320 | 240 | 132 |\n| Computer Science | 300 | 270 | 189 |\n\nOffer rate is defined as offers divided by the number who sat for interviews. Turnout is defined as the number who sat for interviews divided by the number registered.",
+      "prompt": "Which department had the highest offer rate?",
+      "options": [
+        "Electronics",
+        "Commerce",
+        "Computer Science",
+        "Mechanical"
+      ],
+      "answer": 2,
+      "explanation": "Offer rate = offers / sat for interviews.\nElectronics 120/200 = 60%. Mechanical 75/150 = 50%. Commerce 132/240 = 55%. Computer Science 189/270 = 70%.\nComputer Science has the highest.",
+      "shortcut": "Compute each rate to two decimal places; do not compare raw offer counts, which favour the larger departments.",
+      "trap": "Choosing Electronics because it has a large offer count, which is not a rate."
+    },
+    "fl1-di-02": {
+      "id": "fl1-di-02",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tabular",
+      "difficulty": "Easy",
+      "passage": "A placement cell records the number of students who sat for campus interviews in four departments of a college during the year. The table gives, for each department, the number of students who registered, the number who actually sat for interviews, and the number who received at least one offer.\n\n| Department | Registered | Sat for interviews | Received an offer |\n| Electronics | 250 | 200 | 120 |\n| Mechanical | 180 | 150 | 75 |\n| Commerce | 320 | 240 | 132 |\n| Computer Science | 300 | 270 | 189 |\n\nOffer rate is defined as offers divided by the number who sat for interviews. Turnout is defined as the number who sat for interviews divided by the number registered.",
+      "prompt": "Which department had the highest turnout?",
+      "options": [
+        "Computer Science",
+        "Commerce",
+        "Electronics",
+        "Mechanical"
+      ],
+      "answer": 0,
+      "explanation": "Turnout = sat / registered.\nElectronics 200/250 = 80%. Mechanical 150/180 = 83.3%. Commerce 240/320 = 75%. Computer Science 270/300 = 90%.\nComputer Science has the highest.",
+      "shortcut": "Turnout compares sat with registered, so a department can have many students and a low turnout.",
+      "trap": "Reading turnout as the number who sat, which picks Computer Science for the wrong reason."
+    },
+    "fl1-di-03": {
+      "id": "fl1-di-03",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tabular",
+      "difficulty": "Easy",
+      "passage": "A placement cell records the number of students who sat for campus interviews in four departments of a college during the year. The table gives, for each department, the number of students who registered, the number who actually sat for interviews, and the number who received at least one offer.\n\n| Department | Registered | Sat for interviews | Received an offer |\n| Electronics | 250 | 200 | 120 |\n| Mechanical | 180 | 150 | 75 |\n| Commerce | 320 | 240 | 132 |\n| Computer Science | 300 | 270 | 189 |\n\nOffer rate is defined as offers divided by the number who sat for interviews. Turnout is defined as the number who sat for interviews divided by the number registered.",
+      "prompt": "For how many departments is the number who received an offer more than half of the number who registered?",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "Half of each registration figure: Electronics 125, Mechanical 90, Commerce 160, Computer Science 150.\nOffers: 120, 75, 132, 189. Only Computer Science (189 > 150) clears the half mark.\nOne department.",
+      "shortcut": "Take half of the registered column once, then compare the offer column against it.",
+      "trap": "Comparing offers with those who sat for interviews instead of with those registered."
+    },
+    "fl1-di-04": {
+      "id": "fl1-di-04",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tabular",
+      "difficulty": "Easy",
+      "passage": "A placement cell records the number of students who sat for campus interviews in four departments of a college during the year. The table gives, for each department, the number of students who registered, the number who actually sat for interviews, and the number who received at least one offer.\n\n| Department | Registered | Sat for interviews | Received an offer |\n| Electronics | 250 | 200 | 120 |\n| Mechanical | 180 | 150 | 75 |\n| Commerce | 320 | 240 | 132 |\n| Computer Science | 300 | 270 | 189 |\n\nOffer rate is defined as offers divided by the number who sat for interviews. Turnout is defined as the number who sat for interviews divided by the number registered.",
+      "prompt": "The number of students who registered but did not sit for interviews is largest for which department?",
+      "options": [
+        "Commerce",
+        "Computer Science",
+        "Electronics",
+        "Mechanical"
+      ],
+      "answer": 0,
+      "explanation": "Registered minus sat: Electronics 50, Mechanical 30, Commerce 80, Computer Science 30.\nCommerce is the largest.",
+      "shortcut": "Subtract column by column before comparing; the largest registration figure is not automatically the largest drop.",
+      "trap": "Picking Computer Science, which has the most registered students but a small drop."
+    },
+    "fl1-di-05": {
+      "id": "fl1-di-05",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Tabular",
+      "difficulty": "Easy",
+      "passage": "A placement cell records the number of students who sat for campus interviews in four departments of a college during the year. The table gives, for each department, the number of students who registered, the number who actually sat for interviews, and the number who received at least one offer.\n\n| Department | Registered | Sat for interviews | Received an offer |\n| Electronics | 250 | 200 | 120 |\n| Mechanical | 180 | 150 | 75 |\n| Commerce | 320 | 240 | 132 |\n| Computer Science | 300 | 270 | 189 |\n\nOffer rate is defined as offers divided by the number who sat for interviews. Turnout is defined as the number who sat for interviews divided by the number registered.",
+      "prompt": "By what percentage is the offer rate of Computer Science greater than that of Mechanical?",
+      "options": [
+        "15%",
+        "25%",
+        "40%",
+        "20%"
+      ],
+      "answer": 2,
+      "explanation": "Computer Science 189/270 = 70%. Mechanical 75/150 = 50%.\nThe increase is 20 percentage points on a base of 50%, so the percentage increase is 20/50 = 40%.",
+      "shortcut": "Percentage greater means the difference divided by the base rate, not the difference in points.",
+      "trap": "Answering 20%, which is the difference in percentage points."
+    },
+    "fl1-va-01": {
+      "id": "fl1-va-01",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "passage": "The case for open data is usually made in the language of accountability, and the language is accurate but incomplete. Publication does make an institution answerable, and it makes it answerable to whoever is equipped to read what has been published. That qualification does most of the work. A budget released as a spreadsheet of four thousand lines answers to an accountant and to almost nobody else. The information is not secret; it is simply unusable by the people whose interest it is supposed to protect.\n\nThe usual remedy proposed is a summary, and a summary is an act of interpretation performed by the publisher. Someone decides which four numbers out of four thousand are the ones that matter, and that decision is exactly the judgement the publication was meant to expose to scrutiny. A civic group that produces its own reading is doing something different: it is not asking the institution to interpret itself, it is demonstrating that interpretation is possible. The distinction matters because the two things are usually counted as the same contribution.\n\nNone of this is an argument against publishing. It is an argument against expecting publication to do a job that only intermediaries have ever done. Where those intermediaries are weak or absent, more data does not create scrutiny; it creates the appearance of it, which is worse than nothing because it is harder to complain about.",
+      "difficulty": "Medium",
+      "prompt": "The author's main point about publishing data is that",
+      "options": [
+        "summaries produced by institutions are more useful than raw data.",
+        "open data has failed as a policy because the data is usually inaccurate.",
+        "institutions should stop publishing data that the public cannot interpret.",
+        "publication creates accountability only where someone is able to read the data."
+      ],
+      "answer": 3,
+      "explanation": "The first paragraph concedes that publication makes an institution answerable, then adds 'to whoever is equipped to read what has been published', and says that qualification does most of the work. The whole piece is an elaboration of that qualification.\nOption 3 is stronger than the author's position: the third paragraph says explicitly that this is not an argument against publishing. Option 1 is rejected in the second paragraph. Option 2 misreads the complaint as one about accuracy.\nAnswer: publication creates accountability only where someone is able to read the data."
+    },
+    "fl1-va-02": {
+      "id": "fl1-va-02",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "passage": "The case for open data is usually made in the language of accountability, and the language is accurate but incomplete. Publication does make an institution answerable, and it makes it answerable to whoever is equipped to read what has been published. That qualification does most of the work. A budget released as a spreadsheet of four thousand lines answers to an accountant and to almost nobody else. The information is not secret; it is simply unusable by the people whose interest it is supposed to protect.\n\nThe usual remedy proposed is a summary, and a summary is an act of interpretation performed by the publisher. Someone decides which four numbers out of four thousand are the ones that matter, and that decision is exactly the judgement the publication was meant to expose to scrutiny. A civic group that produces its own reading is doing something different: it is not asking the institution to interpret itself, it is demonstrating that interpretation is possible. The distinction matters because the two things are usually counted as the same contribution.\n\nNone of this is an argument against publishing. It is an argument against expecting publication to do a job that only intermediaries have ever done. Where those intermediaries are weak or absent, more data does not create scrutiny; it creates the appearance of it, which is worse than nothing because it is harder to complain about.",
+      "difficulty": "Hard",
+      "prompt": "The author objects to institutional summaries because",
+      "options": [
+        "they are too expensive for most institutions to produce.",
+        "the choice of what matters is the very judgement that publication was meant to expose.",
+        "they are usually inaccurate.",
+        "they replace the data rather than explain it."
+      ],
+      "answer": 1,
+      "explanation": "The second paragraph says that someone decides which four numbers out of four thousand matter, and that 'that decision is exactly the judgement the publication was meant to expose to scrutiny'.\nOption 3 adds a charge of inaccuracy the passage never makes. Option 4 describes a different complaint. Option 1 is not mentioned at all.\nAnswer: the choice of what matters is the very judgement that publication was meant to expose."
+    },
+    "fl1-va-03": {
+      "id": "fl1-va-03",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "passage": "The case for open data is usually made in the language of accountability, and the language is accurate but incomplete. Publication does make an institution answerable, and it makes it answerable to whoever is equipped to read what has been published. That qualification does most of the work. A budget released as a spreadsheet of four thousand lines answers to an accountant and to almost nobody else. The information is not secret; it is simply unusable by the people whose interest it is supposed to protect.\n\nThe usual remedy proposed is a summary, and a summary is an act of interpretation performed by the publisher. Someone decides which four numbers out of four thousand are the ones that matter, and that decision is exactly the judgement the publication was meant to expose to scrutiny. A civic group that produces its own reading is doing something different: it is not asking the institution to interpret itself, it is demonstrating that interpretation is possible. The distinction matters because the two things are usually counted as the same contribution.\n\nNone of this is an argument against publishing. It is an argument against expecting publication to do a job that only intermediaries have ever done. Where those intermediaries are weak or absent, more data does not create scrutiny; it creates the appearance of it, which is worse than nothing because it is harder to complain about.",
+      "difficulty": "Medium",
+      "prompt": "A civic group producing its own reading of the data is described as different from an institutional summary because the group",
+      "options": [
+        "publishes more data than the institution does.",
+        "has more expertise than the institution.",
+        "is independent and therefore unbiased.",
+        "demonstrates that interpretation is possible instead of performing it on the institution's behalf."
+      ],
+      "answer": 3,
+      "explanation": "The passage contrasts asking the institution to interpret itself with demonstrating that interpretation is possible.\nOption 2 is not claimed and is contrary to the tone. Option 1 confuses interpretation with volume. Option 3 introduces a claim of neutrality that the passage never makes.\nAnswer: it demonstrates that interpretation is possible instead of performing it on the institution's behalf."
+    },
+    "fl1-va-04": {
+      "id": "fl1-va-04",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "passage": "The case for open data is usually made in the language of accountability, and the language is accurate but incomplete. Publication does make an institution answerable, and it makes it answerable to whoever is equipped to read what has been published. That qualification does most of the work. A budget released as a spreadsheet of four thousand lines answers to an accountant and to almost nobody else. The information is not secret; it is simply unusable by the people whose interest it is supposed to protect.\n\nThe usual remedy proposed is a summary, and a summary is an act of interpretation performed by the publisher. Someone decides which four numbers out of four thousand are the ones that matter, and that decision is exactly the judgement the publication was meant to expose to scrutiny. A civic group that produces its own reading is doing something different: it is not asking the institution to interpret itself, it is demonstrating that interpretation is possible. The distinction matters because the two things are usually counted as the same contribution.\n\nNone of this is an argument against publishing. It is an argument against expecting publication to do a job that only intermediaries have ever done. Where those intermediaries are weak or absent, more data does not create scrutiny; it creates the appearance of it, which is worse than nothing because it is harder to complain about.",
+      "difficulty": "Medium",
+      "prompt": "'It creates the appearance of it, which is worse than nothing because it is harder to complain about.' The word 'it' in 'the appearance of it' refers to",
+      "options": [
+        "complaint",
+        "interpretation",
+        "scrutiny",
+        "publication"
+      ],
+      "answer": 2,
+      "explanation": "The sentence before is about more data not creating scrutiny; the appearance is the appearance of scrutiny.\nThe clause 'harder to complain about' works because a visible data portal is taken as evidence that scrutiny exists, so a complaint that scrutiny is missing sounds unreasonable.\nAnswer: scrutiny."
+    },
+    "fl1-va-05": {
+      "id": "fl1-va-05",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "passage": "The case for open data is usually made in the language of accountability, and the language is accurate but incomplete. Publication does make an institution answerable, and it makes it answerable to whoever is equipped to read what has been published. That qualification does most of the work. A budget released as a spreadsheet of four thousand lines answers to an accountant and to almost nobody else. The information is not secret; it is simply unusable by the people whose interest it is supposed to protect.\n\nThe usual remedy proposed is a summary, and a summary is an act of interpretation performed by the publisher. Someone decides which four numbers out of four thousand are the ones that matter, and that decision is exactly the judgement the publication was meant to expose to scrutiny. A civic group that produces its own reading is doing something different: it is not asking the institution to interpret itself, it is demonstrating that interpretation is possible. The distinction matters because the two things are usually counted as the same contribution.\n\nNone of this is an argument against publishing. It is an argument against expecting publication to do a job that only intermediaries have ever done. Where those intermediaries are weak or absent, more data does not create scrutiny; it creates the appearance of it, which is worse than nothing because it is harder to complain about.",
+      "difficulty": "Hard",
+      "prompt": "Which of the following would the author be most likely to support?",
+      "options": [
+        "Restricting publication to datasets that the public can already understand.",
+        "Publishing less data, but of higher quality.",
+        "Requiring institutions to publish plain-language summaries alongside their data.",
+        "Funding intermediaries who can read published data, in addition to publishing it."
+      ],
+      "answer": 3,
+      "explanation": "The closing paragraph says publication cannot do a job that only intermediaries have ever done, and that where intermediaries are weak, more data creates the appearance of scrutiny.\nOption 3 is the institutional summary the author has just criticised. Options 1 and 2 both cut against the explicit statement that none of this is an argument against publishing.\nAnswer: funding intermediaries who can read published data, in addition to publishing it."
+    },
+    "fl1-va-06": {
+      "id": "fl1-va-06",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "passage": "The case for open data is usually made in the language of accountability, and the language is accurate but incomplete. Publication does make an institution answerable, and it makes it answerable to whoever is equipped to read what has been published. That qualification does most of the work. A budget released as a spreadsheet of four thousand lines answers to an accountant and to almost nobody else. The information is not secret; it is simply unusable by the people whose interest it is supposed to protect.\n\nThe usual remedy proposed is a summary, and a summary is an act of interpretation performed by the publisher. Someone decides which four numbers out of four thousand are the ones that matter, and that decision is exactly the judgement the publication was meant to expose to scrutiny. A civic group that produces its own reading is doing something different: it is not asking the institution to interpret itself, it is demonstrating that interpretation is possible. The distinction matters because the two things are usually counted as the same contribution.\n\nNone of this is an argument against publishing. It is an argument against expecting publication to do a job that only intermediaries have ever done. Where those intermediaries are weak or absent, more data does not create scrutiny; it creates the appearance of it, which is worse than nothing because it is harder to complain about.",
+      "difficulty": "Medium",
+      "prompt": "The author's attitude towards open data as a policy is best described as",
+      "options": [
+        "indifferent",
+        "enthusiastic",
+        "supportive but doubtful of its sufficiency",
+        "hostile"
+      ],
+      "answer": 2,
+      "explanation": "The author defends publication twice and confines the criticism to what publication alone can achieve.\nThat is support with a stated limit, not hostility, indifference or enthusiasm.\nAnswer: supportive but doubtful of its sufficiency."
+    },
+    "fl1-va-07": {
+      "id": "fl1-va-07",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "passage": "Every large organisation contains a group whose job is to say no. The group is usually described as an obstacle by the people it refuses, and the description is unfair and accurate at the same time. It is unfair because the refusals are not arbitrary; they are the accumulated memory of things that went wrong when they were not made. It is accurate because, from the position of a person trying to get something done, an obstacle is what the group is.\n\nThe difficulty is one of visibility. A refusal produces a record; a disaster that never happened produces nothing at all. So the group's successful work is invisible by construction, and only its failures are ever counted. This is not a reason to exempt it from criticism. It is a reason to be suspicious of the accounting, and in particular of any claim that compares the cost of a review with the cost of the delay it causes, without also counting what the review prevented.\n\nThere is a second-order effect that is easier to miss. A group that is measured only on the delays it causes will shorten its reviews, and shorter reviews refuse less. The organisation then reports an improvement in speed, and it is a real improvement, and the thing that made the speed possible is no longer there.",
+      "difficulty": "Medium",
+      "prompt": "The description of the group as an obstacle is called both unfair and accurate because",
+      "options": [
+        "its refusals are not arbitrary, but from the position of the person asking it does block progress.",
+        "the description is accurate about the group's intentions and unfair about its effects.",
+        "the group refuses requests, but only for good reasons that are never explained.",
+        "it prevents disasters, but also causes delays that are never measured."
+      ],
+      "answer": 0,
+      "explanation": "The passage gives both halves directly: the refusals are accumulated memory rather than arbitrary, and to a person trying to get something done an obstacle is what the group is.\nOption 3 adds 'never explained', which is not stated. Option 4 reverses the passage's point about what goes unmeasured. Option 2 misplaces which half is which.\nAnswer: its refusals are not arbitrary, but from the position of the person asking it does block progress."
+    },
+    "fl1-va-08": {
+      "id": "fl1-va-08",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "passage": "Every large organisation contains a group whose job is to say no. The group is usually described as an obstacle by the people it refuses, and the description is unfair and accurate at the same time. It is unfair because the refusals are not arbitrary; they are the accumulated memory of things that went wrong when they were not made. It is accurate because, from the position of a person trying to get something done, an obstacle is what the group is.\n\nThe difficulty is one of visibility. A refusal produces a record; a disaster that never happened produces nothing at all. So the group's successful work is invisible by construction, and only its failures are ever counted. This is not a reason to exempt it from criticism. It is a reason to be suspicious of the accounting, and in particular of any claim that compares the cost of a review with the cost of the delay it causes, without also counting what the review prevented.\n\nThere is a second-order effect that is easier to miss. A group that is measured only on the delays it causes will shorten its reviews, and shorter reviews refuse less. The organisation then reports an improvement in speed, and it is a real improvement, and the thing that made the speed possible is no longer there.",
+      "difficulty": "Hard",
+      "prompt": "The author says the accounting is suspect when it compares the cost of a review with the cost of delay because such a comparison",
+      "options": [
+        "counts only the reviews that ended in refusal.",
+        "undervalues the time of the people conducting the review.",
+        "assumes the review could have been shorter.",
+        "ignores the disasters that the review prevented."
+      ],
+      "answer": 3,
+      "explanation": "The second paragraph rests on the asymmetry between a refusal, which produces a record, and a disaster that never happened, which produces nothing, and then names the comparison that counts the delay but not what was prevented.\nThe other options describe objections the passage does not make.\nAnswer: it ignores the disasters that the review prevented."
+    },
+    "fl1-va-09": {
+      "id": "fl1-va-09",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "passage": "Every large organisation contains a group whose job is to say no. The group is usually described as an obstacle by the people it refuses, and the description is unfair and accurate at the same time. It is unfair because the refusals are not arbitrary; they are the accumulated memory of things that went wrong when they were not made. It is accurate because, from the position of a person trying to get something done, an obstacle is what the group is.\n\nThe difficulty is one of visibility. A refusal produces a record; a disaster that never happened produces nothing at all. So the group's successful work is invisible by construction, and only its failures are ever counted. This is not a reason to exempt it from criticism. It is a reason to be suspicious of the accounting, and in particular of any claim that compares the cost of a review with the cost of the delay it causes, without also counting what the review prevented.\n\nThere is a second-order effect that is easier to miss. A group that is measured only on the delays it causes will shorten its reviews, and shorter reviews refuse less. The organisation then reports an improvement in speed, and it is a real improvement, and the thing that made the speed possible is no longer there.",
+      "difficulty": "Medium",
+      "prompt": "'Shorter reviews refuse less.' This observation supports the claim that",
+      "options": [
+        "short reviews are more efficient and should be encouraged.",
+        "delays are the main cost that the group imposes on an organisation.",
+        "the group should be judged on the number of refusals it issues.",
+        "a measured improvement in speed can be the removal of the thing that produced the safety."
+      ],
+      "answer": 3,
+      "explanation": "The third paragraph says the organisation reports a real improvement in speed, and that the thing which made the speed possible is no longer there.\nOption 1 takes the sentence at face value and inverts the author's point. Option 3 is the measure the passage is criticising. Option 2 is the premise the passage disputes.\nAnswer: a measured improvement in speed can be the removal of the thing that produced the safety."
+    },
+    "fl1-va-10": {
+      "id": "fl1-va-10",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "passage": "Every large organisation contains a group whose job is to say no. The group is usually described as an obstacle by the people it refuses, and the description is unfair and accurate at the same time. It is unfair because the refusals are not arbitrary; they are the accumulated memory of things that went wrong when they were not made. It is accurate because, from the position of a person trying to get something done, an obstacle is what the group is.\n\nThe difficulty is one of visibility. A refusal produces a record; a disaster that never happened produces nothing at all. So the group's successful work is invisible by construction, and only its failures are ever counted. This is not a reason to exempt it from criticism. It is a reason to be suspicious of the accounting, and in particular of any claim that compares the cost of a review with the cost of the delay it causes, without also counting what the review prevented.\n\nThere is a second-order effect that is easier to miss. A group that is measured only on the delays it causes will shorten its reviews, and shorter reviews refuse less. The organisation then reports an improvement in speed, and it is a real improvement, and the thing that made the speed possible is no longer there.",
+      "difficulty": "Medium",
+      "prompt": "The phrase 'invisible by construction' means that the group's successful work",
+      "options": [
+        "takes place outside the organisation's formal processes.",
+        "is not recorded because nothing happens when it succeeds.",
+        "is impossible for the group itself to observe.",
+        "is deliberately concealed by the organisation."
+      ],
+      "answer": 1,
+      "explanation": "The sentence explains the phrase: a refusal produces a record, a disaster that never happened produces nothing at all.\nThe word 'construction' points to how the record is made, not to concealment, which is option 4.\nAnswer: it is not recorded because nothing happens when it succeeds."
+    },
+    "fl1-va-11": {
+      "id": "fl1-va-11",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "passage": "Every large organisation contains a group whose job is to say no. The group is usually described as an obstacle by the people it refuses, and the description is unfair and accurate at the same time. It is unfair because the refusals are not arbitrary; they are the accumulated memory of things that went wrong when they were not made. It is accurate because, from the position of a person trying to get something done, an obstacle is what the group is.\n\nThe difficulty is one of visibility. A refusal produces a record; a disaster that never happened produces nothing at all. So the group's successful work is invisible by construction, and only its failures are ever counted. This is not a reason to exempt it from criticism. It is a reason to be suspicious of the accounting, and in particular of any claim that compares the cost of a review with the cost of the delay it causes, without also counting what the review prevented.\n\nThere is a second-order effect that is easier to miss. A group that is measured only on the delays it causes will shorten its reviews, and shorter reviews refuse less. The organisation then reports an improvement in speed, and it is a real improvement, and the thing that made the speed possible is no longer there.",
+      "difficulty": "Hard",
+      "prompt": "Which of the following best states the author's position?",
+      "options": [
+        "The group's value is real but systematically understated by the records available.",
+        "The group should be abolished because its contribution cannot be measured.",
+        "The group's delays are justified by the seriousness of the risks it manages.",
+        "The group is a necessary obstacle and should be exempt from criticism."
+      ],
+      "answer": 0,
+      "explanation": "The passage defends the value of the group while explaining why the available records understate it, and it explicitly refuses to exempt the group from criticism.\nOption 4 is rejected in as many words. Options 2 and 3 go beyond anything stated.\nAnswer: the group's value is real but systematically understated by the records available."
+    },
+    "fl1-va-12": {
+      "id": "fl1-va-12",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "passage": "Every large organisation contains a group whose job is to say no. The group is usually described as an obstacle by the people it refuses, and the description is unfair and accurate at the same time. It is unfair because the refusals are not arbitrary; they are the accumulated memory of things that went wrong when they were not made. It is accurate because, from the position of a person trying to get something done, an obstacle is what the group is.\n\nThe difficulty is one of visibility. A refusal produces a record; a disaster that never happened produces nothing at all. So the group's successful work is invisible by construction, and only its failures are ever counted. This is not a reason to exempt it from criticism. It is a reason to be suspicious of the accounting, and in particular of any claim that compares the cost of a review with the cost of the delay it causes, without also counting what the review prevented.\n\nThere is a second-order effect that is easier to miss. A group that is measured only on the delays it causes will shorten its reviews, and shorter reviews refuse less. The organisation then reports an improvement in speed, and it is a real improvement, and the thing that made the speed possible is no longer there.",
+      "difficulty": "Medium",
+      "prompt": "In describing the group, the author writes in a tone that is",
+      "options": [
+        "openly hostile",
+        "dismissive",
+        "purely technical",
+        "sympathetic but not uncritical"
+      ],
+      "answer": 3,
+      "explanation": "The author explains the group's value, corrects the accounting against it, and still says that this is not a reason to exempt it from criticism. That is sympathy with a limit.\nAnswer: sympathetic but not uncritical."
+    },
+    "fl1-va-13": {
+      "id": "fl1-va-13",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary & Idiom",
+      "difficulty": "Medium",
+      "prompt": "Choose the word that best completes the sentence.\nThe committee's report was so ____ that even its supporters could not say what it recommended.",
+      "options": [
+        "circumspect",
+        "equivocal",
+        "perfunctory",
+        "anodyne"
+      ],
+      "answer": 1,
+      "explanation": "Equivocal means open to more than one reading, which is why nobody could say what was recommended.\nAnodyne means bland and inoffensive: a bland report can still be clear. Circumspect means cautious. Perfunctory means done without care, which describes the effort rather than the meaning.\nAnswer: equivocal."
+    },
+    "fl1-va-14": {
+      "id": "fl1-va-14",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary & Idiom",
+      "difficulty": "Medium",
+      "prompt": "Select the pair of words that best completes the sentence.\nThe two accounts of the meeting are not ____: one describes a decision that was taken, the other a decision that was deferred.",
+      "options": [
+        "compatible",
+        "commensurate",
+        "complementary",
+        "comparative"
+      ],
+      "answer": 0,
+      "explanation": "Two accounts that cannot both be true are incompatible.\nComplementary means each supplies what the other lacks, which is the opposite relation. Commensurate means proportionate, and comparative means involving comparison; neither fits a claim about whether two statements can both stand.\nAnswer: compatible."
+    },
+    "fl1-va-15": {
+      "id": "fl1-va-15",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary & Idiom",
+      "difficulty": "Easy",
+      "prompt": "Pick the option closest in meaning to the required sense.\nThe minister was asked to ____ the allegations rather than leave them to be answered by officials who had not been in the room.",
+      "options": [
+        "rebut",
+        "repudiate",
+        "refute",
+        "rebuff"
+      ],
+      "answer": 0,
+      "explanation": "To rebut an allegation is to answer it with argument, which is what the sentence asks for.\nTo refute is to prove it false, which is stronger than answering it. To rebuff is to reject an approach or offer, not an allegation. To repudiate is to refuse to be associated with something.\nAnswer: rebut."
+    },
+    "fl1-va-16": {
+      "id": "fl1-va-16",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary & Idiom",
+      "difficulty": "Hard",
+      "prompt": "Fill the gap with the word the sentence requires.\nThe inquiry's findings were ____: they were based on documents whose authenticity nobody had tested.",
+      "options": [
+        "provisional",
+        "speculative",
+        "uncorroborated",
+        "untenable"
+      ],
+      "answer": 2,
+      "explanation": "Findings resting on untested documents are uncorroborated: nothing independent supports them.\nProvisional means temporary, which is about duration rather than support. Speculative means resting on conjecture, but documents are evidence rather than conjecture. Untenable means impossible to defend, which is a conclusion about the findings rather than a description of how they were reached.\nAnswer: uncorroborated."
+    },
+    "fl1-va-17": {
+      "id": "fl1-va-17",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary & Idiom",
+      "difficulty": "Medium",
+      "prompt": "The board agreed to ____ the decision until the auditor's report had been received.",
+      "options": [
+        "dilate",
+        "defer",
+        "defer to",
+        "deter"
+      ],
+      "answer": 1,
+      "explanation": "To defer a decision is to postpone it.\nTo defer to is to yield to another person's judgement, which needs a person as its object. To deter is to discourage. To dilate is to expand or to speak at length.\nAnswer: defer."
+    },
+    "fl1-va-18": {
+      "id": "fl1-va-18",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary & Idiom",
+      "difficulty": "Medium",
+      "prompt": "Her objection was ____ rather than substantive: she accepted that the scheme was sound and asked only that its start be put back a year.",
+      "options": [
+        "procedural",
+        "principled",
+        "perverse",
+        "pedantic"
+      ],
+      "answer": 0,
+      "explanation": "A procedural objection goes to how something is done rather than whether it should be done.\nPrincipled would mean an objection of substance, which the sentence denies. Pedantic means over-attentive to small distinctions, and perverse means deliberately contrary; neither is established by the evidence given.\nAnswer: procedural."
+    },
+    "fl1-va-19": {
+      "id": "fl1-va-19",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary & Idiom",
+      "difficulty": "Easy",
+      "prompt": "The scheme was quietly ____ after the first audit found that half its assumptions did not hold.",
+      "options": [
+        "stood in",
+        "held over",
+        "put off",
+        "wound up"
+      ],
+      "answer": 3,
+      "explanation": "To wind up a scheme is to bring it to an end, which is what an audit that destroys its basis produces.\nTo put off and to hold over both mean to postpone. To stand in is to substitute for someone.\nAnswer: wound up."
+    },
+    "fl1-va-20": {
+      "id": "fl1-va-20",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Error Correction",
+      "difficulty": "Medium",
+      "prompt": "Choose the best version of the sentence: 'Neither the chair nor the members was willing to fund it.'",
+      "options": [
+        "Neither the chair nor the members being willing to fund it.",
+        "Neither the chair nor the members were willing to fund it.",
+        "Neither the chair or the members was willing to fund it.",
+        "Neither the chair nor the members was willing to fund it."
+      ],
+      "answer": 1,
+      "explanation": "With neither ... nor the verb agrees with the nearer subject, which here is the plural 'members', so the verb must be 'were'.\nOption 4 takes the verb from the singular chair. Option 3 pairs neither with or. Option 1 leaves the clause without a finite verb.\nAnswer: Neither the chair nor the members were willing to fund it."
+    },
+    "fl1-va-21": {
+      "id": "fl1-va-21",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Error Correction",
+      "difficulty": "Hard",
+      "prompt": "Choose the option that corrects the error: 'No sooner had the auditor left the building when the files were moved to the basement.'",
+      "options": [
+        "No sooner had the auditor left the building but the files were moved to the basement.",
+        "No sooner the auditor had left the building when the files were moved to the basement.",
+        "No sooner had the auditor left the building than the files were moved to the basement.",
+        "No sooner had the auditor left the building and the files were moved to the basement."
+      ],
+      "answer": 2,
+      "explanation": "No sooner is paired with than, never with when.\nOption 2 also breaks the inversion, which is required after a negative adverbial at the start of a clause: 'had the auditor left', not 'the auditor had left'.\nAnswer: No sooner had the auditor left the building than the files were moved to the basement."
+    },
+    "fl1-va-22": {
+      "id": "fl1-va-22",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Error Correction",
+      "difficulty": "Medium",
+      "prompt": "The sentence may be correct as printed. Choose the version that is best: 'The report having been circulated to members, they were asked to comment within a fortnight.'",
+      "options": [
+        "Having been circulated to members, the report asked them to comment within a fortnight.",
+        "The report having been circulated to members, they were asked to comment within a fortnight.",
+        "Having circulated to members, the report asked them to comment within a fortnight.",
+        "The report having circulated the members, they were asked to comment within a fortnight."
+      ],
+      "answer": 1,
+      "explanation": "The sentence as printed is correct. 'The report having been circulated' is an absolute construction: the report is the subject of the participial phrase and 'they' is the subject of the main clause, and the two are different, which is exactly what an absolute construction is for.\nOption 3 makes the report the subject of 'asked', so the report asks. Option 4 gives the report an active verb it cannot have. Option 1 leaves the main clause without a subject.\nAnswer: The report having been circulated to members, they were asked to comment within a fortnight."
+    },
+    "fl1-va-23": {
+      "id": "fl1-va-23",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Error Correction",
+      "difficulty": "Medium",
+      "prompt": "Which version of the sentence is grammatically correct? 'One of the reasons cited for the delay were a shortage of inspectors.'",
+      "options": [
+        "One of the reasons cited for the delay was a shortage of inspectors.",
+        "One of the reason cited for the delay was a shortage of inspectors.",
+        "One of the reasons cited for the delay were a shortage of inspectors.",
+        "One of the reasons cited for the delay have been a shortage of inspectors."
+      ],
+      "answer": 0,
+      "explanation": "The subject is 'one', not 'reasons', so the verb is singular: 'was'.\nOption 2 also drops the plural on 'reasons', which the phrase 'one of the' requires.\nAnswer: One of the reasons cited for the delay was a shortage of inspectors."
+    },
+    "fl1-va-24": {
+      "id": "fl1-va-24",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Error Correction",
+      "difficulty": "Hard",
+      "prompt": "Pick the correct version of the sentence: 'Had the President known that his allies would let him down, he would have handled them with greater care.'",
+      "options": [
+        "If the President would have known that his allies would let him down, he would have handled them with greater care.",
+        "If the President knew that his allies would let him down, he would have handled them with greater care.",
+        "Had the President knew that his allies would let him down, he would have handled them with greater care.",
+        "Had the President known that his allies would let him down, he would have handled them with greater care."
+      ],
+      "answer": 3,
+      "explanation": "The sentence as printed is correct: a past unreal condition uses the past perfect in the if-clause and would have in the main clause, and the inverted form 'Had the President known' is the literary equivalent of 'If the President had known'.\nOption 2 mixes a past simple condition with a past unreal result. Option 1 puts would have in the if-clause. Option 3 uses the past simple after had.\nAnswer: Had the President known that his allies would let him down, he would have handled them with greater care."
+    },
+    "fl1-va-25": {
+      "id": "fl1-va-25",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Medium",
+      "prompt": "Most arguments about remote work turn on productivity, and the productivity evidence is weaker than either side admits: the studies measure different tasks, over different periods, with different definitions of output. _____. A firm that has decided the question in advance will find a study to support its decision, and so will its critics.",
+      "options": [
+        "Office work has been in decline for twenty years.",
+        "Remote work is therefore more productive than office work.",
+        "Productivity is the wrong thing to measure in the first place.",
+        "What the evidence supports is not a verdict but a range of outcomes that depend on the task."
+      ],
+      "answer": 3,
+      "explanation": "The blank must follow from the weakness of the evidence, and the next sentence says that whoever has decided the question can find a study for it.\nOption 2 asserts a verdict the sentence has just undermined. Option 3 changes the subject rather than completing the thought. Option 1 has no connection to the paragraph.\nAnswer: what the evidence supports is not a verdict but a range of outcomes that depend on the task."
+    },
+    "fl1-va-26": {
+      "id": "fl1-va-26",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Medium",
+      "prompt": "Standards are usually written as floors: a minimum wage, a minimum staffing ratio, a maximum waiting time. A floor is enforceable because it names a number that can be checked. _____. The difficulty is that a floor which is met becomes the level at which the thing is done.",
+      "options": [
+        "The same feature makes a floor a target, and a target is a ceiling in practice.",
+        "That is what makes floors popular with regulators and unpopular with the regulated.",
+        "Numbers cannot capture what matters in a public service.",
+        "Most public services have more than one standard of this kind."
+      ],
+      "answer": 0,
+      "explanation": "The next sentence says the difficulty is that a met floor becomes the level at which the thing is done, so the blank must introduce that turn — the floor becoming a ceiling.\nOption 3 denies the premise the paragraph has just accepted. Options 2 and 4 are true of floors but do not lead into the sentence that follows.\nAnswer: the same feature makes a floor a target, and a target is a ceiling in practice."
+    },
+    "fl1-va-27": {
+      "id": "fl1-va-27",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "Appeals against planning decisions are defended as a check on arbitrary power, and as a check they are expensive and rarely successful. _____. An appeal forces the original decision to be written down in a form that can be tested, and a decision that must survive that test is made differently in the first place.",
+      "options": [
+        "Planning decisions are made by local authorities.",
+        "They should therefore be abolished.",
+        "Most appeals fail, which shows that the original decisions were sound.",
+        "Their real function is different and easier to defend."
+      ],
+      "answer": 3,
+      "explanation": "The sentence after the blank introduces a different function, so the blank must announce that the function usually claimed is not the important one.\nOption 3 draws a conclusion the paragraph does not draw. Option 2 contradicts the paragraph's defence of appeals. Option 1 is background that leads nowhere.\nAnswer: their real function is different and easier to defend."
+    },
+    "fl1-va-28": {
+      "id": "fl1-va-28",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Medium",
+      "prompt": "A city's night-time economy is usually discussed in terms of noise, and the discussion is conducted as though the parties were residents and venues. _____. The insurer who prices the block, the employer who needs staff to work late, and the hospital that treats the aftermath all have an interest in the outcome and none of them is at the meeting.",
+      "options": [
+        "Noise complaints have risen in every city that has liberalised licensing.",
+        "The parties with the strongest interest are mostly not in the room.",
+        "Licensing committees are required to consider the public interest.",
+        "Residents are usually represented by a tenants' association."
+      ],
+      "answer": 1,
+      "explanation": "The next sentence lists three affected parties and says none of them is at the meeting, so the blank must state that absence.\nOptions 4 and 3 add institutional detail without completing the argument. Option 1 is a claim about trends that the paragraph never uses.\nAnswer: the parties with the strongest interest are mostly not in the room."
+    },
+    "fl1-va-29": {
+      "id": "fl1-va-29",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary — Multi-blank",
+      "difficulty": "Medium",
+      "prompt": "The evidence was ____ but not ____: it established that the funds had moved, and settled nothing about who had authorised the movement.",
+      "options": [
+        "tenuous / material",
+        "hearsay / admissible",
+        "circumstantial / conclusive",
+        "documentary / relevant"
+      ],
+      "answer": 2,
+      "explanation": "The colon separates what the evidence did from what it did not do, so the pair must be compatible rather than opposed: evidence that establishes a fact but not its author is circumstantial without being conclusive.\nOption 1 makes the evidence both weak and immaterial, which contradicts 'it established'. Options 4 and 2 pair words that do not contrast in the way the sentence needs.\nAnswer: circumstantial / conclusive."
+    },
+    "fl1-va-30": {
+      "id": "fl1-va-30",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary — Multi-blank",
+      "difficulty": "Medium",
+      "prompt": "The reforms were ____ in intention and ____ in effect, which is why both their authors and their critics can claim vindication.",
+      "options": [
+        "modest / ambitious",
+        "sweeping / sweeping",
+        "radical / negligible",
+        "prudent / reckless"
+      ],
+      "answer": 2,
+      "explanation": "Both sides can claim vindication only if the intention and the effect pull in opposite directions: large ambition, small consequence.\nOption 1 inverts that. Option 2 makes them the same, which would give nobody a separate claim. Option 4 describes a contradiction in character rather than in scale.\nAnswer: radical / negligible."
+    },
+    "fl1-va-31": {
+      "id": "fl1-va-31",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary — Multi-blank",
+      "difficulty": "Hard",
+      "prompt": "The two explanations are not ____: the first is about incentives and the second about information, and both can be ____ at once.",
+      "options": [
+        "comparable / measured",
+        "plausible / dismissed",
+        "exclusive / true",
+        "consistent / rejected"
+      ],
+      "answer": 2,
+      "explanation": "Explanations that can both hold at once are not mutually exclusive, so the first blank needs a word that the second clause denies.\nOption 3 supplies exactly that and then says both can be true. Options 2 and 4 contradict the second clause. Option 1 gives a pair that does not fit the grammar of 'not comparable' with 'measured at once'.\nAnswer: exclusive / true."
+    },
+    "fl1-va-32": {
+      "id": "fl1-va-32",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary — Multi-blank",
+      "difficulty": "Medium",
+      "prompt": "The report is ____ rather than ____: it lists every complaint it received and offers no view about which of them are justified.",
+      "options": [
+        "exhaustive / evaluative",
+        "cursory / thorough",
+        "partisan / balanced",
+        "tentative / conclusive"
+      ],
+      "answer": 0,
+      "explanation": "The colon describes complete coverage with no judgement, which is exhaustive without being evaluative.\nOption 2 says the opposite of the colon. Options 4 and 3 describe axes the sentence does not mention.\nAnswer: exhaustive / evaluative."
+    },
+    "fl1-va-33": {
+      "id": "fl1-va-33",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary — Multi-blank",
+      "difficulty": "Medium",
+      "prompt": "So ____ was the committee's remit that its recommendations were necessarily ____: it could not examine the cause without examining the ministry.",
+      "options": [
+        "vague / ambitious",
+        "broad / anodyne",
+        "circumscribed / constrained",
+        "narrow / exhaustive"
+      ],
+      "answer": 2,
+      "explanation": "The colon gives the evidence of a limit, and the recommendations inherit that limit.\nOption 2 pairs breadth with blandness, which does not follow. Option 1 pairs vagueness with ambition, the opposite relation. Option 4 pairs narrowness with exhaustiveness, which contradicts itself.\nAnswer: circumscribed / constrained."
+    },
+    "fl1-va-34": {
+      "id": "fl1-va-34",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary — Multi-blank",
+      "difficulty": "Hard",
+      "prompt": "The account is ____ without being ____: it reports what was said in the room and omits everything that was said in the corridor.",
+      "options": [
+        "truthful / selective",
+        "complete / accurate",
+        "detailed / honest",
+        "accurate / complete"
+      ],
+      "answer": 3,
+      "explanation": "The colon describes a report that is right about what it covers and silent about the rest, which is accuracy without completeness.\nOption 2 reverses the pair. Options 3 and 1 use words whose second half is not what the colon describes.\nAnswer: accurate / complete."
+    },
+    "fl1-va-35": {
+      "id": "fl1-va-35",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "passage": "HOST: You argue that the printing press was not primarily a technology of ideas but a technology of standardisation. That is a surprising way to put it.\n\nGUEST: It is surprising only because we remember the Reformation and forget the workshop. Before movable type, a copied text drifted. Every scribe introduced small variations, and after a hundred copies you had a hundred texts that were cousins rather than identical twins. Print stopped the drift, not because printers were careful, but because a single setting of type could produce a thousand identical pages.\n\nHOST: So the change was in the copies rather than in the content.\n\nGUEST: Exactly. And standardisation is a precondition for the things we now treat as separate. A map is useful only if the same symbol means the same thing on every copy. A legal code is enforceable only if the judge in one town is reading the same words as the judge in the next. Anatomical illustration became cumulative only when an image could be reproduced without being redrawn. Each of those looks like an intellectual achievement, and each rested on a mechanical guarantee that two readers held the same object.\n\nHOST: Then what did the press do to disagreement?\n\nGUEST: It sharpened it, and it is worth being precise about how. When texts drift, two people who disagree can usually be shown to be reading different versions, and the dispute dissolves into a question about the copy. Print removes that escape. Two readers now hold the same words, so a disagreement is about the words. That is a harder and more productive kind of argument, and it is also the reason the period after the press is so quarrelsome.\n\nHOST: Some historians would say you are giving the machine too much credit.\n\nGUEST: I would say the machine is being given credit for the wrong thing. Nobody claims the press had opinions. The claim is narrower: it removed a certain kind of excuse, and arguments that could no longer be resolved by blaming the copy had to be conducted on their merits. That is a small mechanical fact with a large consequence, which is the ordinary shape of these stories.",
+      "difficulty": "Medium",
+      "prompt": "The guest's central claim about the printing press is that it",
+      "options": [
+        "made copied texts identical rather than merely similar.",
+        "allowed printers to correct errors that scribes had introduced.",
+        "spread new ideas faster than any earlier technology.",
+        "made texts cheaper and therefore more widely read."
+      ],
+      "answer": 0,
+      "explanation": "The guest says print stopped the drift because a single setting of type produced a thousand identical pages.\nOption 2 is the tempting near-miss: the passage says the stoppage was not because printers were careful.\nAnswer: it made copied texts identical rather than merely similar."
+    },
+    "fl1-va-36": {
+      "id": "fl1-va-36",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "passage": "HOST: You argue that the printing press was not primarily a technology of ideas but a technology of standardisation. That is a surprising way to put it.\n\nGUEST: It is surprising only because we remember the Reformation and forget the workshop. Before movable type, a copied text drifted. Every scribe introduced small variations, and after a hundred copies you had a hundred texts that were cousins rather than identical twins. Print stopped the drift, not because printers were careful, but because a single setting of type could produce a thousand identical pages.\n\nHOST: So the change was in the copies rather than in the content.\n\nGUEST: Exactly. And standardisation is a precondition for the things we now treat as separate. A map is useful only if the same symbol means the same thing on every copy. A legal code is enforceable only if the judge in one town is reading the same words as the judge in the next. Anatomical illustration became cumulative only when an image could be reproduced without being redrawn. Each of those looks like an intellectual achievement, and each rested on a mechanical guarantee that two readers held the same object.\n\nHOST: Then what did the press do to disagreement?\n\nGUEST: It sharpened it, and it is worth being precise about how. When texts drift, two people who disagree can usually be shown to be reading different versions, and the dispute dissolves into a question about the copy. Print removes that escape. Two readers now hold the same words, so a disagreement is about the words. That is a harder and more productive kind of argument, and it is also the reason the period after the press is so quarrelsome.\n\nHOST: Some historians would say you are giving the machine too much credit.\n\nGUEST: I would say the machine is being given credit for the wrong thing. Nobody claims the press had opinions. The claim is narrower: it removed a certain kind of excuse, and arguments that could no longer be resolved by blaming the copy had to be conducted on their merits. That is a small mechanical fact with a large consequence, which is the ordinary shape of these stories.",
+      "difficulty": "Medium",
+      "prompt": "According to the guest, standardisation was a precondition for",
+      "options": [
+        "maps, legal codes and anatomical illustration.",
+        "the decline of scribal copying.",
+        "cheaper books.",
+        "the Reformation."
+      ],
+      "answer": 0,
+      "explanation": "The guest lists exactly those three, each as something that works only if two readers hold the same object.\nOption 4 is the thing the guest says we remember instead of the workshop, not the thing standardisation enabled.\nAnswer: maps, legal codes and anatomical illustration."
+    },
+    "fl1-va-37": {
+      "id": "fl1-va-37",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "passage": "HOST: You argue that the printing press was not primarily a technology of ideas but a technology of standardisation. That is a surprising way to put it.\n\nGUEST: It is surprising only because we remember the Reformation and forget the workshop. Before movable type, a copied text drifted. Every scribe introduced small variations, and after a hundred copies you had a hundred texts that were cousins rather than identical twins. Print stopped the drift, not because printers were careful, but because a single setting of type could produce a thousand identical pages.\n\nHOST: So the change was in the copies rather than in the content.\n\nGUEST: Exactly. And standardisation is a precondition for the things we now treat as separate. A map is useful only if the same symbol means the same thing on every copy. A legal code is enforceable only if the judge in one town is reading the same words as the judge in the next. Anatomical illustration became cumulative only when an image could be reproduced without being redrawn. Each of those looks like an intellectual achievement, and each rested on a mechanical guarantee that two readers held the same object.\n\nHOST: Then what did the press do to disagreement?\n\nGUEST: It sharpened it, and it is worth being precise about how. When texts drift, two people who disagree can usually be shown to be reading different versions, and the dispute dissolves into a question about the copy. Print removes that escape. Two readers now hold the same words, so a disagreement is about the words. That is a harder and more productive kind of argument, and it is also the reason the period after the press is so quarrelsome.\n\nHOST: Some historians would say you are giving the machine too much credit.\n\nGUEST: I would say the machine is being given credit for the wrong thing. Nobody claims the press had opinions. The claim is narrower: it removed a certain kind of excuse, and arguments that could no longer be resolved by blaming the copy had to be conducted on their merits. That is a small mechanical fact with a large consequence, which is the ordinary shape of these stories.",
+      "difficulty": "Hard",
+      "prompt": "When the host says the guest may be giving the machine too much credit, the guest's reply amounts to the claim that",
+      "options": [
+        "the press mattered because printers held particular views.",
+        "the claim is narrow: the press removed a kind of excuse, not that it formed opinions.",
+        "the press had no effect and historians have exaggerated it.",
+        "historians are wrong to study technology rather than ideas."
+      ],
+      "answer": 1,
+      "explanation": "The guest says nobody claims the press had opinions, and that the claim is narrower: it removed a certain kind of excuse.\nOption 3 overstates the reply into a denial of any effect. Option 1 is what the guest explicitly disowns.\nAnswer: the claim is narrow: the press removed a kind of excuse, not that it formed opinions."
+    },
+    "fl1-va-38": {
+      "id": "fl1-va-38",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "passage": "HOST: You argue that the printing press was not primarily a technology of ideas but a technology of standardisation. That is a surprising way to put it.\n\nGUEST: It is surprising only because we remember the Reformation and forget the workshop. Before movable type, a copied text drifted. Every scribe introduced small variations, and after a hundred copies you had a hundred texts that were cousins rather than identical twins. Print stopped the drift, not because printers were careful, but because a single setting of type could produce a thousand identical pages.\n\nHOST: So the change was in the copies rather than in the content.\n\nGUEST: Exactly. And standardisation is a precondition for the things we now treat as separate. A map is useful only if the same symbol means the same thing on every copy. A legal code is enforceable only if the judge in one town is reading the same words as the judge in the next. Anatomical illustration became cumulative only when an image could be reproduced without being redrawn. Each of those looks like an intellectual achievement, and each rested on a mechanical guarantee that two readers held the same object.\n\nHOST: Then what did the press do to disagreement?\n\nGUEST: It sharpened it, and it is worth being precise about how. When texts drift, two people who disagree can usually be shown to be reading different versions, and the dispute dissolves into a question about the copy. Print removes that escape. Two readers now hold the same words, so a disagreement is about the words. That is a harder and more productive kind of argument, and it is also the reason the period after the press is so quarrelsome.\n\nHOST: Some historians would say you are giving the machine too much credit.\n\nGUEST: I would say the machine is being given credit for the wrong thing. Nobody claims the press had opinions. The claim is narrower: it removed a certain kind of excuse, and arguments that could no longer be resolved by blaming the copy had to be conducted on their merits. That is a small mechanical fact with a large consequence, which is the ordinary shape of these stories.",
+      "difficulty": "Medium",
+      "prompt": "'It sharpened it' — the word 'it' refers to",
+      "options": [
+        "disagreement",
+        "standardisation",
+        "the press",
+        "the escape"
+      ],
+      "answer": 0,
+      "explanation": "The question was what the press did to disagreement, and the answer begins 'It sharpened it', so the object is the disagreement.\nThe rest of the answer explains how: the dispute can no longer dissolve into a question about the copy.\nAnswer: disagreement."
+    },
+    "fl1-va-39": {
+      "id": "fl1-va-39",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "passage": "HOST: You argue that the printing press was not primarily a technology of ideas but a technology of standardisation. That is a surprising way to put it.\n\nGUEST: It is surprising only because we remember the Reformation and forget the workshop. Before movable type, a copied text drifted. Every scribe introduced small variations, and after a hundred copies you had a hundred texts that were cousins rather than identical twins. Print stopped the drift, not because printers were careful, but because a single setting of type could produce a thousand identical pages.\n\nHOST: So the change was in the copies rather than in the content.\n\nGUEST: Exactly. And standardisation is a precondition for the things we now treat as separate. A map is useful only if the same symbol means the same thing on every copy. A legal code is enforceable only if the judge in one town is reading the same words as the judge in the next. Anatomical illustration became cumulative only when an image could be reproduced without being redrawn. Each of those looks like an intellectual achievement, and each rested on a mechanical guarantee that two readers held the same object.\n\nHOST: Then what did the press do to disagreement?\n\nGUEST: It sharpened it, and it is worth being precise about how. When texts drift, two people who disagree can usually be shown to be reading different versions, and the dispute dissolves into a question about the copy. Print removes that escape. Two readers now hold the same words, so a disagreement is about the words. That is a harder and more productive kind of argument, and it is also the reason the period after the press is so quarrelsome.\n\nHOST: Some historians would say you are giving the machine too much credit.\n\nGUEST: I would say the machine is being given credit for the wrong thing. Nobody claims the press had opinions. The claim is narrower: it removed a certain kind of excuse, and arguments that could no longer be resolved by blaming the copy had to be conducted on their merits. That is a small mechanical fact with a large consequence, which is the ordinary shape of these stories.",
+      "difficulty": "Medium",
+      "prompt": "The guest describes the period after the press as quarrelsome because",
+      "options": [
+        "printing made books available to people who disagreed with each other.",
+        "printers took sides in religious disputes.",
+        "readers could no longer blame differences on the version they held.",
+        "printed texts contained more errors than copied ones."
+      ],
+      "answer": 2,
+      "explanation": "The guest says print removes the escape of blaming the copy, so a disagreement is now about the words.\nOption 1 is plausible in general and unsupported here; the argument is about the mechanism, not the audience.\nAnswer: readers could no longer blame differences on the version they held."
+    },
+    "fl1-va-40": {
+      "id": "fl1-va-40",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "passage": "HOST: You argue that the printing press was not primarily a technology of ideas but a technology of standardisation. That is a surprising way to put it.\n\nGUEST: It is surprising only because we remember the Reformation and forget the workshop. Before movable type, a copied text drifted. Every scribe introduced small variations, and after a hundred copies you had a hundred texts that were cousins rather than identical twins. Print stopped the drift, not because printers were careful, but because a single setting of type could produce a thousand identical pages.\n\nHOST: So the change was in the copies rather than in the content.\n\nGUEST: Exactly. And standardisation is a precondition for the things we now treat as separate. A map is useful only if the same symbol means the same thing on every copy. A legal code is enforceable only if the judge in one town is reading the same words as the judge in the next. Anatomical illustration became cumulative only when an image could be reproduced without being redrawn. Each of those looks like an intellectual achievement, and each rested on a mechanical guarantee that two readers held the same object.\n\nHOST: Then what did the press do to disagreement?\n\nGUEST: It sharpened it, and it is worth being precise about how. When texts drift, two people who disagree can usually be shown to be reading different versions, and the dispute dissolves into a question about the copy. Print removes that escape. Two readers now hold the same words, so a disagreement is about the words. That is a harder and more productive kind of argument, and it is also the reason the period after the press is so quarrelsome.\n\nHOST: Some historians would say you are giving the machine too much credit.\n\nGUEST: I would say the machine is being given credit for the wrong thing. Nobody claims the press had opinions. The claim is narrower: it removed a certain kind of excuse, and arguments that could no longer be resolved by blaming the copy had to be conducted on their merits. That is a small mechanical fact with a large consequence, which is the ordinary shape of these stories.",
+      "difficulty": "Hard",
+      "prompt": "Which of the following best summarises the guest's view of the press's importance?",
+      "options": [
+        "The press was important mainly as a symbol of the new learning.",
+        "The press mattered less than the Reformation that followed it.",
+        "A small consequence followed from a large intellectual change.",
+        "A large consequence followed from a small mechanical fact."
+      ],
+      "answer": 3,
+      "explanation": "The guest's last sentence is 'a small mechanical fact with a large consequence, which is the ordinary shape of these stories'.\nThe other options invert or replace that formulation.\nAnswer: a large consequence followed from a small mechanical fact."
+    },
+    "fl1-va-41": {
+      "id": "fl1-va-41",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "Medium",
+      "prompt": "Arrange the sentences into a coherent paragraph. Type the order as four digits, for example 1 2 3 4.\n\n1. A target that is met every year is not evidence of good management; it is evidence that the target was set at a level that could be met.\n2. What a met target tells you is that one number moved, and nothing about what moved with it or what was left behind.\n3. This is not an argument against targets, which remain the cheapest way to make an organisation move in a direction somebody chose.\n4. It is an argument about what a met target can be read as, and the answer is: very little, on its own.",
+      "answerText": "2143",
+      "explanation": "2 makes the claim and gives the reason, so it opens. 1 continues the same thought by spelling out what follows for management. 4 then names what the argument is about, which requires the claim to be on the table. 3 concedes the opposite case and must come last, because 'this' refers to the argument just made.\nAnswer: 2143."
+    },
+    "fl1-va-42": {
+      "id": "fl1-va-42",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "Medium",
+      "prompt": "Arrange the sentences into a coherent paragraph. Type the order as five digits, for example 1 2 3 4 5.\n\n1. The result is a report that is longer than the decision it describes.\n2. An inquiry is asked to establish what happened, and the pressure on it is to be complete.\n3. Nobody is asked whether the account can be read by the people who will have to act on it.\n4. Completeness is easier to demonstrate than usefulness, and it is easier to measure.\n5. So the inquiry collects everything, and the everything is what gets published.",
+      "answerText": "24513",
+      "explanation": "2 introduces the inquiry and the pressure. 4 gives the reason that pressure wins. 5 states the consequence. 1 gives the concrete form of that consequence. 3 closes by naming what is never asked, which only makes sense once the report exists.\nAnswer: 24513."
+    },
+    "fl1-va-43": {
+      "id": "fl1-va-43",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "Hard",
+      "prompt": "Arrange the sentences into a coherent paragraph. Type the order as four digits, for example 1 2 3 4.\n\n1. The same argument was made about the telephone, and about the novel, and about the comic book.\n2. Every new medium arrives with a claim that it will shorten attention and coarsen argument.\n3. What is different this time is not the claim but the measurement: the medium can now observe the attention it is accused of shortening.\n4. The claim has been wrong often enough that its repetition is itself worth explaining.",
+      "answerText": "2143",
+      "explanation": "2 states the claim. 1 gives the historical evidence for it. 4 draws the conclusion that the repetition needs explaining. 3 then marks the contrast with the present, and it must come last because 'this time' needs a past to contrast with.\nAnswer: 2143."
+    },
+    "fl1-va-44": {
+      "id": "fl1-va-44",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "Medium",
+      "prompt": "Arrange the sentences into a coherent paragraph. Type the order as four digits, for example 1 2 3 4.\n\n1. Most of them fail, and the ones that succeed do so for reasons that were not in the plan.\n2. A pilot programme is recommended because it tests a policy at small scale before it is adopted everywhere.\n3. The recommendation misunderstands what a pilot tests: it tests whether a policy can be delivered under unusual scrutiny, not whether it will work.\n4. That is a useful thing to know, and it is not the thing the recommendation claims.",
+      "answerText": "2314",
+      "explanation": "2 introduces the recommendation. 3 states the misunderstanding, which is the paragraph's point. 1 gives the evidence about pilots. 4 closes by granting the value of what a pilot does establish while denying the claim made for it.\nAnswer: 2314."
+    },
+    "fl1-va-45": {
+      "id": "fl1-va-45",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "Hard",
+      "prompt": "Arrange the sentences into a coherent paragraph. Type the order as five digits, for example 1 2 3 4 5.\n\n1. It is a mistake to read that as indifference to evidence.\n2. A court deciding a case at speed is deciding which facts it can afford to establish.\n3. The choice is a judgement about cost, and it is made by the same people who will be judged on the outcome.\n4. What looks like a legal principle is often a budget in disguise.\n5. Speed is therefore not a neutral feature of a system but a substantive decision about which questions get asked.",
+      "answerText": "21354",
+      "explanation": "2 makes the claim about courts. 1 guards it against the obvious misreading, which must follow the claim it defends. 3 explains the cost judgement. 5 draws out what that means for speed. 4 closes with the general formulation, which needs all of it to have been said.\nAnswer: 21354."
+    },
+    "fl2-sa-01": {
+      "id": "fl2-sa-01",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Arithmetic — Profit & Loss",
+      "difficulty": "Medium",
+      "prompt": "A trader marks his goods 50% above cost and then allows two successive discounts of 20% and 15%. What is his net profit or loss as a percentage of cost?",
+      "answerText": "2",
+      "explanation": "Take cost as 100. The marked price is 150.\nAfter a 20% discount: 150 x 0.80 = 120.\nAfter a further 15% discount: 120 x 0.85 = 102.\nProfit = 102 - 100 = 2, which is 2% of cost.\nAnswer: 2.",
+      "shortcut": "Successive discounts multiply: 0.8 x 0.85 = 0.68, and 150 x 0.68 = 102.",
+      "trap": "Adding the two discounts to 35% and subtracting from the markup, which gives 15% instead of 2%."
+    },
+    "fl2-sa-02": {
+      "id": "fl2-sa-02",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Arithmetic — Mixtures",
+      "difficulty": "Hard",
+      "prompt": "An 84-litre vessel contains milk and water in the ratio 5 : 2. Twenty-one litres of the mixture are drawn off and replaced by water. What is the new ratio of milk to water?",
+      "answerText": "15 : 13",
+      "explanation": "Milk = 84 x 5/7 = 60 litres and water = 24 litres initially.\nDrawing 21 litres, a quarter of the vessel, takes out 15 litres of milk and 6 of water.\nMilk left = 45, water = 18, and then 21 litres of water are added: water = 39.\n45 : 39 = 15 : 13.\nAnswer: 15 : 13.",
+      "shortcut": "Removing a quarter reduces both components in the same proportion, so scale 60 and 24 by 3/4 first.",
+      "trap": "Taking the 21 litres removed as pure milk, which gives 39 : 45."
+    },
+    "fl2-sa-03": {
+      "id": "fl2-sa-03",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System — Divisors",
+      "difficulty": "Easy",
+      "prompt": "How many positive divisors does 2^5 x 3^4 x 5 have?",
+      "answerText": "60",
+      "explanation": "A divisor picks an exponent for each prime: 0 to 5 for 2, 0 to 4 for 3, and 0 or 1 for 5.\nSo the count is 6 x 5 x 2 = 60.\nAnswer: 60.",
+      "shortcut": "Add one to each exponent in the prime factorisation and multiply.",
+      "trap": "Multiplying the exponents themselves, 5 x 4 x 1 = 20, instead of the incremented ones."
+    },
+    "fl2-sa-04": {
+      "id": "fl2-sa-04",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System — Remainders",
+      "difficulty": "Medium",
+      "prompt": "What remainder does 3^50 leave when divided by 7?",
+      "answerText": "2",
+      "explanation": "Powers of 3 modulo 7 repeat with period 6: 3, 2, 6, 4, 5, 1.\n50 = 6 x 8 + 2, so 3^50 has the same remainder as 3^2.\n3^2 = 9 leaves remainder 2.\nAnswer: 2.",
+      "shortcut": "Find the cycle length of the base modulo the divisor, then reduce the exponent modulo that length.",
+      "trap": "Reducing 50 modulo 7 to get 1 and answering 3, which uses the wrong cycle."
+    },
+    "fl2-sa-05": {
+      "id": "fl2-sa-05",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Modern Math — Combinations",
+      "difficulty": "Hard",
+      "prompt": "A committee of four is to be chosen from six men and five women. In how many ways can it be formed so that it includes at least two women?",
+      "answerText": "215",
+      "explanation": "Count by the number of women: exactly 2 gives C(5,2) x C(6,2) = 10 x 15 = 150.\nExactly 3 gives C(5,3) x C(6,1) = 10 x 6 = 60.\nExactly 4 gives C(5,4) = 5.\nTotal 150 + 60 + 5 = 215.\nAnswer: 215.",
+      "shortcut": "Subtract from the unrestricted 330 the cases with zero or one woman: 15 + 100 = 115.",
+      "trap": "Counting 'at least two' as exactly two, which gives 150 and ignores the larger committees."
+    },
+    "fl2-sa-06": {
+      "id": "fl2-sa-06",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Modern Math — Probability",
+      "difficulty": "Easy",
+      "prompt": "Two fair dice are rolled. What is the number of outcomes in which the two numbers shown add up to exactly 8?",
+      "answerText": "5",
+      "explanation": "Favourable ordered pairs: (2,6), (3,5), (4,4), (5,3), (6,2).\nThat is 5 outcomes out of 36.\nAnswer: 5.",
+      "shortcut": "List the smaller die first and count upwards until the pair would exceed the target.",
+      "trap": "Counting (4,4) twice by treating the dice as distinguishable in the wrong way, which gives 6."
+    },
+    "fl2-sa-07": {
+      "id": "fl2-sa-07",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Modern Math — Progressions",
+      "difficulty": "Easy",
+      "prompt": "An infinite geometric series has first term 4 and common ratio 1/3. What is its sum?",
+      "answerText": "6",
+      "explanation": "For a ratio strictly between -1 and 1 the sum is a / (1 - r).\nHere 4 / (1 - 1/3) = 4 / (2/3) = 6.\nAnswer: 6.",
+      "shortcut": "Divide the first term by the fraction of each term that is not carried forward.",
+      "trap": "Using a / (1 + r) = 3, which is the formula for the wrong sign of the ratio."
+    },
+    "fl2-sa-08": {
+      "id": "fl2-sa-08",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Algebra — Roots",
+      "difficulty": "Hard",
+      "prompt": "The roots of x^2 + 2x - 15 = 0 are a and b. What is the value of a^3 + b^3?",
+      "answerText": "-98",
+      "explanation": "The roots are 3 and -5, so a + b = -2 and ab = -15.\na^3 + b^3 = (a + b)^3 - 3ab(a + b) = -8 - 3(-15)(-2).\nThat is -8 - 90 = -98.\nAnswer: -98.",
+      "shortcut": "Use the sum-and-product identity; the roots need not be found at all.",
+      "trap": "Dropping the sign on ab, which turns -90 into +90 and gives 82."
+    },
+    "fl2-sa-09": {
+      "id": "fl2-sa-09",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Geometry — Triangles",
+      "difficulty": "Easy",
+      "prompt": "A triangle has base 16 cm and the corresponding height 9 cm. What is its area in square centimetres?",
+      "answerText": "72",
+      "explanation": "Area = 1/2 x base x height = 1/2 x 16 x 9.\nThat is 8 x 9 = 72 square centimetres.\nAnswer: 72.",
+      "shortcut": "Halve whichever factor is even before multiplying.",
+      "trap": "Forgetting the half and reporting 144."
+    },
+    "fl2-sa-10": {
+      "id": "fl2-sa-10",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Modern Math — Matrices",
+      "difficulty": "Medium",
+      "prompt": "A is a 2x2 matrix with determinant 6. What is the determinant of the adjoint of A?",
+      "answerText": "6",
+      "explanation": "For an n x n matrix, det(adj A) = (det A)^(n-1).\nWith n = 2 that exponent is 1, so det(adj A) = det A = 6.\nAnswer: 6.",
+      "shortcut": "In two dimensions the adjoint carries the same determinant as the matrix itself.",
+      "trap": "Squaring the determinant to 36, which is the rule for n = 3."
+    },
+    "fl2-sa-11": {
+      "id": "fl2-sa-11",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Modern Math — Determinants",
+      "difficulty": "Easy",
+      "prompt": "What is the determinant of the 3x3 diagonal matrix with diagonal entries 3, 4 and 5?",
+      "answerText": "60",
+      "explanation": "A diagonal matrix has a determinant equal to the product of its diagonal entries.\n3 x 4 x 5 = 60.\nAnswer: 60.",
+      "shortcut": "For triangular and diagonal matrices the determinant is the product down the diagonal.",
+      "trap": "Adding the diagonal entries to 12 instead of multiplying them."
+    },
+    "fl2-sa-12": {
+      "id": "fl2-sa-12",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Arithmetic — Pipes & Cisterns",
+      "difficulty": "Hard",
+      "prompt": "Pipe A alone fills a tank in 12 hours and pipe B alone in 18 hours. Both are opened together; after 4 hours pipe A is closed. How many more hours does B take to fill the tank?",
+      "answerText": "8",
+      "explanation": "In one hour together they fill 1/12 + 1/18 = 3/36 + 2/36 = 5/36 of the tank.\nIn 4 hours they fill 20/36 = 5/9, leaving 4/9.\nB fills 1/18 per hour, so it needs (4/9) x 18 = 8 hours.\nAnswer: 8.",
+      "shortcut": "Work in thirty-sixths: five units an hour, twenty used, sixteen left, and B adds two an hour.",
+      "trap": "Applying B's rate to the whole tank instead of the remaining 4/9."
+    },
+    "fl2-sa-13": {
+      "id": "fl2-sa-13",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Modern Math — Set Theory",
+      "difficulty": "Easy",
+      "prompt": "In a class of 45 students, 28 like tea, 24 like coffee and 10 like both. How many like neither?",
+      "answerText": "3",
+      "explanation": "By inclusion-exclusion the number liking at least one is 28 + 24 - 10 = 42.\nNeither = 45 - 42 = 3.\nAnswer: 3.",
+      "shortcut": "Add the two groups, subtract the overlap once, then subtract from the class size.",
+      "trap": "Forgetting to subtract the overlap, which gives 45 - 52 and a negative count."
+    },
+    "fl2-sa-14": {
+      "id": "fl2-sa-14",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Arithmetic — Averages",
+      "difficulty": "Medium",
+      "prompt": "A car covers 240 km at 60 km/hr and returns over the same distance at 40 km/hr. What is its average speed for the whole journey, in km/hr?",
+      "answerText": "48",
+      "explanation": "Outward time = 240/60 = 4 hours and return time = 240/40 = 6 hours.\nTotal distance 480 km in 10 hours, so the average is 48 km/hr.\nAnswer: 48.",
+      "shortcut": "For equal distances the average speed is the harmonic mean, 2ab/(a + b).",
+      "trap": "Averaging 60 and 40 to get 50, which ignores that the slower leg takes longer."
+    },
+    "fl2-sa-15": {
+      "id": "fl2-sa-15",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System — Powers",
+      "difficulty": "Hard",
+      "prompt": "What are the last two digits of 7^2026?",
+      "answerText": "49",
+      "explanation": "The last two digits of powers of 7 repeat every 4 steps: 07, 49, 43, 01.\n2026 = 4 x 506 + 2, so the last two digits are those of 7^2.\n7^2 = 49.\nAnswer: 49.",
+      "shortcut": "Take the exponent modulo 4 and read the second entry of the cycle.",
+      "trap": "Taking 2026 modulo 2 because the base is odd, which lands on the wrong entry."
+    },
+    "fl2-mc-01": {
+      "id": "fl2-mc-01",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System — Factorials",
+      "difficulty": "Medium",
+      "prompt": "How many trailing zeros does 100! have?",
+      "options": [
+        "24",
+        "25",
+        "12",
+        "20"
+      ],
+      "answer": 0,
+      "explanation": "Each trailing zero needs a factor of 10, which needs a 2 and a 5; the 5s are scarcer.\nMultiples of 5 up to 100: 20. Multiples of 25 add one more each: 4. Multiples of 125: none.\nSo 20 + 4 = 24 trailing zeros.\nAnswer: 24.",
+      "shortcut": "Keep dividing the number by 5 and add the quotients; stop when the quotient is zero.",
+      "trap": "Dividing by 5 once and answering 20, which misses the extra 5 inside each multiple of 25."
+    },
+    "fl2-mc-02": {
+      "id": "fl2-mc-02",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Percentages",
+      "difficulty": "Medium",
+      "prompt": "A shopkeeper marks an article 50% above cost and then allows successive discounts of 20% and 15%. What is his profit as a percentage of cost?",
+      "options": [
+        "no profit",
+        "2%",
+        "5%",
+        "10%"
+      ],
+      "answer": 1,
+      "explanation": "Take cost as 100, so the marked price is 150.\n150 x 0.80 x 0.85 = 150 x 0.68 = 102.\nThe profit is 2 on a cost of 100, so 2%.\nAnswer: 2%.",
+      "shortcut": "Multiply the two discount factors together first, then apply the single net factor.",
+      "trap": "Adding 20 and 15 to get 35 and subtracting from 50, which suggests a 15% profit."
+    },
+    "fl2-mc-03": {
+      "id": "fl2-mc-03",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Permutations",
+      "difficulty": "Easy",
+      "prompt": "All the three-digit numbers formed from the digits 1, 2 and 3, using each digit exactly once, are added. What is the sum?",
+      "options": [
+        "1221",
+        "1443",
+        "1332",
+        "1233"
+      ],
+      "answer": 2,
+      "explanation": "There are 3! = 6 such numbers.\nEach digit appears twice in the hundreds place, twice in the tens and twice in the units.\nSum = 2 x (1 + 2 + 3) x (100 + 10 + 1) = 2 x 6 x 111 = 1332.\nAnswer: 1332.",
+      "shortcut": "Sum of digits times (n-1)! times the repunit 111 for three digits.",
+      "trap": "Using 3! as the multiplier for every place value, which triples the answer to 3996."
+    },
+    "fl2-mc-04": {
+      "id": "fl2-mc-04",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Algebra — Polynomials",
+      "difficulty": "Easy",
+      "prompt": "If P(x) = x^3 + 2x^2 - 5x + 7, what is P(2)?",
+      "options": [
+        "15",
+        "9",
+        "11",
+        "13"
+      ],
+      "answer": 3,
+      "explanation": "P(2) = 8 + 2(4) - 5(2) + 7.\nThat is 8 + 8 - 10 + 7 = 13.\nAnswer: 13.",
+      "shortcut": "Substitute in the order of the powers and keep a running total.",
+      "trap": "Reading -5x as -5 + 2 rather than -10, which shifts the answer by 8."
+    },
+    "fl2-mc-05": {
+      "id": "fl2-mc-05",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System — Counting",
+      "difficulty": "Hard",
+      "prompt": "How many integers from 1 to 1000 inclusive are divisible by none of 2, 3 or 5?",
+      "options": [
+        "267",
+        "266",
+        "265",
+        "250"
+      ],
+      "answer": 1,
+      "explanation": "By inclusion-exclusion, the count divisible by at least one of 2, 3, 5 is\n500 + 333 + 200 - 166 - 100 - 66 + 33 = 734.\nSo 1000 - 734 = 266 are divisible by none.\nAnswer: 266.",
+      "shortcut": "Count the complement in one pass; the triple overlap must be added back once.",
+      "trap": "Subtracting the pair overlaps without adding the all-three overlap back, which gives 233."
+    },
+    "fl2-mc-06": {
+      "id": "fl2-mc-06",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Work & Time",
+      "difficulty": "Hard",
+      "prompt": "A alone can finish a job in 10 days and B alone in 15 days. They work on alternate days, starting with A. In how many days is the job finished?",
+      "options": [
+        "11",
+        "12",
+        "13",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "In two days, one by A and one by B, they finish 1/10 + 1/15 = 3/30 + 2/30 = 5/30 = 1/6 of the job.\nAfter ten days, five such pairs are done: 5/6 of the job, leaving 1/6.\nDay eleven is A's, and A does 1/10, leaving 1/6 - 1/10 = 5/30 - 3/30 = 2/30 = 1/15.\nDay twelve is B's, and B does exactly 1/15, so the job finishes on day twelve.\nAnswer: 12.",
+      "shortcut": "Work in two-day blocks of 1/6, then check the leftover against the next day's rate.",
+      "trap": "Dividing the whole job by the two-day rate and reporting 6, which counts pairs rather than days."
+    },
+    "fl2-mc-07": {
+      "id": "fl2-mc-07",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Interest",
+      "difficulty": "Medium",
+      "prompt": "What is the difference between the compound interest and the simple interest on 10,000 at 10% per annum for two years?",
+      "options": [
+        "200",
+        "110",
+        "90",
+        "100"
+      ],
+      "answer": 3,
+      "explanation": "Simple interest for two years: 10,000 x 10% x 2 = 2000.\nCompound interest: 10,000 x 1.1^2 - 10,000 = 12,100 - 10,000 = 2100.\nThe difference is 100.\nAnswer: 100.",
+      "shortcut": "For two years the gap is P x (r/100)^2, here 10,000 x 0.01 = 100.",
+      "trap": "Comparing interest for one year with interest for two, which doubles the gap."
+    },
+    "fl2-mc-08": {
+      "id": "fl2-mc-08",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Progressions",
+      "difficulty": "Easy",
+      "prompt": "What is the sum of the first 20 terms of the arithmetic progression 3, 7, 11, ...?",
+      "options": [
+        "820",
+        "800",
+        "760",
+        "840"
+      ],
+      "answer": 0,
+      "explanation": "First term 3, common difference 4.\nS20 = 20/2 x (2 x 3 + 19 x 4) = 10 x (6 + 76) = 820.\nAnswer: 820.",
+      "shortcut": "Use n/2 times (first plus last), and the last term is 3 + 19 x 4 = 79.",
+      "trap": "Using 20 terms of difference but forgetting to double the first term, which gives 800."
+    },
+    "fl2-mc-09": {
+      "id": "fl2-mc-09",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Probability",
+      "difficulty": "Easy",
+      "prompt": "Two fair dice are rolled. What is the probability that the total is 10 or more?",
+      "options": [
+        "5/36",
+        "1/6",
+        "1/4",
+        "1/9"
+      ],
+      "answer": 1,
+      "explanation": "Totals of 10, 11 and 12 occur in 3 + 2 + 1 = 6 ordered pairs.\nSo the probability is 6/36 = 1/6.\nAnswer: 1/6.",
+      "shortcut": "Count downwards from double six: 1, 2, 3 for totals 12, 11, 10.",
+      "trap": "Counting only the total of 10, which gives 3/36 = 1/12."
+    },
+    "fl2-mc-10": {
+      "id": "fl2-mc-10",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Boats & Streams",
+      "difficulty": "Medium",
+      "prompt": "A boat rows 45 km downstream and 45 km back upstream. Its speed in still water is 12 km/hr and the stream flows at 3 km/hr. How many hours does the whole trip take?",
+      "options": [
+        "10",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "Downstream speed 15 km/hr, so the outward leg takes 45/15 = 3 hours.\nUpstream speed 9 km/hr, so the return takes 45/9 = 5 hours.\nTotal 8 hours.\nAnswer: 8.",
+      "shortcut": "Add the two times rather than averaging the speeds, since the distances are equal but times are not.",
+      "trap": "Using 12 km/hr for both legs, which gives 7.5 hours."
+    },
+    "fl2-mc-11": {
+      "id": "fl2-mc-11",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Coordinate Geometry",
+      "difficulty": "Easy",
+      "prompt": "What is the area of the triangle with vertices (0, 0), (6, 0) and (2, 8)?",
+      "options": [
+        "12",
+        "48",
+        "36",
+        "24"
+      ],
+      "answer": 3,
+      "explanation": "The base along the x-axis is 6 units and the height is the y-coordinate 8.\nArea = 1/2 x 6 x 8 = 24.\nAnswer: 24.",
+      "shortcut": "Take the side lying on an axis as the base; the height is then the other vertex's distance from it.",
+      "trap": "Applying the shoelace formula without the half, which gives 48."
+    },
+    "fl2-mc-12": {
+      "id": "fl2-mc-12",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Logarithms",
+      "difficulty": "Medium",
+      "prompt": "What is the value of log_5 125 + log_2 (1/8)?",
+      "options": [
+        "1",
+        "6",
+        "-6",
+        "0"
+      ],
+      "answer": 3,
+      "explanation": "log_5 125 = 3 because 5^3 = 125.\nlog_2 (1/8) = -3 because 2^-3 = 1/8.\nTheir sum is 0.\nAnswer: 0.",
+      "shortcut": "Convert each logarithm to the exponent it names; the two turn out to be opposites.",
+      "trap": "Treating the second logarithm as +3 and answering 6."
+    },
+    "fl2-mc-13": {
+      "id": "fl2-mc-13",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Interest",
+      "difficulty": "Medium",
+      "prompt": "At simple interest of 8% per annum, in how many years does a sum become three times itself?",
+      "options": [
+        "24",
+        "12.5",
+        "25",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "To become three times itself the sum must earn interest equal to twice the principal.\nAt 8% a year that takes 200 / 8 = 25 years.\nAnswer: 25.",
+      "shortcut": "Years = (multiple - 1) x 100 / rate.",
+      "trap": "Using a multiple of 2 rather than 3, which halves the answer to 12.5."
+    },
+    "fl2-mc-14": {
+      "id": "fl2-mc-14",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Polygons",
+      "difficulty": "Easy",
+      "prompt": "What is the measure of each interior angle of a regular hexagon?",
+      "options": [
+        "135 degrees",
+        "108 degrees",
+        "144 degrees",
+        "120 degrees"
+      ],
+      "answer": 3,
+      "explanation": "The interior angles of an n-gon sum to (n - 2) x 180, here 4 x 180 = 720.\nEach angle of a regular hexagon is 720 / 6 = 120 degrees.\nAnswer: 120 degrees.",
+      "shortcut": "Exterior angle is 360/n = 60, and the interior is its supplement, 120.",
+      "trap": "Reporting the exterior angle 60, or using 108 which belongs to the pentagon."
+    },
+    "fl2-mc-15": {
+      "id": "fl2-mc-15",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System — HCF & LCM",
+      "difficulty": "Easy",
+      "prompt": "The product of two positive integers is 2160 and their HCF is 12. What is their LCM?",
+      "options": [
+        "216",
+        "240",
+        "180",
+        "150"
+      ],
+      "answer": 2,
+      "explanation": "For any two positive integers, HCF x LCM = product.\nSo LCM = 2160 / 12 = 180.\nAnswer: 180.",
+      "shortcut": "Divide the product by the HCF; never factorise both numbers.",
+      "trap": "Multiplying instead of dividing, which gives 25,920."
+    },
+    "fl2-mc-16": {
+      "id": "fl2-mc-16",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Circles",
+      "difficulty": "Medium",
+      "prompt": "A regular hexagon has side 6 cm. What is the area of its circumscribed circle, in square centimetres?",
+      "options": [
+        "18 pi",
+        "36 pi",
+        "12 pi",
+        "72 pi"
+      ],
+      "answer": 1,
+      "explanation": "In a regular hexagon the circumradius equals the side, so r = 6 cm.\nArea = pi r^2 = 36 pi.\nAnswer: 36 pi.",
+      "shortcut": "A regular hexagon is six equilateral triangles, so the distance from centre to vertex is the side.",
+      "trap": "Using the apothem 3 sqrt 3 as the radius, which gives 27 pi."
+    },
+    "fl2-mc-17": {
+      "id": "fl2-mc-17",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Derangements",
+      "difficulty": "Hard",
+      "prompt": "Five letters are placed at random into five addressed envelopes, one letter per envelope. In how many arrangements does no letter reach its own envelope?",
+      "options": [
+        "44",
+        "120",
+        "96",
+        "76"
+      ],
+      "answer": 0,
+      "explanation": "This is the number of derangements of five objects.\nD5 = 5! x (1 - 1/1! + 1/2! - 1/3! + 1/4! - 1/5!) = 120 x (11/30) = 44.\nAnswer: 44.",
+      "shortcut": "Nearest integer to 5!/e, which is 44.",
+      "trap": "Answering 120 - 5 = 115 by removing only the all-correct case, or 120 - 76, which double-counts."
+    },
+    "fl2-mc-18": {
+      "id": "fl2-mc-18",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Averages",
+      "difficulty": "Easy",
+      "prompt": "What is the average of the first 20 positive integers?",
+      "options": [
+        "10.5",
+        "10",
+        "11",
+        "20"
+      ],
+      "answer": 0,
+      "explanation": "The sum of the first 20 positive integers is 20 x 21 / 2 = 210.\nThe average is 210 / 20 = 10.5.\nAnswer: 10.5.",
+      "shortcut": "For the first n integers the average is (n + 1)/2, here 21/2.",
+      "trap": "Answering 10, which is half of 20 but not the mean of 1 to 20."
+    },
+    "fl2-mc-19": {
+      "id": "fl2-mc-19",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Triangles",
+      "difficulty": "Easy",
+      "prompt": "A triangle has sides 9 cm, 12 cm and 15 cm. What is its area in square centimetres?",
+      "options": [
+        "72",
+        "90",
+        "54",
+        "108"
+      ],
+      "answer": 2,
+      "explanation": "9^2 + 12^2 = 81 + 144 = 225 = 15^2, so the triangle is right-angled at the 9 and 12 sides.\nArea = 1/2 x 9 x 12 = 54.\nAnswer: 54.",
+      "shortcut": "Spot the 3-4-5 multiple and skip Heron entirely.",
+      "trap": "Multiplying the legs without halving, which gives 108."
+    },
+    "fl2-mc-20": {
+      "id": "fl2-mc-20",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Polygons",
+      "difficulty": "Medium",
+      "prompt": "How many diagonals does a convex decagon have?",
+      "options": [
+        "30",
+        "40",
+        "45",
+        "35"
+      ],
+      "answer": 3,
+      "explanation": "Each of the 10 vertices joins 7 others that are not itself or its two neighbours: 70 pairs.\nEach diagonal is counted twice, so there are 35.\nAnswer: 35.",
+      "shortcut": "Use n(n - 3)/2, here 10 x 7 / 2.",
+      "trap": "Using n(n - 1)/2 = 45, which counts sides as diagonals."
+    },
+    "fl2-mc-21": {
+      "id": "fl2-mc-21",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions",
+      "difficulty": "Hard",
+      "prompt": "The function f satisfies f(x) + 2f(1/x) = 3x for every non-zero x. What is f(2)?",
+      "options": [
+        "2",
+        "1",
+        "-1",
+        "-2"
+      ],
+      "answer": 2,
+      "explanation": "Write the relation at x = 2: f(2) + 2f(1/2) = 6.\nWrite it at x = 1/2: f(1/2) + 2f(2) = 3/2.\nFrom the second, f(1/2) = 3/2 - 2f(2). Substituting into the first: f(2) + 3 - 4f(2) = 6.\nSo -3f(2) = 3 and f(2) = -1.\nAnswer: -1.",
+      "shortcut": "Two substitutions, x and 1/x, give two linear equations; eliminate the unwanted value.",
+      "trap": "Solving the pair but losing the sign when dividing by -3, which gives 1."
+    },
+    "fl2-mc-22": {
+      "id": "fl2-mc-22",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System — Divisibility",
+      "difficulty": "Easy",
+      "prompt": "How many three-digit numbers are divisible by 7?",
+      "options": [
+        "129",
+        "127",
+        "128",
+        "142"
+      ],
+      "answer": 2,
+      "explanation": "The smallest is 105 = 7 x 15 and the largest is 994 = 7 x 142.\nThe count is 142 - 15 + 1 = 128.\nAnswer: 128.",
+      "shortcut": "Divide 100 and 999 by 7, take the floor of each, and subtract.",
+      "trap": "Subtracting the two multipliers without adding 1, which gives 127."
+    },
+    "fl2-mc-23": {
+      "id": "fl2-mc-23",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Modern Math — Cubes",
+      "difficulty": "Hard",
+      "prompt": "A 4x4x4 cube is painted on all six faces and then cut into 64 unit cubes. How many unit cubes have exactly two painted faces?",
+      "options": [
+        "32",
+        "24",
+        "16",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "A unit cube with exactly two painted faces lies on an edge but not at a corner.\nEach of the 12 edges carries 4 - 2 = 2 such cubes.\nSo the count is 12 x 2 = 24.\nAnswer: 24.",
+      "shortcut": "Twelve edges times (n - 2) for an n x n x n cube.",
+      "trap": "Using all 4 cubes per edge, which double-counts the corners and gives 48."
+    },
+    "fl2-mc-24": {
+      "id": "fl2-mc-24",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Ratio",
+      "difficulty": "Medium",
+      "prompt": "If a : b = 2 : 3 and b : c = 4 : 5, what is a : c?",
+      "options": [
+        "5 : 8",
+        "3 : 5",
+        "2 : 5",
+        "8 : 15"
+      ],
+      "answer": 3,
+      "explanation": "Make b common: a : b = 8 : 12 and b : c = 12 : 15.\nThen a : c = 8 : 15.\nAnswer: 8 : 15.",
+      "shortcut": "Multiply the a-term of the first ratio by the c-term of the second and pair with b's terms.",
+      "trap": "Multiplying 2 by 5 and 3 by 4 without first making b common, which scrambles the pairing."
+    },
+    "fl2-mc-25": {
+      "id": "fl2-mc-25",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Interest",
+      "difficulty": "Easy",
+      "prompt": "What is the simple interest on 5000 at 6% per annum for 3 years?",
+      "options": [
+        "300",
+        "900",
+        "950",
+        "1800"
+      ],
+      "answer": 1,
+      "explanation": "Simple interest = P x r x t / 100 = 5000 x 6 x 3 / 100.\nThat is 900.\nAnswer: 900.",
+      "shortcut": "Find one year's interest, 300, and multiply by the number of years.",
+      "trap": "Reporting one year's interest of 300 instead of three years' worth."
+    },
+    "fl2-di-01": {
+      "id": "fl2-di-01",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Table",
+      "difficulty": "Easy",
+      "passage": "di2",
+      "prompt": "In which city was the proportion of applicants who were called for interview the lowest?",
+      "options": [
+        "Pune",
+        "Mumbai",
+        "Hyderabad",
+        "Bengaluru"
+      ],
+      "answer": 0,
+      "explanation": "Call rates: Mumbai 1000/4000 = 25%, Pune 600/3000 = 20%, Bengaluru 1250/5000 = 25%, Hyderabad 500/2000 = 25%.\nPune at 20% is the lowest.\nAnswer: Pune.",
+      "shortcut": "Three cities share the same 25% call rate, so only Pune needs checking.",
+      "trap": "Choosing Hyderabad because its applicant pool is smallest, which says nothing about the rate."
+    },
+    "fl2-di-02": {
+      "id": "fl2-di-02",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Table",
+      "difficulty": "Hard",
+      "passage": "di2",
+      "prompt": "In which city was the proportion of candidates called for interview who received an offer the highest?",
+      "options": [
+        "Mumbai",
+        "Pune",
+        "Hyderabad",
+        "Bengaluru"
+      ],
+      "answer": 3,
+      "explanation": "Offers per candidate called: Mumbai 250/1000 = 25%, Pune 150/600 = 25%, Bengaluru 500/1250 = 40%, Hyderabad 75/500 = 15%.\nBengaluru is highest at 40%.\nAnswer: Bengaluru.",
+      "shortcut": "Compare offers against the called column, not against applicants, since the question names the called group.",
+      "trap": "Dividing by applicants instead of called candidates, which ranks Bengaluru first for the wrong reason and understates the others."
+    },
+    "fl2-di-03": {
+      "id": "fl2-di-03",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Table",
+      "difficulty": "Medium",
+      "passage": "di2",
+      "prompt": "The number of offers made in Mumbai was what percentage of the number of candidates called for interview in Mumbai?",
+      "options": [
+        "16%",
+        "20%",
+        "40%",
+        "25%"
+      ],
+      "answer": 3,
+      "explanation": "Mumbai made 250 offers to 1000 candidates who were called.\n250 / 1000 = 25%.\nAnswer: 25%.",
+      "shortcut": "Read the two Mumbai cells straight from the table and divide.",
+      "trap": "Dividing by the 4000 applicants to get 6.25%, which answers a different question."
+    },
+    "fl2-di-04": {
+      "id": "fl2-di-04",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Table",
+      "difficulty": "Hard",
+      "passage": "di2",
+      "prompt": "If Hyderabad had called the same proportion of its applicants for interview as Mumbai did, how many more candidates would it have called?",
+      "options": [
+        "200",
+        "250",
+        "100",
+        "0"
+      ],
+      "answer": 3,
+      "explanation": "Mumbai's call rate is 1000/4000 = 25%.\nAt 25% Hyderabad would have called 0.25 x 2000 = 500 candidates.\nIt actually called 500, so the increase is 0.\nAnswer: 0.",
+      "shortcut": "Check the actual call rate first: Hyderabad is already at 500/2000, which is 25%.",
+      "trap": "Assuming a small applicant pool means a low call rate and inventing an increase."
+    },
+    "fl2-di-05": {
+      "id": "fl2-di-05",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation — Table",
+      "difficulty": "Medium",
+      "passage": "di2",
+      "prompt": "What percentage of all the applicants across the four cities received an offer? Give the value as a percentage of total applicants, correct to one decimal place.",
+      "options": [
+        "6.0%",
+        "7.0%",
+        "7.5%",
+        "6.5%"
+      ],
+      "answer": 1,
+      "explanation": "Total applicants = 4000 + 3000 + 5000 + 2000 = 14,000.\nTotal offers = 250 + 150 + 500 + 75 = 975.\n975 / 14,000 = 6.96%, which rounds to 7.0%.\nAnswer: 7.0%.",
+      "shortcut": "Add both columns first, then divide once; do not average the four city percentages.",
+      "trap": "Averaging the four city rates of 6.25, 5, 10 and 3.75, which gives 6.25% and ignores the city sizes."
+    },
+    "fl2-va-01": {
+      "id": "fl2-va-01",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension — Main Idea",
+      "difficulty": "Medium",
+      "passage": "p1",
+      "prompt": "The central argument of the passage is that",
+      "options": [
+        "open access removes a paywall without supplying the interpretation that makes a result usable.",
+        "open access has failed and should be abandoned in favour of translation.",
+        "research articles are deliberately written to exclude non-specialists.",
+        "intermediaries should be replaced by specialists who can read papers directly."
+      ],
+      "answer": 0,
+      "explanation": "The passage distinguishes access from comprehension and argues that widening one does not widen the other, so the claim is about what open access delivers rather than whether it is good.\nOption 3 intensifies 'written for a community' into deliberate exclusion, which the passage never says. Option 2 contradicts the explicit statement that this is not an argument against open access. Option 4 invents a proposal that the passage does not make; it defends intermediaries while noting their limits.\nAnswer: open access removes a paywall without supplying the interpretation that makes a result usable.",
+      "shortcut": "Track the two nouns the passage keeps contrasting: access and interpretation.",
+      "trap": "Option 2, which sounds like the passage's scepticism but reverses its stated position."
+    },
+    "fl2-va-02": {
+      "id": "fl2-va-02",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension — Inference",
+      "difficulty": "Hard",
+      "passage": "p1",
+      "prompt": "The author's remark that a summary is 'never neutral' is meant to show that",
+      "options": [
+        "compression can be avoided if summaries are written by the original authors.",
+        "readers should distrust every summary they encounter.",
+        "journalists are unreliable and should not report on scientific work.",
+        "the intermediaries who make research usable necessarily make choices on the reader's behalf."
+      ],
+      "answer": 3,
+      "explanation": "The sentence sits inside a paragraph that accepts intermediaries as the thing that fills the gap, then notes that each one selects. The claim is structural: selection is what compression is.\nOption 3 converts a structural point into an accusation against a profession. Option 1 contradicts 'compression is a judgement', since authorship does not remove the judgement. Option 2 overstates a caution into a rule of distrust.\nAnswer: the intermediaries who make research usable necessarily make choices on the reader's behalf.",
+      "shortcut": "Ask what the phrase is doing in its paragraph: it qualifies a defence, it does not withdraw it.",
+      "trap": "Option 2, which turns an observation about selection into advice about trust."
+    },
+    "fl2-va-03": {
+      "id": "fl2-va-03",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension — Tone",
+      "difficulty": "Medium",
+      "passage": "p1",
+      "prompt": "The author's attitude towards institutions that count downloads is best described as",
+      "options": [
+        "contemptuous of the institutions and their staff.",
+        "critical of the measure while remaining sympathetic to the institutions' aims.",
+        "indifferent, since measurement is a technical matter.",
+        "approving, since downloads are the only available measure."
+      ],
+      "answer": 1,
+      "explanation": "The final paragraph calls the consequence 'uncomfortable' and the question 'uncomfortable', and says downloads measure the removal of a barrier rather than the creation of an ability. That is criticism of a metric, not of a mission.\nOption 1 is too strong: nothing in the passage attacks the institutions' motives. Option 4 reverses the criticism. Option 3 ignores the evaluative language.\nAnswer: critical of the measure while remaining sympathetic to the institutions' aims.",
+      "shortcut": "Distinguish criticism of a metric from criticism of the people who use it.",
+      "trap": "Option 1, which mistakes firm argument for hostility."
+    },
+    "fl2-va-04": {
+      "id": "fl2-va-04",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension — Detail",
+      "difficulty": "Easy",
+      "passage": "p1",
+      "prompt": "According to the passage, the group that benefits least from wider access is",
+      "options": [
+        "specialists who already have institutional access.",
+        "readers outside the author's own community of training.",
+        "the intermediaries who write summaries.",
+        "the authors of the papers themselves."
+      ],
+      "answer": 1,
+      "explanation": "The passage says access has widened while comprehension has not, because a paper addresses readers who share the author's training; those outside that community can see results without being able to use them.\nOption 4 is not discussed. Option 3 names the group the passage says fills the gap. Option 1 describes readers who were never the target of the argument.\nAnswer: readers outside the author's own community of training.",
+      "shortcut": "The answer is stated almost directly; do not look for an inference where a sentence will do.",
+      "trap": "Option 3, which is prominent in the passage but is named as a solution, not a loser."
+    },
+    "fl2-va-05": {
+      "id": "fl2-va-05",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension — Analogy",
+      "difficulty": "Hard",
+      "passage": "p1",
+      "prompt": "Which situation most closely parallels the passage's point about a library that buys access to ten thousand journals?",
+      "options": [
+        "A government funds scholarships but not the universities that would teach the scholars.",
+        "A school equips every classroom with a laboratory it has not trained any teacher to use.",
+        "A school replaces its library with an online subscription.",
+        "A publisher raises prices so that fewer libraries can subscribe."
+      ],
+      "answer": 1,
+      "explanation": "The library example makes a specific point: supplying the means without supplying the ability. The laboratory case has the same shape, equipment without trained users.\nOption 3 is a change of medium, not a gap between means and ability. Option 4 is about cost rather than capability. Option 1 is close but concerns students and teaching institutions rather than a tool nobody is trained to operate; it shifts the missing element from skill to capacity.\nAnswer: a school equips every classroom with a laboratory it has not trained any teacher to use.",
+      "shortcut": "Reduce the example to a formula, means without ability, then match the formula.",
+      "trap": "Option 1, which shares the word 'fund' with the passage's closing line but changes what is missing."
+    },
+    "fl2-va-08": {
+      "id": "fl2-va-08",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension — Weakener",
+      "difficulty": "Hard",
+      "passage": "p1",
+      "prompt": "Which finding, if true, would most weaken the passage's argument?",
+      "options": [
+        "Most papers are downloaded fewer than ten times.",
+        "Journalists rarely read the papers they report on.",
+        "Readers outside a field who read a paper alongside a plain-language summary use the result more accurately than specialists who read the paper alone.",
+        "Open access has increased the number of papers published each year."
+      ],
+      "answer": 2,
+      "explanation": "The argument holds that access without interpretation does not produce usable understanding. If outsiders with interpretation outperform insiders without it, the missing ingredient is not membership in the community, which is the passage's explanation.\nOption 1 concerns readership volume. Option 2 would strengthen the point about intermediaries. Option 4 is irrelevant to comprehension.\nAnswer: readers outside a field who read a paper alongside a plain-language summary use the result more accurately than specialists who read the paper alone.",
+      "shortcut": "For a weaken question, find the sentence that carries the causal claim and attack its cause.",
+      "trap": "Option 2, which sounds damaging to the passage but in fact supports its scepticism about summarisers."
+    },
+    "fl2-va-13": {
+      "id": "fl2-va-13",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension — Main Idea",
+      "difficulty": "Medium",
+      "passage": "p2",
+      "prompt": "The passage's main claim about the printing press is that it",
+      "options": [
+        "preserved the errors that scribes had introduced.",
+        "made copies identical, which removed a class of dispute rather than creating opinion.",
+        "created public opinion by multiplying the number of texts in circulation.",
+        "had little effect outside law, cartography and anatomy."
+      ],
+      "answer": 1,
+      "explanation": "The passage sets its mechanical claim, identity of copies, against the usual amplifier story, and calls the resulting claim 'narrower' but 'more defensible'.\nOption 3 is the account the passage is qualified against. Option 1 inverts the point about corrupted texts. Option 4 exaggerates a claim about where the effect was greatest into the only places it existed.\nAnswer: made copies identical, which removed a class of dispute rather than creating opinion.",
+      "shortcut": "The word 'narrower' in the last paragraph tells you the passage is choosing a smaller claim over a larger one.",
+      "trap": "Option 3, which is stated in the passage as the usual, insufficient account."
+    },
+    "fl2-va-14": {
+      "id": "fl2-va-14",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension — Inference",
+      "difficulty": "Hard",
+      "passage": "p2",
+      "prompt": "The passage suggests that in a manuscript culture disagreement about an author's meaning",
+      "options": [
+        "was settled quickly by comparing manuscripts.",
+        "was impossible because no two copies matched.",
+        "hardly ever occurred.",
+        "could be redirected into a dispute about which copy the other party held."
+      ],
+      "answer": 3,
+      "explanation": "The second paragraph says comparison could create disagreement as well as settle it, and that with identical copies an argument 'could no longer be deflected into an argument about which version the other party happened to possess'. The deflection is what the press removed.\nOption 2 is too strong: comparison is described as possible in principle. Option 1 ignores the sentence about creating dispute. Option 3 is not implied.\nAnswer: could be redirected into a dispute about which copy the other party held.",
+      "shortcut": "Read what a change removed; the previous state is the inverse of that removal.",
+      "trap": "Option 1, which picks up 'settled' and drops the passage's 'and could also be created'."
+    },
+    "fl2-va-15": {
+      "id": "fl2-va-15",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension — Tone",
+      "difficulty": "Medium",
+      "passage": "p2",
+      "prompt": "How does the author regard the standard account of the printing press?",
+      "options": [
+        "accepting of its truth but dismissive of its explanatory power.",
+        "uncertain whether it is true at all.",
+        "entirely approving.",
+        "hostile to the historians who wrote it."
+      ],
+      "answer": 0,
+      "explanation": "The passage says the usual account 'is true and it hides the more interesting mechanism'. Truth is conceded; sufficiency is denied.\nOption 4 attributes personal hostility that the text does not express. Option 3 ignores the qualification. Option 2 contradicts 'is true'.\nAnswer: accepting of its truth but dismissive of its explanatory power.",
+      "shortcut": "Look for the conjunction: 'is true and it hides' is a concession followed by a demotion.",
+      "trap": "Option 4, which reads a scholarly disagreement as an attack."
+    },
+    "fl2-va-16": {
+      "id": "fl2-va-16",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension — Detail",
+      "difficulty": "Easy",
+      "passage": "p2",
+      "prompt": "According to the passage, the press mattered least in fields where",
+      "options": [
+        "copies were hardest to produce.",
+        "precision was most important.",
+        "the text was already fixed by tradition.",
+        "legal authority was contested."
+      ],
+      "answer": 2,
+      "explanation": "The final sentence says the press mattered most where precision mattered, such as law, cartography and anatomy, and least where the text was already fixed by tradition.\nOption 2 inverts the stated ranking. Option 1 is not discussed. Option 4 describes one of the high-precision fields.\nAnswer: the text was already fixed by tradition.",
+      "shortcut": "The last sentence of the passage carries the comparison; read it before the options.",
+      "trap": "Option 2, which names a field type where the press mattered most."
+    },
+    "fl2-va-19": {
+      "id": "fl2-va-19",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension — Application",
+      "difficulty": "Medium",
+      "passage": "p2",
+      "prompt": "Which development would the passage treat as the closest modern analogue of its argument?",
+      "options": [
+        "Social media, which allows opinions to circulate faster than before.",
+        "Standardised digital formats that let researchers in different countries cite the same dataset without arguing about which version they used.",
+        "Translation services, which widen the audience for a text.",
+        "Cheaper printing, which lowers the cost of a book."
+      ],
+      "answer": 1,
+      "explanation": "The passage's mechanism is standardisation of the object, which removes disputes about which copy is in hand. Standardised formats do exactly that for data.\nOption 1 is the amplifier story the passage sets aside. Option 4 is about cost, not identity. Option 3 widens audience, which is the volume claim again.\nAnswer: standardised digital formats that let researchers in different countries cite the same dataset without arguing about which version they used.",
+      "shortcut": "Match the mechanism, identity of copies, not the scale of circulation.",
+      "trap": "Option 1, which is the most intuitive parallel and the one the passage explicitly rejects."
+    },
+    "fl2-va-20": {
+      "id": "fl2-va-20",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension — Weakener",
+      "difficulty": "Hard",
+      "passage": "p2",
+      "prompt": "Which finding would most weaken the passage's claim?",
+      "options": [
+        "Fields with fixed traditional texts saw sharp disputes over wording once printed editions appeared.",
+        "Legal texts were among the first to be printed.",
+        "Scribes sometimes introduced errors into the manuscripts they copied.",
+        "Printing made books cheaper in most of Europe."
+      ],
+      "answer": 0,
+      "explanation": "The passage predicts that the press mattered least where tradition fixed the text. New disputes over wording in exactly those fields undercuts the explanation.\nOption 3 supports the premise about scribal variation. Option 4 concerns cost and does not touch the mechanism. Option 2 is consistent with the passage's own example.\nAnswer: fields with fixed traditional texts saw sharp disputes over wording once printed editions appeared.",
+      "shortcut": "Find the sentence the passage uses to explain a pattern, then attack the pattern itself.",
+      "trap": "Option 3, which looks like a counterexample but is the background the passage already assumes."
+    },
+    "fl2-va-25": {
+      "id": "fl2-va-25",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary — Word in Context",
+      "difficulty": "Easy",
+      "prompt": "The committee's report was ________: it praised the scheme in one paragraph and warned against it in the next. Choose the word that best fills the blank.",
+      "options": [
+        "cursory",
+        "redundant",
+        "equivocal",
+        "unanimous"
+      ],
+      "answer": 2,
+      "explanation": "The colon explains the blank: praise followed by a warning is a refusal to commit, which is what equivocal means.\nUnanimous means of one mind, which contradicts the two opposed paragraphs. Cursory means hasty. Redundant means repetitive.\nAnswer: equivocal.",
+      "shortcut": "Read the clause after the colon as the definition of the missing word.",
+      "trap": "Unanimous, which fits the idea of a committee report but not the two opposed paragraphs."
+    },
+    "fl2-va-26": {
+      "id": "fl2-va-26",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary — Word in Context",
+      "difficulty": "Medium",
+      "prompt": "Far from being ________, the objection turned out to rest on documents that no one had independently checked.",
+      "options": [
+        "tedious",
+        "unassailable",
+        "tenuous",
+        "partisan"
+      ],
+      "answer": 1,
+      "explanation": "'Far from being' reverses the adjective: the objection looked strong but rested on unchecked documents, so the missing word must mean impossible to attack.\nTenuous is the opposite and would make the sentence contradict itself. Tedious concerns length. Partisan concerns allegiance, not strength.\nAnswer: unassailable.",
+      "shortcut": "'Far from' is a reversal marker; the blank must be the opposite of the clause that follows.",
+      "trap": "Tenuous, which describes unchecked evidence but reverses the sentence's logic."
+    },
+    "fl2-va-27": {
+      "id": "fl2-va-27",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary — Word in Context",
+      "difficulty": "Medium",
+      "prompt": "The minister's answer was so ________ that the chair asked her twice whether she had in fact said anything.",
+      "options": [
+        "candid",
+        "evasive",
+        "abrupt",
+        "verbose"
+      ],
+      "answer": 1,
+      "explanation": "An answer that leaves the chair unsure whether anything was said is one that avoids the question, which is evasive.\nVerbose concerns length rather than avoidance. Candid means frank, the opposite. Abrupt concerns manner, not content.\nAnswer: evasive.",
+      "shortcut": "Ask what the second half of the sentence accuses the answer of doing.",
+      "trap": "Verbose, since long answers often evade, but length is not what the chair is questioning."
+    },
+    "fl2-va-28": {
+      "id": "fl2-va-28",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary — Idiom",
+      "difficulty": "Medium",
+      "prompt": "The phrase 'to bury the hatchet' means to",
+      "options": [
+        "abandon a plan",
+        "avoid a subject",
+        "conceal a weapon",
+        "end a quarrel"
+      ],
+      "answer": 3,
+      "explanation": "The idiom refers to ending hostilities and making peace.\nConcealing a weapon is a literal reading. Abandoning a plan and avoiding a subject describe different idioms, to drop a plan and to bury one's head in the sand.\nAnswer: end a quarrel.",
+      "shortcut": "Idioms about hatchets and tomahawks concern conflict, not concealment.",
+      "trap": "Avoid a subject, because 'bury' suggests concealment of something unpleasant."
+    },
+    "fl2-va-29": {
+      "id": "fl2-va-29",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary — Word in Context",
+      "difficulty": "Hard",
+      "prompt": "The historian is careful to distinguish what the record ________ from what it merely permits us to suspect.",
+      "options": [
+        "suggests",
+        "implies",
+        "concedes",
+        "establishes"
+      ],
+      "answer": 3,
+      "explanation": "The contrast is between what is proved and what is only suspected, so the blank needs the word for proof.\nImplies and suggests both sit on the suspicion side of the contrast and would collapse it. Concedes concerns admission, not proof.\nAnswer: establishes.",
+      "shortcut": "A contrast needs two words from opposite sides; three of these options are on the same side.",
+      "trap": "Suggests, which reads naturally but removes the very distinction the sentence is drawing."
+    },
+    "fl2-va-30": {
+      "id": "fl2-va-30",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary — Precision",
+      "difficulty": "Hard",
+      "prompt": "A claim that has been repeated so often that people accept it without evidence is best described as",
+      "options": [
+        "provisional",
+        "warranted",
+        "received",
+        "contentious"
+      ],
+      "answer": 2,
+      "explanation": "A received idea is one accepted because it has been handed down and repeated, not because it has been tested.\nWarranted means supported by evidence, the opposite. Contentious means disputed. Provisional means temporary pending evidence.\nAnswer: received.",
+      "shortcut": "Look for the word whose meaning includes acceptance without proof.",
+      "trap": "Provisional, which also concerns the absence of final proof but implies an open question."
+    },
+    "fl2-va-31": {
+      "id": "fl2-va-31",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary — Antonym in Context",
+      "difficulty": "Medium",
+      "prompt": "In the sentence 'the reforms were piecemeal and therefore easy to reverse', the opposite of 'piecemeal' is",
+      "options": [
+        "comprehensive",
+        "cautious",
+        "gradual",
+        "fragmented"
+      ],
+      "answer": 0,
+      "explanation": "Piecemeal means done in scattered parts; its opposite is done as a whole.\nGradual concerns pace. Cautious concerns risk. Fragmented is a synonym, not an antonym.\nAnswer: comprehensive.",
+      "shortcut": "Opposites of 'in parts' are words meaning 'as a whole'.",
+      "trap": "Fragmented, which shares the sense of scattering and is therefore the closest synonym."
+    },
+    "fl2-va-32": {
+      "id": "fl2-va-32",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Subject-Verb Agreement",
+      "difficulty": "Medium",
+      "prompt": "Of the four options, identify the sentence that correctly handles agreement between the verb and its nearer subject after \"neither ... nor\".",
+      "options": [
+        "Neither the chair nor the members were willing to fund the study.",
+        "Neither the chair nor the members was willing to fund the study.",
+        "Neither the chair nor the members has been willing to fund the study.",
+        "Neither the chair or the members were willing to fund the study."
+      ],
+      "answer": 0,
+      "explanation": "With 'neither ... nor' the verb agrees with the nearer subject, which is the plural 'members', so 'were' is correct.\nThe second option uses a singular verb with a plural nearer subject. The third replaces 'nor' with 'or'. The fourth uses a singular auxiliary with a plural subject.\nAnswer: Neither the chair nor the members were willing to fund the study.",
+      "shortcut": "Find the subject nearest the verb and agree with that one.",
+      "trap": "The second option, which follows the first subject rather than the nearer one."
+    },
+    "fl2-va-33": {
+      "id": "fl2-va-33",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Tense Sequence",
+      "difficulty": "Hard",
+      "prompt": "Of the four options, identify the sentence that correctly handles the inversion required after \"no sooner\" and the conjunction that follows it.",
+      "options": [
+        "No sooner the auditor had left the building than the files were moved to the basement.",
+        "No sooner had the auditor left the building when the files were moved to the basement.",
+        "No sooner did the auditor left the building than the files were moved to the basement.",
+        "No sooner had the auditor left the building than the files were moved to the basement."
+      ],
+      "answer": 3,
+      "explanation": "'No sooner' requires inversion of the auxiliary and the subject, and pairs with 'than'.\nThe first option omits the inversion. The third pairs 'no sooner' with 'when'. The fourth inverts but then uses the past participle after 'did'.\nAnswer: No sooner had the auditor left the building than the files were moved to the basement.",
+      "shortcut": "Two things must both be right: inversion after 'no sooner', and 'than' rather than 'when'.",
+      "trap": "The second option, which gets the inversion right and the conjunction wrong."
+    },
+    "fl2-va-34": {
+      "id": "fl2-va-34",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Modifiers",
+      "difficulty": "Medium",
+      "prompt": "Of the four options, identify the sentence that correctly handles a participial phrase that must describe the subject of the main clause.",
+      "options": [
+        "Being circulated to members, the report discussed at length.",
+        "Having been circulated to members, the members discussed the report at length.",
+        "Having circulated to members, the report was discussed at length.",
+        "Having been circulated to members, the report was discussed at length."
+      ],
+      "answer": 3,
+      "explanation": "The introductory participle must describe the subject of the main clause, the report, and the report is the thing that was circulated.\nThe third option drops the passive. The third makes the members the subject of a participle about circulation, a dangling modifier. The fourth has no main verb.\nAnswer: Having been circulated to members, the report was discussed at length.",
+      "shortcut": "Ask who or what performed the action in the opening phrase; that must be the main subject.",
+      "trap": "The second option, which reads smoothly and leaves the modifier dangling."
+    },
+    "fl2-va-35": {
+      "id": "fl2-va-35",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Parallelism",
+      "difficulty": "Medium",
+      "prompt": "Of the four options, identify the sentence that correctly handles another sentence, faulty parallelism in a list.",
+      "options": [
+        "The role requires judgement, patience and to write clearly.",
+        "The role requires judgement, patience and the ability to write clearly.",
+        "The role requires that one has judgement, patience and can write clearly.",
+        "The role requires judgement, patience and writing clearly."
+      ],
+      "answer": 1,
+      "explanation": "A list must be parallel, so the third item should be a noun phrase like the first two.\nThe second mixes two nouns with a gerund phrase. The third mixes nouns with an infinitive. The fourth mixes a noun list with a clause.\nAnswer: The role requires judgement, patience and the ability to write clearly.",
+      "shortcut": "Check the last item's grammatical shape against the first two.",
+      "trap": "The fourth option, which is shorter and louder but breaks the list's shape."
+    },
+    "fl2-va-36": {
+      "id": "fl2-va-36",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Countability",
+      "difficulty": "Hard",
+      "prompt": "Of the four options, identify the sentence that correctly handles another sentence, the verb that follows \"one of the\".",
+      "options": [
+        "One of the reasons cited for the delay were a shortage of inspectors.",
+        "One of the reasons cited for the delays were a shortage of inspectors.",
+        "One of the reasons cited for the delay was a shortage of inspectors.",
+        "One of the reason cited for the delay was a shortage of inspectors."
+      ],
+      "answer": 2,
+      "explanation": "The subject is 'one', which is singular, so the verb is 'was', and 'reasons' must be plural after 'one of the'.\nThe second uses a plural verb. The third uses the singular 'reason'. The fourth repeats the plural verb.\nAnswer: One of the reasons cited for the delay was a shortage of inspectors.",
+      "shortcut": "Ignore the plural noun after 'one of the' and agree with 'one'.",
+      "trap": "The first option, where the nearby plural pulls the verb."
+    },
+    "fl2-va-37": {
+      "id": "fl2-va-37",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "The strongest objection to the proposal was not that it was wrong but that it was untestable. Its supporters could point to no observation that would count against it. ________",
+      "options": [
+        "Supporters argued that the proposal was supported by many experts.",
+        "The proposal was therefore rejected by a large majority.",
+        "In time, the objection was forgotten.",
+        "A claim that cannot fail is not a claim about the world but a way of describing one's confidence in it."
+      ],
+      "answer": 3,
+      "explanation": "The paragraph is about unfalsifiability, so the completion should draw the consequence for what kind of claim it is.\nOption 2 shifts to an outcome the paragraph has not described. Option 1 introduces a reply that does not address testability. Option 3 changes the subject to the objection's fate.\nAnswer: a claim that cannot fail is not a claim about the world but a way of describing one's confidence in it.",
+      "shortcut": "Match the abstraction level: a paragraph about what a claim is should not end on a vote count.",
+      "trap": "Option 2, which feels like a natural ending but abandons the paragraph's idea for an event."
+    },
+    "fl2-va-38": {
+      "id": "fl2-va-38",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Medium",
+      "prompt": "Cities rarely build new roads to reduce congestion; they build them to accommodate growth that is already under way. By the time a road opens, the traffic it carries has usually been created by the access it provides. ________",
+      "options": [
+        "The road does not relieve the queue; it relocates it and lengthens the journey it makes possible.",
+        "Congestion is caused by too many cars.",
+        "New roads are therefore always a mistake.",
+        "Many cities have excellent public transport."
+      ],
+      "answer": 0,
+      "explanation": "The point is that capacity generates the demand it was meant to absorb, so the completion should state the consequence for congestion.\nOption 3 is an overreach the paragraph does not license. Option 4 changes topic. Option 2 restates a commonplace and ignores the argument.\nAnswer: the road does not relieve the queue; it relocates it and lengthens the journey it makes possible.",
+      "shortcut": "The paragraph is ironic about a stated purpose; keep the irony in the completion.",
+      "trap": "Option 3, which turns an argument into a blanket prohibition."
+    },
+    "fl2-va-39": {
+      "id": "fl2-va-39",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Medium",
+      "prompt": "A museum that labels nothing trusts the visitor to arrive already knowing what to look for. It is often praised as respectful. ________",
+      "options": [
+        "But respect that requires prior knowledge is a way of admitting only those who already have it.",
+        "Museums should always label every object in several languages.",
+        "Visitors usually prefer unlabelled exhibitions.",
+        "Labels are expensive to produce and maintain."
+      ],
+      "answer": 0,
+      "explanation": "The first two sentences set up an apparent virtue, and the paragraph needs the turn that exposes its cost.\nOption 2 prescribes without arguing. Option 3 is a claim about preference that the paragraph does not support. Option 4 raises cost, which is not the issue.\nAnswer: but respect that requires prior knowledge is a way of admitting only those who already have it.",
+      "shortcut": "A paragraph that praises something in two sentences is usually about to qualify it.",
+      "trap": "Option 2, which draws a conclusion before the paragraph has made its argument."
+    },
+    "fl2-va-40": {
+      "id": "fl2-va-40",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "Every map is an argument about what matters. To show a road at a usable width, a cartographer must exaggerate it; to keep the sheet legible, they must omit most of what is there. ________",
+      "options": [
+        "The question is never whether a map distorts but which distortions it has chosen and whether they suit the journey.",
+        "Cartography is a branch of mathematics.",
+        "Modern digital maps solve this problem by storing more detail.",
+        "Maps are therefore unreliable and should be used with caution."
+      ],
+      "answer": 0,
+      "explanation": "The paragraph has established that distortion is unavoidable, so the completion must redirect the question from whether to which.\nOption 4 draws a general warning the argument has already outgrown. Option 3 misunderstands the point, since storing more detail does not remove selection. Option 2 is off topic.\nAnswer: the question is never whether a map distorts but which distortions it has chosen and whether they suit the journey.",
+      "shortcut": "If the paragraph makes a choice unavoidable, the conclusion usually asks about the criteria for choosing.",
+      "trap": "Option 4, which treats an inevitability as a defect."
+    },
+    "fl2-va-41": {
+      "id": "fl2-va-41",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank — Contrast",
+      "difficulty": "Hard",
+      "prompt": "The evidence is ________ but not ________: it points towards a cause without excluding the alternatives.",
+      "options": [
+        "suggestive / conclusive",
+        "scanty / irrelevant",
+        "abundant / relevant",
+        "conclusive / suggestive"
+      ],
+      "answer": 0,
+      "explanation": "The colon tells us the evidence points at a cause without ruling out others, so the first blank must be weaker than the second.\nOption 4 reverses the order. Option 3 names quantity and relevance, neither of which is at issue. Option 2 makes the evidence both weak and irrelevant, which contradicts 'points towards'.\nAnswer: suggestive / conclusive.",
+      "shortcut": "Let the clause after the colon assign the two meanings, then match the order.",
+      "trap": "Option 4, which uses the right two words in the wrong order."
+    },
+    "fl2-va-42": {
+      "id": "fl2-va-42",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank — Cause",
+      "difficulty": "Medium",
+      "prompt": "The reform was ________ in design and ________ in effect: it changed the paperwork and left the incentives untouched.",
+      "options": [
+        "ambitious / modest",
+        "flawed / flawless",
+        "modest / ambitious",
+        "recent / ancient"
+      ],
+      "answer": 0,
+      "explanation": "The clause after the colon shows a large intention producing a small result, so the first word must be strong and the second weak.\nOption 3 reverses them. Option 2 sets up a different contrast and is contradicted by 'left the incentives untouched'. Option 4 is absurd.\nAnswer: ambitious / modest.",
+      "shortcut": "Map the colon clause onto the two blanks before reading any option.",
+      "trap": "Option 3, which sounds balanced but inverts the sentence's complaint."
+    },
+    "fl2-va-43": {
+      "id": "fl2-va-43",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank — Definition",
+      "difficulty": "Medium",
+      "prompt": "A ________ is not a ________: it is a judgement that a particular study was well done, offered by people who may disagree about everything else.",
+      "options": [
+        "peer review / popularity contest",
+        "recommendation / decision",
+        "conclusion / premise",
+        "popularity contest / peer review"
+      ],
+      "answer": 0,
+      "explanation": "The colon defines the first term, so the first blank must name the thing being defined, which is peer review.\nOption 4 inverts the definition. Option 3 is a logical pair, not a process. Option 2 gives two terms the definition does not fit.\nAnswer: peer review / popularity contest.",
+      "shortcut": "The thing being defined comes first; the negation supplies the second blank.",
+      "trap": "Option 4, which fits the syntax and reverses the meaning."
+    },
+    "fl2-va-44": {
+      "id": "fl2-va-44",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank — Concession",
+      "difficulty": "Hard",
+      "prompt": "________ as the data are, they are too ________ to settle a question of this size.",
+      "options": [
+        "Recent / numerous",
+        "Numerous / recent",
+        "Thin / suggestive",
+        "Suggestive / thin"
+      ],
+      "answer": 3,
+      "explanation": "The concessive structure ('as ... as they are, they are too ...') concedes one strength before naming a weakness, so the first word must be a virtue.\nOption 3 opens with the weakness, which makes the concession incoherent. Option 1 pairs two neutral descriptors with a claim about sufficiency that neither supports. Option 2 does the same.\nAnswer: suggestive / thin.",
+      "shortcut": "In 'as X as they are, they are too Y', X is conceded and Y is the deficiency.",
+      "trap": "Option 2, where both words are positive and the sentence's complaint has nothing to attach to."
+    },
+    "fl2-va-45": {
+      "id": "fl2-va-45",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank — Precision",
+      "difficulty": "Medium",
+      "prompt": "The committee treated the finding as ________, though the authors themselves had been careful to call it ________.",
+      "options": [
+        "obscure / well known",
+        "novel / traditional",
+        "settled / provisional",
+        "provisional / settled"
+      ],
+      "answer": 2,
+      "explanation": "'Though' sets up a contrast, and 'treating as settled what the authors called provisional' is that contrast.\nOption 4 reverses it, so the two halves would agree. Option 2 contrasts novelty with tradition, which is not a matter of confidence. Option 1 is about fame.\nAnswer: settled / provisional.",
+      "shortcut": "The concessive 'though' demands that the two blanks be opposites.",
+      "trap": "Option 4, which removes the very tension the sentence is built on."
+    },
+    "fl2-va-46": {
+      "id": "fl2-va-46",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank — Logic",
+      "difficulty": "Medium",
+      "prompt": "The proposal is ________ to the extent that it is ________: where the assumptions hold, the arithmetic is sound.",
+      "options": [
+        "conditional / sound",
+        "elegant / unreadable",
+        "sound / conditional",
+        "risky / hedged"
+      ],
+      "answer": 2,
+      "explanation": "'To the extent that' makes the first blank depend on the second, and the clause that follows explains the condition. Soundness holds where the assumptions hold.\nOption 1 reverses cause and effect. Option 4 pairs two words of criticism with a clause that is positive. Option 2 pairs unrelated qualities.\nAnswer: sound / conditional.",
+      "shortcut": "Decide which blank is the claim and which is the condition, then respect that order.",
+      "trap": "Option 1, which uses the same two words and inverts the logic."
+    },
+    "fl2-va-47": {
+      "id": "fl2-va-47",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis — Disagreement",
+      "difficulty": "Medium",
+      "passage": "conv",
+      "prompt": "Meera's central objection to publishing the evaluations is that",
+      "options": [
+        "publication changes what the score measures by changing who reads it.",
+        "the evaluations are not currently collected properly.",
+        "students cannot understand numerical data.",
+        "the committee has no authority to publish anything."
+      ],
+      "answer": 0,
+      "explanation": "Her first speech says publication changes the audience, and a change of audience changes what the number measures; her later speeches elaborate that lecturers will teach to the score.\nOption 2 contradicts 'already collected and already read'. Option 3 is a stronger claim than she makes about interpretation. Option 4 is never raised.\nAnswer: publication changes what the score measures by changing who reads it.",
+      "shortcut": "Track her repeated word: audience, then who will act on the number.",
+      "trap": "Option 3, which turns her point about context into a claim about incapacity."
+    },
+    "fl2-va-48": {
+      "id": "fl2-va-48",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis — Function",
+      "difficulty": "Hard",
+      "passage": "conv",
+      "prompt": "Meera's use of Ravi's hospital example functions to",
+      "options": [
+        "change the subject to healthcare policy.",
+        "agree that publication always improves services.",
+        "turn his own analogy against him by showing it supports her mechanism.",
+        "refute the claim that hospitals publish waiting times."
+      ],
+      "answer": 2,
+      "explanation": "She accepts the example and then reads it her way: hospitals managed the waiting time rather than the care, which is the gaming she predicts. She then uses the rest of his example to show that patients choose, while students often cannot.\nOption 4 denies a fact she accepts. Option 2 ignores the qualification. Option 1 misreads a borrowed example as a new topic.\nAnswer: turn his own analogy against him by showing it supports her mechanism.",
+      "shortcut": "Watch for a speaker who says 'notice what your example concedes'; that is a reversal.",
+      "trap": "Option 2, which reads her acknowledgement as agreement."
+    },
+    "fl2-va-49": {
+      "id": "fl2-va-49",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis — Assumption",
+      "difficulty": "Hard",
+      "passage": "conv",
+      "prompt": "Ravi's proposal to publish with context assumes that",
+      "options": [
+        "readers who are given context will use it in the way the committee intends.",
+        "evaluations are currently unpublished everywhere.",
+        "response rates are always reported accurately.",
+        "students read every part of a course website."
+      ],
+      "answer": 0,
+      "explanation": "His remedy is to add response rate, course size and distribution, which only answers Meera if readers actually weigh them. Her reply that the careless reader was never the audience attacks exactly that assumption.\nOption 4 is not required by his proposal. Option 3 concerns accuracy of one field, not the remedy's logic. Option 2 is false within the conversation, where evaluations are collected and read internally.\nAnswer: readers who are given context will use it in the way the committee intends.",
+      "shortcut": "Find the assumption Meera's next turn attacks; it is usually the one the proposal rests on.",
+      "trap": "Option 3, which is a plausible worry about data but not what her reply challenges."
+    },
+    "fl2-va-50": {
+      "id": "fl2-va-50",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis — Characterisation",
+      "difficulty": "Medium",
+      "passage": "conv",
+      "prompt": "The position Meera finally states is best described as",
+      "options": [
+        "committed to suppressing the evaluations permanently.",
+        "indifferent, since the committee will decide anyway.",
+        "opposed to publishing now, but on grounds of consequences rather than of secrecy.",
+        "in favour of publishing once the data are more accurate."
+      ],
+      "answer": 2,
+      "explanation": "She ends by saying she is not asking for suppression but asking the committee to treat publication as an intervention and decide whether it wants that intervention.\nOption 4 invents a condition about accuracy. Option 1 is explicitly denied. Option 2 contradicts her sustained argument.\nAnswer: opposed to publishing now, but on grounds of consequences rather than of secrecy.",
+      "shortcut": "Her last speech contains its own self-description; read it before the options.",
+      "trap": "Option 1, which is what Ravi's framing would predict and what she explicitly disowns."
+    },
+    "fl2-va-51": {
+      "id": "fl2-va-51",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis — Weak Point",
+      "difficulty": "Hard",
+      "passage": "conv",
+      "prompt": "The weakest link in Meera's argument is that she",
+      "options": [
+        "claims that lecturers never respond to incentives.",
+        "denies that evaluations are currently read by anyone.",
+        "assumes students will not seek out the context that Ravi proposes to publish.",
+        "refuses to accept that waiting times are published."
+      ],
+      "answer": 2,
+      "explanation": "Her reply to the context proposal is that it helps careful readers, who were not the audience. That is an empirical assumption about how students behave, and it carries much of her case.\nOption 2 contradicts her own first speech. Option 1 is the reverse of her claim about teaching to the score. Option 4 is not in dispute, since she accepts the hospital example.\nAnswer: assumes students will not seek out the context that Ravi proposes to publish.",
+      "shortcut": "The weakest link is usually the sentence that predicts behaviour without evidence.",
+      "trap": "Option 1, which states the opposite of what she argues."
+    },
+    "fl2-va-57": {
+      "id": "fl2-va-57",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis — Role of Evidence",
+      "difficulty": "Medium",
+      "passage": "conv",
+      "prompt": "Which of the following, if true, would most strengthen Ravi's position?",
+      "options": [
+        "Some lecturers already ask colleagues to read their evaluations.",
+        "Students who consulted published evaluations chose courses in which they performed better than students with similar prior grades who did not consult them.",
+        "Teaching evaluations are collected from every course without exception.",
+        "Waiting times in hospitals did not fall after they were published."
+      ],
+      "answer": 1,
+      "explanation": "Ravi needs publication to help students make better choices, not merely to expose information. Evidence that consultation improves outcomes supplies exactly that link.\nOption 3 establishes coverage, which answers neither of Meera's objections. Option 1 concerns internal use, which she already concedes. Option 4 strengthens Meera by weakening his analogy.\nAnswer: students who consulted published evaluations chose courses in which they performed better than students with similar prior grades who did not consult them.",
+      "shortcut": "Ravi's claim is causal, so the strengthening evidence must be causal rather than descriptive.",
+      "trap": "Option 3, which sounds like a precondition for his proposal but does not address whether it helps."
+    },
+    "fl2-va-52": {
+      "id": "fl2-va-52",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para Jumble",
+      "difficulty": "Medium",
+      "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) That is why the earliest printed maps were valued less for their accuracy than for their consistency.\n(2) A merchant in one city could compare his copy with a merchant in another and find the same coastline.\n(3) Print did not improve the map; it froze one version of it.\n(4) Every manuscript map was a fresh act of interpretation, and no two agreed.\n(5) The frozen version could be corrected later, but only by someone who could show that the correction was worth the cost of a new edition.",
+      "answerText": "43125",
+      "explanation": "Sentence 4 states the manuscript situation, and sentence 3 gives the contrast: print froze one version rather than improving it.\nSentence 1 follows as the consequence, introduced by 'That is why', and sentence 2 illustrates the consistency just named.\nSentence 5 comes last because 'the frozen version' can only refer back to sentence 3.\nThe order is 4, 3, 1, 2, 5.\nAnswer: 43125.",
+      "shortcut": "Find the sentence that a later sentence must point back to; 'the frozen version' forces 3 before 5.",
+      "trap": "Putting 1 first, which reads well until 'That is why' is found to have no antecedent."
+    },
+    "fl2-va-53": {
+      "id": "fl2-va-53",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para Jumble",
+      "difficulty": "Hard",
+      "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) An institution that publishes everything and explains nothing has removed a barrier and called it a mission.\n(2) Transparency is a property of the wall, not of the room behind it.\n(3) The distinction matters because the two are so easily confused in public argument.\n(4) A room can be visible through glass and still be uninhabitable to anyone without a key.\n(5) Access and understanding are therefore separate achievements, and only one of them is currently measured.",
+      "answerText": "24351",
+      "explanation": "Sentence 2 gives the governing image. Sentence 4 develops it with the glass and the key, and sentence 3 explains why the distinction matters.\nSentence 5 draws the separation asserted by 3, and sentence 1 applies it to an institution. Sentence 5 must precede 1 because 1 concludes from the separation.\nThe order is 2, 4, 3, 5, 1.\nAnswer: 24351.",
+      "shortcut": "Locate the metaphor first, then its development, then the reason it matters, then the applications.",
+      "trap": "Ending on 5, which reads like a conclusion, but 1 is the application that 5 introduces."
+    },
+    "fl2-va-54": {
+      "id": "fl2-va-54",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para Jumble",
+      "difficulty": "Medium",
+      "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) The committee therefore recommended a pilot rather than a policy.\n(2) Nobody on the committee doubted that the scheme would help some students.\n(3) The pilot was designed so that the doubt, if it existed, would show up as a number.\n(4) What they doubted was whether the help would reach the students who needed it most.\n(5) That distinction, between helping and helping the right people, ran through every meeting.",
+      "answerText": "24513",
+      "explanation": "Sentence 2 sets the agreement, and sentence 4 supplies the contrast introduced by 'What they doubted'.\nSentence 5 names the distinction just drawn and says it recurred, and sentence 1 reports the consequence. Sentence 3 then describes the pilot that 1 has introduced.\nThe order is 2, 4, 5, 1, 3.\nAnswer: 24513.",
+      "shortcut": "Follow the pronouns: 'they' in 4 needs 2, 'that distinction' in 5 needs 4, 'the pilot' in 3 needs 1.",
+      "trap": "Putting 3 before 1, which leaves 'the pilot' without an introduction."
+    },
+    "fl2-va-55": {
+      "id": "fl2-va-55",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para Jumble",
+      "difficulty": "Hard",
+      "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) Yet the same study found that the summary, not the paper, was what most readers remembered.\n(2) A study of science reporting began from a reasonable expectation.\n(3) If readers were given the original paper alongside the report, they would trust the report more.\n(4) The result suggests that trust attaches to the intermediary rather than to the source.\n(5) It did not happen: readers given both trusted the report no more than readers given the report alone.",
+      "answerText": "23514",
+      "explanation": "Sentence 2 opens the study, and sentence 3 states its expectation. Sentence 5 reports the result against that expectation, which is what 'It did not happen' refers to.\nSentence 1 adds the second finding, introduced by 'Yet', and sentence 4 draws the conclusion from both findings.\nThe order is 2, 3, 5, 1, 4.\nAnswer: 23514.",
+      "shortcut": "An expectation, a failure of the expectation, a second finding, then the conclusion.",
+      "trap": "Putting 5 immediately after 3, which is tempting, but 'Yet' in 1 must attach to a finding about memory that 5 does not supply."
+    },
+    "fl2-va-56": {
+      "id": "fl2-va-56",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para Jumble",
+      "difficulty": "Medium",
+      "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) A measurement that everyone can see is a measurement that everyone will try to move.\n(2) This is not dishonesty; it is what happens when a number becomes a target.\n(3) Waiting times fell after publication, as the reformers had hoped.\n(4) They fell partly because more staff were hired and partly because the clock started later.\n(5) The second reason is the one the reformers had not anticipated.",
+      "answerText": "34512",
+      "explanation": "Sentence 3 reports the reform's effect and sentence 4 explains it with two reasons.\nSentence 5 must follow 4, because 'the second reason' points back to the pair just given.\nSentence 1 then generalises the lesson, and sentence 2 defends that generalisation against a charge of dishonesty.\nThe order is 3, 4, 5, 1, 2.\nAnswer: 34512.",
+      "shortcut": "A concrete sequence first, then the generalisation, with the defence of the generalisation last.",
+      "trap": "Putting 1 first as a topic sentence, which strands the historical example at the end."
     }
   },
   "papers": [
@@ -62499,6 +65455,308 @@ window.ORBIT_MOCK_DATA = {
         "qa": "2 high-yield DI sets (Microgrid storage BESS cycles, 5G spectrum auction capex) + 30 standalone arithmetic, algebra, coordinate geometry, modern math.",
         "lr": "4 analytical puzzles (8-person circular table, 8-person bi-directional parallel rows, 7-box vertical stack, keynote conference scheduling) + 20 standalone reasoning items.",
         "varc": "4 RC passages (Sovereign wealth funds & geoeconomics, Dunbar’s number in digital networks, agri-photovoltaics dual land use, economic metaphors & linguistic relativity) + 24 verbal items."
+      }
+    },
+    {
+      "id": "indore-exam-01",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore pattern",
+      "title": "IPMAT Indore Pattern — Full Length Exam Mock 01",
+      "subtitle": "Ninety questions in the block order of the 2025 and 2026 papers: QA short answers first, then QA multiple choice ending in a data-interpretation caselet, then Verbal Ability.",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "fl1-sa-01",
+            "fl1-sa-02",
+            "fl1-sa-03",
+            "fl1-sa-04",
+            "fl1-sa-05",
+            "fl1-sa-06",
+            "fl1-sa-07",
+            "fl1-sa-08",
+            "fl1-sa-09",
+            "fl1-sa-10",
+            "fl1-sa-11",
+            "fl1-sa-12",
+            "fl1-sa-13",
+            "fl1-sa-14",
+            "fl1-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "fl1-mc-01",
+            "fl1-mc-02",
+            "fl1-mc-03",
+            "fl1-mc-04",
+            "fl1-mc-05",
+            "fl1-mc-06",
+            "fl1-mc-07",
+            "fl1-mc-08",
+            "fl1-mc-09",
+            "fl1-mc-10",
+            "fl1-mc-11",
+            "fl1-mc-12",
+            "fl1-mc-13",
+            "fl1-mc-14",
+            "fl1-mc-15",
+            "fl1-mc-16",
+            "fl1-mc-17",
+            "fl1-mc-18",
+            "fl1-mc-19",
+            "fl1-mc-20",
+            "fl1-mc-21",
+            "fl1-mc-22",
+            "fl1-mc-23",
+            "fl1-mc-24",
+            "fl1-mc-25",
+            "fl1-di-01",
+            "fl1-di-02",
+            "fl1-di-03",
+            "fl1-di-04",
+            "fl1-di-05"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "fl1-va-01",
+            "fl1-va-02",
+            "fl1-va-03",
+            "fl1-va-04",
+            "fl1-va-05",
+            "fl1-va-06",
+            "fl1-va-07",
+            "fl1-va-08",
+            "fl1-va-09",
+            "fl1-va-10",
+            "fl1-va-11",
+            "fl1-va-12",
+            "fl1-va-13",
+            "fl1-va-14",
+            "fl1-va-15",
+            "fl1-va-16",
+            "fl1-va-17",
+            "fl1-va-18",
+            "fl1-va-19",
+            "fl1-va-20",
+            "fl1-va-21",
+            "fl1-va-22",
+            "fl1-va-23",
+            "fl1-va-24",
+            "fl1-va-25",
+            "fl1-va-26",
+            "fl1-va-27",
+            "fl1-va-28",
+            "fl1-va-29",
+            "fl1-va-30",
+            "fl1-va-31",
+            "fl1-va-32",
+            "fl1-va-33",
+            "fl1-va-34",
+            "fl1-va-35",
+            "fl1-va-36",
+            "fl1-va-37",
+            "fl1-va-38",
+            "fl1-va-39",
+            "fl1-va-40",
+            "fl1-va-41",
+            "fl1-va-42",
+            "fl1-va-43",
+            "fl1-va-44",
+            "fl1-va-45"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "90 questions · 360 marks · 120 minutes across three 40-minute sections.",
+        "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
+        "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC. The sections are locked in that order.",
+        "Verbal Ability follows the 2025 and 2026 block structure: reading comprehension 12, vocabulary and idiom 7, error correction 5, paragraph completion 4, multi-blank completion 6, conversation analysis 6, and five typed paragraph jumbles last.",
+        "Difficulty is calibrated to the 2026 paper, where eleven of the twenty-five standalone quant MCQs are hard and the data-interpretation caselet is easy but requires careful reading."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "difficulty": "Exam standard · calibrated to the 2026 paper",
+      "blueprint": {
+        "qa-sa": "15 short answers: one three-question reasoning set, then arithmetic, ratio, number theory, combinatorics, geometry and matrices.",
+        "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions (modern maths 8, algebra 6, geometry 3, number system 4, arithmetic 4, with 8 hard and 12 medium), followed by one placement-cell table with five read-offs: offer rate, turnout, half-of-registration, the largest drop, and a percentage-greater comparison.",
+        "varc": "Two passages of six, then vocabulary in context, error correction, paragraph completion, multi-blank completion, a conversation-analysis set on the printing press, and five typed jumbles."
+      }
+    },
+    {
+      "id": "indore-exam-02",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore pattern",
+      "title": "IPMAT Indore Pattern — Full Length Exam Mock 02",
+      "subtitle": "A second paper in the real block order: QA short answers, then thirty MCQ including a placement table, then Verbal Ability. Different passages, different numbers, same standard.",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "fl2-sa-01",
+            "fl2-sa-02",
+            "fl2-sa-03",
+            "fl2-sa-04",
+            "fl2-sa-05",
+            "fl2-sa-06",
+            "fl2-sa-07",
+            "fl2-sa-08",
+            "fl2-sa-09",
+            "fl2-sa-10",
+            "fl2-sa-11",
+            "fl2-sa-12",
+            "fl2-sa-13",
+            "fl2-sa-14",
+            "fl2-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "fl2-mc-01",
+            "fl2-mc-02",
+            "fl2-mc-03",
+            "fl2-mc-04",
+            "fl2-mc-05",
+            "fl2-mc-06",
+            "fl2-mc-07",
+            "fl2-mc-08",
+            "fl2-mc-09",
+            "fl2-mc-10",
+            "fl2-mc-11",
+            "fl2-mc-12",
+            "fl2-mc-13",
+            "fl2-mc-14",
+            "fl2-mc-15",
+            "fl2-mc-16",
+            "fl2-mc-17",
+            "fl2-mc-18",
+            "fl2-mc-19",
+            "fl2-mc-20",
+            "fl2-mc-21",
+            "fl2-mc-22",
+            "fl2-mc-23",
+            "fl2-mc-24",
+            "fl2-mc-25",
+            "fl2-di-01",
+            "fl2-di-02",
+            "fl2-di-03",
+            "fl2-di-04",
+            "fl2-di-05"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "fl2-va-01",
+            "fl2-va-02",
+            "fl2-va-03",
+            "fl2-va-04",
+            "fl2-va-05",
+            "fl2-va-08",
+            "fl2-va-13",
+            "fl2-va-14",
+            "fl2-va-15",
+            "fl2-va-16",
+            "fl2-va-19",
+            "fl2-va-20",
+            "fl2-va-25",
+            "fl2-va-26",
+            "fl2-va-27",
+            "fl2-va-28",
+            "fl2-va-29",
+            "fl2-va-30",
+            "fl2-va-31",
+            "fl2-va-32",
+            "fl2-va-33",
+            "fl2-va-34",
+            "fl2-va-35",
+            "fl2-va-36",
+            "fl2-va-37",
+            "fl2-va-38",
+            "fl2-va-39",
+            "fl2-va-40",
+            "fl2-va-41",
+            "fl2-va-42",
+            "fl2-va-43",
+            "fl2-va-44",
+            "fl2-va-45",
+            "fl2-va-46",
+            "fl2-va-47",
+            "fl2-va-48",
+            "fl2-va-49",
+            "fl2-va-50",
+            "fl2-va-51",
+            "fl2-va-57",
+            "fl2-va-52",
+            "fl2-va-53",
+            "fl2-va-54",
+            "fl2-va-55",
+            "fl2-va-56"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "90 questions · 360 marks · 120 minutes across three 40-minute sections.",
+        "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
+        "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC, and the sections are locked in that order.",
+        "Verbal Ability uses the 2025 and 2026 block structure: two passages of six, vocabulary and idiom 7, error correction 5, paragraph completion 4, multi-blank completion 6, conversation analysis 6, and five typed jumbles at the end.",
+        "No question, passage or conversation repeats anything from Mock 01; the two papers share a standard, not a question bank."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "difficulty": "Exam standard · calibrated to the 2026 paper",
+      "blueprint": {
+        "qa-sa": "15 short answers spanning profit and loss, mixtures, divisors, remainders, combinations, probability, series, roots, geometry, matrices, pipes, sets, averages and last digits.",
+        "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions (modern maths 8, algebra 6, geometry 4, number system 4, arithmetic 3, with 10 hard, 11 medium and 4 easy), followed by one placement table with five read-offs: call rate, offer rate, a percentage-of-called comparison, a hypothetical call-rate change and an overall selection percentage.",
+        "varc": "Two passages of six, then vocabulary, correction, paragraph completion, multi-blank completion, a conversation-analysis set on publishing teaching evaluations, and five typed jumbles. All prose is new to this paper."
       }
     }
   ],
