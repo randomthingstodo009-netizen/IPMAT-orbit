@@ -75,7 +75,7 @@ def factors():
     out.append(_q("nsx-fac-m1-q04",
         "What is the smallest positive integer n for which n² has exactly 45 divisors?",
         least, 45, 30, 90,
-        "If n = 2ᵃ3ᵇ…, then n² = 2^{2a}3^{2b}…, so d(n²) = (2a+1)(2b+1)… and every factor is odd.",
+        "If n = 2ᵃ3ᵇ…, then n² = 2²ᵃ3²ᵇ…, so d(n²) = (2a+1)(2b+1)… and every factor is odd.",
         f"We need a product of odd numbers equal to 45 = 9 × 5 or 3 × 3 × 5. To keep n small, use the largest factor with the smallest prime: 45 = 9 × 5 gives 2a+1 = 9 and 2b+1 = 5, i.e. a = 4, b = 2. Then n = 2⁴ · 3² = {least}.",
         "Factor 45 into odd parts and assign the biggest part to the smallest prime: 9 with 2, 5 with 3.",
         "45 (the divisor count) and 90 are the values people reach by halving 45 or by putting 2⁵·3⁴ together; check that d(n²) is odd, so 45 and 90 cannot be it."))
@@ -83,7 +83,7 @@ def factors():
     out.append(_q("nsx-fac-m1-q05",
         "The sum of all positive divisors of 1200 = 2⁴ · 3 · 5² is:",
         3844, 1200, 3720, 1922,
-        "The divisor sum is multiplicative: for pᵉ it is (p^{e+1} − 1)/(p − 1).",
+        "The divisor sum is multiplicative: for pᵉ it is (pᵉ⁺¹ − 1)/(p − 1).",
         "Sum over 2⁴ is (2⁵−1)/1 = 31. Sum over 3¹ is (3²−1)/2 = 4. Sum over 5² is (5³−1)/4 = 31. So the total is 31 × 4 × 31 = 3844.",
         "31 × 4 × 31 = 3844 — three small products, no listing.",
         "1922 is exactly half, which happens when N is odd and all divisors pair up; 1200 is the number itself, not its divisor sum."))
@@ -251,7 +251,7 @@ def factors():
         "The product of all positive divisors of 144 is 12^k. Find k.",
         15,
         "The product of all divisors of n is n raised to half its divisor count, because divisors pair up multiplying to n.",
-        "144 = 2⁴ · 3², so it has (4+1)(2+1) = 15 divisors. The product is 144^(15/2) = (12²)^(15/2) = 12^15, so k = 15.",
+        "144 = 2⁴ · 3², so it has (4+1)(2+1) = 15 divisors. The product is 144 raised to 15/2 = (12²) raised to 15/2 = 12¹⁵, so k = 15.",
         "Note that 144 = 12², so the n^(d/2) form collapses to a power of 12 immediately.",
         "7.5 is d/2, the exponent on 144, not on 12. 30 doubles instead of halving the pairing."))
 

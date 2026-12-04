@@ -89,7 +89,7 @@ def remainders():
     out.append(q("nsx-rem-m1-q08",
         "What are the last two digits of 3²⁰⁰?",
         "01", "03", "09", "27",
-        "Euler's theorem: 3^φ(100) ≡ 1 (mod 100), and φ(100) = 40.",
+        "Euler's theorem: 3 raised to φ(100) ≡ 1 (mod 100), and φ(100) = 40.",
         "200 = 40 × 5, so 3²⁰⁰ ≡ (3⁴⁰)⁵ ≡ 1 (mod 100). The last two digits are 01.",
         "Use φ(100) = 40 and notice 200 is an exact multiple of it.",
         "03 and 09 come from reducing the exponent modulo 4 or 20 instead of 40. 27 is 3³."))

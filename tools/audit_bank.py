@@ -614,7 +614,46 @@ HANDLERS = [
 ]
 
 
+_SUP_TO_ASCII = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
+
+
+def fold_math(p: str) -> str:
+    """Rewrite exam-style notation back into the ASCII the parsers below expect.
+
+    The bank prints maths the way a paper does -- ``3²⁰²⁶``, ``√(12 + …)``,
+    ``π``, ``≤``, ``×`` -- while the handlers were written against ``3^2026``,
+    ``sqrt(...)``, ``pi``, ``<=``. Rather than move 40 regexes, a prompt that no
+    handler recognises is folded to ASCII once and retried. Prompts that already
+    match are untouched, so this can only add coverage, never change a solved
+    value.
+    """
+    out = re.sub(
+        r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+",
+        lambda m: "^" + m.group(0).translate(_SUP_TO_ASCII),
+        p,
+    )
+    out = re.sub(r"√\s*\((\d+)\)", lambda m: "sqrt(%s)" % m.group(1), out)
+    out = re.sub(r"√\s*(\d+)", lambda m: "sqrt(%s)" % m.group(1), out)
+    return (
+        out.replace("π", "pi")
+        .replace("×", "x")
+        .replace("·", "*")
+        .replace("≤", "<=")
+        .replace("≥", ">=")
+        .replace("−", "-")
+    )
+
+
 def solve(prompt: str):
+    # Exam notation first, then the same prompt folded to ASCII.
+    for text in (prompt, fold_math(prompt)):
+        val = _solve_ascii(text)
+        if val is not None:
+            return val
+    return None
+
+
+def _solve_ascii(prompt: str):
     for h in HANDLERS:
         try:
             v = h(prompt)

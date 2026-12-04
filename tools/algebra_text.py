@@ -9,6 +9,13 @@ from __future__ import annotations
 
 import math
 import re
+
+_SUP = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
+def sup(n) -> str:
+    """Superscript an integer, for printing powers in explanations."""
+    return str(n).translate(_SUP)
 from fractions import Fraction
 
 M = "\u2212"  # typographic minus
@@ -533,9 +540,10 @@ def nested_log(prompt: str):
     x = 3 ** inner
     return (
         "Undo the logarithms from the outside in.",
-        f"log₂(log₃ x) = {k} ⇒ log₃ x = 2^{k} = {inner} ⇒ x = 3^{inner} = {x}.",
-        f"In one line: x = 3^(2^{k}) = {x}.",
-        "Applying the powers in the wrong order (2^(3^k) instead of 3^(2^k)).",
+        f"log₂(log₃ x) = {k} ⇒ log₃ x = 2{sup(k)} = {inner} ⇒ x = 3{sup(inner)} = {x}.",
+        f"In one line: x = 3 raised to 2{sup(k)} = {x}.",
+        "Applying the powers in the wrong order (2 raised to (3 raised to k) instead of "
+        "3 raised to (2 raised to k)).",
         x,
     )
 

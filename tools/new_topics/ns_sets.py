@@ -220,7 +220,7 @@ def sets():
         2 ** 8,
         "Exactly half of all subsets of a non-empty set have even size — including the empty set.",
         "There are 2⁹ = 512 subsets; half of them, 256, are even-sized.",
-        "2^(n−1) = 256.",
+        "2ⁿ⁻¹ = 256.",
         "255 excludes the empty set, which is even-sized (zero elements)."))
 
     out.append(s("nsx-set-m1-s05",
