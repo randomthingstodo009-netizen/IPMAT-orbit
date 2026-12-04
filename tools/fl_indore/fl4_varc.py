@@ -452,6 +452,10 @@ CONVQ = [
 ]
 
 # ---- jumbles ------------------------------------------------------------
+# Each entry gives the sentences in their correct order, plus the order in which
+# they are actually printed. Printing them in correct order would make every key
+# "12345", which is answerable without reading a word, so the display order is
+# scrambled and the key is the permutation that restores the paragraph.
 JUMBLES = [
     ("fl4-va-41", [
         "It is a mistake to think of boredom as an absence.",
@@ -460,13 +464,12 @@ JUMBLES = [
         "That search is uncomfortable precisely because it is undirected.",
         "And the ideas it eventually produces are often the ones that no directed task would have "
         "reach for.",
-    ], "12345",
-     "The order runs from the correction of a misconception to a definition of structure, then to "
-     "the mechanism, then the feeling, then the consequence. 'That search' must follow the sentence "
-     "that names the search.",
-     "Chase the pronoun: 'that search' has no antecedent until sentence 3 introduces the mind "
-     "searching.",
-     "Swapping 3 and 4, which puts the feeling before the search it describes.",
+    ], [1, 3, 0, 2, 4],
+     "The pair 'that search' and 'the mind ... begins to search' fixes those two sentences in "
+     "consecutive order, and 'it is a mistake' can only open the paragraph.",
+     "Chase the pronoun: 'that search' has no antecedent until the mind is described as searching.",
+     "Putting the consequences before the mechanism. The discomfort follows the search, and the "
+     "ideas follow the discomfort.",
      "Para Jumble"),
     ("fl4-va-42", [
         "The first railway timetables were a response to a problem of physics rather than of "
@@ -476,11 +479,13 @@ JUMBLES = [
         "thought to require it.",
         "Resistance came chiefly from places that felt their own sky was being taken from them.",
         "Within a generation, the objection had become a curiosity.",
-    ], "12345",
-     "Chronological and logical: the problem, its cause, the solution and who imposed it, the "
-     "opposition, then the disappearance of the opposition.",
-     "'Therefore' in 3 requires the problem in 2; 'resistance' in 4 needs a policy to resist.",
-     "Putting 4 before 3, which makes the resistance come before the change it resisted.",
+    ], [2, 0, 4, 1, 3],
+     "'Therefore' in the standard-time sentence needs the problem stated first, and the resistance "
+     "needs a policy to resist, so that sentence comes third and the objection fourth.",
+     "The logical spine is problem, cause, solution, opposition, and then the disappearance of the "
+     "opposition.",
+     "Placing the resistance before the change it resisted. 'Resistance came' has nothing to attach "
+     "to until standard time is on the page.",
      "Para Jumble"),
     ("fl4-va-43", [
         "A library's value is usually measured by what it holds.",
@@ -489,13 +494,13 @@ JUMBLES = [
         "Two buildings with identical catalogues can therefore serve their towns very "
         "differently.",
         "The interesting statistic has always been the one nobody records.",
-    ], "12345",
-     "The argument moves from the standard measure to its inadequacy, to the real function, to the "
-     "consequence, to the general lesson.",
-     "'This measure' in 2 points back to the measure in 1; 'therefore' in 4 needs the lending claim "
-     "in 3.",
-     "Starting with the general lesson in 5, which reads like a conclusion and depends on everything "
-     "before it.",
+    ], [3, 1, 0, 4, 2],
+     "'This measure' points back to the measured-by-holdings sentence, so that pair is fixed. The "
+     "general lesson about the unrecorded statistic closes the paragraph.",
+     "Two pronouns do the work: 'this measure' and 'therefore'. Both need a specific antecedent "
+     "immediately before them.",
+     "Opening with the general lesson. It reads like a conclusion, and everything before it is the "
+     "argument that earns it.",
      "Para Jumble"),
     ("fl4-va-44", [
         "Not every long silence in a conversation is an accident.",
@@ -503,12 +508,13 @@ JUMBLES = [
         "One speaker stops, and the other chooses not to fill the gap.",
         "That choice is itself a signal, and both parties read it as one.",
         "What is being communicated in that moment is that nothing needs to be said.",
-    ], "12345",
-     "From the general claim to the qualification, to the mechanism, to the interpretation, to the "
-     "content of the message.",
-     "'Some are negotiated' in 2 requires the category of silences introduced in 1.",
-     "Putting 5 earlier because it sounds like a summary. It names what the signal means, which "
-     "requires the signal first.",
+    ], [4, 2, 1, 3, 0],
+     "'Some are negotiated' requires the category of silences introduced by the opening claim, and "
+     "'that choice' requires the sentence in which the second speaker chooses.",
+     "The paragraph narrows from a general claim to a mechanism to a meaning; find the widest "
+     "statement first.",
+     "Ending on the mechanism rather than the meaning. The last sentence names what the signal "
+     "conveys, which is the paragraph's pay-off.",
      "Para Jumble"),
     ("fl4-va-45", [
         "The invention of the shipping container is usually told as a story about cranes.",
@@ -517,12 +523,13 @@ JUMBLES = [
         "a single sealed unit.",
         "That agreement, not the steel, was the innovation.",
         "The ports that adopted it early were the ones whose officials were willing to sign.",
-    ], "12345",
-     "The pivot from the popular account to the corrected one, then the reason, then the "
-     "restatement of where the novelty lay, then the evidence.",
-     "'That agreement' in 4 refers to the consent described in 3; the pivot in 2 must follow the "
-     "popular account in 1.",
-     "Placing 5 before 4, which separates the evidence from the claim it supports.",
+    ], [1, 4, 0, 3, 2],
+     "The correction ('better told') must follow the popular account, and 'that agreement' needs "
+     "the customs officer's consent before it. The evidence about ports closes the paragraph.",
+     "Two anchors: the pivot 'it is better told' and the demonstrative 'that agreement'. Both point "
+     "backwards to a specific sentence.",
+     "Separating the evidence from the claim it supports. The ports sentence must come after the "
+     "agreement is named as the innovation.",
      "Para Jumble"),
 ]
 
@@ -722,23 +729,36 @@ def _build():
         items.append(_mcq(qid, topic, prompt, options, answer, expl, short, trap, topic,
                           passage=CONV))
 
-    for (qid, sents, key, expl, short, trap, topic) in JUMBLES:
-        numbered = "\n".join(f"{i+1}. {s}" for i, s in enumerate(sents))
-        opts = ["12345", "13245", "21345", "12435"]
+    for (qid, sents, display, expl, short, trap, topic) in JUMBLES:
+        # position[i] is the label printed on sentence i, and display[k] is the
+        # sentence printed at position k. The key is read off the correct order.
+        position = {correct_index: printed + 1
+                    for printed, correct_index in enumerate(display)}
+        key = "".join(str(position[i]) for i in range(len(sents)))
+        numbered = "\n".join(
+            f"{printed + 1}. {sents[correct_index]}"
+            for printed, correct_index in enumerate(display)
+        )
+        options = [key, key[1] + key[0] + key[2:], key[:2] + key[3] + key[2] + key[4],
+                   key[4] + key[:4]]
+        deduped = []
+        for o in options:
+            if o not in deduped:
+                deduped.append(o)
+        assert len(deduped) == 4, (qid, deduped)
         prompt = (
             "Arrange the sentences below into the most coherent paragraph and type the resulting "
-            "five-digit order.\\n\\n" + numbered
+            "five-digit order.\n\n" + numbered
         )
-        item = dict(
+        items.append(dict(
             id=qid, section="varc", qtype="mcq", topic="Para Jumbles", difficulty="Medium",
-            prompt=prompt, options=opts, answer=0,
+            prompt=prompt, options=deduped, answer=0,
             explanation=(
-                "The sentences run in the order given, which is 12345.\n"
-                + expl + "\nAnswer: 12345."
+                "Reading the sentences in the correct order, the digits are " + key + ".\n"
+                + expl + "\nAnswer: " + key + "."
             ),
             shortcut=short, trap=trap,
-        )
-        items.append(item)
+        ))
 
     return items
 
