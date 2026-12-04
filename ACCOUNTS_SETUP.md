@@ -76,7 +76,6 @@ In **Authentication → Providers**:
 - **Redirect URLs** — add every address people may actually open, including
   every hostname the same build is served from:
   - `https://ipmatorbit1.vercel.app/**` (the canonical address)
-  - `https://randomthingstodo009-netizen.github.io/IPMAT-orbit/**`
   - `http://localhost:8123/**` and `http://localhost:3000/**` (local testing)
 
 If a domain is missing here, sign-in appears to work and then bounces back
@@ -100,14 +99,10 @@ project, and Row Level Security is what actually protects the data. Still:
 > **Never** paste a `service_role` / `sb_secret_…` key anywhere in this repo.
 > It bypasses RLS completely. `build.py` refuses to build if it detects one.
 
-**For GitHub Pages**, add two repository secrets (Settings → Secrets and
-variables → Actions):
+**For Vercel**, add two environment variables (Production + Preview):
 
 - `ORBIT_SUPABASE_URL` = `https://<project-ref>.supabase.co`
 - `ORBIT_SUPABASE_KEY` = `sb_publishable_…`
-
-**For Vercel**, add the same two as environment variables (Production +
-Preview).
 
 **For local testing:**
 
@@ -134,7 +129,9 @@ After that, `python3 build.py` produces a page with accounts live.
 Then add the resulting `*.vercel.app` domain to **Authentication → Redirect
 URLs** in Supabase (Step 4), or sign-in will fail on that domain.
 
-GitHub Pages stays live as a mirror, so there is always a working URL.
+There is one host, so the Supabase **Site URL** must be that host. GitHub Pages
+was retired: while it existed it was a second copy of the whole site, and Google
+indexed it in preference to the Vercel address every page declared as canonical.
 
 ---
 

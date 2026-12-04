@@ -19,8 +19,8 @@ A change made in this Arena workspace does not automatically sync to GitHub or V
 
 ## One canonical address
 
-Orbit is published to two hosts. `https://ipmatorbit1.vercel.app/` is the official
-one, and it is the only value to change if the address ever moves:
+Orbit is published from **one host**: `https://ipmatorbit1.vercel.app/`. It is
+the only value to change if the address ever moves:
 
 - `src/config.js` → `canonicalUrl`
 - `build.py` derives the canonical `<link>`, the social preview tags, the
@@ -36,9 +36,12 @@ Two settings in `vercel.json` exist for search engines, not for looks:
 - `trailingSlash` is **off**, matching the canonical URL's no-trailing-slash
   form for files, while the homepage canonical keeps its `/`.
 
-The GitHub Pages copy stays live and carries the same canonical link, so search
-engines consolidate both onto the Vercel address rather than treating them as
-duplicate sites.
+There is no second host. The GitHub Pages mirror was retired because Google
+chose it over the Vercel address that every page declared as canonical — two
+identical copies with their own sitemaps is a duplicate-content signal that no
+amount of markup reliably overrides. `verify.yml` now fails if a `github.io`
+URL reappears in any published file, or if a Pages deploy workflow is added
+back, so the second host cannot quietly return.
 
 ## Supabase
 
