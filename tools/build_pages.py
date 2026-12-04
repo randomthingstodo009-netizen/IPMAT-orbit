@@ -208,16 +208,22 @@ def page_mock_tests(mocks, by_section, by_type):
     sample = render_question(mocks, 'ind-mcq-01', 'Sample from IPMAT Indore Mock 01')
     body = f"""
 <h1>Free IPMAT mock tests with timers, marking and solutions</h1>
-<p class="lede">Fourteen full-length mocks written against the published patterns of IIM Indore, IPMAT Rohtak, JIPMAT, IIM Bangalore and IIM Kozhikode &mdash; {total_q:,} curated questions in all.</p>
+<p class="lede">{len(mocks['papers'])} full-length mocks written against the published patterns of IIM Indore, IPMAT Rohtak, JIPMAT, IIM Bangalore and IIM Kozhikode &mdash; {total_q:,} curated questions in all.</p>
 {facts((len(mocks['papers']), 'full-length mocks'), (f'{total_q:,}', 'questions in the bank'),
        (f'{by_type.get("mcq", 0):,}', 'MCQs'), (f'{by_type.get("sa", 0)}', 'short-answer items'))}
 <p>Each paper is timed, marked with negative marking where the real exam applies it, and ships with a worked solution for every question. Nothing is randomly sampled: every paper has a fixed blueprint, so two students sitting "Mock 03" see the same paper and a score is comparable.</p>
-<h2>The fourteen papers</h2>
+<h2>The {len(mocks['papers'])} papers</h2>
 <table><thead><tr><th>Paper</th><th>Questions</th><th>Duration</th><th>Sections</th></tr></thead>
 <tbody>{rows}</tbody></table>
 <p class="note">These are curated exam-plus papers, not official previous-year questions. Each pattern is checked against the institute's published admission document; always confirm the latest notification before exam day.</p>
 <h2>What a paper actually contains</h2>
-<p>A full IPMAT Indore paper here is 90 questions in 120 minutes: 30 MCQ in Quantitative Ability, 15 numeric short answers, two dense RC passages with 15 questions each, and 15 verbal-ability items. The short-answer section is answered on an on-screen number pad &mdash; no options, no negative marking &mdash; exactly like the real thing.</p>
+<p>An IPMAT Indore paper here is 90 questions in 120 minutes across three locked 40-minute sections: 15 numeric short answers, then 30 quantitative MCQs ending in a data-interpretation caselet, then 45 verbal-ability items (two passages of six, vocabulary, correction, paragraph completion, multi-blank, a conversation set, and five typed jumbles). The short-answer section is answered on an on-screen number pad &mdash; no options, no negative marking &mdash; exactly like the real thing.</p>
+<h2>Printable papers</h2>
+<p>The two newest Indore-pattern papers are also available as documents, for printing or for marking on paper. Each comes with a key that gives the answer to every question and a worked solution.</p>
+<ul>
+<li><a href="../papers/ipmat-indore-mock-01-question-paper.html">Mock 01 &mdash; question paper</a> &middot; <a href="../papers/ipmat-indore-mock-01-answer-key.html">answer key</a></li>
+<li><a href="../papers/ipmat-indore-mock-02-question-paper.html">Mock 02 &mdash; question paper</a> &middot; <a href="../papers/ipmat-indore-mock-02-answer-key.html">answer key</a></li>
+</ul>
 {sample}
 <h2>How to use them</h2>
 <ol>

@@ -392,7 +392,8 @@ window.initOrbitMocks = function (deps) {
     const otherCount = DATA.papers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug').length;
     const tabsDef = [
       { id: 'all', label: 'All Mocks (' + DATA.papers.length + ')' },
-      { id: 'indore', label: 'IIM Indore (' + indoreCount + ' Mocks)' },
+      // These are practice papers, not IIM-published mocks, so the tab says so.
+      { id: 'indore', label: 'IPMAT Indore pattern (' + indoreCount + ' practice)' },
       { id: 'rohtak', label: 'IPMAT Rohtak (' + rohtakCount + ' Mocks)' },
       { id: 'jipmat', label: 'JIPMAT (' + jipmatCount + ' Mocks)' },
       { id: 'iimb-ug', label: 'IIM Bangalore UG (' + iimbCount + ' Mocks)' },
@@ -980,12 +981,15 @@ window.initOrbitMocks = function (deps) {
   }
 
   let passageFontSize = 15; // default px
-  function renderPassage(passageText, container, isReview) {
+  function renderPassage(passageText, container, isReview, kind) {
     const head = h('div', 'mx-passage-header');
     const headLeft = h('div', 'mx-passage-head-left');
+    // A data-interpretation caselet is shown through the same panel as a
+    // passage, but calling a table "Reading Comprehension" is wrong.
+    const isData = kind === 'data';
     headLeft.innerHTML = `
-      <span class="mx-passage-badge">Reading Comprehension</span>
-      <span class="mx-passage-meta">Reference Passage</span>
+      <span class="mx-passage-badge">${isData ? 'Data Interpretation' : 'Reading Comprehension'}</span>
+      <span class="mx-passage-meta">${isData ? 'Shared Caselet' : 'Reference Passage'}</span>
     `;
 
     const headRight = h('div', 'mx-passage-controls');
@@ -1155,7 +1159,7 @@ window.initOrbitMocks = function (deps) {
     const area = h('div', 'mx-question-area' + (item.q.passage ? ' with-passage' : ''));
     if (item.q.passage) {
       const pass = h('article', 'mx-passage');
-      renderPassage(item.q.passage, pass, false);
+      renderPassage(item.q.passage, pass, false, item.q.topic && /^Data Interpretation/.test(item.q.topic) ? 'data' : 'text');
       area.append(pass);
     }
     const qbox = h('section', 'mx-question-box');
@@ -1779,7 +1783,7 @@ window.initOrbitMocks = function (deps) {
       // Prompt card
       if (item.q.passage) {
         const passCard = h('div', 'mx-rev-passage');
-        renderPassage(item.q.passage, passCard, true);
+        renderPassage(item.q.passage, passCard, true, item.q.topic && /^Data Interpretation/.test(item.q.topic) ? 'data' : 'text');
         revScroll.append(passCard);
       }
 
