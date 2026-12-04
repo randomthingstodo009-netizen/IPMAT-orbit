@@ -34,7 +34,7 @@ def lcmhcf():
         "Find the HCF of 2⁵ · 3² and 2³ · 3⁴ · 5.",
         72, 1080, 216, 12,
         "The HCF takes the smaller exponent of each prime that appears in every number.",
-        "Common primes are 2 and 3. HCF = 2^min(5,3) · 3^min(2,4) = 2³ · 3² = 72. The 5 is absent from the first number, so it cannot appear.",
+        "Common primes are 2 and 3. HCF = 2 raised to the smaller exponent · 3 raised to the smaller exponent = 2³ · 3² = 72. The 5 is absent from the first number, so it cannot appear.",
         "Take the minimum exponent prime by prime, and drop primes that are not in both.",
         "1080 is the LCM (2⁵·3⁴·5). 216 comes from taking 2³·3³. 12 ignores the 3² in the HCF."))
 
@@ -97,7 +97,7 @@ def lcmhcf():
     out.append(q("nsx-lcm-m1-q09",
         "Find the HCF of 3¹⁰⁰ − 1 and 3⁹⁶ − 1.",
         80, 8, 242, 1,
-        "For a > b, gcd(x^a − 1, x^b − 1) = x^gcd(a,b) − 1.",
+        "For a > b, gcd(x^a − 1, x^b − 1) = x raised to gcd(a, b), minus 1.",
         "gcd(100, 96) = 4, so the answer is 3⁴ − 1 = 81 − 1 = 80.",
         "Reduce the exponents by their gcd and evaluate one small power.",
         "1 assumes the two numbers are coprime; 8 is 3² − 1, using gcd 2 instead of 4."))
@@ -162,7 +162,7 @@ def lcmhcf():
         "What is the largest positive integer that divides both 2¹⁰ · 3⁵ and 2⁷ · 3⁸ · 5?",
         "2⁷ · 3⁵", "2¹⁰ · 3⁵", "2⁷ · 3⁸", "2¹⁰ · 3⁸ · 5",
         "A common divisor can only use primes that appear in every number, with the smaller exponent.",
-        "Common primes are 2 and 3; 5 appears in only the second number. So the largest common divisor is 2^min(10,7) · 3^min(5,8) = 2⁷ · 3⁵.",
+        "Common primes are 2 and 3; 5 appears in only the second number. So the largest common divisor is 2 raised to the smaller exponent · 3 raised to the smaller exponent = 2⁷ · 3⁵.",
         "Take the minimum exponent prime by prime, and discard any prime missing from one side.",
         "2¹⁰·3⁵ keeps the larger exponent of 2, which does not divide the second number. 2⁷·3⁸ fails on 3⁸."))
 
@@ -194,7 +194,7 @@ def lcmhcf():
         "Find the LCM of 2⁴ · 3³ and 2² · 3⁵ · 7.",
         "2⁴ · 3⁵ · 7",
         "The LCM takes the largest exponent of every prime present in either number.",
-        "LCM = 2^max(4,2) · 3^max(3,5) · 7 = 2⁴ · 3⁵ · 7.",
+        "LCM = 2 raised to the larger exponent · 3 raised to the larger exponent · 7 = 2⁴ · 3⁵ · 7.",
         "Max the exponents, do not multiply the numbers.",
         "Writing 2⁴·3³·7 drops the 3⁵; writing 2²·3³·7 takes the minimums, which gives the HCF."))
 

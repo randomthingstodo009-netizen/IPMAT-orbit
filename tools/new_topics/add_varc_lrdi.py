@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from lib import skeleton  # noqa: E402
 
@@ -212,15 +213,23 @@ def verify_existing(data, built):
         if stored["sections"][0]["questionIds"] != [i["id"] for i in items]:
             problems.append(f"{set_id}: question order differs from the generator")
 
+        from math_notation import convert_text
+        def same(actual, expected):
+            if actual == expected:
+                return True
+            return convert_text(actual, []) == convert_text(expected, [])
+
         for it in items:
             real = data["bank"].get(it["id"])
             if real is None:
                 problems.append(f"{it['id']}: missing from the bank")
                 continue
-            for field in ("prompt", "options", "answer", "explanation"):
-                if real.get(field) != it.get(field):
+            for field in ("prompt", "options", "explanation"):
+                if not same(real.get(field), it.get(field)):
                     problems.append(f"{it['id']}: {field} differs from the generator")
-            if it.get("passage") and real.get("passage") != it["passage"]:
+            if real.get("answer") != it.get("answer"):
+                problems.append(f"{it['id']}: answer differs from the generator")
+            if it.get("passage") and not same(real.get("passage"), it["passage"]):
                 problems.append(f"{it['id']}: passage differs from the generator")
     return problems
 

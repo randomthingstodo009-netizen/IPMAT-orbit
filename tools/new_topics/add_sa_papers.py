@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import sa_papers  # noqa: E402
 import sa_recipes  # noqa: E402
@@ -238,7 +239,10 @@ def main(argv):
     print(summary(papers))
 
     if check:
-        # Verify the committed file already carries exactly these items.
+        # Verify the committed file already carries exactly these items. Prompts
+        # are compared through the notation converter, because the bank stores
+        # printed maths (√, ², ×) while the recipes still emit ASCII.
+        from math_notation import convert_text
         missing = []
         for entries in papers.values():
             for e in entries:
@@ -246,7 +250,7 @@ def main(argv):
                     missing.append(e["id"])
                 elif bank[e["id"]]["answerText"] != e["answerText"]:
                     missing.append(e["id"] + " (key drift)")
-                elif bank[e["id"]]["prompt"] != e["prompt"]:
+                elif convert_text(bank[e["id"]]["prompt"], []) != convert_text(e["prompt"], []):
                     missing.append(e["id"] + " (prompt drift)")
         if missing:
             print(f"CHECK FAILED: {len(missing)} item(s) missing or drifted: {missing[:6]}")

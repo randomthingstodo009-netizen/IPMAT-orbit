@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent.parent / "fresh_papers"))
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from lib import skeleton  # noqa: E402
 
@@ -245,6 +246,14 @@ def verify_existing(data, built):
     key drifts away from the computed value, or if a set's shape changes.
     """
     problems = []
+    # Printed maths is converted on the way into the bank (√, ², ×, π), while the
+    # generators still emit ASCII. Compare through the same converter so this
+    # check keeps catching real hand edits without failing on notation alone.
+    from math_notation import convert_text
+    def same(actual, expected):
+        if actual == expected:
+            return True
+        return convert_text(actual, []) == convert_text(expected, [])
     qa = next(p for p in data["practice"] if p["id"] == "practice-QA")
     groups = {g["group"]: g for g in qa["groups"]}
 
@@ -271,12 +280,12 @@ def verify_existing(data, built):
             if real is None:
                 problems.append(f"{it['id']}: missing from the bank")
                 continue
-            if real.get("prompt") != it["prompt"]:
+            if not same(real.get("prompt"), it["prompt"]):
                 problems.append(f"{it['id']}: prompt differs from the generator")
-            if real.get("explanation") != it["explanation"]:
+            if not same(real.get("explanation"), it["explanation"]):
                 problems.append(f"{it['id']}: explanation differs from the generator")
             if it["qtype"] == "mcq":
-                if real.get("options") != it["options"]:
+                if not same(real.get("options"), it["options"]):
                     problems.append(f"{it['id']}: options differ from the generator")
                 if real.get("answer") != it["answer"]:
                     problems.append(f"{it['id']}: answer index differs from the generator")
