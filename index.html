@@ -68910,16 +68910,1689 @@ window.ORBIT_CONFIG = {
       "explanation": "Sentence 3 reports the reform's effect and sentence 4 explains it with two reasons.\nSentence 5 must follow 4, because 'the second reason' points back to the pair just given.\nSentence 1 then generalises the lesson, and sentence 2 defends that generalisation against a charge of dishonesty.\nThe order is 3, 4, 5, 1, 2.\nAnswer: 34512.",
       "shortcut": "A concrete sequence first, then the generalisation, with the defence of the generalisation last.",
       "trap": "Putting 1 first as a topic sentence, which strands the historical example at the end."
+    },
+    "fl3-sa-01": {
+      "id": "fl3-sa-01",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Progressions",
+      "difficulty": "Hard",
+      "prompt": "S is an arithmetic progression whose first term is either 108 or 146, and whose common difference is an even integer less than 10. If the 162 is a term of S, the number of possible distinct positions at which 162 can occur is",
+      "answerText": "5",
+      "explanation": "With first term a, the term 162 sits at position n where (n - 1)d = 162 - a.\nFor a = 108 this needs (n - 1)d = 54; for a = 146 it needs (n - 1)d = 16.\nThe common difference is even and below 10, so d is 2, 4, 6 or 8.\na = 108: 54 is divisible by 2 and 6 only, giving n - 1 = 27 or 9, so n = 28 or 10.\na = 146: 16 is divisible by 2, 4 and 8, giving n - 1 = 8, 4 or 2, so n = 9, 5 or 3.\nThe distinct values of n are 3, 5, 9, 10, 28, which is five values.\nAnswer: 5.",
+      "shortcut": "A term sits at a valid position exactly when (162 - a) has an even divisor below 10; count those divisors rather than the progresses.",
+      "trap": "Counting eleven positions instead of five by treating each (a, d) pair as a separate position, when a = 108 with d = 6 gives n = 10 and a = 146 with d = 2 gives n = 9 — distinct pairs can still collide on n, and duplicates must be dropped."
+    },
+    "fl3-sa-02": {
+      "id": "fl3-sa-02",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System — Remainders",
+      "difficulty": "Hard",
+      "prompt": "The remainder when 3^101 + 3^99 is divided by 7 is",
+      "answerText": "4",
+      "explanation": "Work modulo 7. The powers of 3 cycle with period 6: 3, 2, 6, 4, 5, 1, then repeats.\n101 = 6 x 16 + 5, so 3^101 = (3^6)^16 x 3^5 = 1 x 3^5. And 3^5 = 243 = 34 x 7 + 5, so 3^101 = 5 (mod 7).\n99 = 6 x 16 + 3, so 3^99 = 3^3 = 27 = 3 x 7 + 6, so 3^99 = 6 (mod 7).\nThe sum is 5 + 6 = 11 = 7 + 4, so the remainder is 4.\nAnswer: 4.",
+      "shortcut": "Find the cycle length of 3 modulo 7 (it is 6), then reduce the exponents modulo 6.",
+      "trap": "Reducing the exponents modulo 7 instead of modulo 6, the cycle length. The exponents live on a cycle of six, not seven."
+    },
+    "fl3-sa-03": {
+      "id": "fl3-sa-03",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Geometry — Circles",
+      "difficulty": "Hard",
+      "prompt": "ABCD is a cyclic quadrilateral with AB = 13, BC = 84, CD = 36 and AC = 85. Then AD equals",
+      "answerText": "77",
+      "explanation": "In triangle ABC, AB^2 + BC^2 = 169 + 7056 = 7225 = 85^2 = AC^2, so angle ABC is 90 degrees.\nA right angle standing on the chord AC means AC is a diameter of the circle.\nThen angle ADC also stands on that diameter, so angle ADC is 90 degrees as well, and triangle ADC is right-angled at D with hypotenuse AC = 85 and leg CD = 36.\nSo AD^2 = 85^2 - 36^2 = 7225 - 1296 = 5929, and AD = 77.\nAnswer: 77.",
+      "shortcut": "Spot the Pythagorean triple 13-84-85: a right angle on a chord turns that chord into a diameter, which makes the opposite angle right too. Then use the 36-77-85 triple.",
+      "trap": "Assuming AD = BC or reconstructing the quadrilateral from the side lengths alone, when the only thing that fixes AD is the second right angle at D."
+    },
+    "fl3-sa-04": {
+      "id": "fl3-sa-04",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Permutations and Combinations",
+      "difficulty": "Hard",
+      "prompt": "Three distinct integers are chosen from the set {1, 2, 3, ..., 10}. The number of choices whose product is divisible by 4 is",
+      "answerText": "80",
+      "explanation": "There are C(10, 3) = 120 selections in all. Count the complement: products NOT divisible by 4.\nA product fails to be divisible by 4 exactly when the total power of 2 in it is 0 or 1.\nPower 0 means all three numbers are odd: C(5, 3) = 10 selections from {1, 3, 5, 7, 9}.\nPower 1 means exactly one number carries a single factor of 2 and the other two are odd. The numbers with exactly one factor of 2 are 2, 6, 10, so there are 3 ways to pick that one, and C(5, 2) = 10 ways to pick the two odds: 3 x 10 = 30 selections.\n(Picking 4 or 8 would already give a power of at least 2, so those never appear here.)\nThe complement is 10 + 30 = 40, so the answer is 120 - 40 = 80.\nAnswer: 80.",
+      "shortcut": "Count the complement: divisible by 4 fails only when the power of 2 is 0 or 1.",
+      "trap": "Forgetting that 10 contributes exactly one factor of 2 and lumping it with 4 and 8, which gives 2 x C(5,2) = 20 instead of 30 and an answer of 90."
+    },
+    "fl3-sa-05": {
+      "id": "fl3-sa-05",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Inequalities",
+      "difficulty": "Hard",
+      "prompt": "The number of integers n satisfying (n^2 - 7n + 10)(n^2 - 11n + 30) < 0 is",
+      "answerText": "2",
+      "explanation": "Factor both quadratics: n^2 - 7n + 10 = (n - 2)(n - 5) and n^2 - 11n + 30 = (n - 5)(n - 6).\nThe product is (n - 2)(n - 5)^2 (n - 6).\nThe squared factor is never negative and is zero at n = 5, so the sign of the product is the sign of (n - 2)(n - 6) except at n = 5, where the product is 0, not negative.\n(n - 2)(n - 6) < 0 on the open interval (2, 6), whose integers are 3, 4 and 5 — and 5 must be removed because the product is exactly 0 there.\nThat leaves n = 3 and n = 4: two values.\nAnswer: 2.",
+      "shortcut": "Factor, then look for repeated roots. A squared factor never changes the sign, so it can only ever switch the expression to zero.",
+      "trap": "Counting 5 as a solution because it lies between 2 and 6, which loses the effect of the double root and gives 3."
+    },
+    "fl3-sa-06": {
+      "id": "fl3-sa-06",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Mixtures and Alligation",
+      "difficulty": "Hard",
+      "prompt": "A vessel holds 64 litres of pure milk. 16 litres are drawn out and replaced by water. This operation is performed a total of three times. The quantity of pure milk left in the vessel, in litres, is",
+      "answerText": "27",
+      "explanation": "Each operation leaves three quarters of the milk behind, because drawing 16 of 64 litres removes a quarter of whatever milk is present at that moment.\nAfter three operations the milk is 64 x (3/4)^3 = 64 x 27/64 = 27 litres.\nCheck it operation by operation: 64 -> 48 -> 36 -> 27.\nAnswer: 27.",
+      "shortcut": "For repeated draw-and-replace with a fixed fraction, milk left = initial x (1 - f)^n, where f is the fraction of the vessel drawn each time.",
+      "trap": "Subtracting 16 litres three times, giving 64 - 48 = 16. The amount removed each round is always 16 litres of the mixture, so the milk removed shrinks each time — the loss is geometric, not linear."
+    },
+    "fl3-sa-07": {
+      "id": "fl3-sa-07",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Matrices and Determinants",
+      "difficulty": "Hard",
+      "prompt": "Let A = [[3, 1], [5, 2]], B = [[2, 1], [3, 2]] and C = [[2, -1], [-3, 2]]. Then tr(A) + tr(ABC/2) + tr(A(BC)^2/4) + tr(A(BC)^3/8) + ... to infinity equals",
+      "answerText": "10",
+      "explanation": "First compute BC = [[2, 1], [3, 2]] x [[2, -1], [-3, 2]] = [[4 - 3, -2 + 2], [6 - 6, -3 + 4]] = [[1, 0], [0, 1]].\nSo BC is the identity matrix, and (BC)^k = I for every k.\nThe series collapses to tr(A) + tr(A)/2 + tr(A)/4 + tr(A)/8 + ... = tr(A)(1 + 1/2 + 1/4 + ...) = 2 tr(A).\nHere tr(A) = 3 + 2 = 5, so the sum is 10.\nAnswer: 10.",
+      "shortcut": "Multiply B and C before anything else. If the product is a scalar multiple of the identity, every higher power is trivial and the series is geometric.",
+      "trap": "Summing the traces as if (BC)^k had to be computed term by term, which is impossible to do by hand and unnecessary once BC is seen to be the identity."
+    },
+    "fl3-sa-08": {
+      "id": "fl3-sa-08",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "difficulty": "Hard",
+      "prompt": "Fahrenheit and Celsius readings are related by F = 1.8C + 32. A student notes a temperature as x degrees Fahrenheit but records it as x degrees Celsius. As a result the recorded temperature is 125% higher than the true temperature on the Celsius scale. Then x equals",
+      "answerText": "160",
+      "explanation": "The true Celsius value is (x - 32)/1.8. The recorded value is x.\n'125% higher' means the recorded value is 1 + 1.25 = 2.25 times the true value, not 1.25 times.\nSo x = 2.25 (x - 32)/1.8, which gives 1.8x = 2.25x - 72, hence 0.45x = 72 and x = 160.\nCheck: (160 - 32)/1.8 = 128/1.8 = 71.11 degrees Celsius, and 71.11 x 2.25 = 160.\nAnswer: 160.",
+      "shortcut": "'p% higher than' multiplies by (1 + p/100); solve the single linear equation it produces.",
+      "trap": "Multiplying by 1.25 instead of 2.25. That is the difference between '25% higher' and '125% higher', and it is the most common error in this style of question."
+    },
+    "fl3-sa-09": {
+      "id": "fl3-sa-09",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Profit and Loss",
+      "difficulty": "Hard",
+      "prompt": "A shopkeeper buys 4 pens at Rs. 15 each and 6 notebooks at Rs. 40 each. He marks every pen up by some percentage and marks every notebook up by some percentage, then offers a 20% discount on the pens and a 25% discount on the notebooks. He makes a profit of 40% on the pens alone and a total profit of 30% on the whole transaction. The marked price of one notebook, in rupees, is",
+      "answerText": "68",
+      "explanation": "Cost of the pens is 4 x 15 = 60 and cost of the notebooks is 6 x 40 = 240, so the whole transaction costs 300.\nPens sold at 40% profit give 60 x 1.4 = 84.\nThe whole transaction at 30% profit gives 300 x 1.3 = 390, so the notebooks were sold for 390 - 84 = 306.\nThat 306 is after a 25% discount, so the marked price of all six notebooks was 306 / 0.75 = 408, and each notebook was marked at 408 / 6 = 68.\nAnswer: 68.",
+      "shortcut": "Work in totals, not per item: find the total selling price from the overall profit, subtract the pens' selling price, then gross up for the discount and divide by the count.",
+      "trap": "Applying the 30% overall profit to the pens as well, which double-counts the 40% the pens already earned."
+    },
+    "fl3-sa-10": {
+      "id": "fl3-sa-10",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Time, Speed and Distance",
+      "difficulty": "Medium",
+      "prompt": "A man cycles from P to Q at 6 km/hr. A second cyclist leaves P 40 minutes later and rides the same route at 9 km/hr, reaching Q 10 minutes before the first man. The distance from P to Q, in km, is",
+      "answerText": "15",
+      "explanation": "The first man takes d/6 hours and the second d/9 hours.\nThe second leaves 40 minutes later but finishes 10 minutes earlier, so the second man's riding time is 50 minutes shorter: d/6 - d/9 = 50/60 = 5/6.\nd/6 - d/9 = (3d - 2d)/18 = d/18, so d/18 = 5/6 and d = 15.\nCheck: the first takes 15/6 = 2 h 30 min, the second takes 15/9 = 1 h 40 min. Starting 40 minutes later, the second finishes 2h30 - 40 min - 1h40 = 10 minutes early.\nAnswer: 15.",
+      "shortcut": "When the gap at the start and the gap at the finish are both given, add them: the difference in travelling time is the start gap plus the finish gap.",
+      "trap": "Using 40 - 10 = 30 minutes as the difference in travelling time. The later start and the earlier finish both shorten the second man's riding time, so they add."
+    },
+    "fl3-sa-11": {
+      "id": "fl3-sa-11",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Quadratic Equations",
+      "difficulty": "Hard",
+      "prompt": "The equations x^2 - 14x + 40 = 0 and x^2 + ax + 60 = 0 have at least one common root. The minimum possible value of y^2 + 6y - 4a over all real y and all such a is",
+      "answerText": "55",
+      "explanation": "x^2 - 14x + 40 = (x - 4)(x - 10), so the common root is 4 or 10.\nIf 4 is a root of the second equation, 16 + 4a + 60 = 0 so a = -19.\nIf 10 is a root, 100 + 10a + 60 = 0 so a = -16.\nFor a fixed a, y^2 + 6y - 4a is a parabola with minimum value -9 - 4a (attained at y = -3).\nThis is smallest when a is largest, so take a = -16, giving -9 + 64 = 55. With a = -19 the value would be -9 + 76 = 67, which is larger.\nAnswer: 55.",
+      "shortcut": "A common root must satisfy both equations: substitute each root of the easier one into the other. Then minimise the quadratic part separately, since y and a are independent.",
+      "trap": "Taking the smaller a = -19 because it looks like it should give the smaller value. The term is -4a, so the largest a minimises the expression."
+    },
+    "fl3-sa-12": {
+      "id": "fl3-sa-12",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System — Powers",
+      "difficulty": "Hard",
+      "prompt": "The last three digits of 7^103 - 3^103 are xyz. Then x + y + z equals",
+      "answerText": "10",
+      "explanation": "Work modulo 1000 = 8 x 125.\nModulo 8: 7 is odd, so 7^103 = 7 = -1 (mod 8) since 7^2 = 49 = 1 (mod 8) and 103 is odd. Likewise 3^103: 3^2 = 9 = 1 (mod 8), so 3^103 = 3 (mod 8). The difference is -1 - 3 = -4 = 4 (mod 8).\nModulo 125: the powers of 7 modulo 125 repeat with period 100 (Euler's theorem, since 7 and 125 are coprime). So 7^103 = 7^3 = 343 = 93 (mod 125), because 343 - 250 = 93.\nThe powers of 3 modulo 125 also repeat with period 100, so 3^103 = 3^3 = 27 (mod 125).\nThe difference is 93 - 27 = 66 (mod 125).\nNow find N with N = 66 (mod 125) and N = 4 (mod 8). The candidates are 66, 191, 316, 441, ... and 316 = 39 x 8 + 4, so N = 316.\nCheck by direct computation: 7^103 - 3^103 ends in 316.\nSo x + y + z = 3 + 1 + 6 = 10.\nAnswer: 10.",
+      "shortcut": "Split 1000 into coprime parts (8 and 125), find the residue of each, then recombine with the Chinese remainder theorem.",
+      "trap": "Working modulo 1000 directly by spotting a cycle in the last three digits of 7^n and 3^n separately, then subtracting the two cycles. They have different lengths, so the cycle of the difference is not either of them."
+    },
+    "fl3-sa-13": {
+      "id": "fl3-sa-13",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Logarithms",
+      "difficulty": "Hard",
+      "prompt": "The integers a, b, c, d satisfy log base b of a = 3/2, log base d of c = 4/5, and c - a = 8, with a, b, c and d all greater than 1. Then |b - d| equals",
+      "answerText": "28",
+      "explanation": "log_b a = 3/2 means a = b^(3/2), so a^2 = b^3. For a and b to be integers with the smallest such pair, b must be a perfect square: b = 4 gives a = 4^(3/2) = 8.\nlog_d c = 4/5 means c = d^(4/5), so c^5 = d^4, which needs d to be a fifth power: d = 32 gives c = 32^(4/5) = 16.\nCheck the difference: c - a = 16 - 8 = 8, which matches.\nSo |b - d| = |4 - 32| = 28.\nAnswer: 28.",
+      "shortcut": "A logarithm of the form p/q with p, q coprime forces the base to be a perfect q-th power. Take q = 2 to make b a square and q = 5 to make d a fifth power.",
+      "trap": "Reading log base b of a = 3/2 as b = 3/2 and a = 1, or solving for b and d independently of the condition c - a = 8 that pins the scale."
+    },
+    "fl3-sa-14": {
+      "id": "fl3-sa-14",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Permutations and Combinations",
+      "difficulty": "Hard",
+      "prompt": "The number of distinct arrangements of the letters of the word EXAMINATION in which no two vowels are adjacent is",
+      "answerText": "10800",
+      "explanation": "EXAMINATION has 11 letters: E, X, A, M, I, N, A, T, I, O, N. The vowels are E, A, I, A, I, O (six of them, with A twice and I twice) and the consonants are X, M, N, T, N (five, with N twice).\nArrange the five consonants first: 5!/2! = 60 ways, because N repeats.\nFive consonants create six gaps (before the first, between each pair, after the last), and all six vowels must go into the six gaps to keep them apart — one vowel per gap.\nPlace the six vowels in the six gaps: 6!/(2! x 2!) = 720/4 = 180 ways, because A and I each repeat.\nTotal = 60 x 180 = 10800.\nAnswer: 10800.",
+      "shortcut": "To separate identical letters, arrange the other letters first and then use the gaps. With exactly as many gaps as vowels, every gap must be filled.",
+      "trap": "Forgetting the repeated letters and computing 5! x 6! = 86400, which treats the two As, the two Is and the two Ns as distinguishable."
+    },
+    "fl3-sa-15": {
+      "id": "fl3-sa-15",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Matrices and Determinants",
+      "difficulty": "Hard",
+      "prompt": "Let M be the matrix with rows (1, 1, 1), (a, b, c) and (a^2, b^2, c^2), where a, b, c are real numbers with a + b + c = 0 and abc not equal to 0. If det M = 0, the maximum possible value of (a^2 + b^2)/c^2 is",
+      "answerText": "5",
+      "explanation": "This is a Vandermonde matrix, so det M = (b - a)(c - a)(c - b).\ndet M = 0 exactly when two of a, b, c are equal.\nCase a = b: then c = -2a, and (a^2 + b^2)/c^2 = 2a^2/4a^2 = 1/2.\nCase a = c: then b = -2a, and (a^2 + b^2)/c^2 = (a^2 + 4a^2)/a^2 = 5.\nCase b = c: then a = -2b, and (a^2 + b^2)/c^2 = (4b^2 + b^2)/b^2 = 5.\nThe maximum is therefore 5.\nAnswer: 5.",
+      "shortcut": "Rows of the form 1, x, x^2 form a Vandermonde matrix, whose determinant is the product of all pairwise differences — so singularity just means two variables coincide.",
+      "trap": "Expanding the determinant by hand and losing track of which pair is equal; only the case analysis above shows that two of the three cases give 5 and one gives 1/2."
+    },
+    "fl3-mc-01": {
+      "id": "fl3-mc-01",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Functions",
+      "difficulty": "Medium",
+      "prompt": "A function f satisfies f(x + y) = f(x) f(y) for all real x and y, and f(4) = 3. Then f(-8) equals",
+      "options": [
+        "-1/9",
+        "9",
+        "1/3",
+        "1/9"
+      ],
+      "answer": 3,
+      "explanation": "f(8) = f(4 + 4) = f(4) f(4) = 3 x 3 = 9.\nAlso f(0) = f(0) f(0), and f is not identically zero, so f(0) = 1. Then 1 = f(0) = f(8 + (-8)) = f(8) f(-8) = 9 f(-8), so f(-8) = 1/9.\nAnswer: 1/9.",
+      "shortcut": "An equation of the form f(x + y) = f(x)f(y) is solved by an exponential, so f(-8) is the reciprocal of f(8). Find f(8) by doubling twice.",
+      "trap": "Answering -1/9 by carrying the minus sign of the input into the value. The function is exponential, so a negative input gives a reciprocal, never a sign change."
+    },
+    "fl3-mc-02": {
+      "id": "fl3-mc-02",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Circles",
+      "difficulty": "Hard",
+      "prompt": "An equilateral triangle of side 18 sqrt(3) cm is drawn. A circle is inscribed in it, then a second equilateral triangle is inscribed in that circle, then a circle in that triangle, and so on without end. The sum of the areas of all the circles drawn is",
+      "options": [
+        "216 pi cm^2",
+        "144 pi cm^2",
+        "54 pi cm^2",
+        "108 pi cm^2"
+      ],
+      "answer": 3,
+      "explanation": "For an equilateral triangle of side s, the inradius is s sqrt(3)/6. With s = 18 sqrt(3) the first radius is 18 x 3/6 = 9 cm.\nEach new triangle is inscribed in a circle, and the next circle is inscribed in that triangle. Going from a triangle to the circle inside it halves the linear scale each time: the second triangle's side is half the first, so each successive radius is half the previous one.\nThe radii are 9, 9/2, 9/4, ... and the areas are 81 pi, 81 pi/4, 81 pi/16, ...\nThis is a geometric series with first term 81 pi and ratio 1/4: sum = 81 pi/(1 - 1/4) = 81 pi x 4/3 = 108 pi.\nAnswer: 108 pi cm^2.",
+      "shortcut": "Find the ratio between one circle and the next first — here 1/4 in area — then use a/(1 - r). Do not compute more than two terms.",
+      "trap": "Using the circumradius s sqrt(3)/3 = 18 cm for the first circle, which belongs to a triangle circumscribing that circle, not inscribed in it."
+    },
+    "fl3-mc-03": {
+      "id": "fl3-mc-03",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Matrices and Determinants",
+      "difficulty": "Medium",
+      "prompt": "For any angle theta, cos theta [[cos theta, sin theta], [-sin theta, cos theta]] + sin theta [[sin theta, -cos theta], [cos theta, sin theta]] equals",
+      "options": [
+        "[[0, 1], [1, 0]]",
+        "[[0, 1], [1, 1]]",
+        "[[1, 1], [1, 0]]",
+        "[[1, 0], [0, 1]]"
+      ],
+      "answer": 3,
+      "explanation": "Multiply the first matrix by cos theta: [[cos^2, cos sin], [-sin cos, cos^2]].\nMultiply the second by sin theta: [[sin^2, -sin cos], [sin cos, sin^2]].\nAdd them entry by entry. Top left: cos^2 + sin^2 = 1. Top right: cos sin - sin cos = 0. Bottom left: -sin cos + sin cos = 0. Bottom right: cos^2 + sin^2 = 1.\nThe sum is the identity matrix.\nAnswer: [[1, 0], [0, 1]].",
+      "shortcut": "Add the two matrices symbolically first and collect cos^2 + sin^2 in each diagonal entry; the off-diagonal terms cancel in pairs.",
+      "trap": "Treating the two bracketed matrices as a single matrix and scaling it by cos + sin, which gives a matrix whose entries are not the identity."
+    },
+    "fl3-mc-04": {
+      "id": "fl3-mc-04",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System — Powers",
+      "difficulty": "Medium",
+      "prompt": "The rightmost non-zero digit of 30^2025 is",
+      "options": [
+        "1",
+        "9",
+        "3",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "30^2025 = (3 x 10)^2025 = 3^2025 x 10^2025.\nThe factor 10^2025 only appends zeros, so the rightmost non-zero digit is the last digit of 3^2025.\nThe last digit of powers of 3 cycles 3, 9, 7, 1 with period 4. Since 2025 = 4 x 506 + 1, the last digit is the first in the cycle, which is 3.\nAnswer: 3.",
+      "shortcut": "Pull out every factor of 10 first. Zeros never affect the rightmost non-zero digit, so the question reduces to the units digit of a power of 3.",
+      "trap": "Looking for the last digit of 30^2025, which is 0, and reporting 0 — but the question asks for the rightmost digit that is not zero."
+    },
+    "fl3-mc-05": {
+      "id": "fl3-mc-05",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "prompt": "From a standard pack of 52 playing cards, the twelve face cards and the four tens are removed and set aside. One card is then drawn from the rest. Let A be the event that it is an ace, H that it is a heart, and S that it is a spade. Which statement is true?",
+      "options": [
+        "3 P(H) = 4 P(A or S)",
+        "9 P(A) = 4 P(H)",
+        "P(S) = 4 P(A and H)",
+        "P(A) = P(S)/4"
+      ],
+      "answer": 1,
+      "explanation": "Sixteen cards are removed, so 36 remain. Of these, 4 are aces, 9 are hearts and 9 are spades; one card is the ace of hearts and one is the ace of spades.\nP(A) = 4/36 = 1/9, P(H) = 9/36 = 1/4, P(S) = 9/36 = 1/4, P(A and H) = 1/36.\nTest each: 9 P(A) = 9/9 = 1 and 4 P(H) = 4/4 = 1, so the first statement holds.\nP(S) = 1/4 while 4 P(A and H) = 4/36 = 1/9, so the second fails. P(A or S) = 4/36 + 9/36 - 1/36 = 12/36 = 1/3, and 4/3 is not 3/4, so the third fails. P(A) = 1/9 is not P(S)/4 = 1/16, so the fourth fails.\nAnswer: 9 P(A) = 4 P(H).",
+      "shortcut": "Count the remaining pack once and write all four probabilities as fractions over 36; then every option is a one-line check.",
+      "trap": "Keeping all four suits at 13 cards. Removing the face cards and tens leaves nine cards per suit, not thirteen."
+    },
+    "fl3-mc-06": {
+      "id": "fl3-mc-06",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "prompt": "A biased die has probabilities 0.10, 0.32, 0.21, 0.15, 0.05 and 0.17 for the faces 1 to 6 in that order. The die is tossed and you are told that either face 1 or face 2 has turned up. The probability that it is face 1 is",
+      "options": [
+        "16/21",
+        "5/21",
+        "10/32",
+        "1/6"
+      ],
+      "answer": 1,
+      "explanation": "This is a conditional probability. P(face 1 given face 1 or 2) = 0.10/(0.10 + 0.32) = 0.10/0.42.\nMultiply above and below by 100: 10/42 = 5/21.\nAnswer: 5/21.",
+      "shortcut": "Conditioning on a reduced sample space means renormalising: divide the wanted probability by the total probability of the condition.",
+      "trap": "Replying 1/6, the probability of face 1 on a fair die, or 10/32, which divides by the probability of face 2 alone."
+    },
+    "fl3-mc-07": {
+      "id": "fl3-mc-07",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Matrices and Determinants",
+      "difficulty": "Medium",
+      "prompt": "A, B and C are n by n matrices with det(A) = 2, det(B) = 3 and det(C) = 5. Then det(A^2 B C^-1) equals",
+      "options": [
+        "18/5",
+        "24/5",
+        "12/5",
+        "6/5"
+      ],
+      "answer": 2,
+      "explanation": "The determinant is multiplicative: det(A^2 B C^-1) = det(A)^2 x det(B) x det(C)^-1.\nThat is 2^2 x 3 / 5 = 4 x 3/5 = 12/5.\nAnswer: 12/5.",
+      "shortcut": "Push each exponent through: det(A^2) = det(A)^2 and det(C^-1) = 1/det(C).",
+      "trap": "Squaring only A and forgetting that C is inverted, giving 4 x 3 x 5 = 60 or 12/25."
+    },
+    "fl3-mc-08": {
+      "id": "fl3-mc-08",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Hard",
+      "prompt": "Let a be a fixed real number greater than 1, and let S be the set of positive real numbers x satisfying a^(2 log base 2 of x) = 5 + 4 x^(log base 2 of a). Then",
+      "options": [
+        "S has exactly two elements",
+        "S is an infinite set",
+        "S is empty",
+        "S has exactly one element"
+      ],
+      "answer": 3,
+      "explanation": "Write t = x^(log base 2 of a). Then a^(log base 2 of x) = x^(log base 2 of a) = t, because each expression is the other with base and exponent swapped — both equal a^(log2 x).\nSo a^(2 log2 x) = t^2, and the equation becomes t^2 = 5 + 4t, that is t^2 - 4t - 5 = 0, so (t - 5)(t + 1) = 0.\nSince t = x^(log2 a) and x > 0, t is positive, so t = -1 is rejected and t = 5.\nBecause a > 1, log2 a is positive, and x^(log2 a) = 5 has exactly one positive solution x = 5^(1/log2 a).\nAnswer: S has exactly one element.",
+      "shortcut": "Both sides are powers of the same quantity once you set t = x^(log2 a); the problem then collapses to an ordinary quadratic.",
+      "trap": "Keeping both roots of the quadratic and answering 'exactly two elements'. The substitution forces t > 0, which kills the negative root."
+    },
+    "fl3-mc-09": {
+      "id": "fl3-mc-09",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Simple and Compound Interest",
+      "difficulty": "Easy",
+      "prompt": "Vinod deposits Rs. 1,00,000 in a bank for 2 years at 12% per annum compounded half-yearly. The amount he receives at the end of 2 years is",
+      "options": [
+        "Rs. 1,24,864.00",
+        "Rs. 1,25,436.79",
+        "Rs. 1,26,247.70",
+        "Rs. 1,22,436.89"
+      ],
+      "answer": 2,
+      "explanation": "Half-yearly compounding at 12% a year means 6% per half-year over 4 half-years.\nAmount = 100000 x (1.06)^4. Now (1.06)^2 = 1.1236, so (1.06)^4 = 1.1236^2 = 1.26247696.\nAmount = Rs. 1,26,247.70.\nAnswer: Rs. 1,26,247.70.",
+      "shortcut": "Square once instead of multiplying four times: (1 + r)^4 = ((1 + r)^2)^2.",
+      "trap": "Using 12% over 4 periods, or halving the number of periods to 2. Half-yearly compounding halves the rate and doubles the count."
+    },
+    "fl3-mc-10": {
+      "id": "fl3-mc-10",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Triangles",
+      "difficulty": "Medium",
+      "prompt": "A right-angled triangle has legs of length a and b, hypotenuse c and area k. Then (a + b) equals",
+      "options": [
+        "c^2/(4 sqrt(k))",
+        "sqrt(c^2 + 4k)",
+        "4k/c",
+        "c + 2 sqrt(k)"
+      ],
+      "answer": 1,
+      "explanation": "(a + b)^2 = a^2 + 2ab + b^2 = (a^2 + b^2) + 2ab.\nSince the triangle is right-angled, a^2 + b^2 = c^2, and since its area is k = ab/2, we have 2ab = 4k.\nSo (a + b)^2 = c^2 + 4k and a + b = sqrt(c^2 + 4k).\nAnswer: sqrt(c^2 + 4k).",
+      "shortcut": "Expand (a + b)^2 and replace a^2 + b^2 by c^2 and ab by 2k. Both substitutes come straight from the right angle and the area.",
+      "trap": "Choosing c + 2 sqrt(k), which is not the same expression: squaring it gives c^2 + 4k + 4c sqrt(k), an extra term."
+    },
+    "fl3-mc-11": {
+      "id": "fl3-mc-11",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Statistics",
+      "difficulty": "Hard",
+      "prompt": "For the frequency distribution below the mean is 50 and the total frequency is 120. The missing frequencies are\nClass 0-20: 17, class 20-40: f1, class 40-60: 32, class 60-80: f2, class 80-100: 19.",
+      "options": [
+        "30 and 22",
+        "24 and 28",
+        "28 and 24",
+        "36 and 16"
+      ],
+      "answer": 2,
+      "explanation": "Use midpoints 10, 30, 50, 70, 90. The frequencies sum to 120, so f1 + f2 = 120 - 17 - 32 - 19 = 52.\nThe mean condition gives 10(17) + 30 f1 + 50(32) + 70 f2 + 90(19) = 50 x 120 = 6000.\nThat is 170 + 30 f1 + 1600 + 70 f2 + 1710 = 6000, so 30 f1 + 70 f2 = 2520, or 3 f1 + 7 f2 = 252.\nSubstitute f1 = 52 - f2: 156 - 3 f2 + 7 f2 = 252, so 4 f2 = 96 and f2 = 24. Then f1 = 28.\nCheck: 170 + 840 + 1600 + 1680 + 1710 = 6000.\nAnswer: 28 and 24.",
+      "shortcut": "Write the two conditions (frequencies add to 120, weighted sum equals 6000) and solve the 2 by 2 system. Use midpoints, never class limits.",
+      "trap": "Using the class limits instead of the midpoints in the weighted sum, which produces a different pair entirely."
+    },
+    "fl3-mc-12": {
+      "id": "fl3-mc-12",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Time and Work",
+      "difficulty": "Hard",
+      "prompt": "A, B and C can do a piece of work in 6, 8 and 10 days respectively when working alone. On day 1 A works alone, on day 2 B works alone, on day 3 C works alone, and they repeat this cycle in the same order. The number of days they need to complete double the work is",
+      "options": [
+        "240/47",
+        "5 5/20",
+        "8 1/2",
+        "15 1/4"
+      ],
+      "answer": 3,
+      "explanation": "In one 3-day cycle the work done is 1/6 + 1/8 + 1/10. Over the LCM 120 that is 20/120 + 15/120 + 12/120 = 47/120.\nDouble the work is 2 units, and 5 whole cycles give 5 x 47/120 = 235/120 = 47/24, which is short of 2.\nThe remainder after 5 cycles (15 days) is 2 - 47/24 = 1/24 of the work, and day 16 is A's turn.\nA does 1/6 per day, so the remainder takes (1/24)/(1/6) = 1/4 of a day.\nTotal = 15 + 1/4 = 15 1/4 days.\nAnswer: 15 1/4 days.",
+      "shortcut": "Add one full cycle over a common denominator, find how many whole cycles fit, then divide the leftover work by the rate of whoever comes next in the rotation.",
+      "trap": "Answering 240/47, which is the number of cycles, not the number of days — and then only if cycles could be worked fractionally, which they cannot here because the leftover lands on a specific person's day."
+    },
+    "fl3-mc-13": {
+      "id": "fl3-mc-13",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Profit and Loss",
+      "difficulty": "Medium",
+      "prompt": "Bhanu offers every retailer a 20% cash discount on the marked price. He also gives bulk buyers 16 articles for the price of 12. Even so he makes a gain of 20% on each bulk deal. The marked price of his articles is what percentage above the cost price?",
+      "options": [
+        "25%",
+        "100%",
+        "50%",
+        "67.5%"
+      ],
+      "answer": 1,
+      "explanation": "Let the cost price of one article be C and its marked price be M.\nA bulk buyer pays for 12 articles after the 20% discount and takes 16 away, so the money received is 12 x 0.8M = 9.6M.\nThe goods handed over cost 16C, and he gains 20%, so the money received equals 1.2 x 16C = 19.2C.\nTherefore 9.6M = 19.2C and M = 2C: the marked price is 100% above the cost price.\nAnswer: 100%.",
+      "shortcut": "Equate money received to the cost of the goods actually given away, marked up by the target profit. Nothing else in the question matters.",
+      "trap": "Applying the 20% discount and the 16-for-12 offer to the same base, which double-counts the discount and gives 50%."
+    },
+    "fl3-mc-14": {
+      "id": "fl3-mc-14",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Ratio and Proportion",
+      "difficulty": "Hard",
+      "prompt": "Rahul, Ajay and Vijay share profit in proportion to their investments. Rahul receives 40% of the profit, and Ajay and Vijay divide the rest in the ratio 3 : 1. Rahul's share works out to 12% of his investment. If he were to receive Rs. 6,400 more, his share would work out to 20% of his investment. Ajay's investment was",
+      "options": [
+        "Rs. 80,000",
+        "Rs. 45,000",
+        "Rs. 90,000",
+        "Rs. 10,800"
+      ],
+      "answer": 2,
+      "explanation": "Let Rahul's investment be Ri. His share is 12% of Ri, and with Rs. 6,400 more it is 20% of Ri.\nSo 8% of Ri = 6400, giving Ri = 80,000.\nHis actual share is then 12% of 80,000 = Rs. 9,600, so the total profit is 9600/0.4 = Rs. 24,000.\nAjay and Vijay take the other 60%, which is Rs. 14,400, in the ratio 3 : 1, so Ajay's share is 3/4 x 14,400 = Rs. 10,800.\nProfit is proportional to investment, so every partner's share is the same fixed percentage of his own capital. For Rahul that percentage is 12%, so Ajay's investment is 10,800/0.12 = Rs. 90,000.\nAnswer: Rs. 90,000.",
+      "shortcut": "The two statements about Rahul bracket his capital from the 8% difference alone — everything else follows. Then use the constant profit-to-investment ratio across partners.",
+      "trap": "Reporting Rs. 10,800, which is Ajay's profit share. The question asks for his investment, and the two differ by the 12% yield."
+    },
+    "fl3-mc-15": {
+      "id": "fl3-mc-15",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Hard",
+      "prompt": "An aspirant takes a certain number of mock tests. His average rises by 1 if the first 10 tests are left out, and falls by 1 if the last 10 are left out. His average over the first 10 tests is 20 and over the last 10 is 30. The total number of tests he took is",
+      "options": [
+        "80",
+        "65",
+        "60",
+        "90"
+      ],
+      "answer": 2,
+      "explanation": "Let there be n tests with average a, so the total is na.\nLeaving out the first 10 (which total 200) gives (na - 200)/(n - 10) = a + 1.\nLeaving out the last 10 (which total 300) gives (na - 300)/(n - 10) = a - 1.\nSubtracting: 100/(n - 10) = 2, so n - 10 = 50 and n = 60.\nThen (60a - 200)/50 = a + 1 gives 60a - 200 = 50a + 50, so 10a = 250 and a = 25.\nCheck: total 1500; without the first 10, 1300/50 = 26; without the last 10, 1200/50 = 24.\nAnswer: 60.",
+      "shortcut": "Subtract the two equations to eliminate the average entirely: the 100-run difference between the two sums turns straight into the number of tests.",
+      "trap": "Solving only one equation, which leaves two unknowns, or assuming the overall average is the average of 20 and 30."
+    },
+    "fl3-mc-16": {
+      "id": "fl3-mc-16",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Ratio and Proportion",
+      "difficulty": "Hard",
+      "prompt": "A number is split into five parts. Three times the first part, twice the second part and four times the fourth part are all equal. Also five times the second part, twice the third part and six times the fifth part are all equal. If every part is an integer, which statement must be true?",
+      "options": [
+        "The fourth part is exactly half the second part.",
+        "The fifth part is a multiple of 2.",
+        "The third part is a factor of the fifth part.",
+        "The first part is a multiple of 15."
+      ],
+      "answer": 0,
+      "explanation": "Write the common value of the first chain as 12k. Three times the first equals 12k, so the first is 4k; twice the second equals 12k, so the second is 6k; four times the fourth equals 12k, so the fourth is 3k.\nThe second chain is five times the second, twice the third and six times the fifth all equal. With the second part 6k that common value is 30k, so twice the third is 30k, giving 15k, and six times the fifth is 30k, giving 5k.\nThe parts are 4k, 6k, 15k, 3k, 5k. For all five to be integers k may be any positive integer, so the first part 4k need not be a multiple of 15 (k = 1 gives 4).\nThe fourth part is 3k and the second is 6k, so the fourth is exactly half the second for every k. The third part 15k is a multiple of the fifth 5k, not a factor of it, and the fifth part 5k can be odd when k = 1.\nAnswer: the fourth part is exactly half the second part.",
+      "shortcut": "Convert both chains to multiples of one symbol. The whole question becomes a single list of coefficients, and every option is then a divisibility check on those coefficients.",
+      "trap": "Assuming the smallest integer solution (k = 1) is the only one, which makes 4 look like it must be a multiple of 15 because the chain used 15."
+    },
+    "fl3-mc-17": {
+      "id": "fl3-mc-17",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Time, Speed and Distance",
+      "difficulty": "Hard",
+      "prompt": "In a 500 m race the rabbit gives the tortoise a 50 m start. The rabbit runs at three times the tortoise's speed until it reaches the 300 m mark, then slows to one sixth of its initial speed while the tortoise carries on at its original pace. They meet k metres before the finish line. Then k is",
+      "options": [
+        "125",
+        "100",
+        "120",
+        "50"
+      ],
+      "answer": 3,
+      "explanation": "Let the tortoise's speed be v, so the rabbit starts at 3v. Take the moment the tortoise starts as time zero; the tortoise is then at position 50.\nThe rabbit reaches the 300 m mark after 300/(3v) = 100/v. In that time the tortoise covers 100 m, so it is at 150 m. The rabbit is ahead by 150 m.\nFrom then on the rabbit runs at v/2 and the tortoise at v, so the tortoise gains at v - v/2 = v/2.\nTo close 150 m takes 300/v. In that time the rabbit runs a further (v/2)(300/v) = 150 m, reaching 300 + 150 = 450 m.\nSo they meet at 450 m, which is 50 m before the finish line, and k = 50.\nAnswer: 50.",
+      "shortcut": "Split the race at the change of speed, convert everything to a time when they are level, then work with the relative speed.",
+      "trap": "Comparing the tortoise's head start with the finish line instead of with the rabbit's position at the moment the speed changes."
+    },
+    "fl3-mc-18": {
+      "id": "fl3-mc-18",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Algebra — Nested Radicals",
+      "difficulty": "Hard",
+      "prompt": "The value of log base 5 of (4 + sqrt(6 + sqrt(6 + sqrt(6 + ... to infinity)))) is",
+      "options": [
+        "1",
+        "log base 5 of 7",
+        "log base 5 of 12",
+        "2"
+      ],
+      "answer": 1,
+      "explanation": "Let x = sqrt(6 + sqrt(6 + ...)). Then the expression under the outer radical repeats itself, so x = sqrt(6 + x).\nSquaring: x^2 = 6 + x, so x^2 - x - 6 = 0 and (x - 3)(x + 2) = 0. As a square root x must be positive, so x = 3.\nThe required value is log base 5 of (4 + 3) = log base 5 of 7.\nAnswer: log base 5 of 7.",
+      "shortcut": "An infinite nested radical satisfies its own defining equation. Set it equal to x, square once, and solve the quadratic.",
+      "trap": "Setting x = sqrt(6) + x and concluding the expression diverges, or keeping the negative root -2 and computing log base 5 of 2."
+    },
+    "fl3-mc-19": {
+      "id": "fl3-mc-19",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Medium",
+      "prompt": "To manufacture a product, a company uses raw materials A, B, C and others. A, B and C account for 10%, 15% and 25% of the total cost. The cost of A and C rises by 20% each and the cost of B falls by 20%, while the total cost of the product rises by 10%. The percentage change in the cost of others is",
+      "options": [
+        "12% decrease",
+        "6% increase",
+        "12% increase",
+        "2% increase"
+      ],
+      "answer": 2,
+      "explanation": "Take the original total cost as 100. Then A, B, C and others cost 10, 15, 25 and 50.\nAfter the changes: A becomes 10 x 1.2 = 12, B becomes 15 x 0.8 = 12, C becomes 25 x 1.2 = 30.\nThese three now cost 12 + 12 + 30 = 54, and the new total is 110, so others now cost 110 - 54 = 56.\nThe cost of others rose from 50 to 56, a rise of 6 on a base of 50, which is 6/50 = 12%.\nAnswer: 12% increase.",
+      "shortcut": "Work from a base total of 100 so every percentage becomes a rupee figure; then the others component is whatever the other four do not account for.",
+      "trap": "Reporting a 6% rise, which is the change measured against the whole product cost rather than against the others component. A percentage change is always measured on the base that changed."
+    },
+    "fl3-mc-20": {
+      "id": "fl3-mc-20",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Easy",
+      "prompt": "If sin theta + cosec theta = 2, then sin^50 theta + cosec^50 theta equals",
+      "options": [
+        "2^50",
+        "50",
+        "2",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "Let s = sin theta, so cosec theta = 1/s and s + 1/s = 2. Multiplying by s gives s^2 - 2s + 1 = 0, so (s - 1)^2 = 0 and s = 1.\nThen sin^50 + cosec^50 = 1^50 + 1^50 = 2.\nAnswer: 2.",
+      "shortcut": "For a positive quantity, u + 1/u is at least 2 with equality only when u = 1. So sin theta = 1 follows immediately.",
+      "trap": "Answering 2^50 by assuming sin theta = cosec theta = 2, which is impossible since sin theta cannot exceed 1."
+    },
+    "fl3-mc-21": {
+      "id": "fl3-mc-21",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sequences and Series",
+      "difficulty": "Hard",
+      "prompt": "Let x1 = 1024 and for n > 1 let x_n = n / x_(n-1). Then x1 x2 + x3 x4 + x5 x6 + ... + x19 x20 equals",
+      "options": [
+        "100",
+        "110",
+        "200",
+        "220"
+      ],
+      "answer": 1,
+      "explanation": "Multiply consecutive pairs using the recurrence. For any n, x_(n-1) x_n = x_(n-1) x (n/x_(n-1)) = n.\nSo x1 x2 = 2, x3 x4 = 4, x5 x6 = 6, and so on up to x19 x20 = 20.\nThe sum is 2 + 4 + 6 + ... + 20, ten terms in arithmetic progression, which is 10/2 x (2 + 20) = 5 x 22 = 110.\nAnswer: 110.",
+      "shortcut": "Multiply adjacent terms rather than trying to write x_n in closed form: each product collapses to the index.",
+      "trap": "Computing x1 and then substituting forward step by step, which quickly involves large fractions and hides the collapse."
+    },
+    "fl3-mc-22": {
+      "id": "fl3-mc-22",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Medium",
+      "prompt": "A straight line passes through the point M(4, -5) in such a way that the portion of the line between the axes is divided internally by M in the ratio 2 : 3. The equation of the line is",
+      "options": [
+        "15x - 8y - 100 = 0",
+        "8x + 15y + 100 = 0",
+        "8x - 15y - 100 = 0",
+        "15x + 8y + 100 = 0"
+      ],
+      "answer": 0,
+      "explanation": "Let the line meet the axes at (a, 0) and (0, b). A point dividing the segment between them in the ratio 2 : 3 divides it from (a, 0) towards (0, b), so its coordinates are the weighted averages with weights 3 and 2.\nHence 4 = 3a/5 and -5 = 2b/5, giving a = 20/3 and b = -25/2.\nThe intercept form is x/a + y/b = 1, so 3x/20 - 2y/25 = 1. Multiplying by 100 gives 15x - 8y = 100.\nCheck with M: 15(4) - 8(-5) - 100 = 60 + 40 - 100 = 0.\nAnswer: 15x - 8y - 100 = 0.",
+      "shortcut": "Use the section formula with the intercepts as unknowns, then the intercept form of the line. Always substitute the given point back as a check.",
+      "trap": "Swapping the weights, which gives a = 10 and b = -12.5 and a line that misses M."
+    },
+    "fl3-mc-23": {
+      "id": "fl3-mc-23",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System — Divisibility",
+      "difficulty": "Hard",
+      "prompt": "If B = 13^(2A) - 4^A, where A is a natural number, then B must be divisible by",
+      "options": [
+        "both 11 and 15",
+        "11 only",
+        "neither 11 nor 15",
+        "15 only"
+      ],
+      "answer": 0,
+      "explanation": "Write B = 13^(2A) - 4^A = 169^A - 4^A, which is of the form u^A - v^A.\nFor any integer A, u^A - v^A is divisible by u - v, so B is divisible by 169 - 4 = 165.\nSince 165 = 3 x 5 x 11, B is divisible by 11 and by 3 and 5, hence by 15 as well.\nCheck with A = 1: B = 169 - 4 = 165, which is divisible by both 11 and 15.\nAnswer: both 11 and 15.",
+      "shortcut": "Recognise u^A - v^A and factor out u - v. The value at A = 1 is the factor you need.",
+      "trap": "Testing only A = 1 and then wondering which divisor is intended, when the factorisation shows that every A gives a multiple of 165."
+    },
+    "fl3-mc-24": {
+      "id": "fl3-mc-24",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry — Triangles",
+      "difficulty": "Hard",
+      "prompt": "In triangle ABC, angle B is 90 degrees. The ratio of the lengths of AB, BC and the altitude from B to AC is p : q : r. Which relation holds?",
+      "options": [
+        "1/r^2 = 1/p^2 + 1/q^2",
+        "None of these",
+        "1/r^2 = 1/q^2 - 1/p^2",
+        "1/r^2 = 1/p^2 - 1/q^2"
+      ],
+      "answer": 0,
+      "explanation": "Let AB = p, BC = q. By Pythagoras, AC = sqrt(p^2 + q^2).\nThe area of the triangle computed two ways gives (1/2) p q = (1/2) x AC x r, so r = pq/sqrt(p^2 + q^2).\nThen 1/r^2 = (p^2 + q^2)/(p^2 q^2) = 1/p^2 + 1/q^2.\nAnswer: 1/r^2 = 1/p^2 + 1/q^2.",
+      "shortcut": "The altitude to the hypotenuse satisfies 1/(altitude)^2 = 1/(leg)^2 + 1/(leg)^2. Derive it once from the two area formulas and it is yours for good.",
+      "trap": "Picking a minus sign because the altitude is shorter than the legs — shorter lengths mean larger reciprocals, which is a plus, not a minus."
+    },
+    "fl3-mc-25": {
+      "id": "fl3-mc-25",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Hard",
+      "prompt": "Two people agree to meet at a cafe between 7 p.m. and 8 p.m. Whoever arrives first waits exactly 25 minutes and then leaves. Both arrival times are uniformly random within the hour. The probability that they meet is",
+      "options": [
+        "35/144",
+        "49/144",
+        "95/144",
+        "25/144"
+      ],
+      "answer": 2,
+      "explanation": "Plot arrival times on a 60 by 60 minute square, whose area is 3600.\nThey meet when the difference of their arrival times is at most 25 minutes, the band between the lines y = x + 25 and y = x - 25.\nThe two corner triangles that miss the band have legs of 60 - 25 = 35 minutes each, so their combined area is 35^2 = 1225.\nThe area of the band is 3600 - 1225 = 2375, and the probability is 2375/3600 = 95/144.\nAnswer: 95/144.",
+      "shortcut": "For a waiting time w in a window of length L, the probability of meeting is 1 - (L - w)^2/L^2. Here it is 1 - (35/60)^2 = 1 - 1225/3600.",
+      "trap": "Computing the complement as w^2/60^2 = 625/3600 and answering 49/144 — that is the answer to a different question, where the waiting time is the part that fails."
+    },
+    "fl3-di-01": {
+      "id": "fl3-di-01",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Hard",
+      "passage": "A hostel mess plans a daily diet from five items. The table gives what one serving of each item supplies, and its cost.\n\n| Item | Cost per serving (Rs.) | Calories | Protein (g) | Iron (mg) |\n| Rice | 15 | 200 | 4 | 1.0 |\n| Dal | 20 | 180 | 9 | 2.5 |\n| Milk | 25 | 150 | 8 | 0.1 |\n| Spinach | 12 | 50 | 3 | 3.0 |\n| Almonds | 60 | 170 | 6 | 1.5 |\n\nThe daily requirement is 2000 calories, 50 g of protein and 15 mg of iron. Servings are whole numbers, so the number of servings of an item needed to reach a target in one nutrient is the target divided by the content and rounded up.",
+      "prompt": "Using no more than 8 servings of any one item, the items that on their own can supply at least half the daily requirement of all three nutrients are",
+      "options": [
+        "Rice and Dal only",
+        "Rice, Dal and Almonds",
+        "Dal and Almonds only",
+        "Rice, Dal, Almonds and Milk"
+      ],
+      "answer": 1,
+      "explanation": "Half the requirement is 1000 calories, 25 g protein and 7.5 mg iron. For a single item, the servings needed is the largest of the three round-ups.\nRice: 1000/200 = 5, 25/4 = 6.25 so 7, 7.5/1 = 7.5 so 8 — need 8 servings, within the cap.\nDal: 1000/180 = 5.56 so 6, 25/9 = 2.78 so 3, 7.5/2.5 = 3 — need 6.\nAlmonds: 1000/170 = 5.88 so 6, 25/6 = 4.17 so 5, 7.5/1.5 = 5 — need 6.\nMilk: iron needs 7.5/0.1 = 75 servings, far above the cap. Spinach: calories need 20 servings, above the cap.\nAnswer: Rice, Dal and Almonds.",
+      "shortcut": "For a single item, servings needed = the maximum over nutrients of the rounded-up ratio. Any nutrient the item lacks entirely rules it out at once — that is why Milk dies on iron.",
+      "trap": "Averaging the three requirements instead of taking the maximum, which lets Milk in and pushes Rice out."
+    },
+    "fl3-di-02": {
+      "id": "fl3-di-02",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Hard",
+      "passage": "A hostel mess plans a daily diet from five items. The table gives what one serving of each item supplies, and its cost.\n\n| Item | Cost per serving (Rs.) | Calories | Protein (g) | Iron (mg) |\n| Rice | 15 | 200 | 4 | 1.0 |\n| Dal | 20 | 180 | 9 | 2.5 |\n| Milk | 25 | 150 | 8 | 0.1 |\n| Spinach | 12 | 50 | 3 | 3.0 |\n| Almonds | 60 | 170 | 6 | 1.5 |\n\nThe daily requirement is 2000 calories, 50 g of protein and 15 mg of iron. Servings are whole numbers, so the number of servings of an item needed to reach a target in one nutrient is the target divided by the content and rounded up.",
+      "prompt": "Three servings of milk are already part of the daily plan. The smallest number of servings of any one other item that then completes the full requirement of all three nutrients is",
+      "options": [
+        "9",
+        "10",
+        "15",
+        "31"
+      ],
+      "answer": 0,
+      "explanation": "Three servings of milk supply 450 calories, 24 g protein and 0.3 mg iron.\nStill needed: 2000 - 450 = 1550 calories, 50 - 24 = 26 g protein and 15 - 0.3 = 14.7 mg iron.\nRice: 1550/200 = 7.75 so 8, 26/4 = 6.5 so 7, 14.7/1 = 14.7 so 15 — needs 15 servings.\nDal: 1550/180 = 8.61 so 9, 26/9 = 2.89 so 3, 14.7/2.5 = 5.88 so 6 — needs 9.\nAlmonds: 1550/170 = 9.12 so 10, 26/6 = 4.33 so 5, 14.7/1.5 = 9.8 so 10 — needs 10.\nSpinach: 1550/50 = 31 exactly, 26/3 = 8.67 so 9, 14.7/3 = 4.9 so 5 — needs 31.\nThe smallest is Dal at 9 servings.\nAnswer: 9 servings, using Dal.",
+      "shortcut": "Subtract what is already supplied first, then repeat the round-up-and-take-the-largest calculation. Skipping the subtraction is the main source of error.",
+      "trap": "Recomputing from the full requirement and forgetting the three milk servings already counted."
+    },
+    "fl3-di-03": {
+      "id": "fl3-di-03",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Medium",
+      "passage": "A hostel mess plans a daily diet from five items. The table gives what one serving of each item supplies, and its cost.\n\n| Item | Cost per serving (Rs.) | Calories | Protein (g) | Iron (mg) |\n| Rice | 15 | 200 | 4 | 1.0 |\n| Dal | 20 | 180 | 9 | 2.5 |\n| Milk | 25 | 150 | 8 | 0.1 |\n| Spinach | 12 | 50 | 3 | 3.0 |\n| Almonds | 60 | 170 | 6 | 1.5 |\n\nThe daily requirement is 2000 calories, 50 g of protein and 15 mg of iron. Servings are whole numbers, so the number of servings of an item needed to reach a target in one nutrient is the target divided by the content and rounded up.",
+      "prompt": "One serving of each of the five items is included in the plan. The nutrient with the lowest percentage of its daily requirement satisfied is",
+      "options": [
+        "Calories, at 37.5%",
+        "Calories, at 30%",
+        "Iron, at 54%",
+        "Protein, at 60%"
+      ],
+      "answer": 0,
+      "explanation": "Add each column across one serving of every item.\nCalories: 200 + 180 + 150 + 50 + 170 = 750, and 750/2000 = 37.5%.\nProtein: 4 + 9 + 8 + 3 + 6 = 30, and 30/50 = 60%.\nIron: 1.0 + 2.5 + 0.1 + 3.0 + 1.5 = 8.1, and 8.1/15 = 54%.\nThe lowest is calories at 37.5%.\nAnswer: Calories, at 37.5%.",
+      "shortcut": "Total the columns first, then divide each total by its own requirement. Never compare raw totals across nutrients, since the requirements differ.",
+      "trap": "Comparing 8.1 against 30 and 750 directly, which makes iron look smallest when it is actually the second highest percentage."
+    },
+    "fl3-di-04": {
+      "id": "fl3-di-04",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Medium",
+      "passage": "A hostel mess plans a daily diet from five items. The table gives what one serving of each item supplies, and its cost.\n\n| Item | Cost per serving (Rs.) | Calories | Protein (g) | Iron (mg) |\n| Rice | 15 | 200 | 4 | 1.0 |\n| Dal | 20 | 180 | 9 | 2.5 |\n| Milk | 25 | 150 | 8 | 0.1 |\n| Spinach | 12 | 50 | 3 | 3.0 |\n| Almonds | 60 | 170 | 6 | 1.5 |\n\nThe daily requirement is 2000 calories, 50 g of protein and 15 mg of iron. Servings are whole numbers, so the number of servings of an item needed to reach a target in one nutrient is the target divided by the content and rounded up.",
+      "prompt": "A student wants to meet the full protein requirement of 50 g using only rice and Dal, at minimum cost. The least such cost, in rupees, is",
+      "options": [
+        "Rs. 110",
+        "Rs. 140",
+        "Rs. 120",
+        "Rs. 130"
+      ],
+      "answer": 2,
+      "explanation": "Rice gives 4 g of protein for Rs. 15, about Rs. 3.75 a gram. Dal gives 9 g for Rs. 20, about Rs. 2.22 a gram, so Dal is the better buy and any rice in the mix has to be justified.\nSix servings of Dal give 54 g for Rs. 120, which clears 50 g.\nFive Dal plus one rice gives 45 + 4 = 49 g for Rs. 100 + 15 = Rs. 115, but 49 is short of 50.\nFive Dal plus two rice gives 45 + 8 = 53 g for Rs. 100 + 30 = Rs. 130.\nFive Dal plus three rice gives 57 g for Rs. 145, and the only cheaper way to reach 50 g would be to use fewer Dal, which costs more per gram.\nSo the least cost is six Dal at Rs. 120.\nAnswer: Rs. 120.",
+      "shortcut": "Compare cost per gram of the nutrient, then check the neighbours around the cheapest ratio — whole servings mean the cheapest ratio alone is not always the answer.",
+      "trap": "Stopping at five Dal plus one rice, which costs only Rs. 115 but supplies 49 g, one gram short. Whole servings make the near-miss the whole point of the question."
+    },
+    "fl3-di-05": {
+      "id": "fl3-di-05",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Hard",
+      "passage": "A hostel mess plans a daily diet from five items. The table gives what one serving of each item supplies, and its cost.\n\n| Item | Cost per serving (Rs.) | Calories | Protein (g) | Iron (mg) |\n| Rice | 15 | 200 | 4 | 1.0 |\n| Dal | 20 | 180 | 9 | 2.5 |\n| Milk | 25 | 150 | 8 | 0.1 |\n| Spinach | 12 | 50 | 3 | 3.0 |\n| Almonds | 60 | 170 | 6 | 1.5 |\n\nThe daily requirement is 2000 calories, 50 g of protein and 15 mg of iron. Servings are whole numbers, so the number of servings of an item needed to reach a target in one nutrient is the target divided by the content and rounded up.",
+      "prompt": "The mess wants the cheapest single item that supplies the whole 50 g of protein on its own. That item, and the number of its servings required, are",
+      "options": [
+        "Dal, 6 servings",
+        "Rice, 13 servings",
+        "Milk, 7 servings",
+        "Almonds, 9 servings"
+      ],
+      "answer": 0,
+      "explanation": "Compare the cost of covering 50 g of protein from each item alone, rounding the servings up.\nDal: 50/9 = 5.56 so 6 servings, and 6 x Rs. 20 = Rs. 120.\nMilk: 50/8 = 6.25 so 7 servings, 7 x Rs. 25 = Rs. 175.\nRice: 50/4 = 12.5 so 13 servings, 13 x Rs. 15 = Rs. 195.\nSpinach: 50/3 = 16.67 so 17 servings, 17 x Rs. 12 = Rs. 204.\nAlmonds: 50/6 = 8.33 so 9 servings, 9 x Rs. 60 = Rs. 540.\nThe cheapest is Dal at Rs. 120 for 6 servings.\nAnswer: Dal, 6 servings.",
+      "shortcut": "Cost per gram of protein: Dal is Rs. 2.22, Milk Rs. 3.13, Rice Rs. 3.75, Spinach Rs. 4.00, Almonds Rs. 10.00. The cheapest ratio is almost always the answer once servings are rounded up.",
+      "trap": "Picking the cheapest item per serving, spinach at Rs. 12, when it needs 17 servings to reach the protein target."
+    },
+    "fl3-va-01": {
+      "id": "fl3-va-01",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "passage": "Every organisation that wishes to be taken seriously eventually builds a wall of numbers. The numbers are not lies. That is what makes them so difficult to argue with. A hospital that reports its waiting times, a school that publishes its results, a police force that counts its stop-and-search incidents: each has chosen something real to measure, and each has thereby chosen everything else to ignore. The wall is not built to deceive the public. It is built because a claim without a number sounds like an opinion, and an opinion cannot be defended in a meeting.\n\nThe trouble begins when the number stops being a description and becomes a target. A figure that everyone can see is a figure that everyone will try to move, and the cheapest way to move it is rarely the way that improves the thing being measured. Waiting times can be shortened by hiring more staff; they can also be shortened by starting the clock later, when the patient has already been seen by a triage nurse. The second method is faster, cheaper, and leaves every patient in exactly the same condition as before. This is not fraud. Nobody has written down a false entry. The number has been improved and the world has not.\n\nCritics of measurement often conclude from this that we should measure less. That conclusion does not follow. The choice is not between counting and not counting; it is between counting something and counting nothing, and the alternatives to a published number are not innocence but a private number held by whoever has the power to keep it private. The honest response to a corrupted measure is a second measure, chosen because it is hard to move in the same direction as the first. A hospital that publishes waiting times and also publishes the proportion of patients who return within a month has made gaming expensive, because the two numbers cannot be improved together by the same trick.\n\nWhat this demands is a certain humility about what a number is. It is a compressed description, and compression always discards. The question worth asking of any published figure is not whether it is accurate, which it usually is, but what it has been built to leave out, and who benefits from the omission.",
+      "prompt": "The author's attitude to the practice of publishing numbers is best described as",
+      "options": [
+        "outright rejection: numbers inevitably mislead those who read them",
+        "indifference: measurement neither helps nor harms the organisations that adopt it",
+        "enthusiasm: a published figure is always an improvement on an opinion",
+        "qualified acceptance: the practice is sound, but measures must be designed against gaming"
+      ],
+      "answer": 3,
+      "explanation": "The writer says the numbers are 'not lies' and that the alternative to counting is a private number in the hands of whoever can keep it private — that is acceptance.\nBut paragraph 2 shows how a published figure gets gamed, and paragraph 3 asks for a second, hard-to-move measure. That is the qualification.\nOutright rejection is explicitly refused ('That conclusion does not follow'), and enthusiasm ignores paragraph 2.\nAnswer: qualified acceptance.",
+      "shortcut": "Locate the sentence where the author refuses the strongest criticism. A 'does not follow' usually marks the point at which the author accepts the evidence but rejects the conclusion.",
+      "trap": "Choosing outright rejection because paragraph 2 is vivid, and mistaking the vividness of criticism for the author's own position."
+    },
+    "fl3-va-02": {
+      "id": "fl3-va-02",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "passage": "Every organisation that wishes to be taken seriously eventually builds a wall of numbers. The numbers are not lies. That is what makes them so difficult to argue with. A hospital that reports its waiting times, a school that publishes its results, a police force that counts its stop-and-search incidents: each has chosen something real to measure, and each has thereby chosen everything else to ignore. The wall is not built to deceive the public. It is built because a claim without a number sounds like an opinion, and an opinion cannot be defended in a meeting.\n\nThe trouble begins when the number stops being a description and becomes a target. A figure that everyone can see is a figure that everyone will try to move, and the cheapest way to move it is rarely the way that improves the thing being measured. Waiting times can be shortened by hiring more staff; they can also be shortened by starting the clock later, when the patient has already been seen by a triage nurse. The second method is faster, cheaper, and leaves every patient in exactly the same condition as before. This is not fraud. Nobody has written down a false entry. The number has been improved and the world has not.\n\nCritics of measurement often conclude from this that we should measure less. That conclusion does not follow. The choice is not between counting and not counting; it is between counting something and counting nothing, and the alternatives to a published number are not innocence but a private number held by whoever has the power to keep it private. The honest response to a corrupted measure is a second measure, chosen because it is hard to move in the same direction as the first. A hospital that publishes waiting times and also publishes the proportion of patients who return within a month has made gaming expensive, because the two numbers cannot be improved together by the same trick.\n\nWhat this demands is a certain humility about what a number is. It is a compressed description, and compression always discards. The question worth asking of any published figure is not whether it is accurate, which it usually is, but what it has been built to leave out, and who benefits from the omission.",
+      "prompt": "The phrase 'The number has been improved and the world has not' is used to make the point that",
+      "options": [
+        "the staff who start the clock later are acting dishonestly",
+        "a measured quantity can be moved without any change in what it was meant to measure",
+        "waiting times are an intrinsically bad measure of hospital performance",
+        "organisations always prefer cheap methods to effective ones"
+      ],
+      "answer": 1,
+      "explanation": "The sentence follows the two methods of shortening waiting times and the observation that the second leaves every patient 'in exactly the same condition as before'. What improved was the figure, not the care.\nThe passage explicitly denies dishonesty ('This is not fraud'), so the first option is contradicted. The second overstates one example into a rule about all organisations.\nAnswer: a measured quantity can be moved without change in what it measures.",
+      "shortcut": "When a sentence is offered as an interpretation, check it against the two sentences before it — the example there is the intended referent.",
+      "trap": "Reading it as an accusation of dishonesty, which the passage rules out two sentences earlier."
+    },
+    "fl3-va-03": {
+      "id": "fl3-va-03",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "passage": "Every organisation that wishes to be taken seriously eventually builds a wall of numbers. The numbers are not lies. That is what makes them so difficult to argue with. A hospital that reports its waiting times, a school that publishes its results, a police force that counts its stop-and-search incidents: each has chosen something real to measure, and each has thereby chosen everything else to ignore. The wall is not built to deceive the public. It is built because a claim without a number sounds like an opinion, and an opinion cannot be defended in a meeting.\n\nThe trouble begins when the number stops being a description and becomes a target. A figure that everyone can see is a figure that everyone will try to move, and the cheapest way to move it is rarely the way that improves the thing being measured. Waiting times can be shortened by hiring more staff; they can also be shortened by starting the clock later, when the patient has already been seen by a triage nurse. The second method is faster, cheaper, and leaves every patient in exactly the same condition as before. This is not fraud. Nobody has written down a false entry. The number has been improved and the world has not.\n\nCritics of measurement often conclude from this that we should measure less. That conclusion does not follow. The choice is not between counting and not counting; it is between counting something and counting nothing, and the alternatives to a published number are not innocence but a private number held by whoever has the power to keep it private. The honest response to a corrupted measure is a second measure, chosen because it is hard to move in the same direction as the first. A hospital that publishes waiting times and also publishes the proportion of patients who return within a month has made gaming expensive, because the two numbers cannot be improved together by the same trick.\n\nWhat this demands is a certain humility about what a number is. It is a compressed description, and compression always discards. The question worth asking of any published figure is not whether it is accurate, which it usually is, but what it has been built to leave out, and who benefits from the omission.",
+      "prompt": "According to the passage, the reason organisations build 'a wall of numbers' is that",
+      "options": [
+        "numbers are difficult for outsiders to argue with",
+        "a claim without a figure is treated as a mere opinion and cannot be defended",
+        "regulation obliges them to publish performance statistics",
+        "publication guarantees that performance will improve"
+      ],
+      "answer": 1,
+      "explanation": "The first paragraph gives the reason directly: 'a claim without a number sounds like an opinion, and an opinion cannot be defended in a meeting'.\nDifficulty of argument is offered as a consequence ('That is what makes them so difficult to argue with'), not the motive. Regulation is never mentioned. The passage denies that publication guarantees improvement.\nAnswer: a claim without a figure is treated as an opinion and cannot be defended.",
+      "shortcut": "Separate motive from consequence. The passage often states the motive with 'because' and the consequence with 'that is what makes'.",
+      "trap": "Choosing 'difficult to argue with' because the phrase appears near the start, when the question asks why the wall is built."
+    },
+    "fl3-va-04": {
+      "id": "fl3-va-04",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "passage": "Every organisation that wishes to be taken seriously eventually builds a wall of numbers. The numbers are not lies. That is what makes them so difficult to argue with. A hospital that reports its waiting times, a school that publishes its results, a police force that counts its stop-and-search incidents: each has chosen something real to measure, and each has thereby chosen everything else to ignore. The wall is not built to deceive the public. It is built because a claim without a number sounds like an opinion, and an opinion cannot be defended in a meeting.\n\nThe trouble begins when the number stops being a description and becomes a target. A figure that everyone can see is a figure that everyone will try to move, and the cheapest way to move it is rarely the way that improves the thing being measured. Waiting times can be shortened by hiring more staff; they can also be shortened by starting the clock later, when the patient has already been seen by a triage nurse. The second method is faster, cheaper, and leaves every patient in exactly the same condition as before. This is not fraud. Nobody has written down a false entry. The number has been improved and the world has not.\n\nCritics of measurement often conclude from this that we should measure less. That conclusion does not follow. The choice is not between counting and not counting; it is between counting something and counting nothing, and the alternatives to a published number are not innocence but a private number held by whoever has the power to keep it private. The honest response to a corrupted measure is a second measure, chosen because it is hard to move in the same direction as the first. A hospital that publishes waiting times and also publishes the proportion of patients who return within a month has made gaming expensive, because the two numbers cannot be improved together by the same trick.\n\nWhat this demands is a certain humility about what a number is. It is a compressed description, and compression always discards. The question worth asking of any published figure is not whether it is accurate, which it usually is, but what it has been built to leave out, and who benefits from the omission.",
+      "prompt": "The author's argument about publishing a second measure depends on the assumption that",
+      "options": [
+        "one measure is never sufficient for any purpose",
+        "the second measure is not easy to move by the same method that moves the first",
+        "the second measure is more accurate than the first",
+        "patients return within a month only when care has been adequate"
+      ],
+      "answer": 1,
+      "explanation": "The text says the second measure should be chosen 'because it is hard to move in the same direction as the first', and that the two together make gaming expensive. That is exactly the assumption: the measures must not be gameable by one trick.\nAccuracy is not offered as the criterion, and the return-rate example is illustrative rather than a claim about patients. The first option is stronger than anything claimed.\nAnswer: the second measure is not easy to move by the same method.",
+      "shortcut": "An assumption question asks what must be true for the stated reason to work. Here the stated reason has a 'because' clause in it — use it.",
+      "trap": "Choosing the example (patients returning) rather than the principle the example illustrates."
+    },
+    "fl3-va-05": {
+      "id": "fl3-va-05",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "passage": "Every organisation that wishes to be taken seriously eventually builds a wall of numbers. The numbers are not lies. That is what makes them so difficult to argue with. A hospital that reports its waiting times, a school that publishes its results, a police force that counts its stop-and-search incidents: each has chosen something real to measure, and each has thereby chosen everything else to ignore. The wall is not built to deceive the public. It is built because a claim without a number sounds like an opinion, and an opinion cannot be defended in a meeting.\n\nThe trouble begins when the number stops being a description and becomes a target. A figure that everyone can see is a figure that everyone will try to move, and the cheapest way to move it is rarely the way that improves the thing being measured. Waiting times can be shortened by hiring more staff; they can also be shortened by starting the clock later, when the patient has already been seen by a triage nurse. The second method is faster, cheaper, and leaves every patient in exactly the same condition as before. This is not fraud. Nobody has written down a false entry. The number has been improved and the world has not.\n\nCritics of measurement often conclude from this that we should measure less. That conclusion does not follow. The choice is not between counting and not counting; it is between counting something and counting nothing, and the alternatives to a published number are not innocence but a private number held by whoever has the power to keep it private. The honest response to a corrupted measure is a second measure, chosen because it is hard to move in the same direction as the first. A hospital that publishes waiting times and also publishes the proportion of patients who return within a month has made gaming expensive, because the two numbers cannot be improved together by the same trick.\n\nWhat this demands is a certain humility about what a number is. It is a compressed description, and compression always discards. The question worth asking of any published figure is not whether it is accurate, which it usually is, but what it has been built to leave out, and who benefits from the omission.",
+      "prompt": "All of the following are said in the passage EXCEPT:",
+      "options": [
+        "the most accurate measure is the one least likely to be gamed",
+        "the alternatives to a published number include a private number held by the powerful",
+        "a figure that everyone can see will be manipulated by someone",
+        "a published figure is a compressed description that discards information"
+      ],
+      "answer": 0,
+      "explanation": "The passage says a measure is gamed, that the alternative to publishing is a private number, and that a number is 'a compressed description, and compression always discards'.\nIt never claims accuracy and resistance to gaming run together; in fact paragraph 2 describes a number that is perfectly accurate and completely gameable.\nAnswer: the assertion that the most accurate measure is the least gameable.",
+      "shortcut": "In EXCEPT questions, look for the option that quietly merges two qualities the passage keeps apart.",
+      "trap": "Accepting the accuracy option because the passage calls numbers accurate; it never links accuracy to resistance to gaming."
+    },
+    "fl3-va-06": {
+      "id": "fl3-va-06",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "passage": "Every organisation that wishes to be taken seriously eventually builds a wall of numbers. The numbers are not lies. That is what makes them so difficult to argue with. A hospital that reports its waiting times, a school that publishes its results, a police force that counts its stop-and-search incidents: each has chosen something real to measure, and each has thereby chosen everything else to ignore. The wall is not built to deceive the public. It is built because a claim without a number sounds like an opinion, and an opinion cannot be defended in a meeting.\n\nThe trouble begins when the number stops being a description and becomes a target. A figure that everyone can see is a figure that everyone will try to move, and the cheapest way to move it is rarely the way that improves the thing being measured. Waiting times can be shortened by hiring more staff; they can also be shortened by starting the clock later, when the patient has already been seen by a triage nurse. The second method is faster, cheaper, and leaves every patient in exactly the same condition as before. This is not fraud. Nobody has written down a false entry. The number has been improved and the world has not.\n\nCritics of measurement often conclude from this that we should measure less. That conclusion does not follow. The choice is not between counting and not counting; it is between counting something and counting nothing, and the alternatives to a published number are not innocence but a private number held by whoever has the power to keep it private. The honest response to a corrupted measure is a second measure, chosen because it is hard to move in the same direction as the first. A hospital that publishes waiting times and also publishes the proportion of patients who return within a month has made gaming expensive, because the two numbers cannot be improved together by the same trick.\n\nWhat this demands is a certain humility about what a number is. It is a compressed description, and compression always discards. The question worth asking of any published figure is not whether it is accurate, which it usually is, but what it has been built to leave out, and who benefits from the omission.",
+      "prompt": "The final paragraph suggests that the most useful question to ask of a published figure is",
+      "options": [
+        "what it was constructed to leave out, and who gains from that omission",
+        "how the figure was calculated and by which department",
+        "whether the figure has been independently audited",
+        "how the figure compares with the figures of similar organisations"
+      ],
+      "answer": 0,
+      "explanation": "The closing sentence is explicit: 'not whether it is accurate ... but what it has been built to leave out, and who benefits from the omission'.\nThe other three are reasonable questions in general, but the passage contrasts them with its own preferred question — accuracy in particular is set aside.\nAnswer: what it was constructed to leave out, and who gains from that omission.",
+      "shortcut": "A 'suggests' question at the end of a passage usually points at the last sentence, where the author states the moral directly.",
+      "trap": "Choosing the audit option because it sounds like good practice, when the passage explicitly sets accuracy aside."
+    },
+    "fl3-va-07": {
+      "id": "fl3-va-07",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "passage": "The word 'archive' once carried the sense of a place: a building, a room, a cabinet with a lock. To consult the archive was to make a journey and to submit to a gatekeeper. Digitisation was supposed to dissolve the gate. In one respect it has: a student in a small town can now read what was, forty years ago, available only to those who could travel to a capital. But the dissolution of the gate has been accompanied by something less often noticed, which is the disappearance of the edge.\n\nAn archive with a door has a boundary. The person who uses it knows, and is reminded at every step, that what is inside is a selection made by someone for some purpose, and that a great deal lies outside. A search box has no such reminder. It returns what it returns, ranked by a logic the user cannot inspect, and presents the result as though the question had been 'what is there?' rather than 'what is there that someone once thought worth keeping, that has since been photographed, and that this particular index has chosen to rank highly?' The absence of the doorway produces the impression of completeness.\n\nThis matters most where the historical record is thinnest. Collections assembled by states and institutions, and later digitised by them, inherit the priorities of the institutions that made them. What was never written down, or written down and allowed to rot, does not appear in the search results, and its absence is silent. The researcher who works only from the screen does not encounter a gap; she encounters nothing, which is a different experience, and one that is much harder to notice. A gap is something you can see and choose to investigate. Nothing is simply the shape of the world.\n\nNone of this is an argument for returning to the reading room. It is an argument for carrying the doorway into the screen, for building interfaces that say, as a catalogue drawer once said by its mere existence, that this is a selection and not the whole. The most useful thing a digital archive can display may be its own limits, stated before the first result rather than buried in a note on method.",
+      "prompt": "The 'disappearance of the edge' refers to the loss of",
+      "options": [
+        "the visible boundary that reminded users the collection was a selection",
+        "physical access to buildings and reading rooms",
+        "any record of who assembled the collection and why",
+        "the gatekeeper who decided who might consult the archive"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 2 says an archive with a door has a boundary that reminds the user 'that what is inside is a selection made by someone for some purpose, and that a great deal lies outside'. A search box has no such reminder.\nPhysical access has widened, which the passage welcomes. The gatekeeper is what digitisation removed, but the edge is the boundary of the collection, not the person guarding it.\nAnswer: the visible boundary that marked the collection as a selection.",
+      "shortcut": "Find the sentence that uses the same metaphor (door, boundary, edge) and paraphrase it; the answer is usually in that sentence, not in the surrounding argument.",
+      "trap": "Confusing the removal of the gatekeeper with the removal of the boundary — the passage treats them as two different losses."
+    },
+    "fl3-va-08": {
+      "id": "fl3-va-08",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "passage": "The word 'archive' once carried the sense of a place: a building, a room, a cabinet with a lock. To consult the archive was to make a journey and to submit to a gatekeeper. Digitisation was supposed to dissolve the gate. In one respect it has: a student in a small town can now read what was, forty years ago, available only to those who could travel to a capital. But the dissolution of the gate has been accompanied by something less often noticed, which is the disappearance of the edge.\n\nAn archive with a door has a boundary. The person who uses it knows, and is reminded at every step, that what is inside is a selection made by someone for some purpose, and that a great deal lies outside. A search box has no such reminder. It returns what it returns, ranked by a logic the user cannot inspect, and presents the result as though the question had been 'what is there?' rather than 'what is there that someone once thought worth keeping, that has since been photographed, and that this particular index has chosen to rank highly?' The absence of the doorway produces the impression of completeness.\n\nThis matters most where the historical record is thinnest. Collections assembled by states and institutions, and later digitised by them, inherit the priorities of the institutions that made them. What was never written down, or written down and allowed to rot, does not appear in the search results, and its absence is silent. The researcher who works only from the screen does not encounter a gap; she encounters nothing, which is a different experience, and one that is much harder to notice. A gap is something you can see and choose to investigate. Nothing is simply the shape of the world.\n\nNone of this is an argument for returning to the reading room. It is an argument for carrying the doorway into the screen, for building interfaces that say, as a catalogue drawer once said by its mere existence, that this is a selection and not the whole. The most useful thing a digital archive can display may be its own limits, stated before the first result rather than buried in a note on method.",
+      "prompt": "The distinction the author draws between a 'gap' and 'nothing' is that",
+      "options": [
+        "a gap occurs in physical archives, whereas nothing occurs in digital ones",
+        "a gap is an error in the catalogue, whereas nothing is an error in the researcher",
+        "a gap is caused by neglect, whereas nothing is caused by censorship",
+        "a gap can be seen and investigated, whereas nothing is mistaken for the shape of the world"
+      ],
+      "answer": 3,
+      "explanation": "The passage says: 'A gap is something you can see and choose to investigate. Nothing is simply the shape of the world.'\nThe contrast is about perceptibility and its consequence for the researcher, not about causes or about physical versus digital archives — the point applies to any screen-only researcher.\nAnswer: a gap is visible and investigable; nothing passes for the shape of the world.",
+      "shortcut": "When two abstractions are contrasted, look for the sentence that pairs them in one construction; the second half usually carries the consequence.",
+      "trap": "Importing a cause — neglect, censorship — that the passage discusses separately and does not use to define either term."
+    },
+    "fl3-va-09": {
+      "id": "fl3-va-09",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "passage": "The word 'archive' once carried the sense of a place: a building, a room, a cabinet with a lock. To consult the archive was to make a journey and to submit to a gatekeeper. Digitisation was supposed to dissolve the gate. In one respect it has: a student in a small town can now read what was, forty years ago, available only to those who could travel to a capital. But the dissolution of the gate has been accompanied by something less often noticed, which is the disappearance of the edge.\n\nAn archive with a door has a boundary. The person who uses it knows, and is reminded at every step, that what is inside is a selection made by someone for some purpose, and that a great deal lies outside. A search box has no such reminder. It returns what it returns, ranked by a logic the user cannot inspect, and presents the result as though the question had been 'what is there?' rather than 'what is there that someone once thought worth keeping, that has since been photographed, and that this particular index has chosen to rank highly?' The absence of the doorway produces the impression of completeness.\n\nThis matters most where the historical record is thinnest. Collections assembled by states and institutions, and later digitised by them, inherit the priorities of the institutions that made them. What was never written down, or written down and allowed to rot, does not appear in the search results, and its absence is silent. The researcher who works only from the screen does not encounter a gap; she encounters nothing, which is a different experience, and one that is much harder to notice. A gap is something you can see and choose to investigate. Nothing is simply the shape of the world.\n\nNone of this is an argument for returning to the reading room. It is an argument for carrying the doorway into the screen, for building interfaces that say, as a catalogue drawer once said by its mere existence, that this is a selection and not the whole. The most useful thing a digital archive can display may be its own limits, stated before the first result rather than buried in a note on method.",
+      "prompt": "According to the passage, digitised collections assembled by institutions",
+      "options": [
+        "carry forward the priorities of the institutions that assembled them",
+        "tend to include material the institutions once suppressed",
+        "are more complete than the physical collections they replace",
+        "correct the biases of earlier collectors by adding missing material"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph 3 states that such collections 'inherit the priorities of the institutions that made them'.\nThe passage says the opposite of completeness, and nothing about correcting bias — that is what the author wants interfaces to do, not what archives currently do.\nAnswer: they carry forward the priorities of the institutions that assembled them.",
+      "shortcut": "Distinguish what the passage says archives do from what the author wishes they did. Both appear, in that order.",
+      "trap": "Choosing the 'correct the biases' option because it echoes the author's own wish later in the passage."
+    },
+    "fl3-va-10": {
+      "id": "fl3-va-10",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "passage": "The word 'archive' once carried the sense of a place: a building, a room, a cabinet with a lock. To consult the archive was to make a journey and to submit to a gatekeeper. Digitisation was supposed to dissolve the gate. In one respect it has: a student in a small town can now read what was, forty years ago, available only to those who could travel to a capital. But the dissolution of the gate has been accompanied by something less often noticed, which is the disappearance of the edge.\n\nAn archive with a door has a boundary. The person who uses it knows, and is reminded at every step, that what is inside is a selection made by someone for some purpose, and that a great deal lies outside. A search box has no such reminder. It returns what it returns, ranked by a logic the user cannot inspect, and presents the result as though the question had been 'what is there?' rather than 'what is there that someone once thought worth keeping, that has since been photographed, and that this particular index has chosen to rank highly?' The absence of the doorway produces the impression of completeness.\n\nThis matters most where the historical record is thinnest. Collections assembled by states and institutions, and later digitised by them, inherit the priorities of the institutions that made them. What was never written down, or written down and allowed to rot, does not appear in the search results, and its absence is silent. The researcher who works only from the screen does not encounter a gap; she encounters nothing, which is a different experience, and one that is much harder to notice. A gap is something you can see and choose to investigate. Nothing is simply the shape of the world.\n\nNone of this is an argument for returning to the reading room. It is an argument for carrying the doorway into the screen, for building interfaces that say, as a catalogue drawer once said by its mere existence, that this is a selection and not the whole. The most useful thing a digital archive can display may be its own limits, stated before the first result rather than buried in a note on method.",
+      "prompt": "The author's proposal in the final paragraph is that digital archives should",
+      "options": [
+        "return to the practice of requiring users to visit in person",
+        "state their limits before presenting any results",
+        "restore the gatekeeper in the form of a login",
+        "publish the ranking logic used by their search engines"
+      ],
+      "answer": 1,
+      "explanation": "The last sentence asks for interfaces that say 'this is a selection and not the whole', with the archive's limits 'stated before the first result rather than buried in a note on method'.\nThe passage opens the final paragraph by refusing a return to the reading room. Ranking logic is mentioned as something the user cannot inspect, but the proposal is about disclosing limits, not algorithms.\nAnswer: state their limits before presenting any results.",
+      "shortcut": "Read the sentence after 'It is an argument for' — that clause contains the proposal.",
+      "trap": "Choosing the ranking-logic option, which is a plausible improvement but not the one the final sentence describes."
+    },
+    "fl3-va-11": {
+      "id": "fl3-va-11",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "passage": "The word 'archive' once carried the sense of a place: a building, a room, a cabinet with a lock. To consult the archive was to make a journey and to submit to a gatekeeper. Digitisation was supposed to dissolve the gate. In one respect it has: a student in a small town can now read what was, forty years ago, available only to those who could travel to a capital. But the dissolution of the gate has been accompanied by something less often noticed, which is the disappearance of the edge.\n\nAn archive with a door has a boundary. The person who uses it knows, and is reminded at every step, that what is inside is a selection made by someone for some purpose, and that a great deal lies outside. A search box has no such reminder. It returns what it returns, ranked by a logic the user cannot inspect, and presents the result as though the question had been 'what is there?' rather than 'what is there that someone once thought worth keeping, that has since been photographed, and that this particular index has chosen to rank highly?' The absence of the doorway produces the impression of completeness.\n\nThis matters most where the historical record is thinnest. Collections assembled by states and institutions, and later digitised by them, inherit the priorities of the institutions that made them. What was never written down, or written down and allowed to rot, does not appear in the search results, and its absence is silent. The researcher who works only from the screen does not encounter a gap; she encounters nothing, which is a different experience, and one that is much harder to notice. A gap is something you can see and choose to investigate. Nothing is simply the shape of the world.\n\nNone of this is an argument for returning to the reading room. It is an argument for carrying the doorway into the screen, for building interfaces that say, as a catalogue drawer once said by its mere existence, that this is a selection and not the whole. The most useful thing a digital archive can display may be its own limits, stated before the first result rather than buried in a note on method.",
+      "prompt": "Which of the following, if true, would most weaken the author's argument?",
+      "options": [
+        "Physical archives were also assembled selectively by institutions",
+        "Digitisation has made rare material available to students in small towns",
+        "Search engines rank results by a logic that users find intuitive",
+        "Search interfaces that display a prominent statement of the collection's limits are ignored by most users"
+      ],
+      "answer": 3,
+      "explanation": "The author's proposal rests on the interface's disclosure having an effect on the researcher. If users ignore such statements, the doorway carried into the screen does no work and the remedy fails.\nThe first option strengthens the argument, since it extends the point about inherited priorities. The third is conceded by the author. The fourth concerns ease of use, not the impression of completeness.\nAnswer: users ignore prominent statements of a collection's limits.",
+      "shortcut": "To weaken a proposal, attack the mechanism it relies on working — here, that a disclosure would actually be noticed.",
+      "trap": "Choosing the option about physical archives, which agrees with the author and therefore strengthens rather than weakens."
+    },
+    "fl3-va-12": {
+      "id": "fl3-va-12",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "passage": "The word 'archive' once carried the sense of a place: a building, a room, a cabinet with a lock. To consult the archive was to make a journey and to submit to a gatekeeper. Digitisation was supposed to dissolve the gate. In one respect it has: a student in a small town can now read what was, forty years ago, available only to those who could travel to a capital. But the dissolution of the gate has been accompanied by something less often noticed, which is the disappearance of the edge.\n\nAn archive with a door has a boundary. The person who uses it knows, and is reminded at every step, that what is inside is a selection made by someone for some purpose, and that a great deal lies outside. A search box has no such reminder. It returns what it returns, ranked by a logic the user cannot inspect, and presents the result as though the question had been 'what is there?' rather than 'what is there that someone once thought worth keeping, that has since been photographed, and that this particular index has chosen to rank highly?' The absence of the doorway produces the impression of completeness.\n\nThis matters most where the historical record is thinnest. Collections assembled by states and institutions, and later digitised by them, inherit the priorities of the institutions that made them. What was never written down, or written down and allowed to rot, does not appear in the search results, and its absence is silent. The researcher who works only from the screen does not encounter a gap; she encounters nothing, which is a different experience, and one that is much harder to notice. A gap is something you can see and choose to investigate. Nothing is simply the shape of the world.\n\nNone of this is an argument for returning to the reading room. It is an argument for carrying the doorway into the screen, for building interfaces that say, as a catalogue drawer once said by its mere existence, that this is a selection and not the whole. The most useful thing a digital archive can display may be its own limits, stated before the first result rather than buried in a note on method.",
+      "prompt": "The tone of the passage can best be described as",
+      "options": [
+        "measured advocacy",
+        "neutral description",
+        "nostalgic lament",
+        "satirical"
+      ],
+      "answer": 0,
+      "explanation": "The author accepts the benefits of digitisation ('In one respect it has'), refuses a return to the reading room, and still presses a specific reform. That is advocacy tempered by concession.\nThere is no lament for the lost reading room, no pretence of neutrality given the repeated recommendations, and no mockery.\nAnswer: measured advocacy.",
+      "shortcut": "Tone questions turn on concession words. 'None of this is an argument for returning' signals a writer defending a position, not mourning one.",
+      "trap": "Choosing nostalgic lament because the passage dwells on what has been lost — but the author explicitly rejects going back."
+    },
+    "fl3-va-13": {
+      "id": "fl3-va-13",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Medium",
+      "prompt": "The committee's report was _____: it accused the firm of misconduct in a single sentence and then spent forty pages praising it.",
+      "options": [
+        "inconsequent",
+        "inconspicuous",
+        "inconsistent",
+        "inconsonant"
+      ],
+      "answer": 2,
+      "explanation": "The sentence describes a report that contradicts itself, so the word needed means self-contradictory: inconsistent.\nInconsequent means lacking logical connection or relevance, not self-contradiction. Inconsonant means not in harmony with something else, which requires a stated second thing. Inconspicuous means not noticeable, which is the opposite of what a forty-page report is.\nAnswer: inconsistent.",
+      "shortcut": "Test each candidate against the colon: whatever follows the colon must be an example of the blank.",
+      "trap": "Choosing inconsequent because it begins with the same letters and appears in the same register."
+    },
+    "fl3-va-14": {
+      "id": "fl3-va-14",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Medium",
+      "prompt": "When the auditor asked for the missing invoices, the manager ____ and admitted the records had never been kept.",
+      "options": [
+        "threw in the towel",
+        "let the cat out of the bag",
+        "buried the hatchet",
+        "bit the bullet"
+      ],
+      "answer": 0,
+      "explanation": "'Threw in the towel' means to admit defeat and stop resisting, which fits a manager who stops defending the records and admits they were never kept.\n'Bit the bullet' means to endure something painful that must be faced; it fits the facing but not the admission of defeat. 'Buried the hatchet' means to end a quarrel. 'Let the cat out of the bag' means to reveal a secret accidentally, which does not fit an admission under direct questioning.\nAnswer: threw in the towel.",
+      "shortcut": "Match the idiom to the grammatical shape of the sentence: here the manager is surrendering, not revealing.",
+      "trap": "Choosing 'let the cat out of the bag' because an admission sounds like a revelation; the admission was not accidental."
+    },
+    "fl3-va-15": {
+      "id": "fl3-va-15",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Hard",
+      "prompt": "The critic's review was so _____ that even the film's defenders quoted it, since it granted the director's skill while demolishing his judgment.",
+      "options": [
+        "sycophantic",
+        "trenchant",
+        "desultory",
+        "vituperative"
+      ],
+      "answer": 1,
+      "explanation": "The review is quoted even by defenders and is said to grant one thing while demolishing another: it is incisive and discriminating. Trenchant means vigorous and incisive, especially of criticism.\nVituperative means abusive, which defenders would not quote. Sycophantic means flattering, which contradicts 'demolishing'. Desultory means lacking a plan, which does not fit a review careful enough to separate skill from judgment.\nAnswer: trenchant.",
+      "shortcut": "When the sentence supplies a contrast pair (grants X while demolishing Y), the blank must describe precision, not intensity.",
+      "trap": "Choosing vituperative because the review is negative; but abuse would not be quoted by the film's defenders."
+    },
+    "fl3-va-16": {
+      "id": "fl3-va-16",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Hard",
+      "prompt": "Her scholarship was ____: she could date a manuscript to within a decade from the pattern of water damage alone.",
+      "options": [
+        "profligate",
+        "perfunctory",
+        "pedantic",
+        "meticulous"
+      ],
+      "answer": 3,
+      "explanation": "The colon gives the evidence: dating a manuscript from water damage alone requires extreme care over detail, which is meticulous.\nPedantic means over-attentive to formal rules, which is a criticism and does not fit the admiring example. Profligate means recklessly wasteful. Perfunctory means done without care, the opposite of the example.\nAnswer: meticulous.",
+      "shortcut": "After a colon, the example decides: pick the word the example is evidence for, not the word it merely resembles.",
+      "trap": "Choosing pedantic because it also concerns detail, but it carries a negative judgement the sentence does not."
+    },
+    "fl3-va-17": {
+      "id": "fl3-va-17",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Medium",
+      "prompt": "The two departments had argued for years, but the joint project forced them to ____ and share a single budget.",
+      "options": [
+        "cut corners",
+        "beat around the bush",
+        "bury the hatchet",
+        "sit on the fence"
+      ],
+      "answer": 2,
+      "explanation": "'Bury the hatchet' means to end a quarrel and make peace, which is what a joint project after years of argument requires.\nTo beat around the bush is to avoid the point. To cut corners is to economise improperly. To sit on the fence is to avoid taking sides. None of these fits ending a dispute in order to cooperate.\nAnswer: bury the hatchet.",
+      "shortcut": "The sentence gives both the state before (arguing for years) and the action after (sharing a budget); the idiom must bridge them.",
+      "trap": "Choosing 'sit on the fence' because both departments must now agree, but the sentence describes reconciliation, not neutrality."
+    },
+    "fl3-va-18": {
+      "id": "fl3-va-18",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Hard",
+      "prompt": "The professor's remarks were ____, offering no conclusion and wandering from anecdote to anecdote without ever reaching a point.",
+      "options": [
+        "discursive",
+        "discreet",
+        "discrete",
+        "discerning"
+      ],
+      "answer": 0,
+      "explanation": "The sentence describes talk that wanders and never reaches a point: discursive, meaning digressive and covering a wide field.\nDiscerning means showing good judgement. Discrete means separate and distinct. Discreet means tactful. None of the three describes rambling.\nAnswer: discursive.",
+      "shortcut": "Four near-identical words: separate them by meaning first, then by fit. Only one means 'rambling'.",
+      "trap": "Choosing discrete because the talk moved from anecdote to anecdote, which sounds like separate items; discrete describes things, not a style of speech."
+    },
+    "fl3-va-19": {
+      "id": "fl3-va-19",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Hard",
+      "prompt": "Far from being ____, the new policy was ____: it settled the question so thoroughly that no one raised it again for a decade.",
+      "options": [
+        "tentative ... equivocal",
+        "decisive ... provisional",
+        "controversial ... contentious",
+        "provisional ... decisive"
+      ],
+      "answer": 3,
+      "explanation": "'Far from being X, it was Y' sets X against Y, and the clause after the colon describes a settlement so complete that the question died. So Y means conclusive and X means the opposite: provisional against decisive.\nThe second option reverses them. The third gives two words of similar meaning, which cannot be set against each other. The fourth gives two words that both mean tentative.\nAnswer: provisional ... decisive.",
+      "shortcut": "In a 'far from being X, it was Y' construction, X and Y must be opposites, and the evidence clause tells you which one Y is.",
+      "trap": "Choosing a pair that is merely negative in tone; both words must oppose each other, not just sound critical."
+    },
+    "fl3-va-20": {
+      "id": "fl3-va-20",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Error Correction",
+      "difficulty": "Medium",
+      "prompt": "Identify the part of the sentence that contains an error. If there is no error, choose 'No error'.\n(a) Neither the manager nor the clerks / (b) were aware that the file / (c) had been moved to another department / (d) the previous week. / (e) No error.",
+      "options": [
+        "(b)",
+        "(e) No error",
+        "(a)",
+        "(c)"
+      ],
+      "answer": 1,
+      "explanation": "With 'neither ... nor', the verb agrees with the subject nearer to it. Here that subject is 'the clerks', which is plural, so 'were' is in fact correct.\nRe-reading the whole sentence, every part is grammatical, so the right choice is 'No error'.\nAnswer: (e) No error.",
+      "shortcut": "For neither/nor and either/or sentences, check the verb against the nearer subject before marking anything wrong.",
+      "trap": "Marking (b) because 'neither' looks singular at the front of the sentence, which is the classic proximity trap."
+    },
+    "fl3-va-21": {
+      "id": "fl3-va-21",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Error Correction",
+      "difficulty": "Medium",
+      "prompt": "Identify the part that contains an error. If there is none, choose 'No error'.\n(a) The report, along with the appendices, / (b) were submitted to the board / (c) before the deadline / (d) was announced. / (e) No error.",
+      "options": [
+        "(e)",
+        "(c)",
+        "(a)",
+        "(b)"
+      ],
+      "answer": 3,
+      "explanation": "The subject of the sentence is 'The report', which is singular. 'Along with the appendices' is a parenthetical phrase and does not change the number of the subject, so the verb must be 'was', not 'were'.\nAnswer: (b) — 'were submitted' should be 'was submitted'.",
+      "shortcut": "Phrases such as 'along with', 'as well as' and 'together with' never make a singular subject plural.",
+      "trap": "Making the verb agree with 'appendices', the nearest noun, rather than with 'report', the subject."
+    },
+    "fl3-va-22": {
+      "id": "fl3-va-22",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Error Correction",
+      "difficulty": "Hard",
+      "prompt": "Identify the part that contains an error. If there is none, choose 'No error'.\n(a) Hardly had the results been announced / (b) when the students started / (c) to debate loudly about / (d) what the pass mark ought to be. / (e) No error.",
+      "options": [
+        "(b)",
+        "(c)",
+        "(e) No error",
+        "(a)"
+      ],
+      "answer": 2,
+      "explanation": "'Hardly had ... when ...' is the correct frame, with the auxiliary inverted before the subject: 'Hardly had the results been announced when ...'. That is exactly what the sentence does.\nThe infinitive 'to debate' follows 'started' correctly, and 'what the pass mark ought to be' is a well-formed clause.\nAnswer: (e) No error.",
+      "shortcut": "Negative openers (hardly, scarcely, no sooner) require inversion — check that first; if it is correct, look for a genuine second error rather than inventing one.",
+      "trap": "Marking (b) by expecting 'than' after 'hardly'; 'than' belongs to 'no sooner', while 'hardly' takes 'when'."
+    },
+    "fl3-va-23": {
+      "id": "fl3-va-23",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Error Correction",
+      "difficulty": "Hard",
+      "prompt": "Identify the part that contains an error. If there is none, choose 'No error'.\n(a) The committee has decided / (b) that the proposal should be reviewed / (c) by an independent body / (d) before it is being implemented. / (e) No error.",
+      "options": [
+        "(a)",
+        "(c)",
+        "(b)",
+        "(d)"
+      ],
+      "answer": 3,
+      "explanation": "'Before' already places the implementation in the future relative to the review, so the present simple is required: 'before it is implemented'. The progressive 'is being implemented' describes something already in progress, which contradicts 'before'.\nThe collective noun 'committee' takes a singular verb in this formal register, so (a) is correct as written.\nAnswer: (d).",
+      "shortcut": "Time conjunctions (before, after, when, until) take the present simple for future events, never the progressive.",
+      "trap": "Marking (a) by treating 'committee' as plural, which is possible in British usage but not an error in formal writing."
+    },
+    "fl3-va-24": {
+      "id": "fl3-va-24",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar — Error Correction",
+      "difficulty": "Medium",
+      "prompt": "Identify the part that contains an error. If there is none, choose 'No error'.\n(a) One of the reasons / (b) for the delay in the project / (c) were the shortage of cement / (d) during the monsoon. / (e) No error.",
+      "options": [
+        "(b)",
+        "(a)",
+        "(c)",
+        "(e)"
+      ],
+      "answer": 2,
+      "explanation": "The subject is 'One', which is singular. 'Of the reasons' modifies it without changing its number, so the verb must be 'was'.\nAnswer: (c) — 'were' should be 'was'.",
+      "shortcut": "'One of the ...' takes a singular verb. The plural noun after 'of' is never the subject.",
+      "trap": "Making the verb agree with 'reasons', which sits immediately before it."
+    },
+    "fl3-va-25": {
+      "id": "fl3-va-25",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Medium",
+      "prompt": "Choose the sentence that best completes the paragraph.\n'For thirty years the town's water came from a single well, and for thirty years nobody questioned its quality. Then a new housing estate was built upstream, and the tests began. The results were unremarkable for two years. In the third year the nitrate reading crossed the permitted limit. ______ The council's response was to commission a second laboratory to repeat the test.",
+      "options": [
+        "Residents had long complained about the taste of the water in summer.",
+        "The well was immediately closed and bottled water was supplied to every household.",
+        "Nitrates in groundwater are commonly associated with agricultural runoff and septic systems.",
+        "What followed was not a decision about water but an argument about whose measurement was correct."
+      ],
+      "answer": 3,
+      "explanation": "The sentence after the blank describes the council commissioning a second laboratory to repeat the test, so the blank must set up a dispute about the reliability of the reading.\nThe second option has the well closed, which contradicts the next sentence. The third is general background that interrupts the narrative. The fourth concerns taste, not the nitrate reading.\nAnswer: the fourth option, which recasts the event as an argument about measurement.",
+      "shortcut": "Read the sentence AFTER the blank first. It shows what kind of sentence the gap must set up.",
+      "trap": "Choosing the option that sounds most consequential — closing the well — which the following sentence then contradicts."
+    },
+    "fl3-va-26": {
+      "id": "fl3-va-26",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "Choose the sentence that best completes the paragraph.\n'Most of us believe that we read a news report and then form a view. The sequence feels obvious because that is the order in which the experience presents itself. ______ A reader who already believes the minister incompetent will find the paragraph about the delayed file decisive, and will skim the paragraph about the successful appeal.",
+      "options": [
+        "The same is true of the way we listen to speeches and radio interviews.",
+        "But attention is not distributed evenly across a page, and it is not distributed by the text.",
+        "Newspapers have therefore always had a political affiliation of one kind or another.",
+        "Reading, unlike listening, allows the reader to pause and reflect."
+      ],
+      "answer": 1,
+      "explanation": "The paragraph contrasts the supposed order (read, then judge) with what actually happens, and the examples show attention going where the reader's prior belief points. The blank must introduce that selective attention.\nThe third option shifts to editorial politics, which the examples do not illustrate. The third contradicts the paragraph's emphasis on skimming. The fourth widens the claim in a way the following sentence cannot support, since the examples are both about reading.\nAnswer: the second option.",
+      "shortcut": "The examples after the gap tell you what the gap must generalise. Both examples are about unequal attention.",
+      "trap": "Choosing the option about pausing to reflect, which reverses the passage's picture of skimming."
+    },
+    "fl3-va-27": {
+      "id": "fl3-va-27",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "Choose the sentence that best completes the paragraph.\n'The museum's new wing was designed to be invisible from the street: a low concrete shell that lets the older building keep its silhouette. Visitors enter through a door cut into the hillside and find themselves underground, in a gallery lit entirely by wells. ______ The architecture makes a claim about what a museum is for, and the claim is that it is not for being seen.'",
+      "options": [
+        "Many critics have praised the building's energy efficiency.",
+        "The wing cost considerably more than originally budgeted.",
+        "The effect is disorienting at first, and then strangely liberating.",
+        "The older building, by contrast, is a Victorian pile of considerable confidence."
+      ],
+      "answer": 2,
+      "explanation": "The paragraph moves from description to interpretation: the last sentence reads the architecture as a claim. The blank must describe the visitor's experience so that the interpretation lands.\nCost and energy efficiency are unrelated to the argument about visibility. The fourth option returns to description after the visitor has already been placed inside, and it pre-empts the contrast the final sentence draws.\nAnswer: the third option.",
+      "shortcut": "Identify the paragraph's movement — description, then experience, then interpretation. Start the gap where description has ended.",
+      "trap": "Choosing the Victorian building contrast, which is a real contrast but one the final sentence has already drawn for itself."
+    },
+    "fl3-va-28": {
+      "id": "fl3-va-28",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Medium",
+      "prompt": "Choose the sentence that best completes the paragraph.\n'The proposal to ban mobile phones in classrooms is popular with teachers and unpopular with students, which is a poor guide to whether it will work. The evidence from schools that have tried it is mixed and comes mostly from schools that wanted it to work. ______ What is missing is not enthusiasm but a comparison: a school that tried the ban and a school that did not, measured the same way over the same year.'",
+      "options": [
+        "The enthusiasm, in other words, has run well ahead of the evidence.",
+        "Some schools have found that a partial ban works better than a total one.",
+        "Most parents support the ban as well, according to recent surveys.",
+        "Phones are also a distraction during breaks and at mealtimes."
+      ],
+      "answer": 0,
+      "explanation": "The paragraph argues that popularity is a bad guide and that the evidence is one-sided. The next sentence says the gap is a comparison, not enthusiasm — so the blank should name the imbalance between enthusiasm and evidence.\nThe third option adds another popularity claim, which repeats the objection rather than moving past it. The third widens the issue to breaks, which the paragraph is not discussing. The fourth introduces a design variant before the paragraph has said what the evidence lacks.\nAnswer: the first option.",
+      "shortcut": "Use the 'What is missing is not X but Y' sentence as a calibration: the gap must set up X (enthusiasm) so the next sentence can contrast it with Y.",
+      "trap": "Choosing the partial-ban option, which is a plausible point in the wider debate but arrives before the paragraph has established its evidence claim."
+    },
+    "fl3-va-29": {
+      "id": "fl3-va-29",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank Completion",
+      "difficulty": "Medium",
+      "prompt": "Choose the pair of words that best fills the two blanks.\n'The committee's report was ____ in tone but ____ in substance: it flattered everyone it mentioned and recommended nothing that would cost anything.'",
+      "options": [
+        "generous ... burdensome",
+        "cautious ... radical",
+        "hostile ... substantial",
+        "conciliatory ... negligible"
+      ],
+      "answer": 3,
+      "explanation": "The colon explains the two adjectives: flattering everyone gives a conciliatory tone, and recommending nothing costly gives a negligible substance.\nThe other pairs contradict the evidence: 'hostile' clashes with flattery, 'radical' clashes with a report that costs nothing, and 'burdensome' is the opposite of costless.\nAnswer: conciliatory ... negligible.",
+      "shortcut": "Treat the colon as the answer key: both adjectives must be examples of what the colon describes.",
+      "trap": "Choosing 'generous ... burdensome' because generous fits flattery, then discovering burdensome contradicts 'nothing that would cost anything'."
+    },
+    "fl3-va-30": {
+      "id": "fl3-va-30",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank Completion",
+      "difficulty": "Hard",
+      "prompt": "Choose the pair of words that best fills the two blanks.\n'Far from being ____ by the criticism, the author seemed ____ by it: each attack gave her a fresh occasion to restate and sharpen her argument.'",
+      "options": [
+        "encouraged ... deflated",
+        "irritated ... silenced",
+        "deterred ... energised",
+        "deflated ... deterred"
+      ],
+      "answer": 2,
+      "explanation": "'Far from being X, she seemed Y', and the clause after the colon says each attack helped her restate and sharpen her argument — so Y is energised and X is its opposite, deterred.\nThe second pair reverses the logic; the third would have her both irritated and silenced, which the colon contradicts; the fourth gives two words of similar meaning, which cannot be set against each other.\nAnswer: deterred ... energised.",
+      "shortcut": "In 'far from X, Y' the two words must oppose each other. Check the opposition first, then check the fit.",
+      "trap": "Choosing the pair that sounds earnest — 'deflated ... deterred' — without noticing that the two words mean the same thing."
+    },
+    "fl3-va-31": {
+      "id": "fl3-va-31",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank Completion",
+      "difficulty": "Hard",
+      "prompt": "Choose the pair of words that best fills the two blanks.\n'The scheme was ____ in design and ____ in execution: the plan itself was elegant, but the people running it had neither the money nor the authority to carry it out.'",
+      "options": [
+        "ambitious ... cautious",
+        "modest ... extravagant",
+        "sound ... deficient",
+        "flawed ... excellent"
+      ],
+      "answer": 2,
+      "explanation": "The colon sets up the contrast: the plan was elegant, but the execution lacked money and authority. So the design was sound and the execution deficient.\nThe second pair inverts the contrast; the third pairs ambition with caution, neither of which the colon supports; the fourth contradicts 'elegant' and 'neither the money'.\nAnswer: sound ... deficient.",
+      "shortcut": "Map the two clauses after the colon onto the two blanks in the same order: elegance to design, lack of resources to execution.",
+      "trap": "Choosing 'ambitious ... cautious' because a plan with money problems sounds over-ambitious, though the passage praises the design."
+    },
+    "fl3-va-32": {
+      "id": "fl3-va-32",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank Completion",
+      "difficulty": "Medium",
+      "prompt": "Choose the pair of words that best fills the two blanks.\n'The historian is ____ about her sources precisely because she is ____ about her conclusions: the more careful she is with the evidence, the more willing she is to state what it shows.'",
+      "options": [
+        "careless ... doubtful",
+        "fastidious ... confident",
+        "anxious ... hesitant",
+        "dismissive ... certain"
+      ],
+      "answer": 1,
+      "explanation": "The clause after the colon says that care with evidence produces willingness to state conclusions. So the first blank means scrupulous (fastidious) and the second means confident.\n'Careless' contradicts 'precisely because'. 'Dismissive ... certain' pairs certainty with contempt for evidence, which is the opposite of the claim. 'Anxious ... hesitant' makes care produce hesitation, which reverses the colon.\nAnswer: fastidious ... confident.",
+      "shortcut": "The 'precisely because' construction tells you the two blanks are causally linked in the direction the colon states.",
+      "trap": "Choosing 'anxious ... hesitant' because both sound scholar-like, while reversing the causal claim."
+    },
+    "fl3-va-33": {
+      "id": "fl3-va-33",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank Completion",
+      "difficulty": "Hard",
+      "prompt": "Choose the pair of words that best fills the two blanks.\n'The evidence was ____ rather than ____: it did not settle the question, but it narrowed the range of answers that could sensibly be given.'",
+      "options": [
+        "suggestive ... conclusive",
+        "spurious ... reliable",
+        "conclusive ... suggestive",
+        "copious ... scattered"
+      ],
+      "answer": 0,
+      "explanation": "The colon says the evidence did not settle the question but narrowed the possibilities. That is suggestive rather than conclusive.\nThe second pair inverts the two. 'Spurious ... reliable' makes the evidence worthless, which contradicts the narrowing. 'Copious ... scattered' describes quantity and arrangement, not the power to settle.\nAnswer: suggestive ... conclusive.",
+      "shortcut": "Where the colon gives what the thing is NOT, the blank order is fixed: the first word takes the weaker role the colon describes.",
+      "trap": "Choosing the inverted pair by reading 'rather than' as if it preserved the original order."
+    },
+    "fl3-va-34": {
+      "id": "fl3-va-34",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Multi-Blank Completion",
+      "difficulty": "Medium",
+      "prompt": "Choose the pair of words that best fills the two blanks.\n'Her style is ____ to the point of ____: every subordinate clause is cut, and the reader is left to supply the connections.'",
+      "options": [
+        "ornate ... excess",
+        "plain ... clarity",
+        "terse ... verbosity",
+        "spare ... austerity"
+      ],
+      "answer": 3,
+      "explanation": "Cutting every subordinate clause produces a spare style, and taking it to an extreme is austerity. The second word must follow from the first to an extreme degree.\n'Ornate' contradicts the cutting. 'Plain ... clarity' does not describe an extreme at all. 'Terse ... verbosity' pairs a word with its own opposite.\nAnswer: spare ... austerity.",
+      "shortcut": "'To the point of X' requires X to be the same quality carried to excess, not a different quality.",
+      "trap": "Choosing 'terse ... verbosity' by liking 'terse' and missing that the second word reverses it."
+    },
+    "fl3-va-35": {
+      "id": "fl3-va-35",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Hard",
+      "passage": "The following exchange is between two members of a school's admissions committee.\n\nMeera: We have four hundred applications for sixty places and three weeks to read them. I propose we score each file on the two criteria we agreed in March and ignore everything else.\nArun: That is exactly what worries me. The criteria we agreed in March were designed for a shortlist of a hundred, not for cutting four hundred down to sixty.\nMeera: They are the same criteria. Whether you apply them to four hundred or a hundred, they measure the same things.\nArun: They measure the same things, yes. But at four hundred the marginal file decides whether it is read carefully at all. We will be deciding which files to read with the time we have left, and that decision is not in the criteria.\nMeera: Then we should read in a fixed order and stop when the places are filled.\nArun: A fixed order by what? By surname? Every year we would be favouring one part of the alphabet. By date of receipt? We would favour the cautious. There is no neutral order.\nMeera: There is no neutral order, agreed. But there is a transparent one, and a transparent one can be defended.\nArun: Defended to whom? A family whose file was never opened will not be comforted by our transparency about why.\nMeera: They will be less comforted by our silence, and silence is what we will have if we pretend the criteria can do work they cannot.",
+      "prompt": "The disagreement between Meera and Arun is fundamentally about",
+      "options": [
+        "whether the criteria agreed in March are suitable when the number of files is large",
+        "whether transparency matters in admissions at all",
+        "whether surname is a fairer ordering than date of receipt",
+        "whether the school should admit sixty students or a different number"
+      ],
+      "answer": 0,
+      "explanation": "Arun's objection is that criteria designed for a shortlist of a hundred do different work when cutting four hundred to sixty, because the marginal file decides whether it is read. Meera insists the criteria measure the same things either way.\nThe number of places is fixed at sixty and never disputed. The ordering method is raised only as evidence within Arun's argument. Both speakers value transparency; they disagree about what it achieves.\nAnswer: whether the criteria are suitable when the number of files is large.",
+      "shortcut": "Identify what each speaker is defending and what each is attacking; the disagreement is the intersection, not either speaker's pet point.",
+      "trap": "Choosing the surname question, which is vivid but is an example Arun uses, not the subject of the dispute."
+    },
+    "fl3-va-36": {
+      "id": "fl3-va-36",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Hard",
+      "passage": "The following exchange is between two members of a school's admissions committee.\n\nMeera: We have four hundred applications for sixty places and three weeks to read them. I propose we score each file on the two criteria we agreed in March and ignore everything else.\nArun: That is exactly what worries me. The criteria we agreed in March were designed for a shortlist of a hundred, not for cutting four hundred down to sixty.\nMeera: They are the same criteria. Whether you apply them to four hundred or a hundred, they measure the same things.\nArun: They measure the same things, yes. But at four hundred the marginal file decides whether it is read carefully at all. We will be deciding which files to read with the time we have left, and that decision is not in the criteria.\nMeera: Then we should read in a fixed order and stop when the places are filled.\nArun: A fixed order by what? By surname? Every year we would be favouring one part of the alphabet. By date of receipt? We would favour the cautious. There is no neutral order.\nMeera: There is no neutral order, agreed. But there is a transparent one, and a transparent one can be defended.\nArun: Defended to whom? A family whose file was never opened will not be comforted by our transparency about why.\nMeera: They will be less comforted by our silence, and silence is what we will have if we pretend the criteria can do work they cannot.",
+      "prompt": "Arun's remark 'that decision is not in the criteria' is best understood as claiming that",
+      "options": [
+        "the criteria contain an error that should be corrected before they are used",
+        "the act of deciding which files to read carefully is itself a selection that the criteria do not govern",
+        "the committee should abandon the criteria altogether and use intuition",
+        "the criteria were never formally agreed and so cannot be relied on"
+      ],
+      "answer": 1,
+      "explanation": "Arun concedes that the criteria measure the same things, then points out that with four hundred files the committee must also decide how much attention each file receives — a decision the criteria do not address.\nHe does not allege an error, propose abandoning the criteria, or dispute that they were agreed in March.\nAnswer: the allocation of attention is itself a selection the criteria do not govern.",
+      "shortcut": "When a speaker concedes a point before making an objection ('They measure the same things, yes. But ...'), the objection is the argument.",
+      "trap": "Reading the sentence as an attack on the criteria's accuracy, when Arun has just accepted that they measure the same things."
+    },
+    "fl3-va-37": {
+      "id": "fl3-va-37",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Medium",
+      "passage": "The following exchange is between two members of a school's admissions committee.\n\nMeera: We have four hundred applications for sixty places and three weeks to read them. I propose we score each file on the two criteria we agreed in March and ignore everything else.\nArun: That is exactly what worries me. The criteria we agreed in March were designed for a shortlist of a hundred, not for cutting four hundred down to sixty.\nMeera: They are the same criteria. Whether you apply them to four hundred or a hundred, they measure the same things.\nArun: They measure the same things, yes. But at four hundred the marginal file decides whether it is read carefully at all. We will be deciding which files to read with the time we have left, and that decision is not in the criteria.\nMeera: Then we should read in a fixed order and stop when the places are filled.\nArun: A fixed order by what? By surname? Every year we would be favouring one part of the alphabet. By date of receipt? We would favour the cautious. There is no neutral order.\nMeera: There is no neutral order, agreed. But there is a transparent one, and a transparent one can be defended.\nArun: Defended to whom? A family whose file was never opened will not be comforted by our transparency about why.\nMeera: They will be less comforted by our silence, and silence is what we will have if we pretend the criteria can do work they cannot.",
+      "prompt": "Meera's final remark concedes that Arun is right about which point?",
+      "options": [
+        "that the criteria were designed for a shortlist of a hundred",
+        "that a family whose file was never read cannot be comforted",
+        "that there is no neutral order in which the files can be read",
+        "that transparency is not worth defending"
+      ],
+      "answer": 2,
+      "explanation": "Her words are 'There is no neutral order, agreed'. That is the concession, made before she turns to the defence she prefers: a transparent order.\nShe never accepts that the criteria were designed for a hundred files, or that unread families can be comforted. She argues transparency is worth defending, so the last option is the opposite of her position.\nAnswer: that there is no neutral order.",
+      "shortcut": "A concession is signalled by 'agreed', 'granted', 'true' or a corrected restatement. Locate the explicit marker.",
+      "trap": "Treating her whole final speech as a concession, when only its first clause concedes and the rest argues."
+    },
+    "fl3-va-38": {
+      "id": "fl3-va-38",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Medium",
+      "passage": "The following exchange is between two members of a school's admissions committee.\n\nMeera: We have four hundred applications for sixty places and three weeks to read them. I propose we score each file on the two criteria we agreed in March and ignore everything else.\nArun: That is exactly what worries me. The criteria we agreed in March were designed for a shortlist of a hundred, not for cutting four hundred down to sixty.\nMeera: They are the same criteria. Whether you apply them to four hundred or a hundred, they measure the same things.\nArun: They measure the same things, yes. But at four hundred the marginal file decides whether it is read carefully at all. We will be deciding which files to read with the time we have left, and that decision is not in the criteria.\nMeera: Then we should read in a fixed order and stop when the places are filled.\nArun: A fixed order by what? By surname? Every year we would be favouring one part of the alphabet. By date of receipt? We would favour the cautious. There is no neutral order.\nMeera: There is no neutral order, agreed. But there is a transparent one, and a transparent one can be defended.\nArun: Defended to whom? A family whose file was never opened will not be comforted by our transparency about why.\nMeera: They will be less comforted by our silence, and silence is what we will have if we pretend the criteria can do work they cannot.",
+      "prompt": "Which pair best describes the two speakers' underlying assumptions?",
+      "options": [
+        "Meera assumes families read the school's procedures; Arun assumes they do not",
+        "Meera assumes criteria are unnecessary; Arun assumes they are essential",
+        "Both assume the criteria were badly designed in March",
+        "Meera assumes disclosed procedure is legitimate; Arun assumes legitimacy depends on the outcome for each family"
+      ],
+      "answer": 3,
+      "explanation": "Meera defends a transparent order on the ground that it can be defended to people, which treats disclosure as the source of legitimacy. Arun answers 'Defended to whom?' and points at the family whose file was never opened, which measures legitimacy by what each family actually received.\nMeera treats the criteria as valuable, so the second option is reversed. Neither says the criteria were badly designed — Arun's point is about scale. Nothing is said about whether families read procedures.\nAnswer: the fourth option.",
+      "shortcut": "For an assumptions question on a dialogue, ask what each speaker treats as the final court of appeal — procedure or consequence.",
+      "trap": "Choosing the option about the criteria being badly designed, which was Arun's opening worry but not his settled position."
+    },
+    "fl3-va-39": {
+      "id": "fl3-va-39",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Hard",
+      "passage": "The following exchange is between two members of a school's admissions committee.\n\nMeera: We have four hundred applications for sixty places and three weeks to read them. I propose we score each file on the two criteria we agreed in March and ignore everything else.\nArun: That is exactly what worries me. The criteria we agreed in March were designed for a shortlist of a hundred, not for cutting four hundred down to sixty.\nMeera: They are the same criteria. Whether you apply them to four hundred or a hundred, they measure the same things.\nArun: They measure the same things, yes. But at four hundred the marginal file decides whether it is read carefully at all. We will be deciding which files to read with the time we have left, and that decision is not in the criteria.\nMeera: Then we should read in a fixed order and stop when the places are filled.\nArun: A fixed order by what? By surname? Every year we would be favouring one part of the alphabet. By date of receipt? We would favour the cautious. There is no neutral order.\nMeera: There is no neutral order, agreed. But there is a transparent one, and a transparent one can be defended.\nArun: Defended to whom? A family whose file was never opened will not be comforted by our transparency about why.\nMeera: They will be less comforted by our silence, and silence is what we will have if we pretend the criteria can do work they cannot.",
+      "prompt": "Which of the following would Meera most likely accept as a criticism of her position?",
+      "options": [
+        "The criteria agreed in March should be revised",
+        "A transparent order does not by itself make the selection it produces fair to those it excludes",
+        "Selection committees should not exist",
+        "Reading four hundred files in three weeks is impossible"
+      ],
+      "answer": 1,
+      "explanation": "Meera's own final sentence distinguishes transparency from doing the criteria' work, and she defends transparency as the best available thing rather than as fairness itself. She would therefore have to accept that transparency alone does not settle fairness — that is Arun's point in substance.\nShe has committed to reading the files, so she cannot concede impossibility. She never says the criteria should not be revised. Abolishing committees is outside the argument.\nAnswer: the second option.",
+      "shortcut": "To find what a speaker would concede, look for the position they defend most weakly — usually an aspiration they state without evidence.",
+      "trap": "Choosing the option about revising the criteria, which sounds conciliatory but contradicts her insistence that the criteria are serviceable."
+    },
+    "fl3-va-40": {
+      "id": "fl3-va-40",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Medium",
+      "passage": "The following exchange is between two members of a school's admissions committee.\n\nMeera: We have four hundred applications for sixty places and three weeks to read them. I propose we score each file on the two criteria we agreed in March and ignore everything else.\nArun: That is exactly what worries me. The criteria we agreed in March were designed for a shortlist of a hundred, not for cutting four hundred down to sixty.\nMeera: They are the same criteria. Whether you apply them to four hundred or a hundred, they measure the same things.\nArun: They measure the same things, yes. But at four hundred the marginal file decides whether it is read carefully at all. We will be deciding which files to read with the time we have left, and that decision is not in the criteria.\nMeera: Then we should read in a fixed order and stop when the places are filled.\nArun: A fixed order by what? By surname? Every year we would be favouring one part of the alphabet. By date of receipt? We would favour the cautious. There is no neutral order.\nMeera: There is no neutral order, agreed. But there is a transparent one, and a transparent one can be defended.\nArun: Defended to whom? A family whose file was never opened will not be comforted by our transparency about why.\nMeera: They will be less comforted by our silence, and silence is what we will have if we pretend the criteria can do work they cannot.",
+      "prompt": "The exchange as a whole is best summarised as",
+      "options": [
+        "a disagreement that narrows to the question of what transparency can accomplish",
+        "an agreement that the criteria are adequate, followed by a discussion of ordering",
+        "a debate about whether sixty places is the right number",
+        "a disagreement resolved in Meera's favour by her final remark"
+      ],
+      "answer": 0,
+      "explanation": "The two begin far apart — Meera wanting to apply the criteria, Arun worried about scale. Arun's objection forces Meera to propose an ordering, Arun shows no ordering is neutral, Meera concedes and falls back on transparency, and the final exchange is about what transparency achieves. The area of dispute has narrowed.\nNothing is resolved in her favour; Arun's last line is a question, not a concession. The criteria's adequacy is never agreed. The number sixty is never discussed.\nAnswer: the first option.",
+      "shortcut": "Track the topic at the start and the topic at the end. A summary must describe the movement between them.",
+      "trap": "Choosing the 'resolved in Meera's favour' option, because she speaks last; speaking last is not winning."
+    },
+    "fl3-va-41": {
+      "id": "fl3-va-41",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para Jumble",
+      "difficulty": "Hard",
+      "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) The consequence is that the person who is best at the test is not always the person best at the job.\n(2) A test measures whatever it is possible to measure in a room, at a fixed time, with a pencil.\n(3) This is not a scandal; it is a property of every instrument.\n(4) Most employers know this, and most use the test anyway, because the alternative is an interview.\n(5) What is possible to measure in a room is a narrow slice of what the job requires.",
+      "answerText": "25413",
+      "explanation": "Sentence 2 introduces the test and what it measures, and sentence 5 names the limitation of that. Sentence 4 draws the consequence, and 'This is not a scandal' in 3 refers back to that consequence.\nSentence 1 then generalises from the whole argument to the mismatch between test performance and job performance — but note that 1 must follow 4, since 4's 'the test anyway' needs the test to have been established as imperfect.\nReading the order 2, 5, 4, 1, 3: the test, its limit, why it is used, the consequence, and the refusal to call that a scandal.\nAnswer: 25413.",
+      "shortcut": "Find the sentence that must come last: 3 is a defensive aside ('This is not a scandal') that closes a line of argument rather than opening one.",
+      "trap": "Putting 1 immediately after 5, since both are about the narrowness of the test — but 1's 'consequence' needs the decision described in 4."
+    },
+    "fl3-va-42": {
+      "id": "fl3-va-42",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para Jumble",
+      "difficulty": "Hard",
+      "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) A map that showed every street would be unusable at the scale of a country.\n(2) Cartographers call this generalisation, and it is not a defect.\n(3) Every map, of necessity, leaves things out.\n(4) The skill lies in choosing what to leave out, and in saying so on the map itself.\n(5) It is a condition of the map being read at all.",
+      "answerText": "31254",
+      "explanation": "Sentence 3 is the general claim that opens the paragraph. Sentence 1 gives the illustration of it, and sentence 2 names the practice the illustration has just shown.\nSentence 5 explains why 2 says it is not a defect — it is a condition of legibility. Sentence 4 then moves to the practical conclusion about skill and disclosure.\nThe order is 3, 1, 2, 5, 4.\nAnswer: 31254.",
+      "shortcut": "'It' in 5 and 'this' in 2 both need a preceding noun phrase: 2's 'generalisation' and the omission it describes must already be on the page.",
+      "trap": "Putting 4 before 5, which strands the explanation of why generalisation is necessary."
+    },
+    "fl3-va-43": {
+      "id": "fl3-va-43",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para Jumble",
+      "difficulty": "Medium",
+      "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) The library extended its hours and the complaints fell by half.\n(2) Nobody had asked the students what they wanted.\n(3) When they were finally asked, the answer was not longer hours but quieter ones.\n(4) The improvement was real enough, and it was measured carefully.\n(5) It was also, in a sense, an answer to a question nobody had put to the people it concerned.",
+      "answerText": "14253",
+      "explanation": "Sentence 1 reports the change and its effect. Sentence 4 comments that the effect was real and measured, and sentence 5 adds the reservation with 'It was also'.\nSentence 2 states what had not been done, and sentence 3 gives what the students actually said when asked — which must follow 2, since 'finally asked' depends on 'nobody had asked'.\nThe order is 1, 4, 2, 5, 3 — with 5's 'a question nobody had put' leading naturally into 2's statement that nobody had asked.\nAnswer: 14253.",
+      "shortcut": "Pairs with a tight lexical link go together: 'nobody had asked' (2) and 'finally asked' (3); 'it was also' (5) and the evaluation in 4.",
+      "trap": "Opening with 2, which reads like a topic sentence but leaves 'finally asked' and 'the improvement' without antecedents."
+    },
+    "fl3-va-44": {
+      "id": "fl3-va-44",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para Jumble",
+      "difficulty": "Medium",
+      "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) A prediction that cannot fail is not a prediction.\n(2) The theory was defended so flexibly that every observation confirmed it.\n(3) This is why the most persuasive theories are sometimes the least useful.\n(4) When a result went against it, an auxiliary assumption was adjusted until it did not.\n(5) Persuasion and testability, it turns out, pull in opposite directions here.",
+      "answerText": "24153",
+      "explanation": "Sentence 2 states the situation and sentence 4 gives the mechanism ('When a result went against it...'), which must follow it.\nSentence 1 draws the principle from that example, and sentence 5 extends the principle to the tension between persuasion and testability. Sentence 3 closes by applying it.\nThe order is 2, 4, 1, 5, 3.\nAnswer: 24153.",
+      "shortcut": "An abstract principle (1) normally follows the concrete example (2, 4) that motivates it, not the other way round.",
+      "trap": "Opening with 1, the general principle, which then has nothing to explain."
+    },
+    "fl3-va-45": {
+      "id": "fl3-va-45",
+      "section": "varc",
+      "qtype": "sa",
+      "topic": "Para Jumble",
+      "difficulty": "Hard",
+      "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) Two colleagues disagree about a figure and spend an hour reconciling their spreadsheets.\n(2) They discover that they were measuring different things, and the disagreement dissolves.\n(3) Most disputes about numbers are not disputes about arithmetic.\n(4) The hour was not wasted, but it was not spent on the problem either.\n(5) It was spent discovering what the problem was.",
+      "answerText": "31245",
+      "explanation": "Sentence 3 states the claim the rest illustrates. Sentences 1 and 2 give the anecdote that demonstrates it. Sentence 4 comments on the hour, and sentence 5 completes 4's contrast with 'It was spent ...'.\nThe order is 3, 1, 2, 4, 5.\nAnswer: 31245.",
+      "shortcut": "4 and 5 form a fixed pair: 'not X, but Y' with 'It was spent' continuing the same sentence structure. Find that pair and the rest follows.",
+      "trap": "Putting 4 straight after 1, before the resolution in 2 — but 4's 'the hour' refers to the hour that ends with the discovery."
     }
   },
   "papers": [
+    {
+      "id": "indore-exam-03",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore pattern",
+      "title": "IPMAT Indore Pattern — Full Length Exam Mock 03",
+      "subtitle": "The paper I should have written the first time. Built question by question from the 2026 Indore paper and a hard all-India IMS mock: multi-case short answers, a Vandermonde determinant, a trace series, an infinite circle sum and a conditioning problem.",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "fl3-sa-01",
+            "fl3-sa-02",
+            "fl3-sa-03",
+            "fl3-sa-04",
+            "fl3-sa-05",
+            "fl3-sa-06",
+            "fl3-sa-07",
+            "fl3-sa-08",
+            "fl3-sa-09",
+            "fl3-sa-10",
+            "fl3-sa-11",
+            "fl3-sa-12",
+            "fl3-sa-13",
+            "fl3-sa-14",
+            "fl3-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "fl3-mc-01",
+            "fl3-mc-02",
+            "fl3-mc-03",
+            "fl3-mc-04",
+            "fl3-mc-05",
+            "fl3-mc-06",
+            "fl3-mc-07",
+            "fl3-mc-08",
+            "fl3-mc-09",
+            "fl3-mc-10",
+            "fl3-mc-11",
+            "fl3-mc-12",
+            "fl3-mc-13",
+            "fl3-mc-14",
+            "fl3-mc-15",
+            "fl3-mc-16",
+            "fl3-mc-17",
+            "fl3-mc-18",
+            "fl3-mc-19",
+            "fl3-mc-20",
+            "fl3-mc-21",
+            "fl3-mc-22",
+            "fl3-mc-23",
+            "fl3-mc-24",
+            "fl3-mc-25",
+            "fl3-di-01",
+            "fl3-di-02",
+            "fl3-di-03",
+            "fl3-di-04",
+            "fl3-di-05"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "fl3-va-01",
+            "fl3-va-02",
+            "fl3-va-03",
+            "fl3-va-04",
+            "fl3-va-05",
+            "fl3-va-06",
+            "fl3-va-07",
+            "fl3-va-08",
+            "fl3-va-09",
+            "fl3-va-10",
+            "fl3-va-11",
+            "fl3-va-12",
+            "fl3-va-13",
+            "fl3-va-14",
+            "fl3-va-15",
+            "fl3-va-16",
+            "fl3-va-17",
+            "fl3-va-18",
+            "fl3-va-19",
+            "fl3-va-20",
+            "fl3-va-21",
+            "fl3-va-22",
+            "fl3-va-23",
+            "fl3-va-24",
+            "fl3-va-25",
+            "fl3-va-26",
+            "fl3-va-27",
+            "fl3-va-28",
+            "fl3-va-29",
+            "fl3-va-30",
+            "fl3-va-31",
+            "fl3-va-32",
+            "fl3-va-33",
+            "fl3-va-34",
+            "fl3-va-35",
+            "fl3-va-36",
+            "fl3-va-37",
+            "fl3-va-38",
+            "fl3-va-39",
+            "fl3-va-40",
+            "fl3-va-41",
+            "fl3-va-42",
+            "fl3-va-43",
+            "fl3-va-44",
+            "fl3-va-45"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "90 questions · 360 marks · 120 minutes across three 40-minute sections.",
+        "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
+        "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC. The sections are locked in that order.",
+        "Difficulty: of the 25 standalone quant MCQs, 12 are hard, 10 medium and 3 easy; 14 of the 15 short answers are hard. Hardness comes from a rule that must be discovered — a cycle length, a Vandermonde, a reduction to one variable — not from larger arithmetic.",
+        "Verbal Ability follows the 2026 block structure: reading comprehension 12, vocabulary and idiom 7, error correction 5, paragraph completion 4, multi-blank completion 6, conversation analysis 6, and five typed paragraph jumbles last.",
+        "Every key was computed by a script before the question was written; the arithmetic is repeated in each explanation so you can check it without trusting me."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [],
+      "difficulty": "Exam standard · calibrated to the 2026 paper and to a hard national mock",
+      "blueprint": {
+        "qa-sa": "15 short answers, 14 of them hard. Every one needs a rule to be found before arithmetic can start: cycle lengths for exponents, a squared factor that cannot change sign, a series recognised as geometric once BC is seen to be the identity, a Vandermonde determinant, and four counting problems with a case split.",
+        "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions — modern maths, algebra, geometry, number system and arithmetic — of which 12 are hard, 10 medium and 3 easy, followed by a five-question food-and-nutrients table that asks for rounded-up servings, a cost minimisation and a percentage comparison.",
+        "varc": "Two passages of six questions each (numbers as targets; the digitised archive), then vocabulary and idiom in context 7, error correction 5, paragraph completion 4, multi-blank completion 6, a conversation-analysis set of 6 on one admissions exchange, and five typed paragraph jumbles. All prose is new to this paper."
+      }
+    },
     {
       "id": "indore-exam-01",
       "kind": "full",
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
-      "title": "IPMAT Indore Pattern — Full Length Exam Mock 01",
-      "subtitle": "Ninety questions in the block order of the 2025 and 2026 papers: QA short answers first, then QA multiple choice ending in a data-interpretation caselet, then Verbal Ability.",
+      "title": "IPMAT Indore Pattern — Starter Mock 01",
+      "subtitle": "Full-length 90-question paper in the real section order, built from standard single-step items. Use it to learn the interface and the timing, not to gauge exam difficulty.",
       "durationMin": 120,
       "questionCount": 90,
       "sections": [
@@ -69057,7 +70730,7 @@ window.ORBIT_CONFIG = {
       "sourceIds": [
         "indore"
       ],
-      "difficulty": "Exam standard · calibrated to the 2026 paper",
+      "difficulty": "Starter · single-step items, well below the real paper",
       "blueprint": {
         "qa-sa": "15 short answers: one three-question reasoning set, then arithmetic, ratio, number theory, combinatorics, geometry and matrices.",
         "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions (modern maths 8, algebra 6, geometry 3, number system 4, arithmetic 4, with 8 hard and 12 medium), followed by one placement-cell table with five read-offs: offer rate, turnout, half-of-registration, the largest drop, and a percentage-greater comparison.",
@@ -69069,8 +70742,8 @@ window.ORBIT_CONFIG = {
       "kind": "full",
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
-      "title": "IPMAT Indore Pattern — Full Length Exam Mock 02",
-      "subtitle": "A second paper in the real block order: QA short answers, then thirty MCQ including a placement table, then Verbal Ability. Different passages, different numbers, same standard.",
+      "title": "IPMAT Indore Pattern — Starter Mock 02",
+      "subtitle": "Full-length 90-question paper in the real section order, built from standard single-step items. Use it to learn the interface and the timing, not to gauge exam difficulty.",
       "durationMin": 120,
       "questionCount": 90,
       "sections": [
@@ -69208,7 +70881,7 @@ window.ORBIT_CONFIG = {
       "sourceIds": [
         "indore"
       ],
-      "difficulty": "Exam standard · calibrated to the 2026 paper",
+      "difficulty": "Starter · single-step items, well below the real paper",
       "blueprint": {
         "qa-sa": "15 short answers spanning profit and loss, mixtures, divisors, remainders, combinations, probability, series, roots, geometry, matrices, pipes, sets, averages and last digits.",
         "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions (modern maths 8, algebra 6, geometry 4, number system 4, arithmetic 3, with 10 hard, 11 medium and 4 easy), followed by one placement table with five read-offs: call rate, offer rate, a percentage-of-called comparison, a hypothetical call-rate change and an overall selection percentage.",
