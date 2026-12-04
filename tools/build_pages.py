@@ -219,10 +219,11 @@ def page_mock_tests(mocks, by_section, by_type):
 <h2>What a paper actually contains</h2>
 <p>An IPMAT Indore paper here is 90 questions in 120 minutes across three locked 40-minute sections: 15 numeric short answers, then 30 quantitative MCQs ending in a data-interpretation caselet, then 45 verbal-ability items (two passages of six, vocabulary, correction, paragraph completion, multi-blank, a conversation set, and five typed jumbles). The short-answer section is answered on an on-screen number pad &mdash; no options, no negative marking &mdash; exactly like the real thing.</p>
 <h2>Printable papers</h2>
-<p>The two newest Indore-pattern papers are also available as documents, for printing or for marking on paper. Each comes with a key that gives the answer to every question and a worked solution.</p>
+<p>Three Indore-pattern papers are also available as documents, for printing or for marking on paper. Each comes with a key that gives the answer to every question and a worked solution. Print <strong>Exam Mock 03</strong> if you want the real thing; the two starters are for learning the interface.</p>
 <ul>
-<li><a href="../../papers/ipmat-indore-mock-01-question-paper.html">Mock 01 &mdash; question paper</a> &middot; <a href="../../papers/ipmat-indore-mock-01-answer-key.html">answer key</a></li>
-<li><a href="../../papers/ipmat-indore-mock-02-question-paper.html">Mock 02 &mdash; question paper</a> &middot; <a href="../../papers/ipmat-indore-mock-02-answer-key.html">answer key</a></li>
+<li><a href="../../papers/ipmat-indore-exam-03-question-paper.html"><strong>Exam Mock 03</strong> &mdash; question paper</a> &middot; <a href="../../papers/ipmat-indore-exam-03-answer-key.html">answer key</a></li>
+<li><a href="../../papers/ipmat-indore-mock-01-question-paper.html">Starter Mock 01 &mdash; question paper</a> &middot; <a href="../../papers/ipmat-indore-mock-01-answer-key.html">answer key</a></li>
+<li><a href="../../papers/ipmat-indore-mock-02-question-paper.html">Starter Mock 02 &mdash; question paper</a> &middot; <a href="../../papers/ipmat-indore-mock-02-answer-key.html">answer key</a></li>
 </ul>
 {sample}
 <h2>How to use them</h2>
