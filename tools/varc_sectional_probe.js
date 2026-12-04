@@ -103,21 +103,21 @@ async function main() {
   // hold 45 questions in 40 minutes, so the checks below run over each shelf
   // with its own expected reading count.
   const SHELVES = [
-    { name: 'IPMAT Indore VARC \u2014 Exam Standard', papers: 1, rcPerPaper: 12, readings: 2 },
+    { name: 'IPMAT Indore VARC \u2014 Exam Standard', papers: 2, rcPerPaper: 12, readings: 2 },
     { name: 'VARC Sectionals \u2014 Starter', papers: 6, rcPerPaper: 18, readings: 3 },
   ];
 
   /* ---- 1. merged into the app ---------------------------------------- */
   check('the sectional module loaded', !!w.ORBIT_VARC_SECTIONAL);
-  check('seven papers are registered: one exam-standard and six starter',
-    report.papers === 7, String(report.papers));
-  check('the file contributed every question', report.questions >= 315, String(report.questions));
+  check('eight papers are registered: two exam-standard and six starter',
+    report.papers === 8, String(report.papers));
+  check('the file contributed every question', report.questions >= 360, String(report.questions));
 
   const stream = (DATA.practice || []).find((p) => p.stream === 'VARC');
   const group = stream && (stream.groups || []).find((g) => g.group === 'IPMAT Indore VARC \u2014 Exam Standard');
   check('the shelf has a Full VARC Sectionals group', !!group);
   const items = (group && group.items) || [];
-  check('the exam-standard shelf holds its papers', items.length === 1, String(items.length));
+  check('the exam-standard shelf holds its papers', items.length === 2, String(items.length));
 
   // 270 question slots, and no question serving two papers: a student who sits
   // all six must not meet the same item twice.
@@ -158,12 +158,23 @@ async function main() {
         saIds.push(qid);
         if (q.options) bad.push(qid + ': typed item carries options');
         if (q.answer !== undefined) bad.push(qid + ': typed item carries a numeric key');
-        if (!/^[A-F]{6}$/.test(q.answerText || '')) bad.push(qid + ': key is not six letters');
-        else if (new Set(q.answerText).size !== 6) bad.push(qid + ': key repeats a letter');
+        // The real section uses four- and five-sentence jumbles as well as six,
+        // so the key is checked against the number of sentences the prompt
+        // actually labels rather than against a fixed length.
         const labelled = (q.prompt || '').match(/^\s*[A-F]\.\s/gm) || [];
-        if (labelled.length !== 6) bad.push(qid + ': prompt lacks six labelled sentences');
+        const n = labelled.length;
+        if (n < 4 || n > 6) bad.push(qid + ': prompt labels ' + n + ' sentences');
+        if (!/^[A-F]{4,6}$/.test(q.answerText || '')) bad.push(qid + ': key is not four to six letters');
+        else if (q.answerText.length !== n) bad.push(qid + ': key length does not match its sentences');
+        else if (new Set(q.answerText).size !== n) bad.push(qid + ': key repeats a letter');
+        // A paper whose sentences are shown in reading order can be answered by
+        // typing the alphabet, which is how a whole set of jumbles once became
+        // free marks. The key must not be the identity permutation.
+        else if (q.answerText === 'ABCDEF'.slice(0, n)) bad.push(qid + ': key is the identity order');
         if (!Array.isArray(q.traps) || q.traps.length !== 3) bad.push(qid + ': no wrong orders recorded');
-        else if (q.traps.some((t) => t === q.answerText || new Set(t).size !== 6)) bad.push(qid + ': trap is not a distinct order');
+        else if (q.traps.some((t) => t === q.answerText || new Set(t).size !== n)) {
+          bad.push(qid + ': trap is not a distinct order');
+        }
       } else {
         if (!Array.isArray(q.options) || q.options.length !== 4) bad.push(qid + ': not four options');
         else if (new Set(q.options).size !== 4) bad.push(qid + ': duplicate options');
@@ -188,6 +199,9 @@ async function main() {
   const commonest = Math.max.apply(null, Object.keys(keyTally).map((k) => keyTally[k]));
   check('no single ordering dominates the catalogue', commonest <= 4,
     commonest + ' repeats of one order');
+  check('the typed keys are not the identity order', Object.keys(keyTally).every(
+    (k) => k !== 'ABCDEF'.slice(0, k.length)),
+    Object.keys(keyTally).filter((k) => k === 'ABCDEF'.slice(0, k.length)).join(','));
 
   /* ---- 4. the mix matches the section, not just the length ----------- */
   const topics = {};
@@ -220,6 +234,85 @@ async function main() {
   check('every reading question carries its passage', rcWithout.length === 0,
     rcWithout.slice(0, 3).join(' | '));
 
+  // A passage whose paragraphs are escaped renders as one block in the exam
+  // shell, and the reading experience is not the one the paper claims. This
+  // caught a shipped paper in which all six of its RC items carried a passage
+  // with no paragraph break at all.
+  const flatPassages = [];
+  items.forEach((it) => {
+    ((it.sections || [])[0].questionIds || []).forEach((qid) => {
+      const q = DATA.bank[qid] || {};
+      if (!q.passage) return;
+      if (/\\\\n/.test(q.passage)) flatPassages.push(qid + ': escaped newline');
+      else if (q.passage.split(/\n\s*\n/).filter((p) => p.trim()).length < 2) {
+        flatPassages.push(qid + ': one block');
+      }
+    });
+  });
+  check('every passage is broken into paragraphs the renderer can see',
+    flatPassages.length === 0, flatPassages.slice(0, 3).join(' | ') || 'clean');
+
+  // The mix is the part of "exam standard" that can be checked, and it is checked
+  // per paper. The previous paper had no confusing-word items and no multi-blank
+  // fillers; both are blocks the real section uses every year. A paper that
+  // predates this gate is marked mix:'legacy' in the data, so the gap stays
+  // visible instead of being averaged away across the shelf.
+  const MIX_GATE = {
+    'Confusing Words': 5, 'Paragraph Cloze': 2, 'Phrasal Verbs': 4, 'Idioms': 4,
+    'Grammar': 4, 'Paragraph Completion': 2, 'Paragraph Summary': 2,
+  };
+  const legacy = [];
+  const mixFails = [];
+  items.forEach((it) => {
+    const ids = (it.sections || [])[0].questionIds || [];
+    const t = {};
+    ids.forEach((qid) => { const topic = (DATA.bank[qid] || {}).topic || '?'; t[topic] = (t[topic] || 0) + 1; });
+    if (it.mix === 'legacy') { legacy.push(it.id + ' [' + ids.length + ']'); return; }
+    Object.keys(MIX_GATE).forEach((block) => {
+      if ((t[block] || 0) < MIX_GATE[block]) {
+        mixFails.push(it.id + ': ' + block + ' ' + (t[block] || 0) + '<' + MIX_GATE[block]);
+      }
+    });
+    if ((t['Reading Comprehension'] || 0) !== 12) mixFails.push(it.id + ': RC ' + (t['Reading Comprehension'] || 0));
+    if ((t['Para-jumbles'] || 0) !== 5) mixFails.push(it.id + ': jumbles ' + (t['Para-jumbles'] || 0));
+  });
+  check('every paper either meets the mix gate or is marked legacy',
+    legacy.length === 1, legacy.join(',') || 'none marked legacy');
+  check('every non-legacy paper carries the full block mix', mixFails.length === 0,
+    mixFails.slice(0, 6).join(' | ') || 'clean');
+
+  // Multi-blank fillers, counted per paper from the gap markers in the prompt,
+  // because that is what a candidate sees: the 2024 double filler and the 2026
+  // four-word matrix.
+  items.forEach((it) => {
+    if (it.mix === 'legacy') return;
+    const ids = (it.sections || [])[0].questionIds || [];
+    const gappy = ids.map((qid) => DATA.bank[qid] || {})
+      .map((q) => ({ id: q.id, runs: ((q.prompt || '').match(/_{3,}/g) || []).length, q: q }))
+      .filter((x) => x.runs >= 2);
+    check(it.id + ': carries double and four-blank fillers',
+      gappy.filter((x) => x.runs === 2).length >= 4 && gappy.some((x) => x.runs === 4),
+      gappy.map((x) => x.id + ':' + x.runs).join(','));
+    check(it.id + ': every multi-blank option fills every blank',
+      gappy.every((x) => (x.q.options || []).every((o) => o.split(' / ').length === x.runs)),
+      'an option does not match its gap count');
+  });
+
+  // Answer positions, per paper. A paper whose key sits in one slot lets a
+  // candidate who knows nothing beat one who knows a little.
+  items.forEach((it) => {
+    const ids = (it.sections || [])[0].questionIds || [];
+    const tally = [0, 0, 0, 0];
+    ids.forEach((qid) => {
+      const q = DATA.bank[qid] || {};
+      if (q.qtype === 'mcq' && Number.isInteger(q.answer)) tally[q.answer] += 1;
+    });
+    const total = tally.reduce((a, b) => a + b, 0);
+    const worst = Math.max.apply(null, tally);
+    check(it.id + (it.mix === 'legacy' ? ' (legacy) ' : ' ') + 'keys are spread across all four positions',
+      total > 0 && worst / total <= 0.34, tally.join('/') + ' of ' + total);
+  });
+
   check('the passages are exam length, not warm-up length',
     items.every((it) => {
       const ids = (it.sections || [])[0].questionIds || [];
@@ -229,7 +322,7 @@ async function main() {
 
   /* ---- 5. the Sectional tab lists them ------------------------------- */
   const sets = (w.ORBIT_CONTENT.practiceGroups.VARC || []).find((g) => g.title === 'IPMAT Indore VARC \u2014 Exam Standard');
-  check('the practice shelf exposes them as sets', !!sets && sets.sets.length === 1,
+  check('the practice shelf exposes them as sets', !!sets && sets.sets.length === 2,
     sets ? String(sets.sets.length) : 'no sets');
   check('each set carries its questions, not just its title',
     !!sets && sets.sets.every((s) => s.entries.length === 45),
@@ -241,7 +334,7 @@ async function main() {
     await sleep(300);
     const body = $('#mock-dialog-body');
     const text = body ? body.textContent : '';
-    check('the VARC sectional catalogue lists a paper', /IPMAT Indore VARC 01|Exam Standard/.test(text), text.slice(0, 120));
+    check('the VARC sectional catalogue lists a paper', /IPMAT Indore VARC 0[12]|Exam Standard/.test(text), text.slice(0, 120));
     const start = body && Array.from(body.querySelectorAll('button')).find((b) => /Start paper/i.test(b.textContent || ''));
     check('a VARC sectional can be started', !!start);
     if (start) {
@@ -255,6 +348,8 @@ async function main() {
       check('the paper opens in the exam shell', !!$('.mx-exam'));
       const pal = d.querySelectorAll('.mx-palette-item');
       check('the palette lists all 45 questions', pal.length === 45, String(pal.length));
+      check('the catalogue offers both exam-standard papers',
+        /IPMAT Indore VARC 01/.test(text) && /IPMAT Indore VARC 02/.test(text), text.slice(0, 160));
 
       // The typed questions are last; open one and check the input the engine
       // offers, because a letter answer in a number pad is unanswerable.
