@@ -247,6 +247,14 @@ jobs:
       - name: The return URL survives until the client has read it
         run: node tools/oauth_url_probe.js
 
+      # "Sign in once, stay signed in." A tab that is closed and reopened must
+      # find the saved session, a token that went stale must be refreshed rather
+      # than dropped, and no database query may run while the client holds its
+      # auth lock -- that last one deadlocked the boot path and asked a signed-in
+      # student to sign in again two minutes later.
+      - name: A saved sign-in survives closing the tab
+        run: node tools/session_persistence_probe.js
+
       # The DEPLOYED artefact, not just the client. v9 of the tutor function
       # shipped with one extra brace: Supabase accepted it, the function failed
       # to boot, the gateway answered 503 with no CORS headers, and the browser

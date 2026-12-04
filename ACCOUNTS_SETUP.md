@@ -73,13 +73,21 @@ In **Authentication → Providers**:
 **Authentication → URL Configuration**:
 
 - **Site URL**: your primary live URL (the Vercel one).
-- **Redirect URLs** — add every address people may actually open:
-  - `https://<your-app>.vercel.app/**`
+- **Redirect URLs** — add every address people may actually open, including
+  every hostname the same build is served from:
+  - `https://ipmatorbit1.vercel.app/**` (the canonical address)
   - `https://randomthingstodo009-netizen.github.io/IPMAT-orbit/**`
-  - `http://localhost:8080/**` (for local testing)
+  - `http://localhost:8123/**` and `http://localhost:3000/**` (local testing)
 
 If a domain is missing here, sign-in appears to work and then bounces back
-signed-out. This is the single most common setup mistake.
+signed-out. This is the single most common setup mistake, and it is worse when
+the app is served from two hostnames: Supabase falls back to the **Site URL**,
+so the student is returned to the *other* host, which has its own `localStorage`
+and therefore no session. They land signed out, and closing and reopening the
+tab reproduces it every time.
+
+Orbit sends `redirectTo = window.location.origin + pathname`, so every hostname
+in that list must be present, not just the one you consider official.
 
 ## Step 5 — Give the build the public credentials
 
