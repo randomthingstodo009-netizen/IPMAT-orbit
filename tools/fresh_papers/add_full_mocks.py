@@ -124,6 +124,16 @@ def validate(paper, items, existing):
         if len(ids) > 1:
             problems.append("identical prompt: " + ", ".join(ids))
 
+    # A short-answer key must be something the exam's number pad can produce:
+    # digits only, or a letter sequence for the typed jumbles. A ratio such as
+    # "15 : 13" or a negative such as "-98" cannot be entered at all.
+    for it in items:
+        if it["qtype"] != "sa":
+            continue
+        key = str(it.get("answerText", "")).strip()
+        if not (re.fullmatch(r"\d+", key) or (re.search(r"[A-Za-z]", key) and re.fullmatch(r"[A-Za-z0-9]+", key))):
+            problems.append(f"{it['id']}: short-answer key {key!r} cannot be typed in the exam")
+
     return problems
 
 

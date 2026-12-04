@@ -27,17 +27,18 @@ ITEMS = [
         difficulty="Hard",
         prompt=(
             "An 84-litre vessel contains milk and water in the ratio 5 : 2. Twenty-one litres of the mixture "
-            "are drawn off and replaced by water. What is the new ratio of milk to water?"
+            "are drawn off and replaced by water. How many litres of water are in the vessel now?"
         ),
-        answerText="15 : 13",
+        answerText="39",
         explanation=(
-            "Milk = 84 x 5/7 = 60 litres and water = 24 litres initially.\n"
+            "Milk = 84 x 5/7 = 60 litres and water = 84 x 2/7 = 24 litres initially.\n"
             "Drawing 21 litres, a quarter of the vessel, takes out 15 litres of milk and 6 of water.\n"
-            "Milk left = 45, water = 18, and then 21 litres of water are added: water = 39.\n"
-            "45 : 39 = 15 : 13.\nAnswer: 15 : 13."
+            "Water left = 24 - 6 = 18, and then 21 litres of water are added: 18 + 21 = 39.\n"
+            "Answer: 39."
         ),
-        shortcut="Removing a quarter reduces both components in the same proportion, so scale 60 and 24 by 3/4 first.",
-        trap="Taking the 21 litres removed as pure milk, which gives 39 : 45.",
+        shortcut="Removing a quarter takes a quarter of the water too, so scale 24 by 3/4 and then add the 21 litres.",
+        trap="Forgetting that the 21 litres drawn off contained water as well as milk, which understates the final water.",
+        
     ),
     dict(
         id="fl2-sa-03", section="qa-sa", qtype="sa", topic="Number System — Divisors",
@@ -114,16 +115,16 @@ ITEMS = [
         id="fl2-sa-08", section="qa-sa", qtype="sa", topic="Algebra — Roots",
         difficulty="Hard",
         prompt=(
-            "The roots of x^2 + 2x - 15 = 0 are a and b. What is the value of a^3 + b^3?"
+            "The roots of x^2 + 2x - 15 = 0 are a and b. What is the value of a^2 + b^2?"
         ),
-        answerText="-98",
+        answerText="34",
         explanation=(
             "The roots are 3 and -5, so a + b = -2 and ab = -15.\n"
-            "a^3 + b^3 = (a + b)^3 - 3ab(a + b) = -8 - 3(-15)(-2).\n"
-            "That is -8 - 90 = -98.\nAnswer: -98."
+            "a^2 + b^2 = (a + b)^2 - 2ab = 4 - 2(-15) = 4 + 30 = 34.\n"
+            "Checking directly: 9 + 25 = 34.\nAnswer: 34."
         ),
-        shortcut="Use the sum-and-product identity; the roots need not be found at all.",
-        trap="Dropping the sign on ab, which turns -90 into +90 and gives 82.",
+        shortcut="Square the sum and subtract twice the product; no need to find the roots.",
+        trap="Squaring the sum and stopping at 4, which omits the cross term entirely.",
     ),
     dict(
         id="fl2-sa-09", section="qa-sa", qtype="sa", topic="Geometry — Triangles",
