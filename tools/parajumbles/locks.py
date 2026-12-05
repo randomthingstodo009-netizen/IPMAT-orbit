@@ -23,7 +23,7 @@ LOCKS = {
     (1, 10): (2, 'The number in the headline'),
 
     # set 2 -- Economics and incentives
-    (2, 1): (1, 'It is not a real change in care'),
+    (2, 1): (1, 'A bank judged on loans issued'),
     (2, 2): (1, 'Correcting it'),
     (2, 3): (1, 'The redesign'),
     (2, 4): (2, 'That spiral is not a failure of competition'),
@@ -92,7 +92,7 @@ LOCKS = {
     (7, 7): (1, 'A symptom a patient cannot name'),
     (7, 8): (1, 'A large trial of the wrong outcome'),
     (7, 9): (1, 'The person is the only instrument'),
-    (7, 10): (1, 'A patient admitted quickly leaves the queue'),
+    (7, 10): (1, 'It is not a change in the care'),
 
     # set 8 -- Law and responsibility
     (8, 1): (1, 'A witness who lies'),
@@ -100,7 +100,7 @@ LOCKS = {
     (8, 3): (1, 'The borrowing works'),
     (8, 4): (1, 'Twelve people who do not know the precedent'),
     (8, 5): (1, 'Discretion is not an exception'),
-    (8, 6): (1, 'The court is asked to believe the account'),
+    (8, 6): (1, 'The court must believe'),
     (8, 7): (1, 'A firm insured against the loss'),
     (8, 8): (1, 'The value of that arrangement'),
     (8, 9): (1, 'That is not an objection'),
@@ -114,7 +114,7 @@ LOCKS = {
     (9, 5): (1, 'A levee protecting a town'),
     (9, 6): (1, 'At the same time the energy saved'),
     (9, 7): (1, 'A plantation replacing an old forest'),
-    (9, 8): (1, 'A population that falls below'),
+    (9, 8): (1, 'has already ended'),
     (9, 9): (1, 'The public gives to the panda'),
     (9, 10): (1, 'A city that grows while its storage stays fixed'),
 
@@ -125,7 +125,7 @@ LOCKS = {
     (10, 4): (1, 'A question with one defensible answer'),
     (10, 5): (1, 'The slowing down costs the employer'),
     (10, 6): (1, 'A child with both'),
-    (10, 7): (1, 'Two more students'),
+    (10, 7): (1, 'a great deal more marking'),
     (10, 8): (1, 'The table is read as a verdict'),
     (10, 9): (1, 'A student who has memorised the conjugation'),
     (10, 10): (1, 'A child who has not slept'),

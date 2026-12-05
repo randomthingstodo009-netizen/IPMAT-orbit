@@ -177,12 +177,12 @@ SETS[2] = dict(
     items=[
         dict(
             correct=[
-                "A hospital judged on waiting times can cut them by discharging "
-                "patients earlier, and the discharge is a real change in the number.",
-                "It is not a real change in care, and nothing dishonest has happened.",
                 "A measure is always cheaper to move than the thing it stands for, "
-                "which is why the measure stops measuring as soon as it is worth "
-                "moving.",
+                "and an organisation under pressure discovers this quickly.",
+                "A bank judged on loans issued can issue more by lending to people "
+                "who will not repay, and the loans are real.",
+                "The number rises, the thing it stood for does not, and no individual "
+                "has lied.",
                 "The measure has done its job and destroyed its usefulness in the "
                 "same act.",
             ],
