@@ -1647,6 +1647,8 @@
     shelf.items.push({
       id: set.id,
       kind: 'practice',
+      shortSectional: true,
+      blocks: ['di'],
       stream: 'QA',
       title: set.title,
       subtitle: set.subtitle,

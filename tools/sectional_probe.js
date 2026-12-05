@@ -183,11 +183,13 @@ setTimeout(()=>{
   console.log('   section tabs:', tabs);
   ok('3 section tabs', tabs.length===3, tabs);
   ok('tabs are QA/VARC/LRDI', /QA/.test(tabs[0])&&/VARC/.test(tabs[1])&&/LRDI/.test(tabs[2]), tabs);
-  // QA is examined in two blocks; the MCQ block is where the six 30-question
-  // sectionals live, and it has to be reachable from this tab.
+  // QA is examined in two blocks, and its sectionals are listed under a third
+  // of their own: the DI papers are two data sets of six, too short for the
+  // 25-question MCQ block, so they need a block to be reachable from here.
   const blocks=[...mockBody.querySelectorAll('.mx-block-tab')].map(b=>b.textContent.trim());
-  ok('QA offers its two blocks', blocks.length===2, blocks);
-  ok('blocks are short answer and MCQ', /SA/.test(blocks[0])&&/MCQ/.test(blocks[1]), blocks);
+  ok('QA offers its SA, MCQ and DI blocks', blocks.length===3, blocks);
+  ok('blocks are short answer, MCQ and DI',
+     /SA/.test(blocks[0])&&/MCQ/.test(blocks[1])&&/DI/.test(blocks[2]), blocks);
   // QA now has real papers, so it renders the intro card plus one card per paper.
   ok('section card rendered', mockBody.querySelectorAll('.mx-card-section').length===1);
   const cardText=mockBody.querySelector('.mx-card-section').textContent.replace(/\s+/g,' ');
