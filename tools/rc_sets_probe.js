@@ -177,6 +177,22 @@ const GROUP = 'Reading Comprehension — 12-Question Exam Blocks';
     });
     check(tag + ': covers weaken or tone',
       topics.some((x) => /Weaken|Tone/.test(x)), '');
+    // Same tell as the exam blocks: the key must not be findable by length alone.
+    items.forEach((q) => {
+      if (!q) return;
+      const lens = q.options.map((o) => String(o).length);
+      const others = lens.filter((_, i) => i !== q.answer);
+      check(q.id + ': the key is not the longest option',
+        lens[q.answer] <= Math.max.apply(null, others),
+        lens[q.answer] + ' vs ' + JSON.stringify(lens));
+    });
+    const advLongest = items.filter((q) => {
+      const lens = q ? q.options.map((o) => String(o).length) : [];
+      return q && lens[q.answer] > Math.max.apply(null, lens.filter((_, i) => i !== q.answer));
+    }).length;
+    check(tag + ': a blind longest-option strategy scores at or below chance',
+      advLongest <= 3, advLongest + ' of 12');
+
     const spread = [0, 1, 2, 3].map((i) => items.filter((q) => q && q.answer === i).length);
     check(tag + ': keys spread across A-D (no slot holds more than 4 of 12)',
       Math.max.apply(null, spread) <= 4, JSON.stringify(spread));
