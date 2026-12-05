@@ -2,15 +2,9 @@
 #
 # The gate in assemble.py drops an id from this list only when the passage is
 # actually clean, and fails if a listed id has become clean, so this file can
-# only shrink. Repaired so far: rc01-rc52 (revise_01_08.py through revise_49_52.py).
+# only shrink. Repaired so far: rc01-rc60 (revise_01_08.py through
+# revise_53_60.py). The list is empty and is kept so the gate keeps working.
 #
-# Remaining: 40 of 300 questions (rc53-rc60). A candidate who read nothing and
-# clicked the longest option scored 99% on the paper before any of this work.
-rc53
-rc54
-rc55
-rc56
-rc57
-rc58
-rc59
-rc60
+# Every one of the 300 questions was written with the key as a full clause and
+# the distractors as fragments, so a candidate who read nothing and clicked the
+# longest option scored 99% on the paper. Nothing is left on the old pattern.
