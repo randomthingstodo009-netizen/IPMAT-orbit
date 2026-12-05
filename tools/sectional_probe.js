@@ -164,11 +164,20 @@ setTimeout(()=>{
      varcAreas.includes('VARC Sectionals \u2014 Starter'),
      varcAreas);
   d.querySelector('[data-mode=practice][data-subject=LRDI]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  // Four now: the three LRDI areas plus the DI sectional shelf.
+  // Five now: the three LRDI topic areas, the DI sectional shelf, and the
+  // 25-question LR sectional shelf. Asserting a count alone would have hidden
+  // which shelf was missing, so name them.
   const lrdiAreas=[...$('#mock-dialog-body').querySelectorAll('.mx-area-tile')]
     .map(x=>x.querySelector('.mx-area-tile-name').textContent.trim());
   console.log('   LRDI areas:', lrdiAreas);
-  ok('LRDI shows area tiles', lrdiAreas.length===4, lrdiAreas);
+  ok('LRDI shows its five shelves', lrdiAreas.length===5, lrdiAreas);
+  ok('LRDI keeps its three topic areas',
+     ['Data interpretation','Arrangements & ranking','Logical reasoning'].every(a=>lrdiAreas.includes(a)),
+     lrdiAreas);
+  ok('LRDI carries the DI sectional shelf',
+     lrdiAreas.some(a=>/Data Interpretation .{0,3} 12-Question Sectional Sets/.test(a)), lrdiAreas);
+  ok('LRDI carries the 25-question LR sectional shelf',
+     lrdiAreas.some(a=>/Logical Reasoning .{0,3} 25-Question Sectional Sets/.test(a)), lrdiAreas);
   ok('the DI sectionals live under LRDI',
      lrdiAreas.some(a=>/^Data Interpretation \u2014 12-Question Sectional Sets/.test(a)), lrdiAreas);
 
