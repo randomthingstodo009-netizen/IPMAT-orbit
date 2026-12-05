@@ -62,15 +62,12 @@ setTimeout(()=>{
   const tiles=[...mbody.querySelectorAll('.mx-area-tile')];
   const areas=tiles.map(x=>x.querySelector('.mx-area-tile-name').textContent.trim());
   console.log('   QA areas:', areas);
-  // Seven areas. The six 12-question DI sectionals are their own shelf rather
-  // than more items under Modern Maths: two data sets per paper, six typed
-  // answers on the first and six options on the second, is a different exercise
-  // from a subtopic drill, and the student asked for it as its own block.
-  ok('QA shows the five topic areas plus two shelves', tiles.length===7, areas);
+  // Six areas. The DI shelf is NOT one of them: data interpretation is an LRDI
+  // topic, so those papers are filed under LRDI where a student looks for them.
+  ok('QA shows its five topic areas plus Sectional Mocks', tiles.length===6, areas);
   ok('areas are the named ones',
      ['Arithmetic','Algebra','Geometry','Number System','Modern Maths'].every(a=>areas.includes(a)), areas);
-  ok('the DI sectionals have their own area',
-     areas.some(a=>/^Data Interpretation \u2014 12-Question Sectional Sets/.test(a)), areas);
+  ok('QA carries no DI shelf', !areas.some(a=>/Data Interpretation/i.test(a)), areas);
   ok('each tile states its topic count',
      tiles.every(x=>/\d+ topics?/.test(x.textContent)), tiles[0].textContent.slice(0,60));
   // The SA sectionals must NOT be on the practice shelf (request: keep them out).
@@ -167,8 +164,13 @@ setTimeout(()=>{
      varcAreas.includes('VARC Sectionals \u2014 Starter'),
      varcAreas);
   d.querySelector('[data-mode=practice][data-subject=LRDI]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  ok('LRDI shows area tiles', $('#mock-dialog-body').querySelectorAll('.mx-area-tile').length===3,
-     String($('#mock-dialog-body').querySelectorAll('.mx-area-tile').length));
+  // Four now: the three LRDI areas plus the DI sectional shelf.
+  const lrdiAreas=[...$('#mock-dialog-body').querySelectorAll('.mx-area-tile')]
+    .map(x=>x.querySelector('.mx-area-tile-name').textContent.trim());
+  console.log('   LRDI areas:', lrdiAreas);
+  ok('LRDI shows area tiles', lrdiAreas.length===4, lrdiAreas);
+  ok('the DI sectionals live under LRDI',
+     lrdiAreas.some(a=>/^Data Interpretation \u2014 12-Question Sectional Sets/.test(a)), lrdiAreas);
 
   // ---- Mock Sectional ----
   $('#content-dialog').close();
@@ -183,13 +185,11 @@ setTimeout(()=>{
   console.log('   section tabs:', tabs);
   ok('3 section tabs', tabs.length===3, tabs);
   ok('tabs are QA/VARC/LRDI', /QA/.test(tabs[0])&&/VARC/.test(tabs[1])&&/LRDI/.test(tabs[2]), tabs);
-  // QA is examined in two blocks, and its sectionals are listed under a third
-  // of their own: the DI papers are two data sets of six, too short for the
-  // 25-question MCQ block, so they need a block to be reachable from here.
+  // QA is examined in two blocks; the MCQ block is where the six 30-question
+  // sectionals live, and it has to be reachable from this tab.
   const blocks=[...mockBody.querySelectorAll('.mx-block-tab')].map(b=>b.textContent.trim());
-  ok('QA offers its SA, MCQ and DI blocks', blocks.length===3, blocks);
-  ok('blocks are short answer, MCQ and DI',
-     /SA/.test(blocks[0])&&/MCQ/.test(blocks[1])&&/DI/.test(blocks[2]), blocks);
+  ok('QA offers its two blocks', blocks.length===2, blocks);
+  ok('blocks are short answer and MCQ', /SA/.test(blocks[0])&&/MCQ/.test(blocks[1]), blocks);
   // QA now has real papers, so it renders the intro card plus one card per paper.
   ok('section card rendered', mockBody.querySelectorAll('.mx-card-section').length===1);
   const cardText=mockBody.querySelector('.mx-card-section').textContent.replace(/\s+/g,' ');

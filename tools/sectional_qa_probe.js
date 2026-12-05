@@ -167,9 +167,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok('the sectional tab offers QA, VARC and LRDI', streams.join(',') === 'QA,VARC,LRDI', streams.join(','));
   ok('RC is not a section of its own', !streams.includes('RC'));
   const blocks = $$('.mx-block-tab').map((t) => t.textContent.split(' ')[0]);
-  // DI is a third block: its papers are 12 questions, under the 25-question
-  // floor the other MCQ sectionals clear, so they cannot sit in the MCQ block.
-  ok('QA is split into its SA, MCQ and DI blocks', blocks.join(',') === 'SA,MCQ,DI', blocks.join(','));
+  ok('QA is split into its SA and MCQ blocks', blocks.join(',') === 'SA,MCQ', blocks.join(','));
   const mcqTab = $$('.mx-block-tab').find((t) => /MCQ/.test(t.textContent));
   click(mcqTab);
   await wait(250);

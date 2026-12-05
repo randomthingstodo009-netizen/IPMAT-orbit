@@ -110,12 +110,7 @@ window.initOrbitMocks = function (deps) {
       // it is part of VARC, so it has no stream of its own.
       sections: [
         { key: 'sa', short: 'SA', label: 'Short-answer', qtype: 'sa', blurb: '15 numeric answers · 60 marks · 45 minutes' },
-        { key: 'mcq', short: 'MCQ', label: 'Multiple choice', qtype: 'mcq', blurb: '30 questions · 40 minutes · +4 / −1' },
-        // Data interpretation is examined inside QA, but it is the one block
-        // students go looking for on its own. It is short by design — two data
-        // sets, six questions each — so it is not a length fork of the MCQ
-        // block and needs its own key.
-        { key: 'di', short: 'DI', label: 'Data interpretation', qtype: 'di', blurb: '12 questions · two data sets · 6 typed + 6 MCQ · 19 minutes' }
+        { key: 'mcq', short: 'MCQ', label: 'Multiple choice', qtype: 'mcq', blurb: '30 questions · 40 minutes · +4 / −1' }
       ]
     },
     VARC: {
@@ -137,7 +132,11 @@ window.initOrbitMocks = function (deps) {
       blurb: 'Arrangements, ranking, scheduling, logical puzzles and data caselets.',
       areas: ['Arrangements', 'Ranking', 'Scheduling', 'Logical puzzles', 'Data interpretation'],
       sections: [
-        { key: 'mcq', short: 'LRDI', label: 'Logic & data', qtype: 'mcq', blurb: 'Caselets and puzzles' }
+        { key: 'mcq', short: 'LRDI', label: 'Logic & data', qtype: 'mcq', blurb: 'Caselets and puzzles' },
+        // Data interpretation is examined inside LRDI, and the DI papers are
+        // too short for the 25-question floor below, so they get a block of
+        // their own rather than sitting out of reach.
+        { key: 'di', short: 'DI', label: 'Data interpretation', qtype: 'di', blurb: '12 questions · two data sets · 6 typed + 6 MCQ · 19 minutes' }
       ]
     }
   };
@@ -717,7 +716,7 @@ window.initOrbitMocks = function (deps) {
   const PRACTICE_META = {
     QA: { eyebrow: 'PRACTICE / QA', title: 'Quantitative Ability practice', blurb: 'Pick an area, then a topic. Every paper runs in the exam shell with a palette and mark-for-review.' },
     VARC: { eyebrow: 'PRACTICE / VARC', title: 'Verbal Ability practice', blurb: 'Pick a topic, then a paper. Passages, grammar, vocabulary and verbal logic.' },
-    LRDI: { eyebrow: 'PRACTICE / LRDI', title: 'Logic & Data practice', blurb: 'Pick a topic, then a paper. Caselets, arrangements and puzzles.' }
+    LRDI: { eyebrow: 'PRACTICE / LRDI', title: 'Logic & Data practice', blurb: 'Pick a topic, then a paper. Caselets, arrangements, puzzles and data interpretation.' }
   };
 
   // Which practice sets belong to a stream, in shelf order.

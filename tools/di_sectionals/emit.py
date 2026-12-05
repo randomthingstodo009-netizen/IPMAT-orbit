@@ -1,7 +1,7 @@
 """Emit src/di-sectionals.js from di_questions.py.
 
 The output is an additive module in the same style as src/varc-rc-sets.js: it
-registers one new shelf on Practice -> QA and pushes six sets into it, without
+registers one new shelf on Practice -> LRDI and pushes six sets into it, without
 reading, moving or rewriting any existing group, paper or bank item.
 
 Each set is two data sets, and the split is the point:
@@ -213,7 +213,7 @@ def main():
     body.append(' * question stem, by tools/di_sectionals/, so a key cannot drift from the data')
     body.append(' * it claims to read. The data is synthetic; no source figure is reproduced.')
     body.append(' *')
-    body.append(' * This file is additive. It creates one shelf on Practice -> QA and pushes into')
+    body.append(' * This file is additive. It creates one shelf on Practice -> LRDI and pushes into')
     body.append(' * it; no existing group, paper or bank item is read, moved or rewritten.')
     body.append(' */')
     body.append('(function () {')
@@ -237,10 +237,12 @@ def main():
     body.append('  DATA.practice = DATA.practice || [];')
     body.append('  var stream = null;')
     body.append('  for (var i = 0; i < DATA.practice.length; i++) {')
-    body.append("    if (DATA.practice[i].stream === 'QA') { stream = DATA.practice[i]; break; }")
+    # Data interpretation sits in the LRDI section, which is where a student
+    # looks for it and where IPMAT Indore examines it.
+    body.append("    if (DATA.practice[i].stream === 'LRDI') { stream = DATA.practice[i]; break; }")
     body.append('  }')
     body.append('  if (!stream) {')
-    body.append("    stream = { id: 'qa', stream: 'QA', title: 'Quantitative Aptitude', groups: [] };")
+    body.append("    stream = { id: 'lrdi', stream: 'LRDI', title: 'Logic & Data Interpretation', groups: [] };")
     body.append('    DATA.practice.push(stream);')
     body.append('  }')
     body.append('  stream.groups = stream.groups || [];')
@@ -268,13 +270,13 @@ def main():
     # tab is told to list them: it otherwise only takes 25+ question papers.
     body.append('      shortSectional: true,')
     body.append("      blocks: ['di'],")
-    body.append("      stream: 'QA',")
+    body.append("      stream: 'LRDI',")
     body.append('      title: set.title,')
     body.append('      subtitle: set.subtitle,')
     body.append('      questionCount: set.ids.length,')
     body.append('      durationMin: set.durationMin,')
-    body.append("      subject: 'QA',")
-    body.append("      category: 'QA',")
+    body.append("      subject: 'LRDI',")
+    body.append("      category: 'LRDI',")
     body.append("      subcategory: 'Data interpretation',")
     body.append("      // Becomes the topic chip; topicKey() truncates past 34 characters.")
     body.append("      subtopicGroup: 'Sectional Set',")
