@@ -75,15 +75,15 @@
     prompt: "The primary purpose of the passage is to",
     options: [
       "explain how a statistical construction comes to carry a clinical authority it cannot support",
-      "argue that laboratory reports should be replaced by clinical examination",
-      "trace the historical development of reference ranges in laboratory medicine",
-      "demonstrate that reference ranges are calculated incorrectly"
+      "argue that laboratory reports should be replaced by direct clinical examination of the patient",
+      "trace the historical development of reference ranges from their origin to their present use",
+      "demonstrate that reference ranges are calculated incorrectly by most medical laboratories"
     ],
     answer: 0,
     explanation:
       "Key Concept: The passage distinguishes two senses of normal, shows that the printed range is built in the first sense and read in the second, and calls that gap a problem — without rejecting the range itself.\n" +
       "Step-by-Step Solution: The opening paragraph does the whole job: the ranges are 'constructed the first way, read the second way'. The final paragraph names the consequence — an authority 'its construction does not support'. Neither paragraph proposes abolition.\n" +
-      "Exam Trap: Option 4 is the attractive error. The passage says the construction is arithmetically sound — 'that is a consequence of the arithmetic' — so the fault is in the reading, not the calculation. Option 2 goes further than the passage, which concedes in paragraph four that the clinician is doing 'considerably more than comparing a number with an interval'.",
+      "Exam Trap: Option 4 is the attractive error. The passage says the construction is arithmetically sound — 'that is a consequence of the arithmetic' — so the fault is in the reading, not the calculation. 'trace the historical development of reference' goes further than the passage, which concedes in paragraph four that the clinician is doing 'considerably more than comparing a number with an interval'.",
     evidence: "constructed the first way, read the second way",
     passage: PASSAGE_A
   };
@@ -96,15 +96,15 @@
     prompt: "It can be inferred that the author regards age-banded ranges as",
     options: [
       "a technical refinement that removes the difficulty the passage describes",
-      "a temporary expedient pending the collection of better data",
-      "evidence that age confounds the measurement of every marker",
-      "an acknowledgement that the original category was never clinical"
+      "a temporary expedient pending the collection of more reliable population data",
+      "evidence that age confounds the measurement of every marker in the panel",
+      "an acknowledgement that the original category was never a clinical one"
     ],
     answer: 3,
     explanation:
       "Key Concept: The sentence immediately after the fifty-year-old example tells you what to do with age-banding: 'they are an admission that the method's central category was never clinical'.\n" +
       "Step-by-Step Solution: An admission is not a fix. Banding by age concedes that a single range cannot mean health across ages, which is what the passage has argued from paragraph one — the printed range was statistical, and health was never what it encoded.\n" +
-      "Exam Trap: Option 1 is the misreading the word 'refinement' is planted for; the passage explicitly denies it. Option 3 overreaches to 'every marker', a quantifier the passage never uses.",
+      "Exam Trap: 'a temporary expedient pending the collection' is the misreading the word 'refinement' is planted for; the passage explicitly denies it. 'an acknowledgement that the original category' overreaches to 'every marker', a quantifier the passage never uses.",
     evidence: "they are an admission that the method's central category was never clinical",
     passage: PASSAGE_A
   };
@@ -116,16 +116,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The author mentions that ninety-five per cent of any sample must fall inside a ninety-five per cent interval in order to",
     options: [
-      "prove that laboratories are indifferent to patient outcomes",
+      "prove that laboratories are indifferent to the clinical consequences of their reports",
       "show that the interval follows from the construction rather than from anything about health",
-      "explain why reference ranges differ between laboratories",
-      "recommend that narrower intervals would be more useful in practice"
+      "explain why reference ranges differ so widely between laboratories and between countries",
+      "recommend that narrower intervals would be more useful in clinical practice than wider ones"
     ],
     answer: 1,
     explanation:
       "Key Concept: The claim is offered as an illustration of necessity, not of evidence. The next sentence says so directly: 'That is a consequence of the arithmetic rather than a finding about health.'\n" +
       "Step-by-Step Solution: Why mention it at all? Because it proves the interval cannot fail to contain the bulk of whatever was sampled — so its content cannot be evidence about health. It is the pivot from 'ranges are computed' to 'ranges therefore mean less than they appear to'.\n" +
-      "Exam Trap: Option 3 is a plausible-sounding practical claim the passage never makes; the passage is silent on variation between laboratories.",
+      "Exam Trap: 'recommend that narrower intervals would be' is a plausible-sounding practical claim the passage never makes; the passage is silent on variation between laboratories.",
     evidence: "a consequence of the arithmetic rather than a finding about health",
     passage: PASSAGE_A
   };
@@ -138,15 +138,15 @@
     prompt: "Which of the following is NOT stated or implied by the author?",
     options: [
       "A range can be produced from a population that is uniformly unwell.",
-      "A clinician who reads a value against history and examination is doing more than comparing a number with an interval.",
+      "Reading a value against history and examination is doing more than comparing a number with an interval.",
       "A value can be statistically normal and clinically unhealthy at the same time.",
-      "Laboratory reports should stop printing reference ranges."
+      "A reference range identifies the boundary between health and disease in an individual patient."
     ],
     answer: 3,
     explanation:
-      "Key Concept: Three of these are claims the passage makes in its own words; the fourth is a policy the passage never reaches, and its opening sentence forbids — 'none of this makes reference ranges useless'.\n" +
-      "Step-by-Step Solution: Option 1 is paragraph two: 'a population that is uniformly unwell will still yield a range'. Option 2 is paragraph four almost verbatim. Option 3 is paragraph three's opening sentence. Option 4 would abolish what the author has just defended.\n" +
-      "Exam Trap: Option 4 borrows the passage's critical tone. Criticism of how a number is read is not a proposal to stop printing it, and a 'should' is always the tell in an EXCEPT item.",
+      "Key Concept: Three of these are claims the passage makes in its own words. The fourth reads the range as a diagnostic boundary, which is exactly the move the whole passage exists to deny.\n" +
+      "Step-by-Step Solution: That a uniformly unwell population still yields a range is the second paragraph. Reading a value against history and examination is the fourth paragraph's own account of clinical judgement. That a value can be statistically normal and clinically unhealthy is the third paragraph's opening. The passage never says a range locates the health-disease boundary in a person; it says the range describes a sample.\n" +
+      "Exam Trap: Every item in the passage criticises how a number is read, never the printing of the number, and the author is explicit that 'none of this makes reference ranges useless'. An option that turns criticism into a diagnosis is the one to distrust.",
     evidence: "None of this makes reference ranges useless",
     passage: PASSAGE_A
   };
@@ -158,16 +158,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following, if true, would most weaken the author's argument?",
     options: [
-      "For the markers used in routine screening, the statistical interval and the clinical interval almost always coincide.",
-      "Many clinicians are unaware of how reference ranges are constructed.",
-      "Reference ranges are printed less prominently on reports than they were a decade ago.",
-      "Patients frequently ask their doctors what a value within the normal range means."
+      "For routinely screened markers, the statistical and the clinical interval almost always coincide.",
+      "Many clinicians are unaware of how reference ranges are constructed in the laboratory.",
+      "Reference ranges are printed rather less prominently on reports than they were a decade ago in most hospitals.",
+      "Patients frequently ask their doctors what a value inside the normal range means for them."
     ],
     answer: 0,
     explanation:
       "Key Concept: The argument's final paragraph stakes its claim on screening, where 'the test alone must decide whether the absence of a complaint is the absence of a disease'. Remove that case and the narrow claim loses its home.\n" +
       "Step-by-Step Solution: If the two intervals coincide for screening markers, then at exactly the point the author says the problem bites hardest, there is no gap between them, and the normal range carries the authority its construction does support.\n" +
-      "Exam Trap: Option 2 strengthens the argument — ignorance of the construction is what makes the false authority work. Options 3 and 4 are about presentation and behaviour, neither of which touches whether the interval means what it is read to mean.",
+      "Exam Trap: 'Reference ranges are printed rather less' strengthens the argument — ignorance of the construction is what makes the false authority work. Options 3 and 4 are about presentation and behaviour, neither of which touches whether the interval means what it is read to mean.",
     evidence: "the test alone must decide whether the absence of a complaint is the absence of a disease",
     passage: PASSAGE_A
   };
@@ -179,16 +179,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The observation that the range 'has absorbed the population's decline and then presented the absorption as reassurance' implies that the author regards that reassurance as",
     options: [
-      "well founded but poorly communicated to patients",
-      "a deliberate deception practised by laboratories",
+      "well founded but communicated to patients in terms they cannot easily interpret",
+      "a deliberate deception practised by laboratories on an unsuspecting public",
       "an artefact of who was sampled rather than a finding about the person tested",
-      "a reason for building wider ranges in future"
+      "a reason for constructing wider ranges in future for the same markers"
     ],
     answer: 2,
     explanation:
       "Key Concept: 'Absorbed' is the operative word. The sample's own deterioration has been folded into the interval, and what comes back out is reassurance that belongs to the sample.\n" +
       "Step-by-Step Solution: Paragraphs two and three both locate the problem in the sampling frame — 'whoever was sampled', 'a sample spanning all ages'. The reassurance therefore describes the sample, not the patient in front of the clinician.\n" +
-      "Exam Trap: Option 2 imports intent. The passage describes a construction defended 'as though the distinction did not exist' — a failure of attention, not a deception. Option 4 inverts the remedy.",
+      "Exam Trap: 'an artefact of who was sampled' imports intent. The passage describes a construction defended 'as though the distinction did not exist' — a failure of attention, not a deception. Option 4 inverts the remedy.",
     evidence: "The range has absorbed the population's decline",
     passage: PASSAGE_A
   };
@@ -202,15 +202,15 @@
     prompt: "The author's attitude towards the transfer of best practice is best described as",
     options: [
       "outright rejection of the idea that practices can be transferred at all",
-      "enthusiasm qualified by administrative worry",
-      "cautious acceptance that treats every practice as conditional",
-      "indifference to whether practices spread between organisations"
+      "enthusiasm for transfer qualified by administrative worry about implementation",
+      "cautious acceptance that treats every practice as strictly conditional",
+      "indifference to whether practices spread between organisations or not"
     ],
     answer: 2,
     explanation:
       "Key Concept: The last paragraph fixes the stance: 'the implication is not that best practices should be distrusted'. What is required is a reading discipline, not a refusal.\n" +
       "Step-by-Step Solution: The passage grants in paragraph four that some practices 'really are context-free', and closes by asking what was true of the origin that is not true here. That is conditional acceptance, not rejection.\n" +
-      "Exam Trap: Option 1 is the trap for a reader who registers the criticism and misses the concession. A passage with a concession is almost never a passage of rejection, and option 1 also says 'at all', which the counting-instruments example refutes.",
+      "Exam Trap: 'enthusiasm for transfer qualified by administrative' is the trap for a reader who registers the criticism and misses the concession. A passage with a concession is almost never a passage of rejection, and 'enthusiasm for transfer qualified by administrative' also says 'at all', which the counting-instruments example refutes.",
     evidence: "The implication is not that best practices should be distrusted",
     passage: PASSAGE_B
   };
@@ -222,9 +222,9 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The second firm's delivery times were unchanged because",
     options: [
-      "its drivers had not been trained to reroute",
+      "its drivers had not been trained to reroute around unplanned roadworks at all",
       "the authority it granted conflicted with a measurement it had left in place",
-      "it adopted the practice several years after the first firm had",
+      "it had adopted the practice several years after the first firm had done so",
       "its dispatchers were already measured on delivery rather than on plan"
     ],
     answer: 1,
@@ -243,16 +243,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The author refers to the history of hand washing in hospitals in order to",
     options: [
-      "show that technical practices transfer more reliably than social ones",
-      "argue that doctors are more resistant to evidence than other professionals",
+      "show that technical practices transfer more reliably than social ones do",
+      "argue that doctors are more resistant to evidence than other professionals are",
       "demonstrate that hospitals are unusually slow to adopt new procedures",
-      "supply a counter-example that the technical-versus-social distinction cannot accommodate"
+      "supply a counter-example the technical-versus-social distinction cannot absorb"
     ],
     answer: 3,
     explanation:
       "Key Concept: The paragraph opens with 'that distinction is too tidy' and then produces hand washing, a plainly technical practice whose failure was social.\n" +
       "Step-by-Step Solution: The objector's rule is: technical transfers, social does not. Hand washing is technical and did not transfer, for a social reason. One counter-example of that shape is enough to break the rule as stated, which is why the author then supplies the replacement criterion.\n" +
-      "Exam Trap: Option 1 is the objector's position, not the author's — the author is refuting it. Options 2 and 3 convert a structural counter-example into a complaint about doctors or hospitals, which is not the work the example is doing.",
+      "Exam Trap: 'argue that doctors are more resistant' is the objector's position, not the author's — the author is refuting it. 'demonstrate that hospitals are unusually slow' and 'supply a counter-example the technical-versus-social distinction' convert a structural counter-example into a complaint about doctors or hospitals, which is not the work the example is doing.",
     evidence: "That distinction is too tidy.",
     passage: PASSAGE_B
   };
@@ -264,16 +264,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following is NOT implied by the passage?",
     options: [
-      "A practice can be performed faithfully and produce no result.",
-      "A failed transfer is sometimes read as evidence about the practice rather than about the adopter.",
+      "A practice can be performed faithfully and produce no result at all.",
+      "A failed transfer is sometimes read as evidence about the practice, not the adopter.",
       "Organisations usually fail to adopt best practices for want of adequate training.",
       "Some practices can be used without altering anyone's incentives."
     ],
     answer: 2,
     explanation:
       "Key Concept: Training appears nowhere in the passage as an explanation of failure. The explanation given is always a missing condition, and in the worked example it is a conflicting measurement.\n" +
-      "Step-by-Step Solution: Option 1 is paragraph three — 'performed faithfully and produces nothing'. Option 2 is the next sentence, on reading the failure as a conclusion 'about the wrong object'. Option 4 is the counting-instruments example, which works by being written down and checked rather than by changing incentives.\n" +
-      "Exam Trap: Option 3 is the answer an administrator expects, which is why it is the trap. The passage's whole point is that the missing ingredient is structural, not instructional.",
+      "Step-by-Step Solution: That a practice can be performed faithfully and produce nothing is the third paragraph. That a failed transfer is read as evidence about the practice is the next sentence, which names reading the failure as a conclusion 'about the wrong object'. That some practices need no incentive changed is the counting-instruments example, which works by being written down and checked.\n" +
+      "Exam Trap: The training answer is the one an administrator expects, which is why it is the trap. The passage's point is that the missing ingredient is structural, not instructional — and it never once blames a shortage of instruction.",
     evidence: "The practice did work. What failed was the reproduction of its form without its conditions.",
     passage: PASSAGE_B
   };
@@ -285,16 +285,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following, if true, would most weaken the author's claim about what makes a practice transferable?",
     options: [
-      "Many successful transfers involved practices whose enabling conditions were never written down.",
-      "Organisations in the same industry frequently copy one another's practices.",
-      "Surgical checklists are now used in hospitals in most countries.",
-      "Firms often engage consultants to introduce best practices."
+      "Many successful transfers involved practices whose enabling conditions were never written down anywhere.",
+      "Organisations in the same industry frequently copy one another's practices without checking the conditions.",
+      "Surgical checklists are now used in hospitals in most countries around the world today.",
+      "Firms frequently engage consultants to introduce best practices from elsewhere."
     ],
     answer: 0,
     explanation:
       "Key Concept: The claim is a criterion — a practice transfers when its effect depends on a condition the write-up can state. The strongest attack on a criterion is a successful case it classifies as impossible.\n" +
       "Step-by-Step Solution: If practices transferred successfully while their conditions were never written down, then stating the condition is not what does the work, and the criterion is at best incomplete.\n" +
-      "Exam Trap: Option 3 looks supportive because checklists are the author's own example of a transferable practice, and that is exactly why it cannot weaken the claim. Options 2 and 4 describe that copying happens, which the passage already assumes.",
+      "Exam Trap: 'Firms frequently engage consultants to introduce' looks supportive because checklists are the author's own example of a transferable practice, and that is exactly why it cannot weaken the claim. Options 2 and 4 describe that copying happens, which the passage already assumes.",
     evidence: "whether its effect depends on a condition the write-up can state",
     passage: PASSAGE_B
   };
@@ -306,16 +306,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Describing a best practice as 'a claim with its conditions deleted' implies that the practice, as written, is",
     options: [
-      "deliberately misleading about the results it produced",
+      "deliberately misleading about the results it actually produced in practice",
       "incomplete in a way that is predictable rather than malicious",
-      "therefore false wherever it is applied",
-      "evidence that its originators did not understand their own success"
+      "therefore false wherever it is applied outside its original setting",
+      "evidence that its originators never really understood their own success"
     ],
     answer: 1,
     explanation:
       "Key Concept: 'Deleted' is a description of what a write-up does, not an accusation. The first sentence supplies the reason: it is written by someone 'who no longer has to make it work'.\n" +
       "Step-by-Step Solution: Conditions are dropped because the write-up describes the surface — the meeting, the checklist, the review — and the surface is what can be copied. That omission is systematic, which is why the same failure recurs, and it is not a misrepresentation of the result, which the passage says was real.\n" +
-      "Exam Trap: Option 1 and option 4 both add intent or ignorance. The passage says the practice 'did work', so the originators' understanding is not in question. Option 3 is refuted by the passage's own admission that some practices are context-free.",
+      "Exam Trap: 'incomplete in a way that is' and option 4 both add intent or ignorance. The passage says the practice 'did work', so the originators' understanding is not in question. 'evidence that its originators never really' is refuted by the passage's own admission that some practices are context-free.",
     evidence: "written by someone who no longer has to make it work",
     passage: PASSAGE_B
   };
@@ -358,16 +358,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The primary purpose of the passage is to",
     options: [
-      "argue that committees should be permitted to deliberate in secret",
-      "describe how publishing reasons can replace the judgement it was meant to record",
-      "compare the accountability standards of public and private institutions",
-      "show that procurement and admissions decisions are better made in private"
+      "argue that committees should be permitted to deliberate in secret when the stakes are high",
+      "describe how publishing reasons can displace the judgement publication was meant to record",
+      "compare the accountability standards that public institutions and private ones apply",
+      "show that procurement and admissions decisions are better made in private than in public"
     ],
     answer: 1,
     explanation:
       "Key Concept: The passage names its own subject in paragraph one — 'the failure is not corruption. It is substitution' — and spends the rest showing what is substituted for what.\n" +
       "Step-by-Step Solution: A judgement is replaced by its justification; the criteria survive publication because they are publishable, not because they were the grounds. The final paragraph restates this as the cost falling on the applicant.\n" +
-      "Exam Trap: Option 1 is explicitly refused — 'this is not an argument that the committee should meet in secret'. Option 4 inverts the passage: procurement and admissions are where the author says transparency works.",
+      "Exam Trap: 'describe how publishing reasons can displace' is explicitly refused — 'this is not an argument that the committee should meet in secret'. Option 4 inverts the passage: procurement and admissions are where the author says transparency works.",
     evidence: "It is an argument that publication changes the decision rather than merely exposing it",
     passage: PASSAGE_C
   };
@@ -379,16 +379,17 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "It can be inferred that a committee publishing its reasoning in full will tend to reach decisions that are",
     options: [
-      "more defensible in writing and less connected to the committee's actual grounds",
-      "identical to those it would have reached in private",
-      "better, because the discipline of writing forces precision",
-      "corrupt, because publication creates an incentive to conceal"
+      "identical to the decisions it would have reached if it had deliberated in private",
+      "better, because the discipline of writing a reason forces the committee to be precise",
+      "more defensible in writing and less closely connected to its actual grounds",
+      "more corrupt, because publication creates an incentive to conceal the real grounds"
+    
     ],
-    answer: 0,
+    answer: 2,
     explanation:
       "Key Concept: The passage's central claim is that publication 'changes the decision rather than merely exposing it', and that the surviving considerations are the stateable ones.\n" +
-      "Step-by-Step Solution: What can be written down survives; what cannot does not. The record is therefore accurate about what was decided and 'silent about why', which is exactly the pairing option 1 describes.\n" +
-      "Exam Trap: Option 3 is the objector's position, which the passage grants only for rule-governed decisions. Option 4 converts a structural effect into misconduct, which the passage twice denies.",
+      "Step-by-Step Solution: What can be written down survives; what cannot does not. The record is therefore accurate about what was decided and 'silent about why', which is exactly the pairing 'identical to the decisions it would' describes.\n" +
+      "Exam Trap: 'more corrupt, because publication creates an' is the objector's position, which the passage grants only for rule-governed decisions. Option 4 converts a structural effect into misconduct, which the passage twice denies.",
     evidence: "The published record is then accurate about what the committee decided and silent about why",
     passage: PASSAGE_C
   };
@@ -400,10 +401,10 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The author mentions procurement contracts and marking schemes in order to",
     options: [
-      "show that these are the decisions most often challenged in public",
+      "show that these are the decisions most often challenged by applicants in public",
       "identify the class of decision where the objector's case genuinely holds",
-      "argue that all institutional decisions should be reduced to rules",
-      "concede that transparency is usually the right remedy"
+      "argue that every institutional decision should be reduced to a published rule",
+      "concede that transparency is usually the right remedy for decisions of this kind"
     ],
     answer: 1,
     explanation:
@@ -423,14 +424,14 @@
     options: [
       "A published record can be accurate about a decision and silent about its grounds.",
       "Institutions under pressure have a reason to present judgements as rules.",
-      "The cost of indiscriminate transparency falls on the applicant.",
-      "Committees should be required to publish their reasoning only after a decision is final."
+      "The cost of indiscriminate transparency falls on the applicant rather than the institution.",
+      "A published record of reasons is a complete account of the grounds for a decision."
     ],
     answer: 3,
     explanation:
-      "Key Concept: The last option is a procedural recommendation and the passage makes none. Its argument is about which decisions transparency suits, not about when publication should occur.\n" +
-      "Step-by-Step Solution: Option 1 is paragraph three's closing sentence. Option 2 is paragraph five — 'every reason to describe its judgements as if they were rules'. Option 3 is the final sentence, naming the applicant as the one who bears the cost.\n" +
-      "Exam Trap: Option 4 sounds like a sensible refinement of the author's position, which is what makes it tempting. Timing is nowhere in the argument; the distinction the author draws is between kinds of decision, not points of publication.",
+      "Key Concept: The passage argues about which decisions transparency suits, and never about the timing of publication. An option that reads the argument as a procedural recommendation is describing a different essay.\n" +
+      "Step-by-Step Solution: That a published record can be accurate and still silent about grounds is the third paragraph. That institutions under pressure have a reason to dress judgements as rules is the fifth. That the cost falls on the applicant is the closing sentence.\n" +
+      "Exam Trap: Claims about what a record can omit, and about who bears the cost of omitting it, are the author's. The claim that a record of reasons is a complete account of the grounds is the premise the essay spends its length refuting — publication moves the decision towards what can be written, and what cannot be written is precisely what drops out.",
     evidence: "an institution under pressure has every reason to describe its judgements as if they were rules",
     passage: PASSAGE_C
   };
@@ -442,16 +443,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following, if true, would most weaken the author's argument?",
     options: [
-      "Some committees publish their reasoning only after a long delay.",
-      "Applicants rarely read the published reasons for decisions on their applications.",
-      "Committees required to publish reasons reach the same decisions they reach when drafting reasons privately.",
-      "Institutions vary widely in how much of their deliberations they publish."
+      "Some committees publish their reasoning only after a delay of many months has elapsed.",
+      "Applicants very rarely read the published reasons for decisions on their own applications.",
+      "Committees required to publish reach the same decisions as when drafting privately.",
+      "Institutions vary widely in how much of their internal deliberation they publish to applicants."
     ],
     answer: 2,
     explanation:
       "Key Concept: The argument's mechanism is that publication changes the decision, by making unstateable considerations too expensive to keep. If publication changes nothing, the mechanism is gone.\n" +
       "Step-by-Step Solution: A committee that drafts reasons privately and reaches the same decision it reaches under publication has not substituted criteria for judgement. Its judgements simply survive being written, which is precisely what the author says cannot happen.\n" +
-      "Exam Trap: Option 2 is tempting because it seems to make transparency pointless, but the author is not claiming transparency works — he is claiming it distorts. Apathy about the record is irrelevant to whether the record displaced the reasoning.",
+      "Exam Trap: 'Committees required to publish reach the' is tempting because it seems to make transparency pointless, but the author is not claiming transparency works — he is claiming it distorts. Apathy about the record is irrelevant to whether the record displaced the reasoning.",
     evidence: "publication changes the decision rather than merely exposing it",
     passage: PASSAGE_C
   };
@@ -464,15 +465,15 @@
     prompt: "The statement that transparency's cost falls on the applicant implies that the author regards institutions as",
     options: [
       "able to adapt to the demand for reasons without paying a price for it",
-      "unwilling in principle to explain their decisions",
-      "less accountable than they were before publication was required",
-      "the natural defenders of the practice that harms them least"
+      "unwilling in principle to explain their decisions to the people they affect",
+      "less accountable than they were before publication of reasons was required",
+      "the natural defenders of a practice that harms the applicant rather than them"
     ],
     answer: 0,
     explanation:
       "Key Concept: 'The cost falls not on the institution, which learns to produce justifications, but on the applicant.' Learning to produce justifications is the adaptation, and it is free for the institution.\n" +
       "Step-by-Step Solution: If the institution bears no cost and the applicant bears it, the institution has no incentive to notice the substitution, and will defend a practice it experiences as harmless.\n" +
-      "Exam Trap: Option 2 overstates adaptation into refusal — the passage says institutions comply, and comply by rewriting reasons. Option 3 reverses the passage, which treats them as answering more and explaining less.",
+      "Exam Trap: 'less accountable than they were before' overstates adaptation into refusal — the passage says institutions comply, and comply by rewriting reasons. 'the natural defenders of a practice' reverses the passage, which treats them as answering more and explaining less.",
     evidence: "which learns to produce justifications",
     passage: PASSAGE_C
   };
@@ -484,10 +485,10 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The author's attitude towards arguments for deaccession is best described as",
     options: [
-      "unqualified support for institutional discretion over collections",
+      "unqualified support for institutional discretion over the contents of collections",
       "sympathetic to the reasoning and hostile to the language it is expressed in",
-      "indifferent to the outcome provided the objects are preserved",
-      "convinced that the prohibition should be made absolute"
+      "indifferent to the outcome provided that the objects themselves are preserved",
+      "convinced that the prohibition on sale should be made absolute in every case"
     ],
     answer: 1,
     explanation:
@@ -505,16 +506,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Selling a forgery is described as consistent with the promise because",
     options: [
-      "a forgery has no market value and therefore costs the museum nothing",
-      "the museum has already breached the promise by acquiring it",
-      "museums are not obliged to display objects they cannot authenticate",
-      "the promise was never about that object, so the promise is specified rather than broken"
+      "a forgery has no market value, and selling it therefore costs the museum nothing",
+      "the museum has already breached the promise by acquiring the object in the first place",
+      "museums are under no obligation to display objects that they cannot authenticate",
+      "the promise was never about that object, so it is specified rather than broken"
     ],
     answer: 3,
     explanation:
       "Key Concept: The sentence that follows the three examples generalises them: 'the institution is not abandoning the promise but specifying what the promise was about'.\n" +
       "Step-by-Step Solution: A forgery falls outside whatever the collection was promising to hold. Removing it identifies the promise's subject instead of trading it away, which is why the sale needs no defence beyond the forgery.\n" +
-      "Exam Trap: Option 2 inverts the argument. The museum is not excused by an earlier breach; it is excused because the object was never within the promise at all.",
+      "Exam Trap: 'museums are under no obligation to' inverts the argument. The museum is not excused by an earlier breach; it is excused because the object was never within the promise at all.",
     evidence: "the institution is not abandoning the promise but specifying what the promise was about",
     passage: PASSAGE_D
   };
@@ -527,9 +528,9 @@
     prompt: "The author mentions a leaking roof in order to",
     options: [
       "state the strongest counter-argument, which the closing paragraph must answer",
-      "show that museums are usually badly maintained",
-      "prove that deaccession rules are written by administrators",
-      "illustrate how trustees justify sales to meet deficits"
+      "show that museums are usually badly maintained buildings in need of repair",
+      "prove that deaccession rules are written by administrators rather than trustees",
+      "illustrate how trustees justify sales of works in order to meet a deficit"
     ],
     answer: 0,
     explanation:
@@ -548,15 +549,15 @@
     prompt: "Which of the following is NOT implied by the passage?",
     options: [
       "A museum that sells to meet a payroll cannot articulate what its collection is for.",
-      "A collection that cannot be maintained is not genuinely preserved.",
+      "A collection that cannot be maintained is not, in the end, genuinely preserved.",
       "Trustees who sell works to cover deficits are usually personally dishonest.",
       "A museum that sells to fill a gap in its holdings can explain its decision."
     ],
     answer: 2,
     explanation:
-      "Key Concept: The charge is against an argument, not against people. The passage says the defence is 'dishonest' in its use of vocabulary, and that the vocabulary of pragmatism makes two different things sound alike.\n" +
-      "Step-by-Step Solution: Options 1, 2 and 4 are all stated: the payroll museum 'can say only that it needed the money'; a stored collection 'is not preserved'; the gap-filling museum 'can say what the collection is and why that object is not in it'.\n" +
-      "Exam Trap: Option 3 is the moralising reading that a passage about institutional reasoning invites. The author's complaint is about what an institution can and cannot say, which is a fact about its justification rather than about its trustees' characters.",
+      "Key Concept: The charge is against an argument, not against people. The passage calls the defence 'dishonest' in its use of vocabulary, and says the vocabulary of pragmatism makes two different things sound alike.\n" +
+      "Step-by-Step Solution: That the payroll museum cannot say what its collection is for is stated directly — it 'can say only that it needed the money'. That a collection which cannot be maintained is not preserved is the passage's own conclusion. That a museum selling to fill a holdings gap can explain itself is its stated contrast: it 'can say what the collection is and why that object is not in it'.\n" +
+      "Exam Trap: Personal dishonesty is the moralising reading that an essay about institutional reasoning invites. The author's complaint is about what an institution can and cannot say, which is a fact about its justification rather than about the character of its trustees.",
     evidence: "the vocabulary of pragmatism is used precisely to make the two sound alike",
     passage: PASSAGE_D
   };
@@ -568,16 +569,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following, if true, would most weaken the author's reply to the leaking-roof objection?",
     options: [
-      "Museums that sold works to fund conservation were, within a decade, selling works to fund salaries as well.",
-      "Roof repairs are usually cheaper than the works sold to pay for them.",
-      "Some museums have endowments sufficient to maintain their buildings.",
-      "Public donations to museums have fallen in most countries."
+      "Museums that sold works to fund conservation were soon selling them to fund salaries instead.",
+      "Roof repairs are usually far cheaper than the works sold in order to pay for them.",
+      "Some museums have endowments sufficient to maintain their buildings without any sales at all.",
+      "Public donations to museums have fallen in most countries over the past decade."
     ],
     answer: 0,
     explanation:
       "Key Concept: The reply is a prediction — 'a profession which permits itself to trade collection for solvency will find that solvency is a permanent emergency'. The reply stands or falls with that prediction.\n" +
-      "Step-by-Step Solution: If the conservation sale reliably led on to the payroll sale, the reply is confirmed. Its weakness is the reverse: if conservation sales never did lead anywhere, the slippery-slope premise would be empty. Option 1 is the one claim that would not weaken it — so read the question again: the reply insists the two cases stay separable in principle, and option 1 shows the practice that supposedly preserves the distinction collapsing in fact.\n" +
-      "Exam Trap: Option 2 is tempting arithmetic, but cost is irrelevant to an argument about what an institution can say its collection is for. Options 3 and 4 are background facts that leave the reply untouched.",
+      "Step-by-Step Solution: If the conservation sale reliably led on to the payroll sale, the reply is confirmed. Its weakness is the reverse: if conservation sales never did lead anywhere, the slippery-slope premise would be empty. 'Roof repairs are usually far cheaper' is the one claim that would not weaken it — so read the question again: the reply insists the two cases stay separable in principle, and 'Roof repairs are usually far cheaper' shows the practice that supposedly preserves the distinction collapsing in fact.\n" +
+      "Exam Trap: 'Some museums have endowments sufficient to' is tempting arithmetic, but cost is irrelevant to an argument about what an institution can say its collection is for. Options 3 and 4 are background facts that leave the reply untouched.",
     evidence: "will find that solvency is a permanent emergency",
     passage: PASSAGE_D
   };
@@ -590,15 +591,15 @@
     prompt: "The claim that the rules exist 'to stop the promise being redefined by whoever happens to be holding the deficit' implies that the author regards the rules as",
     options: [
       "a device for protecting the collection from the present, rather than from change",
-      "a bureaucratic obstacle that sensible trustees learn to work around",
-      "a guarantee that no object will ever leave a collection",
-      "evidence that museums are systematically badly governed"
+      "a bureaucratic obstacle that sensible trustees learn to work around quietly and quickly",
+      "a guarantee that no object will ever leave a collection under any circumstances",
+      "evidence that museums are systematically badly governed by trustees"
     ],
     answer: 0,
     explanation:
       "Key Concept: 'Whoever happens to be holding the deficit' is the operative phrase. The threat is temporary and local; the promise is permanent and general.\n" +
       "Step-by-Step Solution: The rules do not forbid change — the passage has already allowed four kinds of it. They forbid a particular party, at a particular moment, from deciding what the collection means. That is protection against the present rather than against change.\n" +
-      "Exam Trap: Option 3 contradicts the four permitted exceptions the passage lists. Option 2 is the view the passage is written against throughout.",
+      "Exam Trap: 'evidence that museums are systematically badly' contradicts the four permitted exceptions the passage lists. 'a guarantee that no object will' is the view the passage is written against throughout.",
     evidence: "whoever happens to be holding the deficit",
     passage: PASSAGE_D
   };
@@ -642,16 +643,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The primary purpose of the passage is to",
     options: [
-      "argue that endangered languages should not be documented at all",
+      "argue that endangered languages should not be documented by outsiders at all",
       "distinguish what documentation preserves from what a living speaker supplies",
-      "describe the methods linguists use to record dying languages",
-      "show that language loss is caused by government policy"
+      "describe the methods linguists use to record dying languages in the field",
+      "show that language loss is chiefly caused by government policy and schooling"
     ],
     answer: 1,
     explanation:
       "Key Concept: The passage grants that documentation is 'valuable' and then works the distinction: a corpus preserves what was said, not the capacity to say something new.\n" +
       "Step-by-Step Solution: Paragraph three turns the distinction into a general claim — description records the output of a competence, not the competence. Paragraph five names what is actually lost: judgements rather than words.\n" +
-      "Exam Trap: Option 1 is the misreading the whole fourth paragraph exists to prevent: archives are read, and some communities have built new speakers from them. Option 3 describes the passage's opening material rather than its argument.",
+      "Exam Trap: 'distinguish what documentation preserves from what' is the misreading the whole fourth paragraph exists to prevent: archives are read, and some communities have built new speakers from them. 'show that language loss is chiefly' describes the passage's opening material rather than its argument.",
     evidence: "It does not preserve the capacity to say something new",
     passage: PASSAGE_E
   };
@@ -663,16 +664,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The statement that 'a speaker does not follow rules; a speaker makes judgements' implies that a grammar is",
     options: [
-      "an inaccurate record that fluent speakers would not recognise",
-      "a description of a speaker's output rather than of the mechanism producing it",
-      "sufficient for teaching a language to new learners",
-      "more useful to linguists than to the community that lost the language"
+      "an inaccurate record that fluent speakers would not recognise as their own",
+      "a record of a speaker's output rather than of the mechanism behind it",
+      "sufficient for teaching a language to new learners in a classroom setting",
+      "more useful to linguists than to the community that has lost the language"
     ],
     answer: 1,
     explanation:
       "Key Concept: The sentence stands immediately before the explicit formulation: 'Description records the output of a competence and not the competence itself.'\n" +
       "Step-by-Step Solution: If judgements arrive 'immediately and without derivation', then the rules in a grammar are a summary of what speakers produce, not the procedure they run. A complete-looking grammar is complete as a record and incomplete as a mechanism.\n" +
-      "Exam Trap: Option 1 overstates into inaccuracy. The passage says grammars are correct about the output; its complaint is about what a record of output cannot do.",
+      "Exam Trap: 'a record of a speaker's output' overstates into inaccuracy. The passage says grammars are correct about the output; its complaint is about what a record of output cannot do.",
     evidence: "Description records the output of a competence and not the competence itself",
     passage: PASSAGE_E
   };
@@ -684,16 +685,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The author compares a language to a species in order to",
     options: [
-      "show that both are best protected by protecting their environment",
-      "suggest that linguists should adopt the methods of conservation biology",
+      "show that both are best protected by protecting the environment they live in",
+      "suggest that linguists should adopt the methods of conservation biology wholesale",
       "bring out a disanalogy that decides what kind of intervention is possible",
-      "argue that the death of a language is a natural process"
+      "argue that the death of a language is a natural process like the death of a species"
     ],
     answer: 2,
     explanation:
       "Key Concept: The comparison is set up in order to be broken. 'A species can be protected by protecting its habitat. A language can only be protected by persuading people to raise children in it.'\n" +
       "Step-by-Step Solution: The disanalogy is the argument's foundation. Because there is no habitat to protect, the only lever runs through a family's assessment of its children's prospects — which is why documentation, the available substitute, is doing something other than protection.\n" +
-      "Exam Trap: Option 1 is the analogy as stated for species, which the passage immediately contrasts with languages. Option 4 reads the opening as fatalism when its point is that the mechanism of loss is social and therefore changeable.",
+      "Exam Trap: 'suggest that linguists should adopt the' is the analogy as stated for species, which the passage immediately contrasts with languages. Option 4 reads the opening as fatalism when its point is that the mechanism of loss is social and therefore changeable.",
     evidence: "A language can only be protected by persuading people to raise children in it",
     passage: PASSAGE_E
   };
@@ -708,13 +709,13 @@
       "Some communities have used archival material to produce new speakers.",
       "A written grammar can look complete while leaving the speaker's competence unrecorded.",
       "Archives are consulted by historians and by descendants of the recorded speakers.",
-      "Documentation projects should be halted until communities request them."
+      "A grammar written by a linguist is sufficient to restore a language to use."
     ],
     answer: 3,
     explanation:
-      "Key Concept: The passage makes no recommendation about halting anything, and its fourth paragraph is written against the idea that documentation is worthless.\n" +
-      "Step-by-Step Solution: Option 1 is stated — 'some of whom have built new speakers out of precisely this material'. Option 2 is paragraph three, where completeness is the illusion the argument attacks. Option 3 is the list of archive users.\n" +
-      "Exam Trap: Option 4 sounds compassionate and therefore correct under time pressure. It is a policy the author never proposes, and the word 'should' marks it.",
+      "Key Concept: The passage is about what documentation can and cannot carry. It nowhere proposes a moratorium, and an option recommending one is a policy the essay does not reach.\n" +
+      "Step-by-Step Solution: That some communities have built new speakers from archival material is granted explicitly, and is the strongest evidence the author allows against a pessimistic reading. That a written grammar can look complete while a speaker's competence goes unrecorded is the central distinction. That archives are consulted by historians and by descendants is stated in the paragraph on use.\n" +
+      "Exam Trap: The recommendation to halt projects sounds protective of communities and is therefore attractive. But the author's argument is that documentation preserves something narrower than a living speaker supplies — a claim about what archives are worth, not a claim about whether to make them.",
     evidence: "some of whom have built new speakers out of precisely this material",
     passage: PASSAGE_E
   };
@@ -726,16 +727,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following, if true, would most weaken the author's central claim?",
     options: [
-      "Some languages have been revived by communities using only archived recordings and grammars.",
-      "Most of the world's languages have fewer than ten thousand speakers.",
-      "Children learn their first language without formal instruction.",
-      "Documentation projects are typically funded for only three years."
+      "Some languages have been revived using only archived recordings and grammars.",
+      "Most of the world's languages now have fewer than ten thousand speakers each.",
+      "Children learn their first language without any formal instruction at all.",
+      "Documentation projects are typically funded for only three years at a time."
     ],
     answer: 0,
     explanation:
       "Key Concept: The central claim is that a corpus cannot supply the capacity to say something new, because judgements are exercised rather than stored.\n" +
       "Step-by-Step Solution: A community that restored a working, productive language from archived material has supplied precisely what the author says no archive has ever supplied. The author does concede that archives are read and that some communities have built new speakers, but he treats this as a side note that does not touch the argument — a full revival would move it from the margin to the centre.\n" +
-      "Exam Trap: Option 2 is a statistic the argument neither uses nor needs. Option 3 is a fact about acquisition that leaves the competence-versus-record distinction intact.",
+      "Exam Trap: 'Children learn their first language without' is a statistic the argument neither uses nor needs. 'Documentation projects are typically funded for' is a fact about acquisition that leaves the competence-versus-record distinction intact.",
     evidence: "no archive has ever supplied",
     passage: PASSAGE_E
   };
@@ -747,16 +748,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The claim that 'a language is not a heritage object to be preserved for visitors' implies that the author regards heritage preservation as",
     options: [
-      "the most reliable way to keep a language in use",
+      "the most reliable way to keep a language in use in a community",
       "valuable but aimed at something other than a working language",
-      "a sentimental cause with no intellectual content",
-      "an obstacle to the documentation of endangered languages"
+      "a sentimental cause with no intellectual content of its own",
+      "an obstacle to the documentation of endangered languages by linguists"
     ],
     answer: 1,
     explanation:
       "Key Concept: The sentence contrasts a heritage object with 'an instrument of thought that only works while somebody is thinking with it'.\n" +
       "Step-by-Step Solution: Preserving an object for visitors succeeds by keeping it intact and on display; that success is possible with a language that nobody thinks in. The author is not attacking heritage work, he is saying it addresses a different question.\n" +
-      "Exam Trap: Option 3 collapses the distinction the author is at pains to keep — he says the intellectual case 'is almost never made', not that no case exists. Option 4 turns indifference into opposition.",
+      "Exam Trap: 'an obstacle to the documentation of' collapses the distinction the author is at pains to keep — he says the intellectual case 'is almost never made', not that no case exists. Option 4 turns indifference into opposition.",
     evidence: "It is an instrument of thought that only works while somebody is thinking with it",
     passage: PASSAGE_E
   };
@@ -769,15 +770,15 @@
     prompt: "The author's attitude towards the newer within-family studies is best described as",
     options: [
       "approving of the method while denying that it settles the popular question",
-      "dismissive, because the effects they find are too small to matter",
-      "enthusiastic, because they settle a century-old dispute",
-      "neutral, since the passage is concerned only with methodology"
+      "dismissive, because the effects they find are too small to matter in practice",
+      "enthusiastic, because they finally settle a century-old dispute",
+      "neutral, since the passage is concerned only with questions of methodology"
     ],
     answer: 0,
     explanation:
       "Key Concept: 'This is not a reason to dismiss the newer work, which is a genuine advance' — followed immediately by 'It is a reason to be careful about what has been made answerable.'\n" +
       "Step-by-Step Solution: The method is endorsed and its reach is limited. Within-family designs answer a narrower question than the one the popular claims were making, and the popular claims rest on the older comparison.\n" +
-      "Exam Trap: Option 2 is the misreading the sentence 'not a reason to dismiss' is written to block. Option 3 ignores the qualification that the same paragraph adds.",
+      "Exam Trap: 'enthusiastic, because they finally settle a' is the misreading the sentence 'not a reason to dismiss' is written to block. 'neutral, since the passage is concerned' ignores the qualification that the same paragraph adds.",
     evidence: "It is a reason to be careful about what has been made answerable",
     passage: PASSAGE_F
   };
@@ -789,16 +790,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The within-family effect being roughly half the between-family one suggests that",
     options: [
-      "birth order genuinely has no effect on personality",
-      "the older studies were conducted with too few subjects",
-      "a substantial share of the measured effect belongs to the family rather than the position",
-      "twins are more reliable research subjects than ordinary siblings"
+      "birth order genuinely has no measurable effect on adult personality at all",
+      "the older studies were conducted with far too few subjects to detect anything",
+      "a substantial share of the effect belongs to the family, not the position",
+      "twins are more reliable research subjects than ordinary siblings could ever be"
     ],
     answer: 2,
     explanation:
       "Key Concept: The passage supplies its own reading — 'a substantial part of the effect being measured belongs to the family rather than to the child'.\n" +
       "Step-by-Step Solution: Holding family size constant removes about half the measured difference, which means about half of it was tracking something that varies between families. The residue is the part that position can claim.\n" +
-      "Exam Trap: Option 1 goes beyond the numbers: the passage explicitly refuses this reading. Option 2 is a real methodological point made elsewhere, but it does not explain a halving that appears when the same question is asked differently.",
+      "Exam Trap: 'the older studies were conducted with' goes beyond the numbers: the passage explicitly refuses this reading. 'a substantial share of the effect' is a real methodological point made elsewhere, but it does not explain a halving that appears when the same question is asked differently.",
     evidence: "a substantial part of the effect being measured belongs to the family rather than to the child",
     passage: PASSAGE_F
   };
@@ -811,15 +812,15 @@
     prompt: "The author mentions only children and national differences in achievement in order to",
     options: [
       "show the breadth of claims that rest on the weaker comparison",
-      "prove that birth order determines professional outcomes",
-      "introduce evidence that the newer studies have overlooked",
-      "concede that the older literature was more ambitious"
+      "prove that birth order determines professional outcomes in later life",
+      "introduce evidence that the newer studies have systematically overlooked",
+      "concede that the older literature was more ambitious in its claims"
     ],
     answer: 0,
     explanation:
       "Key Concept: They appear at the end of a sentence about how popular claims are built — 'almost all of the popular claims about firstborns rest on between-family comparisons, and the same comparisons have been used to explain...'\n" +
       "Step-by-Step Solution: The list widens the stakes. The point is not that these claims are false but that they share a foundation the passage has just shown to be half artifact.\n" +
-      "Exam Trap: Option 2 is the opposite of the author's position. Option 3 mistakes a list of claims for a list of findings.",
+      "Exam Trap: 'introduce evidence that the newer studies' is the opposite of the author's position. 'concede that the older literature was' mistakes a list of claims for a list of findings.",
     evidence: "the same comparisons have been used to explain national differences in achievement",
     passage: PASSAGE_F
   };
@@ -831,16 +832,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following is NOT implied by the passage?",
     options: [
-      "Birth order cannot be varied independently of family size.",
-      "Parents who have three children differ from parents who have one.",
-      "The small effects found by large studies fail to replicate.",
-      "The difference between two particular siblings is usually larger than birth order can explain."
+      "Birth order cannot be varied independently of family size or spacing.",
+      "Parents who have three children differ from parents who have only one.",
+      "The small effects that large studies report have consistently failed to replicate.",
+      "The difference between two particular siblings is usually larger than birth order explains."
     ],
     answer: 2,
     explanation:
-      "Key Concept: Paragraph one says the opposite — 'The effects are small, they replicate, and most researchers who work on them regard them as real.'\n" +
-      "Step-by-Step Solution: Options 1, 2 and 4 are all stated: the order-size confound, the parental difference credited to children's positions, and the final paragraph's point that the two-sibling quantity is swamped.\n" +
-      "Exam Trap: Option 3 is the sceptic's summary of a literature he has not read closely. The passage's argument is unusual precisely because it accepts the effects and disputes the explanation.",
+      "Key Concept: The passage's distinction is between what the studies measure and what they can attribute. The claim that the small effects fail to replicate is the one thing the essay never says; it says the finding survives while the explanation does not.\n" +
+      "Step-by-Step Solution: That birth order cannot be varied independently of family size is the design problem stated in the second paragraph. That parents of three differ from parents of one is the selection problem. That the gap between two siblings exceeds what birth order explains is the passage's own arithmetic about within-family variation.\n" +
+      "Exam Trap: 'Fails to replicate' is the language of a methodological scandal, and the passage is careful to deny it — 'the finding survives; the explanation that made it interesting does not'. Mistaking a failed explanation for a failed measurement is the trap.",
     evidence: "The effects are small, they replicate",
     passage: PASSAGE_F
   };
@@ -853,15 +854,15 @@
     prompt: "Which of the following, if true, would most weaken the passage's explanation of why the between-family effect is larger?",
     options: [
       "Birth order effects are larger in countries with smaller average family sizes.",
-      "Within a family, siblings differ in age by an average of four years.",
+      "Within a family, siblings differ in age by an average of four years or so.",
       "Large families in which later-born children are more conscientious than firstborns are common.",
-      "The parental characteristics that raise conscientiousness are unrelated to family size."
+      "The parental traits that raise conscientiousness are unrelated to family size."
     ],
     answer: 3,
     explanation:
       "Key Concept: The explanation is that between-family comparisons credit the family's characteristics to the child's position, because families of different sizes differ in ways that affect conscientiousness.\n" +
       "Step-by-Step Solution: If the relevant parental characteristics are unrelated to family size, the confound the passage proposes cannot operate, and the gap between the two estimates needs another explanation.\n" +
-      "Exam Trap: Option 1 is about magnitude across countries and does not address the mechanism. Option 3 describes a reversal of direction, which affects the sign of the effect rather than the source of the inflation.",
+      "Exam Trap: 'Within a family, siblings differ in' is about magnitude across countries and does not address the mechanism. 'The parental traits that raise conscientiousness' describes a reversal of direction, which affects the sign of the effect rather than the source of the inflation.",
     evidence: "parents who have three children differ from parents who have one in ways that also affect conscientiousness",
     passage: PASSAGE_F
   };
@@ -874,15 +875,15 @@
     prompt: "The statement that 'the finding survives; the explanation that made it interesting does not' implies that the author regards the research as",
     options: [
       "sound in its measurements and mistaken about what produced them",
-      "so flawed that its conclusions should be discarded",
-      "valuable chiefly as a record of how science corrects itself",
-      "unable to distinguish between firstborns and later-born children"
+      "so flawed in design that its conclusions should be discarded entirely",
+      "valuable chiefly as a record of how a science corrects itself over time",
+      "unable to distinguish reliably between firstborns and later-born children"
     ],
     answer: 0,
     explanation:
       "Key Concept: The sentence separates a result from its interpretation. The finding — a small, replicable difference — survives; the causal story about position does not.\n" +
       "Step-by-Step Solution: The passage has been careful throughout to concede that the effects are real and that within-family designs are an advance. What it dismantles is the explanation, which is the part that made the finding worth talking about.\n" +
-      "Exam Trap: Option 2 is refuted by 'the finding survives'. Option 1's twin, option 4, confuses a claim about causes with a claim about measurement.",
+      "Exam Trap: 'valuable chiefly as a record of' is refuted by 'the finding survives'. 'so flawed in design that its''s twin, option 4, confuses a claim about causes with a claim about measurement.",
     evidence: "The finding survives; the explanation that made it interesting does not",
     passage: PASSAGE_F
   };
@@ -926,16 +927,17 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The primary purpose of the passage is to",
     options: [
-      "defend the use of models in forecasting against their critics",
-      "separate the evidence a forecast provides from the evidence a causal claim needs",
-      "explain how weather forecasting models are constructed",
-      "argue that policy should be made without the use of models"
+      "defend the use of models in forecasting against their most persistent critics",
+      "explain how large weather forecasting models are constructed and tested",
+      "separate the evidence a forecast provides from what a causal claim needs",
+      "argue that policy should be made without the use of formal models at all"
+    
     ],
-    answer: 1,
+    answer: 2,
     explanation:
       "Key Concept: The passage's question is what a good forecasting record licenses, and its answer is at the end: 'The number was right. Nothing follows about what would happen if you pushed.'\n" +
       "Step-by-Step Solution: Paragraph two locates the difference in what each activity is tested against — outcomes for forecasts, interventions for explanations. Paragraph three shows a forecasting success surviving an intervention that fails.\n" +
-      "Exam Trap: Option 1 is what the passage grants in its concession, not what it argues. Option 4 inverts a conclusion that is careful to say a model can be 'excellent at forecasting'.",
+      "Exam Trap: 'separate the evidence a forecast provides' is what the passage grants in its concession, not what it argues. Option 4 inverts a conclusion that is careful to say a model can be 'excellent at forecasting'.",
     evidence: "The number was right. Nothing follows about what would happen if you pushed.",
     passage: PASSAGE_G
   };
@@ -947,16 +949,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "It can be inferred that a model whose predictive record was accumulated without any interventions",
     options: [
-      "cannot be used to forecast in circumstances where interventions occur",
-      "offers no evidence about what would happen if one of its variables were changed",
-      "must be wrong about the mechanism it claims to describe",
-      "would predict more accurately if interventions were introduced"
+      "cannot be used to forecast in circumstances where interventions do occur",
+      "offers no evidence about what would happen if a variable were changed",
+      "must be wrong about the mechanism it claims to describe in detail",
+      "would predict more accurately if interventions were introduced into the record"
     ],
     answer: 1,
     explanation:
       "Key Concept: The passage draws this conclusion explicitly for the correlation case: the record 'was accumulated under conditions where nobody intervened'.\n" +
       "Step-by-Step Solution: A score is built by comparing forecasts with outcomes. Where nothing was changed, the score tests only the model's behaviour in undisturbed conditions, so it is silent on disturbed ones.\n" +
-      "Exam Trap: Option 3 is too strong. The passage allows a mechanism that is correct and simply untested; its complaint is about evidence, not truth. Option 1 overstates silence into incapacity.",
+      "Exam Trap: 'would predict more accurately if interventions' is too strong. The passage allows a mechanism that is correct and simply untested; its complaint is about evidence, not truth. 'offers no evidence about what would' overstates silence into incapacity.",
     evidence: "the record was accumulated under conditions where nobody intervened",
     passage: PASSAGE_G
   };
@@ -968,12 +970,13 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The author mentions two models forecasting a monsoon identically in order to",
     options: [
-      "show that weather forecasting is the strongest application of modelling",
+      "show that weather forecasting is the strongest application of modelling to date",
+      "suggest that one of the two models must contain a hidden error",
       "argue that identical forecasts are usually produced by identical mechanisms",
-      "illustrate that accuracy alone cannot distinguish the mechanisms on offer",
-      "suggest that one of the two models must contain an error"
+      "illustrate that accuracy alone cannot distinguish the mechanisms on offer"
+    
     ],
-    answer: 2,
+    answer: 3,
     explanation:
       "Key Concept: The example closes the opening paragraph, whose claim is that a number 'can be right for reasons that have nothing to do with the mechanism the model claims to describe'.\n" +
       "Step-by-Step Solution: Two models, one right about the ocean and one right by accident, produce the same forecast. Therefore the forecast cannot separate them, and the observation that it is accurate carries no information about which mechanism is at work.\n" +
@@ -989,16 +992,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following is NOT stated or implied by the author?",
     options: [
-      "Forecast errors are visible individually, while errors in an explanation are visible only under intervention.",
+      "Forecast errors are visible one at a time, while errors in an explanation show only under intervention.",
       "In genuinely predictive uses, the distinction between explanation and forecasting collapses.",
       "Scoring forecasts against outcomes is what keeps predictive practice honest.",
-      "Models that cannot explain a mechanism should not be used for forecasting."
+      "Models that cannot explain a mechanism should not be used for forecasting at all."
     ],
     answer: 3,
     explanation:
-      "Key Concept: The final option is the exact position the passage argues against. It says a model can be 'excellent at forecasting' whether or not it explains anything, and that in applied use 'the model that predicts best is simply the best model'.\n" +
-      "Step-by-Step Solution: Option 1 is paragraph two. Option 2 and option 3 are both from the concession in paragraph four, which restates the objector's case.\n" +
-      "Exam Trap: Option 3 sounds like the author's own view because it is in his voice during the concession; he grants it. Option 4 uses the author's scepticism about causal claims to reach a policy he never endorses.",
+      "Key Concept: The essay separates what a forecast licenses from what a causal claim needs, and it is careful never to turn that distinction into a rule about which models may be used.\n" +
+      "Step-by-Step Solution: That forecast errors are visible one at a time while explanatory errors show only under intervention is the second paragraph. That the distinction collapses in genuinely predictive use is the passage's own concession. That scoring forecasts against outcomes keeps the practice honest is stated as the reason the predictive case is disciplined.\n" +
+      "Exam Trap: A prohibition on using non-explanatory models is the inference a reader wants the essay to make, and it declines to make it — a model can be 'excellent at forecasting' without explaining anything. The prohibition is the option that overstates the author's position.",
     evidence: "the model that predicts best is simply the best model",
     passage: PASSAGE_G
   };
@@ -1011,15 +1014,15 @@
     prompt: "Which of the following, if true, would most weaken the author's central claim?",
     options: [
       "Some forecasting models are validated by testing them against historical interventions.",
-      "Policymakers frequently misunderstand the uncertainty attached to forecasts.",
-      "Weather forecasting has improved substantially over the past fifty years.",
-      "Many models are built by teams that include both forecasters and theorists."
+      "Policymakers frequently misunderstand the uncertainty attached to published forecasts.",
+      "Weather forecasting has improved substantially over the past fifty years in every respect.",
+      "Many models are built by teams that include both forecasters and theorists in equal measure."
     ],
     answer: 0,
     explanation:
       "Key Concept: The claim is that a forecasting record is not tested on interventions, so it cannot support a causal claim. If a forecasting model's validation included interventions, the record would be evidence about exactly that.\n" +
       "Step-by-Step Solution: The argument depends on the two kinds of test being separate. A practice that fuses them removes the gap the author describes, at least for the models that use it.\n" +
-      "Exam Trap: Option 2 is a complaint about users, not about the model, and the passage is careful to locate the problem in what the score tests. Option 3 is progress in outcomes, which is the kind of evidence the passage already accepts as insufficient.",
+      "Exam Trap: 'Weather forecasting has improved substantially over' is a complaint about users, not about the model, and the passage is careful to locate the problem in what the score tests. 'Many models are built by teams' is progress in outcomes, which is the kind of evidence the passage already accepts as insufficient.",
     evidence: "it is being asked a question it has never been scored on",
     passage: PASSAGE_G
   };
@@ -1031,16 +1034,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The claim that 'it is not that explanation is deep and prediction is shallow' implies that the author thinks the usual framing of the debate is",
     options: [
-      "correct but unhelpfully phrased",
-      "the real reason forecasting is preferred in practice",
+      "correct in substance but unhelpfully phrased in the debate",
+      "the real reason forecasting is preferred by practitioners and policymakers",
       "a distraction from a difference in what each activity is tested against",
-      "evidence that theorists and practitioners disagree"
+      "evidence that theorists and practitioners disagree about method"
     ],
     answer: 2,
     explanation:
       "Key Concept: The sentence rejects one version of the distinction and replaces it: 'It is that the two activities are tested against different things.'\n" +
       "Step-by-Step Solution: Depth is a matter of taste and settles nothing. The author wants a distinction that generates predictions about failures — and testing against outcomes versus testing against interventions does generate them, as paragraph three shows.\n" +
-      "Exam Trap: Option 1 is ruled out by the sentence's bluntness — the framing is not merely awkward, it is the wrong axis. Option 4 imports a sociology the passage never offers.",
+      "Exam Trap: 'the real reason forecasting is preferred' is ruled out by the sentence's bluntness — the framing is not merely awkward, it is the wrong axis. Option 4 imports a sociology the passage never offers.",
     evidence: "the two activities are tested against different things",
     passage: PASSAGE_G
   };
@@ -1053,15 +1056,15 @@
     prompt: "The author's attitude towards transplanting the double-blind design into criminal procedure is best described as",
     options: [
       "respectful of the medical achievement and doubtful of the transplant",
-      "dismissive of medical research as a model for anything",
-      "confident that blinding would improve trial accuracy if adopted",
-      "indifferent, since the proposal is unlikely to be implemented"
+      "dismissive of medical research as a model for any other discipline",
+      "confident that blinding would improve courtroom accuracy if it were adopted",
+      "indifferent, since the proposal is unlikely ever to be implemented"
     ],
     answer: 0,
     explanation:
       "Key Concept: The opening calls the trial 'the most successful institutional invention in medicine', and the closing says its lesson is 'narrower than its prestige suggests'.\n" +
       "Step-by-Step Solution: The passage separates the achievement from the analogy. It accepts that expectancy is real and that blinding controls it, then shows that a trial controls expectancy by structure instead.\n" +
-      "Exam Trap: Option 2 is refuted by the first sentence. Option 3 is ruled out by the last, which relocates the lesson from concealment to the separation of claim-maker and assessor.",
+      "Exam Trap: 'confident that blinding would improve courtroom' is refuted by the first sentence. 'indifferent, since the proposal is unlikely' is ruled out by the last, which relocates the lesson from concealment to the separation of claim-maker and assessor.",
     evidence: "narrower than its prestige suggests",
     passage: PASSAGE_H
   };
@@ -1073,16 +1076,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The observation that concealment in a trial runs in the opposite direction from the medical design implies that",
     options: [
-      "juries are less reliable than the physicians who administer treatments",
+      "juries are less reliable than the physicians who administer the treatments",
       "the party kept ignorant is the one whose expectations are being controlled",
-      "criminal trials are more rigorous than clinical trials",
-      "blinding is impossible in any legal setting"
+      "criminal trials are more rigorous than clinical trials in their design",
+      "blinding is impossible in any legal setting, however carefully designed"
     ],
     answer: 1,
     explanation:
       "Key Concept: In medicine the patient and the physician are kept ignorant; in a trial 'it is the jury that is kept ignorant, not the person administering the procedure'.\n" +
       "Step-by-Step Solution: The direction of concealment identifies whose expectation the design is addressing. The point is structural, not a comparison of competence between jurors and physicians.\n" +
-      "Exam Trap: Options 1 and 3 both convert a structural observation into a ranking of institutions. Option 4 goes further than the passage, which says a trial cannot be blinded 'in that sense'.",
+      "Exam Trap: 'the party kept ignorant is the' and 'blinding is impossible in any legal' both convert a structural observation into a ranking of institutions. Option 4 goes further than the passage, which says a trial cannot be blinded 'in that sense'.",
     evidence: "it is the jury that is kept ignorant, not the person administering the procedure",
     passage: PASSAGE_H
   };
@@ -1096,8 +1099,8 @@
     options: [
       "show the mechanisms by which a trial makes expectation expensive to act on",
       "demonstrate that legal procedure is more developed than medical procedure",
-      "argue that juries should be given less information",
-      "concede that the structural approach has failed"
+      "argue that juries should be given considerably less information than they are",
+      "concede that the structural approach to bias has largely failed"
     ],
     answer: 0,
     explanation:
@@ -1115,16 +1118,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following is NOT implied by the passage?",
     options: [
-      "A judge cannot rule on admissibility while ignorant of the charge.",
-      "Expectation can change what a patient reports and what a physician notices.",
-      "The structural controls of a trial have entirely prevented wrongful conviction.",
+      "A judge cannot rule on admissibility while remaining entirely ignorant of the charge it concerns.",
+      "Expectation can change both what a patient reports and what a physician notices in an examination.",
+      "The structural controls of a trial have prevented wrongful conviction outright.",
       "The burden of proof assigns the cost of error to one side in advance."
     ],
     answer: 2,
     explanation:
-      "Key Concept: The concession says the opposite — 'identification evidence is contaminated by the confidence of the witness, juries convict on demeanour, and the structural controls have not prevented either'.\n" +
-      "Step-by-Step Solution: Options 1, 2 and 4 are all stated: the judge's necessary knowledge, the expectancy effects in medicine, and the allocation of the cost of error.\n" +
-      "Exam Trap: Option 3 is the over-claim a defender of the system might make. The passage defends the structure while explicitly acknowledging that it has not eliminated error — which is what makes its argument interesting.",
+      "Key Concept: The passage's claim is structural: the trial makes expectation expensive to act on rather than removing it. It nowhere claims the controls are sufficient, and an option asserting they are is the one to distrust.\n" +
+      "Step-by-Step Solution: That a judge cannot rule on admissibility while ignorant of the charge is the passage's own example of the limits of blinding. That expectation alters what a patient reports and what a physician notices is the medical half of the argument. That the burden of proof assigns the cost of error in advance is the account of how the trial prices expectation.\n" +
+      "Exam Trap: The claim that the controls have prevented wrongful conviction outright is the giveaway. The author's whole point is that the trial does not prevent expectation but prices it, and a design that priced it perfectly would make the burden of proof unnecessary.",
     evidence: "the structural controls have not prevented either",
     passage: PASSAGE_H
   };
@@ -1136,16 +1139,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following, if true, would most weaken the passage's claim about what makes a procedure reliable?",
     options: [
-      "Some blinded trials produce more reliable results than unblinded ones for reasons unrelated to expectation.",
-      "Procedures that separate the claim-maker from the assessor still produce systematically distorted judgements.",
-      "Medical research has produced treatments that were later withdrawn.",
-      "Juries are instructed to disregard evidence they have heard."
+      "Some blinded trials are more reliable than unblinded ones for reasons unrelated to expectation.",
+      "Procedures that separate the claim-maker from the assessor still produce distorted judgements.",
+      "Medical research has produced treatments that were later withdrawn from practice.",
+      "Juries are instructed to disregard evidence that they have already heard."
     ],
     answer: 1,
     explanation:
       "Key Concept: The closing claim is that reliability comes from separating 'the person who generates a claim from the person who assesses it'. That is offered as the general lesson.\n" +
       "Step-by-Step Solution: If procedures built on that separation still distort systematically, then separation is not what produces reliability, and the lesson drawn from medicine does not transfer.\n" +
-      "Exam Trap: Option 3 is a general fact about fallibility that any account of reliability can absorb. Option 4 is a weak control the passage would treat as consistent with its own argument.",
+      "Exam Trap: 'Juries are instructed to disregard evidence' is a general fact about fallibility that any account of reliability can absorb. Option 4 is a weak control the passage would treat as consistent with its own argument.",
     evidence: "the separation of the person who generates a claim from the person who assesses it",
     passage: PASSAGE_H
   };
@@ -1157,16 +1160,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Describing the structural controls as making expectations 'expensive to act on' rather than removing them implies that the author regards the trial's approach as",
     options: [
-      "a compromise that concedes defeat to bias",
-      "superior in kind, because it does not depend on ignorance",
+      "a compromise that quietly concedes defeat to bias in the courtroom",
+      "superior in kind, because it does not depend on anyone's ignorance",
       "effective only where the participants are unaware of their own interests",
-      "indistinguishable in practice from blinding"
+      "indistinguishable in practice from the blinding it replaces"
     ],
     answer: 1,
     explanation:
       "Key Concept: The sentence immediately after says it is 'a different and in some ways stronger achievement, because it survives the participants knowing exactly what they hope for'.\n" +
       "Step-by-Step Solution: A design that works while everyone knows their own stake is not defeated by the failure of ignorance. That is why the author calls it stronger rather than merely different.\n" +
-      "Exam Trap: Option 1 reverses the judgement of strength. Option 2 inverts the mechanism: dependence on ignorance is what the author says the trial's design avoids.",
+      "Exam Trap: 'superior in kind, because it does' reverses the judgement of strength. 'effective only where the participants are' inverts the mechanism: dependence on ignorance is what the author says the trial's design avoids.",
     evidence: "because it survives the participants knowing exactly what they hope for",
     passage: PASSAGE_H
   };
@@ -1211,16 +1214,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The primary purpose of the passage is to",
     options: [
-      "argue that photography should be judged by the same standards as painting",
+      "argue that photography should be judged by the same standards as painting is",
       "explain how the new medium enlarged the range of what could be looked at as art",
-      "trace the technical development of photographic processes",
-      "show that photographers deserve no credit for their choices"
+      "trace the technical development of photographic processes in the nineteenth century",
+      "show that photographers deserve no credit for the choices they make"
     ],
     answer: 1,
     explanation:
       "Key Concept: The passage's own formulation comes at the start of paragraph three — 'What actually changed is not the standard of achievement but the range of subjects.'\n" +
       "Step-by-Step Solution: The rest of the passage argues that attention to the ordinary became available as a category because the medium made such pictures cheap, and that a category exists once an audience can recognise work in it.\n" +
-      "Exam Trap: Option 1 is the defence the passage explicitly rejects as insufficient — it 'wins the argument by redescribing photography as painting'. Option 4 contradicts the fourth paragraph, which insists somebody had to see the kitchen.",
+      "Exam Trap: 'explain how the new medium enlarged' is the defence the passage explicitly rejects as insufficient — it 'wins the argument by redescribing photography as painting'. Option 4 contradicts the fourth paragraph, which insists somebody had to see the kitchen.",
     evidence: "What actually changed is not the standard of achievement but the range of subjects",
     passage: PASSAGE_I
   };
@@ -1241,7 +1244,7 @@
     explanation:
       "Key Concept: The next sentence says why: the defence 'wins the argument by redescribing photography as painting with a slower brush. It leaves the disturbing part untouched.'\n" +
       "Step-by-Step Solution: Correctness and relevance come apart here. Choice is genuinely part of the work, and establishing that says nothing about what photography changed, which is the question the passage wants answered.\n" +
-      "Exam Trap: Option 4 overshoots. The passage never asks for the defence to be dropped; it asks for something it does not supply. Option 2 is refuted by the word 'correct'.",
+      "Exam Trap: Option 4 overshoots. The passage never asks for the defence to be dropped; it asks for something it does not supply. 'sufficient for the medium's defenders but' is refuted by the word 'correct'.",
     evidence: "It leaves the disturbing part untouched",
     passage: PASSAGE_I
   };
@@ -1254,15 +1257,15 @@
     prompt: "The author mentions a kitchen at four in the afternoon in order to",
     options: [
       "identify the kind of subject that became available only with the medium",
-      "suggest that photographs are most valuable when they are domestic",
-      "prove that painters were indifferent to ordinary life",
-      "illustrate the technical advantages of a fast shutter"
+      "suggest that photographs are most valuable when their subject is domestic",
+      "prove that painters were indifferent to ordinary domestic life",
+      "illustrate the technical advantages of a fast shutter and wide aperture"
     ],
     answer: 0,
     explanation:
       "Key Concept: The phrase appears in a list of ordinary things and is followed by the statement that the category they occupy 'did not exist either' — 'They were not subjects that painters had overlooked.'\n" +
       "Step-by-Step Solution: The kitchen is an example of something previously outside the available aesthetic categories. The author chooses it because it is unremarkable, which is what makes the point about category rather than merit.\n" +
-      "Exam Trap: Option 3 is explicitly denied — the passage says painters had not overlooked these subjects, because there was no available way of attending to them that counted as art.",
+      "Exam Trap: 'illustrate the technical advantages of a' is explicitly denied — the passage says painters had not overlooked these subjects, because there was no available way of attending to them that counted as art.",
     evidence: "They were not subjects that painters had overlooked",
     passage: PASSAGE_I
   };
@@ -1275,15 +1278,15 @@
     prompt: "Which of the following is NOT stated or implied by the author?",
     options: [
       "A painting announces itself as something made in a way a photograph does not.",
-      "Timing and framing are decisions a photographer makes.",
-      "The audience for a new category arrives by way of the medium.",
-      "A category is created by the first work that belongs to it."
+      "Timing and framing are decisions that a photographer makes deliberately.",
+      "The audience for a new category arrives by way of the medium itself.",
+      "A category is created by the first work that can be said to belong to it."
     ],
     answer: 3,
     explanation:
-      "Key Concept: The opposite is stated outright: 'A category is not created by the first work that belongs to it. It is created by the audience that can recognise the work.'\n" +
-      "Step-by-Step Solution: Options 1, 2 and 3 are all direct restatements — the made-thing surface, the list of choices, and the arrival of the audience through the medium.\n" +
-      "Exam Trap: Option 4 is the intuition the passage is written to overturn, so it reads as safe. The passage's whole concern is that this intuition makes the medium look irrelevant.",
+      "Key Concept: The essay's claim is about how a category becomes available to an audience, not about which work founds it. The founding-work claim is a different and simpler thesis than the one argued.\n" +
+      "Step-by-Step Solution: That a painting announces itself as made in a way a photograph does not is the passage's opening contrast. That timing and framing are decisions a photographer makes is its answer to the mechanical-process objection. That the audience for a new category arrives by way of the medium is the closing claim.\n" +
+      "Exam Trap: The founding-work claim inverts the direction of the argument. The passage says the medium makes a kind of looking available and the category follows; an option that says a single work creates the category is the individual-genius reading the essay is written against.",
     evidence: "A category is not created by the first work that belongs to it",
     passage: PASSAGE_I
   };
@@ -1297,14 +1300,14 @@
     options: [
       "Photography was initially dismissed by critics as a mechanical process.",
       "Painters had been producing studies of domestic interiors for a century before photography.",
-      "Many photographers had formal training in painting.",
-      "Cheap cameras made photography available to far more people."
+      "Many of the first photographers had formal training in painting before they took up the camera.",
+      "Cheap cameras made photography available to far more people than before."
     ],
     answer: 1,
     explanation:
       "Key Concept: The claim is that photography did not merely add subjects painters had missed, because the category did not exist. That claim depends on the subjects having been outside the available categories.\n" +
       "Step-by-Step Solution: Domestic interiors as a recognised genre, a century old and admitted as art, would mean the category was there first, and the medium added a way of producing work within it rather than creating it.\n" +
-      "Exam Trap: Option 1 supports the passage's set-up — dismissal by critics is exactly the resistance it describes. Option 4 restates the 'made such pictures cheap' point, which is part of the author's own argument.",
+      "Exam Trap: 'Painters had been producing studies of' supports the passage's set-up — dismissal by critics is exactly the resistance it describes. Option 4 restates the 'made such pictures cheap' point, which is part of the author's own argument.",
     evidence: "They were not subjects that painters had overlooked",
     passage: PASSAGE_I
   };
@@ -1316,16 +1319,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The distinction between making someone 'a better observer' and making 'a kind of observation legible' implies that the author thinks the medium's importance lies in",
     options: [
-      "improving the eyesight of a generation",
-      "training photographers to notice more than painters did",
-      "giving existing perception a recognised form rather than sharpening it",
-      "removing the need for a trained hand altogether"
+      "improving the eyesight of an entire generation of viewers",
+      "training photographers to notice more than painters had ever noticed",
+      "making existing perception legible rather than sharpening it",
+      "removing the need for a trained hand altogether from the process"
     ],
     answer: 2,
     explanation:
       "Key Concept: The pair of sentences at the end does the work: 'The medium did not make anyone a better observer. It made a kind of observation legible.'\n" +
       "Step-by-Step Solution: Legibility is about recognition by others — the audience and the category. Improving perception is about the seer. The author keeps the second and claims the first, which is what lets him answer the objection about credit.\n" +
-      "Exam Trap: The first option takes 'better observer' literally as eyesight. Option 4 contradicts the passage, which insists somebody had to see the kitchen.",
+      "Exam Trap: 'improving the eyesight of an entire' takes 'better observer' literally as eyesight. Option 4 contradicts the passage, which insists somebody had to see the kitchen.",
     evidence: "The medium did not make anyone a better observer. It made a kind of observation legible.",
     passage: PASSAGE_I
   };
@@ -1337,16 +1340,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The author's attitude towards screening programmes is best described as",
     options: [
-      "opposed in principle, on the ground that their harms always exceed their benefits",
-      "methodological, insisting that a programme be judged on outcomes rather than on a test's accuracy",
-      "indifferent, since the decision is properly a matter for clinicians",
-      "enthusiastic, provided the test used is sufficiently accurate"
+      "opposed in principle to all screening, on the ground that the harms always exceed the benefits",
+      "methodological, insisting a programme be judged on outcomes, not on a test's accuracy",
+      "indifferent, since the decision is properly a matter for the clinician and the patient",
+      "enthusiastic, provided that the test used is sufficiently accurate"
     ],
     answer: 1,
     explanation:
       "Key Concept: The last paragraph opens 'What follows is procedural rather than sceptical', and the fourth paragraph refuses the anti-screening reading by name.\n" +
       "Step-by-Step Solution: The author's complaint is about the unit of evaluation. His proposal is to follow outcomes in the screened population, which is a demand about evidence rather than a verdict on screening.\n" +
-      "Exam Trap: Option 1 is precisely the reading the fourth paragraph blocks — targeted programmes 'command the consensus they do'. Option 4 repeats the substitution the passage attacks.",
+      "Exam Trap: 'methodological, insisting a programme be judged' is precisely the reading the fourth paragraph blocks — targeted programmes 'command the consensus they do'. Option 4 repeats the substitution the passage attacks.",
     evidence: "What follows is procedural rather than sceptical",
     passage: PASSAGE_J
   };
@@ -1358,16 +1361,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The observation that most positives describe people who are well implies that",
     options: [
-      "the test is badly designed and should be replaced",
-      "screening should be reserved for conditions that are easy to treat",
-      "sensitivity and specificity are unreliable measures of a test",
-      "a small prior probability reduces the information carried by a positive result"
+      "the test itself is badly designed and should be replaced by a better one",
+      "screening should be reserved for conditions that are easy to treat quickly",
+      "sensitivity and specificity are in themselves unreliable measures of a test's true value",
+      "a small prior probability sharply reduces the information carried by a positive result"
     ],
     answer: 3,
     explanation:
       "Key Concept: The passage says this is 'not a defect of the test' but 'what a small prior probability does to a large but finite accuracy'.\n" +
       "Step-by-Step Solution: Accuracy is a property of the test; what a positive result means depends on how many true cases were there to begin with. The same test in a rare condition yields mostly false positives, and no accuracy figure expresses that.\n" +
-      "Exam Trap: The first option, that the test is badly designed, is explicitly denied. The one calling the measures unreliable misreads the passage, which treats them as real but insufficient to settle a programme's value.",
+      "Exam Trap: 'the test itself is badly designed', that the test is badly designed, is explicitly denied. The one calling the measures unreliable misreads the passage, which treats them as real but insufficient to settle a programme's value.",
     evidence: "It is what a small prior probability does to a large but finite accuracy",
     passage: PASSAGE_J
   };
@@ -1379,16 +1382,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The author mentions the false reassurance of a negative result in order to",
     options: [
-      "list a harm borne by people who do not have the disease",
-      "warn that tests frequently produce incorrect negative results",
-      "argue that patients should be told less about their results",
-      "show that screening is more accurate for people with symptoms"
+      "list a harm borne by people who do not in fact have the disease",
+      "warn that tests frequently produce incorrect negative results in practice",
+      "argue that patients should be told considerably less about their results",
+      "show that screening is more accurate for people who already have symptoms"
     ],
     answer: 0,
     explanation:
       "Key Concept: The item appears inside a list introduced by 'The harms of a screen are borne by people who do not have the disease and are being investigated for it'.\n" +
       "Step-by-Step Solution: The list's function is to establish that a programme's costs fall on the well. False reassurance belongs to that set: it is a harm suffered by someone the programme told was fine.\n" +
-      "Exam Trap: Option 2 converts a category of harm into a claim about test failure, which the passage has already said is not the issue. Option 3 is a paternalistic recommendation the author never makes.",
+      "Exam Trap: 'argue that patients should be told' converts a category of harm into a claim about test failure, which the passage has already said is not the issue. 'show that screening is more accurate' is a paternalistic recommendation the author never makes.",
     evidence: "The harms of a screen are borne by people who do not have the disease",
     passage: PASSAGE_J
   };
@@ -1400,16 +1403,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following is NOT implied by the passage?",
     options: [
-      "Whether a disease would have mattered is relevant to a programme's value.",
+      "Whether a disease would have mattered at all is relevant to a programme's value.",
       "Targeted programmes in high-risk groups can be plainly worth bearing.",
       "Evidence sufficient to judge a programme is usually available when it is proposed.",
-      "The harms of a diagnostic test fall on people who have the disease."
+      "The harms of a diagnostic test fall on those who are actually found to have the disease."
     ],
     answer: 2,
     explanation:
-      "Key Concept: The final paragraph says the opposite — the evidence is 'expensive, slow and rarely available at the moment it is proposed', and the gap is where the test's accuracy figure does its work.\n" +
-      "Step-by-Step Solution: Options 1, 2 and 4 are all stated: overdiagnosis in the opening, the consensus for targeted programmes, and the contrast between the harms borne by the sick and the well.\n" +
-      "Exam Trap: Option 3 is what an administrator would like to be true, and the passage's closing argument is built on its being false.",
+      "Key Concept: The final paragraph says the opposite of the option: the evidence is 'expensive, slow and rarely available at the moment it is proposed', and the gap is where the test's accuracy figure does its work.\n" +
+      "Step-by-Step Solution: That whether a disease would have mattered is relevant to a programme's value is stated in the opening paragraph. That targeted programmes in high-risk groups can be worth bearing is the passage's own concession. That the harms of a diagnostic test fall on those who have the disease is stated directly, in contrast with the harms of a screen.\n" +
+      "Exam Trap: Availability of evidence is what an administrator would like to be true, and the essay's closing argument is built on its being false. Choose the option the passage contradicts, not the one it wishes were true.",
     evidence: "rarely available at the moment it is proposed",
     passage: PASSAGE_J
   };
@@ -1421,16 +1424,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following, if true, would most weaken the author's argument?",
     options: [
-      "Some screening programmes have been shown to reduce mortality in randomised trials.",
-      "Patients often overestimate the benefit of screening.",
-      "For the programmes in question, a test's sensitivity and specificity predict the programme's effect on mortality across populations.",
-      "The cost of a biopsy has fallen in recent years."
+      "Some screening programmes have been shown to reduce mortality in large randomised trials.",
+      "Patients often overestimate the benefit that screening offers them.",
+      "For the programmes in question, sensitivity and specificity predict mortality.",
+      "The cost of a biopsy has fallen sharply in recent years in most public systems."
     ],
     answer: 2,
     explanation:
       "Key Concept: The argument is that a test's accuracy cannot stand in for a programme's value, because prevalence and consequences intervene. If accuracy does predict the outcome, the substitution the author calls the whole of the argument is harmless.\n" +
       "Step-by-Step Solution: The claim is empirical about a relationship. Evidence that the relationship holds would leave the author with a verbal distinction and no consequence.\n" +
-      "Exam Trap: The first option only shows that some programmes work, which the passage grants — indeed its whole point is that this is the right question. It is an example of his method, not a counter to it.",
+      "Exam Trap: 'Some screening programmes have been shown' only shows that some programmes work, which the passage grants — indeed its whole point is that this is the right question. It is an example of his method, not a counter to it.",
     evidence: "Whether a programme saves lives is a property of the programme",
     passage: PASSAGE_J
   };
@@ -1442,16 +1445,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The remark that the number's 'work is to make the gap look closed' implies that the author regards the use of accuracy figures in policy debate as",
     options: [
-      "an honest summary of the available evidence",
-      "a technical necessity given the cost of trials",
-      "the only defensible basis for a public health decision",
+      "an honest summary of the evidence that is actually available",
+      "a technical necessity given the prohibitive cost of outcome trials",
+      "the only defensible basis for a public health decision of this kind",
       "a rhetorical substitute for evidence that does not yet exist"
     ],
     answer: 3,
     explanation:
       "Key Concept: 'The gap between proposing and knowing is where the number describing the test does its work, and the work is to make the gap look closed.'\n" +
       "Step-by-Step Solution: Work, here, is rhetorical function. The figure does not close the gap; it makes the gap appear closed, which is why the passage calls the substitution 'the whole of the argument'.\n" +
-      "Exam Trap: The first option is the defence the passage is written against. The one calling the figure a technical necessity mistakes a diagnosis of rhetoric for an endorsement of it.",
+      "Exam Trap: 'an honest summary of the evidence' is the defence the passage is written against. The one calling the figure a technical necessity mistakes a diagnosis of rhetoric for an endorsement of it.",
     evidence: "the work is to make the gap look closed",
     passage: PASSAGE_J
   };

@@ -220,6 +220,24 @@ const GROUP = 'Reading Comprehension — 12-Question Exam Blocks';
       check(tag + ': passage ' + (i + 1) + ' is 450–560 words', w >= 450 && w <= 560, w + ' words');
     });
 
+    // Length must not betray the answer. Before this was measured, a candidate who
+    // read nothing and clicked the longest option scored 73% on these blocks. If the
+    // key is the strictly longest option, the item is not testing comprehension.
+    items.forEach((q) => {
+      if (!q) return;
+      const lens = q.options.map((o) => String(o).length);
+      const others = lens.filter((_, i) => i !== q.answer);
+      check(q.id + ': the key is not the longest option',
+        lens[q.answer] <= Math.max.apply(null, others),
+        lens[q.answer] + ' vs ' + JSON.stringify(lens));
+    });
+    const blockLongest = items.filter((q) => {
+      const lens = q ? q.options.map((o) => String(o).length) : [];
+      return q && lens[q.answer] > Math.max.apply(null, lens.filter((_, i) => i !== q.answer));
+    }).length;
+    check(item.id + ': a blind longest-option strategy scores at or below chance',
+      blockLongest <= 3, blockLongest + ' of 12');
+
     // Each question is answerable and each key is a real option index.
     items.forEach((q) => {
       if (!q) return;
