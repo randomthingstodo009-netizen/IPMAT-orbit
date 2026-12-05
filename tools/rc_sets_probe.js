@@ -130,9 +130,9 @@ const GROUP = 'Reading Comprehension — 12-Question Exam Blocks';
   const shelf = groups.find((g) => g.group === GROUP) || { items: [] };
   check('the shelf carries at least one set', shelf.items.length >= 1, String(shelf.items.length));
 
-  // Advanced RC is a SECOND product, not more of the first: 4 passages of 4 at a
-  // harder reading load per mark. It sits directly under the exam blocks so the
-  // paper's own shape is still the first thing on the shelf.
+  // Advanced RC is a SECOND product, not more of the first. It uses the exam's
+  // own shape — two passages of six in 20 minutes — and pays for the harder
+  // reading load in the passages themselves, not in the question count.
   const adv = groups.find((g) => g.group === 'Advanced RC') || { items: [] };
   check('Advanced RC has its own shelf', !!groups.find((g) => g.group === 'Advanced RC'), names.join(' | '));
   check('Advanced RC sits directly below the exam blocks',
@@ -141,33 +141,46 @@ const GROUP = 'Reading Comprehension — 12-Question Exam Blocks';
   check('the two RC products are not merged into one shelf',
     shelf.items.every((i) => /^rc-set-/.test(i.id)) && adv.items.every((i) => /^adv-rc-/.test(i.id)),
     'ids crossed between shelves');
+  check('Advanced RC carries at least two sets', adv.items.length >= 2, String(adv.items.length));
 
   adv.items.forEach((item) => {
-    const ids = item.sections[0].questionIds;
-    check(item.id + ': 16 questions', ids.length === 16, String(ids.length));
+    const tag = item.id;
+    const ids = (item.sections && item.sections[0] && item.sections[0].questionIds) || [];
+    check(tag + ': 12 questions', ids.length === 12, String(ids.length));
+    check(tag + ': 20 minutes', item.durationMin === 20, String(item.durationMin));
+    check(tag + ': +4 / \u22121 marking', item.correct === 4 && item.negative === 1,
+      item.correct + '/' + item.negative);
+    check(tag + ': MCQ only', item.sections[0].qtype === 'mcq', item.sections[0].qtype);
+
     const items = ids.map((q) => DATA.bank[q]);
-    check(item.id + ': every question id resolves', items.every(Boolean),
+    check(tag + ': every question id resolves', items.every(Boolean),
       ids.filter((q) => !DATA.bank[q]).join(','));
+
+    // Two passages of six — the exam block shape, so a candidate can practise
+    // the pacing of the real section rather than a quarter-length drill.
     const byPassage = {};
     items.forEach((q) => { if (q) byPassage[q.passage] = (byPassage[q.passage] || 0) + 1; });
     const pas = Object.keys(byPassage);
-    check(item.id + ': four passages', pas.length === 4, String(pas.length));
-    check(item.id + ': four questions per passage',
-      pas.every((x) => byPassage[x] === 4), JSON.stringify(byPassage));
+    check(tag + ': exactly two passages', pas.length === 2, String(pas.length));
+    check(tag + ': six questions per passage',
+      pas.every((x) => byPassage[x] === 6), JSON.stringify(byPassage));
+
+    // Harder than the exam block, so the word count sits at the top of the band.
     pas.forEach((x, i) => {
       const w = x.split(/\s+/).length;
-      check(item.id + ': passage ' + (i + 1) + ' is 400-520 words', w >= 400 && w <= 520, w + ' words');
+      check(tag + ': passage ' + (i + 1) + ' is 450-560 words', w >= 450 && w <= 560, w + ' words');
     });
+
     const topics = items.map((q) => String(q && q.topic));
     ['Purpose', 'Inference', 'EXCEPT'].forEach((t) => {
-      check(item.id + ': covers ' + t, topics.some((x) => x.indexOf(t) >= 0), '');
+      check(tag + ': covers ' + t, topics.some((x) => x.indexOf(t) >= 0), '');
     });
-    check(item.id + ': covers weaken or tone',
+    check(tag + ': covers weaken or tone',
       topics.some((x) => /Weaken|Tone/.test(x)), '');
     const spread = [0, 1, 2, 3].map((i) => items.filter((q) => q && q.answer === i).length);
-    check(item.id + ': keys spread across A-D (no slot holds more than 6 of 16)',
-      Math.max.apply(null, spread) <= 6, JSON.stringify(spread));
-    check(item.id + ': every slot A-D is used at least twice',
+    check(tag + ': keys spread across A-D (no slot holds more than 4 of 12)',
+      Math.max.apply(null, spread) <= 4, JSON.stringify(spread));
+    check(tag + ': every slot A-D is used at least twice',
       spread.every((n) => n >= 2), JSON.stringify(spread));
     items.forEach((q) => {
       if (!q) return;
