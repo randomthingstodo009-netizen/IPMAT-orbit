@@ -15,10 +15,10 @@ REVISIONS = {
 # ---------------------------------------------------------------- rc41
 ('rc41', 0): dict(
     options=[
-        "yield measures are simply wrong and should be replaced by loss measures",
+"yield measures are simply wrong and should be replaced",
         "production is the only stage worth measuring and worth funding properly",
-        "losses after harvest go uncounted and unowned, so they lose out",
-        "farmers are chiefly responsible for the post-harvest losses in a chain",
+        "losses after harvest go uncounted and unowned, so nobody acts",
+        "farmers are chiefly responsible for post-harvest losses in the chain"
     ],
     answer=2,
     why=("The final paragraph states the conclusion and explicitly declines to say yields do not "
@@ -41,10 +41,10 @@ REVISIONS = {
 ),
 ('rc41', 2): dict(
     options=[
-        "wholesalers are dishonest about the produce that spoils in transit",
+"wholesalers are dishonest about produce that spoils in transit",
         "storage is expensive, so nobody is willing to pay for it in advance",
-        "nobody in the chain cares whether food is wasted or reaches a plate",
-        "measurement follows responsibility, so losses between vanish",
+        "nobody in the chain cares whether the food is wasted",
+        "measurement follows responsibility, so losses in between vanish"
     ],
     answer=3,
     why=("The preceding sentence describes a loss that 'falls between' the farmer, transporter, "
@@ -53,10 +53,10 @@ REVISIONS = {
 ),
 ('rc41', 3): dict(
     options=[
-        "measures the gap between grown and eaten, with a named owner",
+"measures the gap between grown and eaten food, with an owner",
         "criticises the staff of the government warehouses for the spoilage",
         "builds more warehouses without first measuring the losses involved",
-        "raises yields further, so that the total available outweighs the loss",
+        "raises yields further, so that the total available outweighs the loss"
     ],
     answer=0,
     why=("The passage's prescription is a statistic for the gap between what is grown and what is "
@@ -128,10 +128,10 @@ REVISIONS = {
 ),
 ('rc42', 4): dict(
     options=[
-        "procedures matter more than people in every institutional context",
+"procedures matter more than people in every institutional context",
         "committees cannot be improved and should be replaced by individuals",
         "the remedies are disappointing in appearance but necessary in fact",
-        "effective design is dull and structural, hence neglected",
+        "effective design is dull structural work, so it is often neglected"
     ],
     answer=3,
     why=("The pairing explains why the effective remedy loses out: it offers no opportunity to improve "

@@ -2,14 +2,10 @@
 #
 # The gate in assemble.py drops an id from this list only when the passage is
 # actually clean, and fails if a listed id has become clean, so this file can
-# only shrink. Repaired so far: rc01-rc08 (see revise_01_08.py).
+# only shrink. Repaired so far: rc01-rc48 (revise_01_08.py through revise_45_48.py).
 #
-# Remaining: 260 of 300 questions. A candidate who read nothing and clicked the
-# longest option scored 99% on the paper before rc01-rc08 were revised.
-rc45
-rc46
-rc47
-rc48
+# Remaining: 60 of 300 questions (rc49-rc60). A candidate who read nothing and
+# clicked the longest option scored 99% on the paper before any of this work.
 rc49
 rc50
 rc51

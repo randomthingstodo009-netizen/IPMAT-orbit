@@ -44,7 +44,7 @@ REVISIONS = {
     ),
     ('rc01', 1): dict(
         options=[
-            "a survey that is competent in method and naive about its starting point",
+            "a survey that is competent in its method and naive about the point it starts from",
             "the difficulty of counting fish reliably in a large, silty and heavily fished river",
             "a rare exception to a body of modern survey data that is otherwise reliable",
             "the claim that fish populations recover quickly once the fishing is regulated",
@@ -58,7 +58,7 @@ REVISIONS = {
     ('rc01', 2): dict(
         options=[
             "Estimating that the local elephant population has fallen by a specific percentage since then.",
-            "Establishing that elephants were once at the ford, with no estimate of the fall.",
+            "Establishing that elephants were once at the ford, and no estimate of the size of the fall.",
             "Dismissing the note as anecdote and excluding it from any quantitative analysis of decline.",
             "Replacing the district gazetteer with a modern survey of the same ford and its catchment.",
         ],
@@ -70,7 +70,7 @@ REVISIONS = {
     ),
     ('rc01', 3): dict(
         options=[
-            "sympathetic to its aims, critical of one habit of mind within it",
+            "sympathetic to its aims, critical of one particular habit of mind within it",
             "indifferent, since the argument applies equally to history and to biology as disciplines",
             "confident that the discipline has already corrected the error described here",
             "contemptuous of the methods that professional ecology has settled into",
@@ -85,7 +85,7 @@ REVISIONS = {
         options=[
             "The records cannot support any conclusion at all, since they measure revenue rather than the trees themselves.",
             "The forest genuinely became more productive after 1930, so later figures can be trusted.",
-            "Something changed in the 1930s, in the forest or in its reporting, and worth pursuing.",
+            "Something changed in the 1930s, in the forest or in how it was reported, and worth pursuing.",
             "The pre-1930 records should be discarded altogether and replaced with a modern forest survey.",
         ],
         answer=2,
@@ -162,7 +162,7 @@ REVISIONS = {
         options=[
             "Culture and shared values matter far more than formal structure in determining performance.",
             "Adding more indicators is the most reliable way to prevent any single measure being gamed.",
-            "Because gaming is structural, the remedy is authority to override, not more metrics.",
+            "Because gaming is structural, the remedy is the authority to override, and not more metrics.",
             "Organisations should abandon performance metrics altogether and rely on professional judgment.",
         ],
         answer=2,

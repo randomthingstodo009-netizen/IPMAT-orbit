@@ -17,7 +17,7 @@ REVISIONS = {
 ('rc09', 0): dict(
     options=[
         "newspapers were substantially better before the internet arrived on the scene at all",
-        "the trouble with attention-funded media is measurement",
+        "the trouble with attention-funded media is the measurement",
         "paywalls are the solution to the decline in news quality",
         "readers are unable to judge the quality of what they read",
     ],
@@ -31,7 +31,7 @@ REVISIONS = {
     options=[
         "prices kept poorer readers out of the room, and that improved the quality",
         "newspapers were free to ignore what their advertisers wanted them to print",
-        "payment tied editorial judgement to something other than raw volume",
+        "payment tied editorial judgement to something other than raw volume alone",
         "advertisers subsidised serious journalism, which readers would not pay for",
     ],
     answer=2,
@@ -44,7 +44,7 @@ REVISIONS = {
 ('rc09', 2): dict(
     options=[
         "it proves that the old arrangement was superior in almost every important respect",
-        "it accepts that distortions are unavoidable and moves the question",
+        "it accepts that distortions are unavoidable, and it moves the question",
         "it shows that readers reliably punish manipulation when they see it",
         "it admits that good quality always attracts attention in the long run",
     ],
@@ -86,7 +86,7 @@ REVISIONS = {
     options=[
         "whether narrow tests should be replaced with broader and more generous ones",
         "how the pressure that testing places on teachers might best be reduced",
-        "who can verify a claim of learning, and at what cost to the system",
+        "who can verify a claim of learning, and at what cost to the wider system",
         "whether external assessment should be abandoned altogether in schools",
     ],
     answer=2,
@@ -97,8 +97,8 @@ REVISIONS = {
 ),
 ('rc10', 1): dict(
     options=[
-        "specifications of this kind simply cannot be written for arts subjects at all",
-        "the curriculum follows from what the test asks, so a new test changes it",
+        "specifications of this kind simply cannot be written for arts subjects at all, ever",
+        "the curriculum follows from what the test asks, so a new test changes the teaching",
         "tests are more important to a school than the teaching that comes before them",
         "tests should specify in detail exactly what every teacher is required to cover",
     ],
@@ -139,7 +139,7 @@ REVISIONS = {
         "hostile, treating the alternative as a excuse for avoiding scrutiny",
         "evasive, since the passage never says what it thinks the alternative is",
         "enthusiastic, treating breadth as the remedy for narrow measurement",
-        "even-handed, setting its defect beside the narrow test's defect",
+        "even-handed, setting its own defect beside the narrow test's defect",
     ],
     answer=3,
     why=("The passage deliberately calls the trouble symmetrical, refusing to let either "
@@ -167,7 +167,7 @@ REVISIONS = {
         "argue that screening should be offered only to the seriously ill",
         "show that screening programmes are always harmful on balance",
         "prove that the tests used in screening ought to be more accurate",
-        "rebut the claim that a serious disease justifies the harms",
+        "rebut the view that serious disease alone justifies the harms",
     ],
     answer=3,
     why=("The paragraph's target is the advocate's move that harms are acceptable when the "
@@ -192,7 +192,7 @@ REVISIONS = {
     options=[
         "whether the particular test that was used is an accurate one for this disease",
         "whether the patients who were screened were satisfied with the programme overall",
-        "whether the age at death in the screened group actually changed",
+        "whether the age at death in the screened group actually changed for the better",
         "whether the particular disease being screened for is a serious one or not",
     ],
     answer=2,
@@ -221,7 +221,7 @@ REVISIONS = {
         "streets should be treated as a commons rather than as a piece of infrastructure",
         "congestion charging is an unfair way of allocating scarce road space",
         "planners produce reports too quickly for anyone to argue with them",
-        "the vocabulary of a debate settles it before any evidence arrives",
+        "the vocabulary of a debate settles the question before any evidence arrives",
     ],
     answer=3,
     why=("The last paragraph makes the point directly and the earlier ones build to it: the "

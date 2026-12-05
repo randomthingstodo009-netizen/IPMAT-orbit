@@ -41,9 +41,9 @@ REVISIONS = {
 ('rc37', 2): dict(
     options=[
         "it was not recorded anywhere in the reporter's notebook at the time",
-        "it was obtained too quickly, before the reporter had time to check",
+        "it was obtained quickly, before the reporter could check it",
         "the source who provided it turns out to be unreliable on other things",
-        "the method guaranteed the answer, so it tests nothing",
+        "the method guaranteed the answer it got, so it tests nothing",
     ],
     answer=3,
     why=("The point follows the description of a reporter choosing a source to confirm rather than to "
@@ -52,7 +52,7 @@ REVISIONS = {
 ),
 ('rc37', 3): dict(
     options=[
-        "disclose that the account rests on one interested source",
+        "disclose that the whole account rests on a single interested source",
         "publish it, because the witness was present and saw what happened",
         "obtain a second source who agrees with the first witness's account",
         "remove all of the quotations and report the dispute only in the abstract",
@@ -65,9 +65,9 @@ REVISIONS = {
 ('rc37', 4): dict(
     options=[
         "detached to the point of having no view about the practice at all",
-        "wholly approving of the way interviews are conducted and edited",
-        "critical of a method's claims, not of the people using it",
-        "accusatory, charging reporters with dishonesty about their sources",
+        "wholly approving of how interviews are conducted and edited",
+        "critical of a method's claims, not of the people who use them",
+        "accusatory, charging reporters with dishonesty in their sources",
     ],
     answer=2,
     why=("The failures are attributed to time pressure and to an unstated method, and the author offers "
@@ -241,10 +241,10 @@ REVISIONS = {
 ),
 ('rc40', 3): dict(
     options=[
-        "curatorial: higher execution standards, a rarer first encounter",
+"curatorial: higher standards of execution and a rarer first encounter.",
         "exactly what a nineteenth-century student would have done to learn a work",
         "harmful, because it prevents the student from developing any originality",
-        "evidence that recordings have replaced teachers in musical education",
+        "evidence that recordings have replaced teachers in musical education"
     ],
     answer=0,
     why=("The passage states both halves: the standards of execution available to a student listening to "

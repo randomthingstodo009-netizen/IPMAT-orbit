@@ -26,7 +26,7 @@
     "type": "inference",
     "q": "The author's remark that the modern literature describes a river as having had a stable fishery 'since 1978' is best read as an illustration of",
     "options": [
-     "a survey that is competent in method and naive about its starting point",
+     "a survey that is competent in its method and naive about the point it starts from",
      "the difficulty of counting fish reliably in a large, silty and heavily fished river",
      "the claim that fish populations recover quickly once the fishing is regulated",
      "a rare exception to a body of modern survey data that is otherwise reliable"
@@ -40,7 +40,7 @@
     "options": [
      "Dismissing the note as anecdote and excluding it from any quantitative analysis of decline.",
      "Estimating that the local elephant population has fallen by a specific percentage since then.",
-     "Establishing that elephants were once at the ford, with no estimate of the fall.",
+     "Establishing that elephants were once at the ford, and no estimate of the size of the fall.",
      "Replacing the district gazetteer with a modern survey of the same ford and its catchment."
     ],
     "answer": 2,
@@ -50,7 +50,7 @@
     "type": "tone",
     "q": "The author's attitude towards professional ecology can best be described as",
     "options": [
-     "sympathetic to its aims, critical of one habit of mind within it",
+     "sympathetic to its aims, critical of one particular habit of mind within it",
      "confident that the discipline has already corrected the error described here",
      "contemptuous of the methods that professional ecology has settled into",
      "indifferent, since the argument applies equally to history and to biology as disciplines"
@@ -64,7 +64,7 @@
     "options": [
      "The forest genuinely became more productive after 1930, so later figures can be trusted.",
      "The records cannot support any conclusion at all, since they measure revenue rather than the trees themselves.",
-     "Something changed in the 1930s, in the forest or in its reporting, and worth pursuing.",
+     "Something changed in the 1930s, in the forest or in how it was reported, and worth pursuing.",
      "The pre-1930 records should be discarded altogether and replaced with a modern forest survey."
     ],
     "answer": 2,
@@ -162,7 +162,7 @@
     "options": [
      "Organisations should abandon performance metrics altogether and rely on professional judgment.",
      "Adding more indicators is the most reliable way to prevent any single measure being gamed.",
-     "Because gaming is structural, the remedy is authority to override, not more metrics.",
+     "Because gaming is structural, the remedy is the authority to override, and not more metrics.",
      "Culture and shared values matter far more than formal structure in determining performance."
     ],
     "answer": 2,
@@ -601,7 +601,7 @@
     "q": "The passage's central claim is that",
     "options": [
      "newspapers were substantially better before the internet arrived on the scene at all",
-     "the trouble with attention-funded media is measurement",
+     "the trouble with attention-funded media is the measurement",
      "paywalls are the solution to the decline in news quality",
      "readers are unable to judge the quality of what they read"
     ],
@@ -614,7 +614,7 @@
     "options": [
      "advertisers subsidised serious journalism, which readers would not pay for",
      "newspapers were free to ignore what their advertisers wanted them to print",
-     "payment tied editorial judgement to something other than raw volume",
+     "payment tied editorial judgement to something other than raw volume alone",
      "prices kept poorer readers out of the room, and that improved the quality"
     ],
     "answer": 2,
@@ -625,7 +625,7 @@
     "q": "The author says the third defence 'concedes the argument'. This is because it",
     "options": [
      "it proves that the old arrangement was superior in almost every important respect",
-     "it accepts that distortions are unavoidable and moves the question",
+     "it accepts that distortions are unavoidable, and it moves the question",
      "it shows that readers reliably punish manipulation when they see it",
      "it admits that good quality always attracts attention in the long run"
     ],
@@ -676,7 +676,7 @@
     "options": [
      "how the pressure that testing places on teachers might best be reduced",
      "whether external assessment should be abandoned altogether in schools",
-     "who can verify a claim of learning, and at what cost to the system",
+     "who can verify a claim of learning, and at what cost to the wider system",
      "whether narrow tests should be replaced with broader and more generous ones"
     ],
     "answer": 2,
@@ -687,9 +687,9 @@
     "q": "'A test is a specification' implies that",
     "options": [
      "tests should specify in detail exactly what every teacher is required to cover",
-     "the curriculum follows from what the test asks, so a new test changes it",
+     "the curriculum follows from what the test asks, so a new test changes the teaching",
      "tests are more important to a school than the teaching that comes before them",
-     "specifications of this kind simply cannot be written for arts subjects at all"
+     "specifications of this kind simply cannot be written for arts subjects at all, ever"
     ],
     "answer": 1,
     "why": "The passage says the curriculum is an inference from the specification, which is a claim about the direction of influence rather than a prescription for detailed syllabi. The answer states that direction. The others either deny the possibility, rank test above teaching, or convert an inference into a mandate."
@@ -725,7 +725,7 @@
      "hostile, treating the alternative as a excuse for avoiding scrutiny",
      "enthusiastic, treating breadth as the remedy for narrow measurement",
      "evasive, since the passage never says what it thinks the alternative is",
-     "even-handed, setting its defect beside the narrow test's defect"
+     "even-handed, setting its own defect beside the narrow test's defect"
     ],
     "answer": 3,
     "why": "The passage deliberately calls the trouble symmetrical, refusing to let either failure settle the question, and it specifies what the broad alternative is before criticising it. The answer names that balance. Hostility, evasion and enthusiasm each misdescribe a paragraph that weighs two defects against each other."
@@ -762,7 +762,7 @@
      "prove that the tests used in screening ought to be more accurate",
      "argue that screening should be offered only to the seriously ill",
      "show that screening programmes are always harmful on balance",
-     "rebut the claim that a serious disease justifies the harms"
+     "rebut the view that serious disease alone justifies the harms"
     ],
     "answer": 3,
     "why": "The paragraph's target is the advocate's move that harms are acceptable when the disease is serious, and the rebuttal is that seriousness raises the harm side too. The answer states that rebuttal. The others draw conclusions the paragraph does not, and two of them are stronger than anything the passage claims."
@@ -785,7 +785,7 @@
     "options": [
      "whether the particular test that was used is an accurate one for this disease",
      "whether the patients who were screened were satisfied with the programme overall",
-     "whether the age at death in the screened group actually changed",
+     "whether the age at death in the screened group actually changed for the better",
      "whether the particular disease being screened for is a serious one or not"
     ],
     "answer": 2,
@@ -823,7 +823,7 @@
      "congestion charging is an unfair way of allocating scarce road space",
      "streets should be treated as a commons rather than as a piece of infrastructure",
      "planners produce reports too quickly for anyone to argue with them",
-     "the vocabulary of a debate settles it before any evidence arrives"
+     "the vocabulary of a debate settles the question before any evidence arrives"
     ],
     "answer": 3,
     "why": "The last paragraph makes the point directly and the earlier ones build to it: the vocabulary chosen for the argument often settles it before the evidence arrives. The answer states that. The passage declines to choose between the two framings, noting an advantage to each, so it does not recommend the commons as a policy."
@@ -942,8 +942,8 @@
     "q": "The phrase 'an invitation to it' at the close is",
     "options": [
      "a neutral description of how judgments are normally written and reasoned",
-     "a straightforward endorsement of judges making policy in the hard cases",
-     "an ironic charge that concealment enables the very thing it denies",
+     "a straightforward endorsement of judges making policy in the difficult cases",
+     "an ironic charge that concealment enables the very thing it denies itself",
      "a welcoming remark, treating judicial legislation as harmless in practice"
     ],
     "answer": 2,
@@ -968,8 +968,8 @@
     "options": [
      "the failure of the new seed varieties in the districts without assured water",
      "the need for land reform, which the programme never seriously attempted",
-     "the superiority of traditional farming over the new package of inputs",
-     "how a conditional success came to be read as a general one"
+     "how a conditional success came to be read as though it were general",
+     "how a conditional success came to be read as a general one, in the end"
     ],
     "answer": 3,
     "why": "The final paragraph states this explicitly, and the author praises the varieties' contribution to food supply, ruling out the first and third options. Land reform is called 'true and unhelpful' and is a correction, not the lesson drawn."
@@ -1234,7 +1234,7 @@
     "type": "tone",
     "q": "The phrase 'the worst kind of accuracy' is",
     "options": [
-     "an ironic criticism of a measure that is correct and irrelevant",
+     "an ironic criticism of a measure that is correct but entirely irrelevant",
      "a defence of employment statistics mounted against their many critics",
      "a technical term borrowed from the economics of measurement and its methods",
      "praise for careful and honest statistical work by the agencies producing it"
@@ -1284,7 +1284,7 @@
     "type": "inference",
     "q": "The burden the reframing places on claimant communities is that",
     "options": [
-     "they may be made to perform a continuity their community has abandoned",
+     "they may be made to perform a continuity that their community abandoned",
      "they must first prove ownership of the objects in a court of law in the country",
      "they must pay for the packing, insurance and transport of the objects themselves",
      "they must agree to lend the objects back to the museums on request in future"
@@ -1336,7 +1336,7 @@
     "options": [
      "randomised trials are too unreliable to guide treatment in practice",
      "trials should routinely include patients with several conditions at once",
-     "the answer is candour about exclusions, in trial and in clinic",
+     "the answer is candour about exclusions, in the trial and in the clinic",
      "subgroup analysis should be abandoned as a method of examining results"
     ],
     "answer": 2,
@@ -1384,8 +1384,8 @@
     "options": [
      "contemptuous of clinicians who rely on their own accumulated experience",
      "indifferent to how clinicians apply trial results in front of patients",
-     "convinced that clinicians cannot be helped to read the evidence better",
-     "expectant rather than accusatory: the fix is a habit of attention"
+     "convinced that clinicians cannot be helped to read evidence better",
+     "expectant rather than accusatory: the remedy is a habit of attention"
     ],
     "answer": 3,
     "why": "The remedy offered — treating the exclusion as a question rather than a formality — is a practical habit, and the passage praises the care it produces. There is no charge of bad faith anywhere in the discussion of the clinician's experience."
@@ -1423,7 +1423,7 @@
      "the usage changes first, and the entry records rather than authorises it",
      "lexicographers are slow to notice and to record changes in usage as they occur",
      "dictionaries ought to be revised and reissued far more often than they are now",
-     "the public misunderstands what lexicographers actually do all day in their work"
+     "the public misunderstands what lexicographers actually do all day"
     ],
     "answer": 0,
     "why": "The sentence is the punchline of the paragraph's claim that the entry changes once usage has become common enough. It describes the direction of causation — the dictionary follows usage — not the speed of the editors who compile it."
@@ -1459,7 +1459,7 @@
      "dismissing the prescriptivists as merely irritating and nothing more than that",
      "agreeing with the prescriptivists completely and without any real reserve",
      "refusing to take any position at all on the question of usage raised here",
-     "conceding personal irritation while granting the argument real force"
+     "dismissing the prescriptivists as merely irritating and nothing beyond that"
     ],
     "answer": 3,
     "why": "The concessive clause concedes temperament while the main clause grants the opposing argument's merit: the prescriptivist may be defending a person's access to an institution. It is the same even-handedness that structures the whole passage."
@@ -1482,10 +1482,10 @@
     "type": "main-idea",
     "q": "The passage's central claim is that a city's water problem is best understood as",
     "options": [
-     "a failure of pipeline maintenance and of leakage control in the city",
+     "a failure of pipeline maintenance and of leakage in the city",
      "a question of consumer pricing and of managing demand across the city",
      "an unavoidable consequence of the pace of urban growth in most cities",
-     "a shared pool that others outside the city are also drawing on"
+     "a failure of pipeline maintenance and of leakage across the city"
     ],
     "answer": 3,
     "why": "The first paragraph establishes the shared aquifer and the last concludes that an institution confined to one side of an administrative line cannot solve a problem defined by that line. Leakage and tariffs appear as examples of measures that miss the decisive quantity, not as the diagnosis."
@@ -1532,7 +1532,7 @@
     "options": [
      "superstitious, treating a redrawn boundary as a kind of magic",
      "hostile to the districts and to the water authority alike",
-     "measured: suggestive evidence, and a point about fit",
+     "measured: the evidence is suggestive, and the point stands",
      "certain that boundary reform solves the problem completely"
     ],
     "answer": 2,
@@ -1741,7 +1741,7 @@
     "options": [
      "specific future individuals will be harmed by the clearance.",
      "future people do not exist yet and so cannot be wronged at all",
-     "it forecloses options, whoever the later people are",
+     "it forecloses options, whoever the later people happen to be",
      "the forest has economic value that outweighs the clearance."
     ],
     "answer": 2,
@@ -1790,7 +1790,7 @@
     "q": "The author notes that a fabrication and a premature publication are 'different offences' responding to 'the same pressure' in order to show that",
     "options": [
      "both offences are equally serious and deserve equal penalties in every case",
-     "a range of wrongdoing points to an incentive, not to character",
+     "a range of wrongdoing points to an incentive, not to personal character",
      "premature publication is not really a problem for the field as a whole",
      "fabrication of a figure is in fact extremely rare across the whole field"
     ],
@@ -1866,7 +1866,7 @@
      "the network grows faster because the price is set at a single average",
      "every customer pays exactly what their own connection cost to build",
      "sparse-area customers end up paying considerably more than they should",
-     "dense-area users subsidise the connections still outstanding"
+     "dense-area users subsidise exactly the connections still outstanding"
     ],
     "answer": 3,
     "why": "The passage says dense customers overpay and sparse customers underpay, and that the difference 'subsidises exactly the connection that is least likely to be built'. The first option reverses the direction of the subsidy."
@@ -2049,7 +2049,7 @@
     "options": [
      "bitter about policymakers and their indifference to the evidence",
      "dismissive of what evaluation can tell anyone about anything",
-     "double-edged: smaller than wanted, larger than admitted",
+     "double-edged: smaller than policymakers want, larger than admitted",
      "wholly celebratory, treating the method as entirely beyond criticism"
     ],
     "answer": 2,
@@ -2147,10 +2147,10 @@
     "type": "main-idea",
     "q": "The passage's central claim is that the early-versus-late debate should be replaced by",
     "options": [
-     "greater technical expertise among the lawmakers who draft the rules",
-     "a presumption in favour of waiting until the harms are demonstrated",
+     "greater expertise among the lawmakers who draft the rules",
+     "a presumption in favour of waiting until the harms are shown",
      "a ban on regulating new technologies until the evidence is complete",
-     "a question about which instrument has errors we can undo"
+     "a question about which instrument's errors we are able to undo"
     ],
     "answer": 3,
     "why": "The final paragraph states the replacement question — if we are wrong in either direction, how much of the error can we undo? — and its rationale, that it is answerable by people who do not have to predict the future. The passage favours neither timing."
@@ -2384,7 +2384,7 @@
      "migrants rarely return to the village where the house was built",
      "it is usually built badly and needs constant and costly repair",
      "it cannot be sold and therefore locks the household's capital in place",
-     "it employs builders, then generates nothing further"
+     "it employs builders during construction, then generates nothing"
     ],
     "answer": 3,
     "why": "The passage says a house 'employs builders and then stops'. The objection is to the absence of any continuing return once construction ends, not to the quality of the building or to whether the family returns to live in it."
@@ -2458,7 +2458,7 @@
      "architects and conservators disagree about the reading of history",
      "stone buildings are more authentic than timber-framed ones are",
      "conservation practice is inconsistent and applies no rule at all",
-     "two strong intuitions cannot both come from one principle"
+     "two strong intuitions cannot both come from one single principle"
     ],
     "answer": 3,
     "why": "The passage says 'The two intuitions are strong and they cannot both be derived from a single principle'. The point is about the limits of principle, not about materials, inconsistency or a dispute between professions."
@@ -2481,7 +2481,7 @@
     "options": [
      "It costs far more than the building is worth in any case.",
      "It uses modern materials rather than the stone of the original.",
-     "It is not reversible, and it hides new work as old",
+     "It is not reversible, and it disguises the new work as old.",
      "It does not preserve the design of the original façade at all."
     ],
     "answer": 2,
@@ -2528,9 +2528,9 @@
     "type": "inference",
     "q": "The two seasons with identical rainfall are used to show that",
     "options": [
-     "rainfall totals are too unreliably measured across the districts to use",
+     "rainfall totals are too unreliably measured across the districts",
      "an aggregate figure hides the difference that decides the outcome",
-     "floods are more damaging to a standing crop than a long drought would be",
+     "floods damage a standing crop far more than a long drought would",
      "farmers cannot plan at all when the season's total rainfall is uncertain"
     ],
     "answer": 1,
@@ -2689,9 +2689,9 @@
     "q": "A confirmation 'that could not have come out otherwise' is worthless because",
     "options": [
      "the source who provided it turns out to be unreliable on other things",
-     "it was obtained too quickly, before the reporter had time to check",
+     "it was obtained quickly, before the reporter could check it",
      "it was not recorded anywhere in the reporter's notebook at the time",
-     "the method guaranteed the answer, so it tests nothing"
+     "the method guaranteed the answer it got, so it tests nothing"
     ],
     "answer": 3,
     "why": "The point follows the description of a reporter choosing a source to confirm rather than to challenge the story. A test that could not have failed is not an independent check, whatever the reliability of the individual source."
@@ -2700,7 +2700,7 @@
     "type": "application",
     "q": "A reporter's story on a dispute rests on one witness who was a party to it. Which of the passage's recommendations applies?",
     "options": [
-     "disclose that the account rests on one interested source",
+     "disclose that the whole account rests on a single interested source",
      "publish it, because the witness was present and saw what happened",
      "remove all of the quotations and report the dispute only in the abstract",
      "obtain a second source who agrees with the first witness's account"
@@ -2712,9 +2712,9 @@
     "type": "tone",
     "q": "The author's attitude to journalists is",
     "options": [
-     "accusatory, charging reporters with dishonesty about their sources",
-     "wholly approving of the way interviews are conducted and edited",
-     "critical of a method's claims, not of the people using it",
+     "accusatory, charging reporters with dishonesty in their sources",
+     "wholly approving of how interviews are conducted and edited",
+     "critical of a method's claims, not of the people who use them",
      "detached to the point of having no view about the practice at all"
     ],
     "answer": 2,
@@ -2920,7 +2920,7 @@
     "type": "application",
     "q": "A student learns a concerto by listening repeatedly to three recordings before performing it. Following the passage, this is",
     "options": [
-     "curatorial: higher execution standards, a rarer first encounter",
+     "curatorial: higher standards of execution and a rarer first encounter.",
      "harmful, because it prevents the student from developing any originality",
      "exactly what a nineteenth-century student would have done to learn a work",
      "evidence that recordings have replaced teachers in musical education"
@@ -2958,9 +2958,9 @@
     "type": "main-idea",
     "q": "The passage's central argument is that",
     "options": [
-     "yield measures are simply wrong and should be replaced by loss measures",
-     "losses after harvest go uncounted and unowned, so they lose out",
-     "farmers are chiefly responsible for the post-harvest losses in a chain",
+     "yield measures are simply wrong and should be replaced",
+     "losses after harvest go uncounted and unowned, so nobody acts",
+     "farmers are chiefly responsible for post-harvest losses in the chain",
      "production is the only stage worth measuring and worth funding properly"
     ],
     "answer": 1,
@@ -2983,9 +2983,9 @@
     "q": "'Where a loss has no owner, it has no measurement' suggests that",
     "options": [
      "storage is expensive, so nobody is willing to pay for it in advance",
-     "nobody in the chain cares whether food is wasted or reaches a plate",
-     "wholesalers are dishonest about the produce that spoils in transit",
-     "measurement follows responsibility, so losses between vanish"
+     "nobody in the chain cares whether the food is wasted",
+     "wholesalers are dishonest about produce that spoils in transit",
+     "measurement follows responsibility, so losses in between vanish"
     ],
     "answer": 3,
     "why": "The preceding sentence describes a loss that 'falls between' the farmer, transporter, wholesaler and retailer, each of whom can plausibly call it somebody else's. The claim links accountability to record-keeping, not to dishonesty or indifference."
@@ -2994,7 +2994,7 @@
     "type": "application",
     "q": "A state reports record grain production alongside reports of spoilage in government warehouses. Applying the passage, the analysis most likely to change policy is one that",
     "options": [
-     "measures the gap between grown and eaten, with a named owner",
+     "measures the gap between grown and eaten food, with an owner",
      "raises yields further, so that the total available outweighs the loss",
      "builds more warehouses without first measuring the losses involved",
      "criticises the staff of the government warehouses for the spoilage"
@@ -3083,7 +3083,7 @@
      "the remedies are disappointing in appearance but necessary in fact",
      "committees cannot be improved and should be replaced by individuals",
      "procedures matter more than people in every institutional context",
-     "effective design is dull and structural, hence neglected"
+     "effective design is dull structural work, so it is often neglected"
     ],
     "answer": 3,
     "why": "The pairing explains why the effective remedy loses out: it offers no opportunity to improve persons, so it is unglamorous and easy to skip. That is an observation about attractiveness, not regret or a universal claim about procedures."
@@ -3253,61 +3253,61 @@
     "type": "main-idea",
     "q": "The passage argues that the history of science is better understood by attending to",
     "options": [
-     "the quality of theoretical debate.",
-     "the genius of individual scientists.",
-     "how instruments determine which questions are well formed and therefore what can be argued.",
-     "the publication record of a period."
+     "the publication record of a period and its citation patterns",
+     "the quality of theoretical debate between the leading figures",
+     "how instruments fix what can be asked and therefore argued",
+     "the genius of the individual scientists and their insight"
     ],
     "answer": 2,
-    "why": "The second paragraph states the mechanism and the fourth says this 'relocates the explanation of change'. The passage explicitly warns against the language of genius."
+    "why": "The second paragraph states the mechanism — resolution determines which questions are well formed — and the fourth says this 'relocates the explanation of change'. The passage explicitly warns against the language of genius, so that option is what it rejects."
    },
    {
     "type": "inference",
     "q": "The telescope example is used to show that",
     "options": [
-     "Copernicus was right.",
-     "optics was the leading science.",
-     "instruments confirm existing theories.",
-     "an instrument can make observations available that then determine what a field argues about."
+     "Copernicus turned out to be right about the arrangement of the heavens",
+     "instruments mainly confirm the theories that already exist",
+     "optics was the leading science of the century that followed it",
+     "an instrument can make available what a field then argues about"
     ],
     "answer": 3,
-    "why": "The passage says the telescope 'did not merely confirm a cosmology' and that availability 'determined what the following century argued about'. Option 3 is the view being corrected."
+    "why": "The passage says the telescope 'did not merely confirm a cosmology' and that the availability of those observations 'determined what the following century argued about'. The third option is precisely the view the example is introduced to correct."
    },
    {
     "type": "inference",
     "q": "A generation that appears to have 'missed an obvious point' may have been 'early' because",
     "options": [
-     "the point could not be stated in the vocabulary and at the resolution their instruments supplied.",
-     "the point was not yet true.",
-     "they lacked the intelligence to see it.",
-     "they were not interested in the question."
+     "the point could not be framed in their instruments vocabulary",
+     "they were not interested in the question and had no reason to ask",
+     "the point they are accused of missing was not yet true of the world",
+     "they lacked the intelligence to see a point obvious to others"
     ],
     "answer": 0,
-    "why": "The preceding sentence makes exactly this claim about questions that cannot be posed in the vocabulary an instrument supplies."
+    "why": "The preceding sentence makes exactly this claim: a question cannot be posed in the vocabulary the instrument supplies. The passage's point is about the conditions of statement, not about the intelligence or interests of the people involved."
    },
    {
     "type": "application",
     "q": "A field argues for decades without resolution, then a new imaging technique is introduced and the dispute is settled in three years. Following the passage, this suggests",
     "options": [
-     "the new technique was biased.",
-     "the dispute was not really about evidence.",
-     "the dispute was unresolvable with the evidence then available, and the instrument changed what could be tested.",
-     "the earlier scientists were incompetent."
+     "the dispute was never really about evidence but about prestige",
+     "the earlier scientists were incompetent at designing experiments",
+     "the dispute could not be settled until the instrument changed",
+     "the new technique was biased towards the answer that it produced"
     ],
     "answer": 2,
-    "why": "The passage's point is that a field with 'excellent minds and poor instruments will produce elegant arguments that cannot be settled'. Option 4 is the reading the passage attributes to historians who read only the arguments."
+    "why": "The passage's point is that a field with 'excellent minds and poor instruments will produce elegant arguments that cannot be settled'. The last option is the reading the passage attributes to historians who read only the published arguments."
    },
    {
     "type": "tone",
     "q": "The closing remark about genius is",
     "options": [
-     "dismissive of all individual achievement.",
-     "deflationary, treating genius-talk as descriptive of outcomes rather than explanatory.",
-     "uncertain.",
-     "admiring."
+     "uncertain, since the passage offers no view about the matter",
+     "deflationary, treating genius-talk as a description of outcomes",
+     "admiring of the great scientists who produced the instruments",
+     "dismissive of all individual achievement and of scientific genius"
     ],
     "answer": 1,
-    "why": "The passage says genius 'is usually a description of an outcome rather than of a cause'. That is a warning about explanatory language, not a denial that individuals matter."
+    "why": "The passage says genius 'is usually a description of an outcome rather than of a cause'. That is a warning about explanatory language, not a denial that individuals matter, and it is offered with confidence rather than uncertainty."
    }
   ]
  },
@@ -3327,61 +3327,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that preventive spending is underfunded because",
     "options": [
-     "it produces an absence of events, which cannot be seen, credited or defended in a budget process built around visible programmes.",
-     "prevention is more expensive than response.",
-     "officials do not understand its benefits.",
-     "the public opposes it."
+     "it leaves no event that a budget document can show at all",
+     "officials do not understand what its benefits actually are",
+     "prevention costs more than response does, so it is cut first",
+     "the public opposes spending on works that it cannot see"
     ],
     "answer": 0,
-    "why": "The second paragraph states the mechanism and the fourth describes remedies as attempts to create visibility. The passage says 'everyone involved agrees that it would be cheaper', ruling out options 3 and 3."
+    "why": "The second paragraph states the mechanism: prevention produces an absence of events, and an absence cannot be attributed. The fourth describes the remedies as attempts to create visibility. The passage says 'everyone involved agrees that it would be cheaper', which rules out the cost and comprehension explanations."
    },
    {
     "type": "inference",
     "q": "A single flood consuming the maintenance budget for a decade illustrates",
     "options": [
-     "how emergency response competes with prevention for the same money and takes it because it is visible.",
-     "the incompetence of officials.",
-     "the need for better weather forecasting.",
-     "the high cost of floods."
+     "how response competes with prevention for the exact same money",
+     "how much better forecasting could have prevented the flooding",
+     "how expensive a single flood is to a city and its departments",
+     "how incompetent officials are at protecting a maintenance budget"
     ],
     "answer": 0,
-    "why": "The third paragraph describes precisely this competition and the raiding of the preventive programme, then links the neglected maintenance to the next flood."
+    "why": "The third paragraph describes exactly this competition: when the response budget is exhausted the money is found and taken from what is available, which is often the preventive programme. It then links the neglected maintenance to the next flood."
    },
    {
     "type": "inference",
     "q": "The neglect that produces the next flood is 'attributed to unusual weather' because",
     "options": [
-     "weather is increasingly extreme.",
-     "the absence of maintenance leaves no visible record, while the flood has an obvious proximate cause.",
-     "officials are dishonest.",
-     "records are destroyed in floods."
+     "officials are dishonest about the true state of the drainage system",
+     "the absence of maintenance leaves no record, the flood a cause",
+     "the records of maintenance are destroyed in the flooding itself",
+     "weather is becoming more extreme and more unusual from year to year"
     ],
     "answer": 1,
-    "why": "This follows the passage's logic about unattributable absences: the missing maintenance is invisible, and the visible event attracts a visible explanation."
+    "why": "This follows the passage's logic about unattributable absences: the missing maintenance is invisible, and the visible event attracts an obvious visible explanation. It is a structural point, not a charge of dishonesty."
    },
    {
     "type": "application",
     "q": "A city's drainage is in poor condition and the annual budget can fund either repairs or emergency response teams. Applying the passage, the measure most likely to protect the repairs is",
     "options": [
-     "a public campaign about flooding.",
-     "a ring-fenced maintenance fund plus a published asset-condition audit.",
-     "a larger emergency response budget.",
-     "reorganising the department."
+     "a larger emergency response budget and more trained response teams",
+     "a ring-fenced maintenance fund and a published condition audit",
+     "a public campaign about the risks of flooding in the city this year",
+     "reorganising the department so that a single office handles both duties"
     ],
     "answer": 1,
-    "why": "Both are the passage's own remedies for creating artificial visibility and preventing raiding. Option 3 increases the competitor that displaces prevention."
+    "why": "Both are the passage's own remedies for creating artificial visibility and for preventing raiding: ring-fenced funds and audits that require a department to report the condition of its assets. A larger response budget feeds the competitor that displaces prevention."
    },
    {
     "type": "tone",
     "q": "The phrase 'every one of them is an effort to make the invisible act visible' shows the author",
     "options": [
-     "indifferent to policy.",
-     "regarding them as partial but worthwhile responses to a structural problem.",
-     "believing the problem is solved.",
-     "dismissing the remedies as inadequate."
+     "a belief that the underlying problem has now been solved in practice",
+     "a qualified endorsement of the remedies, not a dismissal of them",
+     "indifference to policy and to the officials who set the annual budget",
+     "the view that these remedies are inadequate, not worth the trouble"
     ],
     "answer": 1,
-    "why": "The passage concedes 'None of these solves the underlying problem' and then characterises them as efforts against it — a qualified endorsement, not dismissal."
+    "why": "The passage concedes that 'none of these solves the underlying problem' and then characterises them as efforts to make the invisible act visible enough to be defended. That is a qualified endorsement, not a dismissal and not a claim that the problem is solved."
    }
   ]
  },
@@ -3401,61 +3401,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that",
     "options": [
-     "neither transparency nor interpretivism resolves the authority problem, and what remains is a discipline about the scope of a claim.",
-     "ethnography should publish its field notes.",
-     "participation is a flawed method.",
-     "ethnography has no method."
+     "transparency and interpretivism both fail, leaving only scope",
+     "ethnography should publish its field notes alongside the account",
+     "ethnography has no method at all and cannot claim authority",
+     "participation is a flawed method that ought to be abandoned"
     ],
     "answer": 0,
-    "why": "The first three paragraphs set out the two responses and their costs; the fourth states what remains. The passage presents transparency and interpretivism as imperfect, not as answers, and denies that the discipline has no method."
+    "why": "The first three paragraphs set out the two responses and their costs, and the fourth states what remains: a discipline about the scope of a claim. The passage presents transparency and interpretivism as imperfect responses, and it denies that the discipline has no method — that is the consequence interpretivism would have."
    },
    {
     "type": "inference",
     "q": "The 'cost' of publishing field notes is that",
     "options": [
-     "participants may object.",
-     "it is expensive.",
-     "notes are unreliable.",
-     "the synthesis is what persuades, so raw material may weaken rather than support the account."
+     "preparing and publishing an archive of notes is expensive to do",
+     "participants may object to having their words published in an archive",
+     "field notes are unreliable records of what actually happened",
+     "the synthesis persuades, so raw notes may weaken the account"
     ],
     "answer": 3,
-    "why": "The passage says 'A pile of notes is not an account' and that a reader given both may find the notes less convincing than the book. The cost is rhetorical rather than financial."
+    "why": "The passage says 'A pile of notes is not an account' and that a reader given both may find the notes less convincing than the book. The cost is rhetorical, not financial or evidential."
    },
    {
     "type": "inference",
     "q": "Treating every account as an interpretation abolishes the method because",
     "options": [
-     "interpretations are unreliable.",
-     "it makes all accounts equal, so residence confers no advantage over reading.",
-     "it is dishonest.",
-     "it requires more fieldwork."
+     "interpretations are unreliable and disagree with one another",
+     "all accounts become equal, so residence beats nothing",
+     "it is dishonest to present an interpretation as evidence",
+     "it requires more fieldwork than the discipline can afford"
     ],
     "answer": 1,
-    "why": "The passage says the reader would have 'no reason to prefer the one produced by a year of residence over the one produced by a week of reading'. That is the collapse of the method's justification."
+    "why": "The passage says the reader would have 'no reason to prefer the one produced by a year of residence over the one produced by a week of reading'. That is the collapse of the method's justification, not a point about the reliability of individual interpretations."
    },
    {
     "type": "application",
     "q": "An ethnographer spends a year in a fishing village and concludes that coastal communities everywhere value risk. Following the passage, the problem is",
     "options": [
-     "the year was too short.",
-     "risk is not a valid topic.",
-     "the claim moves from what was observed in one site to a general statement about a category, which one site cannot support.",
-     "the village was not representative."
+     "the year spent in the village was too short to observe enough",
+     "risk is not a valid topic for ethnographic investigation",
+     "the claim moves from one site to a whole category of places",
+     "the village was not representative of coastal communities"
     ],
     "answer": 2,
-    "why": "This is the passage's own distinction between a report of a particular encounter and a general claim about a people."
+    "why": "This is the passage's own distinction between a report of a particular encounter and a general claim about a people. The objection is to the scope of the claim, not to the length of the stay or to the representativeness of the site."
    },
    {
     "type": "tone",
     "q": "The final clause — 'even when the argument would be tidier if it did not' — shows the author",
     "options": [
-     "valuing honesty over rhetorical neatness.",
-     "doubting that the distinction matters.",
-     "criticising ethnographers harshly.",
-     "preferring tidiness."
+     "valuing honesty over rhetorical neatness in the writing",
+     "criticising ethnographers harshly for violating their rhetoric",
+     "preferring tidier arguments even at some cost to accuracy",
+     "doubting whether the distinction actually matters in practice"
     ],
     "answer": 0,
-    "why": "The clause asks for the distinction to be kept 'even when' it costs elegance, which places honesty above presentation without indicting individuals."
+    "why": "The clause asks for the distinction to be kept 'even when' it makes the argument less tidy, which places honesty above presentation. The passage criticises the discipline's rhetoric, not individuals, and it treats the distinction as one that matters."
    }
   ]
  },
@@ -3474,61 +3474,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that adaptation policy should",
     "options": [
-     "prefer designs with cheap options to adjust, and institutionalise periodic review of the standard.",
-     "always assume the highest sea-level estimate.",
-     "abandon fixed design specifications.",
-     "wait for better climate forecasts."
+     "prefer adjustable designs and a periodic review of standards",
+     "abandon fixed design specifications and standards entirely for now",
+     "wait until the climate forecasts are good enough to be relied on",
+     "always build to the highest estimate of future sea level available"
     ],
     "answer": 0,
-    "why": "The second paragraph recommends flexibility and the fourth recommends a review rule. The passage explicitly says forecast uncertainty 'is not a reason to delay', ruling out option 4."
+    "why": "The second paragraph recommends structures that can be raised or abandoned cheaply, and the fourth recommends a rule tying the standard to a review. The passage says the uncertainty 'is not a reason to delay', which rules out waiting, and it does not propose abandoning specifications."
    },
    {
     "type": "inference",
     "q": "The option value of a relocatable development is 'worth paying for even though it never appears in the same column as the benefit' because",
     "options": [
-     "it appeals to planners.",
-     "the value lies in the ability to respond to information that does not yet exist, which a standard cost-benefit format does not capture.",
-     "it avoids all risk.",
-     "it is always cheaper."
+     "it avoids every risk that a fixed development would otherwise carry",
+     "the value is in responding to information that does not yet exist",
+     "it appeals to planners who like to keep all their future options open",
+     "it is always cheaper over the whole life of the development to build"
     ],
     "answer": 1,
-    "why": "The passage contrasts the option with the benefit column, which is a claim about what the accounting format can represent, not about cost."
+    "why": "The passage contrasts the option with the benefit column, which is a claim about what the standard accounting format can represent: a value that depends on information not yet available. It does not claim that flexibility avoids all risk or is always cheaper."
    },
    {
     "type": "inference",
     "q": "Political time pushes design standards downwards because",
     "options": [
-     "the public distrusts forecasts.",
-     "a low estimate is cheap now and its failure is deferred, while a high estimate's benefit cannot be demonstrated within a political horizon.",
-     "politicians prefer cheap options.",
-     "engineers recommend low standards."
+     "engineers recommend low standards because they are cautious",
+     "a low estimate is cheap now and its failure comes later",
+     "the public distrusts the forecasts that the standards are based on",
+     "politicians prefer cheap options for reasons of their own advantage"
     ],
     "answer": 1,
-    "why": "The third paragraph sets the deferred, unprovable benefit of a high standard against the immediate cost, and notes the failure falls on people living behind the wall later."
+    "why": "The third paragraph sets the deferred and unprovable benefit of a high standard against its immediate cost, and notes that the failure falls on the people living behind the wall in fifty years. That is the asymmetry of political time, not a preference for cheapness."
    },
    {
     "type": "application",
     "q": "A coastal authority must set a flood defence standard. Following the passage, the best arrangement is",
     "options": [
-     "a standard with a recorded rationale and a statutory review every ten years.",
-     "a fixed standard based on the median forecast.",
-     "a standard set by the cheapest available design.",
-     "no standard until forecasts improve."
+     "a standard with a recorded rationale and a statutory review date",
+     "a fixed standard based on the median of all the current forecasts",
+     "a standard set by whichever design happens to be cheapest to build",
+     "no standard at all until the forecasts improve substantially"
     ],
     "answer": 0,
-    "why": "The passage's institutional innovation is precisely 'a rule that ties the standard to a review' with reasons recorded."
+    "why": "The passage's institutional innovation is precisely 'a rule that ties the standard to a review', with the reasons for the current choice recorded, so the choice is re-examined and the reasoning is available to the people who live with it."
    },
    {
     "type": "tone",
     "q": "The final sentence — that the deepest uncertainty is institutional — is",
     "options": [
-     "a prediction of failure.",
-     "a technical claim about climate models.",
-     "the passage's concluding diagnosis, offered as a reason to focus on decision rules rather than forecasts.",
-     "a complaint about institutions."
+     "a prediction that the defences will fail within the coming century",
+     "a complaint about the conduct of the institutions doing the work",
+     "the concluding diagnosis, turning attention to decision rules",
+     "a technical claim about how the climate models are constructed"
     ],
     "answer": 2,
-    "why": "The sentence follows the two benefits of a review rule and reframes where uncertainty really sits. It is a diagnosis directing attention, not an accusation or a forecast of failure."
+    "why": "The sentence follows the two benefits of a review rule and reframes where the deepest uncertainty sits: not the climate but the decisions of institutions. It directs attention rather than accusing anyone or forecasting failure."
    }
   ]
  },

@@ -16,10 +16,10 @@ REVISIONS = {
 # ---------------------------------------------------------------- rc21
 ('rc21', 0): dict(
     options=[
-        "a failure of pipeline maintenance and of leakage control in the city",
+"a failure of pipeline maintenance and of leakage in the city",
         "a question of consumer pricing and of managing demand across the city",
         "an unavoidable consequence of the pace of urban growth in most cities",
-        "a shared pool that others outside the city are also drawing on",
+        "a failure of pipeline maintenance and of leakage across the city"
     ],
     answer=3,
     why=("The first paragraph establishes the shared aquifer and the last concludes that an "
@@ -65,10 +65,10 @@ REVISIONS = {
 ),
 ('rc21', 4): dict(
     options=[
-        "superstitious, treating a redrawn boundary as a kind of magic",
+"superstitious, treating a redrawn boundary as a kind of magic",
         "certain that boundary reform solves the problem completely",
-        "measured: suggestive evidence, and a point about fit",
-        "hostile to the districts and to the water authority alike",
+        "measured: the evidence is suggestive, and the point stands",
+        "hostile to the districts and to the water authority alike"
     ],
     answer=2,
     why=("The author explicitly denies that boundaries are magic and reframes the encouraging cases "
@@ -242,10 +242,10 @@ REVISIONS = {
 ),
 ('rc24', 3): dict(
     options=[
-        "specific future individuals will be harmed by the clearance.",
+"specific future individuals will be harmed by the clearance.",
         "the forest has economic value that outweighs the clearance.",
-        "it forecloses options, whoever the later people are",
-        "future people do not exist yet and so cannot be wronged at all",
+        "it forecloses options, whoever the later people happen to be",
+        "future people do not exist yet and so cannot be wronged at all"
     ],
     answer=2,
     why=("The first option is the route the non-identity problem blocks. The passage's own substitute "

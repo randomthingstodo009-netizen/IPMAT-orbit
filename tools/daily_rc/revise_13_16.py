@@ -65,9 +65,9 @@ REVISIONS = {
 ),
 ('rc13', 4): dict(
     options=[
-        "a straightforward endorsement of judges making policy in the hard cases",
+        "a straightforward endorsement of judges making policy in the difficult cases",
         "a welcoming remark, treating judicial legislation as harmless in practice",
-        "an ironic charge that concealment enables the very thing it denies",
+        "an ironic charge that concealment enables the very thing it denies itself",
         "a neutral description of how judgments are normally written and reasoned",
     ],
     answer=2,
@@ -79,10 +79,10 @@ REVISIONS = {
 # ---------------------------------------------------------------- rc14
 ('rc14', 0): dict(
     options=[
-        "the failure of the new seed varieties in the districts without assured water",
+"the failure of the new seed varieties in the districts without assured water",
         "the need for land reform, which the programme never seriously attempted",
-        "the superiority of traditional farming over the new package of inputs",
-        "how a conditional success came to be read as a general one",
+        "how a conditional success came to be read as though it were general",
+        "how a conditional success came to be read as a general one, in the end"
     ],
     answer=3,
     why=("The final paragraph states this explicitly, and the author praises the varieties' "
