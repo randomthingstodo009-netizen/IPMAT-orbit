@@ -136,7 +136,7 @@ window.initOrbitMocks = function (deps) {
         // Data interpretation is examined inside LRDI, and the DI papers are
         // too short for the 25-question floor below, so they get a block of
         // their own rather than sitting out of reach.
-        { key: 'di', short: 'DI', label: 'Data interpretation', qtype: 'di', blurb: '12 questions · two data sets · 6 typed + 6 MCQ · 19 minutes' },
+        { key: 'di', short: 'DI', label: 'Data interpretation', qtype: 'di', blurb: '18 questions · three caselets · 30 minutes, plus 6-question drills' },
         // Pure logic sectionals: 25 questions in 38 minutes, six puzzles a
         // paper, no chart anywhere. They are sectionals, so they belong on the
         // Sectional tab as well as the Practice shelf; without a block of their
@@ -610,11 +610,14 @@ window.initOrbitMocks = function (deps) {
           const secTypes = (set.sections || []).map(sec => sec.qtype);
           // 'mixed' means the block carries both kinds, which is exactly what
           // the LR papers do: 20 options and 5 typed answers across six blocks.
-          const hasBoth = secTypes.indexOf('sa') !== -1
-            || secTypes.indexOf('mcq') !== -1
-            || secTypes.indexOf('mixed') !== -1;
+          // Both has to be genuinely present: the test used to be three ORs, so
+          // any paper with an MCQ section badged as 'SA+MCQ' and the all-MCQ DI
+          // papers advertised a short-answer block they do not have.
+          const hasSA = secTypes.some(t => t === 'sa' || t === 'mixed');
+          const hasMCQ = secTypes.some(t => t === 'mcq' || t === 'mixed');
+          const badge = hasSA && hasMCQ ? 'SA+MCQ' : hasSA ? 'SA' : 'MCQ';
           ptop.append(h('span', 'mx-badge mx-badge-drill',
-            (hasBoth ? 'SA+MCQ' : 'MCQ') + ' · ' + set.questionCount + ' questions'));
+            badge + ' · ' + set.questionCount + ' questions'));
           const bestMcq = bestFor('practice:' + set.id);
           if (bestMcq) ptop.append(h('span', 'mx-best', 'Best ' + fmtScore(bestMcq.score) + '/' + fmtScore(bestMcq.maxScore)));
           pc.append(ptop);
@@ -625,7 +628,7 @@ window.initOrbitMocks = function (deps) {
           m.append(h('span', '', set.durationMin + ' min'));
           // Typed answers carry no penalty, so a mixed paper shows both rates
           // rather than advertising a −1 that half its questions never charge.
-          m.append(h('span', '', hasBoth
+          m.append(h('span', '', hasSA && hasMCQ
             ? 'MCQ +' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative || 1) +
               ' · SA +' + fmtScore(set.correct || 4) + ' / 0'
             : '+' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative || 1)));

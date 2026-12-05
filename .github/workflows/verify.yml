@@ -240,11 +240,15 @@ jobs:
       - name: UI smoke test
         run: node tools/smoke_test.js
 
-      # The DI sectionals are the one practice product with two sections in a
-      # single paper -- six typed answers then six options -- so the probe drives
-      # the exam shell to the section boundary rather than trusting the data.
-      - name: DI sectional probe
-        run: node tools/di_sectionals/di_sectional_probe.js
+      # The DI papers were rebuilt against the 2026 paper: three caselets of six
+      # questions, all MCQ, and the old 12-question shelf retired. The verifier
+      # re-parses each printed table and re-derives every key; the probe asserts
+      # the two new shelves exist and that the withdrawn one is gone.
+      - name: DI key verification
+        run: python3 tools/di_sets/verify.py
+
+      - name: DI sets probe
+        run: node tools/di_sets/di_probe.js
 
       - name: Sectional and practice probe
         run: node tools/sectional_probe.js
