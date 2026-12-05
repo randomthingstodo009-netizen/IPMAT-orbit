@@ -32,7 +32,7 @@ WHY[2] = [
  "'Not because bankers are wiser' in {1} corrects the defence in {0} without replacing it, so {0} must come first. {2} names the device that {1} has described, and 'It' in {3} is that device.",
  "'That is not a defect' in {1} answers the limitation {0} has conceded. {2} is the instance of diffusion that makes the politics of {3} intelligible, so it sits between them.",
  "'The two properties' in {1} requires a definition to have been given, and 'A public good is hard to exclude' in {2} supplies it, so {2} precedes {1}. {3} generalises the historical point in {0}.",
- "'Hence the ratio' in {1} is the conclusion of {0}, not an independent remark. {2} supplies the unknown that {3} says the confidence is borrowed from.",
+ "'The ratio that follows' in {1} is the conclusion of {0}, not an independent remark. {2} supplies the unknown that {3} says the confidence is borrowed from.",
 ]
 
 WHY[3] = [
@@ -41,7 +41,7 @@ WHY[3] = [
  "{1} is the instance of length doing work that {0} asserts. 'Each addition to the clause' in {2} needs the clause of {1}, and {3} concedes the possibility only after {2} has priced the redundancy.",
  "'A term of art' in {1} supplies the reason for the precision claim in {0}. {2} generalises to the document, and {3} renames the complaint once {2} has located the outside.",
  "'Calling a market efficient' in {1} instances the decision {0} describes, and 'The argument about the case' in {2} says what that calling has already settled. 'Arguments that disagree about a metaphor' in {3} draws the consequence.",
- "The quoted phrase in {1} is the instance of permitting that {0} has proposed. {2} names the function, and 'Which is why' in {3} depends on {2}'s denial of deception.",
+ "The quoted phrase in {1} is the instance of permitting that {0} has proposed. {2} names the function, and 'Euphemisms survive exposure for that reason' in {3} depends on {2}'s denial of deception.",
  "'it' in {2} can only be the agreement named in {0}-{1}, and {1} is the mechanism behind {0}'s claim. 'So the cost' in {3} totals the harder-to-hold sentence of {2}.",
  "'The features are no more systematic' in {1} needs the pair {0} has set up. {2} is the illustration of the institutional boundary, and {3} generalises it into the closing claim.",
  "{1} is the instance of choosing in {0}, and 'Absence from the record is not evidence' in {2} is about the dictionary record {1} has just described. {3} names the inference that {2} has already refused.",
@@ -57,12 +57,12 @@ WHY[4] = [
  "'A message that cannot be read in transit' in {1} explains the promise-making {0} proposes, and 'The two cannot be separated' in {2} draws the indiscriminate consequence from that reliance. 'The argument against strong encryption' in {3} is the closing criticism of it.",
  "'A prediction can be wrong' in {1} rests on the contrast {0} has drawn between predicting and choosing. 'Neither of those properties shows up' in {2} reports the joint outcome, and {3} draws the evaluation lesson from it.",
  "The manual-and-warranty parallel in {1} needs both documents named in {0}. 'That is why' in {2} refers to the assumption in {1} about acting, and {3} closes by naming what the dispute keeps finding.",
- "'A bridge that does not fail' in {1} gives the mechanism behind the invisibility in {0}, and 'Maintenance loses that competition' in {2} draws the budgetary consequence. 'The failures are attributed' in {3} says where blame lands.",
- "'Which is why' in {1} takes the freezing claim of {0} as its cause. {2} states the cost asymmetry that {1} has introduced, and {3} closes on the identity of the two reasons.",
+ "'Despite the severity of the eventual failure' in {1} gives the mechanism behind the invisibility in {0}, and 'Maintenance loses that competition' in {2} draws the budgetary consequence. 'The failures are attributed' in {3} says where blame lands.",
+ "The cost asymmetry in {1} is the mechanism, and 'Which is why' in {2} takes it as its cause. {3} closes on the identity of the two reasons.",
 ]
 
 WHY[5] = [
- "'The selection' in {1} can only follow the record-of-selection claim in {0}. {2} reports what the selection does to the evidence, and 'So the silence' in {3} concludes from that.",
+ "'The selection' in {1} can only follow the record-of-selection claim in {0}. 'Clearance and cataloguing follow the same rule' in {2} reports what the selection does to the evidence, and 'So the silence in an archive is data' in {3} concludes from that.",
  "{1} introduces precision as the contrast case, and {2}'s elastic phrase is intelligible only against it. 'The document that lasts' in {3} resolves the comparison {2} has set up.",
  "'A decision that follows no rule' in {1} explains the reviewability claim of {0}. {2} identifies flexibility with unappealability, which {1} has established, and {3} draws the reform consequence from {2}.",
  "'What a town commemorates' in {1} develops the politics-of-the-moment reading in {0}. 'That is why' in {2} refers to the power to choose, and {3} names the object of defence that {2} has made visible.",
@@ -115,11 +115,11 @@ WHY[8] = [
 
 WHY[9] = [
  "'Each actor's contribution' in {1} is the arithmetic {0} has named. 'Moral exhortation fails' in {2} follows from the invisibility, and {3} says why caring was never enough.",
- "'A price low enough' in {1} explains how the criticism in {0} concedes the argument. {2} reclassifies the weakness {1} has described, and {3} moves the question on from the price {2} has defended.",
+ "'A price low enough' in {1} explains how the criticism in {0} concedes the argument. {2} draws the conclusion {1} has earned, and {3} moves the question on from the price to what the revenue can do.",
  "'A reserve too small' in {1} tests the boundary {0} has drawn. {2} ranks size against number, which {1} has made the relevant comparison, and {3} closes on the claim the map in {0} makes.",
  "'The damage comes from arriving without' in {1} corrects the foreigner description in {0}. 'A native species moved to an island' in {2} is the test case that confirms {1}, and {3} states the category it forces.",
  "'A levee protecting a town' in {1} is the instance of moving the problem downstream that {0} states, and 'Each of those defences is individually justified' in {2} totals the sequence. 'The defence transfers risk' in {3} names what it is doing.",
- "'The energy saved' in {1} qualifies the solution {0} has proposed by comparing it with production. {2} reports both rates rising, and {3} names the failure of the measure {2} has exposed.",
+ "'At the same time the energy saved' in {1} qualifies the solution {0} has proposed by comparing it with production. {2} reports both rates rising, and {3} names the failure of the measure {2} has exposed.",
  "'A plantation replacing an old forest' in {1} works out the two comparisons behind the chosen baseline in {0}. {2} is the reporting consequence, and {3} names what is actually deciding.",
  "'A population that falls below' in {1} defines the withdrawal {0} has proposed as slow. {2} follows from the non-reproducing remainder, and {3} says what the record in {2} can and cannot show.",
  "'The public gives to the panda' in {1} is the naming {0} has described and supplies the contrast with function. {2} follows for funding, and {3} closes on the two things the campaign does measure.",

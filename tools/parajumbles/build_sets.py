@@ -38,7 +38,7 @@ for _mod in ("why_tokens",):
     _W.update(_load(_mod, HERE / ("%s.py" % _mod)).WHY)
 WHY = _W
 
-HEADER = """IPMAT INDORE — PARAGRAPH JUMBLES — SET {sid} OF 10
+HEADER = """IPMAT INDORE - PARAGRAPH JUMBLES - SET {sid} OF 10
 {topic}
 {subtitle}
 
@@ -100,7 +100,7 @@ def render_set(sid):
         out.append("")
 
     out.append("=" * 74)
-    out.append("ANSWER KEY — SET %d" % sid)
+    out.append("ANSWER KEY - SET %d" % sid)
     out.append("")
     for i, k in enumerate(keys, 1):
         out.append("  Q%-3d %s" % (i, k))
@@ -123,7 +123,7 @@ def main():
 
     # one combined file, for uploading as a single document
     combined = []
-    combined.append("IPMAT INDORE — PARAGRAPH JUMBLES")
+    combined.append("IPMAT INDORE - PARAGRAPH JUMBLES")
     combined.append("Ten sets of ten, 100 questions, with keys and explanations")
     combined.append("")
     combined.append("Format: type the four-digit order. No options are given, as on")
@@ -131,7 +131,7 @@ def main():
     combined.append("")
     combined.append("CONTENTS")
     for sid in sorted(SETS):
-        combined.append("  Set %d  %s  —  %s" % (sid, SETS[sid]["title"],
+        combined.append("  Set %d  %s  -  %s" % (sid, SETS[sid]["title"],
                                                  SETS[sid]["subtitle"]))
     combined.append("")
     for sid in sorted(SETS):

@@ -292,8 +292,9 @@ SETS[2] = dict(
                 "been a case about who receives them.",
                 "That is not a defect in the argument. It is the argument, and the "
                 "two claims get confused constantly.",
-                "A tariff protecting an industry costs the consumers of its output "
-                "more than it pays its workers, and the consumers are diffuse.",
+                "At the same time a tariff protecting an industry costs the consumers "
+                "of its output more than it pays its workers, and the consumers are "
+                "diffuse.",
                 "Politics follows the concentration, and the aggregate case loses.",
             ],
             p=[3, 1, 0, 2],
@@ -322,8 +323,8 @@ SETS[2] = dict(
             correct=[
                 "A debt is a promise about the future, and its size means nothing "
                 "without the income against which it will be repaid.",
-                "Hence the ratio, and hence the argument that always attaches to the "
-                "denominator.",
+                "The ratio that follows is a claim about growth wearing the costume "
+                "of a measurement, and the argument attaches to the denominator.",
                 "Whether growth arrives is the one thing neither side knows.",
                 "The confidence with which such debts are discussed is borrowed from "
                 "a forecast nobody has made explicit.",
@@ -428,8 +429,8 @@ SETS[3] = dict(
                 "in which the deaths can be reported without requiring a response.",
                 "The function is not deception but the management of what an audience "
                 "is expected to feel.",
-                "Which is why euphemisms survive exposure: a reader who knows exactly "
-                "what the phrase means can still use it.",
+                "Euphemisms survive exposure for that reason: a reader who knows "
+                "exactly what the phrase means can still use it.",
             ],
             p=[2, 0, 3, 1],
             why="The quoted phrase in {1} is the instance of permitting that {0} has "
@@ -637,8 +638,8 @@ SETS[4] = dict(
             correct=[
                 "Infrastructure is invisible while it works, and the invisibility is "
                 "why it is underfunded.",
-                "A bridge that does not fail produces no event, and a budget that "
-                "prevents an event produces no evidence it did anything.",
+                "Despite the severity of the eventual failure, a budget that prevents "
+                "an event produces no evidence it did anything.",
                 "Maintenance loses that competition every time it is held.",
                 "The failures are attributed to whichever administration is in office "
                 "when the arithmetic arrives.",
@@ -652,9 +653,9 @@ SETS[4] = dict(
             correct=[
                 "A standard is a decision that has been frozen, and its authority "
                 "comes from the freezing rather than the decision.",
+                "The cost of change falls on whoever is willing to move first.",
                 "Which is why a technically inferior standard outlives a better one: "
                 "what is being protected is the investment everyone has already made.",
-                "The cost of change falls on whoever is willing to move first.",
                 "Standards improve slowly for the same reason they work at all.",
             ],
             p=[2, 3, 1, 0],
@@ -676,7 +677,8 @@ SETS[5] = dict(
                 "what somebody thought worth keeping.",
                 "The selection favours the prominent, the legally required and the "
                 "scandalous, and neglects the ordinary page nobody thought to save.",
-                "The silence in an archive is data, not an absence of anything.",
+                "Clearance and cataloguing follow the same rule, and the ordinary "
+                "page is what goes.",
                 "So the silence in an archive is data, and reading it as absence is "
                 "the commonest error in the discipline.",
             ],

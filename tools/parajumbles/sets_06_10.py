@@ -290,8 +290,8 @@ SETS[7] = dict(
         ),
         dict(
             correct=[
-                "Medical evidence is graded by study design, and the grading assumes "
-                "that a better design answers a more useful question.",
+                "Medical evidence is also graded by study design, and the grading "
+                "assumes that a better design answers a more useful question.",
                 "A large trial of the wrong outcome answers that outcome precisely "
                 "and the patient's question not at all.",
                 "A guideline can be well evidenced and still guide badly, because the "
@@ -400,8 +400,8 @@ SETS[8] = dict(
                 "Twelve people who do not know the precedent can acquit where it "
                 "points to conviction, and the acquittal cannot be appealed.",
                 "Neither jury is being perverse, and the law has no answer to that.",
-                "The unpredictability is the price of the check, and reformers who "
-                "want both are asking for two things that cancel.",
+                "Despite the unpredictability, the check is the point, and reformers "
+                "who want both are asking for two things that cancel.",
             ],
             p=[1, 2, 3, 0],
             why="'Twelve people who do not know the precedent' in {1} is the second "
@@ -532,7 +532,8 @@ SETS[9] = dict(
                 "concedes the argument it is trying to win.",
                 "A price low enough to be politically possible is low enough to "
                 "change very little, which is why it was adopted.",
-                "That is why the instrument was adopted, and why it does so little.",
+                "Which is why the policy is so weak, and why its weakness is not an "
+                "accident of design.",
                 "The serious question concerns what the revenue can do, not how high "
                 "the price is.",
             ],
@@ -592,8 +593,8 @@ SETS[9] = dict(
             correct=[
                 "Recycling is presented as a solution to consumption. It works better "
                 "as a way of making consumption comfortable.",
-                "The energy saved by reusing a material is real, and smaller than the "
-                "energy spent producing it in the first place.",
+                "At the same time the energy saved by reusing a material is real, and "
+                "smaller than the energy spent producing it in the first place.",
                 "The recycling rate can rise while total material use rises faster, "
                 "without anyone behaving dishonestly.",
                 "The number was never a measurement of the thing it was taken to "

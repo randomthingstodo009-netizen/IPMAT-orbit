@@ -32,7 +32,7 @@ LOCKS = {
     (2, 7): (1, 'Not because bankers are wiser'),
     (2, 8): (1, 'That is not a defect'),
     (2, 9): (1, 'The two properties'),
-    (2, 10): (1, 'Hence the ratio'),
+    (2, 10): (1, 'The ratio that follows'),
 
     # set 3 -- Language and meaning
     (3, 1): (1, ' failure'),
@@ -40,7 +40,7 @@ LOCKS = {
     (3, 3): (2, 'Each addition to the clause'),
     (3, 4): (1, 'A term of art'),
     (3, 5): (1, 'Calling a market efficient'),
-    (3, 6): (3, 'Which is why'),
+    (3, 6): (3, 'Euphemisms survive exposure for that reason'),
     (3, 7): (3, 'So the cost'),
     (3, 8): (1, 'The features are no more systematic'),
     (3, 9): (2, 'Absence from the record is not evidence'),
@@ -55,8 +55,8 @@ LOCKS = {
     (4, 6): (1, 'A message that cannot be read in transit'),
     (4, 7): (1, 'A prediction can be wrong'),
     (4, 8): (2, 'That is why'),
-    (4, 9): (1, 'A bridge that does not fail'),
-    (4, 10): (1, 'Which is why'),
+    (4, 9): (1, 'Despite the severity of the eventual failure'),
+    (4, 10): (2, 'Which is why'),
 
     # set 5 -- History and institutions
     (5, 1): (1, 'The selection'),
@@ -112,7 +112,7 @@ LOCKS = {
     (9, 3): (1, 'A reserve too small'),
     (9, 4): (1, 'The damage comes from arriving without'),
     (9, 5): (1, 'A levee protecting a town'),
-    (9, 6): (1, 'The energy saved'),
+    (9, 6): (1, 'At the same time the energy saved'),
     (9, 7): (1, 'A plantation replacing an old forest'),
     (9, 8): (1, 'A population that falls below'),
     (9, 9): (1, 'The public gives to the panda'),
