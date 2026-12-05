@@ -32,6 +32,7 @@ NAV = [
     ('ipmat-daily-practice', 'Daily'),
     ('ipmat-vocabulary', 'Vocabulary'),
     ('ipmat-previous-year-papers', 'Exams'),
+    ('orbit-daily', 'Orbit Daily'),
 ]
 
 CSS = """
@@ -480,6 +481,43 @@ def page_previous_papers(mocks):
             body)
 
 
+
+def page_orbit_daily():
+    """The first Orbit Daily editorial post and its crawlable journal landing page."""
+    body = """
+<h1>Orbit Daily</h1>
+<p class="lede">Short, useful reads for the IPMAT journey: better practice, clearer thinking and calmer preparation.</p>
+<p class="note">One focused read at a time. This journal is educational; always check official institute notices for current exam dates, eligibility and paper patterns.</p>
+<article>
+<p class="meta">5 December 2026 &middot; Preparation strategy &middot; 5 minute read</p>
+<h2>Your mock score is a diagnosis, not a verdict</h2>
+<p>A mock test is most useful after the timer stops. The score tells you where you are today; the review tells you what to do next. Instead of judging the result, turn it into a short list of skills to improve.</p>
+<h3>1. Sort every missed or guessed question</h3>
+<p>Give each question one reason: concept gap, method not recognised, reading mistake, calculation slip, or time pressure. Include questions you guessed correctly too. A lucky answer is not yet a reliable skill.</p>
+<h3>2. Choose one correction, not ten</h3>
+<p>For a concept gap, revisit the rule and solve a few basic examples. If you could not recognise the method, write down the clue in the question that should have pointed you towards it. For a reading mistake, underline the exact phrase you overlooked. For time pressure, practise a small set with a sensible time limit.</p>
+<h3>3. Keep a simple review log</h3>
+<table>
+<thead><tr><th>What happened</th><th>What to do next</th></tr></thead>
+<tbody>
+<tr><td>I did not know the concept</td><td>Review the concept, then solve fresh questions.</td></tr>
+<tr><td>I knew it but chose the wrong method</td><td>Write the clue that identifies the right approach.</td></tr>
+<tr><td>I misread a condition</td><td>Restate the question before solving.</td></tr>
+<tr><td>I made a calculation slip</td><td>Check the working line by line and practise accuracy.</td></tr>
+<tr><td>I ran out of time</td><td>Practise a short timed set and decide when to move on.</td></tr>
+</tbody>
+</table>
+<h3>4. Revisit the skill later</h3>
+<p>Try a few new questions on the same skill after a day or two. If you can solve them without looking at your notes, the review has turned into progress. If not, that is useful information too: choose a smaller step and try again.</p>
+<p class="note"><strong>Today's small task:</strong> Pick three questions from your latest mock that you got wrong, guessed, or took too long on. Write one reason and one next action for each. Keep the log short enough that you will actually use it.</p>
+</article>
+<p><a class="cta" href="../">Open Orbit and continue practising</a></p>
+<p>Next: explore <a href="../ipmat-mock-tests">full-length mocks</a>, <a href="../ipmat-sectional-mocks">sectional practice</a> and <a href="../ipmat-practice-questions">topic-wise questions</a>.</p>
+"""
+    return ('Orbit Daily — IPMAT preparation notes and strategies',
+            'Practical IPMAT preparation reads on mock analysis, quantitative aptitude, verbal ability and study strategy.',
+            body)
+
 def build(canonical_url):
     """Write every page and return its path, newest build wins.
 
@@ -499,6 +537,7 @@ def build(canonical_url):
         ('ipmat-daily-practice', lambda: page_daily(vocab)),
         ('ipmat-vocabulary', lambda: page_vocabulary(vocab)),
         ('ipmat-previous-year-papers', lambda: page_previous_papers(mocks)),
+        ('orbit-daily', lambda: page_orbit_daily()),
     ]
 
     written = []
