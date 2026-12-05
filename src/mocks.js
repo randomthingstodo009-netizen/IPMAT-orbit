@@ -226,31 +226,68 @@ window.initOrbitMocks = function (deps) {
     session = null;
     storage.remove(SESSION_KEY);
   }
+  // A banked key is symmetric only when it is built from A-Z and 0-9. Anything
+  // else carries meaning a cleaned-up comparison would destroy: the U+2212 minus
+  // in "\u22127" is not a hyphen, and "2 + \u221a3" is not the number 23.
+  const KEY_IS_SYMMETRIC = /^[A-Za-z0-9]+$/;
+  // Comparisons tolerate how a candidate might reasonably type the same value:
+  // a proper minus for an ASCII hyphen, the times and dot operators, and spacing.
+  function unifyKey(text) {
+    return String(text == null ? '' : text)
+      .replace(/[\u2212\u2013\u2014]/g, '-')
+      .replace(/[\u00d7\u22c5\u00b7]/g, '*')
+      .replace(/[\u00f7]/g, '/')
+      .replace(/[\u221a\u221b\u221c]/g, '\u221a')
+      .replace(/\s+/g, '');
+  }
   function parseNumeric(text) {
     if (text == null) return NaN;
-    const t = String(text).trim().replace(/,/g, '').replace(/\s+/g, '');
+    const t = unifyKey(text).replace(/,/g, '');
     if (!t) return NaN;
     const f = t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
     if (f) {
       const den = Number(f[2]);
       return den === 0 ? NaN : Number(f[1]) / den;
     }
+    if (!/^-?\d+(\.\d+)?$/.test(t)) return NaN;
     return Number(t);
   }
-  // Short-answer comparison with the same tolerance the marking uses, so the
-  // review screen agrees with the score instead of throwing on a missing helper.
+  // Short-answer comparison. The tolerance matches the marking, so the review
+  // screen agrees with the score.
+  //
+  // Both sides used to be stripped of everything but [A-Z0-9], which silently
+  // turned "\u22127" into "7" and "2 + \u221a3" into "23", so a candidate who
+  // typed the positive value was marked right for a negative answer, and one who
+  // typed 23 was marked right for 2 + \u221a3. Only keys that are already plain
+  // alphanumerics are safe to compare that way; everything else is compared
+  // after unifying notation but keeping every character that carries meaning.
   function saMatches(typed, expected) {
     const got = parseNumeric(typed);
     const want = parseNumeric(expected);
     if (Number.isFinite(got) && Number.isFinite(want)) return Math.abs(got - want) < 1e-6;
-    // Not a number on both sides: the answer is a sequence or a word. The Indore
-    // paper answers its last para-jumbles by typing the order, so "CDAB" and
-    // "c d a b" have to be the same answer. Separators and case are ignored;
-    // nothing else is, because a reordering is wrong if it is a different order.
-    const norm = (v) => String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '');
-    const a = norm(typed);
-    const b = norm(expected);
-    return a !== '' && a === b;
+    // A plain-alphanumeric key, which is what the para-jumbles use: the Indore
+    // paper answers by typing the order, so "CDAB" and "c d a b" are the same
+    // answer. Separators and case are ignorable here because the key itself is
+    // nothing but letters and digits, so nothing else can be lost in the process.
+    if (KEY_IS_SYMMETRIC.test(String(expected == null ? '' : expected).trim())) {
+      const norm = (v) => String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const a = norm(typed);
+      const b = norm(expected);
+      return a !== '' && a === b;
+    }
+    // A structured key. Notation is unified on both sides and spacing dropped,
+    // but signs, roots and operators all have to survive the comparison. Terms
+    // joined by '+' are commutative, so "\u221a3+2" answers "2 + \u221a3": the
+    // summands are compared as a set rather than as a string. Everything else,
+    // including which root sits where in a product, is still order-sensitive.
+    const strict = (v) => {
+      const t = unifyKey(v).toUpperCase();
+      if (t.indexOf('+') < 0) return t;
+      return t.split('+').filter(Boolean).sort().join('+');
+    };
+    const t = strict(typed);
+    const k = strict(expected);
+    return t !== '' && t === k;
   }
   function isAnswered(item) {
     if (item.q.qtype === 'sa') return String(session.typed[item.id] ?? '').trim().length > 0;
