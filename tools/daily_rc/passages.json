@@ -2073,61 +2073,61 @@
     "type": "main-idea",
     "q": "The passage argues that high art prices are best explained by",
     "options": [
-     "a feedback loop among institutions and prices, combined with finite supply and the absence of close substitutes.",
-     "fraud in the auction houses.",
-     "irrational buyers.",
-     "the superior quality of the work sold."
+     "a feedback loop among institutions and prices, plus scarce supply",
+     "the superior quality of the work that reaches the top of the market",
+     "fraud committed by the auction houses handling the record sales",
+     "buyers who are irrational about the quality of what they purchase"
     ],
     "answer": 0,
-    "why": "The second paragraph describes the loop and the third adds supply, substitution and store-of-value. Options 3 and 4 are the explanations the passage rejects or denies."
+    "why": "The second paragraph describes the loop among museums, biennials, critics and auction houses, and the third adds finite supply, the absence of close substitutes and the store-of-value motive. The passage explicitly denies fraud and irrationality as the explanations."
    },
    {
     "type": "inference",
     "q": "The ranking of artists is 'hard to test independently' because",
     "options": [
-     "auction results are secret.",
-     "art cannot be evaluated.",
-     "the institutions producing the judgments are connected to one another, so their agreement is not independent confirmation.",
-     "critics are unqualified."
+     "critics are unqualified to rank artists in any meaningful or consistent way",
+     "auction results are kept secret by the houses that record and report them",
+     "the judging institutions are linked, so their agreement is no test",
+     "art cannot in principle be evaluated by any reliable method at all"
     ],
     "answer": 2,
-    "why": "The passage points at 'whose judgments are connected to one another in ways that make them hard to test independently'. The issue is correlated judgment, not the impossibility of evaluation."
+    "why": "The passage points at judgments that are 'connected to one another in ways that make them hard to test independently'. The issue is correlated judgment among linked institutions, not the impossibility of evaluating art or the competence of critics."
    },
    {
     "type": "inference",
     "q": "'Feedback loops are not irrational' is included in order to",
     "options": [
-     "defend the art market against all criticism.",
-     "suggest that markets should be regulated.",
-     "argue that prices are accurate.",
-     "distinguish the mechanism — genuine judgments responding to genuine information — from irrationality."
+     "to defend the art market against every criticism made of it",
+     "to argue that the prices reached are broadly accurate",
+     "to suggest that markets of this kind should be regulated",
+     "to separate genuine judgement from irrational behaviour"
     ],
     "answer": 3,
-    "why": "The sentence follows a description of each step as 'a genuine judgment'. The author's claim is that the loop is unanchored, not that participants behave irrationally."
+    "why": "The sentence follows a description of each step as 'a genuine judgment made by someone responding to available information'. The author's claim is that the loop is unanchored to anything outside itself, not that its participants behave irrationally."
    },
    {
     "type": "application",
     "q": "A collector buys a work because the artist's last three sales set records. Applying the passage, this is",
     "options": [
-     "proof that the work is excellent.",
-     "a rational response to available information within a loop that is not anchored to quality.",
-     "irrational behaviour that should be discouraged.",
-     "a sign that the market will collapse."
+     "irrational behaviour that a sensible market would discourage",
+     "rational, given the information, inside an unanchored loop",
+     "proof that the work in question is of excellent quality",
+     "a clear sign that the market is about to collapse sharply"
     ],
     "answer": 1,
-    "why": "The passage's own account treats such a buyer as making 'a genuine judgment ... responding to available information'. It also declines to predict collapse."
+    "why": "The passage treats such a buyer as making 'a genuine judgment ... responding to available information', and it explicitly declines to predict a collapse. The objection is to the loop, not to the reasoning of any individual collector."
    },
    {
     "type": "tone",
     "q": "The closing sentence — 'a question that a price cannot answer' — reflects",
     "options": [
-     "contempt for the market.",
-     "epistemic caution about what prices can tell us.",
-     "confidence that quality and price are unrelated.",
-     "a demand for regulation."
+     "contempt for the market and for the people who buy at its top",
+     "epistemic caution about what a price can actually tell us",
+     "a demand for the regulation of auctions and of dealers",
+     "confidence that quality and price are entirely unrelated"
     ],
     "answer": 1,
-    "why": "The passage limits what an inference from price can support without asserting that quality never matters. It explicitly declines to predict collapse, which tells against contempt."
+    "why": "The passage limits what an inference from a price can support, without asserting that quality never matters: a price shows a consensus existed, not what the consensus was about. It declines to predict collapse, which tells against contempt."
    }
   ]
  },
@@ -2147,61 +2147,61 @@
     "type": "main-idea",
     "q": "The passage's central claim is that the early-versus-late debate should be replaced by",
     "options": [
-     "a ban on regulation of new technology.",
-     "greater technical expertise among lawmakers.",
-     "a presumption in favour of waiting.",
-     "a question about which regulatory instrument has reversible errors, since that can be answered without predicting the future."
+     "greater technical expertise among the lawmakers who draft the rules",
+     "a presumption in favour of waiting until the harms are demonstrated",
+     "a ban on regulating new technologies until the evidence is complete",
+     "a question about which instrument has errors we can undo"
     ],
     "answer": 3,
-    "why": "The final paragraph states the replacement question and its rationale. The passage does not favour either timing."
+    "why": "The final paragraph states the replacement question — if we are wrong in either direction, how much of the error can we undo? — and its rationale, that it is answerable by people who do not have to predict the future. The passage favours neither timing."
    },
    {
     "type": "inference",
     "q": "The list of instruments with their lead times and reversal costs implies that",
     "options": [
-     "prohibition is always the best tool.",
-     "disclosure requirements are unnecessary.",
-     "the choice of instrument, not just the choice of timing, determines how costly a regulatory mistake will be.",
-     "liability rules are ineffective."
+     "prohibition is always the most effective tool available to a regulator",
+     "liability rules are ineffective because courts apply them unevenly",
+     "the instrument chosen decides how costly a mistake will be to undo",
+     "disclosure requirements are unnecessary and produce only paperwork"
     ],
     "answer": 2,
-    "why": "The paragraph's purpose is to show that 'regulation' bundles very different tools whose errors differ in cost and reversibility."
+    "why": "The paragraph's purpose is to show that 'regulation' bundles very different tools whose errors differ in cost and reversibility, so the choice of instrument, not only of timing, determines the price of being wrong."
    },
    {
     "type": "inference",
     "q": "The asymmetry the passage describes works in both directions because",
     "options": [
-     "regulators are biased towards action.",
-     "courts are slower than legislatures.",
-     "industry opposes all regulation.",
-     "an unnecessary regulation costs less than a wrong prohibition, just as an unnecessary delay costs less than one that permits an irreversible harm."
+     "regulators are biased towards action and dislike appearing idle",
+     "courts move more slowly than legislatures and cannot keep pace",
+     "industry opposes all regulation and lobbies against every instrument",
+     "an unnecessary rule costs less than a wrong one, and so does delay"
     ],
     "answer": 3,
-    "why": "The third paragraph runs the comparison for both regulating early and waiting, and finds reversibility decisive in each."
+    "why": "The third paragraph runs the comparison in both directions: an unnecessary disclosure costs paperwork while a wrong prohibition costs an industry, and an unnecessary delay costs time while one that permits an irreversible harm costs something unrecoverable. Reversibility is decisive in each."
    },
    {
     "type": "application",
     "q": "A regulator must act on a technology whose risks are unclear. Following the passage, the best first step would be",
     "options": [
-     "waiting five years for evidence.",
-     "a public campaign against the technology.",
-     "a requirement to disclose how the system behaves in specified conditions, with a review date.",
-     "a complete prohibition until the evidence arrives."
+     "a public campaign warning people against the technology in the meantime",
+     "a complete prohibition that stands until the evidence finally arrives",
+     "a requirement to disclose how the system behaves, with a review date",
+     "waiting five years for the evidence to accumulate before acting at all"
     ],
     "answer": 2,
-    "why": "A disclosure requirement is the passage's example of an instrument whose error is cheap and amendable. Options 4 and 3 are the two extremes the passage's framing is designed to move past."
+    "why": "A disclosure requirement is the passage's example of an instrument whose error is cheap and easy to amend, and it also produces the information that later decisions need. The last two options are the extremes the passage's framing is designed to move past."
    },
    {
     "type": "tone",
     "q": "'It is answerable by people who do not have to predict the future' is",
     "options": [
-     "a complaint about regulators' competence.",
-     "an approving statement of the practical virtue of the approach.",
-     "sarcasm.",
-     "a claim that prediction is impossible."
+     "a complaint about the competence of the regulators who draft rules",
+     "an approving statement of the practical virtue of the approach",
+     "a claim that predicting the future is impossible in principle",
+     "sarcasm, since nobody can really answer such a question in advance"
     ],
     "answer": 1,
-    "why": "The sentence is the passage's recommendation, presented as a virtue: it makes the question tractable. There is no charge against regulators anywhere in the passage."
+    "why": "The sentence is the passage's recommendation, presented as a virtue: the question becomes tractable for people who do not have to forecast. There is no charge against regulators anywhere in the passage, and the claim is about tractability, not impossibility."
    }
   ]
  },
@@ -2221,61 +2221,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that",
     "options": [
-     "consultation should be abandoned.",
-     "consultations are answered by too many people.",
-     "consultation's legitimacy depends on conditions — who is heard, how the question is framed, and whether responses have observable effect — which are rarely specified.",
-     "officials are dishonest in framing consultations."
+     "consultation should be abandoned as a procedure in modern governance",
+     "officials are dishonest when they frame the questions asked",
+     "legitimacy depends on conditions that are rarely specified",
+     "consultations are answered by far too many people to be usable"
     ],
     "answer": 2,
-    "why": "The first paragraph sets up the conditions and the remaining three examine one each. The passage explicitly calls the process valuable when its output connects to its input, and denies dishonesty in framing."
+    "why": "The first paragraph sets up the conditions — who is heard, how the question is framed, and whether the responses have an observable effect — and the remaining three examine one each. The passage calls the process valuable when its output connects to its input, and it explicitly denies dishonesty in framing."
    },
    {
     "type": "inference",
     "q": "The distinction between 'the interests that would be protected' and 'the interests that are' draws attention to",
     "options": [
-     "the cost of running consultations.",
-     "the gap between an affected population and the self-selected group that responds.",
-     "the reluctance of officials to protect anyone.",
-     "the number of responses received."
+     "the cost of running a consultation and of processing responses",
+     "the gap between the affected population and those who respond",
+     "the reluctance of officials to protect any interest at all",
+     "the sheer number of responses that a consultation receives"
     ],
     "answer": 1,
-    "why": "The paragraph's point is that respondents are the organised and articulate, not a sample of the affected. That gap is what changes which interests are protected."
+    "why": "The paragraph's point is that respondents are the organised and articulate, not a sample of the affected population. That gap between the two is what changes which interests end up protected in the eventual decision."
    },
    {
     "type": "inference",
     "q": "Reading a hundred responses about routing as 'a mandate for the road' illustrates",
     "options": [
-     "the value of public participation.",
-     "deliberate misrepresentation.",
-     "the framing effect of the question, where answers to a narrow question are taken as answers to a wide one.",
-     "the difficulty of road engineering."
+     "deliberate misrepresentation by the officials reading responses",
+     "the practical value of broad public participation in decisions",
+     "answers to a narrow question taken as answers to a wide one",
+     "the technical difficulty of road engineering and of routing"
     ],
     "answer": 2,
-    "why": "The passage pre-empts the misreading: 'This is not dishonesty. It is the ordinary consequence of asking a narrow question'. The mechanism is framing."
+    "why": "The passage pre-empts the misreading: 'This is not dishonesty. It is the ordinary consequence of asking a narrow question and treating the answers as though they addressed a wide one.' The mechanism is framing rather than bad faith."
    },
    {
     "type": "application",
     "q": "A ministry consults on 'how best to implement a new tax', publishes a summary, and does not say how responses were used. Applying the passage, the most likely outcome is",
     "options": [
-     "the consultation will be treated as decorative over time and participation will decline.",
-     "legitimacy improves because people were heard.",
-     "the summary will be inaccurate.",
-     "the tax will be rejected."
+     "it will come to seem decorative; participation will fall",
+     "legitimacy will improve because people were given a hearing",
+     "the proposed tax will be rejected by the public once announced",
+     "the published summary of the responses will be inaccurate"
     ],
     "answer": 0,
-    "why": "The fourth paragraph predicts exactly this degradation when output is disconnected from input. Option 2 is the claim the passage says is not true as a matter of course."
+    "why": "The fourth paragraph predicts exactly this degradation when output is disconnected from input: participants conclude the exercise was decorative and fewer answer next time. The second option is the claim the passage says is not true as a matter of course."
    },
    {
     "type": "tone",
     "q": "The author's attitude towards consultation is",
     "options": [
-     "dismissive.",
-     "constructive: the procedure is valuable but only under conditions that should be stated.",
-     "enthusiastic and uncritical.",
-     "convinced that officials act in bad faith."
+     "dismissive of consultation as a procedure worth conducting at all",
+     "constructive: valuable, but only under conditions worth stating",
+     "enthusiastic, and uncritical of how consultations are actually run",
+     "convinced that officials act in bad faith when they consult"
     ],
     "answer": 1,
-    "why": "The concluding sentence of the fourth paragraph affirms the value conditional on connection, and the passage explicitly denies dishonesty."
+    "why": "The passage affirms the value of the procedure conditional on its output being connected to its input, and it explicitly denies that officials act in bad faith when they frame a narrow question."
    }
   ]
  },
@@ -2295,61 +2295,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that",
     "options": [
-     "the biological species concept is wrong.",
-     "there are more than twenty real species concepts.",
-     "conservation law should not protect species.",
-     "a species is a purpose-driven decision with stated criteria, and disagreement between concepts is informative rather than a defect."
+     "the biological species concept is simply wrong and should be dropped",
+     "conservation law should stop protecting species and protect habitats",
+     "there are in fact more than twenty genuinely distinct species concepts",
+     "a species is a decision for a purpose, and conflict is informative"
     ],
     "answer": 3,
-    "why": "The final paragraph states this position and the third paragraph explicitly declines to abandon the concept. Option 2 misreads the list of tools as a puzzle."
+    "why": "The final paragraph states this position, and the third explicitly declines to abandon the concept. The list of twenty concepts is presented as a set of tools, so treating it as a puzzle to be solved misreads the passage."
    },
    {
     "type": "inference",
     "q": "The multiplication of concepts is 'not a sign of confusion' because",
     "options": [
-     "each concept serves a different investigative purpose and is evaluated by how well it serves it.",
-     "the concepts are all equivalent.",
-     "biologists cannot agree on anything.",
-     "the biological concept is the only correct one."
+     "each serves a purpose, and is judged by how well it serves it",
+     "biologists cannot agree about anything, and the field is confused",
+     "the concepts are all equivalent and differ only in their wording",
+     "the biological concept is the only one that is actually correct"
     ],
     "answer": 0,
-    "why": "The passage says 'Each is a tool for a purpose' and pairs each concept with the researcher who needs it. Utility, not truth, is the criterion."
+    "why": "The passage says 'Each is a tool for a purpose' and pairs each concept with the researcher who needs it. Utility, not truth, is the criterion being applied, which is why the multiplication is not evidence of confusion."
    },
    {
     "type": "inference",
     "q": "The claim that no single answer exists to 'how many species are there' until a concept is chosen implies that",
     "options": [
-     "species do not exist.",
-     "the number is relative to the criteria, so a count must state which criteria produced it.",
-     "only molecular data can settle the question.",
-     "species counts are arbitrary and worthless."
+     "only molecular data can settle how many species there actually are",
+     "the answer depends on the criteria, so a count must name them",
+     "species counts are arbitrary and therefore worthless as evidence",
+     "species do not really exist and the category should be abandoned"
     ],
     "answer": 1,
-    "why": "The passage's position is that counts are meaningful once the purpose is specified, not that they are arbitrary. Option 1 is a stronger metaphysical claim the passage avoids."
+    "why": "The passage's position is that counts are meaningful once the purpose is specified, not that they are arbitrary. The first option is a stronger metaphysical claim that the passage deliberately avoids making."
    },
    {
     "type": "application",
     "q": "A museum has two specimens that interbreed but look identical, and a statute protects only 'distinct forms'. Following the passage, the conflict is",
     "options": [
-     "the expected result of applying a morphological criterion where the biological one would give a different answer.",
-     "evidence of a mistake by the curator.",
-     "proof that the specimens are one species.",
-     "a reason to rewrite the concept of species."
+     "a form-based rule meets a breeding-based rule, as expected",
+     "a reason to rewrite the concept of species and to start again",
+     "proof that the two specimens belong to a single interbreeding species",
+     "clear evidence that the curator has made a mistake in classification"
     ],
     "answer": 0,
-    "why": "The passage's point is that concepts answer different questions; a legal criterion based on form will diverge from interbreeding. The author treats such conflicts as informative rather than as errors."
+    "why": "The passage's point is that the concepts answer different questions, so a legal criterion based on form will diverge from one based on interbreeding. The author treats such conflicts as informative rather than as errors to be corrected."
    },
    {
     "type": "tone",
     "q": "The phrase 'a poorer instrument' reflects the author's view that concepts should be judged by",
     "options": [
-     "their acceptance by committees.",
-     "their philosophical purity.",
-     "their usefulness for a purpose, including their capacity to reveal rather than conceal biology.",
-     "their age."
+     "their philosophical purity as definitions of a natural kind",
+     "their acceptance by the committees that have to use them",
+     "their usefulness for a purpose, including what they reveal",
+     "their age, and the length of time they have been in use"
     ],
     "answer": 2,
-    "why": "The sentence says a concept giving clean answers everywhere would 'hide the biology', which is an instrumental standard: what the tool reveals."
+    "why": "The sentence says a concept that gave clean answers everywhere would 'hide the biology', which is an instrumental standard: concepts are judged by what the tool reveals rather than by its age or its acceptance."
    }
   ]
  },
