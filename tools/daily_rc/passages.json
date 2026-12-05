@@ -1482,61 +1482,61 @@
     "type": "main-idea",
     "q": "The passage's central claim is that a city's water problem is best understood as",
     "options": [
-     "a failure of pipeline maintenance.",
-     "a question of consumer pricing.",
-     "an unavoidable consequence of urban growth.",
-     "a common-pool problem whose scale is set by an administrative boundary that is mismatched to the aquifer."
+     "a failure of pipeline maintenance and of leakage control in the city",
+     "a question of consumer pricing and of managing demand across the city",
+     "an unavoidable consequence of the pace of urban growth in most cities",
+     "a shared pool that others outside the city are also drawing on"
     ],
     "answer": 3,
-    "why": "The first paragraph establishes the shared aquifer and the last concludes that institutions confined to one side of a line cannot solve it. Leakage and tariffs appear as examples of measures that miss the real quantity."
+    "why": "The first paragraph establishes the shared aquifer and the last concludes that an institution confined to one side of an administrative line cannot solve a problem defined by that line. Leakage and tariffs appear as examples of measures that miss the decisive quantity, not as the diagnosis."
    },
    {
     "type": "inference",
     "q": "The investments described in the second paragraph look irrational because",
     "options": [
-     "the city should not be supplying water at all.",
-     "they are individually justified in a ledger that excludes the abstraction outside the city's jurisdiction.",
-     "they are too expensive.",
-     "farmers have priority rights."
+     "they cost far more than a water department can afford to spend",
+     "each is sound in a ledger that omits the abstraction outside it",
+     "the city should not be trying to supply water to its residents at all",
+     "farmers hold legally prior rights over the shared aquifer"
     ],
     "answer": 1,
-    "why": "The passage says each decision is 'defensible in its own ledger' while none addresses the decisive quantity. The fault is in the accounting boundary, not in the spending."
+    "why": "The passage says each decision is 'defensible in its own ledger' while none addresses the decisive quantity. The fault lies in the boundary of the accounting, not in the spending itself or in any conflict of legal priority between the users."
    },
    {
     "type": "inference",
     "q": "'The default is not laissez-faire but the least visible form of extraction' means that without measurement",
     "options": [
-     "nothing is taken from the aquifer.",
-     "users cooperate voluntarily.",
-     "extraction is governed by whoever can afford to dig deeper, in a way no authority can see or record.",
-     "the state takes control of all wells."
+     "nothing at all is being taken out of the shared aquifer",
+     "the state quietly takes control of every well in the district",
+     "whoever can afford to dig deeper sets the rate, unrecorded",
+     "users cooperate voluntarily, because the resource is shared"
     ],
     "answer": 2,
-    "why": "The sentence contrasts an absence of rules with a de facto allocation by capacity, and the invisibility of the outcome is the essential part."
+    "why": "The sentence contrasts an absence of rules with a de facto allocation by capacity, and the invisibility of the result is the essential part: the users who can afford to dig deeper will do so, and no authority records the total."
    },
    {
     "type": "application",
     "q": "Two districts share an aquifer; each meters its own wells but neither sees the other's data. What would the passage predict?",
     "options": [
-     "The total abstraction is well managed, since each side is metered.",
-     "Metering makes the problem worse.",
-     "The aquifer will be recharged automatically.",
-     "Each district's own figures may look sustainable while the combined drawdown continues, because no institution observes the total."
+     "The total abstraction is well managed, since each side meters its own wells.",
+     "Metering by each district will make the underlying problem worse.",
+     "The aquifer will be recharged automatically once both districts meter.",
+     "Each side's figures look sustainable while the total keeps falling"
     ],
     "answer": 3,
-    "why": "The passage's diagnosis is precisely that local ledgers can each be defensible while the governing quantity is unobserved. Measurement alone, split by boundary, does not address it."
+    "why": "The passage's diagnosis is that local ledgers can each be defensible while the quantity that governs the aquifer is unobserved. Measurement split by boundary does not address the problem, and the author does not claim metering makes it worse."
    },
    {
     "type": "tone",
     "q": "The author's attitude towards redrawing boundaries is",
     "options": [
-     "superstitious, treating boundaries as magical.",
-     "certain that boundary reform solves the problem.",
-     "measured: the evidence is suggestive, and the point is the mismatch between problem and institution.",
-     "hostile."
+     "superstitious, treating a redrawn boundary as a kind of magic",
+     "hostile to the districts and to the water authority alike",
+     "measured: suggestive evidence, and a point about fit",
+     "certain that boundary reform solves the problem completely"
     ],
     "answer": 2,
-    "why": "The author explicitly denies that boundaries are magic and reframes the finding as an observation about institutional fit. Options 1 and 4 misread that denial."
+    "why": "The author explicitly denies that boundaries are magic and reframes the encouraging cases as an observation about institutional fit. The evidence is offered as suggestive, so certainty overstates it and hostility misreads the tone."
    }
   ]
  },
@@ -1556,61 +1556,61 @@
     "type": "main-idea",
     "q": "The passage's main point is that",
     "options": [
-     "unreliability requires a detectable seam, and treating the device as automatically superior to reliable narration mistakes technique for achievement.",
-     "critics should stop discussing narrators.",
-     "unreliable narrators are the highest form of fictional technique.",
-     "narrators who lie are more effective than narrators who misremember."
+     "unreliability needs a detectable seam, and the device is not the better one",
+     "narrators who lie outright are more effective than those who misremember",
+     "critics should stop discussing narrators and the devices that they use in fiction",
+     "unreliable narrators are the highest form of fictional technique available"
     ],
     "answer": 0,
-    "why": "The second paragraph states the condition and the fourth criticises the assumption of automatic sophistication. Option 4 reverses the passage's preference for the misremembering narrator."
+    "why": "The second paragraph states the condition — the reader must be given enough to detect the unreliability — and the fourth criticises the assumption that the device is automatically sophisticated. The last option reverses the passage's stated preference for the misremembering narrator over the liar."
    },
    {
     "type": "inference",
     "q": "A narrator who is 'merely wrong' rather than unreliable is one whose",
     "options": [
-     "account contradicts itself at every point.",
-     "story is told in the third person.",
-     "account contains deliberate lies.",
-     "unreliability cannot be detected, so the reader is not invited to interpret but simply misled."
+     "story is told in the third person by an outside voice",
+     "account contains deliberate lies that the reader can catch",
+     "account contradicts itself at every point in the narrative",
+     "the seam is missing, so the reader is simply misled"
     ],
     "answer": 3,
-    "why": "The passage defines the difference as whether the reader has 'enough to detect the unreliability'. With no seam there is no invitation, only a misdirection."
+    "why": "The passage defines the difference as whether the reader has 'enough to detect the unreliability'. A narrator who leaves no seam is not unreliable but merely wrong: there is no invitation to interpret, only a misdirection of the reader's trust in the text."
    },
    {
     "type": "inference",
     "q": "'The seam is not an error but a habit' implies that",
     "options": [
-     "a recurring pattern of omission or evasion is more convincing evidence of unreliability than a single contradiction.",
-     "narrators should be more explicit.",
-     "editors should remove inconsistencies.",
-     "unreliable narrators are usually careless."
+     "a pattern of omission is stronger evidence than one contradiction",
+     "unreliable narrators are usually careless rather than deliberately artful",
+     "editors should remove inconsistencies before a novel is published",
+     "narrators should be more explicit about the things that they omit"
     ],
     "answer": 0,
-    "why": "The following sentences describe a certain kind of thing never mentioned, with the silence doing the work. That is a pattern, as opposed to a single fault."
+    "why": "The following sentences describe a certain kind of thing that is never mentioned, with the silence doing the work a stated falsehood could not. That is a recurring habit rather than a single fault, and the passage treats it as craft, not carelessness."
    },
    {
     "type": "application",
     "q": "A novel's narrator, describing his own failed business, details every meeting with creditors but never mentions his partner's absence. Which reading fits the passage?",
     "options": [
-     "The narrator is reliable because he reports the meetings accurately.",
-     "This is an example of an authorial error.",
-     "The consistent omission is exactly the kind of seam that marks an unreliable narrator.",
-     "The omission is irrelevant unless confirmed elsewhere."
+     "This is an example of an authorial error of carelessness.",
+     "The omission is irrelevant unless it is confirmed elsewhere.",
+     "The consistent omission is exactly the seam the passage describes.",
+     "The narrator is reliable because he reports the meetings accurately."
     ],
     "answer": 2,
-    "why": "This maps onto the passage's description of unreliability by habit and silence rather than by stated falsehood."
+    "why": "This maps onto the passage's account of unreliability carried by habit and silence rather than by stated falsehood. The repeated absence is the seam the reader is meant to notice, so accuracy about the meetings does not settle anything."
    },
    {
     "type": "tone",
     "q": "The author's attitude towards the unreliable narrator as a device is",
     "options": [
-     "convinced it is overvalued to the point of being worthless.",
-     "indifferent.",
-     "appreciative of its effect while resisting its reputation for automatic superiority.",
-     "contemptuous."
+     "contemptuous of the novelists who rely on the device",
+     "indifferent to the device and to the arguments made for it",
+     "appreciative of the effect, sceptical of its reputation",
+     "convinced that it is overvalued to the point of being worthless"
     ],
     "answer": 2,
-    "why": "The first paragraph calls the device's pleasure real and specific; the fourth criticises only the inference from technique to achievement."
+    "why": "The first paragraph calls the device's pleasure real and specific, while the fourth criticises only the inference from technique to achievement. That is admiration of the effect alongside resistance to the reputation, not indifference or contempt."
    }
   ]
  },
@@ -1630,61 +1630,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that",
     "options": [
-     "unpaid carers should be paid wages.",
-     "the exclusion of unpaid work from the accounts is a convention with consequences, and the resistance to measuring it is also a dispute about who pays.",
-     "the accounts were designed for wartime.",
-     "national accounts are inaccurate."
+     "the original accounts were designed to answer a wartime question",
+     "a convention with consequences, and a dispute about who pays",
+     "national accounts are inaccurate and should be rebuilt from scratch",
+     "unpaid carers should be paid wages by the state for their work"
     ],
     "answer": 1,
-    "why": "The last paragraph names the real nature of the dispute. The wartime origin is evidence for the first claim, not the thesis; the passage does not advocate wages for carers."
+    "why": "The last paragraph names the real nature of the dispute: the argument about the statistics is also an argument about who will pay, conducted in the language of methodology. The wartime origin is evidence for the first claim rather than the thesis, and the passage does not advocate wages for carers."
    },
    {
     "type": "inference",
     "q": "The claim that 'the saving is real to the budget and fictitious to the household' depends on the idea that",
     "options": [
-     "budgets are more important than households.",
-     "care that is not purchased is displaced onto unpaid time rather than eliminated.",
-     "households prefer to provide care themselves.",
-     "hospitals discharge patients too early."
+     "hospitals discharge patients earlier than they safely should",
+     "unpaid care is displaced onto someone's time, not removed",
+     "households would rather provide care themselves than buy it",
+     "budgets matter more than the households whose care is moved"
     ],
     "answer": 1,
-    "why": "The preceding sentence states it: the care 'does not vanish, it moves to a kitchen and a bedroom'. The accounting saving comes from the displacement, not from the care's disappearance."
+    "why": "The preceding sentence states it: the care 'does not vanish, it moves to a kitchen and a bedroom'. The saving in the budget comes from that displacement onto time that was already committed, not from the care's disappearance."
    },
    {
     "type": "inference",
     "q": "Why does the author say the obstacle to measurement is 'not technical'?",
     "options": [
-     "Because the methods are well developed but visibility would create pressure to fund provision.",
-     "Because statisticians are unqualified.",
-     "Because unpaid work cannot be counted.",
-     "Because other countries would object."
+     "Because the methods are sound, but counting creates a duty to fund.",
+     "Because statisticians are not qualified to measure unpaid work reliably.",
+     "Because unpaid work cannot in principle be counted at all by any method.",
+     "Because other countries would object to adopting a new convention."
     ],
     "answer": 0,
-    "why": "The paragraph says the proposals are 'worth taking seriously' and identifies resistance rooted in the fiscal consequence of visibility. Option 3 is contradicted by the author's willingness to take the proposals seriously."
+    "why": "The paragraph says the proposals are 'worth taking seriously' and locates the resistance in the fiscal consequence of visibility: a government that counted unpaid care would be under pressure to fund some of it. The objection is about consequence, not capability."
    },
    {
     "type": "application",
     "q": "A state begins compensating family members for elder care. Following the passage, the most likely immediate effect on measured output is that",
     "options": [
-     "the accounts become invalid.",
-     "nothing changes, since the work was already being done.",
-     "measured output falls.",
-     "measured output rises even though the amount of care is unchanged, because the activity has crossed into the counted sector."
+     "measured output falls, since the state now pays for the care",
+     "the accounts become invalid until they are rebuilt on new categories",
+     "nothing changes, since the work was already being done unpaid",
+     "measured output rises though the care itself is unchanged"
     ],
     "answer": 3,
-    "why": "The passage's opening point is that crossing the market boundary changes whether work appears in the accounts, not whether it happens. This is the exact inference the convention produces."
+    "why": "The passage's opening point is that crossing the market boundary changes whether work appears in the accounts, not whether it happens. The activity has entered the counted sector, so output rises while the amount of care stays the same."
    },
    {
     "type": "tone",
     "q": "The author's attitude towards the designers of the early national accounts is",
     "options": [
-     "dismissive of their competence.",
-     "reverent.",
-     "accusatory, charging them with deliberate exclusion.",
-     "explanatory and non-accusatory, noting categories built for a question that then outlived it."
+     "accusatory, charging them with a deliberate exclusion of care",
+     "reverent, treating the original categories as beyond criticism",
+     "dismissive of the competence of the people who built them",
+     "explanatory: the categories outlived the question they fit"
     ],
     "answer": 3,
-    "why": "The second paragraph says the categories were designed for a wartime question and have outlived it — a claim about fit over time, not about motive."
+    "why": "The second paragraph says the categories were designed to answer a wartime question and have outlived it by three quarters of a century. That is a claim about fit over time, not about motive, competence or reverence."
    }
   ]
  },
@@ -1703,61 +1703,61 @@
     "type": "main-idea",
     "q": "The passage's conclusion is that obligations to future people are best grounded in",
     "options": [
-     "the claim that future people have no claims on us.",
-     "total wellbeing compared across futures.",
-     "the harm done to identifiable future individuals.",
-     "the narrowing of the range of lives later people can lead, which does not require identifying victims."
+     "the harm done to identifiable future individuals by each decision",
+     "total wellbeing compared across futures that contain different people",
+     "the claim that future people have no claims on us at all in principle",
+     "the narrowing of the range of options open to whoever comes later"
     ],
     "answer": 3,
-    "why": "The final paragraph states this and explicitly presents it as weaker than a harm claim but defensible without solving identity. Options 3 and 2 are the approaches the passage finds problematic."
+    "why": "The final paragraph states this and presents it as weaker than a harm claim but defensible without solving the problem of identity. Aggregation and identifiable harm are the two approaches the passage examines and finds problematic."
    },
    {
     "type": "inference",
     "q": "The non-identity problem arises because",
     "options": [
-     "we cannot predict future technology.",
-     "future people cannot express preferences.",
-     "environmental harm is difficult to measure.",
-     "a decision also determines who will exist, so those affected by a poor decision may have no counterfactual in which they are better off."
+     "we cannot predict future technology or its effects on the climate",
+     "future people cannot express preferences or press any claim",
+     "environmental harm is difficult to measure in any reliable way",
+     "a decision also decides who exists, so there is no baseline"
     ],
     "answer": 3,
-    "why": "The passage explains that under the alternative policy the same people would not exist, so a person-by-person comparison has no baseline."
+    "why": "The passage explains that under the alternative policy the same people would not exist, so a person-by-person comparison has no counterfactual in which they are better off. The difficulty is one of identity, not of prediction or measurement."
    },
    {
     "type": "inference",
     "q": "The 'implication that many of its advocates find uncomfortable' is that",
     "options": [
-     "wellbeing cannot be compared across futures.",
-     "future people matter less than present ones.",
-     "aggregating wellbeing can recommend a vast population of barely adequate lives over a smaller flourishing one.",
-     "non-identity makes aggregation impossible."
+     "future people matter less than present ones do in the arithmetic",
+     "wellbeing cannot be compared across futures with different people",
+     "aggregation can prefer a vast population of barely adequate lives",
+     "non-identity makes any aggregation of wellbeing impossible in practice"
     ],
     "answer": 2,
-    "why": "The passage spells this out: enough lives 'barely worth living' can outweigh fewer flourishing ones. That is the aggregationist's uncomfortable corollary."
+    "why": "The passage spells this out: a future containing many people with lives barely worth living can score better than a smaller future of flourishing lives, if there are enough of the former. That is the aggregationist's uncomfortable corollary, not a refutation of aggregation."
    },
    {
     "type": "application",
     "q": "A decision to clear a forest will change migration patterns and therefore who is born over the next century. Following the passage, the strongest available objection to the clearance would be that",
     "options": [
-     "specific future individuals will be harmed.",
-     "the forest has economic value.",
-     "the clearance forecloses options that later people would otherwise have had, independently of who those people turn out to be.",
-     "future people do not exist yet."
+     "specific future individuals will be harmed by the clearance.",
+     "future people do not exist yet and so cannot be wronged at all",
+     "it forecloses options, whoever the later people are",
+     "the forest has economic value that outweighs the clearance."
     ],
     "answer": 2,
-    "why": "Option 1 is the route the non-identity problem blocks. Option 3 is the passage's own substitute: a complaint about narrowing rather than about a particular victim."
+    "why": "The first option is the route the non-identity problem blocks. The passage's own substitute is a complaint about the narrowing of the range of lives later people can lead, made independently of any particular person who is narrowed."
    },
    {
     "type": "tone",
     "q": "The passage's treatment of the two standard positions is",
     "options": [
-     "even-handed, presenting each with its difficulty before offering a more modest alternative.",
-     "dismissive of both.",
-     "partisan, favouring aggregation.",
-     "unwilling to reach any conclusion."
+     "even-handed, giving each its difficulty, then a modest alternative",
+     "partisan, favouring aggregation over the harm-based approach throughout",
+     "dismissive of both of the standard positions that it describes in turn",
+     "unwilling to reach any conclusion about either of the positions"
     ],
     "answer": 0,
-    "why": "Each position is given its power and then its problem, and the author does conclude — with a deliberately modest claim. That is even-handedness followed by a conclusion, not partisanship."
+    "why": "Each position is given its power and then its problem, and the author does conclude, with a deliberately modest claim about narrowing. That is even-handedness followed by a conclusion, not partisanship or refusal to decide."
    }
   ]
  },
