@@ -126,3 +126,36 @@ begin anywhere is a school exercise however hard its vocabulary, and none of
 the hundred here would pass that test.
 
 `output/` is generated. Edit the authoring files and re-run `build_sets.py`.
+
+## Where the ten sets are published
+
+`English` is owned by another account and the connected Drive is read-only
+across all 26 folders in that tree (`canAddChildren: false` on every one,
+including the top-level "Medium Level"). Uploading into `English`, or into any
+subfolder of it, is refused with a 403 on the parent.
+
+The sets are therefore published in the connected account's own Drive:
+
+    Para Jumbles — IPMAT Indore Sets (10 x 10)
+    https://drive.google.com/drive/folders/1Y--5wYWkrv487Mpq0mZkuaqOx4BL3UAZ
+
+Twelve documents:
+
+| Document | id |
+|---|---|
+| How Indore asks a para jumble — format analysis (read first) | `1EdIN51nJVw5USIpRMHigLcQGkmWCaRRiK9DiX0aU-80` |
+| Paragraph Jumbles — All 10 Sets (100 questions, with keys) | `15XrbTqC7ntCH6hKIqj3KlwrUAgFXNtHtA78pzxm3t6Y` |
+| Set 1 — Science and evidence | `1xMpQhw_G3zG3Jz_XQBxug-gYL1eswYKTeCLyjt4zsN8` |
+| Set 2 — Economics and incentives | `1H3K1rVfTo7HJv5NrUGiqbQdcK-xec2_7-Eapq4Ytu8U` |
+| Set 3 — Language and meaning | `1rcaUhcy_TlMtXDadGUlTT06wwYEYKIovlhsbhsEGHXw` |
+| Set 4 — Technology and society | `1jao1UtAUW6vDrCEJ09RYViYbEqFl_x69bEvkREvd6oA` |
+| Set 5 — History and institutions | `1hmzzMz6JB5J79RGv6W3v7Axtl_5g5XwwZhJ1ptCsr5o` |
+| Set 6 — Cities and space | `1cgGD9_Simgu5XszcRsH1XGgbIGxi47hH08TcbyWDCKE` |
+| Set 7 — Medicine and evidence | `1H9Zq0uR2B5MhL4pqB47badr4rKxSYchg47U6DvrgW8Y` |
+| Set 8 — Law and responsibility | `1z_8tRYC5ViISrBGtd3mgkcM-1RqHzASiYM4pnOcVDDQ` |
+| Set 9 — Ecology and the commons | `1-UqqTz1ranljI9xkeHsFsfBJnw67UphDFZ_g9lD9o-c` |
+| Set 10 — Schooling and learning | `16fOYg_FaD18I3BgqazOJdiFRXMwzaurxmVJV2zSVKaU` |
+
+To move them into `English`, either grant the connection write access there, or
+open the folder above and drag the twelve files into `English` — they are
+already Google Docs, so nothing needs converting.
