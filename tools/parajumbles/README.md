@@ -1,0 +1,105 @@
+# Paragraph jumbles — how IPMAT Indore actually asks them
+
+Calibration source: the worked solutions to **IPMAT Indore 2026, Verbal Ability,
+Q86–Q90** (`/tmp/va2026.txt`, from
+`google_drive/IPMAT_Indore_2026_VA_Solutions.pdf`), cross-checked against the
+fourteen "Para Jumbles" practice documents in Drive
+(`English/Para Jumbles/Para Jumbles 1..14`).
+
+## What the paper does
+
+The 2026 paper prints the five jumbles under the heading *"In the test these
+five are type-in: enter only the digits of the correct order (for example
+3412). The options are shown here for reference."* Three consequences:
+
+1. **No options on screen.** The candidate types a digit string. The printed
+   (a)–(d) choices are a solution-document artefact, not exam furniture.
+2. **No negative marking.** The VARC section is 40 MCQs at +4/−1 followed by
+   5 typed jumbles at +4/0. A guess costs nothing, which is why the ordering
+   has to be *determined* rather than merely plausible.
+3. **Block position.** The jumbles are the last five questions of the section,
+   after RC (46–57), vocabulary (58–64), error correction (65–69), paragraph
+   completion (70–73), multi-blank (74–79) and conversation analysis (80–85).
+
+## The four-digit answer, measured
+
+| Q | options printed | key | rival the official note flags |
+|---|---|---|---|
+| 86 | 3124 / 4321 / 2341 / 1243 | **3124** | 2341 |
+| 87 | 3124 / 4321 / 2341 / 2413 | **2413** | — |
+| 88 | 3124 / 4132 / 2341 / 2413 | **4132** | — |
+| 89 | 3421 / 4132 / 2341 / 2413 | **3421** | — |
+| 90 | 1432 / 4132 / 2341 / 2413 | **1432** | 4132 (the document calls this "a close call") |
+
+Two observations that shaped the authoring:
+
+* The **distractor bank is recycled**: `2341` and `2413` appear as options in
+  four of the five items, and `3124` in three. A candidate who notices the
+  pattern gets nothing, because the key uses each of them at most once.
+* **Q90 is explicitly not unique.** The document records 4132 as the strongest
+  rival and tells the reader to verify against the official paper. Real
+  Indore items are sometimes genuinely close, so a set that made every item
+  unambiguous would be easier than the paper.
+
+## The mechanism the keys actually use
+
+Every one of the five official explanations rests on the same three devices,
+in this order of usefulness:
+
+1. **A mandatory pair (adjacency lock).** Q86: `3 → 1`, because "increasing and
+   becoming more devastating" in 1 must attach to "more often and more deadly"
+   in 3. Q89: `3 → 4`, because "to boost *it*" needs the birth rate named in 3.
+   Q90: `3 → 2` and `4 → 3`, both fixed.
+2. **A sentence that cannot open.** Q87: "But …" and "Look closer …" need prior
+   context. Q88: "At the same time …" and "New lands …" (no antecedent) cannot
+   start. This usually kills two of the four printed options outright.
+3. **A pronoun or demonstrative with exactly one owner.** "its death rate"
+   (Q89), "this question" (Q90), "these helpers" (Drive set 1).
+
+Note what is *not* on the list: topic. Sorting by subject matter does not
+produce the key in any of the five. That is the single biggest difference
+between an Indore jumble and a school-level one.
+
+## What was authored
+
+Five sets of ten, `tools/parajumbles/sets_01_05.py`, built by
+`build_sets.py` into `output/`.
+
+| Set | Theme | Focus |
+|---|---|---|
+| 1 | Science and evidence | replication, peer review, pre-registration, citation |
+| 2 | Economics and incentives | Goodhart, subsidies, platforms, insurance, hours |
+| 3 | Language and meaning | dictionaries, translation, jargon, euphemism, dialect |
+| 4 | Technology and society | automation, algorithms, privacy, encryption, infrastructure |
+| 5 | History and institutions | archives, constitutions, bureaucracy, monuments, census |
+
+Design rules, all enforced by `probe_parajumbles.py`:
+
+* **Four sentences, no more.** The 2026 paper uses four, not five or six.
+* **Key derived, never typed.** Each item stores the sentences in correct order
+  plus a scramble permutation `p`; the key is `p.index(c)+1` for `c` in 0..3.
+  The one error that is invisible on proofreading — a key that is a valid
+  permutation but the wrong one — is made impossible.
+* **Explanations use the same tokens.** `why_tokens.py` writes `{0}..{3}`
+  against the correct order and the builder maps them to displayed numbers, so
+  an explanation cannot drift out of step with its scramble.
+* **Every item carries at least one adjacency lock** and at least one sentence
+  that cannot open, so the order is determined rather than guessed.
+* **Original prose.** No sentence is taken from any paper, mock or Drive
+  document; a 12-word shingle scan against the whole `src/` bank returns zero.
+* **No same-theme overlap with the Advanced RC shelf or the Daily RC track**,
+  so a candidate who has done those sets meets new arguments, not new wording
+  of old ones.
+
+## Files
+
+```
+sets_01_05.py        authoring record: 5 sets x 10 items, correct order + permutation
+why_tokens.py        explanations, written against correct order with {n} tokens
+build_sets.py        renders output/PARAGRAPH_JUMBLES_SET_0N.txt + the combined file
+keys.json            machine-readable key sheet (set -> 10 keys)
+probe_parajumbles.py independent checks: key round-trip, locks, openers, overlap
+output/              the five sets, the combined document, generated — do not edit
+```
+
+`output/` is generated. Edit the authoring files and re-run `build_sets.py`.
