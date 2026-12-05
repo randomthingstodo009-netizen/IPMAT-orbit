@@ -31,7 +31,7 @@ REVISIONS = {
         "it cannot be sold and therefore locks the household's capital in place",
         "migrants rarely return to the village where the house was built",
         "it is usually built badly and needs constant and costly repair",
-        "it employs builders, then generates nothing further",
+        "it employs builders during construction, then generates nothing",
     ],
     answer=3,
     why=("The passage says a house 'employs builders and then stops'. The objection is to the absence of "
@@ -93,7 +93,7 @@ REVISIONS = {
         "conservation practice is inconsistent and applies no rule at all",
         "architects and conservators disagree about the reading of history",
         "stone buildings are more authentic than timber-framed ones are",
-        "two strong intuitions cannot both come from one principle",
+        "two strong intuitions cannot both come from one single principle",
     ],
     answer=3,
     why=("The passage says 'The two intuitions are strong and they cannot both be derived from a single "
@@ -114,10 +114,10 @@ REVISIONS = {
 ),
 ('rc34', 3): dict(
     options=[
-        "It does not preserve the design of the original façade at all.",
+"It does not preserve the design of the original façade at all.",
         "It uses modern materials rather than the stone of the original.",
-        "It is not reversible, and it hides new work as old",
-        "It costs far more than the building is worth in any case.",
+        "It is not reversible, and it disguises the new work as old.",
+        "It costs far more than the building is worth in any case."
     ],
     answer=2,
     why=("The two applicable norms are reversibility and legibility, and the proposal fails both. Cost "
@@ -154,8 +154,8 @@ REVISIONS = {
     options=[
         "farmers cannot plan at all when the season's total rainfall is uncertain",
         "an aggregate figure hides the difference that decides the outcome",
-        "floods are more damaging to a standing crop than a long drought would be",
-        "rainfall totals are too unreliably measured across the districts to use",
+        "floods damage a standing crop far more than a long drought would",
+        "rainfall totals are too unreliably measured across the districts",
     ],
     answer=1,
     why=("The example's function is stated outright: 'The first floods and then fails; the second grows "

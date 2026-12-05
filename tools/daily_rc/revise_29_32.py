@@ -78,10 +78,10 @@ REVISIONS = {
 # ---------------------------------------------------------------- rc30
 ('rc30', 0): dict(
     options=[
-        "a ban on regulating new technologies until the evidence is complete",
-        "greater technical expertise among the lawmakers who draft the rules",
-        "a presumption in favour of waiting until the harms are demonstrated",
-        "a question about which instrument has errors we can undo",
+"a ban on regulating new technologies until the evidence is complete",
+        "greater expertise among the lawmakers who draft the rules",
+        "a presumption in favour of waiting until the harms are shown",
+        "a question about which instrument's errors we are able to undo"
     ],
     answer=3,
     why=("The final paragraph states the replacement question — if we are wrong in either direction, "

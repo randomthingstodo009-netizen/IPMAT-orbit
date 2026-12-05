@@ -10,6 +10,7 @@ Usage:  python3 tools/daily_rc/assemble.py
 """
 
 from pathlib import Path
+import difflib
 import importlib.util
 import json
 import random
@@ -106,6 +107,24 @@ def apply_revisions(collected):
                                  % (path.name, pid, qidx, len(rev['options'])))
             if not 0 <= rev['answer'] < 4:
                 raise SystemExit('%s: %r q%d has a bad answer index' % (path.name, pid, qidx))
+            # A revision rewrites the prose, never the answer. The dangerous
+            # mistake is silently promoting a distractor into the answer slot:
+            # the question then reads fine and tests the wrong thing. Compare
+            # the proposed key against the original *wrong* options and refuse
+            # if it looks more like one of them than like the original key.
+            old_key = q['options'][q['answer']].strip()
+            new_key = rev['options'][rev['answer']].strip()
+            old_wrong = [o.strip() for i, o in enumerate(q['options'])
+                         if i != q['answer']]
+            if new_key != old_key and old_wrong:
+                near = max(difflib.SequenceMatcher(None, new_key, w).ratio()
+                           for w in old_wrong)
+                same = difflib.SequenceMatcher(None, new_key, old_key).ratio()
+                if near > 0.72 and near > same:
+                    raise SystemExit(
+                        '%s: %r q%d states a former distractor as the correct '
+                        'answer; a revision must preserve the original key'
+                        % (path.name, pid, qidx))
             q['options'] = list(rev['options'])
             q['answer'] = rev['answer']
             if 'why' in rev:

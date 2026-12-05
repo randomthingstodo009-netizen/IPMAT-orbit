@@ -67,7 +67,7 @@ REVISIONS = {
 ),
 ('rc17', 4): dict(
     options=[
-        "an ironic criticism of a measure that is correct and irrelevant",
+        "an ironic criticism of a measure that is correct but entirely irrelevant",
         "a technical term borrowed from the economics of measurement and its methods",
         "a defence of employment statistics mounted against their many critics",
         "praise for careful and honest statistical work by the agencies producing it",
@@ -106,10 +106,10 @@ REVISIONS = {
 ),
 ('rc18', 2): dict(
     options=[
-        "they may be made to perform a continuity their community has abandoned",
+"they may be made to perform a continuity that their community abandoned",
         "they must pay for the packing, insurance and transport of the objects themselves",
         "they must first prove ownership of the objects in a court of law in the country",
-        "they must agree to lend the objects back to the museums on request in future",
+        "they must agree to lend the objects back to the museums on request in future"
     ],
     answer=0,
     why=("The passage warns against treating communities as 'obliging collections of the practices "
@@ -147,7 +147,7 @@ REVISIONS = {
     options=[
         "trials should routinely include patients with several conditions at once",
         "randomised trials are too unreliable to guide treatment in practice",
-        "the answer is candour about exclusions, in trial and in clinic",
+        "the answer is candour about exclusions, in the trial and in the clinic",
         "subgroup analysis should be abandoned as a method of examining results",
     ],
     answer=2,
@@ -197,9 +197,9 @@ REVISIONS = {
 ('rc19', 4): dict(
     options=[
         "contemptuous of clinicians who rely on their own accumulated experience",
-        "convinced that clinicians cannot be helped to read the evidence better",
+        "convinced that clinicians cannot be helped to read evidence better",
         "indifferent to how clinicians apply trial results in front of patients",
-        "expectant rather than accusatory: the fix is a habit of attention",
+        "expectant rather than accusatory: the remedy is a habit of attention",
     ],
     answer=3,
     why=("The remedy offered — treating the exclusion as a question rather than a formality — is a "
@@ -226,7 +226,7 @@ REVISIONS = {
         "the usage changes first, and the entry records rather than authorises it",
         "lexicographers are slow to notice and to record changes in usage as they occur",
         "dictionaries ought to be revised and reissued far more often than they are now",
-        "the public misunderstands what lexicographers actually do all day in their work",
+        "the public misunderstands what lexicographers actually do all day",
     ],
     answer=0,
     why=("The sentence is the punchline of the paragraph's claim that the entry changes once usage "
@@ -260,10 +260,10 @@ REVISIONS = {
 ),
 ('rc20', 4): dict(
     options=[
-        "refusing to take any position at all on the question of usage raised here",
+"refusing to take any position at all on the question of usage raised here",
         "agreeing with the prescriptivists completely and without any real reserve",
         "dismissing the prescriptivists as merely irritating and nothing more than that",
-        "conceding personal irritation while granting the argument real force",
+        "dismissing the prescriptivists as merely irritating and nothing beyond that"
     ],
     answer=3,
     why=("The concessive clause concedes temperament while the main clause grants the opposing "

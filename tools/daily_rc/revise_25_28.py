@@ -28,7 +28,7 @@ REVISIONS = {
 ('rc25', 1): dict(
     options=[
         "both offences are equally serious and deserve equal penalties in every case",
-        "a range of wrongdoing points to an incentive, not to character",
+        "a range of wrongdoing points to an incentive, not to personal character",
         "fabrication of a figure is in fact extremely rare across the whole field",
         "premature publication is not really a problem for the field as a whole",
     ],
@@ -92,7 +92,7 @@ REVISIONS = {
         "sparse-area customers end up paying considerably more than they should",
         "the network grows faster because the price is set at a single average",
         "every customer pays exactly what their own connection cost to build",
-        "dense-area users subsidise the connections still outstanding",
+        "dense-area users subsidise exactly the connections still outstanding",
     ],
     answer=3,
     why=("The passage says dense customers overpay and sparse customers underpay, and that the "
@@ -253,7 +253,7 @@ REVISIONS = {
     options=[
         "wholly celebratory, treating the method as entirely beyond criticism",
         "bitter about policymakers and their indifference to the evidence",
-        "double-edged: smaller than wanted, larger than admitted",
+        "double-edged: smaller than policymakers want, larger than admitted",
         "dismissive of what evaluation can tell anyone about anything",
     ],
     answer=2,
