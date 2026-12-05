@@ -1777,61 +1777,61 @@
     "type": "main-idea",
     "q": "The passage's central claim is that the problems of scientific publishing are best addressed by",
     "options": [
-     "harsher penalties for misconduct.",
-     "abandoning the credit system altogether.",
-     "changing the rate of return on early publication rather than the character of individual scientists.",
-     "publishing results more quickly."
+     "harsher penalties for the scientists who are caught misreporting",
+     "abandoning the credit system and paying researchers by the hour",
+     "changing the rate of return on early publication, not the people",
+     "publishing results more quickly so that priority is settled sooner"
     ],
     "answer": 2,
-    "why": "The third paragraph states the mechanism is 'not a disposition but a rate of return', and the fourth describes pre-registration as an accounting rather than a moral reform. Training and penalties are the target, not the solution."
+    "why": "The third paragraph says the mechanism is 'not a disposition but a rate of return', and the fourth describes pre-registration as an accounting rather than a moral reform. Training and penalties are what the passage says do not touch the mechanism."
    },
    {
     "type": "inference",
     "q": "The author notes that a fabrication and a premature publication are 'different offences' responding to 'the same pressure' in order to show that",
     "options": [
-     "both are equally serious.",
-     "the variety of wrongdoing points to a shared incentive rather than to individual character.",
-     "fabrication is rare.",
-     "premature publication is not a problem."
+     "both offences are equally serious and deserve equal penalties in every case",
+     "a range of wrongdoing points to an incentive, not to character",
+     "premature publication is not really a problem for the field as a whole",
+     "fabrication of a figure is in fact extremely rare across the whole field"
     ],
     "answer": 1,
-    "why": "The observation serves the argument that a theory of individual misconduct cannot explain a pattern spanning very different behaviours. The point is explanatory, not a judgement of equal gravity."
+    "why": "The observation serves the argument that a theory of individual misconduct cannot explain a pattern spanning very different behaviours responding to the same pressure. The point is explanatory, not a judgement that the two offences carry equal gravity."
    },
    {
     "type": "inference",
     "q": "Pre-registration dilutes the reward for being first because",
     "options": [
-     "it removes authorship disputes.",
-     "it slows publication.",
-     "it creates a credited artefact — the question asked in advance — that a researcher produces before knowing the answer.",
-     "it prevents publication of negative results."
+     "it prevents negative results from being published at all",
+     "it removes disputes about authorship from the process entirely",
+     "it credits a question asked before the answer is known",
+     "it slows publication down, so nobody can be first any longer"
     ],
     "answer": 2,
-    "why": "The passage says credit is given 'partly for the quality of the question asked before the answer was known'. The dilution comes from adding a second, differently-timed object of credit."
+    "why": "The passage says credit is given 'partly for the quality of the question asked before the answer was known'. The dilution comes from adding a second, differently timed object of credit, which is why being first no longer captures the whole reward."
    },
    {
     "type": "application",
     "q": "A funding agency wants to reduce rushed findings. Which measure follows the passage's reasoning most closely?",
     "options": [
-     "Shift part of the credit — and the funding — to the design and pre-registration of studies, assessed before results are known.",
-     "Extend peer review by two weeks.",
-     "Publish a list of retracted papers.",
-     "Require a signed integrity declaration from each author."
+     "credit and funding go to design and pre-registration, judged early",
+     "publish a public list of retracted papers so that reputations suffer",
+     "require every author to sign a declaration that their work is honest",
+     "extend peer review by two weeks so that errors are caught before print"
     ],
     "answer": 0,
-    "why": "This changes the rate of return as pre-registration does. Options 4, 3 and 4 are the individual-targeted or procedural reforms the passage finds insufficient."
+    "why": "This changes the rate of return in the way pre-registration does. The other three are the individual-targeted or procedural reforms the passage examines and finds insufficient, because none of them alters what early and thin publication pays."
    },
    {
     "type": "tone",
     "q": "The phrase 'This is not a moral reform. It is an accounting reform' conveys",
     "options": [
-     "indifference to integrity.",
-     "approval of a change that works by altering incentives rather than by exhortation.",
-     "regret that morality cannot be taught.",
-     "cynicism about ethics."
+     "regret that morality cannot be taught to working scientists",
+     "approval of a change that works by incentive, not exhortation",
+     "cynicism about ethics and about those who teach it to students",
+     "indifference to integrity and to the ethics of research practice"
     ],
     "answer": 1,
-    "why": "The sentence is the passage's approving conclusion — 'the only kind that has moved the numbers'. The contrast is about mechanism, not about whether ethics matters."
+    "why": "The sentence is the passage's approving conclusion: pre-registration is 'the only kind that has moved the numbers'. The contrast drawn is about mechanism, not about whether ethics matters to the people doing the work."
    }
   ]
  },
@@ -1851,61 +1851,61 @@
     "type": "main-idea",
     "q": "The passage's main argument is that infrastructure policy",
     "options": [
-     "should abandon average-cost appraisal.",
-     "systematically favours visible capital spending over the operating costs that determine whether a network keeps working.",
-     "is well served by universal service funds.",
-     "should not connect sparse areas."
+     "should abandon average-cost appraisal in favour of marginal-cost pricing",
+     "favours visible capital over the operating costs that sustain it",
+     "should stop connecting sparse areas that cannot pay for themselves",
+     "is well served by universal service funds and needs no other change"
     ],
     "answer": 1,
-    "why": "The fourth paragraph names the bias and the fifth states the remedy: budget the operating side. The author supports both the fund and connection of sparse areas, ruling out options 4 and 4 as the thesis."
+    "why": "The fourth paragraph names the bias towards the visible and the fifth states the remedy: budget the operating side alongside the capital side. The author supports both the fund and the connection of sparse areas, so neither is the thesis."
    },
    {
     "type": "inference",
     "q": "Charging the average cost per unit means that",
     "options": [
-     "sparse-area customers pay more than they should.",
-     "the network grows faster.",
-     "every customer pays what their connection costs.",
-     "dense-area customers subsidise the expensive connections, which are the ones still to be built."
+     "the network grows faster because the price is set at a single average",
+     "every customer pays exactly what their own connection cost to build",
+     "sparse-area customers end up paying considerably more than they should",
+     "dense-area users subsidise the connections still outstanding"
     ],
     "answer": 3,
-    "why": "The passage says dense customers overpay and sparse customers underpay, and that this 'subsidises exactly the connection that is least likely to be built'. Option 1 reverses the direction."
+    "why": "The passage says dense customers overpay and sparse customers underpay, and that the difference 'subsidises exactly the connection that is least likely to be built'. The first option reverses the direction of the subsidy."
    },
    {
     "type": "inference",
     "q": "A connection that 'is celebrated in a photograph and stops working in the second year' illustrates",
     "options": [
-     "corruption in procurement.",
-     "the impossibility of rural service.",
-     "a fund that financed capital but not maintenance, so the asset did not survive.",
-     "poor construction quality."
+     "poor construction quality and the absence of any inspection",
+     "the impossibility of serving rural areas at any sustainable cost",
+     "a fund that paid for capital and not for maintenance",
+     "corruption in the procurement of rural network equipment"
     ],
     "answer": 2,
-    "why": "The passage gives the cause explicitly: the fund pays for capital but rarely for maintenance, technician salaries or bill collection. The fault is in the ledger, not in the workmanship."
+    "why": "The passage gives the cause explicitly: the fund pays for capital but rarely for maintenance, technician salaries or bill collection. The fault is in which side of the ledger the money went to, not in the workmanship of the connection."
    },
    {
     "type": "application",
     "q": "A state builds 500 new clinics and reports the number opened. Applying the passage, the most important missing figure is",
     "options": [
-     "the number of patients on opening day.",
-     "how many are still staffed and functioning five years later, and what it costs to keep them so.",
-     "the distance between clinics.",
-     "the construction cost per clinic."
+     "the average distance between one clinic and the next across the state",
+     "how many are staffed and working five years later, and at what cost",
+     "the construction cost per clinic, compared with that in other states",
+     "the number of patients who attended on the day the clinics opened"
     ],
     "answer": 1,
-    "why": "The passage's test of a network is 'the fraction of its length that is working in the tenth year'. Option 4 is a capital figure of the kind the passage says is over-measured."
+    "why": "The passage's test of a network is 'the fraction of its length that is working in the tenth year'. The last option is a capital figure of exactly the kind the passage says is over-measured while upkeep goes uncounted."
    },
    {
     "type": "tone",
     "q": "'Money that politicians find boring to spend' is",
     "options": [
-     "a neutral technical term.",
-     "an insult to politicians.",
-     "a wry statement of the political economy behind the bias.",
-     "a proposal to reduce budgets."
+     "a proposal to reduce the budgets available for maintenance",
+     "a neutral technical term drawn from the economics of budgeting",
+     "a wry statement of the political economy behind the bias",
+     "an insult to politicians, who are blamed for the whole bias"
     ],
     "answer": 2,
-    "why": "The phrase explains the bias in terms of what is visible and announceable, which is a claim about incentives rather than about the character of politicians."
+    "why": "The phrase explains the bias in terms of what is visible and can be announced, which is a claim about incentives rather than about the character of politicians. The tone is wry rather than accusatory."
    }
   ]
  },
@@ -1925,61 +1925,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that",
     "options": [
-     "line-ups should be abolished.",
-     "confidence is a constructed judgement rather than a signal of accuracy, and adoption of procedural fixes has been slowed by who bears the cost rather than by scientific doubt.",
-     "eyewitnesses are usually dishonest.",
-     "juries cannot evaluate testimony."
+     "eyewitnesses are usually dishonest about what they claim to recall",
+     "confidence is constructed, and cost explains the slow adoption",
+     "line-ups should be abolished in favour of other forms of evidence",
+     "juries cannot evaluate testimony and should not be asked to try"
     ],
     "answer": 1,
-    "why": "The second paragraph establishes the nature of confidence; the fourth explains the delay. The author proposes specific procedural changes (option 1 goes further than the text), and there is no claim of dishonesty."
+    "why": "The second paragraph establishes what confidence is; the fourth explains why the remedies took so long, locating the obstacle in who bears the cost rather than in scientific doubt. The passage recommends specific procedural changes, so abolition goes further than the text, and it nowhere alleges dishonesty."
    },
    {
     "type": "inference",
     "q": "Confidence is 'assembled out of material that has arrived since the event'. This implies that",
     "options": [
-     "memory decays uniformly over time.",
-     "witnesses lie about what they saw.",
-     "post-event information can raise a witness's certainty without any corresponding gain in accuracy.",
-     "identification procedures should be repeated."
+     "witnesses lie about what they saw when they are put under pressure",
+     "memory decays at a uniform rate as time passes after the event",
+     "later information raises certainty without raising accuracy",
+     "identification procedures should be repeated so confidence is tested"
     ],
     "answer": 2,
-    "why": "The paragraph ends with the exact formulation: 'The memory does not improve. The witness's opinion of their memory does.' Option 4 is the opposite of the passage's recommendation."
+    "why": "The paragraph ends with the exact formulation: 'The memory does not improve. The witness's opinion of their memory does.' The last option is the opposite of the passage's recommendation, which is to record confidence before any feedback reaches the witness."
    },
    {
     "type": "inference",
     "q": "Presenting candidates one at a time is recommended because",
     "options": [
-     "it prevents witnesses from conferring.",
-     "it reduces the number of suspects.",
-     "it is faster.",
-     "a witness shown a row tends to choose the closest match even when the culprit is absent."
+     "it is faster, so a witness sees fewer faces before memory fades further",
+     "it reduces the number of suspects that have to be considered by the witness",
+     "it prevents witnesses from conferring with one another during the procedure",
+     "a witness shown a row picks the closest face even when it is not there"
     ],
     "answer": 3,
-    "why": "The passage says sequential presentation prevents a witness from 'simply pick[ing] the closest match to a face that is not there'. The others are not offered as the rationale."
+    "why": "The passage says sequential presentation prevents a witness from 'simply pick[ing] the closest match to a face that is not there'. The other options are not offered as the rationale for the procedure."
    },
    {
     "type": "application",
     "q": "An investigator tells a witness, 'Good, you picked the right one.' Applying the passage, the consequence is that",
     "options": [
-     "the witness's later confidence will overstate the reliability of the original identification.",
-     "the witness's memory becomes more accurate.",
-     "the identification becomes inadmissible.",
-     "nothing changes, since the identification was already made."
+     "later confidence will overstate the identification's reliability",
+     "the witness's memory of the face becomes more accurate as a result",
+     "the identification becomes inadmissible as evidence in the trial",
+     "nothing changes, since the identification had already been made"
     ],
     "answer": 0,
-    "why": "This is exactly the feedback the passage describes as raising confidence without changing what was seen — and it is why confidence must be recorded before feedback."
+    "why": "This is exactly the feedback the passage describes as raising confidence without changing what the witness actually saw, and it is why the confidence statement must be recorded before any feedback can reach them."
    },
    {
     "type": "tone",
     "q": "'That is a question no experiment can settle' expresses",
     "options": [
-     "criticism of prosecutors.",
-     "despair about research.",
-     "a distinction between an empirical finding and a distributional dispute about who pays for acting on it.",
-     "the view that the evidence is uncertain."
+     "the view that the scientific evidence on identification is uncertain",
+     "a criticism of prosecutors for using confident witnesses in court",
+     "a distinction between a finding and a dispute about who pays",
+     "despair about whether research can settle anything of importance"
     ],
     "answer": 2,
-    "why": "The sentence follows 'the evidence was not really in dispute', so it locates the obstacle outside science. It is a claim about the nature of the obstacle, not a complaint about prosecutors or uncertainty."
+    "why": "The sentence follows 'the evidence was not really in dispute', so it locates the obstacle outside science: the disagreement is about who bears the cost of acting on the finding. It is a claim about the nature of the obstacle."
    }
   ]
  },
@@ -1999,61 +1999,61 @@
     "type": "main-idea",
     "q": "The passage's argument is that randomised evaluation's limitation is",
     "options": [
-     "that it is too expensive.",
-     "that it is too narrow to be useful.",
-     "not in the method but in the inference drawn from a result that carries no mechanism, which limits how far it can travel.",
-     "that policymakers ignore it."
+     "that the method is too narrow to be worth using in development at all",
+     "that randomised trials are too expensive to run at any useful scale at all",
+     "not the method but the inference drawn from a result with no mechanism",
+     "that policymakers pay no attention to the results of the trials"
     ],
     "answer": 2,
-    "why": "The passage explicitly defends the method against the narrowness charge — 'the criticism is often unfair' — and says 'This is not a flaw in randomisation; it is a flaw in how results are read'."
+    "why": "The passage explicitly defends the method against the narrowness charge, saying 'the criticism is often unfair', and states that the difficulty 'is not a flaw in randomisation; it is a flaw in how results are read'. The limitation is in the inference, which bounds how far a result can travel."
    },
    {
     "type": "inference",
     "q": "The list of possible explanations for the stipend result is used to show that",
     "options": [
-     "development programmes cannot be evaluated.",
-     "payments to mothers never work.",
-     "a single trial cannot distinguish which feature of the setting produced the effect.",
-     "the original study was badly designed."
+     "the original study was badly designed and should be disregarded",
+     "payments to mothers never work outside a small district",
+     "one trial cannot say which feature of the setting did the work",
+     "development programmes of this kind cannot be evaluated at all"
     ],
     "answer": 2,
-    "why": "The passage says 'The trial delivers a number. It does not deliver a theory of why the number appeared.' The difficulty is identification of the active ingredient, not study quality."
+    "why": "The passage says 'The trial delivers a number. It does not deliver a theory of why the number appeared.' The difficulty is identifying the active ingredient among the listed candidates, not the quality of the original study."
    },
    {
     "type": "inference",
     "q": "Trials varying payment and visibility separately would be better because they",
     "options": [
-     "would allow the finding to discriminate between competing explanations of why the programme worked.",
-     "would avoid randomisation.",
-     "would be cheaper to run.",
-     "would include more villages."
+     "they would let the finding discriminate between rival explanations",
+     "they would remove the need for a theory of why the programme worked",
+     "they would avoid randomisation and so be cheaper and quicker to run",
+     "they would include far more villages and so be better funded"
     ],
     "answer": 0,
-    "why": "The passage proposes exactly this to 'distinguish between competing explanations', which is what gives a result a mechanism and makes it transferable."
+    "why": "The passage proposes exactly this variation in order to 'distinguish between competing explanations', which is what gives a result a mechanism and makes it transferable. The design still relies on randomisation; it varies what is randomised."
    },
    {
     "type": "application",
     "q": "A programme shown to raise savings in one state is about to be replicated nationally. Following the passage, the first question should be",
     "options": [
-     "whether the programme is popular.",
-     "whether the original estimate was statistically significant.",
-     "which feature of that state produced the effect, and whether other states share it.",
-     "how much the replication will cost."
+     "whether the original estimate was statistically significant or not",
+     "whether the programme is popular with the voters in that state",
+     "which feature of the original state produced the effect",
+     "how much the national replication is expected to cost"
     ],
     "answer": 2,
-    "why": "The passage's concern is that a result without a mechanism is 'a fact about one place'. Significance was the trial's business; transferability depends on identifying the active ingredient."
+    "why": "The passage's concern is that a result without a mechanism is 'a fact about one place', so transferability depends on identifying what did the work and whether other states share it. Significance was the trial's own business."
    },
    {
     "type": "tone",
     "q": "The final sentence's assessment of what evaluation offers is",
     "options": [
-     "wholly celebratory.",
-     "bitter about policymakers.",
-     "deliberately double-edged: smaller than policymakers want, larger than they admit.",
-     "dismissive."
+     "bitter about policymakers and their indifference to the evidence",
+     "dismissive of what evaluation can tell anyone about anything",
+     "double-edged: smaller than wanted, larger than admitted",
+     "wholly celebratory, treating the method as entirely beyond criticism"
     ],
     "answer": 2,
-    "why": "The sentence weighs both sides in a single clause and reaches a measured conclusion. It corrects both the inflated expectation and the undervaluation without attacking either group."
+    "why": "The sentence weighs both sides in a single clause: smaller than policymakers want and larger than they usually acknowledge. It corrects both the inflated expectation and the undervaluation without attacking either group."
    }
   ]
  },
