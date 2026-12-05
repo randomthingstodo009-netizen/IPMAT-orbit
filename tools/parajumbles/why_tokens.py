@@ -63,7 +63,7 @@ WHY[4] = [
 
 WHY[5] = [
  "'The selection' in {1} can only follow the record-of-selection claim in {0}. {2} reports what the selection does to the evidence, and 'So the silence' in {3} concludes from that.",
- "{1} introduces precision as the contrast case, and {2}'s broad phrases are intelligible only against it. 'The document that lasts' in {3} resolves the comparison {2} has set up.",
+ "{1} introduces precision as the contrast case, and {2}'s elastic phrase is intelligible only against it. 'The document that lasts' in {3} resolves the comparison {2} has set up.",
  "'A decision that follows no rule' in {1} explains the reviewability claim of {0}. {2} identifies flexibility with unappealability, which {1} has established, and {3} draws the reform consequence from {2}.",
  "'What a town commemorates' in {1} develops the politics-of-the-moment reading in {0}. 'That is why' in {2} refers to the power to choose, and {3} names the object of defence that {2} has made visible.",
  "'A decision that was argued over' in {1} works out the visibility claim in {0}, and 'Contests fill the archive' in {2} reports the result. 'That is an artefact' in {3} corrects the impression {2} creates.",
