@@ -84,8 +84,22 @@
     "A tool that removes difficulty from a task also removes the occasion for learning it. This is obvious once stated and almost impossible to act on, because the benefit is immediate, individual and measurable while the cost is deferred, distributed and not. The person who adopts the assistance gains an hour this week. The capability that is lost was never on anyone's balance sheet, because it belonged to a group of people over years rather than to a task on a Tuesday.\n\n" +
     "The mechanism is not that people become lazy. It is that the moments which used to force a decision — the ambiguity that had to be resolved, the case that did not fit the pattern, the small failure that taught what the limits were — are precisely the moments the assistance is designed to absorb. A system that prevents errors prevents the errors from teaching anything. The learner who never meets a difficult case under supervision will meet it unsupervised later, which is the worst of both arrangements.\n\n" +
     "The asymmetry in the incentives is what makes this durable. Those who build the assistance are rewarded for the difficulty it removes, and they measure that difficulty on the tasks they can see. Those who bear the loss are a future cohort who cannot be surveyed, and whose absence of skill will be attributed, when it shows up, to their own training rather than to a design decision made years earlier by someone else. No party in this arrangement is behaving badly. The distribution of costs and benefits across time is doing all the work.\n\n" +
-    "There is a strong objection, and it should be granted rather than dodged. Refusing assistance is not a policy, and the alternative is not a world in which people develop capability through hardship; it is a world in which the assistance is adopted anyway and the practice loses the argument. Where the tool is genuinely all gain — where the task it removes is one nobody needed to learn — the objection is complete, and most of the assistive technology in ordinary use is of this kind.\n\n" +
-    "The distinction that matters is therefore not between assistance and difficulty, and it is not one that a policy can be written around in advance. It has to be made case by case, by people who can see both the task in front of them and the capability behind it, and who are accountable for the second as well as the first. Most organisations are arranged so that nobody is. but between difficulty that is doing work and difficulty that is merely in the way. That distinction cannot be made by the person choosing to adopt the tool, because they experience only the second kind. It has to be made by whoever is responsible for the capability rather than the task, and that responsibility is usually nobody's, which is why the loss is discovered late and always from the wrong end: as a shortage of experienced people, blamed on the people.";
+    "There is a strong objection, and it should be granted rather than dodged. Refusing assistance is not a policy, and the alternative is not a world in which people develop capability through hardship; it is a world in which the assistance is adopted anyway and the practice that refused it loses the argument and is quietly outcompeted. Where the tool is genuinely all gain — where the task it removes is one nobody needed to learn — the objection is complete, and most of the assistive technology in ordinary use is of this kind.\n\n" +
+    "The distinction that matters is therefore not between assistance and difficulty. It is between difficulty that is doing work and difficulty that is merely in the way. That distinction cannot be made by the person choosing to adopt the tool, because they experience only the second kind. It has to be made by whoever is responsible for the capability rather than the task, and that responsibility is usually nobody's, which is why the loss is discovered late and always from the wrong end: as a shortage of experienced people, blamed on the people.";
+
+  var PASSAGE_O =
+    "A map is not a neutral surface that politics later writes on. It is an argument that has been drawn to scale. The decision to place a boundary on a line rather than in a zone, to give a river the whole of its width, to name a feature in one language rather than another — none of these is forced by the terrain. Each is a choice made by somebody, in an office, for reasons that usually have nothing to do with the terrain at all." +
+    "Consider what a border does when it is drawn as a line. On land, a line is a fiction that happens to work: the ground beneath it can be walked across, and the states on either side can agree to treat a surveyor's mark as though it were a fact of nature. At sea the fiction becomes harder to sustain, because the thing being divided moves. Fish do not recognise the median line drawn between two coasts, and yet the line determines who may take them. The convention is not that the fish are divided; it is that the right to catch them is — and the right is a legal object, which is why it can be divided so cleanly where the fish cannot." +
+    "This produces an oddity that recurs whenever geography is invoked to settle a dispute. The geography is real, and it is also selected. A state that claims a boundary on the basis of a mountain range will have chosen that range from among several that could have served; a state that claims a river will have decided, at some earlier moment, which channel of the river counts as the river. The selection is the politics, and it is complete before the argument begins. What follows is a discussion about a feature that has already been made to mean something." +
+    "None of this makes the geography arbitrary, and it is important not to conclude that it does. Mountains do not move, rivers do silt, coastlines do erode, and these facts constrain what can plausibly be claimed. A boundary that ignored them would be fought over until it was redrawn. The point is weaker and more uncomfortable than arbitrariness: the physical world narrows the range of arguments available without ever selecting one. It supplies the vocabulary of justification and leaves the choice of what to justify untouched." +
+    "Which is why treaties about territory so often read as a description of nature. The description is not a lie. It is a selection, presented in the grammar of a discovery, and the two are very hard to tell apart once the document is signed — because by then the map is the thing everyone is arguing about, and the map has been an argument from the beginning.";
+
+  var PASSAGE_P =
+    "Every garment is a bet on a future that has not happened yet. A buyer commits to a quantity months before the season begins, on the basis of last year's sales, a colour forecast, and a judgement about what a customer will want in weather nobody can predict. The industry's answer to this uncertainty was once to hold stock and take the loss at the end of the season. It is now to shorten the interval, so that fewer bets are placed and each is settled faster." +
+    "The environmental argument usually begins with the obvious fact that clothes are thrown away, and this is the least interesting part of the problem. A garment that is discarded has already been made, and the resources embodied in it were spent at the moment of manufacture, not at the moment of disposal. What matters is not how long a thing is kept but how quickly it is replaced — and speed of replacement is a property of the system that produces it, not of the consumer's character." +
+    "Shortening the interval has an effect that its advocates rarely advertise. If a design can be turned around in weeks, then a design that sells can be repeated almost immediately, and a design that does not can be abandoned before it costs much. The efficient response to uncertainty is to fail cheaply and often. Done at scale, this lowers the cost of being wrong, which increases the number of attempts, which increases total output — and the output is the waste, whether or not any individual garment is worn out." +
+    "There is a counter-argument worth stating fairly, because it is not foolish. A system that produces exactly what is wanted and nothing else would be less wasteful than one that produces a great deal and discounts what remains. Fast production, on this view, is a form of responsiveness: it replaces the guess with the observation, and a guess that is never made is a resource that is never spent. This would be persuasive if the observation arrived before the production. It does not. The observation arrives as a sale, and the sale can only be observed on goods that already exist." +
+    "So the responsiveness is real but backwards. The system learns quickly what has already been made, and it cannot learn what has not. Every improvement in the speed of that learning increases the volume of material about which it is learning, because the learning is conducted on inventory. The industry describes this as agility, and the description is accurate in the sense that a reflex is agile: it is fast, it is involuntary, and it does not deliberate about what it is responding to. The question that would settle the matter — how much of this should exist at all — is not one the mechanism is able to ask.";
 
   var BANK = {};
 
@@ -97,10 +111,10 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The passage is chiefly concerned with",
     options: [
-      "the moral vocabulary that nineteenth-century psychiatry abandoned",
-      "the career of the researchers who first studied abnormal mental states",
-      "how a shared term can create the conditions for comparison rather than record it",
-      "why the language of the soul was clearer than the clinical language that replaced it"
+      "the moral vocabulary that nineteenth-century psychiatry abandoned as imprecise",
+      "the career of the researchers who first studied abnormal mental states in the asylums of Europe",
+      "how a shared term can create the conditions for comparison rather than record it after the fact",
+      "why the language of the soul was clearer than the clinical language that came to replace it"
     
     ],
     answer: 2,
@@ -119,10 +133,10 @@
     difficulty: "IPMAT Indore \u00b7 exam standard",
     prompt: "The author mentions the surgeons working under a hypnotic trance and the philosophers worrying about the will in order to",
     options: [
-      "establish that nineteenth-century medicine was more advanced than its philosophy",
-      "argue that these groups were already collaborating before the term arrived",
-      "illustrate the range of practices a single term could bring into one enterprise",
-      "show that the vocabulary of the soul had failed these practitioners"
+      "establish that nineteenth-century medicine was more advanced than its philosophy was",
+      "argue that these groups were already collaborating in a single enterprise before the term arrived",
+      "illustrate the range of practices that a single term could bring into one enterprise",
+      "show that the vocabulary of the soul had already failed these practitioners badly"
     
     ],
     answer: 2,
@@ -139,10 +153,10 @@
     difficulty: "IPMAT Indore \u00b7 exam standard",
     prompt: "The author's attitude towards terms of this kind is best described as",
     options: [
-      "hostile, because they assume what they set out to prove",
-      "accepting of their necessity and alert to the specific way they fail",
-      "indifferent, since their wording rarely outlasts the century",
-      "confident that a well-chosen term will escape the pressure to expand"
+      "hostile, because they assume in advance the very thing they set out to prove",
+      "accepting of their necessity and alert to the specific way in which they fail",
+      "indifferent, since their wording rarely outlasts the century that coined it",
+      "confident that a well-chosen term will escape the pressure to expand its scope"
     
     ],
     answer: 1,
@@ -159,10 +173,10 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The statement that the term 'assumes in advance what the comparison is meant to establish' implies that the author regards its later investigation as",
     options: [
-      "worthless, because the assumption is never tested",
-      "necessarily circular, and therefore unscientific",
-      "more reliable than an investigation begun without a name",
-      "legitimate, but not a test of the grouping the term performed"
+      "worthless, because the assumption on which it rests is never tested anywhere in the paper",
+      "necessarily circular, and therefore an exercise that cannot count as scientific at all",
+      "considerably more reliable than an investigation that had begun without any name at all",
+      "legitimate as research, but not a test of the grouping the term had already performed"
     
     ],
     answer: 3,
@@ -181,16 +195,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "All of the following are claimed by the author EXCEPT that",
     options: [
-      "a term that gathers scattered practices is under pressure to gather more",
-      "the vocabulary of the soul was replaced because it was imprecise",
-      "the particular formulation that catches on is often the least important part of it",
-      "a concept stretched to cover everything may dominate an era and explain nothing"
+      "a term that gathers scattered practices is under pressure to gather still more of them",
+      "the vocabulary of the soul was replaced because it was found to be imprecise",
+      "the particular formulation that catches on is often the least important part of the idea",
+      "a concept stretched to cover everything may dominate an era and explain nothing at all"
     
     ],
     answer: 1,
     explanation:
       "Key Concept: The opening says the moral vocabulary carried obligations — it located a person in a scheme of character — and that what changed was what could be said. Clarity was never the charge.\n" +
-      "Step-by-Step Solution: Options 1, 2 and 3 are all stated: the pressure toward inclusion, the claim that the gathering matters more than the phrasing, and the case of the concept that expanded until it lost its purchase.\n" +
+      "Step-by-Step Solution: 'the vocabulary of the soul was', 'the particular formulation that catches on' and 'a concept stretched to cover everything' are all stated: the pressure toward inclusion, the claim that the gathering matters more than the phrasing, and the case of the concept that expanded until it lost its purchase.\n" +
       "Exam Trap: 'a concept stretched to cover everything' is the tidy story a reader supplies. The passage describes a change in what could be said, not a correction of an error, and it is careful about that distinction.",
     evidence: "the change was not a matter of finding better words for the same things",
     passage: PASSAGE_K
@@ -203,16 +217,17 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following, if true, would most weaken the author's account?",
     options: [
-      "The practices the term brought together had already been exchanging methods for decades.",
-      "Several of the terms coined in this period are no longer used.",
-      "Nineteenth-century physicians disagreed about how to classify mental illness.",
-      "Some of the practices involved were regarded as disreputable by contemporaries."
+      "The practices brought together under the term had already exchanged methods with one another.",
+      "Several of the terms that were coined in this period are no longer used by anybody at all.",
+      "Nineteenth-century physicians disagreed sharply about how to classify mental illness.",
+      "Some of the practices involved were regarded as thoroughly disreputable by their contemporaries then."
+    
     ],
     answer: 0,
     explanation:
       "Key Concept: The account's causal claim is that the vocabulary created the reason to notice one another. An existing exchange of methods would be a reason already operating.\n" +
       "Step-by-Step Solution: If those practices were sharing techniques before the term existed, then the gathering was already under way and the word recorded rather than caused it, which is precisely the sequence the passage denies.\n" +
-      "Exam Trap: 'Several of the terms coined in' is survivorship noise; terms that fell out of use say nothing about how terms work. 'Nineteenth-century physicians disagreed about how to' is disagreement within a field, which the passage's account can absorb.",
+      "Exam Trap: 'Several of the terms that were coined' is survivorship noise; terms that fell out of use say nothing about how terms work. 'Nineteenth-century physicians disagreed sharply' is disagreement within a field, which the passage's account can absorb.",
     evidence: "acquire a reason",
     passage: PASSAGE_K
   };
@@ -226,9 +241,10 @@
     prompt: "The central argument of the passage is that",
     options: [
       "two coherent accounts of authenticity exist, and what divides them is which loss counts",
-      "material authenticity is the correct standard and the second view is a rationalisation",
-      "museums should refuse to lend objects that are likely to be reproduced",
-      "restoration is always a mistake, because removed material cannot be returned"
+      "material authenticity is the correct standard and the second view is merely a rationalisation of convenience",
+      "museums should refuse to lend out objects that are likely to be reproduced in any form by others",
+      "restoration is always a mistake, because material once removed from the whole cannot be returned"
+    
     ],
     answer: 0,
     explanation:
@@ -246,10 +262,10 @@
     difficulty: "IPMAT Indore \u00b7 exam standard",
     prompt: "The author mentions the cathedral workshop that constantly produces copies of damaged figures in order to",
     options: [
-      "show that the practice view is confined to East Asia",
-      "argue that soft stone should not be used for important buildings",
-      "present a Western case that the material view makes uncomfortable",
-      "prove that restoration is more advanced in Europe than in Japan"
+      "show that the practice view is confined to East Asia and has no Western instances",
+      "argue that soft stone should not be used for buildings of any importance at all",
+      "present a Western case that the material view finds genuinely uncomfortable",
+      "prove that restoration is more advanced in Europe than it is in Japan"
     
     ],
     answer: 2,
@@ -266,10 +282,11 @@
     difficulty: "IPMAT Indore \u00b7 exam standard",
     prompt: "The observation that a continuous practice 'can still destroy its own subject' implies that the author thinks",
     options: [
-      "the practice view collapses into the material one under pressure",
+      "the practice view collapses into the material one whenever it is placed under pressure",
       "continuity of activity is not by itself a guarantee that anything is being preserved",
-      "recording what was there is more important than maintaining the craft",
-      "the material view is correct wherever an institution keeps records"
+      "recording what was actually there matters more than maintaining the craft itself",
+      "the material view is correct wherever an institution keeps any records at all"
+    
     ],
     answer: 1,
     explanation:
@@ -285,9 +302,9 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The shrine is described as continuous for a returning visitor in order to",
     options: [
-      "show that the timber used in rebuilding is of unusually high quality",
-      "suggest that the second view depends on the visitor's ignorance",
-      "argue that visitors are unable to detect replacements",
+      "show that the timber used in the periodic rebuilding is of an unusually high quality and grade",
+      "suggest that the second view depends entirely on the returning visitor remaining ignorant",
+      "argue that ordinary visitors are quite unable to detect the replacements made between visits",
       "indicate that the continuity is carried by an institution rather than by the material"
     
     ],
@@ -307,10 +324,10 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following is NOT implied by the passage?",
     options: [
-      "A reproduction offered in good faith can be received as a refusal.",
-      "Under the material view, each restoration is irreversible even when skilfully done.",
+      "A reproduction offered in good faith can nevertheless be received as a refusal by a devotee.",
+      "Under the material view, every restoration is irreversible even when it is skilfully done.",
       "Under the practice view, a shrine rebuilt on a fixed cycle has not ceased to be itself.",
-      "The two views disagree about how carefully a reproduction has been made."
+      "The two views disagree about how carefully and faithfully a reproduction has been made."
     
     ],
     answer: 3,
@@ -329,10 +346,11 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The author's attitude towards the two views of authenticity is best described as",
     options: [
-      "neutral between them, while insisting the choice be made explicit",
-      "supportive of the practice view and dismissive of the material one",
-      "convinced that the dispute is verbal and could be dissolved by definition",
-      "resigned to the impossibility of any institution stating its position"
+      "neutral between them, while insisting that the choice between them be made explicit",
+      "supportive of the practice view and correspondingly dismissive of the material one",
+      "convinced that the dispute is merely verbal and could be dissolved by a good definition",
+      "resigned to the impossibility of any institution ever stating its position publicly"
+    
     ],
     answer: 0,
     explanation:
@@ -351,10 +369,11 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The passage is primarily intended to",
     options: [
-      "catalogue the species that are able to change colour",
-      "explain how a soft-bodied animal's control of appearance is distributed rather than centralised",
-      "argue that cephalopods are more intelligent than mammals",
-      "describe the chemistry of the pigments found in cephalopod skin"
+      "catalogue the species of cephalopod that are able to change the colour of their skin at will and at speed",
+      "explain how a soft-bodied animal controls its appearance in a distributed rather than a centralised way",
+      "argue that cephalopods are considerably more intelligent than the mammals that prey upon them",
+      "describe in detail the chemistry of the pigments that are found in cephalopod skin"
+    
     ],
     answer: 1,
     explanation:
@@ -372,10 +391,10 @@
     difficulty: "IPMAT Indore \u00b7 exam standard",
     prompt: "The author mentions armour, speed and poison in order to",
     options: [
-      "argue that the cephalopods chose the least effective of the available strategies",
+      "argue that the cephalopods chose the least effective of all the available strategies",
       "establish the set of familiar solutions against which a fourth route becomes visible",
-      "explain why soft-bodied animals are more numerous than armoured ones",
-      "show that most lineages solve the problem of predation by being fast"
+      "explain why soft-bodied animals are more numerous than armoured ones in the sea",
+      "show that most lineages solve the problem of predation simply by being fast"
     
     ],
     answer: 1,
@@ -392,15 +411,15 @@
     difficulty: "IPMAT Indore \u00b7 exam standard",
     prompt: "The statement that 'the honest position is that the field is describing a system it cannot yet model' implies that the author regards the tidier accounts of the animal as",
     options: [
-      "better supported than the observational record suggests",
-      "likely to be confirmed once experiments can be run",
-      "resting on a preference for centred explanations rather than on evidence",
-      "a reasonable summary of what anatomy already establishes"
+      "better supported than the observational record so far suggests to the author",
+      "likely to be confirmed once the relevant experiments can actually be run",
+      "resting on a preference for centred explanations rather than on any evidence",
+      "a reasonable summary of what the anatomy already establishes beyond doubt"
     
     ],
     answer: 2,
     explanation:
-      "Key Concept: The final sentence names what the limitation cuts against: 'the tidiest of all: that complexity of behaviour must mean a centre somewhere that is doing the thinking'.\\nStep-by-Step Solution: If the evidence is observational and no mechanism can yet be isolated, then the accounts that resolve the picture neatly are doing so by assumption. The assumption named is that complexity requires a centre.\\nExam Trap: 'a reasonable summary of what anatomy' concedes exactly what the passage denies, since anatomy is part of the evidence the author calls insufficient. The third is optimistic in a direction the passage does not take.",
+      "Key Concept: The final sentence names what the limitation cuts against: 'the tidiest of all: that complexity of behaviour must mean a centre somewhere that is doing the thinking'.\\nStep-by-Step Solution: If the evidence is observational and no mechanism can yet be isolated, then the accounts that resolve the picture neatly are doing so by assumption. The assumption named is that complexity requires a centre.\\nExam Trap: 'a reasonable summary of what the anatomy' concedes exactly what the passage denies, since anatomy is part of the evidence the author calls insufficient. The third is optimistic in a direction the passage does not take.",
     evidence: "that complexity of behaviour must mean a centre somewhere",
     passage: PASSAGE_M
   };
@@ -412,17 +431,17 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The observation that 'none of these layers understands the others' implies that",
     options: [
-      "a coherent result does not require a single place where it is intended",
-      "the animal's appearance is largely uncoordinated and frequently wrong",
-      "the layers are vestigial remnants of an earlier mechanism",
-      "the brain plays no part in colour change"
+      "a coherent result does not require a single place in which that result is intended",
+      "the animal's appearance is largely uncoordinated and frequently wrong in practice",
+      "the layers are vestigial remnants of an earlier mechanism that no longer functions",
+      "the brain plays no part at all in the colour change the animal produces"
     
     ],
     answer: 0,
     explanation:
       "Key Concept: The sentence supports the paragraph's larger point about distributed control: 'Each responds to a signal.'\n" +
       "Step-by-Step Solution: Separate local responders can produce a unified effect if something coordinates the signals, and the point is that the coordination need not be a single deciding place. That is the same claim the third paragraph develops for the arms.\n" +
-      "Exam Trap: 'the brain plays no part in' overstates it — the brain contributes signals; the claim is about where control is concentrated, not whether the brain exists. 'a coherent result does not require' mistakes distributed for uncoordinated.",
+      "Exam Trap: 'the brain plays no part at all' overstates it — the brain contributes signals; the claim is about where control is concentrated, not whether the brain exists. 'a coherent result does not require' mistakes distributed for uncoordinated.",
     evidence: "Each responds to a signal",
     passage: PASSAGE_M
   };
@@ -434,15 +453,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "All of the following are stated in the passage EXCEPT that",
     options: [
-      "the reflective layer produces colours that shift with the angle of view",
-      "a large fraction of the animal's neurons lie outside the head",
-      "an arm can solve a problem of reaching without consulting a central authority",
-      "the skin can only begin a pattern after the brain has decided on a whole"
+      "the reflective layer produces colours that shift with the angle at which they are viewed",
+      "a large fraction of the animal's neurons lie outside the head, in the arms and skin",
+      "an arm can solve a problem of reaching without consulting any central authority in the brain",
+      "the skin can only begin a pattern after the brain has decided on the pattern as a whole"
+    
     ],
     answer: 3,
     explanation:
       "Key Concept: The passage says the opposite: 'The skin can begin a pattern locally before the brain has decided on a whole.'\n" +
-      "Step-by-Step Solution: Options 1, 2 and 3 are all stated directly — iridescence, distributed neurons, and the arm that reaches on its own.\n" +
+      "Step-by-Step Solution: 'a large fraction of the animal's', 'an arm can solve a problem' and 'the skin can only begin a' are all stated directly — iridescence, distributed neurons, and the arm that reaches on its own.\n" +
       "Exam Trap: 'the skin can only begin a' is the reading a vertebrate-centred picture of the animal supplies. It reverses the sequence, and the reversal is exactly the point the paragraph exists to make.",
     evidence: "The skin can begin a pattern locally before the brain has decided on a whole",
     passage: PASSAGE_M
@@ -455,16 +475,17 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following would most weaken the passage's central claim?",
     options: [
-      "Every coordinated pattern change is preceded by a signal from a single brain region that specifies the whole pattern.",
-      "Some cephalopod species produce only two or three distinct patterns.",
-      "The reflective layers respond to light rather than to nervous signals.",
-      "Cephalopods are preyed upon by a wider range of predators than previously thought."
+      "Every coordinated pattern change is preceded by a signal from a single brain region.",
+      "Some cephalopod species produce only two or three distinct patterns in total.",
+      "The reflective layers respond directly to light rather than to nervous signals.",
+      "Cephalopods are preyed upon by a wider range of predators than was previously thought."
+    
     ],
     answer: 0,
     explanation:
       "Key Concept: The central claim is distributed control — the body partly deciding for itself, with the brain mediating. A single region specifying the whole pattern is centralised control.\n" +
       "Step-by-Step Solution: If the complete pattern is specified centrally before it is executed, then the local responders are effectors rather than deciders, and the arm and skin autonomy the passage describes is not doing the work attributed to it.\n" +
-      "Exam Trap: 'The reflective layers respond to light' concerns one layer's input and is consistent with the passage, which already describes that layer as responding to light. The second is a range restriction that leaves the mechanism intact.",
+      "Exam Trap: 'The reflective layers respond directly to light' concerns one layer's input and is consistent with the passage, which already describes that layer as responding to light. The second is a range restriction that leaves the mechanism intact.",
     evidence: "it is a body that is partly deciding for itself",
     passage: PASSAGE_M
   };
@@ -478,9 +499,9 @@
     prompt: "The passage is mainly an argument about",
     options: [
       "why a loss of capability is invisible to the people who decide to adopt a tool",
-      "the laziness of workers who rely on automated assistance",
-      "the superiority of rudimentary tools over sophisticated ones",
-      "the ethics of replacing skilled workers with software"
+      "the laziness of the workers who come to rely on automated assistance at work",
+      "the superiority of rudimentary tools over sophisticated ones in most trades",
+      "the ethics of replacing skilled workers with software in a range of professional settings"
     
     ],
     answer: 0,
@@ -499,10 +520,11 @@
     difficulty: "IPMAT Indore \u00b7 exam standard",
     prompt: "The author's attitude towards the people who build assistive tools is best described as",
     options: [
-      "accusatory, since they profit from a loss they impose on others",
-      "understanding, since they are rewarded for what they can measure",
-      "admiring, since their tools remove difficulty nobody needed",
-      "detached, since the passage is a description with no recommendation"
+      "accusatory, since they profit from a loss that they impose on other people",
+      "understanding, since they are rewarded for what they are able to measure",
+      "admiring, since their tools remove a difficulty that nobody needed to face",
+      "detached, since the passage is a description without any recommendation"
+    
     ],
     answer: 1,
     explanation:
@@ -520,8 +542,8 @@
     options: [
       "Assistive tools are usually adopted without any evaluation of their effect on skill.",
       "Some assistive tools are withdrawn after a few years because they prove unreliable.",
-      "Professionals whose tools were introduced decades ago show no measurable loss of the capability those tools absorbed.",
-      "Trainees generally prefer tools that let them work faster."
+      "Professionals whose tools arrived decades ago show no measurable loss of capability.",
+      "Trainees generally prefer the tools that let them work faster than their colleagues."
     
     ],
     answer: 2,
@@ -538,10 +560,11 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The claim that a system which prevents errors prevents them from teaching anything implies that",
     options: [
-      "errors are the only source of learning in a professional setting",
-      "assisted workers make fewer mistakes but learn the same amount",
-      "difficulty encountered under supervision is where judgement is formed",
-      "supervised practice is less valuable than unsupervised practice"
+      "errors are the only source of learning available in any professional setting at all",
+      "assisted workers make fewer mistakes but learn exactly the same amount as others",
+      "difficulty encountered under supervision is where professional judgement is formed",
+      "supervised practice is less valuable to a learner than unsupervised practice is"
+    
     ],
     answer: 2,
     explanation:
@@ -559,15 +582,16 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "Which of the following is NOT claimed by the author?",
     options: [
-      "Those who build assistance are rewarded for the difficulty it removes.",
+      "Those who build assistance are rewarded for the difficulty that it removes.",
       "A future shortage of skilled people will tend to be blamed on those people.",
       "Some assistive tools remove difficulty that nobody needed to learn from.",
-      "Refusing assistance is a workable policy for a professional body."
+      "Refusing assistance is a workable policy for a professional body to adopt."
+    
     ],
     answer: 3,
     explanation:
       "Key Concept: The fourth paragraph says the reverse — 'Refusing assistance is not a policy' — and the passage spends its concession establishing that the alternative to adoption is not available.\n" +
-      "Step-by-Step Solution: Options 1, 2 and 3 are all stated: the builders' reward, the misattribution of the shortage, and the class of tools that are genuinely all gain.\n" +
+      "Step-by-Step Solution: 'A future shortage of skilled people', 'Some assistive tools remove difficulty that' and 'Refusing assistance is a workable policy' are all stated: the builders' reward, the misattribution of the shortage, and the class of tools that are genuinely all gain.\n" +
       "Exam Trap: 'Refusing assistance is a workable policy' sounds like the conclusion a prescriptive reader wants. The author explicitly closes that route, which is why the recommendation moves to whoever is responsible for the capability.",
     evidence: "Refusing assistance is not a policy",
     passage: PASSAGE_N
@@ -580,10 +604,11 @@
     difficulty: "IPMAT Indore · exam standard",
     prompt: "The distinction between difficulty that is 'doing work' and difficulty that is 'merely in the way' implies that",
     options: [
-      "all difficulty should be preserved until its purpose has been established",
+      "all difficulty should be preserved until its purpose has been firmly established",
       "the user of a tool is well placed to decide which kind of difficulty a task involves",
-      "the same task is never both kinds of difficulty at once",
-      "whoever is responsible for a capability, rather than a task, must make the judgement"
+      "the same task is never both kinds of difficulty at the same time in practice",
+      "whoever is responsible for a capability must make the judgement, not the tool's user"
+    
     ],
     answer: 3,
     explanation:
@@ -592,6 +617,258 @@
       "Exam Trap: 'the user of a tool is' is exactly what the passage denies. 'all difficulty should be preserved until' overstates the conclusion into a blanket presumption, which the concession about genuinely all-gain tools forbids.",
     evidence: "they experience only the second kind",
     passage: PASSAGE_N
+  };
+
+  BANK["rca3-a1"] = {
+    id: "rca3-a1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is chiefly concerned with",
+    options: [
+      "the history of how surveyors came to draw territorial boundaries as straight lines",
+      "how the physical world supplies the language of territorial claims without settling them",
+      "why maritime boundaries are more difficult to enforce than boundaries drawn on land",
+      "the role of treaties in converting disputed terrain into agreed international law in practice"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The argument is about what geography can and cannot do in an argument. The final paragraph is explicit: the physical world 'narrows the range of arguments available without ever selecting one'." + "\n" +
+      "Step-by-Step Solution: The map paragraph establishes that a boundary is a drawn argument; the sea paragraph shows the same logic where the thing divided cannot be divided; the oddity paragraph names the move, that selection is complete before the dispute begins. The closing paragraph states the thesis in the form of a limit." + "\n" +
+      "Exam Trap: That surveyors draw straight lines, and that maritime boundaries are hard to enforce, are both in the passage as material rather than as subject. The treaty option describes what the passage says treaties look like, not what it is arguing.",
+    evidence: "narrows the range of arguments available without ever selecting one",
+    passage: PASSAGE_O
+  };
+
+  BANK["rca3-a2"] = {
+    id: "rca3-a2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "It can be inferred that the author regards the choice of a mountain range as the basis for a claim as",
+    options: [
+      "a decision already taken before the argument it appears to support",
+      "a discovery about the terrain that obliges other states to accept it",
+      "an arbitrary act with no relation to the ground it is drawn across",
+      "the strongest of the available claims, since mountains do not move"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The passage separates the selection from the argument that follows it: 'The selection is the politics, and it is complete before the argument begins.'" + "\n" +
+      "Step-by-Step Solution: A state chooses which range to invoke from among several that could have served. Once chosen, the range is real and constrains what can be claimed. But the choice is prior, and the subsequent argument is about a feature that has 'already been made to mean something'." + "\n" +
+      "Exam Trap: 'Arbitrary' is the conclusion the author twice refuses, and the closing paragraph is written to prevent exactly that reading. That mountains do not move is true in the passage and supports the opposite point, that geography constrains rather than selects.",
+    evidence: "The selection is the politics, and it is complete before the argument begins",
+    passage: PASSAGE_O
+  };
+
+  BANK["rca3-a3"] = {
+    id: "rca3-a3",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "All of the following are claimed by the author EXCEPT that",
+    options: [
+      "a river boundary requires a prior decision about which channel counts as the river",
+      "the division of fishing rights is a legal operation rather than a division of fish",
+      "a boundary drawn in defiance of the terrain will be redrawn after conflict",
+      "the physical world selects among the justifications that a state may offer"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The passage's limit is stated in the negative: geography narrows the range of arguments 'without ever selecting one'. Selection belongs to the political act, never to the terrain." + "\n" +
+      "Step-by-Step Solution: That a river boundary depends on which channel counts is given as an example of prior selection. That fishing rights divide a legal object is the sea paragraph's whole point. That a boundary ignoring the terrain will be fought over until redrawn is stated directly. The claim that the terrain selects among justifications is the position the passage is written against." + "\n" +
+      "Exam Trap: The selected-justification claim is attractive because the passage insists geography is real, and a careless reader converts that into geography doing the choosing. The passage is careful in the other direction: real, constraining, and silent on which claim to make.",
+    evidence: "narrows the range of arguments available without ever selecting one",
+    passage: PASSAGE_O
+  };
+
+  BANK["rca3-a4"] = {
+    id: "rca3-a4",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which of the following, if true, would most weaken the author's account?",
+    options: [
+      "Some maritime boundaries are drawn to follow the edge of the continental shelf.",
+      "Negotiators sometimes reject a mountain range that would have favoured their claim.",
+      "Treaties frequently describe boundaries in language borrowed from physical geography.",
+      "Maps produced by the same surveying office differ in how they mark a river mouth."
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The account holds that selection is a political act completed before the argument, and that the geography supplies vocabulary rather than choice. Evidence of selection being constrained by something other than politics would undercut it." + "\n" +
+      "Step-by-Step Solution: If a state sometimes declines a range that would help it, then the choice of justification is not simply the pursuit of advantage dressed as description. Something else is doing the selecting, and the step the argument treats as purely political is not." + "\n" +
+      "Exam Trap: That boundaries follow the continental shelf, and that treaties borrow geographic language, are instances the passage already expects and can absorb. That two maps differ is a fact about maps, not about who chose what.",
+    evidence: "The selection is the politics, and it is complete before the argument begins",
+    passage: PASSAGE_O
+  };
+
+  BANK["rca3-a5"] = {
+    id: "rca3-a5",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author describes fish crossing a median line in order to",
+    options: [
+      "establish that maritime law is less developed than the law governing land",
+      "argue that fishing rights should be held in common rather than divided",
+      "show that the object being divided at sea cannot be divided in fact",
+      "explain why coastal states prefer lines drawn close to their own shore"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The example is the paragraph's demonstration that the thing divided is not the thing described. The right to catch is divided; the fish are not." + "\n" +
+      "Step-by-Step Solution: A median line between two coasts determines who may take fish that move across it. The convention works because what is divided is a legal object rather than a biological one. That is what makes the boundary clean where the fish cannot be." + "\n" +
+      "Exam Trap: The example supports no claim about the wisdom of common ownership, and the passage never recommends anything. That maritime law is less developed is not said; if anything the passage treats the maritime solution as the more revealing case.",
+    evidence: "the right to catch them is",
+    passage: PASSAGE_O
+  };
+
+  BANK["rca3-a6"] = {
+    id: "rca3-a6",
+    topic: "Reading Comprehension — Tone",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author's attitude towards the physical geography invoked in territorial disputes is best described as",
+    options: [
+      "dismissive, since the features cited are chosen to fit a claim already made",
+      "indifferent, because the argument concerns documents rather than land",
+      "confident that a boundary following the terrain will prove the most durable",
+      "respectful of its constraints while denying that it can settle a dispute"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The fourth paragraph concedes the reality of the terrain in order to limit its role: it constrains what can plausibly be claimed and does not choose among the claims." + "\n" +
+      "Step-by-Step Solution: Mountains do not move and rivers silt, and a boundary that ignored such facts would not last. That is a real constraint, granted without qualification. What is denied is that the constraint is a decision, which is why the attitude is neither dismissal nor confidence." + "\n" +
+      "Exam Trap: 'Dismissive' turns the passage's careful limit into a rejection, which the fourth paragraph exists to prevent. 'Confident' converts a constraint into a criterion, which is precisely the inference the author refuses.",
+    evidence: "Mountains do not move, rivers do silt, coastlines do erode",
+    passage: PASSAGE_O
+  };
+
+  BANK["rca3-b1"] = {
+    id: "rca3-b1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is mainly an argument about",
+    options: [
+      "why shortening the production interval has increased the volume of clothing made",
+      "the moral failure of consumers who discard their garments before they are worn out",
+      "the technical difficulty of forecasting demand for seasonal clothing ranges",
+      "the comparative environmental cost of natural fibres measured against synthetic ones"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The essay is about a mechanism, not a vice. Its claim is that speed of replacement, and the cheap failure it allows, is what raises total output." + "\n" +
+      "Step-by-Step Solution: The first paragraph sets the forecasting problem; the second relocates the harm from disposal to manufacture; the third states the mechanism, that cheaper failure means more attempts; the last two show why responsiveness cannot correct it." + "\n" +
+      "Exam Trap: Consumer behaviour is named and then set aside as 'the least interesting part of the problem'. Forecasting difficulty is the setting rather than the argument, and fibre types are never mentioned.",
+    evidence: "The efficient response to uncertainty is to fail cheaply and often",
+    passage: PASSAGE_P
+  };
+
+  BANK["rca3-b2"] = {
+    id: "rca3-b2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The claim that a discarded garment's resources were spent at the moment of manufacture implies that",
+    options: [
+      "the environmental cost of clothing is fixed before any garment is worn",
+      "longer use of a garment offsets the cost of producing it entirely",
+      "disposal is the stage of the lifecycle that policy should address first",
+      "the number of garments owned matters more than the number produced"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The second paragraph moves the cost backwards in time: the resources are embodied at manufacture, and disposal is where the consequence becomes visible rather than where it is incurred." + "\n" +
+      "Step-by-Step Solution: If the spending happens at manufacture, then the harm attaches to the making of a thing rather than to its discarding. That is why the passage turns immediately to the rate of replacement rather than to the length of use." + "\n" +
+      "Exam Trap: That longer use offsets the cost is a reasonable inference the passage does not make, and cannot, since it has just relocated the cost away from the period of use. That disposal should be the policy target is the view the paragraph is written to displace.",
+    evidence: "the resources embodied in it were spent at the moment of manufacture",
+    passage: PASSAGE_P
+  };
+
+  BANK["rca3-b3"] = {
+    id: "rca3-b3",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which of the following is NOT claimed by the author?",
+    options: [
+      "a design that fails can be abandoned cheaply once the interval is short",
+      "the system learns what customers want only from goods already produced",
+      "increased responsiveness has reduced the total quantity of material produced",
+      "the industry's description of itself as agile is accurate in a limited sense"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The essay's central claim is that responsiveness increases volume, because learning is conducted on inventory. A reduction in total output would contradict the mechanism." + "\n" +
+      "Step-by-Step Solution: That failing cheaply increases attempts is the third paragraph. That the system learns only from sales of existing goods is the fourth. That 'agile' is accurate as a description of a reflex is the closing paragraph's own concession. The claim that output has fallen is the opposite of what the passage argues." + "\n" +
+      "Exam Trap: The concession that the industry's language is accurate makes a reader expect a balanced verdict, and the balanced verdict would be that speed has helped. The passage grants the accuracy of the word and denies the benefit.",
+    evidence: "the learning is conducted on inventory",
+    passage: PASSAGE_P
+  };
+
+  BANK["rca3-b4"] = {
+    id: "rca3-b4",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which of the following, if true, would most weaken the passage's explanation?",
+    options: [
+      "Buyers for large retailers rely on forecasts rather than on current sales.",
+      "Some retailers destroy unsold stock rather than discounting it at season's end.",
+      "Garments made under short lead times are worn more often than others.",
+      "Retailers using short lead times produce less unsold stock than others do."
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The explanation is that speed increases output because cheap failure permits more attempts. If the short-interval system produced less unsold stock, the proposed link between speed and volume would be broken at its first step." + "\n" +
+      "Step-by-Step Solution: The argument does not claim that speed is inefficient in itself; it claims that speed raises the number of attempts and therefore the volume. A system that fails cheaply but produces less surplus is evidence that the mechanism does not run as described." + "\n" +
+      "Exam Trap: That buyers still rely on forecasts concerns the decision to produce, not the consequence of producing quickly. That unsold stock is destroyed rather than discounted is a fact about disposal which the passage has already argued is not where the cost arises.",
+    evidence: "this lowers the cost of being wrong, which increases the number of attempts",
+    passage: PASSAGE_P
+  };
+
+  BANK["rca3-b5"] = {
+    id: "rca3-b5",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author concedes that fast production is a form of responsiveness in order to",
+    options: [
+      "show that the industry's defenders have understood the system correctly",
+      "answer the strongest objection before showing why it does not succeed",
+      "argue that responsiveness is the most important virtue a system can have",
+      "suggest that the environmental case against clothing has been exaggerated"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The concession is introduced as 'worth stating fairly, because it is not foolish', and it is granted only far enough to be turned." + "\n" +
+      "Step-by-Step Solution: The defence is that producing exactly what is wanted wastes less. The author grants it would be persuasive if the observation arrived before production, and then shows that it arrives as a sale, which can only occur on goods that exist." + "\n" +
+      "Exam Trap: That the defenders have understood the system correctly is what the concession momentarily allows and the next sentence withdraws. The passage never endorses responsiveness as a virtue, and it does not soften the environmental case.",
+    evidence: "This would be persuasive if the observation arrived before the production",
+    passage: PASSAGE_P
+  };
+
+  BANK["rca3-b6"] = {
+    id: "rca3-b6",
+    topic: "Reading Comprehension — Tone",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The comparison of the industry to a reflex implies that the author regards its responsiveness as",
+    options: [
+      "a deliberate strategy that has been carefully calibrated to anticipate demand",
+      "a necessary adaptation to a market that changes more quickly than production",
+      "fast and automatic rather than chosen, and therefore unable to question itself",
+      "a mechanism that would work well only if it were applied at a much smaller scale"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The closing simile is explicit — 'it is fast, it is involuntary, and it does not deliberate about what it is responding to'." + "\n" +
+      "Step-by-Step Solution: A reflex is not a decision. Calling the system reflexive grants its speed and denies it agency, which is why the passage can say the mechanism is 'not able to ask' the question that would settle the matter." + "\n" +
+      "Exam Trap: 'Deliberate' and 'carefully calibrated' reverse the simile's whole force. 'Necessary adaptation' sounds generous and is not what a reflex implies: a reflex need not be necessary, only automatic.",
+    evidence: "it is fast, it is involuntary, and it does not deliberate",
+    passage: PASSAGE_P
   };
 
   /* ---------------------------------------------------------------------
@@ -635,6 +912,15 @@
       durationMin: 20,
       ids: ['rca2-a1', 'rca2-a2', 'rca2-a3', 'rca2-a4', 'rca2-a5', 'rca2-a6',
             'rca2-b1', 'rca2-b2', 'rca2-b3', 'rca2-b4', 'rca2-b5', 'rca2-b6']
+    },
+    {
+      id: 'adv-rc-03',
+      title: 'Advanced RC 03 \u2014 Ground & Goods',
+      subtitle: 'Geography as justification \u00b7 the waste that speed produces',
+      note: 'Two passages of six on a cause that sits somewhere other than where it is looked for. In the first, the physical world supplies the vocabulary of a claim without choosing which claim to make; in the second, the harm is incurred at manufacture and only noticed at disposal.',
+      durationMin: 20,
+      ids: ['rca3-a1', 'rca3-a2', 'rca3-a3', 'rca3-a4', 'rca3-a5', 'rca3-a6',
+            'rca3-b1', 'rca3-b2', 'rca3-b3', 'rca3-b4', 'rca3-b5', 'rca3-b6']
     }
   ];
 
