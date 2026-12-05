@@ -121,6 +121,33 @@ setTimeout(() => {
   ok('every block carries a "questions n to m" direction', badDir.length === 0,
      badDir.slice(0, 5).join(', '));
 
+  // ---- the Sectional tab ----
+  // A set called a "sectional" that is reachable only from the Practice shelf
+  // is reachable from the place a student does not look. Assert the block
+  // exists and that sectionalMcqSets files the papers under it.
+  // Driven through the shell rather than through STREAM_META, which is not
+  // exported: rendering the tab is the thing a student experiences.
+  try {
+    win.__orbitMocks.openSectionalCatalogue('LRDI');
+    const blockTabs = [...win.document.querySelectorAll('.mx-block-tab')]
+      .map(b => b.textContent.trim());
+    ok('the Sectional tab offers an LR block',
+       blockTabs.some(t => /^LR \u00b7/.test(t)), blockTabs.join(' | '));
+    const lrTab = [...win.document.querySelectorAll('.mx-block-tab')]
+      .find(b => /^LR \u00b7/.test(b.textContent.trim()));
+    if (lrTab) {
+      lrTab.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+      const cards = [...win.document.querySelectorAll('.mx-card')]
+        .filter(c => /LR Sectional/.test(c.textContent));
+      ok('the LR block lists all ten papers', cards.length === 10, String(cards.length));
+      ok('each LR card offers Start paper',
+         cards.length > 0 && cards.every(c =>
+           [...c.querySelectorAll('button')].some(b => /Start paper/.test(b.textContent))));
+    }
+  } catch (e) {
+    ok('the Sectional tab renders', false, e.message);
+  }
+
   // ---- reachability: the paper converts into an exam ----
   // practiceAsPaper is internal, so drive the public route instead.
   try {

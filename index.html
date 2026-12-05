@@ -108538,7 +108538,12 @@ window.initOrbitMocks = function (deps) {
         // Data interpretation is examined inside LRDI, and the DI papers are
         // too short for the 25-question floor below, so they get a block of
         // their own rather than sitting out of reach.
-        { key: 'di', short: 'DI', label: 'Data interpretation', qtype: 'di', blurb: '12 questions · two data sets · 6 typed + 6 MCQ · 19 minutes' }
+        { key: 'di', short: 'DI', label: 'Data interpretation', qtype: 'di', blurb: '12 questions · two data sets · 6 typed + 6 MCQ · 19 minutes' },
+        // Pure logic sectionals: 25 questions in 38 minutes, six puzzles a
+        // paper, no chart anywhere. They are sectionals, so they belong on the
+        // Sectional tab as well as the Practice shelf; without a block of their
+        // own the block filter dropped them and the tab looked empty.
+        { key: 'lr', short: 'LR', label: 'Logical reasoning', qtype: 'lr', blurb: '25 questions · six puzzles · 20 MCQ + 5 typed · 38 minutes' }
       ]
     }
   };
@@ -108786,8 +108791,12 @@ window.initOrbitMocks = function (deps) {
     (entry.groups || []).forEach(group => {
       (group.items || []).forEach(set => {
         // Practice-shelf sets are candidates only when they say they are
-        // sectionals; everything else on that shelf is a topic drill.
-        if (set.kind !== 'sectional' && !set.shortSectional) return;
+        // sectionals; everything else on that shelf is a topic drill. A paper
+        // that declares a block of its own on the Sectional tab counts too —
+        // otherwise the 25-question LR sectionals were counted on the tab and
+        // then dropped here, which is how they vanished from it.
+        const declaredBlock = (set.blocks || []).length > 0;
+        if (set.kind !== 'sectional' && !set.shortSectional && !declaredBlock) return;
         // A sectional covers a whole exam section; a topic paper covers one
         // subtopic and already has its own chip on the Practice shelf. So only
         // pure-MCQ or pure-SA papers of a full section length (25+) are listed
@@ -108798,7 +108807,7 @@ window.initOrbitMocks = function (deps) {
         // they are sectionals in every sense except length. They declare
         // `shortSectional: true` so they are listed here on that promise and
         // not by clearing the length floor for every 12-question drill too.
-        if ((set.questionCount || 0) < 25 && !set.shortSectional) return;
+        if ((set.questionCount || 0) < 25 && !set.shortSectional && !declaredBlock) return;
         // A paper is filed under every block it actually contains, not under one
         // exact label. A mixed paper carries MCQs and typed answers, so it
         // belongs in both; without this it matched no block filter and was
@@ -108811,10 +108820,11 @@ window.initOrbitMocks = function (deps) {
         // nowhere. Build the list first, then judge it.
         const qtype = (set.sections || []).map(sec => sec.qtype).join(',');
         const types = [];
-        if (set.shortSectional) {
-          // A short sectional has a block of its own on the tab — DI — and is
-          // filed there only. It is built from an SA block and an MCQ block, so
-          // the general rule below would list it three times over.
+        if (set.shortSectional || (set.blocks || []).length) {
+          // A practise shelf paper with a block of its own on the Sectional tab
+          // — DI, or the 25-question LR sectionals — is filed there only. The
+          // LR papers are built from five mixed blocks plus a typed item, so the
+          // general rule below would list them under both 'mcq' and 'lr'.
           (set.blocks || ['di']).forEach(key => types.push(key));
         } else {
           (set.sections || []).forEach(sec => {
@@ -109000,7 +109010,11 @@ window.initOrbitMocks = function (deps) {
           // A short sectional mixes both blocks, so it cannot be badged as one.
           // Name what is inside it instead: 'SA+MCQ · 12 questions'.
           const secTypes = (set.sections || []).map(sec => sec.qtype);
-          const hasBoth = secTypes.indexOf('sa') !== -1 && secTypes.indexOf('mcq') !== -1;
+          // 'mixed' means the block carries both kinds, which is exactly what
+          // the LR papers do: 20 options and 5 typed answers across six blocks.
+          const hasBoth = secTypes.indexOf('sa') !== -1
+            || secTypes.indexOf('mcq') !== -1
+            || secTypes.indexOf('mixed') !== -1;
           ptop.append(h('span', 'mx-badge mx-badge-drill',
             (hasBoth ? 'SA+MCQ' : 'MCQ') + ' · ' + set.questionCount + ' questions'));
           const bestMcq = bestFor('practice:' + set.id);
