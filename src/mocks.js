@@ -153,6 +153,32 @@ window.initOrbitMocks = function (deps) {
     if (!ids.length) return null;
     const qtype = (set.sections || []).some(sec => sec.qtype === 'sa') ? 'sa'
       : (set.sections || []).some(sec => sec.qtype === 'pj') ? 'pj' : 'mcq';
+    const dur = set.durationMin || Math.max(5, Math.round(ids.length * 1.5));
+    // A set that declares more than one section has a real internal structure --
+    // the DI sectionals are six typed answers followed by six options on a
+    // second chart. Collapsing those to one block would call the second half
+    // "Short answer" on the instructions screen, so the declared sections are
+    // kept as they are. Every other practice set keeps the single block below.
+    const declared = (set.sections || []).filter(sec => (sec.questionIds || []).some(qid => DATA.bank[qid]));
+    const sections = declared.length > 1
+      ? declared.map(sec => ({
+        key: sec.key || 'main',
+        short: sec.short || set.stream || 'Practice',
+        label: sec.label || set.title,
+        qtype: sec.qtype || qtype,
+        count: (sec.questionIds || []).filter(qid => DATA.bank[qid]).length,
+        durationMin: sec.durationMin || dur,
+        questionIds: (sec.questionIds || []).filter(qid => DATA.bank[qid])
+      }))
+      : [{
+        key: 'main',
+        short: set.stream || 'Practice',
+        label: set.title,
+        qtype,
+        count: ids.length,
+        durationMin: dur,
+        questionIds: ids
+      }];
     return {
       id: 'practice:' + set.id,
       practiceId: set.id,
@@ -162,17 +188,9 @@ window.initOrbitMocks = function (deps) {
       title: set.title,
       subtitle: set.subtitle || '',
       difficulty: 'Practice',
-      durationMin: set.durationMin || Math.max(5, Math.round(ids.length * 1.5)),
+      durationMin: dur,
       questionCount: ids.length,
-      sections: [{
-        key: 'main',
-        short: set.stream || 'Practice',
-        label: set.title,
-        qtype,
-        count: ids.length,
-        durationMin: set.durationMin || Math.max(5, Math.round(ids.length * 1.5)),
-        questionIds: ids
-      }],
+      sections,
       notes: [
         `${ids.length} questions · +4 per correct answer, −1 per wrong answer; short answers carry no penalty.`,
         'Mark for review, clear a response, and jump to any question from the palette.',

@@ -240,6 +240,12 @@ jobs:
       - name: UI smoke test
         run: node tools/smoke_test.js
 
+      # The DI sectionals are the one practice product with two sections in a
+      # single paper -- six typed answers then six options -- so the probe drives
+      # the exam shell to the section boundary rather than trusting the data.
+      - name: DI sectional probe
+        run: node tools/di_sectionals/di_sectional_probe.js
+
       - name: Sectional and practice probe
         run: node tools/sectional_probe.js
 

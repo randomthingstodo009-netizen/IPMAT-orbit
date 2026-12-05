@@ -62,9 +62,15 @@ setTimeout(()=>{
   const tiles=[...mbody.querySelectorAll('.mx-area-tile')];
   const areas=tiles.map(x=>x.querySelector('.mx-area-tile-name').textContent.trim());
   console.log('   QA areas:', areas);
-  ok('QA shows the five topic areas plus the sectional area', tiles.length===6, areas);
+  // Seven areas. The six 12-question DI sectionals are their own shelf rather
+  // than more items under Modern Maths: two data sets per paper, six typed
+  // answers on the first and six options on the second, is a different exercise
+  // from a subtopic drill, and the student asked for it as its own block.
+  ok('QA shows the five topic areas plus two shelves', tiles.length===7, areas);
   ok('areas are the named ones',
      ['Arithmetic','Algebra','Geometry','Number System','Modern Maths'].every(a=>areas.includes(a)), areas);
+  ok('the DI sectionals have their own area',
+     areas.some(a=>/^Data Interpretation \u2014 12-Question Sectional Sets/.test(a)), areas);
   ok('each tile states its topic count',
      tiles.every(x=>/\d+ topics?/.test(x.textContent)), tiles[0].textContent.slice(0,60));
   // The SA sectionals must NOT be on the practice shelf (request: keep them out).
