@@ -89195,6 +89195,807 @@ window.ORBIT_CONFIG = {
     passage: PASSAGE_ADV_RC_07_B
   };
 
+  var PASSAGE_ADV_RC_08_A =
+    "Prediction markets are praised for aggregating information, and they do aggregate something. What they aggregate is the information held by people who are willing to bet, in proportion to how much they are willing to bet, and neither of those quantities is the same as how much a person knows. A market is a weighted average of confident opinion, and confidence is cheaper to fake than knowledge. " +
+    "The distortion has a shape and the shape is not symmetrical. On questions where the answer will be obvious within a week, the market is excellent, because a trader who is wrong is corrected by events rather than by an argument. On questions that resolve in five years, the same trader can hold a bad position for a long time and be rewarded for holding it if the position happens to be popular. Being early and wrong is indistinguishable from being early and right until the resolution date, and in the interval the market prices conviction rather than accuracy, because conviction is what shows up as volume. " +
+    "This produces a selection effect that nobody intends. The participants who are most willing to take large positions on distant questions are those with the strongest views, and strong views on distant questions are not distributed evenly among people with the best information. A cautious expert with genuine knowledge of a slow-moving process has little to gain from a position that may not settle before he retires, and much to lose in reputation if it settles badly. The trader with a thesis and a following has the opposite calculation. The market's most heavily weighted voices on precisely the questions where information is hardest to obtain are therefore selected for confidence rather than for knowledge, and the mechanism that corrects this is the one thing the questions do not have: time. " +
+    "There is an obvious defence and it is partly right. Markets can be scored, and a record of predictions scored over many questions is exactly the instrument that disciplines the overconfident participant. A trader who is loudly wrong repeatedly will be discounted by others who remember. This is real, and it is the strongest thing that can be said for the mechanism, and it does not reach the problem described above. The scoring works across a career. The distortion operates within a question, and the questions that matter most are the ones asked once. " +
+    "None of this is an argument for ignoring markets. A price is a better summary of dispersed opinion than any single expert, and on near-term questions there is nothing that performs as well. The point is narrower: the market's own theory of itself says that it converts opinion into information, and on distant questions it converts confidence into a number that is read as information by people who have not asked how far away the resolution is.";
+
+  var PASSAGE_ADV_RC_08_B =
+    "A conservation area is a promise that a street will not change much, and the promise is made by people who have just finished liking it. The liking is not incidental to the instrument; it is the reason the instrument exists. A street becomes protected when it is old enough to be interesting, well-off enough to have been maintained, and threatened enough for somebody to organise. All three conditions select for a particular state of the street, and the state selected is the one that happened to be there when the organising began. " +
+    "This has a consequence that is awkward to state in a planning meeting. The area is protected against the wrong thing. What threatens a street over a generation is usually not a developer with a proposal, which can be argued with in public, but the ordinary economics of the people who live in it: rents, repairs, the cost of keeping a roof sound, the decision of a family to stay or to leave. A rule that freezes the appearance of a place while doing nothing about who can afford to remain in it protects the photograph and not the thing photographed. " +
+    "The result is familiar enough to have a name in most cities that have tried it. The protected street becomes more desirable because it has been protected, the desirability raises rents, the people who made it desirable leave, and the businesses that served them are replaced by businesses that serve visitors. At the end of the process the street looks exactly as the campaign intended and contains almost none of the people who campaigned. Nobody decided this. Each step was taken by somebody who wanted the street to stay as it was, and each step was consistent with that wish, which is why the outcome is so difficult to argue against while it is happening. " +
+    "There is a version of the instrument that tries to answer this, and it is more intrusive than the original. It protects the buildings and also the tenancies: rent limits, a requirement that a proportion of the housing remain at the old rents, a rule about what a shop may be replaced with. This is unpopular with almost everybody. Owners dislike the limits on value, planners dislike the extra machinery, and the campaigners who spent a decade protecting a street discover that they have taken on the management of its residents' leases. " +
+    "The honest choice is therefore between two imperfect instruments, not between protection and indifference. A rule about appearance is cheap, popular, easy to administer and largely beside the point. A rule about tenancies is expensive, contested and actually about the thing that campaigns say they are about. Most cities choose the first and describe it as the second, and the description is the part that does the damage, because it makes the question of who can afford to stay look like a question that has already been answered.";
+
+  /* ---------------- adv-rc-08 ---------------- */
+  BANK["rca8-a1"] = {
+    id: "rca8-a1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is chiefly concerned with",
+    options: [
+      "the selection effects in a market that determine who chooses to become a full-time trader",
+      "why a mechanism that summarises opinion well does so less well as resolution recedes",
+      "how prediction markets should be regulated so that their prices can be trusted",
+      "the legal and ethical questions raised by allowing people to bet on public events"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The subject is a limit that varies with time to resolution. Regulation and trader careers are supporting material." + "\n" +
+      "Step-by-Step Solution: The passage separates near-term from distant questions in the second paragraph and never abandons that distinction. Its closing sentence states the limit in exactly those terms." + "\n" +
+      "Exam Trap: Ethics and legality are not discussed. Who becomes a trader matters only as a selection effect on distant questions, not as a subject in itself. No regulatory proposal is made anywhere.",
+    evidence: "on distant questions it converts confidence into a number that is read as information",
+    passage: PASSAGE_ADV_RC_08_A
+  };
+
+  BANK["rca8-a2"] = {
+    id: "rca8-a2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage suggests that volume is a misleading signal of information quality because",
+    options: [
+      "most participants in such markets are not professionally trained",
+      "traders who take large positions are usually less well informed than the small ones",
+      "taking a position reflects conviction, which is not the same as knowledge",
+      "markets reward accuracy only when the date of resolution is close at hand"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: Volume measures how strongly someone holds a view and how much he will stake on it. The passage's first paragraph says confidence is cheaper to fake than knowledge, and the third carries that through to weighting." + "\n" +
+      "Step-by-Step Solution: The market is a weighted average in which the weights are stakes. The second paragraph then says that in the interval before resolution the market prices conviction, because conviction is what appears as volume. Both sentences point at the same mismatch." + "\n" +
+      "Exam Trap: The passage never compares the information of large and small traders. It says markets reward holding a popular position during the interval, not that they reward accuracy only at short horizons. Professional status is not mentioned.",
+    evidence: "conviction is what shows up as volume",
+    passage: PASSAGE_ADV_RC_08_A
+  };
+
+  BANK["rca8-a3"] = {
+    id: "rca8-a3",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author contrasts a cautious expert with a trader who has a thesis and a following in order to",
+    options: [
+      "show that the incentive to take a slow position selects for confidence, not knowledge",
+      "argue that reputation ought to play no part whatsoever in how predictions are weighted",
+      "demonstrate that markets work considerably better when participation is broad",
+      "criticise experts for failing to take part in any form of public forecasting at all"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The pair is a selection argument. Two people with different exposure to reputation face opposite incentives, and the market keeps the one whose incentives favour taking the position." + "\n" +
+      "Step-by-Step Solution: Note the structure: the expert's calculation is set out first, then the trader's, and the sentence that follows draws the selection conclusion. The contrast exists to make that conclusion inevitable." + "\n" +
+      "Exam Trap: The passage does not urge experts to participate. It observes that reputation enters the calculation rather than arguing it should not. Broad participation is never recommended and would not help on this argument.",
+    evidence: "The market's most heavily weighted voices on precisely the questions where information is hardest to obtain are therefore selected for confidence",
+    passage: PASSAGE_ADV_RC_08_A
+  };
+
+  BANK["rca8-a4"] = {
+    id: "rca8-a4",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "All of the following are claims the passage makes EXCEPT:",
+    options: [
+      "a trader holding a popular position on a distant question is likely to be penalised before it resolves",
+      "the correction supplied by scoring operates over a longer horizon than the distortion it is meant to fix",
+      "a market price summarises dispersed opinion better than any individual expert can",
+      "scoring a trader's record across a large number of questions disciplines overconfidence"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: Three options restate the passage. The exception reverses the second paragraph: a popular position on a distant question is rewarded during the interval, not penalised." + "\n" +
+      "Step-by-Step Solution: The second paragraph says the market prices conviction in the interval, which is why volume grows. The fourth paragraph concedes that scoring works across a career while the distortion operates within a question. The exception contradicts the first of those." + "\n" +
+      "Exam Trap: The other three are close paraphrases: the closing paragraph on dispersed opinion, and the fourth paragraph on scoring records and on the mismatch of horizons.",
+    evidence: "Being early and wrong is indistinguishable from being early and right until the resolution date",
+    passage: PASSAGE_ADV_RC_08_A
+  };
+
+  BANK["rca8-a5"] = {
+    id: "rca8-a5",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which one of the following, if true, would most weaken the author's argument?",
+    options: [
+      "The reputation of a forecaster is affected by his record across all questions, not by any single one",
+      "Markets on distant questions attract fewer participants than markets on near-term ones",
+      "Traders who take large positions on distant questions tend to be institutions rather than private individuals",
+      "Distant questions are resolved by a few identifiable events that traders can research in advance"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The mechanism needs the interval to be genuinely uninformative, so that conviction can stand in for knowledge. If the events that will resolve a distant question can be researched now, the interval loses its blindness and the argument's engine stalls." + "\n" +
+      "Step-by-Step Solution: Ask what the distortion depends on. It depends on the resolution being too far away for events to correct anyone. An option that makes distant questions researchable in the present removes that dependence for exactly the questions in dispute." + "\n" +
+      "Exam Trap: Institutional traders could be more or less confident, which does not touch the mechanism. Reputation across all questions is the defence the author has already conceded and shown to be too slow. Fewer participants is consistent with the argument and may strengthen it.",
+    evidence: "the same trader can hold a bad position for a long time and be rewarded for holding it if the position happens to be popular",
+    passage: PASSAGE_ADV_RC_08_A
+  };
+
+  BANK["rca8-a6"] = {
+    id: "rca8-a6",
+    topic: "Reading Comprehension — Tone",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author's attitude towards prediction markets is best described as",
+    options: [
+      "puzzled, since the passage never explains why markets are used at all for questions that are distant",
+      "hostile, treating the use of markets as a mistake that any serious institution ought to abandon",
+      "enthusiastic, since the passage concedes that nothing performs as well",
+      "accepting of their value within a stated range, rejecting the general claim"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The limits are drawn deliberately: a price beats any single expert and nothing beats it near-term. What is rejected is the general claim that opinion becomes information regardless of horizon." + "\n" +
+      "Step-by-Step Solution: Three signals. The final paragraph opens by refusing the strong reading of the critique, the near-term case is granted without qualification, and the objection is described as narrower than it might appear. That is acceptance within a range, not hostility or enthusiasm." + "\n" +
+      "Exam Trap: Hostility contradicts the concession in the same paragraph. Enthusiasm ignores the correction that follows it. The passage explains the phenomenon it describes, so puzzlement is the wrong description.",
+    evidence: "None of this is an argument for ignoring markets",
+    passage: PASSAGE_ADV_RC_08_A
+  };
+
+  BANK["rca8-b1"] = {
+    id: "rca8-b1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is primarily an argument about",
+    options: [
+      "the architectural standards that a conservation area should be required to meet",
+      "the economic interests that make owners oppose limits on rents in protected streets",
+      "the superiority of rent regulation over planning controls as a means of preserving a neighbourhood",
+      "what a rule protecting appearance can and cannot achieve, and the cost of pretending otherwise"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The subject is the gap between what the instrument does and what it is said to do. The recommendation is neither instrument but honesty about which one is being used." + "\n" +
+      "Step-by-Step Solution: Each paragraph narrows the same question: what the instrument selects for, what it fails to protect, what follows, what a stronger version would cost, and finally which choice is actually on offer." + "\n" +
+      "Exam Trap: Architectural standards are not discussed. Owners' opposition appears as one obstacle to the stronger instrument, not as the subject. The passage does not prefer rent regulation; it says the choice is between two imperfect instruments.",
+    evidence: "Most cities choose the first and describe it as the second, and the description is the part that does the damage",
+    passage: PASSAGE_ADV_RC_08_B
+  };
+
+  BANK["rca8-b2"] = {
+    id: "rca8-b2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage implies that the three conditions for a street becoming protected are jointly problematic because",
+    options: [
+      "each selects for a state of the street already produced by an earlier process",
+      "they make protection available only to streets in the wealthier parts of a city",
+      "they require organisers who are willing to spend a decade on a campaign",
+      "they ensure that the protected streets are also the oldest in the city by some distance"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The sentence says it directly: the conditions select. Old enough to be interesting, maintained enough to survive and threatened enough to organise are all outcomes of prior processes rather than neutral facts about a place." + "\n" +
+      "Step-by-Step Solution: Read the list and the sentence that closes the paragraph. The state being protected is the state that happened to exist when organising began, which makes the instrument a snapshot of a process rather than a rule about buildings." + "\n" +
+      "Exam Trap: Wealth is mentioned only of the street, not of the city. Campaign duration appears later as a cost of the stronger instrument. Age is one condition among three, and the passage does not say protected streets are the oldest.",
+    evidence: "All three conditions select for a particular state of the street",
+    passage: PASSAGE_ADV_RC_08_B
+  };
+
+  BANK["rca8-b3"] = {
+    id: "rca8-b3",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author says that a rule freezing appearance 'protects the photograph and not the thing photographed' in order to",
+    options: [
+      "argue that photography has distorted how planners understand old streets",
+      "suggest that appearance is of very little importance compared with the buildings themselves",
+      "distinguish preserving how a place looks from keeping it inhabited",
+      "show that conservation areas are typically designated on the basis of old images"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The image carries the distinction the paragraph is built on: the visible surface is preserved, and the arrangements that produced it are not." + "\n" +
+      "Step-by-Step Solution: The sentence before the image names the real threat - rents, repairs, the cost of a roof, a family's decision to stay. The sentence after draws the conclusion about appearance and affordability. The photograph is a way of naming the first of those without the second." + "\n" +
+      "Exam Trap: Photography's influence on planning is not a theme. The passage does not rank appearance below buildings; it says appearance is not the same as occupancy. Designation by old images is invented.",
+    evidence: "A rule that freezes the appearance of a place while doing nothing about who can afford to remain in it",
+    passage: PASSAGE_ADV_RC_08_B
+  };
+
+  BANK["rca8-b4"] = {
+    id: "rca8-b4",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "All of the following are claims the passage makes EXCEPT:",
+    options: [
+      "the process by which a protected street changes composition is a result of many small decisions",
+      "campaigners who protect a street are usually unwilling to take on the management of tenancies",
+      "the instrument that protects tenancies is more intrusive than the one that protects appearance",
+      "a protected street becomes more desirable because it has been protected"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The passage says campaigners discover they have taken on that management. It does not say they refuse it, and the discovery is presented as a consequence rather than as a refusal." + "\n" +
+      "Step-by-Step Solution: The third paragraph describes each step as taken by someone who wanted the street unchanged, which is the many-small-decisions claim. The fourth paragraph calls the tenancy instrument more intrusive. The third paragraph gives desirability as the first step of the sequence." + "\n" +
+      "Exam Trap: The remaining option adds unwillingness. What the passage reports is surprise at the scope of the role, which is weaker than a refusal and is placed among the reasons the stronger instrument is unpopular rather than among the campaigners' own objections.",
+    evidence: "the campaigners who spent a decade protecting a street discover that they have taken on the management of its residents' leases",
+    passage: PASSAGE_ADV_RC_08_B
+  };
+
+  BANK["rca8-b5"] = {
+    id: "rca8-b5",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which one of the following, if true, would most weaken the author's central claim about what a conservation area achieves?",
+    options: [
+      "Conservation status in most cities is accompanied by rent limits and requirements on shop replacement",
+      "Protected streets in most cities have lost population more slowly than comparable unprotected streets",
+      "Planning authorities rarely have the staff to enforce the appearance rules they adopt",
+      "Some conservation areas are designated in streets where residents rent rather than own their homes"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The central claim is that appearance protection leaves composition to the market, with displacement as the result. An option showing that protected streets retain residents better than comparable unprotected ones removes the predicted consequence." + "\n" +
+      "Step-by-Step Solution: The argument predicts a specific outcome: desirable, rising rents, original residents leaving. A comparison group is the cleanest test of a prediction of that kind, and an option showing the predicted outcome does not occur undermines the claim directly." + "\n" +
+      "Exam Trap: Renters living in a protected street is consistent with the mechanism and does not block it. Rent limits accompanying designation describe a different instrument from the one the passage is criticising. Weak enforcement bears on appearance rather than on who can afford to stay.",
+    evidence: "the people who made it desirable leave, and the businesses that served them are replaced",
+    passage: PASSAGE_ADV_RC_08_B
+  };
+
+  BANK["rca8-b6"] = {
+    id: "rca8-b6",
+    topic: "Reading Comprehension — Application",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which situation most closely parallels the structure the passage identifies?",
+    options: [
+      "A museum keeps a collection intact by refusing all loans, and in time the collection is seen by nobody at all",
+      "A government subsidises an industry to preserve jobs, and the subsidy is later withdrawn",
+      "A town protects a famous view, and the farms that maintained it are sold as holiday homes",
+      "A firm freezes its product design to keep a loyal customer base, and then loses those customers to cheaper rivals"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The structure is: an instrument preserves a surface, the surface attracts demand, demand displaces the activity that produced the surface, and the surface survives without its cause." + "\n" +
+      "Step-by-Step Solution: Check each option for all four elements. The view is preserved, the view attracts buyers, the buyers displace the farms, and the view remains while the farming that made it stops. That is the same loop with a different surface." + "\n" +
+      "Exam Trap: The first two are losses caused by the protective act itself, without displacement of the thing that produced the protected quality. The fourth is a policy being reversed, which involves no feedback from desirability to composition.",
+    evidence: "the people who made it desirable leave, and the businesses that served them are replaced by businesses that serve visitors",
+    passage: PASSAGE_ADV_RC_08_B
+  };
+
+  var PASSAGE_ADV_RC_09_A =
+    "Every institution that publishes a performance figure eventually discovers that the figure and the purpose have come apart, and the discovery is usually reported as a scandal when it is closer to an inevitability. The mechanism is simple enough. A thing that is hard to measure is replaced by a thing that is easy to measure and correlated with it. Once the replacement is published, it stops being correlated, because people now optimise the replacement rather than the thing it once tracked. " +
+    "What makes this hard to fix is that every step in it was defensible at the time, and the people taking the steps were not confused about what they were doing. The measure was chosen because it was observable and the alternative was not; publishing it was an improvement on publishing nothing; responding to it was rational for anyone whose funding followed the number. Nobody in the chain chose to detach the figure from its purpose, and each link in the chain would have been worse if it had been left alone. " +
+    "The standard remedy is to use several measures instead of one, and it fails for a reason that is not often stated. Multiple measures do not restore the unmeasured thing; they create several new targets, each with its own optimising pressure, and the sum of them is not the purpose either. An organisation tracked on five indicators has five ways to look successful and one additional way to be gamed, because the trade-offs between the indicators are now decisions that someone can make in his own favour. " +
+    "A better remedy is less popular because it sounds like giving up, and in a sense it is giving something up: the comfort of a single number that can be read and acted on without further thought. It is to stop publishing the measure as a verdict and start publishing it as an input, which means attaching to every figure a statement of what it does not capture and who decided that this was acceptable. This is not decoration. A figure published with its exclusions attached cannot be read as a verdict, and the reader who wants to treat it as one has to argue with the exclusions rather than ignore them. " +
+    "The cost is real and it falls on the institution rather than on the reader. A published exclusion is a standing admission that the thing being measured is not the thing that matters, and institutions dislike nothing more than a permanent public record of their own proxy. What they usually publish instead is a note about methodology, which is not the same thing: it describes how the number was produced and leaves unstated what the number leaves out. The distinction between those two documents is the whole of the argument.";
+
+  var PASSAGE_ADV_RC_09_B =
+    "Professional training has always contained more than the skill it claims to teach, and the surplus is not waste. A law student learns to read a contract and also learns, by watching, how a partner behaves when a client is wrong. An apprentice surgeon learns a procedure and also learns when to stop and ask. These second lessons are not in any syllabus because nobody knows how to write them down, and they are not optional because a practitioner who has only the first has learned a dangerous half of the trade. " +
+    "The structure of that surplus is worth stating precisely, because it explains why it is so easily destroyed. It is transmitted by exposure, in volume, at close range, and mostly from people who are not trying to teach. It is learned from the way an experienced person behaves in an ordinary case rather than from any explanation of how to behave in a hard one. That has an uncomfortable consequence: the surplus is a by-product of the volume of ordinary work, and it disappears if the ordinary work disappears, even if every formal element of the training remains exactly as it was. " +
+    "Which is what the efficiencies do, one at a time, each with a good reason. The routine work is the part that can be standardised, delegated or automated, so it is the part that goes first, and the saving is measurable in the only currency an institution can report. What does not appear in the report is that the routine work was the medium in which the surplus travelled. A trainee who spends his years on the exceptional cases, supported by tooling that handles the ordinary ones, is being given the interesting half of the education and none of the part that made the interesting half legible. " +
+    "This is not an argument against efficiency, and it would be a poor one if it were. The savings are genuine and the work that was automated was often tedious rather than formative. The claim is narrower and harder to act on: the loss is invisible at the point where it is incurred, because the people who could notice it are the people who received the older training and are still in post. " +
+    "That gives the problem a schedule, and the schedule is the reason the problem is so rarely acted on while it can still be acted on. For about a decade, nothing appears wrong, because the senior practitioners were trained under the old arrangement and carry the surplus in their own habits. Then they retire, and the shortage arrives all at once, and it is diagnosed as a defect in the new cohort rather than as the predictable result of having removed the medium. The diagnosis is convenient because the evidence for it is real: the younger practitioners genuinely cannot do the thing, and the reason is genuinely not their fault.";
+
+  /* ---------------- adv-rc-09 ---------------- */
+  BANK["rca9-a1"] = {
+    id: "rca9-a1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is chiefly concerned with",
+    options: [
+      "why a published measure detaches from its purpose, and what publishing differently would take",
+      "the reasons that institutions prefer to publish methodology notes rather than raw figures",
+      "the political consequences of publishing misleading statistics about the performance of public institutions",
+      "the methodological errors that make a single performance indicator unreliable"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The argument is about detachment and about the remedy of publication with exclusions. Statistics and methodology notes are the materials it works with." + "\n" +
+      "Step-by-Step Solution: The first paragraph states the mechanism, the middle paragraphs dispose of the obvious remedy, and the last two argue for one specific change in what gets published alongside a number." + "\n" +
+      "Exam Trap: Political consequences are not discussed. Methodological error is explicitly denied: every step was defensible. Methodology notes appear as the inadequate alternative, not as the subject.",
+    evidence: "it stops being correlated, because people now optimise the replacement",
+    passage: PASSAGE_ADV_RC_09_A
+  };
+
+  BANK["rca9-a2"] = {
+    id: "rca9-a2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author claims that the mechanism is closer to an inevitability than to a scandal because",
+    options: [
+      "no measure can be found that correlates with what institutions actually care about",
+      "institutions have always been willing to mislead the public about their performance",
+      "the people who design measures are rarely the people who are held to them",
+      "each step in the chain was the best available choice at the moment it was taken"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The inevitability is structural, not moral. The claim is that every decision was defensible when taken, which makes the outcome a product of a sequence rather than of anyone's intention." + "\n" +
+      "Step-by-Step Solution: The second paragraph is built as a list of defensible steps followed by the sentence that draws the conclusion. If each link would have been worse left alone, then the detachment is not attributable to a choice anyone could have made differently." + "\n" +
+      "Exam Trap: Deliberate misleading is excluded by the phrase 'closer to an inevitability'. Separation of designer and subject is never mentioned. The fourth option is stronger than the passage, which says a measure was chosen because it was observable, not that no correlated measure exists.",
+    evidence: "Nobody in the chain chose to detach the figure from its purpose, and each link in the chain would have been worse if it had been left alone",
+    passage: PASSAGE_ADV_RC_09_A
+  };
+
+  BANK["rca9-a3"] = {
+    id: "rca9-a3",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author describes the institution's discomfort at a 'permanent public record of their own proxy' in order to",
+    options: [
+      "criticise institutions for being more concerned with reputation than with performance",
+      "argue that proxy measures should be published anonymously",
+      "identify the cost that explains why the better remedy is not adopted",
+      "show that methodology notes are written in bad faith"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The sentence introduces a cost and the paragraph follows it with what institutions do instead. Its function is explanatory: the cost accounts for the choice, and the choice explains the substitute document." + "\n" +
+      "Step-by-Step Solution: Read the sentence before and the sentence after. The cost is named, then the substitute practice is described, then the distinction between the two documents is called the whole of the argument. The discomfort is doing the work of explaining an institutional preference." + "\n" +
+      "Exam Trap: Criticism of reputation-seeking is a possible tone but not the function of the sentence, which is to explain a cost. Anonymity is never proposed. The passage says the methodology note describes production and leaves exclusions unstated, which is a distinction of content rather than an allegation of bad faith.",
+    evidence: "The cost is real and it falls on the institution rather than on the reader",
+    passage: PASSAGE_ADV_RC_09_A
+  };
+
+  BANK["rca9-a4"] = {
+    id: "rca9-a4",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "All of the following are claims the passage makes EXCEPT:",
+    options: [
+      "the trade-offs between several indicators become decisions someone can make in his own favour",
+      "using several measures removes the pressure to optimise any single one",
+      "a measure is usually chosen because it can be observed rather than because it is complete",
+      "publishing an imperfect measure may still be better than publishing nothing"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The passage says multiple measures multiply the pressure rather than removing it. The exception states the opposite." + "\n" +
+      "Step-by-Step Solution: The first three options are paraphrases of the second paragraph, which calls each step defensible and publishing an improvement. The third paragraph then says five indicators give five ways to look successful and add one way to game the system." + "\n" +
+      "Exam Trap: The remaining option reverses the third paragraph. That paragraph's whole purpose is to explain why the obvious remedy fails, and its first sentence is that multiple measures do not restore the unmeasured thing.",
+    evidence: "they create several new targets, each with its own optimising pressure",
+    passage: PASSAGE_ADV_RC_09_A
+  };
+
+  BANK["rca9-a5"] = {
+    id: "rca9-a5",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which one of the following, if true, would most weaken the author's proposed remedy?",
+    options: [
+      "Many readers already discount published performance figures before reading them",
+      "Institutions that attach exclusions to a figure are consistently ranked lower by funders than those that do not",
+      "Funders increasingly require a methodology note alongside any published figure",
+      "Exclusions attached to a figure are usually written by the same team that chose the measure"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The remedy works because the exclusions force the reader to engage with what the figure omits. If the exclusions are written by the people with an interest in the figure looking complete, they will not do that work, and the remedy becomes a formality." + "\n" +
+      "Step-by-Step Solution: Identify the mechanism the remedy depends on: a reader who must argue with a stated exclusion. Then find the option that breaks the link between the exclusion and the reader. Authorship by the measure's own designers breaks it cleanly." + "\n" +
+      "Exam Trap: Reader cynicism would weaken the need for the remedy rather than the remedy itself, and it is not established that cynicism is informed. Funder rankings would explain why institutions resist, which the passage already concedes. A methodology note requirement is the inadequate alternative the passage is arguing against.",
+    evidence: "the reader who wants to treat it as one has to argue with the exclusions rather than ignore them",
+    passage: PASSAGE_ADV_RC_09_A
+  };
+
+  BANK["rca9-a6"] = {
+    id: "rca9-a6",
+    topic: "Reading Comprehension — Tone",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author's attitude towards the institutions described is best characterised as",
+    options: [
+      "sympathetic to the point of excusing the substitution entirely",
+      "detached, since the passage sets out a mechanism without passing judgement on any institution",
+      "impatient with their preference for reputation over accuracy",
+      "understanding of the pressures on them, precise about the document they substitute"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The tone explains rather than denounces. The pressures are set out as real and the criticism is confined to a specific textual difference between two documents." + "\n" +
+      "Step-by-Step Solution: Three signals: every step is called defensible, the cost is called real, and the criticism lands on the distinction between exclusions and a methodology note. Explanation plus one precise objection is the accurate description." + "\n" +
+      "Exam Trap: Impatience would not concede that each step was defensible. Excusing would not call the distinction the whole of the argument. Purely detached would not say what the substitute document leaves unstated.",
+    evidence: "and institutions dislike nothing more than a permanent public record of their own proxy",
+    passage: PASSAGE_ADV_RC_09_A
+  };
+
+  BANK["rca9-b1"] = {
+    id: "rca9-b1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is primarily an argument about",
+    options: [
+      "why the unstated part of training is destroyed by efficiencies that look harmless",
+      "the declining quality of apprenticeships compared with formal education",
+      "the retirement of senior practitioners and its effect on institutional memory",
+      "the failure of professional syllabuses to include any serious ethical instruction at all"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The subject is a by-product that disappears when its medium is removed, and the argument is about the timing of that disappearance." + "\n" +
+      "Step-by-Step Solution: The first two paragraphs describe the surplus and its mode of transmission, the third explains its removal, the fourth concedes the efficiency case, and the fifth gives the schedule of the loss." + "\n" +
+      "Exam Trap: Ethics appears only as an example of what is caught by watching. Apprenticeship quality is the thing being explained rather than the subject. Retirement is the mechanism by which the loss becomes visible, not the argument.",
+    evidence: "the surplus is a by-product of the volume of ordinary work",
+    passage: PASSAGE_ADV_RC_09_B
+  };
+
+  BANK["rca9-b2"] = {
+    id: "rca9-b2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage implies that the second lessons are not optional because",
+    options: [
+      "they cannot be assessed and so cannot be certified in any other way",
+      "professional bodies require evidence of them before licensing a practitioner",
+      "a practitioner with only the skill has learned an unsafe half of the trade",
+      "they are the part of the training that clients are most willing to pay a premium for"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The passage says the surplus is necessary, not that it is required by a regulator. Its ground is that the half without it is dangerous." + "\n" +
+      "Step-by-Step Solution: Read the sentence that contains 'not optional' and the clause that follows it. The justification given is about the adequacy of the practitioner rather than about any external requirement." + "\n" +
+      "Exam Trap: Licensing requirements are never mentioned. Willingness to pay is never mentioned. The fourth option inverts the passage: they cannot be written down, which is why they are transmitted by exposure rather than why they are mandatory.",
+    evidence: "a practitioner who has only the first has learned a dangerous half of the trade",
+    passage: PASSAGE_ADV_RC_09_B
+  };
+
+  BANK["rca9-b3"] = {
+    id: "rca9-b3",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author specifies that the lessons are learned 'mostly from people who are not trying to teach' in order to",
+    options: [
+      "explain why formal instruction cannot preserve the surplus once the work is gone",
+      "show that trainees learn more from their peers than from their seniors",
+      "criticise senior practitioners for neglecting the teaching duties that come with the role",
+      "argue that teaching ought to be made a formal part of every senior practitioner's role"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The phrase locates transmission in ordinary exposure rather than in instruction, which is why removing the exposure cannot be compensated by adding classes." + "\n" +
+      "Step-by-Step Solution: Follow the sentence to its conclusion: the surplus travels in volume at close range from people not intending to teach. The third paragraph then says the routine work was the medium, and a medium is not replaced by a syllabus." + "\n" +
+      "Exam Trap: Neglect is not alleged; the point is that transmission does not depend on intent. Making teaching formal is the kind of substitution the passage says will not work. Peer learning is not discussed.",
+    evidence: "the surplus is a by-product of the volume of ordinary work",
+    passage: PASSAGE_ADV_RC_09_B
+  };
+
+  BANK["rca9-b4"] = {
+    id: "rca9-b4",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "All of the following are claims the passage makes EXCEPT:",
+    options: [
+      "the people best placed to notice the loss are those who received the older training",
+      "the loss becomes visible immediately in the performance of new practitioners",
+      "the routine work that transmits the surplus is often tedious rather than formative",
+      "the savings from removing routine work are genuine"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The passage is explicit that the loss is invisible at the point where it is incurred. The exception states the opposite." + "\n" +
+      "Step-by-Step Solution: The fourth paragraph concedes tedium and the genuineness of savings. The sentence after it says the loss is invisible because the people who could notice it were trained under the older arrangement. The fifth paragraph then gives the decade." + "\n" +
+      "Exam Trap: The remaining option compresses the schedule the passage is at pains to draw out. Visibility arriving at once is the retirement event, and even then it is misdiagnosed rather than recognised.",
+    evidence: "For about a decade, nothing appears wrong",
+    passage: PASSAGE_ADV_RC_09_B
+  };
+
+  BANK["rca9-b5"] = {
+    id: "rca9-b5",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which one of the following, if true, would most weaken the author's argument?",
+    options: [
+      "Trainees in the automated institutions report spending more time on exceptional cases than their predecessors did",
+      "Some institutions have begun recording senior practitioners handling ordinary cases for training purposes",
+      "The savings from automation have been smaller than the institutions predicted",
+      "Institutions that automated routine work most thoroughly have also expanded their formal training programmes"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The argument is that the medium of ordinary work is required and cannot be replaced. If the exposure can be recorded and replayed, the medium survives the removal of the work, and the predicted loss does not follow." + "\n" +
+      "Step-by-Step Solution: The claim to attack is that the surplus dies with the volume of ordinary work. An option that preserves the exposure by another means leaves the mechanism intact but removes its consequence. The recordings do precisely that." + "\n" +
+      "Exam Trap: Expanded formal training is the substitution the passage says will not work, so it supports the argument. More time on exceptional cases is exactly the condition the passage predicts is harmful. Smaller savings weaken the efficiency case, which the author has already conceded.",
+    evidence: "It is transmitted by exposure, in volume, at close range",
+    passage: PASSAGE_ADV_RC_09_B
+  };
+
+  BANK["rca9-b6"] = {
+    id: "rca9-b6",
+    topic: "Reading Comprehension — Application",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which situation most closely parallels the difficulty the passage identifies?",
+    options: [
+      "A firm documents its processes in a manual and then loses the staff who understood the manual",
+      "A language school replaces conversation classes with grammar drills and finds that examination scores rise",
+      "A family recipe is passed on by cooking alongside a grandmother, and the family stops cooking at home",
+      "A hospital buys better diagnostic equipment but does not hire technicians to operate it"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The structure is a competence carried by daily practice at close range, which vanishes when the practice stops even though nothing was formally abolished." + "\n" +
+      "Step-by-Step Solution: Check each option for the elements: an unstated competence, a medium of ordinary activity, and the medium ceasing without a decision to end the teaching. The kitchen case has all three and adds the same invisibility, since no one decided to lose the recipe." + "\n" +
+      "Exam Trap: Rising examination scores is a substitution succeeding at what it measures, without loss of a by-product. Equipment without technicians is an incomplete purchase. A manual that outlives its readers is a documentation failure rather than a by-product disappearing with its medium.",
+    evidence: "It is learned from the way an experienced person behaves in an ordinary case",
+    passage: PASSAGE_ADV_RC_09_B
+  };
+
+  var PASSAGE_ADV_RC_10_A =
+    "A standard is only useful if it is applied before the thing it judges is finished, and most of the standards a reader encounters are applied afterwards. A review, an audit, a retrospective all arrive when the work exists and the question has narrowed to whether it was done well. The distinction matters because the expensive errors are not made at that point. They are made earlier, when the shape of the problem was set, and by then each individual decision was reasonable enough that no reviewer would have flagged it. " +
+    "This is the strongest case for a practice that is otherwise hard to defend. Any procedure that forces a team to write down, at the start, what it believes and what would show it to be wrong is expensive and feels like paperwork. It is also the only point in a project at which the assumption is still visible as an assumption rather than as a premise everybody shares. Once work is under way, the assumption has been absorbed into the design and no longer looks like something that could have been otherwise. " +
+    "The evidence for this is easiest to see in the record of a failure. Reconstruct the decisions in the order they were taken and almost every one is defensible; reconstruct them from the end and the whole sequence looks like negligence. Neither reading is dishonest, and the difference between them is not hindsight in the loose sense. It is that the earlier reading has access to what the team knew and the later one has access only to what the outcome proves. A review conducted at the end is therefore structurally incapable of locating the error, because it can only grade the decisions against the result. " +
+    "There is an objection worth taking seriously. Writing down assumptions at the start encourages a team to defend them later, and a documented assumption becomes a position rather than a question. This is a real cost and it is the reason the practice fails in many organisations. The version that works is narrower than the slogan: the document must record what would count as disconfirming evidence, in terms specific enough to check, and it must be consulted at fixed points rather than only at the end. " +
+    "A document that says a project will succeed if adoption reaches a certain level, and is examined only when the project is over, has become a retrospective with better formatting. A document that says the same thing and is examined at three named points has changed the shape of the project, because at each point somebody has to decide whether the evidence has arrived. That difference - between a record and a checkpoint - is the whole of what such a procedure can offer, and it is more than it sounds.";
+
+  var PASSAGE_ADV_RC_10_B =
+    "Most accounts of institutional failure are written by people who were not there, and this shows up in a characteristic error. The account assumes that the people involved did not know what they know, and it explains the failure by a deficiency: they lacked the data, they lacked the expertise, they lacked the imagination to see what was coming. Sometimes this is true. More often the people involved knew a great deal and were prevented from acting on it by something the account has no category for. " +
+    "What the account usually misses is that knowledge in an institution is not held in a place but distributed across roles, and the distribution is not random. The person who first notices the problem is usually the person with the least standing to raise it: the one closest to the machinery, the one who sees the anomaly because they see the ordinary case every day. The person with standing to act on it sees the summary, and the summary is produced by a process that was designed to remove exactly the kind of anomaly the first person noticed. " +
+    "This is not a story about cowards, and telling it as one is the reason nothing changes. Nobody in the chain suppresses anything. The person at the machinery reports what he can in the form available, which is a form that has no field for what he noticed. The person with the summary receives figures that are accurate and incomplete in the same way. Each is behaving correctly, and the information is destroyed by the correctness of each, which is what makes the failure so hard to learn from: there is no decision to reverse. " +
+    "Schemes meant to fix this usually fail for the same reason they are proposed. A channel for staff to report concerns assumes the difficulty is that nobody asked, and in most of these cases somebody did ask, in the ordinary course of the work, and the answer went into a system that could not carry it. What is needed is not a new channel but a change in what the existing ones are able to transmit, which is a duller and far more expensive proposition. " +
+    "The practical implication is uncomfortable for anybody who writes these accounts, including this one. The value of a failure investigation lies less in what it concludes about the people involved than in what it reveals about the path a piece of information had to travel and where that path narrowed. A report that identifies a deficient individual has located a cause that can be corrected by replacing him. A report that identifies a narrowing has located a cause that will outlast everybody who was in the room.";
+
+  /* ---------------- adv-rc-10 ---------------- */
+  BANK["rca10-a1"] = {
+    id: "rca10-a1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is chiefly concerned with",
+    options: [
+      "the psychology of teams that persist with a project long after the evidence against it is clear",
+      "the administrative burden that documentation places on small organisations",
+      "the relative merits of audits and of retrospective reviews as instruments of institutional accountability",
+      "why when assumptions are recorded decides whether an error can be found later"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The subject is timing and what timing makes visible. Audits are the contrast case, not the topic, and nothing is said about organisational size." + "\n" +
+      "Step-by-Step Solution: Each paragraph returns to the same claim: the earlier the record, the more the assumption can still be seen as one. The recommendation at the end is a specification of that claim rather than a separate argument." + "\n" +
+      "Exam Trap: Persistence in a failing project is never discussed. Documentation burden is mentioned once, as the cost that makes the practice hard to defend, which is a concession rather than the subject.",
+    evidence: "It is also the only point in a project at which the assumption is still visible as an assumption",
+    passage: PASSAGE_ADV_RC_10_A
+  };
+
+  BANK["rca10-a2"] = {
+    id: "rca10-a2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage implies that an end-of-project review cannot locate the error because",
+    options: [
+      "the people who conduct such reviews are usually senior to the people who made the original decisions",
+      "the record of early decisions is usually lost by the time a review takes place",
+      "reviewers are unwilling to criticise a decision that was entirely reasonable at the time it was taken",
+      "it can only compare decisions with an outcome, not with what was known then"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The limitation is informational, not social. The reviewer has the outcome and not the contemporaneous knowledge, so the comparison available to him is the wrong one." + "\n" +
+      "Step-by-Step Solution: The third paragraph draws the contrast directly: the earlier reading has access to what the team knew, the later one only to what the outcome proves. The sentence about structural incapacity follows from that, and the reason given is the comparison available." + "\n" +
+      "Exam Trap: Seniority is never mentioned. The passage says the record can be reconstructed, which implies it survives. Unwillingness is not alleged; the point is that the reviewer cannot make a comparison he lacks the material for.",
+    evidence: "it can only grade the decisions against the result",
+    passage: PASSAGE_ADV_RC_10_A
+  };
+
+  BANK["rca10-a3"] = {
+    id: "rca10-a3",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author says that a documented assumption 'becomes a position rather than a question' in order to",
+    options: [
+      "show that teams become more committed to their assumptions than to their own results",
+      "explain why most organisations record assumptions at the wrong time",
+      "argue that assumptions should never be written down at any point in a project",
+      "state the strongest objection to his proposal and then narrow it"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The sentence is the content of a conceded objection. What follows it is a narrowing of the proposal rather than an abandonment, which is the signature of a concession being answered." + "\n" +
+      "Step-by-Step Solution: Read the paragraph as a unit. It introduces an objection, calls it real, says it explains why the practice fails, and then specifies a narrower version. The sentence about position and question is the objection, not the author's verdict." + "\n" +
+      "Exam Trap: The passage recommends a narrower version of the practice, which rules out the first option. Commitment to assumptions over results is not claimed. The timing of recording is the passage's own point rather than the explanation of a mistake.",
+    evidence: "There is an objection worth taking seriously",
+    passage: PASSAGE_ADV_RC_10_A
+  };
+
+  BANK["rca10-a4"] = {
+    id: "rca10-a4",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "All of the following are claims the passage makes EXCEPT:",
+    options: [
+      "expensive errors are usually made before a review can examine the work",
+      "a documented assumption makes a project be defended rather than examined",
+      "reconstructing decisions in the order taken makes them look defensible",
+      "a document examined at three named points changes the shape of a project"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The passage says documentation encourages defence. It does not say the document predicts defence, which would make the objection a law rather than a risk." + "\n" +
+      "Step-by-Step Solution: The first paragraph places the expensive errors early. The third says the reconstructed sequence looks defensible in order and negligent from the end. The fifth contrasts a document examined once with one examined at three points." + "\n" +
+      "Exam Trap: The remaining option is the objection stated as a certainty about what a document will produce. The passage introduces it as a real cost and immediately describes a version that avoids it, which would be unnecessary if documentation simply caused defence.",
+    evidence: "encourages a team to defend them later, and a documented assumption becomes a position",
+    passage: PASSAGE_ADV_RC_10_A
+  };
+
+  BANK["rca10-a5"] = {
+    id: "rca10-a5",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which one of the following, if true, would most weaken the author's proposal?",
+    options: [
+      "Teams often revise their recorded assumptions without recording that they have done so",
+      "Organisations that adopt such documents complete fewer projects than those that do not",
+      "Assumptions recorded at the start are usually written by the most junior member of the team",
+      "The fixed points at which a document is examined tend to coincide with existing reporting deadlines"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The proposal's value is that a checkpoint forces a decision about whether disconfirming evidence has arrived. Undocumented revision removes the comparison the checkpoint depends on, leaving the document as a record of whatever the team now believes." + "\n" +
+      "Step-by-Step Solution: Locate the mechanism. The checkpoint works by comparing what was expected with what has arrived. If the expectation can be altered silently, the comparison is available only in a form the team controls, and the procedure loses the property that made it worth its cost." + "\n" +
+      "Exam Trap: Junior authorship does not affect whether the document is consulted. Coinciding with existing deadlines describes convenience rather than a defect. Fewer completed projects is a cost of the kind the author has already conceded.",
+    evidence: "it must be consulted at fixed points rather than only at the end",
+    passage: PASSAGE_ADV_RC_10_A
+  };
+
+  BANK["rca10-a6"] = {
+    id: "rca10-a6",
+    topic: "Reading Comprehension — Tone",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author's attitude towards the practice he recommends is best described as",
+    options: [
+      "sceptical, since the passage spends more space on its failures than its benefits",
+      "enthusiastic, presenting documentation as a sufficient remedy for institutional error",
+      "qualified, defending a narrow version of the practice while granting its costs",
+      "resigned, recommending it because nothing better is available"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: Both the cost and the limit are stated. The defence is of a specified version, and the closing sentence claims a modest but real value rather than a remedy." + "\n" +
+      "Step-by-Step Solution: Three signals: the objection is called worth taking seriously, the working version is described as narrower than the slogan, and the final claim is bounded by the phrase 'the whole of what such a procedure can offer'. That is a qualified defence." + "\n" +
+      "Exam Trap: Enthusiasm would not call the practice paperwork or grant that it fails in many organisations. Resignation would not say the gain is more than it sounds. Space spent on failures is a measure of the passage's honesty rather than its scepticism about the remedy it ends by defending.",
+    evidence: "That difference - between a record and a checkpoint - is the whole of what such a procedure can offer, and it is more than it sounds",
+    passage: PASSAGE_ADV_RC_10_A
+  };
+
+  BANK["rca10-b1"] = {
+    id: "rca10-b1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is primarily an argument about",
+    options: [
+      "how the shape of an information path, not individual conduct, explains failure",
+      "the inadequacy of the summaries that senior managers and boards receive about the work",
+      "why failure investigations should be conducted by people who were present",
+      "the reluctance of junior employees to report problems to their managers"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The subject is a path and its narrowing. Juniors and summaries are elements of the path rather than the argument, and the passage does not call for insiders to conduct investigations." + "\n" +
+      "Step-by-Step Solution: The first paragraph rejects deficiency explanations, the second locates the problem in the distribution of knowledge, the third insists that no one misbehaved, and the last draws the implication for how investigations should be read." + "\n" +
+      "Exam Trap: Reluctance to report is precisely what the passage says is not the problem. Summaries are one narrowing point rather than the subject. The passage's point about investigators concerns what they should look for, not who they should be.",
+    evidence: "the information is destroyed by the correctness of each",
+    passage: PASSAGE_ADV_RC_10_B
+  };
+
+  BANK["rca10-b2"] = {
+    id: "rca10-b2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage suggests that a report identifying a deficient individual is attractive because",
+    options: [
+      "it names a cause that can be addressed by a single replaceable action",
+      "individuals are usually the most reliable source of information about a failure",
+      "senior managers prefer explanations that do not implicate their own systems",
+      "it is easier to write than an account of a distributed process"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The attraction is stated as a property of the remedy: a deficient person implies a replacement, which is an available action. The passage contrasts that with a narrowing, which outlasts the people." + "\n" +
+      "Step-by-Step Solution: Read the last paragraph's two sentences together. The first says a deficient individual is a cause correctable by replacement. The second says a narrowing is a cause that will outlast everybody in the room. The contrast explains the preference without attributing it to anyone's comfort." + "\n" +
+      "Exam Trap: Ease of writing is not claimed. Individuals are described as a source of a partial report rather than as reliable. Managerial preference is an inference the passage does not make and does not need.",
+    evidence: "has located a cause that can be corrected by replacing him",
+    passage: PASSAGE_ADV_RC_10_B
+  };
+
+  BANK["rca10-b3"] = {
+    id: "rca10-b3",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author describes the person closest to the machinery as having the least standing to raise a problem in order to",
+    options: [
+      "establish that junior staff understand machinery better than their managers do",
+      "criticise institutions for routinely ignoring the views of their least senior members of staff",
+      "show that useful knowledge and the authority to act on it sit far apart",
+      "argue that reporting channels should bypass line management"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The sentence illustrates the non-random distribution announced in the same paragraph. Its function is to make the pattern concrete, not to recommend a remedy or to apportion blame." + "\n" +
+      "Step-by-Step Solution: The paragraph's opening claim is that the distribution is not random. The example then shows the pattern: proximity to the anomaly and standing to act on it sit at opposite ends of the chain. The following sentences show how the report travels and where it narrows." + "\n" +
+      "Exam Trap: Criticism of institutions for ignoring juniors is close to the deficiency story the passage is arguing against. Bypassing line management is a channel proposal of exactly the kind the fourth paragraph says fails. Comparative understanding is not claimed; the point is what each person can see.",
+    evidence: "knowledge in an institution is not held in a place but distributed across roles, and the distribution is not random",
+    passage: PASSAGE_ADV_RC_10_B
+  };
+
+  BANK["rca10-b4"] = {
+    id: "rca10-b4",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "All of the following are claims the passage makes EXCEPT:",
+    options: [
+      "summaries are designed to remove the kind of anomaly that the closest observer notices",
+      "the people involved in a failure are usually less well informed than their accounts suggest",
+      "a channel for reporting concerns usually addresses a difficulty that was not the real one",
+      "a form that has no field for an observation can destroy the observation without anyone suppressing it"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The passage's central claim is the reverse: the people involved usually knew more than the account credits them with. The exception restates the deficiency explanation the passage rejects." + "\n" +
+      "Step-by-Step Solution: The first paragraph sets up the error and the second paragraph corrects it. The third paragraph supplies the form with no field. The second says the summary is produced by a process designed to remove that anomaly, and the fourth says a channel assumes nobody asked." + "\n" +
+      "Exam Trap: The remaining option is the deficiency story in its usual form. It is exactly what the first paragraph identifies as the characteristic error of accounts written by people who were not there.",
+    evidence: "More often the people involved knew a great deal and were prevented from acting on it",
+    passage: PASSAGE_ADV_RC_10_B
+  };
+
+  BANK["rca10-b5"] = {
+    id: "rca10-b5",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which one of the following, if true, would most weaken the passage's central claim?",
+    options: [
+      "Failure investigations into such events are usually commissioned several months after the event itself",
+      "In most such failures, someone with standing to act had the information and declined to",
+      "Summaries prepared for senior managers are often considerably more accurate than the raw reports they replace",
+      "Staff who report concerns through existing channels rarely receive any response"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The claim is that the information is destroyed by correct behaviour at every step, leaving nothing to reverse. An option showing a person with the information and the authority who declined to act supplies exactly the decision the passage says does not exist." + "\n" +
+      "Step-by-Step Solution: Identify what the argument needs: no one in the chain choosing wrongly. Then find the option that supplies a choosing. The first option does so at the one point where the passage insists there is nothing to find, which is what makes it decisive rather than merely relevant." + "\n" +
+      "Exam Trap: Accurate summaries would reduce one narrowing point without restoring the claim about distributed knowledge. Unanswered reports describe a different failure from the one alleged, since the passage says the answer went into a system rather than that nobody replied. Late commissions concern investigations rather than the failure itself.",
+    evidence: "there is no decision to reverse",
+    passage: PASSAGE_ADV_RC_10_B
+  };
+
+  BANK["rca10-b6"] = {
+    id: "rca10-b6",
+    topic: "Reading Comprehension — Application",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which situation most closely parallels the structure the passage identifies?",
+    options: [
+      "A firm's engineers are told to escalate concerns, and the escalation form is not available to them",
+      "A bank's risk models are built by a team that never speaks to the traders whose positions they are measuring",
+      "A safety complaint is logged for an annual review, and the machine fails in the interval",
+      "A hospital's infection rates are reported every month to a board with no authority over ward practice"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The structure is: a correct observation enters an existing channel, the channel cannot carry it, and no one has misbehaved. The log case has all three, with the added feature that the information was filed properly and still arrived too late." + "\n" +
+      "Step-by-Step Solution: Compare each option against the elements. The complaint is made, the log is the ordinary channel, the annual review is the designed cadence, and the failure is the consequence of the path rather than of any individual's choice." + "\n" +
+      "Exam Trap: The board with no authority is a separation of authority from information, which is close but lacks a reporting act that is correct and ineffective. The unavailable form is an obstacle, not a channel that removes what it cannot carry. The separated team is an absence of communication rather than a correct report narrowed by a system.",
+    evidence: "The person at the machinery reports what he can in the form available, which is a form that has no field for what he noticed",
+    passage: PASSAGE_ADV_RC_10_B
+  };
+
   var added = 0;
   for (var qid in BANK) {
     if (!Object.prototype.hasOwnProperty.call(BANK, qid)) continue;
@@ -89276,6 +90077,30 @@ window.ORBIT_CONFIG = {
       note: "Two passages of six on a distortion nobody chose. In the first, two sides implement different rules about who must prove what, and each experiences its own rule as neutrality; in the second, a digital archive reproduces fifty years of desk requests and nobody can see the gap it makes.",
       durationMin: 20,
       ids: ['rca7-a1', 'rca7-a2', 'rca7-a3', 'rca7-a4', 'rca7-a5', 'rca7-a6', 'rca7-b1', 'rca7-b2', 'rca7-b3', 'rca7-b4', 'rca7-b5', 'rca7-b6']
+    },
+    {
+      id: "adv-rc-08",
+      title: "Advanced RC 08 — Forecasts & Frontages",
+      subtitle: "Confidence priced as information · the street protected against the wrong threat",
+      note: "Two passages of six on an instrument that protects the wrong thing. In the first, a market turns opinion into a number well at short horizons and turns conviction into a number at long ones; in the second, a rule freezes how a street looks while leaving who can afford to live in it to the market.",
+      durationMin: 20,
+      ids: ['rca8-a1', 'rca8-a2', 'rca8-a3', 'rca8-a4', 'rca8-a5', 'rca8-a6', 'rca8-b1', 'rca8-b2', 'rca8-b3', 'rca8-b4', 'rca8-b5', 'rca8-b6']
+    },
+    {
+      id: "adv-rc-09",
+      title: "Advanced RC 09 — Proxies & Apprentices",
+      subtitle: "The number that stops standing for its purpose · training that travels in routine work",
+      note: "Two passages of six on a good removed without a decision. In the first, a published measure detaches from its purpose one defensible step at a time; in the second, the unstated half of professional training is carried by routine work and vanishes when the routine is automated.",
+      durationMin: 20,
+      ids: ['rca9-a1', 'rca9-a2', 'rca9-a3', 'rca9-a4', 'rca9-a5', 'rca9-a6', 'rca9-b1', 'rca9-b2', 'rca9-b3', 'rca9-b4', 'rca9-b5', 'rca9-b6']
+    },
+    {
+      id: "adv-rc-10",
+      title: "Advanced RC 10 — Checkpoints & Channels",
+      subtitle: "When an assumption is still visible · where an information path narrows",
+      note: "Two passages of six on timing and on the shape of a path. In the first, a review conducted at the end can grade a decision against its result but cannot see the assumption it rested on; in the second, an institution loses information without anyone suppressing anything, because the form could not carry what was noticed.",
+      durationMin: 20,
+      ids: ['rca10-a1', 'rca10-a2', 'rca10-a3', 'rca10-a4', 'rca10-a5', 'rca10-a6', 'rca10-b1', 'rca10-b2', 'rca10-b3', 'rca10-b4', 'rca10-b5', 'rca10-b6']
     }
   ];
 
