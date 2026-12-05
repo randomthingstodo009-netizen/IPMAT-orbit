@@ -66432,6 +66432,1806 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Reading the sentences in the correct order, the digits are 31542.\nThe correction ('better told') must follow the popular account, and 'that agreement' needs the customs officer's consent before it. The evidence about ports closes the paragraph.\nAnswer: 31542.",
       "shortcut": "Two anchors: the pivot 'it is better told' and the demonstrative 'that agreement'. Both point backwards to a specific sentence.",
       "trap": "Separating the evidence from the claim it supports. The ports sentence must come after the agreement is named as the innovation."
+    },
+    "pj-01-01": {
+      "id": "pj-01-01",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A dozen small decisions sit behind every published finding: which cells to exclude, which outcome to report first.\n   2. The next laboratory makes a different dozen, and the finding does not travel.\n   3. Fraud is not the interesting explanation. A measurement of how much of the record rests on decisions nobody wrote down is.\n   4. That is a weaker claim about science than it sounds, and a stronger one than it is usually taken to be.",
+      "options": [],
+      "answer": null,
+      "answerText": "1243",
+      "explanation": "'The next laboratory' in 2 is the consequence of the decisions catalogued in 1, and 'That' in 4 judges the consequence rather than the decisions. 'Fraud is not the interesting explanation' in 3 refuses the reading 4 has left open.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-01-02": {
+      "id": "pj-01-02",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Peer review is defended as a filter. It works as a negotiation.\n   2. What survives is not the most defensible claim but the claim whose authors had the resources to satisfy three anonymous readers.\n   3. A reviewer who asks for one more experiment is not testing a claim; they are asking what the authors will spend to keep it.\n   4. That is a real function, and it is not the one the word in the first sentence describes.",
+      "options": [],
+      "answer": null,
+      "answerText": "1342",
+      "explanation": "'That is a real function' in 4 concedes the negotiation described in 3 while denying it is a filter, so 4 must follow 3. 2 reports what the negotiation selects, which 4 has just reframed.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-01-03": {
+      "id": "pj-01-03",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The file-drawer problem is filed under publishing bias, which makes it sound like a matter of editorial taste.\n   2. The estimate is drawn from a population it no longer describes.\n   3. A laboratory that runs ten studies and reports the one that worked has not lied about any of them.\n   4. It is an arithmetic problem. The reported effects come from a distribution whose unpublished half sits below zero.",
+      "options": [],
+      "answer": null,
+      "answerText": "1432",
+      "explanation": "'It is an arithmetic problem' in 4 corrects the filing in 1, and 'A laboratory that runs ten studies' in 3 answers the charge of dishonesty 4 has made irrelevant. 'The estimate is drawn from a population' in 2 states where the arithmetic lands.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-01-04": {
+      "id": "pj-01-04",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Not because the plan will be followed: because any departure from it becomes a visible event.\n   2. A researcher can still choose a flattering analysis afterwards, and now the choosing costs something.\n   3. Pre-registration fixes the outcomes before the data arrive, and the fixing is the whole of its value.\n   4. That is the most a procedure can do, and more than most attempt.",
+      "options": [],
+      "answer": null,
+      "answerText": "3124",
+      "explanation": "'Not because the plan will be followed' in 1 states what the value in 3 consists of, and 'A researcher can still' in 2 concedes the loophole before pricing it. 'That is the most' in 4 summarises 2, not 3.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-01-05": {
+      "id": "pj-01-05",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The warning concerns a difference between two questions, one about whether an effect could plausibly be zero and one about whether it is large enough to matter.\n   2. A significance threshold is a convention, and the arbitrariness is not the scandal. It is the warning.\n   3. Journals publish the first and present it as the second.\n   4. The first has an answer a formula supplies. The second has an answer that depends on a judgement nobody has written down.",
+      "options": [],
+      "answer": null,
+      "answerText": "2143",
+      "explanation": "'The warning concerns' in 1 takes up the warning 2 ends on and names the two questions. 'Journals publish the first' in 3 names the substitution, which needs both answers to exist.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-01-06": {
+      "id": "pj-01-06",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A better fit does not answer it; an experiment or an anomaly does.\n   2. Replicating a historical record is not evidence about anything else, and a model calibrated on that record will do it beautifully.\n   3. The performance is uninformative for a reason that is easy to state: the data that would test the model were used to build it.\n   4. What survives as testable is the structure -- whether the mechanism the model assumes is doing the work.",
+      "options": [],
+      "answer": null,
+      "answerText": "2341",
+      "explanation": "'The performance' in 3 refers back to the calibrated model in 2. 4 narrows to what is still testable after 3, and 'that' in 1 points at the structure 4 has just isolated.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-01-07": {
+      "id": "pj-01-07",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A division of labour is closer: most of the community accepts most of a framework most of the time, and works inside it.\n   2. The argument at the edges is not what threatens a consensus.\n   3. Consensus in a science is described as agreement, which makes dissent look like an attack on the whole.\n   4. Disagreement at the edges is normal, and in a real sense it is the framework functioning.",
+      "options": [],
+      "answer": null,
+      "answerText": "3142",
+      "explanation": "'A division of labour is closer' in 1 replaces the description in 3, so 3 must come first. 'Disagreement at the edges' in 4 follows from that division, and 'it' in 2 is the consensus 4 has just called normal.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-01-08": {
+      "id": "pj-01-08",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Nothing about the observation itself changed in that year.\n   2. That decision is social. It depends on how much else the theory is doing and how many people would be inconvenienced by dropping it.\n   3. An anomaly is not a fact that contradicts a theory. It is a fact a community has decided is worth explaining.\n   4. The same observation can sit unnoticed for decades and then become decisive inside a year.",
+      "options": [],
+      "answer": null,
+      "answerText": "3241",
+      "explanation": "'That decision' in 2 can only follow the decision described in 3. 4 depends on the social account in 2, and 1 forecloses the natural reading of 4, so it comes after it.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-01-09": {
+      "id": "pj-01-09",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The difference compounds. A paper cited for a claim it never made is read by the next author as a citation and nothing else.\n   2. Retractions are disruptive out of proportion to the error for exactly that reason.\n   3. Over enough rounds, and with enough authors who have no reason to go back, the citation becomes the claim.\n   4. A citation is read as evidence that the cited work is correct. More often it is evidence that the author needed a warrant.",
+      "options": [],
+      "answer": null,
+      "answerText": "4132",
+      "explanation": "'The difference' in 1 needs the two readings set out in 4. 3 describes the compounding 1 has named, and 'that reason' in 2 points back to the mechanism in 3.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-01-10": {
+      "id": "pj-01-10",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Reporting the number without the chain is not a simplification of it.\n   2. Different decisions give different rates from the same survey, and the survey is innocent of all of them.\n   3. The number in the headline ends a chain of judgement. It does not begin one.\n   4. Unemployment has to be defined before it can be counted: someone must decide who is looking for work.",
+      "options": [],
+      "answer": null,
+      "answerText": "4231",
+      "explanation": "2 works out the definition 4 has installed, and 'The number in the headline' in 3 collects the decisions 2 has just multiplied. 1 corrects the reading of 3, so it closes.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-02-01": {
+      "id": "pj-02-01",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A measure is always cheaper to move than the thing it stands for, and an organisation under pressure discovers this quickly.\n   2. A bank judged on loans issued can issue more by lending to people who will not repay, and the loans are real.\n   3. The measure has done its job and destroyed its usefulness in the same act.\n   4. The number rises, the thing it stood for does not, and no individual has lied.",
+      "options": [],
+      "answer": null,
+      "answerText": "1243",
+      "explanation": "'A bank judged on loans issued' in 2 is the general rule 1 has stated, worked through. 4 separates the number from the thing it stands for, and 3 draws the paradox.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-02-02": {
+      "id": "pj-02-02",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A subsidy is defended as a correction to a market that has priced something wrongly.\n   2. It leaves the argument weaker than the confidence it is advanced with.\n   3. Correcting it requires the authority to know the right price, which is the knowledge the market was said to lack.\n   4. The defence therefore rests on a claim about information the authority cannot make good.",
+      "options": [],
+      "answer": null,
+      "answerText": "1342",
+      "explanation": "'Correcting it' in 3 needs the correction named in 1, and 'the defence' in 4 refers to the whole of 1-3. 2 opens on 'Which', so it cannot precede what it qualifies.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-02-03": {
+      "id": "pj-02-03",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A platform is not a market with a fee attached. It is a market the platform can redesign.\n   2. Regulating them as though they were shops misses the only thing that distinguishes them.\n   3. Harms are hard to attribute for that reason: each is a parameter nobody can see.\n   4. The redesign is invisible from inside. Participants experience it as a change in what their customers happen to want.",
+      "options": [],
+      "answer": null,
+      "answerText": "1432",
+      "explanation": "'The redesign' in 4 is the redesign 1 has introduced. 'That reason' in 3 points to the invisibility 4 describes, and 2 draws the regulatory conclusion from 3.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-02-04": {
+      "id": "pj-02-04",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A premium set at average cost attracts the costly and repels the cheap, and the average rises.\n   2. That spiral is not a failure of competition but one of its results.\n   3. Insurance fails in a particular way: the people who most need cover are the ones most willing to pay.\n   4. Mandates and risk pools try to break it by removing the choice that drives it.",
+      "options": [],
+      "answer": null,
+      "answerText": "3124",
+      "explanation": "1 works out the sorting 3 has stated, and 'That spiral is not a failure of competition' in 2 needs the rising average of 1. 4 can only answer a spiral that 2 has named.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-02-05": {
+      "id": "pj-02-05",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. What it cannot carry is the reason for the number. A movement reads the same whether it reflects scarcity or a rumour.\n   2. A price is information compressed into a number, and the compression is what makes it useful.\n   3. In ordinary times the silence is a feature. When the rumour is the thing that matters, it is the hazard.\n   4. Markets transmit the signal efficiently and say nothing about its source.",
+      "options": [],
+      "answer": null,
+      "answerText": "2143",
+      "explanation": "'What it cannot carry' in 1 continues the compression claim of 2. 'The silence' in 3 is the silence 4 has named, so 4 must precede it, and 3 balances two cases as the last move.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-02-06": {
+      "id": "pj-02-06",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Disclosure of pay bands changes less than its advocates expect: it publishes the outcome and leaves the asking untouched.\n   2. A pay gap between two people doing the same job is read as a fact about employers. It is often a fact about who was willing to ask.\n   3. An offer made to one candidate and not the other is not a decision about the job. It is a decision about how much resistance the employer expects.\n   4. The gap records past negotiation as much as present prejudice.",
+      "options": [],
+      "answer": null,
+      "answerText": "2341",
+      "explanation": "3 re-reads the offer behind the gap in 2. 'The gap records past negotiation' in 4 can only follow that re-reading, and 1 draws a policy consequence from the inseparability 4 has established.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-02-07": {
+      "id": "pj-02-07",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Not because bankers are wiser. Because the costs of inflation arrive late and the benefits of the spending that causes it arrive at once.\n   2. It works only while the arrangement is credible, and credibility is political rather than legal.\n   3. Central-bank independence is defended on the ground that monetary policy is too important to leave to politicians.\n   4. Independence is a device for making a government bear a cost it would otherwise discount.",
+      "options": [],
+      "answer": null,
+      "answerText": "3142",
+      "explanation": "'Not because bankers are wiser' in 1 corrects the defence in 3 without replacing it, so 3 must come first. 4 names the device that 1 has described, and 'It' in 2 is that device.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-02-08": {
+      "id": "pj-02-08",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Politics follows the concentration, and the aggregate case loses.\n   2. That is not a defect in the argument. It is the argument, and the two claims get confused constantly.\n   3. The case for trade is a case about aggregate gains. It has never been a case about who receives them.\n   4. At the same time a tariff protecting an industry costs the consumers of its output more than it pays its workers, and the consumers are diffuse.",
+      "options": [],
+      "answer": null,
+      "answerText": "3241",
+      "explanation": "'That is not a defect' in 2 answers the limitation 3 has conceded. 4 is the instance of diffusion that makes the politics of 1 intelligible, so it sits between them.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-02-09": {
+      "id": "pj-02-09",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The two properties that define the category are technological, and both can change.\n   2. The category describes the cost of exclusion at a particular moment.\n   3. A public good is hard to exclude people from and undiminished by one person's use, and neither property is about whether it is good for the public.\n   4. A lighthouse was the standard example of a public good. It is a poor one now, since a signal can be encrypted and a broadcast charged for.",
+      "options": [],
+      "answer": null,
+      "answerText": "4132",
+      "explanation": "'The two properties' in 1 requires a definition to have been given, and 'A public good is hard to exclude' in 3 supplies it, so 3 precedes 1. 2 generalises the historical point in 4.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-02-10": {
+      "id": "pj-02-10",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The confidence with which such debts are discussed is borrowed from a forecast nobody has made explicit.\n   2. The ratio that follows is a claim about growth wearing the costume of a measurement, and the argument attaches to the denominator.\n   3. Whether growth arrives is the one thing neither side knows.\n   4. A debt is a promise about the future, and its size means nothing without the income against which it will be repaid.",
+      "options": [],
+      "answer": null,
+      "answerText": "4231",
+      "explanation": "'The ratio that follows' in 2 is the conclusion of 4, not an independent remark. 3 supplies the unknown that 1 says the confidence is borrowed from.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-03-01": {
+      "id": "pj-03-01",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A dictionary records what a word has been used to do, and the record is always behind the use.\n   2. That is not the editors' failure. They work from evidence and cannot work from anything else.\n   3. So the lag is structural, and complaining that dictionaries are behind the language is complaining about what a dictionary is.\n   4. An entry can be written only once the trail has had years to form.",
+      "options": [],
+      "answer": null,
+      "answerText": "1243",
+      "explanation": "'That is not the editors' failure' in 2 defends the lag 1 describes, and 'An entry can be written only once' in 4 gives the mechanism. 'So the lag is structural' in 3 concludes from 4.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-03-02": {
+      "id": "pj-03-02",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A translation is judged by fidelity, and fidelity is measured against a decision about which feature matters.\n   2. Calling one of them inaccurate settles the argument by assuming the answer to the question being argued.\n   3. Two translators can both be faithful and produce incompatible sentences.\n   4. The disagreement that follows is not about skill but about which loss is tolerable.",
+      "options": [],
+      "answer": null,
+      "answerText": "1342",
+      "explanation": "'Two translators' in 3 follows only from the decision described in 1. 'The disagreement that follows' in 4 takes the incompatible sentences of 3 as its antecedent, and 2 replies to 4.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-03-03": {
+      "id": "pj-03-03",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Legal language is criticised for its length, and the length is usually doing work.\n   2. Simplifying it is possible, and the simplification hands the risk of that fifth case to whoever is advised by the shorter text.\n   3. Each addition to the clause answers a specific loss in court.\n   4. A clause listing four cases exists because a court once found a fifth.",
+      "options": [],
+      "answer": null,
+      "answerText": "1432",
+      "explanation": "4 is the instance of length doing work that 1 asserts. 'Each addition to the clause' in 3 needs the clause of 4, and 2 concedes the possibility only after 3 has priced the redundancy.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-03-04": {
+      "id": "pj-03-04",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A term of art exists because the ordinary word drags in associations a specialist cannot afford.\n   2. The same document is therefore clear to a profession and opaque to everyone else, and neither group is wrong about it.\n   3. Jargon is condemned as obscurity. Its more common function is precision.\n   4. The complaint about jargon is usually a complaint about being outside the profession, which is a real grievance and not a linguistic one.",
+      "options": [],
+      "answer": null,
+      "answerText": "3124",
+      "explanation": "'A term of art' in 1 supplies the reason for the precision claim in 3. 2 generalises to the document, and 4 renames the complaint once 2 has located the outside.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-03-05": {
+      "id": "pj-03-05",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Calling a market efficient points attention at throughput and away from distribution, and the pointing is not neutral.\n   2. A metaphor is not decoration added to an argument. It is a decision about which features of a case are worth noticing.\n   3. Arguments that disagree about a metaphor are not really disagreeing about the evidence.\n   4. The argument about the case has been made before the reasoning starts.",
+      "options": [],
+      "answer": null,
+      "answerText": "2143",
+      "explanation": "'Calling a market efficient' in 1 instances the decision 2 describes, and 'The argument about the case' in 4 says what that calling has already settled. 'Arguments that disagree about a metaphor' in 3 draws the consequence.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-03-06": {
+      "id": "pj-03-06",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The function is not deception but the management of what an audience is expected to feel.\n   2. A euphemism is analysed as a word that hides. Its more interesting use is a word that permits.\n   3. Euphemisms survive exposure for that reason: a reader who knows exactly what the phrase means can still use it.\n   4. 'Collateral damage' does not conceal deaths. It supplies a category in which the deaths can be reported without requiring a response.",
+      "options": [],
+      "answer": null,
+      "answerText": "2413",
+      "explanation": "The quoted phrase in 4 is the instance of permitting that 2 has proposed. 1 names the function, and 'Euphemisms survive exposure for that reason' in 3 depends on 1's denial of deception.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-03-07": {
+      "id": "pj-03-07",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A verb matching its subject tells the reader, without a separate word, which noun is the actor.\n   2. So the cost is paid in comprehension rather than in correctness, and that is why the mistake survives proofreading.\n   3. Grammatical agreement carries a large amount of information at no cost to the reader.\n   4. What a reader notices is that the sentence has become harder to hold.",
+      "options": [],
+      "answer": null,
+      "answerText": "3142",
+      "explanation": "'it' in 4 can only be the agreement named in 3-1, and 1 is the mechanism behind 3's claim. 'So the cost' in 2 totals the harder-to-hold sentence of 4.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-03-08": {
+      "id": "pj-03-08",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The same speech is a dialect in one country and a language in the next.\n   2. The distinction is about standing, not structure. Arguments treating it as structural are arguments about standing in disguise.\n   3. A dialect is a language without an army, and the definition is sociological rather than linguistic.\n   4. The features are no more systematic either way, and institutions draw the boundary.",
+      "options": [],
+      "answer": null,
+      "answerText": "3412",
+      "explanation": "'The features are no more systematic' in 4 needs the pair 3 has set up. 1 is the illustration of the institutional boundary, and 2 generalises it into the closing claim.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-03-09": {
+      "id": "pj-03-09",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A word in no entry has not been judged incorrect. It has been judged not worth the space.\n   2. The inference from 'not in the dictionary' to 'not a word' is a claim about editorial judgement wearing the clothes of a claim about English.\n   3. Absence from the record is not evidence of absence from the language.\n   4. Dictionary entries are chosen, and the choosing is the part of the work never shown.",
+      "options": [],
+      "answer": null,
+      "answerText": "4132",
+      "explanation": "1 is the instance of choosing in 4, and 'Absence from the record is not evidence' in 3 is about the dictionary record 1 has just described. 2 names the inference that 3 has already refused.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-03-10": {
+      "id": "pj-03-10",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. It has moved the argument onto ground that it chose in advance.\n   2. Judging such speech by whether it persuaded misses the technique.\n   3. The two are not the same, and the gap is where most political speech works.\n   4. Rhetoric is taught as the art of persuasion and practised as the art of being difficult.",
+      "options": [],
+      "answer": null,
+      "answerText": "4312",
+      "explanation": "'The two' in 3 counts the arts named in 4. 1 is the instance of the gap, and 'such speech' in 2 points back to the framing 1 has described, not to 4.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-04-01": {
+      "id": "pj-04-01",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Automation is discussed as a question about jobs, and jobs are the least interesting part of it.\n   2. A task that is automated is first decomposed, and the decomposition decides which parts of the work were ever the work.\n   3. What a machine is allowed to decide matters more than how many people it replaces.\n   4. The technology is identical in the two cases and the outcome is not.",
+      "options": [],
+      "answer": null,
+      "answerText": "1243",
+      "explanation": "'A task that is automated is first decomposed' in 2 develops the claim in 1 that jobs are the wrong question. 4 reports the divergence the decomposition produces, and 3 closes on the question 4 has opened.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-04-02": {
+      "id": "pj-04-02",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. An algorithmic decision is defended for its consistency, and consistency is exactly what it delivers.\n   2. Audits look for bias in the model, find it, and remove the consistency that was the point.\n   3. Applied to everyone in the same way, it applies a historical pattern to everyone in the same way.\n   4. The defence and the objection describe a single property.",
+      "options": [],
+      "answer": null,
+      "answerText": "1342",
+      "explanation": "'Applied to everyone in the same way' in 3 spells out what the consistency in 1 consists of, and only then is 'The defence and the objection' in 4 available. 2 describes the result of 4.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-04-03": {
+      "id": "pj-04-03",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Privacy is described as a right to keep information secret, and almost nothing that matters is secret.\n   2. Framing privacy as secrecy makes the ordinary case invisible, because nothing was secret in it.\n   3. The context is the whole of what was actually being protected.\n   4. What matters is control over the context in which information is interpreted.",
+      "options": [],
+      "answer": null,
+      "answerText": "1432",
+      "explanation": "'What matters is control' in 4 replaces the secrecy framing of 1, so 1 must come first. 3 is the illustration of context, and 2 closes against the framing that 3 has made untenable.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-04-04": {
+      "id": "pj-04-04",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Interruption can be priced and attention cannot, and the price shapes what gets built.\n   2. So the design question is never whether to interrupt but how often, and the answer is whatever a user will tolerate before leaving.\n   3. A social platform does not sell attention. It sells the capacity to interrupt.\n   4. The product is an equilibrium between revenue and abandonment, and it is nobody's intention.",
+      "options": [],
+      "answer": null,
+      "answerText": "3124",
+      "explanation": "'Interruption can be priced' in 1 is available only because 3 has separated interruption from attention. 'So the design question' in 2 follows from the price, and 4 totals 2.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-04-05": {
+      "id": "pj-04-05",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Two users typing the same words can receive results answering different questions.\n   2. A search engine answers a question by deciding which question was asked, and that decision is the product it sells.\n   3. Neither side can inspect the inference. That is the intractability.\n   4. The disagreement is about which question the machine inferred.",
+      "options": [],
+      "answer": null,
+      "answerText": "2143",
+      "explanation": "'Two users typing the same words' in 1 works out the decision described in 2. 4 reframes the disagreement in terms 1 has supplied, and 3 explains the intractability 4 has set up.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-04-06": {
+      "id": "pj-04-06",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The two cannot be separated, which is the whole of the difficulty.\n   2. Encryption is described as a way of keeping secrets. Its more important function is making promises possible.\n   3. The argument against strong encryption is an argument against a class of promises, made by people who depend on that class.\n   4. A message that cannot be read in transit is one two parties can rely on without trusting everyone between them.",
+      "options": [],
+      "answer": null,
+      "answerText": "2413",
+      "explanation": "'A message that cannot be read in transit' in 4 explains the promise-making 2 proposes, and 'The two cannot be separated' in 1 draws the indiscriminate consequence from that reliance. 'The argument against strong encryption' in 3 is the closing criticism of it.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-04-07": {
+      "id": "pj-04-07",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A prediction can be wrong. A choice cannot, since nobody asks whether the withheld options were better.\n   2. Evaluating such a system on what it predicted misses the half of its behaviour no prediction covers.\n   3. A recommendation system is described as predicting what a person will want. It chooses what a person will be shown.\n   4. Neither of those properties shows up anywhere in the engagement figures.",
+      "options": [],
+      "answer": null,
+      "answerText": "3142",
+      "explanation": "'A prediction can be wrong' in 1 rests on the contrast 3 has drawn between predicting and choosing. 'Neither of those properties shows up' in 4 reports the joint outcome, and 2 draws the evaluation lesson from it.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-04-08": {
+      "id": "pj-04-08",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. That is why the right to repair is argued about parts rather than instructions: a manual is useless without the component it describes.\n   2. The paperwork was never the obstacle, which is what the argument keeps discovering.\n   3. A repair manual and a warranty are both written for a machine expected to fail, and only one of them is read by the person who owns it.\n   4. The manual assumes a user who can act. The warranty assumes a user who can only claim, and the two assumptions produce different documents.",
+      "options": [],
+      "answer": null,
+      "answerText": "3412",
+      "explanation": "The manual-and-warranty parallel in 4 needs both documents named in 3. 'That is why' in 1 refers to the assumption in 4 about acting, and 2 closes by naming what the dispute keeps finding.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-04-09": {
+      "id": "pj-04-09",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Despite the severity of the eventual failure, a budget that prevents an event produces no evidence it did anything.\n   2. The failures are attributed to whichever administration is in office when the arithmetic arrives.\n   3. Maintenance loses that competition every time it is held.\n   4. Infrastructure is invisible while it works, and the invisibility is why it is underfunded.",
+      "options": [],
+      "answer": null,
+      "answerText": "4132",
+      "explanation": "'Despite the severity of the eventual failure' in 1 gives the mechanism behind the invisibility in 4, and 'Maintenance loses that competition' in 3 draws the budgetary consequence. 'The failures are attributed' in 2 says where blame lands.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-04-10": {
+      "id": "pj-04-10",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Which is why a technically inferior standard outlives a better one: what is being protected is the investment everyone has already made.\n   2. Standards improve slowly for the same reason they work at all.\n   3. The cost of change falls on whoever is willing to move first.\n   4. A standard is a decision that has been frozen, and its authority comes from the freezing rather than the decision.",
+      "options": [],
+      "answer": null,
+      "answerText": "4312",
+      "explanation": "The cost asymmetry in 3 is the mechanism, and 'Which is why' in 1 takes it as its cause. 2 closes on the identity of the two reasons.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-05-01": {
+      "id": "pj-05-01",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. An archive is imagined as a store of the past. It is a record of what somebody thought worth keeping.\n   2. The selection favours the prominent, the legally required and the scandalous, and neglects the ordinary page nobody thought to save.\n   3. So the silence in an archive is data, and reading it as absence is the commonest error in the discipline.\n   4. Clearance and cataloguing follow the same rule, and the ordinary page is what goes.",
+      "options": [],
+      "answer": null,
+      "answerText": "1243",
+      "explanation": "'The selection' in 2 can only follow the record-of-selection claim in 1. 'Clearance and cataloguing follow the same rule' in 4 reports what the selection does to the evidence, and 'So the silence in an archive is data' in 3 concludes from that.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-05-02": {
+      "id": "pj-05-02",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A constitution constrains a future its authors cannot see, in language they cannot control.\n   2. The document that lasts is not the precise one but the one elastic enough to be argued about.\n   3. Precision is a virtue in a contract and a liability in a constitution, for one reason: it fixes the meaning at the moment of drafting.\n   4. An elastic phrase survives because it can be reinterpreted, and constrains less for that reason.",
+      "options": [],
+      "answer": null,
+      "answerText": "1342",
+      "explanation": "3 introduces precision as the contrast case, and 4's elastic phrase is intelligible only against it. 'The document that lasts' in 2 resolves the comparison 4 has set up.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-05-03": {
+      "id": "pj-05-03",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A bureaucracy is criticised for its rules, and the rules exist to make decisions reviewable.\n   2. Reform that removes the rule removes the remedy as well, and simplification ends in discretion.\n   3. The rigidity is the protection, and no better manager separates the two.\n   4. A decision that follows no rule cannot be appealed, because there is nothing to appeal against.",
+      "options": [],
+      "answer": null,
+      "answerText": "1432",
+      "explanation": "'A decision that follows no rule' in 4 explains the reviewability claim of 1. 3 identifies flexibility with unappealability, which 4 has established, and 2 draws the reform consequence from 3.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-05-04": {
+      "id": "pj-05-04",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. What a town commemorates tells you who had the power to choose, and when.\n   2. That is why removing a statue is felt as a loss by people who never much admired its subject.\n   3. A monument reads as a statement about the past, and better as a statement about the politics of its moment.\n   4. What is being defended is the settlement the figure was placed to mark, not the figure.",
+      "options": [],
+      "answer": null,
+      "answerText": "3124",
+      "explanation": "'What a town commemorates' in 1 develops the politics-of-the-moment reading in 3. 'That is why' in 2 refers to the power to choose, and 4 names the object of defence that 2 has made visible.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-05-05": {
+      "id": "pj-05-05",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Contests fill the archive and consensus leaves no trace in it.\n   2. Historical explanation is sought in causes, and the causes on offer are the ones that were visible at the time.\n   3. A decision that was argued over leaves a record of the argument. A decision that seemed obvious leaves nothing.\n   4. That is an artefact of what gets written down, not a finding about how the past was conducted.",
+      "options": [],
+      "answer": null,
+      "answerText": "2314",
+      "explanation": "'A decision that was argued over' in 3 works out the visibility claim in 2, and 'Contests fill the archive' in 1 reports the result. 'That is an artefact' in 4 corrects the impression 1 creates.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-05-06": {
+      "id": "pj-05-06",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The questions were the administration's, and they were never neutral.\n   2. Colonial records are unusually complete, and the completeness belongs to the administration.\n   3. Recovering the colonised means reading against the grain of a document never designed to record them.\n   4. A government that taxes and registers produces documents in proportion to what it wanted to count.",
+      "options": [],
+      "answer": null,
+      "answerText": "2413",
+      "explanation": "'A government that taxes and registers' in 4 explains the completeness claimed in 2, and 'The questions were the administration's' in 1 draws the subject-matter consequence. 'Recovering the colonised' in 3 prescribes the method the bias requires.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-05-07": {
+      "id": "pj-05-07",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The quiet failures stand, because no incident ever pointed at them.\n   2. A system that breaks in a visible place is repaired in that place, and nobody audits the rest.\n   3. Reform is proposed as a correction to a failure, and the failure has already chosen the reform.\n   4. The institution that results is a record of its past incidents rather than a design.",
+      "options": [],
+      "answer": null,
+      "answerText": "3214",
+      "explanation": "'A system that breaks in a visible place' in 2 is the mechanism behind the chosen reform in 3, and 'The quiet failures stand' in 1 generalises it. 'The institution that results' in 4 closes on the record 1 has described.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-05-08": {
+      "id": "pj-05-08",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A ministry without specialists depends on whoever briefs the minister.\n   2. The question is whose expertise is contestable and by whom, not whether expertise should exist.\n   3. Expertise in government is attacked as unaccountable power, and the attack is answered by pointing at the alternatives.\n   4. The answer is weak. The choice is not between experts and the people but between different distributions of expertise.",
+      "options": [],
+      "answer": null,
+      "answerText": "3412",
+      "explanation": "'The answer is weak' in 4 can only follow the answer offered in 3. 1 instances the dependence that the distribution claim predicts, and 2 restates the question once the false choice is gone.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-05-09": {
+      "id": "pj-05-09",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The questionnaire produced the undercount, and it was not an error.\n   2. A group that does not appear as a category does not appear in the count.\n   3. Populations counted differently in different decades cannot be compared across them, which limits the history the numbers can support.\n   4. A census is a political instrument that produces a fact, and the fact is as stable as the categories it uses.",
+      "options": [],
+      "answer": null,
+      "answerText": "4213",
+      "explanation": "'A group that does not appear as a category' in 2 is the mechanism behind the unstable fact in 4. 1 refuses the error explanation for that undercount, and 3 extends the consequence to comparison over time.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-05-10": {
+      "id": "pj-05-10",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Its authority depends on the custom continuing afterwards.\n   2. Where custom moves first the law lags, and where the law moves first the change is often empty.\n   3. A rule nobody would enforce is not a rule, and a practice everyone follows needs no statute.\n   4. Law and custom are described as two sources of obligation, and custom does the work while law ratifies it.",
+      "options": [],
+      "answer": null,
+      "answerText": "4312",
+      "explanation": "3 states the dependency behind the ratification claim in 4, and 'Its authority depends on the custom continuing' in 1 is the thing being ratified. 2 tests 1 in both directions as the closing move.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-06-01": {
+      "id": "pj-06-01",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A city is a place where people live close together, and its characteristic product is the price of that closeness.\n   2. The landlord collects the improvement and the tenants move out.\n   3. Call it rent. It is not a tax on housing, it is a tax on access, and it rises with everything that makes the access worth having.\n   4. The infrastructure and the displacement are the same event, which is what the objection to new transit keeps discovering.",
+      "options": [],
+      "answer": null,
+      "answerText": "1324",
+      "explanation": "'Call it rent' in 3 names the product 1 has just described, and the line in 2 is the access that rent is a tax on. 4 identifies the two events 2 has shown to be one.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-06-02": {
+      "id": "pj-06-02",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Zoning is written as a rule about buildings. It operates as a rule about people.\n   2. Nobody excluded is named in the ordinance, and that is what makes the exclusion durable.\n   3. Reform that argues about architecture has lost the argument it thought it was having.\n   4. A height limit does not merely cap a roof. It caps the number of households who can live within walking distance of a station.",
+      "options": [],
+      "answer": null,
+      "answerText": "1423",
+      "explanation": "'A height limit' in 4 converts the rule about buildings in 1 into a rule about people. 'Nobody excluded is named' in 2 refers to the households 4 has counted, and 3 closes on the reform that 2 has made pointless.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-06-03": {
+      "id": "pj-06-03",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The household moving further out is not confused about the arithmetic. It is buying space with time, at a rate it chose.\n   2. A commute is modelled as a cost to be minimised. It is also a price people pay for something they want.\n   3. Schemes that shorten journeys can lengthen them, as the saving gets spent on distance rather than on leisure.\n   4. Travel time behaves like a budget, and budgets get spent.",
+      "options": [],
+      "answer": null,
+      "answerText": "2134",
+      "explanation": "'The household moving further out' in 1 instances the price 2 has proposed. 3 reports what happens when that price falls, and 4 closes on the budget the spending in 3 implies.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-06-04": {
+      "id": "pj-06-04",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A square nobody is paid to clean is not equally available. It is available to whoever can tolerate it.\n   2. The equality is formal, and the maintenance budget is what makes it real.\n   3. Arguments about benches and toilets are arguments about who the city is for.\n   4. Public space is defended as a good everyone owns. Ownership without maintenance is a description of neglect.",
+      "options": [],
+      "answer": null,
+      "answerText": "4123",
+      "explanation": "1 tests the ownership claim in 4 against the cleaning nobody is paid for. 'The equality is formal' in 2 summarises that test, and 3 names what the benches argument is really about once 2 has set formal against real.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-06-05": {
+      "id": "pj-06-05",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A district can lose its poorer residents without gaining a building.\n   2. A neighbourhood is said to change when new people arrive, and the arrivals are rarely the cause.\n   3. What changes is the price of being there, and a price moves people out as surely as a demolition does.\n   4. The mechanism is money rather than people, so arguments blaming the newcomers are arguments about the wrong noun.",
+      "options": [],
+      "answer": null,
+      "answerText": "2314",
+      "explanation": "'What changes is the price' in 3 corrects the arrival story in 2. 1 is the consequence that follows from a price moving people, and 4 names the mechanism behind 1.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-06-06": {
+      "id": "pj-06-06",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A signpost lowers speeds less than a narrower lane does, which is why engineers reach for paint before they reach for law.\n   2. A road is designed for a speed, and the design enforces the speed on everyone who uses it.\n   3. Blame is the least useful variable in a collision. Geometry is the most useful.\n   4. Drivers do not choose to go fast on a wide straight road. They read the road and comply with it.",
+      "options": [],
+      "answer": null,
+      "answerText": "2413",
+      "explanation": "'Drivers do not choose' in 4 explains the enforcement 2 asserts. 'A signpost' in 1 depends on drivers reading the road rather than the law, and 3 closes on the two variables 1 has ranked.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-06-07": {
+      "id": "pj-06-07",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A debate that repeats for decades is usually describing a real effect on each side and calling it the whole effect.\n   2. One object cannot be both without a conflict, and policy that pleases the first group raises the price the second group pays.\n   3. Housing is an asset to everyone who owns one and a cost to everyone who does not.\n   4. What is actually at stake is which group a government is willing to disappoint.",
+      "options": [],
+      "answer": null,
+      "answerText": "3214",
+      "explanation": "2 works out the conflict 3 has set up between owners and non-owners. 'A debate that repeats' in 1 generalises from that conflict, and 4 names what the repeat is really about.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-06-08": {
+      "id": "pj-06-08",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Clearance destroys more than it replaces: the buildings are the visible part of a system whose valuable part is not.\n   2. Rehousing reproduces the buildings and loses the arrangements inside them.\n   3. A slum is defined by what it lacks. It is better defined by what it has organised without help.\n   4. Water, security and credit there are supplied by arrangements no municipality wrote and no survey records.",
+      "options": [],
+      "answer": null,
+      "answerText": "3412",
+      "explanation": "4 is the inventory of what has been organised without help, which 3 asks for. 'Clearance destroys more' in 1 draws on the invisibility of those arrangements, and 2 names what the rehousing in 1 cannot carry over.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-06-09": {
+      "id": "pj-06-09",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Several maps of the same city are needed, and none of them is wrong.\n   2. A street map showing every tree and doorway would be accurate and worthless, since the reader could not find the street.\n   3. The argument about which map is correct is an argument about which journey is being made.\n   4. A map is a decision about what to leave out, and the leaving out is what makes it usable.",
+      "options": [],
+      "answer": null,
+      "answerText": "4213",
+      "explanation": "'A street map showing every tree' in 2 demonstrates the leaving-out in 4 by taking it away. 1 draws the plural consequence, and 3 explains what the argument in 1 is actually about.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-06-10": {
+      "id": "pj-06-10",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. What remains is small, discretionary and politically loud, and the argument in a council chamber is conducted as though it were the whole.\n   2. The budget that matters was written years earlier, by people who have left office.\n   3. Pensions, debt service and contracts consume the revenue before any priority is chosen.\n   4. A city budget reads as a statement of priorities. It is closer to a statement of obligations already entered into.",
+      "options": [],
+      "answer": null,
+      "answerText": "4312",
+      "explanation": "'Pensions, debt service and contracts' in 3 instances the obligations 4 has named. 'What remains' in 1 is the residue after 3, and 2 follows from the smallness 1 has established.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-07-01": {
+      "id": "pj-07-01",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A screening test is offered to people who feel well, and that changes what a positive result means.\n   2. The clinic was already selecting for the people likely to have it.\n   3. Where the condition is rare, most positives are false however good the test is.\n   4. Prevalence decides the value of the test, and prevalence is not a property of the test.",
+      "options": [],
+      "answer": null,
+      "answerText": "1324",
+      "explanation": "'Where the condition is rare' in 3 states the reason the meaning of a positive changes, which 1 has just put in question. 2 contrasts clinic with campaign, and 4 names the variable behind 2.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-07-02": {
+      "id": "pj-07-02",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A placebo effect is described as the power of belief. It is closer to the power of the ritual around the belief.\n   2. A trial comparing a drug with nothing measures that ritual as well as the drug.\n   3. The control arm is not an absence of treatment. It is a different treatment, given without the ingredient under test.\n   4. The injection, the white coat and the careful questioning do work the pill does not, and the work is real.",
+      "options": [],
+      "answer": null,
+      "answerText": "1423",
+      "explanation": "'The injection, the white coat' in 4 is the ritual 1 has substituted for belief. 2 follows from the ritual being real, and 3 renames the arm 2 has shown to be receiving something.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-07-03": {
+      "id": "pj-07-03",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Each prescription is rational and the aggregate is ruinous, which is the structure of every commons.\n   2. An antibiotic is a shared resource: every course changes the bacteria available to the next patient, which makes it a commons.\n   3. Stewardship gets urged on doctors who have no reason to restrain themselves.\n   4. The appeal is made to the wrong party and works anyway, since doctors are patients.",
+      "options": [],
+      "answer": null,
+      "answerText": "2134",
+      "explanation": "1 draws the rational-and-ruinous structure out of the shared resource in 2. 'Stewardship gets urged' in 3 is the response to that aggregate, and 4 turns on the appeal 3 has described.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-07-04": {
+      "id": "pj-07-04",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A name groups a patient with others who share features, and the grouping predicts some things and not others.\n   2. Two people with the same diagnosis can need different treatments, and the name feels like a promise it cannot keep.\n   3. The clinician treats the patient. The file treats the category.\n   4. A diagnosis arrives as an explanation. It is a classification.",
+      "options": [],
+      "answer": null,
+      "answerText": "4123",
+      "explanation": "'A name groups a patient' in 1 says what the classification in 4 actually does. 2 is the consequence of partial prediction, and 3 sets out the two things 2 has separated.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-07-05": {
+      "id": "pj-07-05",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A drug can succeed on the measure and fail in the clinic, and neither of those results is wrong.\n   2. A trial answers one question well, and the question is chosen before the data exist.\n   3. That choice is a judgement about which outcome matters, made by people who are not the patients.\n   4. The trial never tested whether the drug helped. It tested whether it moved the number, and the number was chosen to move.",
+      "options": [],
+      "answer": null,
+      "answerText": "2314",
+      "explanation": "'That choice' in 3 can only follow the choosing described in 2, and 'A drug can succeed on the measure' in 1 concedes both outcomes. 'The trial never tested' in 4 states what that pair shows the trial was really measuring.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-07-06": {
+      "id": "pj-07-06",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The ranking provoked the selection that it then adjusts for.\n   2. A surgeon's caseload is read as evidence of skill. It is also a product of referral.\n   3. Outcome tables rank hospitals by the patients they receive as much as by the care they give.\n   4. Colleagues who send the difficult cases to one theatre are creating the statistic that then gets cited as proof.",
+      "options": [],
+      "answer": null,
+      "answerText": "2431",
+      "explanation": "'Colleagues who send the difficult cases' in 4 is the referral 2 names, and shows it manufacturing the evidence. 3 generalises to the table, and 1 responds to the ranking 3 has described.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-07-07": {
+      "id": "pj-07-07",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The quiet is then read as safety, and the leaflet ends up reporting what the surveillance apparatus was able to see rather than what happened.\n   2. A symptom a patient cannot name is unlikely to reach a form, and the record stays quieter than the experience.\n   3. A side effect gets counted only if someone notices it, and noticing is unevenly distributed.\n   4. Absence from the leaflet is evidence about the noticing, not about the drug.",
+      "options": [],
+      "answer": null,
+      "answerText": "3214",
+      "explanation": "'A symptom a patient cannot name' in 2 explains the uneven noticing 3 has asserted. 1 follows the quiet through to the leaflet, and 4 draws the inference from that route.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-07-08": {
+      "id": "pj-07-08",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The hierarchy of designs ranks reliability. It says nothing about relevance.\n   2. A guideline can be well evidenced and still guide badly, because the evidence was assembled around what could be measured.\n   3. Medical evidence is also graded by study design, and the grading assumes that a better design answers a more useful question.\n   4. A large trial of the wrong outcome answers that outcome precisely and the patient's question not at all.",
+      "options": [],
+      "answer": null,
+      "answerText": "3421",
+      "explanation": "'A large trial of the wrong outcome' in 4 tests the assumption 3 has identified. 2 is the guideline consequence, and 1 separates the two properties 2 has shown to come apart.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-07-09": {
+      "id": "pj-07-09",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Conditions no test detects get dismissed for years, then recognised in a rush when one is invented.\n   2. The person is the only instrument present throughout, and it is discounted as subjective.\n   3. The recognition follows the instrument, which tells you what the dismissal was really about.\n   4. A patient's account of their own body is treated as a symptom report rather than as evidence, which is a strange arrangement for a profession.",
+      "options": [],
+      "answer": null,
+      "answerText": "4213",
+      "explanation": "'The person is the only instrument' in 2 develops the strange arrangement 4 has named. 1 reports what happens to conditions the instrument cannot reach, and 3 reads the lesson off 1.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-07-10": {
+      "id": "pj-07-10",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Every measure improves by narrowing what it counts, and the narrowing goes unreported.\n   2. The queue is now measured among the patients who were never admitted, and their wait is the one that disappears from the return.\n   3. It is not a change in the care that follows admission, and nobody has behaved dishonestly.\n   4. A hospital judged on waiting times can shorten them by admitting patients sooner, and the admission is a real change in the number.",
+      "options": [],
+      "answer": null,
+      "answerText": "4321",
+      "explanation": "'It is not a change in the care' in 3 renames what 4 actually changed, and the admission altered the number rather than the care. 2 shows where the measured queue went, and 1 states the rule the example illustrates.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-08-01": {
+      "id": "pj-08-01",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A confession is treated as the strongest evidence available. It is the weakest kind, and the only manufactured one.\n   2. Safeguards around interrogation matter more than safeguards around testimony do.\n   3. A witness who lies can be cross-examined against the record. A person persuaded of their own guilt has no record to offer.\n   4. The evidence needing least corroboration is the evidence needing it most.",
+      "options": [],
+      "answer": null,
+      "answerText": "1324",
+      "explanation": "'A witness who lies' in 3 sets up the contrast with the manufactured confession in 1. 2 draws the regulatory consequence, and 4 states the paradox that 2 rests on.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-08-02": {
+      "id": "pj-08-02",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Deterrence is modelled as a calculation about punishment, and the calculation is done by people who are not calculating.\n   2. Certainty is visible at the moment of deciding and severity is not.\n   3. The policy that follows concerns policing rather than sentencing, which is not where the political argument is.\n   4. Most offences reaching a court are committed in a state where consequences are not being weighed at all.",
+      "options": [],
+      "answer": null,
+      "answerText": "1423",
+      "explanation": "'Most offences reaching a court' in 4 contradicts the calculating actor assumed in 1. 2 follows from what is visible at the moment of decision, and 3 draws the policy consequence from 2.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-08-03": {
+      "id": "pj-08-03",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The borrowing works while one person is responsible. It fails as soon as responsibility is distributed, which is the normal condition of a large firm.\n   2. A company cannot intend anything, and the law borrows the intention of an officer to supply one.\n   3. Serious failures get prosecuted against the organisation as a whole, and that route is rarely used.\n   4. Criminal responsibility was designed for a single mind. The modern firm has none.",
+      "options": [],
+      "answer": null,
+      "answerText": "2134",
+      "explanation": "'The borrowing works' in 1 refers to the loan 2 has described and states its limit. 3 follows from the distributed responsibility 1 has identified, and 4 closes on the design 3 has exposed.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-08-04": {
+      "id": "pj-08-04",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Twelve people who do not know the precedent can acquit where it points to conviction, and the acquittal cannot be appealed.\n   2. Neither jury is being perverse, and the law has no answer to that.\n   3. Despite the unpredictability, the check is the point, and reformers who want both are asking for two things that cancel.\n   4. A jury is defended as a check on the state. It is also a check on the law's claim to be predictable.",
+      "options": [],
+      "answer": null,
+      "answerText": "4123",
+      "explanation": "'Twelve people who do not know the precedent' in 1 is the second check 4 has named, and supplies the unappealable acquittal. 2 is its consequence, and 3 prices the trade-off 2 has made visible.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-08-05": {
+      "id": "pj-08-05",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Rules that leave no discretion do not produce consistency at the edges.\n   2. A statute is general and the case before the court is particular, and discretion closes the gap.\n   3. Discretion is not an exception to the rule. It is how the rule reaches the facts.\n   4. Demanding a rule without discretion is demanding a law that has stopped working.",
+      "options": [],
+      "answer": null,
+      "answerText": "2314",
+      "explanation": "'Discretion is not an exception' in 3 reclassifies the closing device 2 has introduced. 1 reports what happens when it is removed, and 4 restates the demand 1 has made self-defeating.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-08-06": {
+      "id": "pj-08-06",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The requirement protects the accused and also discourages the report, and no arrangement avoids both costs.\n   2. A victim's testimony is evidence about an event and about the person giving it, and the two cannot be separated at trial.\n   3. Procedure knows this, which is why the corroboration requirement exists.\n   4. The court must believe the account and assess the witness, and the second task contaminates the first.",
+      "options": [],
+      "answer": null,
+      "answerText": "2431",
+      "explanation": "'The court must believe' in 4 is the double task 2 has set out. 'Procedure knows this' in 3 names the safeguard, and 1 gives its price, which is the reason the safeguard cannot simply be increased.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-08-07": {
+      "id": "pj-08-07",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The doctrine keeps returning to who was in the best position to know, which is a question about information rather than fault.\n   2. A firm insured against the loss has no reason to avoid it; a firm that cannot pay has none either.\n   3. A liability rule is justified by the incentive it creates, and the incentive is weaker than the justification assumes.\n   4. The efficient rule reaches the party who could have found out, and blame is a by-product.",
+      "options": [],
+      "answer": null,
+      "answerText": "3214",
+      "explanation": "'A firm insured against the loss' in 2 is the weakness 3 has claimed. 1 reports where the doctrine goes instead, and 4 states the rule that 1's question implies.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-08-08": {
+      "id": "pj-08-08",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The cost of the mistake gets paid by everyone who arranged their affairs around it, long after the court has moved on.\n   2. Overturning a precedent is expensive in a way that deciding it was never cheap.\n   3. A precedent binds because it was decided, not because it was right, which is the whole of its authority and none of its merit.\n   4. The value of that arrangement is that people can plan, and planning needs the rule to hold even when a later court would have written it differently.",
+      "options": [],
+      "answer": null,
+      "answerText": "3421",
+      "explanation": "'The value of that arrangement' in 4 names what 3 has just described, and the planning it protects is what makes overturning costly in 2. 1 says who pays the cost 2 has priced.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-08-09": {
+      "id": "pj-08-09",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The cost is accepted deliberately, and any proposal to improve the ratio is a proposal to abolish the right the ratio measures.\n   2. That is not an objection. A protection that could be aimed is not a protection.\n   3. Reformers propose the improvement anyway, and they call it a technical fix.\n   4. A right to silence is defended as a protection of the innocent, and it protects the guilty at least as well.",
+      "options": [],
+      "answer": null,
+      "answerText": "4213",
+      "explanation": "'That is not an objection' in 2 answers the objection 4 anticipates, on the ground that a protection which can be aimed is not one. 1 accepts the cost and links any improvement to abolition, and 3 supplies the reformer's reply.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-08-10": {
+      "id": "pj-08-10",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The independence written into the statute is a legal fact the recruitment advert has already qualified.\n   2. Capture is not corruption, and nobody has to be bribed for it.\n   3. Expertise is the qualification for the job and the reason the job is hard to do impartially.\n   4. A regulator is created to be independent of the industry, and staffed by people who learned the industry.",
+      "options": [],
+      "answer": null,
+      "answerText": "4321",
+      "explanation": "'Expertise is the qualification' in 3 draws the tension out of the staffing 4 has described. 2 names the result, and 1 closes on the two facts 2 has brought into conflict.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-09-01": {
+      "id": "pj-09-01",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The atmosphere is a commons, and a commons is destroyed by arithmetic rather than by wickedness.\n   2. Moral exhortation fails and a price sometimes works, because a price makes the invisible contribution visible at the moment of deciding.\n   3. Each actor's contribution is too small to see from where that actor stands, and large enough in aggregate to matter to everyone.\n   4. Nobody failed to care; caring was never a unit of account.",
+      "options": [],
+      "answer": null,
+      "answerText": "1324",
+      "explanation": "'Each actor's contribution' in 3 is the arithmetic 1 has named. 'Moral exhortation fails' in 2 follows from the invisibility, and 4 says why caring was never enough.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-09-02": {
+      "id": "pj-09-02",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A carbon price is criticised for being too low, and the criticism concedes the argument it is trying to win.\n   2. The weakness is structural, and no better intention would have removed it.\n   3. The serious question concerns what the revenue can do, not how high the price is.\n   4. A price low enough to be politically possible is low enough to change very little, which is why it was adopted.",
+      "options": [],
+      "answer": null,
+      "answerText": "1423",
+      "explanation": "'A price low enough' in 4 explains how the criticism in 1 concedes the argument. 'The weakness is structural' in 2 restates what 4 has shown, and 3 moves the question on from the price to what the revenue can do.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-09-03": {
+      "id": "pj-09-03",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A reserve too small to hold a breeding population is a museum with an entrance fee.\n   2. A protected area is drawn on a map, and the species inside it do not recognise the boundary.\n   3. Size matters more than the number of reserves drawn on a map.\n   4. The map is a claim about habitat, and only the animals can test it.",
+      "options": [],
+      "answer": null,
+      "answerText": "2134",
+      "explanation": "'A reserve too small' in 1 tests the boundary 2 has drawn. 3 ranks size against number, which 1 has made the relevant comparison, and 4 closes on the claim the map in 2 makes.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-09-04": {
+      "id": "pj-09-04",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The damage comes from arriving without the predators and parasites that kept it in check, not from crossing a border.\n   2. A native species moved to an island it never reached does the same damage.\n   3. The category is ecological, not national, and the language of invasion keeps getting the policy wrong.\n   4. An invasive species is described as a foreigner, and the description misidentifies what makes it destructive.",
+      "options": [],
+      "answer": null,
+      "answerText": "4123",
+      "explanation": "'The damage comes from arriving without' in 1 corrects the foreigner description in 4. 'A native species moved to an island' in 2 is the test case that confirms 1, and 3 states the category it forces.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-09-05": {
+      "id": "pj-09-05",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The defence transfers risk. It does not reduce it, and the transfer is invisible to the town receiving it.\n   2. A river is managed as a channel and functions as a system, so engineering it in one place moves the problem downstream.\n   3. A levee protecting a town raises the water reaching the next one, and the next one builds a levee.\n   4. Each of those defences is individually justified and jointly harmful.",
+      "options": [],
+      "answer": null,
+      "answerText": "2341",
+      "explanation": "'A levee protecting a town' in 3 is the instance of moving the problem downstream that 2 states, and 'Each of those defences is individually justified' in 4 totals the sequence. 'The defence transfers risk' in 1 names what it is doing.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-09-06": {
+      "id": "pj-09-06",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The number was never a measurement of the thing it was taken to measure.\n   2. Recycling is presented as a solution to consumption. It works better as a way of making consumption comfortable.\n   3. The recycling rate can rise while total material use rises faster, without anyone behaving dishonestly.\n   4. At the same time the energy saved by reusing a material is real, and smaller than the energy spent producing it in the first place.",
+      "options": [],
+      "answer": null,
+      "answerText": "2431",
+      "explanation": "'At the same time the energy saved' in 4 qualifies the solution 2 has proposed by comparing it with production. 3 reports both rates rising, and 1 names the failure of the measure 3 has exposed.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-09-07": {
+      "id": "pj-09-07",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The baseline is the policy; the trees are only the decoration.\n   2. A plantation replacing an old forest holds less carbon than the forest did, even when it holds more than an empty field would.\n   3. A forest is counted as a stock of carbon, and the count depends on a baseline somebody chose.\n   4. The same hectare gets reported as a gain or a loss depending on which comparison is used.",
+      "options": [],
+      "answer": null,
+      "answerText": "3241",
+      "explanation": "'A plantation replacing an old forest' in 2 works out the two comparisons behind the chosen baseline in 3. 4 is the reporting consequence, and 1 names what is actually deciding.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-09-08": {
+      "id": "pj-09-08",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The species is listed as extant while anyone still sees one.\n   2. The record is a record of sightings, and the event it dates is invisible to the instrument that dates it.\n   3. Extinction is imagined as a sudden event. It is more often a slow withdrawal nobody dates.\n   4. A population that falls below the number needed to find a mate has already ended, however many individuals remain.",
+      "options": [],
+      "answer": null,
+      "answerText": "3421",
+      "explanation": "'has already ended' in 4 is the dating problem 3 has raised, applied to a population. 2 shows the record cannot date the event, and 1 gives the listing that follows.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-09-09": {
+      "id": "pj-09-09",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The campaign measures sympathy accurately and importance badly.\n   2. The public gives to the panda while the ecosystem depends on the beetle, because a face draws attention and function does not.\n   3. Funding follows charisma, and the species holding a system together are usually unglamorous.\n   4. A conservation appeal is stronger when it names a large animal, and the animal is rarely the one whose loss would matter most.",
+      "options": [],
+      "answer": null,
+      "answerText": "4231",
+      "explanation": "'The public gives to the panda' in 2 is the naming 4 has described and supplies the contrast with function. 3 follows for funding, and 1 closes on the two things the campaign does measure.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-09-10": {
+      "id": "pj-09-10",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Nobody would file a drought as a decision, and that is the whole trouble.\n   2. Everyone will call the drought the cause, and the drought will have been the occasion.\n   3. A city that grows while its storage stays fixed will run short in an ordinary dry year, and blame will attach to the weather.\n   4. A drought is a rainfall deficit. A water shortage is a decision, and the two get reported as one event.",
+      "options": [],
+      "answer": null,
+      "answerText": "4321",
+      "explanation": "'A city that grows while its storage stays fixed' in 3 instances the decision 4 separated from the deficit, and 'Everyone will call the drought the cause' in 2 says why the error survives. 'Nobody would file a drought as a decision' in 1 reduces the weather to an occasion, so it closes.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-10-01": {
+      "id": "pj-10-01",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A mark is read as a measure of ability. It is a measure of performance on one afternoon.\n   2. The examination cannot tell the two cases apart, and nothing in its design asks it to.\n   3. The two correlate, which is why the shortcut is defensible, and they are not the same, which is why the shortcut fails at the tails where the difference is largest.\n   4. What it reports is a rank, and a rank is a fact about the cohort rather than about the candidate.",
+      "options": [],
+      "answer": null,
+      "answerText": "1324",
+      "explanation": "'The two correlate' in 3 names what 1 has separated, and the tails are where the separation bites. 2 reports the instrument's indifference, and 4 says what the mark is instead: a fact about the cohort.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-10-02": {
+      "id": "pj-10-02",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A syllabus is a selection, defended by the claim that the excluded material can be learned later.\n   2. A change of syllabus is felt as a change of status by the teachers it drops.\n   3. The curriculum is a hierarchy written as a list, and everyone it demotes reads the list correctly.\n   4. True, and an admission that the syllabus states what the examiners value.",
+      "options": [],
+      "answer": null,
+      "answerText": "1423",
+      "explanation": "'True, and an admission' in 4 turns the defence in 1 into an admission. 2 is the status effect of that admission, and 3 names the hierarchy 2 has felt.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-10-03": {
+      "id": "pj-10-03",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The exercise after each section exists for the teacher's judgement. A book written for a reader would have supplied the answer.\n   2. A textbook is written to be taught from rather than read, which is why it is often dull.\n   3. Students who teach themselves from a textbook find it unsatisfying, and they are right.\n   4. The book is an incomplete instrument, and the incompleteness is the design.",
+      "options": [],
+      "answer": null,
+      "answerText": "2134",
+      "explanation": "'The exercise after each section' in 1 explains the dullness 2 has conceded. 3 reports the experience of a reader without a teacher, and 4 closes on the design 3 has exposed.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-10-04": {
+      "id": "pj-10-04",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. A question with one defensible answer can be marked by a clerk. A question rewarding judgement needs a marker with judgement.\n   2. The second kind needs a marker who has judgement of their own.\n   3. The decline is a fact about the marking. It is not a fact about the candidates.\n   4. An examination hard to mark reliably gets made easier, and the easiness then reads as a fall in standards.",
+      "options": [],
+      "answer": null,
+      "answerText": "4123",
+      "explanation": "'A question with one defensible answer' in 1 explains the easiness 4 has described, by contrasting the clerk with the marker. 2 states the tension, and 3 attributes the decline to the side 2 has identified.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-10-05": {
+      "id": "pj-10-05",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. Training is a commons, and commons get supplied badly by people who cannot see their share of the benefit.\n   2. An apprenticeship puts a learner inside the work, and depends on somebody being willing to slow down.\n   3. The slowing down costs the employer and appears on nobody's balance sheet, which is why it goes first in a busy quarter.\n   4. Nobody buys an apprentice, which is what makes the training so easy to defer.",
+      "options": [],
+      "answer": null,
+      "answerText": "2341",
+      "explanation": "'The slowing down costs the employer' in 3 converts the willingness 2 names into an invisible cost, and 'Nobody buys an apprentice' in 4 says what that invisibility produces. 'Training is a commons' in 1 names the structure.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-10-06": {
+      "id": "pj-10-06",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The measure that would show this is not the child's mark but the distance between two marks.\n   2. Homework is assigned as practice and functions as a test of the household.\n   3. The assignment widens a gap it was never designed to touch.\n   4. A child with both practises the subject; a child without practises something else.",
+      "options": [],
+      "answer": null,
+      "answerText": "2431",
+      "explanation": "'A child with both' in 4 depends on the two things 2 has listed. 3 draws the widening consequence, and 1 names the measure that would detect 3.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-10-07": {
+      "id": "pj-10-07",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. So the debate measures the room, and the room is the part of the problem a budget can fix.\n   2. Two more students mean two more seats and a great deal more marking, and the marking is the cost that does not appear in the budget line.\n   3. Class size is debated as a number and experienced as attention, and attention does not scale like a room.\n   4. The cost that lands on the teacher is the one nobody puts in a ratio.",
+      "options": [],
+      "answer": null,
+      "answerText": "3241",
+      "explanation": "'a great deal more marking' in 2 is the attention 3 has distinguished from the number. 4 says why it never reaches the ratio, and 1 closes on what the debate is therefore measuring.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-10-08": {
+      "id": "pj-10-08",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The ranking is a feedback loop, and a loop is not a measurement.\n   2. A school can improve and fall in the same year, which is not a paradox.\n   3. A league table ranks institutions by the intake they receive as much as by the teaching they provide.\n   4. The table is read as a verdict on the teaching, which changes the intake, which changes the table.",
+      "options": [],
+      "answer": null,
+      "answerText": "3421",
+      "explanation": "'The table is read as a verdict' in 4 starts the loop from the intake 3 names, and 'A school can improve and fall' in 2 is what the loop produces. 'The ranking is a feedback loop' in 1 names it.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-10-09": {
+      "id": "pj-10-09",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The syllabus is a map of the exam, and the map is accurate.\n   2. A student who has memorised the conjugation can pass and cannot order a meal, which describes what was measured.\n   3. The examination and the fluency diverge exactly where the examination stops.\n   4. A language is taught as a subject and learned as a practice, and the two fail differently.",
+      "options": [],
+      "answer": null,
+      "answerText": "4231",
+      "explanation": "'A student who has memorised the conjugation' in 2 instances the two failure modes 4 proposes. 'The examination and the fluency diverge' in 3 states where the split falls, and 'The syllabus is a map of the exam' in 1 closes on the accuracy of the map.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
+    },
+    "pj-10-10": {
+      "id": "pj-10-10",
+      "section": "VARC",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "exam-plus",
+      "prompt": "   1. The label is a decision about where to look, taken before anybody looks.\n   2. The same behaviour is a discipline problem in one school and a referral in another.\n   3. A child who has not slept, or cannot hear the teacher, is not choosing to be inattentive and is being disciplined as though they were.\n   4. Attention is treated as a moral quality in a classroom and is largely a physiological one.",
+      "options": [],
+      "answer": null,
+      "answerText": "4321",
+      "explanation": "'A child who has not slept' in 3 instances the physiological reading 4 has put against the moral one. 2 shows the same behaviour under two labels, and 1 closes on the labelling 2 has displayed.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null
     }
   },
   "papers": [
@@ -73454,6 +75254,392 @@ window.ORBIT_MOCK_DATA = {
       "stream": "VARC",
       "title": null,
       "groups": [
+        {
+          "group": "Para Jumbles (typed)",
+          "blurb": "Ten sets of ten. Four sentences, type the order as four digits — no options, +4/0, as on the 2026 paper.",
+          "items": [
+            {
+              "id": "pj-set-01",
+              "kind": "sectional",
+              "title": "Para Jumbles — Set 1: Science and evidence",
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Verbal Ability",
+              "subtopicGroup": "Para Jumbles",
+              "durationMin": 8,
+              "questionCount": 10,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Replication, peer review, pre-registration, citation",
+              "difficulty": "Exam-plus · IIM Indore 2026 format",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "PJ",
+                  "label": "Para Jumbles — Set 1",
+                  "qtype": "pj",
+                  "count": 10,
+                  "questionIds": [
+                    "pj-01-01",
+                    "pj-01-02",
+                    "pj-01-03",
+                    "pj-01-04",
+                    "pj-01-05",
+                    "pj-01-06",
+                    "pj-01-07",
+                    "pj-01-08",
+                    "pj-01-09",
+                    "pj-01-10"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "pj-set-02",
+              "kind": "sectional",
+              "title": "Para Jumbles — Set 2: Economics and incentives",
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Verbal Ability",
+              "subtopicGroup": "Para Jumbles",
+              "durationMin": 8,
+              "questionCount": 10,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Measures, prices, and the contracts that set the terms",
+              "difficulty": "Exam-plus · IIM Indore 2026 format",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "PJ",
+                  "label": "Para Jumbles — Set 2",
+                  "qtype": "pj",
+                  "count": 10,
+                  "questionIds": [
+                    "pj-02-01",
+                    "pj-02-02",
+                    "pj-02-03",
+                    "pj-02-04",
+                    "pj-02-05",
+                    "pj-02-06",
+                    "pj-02-07",
+                    "pj-02-08",
+                    "pj-02-09",
+                    "pj-02-10"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "pj-set-03",
+              "kind": "sectional",
+              "title": "Para Jumbles — Set 3: Language and meaning",
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Verbal Ability",
+              "subtopicGroup": "Para Jumbles",
+              "durationMin": 8,
+              "questionCount": 10,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Usage, ambiguity, and what a word carries",
+              "difficulty": "Exam-plus · IIM Indore 2026 format",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "PJ",
+                  "label": "Para Jumbles — Set 3",
+                  "qtype": "pj",
+                  "count": 10,
+                  "questionIds": [
+                    "pj-03-01",
+                    "pj-03-02",
+                    "pj-03-03",
+                    "pj-03-04",
+                    "pj-03-05",
+                    "pj-03-06",
+                    "pj-03-07",
+                    "pj-03-08",
+                    "pj-03-09",
+                    "pj-03-10"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "pj-set-04",
+              "kind": "sectional",
+              "title": "Para Jumbles — Set 4: Technology and society",
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Verbal Ability",
+              "subtopicGroup": "Para Jumbles",
+              "durationMin": 8,
+              "questionCount": 10,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Automation, algorithms, and the price of convenience",
+              "difficulty": "Exam-plus · IIM Indore 2026 format",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "PJ",
+                  "label": "Para Jumbles — Set 4",
+                  "qtype": "pj",
+                  "count": 10,
+                  "questionIds": [
+                    "pj-04-01",
+                    "pj-04-02",
+                    "pj-04-03",
+                    "pj-04-04",
+                    "pj-04-05",
+                    "pj-04-06",
+                    "pj-04-07",
+                    "pj-04-08",
+                    "pj-04-09",
+                    "pj-04-10"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "pj-set-05",
+              "kind": "sectional",
+              "title": "Para Jumbles — Set 5: History and institutions",
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Verbal Ability",
+              "subtopicGroup": "Para Jumbles",
+              "durationMin": 8,
+              "questionCount": 10,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Archives, constitutions, and how the past is made legible",
+              "difficulty": "Exam-plus · IIM Indore 2026 format",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "PJ",
+                  "label": "Para Jumbles — Set 5",
+                  "qtype": "pj",
+                  "count": 10,
+                  "questionIds": [
+                    "pj-05-01",
+                    "pj-05-02",
+                    "pj-05-03",
+                    "pj-05-04",
+                    "pj-05-05",
+                    "pj-05-06",
+                    "pj-05-07",
+                    "pj-05-08",
+                    "pj-05-09",
+                    "pj-05-10"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "pj-set-06",
+              "kind": "sectional",
+              "title": "Para Jumbles — Set 6: Cities and space",
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Verbal Ability",
+              "subtopicGroup": "Para Jumbles",
+              "durationMin": 8,
+              "questionCount": 10,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Rent, commuting, zoning, and who a street is for",
+              "difficulty": "Exam-plus · IIM Indore 2026 format",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "PJ",
+                  "label": "Para Jumbles — Set 6",
+                  "qtype": "pj",
+                  "count": 10,
+                  "questionIds": [
+                    "pj-06-01",
+                    "pj-06-02",
+                    "pj-06-03",
+                    "pj-06-04",
+                    "pj-06-05",
+                    "pj-06-06",
+                    "pj-06-07",
+                    "pj-06-08",
+                    "pj-06-09",
+                    "pj-06-10"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "pj-set-07",
+              "kind": "sectional",
+              "title": "Para Jumbles — Set 7: Medicine and evidence",
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Verbal Ability",
+              "subtopicGroup": "Para Jumbles",
+              "durationMin": 8,
+              "questionCount": 10,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Screening, trials, and what a diagnosis settles",
+              "difficulty": "Exam-plus · IIM Indore 2026 format",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "PJ",
+                  "label": "Para Jumbles — Set 7",
+                  "qtype": "pj",
+                  "count": 10,
+                  "questionIds": [
+                    "pj-07-01",
+                    "pj-07-02",
+                    "pj-07-03",
+                    "pj-07-04",
+                    "pj-07-05",
+                    "pj-07-06",
+                    "pj-07-07",
+                    "pj-07-08",
+                    "pj-07-09",
+                    "pj-07-10"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "pj-set-08",
+              "kind": "sectional",
+              "title": "Para Jumbles — Set 8: Law and responsibility",
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Verbal Ability",
+              "subtopicGroup": "Para Jumbles",
+              "durationMin": 8,
+              "questionCount": 10,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Evidence, deterrence, and where blame stops",
+              "difficulty": "Exam-plus · IIM Indore 2026 format",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "PJ",
+                  "label": "Para Jumbles — Set 8",
+                  "qtype": "pj",
+                  "count": 10,
+                  "questionIds": [
+                    "pj-08-01",
+                    "pj-08-02",
+                    "pj-08-03",
+                    "pj-08-04",
+                    "pj-08-05",
+                    "pj-08-06",
+                    "pj-08-07",
+                    "pj-08-08",
+                    "pj-08-09",
+                    "pj-08-10"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "pj-set-09",
+              "kind": "sectional",
+              "title": "Para Jumbles — Set 9: Ecology and the commons",
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Verbal Ability",
+              "subtopicGroup": "Para Jumbles",
+              "durationMin": 8,
+              "questionCount": 10,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Carbon, conservation, and the arithmetic of shared resources",
+              "difficulty": "Exam-plus · IIM Indore 2026 format",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "PJ",
+                  "label": "Para Jumbles — Set 9",
+                  "qtype": "pj",
+                  "count": 10,
+                  "questionIds": [
+                    "pj-09-01",
+                    "pj-09-02",
+                    "pj-09-03",
+                    "pj-09-04",
+                    "pj-09-05",
+                    "pj-09-06",
+                    "pj-09-07",
+                    "pj-09-08",
+                    "pj-09-09",
+                    "pj-09-10"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "pj-set-10",
+              "kind": "sectional",
+              "title": "Para Jumbles — Set 10: Schooling and learning",
+              "subject": "VARC",
+              "category": "VARC",
+              "subcategory": "Verbal Ability",
+              "subtopicGroup": "Para Jumbles",
+              "durationMin": 8,
+              "questionCount": 10,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Assessment, streaming, and what a mark measures",
+              "difficulty": "Exam-plus · IIM Indore 2026 format",
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "PJ",
+                  "label": "Para Jumbles — Set 10",
+                  "qtype": "pj",
+                  "count": 10,
+                  "questionIds": [
+                    "pj-10-01",
+                    "pj-10-02",
+                    "pj-10-03",
+                    "pj-10-04",
+                    "pj-10-05",
+                    "pj-10-06",
+                    "pj-10-07",
+                    "pj-10-08",
+                    "pj-10-09",
+                    "pj-10-10"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
         {
           "group": "Reading comprehension",
           "blurb": "Passage work: inference, tone and vocabulary",
