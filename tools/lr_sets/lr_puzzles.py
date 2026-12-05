@@ -13,6 +13,7 @@ wrong key ships.
 """
 
 from lr_solver import Puzzle, hold_in_all
+from lr_devices import Devices
 
 # ---------------------------------------------------------------------------
 # conditions
@@ -87,7 +88,7 @@ def english(c, fmt):
 # ---------------------------------------------------------------------------
 # a block
 # ---------------------------------------------------------------------------
-class Block:
+class Block(Devices):
     def __init__(self, spec):
         self.spec = spec
         self.sols = spec.solutions()
@@ -107,6 +108,16 @@ class Block:
         if len(self.sols) > 3:
             text += ' | ... and %d more' % (len(self.sols) - 3)
         return text
+
+    def d_placement_count(self, pos):
+        """How many distinct values a named entity can take."""
+        return self.d_placements(pos)
+
+    def _fixed_sentence(self, e):
+        """How to say that `e` is fully pinned, naming the values."""
+        vals = tuple(next(iter({x[a][e] for x in self.sols}))
+                     for a in self.spec.attrs)
+        return self.spec.say(e, vals)
 
     def _det_phrase(self, attrs):
         return self.spec.nouns.get(attrs[0], attrs[0]) if len(attrs) == 1 else \
@@ -392,7 +403,8 @@ def reroll_mcq(q, taken):
     return q
 
 
-def _spread_options(n, seed=0):
+def _spread_options(n, seed=0, cap=None):
+    """Three wrong counts, all within [1, cap] when a cap is given."""
     """A three-option tail whose shape varies with the answer and the seed."""
     patterns = [
         [n + 1, n - 1, n + 2],
@@ -408,14 +420,24 @@ def _spread_options(n, seed=0):
         [n + 3, n + 4, n - 1],
         [n + 6, n + 1, n + 4],
     ]
+    def usable(v):
+        return v > 0 and v != n and (cap is None or v <= cap)
+
     out = []
     for v in patterns[seed % len(patterns)]:
-        if v > 0 and v != n and v not in out:
+        if usable(v) and v not in out:
             out.append(v)
-    for v in (n + 5, n + 6, n + 7, n + 8, n + 9):
+    # fill from nearby values, staying inside the cap
+    for delta in (-1, 1, -2, 2, -3, 3, -4, 4, 5, 6):
         if len(out) == 3:
             break
-        if v not in out:
+        v = n + delta if cap is None or n + delta <= cap else max(1, n - delta)
+        if usable(v) and v not in out:
+            out.append(v)
+    for v in range(1, (cap or n + 9) + 1):
+        if len(out) == 3:
+            break
+        if usable(v) and v not in out:
             out.append(v)
     return out[:3]
 
@@ -443,7 +465,7 @@ class Spec:
 
     def __init__(self, title, entities, attrs, conds, opening,
                  fmt=None, order='pos', closing='', noun='people', ask=None,
-                 nouns=None, verb=None):
+                 nouns=None, verb=None, be=None, plurals=None, option_verb=None):
         self.title = title
         self.entities = entities
         self.attrs = attrs
@@ -455,6 +477,9 @@ class Spec:
         self.ask = ask
         self.nouns = nouns or {}
         self.verb = verb or {}
+        self.be = be or {}
+        self.plurals = plurals or {}
+        self.option_verb = option_verb or {}
         self.closing = closing
 
     order = 'pos'
@@ -503,19 +528,51 @@ class Spec:
         return '\n'.join(lines)
 
     def block(self, seed=0):
+        """Four questions, drawn from the device pool by a fixed recipe.
+
+        The first version of this shelf asked "how many" in three questions out
+        of four, in the same order in every block - 75% counting across the
+        whole paper and only three distinct block shapes. That is a counting
+        drill, not the LRDI section. The recipe below alternates two shapes so
+        that every block carries a placement question, a certainty question and
+        at most one pure count, and consecutive blocks do not repeat an order.
+
+        Each slot lists its devices in preference order. A device that finds
+        nothing to ask on this passage is skipped, and the next is tried, so a
+        thin passage still yields four sound questions.
+        """
         b = Block(self)
-        qs = [b.q_count(seed % 4)]
-        cond = b.q_conditional((seed + 1) % 4)
-        if cond:
-            qs.append(cond)
-        qs.append(b.q_determined((seed + 2) % 4))
-        # Three devices in preference order. q_must is the best question when
-        # the passage determines something the clues do not state outright;
-        # q_pair works on any passage, so the fourth question always exists and
-        # is always single-answer.
-        last = (b.q_must((seed + 3) % 4)
-                or b.q_cannot((seed + 3) % 4)
-                or b.q_pair((seed + 3) % 4))
-        assert last, 'block produced no fourth question: %s' % self.title
-        qs.append(last)
+        from lr_devices import SHAPES
+        shape = SHAPES[seed % len(SHAPES)]
+        qs = []
+        used = set()
+        for slot, name in enumerate(shape):
+            fn = getattr(b, name, None)
+            if fn is None:
+                continue
+            q = fn((seed + slot) % 4)
+            if q is None:
+                continue
+            if q['prompt'] in used:
+                continue
+            used.add(q['prompt'])
+            qs.append(q)
+        # Top up from the remaining devices, in a fixed order, so a block is
+        # always four questions and always varied.
+        for name in ['d_position', 'd_determined', 'd_cannot', 'd_must',
+                     'd_pair', 'd_conditional', 'd_conditional_must',
+                     'd_conditional_unique', 'd_valid_arrangement',
+                     'd_pairing', 'd_placement_count', 'd_count_arrangements']:
+            if len(qs) >= 4:
+                break
+            fn = getattr(b, name, None)
+            if fn is None:
+                continue
+            q = fn((seed + len(qs)) % 4)
+            if q is None or q['prompt'] in used:
+                continue
+            used.add(q['prompt'])
+            qs.append(q)
+        assert len(qs) == 4, ('block produced %d questions: %s'
+                              % (len(qs), self.title))
         return b, qs

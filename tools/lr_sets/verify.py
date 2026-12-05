@@ -81,6 +81,18 @@ def main():
                     _check_must(problems, qid, spec, sols, em)
                 elif kind == 'cannot':
                     _check_cannot(problems, qid, spec, sols, em)
+                elif kind == 'placements':
+                    _check_placements(problems, qid, spec, sols, em)
+                elif kind == 'fact_must':
+                    _check_fact_must(problems, qid, spec, sols, em)
+                elif kind == 'fact_unique':
+                    _check_fact_unique(problems, qid, spec, sols, em)
+                elif kind == 'adjacent':
+                    _check_adjacent(problems, qid, spec, sols, em)
+                elif kind == 'valid_arrangement':
+                    _check_valid(problems, qid, spec, sols, em)
+                elif kind == 'which_values':
+                    _check_which_values(problems, qid, spec, sols, em)
                 else:
                     problems.append((qid, 'unrecognised prompt: ' + prompt[:60]))
 
@@ -97,12 +109,24 @@ def main():
 def _kind(prompt):
     if prompt.startswith('How many different'):
         return 'count'
+    if prompt.startswith('In how many of the'):
+        return 'placements'
+    if prompt.startswith('If it is further') and 'must be true' in prompt:
+        return 'fact_must'
+    if prompt.startswith('If it is further') and 'determined?' in prompt:
+        return 'fact_unique'
     if prompt.startswith('If it is further'):
         return 'conditional'
     if prompt.startswith('For how many'):
         return 'determined'
-    if prompt.startswith('Which of the following pairs'):
+    if prompt.startswith('Which of the following pairs of placements'):
         return 'pair'
+    if prompt.startswith('Which of the following pairs'):
+        return 'adjacent'
+    if prompt.startswith('Which of the following arrangements'):
+        return 'valid_arrangement'
+    if prompt.startswith('Which of the following is a complete list'):
+        return 'which_values'
     if 'must be true' in prompt:
         return 'must'
     if ' not ' in prompt:
@@ -206,6 +230,171 @@ def _check_cannot(problems, qid, spec, sols, em):
             continue
         if not any(_holds(spec, s, e, o) for s in sols):
             problems.append((qid, 'distractor never occurs (also correct): ' + o))
+
+
+# ---------------------------------------------------------------------------
+# the devices added for question quality
+# ---------------------------------------------------------------------------
+
+def _recover_fact(spec, sols, prompt):
+    """Read back the extra fact a conditional stem asserts."""
+    m = re.search(r'known that (.+?),(?: then which| which| how many| is the)', prompt)
+    if not m:
+        return None
+    fact = m.group(1)
+    for e in spec.entities:
+        for a in spec.attrs:
+            for v in {s[a][e] for s in sols}:
+                if spec.say(e, tuple(v if aa == a else None
+                                     for aa in spec.attrs)) == fact:
+                    return e, a, v
+    return None
+
+
+def _check_placements(problems, qid, spec, sols, em):
+    """'In how many of the <attrs> can X be <verb>?' -> distinct values of X."""
+    named = [e for e in spec.entities if e in em['prompt']]
+    if len(named) != 1:
+        problems.append((qid, 'placements stem names %d entities' % len(named)))
+        return
+    e = named[0]
+    got = str(em['answerText']).strip()
+    possible = None
+    for a in spec.attrs:
+        n = len({s[a][e] for s in sols})
+        if str(n) == got:
+            possible = a
+            break
+    if possible is None:
+        problems.append((qid, 'no attribute gives %s for %s' % (got, e)))
+
+
+def _check_fact_must(problems, qid, spec, sols, em):
+    fact = _recover_fact(spec, sols, em['prompt'])
+    if not fact:
+        problems.append((qid, 'cannot read the extra fact')); return
+    e0, a0, v0 = fact
+    after = [s for s in sols if s[a0][e0] == v0]
+    key = str(em['answerText']).strip()
+    m = re.match(r'^(.+?) is (.+)$', key)
+    if not m:
+        problems.append((qid, 'fact>must key unparseable: ' + key)); return
+    e, desc = m.groups()
+    if e not in spec.entities:
+        problems.append((qid, 'fact>must key names nobody: ' + key)); return
+    if not any(all(spec.fmt(e, a, s[a][e]) == desc for s in after)
+               for a in spec.attrs):
+        problems.append((qid, 'fact>must key fails after the fact: ' + key))
+    # The key must not simply restate the premise.
+    if (e, desc) and any(spec.fmt(e0, a0, v0) == desc and e == e0
+                         for a in spec.attrs):
+        problems.append((qid, 'fact>must answer restates the premise: ' + key))
+    # No distractor may also be forced by the narrowed set.
+    for o in em['options']:
+        if o == key:
+            continue
+        mm = re.match(r'^(.+?) is (.+)$', o)
+        if not mm:
+            continue
+        f, d = mm.groups()
+        if f not in spec.entities:
+            continue
+        if any(all(spec.fmt(f, a, s[a][f]) == d for s in after)
+               for a in spec.attrs):
+            problems.append((qid, 'second forced option after the fact: ' + o))
+
+
+def _check_fact_unique(problems, qid, spec, sols, em):
+    fact = _recover_fact(spec, sols, em['prompt'])
+    if not fact:
+        problems.append((qid, 'cannot read the extra fact')); return
+    e0, a0, v0 = fact
+    n = sum(1 for s in sols if s[a0][e0] == v0)
+    got = str(em['answerText']).strip()
+    if n == 1 and not got.lower().startswith('yes'):
+        problems.append((qid, 'fact leaves one arrangement but key says: ' + got))
+    if n > 1 and not re.search(r'\b%d\b' % n, got):
+        problems.append((qid, 'fact leaves %d but key says: %s' % (n, got)))
+
+
+def _check_adjacent(problems, qid, spec, sols, em):
+    """'Which pair must always be adjacent?'"""
+    key = str(em['answerText']).strip()
+    m = re.match(r'^(.+?) and (.+)$', key)
+    if not m:
+        problems.append((qid, 'adjacent key unparseable: ' + key)); return
+    e1, e2 = m.groups()
+
+    def always_adjacent(a, b):
+        for a2 in spec.attrs:
+            if not all(isinstance(x, int) for x in spec.attrs[a2]):
+                continue
+            if all(abs(s[a2][a] - s[a2][b]) == 1 for s in sols):
+                return True
+        return False
+
+    if not always_adjacent(e1, e2):
+        problems.append((qid, 'key pair not always adjacent: ' + key))
+    for o in em['options']:
+        if o == key:
+            continue
+        mm = re.match(r'^(.+?) and (.+)$', o)
+        if not mm:
+            continue
+        f1, f2 = mm.groups()
+        if f1 in spec.entities and f2 in spec.entities and always_adjacent(f1, f2):
+            problems.append((qid, 'second always-adjacent pair: ' + o))
+
+
+def _check_valid(problems, qid, spec, sols, em):
+    """Exactly one option may be a complete valid arrangement."""
+    attrs = list(spec.attrs)
+    if len(attrs) != 1:
+        problems.append((qid, 'valid-arrangement on a multi-attribute passage'))
+        return
+    a = attrs[0]
+    for label, opt in (('key', str(em['answerText'])),
+                       *[('distractor', o) for o in em['options']
+                         if o != str(em['answerText'])]):
+        placed = {}
+        for chunk in opt.split(';'):
+            chunk = chunk.strip()
+            for e in spec.entities:
+                if chunk.startswith(e + ' '):
+                    placed[e] = chunk[len(e) + 1:]
+        if len(placed) != len(spec.entities):
+            problems.append((qid, '%s not a full arrangement: %s'
+                             % (label, opt[:40])))
+            continue
+        matches = [s for s in sols
+                   if all(spec.fmt(e, a, s[a][e]) == placed[e]
+                          for e in spec.entities)]
+        if label == 'key' and not matches:
+            problems.append((qid, 'key arrangement does not satisfy the clues'))
+        if label == 'distractor' and matches:
+            problems.append((qid, 'distractor satisfies the clues: ' + opt[:40]))
+
+
+def _check_which_values(problems, qid, spec, sols, em):
+    """'Complete list of the <attrs> X can be' has one right option."""
+    named = [e for e in spec.entities if e in em['prompt']]
+    if len(named) != 1:
+        problems.append((qid, 'which-values stem names %d entities' % len(named)))
+        return
+    e = named[0]
+    key = str(em['answerText']).strip()
+    ok = False
+    for a in spec.attrs:
+        held = {spec.fmt(e, a, s[a][e]) for s in sols}
+        if key in held:
+            ok = True
+            for o in em['options']:
+                if o == key:
+                    continue
+                if o in held:
+                    problems.append((qid, 'another possible value offered: ' + o))
+    if not ok:
+        problems.append((qid, 'which-values key is not a possible value: ' + key))
 
 
 if __name__ == '__main__':

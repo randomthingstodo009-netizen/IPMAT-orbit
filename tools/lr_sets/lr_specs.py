@@ -124,6 +124,9 @@ def _floors(names, seed):
         noun='colleagues',
         ask={'floor': 'Which of the following floors can %s not be on?'},
         nouns={'floor': 'floor'},
+        plurals={'floor': 'floors'},
+        be={'floor': 'be on'},
+        option_verb={'floor': 'be on'},
     )
 
 
@@ -148,6 +151,10 @@ def _row(names, seed):
         fmt=_row_fmt,
         order='seat',
         noun='people',
+        nouns={'seat': 'seat'},
+        plurals={'seat': 'seats'},
+        be={'seat': 'be in'},
+        option_verb={'seat': 'be in'},
         ask={'seat': 'Which of the following seats can %s not be in?'},
     )
 
@@ -173,6 +180,10 @@ def _circle(names, seed):
         fmt=_circle_fmt,
         order='seat',
         noun='people',
+        nouns={'seat': 'seat'},
+        plurals={'seat': 'seats'},
+        be={'seat': 'be in'},
+        option_verb={'seat': 'be in'},
         ask={'seat': 'Which of the following seats can %s not be in?'},
     )
 
@@ -199,6 +210,10 @@ def _schedule(names, seed):
         fmt=_day_fmt,
         order='day',
         noun='patients',
+        nouns={'day': 'day'},
+        plurals={'day': 'days'},
+        be={'day': 'be seen on'},
+        option_verb={'day': 'be seen on'},
         ask={'day': 'Which of the following days can %s not be seen on?'},
     )
 
@@ -233,6 +248,12 @@ def _table3(names, seed):
         fmt=lambda entity, attr, value: str(value),
         order='room',
         noun='students',
+        nouns={'spec': 'specialisation', 'background': 'background',
+               'room': 'room'},
+        plurals={'spec': 'specialisations', 'background': 'backgrounds',
+                 'room': 'rooms'},
+        be={'spec': 'be', 'background': 'be', 'room': 'live in'},
+        option_verb={'spec': 'have', 'background': 'have', 'room': 'live in'},
         ask={'room': 'Which of the following rooms can %s not live in?'},
     )
 
@@ -297,6 +318,9 @@ def _delivery(names, seed):
         order='to',
         noun='machines',
         nouns={'to': 'company'},
+        plurals={'to': 'companies'},
+        be={'to': 'be delivered to'},
+        option_verb={'to': 'be delivered to'},
         ask={'to': 'Which company can %s not have been delivered to?'},
     )
 
@@ -328,6 +352,9 @@ def _floors3(names, seed):
         order='floor',
         noun='employees',
         nouns={'floor': 'floor', 'dept': 'department'},
+        plurals={'floor': 'floors', 'dept': 'departments'},
+        be={'floor': 'work on', 'dept': 'be in'},
+        option_verb={'floor': 'work on', 'dept': 'be in'},
         ask={'floor': 'Which of the following floors can %s not work on?',
              'dept': 'Which of the following departments can %s not belong to?'},
     )
@@ -357,6 +384,10 @@ def _two_attr(names, seed):
         fmt=lambda entity, attr, value: str(value),
         order='city',
         noun='friends',
+        nouns={'city': 'city', 'lang': 'language'},
+        plurals={'city': 'cities', 'lang': 'languages'},
+        be={'city': 'be from', 'lang': 'speak'},
+        option_verb={'city': 'be from', 'lang': 'speak'},
         ask={'city': 'Which city can %s not be from?',
              'lang': 'Which language can %s not speak?'},
     )
