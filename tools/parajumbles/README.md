@@ -211,17 +211,17 @@ Twelve documents:
 | Document | id |
 |---|---|
 | How Indore asks a para jumble — format analysis (read first) | `1EdIN51nJVw5USIpRMHigLcQGkmWCaRRiK9DiX0aU-80` |
-| Paragraph Jumbles — All 10 Sets (100 questions, with keys) | `1AhwWcUcz2HWFXdiJS43bFmj_fpUqTCDpuNASQkliQw0` |
-| Set 1 — Science and evidence | `1Nt_Xj4BCsvZUwa4efxvffaNv-twLGGXJYcPlpMk5Wn8` |
-| Set 2 — Economics and incentives | `1F_J_wmhmHelnS84R6Oji0V3--A4KvSGr-LbE2llOSBE` |
-| Set 3 — Language and meaning | `1vuRsnYL0hNZqVBklDnuCpNGeEOegFAYgObG-8AFYwog` |
-| Set 4 — Technology and society | `1_nTKnmZ8vTx2fMuKY0UtIhoJ5DxVlYszPK1Y_JHMod0` |
-| Set 5 — History and institutions | `17xzwodLAEsDFmY5zw5u5iIqbGTHhFLasdy_eyFj6JGA` |
-| Set 6 — Cities and space | `1kd6FBSkv0OJWAJhQXxwAgQNm_fSEgACpiTyOO964caU` |
-| Set 7 — Medicine and evidence | `1yBmVq3f48PGEklVRcRfP-ZOiqr4nUbTQr1bpOVM7ycs` |
-| Set 8 — Law and responsibility | `1YN4GjXtJLyJIqKQq2p9wJIMOQ1D81wNyul_lmZa5w1w` |
-| Set 9 — Ecology and the commons | `1lsIPOwyDcrOzEnF2uu_tqAfi4aeLuIGfk4uAui6uBjc` |
-| Set 10 — Schooling and learning | `1AqxbBKobNUBtZRfskK3_2Mw5N3brZvinbDC2_Va7MpU` |
+| Paragraph Jumbles — All 10 Sets (100 questions, with keys) | `11IQ73OOtKOi2IQD77q6vuYGLFeBIhr2VWvEO8w1nofA` |
+| Set 1 — Science and evidence | `1psJB9NfMwmQO3zL4AzQdnUjCAVZox3j53Kpbutq_5EE` |
+| Set 2 — Economics and incentives | `1iEC_7s_O5mxS5BWC6z-VawEhWl_DUTxeuOU6ZKpQkVc` |
+| Set 3 — Language and meaning | `1WciwO-xFTXL-TnpdQwmYkO_OufGymLqax5k5oDWtxW8` |
+| Set 4 — Technology and society | `1UvkmRMw5lpL_mrTZfHbMUdxG42td_XImzxWGC8gXAW8` |
+| Set 5 — History and institutions | `1yotze8n5LViG7Lr1oFkWxUKv5sP0fvevHokDg1bQcyM` |
+| Set 6 — Cities and space | `1TfmGbsSws4vk34ed_rsMwkzFWeYYYe4iD1WmXvBP2hQ` |
+| Set 7 — Medicine and evidence | `1-_dhFv4RCdujXcszifEwRXks2pUBaSrL8pTBXgbmvKI` |
+| Set 8 — Law and responsibility | `1AfCHEIShTJs9hsB3NQUxI8GHjwWlpUd5qv4Fr_Dfjpc` |
+| Set 9 — Ecology and the commons | `1zQ2HpWsnAXxP78w9EQgZlF8jtuIUCDgNnUzmS0EucLc` |
+| Set 10 — Schooling and learning | `1dimVHBKqA-fs6sOZlcXcR5MLOTXDRm8oBGrivFgk9hw` |
 
 Superseded ids are in the Drive trash, not deleted: re-upload rather than editing
 in place, because `update_file_content` on a Docs target replaces the whole body
