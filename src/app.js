@@ -512,9 +512,15 @@
   // A set can mix MCQ and short-answer items: the sectional papers are
   // 25 MCQ + 5 SA. Both count as valid, so neither is silently dropped.
   function isSA(q) { return q && q.qtype === 'sa' && typeof q.answerText === 'string' && q.answerText.trim() !== ''; }
+  // A para jumble is typed like a short answer but the key is a four-digit
+  // ORDER, not a number: parseTyped would read 3142 as three thousand one
+  // hundred and forty-two, and would strip anything non-numeric out of it.
+  // It gets its own type so the digits are compared as a string.
+  function isPJ(q) { return q && q.qtype === 'pj' && typeof q.answerText === 'string' && /^[0-9]{4}$/.test(q.answerText.trim()); }
+  function isTyped(q) { return isSA(q) || isPJ(q); }
   function validQuestion(q) {
     if (!q || typeof q.question !== 'string') return false;
-    if (isSA(q)) return true;
+    if (isTyped(q)) return true;
     return Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length;
   }
   // Same numeric tolerance the mock engine uses for short answers.
@@ -557,32 +563,39 @@
       feedback.setAttribute('role', 'status');
 
       // Short-answer items get a numeric field instead of options.
-      if (isSA(q)) {
+      if (isTyped(q)) {
         const wrap = element('div', 'question-sa');
         const lab = element('label', 'question-sa-label', 'Enter your answer');
         // The exam keypad only accepts digits, and every section-paper key is a
         // positive integer, so those items ask for digits alone. Only the legacy
         // banked keys that really are fractions or decimals mention them.
-        const legacy = !/^\d+$/.test(String(q.answerText || '').trim());
+        const pj = isPJ(q);
+        const legacy = !pj && !/^\d+$/.test(String(q.answerText || '').trim());
         const input = element('input', 'question-sa-input');
         input.type = 'text';
         input.inputMode = legacy ? 'decimal' : 'numeric';
         input.autocomplete = 'off';
         input.id = 'practice-sa-input-' + index;
-        input.placeholder = legacy ? 'Number or fraction, e.g. 36/5' : 'Type a whole number';
-        input.pattern = legacy ? '[0-9./]*' : '[0-9]*';
+        input.placeholder = pj ? 'Four digits, e.g. 3142'
+          : legacy ? 'Number or fraction, e.g. 36/5' : 'Type a whole number';
+        input.pattern = pj ? '[0-9]{4}' : legacy ? '[0-9./]*' : '[0-9]*';
+        if (pj) input.maxLength = 4;
         lab.htmlFor = input.id;
         input.addEventListener('input', () => {
           // Strip anything the answer could not contain, so a stray letter never
           // reaches the checker.
           const clean = input.value.replace(legacy ? /[^0-9./]/g : /[^0-9]/g, '');
-          if (clean !== input.value) input.value = clean;
-          typed = clean;
-          check.disabled = !typed.trim();
+          const digits = pj ? clean.slice(0, 4) : clean;
+          const final = pj ? digits : clean;
+          if (final !== input.value) input.value = final;
+          typed = final;
+          // a jumble needs all four digits before it can be checked
+          check.disabled = pj ? typed.length !== 4 : !typed.trim();
         });
         wrap.append(lab, input, element('p', 'question-sa-note',
-          legacy ? 'Fractions and decimals are both accepted.'
-                 : 'Positive whole number. Digits only — no sign, decimal point or fraction.'));
+          pj ? 'Type the four-digit sequence in which the sentences should be read, e.g. 3142. No options are given, and there is no negative marking.'
+            : legacy ? 'Fractions and decimals are both accepted.'
+                     : 'Positive whole number. Digits only — no sign, decimal point or fraction.'));
         input.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !check.disabled) check.click(); });
         card.append(wrap, feedback);
         controls.replaceChildren();
@@ -592,8 +605,10 @@
           if (!typed.trim()) return;
           if (!answered) {
             answered = true;
-            const got = parseTyped(typed), want = parseTyped(q.answerText);
-            const right = Number.isFinite(got) && Number.isFinite(want) && Math.abs(got - want) < 1e-6;
+            const got = pj ? typed : parseTyped(typed);
+            const want = pj ? String(q.answerText).trim() : parseTyped(q.answerText);
+            const right = pj ? got === want
+              : Number.isFinite(got) && Number.isFinite(want) && Math.abs(got - want) < 1e-6;
             if (right) correct++;
             noteAnswered();
             input.disabled = true;

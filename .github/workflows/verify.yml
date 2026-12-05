@@ -261,6 +261,14 @@ jobs:
       - name: Short-answer exam interface (keypad, no candidate name, +4/0)
         run: node tools/sa_exam_probe.js
 
+      # The typed para jumbles are a sequence answer with a DIGIT key, which is
+      # the shape most likely to be silently mis-graded: the short-answer path
+      # compares numerically, so `3142` and `3142` agree by luck while a key like
+      # `0123` would collapse. This drives Practice -> Para Jumbles -> Set 1 ->
+      # Start and asserts the field, the pad, and the key end to end.
+      - name: Typed para jumbles reach the practice shelf
+        run: node tools/parajumbles/pj_site_probe.js
+
       - name: Daily VARC course (data integrity, flow, speech fallback)
         run: node tools/daily_varc_probe.js
 

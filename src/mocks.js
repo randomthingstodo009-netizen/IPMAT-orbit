@@ -151,7 +151,8 @@ window.initOrbitMocks = function (deps) {
       if (DATA.bank[qid]) ids.push(qid);
     }));
     if (!ids.length) return null;
-    const qtype = (set.sections || []).some(sec => sec.qtype === 'sa') ? 'sa' : 'mcq';
+    const qtype = (set.sections || []).some(sec => sec.qtype === 'sa') ? 'sa'
+      : (set.sections || []).some(sec => sec.qtype === 'pj') ? 'pj' : 'mcq';
     return {
       id: 'practice:' + set.id,
       practiceId: set.id,
@@ -290,12 +291,12 @@ window.initOrbitMocks = function (deps) {
     return t !== '' && t === k;
   }
   function isAnswered(item) {
-    if (item.q.qtype === 'sa') return String(session.typed[item.id] ?? '').trim().length > 0;
+    if (item.q.qtype === 'sa' || item.q.qtype === 'pj') return String(session.typed[item.id] ?? '').trim().length > 0;
     return session.answers[item.id] !== undefined && session.answers[item.id] !== null;
   }
   function isCorrect(item) {
     const q = item.q;
-    if (q.qtype === 'sa') return saMatches(session.typed[item.id], q.answerText);
+    if (q.qtype === 'sa' || q.qtype === 'pj') return saMatches(session.typed[item.id], q.answerText);
     return session.answers[item.id] === q.answer;
   }
   function statusOf(item) {
@@ -1184,13 +1185,13 @@ window.initOrbitMocks = function (deps) {
     // question bar
     const bar = h('div', 'mx-question-bar');
     bar.append(h('strong', '', `Question ${session.currentIndex + 1} of ${items.length}`));
-    const neg = item.q.qtype === 'sa' ? pat.negativeSA : pat.negative;
+    const neg = (item.q.qtype === 'sa' || item.q.qtype === 'pj') ? pat.negativeSA : pat.negative;
     // SA carries no penalty, so the badge reads "+4" rather than the misleading
     // "−0" the older runner printed.
-    const marks = item.q.qtype === 'sa'
+    const marks = (item.q.qtype === 'sa' || item.q.qtype === 'pj')
       ? `+${fmtScore(pat.correct)} · no negative`
       : `+${fmtScore(pat.correct)} / −${fmtScore(neg)}`;
-    bar.append(h('span', '', `${item.q.qtype === 'sa' ? 'Short answer' : 'MCQ'} · ${marks} · ${item.q.topic}`));
+    bar.append(h('span', '', `${(item.q.qtype === 'sa' || item.q.qtype === 'pj') ? 'Short answer' : 'MCQ'} · ${marks} · ${item.q.topic}`));
     main.append(bar);
     // passage + question
     const area = h('div', 'mx-question-area' + (item.q.passage ? ' with-passage' : ''));
@@ -1201,7 +1202,7 @@ window.initOrbitMocks = function (deps) {
     }
     const qbox = h('section', 'mx-question-box');
     qbox.append(h('p', 'mx-prompt', item.q.prompt));
-    if (item.q.qtype === 'sa') {
+    if (item.q.qtype === 'sa' || item.q.qtype === 'pj') {
       // Short answers in the real exam are typed into a number pad, not a
       // free-text box. Some banked SA keys are legacy fractions/decimals, so the
       // keypad grows a "/" and "." only when that particular key needs one —
@@ -1211,18 +1212,26 @@ window.initOrbitMocks = function (deps) {
       // Indore para-jumbles, needs letters, so that question gets a text box and
       // no pad rather than a pad whose digits mean nothing.
       const rawKey = String(item.q.answerText || '').trim();
+      // A para jumble is a sequence, but typed as DIGITS (the 2026 Indore form
+      // keys 3124, not CDAB). It is therefore a sequence with a digit key: the
+      // pad is the right instrument, the field is capped at four, and the answer
+      // is compared as a string rather than as a number.
+      const pj = item.q.qtype === 'pj';
       const sequence = /[A-Za-z]/.test(rawKey);
       const legacy = !sequence && !/^\d+$/.test(rawKey);
       const wrap = h('div', 'mx-sa-wrap');
       const lab = h('label', 'mx-sa-label',
-        sequence ? 'Answer (type the six letters in order, e.g. CABEFD)' : 'Answer (enter a number)');
+        pj ? 'Answer (type the four-digit order, e.g. 3142)'
+          : sequence ? 'Answer (type the six letters in order, e.g. CABEFD)' : 'Answer (enter a number)');
       const input = h('input', 'mx-sa-input');
       input.type = 'text';
       input.inputMode = sequence || legacy ? 'text' : 'numeric';
       input.autocomplete = 'off';
       input.id = 'mx-sa-input';
       input.value = draft.typed;
-      input.placeholder = sequence ? 'e.g. CABEFD' : legacy ? 'Number, e.g. 36' : 'Type your answer';
+      input.placeholder = pj ? 'e.g. 3142'
+        : sequence ? 'e.g. CABEFD' : legacy ? 'Number, e.g. 36' : 'Type your answer';
+      if (pj) input.maxLength = 4;
       input.setAttribute('aria-describedby', 'mx-sa-hint');
       lab.htmlFor = 'mx-sa-input';
 
@@ -1242,7 +1251,7 @@ window.initOrbitMocks = function (deps) {
           const cur = String(draft.typed ?? '');
           if (k === 'back') setValue(cur.slice(0, -1));
           else if (k === 'clear') setValue('');
-          else if (cur.length < 12) setValue(cur + k);
+          else if (cur.length < (pj ? 4 : 12)) setValue(cur + k);
           input.focus();
         });
         key.setAttribute('aria-label', k === 'back' ? 'Delete last digit' : k === 'clear' ? 'Clear' : k);
@@ -1253,9 +1262,10 @@ window.initOrbitMocks = function (deps) {
         // what the pad produces; for a sequence it is letters, and a stray
         // digit never reaches the answer store.
         const allowed = sequence ? /[^A-Za-z]/g : legacy ? /[^0-9./]/g : /[^0-9]/g;
-        const clean = sequence
+        let clean = sequence
           ? input.value.replace(allowed, '').toUpperCase()
           : input.value.replace(allowed, '');
+        if (pj) clean = clean.slice(0, 4);
         if (clean !== input.value) input.value = clean;
         draft.typed = clean;
       });
@@ -1263,7 +1273,9 @@ window.initOrbitMocks = function (deps) {
       // A number pad is offered only where digits are the answer.
       if (!sequence) wrap.append(pad);
       const hint = h('p', 'mx-sa-note',
-        sequence
+        pj
+          ? 'No options are given. Type the four-digit sequence in which the sentences should be read, and there is no negative marking for a wrong order.'
+          : sequence
           ? 'Type the order of the sentences as letters, for example CDAB. The order must match exactly.'
           : legacy
             ? 'Fractions and decimals are accepted for this question.'
@@ -1351,7 +1363,7 @@ window.initOrbitMocks = function (deps) {
   function saveDraft() {
     const item = currentItem();
     if (!item) return;
-    if (item.q.qtype === 'sa') {
+    if (item.q.qtype === 'sa' || item.q.qtype === 'pj') {
       const t = String(draft.typed ?? '').trim();
       if (t) session.typed[item.id] = t; else delete session.typed[item.id];
     } else {
@@ -1513,7 +1525,7 @@ window.initOrbitMocks = function (deps) {
     items.forEach(item => {
       const answered = isAnswered(item);
       const ok = answered && isCorrect(item);
-      const neg = item.q.qtype === 'sa' ? (pat.negativeSA || 0) : pat.negative;
+      const neg = (item.q.qtype === 'sa' || item.q.qtype === 'pj') ? (pat.negativeSA || 0) : pat.negative;
       const st = sectionStats[item.si];
       if (!answered) { unattempted++; st.unattempted++; }
       else if (ok) { correct++; st.correct++; score += pat.correct; st.score += pat.correct; }
@@ -1792,7 +1804,7 @@ window.initOrbitMocks = function (deps) {
       const answered = result.answers[item.id] !== undefined || (result.typed[item.id] !== undefined && result.typed[item.id] !== '');
       let isOk = false;
       if (answered) {
-        if (item.q.qtype === 'sa') {
+        if (item.q.qtype === 'sa' || item.q.qtype === 'pj') {
           isOk = saMatches(result.typed[item.id], item.q.answerText);
         } else {
           isOk = result.answers[item.id] === item.q.answer;
@@ -1808,10 +1820,10 @@ window.initOrbitMocks = function (deps) {
       const marksGroup = h('div', 'mx-rev-marks');
       // MCQ is penalised, SA is not, so the negative badge is computed once here
       // and reused by the answer banner further down.
-      const neg = item.q.qtype === 'sa' ? 0 : (pat.negative || 1);
+      const neg = (item.q.qtype === 'sa' || item.q.qtype === 'pj') ? 0 : (pat.negative || 1);
       // SA carries no penalty, so the badge shows the reward alone rather than
       // a misleading "−0".
-      marksGroup.innerHTML = item.q.qtype === 'sa'
+      marksGroup.innerHTML = (item.q.qtype === 'sa' || item.q.qtype === 'pj')
         ? `<span class="mx-mark-pos">+${pat.correct}</span> <span class="mx-mark-neg">no negative</span>`
         : `<span class="mx-mark-pos">+${pat.correct}</span> <span class="mx-mark-neg">−${neg}</span>`;
       qBar.append(qTag, marksGroup);
@@ -1945,7 +1957,7 @@ window.initOrbitMocks = function (deps) {
         const itAns = result.answers[it.id] !== undefined || (result.typed[it.id] !== undefined && result.typed[it.id] !== '');
         let itOk = false;
         if (itAns) {
-          if (it.q.qtype === 'sa') itOk = saMatches(result.typed[it.id], it.q.answerText);
+          if (it.q.qtype === 'sa' || it.q.qtype === 'pj') itOk = saMatches(result.typed[it.id], it.q.answerText);
           else itOk = result.answers[it.id] === it.q.answer;
         }
         const stateCls = itOk ? 'ok' : itAns ? 'bad' : 'skp';
