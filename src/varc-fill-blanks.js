@@ -1126,7 +1126,7 @@
     if (exists) return;
     shelf.items.push({
       id: set.id,
-      kind: 'sectional',
+      kind: 'practice',
       stream: 'VARC',
       title: set.title,
       subtitle: set.subtitle,
