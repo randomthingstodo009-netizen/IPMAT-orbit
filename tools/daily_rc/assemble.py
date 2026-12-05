@@ -80,6 +80,98 @@ def check_one(p, where):
     return ['%s: %s' % (where, x) for x in problems]
 
 
+def apply_revisions(collected):
+    """Substitute option sets from revise_*.py, keyed by (passage id, question index).
+
+    The bank_*.py files are the authoring record and stay as they are; this is
+    where a later correction to an option set lives, so the correction is one
+    reviewable diff rather than an edit scattered through the prose banks.
+    """
+    for path in sorted(HERE.glob('revise_*.py')):
+        spec = importlib.util.spec_from_file_location(path.stem, path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        table = getattr(module, 'REVISIONS', {})
+        by_id = {p['id']: p for p in collected}
+        for (pid, qidx), rev in table.items():
+            passage = by_id.get(pid)
+            if passage is None:
+                raise SystemExit('%s: revision names unknown passage %r' % (path.name, pid))
+            qs = passage['questions']
+            if qidx >= len(qs):
+                raise SystemExit('%s: revision names question %d of %r' % (path.name, qidx, pid))
+            q = qs[qidx]
+            if len(rev['options']) != 4:
+                raise SystemExit('%s: %r q%d has %d options'
+                                 % (path.name, pid, qidx, len(rev['options'])))
+            if not 0 <= rev['answer'] < 4:
+                raise SystemExit('%s: %r q%d has a bad answer index' % (path.name, pid, qidx))
+            q['options'] = list(rev['options'])
+            q['answer'] = rev['answer']
+            if 'why' in rev:
+                q['why'] = rev['why']
+
+
+KNOWN_LENGTH_DEFECTS = HERE / 'known_length_defects.txt'
+
+
+def length_gate(collected):
+    """No key may be the longest option, and no key may tie for longest.
+
+    This is the gate that was missing, and it is the most important one in this
+    file. The Daily RC bank was written with the key as a full clause carrying
+    the argument and the distractors as fragments carrying one piece of it. The
+    key was the strictly longest option in 297 of 300 questions, so a candidate
+    who read nothing and clicked the longest option scored 99%. Answer-slot
+    balancing cannot catch it, because the tell survives any permutation, and
+    no probe over the passages could see it either.
+
+    Every passage found defective is listed in known_length_defects.txt. The
+    gate fails on any defect NOT on that list, so new prose cannot add the
+    habit, and it fails on a listed passage that is now clean, so the list has
+    to shrink as repairs land rather than quietly outliving them.
+    """
+    listed = set()
+    if KNOWN_LENGTH_DEFECTS.exists():
+        for line in KNOWN_LENGTH_DEFECTS.read_text().splitlines():
+            line = line.split('#', 1)[0].strip()
+            if line:
+                listed.add(line)
+
+    problems = []
+    present = set()
+    for p in collected:
+        for i, q in enumerate(p['questions'], 1):
+            L = [len(o) for o in q['options']]
+            others = [l for j, l in enumerate(L) if j != q['answer']]
+            if L[q['answer']] >= max(others):
+                present.add(p['id'])
+                if p['id'] not in listed:
+                    problems.append('%s q%d: key is %d, longest distractor %d'
+                                    % (p['id'], i, L[q['answer']], max(others)))
+
+    stale = sorted(listed - present)
+    if stale:
+        print('length gate: these passages are listed as defective but are now clean; '
+              'remove them from %s' % KNOWN_LENGTH_DEFECTS.name, file=sys.stderr)
+        for pid in stale:
+            print('  ' + pid, file=sys.stderr)
+        raise SystemExit(1)
+
+    if problems:
+        print('length gate failed: the key is the longest option (or ties for it), '
+              'and the passage is not on the known-defect list', file=sys.stderr)
+        for line in problems[:20]:
+            print('  ' + line, file=sys.stderr)
+        if len(problems) > 20:
+            print('  ... and %d more' % (len(problems) - 20), file=sys.stderr)
+        raise SystemExit(1)
+
+    total = len(present)
+    print('length gate: %d of %d passages still carry the longest-key tell'
+          % (total, len(collected)))
+
+
 def balance(collected):
     """Permute every option set so the right answer lands in a random slot, then
     fix the positional references in the explanation."""
@@ -119,6 +211,7 @@ def main():
             print('  ' + line, file=sys.stderr)
         raise SystemExit(1)
 
+    apply_revisions(collected)
     balance(collected)
 
     # Refuse to ship a bank an answer-guesser could beat.
@@ -126,6 +219,7 @@ def main():
     for p in collected:
         for q in p['questions']:
             spread[q['answer']] = spread.get(q['answer'], 0) + 1
+    length_gate(collected)
     total = sum(spread.values())
     for slot in range(4):
         share = spread.get(slot, 0) / total
