@@ -1,0 +1,60 @@
+# Passage ids whose option sets still carry the longest-key tell.
+#
+# The gate in assemble.py drops an id from this list only when the passage is
+# actually clean, and fails if a listed id has become clean, so this file can
+# only shrink. Repaired so far: rc01-rc08 (see revise_01_08.py).
+#
+# Remaining: 260 of 300 questions. A candidate who read nothing and clicked the
+# longest option scored 99% on the paper before rc01-rc08 were revised.
+rc09
+rc10
+rc11
+rc12
+rc13
+rc14
+rc15
+rc16
+rc17
+rc18
+rc19
+rc20
+rc21
+rc22
+rc23
+rc24
+rc25
+rc26
+rc27
+rc28
+rc29
+rc30
+rc31
+rc32
+rc33
+rc34
+rc35
+rc36
+rc37
+rc38
+rc39
+rc40
+rc41
+rc42
+rc43
+rc44
+rc45
+rc46
+rc47
+rc48
+rc49
+rc50
+rc51
+rc52
+rc53
+rc54
+rc55
+rc56
+rc57
+rc58
+rc59
+rc60
