@@ -50,7 +50,3 @@ rc57
 rc58
 rc59
 rc60
-rc13
-rc14
-rc15
-rc16
