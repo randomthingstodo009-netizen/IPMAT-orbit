@@ -2369,61 +2369,61 @@
     "type": "main-idea",
     "q": "The passage argues that the pattern of remittance spending reflects",
     "options": [
-     "the failure of foreign aid.",
-     "the irrationality of migrant workers.",
-     "the absence of usable financial instruments, which leaves housing as the only secure asset available.",
-     "a cultural preference for property."
+     "a cultural preference for property that migration reinforces",
+     "the irrationality of migrant workers as savers and investors",
+     "the absence of usable financial instruments, leaving housing",
+     "the failure of foreign aid to reach the households that need it"
     ],
     "answer": 2,
-    "why": "The third paragraph states that what 'looks like a cultural preference for property is often a preference for the only thing that cannot be taken away'. Options 4 and 2 are the explanations the passage rejects."
+    "why": "The third paragraph states that what 'looks like a cultural preference for property is often a preference for the only thing that cannot be taken away', and lists the instruments that are missing: documentation, recognised collateral, insurance. The pattern is a response to what is unavailable, not a disposition."
    },
    {
     "type": "inference",
     "q": "The house is described as 'close to inert' from a development perspective because",
     "options": [
-     "it cannot be sold.",
-     "migrants do not return to it.",
-     "it is built badly.",
-     "it generates employment during construction and then produces no further economic activity."
+     "migrants rarely return to the village where the house was built",
+     "it is usually built badly and needs constant and costly repair",
+     "it cannot be sold and therefore locks the household's capital in place",
+     "it employs builders, then generates nothing further"
     ],
     "answer": 3,
-    "why": "The passage says a house 'employs builders and then stops'. The objection is to the absence of continuing return, not to the quality or marketability of the asset."
+    "why": "The passage says a house 'employs builders and then stops'. The objection is to the absence of any continuing return once construction ends, not to the quality of the building or to whether the family returns to live in it."
    },
    {
     "type": "inference",
     "q": "Transfer fees are called 'a regressive tax' because they",
     "options": [
-     "are levied by governments.",
-     "increase over time.",
-     "are paid by the recipient.",
-     "fall proportionally harder on smaller remittances and poorer senders."
+     "they are levied by governments rather than by the transfer firms",
+     "they rise over time as the volume of remittances increases",
+     "they are paid by the recipient rather than by the sender abroad",
+     "they take a larger share from smaller sums and poorer senders"
     ],
     "answer": 3,
-    "why": "Regressivity is the property of taking a larger share from those with less; the passage treats the fee as a tax on a flow that poor households depend on, so the burden is proportionally heavier."
+    "why": "Regressivity is the property of taking a proportionally larger share from those with less. The passage treats the fee as a tax on a flow that poor households depend on, so the burden falls harder on the smaller remittances and the poorer senders."
    },
    {
     "type": "application",
     "q": "A district bank begins accepting land-use rights — which rural households hold but cannot mortgage — as collateral. Following the passage, the expected effect is",
     "options": [
-     "some remittance income may move from staged house construction into productive investment, because a usable alternative now exists.",
-     "no change, since households prefer houses.",
-     "housing construction will increase.",
-     "remittances will fall."
+     "remittances may move from staged house-building into investment",
+     "no change, since households prefer houses to any other asset",
+     "remittances will fall as formal credit becomes available instead",
+     "housing construction will increase, since land is now mortgageable"
     ],
     "answer": 0,
-    "why": "The passage's claim is that behaviour follows the availability of instruments: 'A remittance that can become an investment will become one.' Option 2 is the cultural-preference reading the passage rejects."
+    "why": "The passage's claim is that behaviour follows the availability of instruments: 'A remittance that can become an investment will become one.' The second option is the cultural-preference reading the passage explicitly rejects."
    },
    {
     "type": "tone",
     "q": "The final two sentences are",
     "options": [
-     "a compact statement of the mechanism, using parallel structure to make the conditional clear.",
-     "an expression of uncertainty.",
-     "a lament.",
-     "a criticism of migrants."
+     "a compact statement of the mechanism, on parallel structure",
+     "a criticism of migrants for spending on walls instead of tools",
+     "an expression of uncertainty about what remittances will do",
+     "a lament for the houses that will never become businesses"
     ],
     "answer": 0,
-    "why": "The parallel 'can become ... will become' states a behavioural rule derived from the argument. It names no blame and expresses no doubt."
+    "why": "The parallel 'can become ... will become' states a behavioural rule derived from the argument: outcomes follow instruments. It names no blame and expresses no doubt about the direction of the effect."
    }
   ]
  },
@@ -2443,61 +2443,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that conservation practice",
     "options": [
-     "cannot be justified at all.",
-     "rests on a coherent theory of what makes old buildings valuable.",
-     "works through professional norms that make each decision arguable, rather than through a principle that settles the question.",
-     "should prefer replicas to original fabric."
+     "should prefer faithful replicas to the surviving original fabric",
+     "cannot be justified at all, since restoration destroys authenticity",
+     "works through norms that make each decision arguable in practice",
+     "rests on a coherent theory of what makes an old building valuable"
     ],
     "answer": 2,
-    "why": "The third and fourth paragraphs state this. The passage presents the theoretical difficulty as unresolved and treats the norms as the actual mechanism."
+    "why": "The third and fourth paragraphs state this: the norms are claims about process rather than substance, accepted by people who disagree about value, and they make a decision criticisable without anyone settling what the building is worth."
    },
    {
     "type": "inference",
     "q": "The cathedral and the timber-framed house are offered to show that",
     "options": [
-     "conservation is inconsistent.",
-     "architects disagree about history.",
-     "stone buildings are more authentic than timber ones.",
-     "strong intuitions about identity over time cannot both be derived from one principle."
+     "architects and conservators disagree about the reading of history",
+     "stone buildings are more authentic than timber-framed ones are",
+     "conservation practice is inconsistent and applies no rule at all",
+     "two strong intuitions cannot both come from one principle"
     ],
     "answer": 3,
-    "why": "The passage says 'The two intuitions are strong and they cannot both be derived from a single principle'. The point is about the limits of principle, not about materials or inconsistency."
+    "why": "The passage says 'The two intuitions are strong and they cannot both be derived from a single principle'. The point is about the limits of principle, not about materials, inconsistency or a dispute between professions."
    },
    {
     "type": "inference",
     "q": "'Legibility' — new work being distinguishable on inspection — serves conservation by",
     "options": [
-     "keeping the intervention honest and inspectable, so it can be judged and criticised.",
-     "making the building look older.",
-     "satisfying planning authorities.",
-     "saving money on materials."
+     "keeps the intervention inspectable, so it can be judged",
+     "makes the new work look older than it actually is on site",
+     "saves money on materials by using cheaper modern substitutes",
+     "satisfies the planning authorities that approve the works"
     ],
     "answer": 0,
-    "why": "Legibility is listed among norms that let a proposal 'be criticised on grounds that everyone in the room accepts'. Its function is to keep new work visible to judgment."
+    "why": "Legibility is listed among the norms that let a proposal 'be criticised on grounds that everyone in the room accepts'. Its function is to keep the new work visible to judgement rather than to disguise it."
    },
    {
     "type": "application",
     "q": "A proposal would replace a decayed façade with a faithful copy in modern material. Which criticism fits the passage's norms?",
     "options": [
-     "It does not preserve the design.",
-     "It uses modern materials.",
-     "It is not reversible, and it makes new work indistinguishable from old.",
-     "It is too expensive."
+     "It costs far more than the building is worth in any case.",
+     "It uses modern materials rather than the stone of the original.",
+     "It is not reversible, and it hides new work as old",
+     "It does not preserve the design of the original façade at all."
     ],
     "answer": 2,
-    "why": "The two applicable norms are reversibility and legibility, both of which the proposal fails. Cost is not among the norms, and the passage does not object to modern materials as such."
+    "why": "The two applicable norms are reversibility and legibility, and the proposal fails both. Cost is not among the norms, and the passage does not object to modern materials as such."
    },
    {
     "type": "tone",
     "q": "The final paragraph's generalisation is",
     "options": [
-     "hostile to conservators.",
-     "uncertain and hedged throughout.",
-     "dismissive of theory.",
-     "admiring of a practical achievement that theory could not deliver."
+     "uncertain and hedged throughout, offering no assessment at all",
+     "dismissive of theory as a guide to practice in any field",
+     "hostile to conservators and to the norms they have developed",
+     "admiring of a practical achievement theory could not deliver"
     ],
     "answer": 3,
-    "why": "The norms are called 'a different and more achievable achievement', which is praise framed as a contrast with theory rather than a rejection of theory."
+    "why": "The norms are called 'a different and more achievable achievement', which is praise framed as a contrast with theory rather than a rejection of it. The passage does not attack conservators or hedge its assessment."
    }
   ]
  },
@@ -2516,61 +2516,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that monsoon forecasts",
     "options": [
-     "should be replaced by traditional hedging.",
-     "answer a question about totals while farmers need information about the shape of the season, which limits their usefulness.",
-     "are more useful than farmers realise.",
-     "are inaccurate and should not be issued."
+     "are inaccurate in their own terms and should not be issued at all",
+     "answer a question about totals while farmers need the season's shape",
+     "are considerably more useful to farmers than most of them realise",
+     "should be replaced by the traditional hedging that farmers already do"
     ],
     "answer": 1,
-    "why": "The first and second paragraphs make the total-versus-distribution distinction the core, and the fourth concludes that investment in resolution matters. The passage does not call the forecasts inaccurate — it calls them 'accurate in its own terms'."
+    "why": "The first and second paragraphs make the total-versus-distribution distinction the core of the argument, and the fourth concludes that investment in resolution is what matters. The passage calls the forecasts 'accurate in its own terms', so it does not call them inaccurate."
    },
    {
     "type": "inference",
     "q": "The two seasons with identical rainfall are used to show that",
     "options": [
-     "farmers cannot plan at all.",
-     "an aggregate figure can conceal a difference that determines the outcome.",
-     "floods are more damaging than droughts.",
-     "rainfall totals are unreliable."
+     "rainfall totals are too unreliably measured across the districts to use",
+     "an aggregate figure hides the difference that decides the outcome",
+     "floods are more damaging to a standing crop than a long drought would be",
+     "farmers cannot plan at all when the season's total rainfall is uncertain"
     ],
     "answer": 1,
-    "why": "The example's function is stated: 'The first floods and then fails; the second grows a crop.' The variable is distribution, not the reliability of measurement."
+    "why": "The example's function is stated outright: 'The first floods and then fails; the second grows a crop.' The variable that matters is the distribution of the rain, not the reliability of the measurement or the comparative damage of floods."
    },
    {
     "type": "inference",
     "q": "The standard response that forecasts are probabilistic 'does not close the gap' because",
     "options": [
-     "probabilities are always wrong.",
-     "meteorologists refuse to explain their models.",
-     "the deficiency concerns resolution — detail about the shape of the season — rather than the confidence of the aggregate estimate.",
-     "farmers do not understand probability."
+     "meteorologists refuse to explain their models to the people using them",
+     "farmers do not understand probability and so cannot use a forecast",
+     "the deficiency is resolution, not the confidence of the aggregate",
+     "probabilistic statements are in practice always wrong about a season"
     ],
     "answer": 2,
-    "why": "The passage says explicitly that 'the missing information is not about the confidence of the estimate but about its resolution'. Option 4 is the assumption the passage quietly corrects."
+    "why": "The passage says explicitly that 'the missing information is not about the confidence of the estimate but about its resolution'. The last option is the assumption the passage quietly corrects when it describes farmers hedging competently."
    },
    {
     "type": "application",
     "q": "An agency can fund either an annual district rainfall outlook or a system modelling the timing of dry spells within the season. Following the passage, the better investment is",
     "options": [
-     "neither, since hedging is sufficient.",
-     "both equally.",
-     "the dry-spell timing system, because it adds resolution that could change a sowing or variety decision.",
-     "the outlook, since it is easier to publish."
+     "both equally, since each improves the information available",
+     "the outlook, since it is easier to publish and to announce",
+     "the dry-spell system, since resolution changes a decision",
+     "neither, since hedging is sufficient and no forecast adds to it"
     ],
     "answer": 2,
-    "why": "The passage values information 'in proportion to the decisions it changes', and hedging is described as what farmers already do without forecasts."
+    "why": "The passage values information 'in proportion to the decisions it changes', and it says investment in resolution is 'less visible than the publication of an annual outlook and considerably more valuable'. Ease of publication is the reason the outlook is favoured, not the reason it is better."
    },
    {
     "type": "tone",
     "q": "'A familiar reason for a public good to be underprovided' is",
     "options": [
-     "a dry explanation of why valuable but unshowy investment is neglected.",
-     "an expression of hope.",
-     "an attack on meteorologists.",
-     "a call for privatisation."
+     "a dry note on why valuable but unshowy investment is neglected",
+     "a call for the forecasting service to be privatised and sold",
+     "an attack on meteorologists for preferring publicity to usefulness",
+     "an expression of hope that the neglect will be corrected in future"
     ],
     "answer": 0,
-    "why": "The clause follows the observation that resolution is 'harder to announce'. It diagnoses an incentive in public provision without proposing privatisation or blaming scientists."
+    "why": "The clause follows the observation that resolution is 'harder to announce'. It diagnoses an incentive in public provision, in a dry register, without proposing privatisation or blaming scientists for the choice."
    }
   ]
  },
@@ -2590,61 +2590,61 @@
     "type": "main-idea",
     "q": "The passage argues that classroom technologies settle into modest roles because",
     "options": [
-     "children prefer paper.",
-     "tools that do not fit the organisation of a lesson require changes to examination and practice that no single school can make.",
-     "teachers resist change.",
-     "the technologies were badly designed."
+     "the technologies were badly designed for use in a classroom setting",
+     "non-fitting tools need exam changes no school can make alone",
+     "children prefer paper and resist the use of new devices in class",
+     "teachers resist change and defend the methods they were trained in"
     ],
     "answer": 1,
-    "why": "The second and third paragraphs describe the mechanism as institutional fit, and the passage explicitly says the absorption is 'not conservatism' and that 'Nothing has failed'."
+    "why": "The second and third paragraphs describe the mechanism as institutional fit: a tool that does not fit requires the lesson to change, then the examination, then a decision above the school. The passage explicitly says the absorption is 'not conservatism' and that 'Nothing has failed'."
    },
    {
     "type": "inference",
     "q": "The tablet becoming 'a textbook that can be searched' illustrates",
     "options": [
-     "a failure of the technology.",
-     "a lack of teacher training.",
-     "the institution deciding the tool's purpose by fitting it into existing practice.",
-     "the superiority of paper."
+     "a failure of the technology to deliver what it promised in class",
+     "the superiority of paper as a medium for reading and annotation",
+     "the institution deciding the tool's purpose by fitting it in",
+     "a lack of training for the teachers who are expected to use it"
     ],
     "answer": 2,
-    "why": "The sentence follows 'The institution has decided what the tool is for'. The example is of absorption, not failure."
+    "why": "The sentence follows 'The institution has decided what the tool is for'. The example is of absorption into existing practice, which the passage treats neither as failure nor as a matter of training."
    },
    {
     "type": "inference",
     "q": "The chain 'lesson → examination → decision no school can take alone' implies that",
     "options": [
-     "the constraint on ambitious use is systemic and sits above the level of an individual school.",
-     "technology cannot change teaching.",
-     "schools lack ambition.",
-     "examinations should be abolished."
+     "the constraint on ambitious use sits above the level of a school",
+     "public examinations should be abolished before any tool is adopted",
+     "schools lack the ambition to attempt anything beyond the syllabus",
+     "technology cannot in fact change how teaching is done in classrooms"
     ],
     "answer": 0,
-    "why": "The chain's purpose is to show why a required change is not locally available. Each step is a level of decision, and the last is beyond the school."
+    "why": "The chain's purpose is to show why a required change is not locally available: each step is a level of decision and the last one is beyond the school. The passage is not arguing against technology, and it makes no claim about schools' ambition."
    },
    {
     "type": "application",
     "q": "A school introduces a tool that lets each pupil work at their own pace. Following the passage, the most likely outcome without other changes is that",
     "options": [
-     "the tool transforms instruction.",
-     "the tool is immediately rejected.",
-     "examinations change to match.",
-     "the tool is used within the existing whole-class structure, and its individualising capacity goes largely unused."
+     "the tool transforms instruction and individualises the whole lesson",
+     "the tool is immediately rejected by teachers as unworkable in class",
+     "examinations change to match the tool's individualising capacity",
+     "it is used in the whole-class structure, and its capacity idles"
     ],
     "answer": 3,
-    "why": "Individual pacing is exactly the case the passage identifies as requiring a change in the teacher's job and in assessment. Without those, the tool is fitted to existing practice."
+    "why": "Individual pacing is exactly the case the passage identifies as requiring a change in the teacher's job and in assessment. Without those changes the tool is fitted to existing practice, which is what the tablet and computer examples show."
    },
    {
     "type": "tone",
     "q": "The final sentence's observation about evaluation is",
     "options": [
-     "a sober note that the real signal is hard to see and rarely measured.",
-     "an attack on teachers.",
-     "a rejection of evaluation.",
-     "celebratory."
+     "a sober note that the real signal is hard to see and rarely measured",
+     "a celebratory note about how much evidence is now being gathered",
+     "a rejection of evaluation as a way of knowing whether change happened",
+     "an attack on teachers for not changing what they do in lessons"
     ],
     "answer": 0,
-    "why": "The sentence says the change is 'one nobody photographs and few evaluations measure' — a statement about observability and measurement, not a dismissal of evaluation itself."
+    "why": "The sentence says the change is 'one nobody photographs and few evaluations measure', which is a statement about observability and measurement. It does not dismiss evaluation itself, and it blames nobody."
    }
   ]
  },
