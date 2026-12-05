@@ -1673,6 +1673,273 @@
     passage: PASSAGE_ADV_RC_06_B
   };
 
+  var PASSAGE_ADV_RC_07_A =
+    "Every debate carries an unstated rule about who has to prove what, and most of the arguing that looks like a dispute about facts is a fight over that rule. A claim arrives with a default attached: some propositions are taken as established until contradicted, others as unproven until supported. Move the default and you have not added a fact. You have changed what would count as winning, and the other side will experience the move as cheating even when they cannot say exactly what was cheated. " +
+    "The asymmetry is easiest to see where a burden has been quietly reversed. A manufacturer is asked to demonstrate that a substance is safe; the same request made of a regulator, for the same substance, would be thought unreasonable, because regulators test claims rather than generating them. Neither arrangement is a logical error. Each is a decision about which kind of error is worse to make - the error of permitting a harm that was not proven, or the error of forbidding a benefit that was not disproven - and the two decisions cannot both be implemented at once by the same institution. " +
+    "This is why so many public arguments are unwinnable rather than merely unresolved. The two sides are not disagreeing about the evidence, which both may read correctly. They are implementing different default rules and each treats its own as the neutral position rather than as a choice. The one who says 'prove it' believes he is being modest and asking for nothing. The one who is told to prove it hears a demand that his claim has already lost. Neither has a vocabulary for the thing they are actually fighting about, which is why the dispute can be conducted for a decade without either side noticing that no amount of data would settle it. " +
+    "There is a way out and it is unattractive to both sides. The default must be argued for explicitly, on the ground of which error the institution exists to avoid, and once it is named it can be criticised. A body that says plainly that it would rather permit ten unproven harms than forbid one unproven benefit has made a choice that can be examined. A body that says only that the evidence is insufficient has made the same choice while presenting it as a fact about the evidence, and the presentation is what makes the argument interminable. " +
+    "The awkward consequence is that some disputes are settled not by better evidence but by a procedural decision that no one is willing to own. This is not a counsel of cynicism about science, which does its work well and does not depend on these defaults to do it. It is a counsel of precision about argument: the question to ask of a claim is not only what supports it, but what would have been required for it to have been accepted, and by whom, and on whose authority that requirement was set. Most arguers have never asked, and cannot answer.";
+
+  var PASSAGE_ADV_RC_07_B =
+    "Digitising an archive feels like opening it, and it usually narrows it. The scanner has no opinion, but the selection of what to scan is made by people who do, and their reasons are almost always defensible: the fragile items first, so that they survive; then the items most often requested; then the items whose metadata is already in a form that can be read. Each of those rules is sensible on its own. Together they produce a digital archive that is a portrait of the reading room's last fifty years rather than of the collection. " +
+    "The distortion has a structure. Material survives in proportion to how much it was handled, and material is handled in proportion to how legible it was to the people who handled it. A clean series of administrative letters gets requested, catalogued, described and scanned. A box of slips in three hands, some undated, sits in the same building and appears in no catalogue that a search will reach. Both are in the archive. One of them is now the archive, for anybody working at a distance, and the other is a room somebody has to travel to. " +
+    "This matters more than the phrase 'access' suggests, because the effect is not a gap that a diligent researcher can notice and fill. The scanned material generates its own questions. A historian who works from a well-described series will find, at the end, that the argument he can make is the argument the description supports, and the description was written by somebody with the same assumptions about what was interesting. The unselected material does not appear as an absence at the point where it would have mattered. It appears nowhere, because the questions it would have prompted were never asked. " +
+    "There are two standard responses and both are honest. The first is to require completeness: scan everything, in its original order, and refuse to make editorial choices. This is not possible at any realistic budget, and a programme that promises it will quietly do something else while announcing completeness, which is worse than a stated selection. The second is to document the selection as loudly as the selection itself: publish what was left out and why, keep the criteria visible in the interface rather than in a grant report nobody reads, and treat the act of description as an interpretation that can be contested. " +
+    "The second is the better answer and it is not a solution. Documenting an exclusion tells a researcher that a gap exists; it does not tell him what the gap would have said, and the questions he does not think to ask remain unasked. What it does is move the decision from the back office to the catalogue, where it can be argued with. That is a modest gain and it is the only gain available, because the alternative - an archive with no selection - is not an archive but a room, and a room is exactly what digitisation was supposed to open.";
+
+  /* ---------------- adv-rc-07 ---------------- */
+  BANK["rca7-a1"] = {
+    id: "rca7-a1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is mainly concerned with",
+    options: [
+      "the institutional reforms that would make public disputes about evidence shorter and more productive",
+      "why disagreements over which side must prove its case cannot be settled by supplying more data",
+      "the technical difficulty of establishing safety standards for industrial chemicals",
+      "the reasons that regulators and manufacturers hold opposing views on scientific questions"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The subject is a class of disagreement that evidence cannot resolve, and the reason it cannot. Regulation is the running example, not the topic." + "\n" +
+      "Step-by-Step Solution: Every paragraph circles the same idea: a hidden default determines what counts as winning, the two sides implement different defaults, and each experiences its own as neutral. The proposed reform at the end is offered as a consequence of that diagnosis rather than as the point." + "\n" +
+      "Exam Trap: Reforms are mentioned once, as an unattractive option. Chemical safety is the illustration. The fourth option describes a disagreement about findings, which the third paragraph explicitly denies.",
+    evidence: "no amount of data would settle it",
+    passage: PASSAGE_ADV_RC_07_A
+  };
+
+  BANK["rca7-a2"] = {
+    id: "rca7-a2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author implies that a demand to 'prove it' is rarely a neutral request because",
+    options: [
+      "it settles a default in the dispute while presenting itself as a request for information",
+      "regulators are not required to justify the standards they apply to new substances",
+      "the person making the demand has usually already decided what the answer is going to turn out to be",
+      "evidence is generally available to one side of a public argument and not to the other"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The inference is about the rule, not about motive. Asking for proof decides which claim currently stands, and the third paragraph says both sides mistake their own default for neutrality." + "\n" +
+      "Step-by-Step Solution: Follow the sentence in which the demand is made and the one that interprets it. The speaker hears modesty; the hearer hears that his claim has already lost. The gap between those hearings is exactly the unstated rule the passage is about." + "\n" +
+      "Exam Trap: Pre-deciding the answer is a motive the passage attributes to nobody. Unequal access to evidence is never claimed. The regulatory point is that a regulator tests claims rather than generating them, which is the opposite of being exempt from justification.",
+    evidence: "The one who says 'prove it' believes he is being modest and asking for nothing",
+    passage: PASSAGE_ADV_RC_07_A
+  };
+
+  BANK["rca7-a3"] = {
+    id: "rca7-a3",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author contrasts a manufacturer being asked to prove safety with a regulator being asked the same thing in order to",
+    options: [
+      "argue that the manufacturer's burden is unfair and should be redistributed",
+      "prove that neither arrangement can be defended on logical grounds",
+      "show that regulators are quietly held to a considerably lower standard than the industries that they oversee",
+      "make visible a default that is invisible because it is applied to only one side"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The contrast is diagnostic. Applying the same demand to two parties and finding it reasonable in one case and absurd in the other is how a hidden default becomes visible." + "\n" +
+      "Step-by-Step Solution: Note what the paragraph does after the contrast: it says neither arrangement is a logical error, which converts the asymmetry from a fault into a choice. That is the move the example exists to enable." + "\n" +
+      "Exam Trap: The passage does not say regulators are held to a lower standard; it says the demand would be thought unreasonable. It does not call the burden unfair, and it explicitly denies that either arrangement is a logical error.",
+    evidence: "would be thought unreasonable, because regulators test claims rather than generating them",
+    passage: PASSAGE_ADV_RC_07_A
+  };
+
+  BANK["rca7-a4"] = {
+    id: "rca7-a4",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "All of the following are claims the passage makes EXCEPT:",
+    options: [
+      "the choice between two kinds of error cannot be made in both directions at once",
+      "a dispute about defaults can continue for years without either party identifying the real subject",
+      "naming a default explicitly makes it available for criticism in a way that leaving it implicit does not",
+      "institutions that publish their default rules tend to reach better substantive conclusions"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The passage claims that disclosure makes a choice examinable. It never claims that disclosure produces better conclusions, and the two are different propositions." + "\n" +
+      "Step-by-Step Solution: The third paragraph supplies the decade-long dispute. The fourth says a named default can be criticised while the same choice presented as a fact about evidence cannot. The second paragraph says the two decisions cannot both be implemented by one institution." + "\n" +
+      "Exam Trap: The remaining option quietly upgrades 'can be examined' into 'reaches better conclusions'. The passage is careful about this: the gain it claims is procedural, and the closing paragraph describes it as a counsel of precision rather than a route to truth.",
+    evidence: "has made a choice that can be examined",
+    passage: PASSAGE_ADV_RC_07_A
+  };
+
+  BANK["rca7-a5"] = {
+    id: "rca7-a5",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which one of the following, if true, would most weaken the author's account of why such disputes are interminable?",
+    options: [
+      "In most of the disputes the author describes, one side's evidence is in fact much weaker",
+      "Disputes over defaults are more common in wealthy countries than in poorer ones",
+      "Participants in long public disputes typically misdescribe their own position when they are interviewed by researchers",
+      "Institutions rarely state their default rules because stating them invites legal challenge"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The explanation is that evidence is not the obstacle. If in most of these disputes one side's evidence really is much weaker, then the dispute is an ordinary evidentiary one and the author's diagnosis is unnecessary." + "\n" +
+      "Step-by-Step Solution: Isolate the causal claim and find an option that supplies the ordinary explanation instead. An option showing that the evidence differs decisively in the actual cases removes the need to posit a hidden procedural disagreement, which is what the argument is for." + "\n" +
+      "Exam Trap: Misdescription by participants is consistent with the author's view, which already holds that neither side can name what it is fighting about. Reluctance to publish defaults explains their invisibility rather than the length of the dispute. A geographic pattern does not touch the mechanism.",
+    evidence: "They are implementing different default rules and each treats its own as the neutral position",
+    passage: PASSAGE_ADV_RC_07_A
+  };
+
+  BANK["rca7-a6"] = {
+    id: "rca7-a6",
+    topic: "Reading Comprehension — Tone",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author's attitude towards the institutions he describes is best characterised as",
+    options: [
+      "confident that explicit statements of default rules would resolve most such disputes",
+      "contemptuous of public bodies that disguise a procedural choice as a finding about the state of the evidence",
+      "sympathetic to the difficulty of the choice, critical of how it is presented",
+      "indifferent, since the passage treats both default rules as equally defensible"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The criticism is aimed at presentation, not at the institutions, and the passage concedes that each default is defensible. Sympathy plus a specific criticism is the accurate description." + "\n" +
+      "Step-by-Step Solution: Three signals: each arrangement is called a decision rather than an error, the difficulty is acknowledged, and the fault is located in how the decision is described. The closing paragraph then refuses the cynical reading of science, which a contemptuous writer would not do." + "\n" +
+      "Exam Trap: Contempt overstates a criticism the passage confines to presentation. Indifference contradicts the closing sentence about what arguers should ask. Resolve is too strong: the passage says disclosure makes a choice examinable and calls the gain modest.",
+    evidence: "has made the same choice while presenting it as a fact about the evidence",
+    passage: PASSAGE_ADV_RC_07_A
+  };
+
+  BANK["rca7-b1"] = {
+    id: "rca7-b1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is chiefly an argument about",
+    options: [
+      "the cost of scanning fragile material and the level of funding that would be needed to do it properly",
+      "the inadequacy of cataloguing standards in archives that hold mixed handwritten collections",
+      "the superiority of physical archives over digital ones for serious historical research",
+      "why a digital archive reproduces past attention, and what can honestly be done"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The subject is the reproduction of attention through selection, together with the limits of the available remedies. Funding and standards are details inside that argument." + "\n" +
+      "Step-by-Step Solution: The first paragraph states the mechanism, the second gives it structure, the third draws out the consequence for research, and the last two assess two responses and conclude that one is better but not a solution." + "\n" +
+      "Exam Trap: Cost appears only in the assessment of completeness. Cataloguing is one input to selection rather than the subject. The passage never prefers physical archives; it says the alternative to selection is a room, which is what digitisation was meant to open.",
+    evidence: "Together they produce a digital archive that is a portrait of the reading room's last fifty years",
+    passage: PASSAGE_ADV_RC_07_B
+  };
+
+  BANK["rca7-b2"] = {
+    id: "rca7-b2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage suggests that a researcher working at a distance is likely to mistake the digital archive for the collection because",
+    options: [
+      "the scanned items are usually the most historically significant in the collection",
+      "descriptions written by archivists are more reliable than the items themselves",
+      "the absent material generates no questions where it would have mattered",
+      "the catalogue describes material that has been excluded as missing rather than as unselected"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The mechanism is absence without a trace. Material that never prompts a question is not experienced as missing, which is why the narrowing goes unnoticed by exactly the person best placed to notice a gap." + "\n" +
+      "Step-by-Step Solution: The third paragraph is explicit: the effect is not a gap a diligent researcher can notice and fill. The scanned series generates its own questions, and the argument available at the end is the argument the description supports." + "\n" +
+      "Exam Trap: The passage does not say the catalogue records exclusions as missing; the recommended remedy would document them, which implies they currently are not. Significance is not claimed for the scanned items, and the fourth option reverses the passage's point about description.",
+    evidence: "It appears nowhere, because the questions it would have prompted were never asked",
+    passage: PASSAGE_ADV_RC_07_B
+  };
+
+  BANK["rca7-b3"] = {
+    id: "rca7-b3",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author describes a box of undated slips in three hands in order to",
+    options: [
+      "illustrate how legibility to earlier readers shapes what later readers can find",
+      "establish that most archival material is not worth digitising at all",
+      "argue that handwritten material ought to be catalogued before printed material is considered",
+      "show that archivists systematically prefer administrative records to personal ones"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The box is the counter-example to the clean series. Its function is to show that handling, and therefore survival, tracked legibility rather than importance." + "\n" +
+      "Step-by-Step Solution: Read the sentence that introduces both items and the one that follows. Both are in the archive, and only one is now the archive for anybody working at a distance. The difference between them is how reachable each was to the people who did the selecting." + "\n" +
+      "Exam Trap: The passage recommends no ordering of cataloguing. It attributes no preference to archivists as a class; the criteria it lists are defensible on their own terms. The fourth option is far stronger than the passage, which treats selection as unavoidable rather than as evidence that material is worthless.",
+    evidence: "appears in no catalogue that a search will reach",
+    passage: PASSAGE_ADV_RC_07_B
+  };
+
+  BANK["rca7-b4"] = {
+    id: "rca7-b4",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "All of the following are claims the passage makes EXCEPT:",
+    options: [
+      "a stated selection is preferable to an unstated one, other things being equal",
+      "a fully documented selection would allow a researcher to recover what the excluded material contained",
+      "documenting an exclusion allows a researcher to argue with the decision that produced it",
+      "an archive that promised complete coverage would in practice do something other than what it announced"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The passage is precise about the limit of its own remedy. Documentation tells a researcher that a gap exists and nothing about its contents." + "\n" +
+      "Step-by-Step Solution: The fourth paragraph says a completeness programme will quietly do something else while announcing completeness. The fifth says documentation moves the decision into the catalogue where it can be argued with, and immediately concedes that the questions not thought of remain unasked." + "\n" +
+      "Exam Trap: The remaining option upgrades documentation into recovery. The sentence beginning 'it does not tell him what the gap would have said' is written specifically to block that reading, which makes it the intended exception.",
+    evidence: "it does not tell him what the gap would have said",
+    passage: PASSAGE_ADV_RC_07_B
+  };
+
+  BANK["rca7-b5"] = {
+    id: "rca7-b5",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which one of the following, if true, would most weaken the author's claim that selection narrows what research can be done?",
+    options: [
+      "Funding for digitisation has grown more slowly than the volume of material held",
+      "Selection criteria are generally set by the same committee that sets cataloguing standards",
+      "Remote researchers who find a gap in a digital archive usually travel to the collection",
+      "Archivists who select material for scanning are usually trained historians themselves"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The harm claimed is that distance-bound researchers cannot reach the unselected material and so never ask its questions. If they travel to it, the causal chain from selection to narrowed research is broken." + "\n" +
+      "Step-by-Step Solution: The argument requires that the unselected material be effectively out of reach. Find the option that shows the reach is restored in practice. That option leaves the archive narrowed but removes the consequence the passage is arguing for." + "\n" +
+      "Exam Trap: Shared training among selectors would if anything support the passage's point about shared assumptions. Slow funding growth is a constraint on scanning rather than a rebuttal. A shared committee strengthens the claim that description and selection carry the same assumptions.",
+    evidence: "and the other is a room somebody has to travel to",
+    passage: PASSAGE_ADV_RC_07_B
+  };
+
+  BANK["rca7-b6"] = {
+    id: "rca7-b6",
+    topic: "Reading Comprehension — Application",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which situation most closely parallels the difficulty the passage identifies?",
+    options: [
+      "A university library discards print journals once their digital versions are licensed",
+      "A search engine ranks pages by how many other pages already link to them",
+      "A museum returns an object to the country it was taken from",
+      "A newspaper publishes corrections in a column that most readers never open"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The structure is a feedback loop: prior attention determines what is reachable, reachability produces further attention, and the result looks like a neutral ranking of what matters." + "\n" +
+      "Step-by-Step Solution: Name the elements in each option. The archive case has an initial attention that selects, a selection that becomes the accessible set, and a later audience that treats the accessible set as the whole. The ranking case has all three and adds the same appearance of neutrality." + "\n" +
+      "Exam Trap: Discarding print is a loss of a format, not a loop in which earlier attention manufactures later visibility. Restitution is a question of title. Corrections nobody reads is a problem of notice rather than of a self-reinforcing selection.",
+    evidence: "Material survives in proportion to how much it was handled",
+    passage: PASSAGE_ADV_RC_07_B
+  };
+
   var added = 0;
   for (var qid in BANK) {
     if (!Object.prototype.hasOwnProperty.call(BANK, qid)) continue;
@@ -1746,6 +2013,14 @@
       note: "Two passages of six on a claim that hides inside a record. In the first, a committee's speed is real and so is the information it cost, and only one of them reaches the minutes; in the second, a building is dated to a century it no longer physically resembles, because a drawing made later became the plan.",
       durationMin: 20,
       ids: ['rca6-a1', 'rca6-a2', 'rca6-a3', 'rca6-a4', 'rca6-a5', 'rca6-a6', 'rca6-b1', 'rca6-b2', 'rca6-b3', 'rca6-b4', 'rca6-b5', 'rca6-b6']
+    },
+    {
+      id: "adv-rc-07",
+      title: "Advanced RC 07 — Burdens & Archives",
+      subtitle: "Who has to prove it · the archive that is a portrait of its reading room",
+      note: "Two passages of six on a distortion nobody chose. In the first, two sides implement different rules about who must prove what, and each experiences its own rule as neutrality; in the second, a digital archive reproduces fifty years of desk requests and nobody can see the gap it makes.",
+      durationMin: 20,
+      ids: ['rca7-a1', 'rca7-a2', 'rca7-a3', 'rca7-a4', 'rca7-a5', 'rca7-a6', 'rca7-b1', 'rca7-b2', 'rca7-b3', 'rca7-b4', 'rca7-b5', 'rca7-b6']
     }
   ];
 
