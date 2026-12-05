@@ -3548,61 +3548,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that board failures are primarily",
     "options": [
-     "failures of will or independence.",
-     "information problems: the board receives what management selects, and the countermeasures that work create channels outside that selection.",
-     "caused by dishonest executives.",
-     "a result of boards meeting too often."
+     "failures of will or of independence among the directors",
+     "information problems: the board sees only what management selects for it",
+     "dishonest executives withholding the facts from their own board of directors",
+     "boards that meet far too often to examine the papers they are sent"
     ],
     "answer": 1,
-    "why": "The first paragraph states the thesis and the second explicitly calls it 'a filer's problem, not a liar's'. Options 1 and 3 are the explanations the passage sets aside."
+    "why": "The passage opens by naming the will explanation and then displaces it: most failing boardshad the will and lacked the information, and the shortage is structural. The countermeasuresit praises all create channels outside management's control, so the answer is theinformation reading. Dishonesty is explicitly excluded as 'a filer's problem, not a liar's'."
    },
    {
     "type": "inference",
     "q": "The absence of a topic from the agenda being 'indistinguishable from the absence of a problem' means that",
     "options": [
-     "problems are rare.",
-     "management never reports problems.",
-     "agendas are poorly drafted.",
-     "the board cannot tell whether a quiet item is quiet because nothing is wrong or because nothing was reported."
+     "management never reports a problem that it has already noticed",
+     "agendas are drafted carelessly and drop the items that matter most",
+     "problems are rare enough that they seldom reach an agenda at all",
+     "the board cannot tell a quiet item from a problem never reported"
     ],
     "answer": 3,
-    "why": "The sentence states the epistemic difficulty: two different states of the world look identical through the papers. The cause is the selection, not the drafting."
+    "why": "The sentence says the absence of a topic and the absence of a problem look identical fromthe board's seat, and that the board has no instrument for separating them. The point isabout what the board can know, not about how often problems occur or how agendas aredrafted."
    },
    {
     "type": "inference",
     "q": "The channels described are resented because",
     "options": [
-     "they slow down decisions.",
-     "they cost money.",
-     "staff dislike them.",
-     "they imply the executive's account is insufficient, which is a challenge to the executive's standing."
+     "they cost money to run and the company resents the expense of them",
+     "they slow the board down and make decisions harder to reach",
+     "staff dislike being interviewed by visiting board members",
+     "they imply that the account the executive gives is not sufficient"
     ],
     "answer": 3,
-    "why": "The passage says each 'implies that the executive's account is not sufficient' and notes they are defended as 'a check rather than an accusation' — a defence against exactly that implication."
+    "why": "The passage gives the reason directly: each channel is resented 'because each implies thatthe executive's account is not sufficient', and is therefore defended as a check rather thanan accusation. Cost, delay and staff feeling are not offered as the explanation."
    },
    {
     "type": "inference",
     "q": "The finding that channels produced 'an old fact in a form the board could use' suggests",
     "options": [
-     "site visits are the best reform.",
-     "consolidated accounts are misleading.",
-     "the value of an information channel can lie in changing who must answer, not in disclosing something new.",
-     "boards need more data."
+     "consolidated accounts are systematically misleading documents",
+     "boards need a great deal more data before they can act on it",
+     "what a channel adds is someone new to answer, not a new fact",
+     "site visits are by far the most effective reform available"
     ],
     "answer": 2,
-    "why": "The passage's closing sentence makes this point directly: 'the reforms that matter are the ones that change who has to answer, not what is written down'."
+    "why": "The passage's example is that the loss was already in the consolidated accounts; what thevisit added was a room where the answer had to come from someone with no interest in theframing. The closing sentence generalises it: the reform changes who answers, not what iswritten down."
    },
    {
     "type": "tone",
     "q": "Calling the problem 'a filer's problem, not a liar's' is",
     "options": [
-     "a defence of executives.",
-     "a deliberate relocation of the problem from character to structure.",
-     "an accusation of dishonesty.",
-     "a legal distinction."
+     "a defence of executives against the charge of concealment",
+     "a move from character to structure as the site of the problem",
+     "an accusation that executives deceive their own boards of directors",
+     "a narrow legal distinction that carries no analytical weight"
     ],
     "answer": 1,
-    "why": "The phrase is the passage's pivot: an executive reporting what they consider material 'is behaving correctly', so the fault lies in the structure of what reaches the board."
+    "why": "The phrase is a refusal to explain failure by dishonesty. The passage replaces the liar withthe filer: the executive reports in good faith what they judge material, and the fault liesin a structure that gives the board nothing else to go on. That is relocation, not defence."
    }
   ]
  },
@@ -3622,61 +3622,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that",
     "options": [
-     "machines cannot understand language.",
-     "fluency is the phenomenon to be explained rather than evidence of understanding, so tests designed for humans transfer poorly.",
-     "conversation is a poor way to evaluate anything.",
-     "human fluency is reliable evidence of knowledge."
+     "machines cannot understand language in any meaningful sense at all",
+     "fluency is what is to be explained, not evidence of understanding",
+     "human fluency is reliable evidence that a person knows the subject",
+     "conversation is a poor way of evaluating almost anything at all"
     ],
     "answer": 1,
-    "why": "The second and third paragraphs state this. The passage carefully says whether a machine models anything beyond language 'is precisely what is under investigation', so it does not settle the question in option 1."
+    "why": "The passage says plainly that fluency 'is not evidence about understanding at all' but 'thething to be explained', and that tests built on plausibility measure fluency rather thanknowledge. It never claims that machines cannot understand, and it treats human fluency asweak evidence."
    },
    {
     "type": "inference",
     "q": "Human fluency is only weak evidence of knowledge because",
     "options": [
-     "fluency varies between people.",
-     "people exaggerate.",
-     "the language model and the world model in a person are entangled, so fluency mostly reflects the first.",
-     "people are often wrong."
+     "people are often simply wrong about what they claim to know",
+     "fluency varies greatly between people and between occasions",
+     "the two models in a person are entangled, so fluency shows the first",
+     "people routinely exaggerate how much they happen to know about a subject"
     ],
     "answer": 2,
-    "why": "The passage says a human's fluency 'is weak evidence of the second because it is strong evidence of the first' — the entanglement is what limits the inference."
+    "why": "The passage attributes the weakness to entanglement: because the two models are mixedtogether, fluent output is strong evidence of the linguistic part and only weak evidence ofthe rest. The other options are claims about people's accuracy rather than about thestructure of fluency."
    },
    {
     "type": "inference",
     "q": "Evaluating an answer by its plausibility 'measures the fluency very precisely and the knowledge not at all' because",
     "options": [
-     "plausibility is subjective.",
-     "questions are usually ambiguous.",
-     "knowledge cannot be measured.",
-     "the test assumes a correlation between fluency and knowledge that is exactly what is in question for a machine."
+     "plausibility is a subjective judgement that varies with every reader",
+     "questions put to a system are usually ambiguous in their wording",
+     "knowledge is not the kind of thing that can be measured at all",
+     "the test assumes the very correlation that is at issue in a machine"
     ],
     "answer": 3,
-    "why": "The passage describes this as 'a mismatch between the test's assumption and the object being tested'. The assumption is the correlation."
+    "why": "The passage calls the transfer a mismatch between the test's assumption and the objecttested: the test was designed for a respondent whose fluency and knowledge are correlated.Applied where that may not hold, it measures only the fluency. The flaw is the assumption,not subjectivity."
    },
    {
     "type": "application",
     "q": "A reviewer is impressed by a system's confident explanation of a technical topic. Following the passage, the most informative next step is",
     "options": [
-     "accept the explanation, since it is coherent.",
-     "ask more questions on the same topic.",
-     "reject it, since machines cannot understand.",
-     "ask the system to restate the explanation differently and check for consistency, and probe a case where fluent phrasing is unhelpful."
+     "ask more questions on the same topic and see whether they cohere",
+     "accept the explanation, since it is coherent and confidently delivered",
+     "reject it, since a machine cannot understand what it is saying at all",
+     "restate it differently, and probe a case where fluency is no help"
     ],
     "answer": 3,
-    "why": "These are the passage's own criteria: consistency across restatements and behaviour where fluency is unhelpful. Option 2 repeats the same test that already succeeded."
+    "why": "The passage's prescriptions are consistency across restatements and behaviour where fluentphrasing is unhelpful, and it says plainly that none of these is established by oneimpressive answer or by more conversation. It does not warrant rejecting the systemoutright."
    },
    {
     "type": "tone",
     "q": "The final sentence's remark about the instrument being blamed is",
     "options": [
-     "an attack on evaluators.",
-     "a wry historical observation about how mismatched instruments absorb criticism.",
-     "a defence of conversation as a method.",
-     "a prediction about language models."
+     "a defence of conversation as a serious method of evaluation",
+     "a wry note on how the mismatched instrument absorbs the blame",
+     "an attack on the competence of the people who evaluate these systems",
+     "a firm prediction about how language models will be developed"
     ],
     "answer": 1,
-    "why": "The sentence explains the temptation as 'using a familiar instrument on an unfamiliar object' and notes that history 'usually ends with the instrument being blamed' — an observation about a recurring pattern, not a defence or attack."
+    "why": "The sentence calls the mistake a familiar one with a long history that 'usually ends withthe instrument being blamed'. The tone is dry and retrospective rather than accusatory, andthe passage has just said the temptation to evaluate by conversation is not a failure ofrigour."
    }
   ]
  },
@@ -3695,61 +3695,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that legal personality for rivers",
     "options": [
-     "is a spiritual recognition with no legal effect.",
-     "solves the problem of diffuse harms.",
-     "should be abandoned.",
-     "is a procedural device that improves the quality of decisions without resolving whose conception of the river's interest prevails."
+     "is a spiritual recognition and nothing more than that",
+     "solves the problem of diffuse harms completely and at a single stroke",
+     "should be abandoned as an unworkable device that creates more problems than it solves",
+     "is a procedural device that improves decisions without settling whose view prevails"
     ],
     "answer": 3,
-    "why": "The first paragraph names the procedural function and the second says it does not answer the question of the river's interest but creates a party who must. The passage calls it 'a genuine improvement', ruling out options 1 and 4."
+    "why": "The passage grants that the innovation is a cultural recognition and then insists it is'also a procedural device with a specific function'. Its closing distinction is the key: theriver has been given a lawyer, not a voice, so the gain in decision quality is real butnarrower than the language of rights implies. Nothing in the passage recommends abandoningthe device."
    },
    {
     "type": "inference",
     "q": "The ambiguity about who speaks for the river matters because",
     "options": [
-     "statutes are badly drafted.",
-     "guardians may be unqualified.",
-     "the guardian's judgment about the river's interest determines what counts as harm, and reasonable conceptions conflict.",
-     "rivers cannot be represented."
+     "guardians may be unqualified, or even hostile to what the river needs in a given case",
+     "statutes are drafted badly and leave the guardian's standing unclear in practice",
+     "the guardian's judgment decides what counts as harm, and reasonable views can differ",
+     "rivers cannot be represented by anyone in a court of law, so the question is empty"
     ],
     "answer": 2,
-    "why": "The dam example shows three defensible conceptions of the interest producing different answers. The problem is substantive, not a drafting defect."
+    "why": "The passage says a guardian's view of the river's interests 'is a judgment, and judgmentsdiffer', and illustrates it with the dam that alters flow but prevents flooding: whetherthat is harm depends on which conception of the river's interest is being used. The problemis the substance of the judgment, not the drafting or the qualifications."
    },
    {
     "type": "inference",
     "q": "The difficulty lawyers notice and ecologists do not is that",
     "options": [
-     "rivers are difficult to monitor.",
-     "polluters are hard to find.",
-     "courts are slow.",
-     "a right requires a defendant, and the largest harms are accumulated lawful withdrawals with no identifiable defendant."
+     "rivers are difficult and expensive to monitor over long periods",
+     "courts are slow and reluctant to hear environmental cases",
+     "polluters are hard to find and harder still to prove against",
+     "a right needs a defendant, and the largest harms have none"
     ],
     "answer": 3,
-    "why": "The third paragraph states exactly this: 'A right is an instrument for addressing a defendant, and the absence of a defendant is not a gap that a right can fill.'"
+    "why": "This is the passage's own formulation: rights 'are held against someone', and the largestthreats are the accumulated effect of thousands of small lawful withdrawals, none of whichis a wrong a court can identify. The absence of a defendant, it says, is not a gap a rightcan fill."
    },
    {
     "type": "application",
     "q": "A river is granted personality; a proposed dam would alter its flow but reduce flooding. What does the passage predict?",
     "options": [
-     "The river's interests will be balanced arithmetically.",
-     "The decision will turn on which conception of the river's interest the guardian advances, and that is a judgment rather than a legal deduction.",
-     "The case will be dismissed for lack of standing.",
-     "The dam will be automatically prohibited."
+     "The dam will be prohibited automatically by the terms of the order",
+     "The outcome will turn on which conception the guardian advances for the river",
+     "The case will be dismissed for lack of standing to bring it",
+     "The river's interests will be weighed arithmetically against the flood benefit"
     ],
     "answer": 1,
-    "why": "This is the passage's own example, used to show that personality creates a party who must answer the question rather than answering it."
+    "why": "The passage poses this exact example and answers it by saying the answer 'depends on whetherthe river's interest is conceived as its ecological integrity, its historical course, or itsservice to the people living beside it'. Personality creates a party who must answer that,it does not answer it, so the result is a judgment rather than a deduction."
    },
    {
     "type": "tone",
     "q": "The closing sentence — 'a lawyer, which is a different and more limited thing' — is",
     "options": [
-     "uncertain about the law.",
-     "contemptuous of lawyers.",
-     "enthusiastic.",
-     "a deflationary but not dismissive assessment, separating what was achieved from what was claimed."
+     "enthusiastic about the reform and about everything it has achieved",
+     "uncertain about what the law governing rivers actually requires",
+     "contemptuous of lawyers and of the whole legal profession",
+     "deflationary without being dismissive of what the reform achieved"
     ],
     "answer": 3,
-    "why": "The sentence reduces a large claim to a smaller achievement while the paragraph has already called that achievement 'genuine'. It is precise, not contemptuous or uncertain."
+    "why": "The clause lowers the claim without withdrawing it: the reform is 'a genuine improvement'and 'a narrower achievement than the language of rights suggests'. Deflationary because itseparates the lawyer from the voice, but not dismissive, since the gain in the burden ofproof is real."
    }
   ]
  },
@@ -3769,61 +3769,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that cities persist because",
     "options": [
-     "workers prefer urban amenities.",
-     "tacit knowledge can only be exchanged in person.",
-     "thick labour markets give workers the option of changing employer without moving, which a single employer cannot provide.",
-     "communications technology has failed."
+     "communications technology has conspicuously failed to make location irrelevant",
+     "workers prefer the amenities that only a large city can offer them",
+     "a thick market lets a worker change employer without moving house or school",
+     "tacit knowledge can only be exchanged in person, face to face"
     ],
     "answer": 2,
-    "why": "The second paragraph offers this as an explanation requiring 'less of an unobservable' than the tacit-knowledge account. The passage presents tacit knowledge as plausible but hard to test, not as the answer."
+    "why": "The passage states the mechanism in one sentence: density gives a worker the option 'tochange employer without changing home, school or commute'. It treats tacit knowledge as thestandard but weakly testable account, and treats the failure of communications technology asthe puzzle rather than the explanation."
    },
    {
     "type": "inference",
     "q": "The author calls the tacit-knowledge explanation 'plausible and difficult to test' in order to",
     "options": [
-     "reject it outright.",
-     "prove that knowledge cannot be studied.",
-     "praise the standard account.",
-     "establish that the labour-market explanation has an advantage in being observable."
+     "reject it outright as unobservable and therefore as an empty explanation",
+     "prove that knowledge cannot be studied by any empirical method at all",
+     "praise the standard account and endorse it as the better explanation",
+     "establish that the labour-market explanation is the more observable one"
     ],
     "answer": 3,
-    "why": "The following sentence says the alternative 'requires less of an unobservable'. The comparison is about testability, not about truth."
+    "why": "The sentence is a set-up: the account is 'plausible' but 'difficult to test', and thepassage immediately offers a rival 'that requires less of an unobservable'. The comparisonis what matters, and it is not a rejection of the standard account, which is left standingas plausible."
    },
    {
     "type": "inference",
     "q": "A subsidy attracting one large employer to a town creates a 'dependent workforce' because",
     "options": [
-     "wages are low.",
-     "the firm will leave.",
-     "the option to change employer without moving requires alternatives, and a single employer supplies none.",
-     "workers lack skills."
+     "wages in a one-employer town are held down by the lack of alternatives",
+     "workers in such a town lack the skills that the firm actually needs",
+     "the option needs alternatives, and one employer supplies none of them",
+     "the single firm will eventually leave and take the jobs with it"
     ],
     "answer": 2,
-    "why": "The paragraph says the firm 'does not bring the option with it, because the option depends on the presence of alternatives'. Dependency is the loss of that outside option."
+    "why": "The passage says a relocating firm 'does not bring the option with it, because the optiondepends on the presence of alternatives', and that one employer produces 'a dependentworkforce, which is the opposite of what the thick market provides'. The mechanism is theabsence of alternatives."
    },
    {
     "type": "application",
     "q": "A region has three mid-sized employers and wants to grow. Following the passage, the most defensible policy is to",
     "options": [
-     "support the existing several employers, since the option they jointly create is what makes the place attractive.",
-     "subsidise one large employer to move in.",
-     "advertise the region's amenities.",
-     "build transport links to the nearest city."
+     "support the existing several employers, since the option they jointly create is the draw",
+     "subsidise one large employer to move into the region with a public package of support",
+     "build fast transport links to the nearest large city and let people commute into it daily",
+     "advertise the region's amenities widely to attract workers from elsewhere"
     ],
     "answer": 0,
-    "why": "The passage recommends 'improve the option in places that already have several employers'. Option 2 is the single-employer approach it criticises as creating dependency."
+    "why": "The passage's policy conclusion is 'to improve the option in places that already haveseveral employers', because the option depends on the presence of alternatives that acluster cannot be summoned to supply. Subsidising a single employer is the case itexplicitly says produces a dependent workforce."
    },
    {
     "type": "tone",
     "q": "'Correct as far as it goes, which is not very far' conveys",
     "options": [
-     "confusion.",
-     "a limited concession: the cluster answer is true but does not supply an actionable policy.",
-     "hostility.",
-     "agreement."
+     "agreement with the cluster explanation and full endorsement of its policy",
+     "a limited concession: the cluster answer is true but not actionable",
+     "hostility towards the economists who offer the cluster explanation",
+     "confusion about which of the two explanations the author prefers"
     ],
     "answer": 1,
-    "why": "The passage grants the claim and then notes 'a cluster cannot be summoned'. The clause measures the distance between a true description and a usable instruction."
+    "why": "The phrase concedes the point and then shrinks it: 'correct as far as it goes, which is notvery far, because a cluster cannot be summoned'. That is a concession about truth combinedwith a denial that it supplies a policy, which is what the final paragraph goes on to say."
    }
   ]
  },
