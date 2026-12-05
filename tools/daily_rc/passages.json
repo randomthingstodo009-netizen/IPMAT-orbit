@@ -1186,61 +1186,61 @@
     "type": "main-idea",
     "q": "The passage's central argument is that the important question about automation is",
     "options": [
-     "whether total employment will fall.",
-     "how gains and risks are distributed among the people whose tasks are dissolved, which aggregate employment figures conceal.",
-     "how to retrain displaced workers.",
-     "whether machines will become more capable than people."
+     "whether total employment will fall, as the early forecasts predicted",
+     "how the gains and the risks are spread among those whose tasks dissolve",
+     "whether machines will become more capable than the people who run them",
+     "how best to retrain workers displaced from the middle of the labour market"
     ],
     "answer": 1,
-    "why": "The final paragraph states this directly. Retraining appears as a standard answer that the passage finds insufficient, so option 3 is a partial measure, not the thesis."
+    "why": "The final paragraph states this directly: the interesting question is not how many jobs exist but how gains and risks are distributed across the people whose tasks are dissolved, and a policy watching only the employment rate will report success accurately while people are made worse off. Retraining appears as a standard answer the passage finds insufficient, so it is a partial measure, not the thesis."
    },
    {
     "type": "inference",
     "q": "The claim that predictions were 'too confident about tasks' means that forecasters",
     "options": [
-     "ignored the cost of machines.",
-     "overestimated the number of workers.",
-     "treated jobs as single undifferentiated units rather than as bundles that are partly automatable.",
-     "underestimated machine capability."
+     "overestimated the number of workers that firms would need to hire",
+     "underestimated how capable and how cheap the machines would become",
+     "treated a job as a single unit rather than as a bundle of tasks",
+     "ignored the capital cost of installing the machines in the first place"
     ],
     "answer": 2,
-    "why": "The passage says a job is a bundle that automation dissolves and reassembles. The forecasting error was in the unit of analysis, not in optimism about machines (which the passage expressly denies)."
+    "why": "The passage says a job is a bundle of tasks that automation dissolves and reassembles. The forecasting error was in the unit of analysis, not in optimism about machines, which the passage expressly denies having been the problem."
    },
    {
     "type": "inference",
     "q": "Polarisation makes retraining an inadequate response because",
     "options": [
-     "retraining programmes are badly funded.",
-     "workers refuse to retrain.",
-     "the new jobs require no skills.",
-     "the hollowed-out middle is not close to either the high-judgement or the low-wage end, so the usual proximity between old and new jobs is absent."
+     "retraining programmes in most countries are badly funded and poorly run",
+     "workers who lose middle-skill jobs refuse to retrain for anything else",
+     "the new jobs at either end require no skills that can be taught at all",
+     "the middle is far from both ends, so the usual proximity is missing"
     ],
     "answer": 3,
-    "why": "The passage specifies that retraining 'works best for people whose old job is close to a new one, which is precisely not the case for the hollowed-out middle'. The difficulty is the distance, not the funding."
+    "why": "The passage specifies that retraining 'works best for people whose old job is close to a new one, which is precisely not the case for the hollowed-out middle'. The difficulty is the distance between the old job and either destination, not the funding or the willingness of the workers."
    },
    {
     "type": "inference",
     "q": "The observation that a precisely specified task can be outsourced to a piece rate suggests that",
     "options": [
-     "outsourcing causes automation.",
-     "piece rates are more efficient than wages.",
-     "automation and precarious contracting are encouraged by the same property of work, and the contracting tends to arrive first.",
-     "contractors are more productive than employees."
+     "outsourcing is what causes firms to automate the tasks in the first place",
+     "piece rates are a more efficient way of paying for work than wages are",
+     "the same property drives automation and contracting, the latter first",
+     "contractors turn out to be more productive than employees doing the same task"
     ],
     "answer": 2,
-    "why": "The passage says the same feature makes a task a candidate for both, 'and the piece rate usually arrives first because it is cheaper to install'. Option 1 reverses the causal direction the author gives."
+    "why": "The passage says the same feature of a task makes it a candidate for both a machine and a piece rate, 'and the piece rate usually arrives first because it is cheaper to install'. The first option reverses the causal direction the author gives."
    },
    {
     "type": "tone",
     "q": "The phrase 'the worst kind of accuracy' is",
     "options": [
-     "an ironic criticism of a measure that is correct and irrelevant.",
-     "a technical term from economics.",
-     "a defence of employment statistics.",
-     "praise for careful measurement."
+     "an ironic criticism of a measure that is correct and irrelevant",
+     "a defence of employment statistics mounted against their many critics",
+     "a technical term borrowed from the economics of measurement and its methods",
+     "praise for careful and honest statistical work by the agencies producing it"
     ],
     "answer": 0,
-    "why": "The statistic would accurately report success while people are made worse off. The phrase criticises the metric's adequacy, not its arithmetic."
+    "why": "The statistic would accurately report success through a period in which many people were made worse off. The phrase criticises the adequacy of the metric, not its arithmetic, which is exactly why the accuracy is the problem rather than the defence."
    }
   ]
  },
@@ -1260,61 +1260,61 @@
     "type": "main-idea",
     "q": "The passage argues that restitution debates should be reframed around",
     "options": [
-     "the financial value of the objects.",
-     "what the object is for and whether that function can be sustained, rather than who owns it.",
-     "the legal chain of title.",
-     "the authority of the modern state over cultural property."
+     "the legal chain of title, however broken, between the parties",
+     "what the object is for, and whether that function can be sustained",
+     "the financial value of the objects to the institutions that hold them",
+     "the authority of the modern state over cultural property abroad"
     ],
     "answer": 1,
-    "why": "The first and last paragraphs both make this move, and the final paragraph lists the questions the reframing produces. Legal title is what the author wants to move away from."
+    "why": "The first and last paragraphs both make this move, and the final paragraph lists the questions the reframing produces. Legal title is what the author wants to move away from, since a clean bill of sale settles less than it appears to."
    },
    {
     "type": "inference",
     "q": "The museum's position is weakened by the reframing because",
     "options": [
-     "museums cannot afford to insure their collections.",
-     "the objects were often stolen.",
-     "museums rarely have good records.",
-     "an object can be legitimately acquired and still be used for something other than its original purpose."
+     "the objects in their collections were often stolen outright from shrines",
+     "museums rarely keep adequate records of what their collections contain",
+     "museums cannot afford to insure or properly to secure their collections",
+     "an object can be lawfully owned and still used for the wrong purpose"
     ],
     "answer": 3,
-    "why": "The passage says 'a legal title, however clean, settles less than it appears to', because use rather than ownership is now the question. The author explicitly notes that title chains are broken generally, but does not charge museums with theft here."
+    "why": "The passage says 'a legal title, however clean, settles less than it appears to', because use rather than ownership has become the question. The author notes that chains of title are broken almost everywhere as a general fact, but does not charge museums with theft in this argument."
    },
    {
     "type": "inference",
     "q": "The burden the reframing places on claimant communities is that",
     "options": [
-     "they may be required to perform a continuity of practice that may not match how their community has actually changed.",
-     "they must pay for the transport of the objects.",
-     "they must prove ownership in court.",
-     "they must agree to lend the objects to museums."
+     "they may be made to perform a continuity their community has abandoned",
+     "they must first prove ownership of the objects in a court of law in the country",
+     "they must pay for the packing, insurance and transport of the objects themselves",
+     "they must agree to lend the objects back to the museums on request in future"
     ],
     "answer": 0,
-    "why": "The passage warns against treating communities as 'obliging collections of the practices outsiders find most authentic' and calls the requirement 'a new imposition dressed as a restoration'."
+    "why": "The passage warns against treating communities as 'obliging collections of the practices outsiders find most authentic' and calls the requirement 'a new imposition dressed as a restoration'. The burden is performative, not financial or evidentiary."
    },
    {
     "type": "application",
     "q": "A community requests the return of ritual drums and, when asked, says it intends to store them in a museum it is building. Which response fits the passage?",
     "options": [
-     "The claim is still coherent, but the relevant questions become who decides the use and whether return serves the community, rather than what the drums were originally for.",
-     "The claim succeeds automatically, because provenance is not relevant.",
-     "The claim fails, because the original function will not be resumed.",
-     "The claim must be settled by the original bill of sale."
+     "the claim stands, but the question is who decides the use and whom it serves",
+     "the claim must be settled by producing the original bill of sale signed at the time of taking",
+     "the claim succeeds automatically, because provenance is no longer relevant at all",
+     "the claim fails outright, since the drums' original function will not be resumed"
     ],
     "answer": 0,
-    "why": "The reframing converts the standoff into answerable questions (who decides the role, who benefits) rather than a pass/fail test on original function. Option 3 turns the reframing into a rule the passage never gives."
+    "why": "The reframing converts the standoff into answerable questions — who decides the object's role, and whether return serves the community that made it — rather than a pass or fail test on original function. The third option turns the reframing into a rule the passage never gives."
    },
    {
     "type": "tone",
     "q": "The passage's treatment of the claimant community's position is",
     "options": [
-     "sympathetic to the claim while alert to the costs the reframing can impose on the claimants themselves.",
-     "hostile to any restitution.",
-     "dismissive.",
-     "unqualified support."
+     "sympathetic to the claim, but alert to the costs it imposes on claimants",
+     "unqualified support for every claim a community brings against a museum",
+     "hostile to any restitution of cultural objects to their source communities",
+     "dismissive of the communities that make claims on museums' collections"
     ],
     "answer": 0,
-    "why": "The passage calls the reframing 'worth making' while devoting a paragraph to the new burden it creates. That is neither dismissal nor unconditional support."
+    "why": "The passage calls the reframing 'nevertheless worth making' while devoting a whole paragraph to the new burden it creates for claimants. That is neither dismissal nor unconditional support, and the costs are named by the author, not by the museums."
    }
   ]
  },
@@ -1334,61 +1334,61 @@
     "type": "main-idea",
     "q": "The passage's main argument is that",
     "options": [
-     "trials should include patients with multiple conditions.",
-     "randomised trials are unreliable.",
-     "the defensible response to trials' narrowness is honesty about exclusions in both the trial and the clinic, not an attempt to make trials represent everyone.",
-     "subgroup analysis should be abandoned."
+     "randomised trials are too unreliable to guide treatment in practice",
+     "trials should routinely include patients with several conditions at once",
+     "the answer is candour about exclusions, in trial and in clinic",
+     "subgroup analysis should be abandoned as a method of examining results"
     ],
     "answer": 2,
-    "why": "The last paragraph sets out exactly this alternative between two kinds of honesty. The passage defends the trial method (ruling out option 2) while criticising the silent extrapolation."
+    "why": "The last paragraph sets out exactly this alternative between two kinds of honesty. The passage defends the trial method as the most reliable instrument medicine has, which rules out the second option, while criticising the silent extrapolation of results obtained under controlled conditions."
    },
    {
     "type": "inference",
     "q": "The author says a broad trial 'may be too broad to say anything definite about anybody in particular' because",
     "options": [
-     "broad trials take longer to complete.",
-     "patients in broad trials are less compliant.",
-     "the more subgroups examined, the more likely some will show an effect purely by chance, undermining confidence in any specific finding.",
-     "broad trials are more expensive."
+     "broad trials cost considerably more to run than narrow trials ever do",
+     "patients enrolled in broad trials are less likely to comply with the protocol",
+     "the more subgroups are tested, the likelier one shows an effect by chance",
+     "broad trials take far longer to complete than narrow ones do in practice"
     ],
     "answer": 2,
-    "why": "The third paragraph spells out the multiplicity problem: test enough subgroups and some will show an effect by chance alone."
+    "why": "The third paragraph spells out the multiplicity problem: every additional inclusion criterion multiplies the subgroups to be examined, 'and test enough subgroups and some will show an effect by chance alone'. A finding of that kind is not evidence about any particular patient."
    },
    {
     "type": "inference",
     "q": "Calling a trial's narrowness 'not a scandal, though it is often reported as one' suggests the author believes",
     "options": [
-     "the exclusions are methodologically necessary and the fault lies in how the results are then applied.",
-     "trials should be conducted differently.",
-     "journalists misrepresent randomised trials.",
-     "scandals in medicine are exaggerated."
+     "the exclusions are necessary, and the fault is in how results are applied",
+     "journalists systematically misrepresent what randomised trials actually show",
+     "trials should be designed and conducted in a quite different way altogether",
+     "scandals in medicine are exaggerated by the reporters who cover them closely"
     ],
     "answer": 0,
-    "why": "The sentence immediately follows with the methodological justification for exclusions, and the paragraph then locates the difficulty 'downstream'. The author is relocating blame, not attacking reporting."
+    "why": "The sentence is followed immediately by the methodological justification for exclusions, and the paragraph then locates the difficulty 'downstream, when an answer obtained under controlled conditions is applied under uncontrolled ones'. The author is relocating the fault, not attacking reporting."
    },
    {
     "type": "application",
     "q": "A trial of a blood-pressure drug excluded patients over 75. A guideline applies the result to all adults. Following the passage, the most useful clinical response is to",
     "options": [
-     "treat the exclusion as an open question about whether the effect holds for older patients, and look for evidence that addresses it.",
-     "apply the drug at a lower dose.",
-     "assume the effect is the same because the mechanism is the same.",
-     "ignore the guideline entirely."
+     "treat the exclusion as an open question and look for evidence on it",
+     "ignore the guideline entirely and rely on one's own clinical experience",
+     "assume the effect must be the same, because the mechanism is the same",
+     "apply the drug at a lower dose to patients over the age of seventy-five"
     ],
     "answer": 0,
-    "why": "The passage's prescription is that a clinician 'treats the exclusion as a question rather than a formality'. Option 3 is precisely the unargued extrapolation the author criticises."
+    "why": "The passage's prescription is that a clinician 'treats the exclusion as a question rather than a formality'. The third option is precisely the unargued extrapolation the author criticises, and the fourth throws away the trial rather than reading its boundary."
    },
    {
     "type": "tone",
     "q": "The author's attitude towards clinicians is",
     "options": [
-     "contemptuous.",
-     "convinced that they cannot be helped.",
-     "indifferent.",
-     "expectant rather than accusatory: the fix is a habit of attention, not a change of character."
+     "contemptuous of clinicians who rely on their own accumulated experience",
+     "indifferent to how clinicians apply trial results in front of patients",
+     "convinced that clinicians cannot be helped to read the evidence better",
+     "expectant rather than accusatory: the fix is a habit of attention"
     ],
     "answer": 3,
-    "why": "The remedy offered — treating the exclusion as a question — is a practical habit attributed to clinicians in the same sentence that praises the outcome. There is no charge of bad faith anywhere."
+    "why": "The remedy offered — treating the exclusion as a question rather than a formality — is a practical habit, and the passage praises the care it produces. There is no charge of bad faith anywhere in the discussion of the clinician's experience."
    }
   ]
  },
@@ -1408,61 +1408,61 @@
     "type": "main-idea",
     "q": "The passage argues that",
     "options": [
-     "usage rules should be abolished in schools.",
-     "dictionaries are unreliable.",
-     "descriptive and prescriptive views of usage answer different questions, and the mistake is expecting one authority to settle both.",
-     "prescriptivism is indefensible."
+     "prescriptivism is indefensible and should be dropped from the classroom entirely",
+     "usage rules should be abolished in schools and in public examinations altogether",
+     "the two views answer different questions, and neither authority settles both",
+     "dictionaries are unreliable as guides to what words currently mean in practice"
     ],
     "answer": 2,
-    "why": "The fourth paragraph states this directly. The passage takes the prescriptivist objection seriously — 'the prescriptivist, irritating as they are, may be defending a person's access to an institution' — ruling out option 3."
+    "why": "The fourth paragraph states this directly: one position asks what a word has meant and the other asks who gets to be heard, and the mistake is thinking a single authority could answer both. The passage takes the prescriptivist objection seriously — 'may be defending a person's access to an institution' — which rules out the last option."
    },
    {
     "type": "inference",
     "q": "'What actually happened is that the dictionary noticed' implies that",
     "options": [
-     "a change in usage precedes the change in the entry, which records rather than authorises it.",
-     "lexicographers are slow to work.",
-     "dictionaries should be updated more often.",
-     "the public misunderstands lexicographers."
+     "the usage changes first, and the entry records rather than authorises it",
+     "lexicographers are slow to notice and to record changes in usage as they occur",
+     "dictionaries ought to be revised and reissued far more often than they are now",
+     "the public misunderstands what lexicographers actually do all day in their work"
     ],
     "answer": 0,
-    "why": "The sentence is the punchline of the paragraph's claim that the entry changes once usage is common enough. It describes the direction of causation, not the speed of editors."
+    "why": "The sentence is the punchline of the paragraph's claim that the entry changes once usage has become common enough. It describes the direction of causation — the dictionary follows usage — not the speed of the editors who compile it."
    },
    {
     "type": "inference",
     "q": "The prescriptivist is described as possibly 'defending a person's access to an institution' because",
     "options": [
-     "students prefer to be corrected.",
-     "institutions require correct grammar for their own sake.",
-     "the prestige standard is examined and gatekeeps, and telling a student it does not matter can disadvantage them.",
-     "prescriptivists control the examination boards."
+     "prescriptivists sit on the boards that set and mark the public examinations today",
+     "students prefer to be corrected when they make a mistake in their written work",
+     "the standard is examined and controls access, so calling it optional costs marks",
+     "institutions require correct grammar for its own sake, not for reasons of access"
     ],
     "answer": 2,
-    "why": "The paragraph says access to the standard is unevenly distributed and that calling every widely used form correct is 'unhelpful in a room where marks are being awarded'. That is a fairness argument, not an argument from tradition."
+    "why": "The paragraph says access to the prestige standard is unevenly distributed and that telling a student every widely used form is correct is 'unhelpful in a room where marks are being awarded'. That is an argument about access and consequence, not about tradition."
    },
    {
     "type": "application",
     "q": "A student writes 'could of' in an essay. Which response is most consistent with the passage?",
     "options": [
-     "The dictionary should be consulted to settle the question.",
-     "The essay should be failed.",
-     "It cannot be wrong, since many people write it.",
-     "It should be corrected, and the student should be told why: examiners expect a particular form, and using it is a matter of access rather than of logic."
+     "the essay should be failed outright, as the usage is not standard English",
+     "it cannot be wrong, because a great many educated people write it that way",
+     "the dictionary should be consulted, since it settles the question of usage",
+     "correct it and explain that examiners expect the form: access, not logic"
     ],
     "answer": 3,
-    "why": "The passage's position lets the correction stand while relocating the reason from correctness to consequence and access. Option 3 is the permissive misreading the author criticises; option 1 is the dictionary-as-rulebook error."
+    "why": "The passage's position lets the correction stand while relocating the reason from correctness to consequence and access. The third option is the permissive misreading the author criticises, and the first is the dictionary-as-rulebook error the whole passage sets out to correct."
    },
    {
     "type": "tone",
     "q": "'Irritating as they are' shows the author",
     "options": [
-     "refusing to take a position.",
-     "agreeing with prescriptivists completely.",
-     "dismissing prescriptivists.",
-     "conceding a personal irritation while granting the opposing argument real force."
+     "dismissing the prescriptivists as merely irritating and nothing more than that",
+     "agreeing with the prescriptivists completely and without any real reserve",
+     "refusing to take any position at all on the question of usage raised here",
+     "conceding personal irritation while granting the argument real force"
     ],
     "answer": 3,
-    "why": "The concessive clause concedes temperament but the main clause grants the argument's merit. It is the same even-handedness that structures the whole passage."
+    "why": "The concessive clause concedes temperament while the main clause grants the opposing argument's merit: the prescriptivist may be defending a person's access to an institution. It is the same even-handedness that structures the whole passage."
    }
   ]
  },

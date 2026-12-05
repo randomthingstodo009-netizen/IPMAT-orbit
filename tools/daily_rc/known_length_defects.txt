@@ -6,10 +6,6 @@
 #
 # Remaining: 260 of 300 questions. A candidate who read nothing and clicked the
 # longest option scored 99% on the paper before rc01-rc08 were revised.
-rc17
-rc18
-rc19
-rc20
 rc21
 rc22
 rc23
