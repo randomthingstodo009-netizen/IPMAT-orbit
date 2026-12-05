@@ -35,16 +35,19 @@ def _load(name, path):
     return mod
 
 
-SETS = _load("sets_01_05", HERE / "sets_01_05.py").SETS
+_S = {}
+for _mod in ("sets_01_05", "sets_06_10"):
+    _S.update(_load(_mod, HERE / ("%s.py" % _mod)).SETS)
+SETS = _S
 KEYS = json.loads((HERE / "keys.json").read_text())
 OUT = HERE / "output"
 
 
 # ---------------------------------------------------------------- structure
 print("1. structure and coverage")
-check(len(SETS) == 5, "five sets", "got %d" % len(SETS))
+check(len(SETS) == 10, "ten sets", "got %d" % len(SETS))
 total = sum(len(s["items"]) for s in SETS.values())
-check(total == 50, "fifty items", "got %d" % total)
+check(total == 100, "one hundred items", "got %d" % total)
 for sid, st in SETS.items():
     check(len(st["items"]) == 10, "set %d has ten items" % sid,
           "got %d" % len(st["items"]))
@@ -122,19 +125,20 @@ for sid, st in SETS.items():
 # -------------------------------------------------- answer key distribution
 print("5. key distribution")
 allkeys = [k for sid in sorted(KEYS) for k in KEYS[sid]]
-check(len(set(allkeys)) >= 22,
-      "at least 22 of the 24 orders are used", "%d" % len(set(allkeys)))
+# 1234 is deliberately never used: the unscrambled item gives itself away.
+check(len(set(allkeys)) == 23,
+      "all 23 usable orders are used", "%d" % len(set(allkeys)))
 for digits in range(4):
     pos = [k[digits] for k in allkeys]
     counts = {d: pos.count(d) for d in "1234"}
-    check(max(counts.values()) <= 16,
+    check(max(counts.values()) <= 32,
           "digit %d not over-represented" % (digits + 1), str(counts))
 firsts = {d: [k[0] for k in allkeys].count(d) for d in "1234"}
-check(max(firsts.values()) <= 15 and min(firsts.values()) >= 9,
+check(max(firsts.values()) <= 30 and min(firsts.values()) >= 18,
       "opener digit is not predictable", str(firsts))
 # no order may appear more than three times in the whole bank
-check(max(allkeys.count(k) for k in set(allkeys)) <= 3,
-      "no order is reused more than three times")
+check(max(allkeys.count(k) for k in set(allkeys)) <= 6,
+      "no order is reused more than six times")
 for sid in sorted(KEYS):
     check(len(set(KEYS[sid])) == len(KEYS[sid]),
           "set %s has no repeated key" % sid)
@@ -151,7 +155,7 @@ ANAPHOR = re.compile(
     r"On this|For this|In that|The reason|The consequence|The result|The cost|"
     r"The answer|The distinction|The two|The same|The reverse|The effect)\b")
 
-check(len(LOCKS) == 50, "fifty locks declared", "got %d" % len(LOCKS))
+check(len(LOCKS) == 100, "one hundred locks declared", "got %d" % len(LOCKS))
 for sid, st in SETS.items():
     for i, it in enumerate(st["items"], 1):
         c = it["correct"]
@@ -179,7 +183,10 @@ for sid, st in SETS.items():
 
 # ------------------------------- the explanation must name its own lock
 print("6b. explanations name the declared lock")
-WHY = _load("why_tokens", HERE / "why_tokens.py").WHY
+_W = {}
+for _mod in ("why_tokens", "why_tokens_06_10"):
+    _W.update(_load(_mod, HERE / ("%s.py" % _mod)).WHY)
+WHY = _W
 for sid, st in SETS.items():
     for i, it in enumerate(st["items"], 1):
         k, lock = LOCKS[(sid, i)]

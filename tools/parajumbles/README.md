@@ -62,8 +62,8 @@ between an Indore jumble and a school-level one.
 
 ## What was authored
 
-Five sets of ten, `tools/parajumbles/sets_01_05.py`, built by
-`build_sets.py` into `output/`.
+Ten sets of ten, `tools/parajumbles/sets_01_05.py` and `sets_06_10.py`, built
+by `build_sets.py` into `output/`.
 
 | Set | Theme | Focus |
 |---|---|---|
@@ -72,6 +72,14 @@ Five sets of ten, `tools/parajumbles/sets_01_05.py`, built by
 | 3 | Language and meaning | dictionaries, translation, jargon, euphemism, dialect |
 | 4 | Technology and society | automation, algorithms, privacy, encryption, infrastructure |
 | 5 | History and institutions | archives, constitutions, bureaucracy, monuments, census |
+| 6 | Cities and space | rent as access, zoning, commuting, public space, road design |
+| 7 | Medicine and evidence | screening, placebo, antibiotics, diagnosis, outcome measures |
+| 8 | Law and responsibility | confession, deterrence, corporate intent, juries, precedent |
+| 9 | Ecology and the commons | carbon price, reserves, invasive species, flooding, extinction |
+| 10 | Schooling and learning | marks, syllabus, textbooks, class size, league tables |
+
+Themes in 6–10 are deliberately disjoint from 1–5 and from the shipped RC
+banks, so no candidate meets the same argument twice.
 
 Design rules, all enforced by `probe_parajumbles.py`:
 
@@ -94,12 +102,27 @@ Design rules, all enforced by `probe_parajumbles.py`:
 ## Files
 
 ```
-sets_01_05.py        authoring record: 5 sets x 10 items, correct order + permutation
-why_tokens.py        explanations, written against correct order with {n} tokens
-build_sets.py        renders output/PARAGRAPH_JUMBLES_SET_0N.txt + the combined file
-keys.json            machine-readable key sheet (set -> 10 keys)
-probe_parajumbles.py independent checks: key round-trip, locks, openers, overlap
-output/              the five sets, the combined document, generated — do not edit
+sets_01_05.py         authoring record, sets 1-5: correct order + permutation
+sets_06_10.py         authoring record, sets 6-10
+why_tokens.py         explanations for sets 1-5, {n} tokens against correct order
+why_tokens_06_10.py   explanations for sets 6-10
+locks.py              the declared mandatory adjacency in each of the 100 items
+rebalance.py          assigns only p: 100 slots from 23 usable orders
+build_sets.py         renders output/PARAGRAPH_JUMBLES_SET_0N.txt + the combined file
+keys.json             machine-readable key sheet (set -> 10 keys)
+probe_parajumbles.py  independent checks: key round-trip, locks, openers, overlap
+output/               the ten sets, the combined document, generated — do not edit
 ```
+
+## The 2026 items as a difficulty benchmark
+
+A set is at level only if a strong candidate cannot finish it by topic feel.
+The check that matters is whether the four sentences contain at least one
+adjacency that is *forced* — one sentence whose subject cannot be identified
+without the sentence before it. `locks.py` records that pair for every item and
+the probe rejects the item if the anchor also occurs earlier or if the opening
+sentence opens on a back-reference. A paragraph where every sentence could
+begin anywhere is a school exercise however hard its vocabulary, and none of
+the hundred here would pass that test.
 
 `output/` is generated. Edit the authoring files and re-run `build_sets.py`.

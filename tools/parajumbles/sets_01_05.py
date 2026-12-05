@@ -38,7 +38,7 @@ SETS[1] = dict(
                 "The replication failure, on this account, is not an accusation of fraud; it is a "
                 "measurement of how much of the published record rests on decisions nobody reported.",
             ],
-            p=[2, 0, 3, 1],
+            p=[0, 1, 3, 2],
             why="'Then' in sentence 2 follows from the claim about travel; 'That' in 3 refers to "
                 "what 2 has just shown; 'on this account' closes the paragraph by drawing the "
                 "consequence. Beginning at 3 leaves 'That' with nothing behind it.",
@@ -53,7 +53,7 @@ SETS[1] = dict(
                 "What survives is therefore not the most defensible claim but the one whose "
                 "authors had the resources and the patience to satisfy three anonymous readers.",
             ],
-            p=[3, 0, 1, 2],
+            p=[0, 3, 1, 2],
             why="Sentence 1 sets up the contrast between 'filter' and 'negotiation'; 2 concedes "
                 "that the negotiation is a real function while denying it is filtering; 3 supplies "
                 "the mechanism; 'therefore' in 4 draws the conclusion. The word 'filter' in 2 has "
@@ -70,7 +70,7 @@ SETS[1] = dict(
                 "What it has done is change the population from which the published estimate is "
                 "drawn.",
             ],
-            p=[1, 3, 0, 2],
+            p=[0, 3, 2, 1],
             why="'It is better described' must follow the description it corrects. Sentence 3 "
                 "answers the implied charge of dishonesty, and 'What it has done' in 4 refers to "
                 "that laboratory. Putting 4 before 3 leaves 'it' with no owner.",
@@ -85,7 +85,7 @@ SETS[1] = dict(
                 "analysis.",
                 "It makes that choice cost something, which is the most that any procedure can do.",
             ],
-            p=[2, 1, 3, 0],
+            p=[1, 2, 0, 3],
             why="Sentence 1 must precede 'The point' and 'any departure from it'. The 'therefore' "
                 "in 3 needs the visibility mechanism of 2, and 'It makes that choice cost "
                 "something' picks up 'choosing a flattering analysis' directly.",
@@ -101,7 +101,7 @@ SETS[1] = dict(
                 "Journals that publish the first and call it the second have not made an error of "
                 "arithmetic.",
             ],
-            p=[1, 3, 2, 0],
+            p=[1, 0, 3, 2],
             why="'What it warns about' must follow the warning. 'The first question ... the second' "
                 "in 3 requires the two questions to have been named in 2, and 4 closes by naming "
                 "the substitution those two labels make possible.",
@@ -118,7 +118,7 @@ SETS[1] = dict(
                 "That question cannot be answered by a better fit, only by an experiment or an "
                 "anomaly the structure did not anticipate.",
             ],
-            p=[3, 0, 2, 1],
+            p=[3, 0, 1, 2],
             why="Sentence 1 is the general claim the paragraph then explains; 2 gives the reason. "
                 "'What remains testable' in 3 depends on the earlier statement that the calibrated "
                 "quantity is not testable, and 'That question' in 4 points back to structure.",
@@ -134,7 +134,7 @@ SETS[1] = dict(
                 "The dissent that threatens a consensus is not the dissent at the edges but the "
                 "kind that withdraws from the division of labour altogether.",
             ],
-            p=[0, 1, 3, 2],
+            p=[1, 3, 0, 2],
             why="'It is better described' needs the description it replaces. 'Therefore' in 3 "
                 "follows from the division of labour in 2, and 4 contrasts two kinds of dissent "
                 "using the 'edges' / 'altogether' distinction 3 has just introduced.",
@@ -151,7 +151,7 @@ SETS[1] = dict(
                 "the original report and had been read, by everyone who needed to read it, as a "
                 "detail.",
             ],
-            p=[1, 0, 3, 2],
+            p=[3, 1, 0, 2],
             why="'That decision' in 2 must follow the decision named in 1. The 'therefore' in 3 "
                 "rests on the social account of 2, and 4 corrects the natural reading of 'become "
                 "decisive' before it can harden.",
@@ -167,7 +167,7 @@ SETS[1] = dict(
                 "This is why retractions are so disruptive out of proportion to the error they "
                 "correct.",
             ],
-            p=[3, 1, 0, 2],
+            p=[1, 3, 2, 0],
             why="'The two are different' requires the two readings to have been stated. Sentence 3 "
                 "compresses the compounding that 2 described, and 'This is why' in 4 refers to that "
                 "compression rather than to any single bad citation.",
@@ -183,7 +183,7 @@ SETS[1] = dict(
                 "Reporting it without the chain is not a simplification of the finding; it is a "
                 "different finding.",
             ],
-            p=[0, 2, 1, 3],
+            p=[3, 1, 2, 0],
             why="'An unemployment rate, for example' needs the general claim of 1 to exemplify. "
                 "'Therefore' in 3 follows the example, and 'without the chain' in 4 points back to "
                 "the chain named in 3.",
@@ -206,7 +206,7 @@ SETS[2] = dict(
                 "The measure has therefore done its job and destroyed its usefulness in the same "
                 "act.",
             ],
-            p=[2, 0, 3, 1],
+            p=[0, 1, 3, 2],
             why="'The reason' must follow the claim it explains. The hospital is an illustration of "
                 "the cheapness claim, and 'therefore' in 4 closes on the tension between doing a "
                 "job and losing the use of it.",
@@ -222,7 +222,7 @@ SETS[2] = dict(
                 "This does not make subsidies wrong; it makes the argument for them weaker than the "
                 "confidence with which it is usually advanced.",
             ],
-            p=[3, 1, 2, 0],
+            p=[0, 3, 1, 2],
             why="'That defence' in 2 requires the defence to have been named. 'Therefore' in 3 "
                 "draws the information conclusion, and 4 concedes the practice while withdrawing "
                 "the confidence, which only works as the final move.",
@@ -238,7 +238,7 @@ SETS[2] = dict(
                 "Regulating them as though they were shops therefore misses the thing that "
                 "distinguishes them.",
             ],
-            p=[2, 3, 1, 0],
+            p=[0, 3, 2, 1],
             why="'The redesign' in 2 needs the redesign named in 1. 'This is why' in 3 refers to the "
                 "invisibility of 2, and 'therefore' in 4 depends on the attribution problem stated "
                 "in 3.",
@@ -254,7 +254,7 @@ SETS[2] = dict(
                 "Mandates and risk pools are attempts to break the spiral by removing the choice "
                 "that drives it.",
             ],
-            p=[1, 2, 3, 0],
+            p=[1, 2, 0, 3],
             why="'Therefore' in 2 follows from the sorting described in 1. 'The spiral that follows' "
                 "requires the rising average of 2, and 4 responds to the spiral only once 3 has "
                 "named it.",
@@ -269,7 +269,7 @@ SETS[2] = dict(
                 "That silence is a feature in ordinary times and a hazard when the rumour is the "
                 "thing that matters.",
             ],
-            p=[0, 2, 3, 1],
+            p=[1, 0, 3, 2],
             why="'That silence' in 4 can only follow a sentence that names silence, which is 3. "
                 "Sentence 2's 'What it cannot carry' needs the compression of 1 to have been "
                 "stated, so 1 and 2 belong together just before the closing concession.",
@@ -285,7 +285,7 @@ SETS[2] = dict(
                 "This is why disclosure of pay bands changes less than its advocates expect: it "
                 "publishes the outcome and leaves the asking untouched.",
             ],
-            p=[3, 2, 0, 1],
+            p=[3, 0, 1, 2],
             why="'The constraint is therefore' must follow the illustration of the constraint, not "
                 "the definition. Sentence 4 supplies the evidence for the menu claim, so it sits "
                 "between the example and the conclusion that names the menu.",
@@ -301,7 +301,7 @@ SETS[2] = dict(
                 "It works only while the arrangement itself is credible, which is a political fact "
                 "and not a legal one.",
             ],
-            p=[0, 3, 2, 1],
+            p=[1, 3, 0, 2],
             why="'The argument is not that' repairs the defence, so the defence has to come first. "
                 "'Therefore' in 3 draws the discounting conclusion, and 4's concession about "
                 "credibility must come last because it withdraws the guarantee 3 just gave.",
@@ -318,7 +318,7 @@ SETS[2] = dict(
                 "The politics follows the concentration, which is why the aggregate case loses "
                 "elections it should win.",
             ],
-            p=[2, 1, 3, 0],
+            p=[3, 1, 0, 2],
             why="'This is not a defect' requires the limitation to have been stated in 1. The "
                 "tariff illustrates the diffusion, and 'The politics follows the concentration' "
                 "generalises the example rather than the definition.",
@@ -335,7 +335,7 @@ SETS[2] = dict(
                 "The category is therefore a claim about the cost of exclusion at a moment, not a "
                 "fact about the thing itself.",
             ],
-            p=[3, 0, 1, 2],
+            p=[1, 3, 2, 0],
             why="'Both properties' in 2 needs the two properties named in 1. The lighthouse revises "
                 "the standard example, and 'The category is therefore' closes by generalising the "
                 "revision into a claim about time.",
@@ -351,7 +351,7 @@ SETS[2] = dict(
                 "The confidence with which such debts are discussed is therefore borrowed from a "
                 "forecast that nobody has made explicit.",
             ],
-            p=[2, 3, 0, 1],
+            p=[3, 1, 2, 0],
             why="'This is why a ratio' in 2 requires the income comparison of 1. 'The confidence ... "
                 "is therefore borrowed' needs the unknown growth of 3 to be in place, so 3 precedes "
                 "4 and both follow the ratio.",
@@ -374,7 +374,7 @@ SETS[3] = dict(
                 "The lag is therefore structural, and the complaint that dictionaries are behind the "
                 "language is a complaint about what a dictionary is.",
             ],
-            p=[0, 2, 3, 1],
+            p=[0, 1, 3, 2],
             why="'This is not a failure of the editors' requires the lag to have been described, "
                 "which 1 does. 'It is a consequence of the method' expands the defence, and "
                 "'therefore' in 4 closes on the nature of the object.",
@@ -389,7 +389,7 @@ SETS[3] = dict(
                 "Calling one of them inaccurate settles the argument by assuming the answer to the "
                 "question being argued.",
             ],
-            p=[0, 2, 1, 3],
+            p=[0, 3, 1, 2],
             why="'Two translators can therefore' follows from the decision about which feature "
                 "matters. 'The disagreement that follows' needs the incompatible sentences of 2, "
                 "and 4 answers the move made in 3.",
@@ -405,7 +405,7 @@ SETS[3] = dict(
                 "Simplifying it is possible, and the simplification transfers the risk of that fifth "
                 "case to whoever is advised by the simplified text.",
             ],
-            p=[2, 3, 1, 0],
+            p=[0, 3, 2, 1],
             why="'A clause that lists four cases' exemplifies the length-work claim of 1. 'Therefore "
                 "an accumulated record' needs the example, and 4's caveat about simplification must "
                 "follow the diagnosis it qualifies.",
@@ -420,7 +420,7 @@ SETS[3] = dict(
                 "The complaint about jargon is usually a complaint about being outside the "
                 "profession, which is a real grievance and not a linguistic one.",
             ],
-            p=[3, 2, 1, 0],
+            p=[1, 2, 0, 3],
             why="'A term of art exists' explains the precision claim in 1. 'This is why' in 3 refers "
                 "to the unaffordable associations, and 4 renames the complaint once the mechanism "
                 "is in place.",
@@ -436,7 +436,7 @@ SETS[3] = dict(
                 "Arguments that disagree about a metaphor are not really disagreeing about the "
                 "evidence.",
             ],
-            p=[0, 1, 3, 2],
+            p=[1, 0, 3, 2],
             why="'Calling a market efficient' instances the decision described in 1, so 1 precedes "
                 "it. 'The choice of metaphor is therefore' generalises the example, and 4 draws the "
                 "consequence for disagreement last.",
@@ -452,7 +452,7 @@ SETS[3] = dict(
                 "This is why euphemisms survive exposure: a reader who knows exactly what the phrase "
                 "means can still use it.",
             ],
-            p=[1, 0, 2, 3],
+            p=[2, 0, 3, 1],
             why="'A phrase like collateral damage' illustrates the permitting claim. 'The function "
                 "is therefore' names the management of feeling, and 'This is why euphemisms survive "
                 "exposure' needs both the function and the denial of deception in place.",
@@ -468,7 +468,7 @@ SETS[3] = dict(
                 "The cost is therefore paid in comprehension rather than in correctness, which is "
                 "why the mistake survives proofreading.",
             ],
-            p=[2, 1, 0, 3],
+            p=[1, 3, 0, 2],
             why="'A verb that matches its subject' instances the information claim of 1. 'When the "
                 "agreement slips' needs the system to have been named, and 'The cost is therefore' "
                 "converts the difficulty of 3 into a claim about where the cost falls.",
@@ -484,7 +484,7 @@ SETS[3] = dict(
                 "The distinction is therefore about standing and not about structure, and arguments "
                 "that treat it as structural are arguments about standing in disguise.",
             ],
-            p=[3, 0, 2, 1],
+            p=[2, 3, 0, 1],
             why="'The features that distinguish one' needs the dialect-language pair from 1. 'This is "
                 "why the same speech' follows the institutional boundary, and 'therefore' in 4 "
                 "generalises once the boundary has been located.",
@@ -499,7 +499,7 @@ SETS[3] = dict(
                 "The inference from 'not in the dictionary' to 'not a word' is a claim about "
                 "editorial judgement that is being presented as a claim about the language.",
             ],
-            p=[1, 3, 0, 2],
+            p=[1, 3, 2, 0],
             why="'A word that appears in no entry' illustrates the invisible choosing of 1. 'Absence "
                 "from the record is therefore' follows the space judgement, and 4 names the "
                 "inference only after the distinction has been drawn.",
@@ -515,7 +515,7 @@ SETS[3] = dict(
                 "Judging such speech by whether it persuaded therefore misses the technique "
                 "entirely.",
             ],
-            p=[2, 0, 1, 3],
+            p=[2, 3, 1, 0],
             why="'The two are not the same' requires the two arts named in 1. 'A claim framed so "
                 "that any reply concedes something' instances the gap, and 'Judging such speech by "
                 "whether it persuaded' needs that instance to refer back to.",
@@ -538,7 +538,7 @@ SETS[4] = dict(
                 "The interesting question is therefore what a machine is allowed to decide, not how "
                 "many people it replaces.",
             ],
-            p=[3, 1, 2, 0],
+            p=[0, 1, 3, 2],
             why="'A task that is automated is decomposed' elaborates on the claim that jobs are not "
                 "the interesting part. 'This is why the same technology' follows the decomposition, "
                 "and 'therefore' in 4 restates the opening distinction as a conclusion.",
@@ -554,7 +554,7 @@ SETS[4] = dict(
                 "This is why audits that look for bias in the model find it, and why removing it "
                 "usually removes the consistency that was the point.",
             ],
-            p=[2, 0, 3, 1],
+            p=[0, 3, 1, 2],
             why="'A rule applied to everyone' follows from the consistency claim. 'The defence and "
                 "the objection are therefore' needs both to have been stated, and 'This is why "
                 "audits' draws the practical consequence last.",
@@ -585,7 +585,7 @@ SETS[4] = dict(
                 "The product that results is therefore an equilibrium between revenue and "
                 "abandonment, and it is nobody's intention.",
             ],
-            p=[3, 1, 0, 2],
+            p=[1, 2, 0, 3],
             why="'The distinction matters' needs the distinction between attention and interruption "
                 "to have been drawn. 'This is why the design question' follows from priceability, "
                 "and 'therefore' in 4 generalises into the equilibrium claim.",
@@ -601,7 +601,7 @@ SETS[4] = dict(
                 "This is why the arguments are so intractable: neither side can inspect the "
                 "inference that the other is making.",
             ],
-            p=[1, 2, 0, 3],
+            p=[1, 0, 3, 2],
             why="'Two users typing the same words can therefore' follows from the decision about "
                 "which question was asked. 'The disagreement ... is not a disagreement about "
                 "ranking' reframes the debate, and 'This is why the arguments are so intractable' "
@@ -618,7 +618,7 @@ SETS[4] = dict(
                 "The argument against strong encryption is therefore an argument against a class of "
                 "promises, made by people who depend on that class.",
             ],
-            p=[1, 3, 2, 0],
+            p=[2, 0, 3, 1],
             why="'A message that cannot be read in transit' explains the promise claim. 'This is why "
                 "the same technology' follows the reliance mechanism, and 'The argument against "
                 "strong encryption is therefore' generalises once the dependence is in view.",
@@ -634,7 +634,7 @@ SETS[4] = dict(
                 "Evaluating such a system on what it predicted therefore misses the half of its "
                 "behaviour that no prediction covers.",
             ],
-            p=[2, 1, 3, 0],
+            p=[1, 3, 0, 2],
             why="'A page that is edited' illustrates revision in place from 1. 'The consequence is' "
                 "follows the interested archivist, and 'Preservation is therefore a private act' "
                 "closes by naming the accidental outcome.",
@@ -649,7 +649,7 @@ SETS[4] = dict(
                 "instructions: a manual is useless without the component it describes.",
                 "The paperwork was never the obstacle, which is what the argument keeps discovering.",
             ],
-            p=[2, 1, 0, 3],
+            p=[2, 3, 0, 1],
             why="'The inference is the one we make about each other' expands the inference named in "
                 "1. 'Fluency is therefore not evidence' draws the reversal, and 4 explains what "
                 "follows for testing once the reversal is accepted.",
@@ -664,7 +664,7 @@ SETS[4] = dict(
                 "The failures that follow are attributed to the last administration unlucky enough "
                 "to be in office when the arithmetic arrived.",
             ],
-            p=[3, 2, 0, 1],
+            p=[1, 3, 2, 0],
             why="'A bridge that does not fail' illustrates the invisibility claim. 'Maintenance is "
                 "therefore always competing' follows the absence of evidence, and 4 describes the "
                 "attribution only once the competition has been named.",
@@ -679,7 +679,7 @@ SETS[4] = dict(
                 "collected by everyone.",
                 "Standards improve slowly for the same reason that they work at all.",
             ],
-            p=[0, 3, 1, 2],
+            p=[2, 3, 1, 0],
             why="'This is why a technically inferior standard' requires the freezing claim of 1 to "
                 "have been stated. 'The cost of change is therefore' follows from the protected "
                 "investment, and 4 compresses the whole paragraph into a paradox that only reads as "
@@ -703,7 +703,7 @@ SETS[5] = dict(
                 "The silence in an archive is therefore data, and reading it as absence is the "
                 "commonest error in the discipline.",
             ],
-            p=[3, 0, 2, 1],
+            p=[0, 1, 3, 2],
             why="'The selection is not random' expands the record-of-selection claim. 'This is why "
                 "the surviving evidence' follows the favouring of institutions, and 'therefore' in "
                 "4 converts the silence into evidence.",
@@ -719,7 +719,7 @@ SETS[5] = dict(
                 "Precision is a virtue in a contract and a liability in a constitution, for the same "
                 "reason in both cases: it fixes the meaning at the moment of drafting.",
             ],
-            p=[3, 2, 0, 1],
+            p=[0, 3, 1, 2],
             why="'Broad phrases survive' contrasts with the fixed meaning of precision in 3, so 3 "
                 "must come before the broad-phrase claim it opposes. 'The document that lasts is "
                 "therefore' closes on elasticity once both terms are in play.",
@@ -735,7 +735,7 @@ SETS[5] = dict(
                 "Reform that removes the rule removes the remedy, which is why administrative "
                 "simplification so often ends in discretion.",
             ],
-            p=[1, 2, 3, 0],
+            p=[0, 3, 2, 1],
             why="'A decision that follows no rule' explains the reviewability claim in 1. 'The "
                 "rigidity ... is therefore' identifies rigidity with protection, and 4 draws the "
                 "reform consequence last.",
@@ -750,7 +750,7 @@ SETS[5] = dict(
                 "What is being defended is not the figure but the settlement the figure was placed "
                 "to mark.",
             ],
-            p=[1, 0, 2, 3],
+            p=[1, 2, 0, 3],
             why="'What a town chooses to commemorate' expands the politics-of-the-moment claim. 'This "
                 "is why the removal of a statue' follows the power to choose, and 4 names what is "
                 "actually defended once the loss has been described.",
@@ -766,7 +766,7 @@ SETS[5] = dict(
                 "This is an artefact of what gets written down and not a finding about how the past "
                 "was conducted.",
             ],
-            p=[0, 3, 1, 2],
+            p=[2, 0, 1, 3],
             why="'A decision that was argued over' illustrates the visibility point. 'The archive is "
                 "therefore full of contests' follows the asymmetry, and 'This is an artefact' "
                 "corrects the impression 3 creates.",
@@ -782,7 +782,7 @@ SETS[5] = dict(
                 "Recovering the colonised requires reading against the grain of a document that was "
                 "never designed to record them.",
             ],
-            p=[2, 3, 0, 1],
+            p=[2, 0, 3, 1],
             why="'A government that taxes and registers' explains the completeness claim. 'The "
                 "historian who works from those records is therefore' follows from what was counted, "
                 "and 4 prescribes the method only after the bias is established.",
@@ -798,7 +798,7 @@ SETS[5] = dict(
                 "The resulting institution is therefore a record of its past incidents rather than a "
                 "design.",
             ],
-            p=[1, 0, 3, 2],
+            p=[2, 1, 0, 3],
             why="'A system that breaks in a visible place' expands the selected-reform claim of 1. "
                 "'This is why reform tends to strengthen' follows the visible repair, and "
                 "'therefore' in 4 closes on the institution as a record.",
@@ -814,7 +814,7 @@ SETS[5] = dict(
                 "The real question is therefore whose expertise is contestable and by whom, not "
                 "whether expertise should exist.",
             ],
-            p=[3, 2, 1, 0],
+            p=[2, 3, 0, 1],
             why="'The answer is weak' requires the answer named in 1. The briefing sentence instances "
                 "the dependence claim, and 'The real question is therefore' restates the issue once "
                 "the false choice has been dissolved.",
@@ -830,7 +830,7 @@ SETS[5] = dict(
                 "Populations that were counted differently in different decades cannot be compared "
                 "across them, which is a limit on the history the numbers can support.",
             ],
-            p=[2, 0, 1, 3],
+            p=[2, 1, 3, 0],
             why="'Categories are chosen by someone' explains why the fact is unstable. 'The undercount "
                 "is therefore not an error' follows the missing group, and 4 extends the consequence "
                 "to comparison across decades.",
@@ -846,7 +846,7 @@ SETS[5] = dict(
                 "Where custom changes first, the law appears to lag, and where the law changes first, "
                 "the change is often empty.",
             ],
-            p=[1, 2, 0, 3],
+            p=[2, 3, 1, 0],
             why="'A rule that no one would enforce' explains the ratification claim. 'The written law "
                 "is therefore a record' draws the conclusion, and 4 tests it in both directions as "
                 "the closing move.",
