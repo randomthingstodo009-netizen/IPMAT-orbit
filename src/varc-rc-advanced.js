@@ -1406,6 +1406,273 @@
   /* ---------------------------------------------------------------------
    * Merge, then the shelf.
    * ------------------------------------------------------------------- */
+  var PASSAGE_ADV_RC_06_A =
+    "Every committee produces two decisions: the one it records, and the one it reached on the second day and spent the third day justifying. The gap between them is not a scandal and does not require anybody to have lied. What the minutes record is a decision. What they cannot record is the argument that would have been made by a colleague who was not in the room, or who was in the room and had already concluded that the room had made up its mind. The speed is real. So is the information the speed cost, and only one of the two appears in any account of the meeting." +
+    "A group forms an impression of where a discussion is heading within the first hour, and after that the impression does the work that evidence would otherwise have had to do. A person who disagrees is therefore not weighing an argument against an argument. They are weighing a decision everybody else has accepted against the cost of being the one who delays it. In most organisations that cost is not small, and it is paid in a currency nobody itemises: the meeting that has to be reconvened, the reputation for being difficult, the sense of having wasted other people's afternoon. A rational person holding a good objection can therefore be expected to keep it, and the better the objection, the more expensive it is to raise, because a serious objection takes longer to state and cannot be floated as a remark." +
+    "This is why the value of dissent is systematically underestimated by the very groups that would gain most from hearing it. The dissent that survives is the cheap kind: the objection that fits in a sentence, needs no preparation, and can be withdrawn if the room turns cold. The expensive kind - the one that needs fifteen minutes, a document and a calculation - is exactly the objection a group under time pressure cannot afford to hear, and exactly the kind capable of changing its mind. A committee that surveys its own minutes will find plenty of dissent and will conclude that it is healthy, because the dissent it can see is the dissent that was cheap enough to offer." +
+    "None of this is an argument for slowness. A group that insists on hearing every objection will be defeated by objections of no consequence, and a decision taken too late is often a decision about a situation that no longer exists. Some organisations genuinely must move faster than their doubts allow, and they are not wrong to say so." +
+    "The practical question is therefore not whether to tolerate dissent but where to put it, because a procedure leaving dissent to individual courage collects only the dissent that costs nothing to offer. The alternative is to make one objection mandatory and specific: before a decision is recorded, somebody must state the strongest case against it, in its strongest form, and that statement must be written down and attached. This does not require anyone to believe the objection. It requires the group to spend fifteen minutes producing the document that a serious dissenter would otherwise have to produce alone, unpaid, and at the price of being disliked. Groups that do this are not slower in any way that matters. They are slower in the one place where slowness is information.";
+
+  var PASSAGE_ADV_RC_06_B =
+    "A city that restores its oldest building is making an argument it rarely states: that one particular decade of that building's life was the one worth keeping. The stones may be genuinely old. The arrangement almost never is, because a building in continuous use has been altered in every generation that used it, and those alterations are not accidents that a later hand can peel away. They are the record of the uses the building had. To restore is to choose one entry in that record and promote it to the status of the truth." +
+    "The choice is made by whoever holds the drawings. What survives from an earlier century is rarely the building itself; it is the survey, the engraving, the watercolour, made by somebody with a commission and an eye for a view. A restorer working from a nineteenth-century engraving of a twelfth-century nave is not recovering the twelfth century. He is reproducing the nineteenth century's idea of it, with twentieth-century materials, and the result is dated to the twelfth century in every guidebook and on every plaque." +
+    "This is why the erasure is so difficult to see at the time. Restoration arrives as cleaning. The scaffold goes up, the later coats come off, and what emerges looks more like the building than the building did, because it looks like the building as it was drawn. Nobody has removed anything a visitor could point to. The visitor sees, for the first time, a coherence that was never there, and experiences the sight as a recovery rather than as a decision." +
+    "There is a serious answer to this and it is not nostalgia. Many buildings would not exist at all without intervention: roofs fail, water finds the wall, and a structure left alone is not preserved in its original state but consumed by decay at a rate set by its materials. Doing nothing is also a decision, and it is a decision in favour of whichever state the building happened to reach last, which has no stronger claim to being the real one than any other." +
+    "The honest position is narrower than either side wants. It is not that restoration is a lie; it is that restoration is a claim, and claims can be dated. A restoration that says on its face what it did and when - this wall is twelfth-century, this roof is 1890, this window is new, and nobody is pretending otherwise - gives the visitor something a seamless one cannot: a building that can be read rather than merely admired. The ruin, which makes no claim except to be what time made of it, is the most honest of the three arrangements, and it is the one almost nobody travels to see.";
+
+  /* ---------------- adv-rc-06 ---------------- */
+  BANK["rca6-a1"] = {
+    id: "rca6-a1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is chiefly concerned with",
+    options: [
+      "how minutes should be kept so that a record of a decision is complete",
+      "the procedural reforms that would let a committee hear objections it currently never hears",
+      "why a group's early agreement is expensive in a way that its own records cannot reveal",
+      "the psychology of individuals who lack the confidence to disagree in meetings"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The subject is a hidden cost, not a reform and not a defect of character. The first paragraph sets it out: the record shows the decision and cannot show what the decision cost in information." + "\n" +
+      "Step-by-Step Solution: Every paragraph returns to the same asymmetry: the speed of agreement is visible and the information it removed is not. The reform in the last paragraph is offered as a consequence of that diagnosis, which is why the answer describes what the passage is about rather than what it recommends." + "\n" +
+      "Exam Trap: The recommendation is a single procedure at the end, not the subject of the passage. Timidity is explicitly excluded in the second paragraph, which says the mechanism does not require anyone to be timid. Better minutes are a plausible-sounding remedy that the passage never discusses.",
+    evidence: "only one of the two appears in any account of the meeting",
+    passage: PASSAGE_ADV_RC_06_A
+  };
+
+  BANK["rca6-a2"] = {
+    id: "rca6-a2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage implies that the most valuable objection in a meeting is also the one least likely to be voiced because",
+    options: [
+      "stating it properly costs time and standing that the objector alone has to pay",
+      "the group has usually considered it already and rejected it on grounds it did not record",
+      "the people who hold it are usually less senior than the people who have already spoken",
+      "objections that require evidence are treated as attempts to reopen a settled question"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The inference is stated almost explicitly: seriousness and cost rise together, because a serious objection takes longer and cannot be floated as a remark. The social costs are itemised in the same paragraph." + "\n" +
+      "Step-by-Step Solution: The argument runs through the rational calculator, not through hierarchy. What the objector weighs is a decision everyone else has accepted against a bill paid in reconvened meetings, a difficult reputation and wasted time - all of which the individual bears." + "\n" +
+      "Exam Trap: The passage says nothing about seniority, and the second option invents a norm about reopening questions. The fourth contradicts the paragraph's point, which is that the group has not heard the objection at all.",
+    evidence: "the better the objection, the more expensive it is to raise",
+    passage: PASSAGE_ADV_RC_06_A
+  };
+
+  BANK["rca6-a3"] = {
+    id: "rca6-a3",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author lists 'the meeting that has to be reconvened, the reputation for being difficult' in order to",
+    options: [
+      "contrast the informal costs of dissent with the formal costs that a written procedure would impose",
+      "show that committees waste more time revisiting decisions than they save by settling them",
+      "specify the costs that make silence the rational choice for someone holding a good objection",
+      "establish that colleagues generally treat an objector unfairly when a decision is delayed"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The list follows the claim that the cost is real but unaccounted for. Its function is to make the cost concrete, which is what turns silence into a rational choice rather than a failure of nerve." + "\n" +
+      "Step-by-Step Solution: Read the sentence before the list and the one after it. The list converts an abstraction into a bill, and the sentence that closes the paragraph draws the conclusion: a rational person holding a good objection can be expected to keep it." + "\n" +
+      "Exam Trap: Inefficiency when decisions are revisited is a side effect, not the point of the list. Unfairness is never claimed; the passage is careful to say the mechanism does not require anyone to be timid or villainous. The contrast with formal costs is never drawn.",
+    evidence: "it is paid in a currency nobody itemises",
+    passage: PASSAGE_ADV_RC_06_A
+  };
+
+  BANK["rca6-a4"] = {
+    id: "rca6-a4",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "All of the following are consistent with the passage EXCEPT:",
+    options: [
+      "a decision recorded in the third week may well rest on an assessment that had formed within the first hour",
+      "a group that hears every objection promptly will make better decisions than a group that does not",
+      "a committee may contain considerably more dissent than its own minutes suggest",
+      "the objection that can be stated in a single sentence is the one most likely to be recorded at all"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: Three options restate things the passage asserts. The exception contradicts the passage's own concession, which is that unlimited objection-hearing has a cost the passage is not willing to ignore." + "\n" +
+      "Step-by-Step Solution: The third paragraph says the surviving dissent is the cheap kind, so it is both more plentiful than the record shows and more likely to appear. The second paragraph says the impression formed early does the work evidence would otherwise do. Both are in the text." + "\n" +
+      "Exam Trap: The remaining option is the passage's concession turned into a virtue. The author concedes that delay is a real cost and never claims that hearing everything produces better decisions; that is precisely the position the mandatory-objection procedure is designed to avoid.",
+    evidence: "A group that insists on hearing every objection will be defeated by objections of no consequence",
+    passage: PASSAGE_ADV_RC_06_A
+  };
+
+  BANK["rca6-a5"] = {
+    id: "rca6-a5",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which one of the following, if true, would most weaken the author's proposed procedure?",
+    options: [
+      "The strongest objection is often already known to the group and rejected before the meeting begins",
+      "Written objections are frequently ignored by the senior members of the committee who receive them",
+      "Some organisations face deadlines that make any additional step in the decision-making process costly",
+      "Committees that adopt the procedure take longer to reach their decisions than committees that do not adopt it"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The procedure's whole value is that it surfaces an objection nobody has paid to state. If the strongest objection is already in the room and already dismissed, the procedure buys nothing it claims to buy." + "\n" +
+      "Step-by-Step Solution: Ask what the procedure is for. The author's diagnosis is that expensive objections are never voiced; the remedy is to pay for one to be voiced on the group's account. An objection that was known and rejected is exactly the case the diagnosis does not cover, so the remedy is idle there." + "\n" +
+      "Exam Trap: Extra time is a cost the author has already conceded and argued is worth paying in one specific place, so it does not touch the argument. Ignored written objections weaken a weaker version of the proposal than the author's, and deadlines are again the conceded case.",
+    evidence: "somebody must state the strongest case against it, in its strongest form",
+    passage: PASSAGE_ADV_RC_06_A
+  };
+
+  BANK["rca6-a6"] = {
+    id: "rca6-a6",
+    topic: "Reading Comprehension — Tone",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author's attitude towards organisations that must move faster than their doubts allow is best described as",
+    options: [
+      "neutral, since the passage declines to say which kind of organisation it has in mind at any point",
+      "dismissive, since speed is usually an excuse that an organisation uses to avoid having an argument",
+      "envious, because such organisations capture advantages that slower and more careful ones cannot",
+      "sympathetic to the constraint while denying that it licenses leaving dissent to individual nerve"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The concession is granted in full and then narrowed rather than withdrawn. The author accepts the constraint and relocates the question from whether to tolerate dissent to where to place it." + "\n" +
+      "Step-by-Step Solution: Three signals point the same way: 'genuinely', 'are not wrong to say so', and the pivot that follows, which says the practical question is therefore not whether but where. That is the shape of a writer who concedes a premise and disputes the conclusion drawn from it." + "\n" +
+      "Exam Trap: No scorn appears anywhere in the passage, and the concession is written to be taken seriously. Envy and neutrality both miss the move from 'not whether' to 'where', which is an argument about design rather than about preference.",
+    evidence: "Some organisations genuinely must move faster than their doubts allow, and they are not wrong to say so",
+    passage: PASSAGE_ADV_RC_06_A
+  };
+
+  BANK["rca6-b1"] = {
+    id: "rca6-b1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is primarily an argument about",
+    options: [
+      "the commercial pressures that make a faithful restoration almost impossible to fund",
+      "the superiority of the ruin over every other way of treating an old building that survives",
+      "the technical standards that should govern the repair of historic masonry in public buildings",
+      "what a restoration asserts about a building's past, and how that can be asserted honestly"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The passage is about the claim a restoration makes, not about materials or money. The recommendation at the end is about disclosure, which is a claim about claims." + "\n" +
+      "Step-by-Step Solution: Each paragraph advances the same idea from a different side: the choice of moment, the source of the drawings, the invisibility of the erasure. The final paragraph then names the thing that has been at issue throughout." + "\n" +
+      "Exam Trap: Masonry standards and funding appear nowhere. The ruin is called the most honest arrangement, but the passage does not recommend ruins; it observes that nobody wants them, which is why the recommendation has to be disclosure instead.",
+    evidence: "it is that restoration is a claim, and claims can be dated",
+    passage: PASSAGE_ADV_RC_06_B
+  };
+
+  BANK["rca6-b2"] = {
+    id: "rca6-b2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage suggests that a restoration guided by a nineteenth-century engraving is best understood as",
+    options: [
+      "a reproduction of a later period's idea of an earlier building",
+      "a forgery, because the result is presented as older than its materials",
+      "a faithful reconstruction of the building as its first builders intended it",
+      "an improvement on the building, since the engraving shows it at its most coherent"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The sentence says the thing almost directly. What is recovered is the source's conception, not the building's earlier state." + "\n" +
+      "Step-by-Step Solution: Follow the chain the paragraph lays out: the building does not survive from the earlier century, the drawing does, the restorer works from the drawing, and the result is dated to the earlier century anyway. The inference is that the date belongs to the drawing's subject, not to the drawing's maker." + "\n" +
+      "Exam Trap: Intentions of the first builders are inaccessible on the passage's account, not faithfully recovered. Improvement is a judgement the passage never makes. Forgery is excluded by the same paragraph's care - the result is dated by guidebooks and plaques, and the passage calls that a claim rather than a deception.",
+    evidence: "He is reproducing the nineteenth century's idea of it, with twentieth-century materials",
+    passage: PASSAGE_ADV_RC_06_B
+  };
+
+  BANK["rca6-b3"] = {
+    id: "rca6-b3",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author says that 'restoration arrives as cleaning' in order to explain",
+    options: [
+      "why restoration is usually carried out by specialists rather than by builders",
+      "why older buildings require more maintenance than newer ones",
+      "why visitors prefer restored buildings to unrestored ones",
+      "why the change is hard to notice as a decision at the moment it is made"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The sentence opens a paragraph whose announced purpose is the invisibility of the erasure. The cleaning image explains the invisibility: removal presented as recovery does not read as a choice." + "\n" +
+      "Step-by-Step Solution: The paragraph continues by describing what the visitor sees - coherence that was never there - and names the experience as recovery rather than decision. The image is doing explanatory work about perception, not about craft or taste." + "\n" +
+      "Exam Trap: Specialisation, maintenance costs and visitor preference are all outside the passage. Visitor experience is mentioned, but as the site where the misreading happens rather than as the thing being explained.",
+    evidence: "This is why the erasure is so difficult to see at the time",
+    passage: PASSAGE_ADV_RC_06_B
+  };
+
+  BANK["rca6-b4"] = {
+    id: "rca6-b4",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "All of the following are claims the passage makes EXCEPT:",
+    options: [
+      "the alterations that a building accumulates are a record of the various uses it was put to",
+      "the state a building reaches last has the strongest claim to being its true state",
+      "choosing not to intervene is itself a choice, and one with consequences for the building",
+      "a building left alone is not preserved in its original state but slowly consumed by decay"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: Three options restate the concession in the fourth paragraph. The fourth inverts the sentence it is drawn from: the passage says the latest state has no stronger claim, not the strongest." + "\n" +
+      "Step-by-Step Solution: The fourth paragraph concedes that decay is real and that doing nothing is a decision. It then says that decision favours the last state, and immediately denies that the last state has any special authority. The exception is that denial reversed." + "\n" +
+      "Exam Trap: The other three are close paraphrases of the concession: roofs fail, water finds the wall, alterations are the record of uses, and doing nothing is a decision. None of them is denied anywhere in the passage.",
+    evidence: "which has no stronger claim to being the real one than any other",
+    passage: PASSAGE_ADV_RC_06_B
+  };
+
+  BANK["rca6-b5"] = {
+    id: "rca6-b5",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which one of the following, if true, would most weaken the passage's recommendation?",
+    options: [
+      "Engravings from the nineteenth century are often the only surviving record of a building",
+      "Visitors rarely read the explanatory notices that a disclosing restoration would install",
+      "Some restorations remove additions that were themselves added recently and cheaply",
+      "Restorers are usually employed by bodies that have an interest in presenting a single date"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The recommendation is disclosure, and its stated benefit is what the visitor gets. If visitors do not read the disclosure, the benefit the author claims for it does not arise, and the recommendation loses its point." + "\n" +
+      "Step-by-Step Solution: Locate the benefit clause and test the option against it. The recommendation is defended entirely by what it gives a reader of the building; an option that removes the reader removes the defence. It leaves the practice harmless but pointless, which is enough to weaken." + "\n" +
+      "Exam Trap: Employers' interests explain why disclosure is needed, so they support the recommendation. Surviving engravings are the premise of the second paragraph. Recent cheap additions are a case where restoration is least controversial, not a difficulty for disclosure.",
+    evidence: "gives the visitor something a seamless one cannot: a building that can be read",
+    passage: PASSAGE_ADV_RC_06_B
+  };
+
+  BANK["rca6-b6"] = {
+    id: "rca6-b6",
+    topic: "Reading Comprehension — Application",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which situation is most closely analogous to the difficulty the passage identifies?",
+    options: [
+      "A museum labels an object with both the date of its manufacture and the date of a later repair",
+      "A map marks a road as under construction although the work on it finished two years ago",
+      "A translator renders an old text in modern prose and the edition is dated to the original",
+      "A historian cites a primary source that has since been shown to contain a significant error"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The structure of the difficulty is: a later intermediary's version is presented under an earlier date, and the presentation is what hides the mediation. The translation case has the same shape." + "\n" +
+      "Step-by-Step Solution: Name the elements. There is an original that does not survive intact, an intermediary working in a later idiom, and a label that attributes the result to the original. The translated edition carries the same three, and so does the restoration." + "\n" +
+      "Exam Trap: The first option is the passage's recommended practice, not its problem. The stale map is an error nobody defends and involves no intermediary. The erroneous source is a question about a source's reliability, not about the date under which a later rendering travels.",
+    evidence: "dated to the twelfth century in every guidebook and on every plaque",
+    passage: PASSAGE_ADV_RC_06_B
+  };
+
   var added = 0;
   for (var qid in BANK) {
     if (!Object.prototype.hasOwnProperty.call(BANK, qid)) continue;
@@ -1471,6 +1738,14 @@
       durationMin: 20,
       ids: ['rca5-a1', 'rca5-a2', 'rca5-a3', 'rca5-a4', 'rca5-a5', 'rca5-a6',
             'rca5-b1', 'rca5-b2', 'rca5-b3', 'rca5-b4', 'rca5-b5', 'rca5-b6']
+    },
+    {
+      id: "adv-rc-06",
+      title: "Advanced RC 06 — Minutes & Restorations",
+      subtitle: "The objection nobody was paid to make · what a restoration asserts about a date",
+      note: "Two passages of six on a claim that hides inside a record. In the first, a committee's speed is real and so is the information it cost, and only one of them reaches the minutes; in the second, a building is dated to a century it no longer physically resembles, because a drawing made later became the plan.",
+      durationMin: 20,
+      ids: ['rca6-a1', 'rca6-a2', 'rca6-a3', 'rca6-a4', 'rca6-a5', 'rca6-a6', 'rca6-b1', 'rca6-b2', 'rca6-b3', 'rca6-b4', 'rca6-b5', 'rca6-b6']
     }
   ];
 
