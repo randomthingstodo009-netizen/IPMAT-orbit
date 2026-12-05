@@ -32,6 +32,7 @@ NAV = [
     ('ipmat-daily-practice', 'Daily'),
     ('ipmat-vocabulary', 'Vocabulary'),
     ('ipmat-previous-year-papers', 'Exams'),
+    ('orbit-daily', 'Orbit Daily'),
 ]
 
 CSS = """
