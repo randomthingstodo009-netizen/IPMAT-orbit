@@ -289,9 +289,7 @@ const overlayButton = (re) => {
   const sectionTabs = Array.from(body().querySelectorAll('.mx-stream-tab')).map((b) => text(b).split(' ')[0]);
   check('three exam sections offered', sectionTabs.join(',') === 'QA,VARC,LRDI', sectionTabs.join(','));
   const blockTabs = Array.from(body().querySelectorAll('.mx-block-tab')).map((b) => text(b).split(' ')[0]);
-  // DI is a third block of its own: the DI sectionals are 12 questions, under
-  // the length floor the MCQ block applies, so they cannot be listed there.
-  check('QA splits into SA, MCQ and DI blocks', blockTabs.join(',') === 'SA,MCQ,DI', blockTabs.join(','));
+  check('QA splits into SA and MCQ blocks', blockTabs.join(',') === 'SA,MCQ', blockTabs.join(','));
   const sectionCard = body().querySelector('.mx-card-section');
   check('section card renders', !!sectionCard);
   // QA now has real papers, so the tab lists them instead of pointing at

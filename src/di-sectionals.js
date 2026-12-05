@@ -16,7 +16,7 @@
  * question stem, by tools/di_sectionals/, so a key cannot drift from the data
  * it claims to read. The data is synthetic; no source figure is reproduced.
  *
- * This file is additive. It creates one shelf on Practice -> QA and pushes into
+ * This file is additive. It creates one shelf on Practice -> LRDI and pushes into
  * it; no existing group, paper or bank item is read, moved or rewritten.
  */
 (function () {
@@ -1620,10 +1620,10 @@
   DATA.practice = DATA.practice || [];
   var stream = null;
   for (var i = 0; i < DATA.practice.length; i++) {
-    if (DATA.practice[i].stream === 'QA') { stream = DATA.practice[i]; break; }
+    if (DATA.practice[i].stream === 'LRDI') { stream = DATA.practice[i]; break; }
   }
   if (!stream) {
-    stream = { id: 'qa', stream: 'QA', title: 'Quantitative Aptitude', groups: [] };
+    stream = { id: 'lrdi', stream: 'LRDI', title: 'Logic & Data Interpretation', groups: [] };
     DATA.practice.push(stream);
   }
   stream.groups = stream.groups || [];
@@ -1649,13 +1649,13 @@
       kind: 'practice',
       shortSectional: true,
       blocks: ['di'],
-      stream: 'QA',
+      stream: 'LRDI',
       title: set.title,
       subtitle: set.subtitle,
       questionCount: set.ids.length,
       durationMin: set.durationMin,
-      subject: 'QA',
-      category: 'QA',
+      subject: 'LRDI',
+      category: 'LRDI',
       subcategory: 'Data interpretation',
       // Becomes the topic chip; topicKey() truncates past 34 characters.
       subtopicGroup: 'Sectional Set',

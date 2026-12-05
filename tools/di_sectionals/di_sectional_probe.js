@@ -5,7 +5,11 @@
  *
  * Locks the shape the student asked for: six sets of twelve, each set being
  * TWO data sets -- the first carrying all six short-answer items and the second
- * all six multiple-choice items -- at 19 minutes, on the Practice -> QA shelf.
+ * all six multiple-choice items -- at 19 minutes, on the Practice -> LRDI shelf.
+ * Also locks the two routes a student uses to reach them: the LRDI area tile on
+ * the Practice shelf, and the DI block of Mock -> Sectional -> LRDI. The DI
+ * block once did not exist there, which is the bug that made the papers look
+ * missing even though they were registered all along.
  * Also checks that the exam shell really opens a number pad on question 1 and
  * four options on question 7, because that per-question split is the thing a
  * single-qtype collapse would silently destroy.
@@ -32,9 +36,9 @@ setTimeout(()=>{
   const D=w.ORBIT_MOCK_DATA;
   ok('DI module registered', w.ORBIT_DI_SECTIONALS && w.ORBIT_DI_SECTIONALS.sets===6 &&
       w.ORBIT_DI_SECTIONALS.questions===72, w.ORBIT_DI_SECTIONALS);
-  const qa=D.practice.find(p=>p.stream==='QA');
-  const shelf=qa.groups.find(g=>/^Data Interpretation/.test(g.group));
-  ok('shelf exists on QA practice', !!shelf, qa.groups.map(g=>g.group));
+  const lrdi=D.practice.find(p=>p.stream==='LRDI');
+  const shelf=lrdi.groups.find(g=>/^Data Interpretation/.test(g.group));
+  ok('shelf exists on LRDI practice', !!shelf, lrdi.groups.map(g=>g.group));
   ok('shelf holds six sets', shelf.items.length===6, shelf.items.length);
   ok('each set is 12 questions at 19 minutes',
      shelf.items.every(i=>i.questionCount===12 && i.durationMin===19),
@@ -53,13 +57,13 @@ setTimeout(()=>{
   })));
   ok('all 72 ids resolve with matching qtype', bad.length===0, bad.slice(0,5));
 
-  // ---- open Practice -> QA and find the shelf
-  d.querySelector('[data-mode=practice][data-subject=QA]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  // ---- open Practice -> LRDI and find the shelf
+  d.querySelector('[data-mode=practice][data-subject=LRDI]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   const mbody=$('#mock-dialog-body');
   const tiles=[...mbody.querySelectorAll('.mx-area-tile')];
   const areas=tiles.map(x=>x.querySelector('.mx-area-tile-name').textContent.trim());
-  console.log('   QA areas:',areas);
-  ok('the DI shelf appears as a QA area', areas.some(a=>/^Data Interpretation/.test(a)), areas);
+  console.log('   LRDI areas:',areas);
+  ok('the DI shelf appears as an LRDI area', areas.some(a=>/^Data Interpretation/.test(a)), areas);
   const diTile=tiles.find(x=>/^Data Interpretation/.test(x.querySelector('.mx-area-tile-name').textContent));
   diTile.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   const cards=[...mbody.querySelectorAll('.mx-pc-card')];
@@ -109,7 +113,7 @@ setTimeout(()=>{
   // The multiple-choice item must be graded as an MCQ: the result screen counts it
   // in the negative-marking pool and the SA items carry no penalty.
   const bank=w.ORBIT_MOCK_DATA.bank;
-  const set=w.ORBIT_MOCK_DATA.practice.find(p=>p.stream==='QA')
+  const set=w.ORBIT_MOCK_DATA.practice.find(p=>p.stream==='LRDI')
     .groups.find(g=>/^Data Interpretation/.test(g.group)).items[0];
   ok('the six typed keys are plain numbers',
      set.sections[0].questionIds.every(id=>/^-?\d+(\.\d+)?$/.test(String(bank[id].answerText||'').trim())),
@@ -120,6 +124,27 @@ setTimeout(()=>{
         return q.options && q.options.length===4 && Number.isInteger(q.answer) && q.answer>=0 && q.answer<4;
      }),
      set.sections[1].questionIds.map(id=>[bank[id].answer, (bank[id].options||[]).length]));
+
+  // ---- the Sectional tab must also list them, under LRDI -> DI
+  // These are sectionals, so Mock -> Sectional -> LRDI -> DI has to show them.
+  // They are 12 questions, under the tab's 25-question floor, so they would be
+  // dropped without the shortSectional opt-in.
+  try{d.querySelector('#mock-dialog').close();}catch(e){}
+  d.querySelector('#tab-section').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  d.querySelector('#mock-option').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  const lrdiTab=[...d.querySelectorAll('.mx-stream-tab')].find(b=>b.textContent.trim().startsWith('LRDI'));
+  ok('the sectional tab offers an LRDI section', !!lrdiTab, [...d.querySelectorAll('.mx-stream-tab')].map(b=>b.textContent.trim()));
+  lrdiTab.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  const blockNames=[...d.querySelectorAll('.mx-block-tab')].map(b=>b.textContent.trim());
+  ok('LRDI offers a DI block', blockNames.some(n=>/^DI ·/.test(n)), blockNames);
+  const diBlock=[...d.querySelectorAll('.mx-block-tab')].find(b=>/^DI ·/.test(b.textContent.trim()));
+  diBlock.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  const secCards=[...$('#mock-dialog-body').querySelectorAll('.mx-card')]
+    .filter(c=>!/mx-card-section/.test(c.className));
+  ok('the DI block lists the six papers', secCards.length===6, secCards.length);
+  ok('the DI block lists nothing else',
+     secCards.every(c=>/DI Sectional/.test(c.textContent)),
+     secCards.map(c=>c.textContent.slice(0,40)));
 
   console.log('\n'+(fail.length?'FAILURES: '+fail.join(', '):'ALL CHECKS PASSED'));
   process.exit(fail.length?1:0);
