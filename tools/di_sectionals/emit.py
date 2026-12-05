@@ -264,6 +264,10 @@ def main():
     body.append('    shelf.items.push({')
     body.append('      id: set.id,')
     body.append("      kind: 'practice',")
+    # These are full-section papers that happen to be short, so the Sectional
+    # tab is told to list them: it otherwise only takes 25+ question papers.
+    body.append('      shortSectional: true,')
+    body.append("      blocks: ['di'],")
     body.append("      stream: 'QA',")
     body.append('      title: set.title,')
     body.append('      subtitle: set.subtitle,')

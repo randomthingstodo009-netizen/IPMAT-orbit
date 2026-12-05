@@ -110,7 +110,12 @@ window.initOrbitMocks = function (deps) {
       // it is part of VARC, so it has no stream of its own.
       sections: [
         { key: 'sa', short: 'SA', label: 'Short-answer', qtype: 'sa', blurb: '15 numeric answers · 60 marks · 45 minutes' },
-        { key: 'mcq', short: 'MCQ', label: 'Multiple choice', qtype: 'mcq', blurb: '30 questions · 40 minutes · +4 / −1' }
+        { key: 'mcq', short: 'MCQ', label: 'Multiple choice', qtype: 'mcq', blurb: '30 questions · 40 minutes · +4 / −1' },
+        // Data interpretation is examined inside QA, but it is the one block
+        // students go looking for on its own. It is short by design — two data
+        // sets, six questions each — so it is not a length fork of the MCQ
+        // block and needs its own key.
+        { key: 'di', short: 'DI', label: 'Data interpretation', qtype: 'di', blurb: '12 questions · two data sets · 6 typed + 6 MCQ · 19 minutes' }
       ]
     },
     VARC: {
@@ -379,27 +384,44 @@ window.initOrbitMocks = function (deps) {
     const out = [];
     (entry.groups || []).forEach(group => {
       (group.items || []).forEach(set => {
-        if (set.kind !== 'sectional') return;
+        // Practice-shelf sets are candidates only when they say they are
+        // sectionals; everything else on that shelf is a topic drill.
+        if (set.kind !== 'sectional' && !set.shortSectional) return;
         // A sectional covers a whole exam section; a topic paper covers one
         // subtopic and already has its own chip on the Practice shelf. So only
         // pure-MCQ or pure-SA papers of a full section length (25+) are listed
         // here — 'mixed' sets and the 6-8 question topic papers stay on the
         // Practice shelf, where they are already grouped by topic.
-        const qtype = (set.sections || []).map(sec => sec.qtype).join(',');
-        // A mixed paper is a mixed block. The Indore VARC section is 40 MCQs
-        // followed by 5 typed para-jumbles, so excluding 'mixed' here would hide
-        // the most exam-faithful papers in the app from the Sectional tab.
-        if (qtype !== 'mcq' && qtype !== 'sa' && qtype !== 'mixed') return;
-        if ((set.questionCount || 0) < 25) return;
+        // A few full-section papers are deliberately short: the DI sectionals
+        // are two data sets of six, twelve questions in nineteen minutes, and
+        // they are sectionals in every sense except length. They declare
+        // `shortSectional: true` so they are listed here on that promise and
+        // not by clearing the length floor for every 12-question drill too.
+        if ((set.questionCount || 0) < 25 && !set.shortSectional) return;
         // A paper is filed under every block it actually contains, not under one
         // exact label. A mixed paper carries MCQs and typed answers, so it
         // belongs in both; without this it matched no block filter and was
         // counted on the tab but never shown.
+        //
+        // The old test joined the section types and demanded the result be
+        // exactly 'mcq', 'sa' or 'mixed'. The DI sectionals are one SA block
+        // followed by one MCQ block, so they joined to 'sa,mcq' and were
+        // silently dropped here — they were counted nowhere and reachable from
+        // nowhere. Build the list first, then judge it.
+        const qtype = (set.sections || []).map(sec => sec.qtype).join(',');
         const types = [];
-        (set.sections || []).forEach(sec => {
-          if (sec.qtype === 'mixed') { types.push('mcq', 'sa'); }
-          else types.push(sec.qtype);
-        });
+        if (set.shortSectional) {
+          // A short sectional has a block of its own on the tab — DI — and is
+          // filed there only. It is built from an SA block and an MCQ block, so
+          // the general rule below would list it three times over.
+          (set.blocks || ['di']).forEach(key => types.push(key));
+        } else {
+          (set.sections || []).forEach(sec => {
+            if (sec.qtype === 'mixed') { types.push('mcq', 'sa'); }
+            else if (sec.qtype === 'mcq' || sec.qtype === 'sa') types.push(sec.qtype);
+          });
+        }
+        if (!types.length) return;
         out.push({ set, group, block: qtype, types });
       });
     });
@@ -574,7 +596,12 @@ window.initOrbitMocks = function (deps) {
         practiceSets.forEach(({ set }) => {
           const pc = h('article', 'mx-card');
           const ptop = h('div', 'mx-card-top');
-          ptop.append(h('span', 'mx-badge mx-badge-drill', 'MCQ · ' + set.questionCount + ' questions'));
+          // A short sectional mixes both blocks, so it cannot be badged as one.
+          // Name what is inside it instead: 'SA+MCQ · 12 questions'.
+          const secTypes = (set.sections || []).map(sec => sec.qtype);
+          const hasBoth = secTypes.indexOf('sa') !== -1 && secTypes.indexOf('mcq') !== -1;
+          ptop.append(h('span', 'mx-badge mx-badge-drill',
+            (hasBoth ? 'SA+MCQ' : 'MCQ') + ' · ' + set.questionCount + ' questions'));
           const bestMcq = bestFor('practice:' + set.id);
           if (bestMcq) ptop.append(h('span', 'mx-best', 'Best ' + fmtScore(bestMcq.score) + '/' + fmtScore(bestMcq.maxScore)));
           pc.append(ptop);
@@ -583,7 +610,12 @@ window.initOrbitMocks = function (deps) {
           const m = h('div', 'mx-meta');
           m.append(h('span', '', set.questionCount + ' questions'));
           m.append(h('span', '', set.durationMin + ' min'));
-          m.append(h('span', '', '+' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative || 1)));
+          // Typed answers carry no penalty, so a mixed paper shows both rates
+          // rather than advertising a −1 that half its questions never charge.
+          m.append(h('span', '', hasBoth
+            ? 'MCQ +' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative || 1) +
+              ' · SA +' + fmtScore(set.correct || 4) + ' / 0'
+            : '+' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative || 1)));
           pc.append(m);
           if (set.note) pc.append(h('p', 'mx-sub', set.note));
           const actions = h('div', 'mx-row');
