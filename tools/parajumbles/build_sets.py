@@ -34,7 +34,7 @@ for _mod in ("sets_01_05", "sets_06_10"):
     _S.update(_load(_mod, HERE / ("%s.py" % _mod)).SETS)
 SETS = _S
 _W = {}
-for _mod in ("why_tokens", "why_tokens_06_10"):
+for _mod in ("why_tokens",):
     _W.update(_load(_mod, HERE / ("%s.py" % _mod)).WHY)
 WHY = _W
 

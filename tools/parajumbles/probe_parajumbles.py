@@ -184,7 +184,7 @@ for sid, st in SETS.items():
 # ------------------------------- the explanation must name its own lock
 print("6b. explanations name the declared lock")
 _W = {}
-for _mod in ("why_tokens", "why_tokens_06_10"):
+for _mod in ("why_tokens",):
     _W.update(_load(_mod, HERE / ("%s.py" % _mod)).WHY)
 WHY = _W
 for sid, st in SETS.items():
@@ -197,6 +197,106 @@ for sid, st in SETS.items():
         check(str(shown) in rendered,
               "set %d q%d explanation cites its lock sentence" % (sid, i),
               "lock shown as %d" % shown)
+
+# ---------------------------- every attribution in an explanation is real
+print("6bii. explanations attribute quotes to the right sentence")
+# The explanation is the answer key. If it says "'The next laboratory' in 2" then
+# that phrase must be in the sentence displayed as 2. This caught twelve stale
+# attributions left by rewriting the prose, which no reader would have spotted
+# until the key was already in a candidate's hands.
+def _render(t, p):
+    return re.sub(r"\{(\d)\}", lambda m: str(p.index(int(m.group(1))) + 1), t)
+
+misattributed = 0
+for sid, st in SETS.items():
+    for i, it in enumerate(st["items"], 1):
+        p = it["p"]
+        shown = {j + 1: it["correct"][p[j]] for j in range(4)}
+        text = _render(WHY[sid][i - 1], p)
+        for m in re.finditer(r"'([^']{8,140})'\s+in\s+(\d)", text):
+            phrase, num = m.group(1), int(m.group(2))
+            head = phrase.split(" ... ")[0].strip()
+            if head.lower() not in shown[num].lower():
+                misattributed += 1
+                print("   set %d q%d claims %d quotes %r" % (sid, i, num, head[:50]))
+check(misattributed == 0, "every quoted attribution matches its sentence",
+      "%d misattributed" % misattributed)
+
+# ---------------------------------------------- text hygiene
+print("6bi. text hygiene")
+# Building these files by string substitution introduced, twice, a sentence
+# wrapped in literal quotation marks. A candidate would read the quotes as part
+# of the sentence, so it is checked rather than trusted.
+for sid, st in SETS.items():
+    for i, it in enumerate(st["items"], 1):
+        for k, sent in enumerate(it["correct"]):
+            check(not (len(sent) > 2 and sent[0] == sent[-1] and sent[0] in "'\""),
+                  "set %d q%d s%d has no wrapping quotes" % (sid, i, k + 1), sent[:40])
+            check(sent == sent.strip(), "set %d q%d s%d has no stray spaces" % (sid, i, k + 1))
+            check("  " not in sent, "set %d q%d s%d has no double space" % (sid, i, k + 1))
+            check(sent.endswith((".", "?", "!")),
+                  "set %d q%d s%d ends in punctuation" % (sid, i, k + 1), sent[-30:])
+        check(len(set(it["correct"])) == 4,
+              "set %d q%d has no repeated sentence" % (sid, i))
+
+# ---------------------------------------- register: does this read like the paper?
+print("6c. register against the 2026 paper")
+# The five official items contain "This is why" zero times and "therefore" zero
+# times. They link sentences with content: "At the same time", "Despite",
+# "also", apposition, colon elaboration, bare juxtaposition. A bank that leans
+# on one connective formula reads as a mock even when every key is sound, so the
+# formula is capped rather than merely discouraged.
+CAP = {
+    "This is why": 12,
+    "therefore": 18,
+    "It is better described": 0,
+    "The reason is not": 0,
+    "is therefore": 8,
+}
+for phrase, cap in CAP.items():
+    n = sum((" ".join(it["correct"])).count(phrase)
+            for sid in SETS for it in SETS[sid]["items"])
+    check(n <= cap, "register: %r within cap" % phrase, "%d instances, cap %d" % (n, cap))
+
+# the paper's own linking devices should actually be present
+DEVICES = ("At the same time", "Despite", "also", "Hence", "Not because",
+           "Which is why", "So the", "That is")
+seen = {d: 0 for d in DEVICES}
+for sid in SETS:
+    for it in SETS[sid]["items"]:
+        for d in DEVICES:
+            seen[d] += " ".join(it["correct"]).count(d)
+check(sum(1 for v in seen.values() if v) >= 6,
+      "register: connects with the paper's devices", str(seen))
+
+# uneven sentence length. Four sentences of similar weight let a candidate find
+# the opener by shape alone, which the paper never allows.
+import statistics
+# Benchmarked on the paper rather than guessed: the five official items run to
+# per-sentence spreads of 47, 66, 84, 101 and 105 characters, median 84.
+spreads = []
+for sid in SETS:
+    for it in SETS[sid]["items"]:
+        L = [len(x) for x in it["correct"]]
+        spreads.append(max(L) - min(L))
+spreads.sort()
+med = spreads[len(spreads) // 2]
+# The paper gives 47, 66, 84, 101, 105: four of five at 47+, median 84. Matching
+# that shape is what matters -- most items carrying one distinctively short
+# sentence -- rather than matching the median exactly, since the paper's five
+# items are a small sample and one of them is unusually even.
+check(sum(1 for x in spreads if x >= 40) >= 75,
+      "register: most items carry a short sentence",
+      "%d of 100 at 40+" % sum(1 for x in spreads if x >= 40))
+check(med >= 45, "register: spread is at the paper's level",
+      "median %d, paper 84" % med)
+check(spreads[0] >= 18, "register: no item is flat",
+      "minimum spread %d" % spreads[0])
+# and a floor: the paper's shortest sentence is 63 characters. One-word verdicts
+# are a register the paper never uses, however tempting they are on the page.
+lens = [len(x) for sid in SETS for it in SETS[sid]["items"] for x in it["correct"]]
+check(min(lens) >= 50, "register: no sentence is clipped to a fragment",
+      "shortest sentence %d characters" % min(lens))
 
 # -------------------------------------------------- originality vs. src bank
 print("7. originality against the shipped bank")
@@ -220,16 +320,31 @@ for sid, st in SETS.items():
               "%d shingles: %s" % (len(overlap), list(overlap)[:1]))
 
 # ---------------------------------------------------------- answer length
-print("8. option-length neutrality")
+print("8. no length tell positioning the opener")
 # With no options printed there is nothing to exploit by length, but the
-# sentences themselves should still be of comparable weight, or the odd short
-# one gives the opener away.
-for sid, st in SETS.items():
-    for i, it in enumerate(st["items"], 1):
-        lens = [len(s) for s in it["correct"]]
-        check(max(lens) / min(lens) < 2.6,
-              "set %d q%d sentence lengths balanced" % (sid, i),
-              "%s ratio %.2f" % (sorted(lens), max(lens) / min(lens)))
+# sentence carrying the opener must not be identifiable by shape. Two different
+# properties are tested, and they pull in opposite directions, which is the
+# point: enough spread that the text reads like the paper (6c), and no item in
+# which the opening sentence is the obvious outlier.
+outlier = 0
+for sid in SETS:
+    for i, it in enumerate(SETS[sid]["items"], 1):
+        lens = [len(x) for x in it["correct"]]
+        if lens[0] == max(lens) and lens[0] > max(lens[1:]) + 12:
+            outlier += 1
+        if lens[0] == min(lens) and lens[0] < min(lens[1:]) - 12:
+            outlier += 1
+check(outlier <= 10,
+      "opening sentence is not the length outlier", "%d of 100" % outlier)
+
+# and no item may be so lopsided that one sentence is over four times another
+lopsided = 0
+for sid in SETS:
+    for i, it in enumerate(SETS[sid]["items"], 1):
+        lens = [len(x) for x in it["correct"]]
+        if max(lens) > 4.0 * min(lens):
+            lopsided += 1
+check(lopsided <= 8, "no item is lopsided", "%d of 100" % lopsided)
 
 # ------------------------------------------------------------------ result
 print()
