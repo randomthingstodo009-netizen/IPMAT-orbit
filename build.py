@@ -232,6 +232,7 @@ def build():
         '/*__VARC_FILL_BLANKS_2__*/': 'src/varc-fill-blanks-2.js',
         '/*__VARC_CLOZE__*/': 'src/varc-cloze.js',
         '/*__DI_SECTIONALS__*/': 'src/di-sectionals.js',
+        '/*__LR_SETS__*/': 'src/lr-sets.js',
         '/*__CONTENT__*/': 'src/content.js',
         '/*__MOCKS__*/': 'src/mocks.js',
         '/*__DAILY_DATA__*/': 'src/daily-varc-data.js',
