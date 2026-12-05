@@ -133,8 +133,12 @@ async function main() {
     group && group.items.every(s => s.sections[0].questionIds.length === 20));
   check('each set is keyed +4/-1, as the 2026 MCQ block is',
     group && group.items.every(s => s.correct === 4 && s.negative === 1));
-  check('each set is labelled a sectional',
-    group && group.items.every(s => s.kind === 'sectional'));
+  // These are practice sets, not sectionals: a sectional mock is a whole exam
+  // section (45 questions for VARC), and a 20-question topic drill is not one.
+  // The Sectional tab reads `kind`, so a 'sectional' here would list all ten
+  // sets there as well as here.
+  check('the sets are practice, so they stay out of the Sectional tab',
+    group && group.items.every(s => s.kind === 'practice'));
   check('every set names its topic in the title',
     group && group.items.every(s => /Critical Reasoning/.test(s.title)));
 

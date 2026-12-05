@@ -75312,7 +75312,7 @@ window.ORBIT_MOCK_DATA = {
           "items": [
             {
               "id": "topic-qa-arith-pct-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Percentages — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -75371,7 +75371,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-pct-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Percentages — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -75430,7 +75430,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-pl-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Profit & Loss — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -75489,7 +75489,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-pl-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Profit & Loss — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -75548,7 +75548,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-int-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Simple & Compound Interest — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -75607,7 +75607,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-int-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Simple & Compound Interest — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -75666,7 +75666,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-tsd-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Speed, Time & Distance — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -75725,7 +75725,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-tsd-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Speed, Time & Distance — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -75784,7 +75784,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-tw-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Time & Work — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -75843,7 +75843,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-tw-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Time & Work — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -75902,7 +75902,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-ama-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Averages, Mixtures & Alligations — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -75961,7 +75961,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-ama-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Averages, Mixtures & Alligations — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -76020,7 +76020,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-rpv-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Ratio, Proportion & Variation — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -76079,7 +76079,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-rpv-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Ratio, Proportion & Variation — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -76138,7 +76138,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Arithmetic Master Mock 1",
               "subject": "QA",
               "category": "QA",
@@ -76197,7 +76197,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-arith-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Arithmetic Master Mock 2",
               "subject": "QA",
               "category": "QA",
@@ -76293,7 +76293,7 @@ window.ORBIT_MOCK_DATA = {
           "items": [
             {
               "id": "topic-qa-algebra-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Algebra Advanced Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -76352,7 +76352,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-master-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Algebra Master Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -76411,7 +76411,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-lin-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Linear Equations & Systems — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -76470,7 +76470,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-lin-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Linear Equations & Systems — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -76529,7 +76529,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-quad-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Quadratics & Polynomials — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -76588,7 +76588,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-quad-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Quadratics & Polynomials — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -76647,7 +76647,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-ineq-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Inequalities & Modulus — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -76706,7 +76706,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-ineq-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Inequalities & Modulus — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -76765,7 +76765,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-log-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Logs, Surds & Indices — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -76824,7 +76824,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-log-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Logs, Surds & Indices — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -76883,7 +76883,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-seq-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Sequences & Series — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -76942,7 +76942,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-seq-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Sequences & Series — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -77001,7 +77001,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-fun-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Functions & Extrema — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -77060,7 +77060,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-fun-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Functions & Extrema — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -77119,7 +77119,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-algebra-master-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Algebra Master Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -77215,7 +77215,7 @@ window.ORBIT_MOCK_DATA = {
           "items": [
             {
               "id": "topic-qa-geo-tri-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Triangles & Similarity — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -77274,7 +77274,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-tri-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Triangles & Similarity — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -77333,7 +77333,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-cir-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Circles & Tangency — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -77392,7 +77392,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-cir-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Circles & Tangency — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -77451,7 +77451,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-poly-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Quadrilaterals & Polygons — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -77510,7 +77510,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-poly-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Quadrilaterals & Polygons — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -77569,7 +77569,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-coord-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Coordinate Geometry — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -77628,7 +77628,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-coord-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Coordinate Geometry — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -77687,7 +77687,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-m2-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "2D Mensuration — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -77746,7 +77746,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-m2-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "2D Mensuration — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -77805,7 +77805,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-m3-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "3D Mensuration — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -77864,7 +77864,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-m3-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "3D Mensuration — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -77923,7 +77923,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-trig-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Trigonometry & Heights — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -77982,7 +77982,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-trig-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Trigonometry & Heights — Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -78041,7 +78041,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-master-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Geometry Master Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -78100,7 +78100,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-geo-master-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Geometry Master Mock 02",
               "subject": "QA",
               "category": "QA",
@@ -78196,7 +78196,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-ns-fac",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Factors & Divisors — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -78250,7 +78250,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-ns-rem",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Remainders & Modular Arithmetic — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -78304,7 +78304,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-ns-lcm",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "LCM, HCF & Divisibility — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -78358,7 +78358,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-ns-dig",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Digits, Bases & Positional Counting — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -78412,7 +78412,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-ns-set",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Sets, Venn Diagrams & Counting — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -78466,7 +78466,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-ns-prime",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Primes, Primality & Powers — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -78557,7 +78557,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-mm-prob",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Probability & Counting Outcomes — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -78611,7 +78611,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-mm-perm",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Permutations & Combinations — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -78665,7 +78665,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-mm-stat",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Averages, Mean-Median-Mode & Dispersion — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -78719,7 +78719,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-mm-mat",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Matrices & Determinants — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -78773,7 +78773,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-mm-fun",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Functions, Logs & Series — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -78827,7 +78827,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-qa-mm-hyb",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Multi-Topic Hybrids — Mock 01",
               "subject": "QA",
               "category": "QA",
@@ -79260,7 +79260,7 @@ window.ORBIT_MOCK_DATA = {
           "items": [
             {
               "id": "cr-set-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Critical Reasoning — Set 1: Evidence and inference",
               "subject": "VARC",
               "category": "VARC",
@@ -79308,7 +79308,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "cr-set-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Critical Reasoning — Set 2: Causal claims and rival causes",
               "subject": "VARC",
               "category": "VARC",
@@ -79356,7 +79356,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "cr-set-03",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Critical Reasoning — Set 3: Numbers, samples and scope",
               "subject": "VARC",
               "category": "VARC",
@@ -79404,7 +79404,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "cr-set-04",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Critical Reasoning — Set 4: Policy, incentives and institutions",
               "subject": "VARC",
               "category": "VARC",
@@ -79452,7 +79452,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "cr-set-05",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Critical Reasoning — Set 5: Principles, paradoxes and parallel reasoning",
               "subject": "VARC",
               "category": "VARC",
@@ -79500,7 +79500,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "cr-set-06",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Critical Reasoning — Set 6: Explanation and paradox",
               "subject": "VARC",
               "category": "VARC",
@@ -79548,7 +79548,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "cr-set-07",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Critical Reasoning — Set 7: Assumption and necessary conditions",
               "subject": "VARC",
               "category": "VARC",
@@ -79596,7 +79596,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "cr-set-08",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Critical Reasoning — Set 8: Argument structure and method",
               "subject": "VARC",
               "category": "VARC",
@@ -79644,7 +79644,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "cr-set-09",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Critical Reasoning — Set 9: Evaluating evidence",
               "subject": "VARC",
               "category": "VARC",
@@ -79692,7 +79692,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "cr-set-10",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Critical Reasoning — Set 10: Mixed paper",
               "subject": "VARC",
               "category": "VARC",
@@ -79746,7 +79746,7 @@ window.ORBIT_MOCK_DATA = {
           "items": [
             {
               "id": "pj-set-01",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Para Jumbles — Set 1: Science and evidence",
               "subject": "VARC",
               "category": "VARC",
@@ -79784,7 +79784,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "pj-set-02",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Para Jumbles — Set 2: Economics and incentives",
               "subject": "VARC",
               "category": "VARC",
@@ -79822,7 +79822,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "pj-set-03",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Para Jumbles — Set 3: Language and meaning",
               "subject": "VARC",
               "category": "VARC",
@@ -79860,7 +79860,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "pj-set-04",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Para Jumbles — Set 4: Technology and society",
               "subject": "VARC",
               "category": "VARC",
@@ -79898,7 +79898,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "pj-set-05",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Para Jumbles — Set 5: History and institutions",
               "subject": "VARC",
               "category": "VARC",
@@ -79936,7 +79936,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "pj-set-06",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Para Jumbles — Set 6: Cities and space",
               "subject": "VARC",
               "category": "VARC",
@@ -79974,7 +79974,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "pj-set-07",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Para Jumbles — Set 7: Medicine and evidence",
               "subject": "VARC",
               "category": "VARC",
@@ -80012,7 +80012,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "pj-set-08",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Para Jumbles — Set 8: Law and responsibility",
               "subject": "VARC",
               "category": "VARC",
@@ -80050,7 +80050,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "pj-set-09",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Para Jumbles — Set 9: Ecology and the commons",
               "subject": "VARC",
               "category": "VARC",
@@ -80088,7 +80088,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "pj-set-10",
-              "kind": "sectional",
+              "kind": "practice",
               "title": "Para Jumbles — Set 10: Schooling and learning",
               "subject": "VARC",
               "category": "VARC",
@@ -80163,7 +80163,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-varc-rc-maple",
-              "kind": "sectional",
+              "kind": "practice",
               "stream": "VARC",
               "title": "Reading Comprehension: Households & Aggregates",
               "subtitle": "Argumentative prose - locating claims, attitude and the effect of a counter-argument",
@@ -80199,7 +80199,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-varc-rc-anchor",
-              "kind": "sectional",
+              "kind": "practice",
               "stream": "VARC",
               "title": "Reading Comprehension: Evidence & Frameworks",
               "subtitle": "Analytical prose - thesis, objection, concession and the final position",
@@ -80272,7 +80272,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-varc-gram-syntax",
-              "kind": "sectional",
+              "kind": "practice",
               "stream": "VARC",
               "title": "Grammar & Usage: Agreement, Modifiers & Subjunctive",
               "subtitle": "Subject-verb agreement, dangling modifiers, punctuation and the subjunctive",
@@ -80347,7 +80347,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-varc-vocab-context",
-              "kind": "sectional",
+              "kind": "practice",
               "stream": "VARC",
               "title": "Vocabulary & Idioms in Context",
               "subtitle": "Antonyms, context-completion and idioms whose meaning is not literal",
@@ -80421,7 +80421,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-varc-logic-jumble",
-              "kind": "sectional",
+              "kind": "practice",
               "stream": "VARC",
               "title": "Para-jumbles & Sentence Ordering",
               "subtitle": "Cohesion, reference words and the hinge sentences that fix an order",
@@ -80457,7 +80457,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-varc-logic-cr",
-              "kind": "sectional",
+              "kind": "practice",
               "stream": "VARC",
               "title": "Critical Reasoning & Assumption",
               "subtitle": "Causal claims, selection effects, reverse causation and conditional logic",
@@ -80539,7 +80539,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-lrdi-di-revenue",
-              "kind": "sectional",
+              "kind": "practice",
               "stream": "LRDI",
               "title": "Data Interpretation: Branch Revenue",
               "subtitle": "Row and column totals, percentage share, growth and margin",
@@ -80614,7 +80614,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-lrdi-lin-row",
-              "kind": "sectional",
+              "kind": "practice",
               "stream": "LRDI",
               "title": "Linear Arrangements",
               "subtitle": "A seven-seat row with fixed ends, a consecutive pair and a relative ban",
@@ -80652,7 +80652,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-lrdi-circ-ring",
-              "kind": "sectional",
+              "kind": "practice",
               "stream": "LRDI",
               "title": "Circular Arrangements",
               "subtitle": "Six seats around a table, opposition and direction-dependent neighbours",
@@ -80727,7 +80727,7 @@ window.ORBIT_MOCK_DATA = {
             },
             {
               "id": "topic-lrdi-rank-floor",
-              "kind": "sectional",
+              "kind": "practice",
               "stream": "LRDI",
               "title": "Floors, Ranking & Scheduling",
               "subtitle": "A six-floor building and a five-day schedule in one set",
