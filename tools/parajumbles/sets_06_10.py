@@ -277,11 +277,13 @@ SETS[7] = dict(
             correct=[
                 "A side effect gets counted only if someone notices it, and noticing "
                 "is unevenly distributed.",
-                "A symptom a patient cannot name is unlikely to reach a form, so the "
+                "A symptom a patient cannot name is unlikely to reach a form, and the "
                 "record stays quieter than the experience.",
-                "The record stays much quieter than the experience it describes.",
-                "Absence from the leaflet is evidence about the surveillance, not "
-                "about the drug.",
+                "The quiet is then read as safety, and the leaflet ends up reporting "
+                "what the surveillance apparatus was able to see rather than what "
+                "happened.",
+                "Absence from the leaflet is evidence about the noticing, not about "
+                "the drug.",
             ],
             p=[2, 1, 0, 3],
             why="'A symptom a patient cannot name' in {1} explains the uneven "
@@ -290,8 +292,8 @@ SETS[7] = dict(
         ),
         dict(
             correct=[
-                "Medical evidence is graded by study design, and the grading assumes "
-                "that a better design answers a more useful question.",
+                "Medical evidence is also graded by study design, and the grading "
+                "assumes that a better design answers a more useful question.",
                 "A large trial of the wrong outcome answers that outcome precisely "
                 "and the patient's question not at all.",
                 "A guideline can be well evidenced and still guide badly, because the "
@@ -323,13 +325,14 @@ SETS[7] = dict(
         ),
         dict(
             correct=[
-                "A hospital is judged on waiting times, and the wait is partly "
-                "produced by the judgement.",
-                "A patient admitted quickly leaves the queue, so the measured wait "
-                "belongs to those who were not admitted.",
-                "The number describes the queue, and the queue is a decision.",
-                "The number describes the queue, not the care. The queue is a "
-                "decision.",
+                "A hospital judged on waiting times can shorten them by admitting "
+                "patients sooner, and the admission is a real change in the number.",
+                "It is not a change in the care that follows admission, and nobody "
+                "has behaved dishonestly.",
+                "The queue is now measured among the patients who were never "
+                "admitted, and their wait is the one that disappears from the return.",
+                "Every measure improves by narrowing what it counts, and the "
+                "narrowing goes unreported.",
             ],
             p=[3, 2, 1, 0],
             why="'A patient admitted quickly leaves the queue' in {1} explains how "
@@ -400,8 +403,8 @@ SETS[8] = dict(
                 "Twelve people who do not know the precedent can acquit where it "
                 "points to conviction, and the acquittal cannot be appealed.",
                 "Neither jury is being perverse, and the law has no answer to that.",
-                "The unpredictability is the price of the check, and reformers who "
-                "want both are asking for two things that cancel.",
+                "Despite the unpredictability, the check is the point, and reformers "
+                "who want both are asking for two things that cancel.",
             ],
             p=[1, 2, 3, 0],
             why="'Twelve people who do not know the precedent' in {1} is the second "
@@ -428,11 +431,12 @@ SETS[8] = dict(
             correct=[
                 "A victim's testimony is evidence about an event and about the person "
                 "giving it, and the two cannot be separated at trial.",
-                "The court is asked to believe the account and to assess the witness, "
-                "and the second task contaminates the first.",
-                "The second task contaminates the first, and procedure knows it.",
-                "The scepticism protecting the accused is the same scepticism that "
-                "makes reporting costly.",
+                "The court must believe the account and assess the witness, and the "
+                "second task contaminates the first.",
+                "Procedure knows this, which is why the corroboration requirement "
+                "exists.",
+                "The requirement protects the accused and also discourages the "
+                "report, and no arrangement avoids both costs.",
             ],
             p=[3, 0, 2, 1],
             why="'The court is asked to believe the account' in {1} works out the "
@@ -476,12 +480,12 @@ SETS[8] = dict(
             correct=[
                 "A right to silence is defended as a protection of the innocent, and "
                 "it protects the guilty at least as well.",
-                "That is not an objection, because a protection which could be aimed "
-                "is not a protection.",
-                "The counting is deliberate, and improving the ratio would end the "
-                "right.",
-                "The counting is deliberate, and a proposal to improve the ratio is a "
-                "proposal to abolish the right.",
+                "That is not an objection. A protection that could be aimed is not a "
+                "protection.",
+                "The cost is accepted deliberately, and any proposal to improve the "
+                "ratio is a proposal to abolish the right the ratio measures.",
+                "Reformers propose the improvement anyway, and they call it a "
+                "technical fix.",
             ],
             p=[2, 1, 3, 0],
             why="'That is not an objection' in {1} answers the concession {0} has "
@@ -532,7 +536,8 @@ SETS[9] = dict(
                 "concedes the argument it is trying to win.",
                 "A price low enough to be politically possible is low enough to "
                 "change very little, which is why it was adopted.",
-                "That is why the instrument was adopted, and why it does so little.",
+                "The weakness is structural, and no better intention would have "
+                "removed it.",
                 "The serious question concerns what the revenue can do, not how high "
                 "the price is.",
             ],
@@ -592,8 +597,8 @@ SETS[9] = dict(
             correct=[
                 "Recycling is presented as a solution to consumption. It works better "
                 "as a way of making consumption comfortable.",
-                "The energy saved by reusing a material is real, and smaller than the "
-                "energy spent producing it in the first place.",
+                "At the same time the energy saved by reusing a material is real, and "
+                "smaller than the energy spent producing it in the first place.",
                 "The recycling rate can rise while total material use rises faster, "
                 "without anyone behaving dishonestly.",
                 "The number was never a measurement of the thing it was taken to "
@@ -625,9 +630,9 @@ SETS[9] = dict(
                 "withdrawal nobody dates.",
                 "A population that falls below the number needed to find a mate has "
                 "already ended, however many individuals remain.",
-                "It has already ended, however many individuals are still counted.",
                 "The record is a record of sightings, and the event it dates is "
-                "invisible to it.",
+                "invisible to the instrument that dates it.",
+                "The species is listed as extant while anyone still sees one.",
             ],
             p=[3, 2, 0, 1],
             why="'A population that falls below' in {1} defines the withdrawal {0} "
@@ -679,9 +684,12 @@ SETS[10] = dict(
                 "A mark is read as a measure of ability. It is a measure of "
                 "performance on one afternoon.",
                 "The two correlate, which is why the shortcut is defensible, and they "
-                "are not the same, which is why it fails at the tails.",
-                "The instrument cannot tell the two cases apart, and does not try.",
-                "The instrument is the examination, and it cannot tell the two apart.",
+                "are not the same, which is why the shortcut fails at the tails where "
+                "the difference is largest.",
+                "The examination cannot tell the two cases apart, and nothing in its "
+                "design asks it to.",
+                "What it reports is a rank, and a rank is a fact about the cohort "
+                "rather than about the candidate.",
             ],
             p=[0, 2, 1, 3],
             why="'The two correlate' in {1} counts the pair {0} has separated. {2} is "
@@ -773,10 +781,11 @@ SETS[10] = dict(
                 "Class size is debated as a number and experienced as attention, and "
                 "attention does not scale like a room.",
                 "Two more students mean two more seats and a great deal more marking, "
-                "and the marking is not in the budget.",
-                "The marking is the part of the cost that is not in the budget.",
-                "What matters is the hardest thing to count. Counting is the one "
-                "thing the debate can do.",
+                "and the marking is the cost that does not appear in the budget line.",
+                "The cost that lands on the teacher is the one nobody puts in a "
+                "ratio.",
+                "So the debate measures the room, and the room is the part of the "
+                "problem a budget can fix.",
             ],
             p=[3, 1, 0, 2],
             why="'Two more students' in {1} works out the attention {0} has "
