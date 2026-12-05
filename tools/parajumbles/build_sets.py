@@ -29,10 +29,16 @@ def _load(name, path):
     return mod
 
 
-SETS = _load("sets_01_05", HERE / "sets_01_05.py").SETS
-WHY = _load("why_tokens", HERE / "why_tokens.py").WHY
+_S = {}
+for _mod in ("sets_01_05", "sets_06_10"):
+    _S.update(_load(_mod, HERE / ("%s.py" % _mod)).SETS)
+SETS = _S
+_W = {}
+for _mod in ("why_tokens", "why_tokens_06_10"):
+    _W.update(_load(_mod, HERE / ("%s.py" % _mod)).WHY)
+WHY = _W
 
-HEADER = """IPMAT INDORE — PARAGRAPH JUMBLES — SET {sid} OF 5
+HEADER = """IPMAT INDORE — PARAGRAPH JUMBLES — SET {sid} OF 10
 {topic}
 {subtitle}
 
@@ -118,7 +124,7 @@ def main():
     # one combined file, for uploading as a single document
     combined = []
     combined.append("IPMAT INDORE — PARAGRAPH JUMBLES")
-    combined.append("Five sets of ten, 50 questions, with keys and explanations")
+    combined.append("Ten sets of ten, 100 questions, with keys and explanations")
     combined.append("")
     combined.append("Format: type the four-digit order. No options are given, as on")
     combined.append("IPMAT Indore 2026 Q86-Q90.")

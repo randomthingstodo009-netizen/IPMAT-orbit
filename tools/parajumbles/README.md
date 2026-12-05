@@ -62,8 +62,8 @@ between an Indore jumble and a school-level one.
 
 ## What was authored
 
-Five sets of ten, `tools/parajumbles/sets_01_05.py`, built by
-`build_sets.py` into `output/`.
+Ten sets of ten, `tools/parajumbles/sets_01_05.py` and `sets_06_10.py`, built
+by `build_sets.py` into `output/`.
 
 | Set | Theme | Focus |
 |---|---|---|
@@ -72,6 +72,14 @@ Five sets of ten, `tools/parajumbles/sets_01_05.py`, built by
 | 3 | Language and meaning | dictionaries, translation, jargon, euphemism, dialect |
 | 4 | Technology and society | automation, algorithms, privacy, encryption, infrastructure |
 | 5 | History and institutions | archives, constitutions, bureaucracy, monuments, census |
+| 6 | Cities and space | rent as access, zoning, commuting, public space, road design |
+| 7 | Medicine and evidence | screening, placebo, antibiotics, diagnosis, outcome measures |
+| 8 | Law and responsibility | confession, deterrence, corporate intent, juries, precedent |
+| 9 | Ecology and the commons | carbon price, reserves, invasive species, flooding, extinction |
+| 10 | Schooling and learning | marks, syllabus, textbooks, class size, league tables |
+
+Themes in 6–10 are deliberately disjoint from 1–5 and from the shipped RC
+banks, so no candidate meets the same argument twice.
 
 Design rules, all enforced by `probe_parajumbles.py`:
 
@@ -94,12 +102,60 @@ Design rules, all enforced by `probe_parajumbles.py`:
 ## Files
 
 ```
-sets_01_05.py        authoring record: 5 sets x 10 items, correct order + permutation
-why_tokens.py        explanations, written against correct order with {n} tokens
-build_sets.py        renders output/PARAGRAPH_JUMBLES_SET_0N.txt + the combined file
-keys.json            machine-readable key sheet (set -> 10 keys)
-probe_parajumbles.py independent checks: key round-trip, locks, openers, overlap
-output/              the five sets, the combined document, generated — do not edit
+sets_01_05.py         authoring record, sets 1-5: correct order + permutation
+sets_06_10.py         authoring record, sets 6-10
+why_tokens.py         explanations for sets 1-5, {n} tokens against correct order
+why_tokens_06_10.py   explanations for sets 6-10
+locks.py              the declared mandatory adjacency in each of the 100 items
+rebalance.py          assigns only p: 100 slots from 23 usable orders
+build_sets.py         renders output/PARAGRAPH_JUMBLES_SET_0N.txt + the combined file
+keys.json             machine-readable key sheet (set -> 10 keys)
+probe_parajumbles.py  independent checks: key round-trip, locks, openers, overlap
+output/               the ten sets, the combined document, generated — do not edit
 ```
 
+## The 2026 items as a difficulty benchmark
+
+A set is at level only if a strong candidate cannot finish it by topic feel.
+The check that matters is whether the four sentences contain at least one
+adjacency that is *forced* — one sentence whose subject cannot be identified
+without the sentence before it. `locks.py` records that pair for every item and
+the probe rejects the item if the anchor also occurs earlier or if the opening
+sentence opens on a back-reference. A paragraph where every sentence could
+begin anywhere is a school exercise however hard its vocabulary, and none of
+the hundred here would pass that test.
+
 `output/` is generated. Edit the authoring files and re-run `build_sets.py`.
+
+## Where the ten sets are published
+
+`English` is owned by another account and the connected Drive is read-only
+across all 26 folders in that tree (`canAddChildren: false` on every one,
+including the top-level "Medium Level"). Uploading into `English`, or into any
+subfolder of it, is refused with a 403 on the parent.
+
+The sets are therefore published in the connected account's own Drive:
+
+    Para Jumbles — IPMAT Indore Sets (10 x 10)
+    https://drive.google.com/drive/folders/1Y--5wYWkrv487Mpq0mZkuaqOx4BL3UAZ
+
+Twelve documents:
+
+| Document | id |
+|---|---|
+| How Indore asks a para jumble — format analysis (read first) | `1EdIN51nJVw5USIpRMHigLcQGkmWCaRRiK9DiX0aU-80` |
+| Paragraph Jumbles — All 10 Sets (100 questions, with keys) | `15XrbTqC7ntCH6hKIqj3KlwrUAgFXNtHtA78pzxm3t6Y` |
+| Set 1 — Science and evidence | `1xMpQhw_G3zG3Jz_XQBxug-gYL1eswYKTeCLyjt4zsN8` |
+| Set 2 — Economics and incentives | `1H3K1rVfTo7HJv5NrUGiqbQdcK-xec2_7-Eapq4Ytu8U` |
+| Set 3 — Language and meaning | `1rcaUhcy_TlMtXDadGUlTT06wwYEYKIovlhsbhsEGHXw` |
+| Set 4 — Technology and society | `1jao1UtAUW6vDrCEJ09RYViYbEqFl_x69bEvkREvd6oA` |
+| Set 5 — History and institutions | `1hmzzMz6JB5J79RGv6W3v7Axtl_5g5XwwZhJ1ptCsr5o` |
+| Set 6 — Cities and space | `1cgGD9_Simgu5XszcRsH1XGgbIGxi47hH08TcbyWDCKE` |
+| Set 7 — Medicine and evidence | `1H9Zq0uR2B5MhL4pqB47badr4rKxSYchg47U6DvrgW8Y` |
+| Set 8 — Law and responsibility | `1z_8tRYC5ViISrBGtd3mgkcM-1RqHzASiYM4pnOcVDDQ` |
+| Set 9 — Ecology and the commons | `1-UqqTz1ranljI9xkeHsFsfBJnw67UphDFZ_g9lD9o-c` |
+| Set 10 — Schooling and learning | `16fOYg_FaD18I3BgqazOJdiFRXMwzaurxmVJV2zSVKaU` |
+
+To move them into `English`, either grant the connection write access there, or
+open the folder above and drag the twelve files into `English` — they are
+already Google Docs, so nothing needs converting.
