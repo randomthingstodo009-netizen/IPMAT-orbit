@@ -6,7 +6,9 @@
  * reason -- which is exactly how the LR sectionals once "passed" while being
  * invisible on the Sectional tab.
  */
-const { JSDOM } = require('/tmp/np/node_modules/jsdom');
+// jsdom is a dev-only dependency the workflow installs; resolve it the way
+// every other probe in tools/ does, from the repo root.
+const { JSDOM } = require('jsdom');
 const fs = require('fs');
 const path = require('path');
 
