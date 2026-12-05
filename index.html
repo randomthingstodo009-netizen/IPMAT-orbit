@@ -87369,6 +87369,20 @@ window.ORBIT_CONFIG = {
     "The usual remedy is to record more. Write down the corridor conversation, minute the objection, log the reason for the delay. This is not useless, but it misunderstands what was lost, because what made the corridor conversation informative was not its content. It was that the participants knew which parts of it mattered, and that knowledge is the thing that walks out of the building when they do. A minute can record that an objection was raised. It cannot record that the objection was unserious, which is what everyone in the room understood without saying." +
     "Institutions therefore face a choice they rarely make explicitly. They can arrange themselves so that the people who carry the unwritten knowledge are still present when the decisions that depend on it are made — which means valuing continuity over rotation, and is expensive and unfashionable. Or they can accept that their records will be read, eventually, by people who cannot tell the difference between a complete account and a true one, and that this is the price of a system in which anyone can be replaced. Most choose the second and describe it as resilience, and the description is accurate in a narrow sense: the system survives the loss of any individual. What it does not survive is the loss of the last person who knew what the file was not saying.";
 
+  var PASSAGE_S =
+    "Displacement is usually imagined as a wall: a technology arrives, a job ends, and the person holding it is somewhere else by the following year. The image is vivid and almost entirely wrong. What actually happens is slower and harder to see. The task is not taken; it is quietly reassigned, and the person keeps the title while the content drains out of it. Job titles are remarkably durable objects. They survive reorganisations, restructurings and the wholesale replacement of the machinery underneath them, and they survive precisely because nobody is required to announce that the work has changed." +
+    "Consider what a role consists of. It is a bundle of tasks, some of which require judgement and some of which require only attention. Automation rarely removes the bundle. It removes the tasks that are easiest to specify, and those are, by construction, the ones that needed the least judgement. What remains is a residue: the difficult cases, the exceptions, the situations nobody had thought to write a rule for." +
+    "That residue sounds like the interesting part, and for a while it is. The remaining cases are, after all, the ones that reward experience. The trouble is that the residue is not a training ground, and it cannot be made into one by describing it as one. A junior role is valuable because it contains a large volume of routine work through which a person acquires the pattern recognition that makes the difficult cases legible. Remove the routine and you have not promoted anyone. You have given them the exceptions without the background that would let them read the exceptions, and you have removed the very cases from which the background was built." +
+    "Three things follow that are rarely said together. The first is that measured productivity rises, and the rise is genuine, because the tasks that were automated were the ones that consumed time without requiring skill. The second is that the apprenticeship function of the role has been destroyed without anyone deciding to destroy it, since no line item in any budget ever carried it. The third is that the destruction is invisible for about a decade, because the people who can still read the exceptions are still employed." +
+    "By the time the shortage appears it looks like a failure of the young. Employers report that candidates cannot handle difficult cases, which is true and is the predictable result of having removed every case that was not difficult. The blame settles on a cohort that was never given the routine work, and it settles there because that is where the evidence appears. The decision that produced the shortage was made a decade earlier, by people who were solving a scheduling problem, and it did not look like a decision about who would be able to think in fifteen years.";
+
+  var PASSAGE_T =
+    "Prediction is now cheap enough to be attached to almost any decision, and the attachment is usually described as assistance. A model estimates a probability; a person reads the estimate and decides. The arrangement sounds like an improvement in information, and the question worth asking is what happens to the person's judgement over time when a number arrives before it." +
+    "The first effect is well documented and modest: people defer to a confident number, particularly when it agrees with what they already suspected. That this is modest is often taken as reassurance, and it should not be. The second effect is less discussed and more consequential. A judgement that is never exercised is not preserved at its previous standard. It decays, and it decays fastest in exactly the cases where it matters most, because those are the cases where the model is least reliable and the human is therefore most needed, and because those are also the cases that arrive too rarely to keep anyone in practice." +
+    "This produces an asymmetry that no amount of accuracy in the model can remove. The better the model is on average, the more the human is inclined to accept it, and the more the human's own judgement atrophies in the cases where the average does not apply. Improving the model makes the arrangement more productive and simultaneously more fragile, because it moves the boundary at which the human is required further into the region where the human is least practised and least able to tell that they have become so." +
+    "There is an obvious objection, and it is the strongest one available: a human who is told the model's confidence, and told when the model is uncertain, can be vigilant precisely then. This is true in principle and difficult in practice, because the signal is itself a prediction. A model that knows it is uncertain is still estimating its own uncertainty with the same machinery that produced the estimate. Where it is most wrong about the world, it may also be most confident, and the human is then given a reassuring number at the exact moment when a warning was needed and would have been acted on." +
+    "What follows is uncomfortable for everyone involved. The value of a human in such a system is not that they check the model, since checking requires the very judgement that the arrangement erodes. It is that they can recognise a situation the model was never built for, which is a different capacity from checking and one that no interface can supply. Preserving it costs something that does not appear in any evaluation of the model: the deliberate maintenance of decisions made without assistance, in the cases where assistance is least necessary, so that the capacity exists in the cases where it is not.";
+
   var BANK = {};
 
   /* ---------------- Passage K ---------------- */
@@ -88391,6 +88405,258 @@ window.ORBIT_CONFIG = {
     passage: PASSAGE_R
   };
 
+  BANK["rca5-a1"] = {
+    id: "rca5-a1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is chiefly concerned with",
+    options: [
+      "how automation removes the routine work through which a role's judgement was built",
+      "the pace at which automation has replaced particular job titles in recent decades",
+      "the failure of employers to train young people in the skills they say they need",
+      "the difficulty of measuring productivity in roles that involve professional judgement"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The essay's subject is the destruction of an apprenticeship function that nobody ever budgeted for. The role survives; the training it used to provide does not." + "\n" +
+      "Step-by-Step Solution: The wall image is rejected; the bundle of tasks is examined; the routine work turns out to be what built the capacity to read exceptions; and the loss appears a decade later as a shortage blamed on the young." + "\n" +
+      "Exam Trap: The pace of displacement is discussed in order to reject the usual image of it, not as the subject. Employer complaint is the symptom described in the final paragraph, and productivity measurement is a consequence the passage notes rather than examines.",
+    evidence: "you have removed the very cases from which the background was built",
+    passage: PASSAGE_S
+  };
+
+  BANK["rca5-a2"] = {
+    id: "rca5-a2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The claim that a job title survives while 'the content drains out of it' implies that",
+    options: [
+      "a role's substance can vanish with nobody announcing the change",
+      "the people holding such roles are aware of the change and quietly conceal it",
+      "job titles are the most reliable indicator of what work an organisation does",
+      "automation affects the tasks a role contains but never the role itself in name"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The sentence's point is about durability and silence together: titles survive reorganisations, 'and they survive precisely because nobody is required to announce that the work has changed'." + "\n" +
+      "Step-by-Step Solution: If the title persists and the content changes, then the visible marker of the role is no longer evidence about the work. Nothing in the process requires an announcement, which is why the change goes unremarked." + "\n" +
+      "Exam Trap: Concealment by holders is not suggested and the passage places the cause in the structure rather than in any actor. That titles are a reliable indicator is exactly what the passage denies, and that automation never touches the role reverses the sentence.",
+    evidence: "nobody is required to announce that the work has changed",
+    passage: PASSAGE_S
+  };
+
+  BANK["rca5-a3"] = {
+    id: "rca5-a3",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "All of the following are claimed by the author EXCEPT that",
+    options: [
+      "automation removes the tasks that were easiest to specify in advance of doing them",
+      "measured productivity rises genuinely when routine tasks are automated away",
+      "the routine work of a junior role builds the very capacity to read exceptions",
+      "the loss of the apprenticeship function was recorded in organisational budgets"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The second consequence is explicit that the loss was nobody's line item: the apprenticeship function was destroyed 'without anyone deciding to destroy it, since no line item in any budget ever carried it'." + "\n" +
+      "Step-by-Step Solution: That specification-easy tasks go first is the second paragraph. That the measured rise is genuine is the first item of the third. That routine builds pattern recognition is the third paragraph's argument. The claim that the loss was budgeted is the denial the passage is built on." + "\n" +
+      "Exam Trap: The passage insists the consequence is real and traceable, which makes it tempting to assume it was accounted for. Its whole point is the opposite: something valuable was destroyed off the books.",
+    evidence: "no line item in any budget ever carried it",
+    passage: PASSAGE_S
+  };
+
+  BANK["rca5-a4"] = {
+    id: "rca5-a4",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which of the following, if true, would most weaken the author's argument?",
+    options: [
+      "Junior roles in many firms now include more routine work than they did thirty years ago.",
+      "Employers have begun recruiting experienced staff from outside rather than training them.",
+      "Productivity measures in junior roles show no improvement after automation.",
+      "The shortage of experienced staff appears in some fields and not in others."
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The argument needs routine work to have been removed from junior roles. If routine work in those roles has increased, the mechanism described cannot be operating as stated." + "\n" +
+      "Step-by-Step Solution: The chain runs from removed routine, to no training ground, to unreadable exceptions, to late shortage. Evidence that the routine is still there breaks the first link and leaves the rest without a cause." + "\n" +
+      "Exam Trap: Recruiting outside is a response to the shortage rather than a disproof of its cause. Unchanged productivity would undercut a claim the passage makes as a consequence, not its central claim, and uneven shortage is what a field-specific mechanism would predict.",
+    evidence: "Remove the routine and you have not promoted anyone",
+    passage: PASSAGE_S
+  };
+
+  BANK["rca5-a5"] = {
+    id: "rca5-a5",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author says the residue of remaining tasks 'sounds like the interesting part' in order to",
+    options: [
+      "concede that automation has improved the quality of junior work overall",
+      "argue that the remaining cases are less interesting than the routine ones",
+      "grant the attractive reading before showing the residue cannot train",
+      "show that junior staff actually prefer difficult cases to routine ones"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The concession is granted and then withdrawn in the next sentence: 'The trouble is that the residue is not a training ground'." + "\n" +
+      "Step-by-Step Solution: The remaining difficult cases do reward experience, which is why the reading is attractive. But a training ground requires volume of the ordinary, and the ordinary is what has been removed. Granting the appeal makes the withdrawal land." + "\n" +
+      "Exam Trap: The passage never claims junior work improved in quality; it claims the capacity to do it was undermined. That the routine is the more interesting part is not said, and junior preference is never mentioned.",
+    evidence: "The trouble is that the residue is not a training ground",
+    passage: PASSAGE_S
+  };
+
+  BANK["rca5-a6"] = {
+    id: "rca5-a6",
+    topic: "Reading Comprehension — Tone",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author's attitude towards the employers who report a shortage of capable candidates is best described as",
+    options: [
+      "confident that the shortage will correct itself once the labour market adjusts",
+      "sympathetic to their difficulty while locating its cause in decisions made long before",
+      "indifferent, because the shortage is a matter for labour economics rather than judgement",
+      "contemptuous, since their complaints are a way of avoiding responsibility for training"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The final paragraph is careful about causation. What employers report 'is true' and is 'the predictable result' of an earlier removal; the blame then settles where the evidence appears." + "\n" +
+      "Step-by-Step Solution: The author grants the observation and disputes the attribution. The employers are reporting a real shortage; what they cannot see is that it was produced a decade earlier by people solving a scheduling problem." + "\n" +
+      "Exam Trap: Contempt would require the report to be false, and the passage says it is true. Indifference ignores the argument about judgement, and no self-correction is predicted anywhere.",
+    evidence: "which is true and is the predictable result",
+    passage: PASSAGE_S
+  };
+
+  BANK["rca5-b1"] = {
+    id: "rca5-b1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is mainly an argument about",
+    options: [
+      "the relative cost of maintaining human oversight against automating it entirely",
+      "what happens to human judgement when a prediction always arrives before it",
+      "the reluctance of professionals to accept statistical evidence in their work",
+      "the accuracy of predictive models when they are applied to unfamiliar cases"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The essay follows a capacity rather than a technology. Its subject is the decay of judgement under a regime of prior prediction, and what it would cost to prevent that decay." + "\n" +
+      "Step-by-Step Solution: Deference is noted and set aside as modest; atrophy is introduced as the consequential effect; the asymmetry is shown to worsen as models improve; the objection about uncertainty signals is answered; the closing names the only safeguard." + "\n" +
+      "Exam Trap: Model accuracy is discussed as the thing that makes the problem worse rather than as the subject. Professional reluctance is the opposite of what is described, since the passage's humans defer.",
+    evidence: "A judgement that is never exercised is not preserved at its previous standard",
+    passage: PASSAGE_T
+  };
+
+  BANK["rca5-b2"] = {
+    id: "rca5-b2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The claim that improving a model makes the arrangement 'more fragile' implies that",
+    options: [
+      "greater accuracy moves the human into cases humans rarely see",
+      "fragility is a temporary property that further improvement will remove",
+      "a less accurate model would produce better decisions overall than an accurate one",
+      "the human's role becomes steadily more valuable as the model improves"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The mechanism is stated directly: improvement 'moves the boundary at which the human is required further into the region where the human is least practised'." + "\n" +
+      "Step-by-Step Solution: If the model handles the ordinary cases well, the human is called on only for the unusual ones. Those are the cases the human has least experience of, and they are precisely where the model is weakest. Greater accuracy therefore relocates the human towards the dangerous edge." + "\n" +
+      "Exam Trap: That a worse model would be better overall does not follow, since the passage grants the productivity gain. That fragility will be removed by improvement misses the claim that improvement produces it.",
+    evidence: "moves the boundary at which the human is required",
+    passage: PASSAGE_T
+  };
+
+  BANK["rca5-b3"] = {
+    id: "rca5-b3",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which of the following is NOT claimed by the author?",
+    options: [
+      "people tend to defer to a confident number that confirms what they suspected",
+      "judgement that goes unexercised does not hold its previous standard",
+      "a model's report of its own uncertainty is itself a prediction",
+      "supplying the model's confidence level removes the risk to human judgement"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The fourth paragraph examines the confidence-signal remedy and finds it circular: the signal is produced by the same machinery, so where the model is most wrong it may be most confident." + "\n" +
+      "Step-by-Step Solution: Deference to confirming numbers is the second paragraph. The decay of unexercised judgement is its central claim. That an uncertainty estimate is itself a prediction is the objection's undoing. The claim that confidence signals remove the risk is the remedy the passage refutes." + "\n" +
+      "Exam Trap: The passage takes the objection seriously enough ('the strongest one available') that a reader may take it as accepted. It is granted in principle and denied in practice.",
+    evidence: "the signal is itself a prediction",
+    passage: PASSAGE_T
+  };
+
+  BANK["rca5-b4"] = {
+    id: "rca5-b4",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which of the following, if true, would most weaken the passage's central claim?",
+    options: [
+      "Models are usually more accurate in ordinary cases than in unusual ones.",
+      "People given a model's uncertainty estimate defer to it no more than to the estimate alone.",
+      "Physicians who worked without decision support for years retain their diagnostic skill.",
+      "Hospitals increasingly require a human signature on every decision a model informs."
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The central claim is that judgement decays when it is not exercised, and fastest where it matters most. Evidence that unexercised judgement in fact survives would remove the mechanism." + "\n" +
+      "Step-by-Step Solution: If people who practised without support for years keep their skill while working alongside models, then the atrophy the argument depends on is not occurring in the population it describes." + "\n" +
+      "Exam Trap: Higher accuracy in ordinary cases is the asymmetry's premise, not a challenge to it. That uncertainty estimates do not increase deference addresses one remedy rather than the decay, and a signature requirement is a formality that does not show the judgement is intact.",
+    evidence: "A judgement that is never exercised is not preserved",
+    passage: PASSAGE_T
+  };
+
+  BANK["rca5-b5"] = {
+    id: "rca5-b5",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author describes the model knowing its own uncertainty in order to",
+    options: [
+      "praise the technical achievement of quantifying a model's own confidence at all",
+      "show the safeguard is produced by the machinery it is meant to check",
+      "argue that models should not report confidence figures at all",
+      "explain why uncertain predictions are more useful than confident ones are"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The point is circularity, not the merits of confidence reporting: the signal is estimated 'with the same machinery that produced the estimate'." + "\n" +
+      "Step-by-Step Solution: If both the prediction and its uncertainty come from the same source, then the safeguard cannot be independent of the thing it is safeguarding against. That is what makes the objection fail in practice while remaining sound in principle." + "\n" +
+      "Exam Trap: The passage does not recommend removing confidence figures, and it does not prefer uncertain predictions; it says a model may be most confident where it is most wrong.",
+    evidence: "is still estimating its own uncertainty with the same machinery",
+    passage: PASSAGE_T
+  };
+
+  BANK["rca5-b6"] = {
+    id: "rca5-b6",
+    topic: "Reading Comprehension — Tone",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author's attitude towards the human's role in an assisted decision is best described as",
+    options: [
+      "optimistic, since human beings retain a capacity that models cannot acquire",
+      "resigned, because the erosion of judgement is too gradual to be resisted",
+      "clear-eyed about what the role can be, and specific about what preserving it costs",
+      "dismissive of the role, since checking a model requires judgement that has decayed"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The closing paragraph distinguishes recognising an unanticipated situation from checking a prediction, and then states a cost that appears in no evaluation of the model." + "\n" +
+      "Step-by-Step Solution: The author denies that the human's value lies in checking, which is the easy answer, and identifies a different capacity. The recommendation that follows is concrete: maintain unassisted decisions in the cases where assistance is least needed." + "\n" +
+      "Exam Trap: Optimism would ignore the closing cost, and the passage is explicit that preservation is deliberate and expensive. Resignation misreads a paragraph that ends with a recommendation. Dismissal ignores that the role is redefined rather than rejected.",
+    evidence: "the deliberate maintenance of decisions made without assistance",
+    passage: PASSAGE_T
+  };
+
   /* ---------------------------------------------------------------------
    * Merge, then the shelf.
    * ------------------------------------------------------------------- */
@@ -88450,6 +88716,15 @@ window.ORBIT_CONFIG = {
       durationMin: 20,
       ids: ['rca4-a1', 'rca4-a2', 'rca4-a3', 'rca4-a4', 'rca4-a5', 'rca4-a6',
             'rca4-b1', 'rca4-b2', 'rca4-b3', 'rca4-b4', 'rca4-b5', 'rca4-b6']
+    },
+    {
+      id: 'adv-rc-05',
+      title: 'Advanced RC 05 \u2014 Rungs & Numbers',
+      subtitle: 'The routine that was training \u00b7 judgement that arrives second',
+      note: 'Two passages of six on capacities that are lost without being removed. In the first, automation takes the easy tasks and with them the ground on which the hard ones were learned; in the second, a prediction that always arrives before a judgement quietly erodes the judgement it depends on.',
+      durationMin: 20,
+      ids: ['rca5-a1', 'rca5-a2', 'rca5-a3', 'rca5-a4', 'rca5-a5', 'rca5-a6',
+            'rca5-b1', 'rca5-b2', 'rca5-b3', 'rca5-b4', 'rca5-b5', 'rca5-b6']
     }
   ];
 
