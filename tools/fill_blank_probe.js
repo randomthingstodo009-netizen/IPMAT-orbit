@@ -55,14 +55,33 @@ setTimeout(() => {
   check('the shelf exists', !!shelf, groups.map((g) => g.group).join(' | '));
   if (!shelf) { finish(); return; }
 
-  check('the shelf carries two sets', shelf.items.length === 2, String(shelf.items.length));
+  check('the shelf carries four sets', shelf.items.length === 4, String(shelf.items.length));
   check('the shelf sits below the RC shelves',
     groups.findIndex((g) => g.group === 'Fill in the Blanks') > groups.findIndex((g) => /Advanced RC/.test(g.group)));
 
-  shelf.items.forEach((item, idx) => {
+  check('the fill-blank module for steps 3 and 4 reported what it contributed',
+    !!w.ORBIT_FILL_BLANKS_2 && w.ORBIT_FILL_BLANKS_2.questions === 50,
+    JSON.stringify(w.ORBIT_FILL_BLANKS_2));
+  check('the two modules did not collide on ids',
+    !!w.ORBIT_FILL_BLANKS && !!w.ORBIT_FILL_BLANKS_2 &&
+    w.ORBIT_FILL_BLANKS.questions === 50 && w.ORBIT_FILL_BLANKS_2.questions === 50,
+    JSON.stringify([w.ORBIT_FILL_BLANKS, w.ORBIT_FILL_BLANKS_2]));
+
+  const SHAPE = {
+    'fill-blank-01': { blanks: 1, mode: 'sentence' },
+    'fill-blank-02': { blanks: 2, mode: 'sentence' },
+    'fill-blank-03': { blanks: 3, mode: 'sentence' },
+    'fill-blank-04': { blanks: 1, mode: 'paragraph' },
+  };
+  check('the shelf sets are in step order',
+    shelf.items.map((it) => it.id).join(',') === Object.keys(SHAPE).join(','),
+    shelf.items.map((it) => it.id).join(','));
+
+  shelf.items.forEach((item) => {
     const tag = item.id;
     const ids = (item.sections && item.sections[0] && item.sections[0].questionIds) || [];
-    const blanks = idx === 0 ? 1 : 2;
+    const shape = SHAPE[tag] || { blanks: 0, mode: '?' };
+    const blanks = shape.blanks;
     check(tag + ': 25 questions', ids.length === 25, String(ids.length));
     check(tag + ': every id resolves', ids.every((k) => DATA.bank[k]), ids.filter((k) => !DATA.bank[k]).join(','));
     const items = ids.map((k) => DATA.bank[k]).filter(Boolean);
@@ -80,11 +99,61 @@ setTimeout(() => {
         const paired = q.options.filter((o) => o.includes(';')).length;
         check(q.id + ': every option supplies both halves', paired === 4, paired + ' of 4');
       }
+      if (blanks === 3) {
+        // The 2026 paper's Section E prints every option as a semicolon triple,
+        // one word per gap in order. An option with two or four parts is a
+        // different item shape wearing the label.
+        const triples = q.options.filter((o) => o.split(';').length === 3).length;
+        check(q.id + ': every option is a semicolon triple', triples === 4, triples + ' of 4');
+        const empty = q.options.some((o) => o.split(';').some((x) => !x.trim()));
+        check(q.id + ': no empty slot inside a triple', !empty);
+        // a word repeated down a column lets a guesser fill one gap by itself
+        for (let slot = 0; slot < 3; slot++) {
+          const col = q.options.map((o) => o.split(';')[slot].trim().toLowerCase());
+          check(q.id + ': slot ' + (slot + 1) + ' has four different words',
+            new Set(col).size === 4, col.join(' / '));
+        }
+      }
+      if (shape.mode === 'paragraph') {
+        // A paragraph-completion stem is a paragraph, not a sentence, and its
+        // options are whole sentences that must be able to close.
+        const words = (q.prompt.match(/[A-Za-z'-]+/g) || []).length;
+        check(q.id + ': the stem is a paragraph, not a sentence', words >= 60, words + ' words');
+        check(q.id + ': every option is a complete sentence',
+          q.options.every((o) => /\.$/.test(o.trim())), q.options.map((o) => /\.$/.test(o.trim())).join(','));
+        check(q.id + ': options are sentences, not fragments',
+          q.options.every((o) => o.trim().split(/\s+/).length >= 6),
+          q.options.map((o) => o.trim().split(/\s+/).length).join(','));
+      }
       const lens = q.options.map((o) => o.length);
       const others = lens.filter((_, i) => i !== q.answer);
       check(q.id + ': the key is not the longest option',
         lens[q.answer] <= Math.max.apply(null, others), JSON.stringify(lens));
     });
+
+    // Every explanation names its distractors by letter. If the letters do not
+    // match the printed order, the explanation teaches the wrong thing - which
+    // is worse than having none, because a candidate trusts it.
+    // Steps 1 and 2 shipped without letters in the prose; they argue from the
+    // words themselves, which is legitimate. Where letters ARE used they must
+    // be right, so the audit counts only the items that use them.
+    let letterFaults = 0;
+    let lettered = 0;
+    items.forEach((q) => {
+      const m = (q.explanation || '').match(/^Why the others fail: (.*)$/m);
+      if (!m) return;
+      const letters = (m[1].match(/\(([a-d])\)/g) || []).map((x) => x.slice(1, 2));
+      if (letters.length === 0) return;
+      lettered++;
+      if (new Set(letters).size !== letters.length) letterFaults++;
+      if (letters.includes('abcd'[q.answer])) letterFaults++;
+    });
+    check(tag + ': explanations point at the options they actually name', letterFaults === 0,
+      letterFaults + ' faulty of ' + lettered + ' lettered');
+    if (tag === 'fill-blank-03' || tag === 'fill-blank-04') {
+      check(tag + ': every explanation names its distractors by letter', lettered === 25,
+        lettered + ' of 25');
+    }
 
     const spread = [0, 1, 2, 3].map((i) => items.filter((q) => q.answer === i).length);
     check(tag + ': keys spread across A-D', Math.max.apply(null, spread) <= 8, JSON.stringify(spread));
