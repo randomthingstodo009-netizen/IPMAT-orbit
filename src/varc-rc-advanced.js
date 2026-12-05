@@ -101,6 +101,20 @@
     "There is a counter-argument worth stating fairly, because it is not foolish. A system that produces exactly what is wanted and nothing else would be less wasteful than one that produces a great deal and discounts what remains. Fast production, on this view, is a form of responsiveness: it replaces the guess with the observation, and a guess that is never made is a resource that is never spent. This would be persuasive if the observation arrived before the production. It does not. The observation arrives as a sale, and the sale can only be observed on goods that already exist." +
     "So the responsiveness is real but backwards. The system learns quickly what has already been made, and it cannot learn what has not. Every improvement in the speed of that learning increases the volume of material about which it is learning, because the learning is conducted on inventory. The industry describes this as agility, and the description is accurate in the sense that a reflex is agile: it is fast, it is involuntary, and it does not deliberate about what it is responding to. The question that would settle the matter — how much of this should exist at all — is not one the mechanism is able to ask.";
 
+  var PASSAGE_Q =
+    "A proxy is any measure used in place of the thing it is supposed to represent. The substitution is not a failure of imagination; it is the only way a large organisation can know anything at all. Nobody can inspect every classroom, every ward, every application. So a number is chosen, and the number stands in for the thing, and for as long as nobody confuses the two, the arrangement works." +
+    "The trouble begins not with the choice of proxy but with the fact that people can see it. A measure that is published becomes a target, and a target is something people organise their behaviour around. This is often described as cheating, which is both too harsh and too comforting. It is too harsh because nothing dishonest need occur: the teacher who drills the format is teaching something real, and the surgeon who declines a risky case is practising defensible medicine. It is too comforting because it suggests the problem is confined to the dishonest, when in fact it is structural. Any measure that is both visible and consequential will be optimised, and optimisation is not a deviation from the system. It is the system working." +
+    "What makes this genuinely difficult is that the divergence is invisible from inside the measurement. The number continues to be produced, and it continues to improve, and the improvement is real in the sense that the number has genuinely gone up. What has changed is the relationship between the number and the thing it was chosen to stand for, and that relationship is not itself measured, because if it could be measured it would not have needed a proxy in the first place." +
+    "There is a standard response, and it is worth taking seriously. Use several measures rather than one, and let them check one another. Where one can be gamed, another will catch it. This works up to a point, and the point is reached quickly, because a set of measures is itself a measure. If an institution is judged on a dashboard of six indicators, it will optimise the dashboard. The regulators then add a seventh, and the seventh is optimised in turn, and the process continues until the cost of monitoring exceeds the activity being monitored." +
+    "The more honest conclusion is that a proxy cannot be protected from the people it describes. What can be protected is the knowledge that it is a proxy — which is a fact about institutional culture rather than about measurement design, and is therefore the kind of fact that is hardest to specify in a procedure and easiest to lose when a procedure is written. An organisation that treats its numbers as descriptions of itself has already stopped being able to notice the gap. One that treats them as instruments for asking questions retains the only safeguard available, which is that somebody in the room is still permitted to say the number has stopped meaning what it did.";
+
+  var PASSAGE_R =
+    "An institution's memory is not its archive. The archive holds what was written down, and what was written down was written for a purpose, and the purpose selected the facts. A record of a decision typically contains the decision, the date, the authority and the reasoning that was required to be given. It does not contain the argument that was had in the corridor, the objection that was withdrawn, or the fact that two of the people in the room had stopped speaking to each other. Those things are remembered, for a while, by the people who were there." +
+    "This produces a pattern that institutions find difficult to see while it is happening. The record survives and the memory does not, and because the record is what remains, it acquires an authority it never earned. A later reader finds a document that is complete on its own terms and concludes that the terms were complete. The document does not announce its omissions, and it could not, since the omissions were not known to the person writing it either. They were known to the room." +
+    "So the loss of memory is not the loss of information. It is the loss of the knowledge of what the information left out. A file can be entirely accurate and still mislead, not by stating anything false but by being silent about the shape of the question it was answering. Historians of bureaucracy have long noticed this: the most misleading documents are not the dishonest ones, which can often be detected by their defensiveness, but the scrupulous ones, whose completeness invites a confidence they cannot support." +
+    "The usual remedy is to record more. Write down the corridor conversation, minute the objection, log the reason for the delay. This is not useless, but it misunderstands what was lost, because what made the corridor conversation informative was not its content. It was that the participants knew which parts of it mattered, and that knowledge is the thing that walks out of the building when they do. A minute can record that an objection was raised. It cannot record that the objection was unserious, which is what everyone in the room understood without saying." +
+    "Institutions therefore face a choice they rarely make explicitly. They can arrange themselves so that the people who carry the unwritten knowledge are still present when the decisions that depend on it are made — which means valuing continuity over rotation, and is expensive and unfashionable. Or they can accept that their records will be read, eventually, by people who cannot tell the difference between a complete account and a true one, and that this is the price of a system in which anyone can be replaced. Most choose the second and describe it as resilience, and the description is accurate in a narrow sense: the system survives the loss of any individual. What it does not survive is the loss of the last person who knew what the file was not saying.";
+
   var BANK = {};
 
   /* ---------------- Passage K ---------------- */
@@ -871,6 +885,258 @@
     passage: PASSAGE_P
   };
 
+  BANK["rca4-a1"] = {
+    id: "rca4-a1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is chiefly concerned with",
+    options: [
+      "why a measure ceases to describe the thing it was chosen to stand for once it is used",
+      "the reasons that large organisations are unable to inspect every case they administer",
+      "the dishonest behaviour that publishing performance figures tends to encourage",
+      "the relative merits of single measures against dashboards of several indicators"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The essay is about a structural drift, not a moral failing. Its claim is that visibility plus consequence produces optimisation, and that optimisation is 'the system working' rather than a deviation from it." + "\n" +
+      "Step-by-Step Solution: The first paragraph sets out why proxies are unavoidable; the second locates the problem in visibility rather than dishonesty; the third shows the divergence is invisible from inside the measurement; the last two argue that no design fixes it and only institutional habit can." + "\n" +
+      "Exam Trap: That organisations cannot inspect every case is the premise the proxy answers, not the subject. The dishonesty option is named and rejected in terms — 'both too harsh and too comforting'. The dashboard comparison is a proposal the passage examines and then limits.",
+    evidence: "optimisation is not a deviation from the system. It is the system working",
+    passage: PASSAGE_Q
+  };
+
+  BANK["rca4-a2"] = {
+    id: "rca4-a2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The claim that the relationship between a number and its object 'is not itself measured' implies that",
+    options: [
+      "a measure can keep improving while its tie to what it stands for weakens",
+      "the divergence would be detectable if a suitable indicator were ever added",
+      "institutions would notice the drift if the numbers ever stopped improving",
+      "the choice of proxy is the only point at which error enters the system"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The third paragraph separates the behaviour of the number from the behaviour of its meaning: the number rises genuinely, and the relationship to what it stands for is not being tracked at all." + "\n" +
+      "Step-by-Step Solution: If the relationship is unmeasured, then improvement in the number carries no information about the relationship. The number can rise while the connection weakens, and nothing inside the measurement will register it." + "\n" +
+      "Exam Trap: Adding an indicator is exactly the remedy the fourth paragraph considers and finds self-defeating, since a set of measures is itself a measure. That the drift would show up if numbers fell misreads the paragraph: it is precisely because the numbers keep improving that nothing is suspected.",
+    evidence: "that relationship is not itself measured",
+    passage: PASSAGE_Q
+  };
+
+  BANK["rca4-a3"] = {
+    id: "rca4-a3",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "All of the following are claimed by the author EXCEPT that",
+    options: [
+      "a published measure becomes something that people organise their behaviour around",
+      "the teacher who drills a test format is teaching something that genuinely exists",
+      "the problem of gaming is largely confined to people who intend to deceive others",
+      "an institution judged on several indicators will optimise the set as a whole"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The passage's argument depends on the problem being structural rather than intentional. It calls the cheating explanation 'too comforting' for exactly this reason." + "\n" +
+      "Step-by-Step Solution: That published measures become targets is the second paragraph's opening. That the drilled format is real teaching is its concession. That a dashboard is optimised as a whole is the fourth paragraph's objection to multi-measure remedies. The claim that the problem belongs only to the dishonest is what the passage is written to deny." + "\n" +
+      "Exam Trap: The passage is even-handed enough about dishonesty that a reader may think it agrees the problem is one of intent. It says the opposite in the same sentence that grants the dishonesty exists.",
+    evidence: "It is too comforting because it suggests the problem is confined to the dishonest",
+    passage: PASSAGE_Q
+  };
+
+  BANK["rca4-a4"] = {
+    id: "rca4-a4",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which of the following, if true, would most weaken the author's position?",
+    options: [
+      "Some organisations publish their indicators only after a delay of several years.",
+      "The cost of monitoring an institution rarely exceeds the value of what it does.",
+      "Several countries have abandoned indicator-based regulation in the past decade.",
+      "Where a proxy is explicitly treated as provisional, the gap stays small."
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The author's closing claim is that only a culture which treats numbers as instruments retains any safeguard — a claim about institutional habit rather than design. Evidence that habit reliably holds the gap shut would strengthen rather than weaken. The weakening case is one where the structural drift fails to occur at all." + "\n" +
+      "Step-by-Step Solution: The argument holds that any visible and consequential measure will be optimised and that divergence is invisible from inside. If treating a proxy as provisional reliably kept the number and its object together, then the structural claim would be wrong: the drift would be avoidable, and by a means the passage says cannot be specified." + "\n" +
+      "Exam Trap: Delayed publication would remove the visibility that the argument treats as the cause, which at first reading looks like a fix. But the passage's mechanism is not about timing; a number acted on later is still acted on. Abandoning indicators is a change of policy, not evidence about the mechanism.",
+    evidence: "An organisation that treats its numbers as descriptions of itself has already stopped being able to notice the gap",
+    passage: PASSAGE_Q
+  };
+
+  BANK["rca4-a5"] = {
+    id: "rca4-a5",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author describes the surgeon who declines a risky case in order to",
+    options: [
+      "show that medical practice is more vulnerable to gaming than teaching is",
+      "argue that risky cases should be assigned to surgeons by lot rather than by choice",
+      "give an example of conduct that is defensible yet still distorts the measure",
+      "demonstrate that professional judgement is superior to any numerical target"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The example is placed inside the concession that the cheating explanation is 'too harsh'. Nothing dishonest is happening, and the measure is being distorted anyway." + "\n" +
+      "Step-by-Step Solution: Declining a risky case can be entirely defensible medicine. The case still leaves the denominator, and the published figure still improves. That is what makes the example do work the dishonesty framing cannot: it shows distortion without misconduct." + "\n" +
+      "Exam Trap: The example supports no claim about allocation by lot, which the passage never raises. It is not offered as a contrast between judgement and numbers either; the surgeon's judgement is precisely what produces the distortion.",
+    evidence: "the surgeon who declines a risky case is practising defensible medicine",
+    passage: PASSAGE_Q
+  };
+
+  BANK["rca4-a6"] = {
+    id: "rca4-a6",
+    topic: "Reading Comprehension — Tone",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author's attitude towards the standard response of using several measures is best described as",
+    options: [
+      "sympathetic to its logic while showing that it repeats the problem",
+      "confident that a well-designed dashboard can overcome the difficulty",
+      "dismissive, on the ground that it has no effect whatever on behaviour",
+      "indifferent, since the passage treats all remedies as matters of taste"
+    ],
+    answer: 0,
+    explanation:
+      "Key Concept: The remedy is introduced as 'worth taking seriously' and then limited: 'This works up to a point, and the point is reached quickly.'" + "\n" +
+      "Step-by-Step Solution: The logic of cross-checking measures is granted, and the objection is structural rather than contemptuous. A set of measures is itself a measure, so the same optimisation applies one level up, and adding a seventh indicator merely moves the problem." + "\n" +
+      "Exam Trap: 'Dismissive' ignores the explicit instruction to take the remedy seriously. 'Confident' reverses the finding, and 'indifferent' misses the argument that follows the concession.",
+    evidence: "This works up to a point, and the point is reached quickly",
+    passage: PASSAGE_Q
+  };
+
+  BANK["rca4-b1"] = {
+    id: "rca4-b1",
+    topic: "Reading Comprehension — Purpose",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The passage is mainly an argument about",
+    options: [
+      "the failure of institutions to keep adequate written records of their decisions",
+      "why a complete record cannot carry the knowledge of what it left out",
+      "the unreliability of historians who read institutional archives as evidence",
+      "the advantages of rotating staff through posts rather than retaining them"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The essay distinguishes the record from the knowledge of its omissions, and identifies the loss of the second as the thing that matters. The closing sentence states the cost precisely." + "\n" +
+      "Step-by-Step Solution: The record is selected by purpose; what is not recorded is remembered while the people are present; the record then acquires authority it did not earn. The remedy of recording more misunderstands the loss, because what mattered was the shared judgement of significance." + "\n" +
+      "Exam Trap: That institutions keep inadequate records is the view the passage argues against, since the records it describes are accurate. Rotation is discussed as one of two choices rather than as the argument, and the point about historians is illustrative.",
+    evidence: "It is the loss of the knowledge of what the information left out",
+    passage: PASSAGE_R
+  };
+
+  BANK["rca4-b2"] = {
+    id: "rca4-b2",
+    topic: "Reading Comprehension — Inference",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "It can be inferred that a later reader who trusts a scrupulous document is",
+    options: [
+      "correct to do so, since scrupulous records contain no false statements",
+      "justified, provided the document records the authority for the decision",
+      "unusual, because most institutional documents are defensive and unreliable",
+      "misled by completeness into assuming that nothing relevant was omitted"
+    ],
+    answer: 3,
+    explanation:
+      "Key Concept: The third paragraph names the mechanism: the most misleading documents are the scrupulous ones, because 'their completeness invites a confidence they cannot support'." + "\n" +
+      "Step-by-Step Solution: A scrupulous document is accurate, so it contains nothing false. What it cannot do is announce what it left out. A later reader takes accuracy for completeness, and the error lies in that inference rather than in any statement the document makes." + "\n" +
+      "Exam Trap: That the reader is correct because nothing false is stated is the inference the passage is written to block: accuracy and completeness are exactly what gets confused. That such readers are unusual reverses the passage, which says this is the ordinary fate of records.",
+    evidence: "the most misleading documents are not the dishonest ones",
+    passage: PASSAGE_R
+  };
+
+  BANK["rca4-b3"] = {
+    id: "rca4-b3",
+    topic: "Reading Comprehension — EXCEPT",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which of the following is NOT claimed by the author?",
+    options: [
+      "an objection can be minuted without conveying whether it was taken seriously",
+      "a record is shaped by the purpose for which it was written",
+      "writing down more detail would adequately replace what departing staff know",
+      "a document can be accurate in every statement and still mislead its reader"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The fourth paragraph says the remedy of recording more 'misunderstands what was lost'. What mattered was knowing which parts of a conversation mattered, and that is not a content that can be written down." + "\n" +
+      "Step-by-Step Solution: That purpose selects the facts is the opening. That an objection can be recorded without its seriousness is the passage's own example of the limit. That an accurate document can mislead is the third paragraph's central claim. The claim that more detail would adequately replace what staff know is the remedy the author rejects." + "\n" +
+      "Exam Trap: The passage is generous to the recording-more remedy, calling it 'not useless', which invites the reader to treat it as endorsed. The concession is followed immediately by the reason it fails.",
+    evidence: "This is not useless, but it misunderstands what was lost",
+    passage: PASSAGE_R
+  };
+
+  BANK["rca4-b4"] = {
+    id: "rca4-b4",
+    topic: "Reading Comprehension — Weaken",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "Which of the following, if true, would most weaken the passage's argument?",
+    options: [
+      "Most institutions already retain staff far longer than they did a century ago.",
+      "Exit interviews capture the informal reasoning behind most major decisions.",
+      "Decision documents frequently omit the authority under which they were made.",
+      "Archives are increasingly digitised and made available to outside researchers."
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The argument holds that unwritten knowledge cannot be captured in a record, because what matters is the shared judgement of significance rather than the content. A method that reliably captured it would defeat the claim." + "\n" +
+      "Step-by-Step Solution: If exit interviews did capture the informal reasoning behind decisions, then the knowledge the passage says walks out of the building would be retained. The choice it presents, between continuity and accepting loss, would not be exhaustive." + "\n" +
+      "Exam Trap: Longer retention would delay the loss without showing it can be recorded, which is the claim at issue. Digitisation increases access to the same incomplete records, and missing authority lines would if anything support the passage.",
+    evidence: "that knowledge is the thing that walks out of the building when they do",
+    passage: PASSAGE_R
+  };
+
+  BANK["rca4-b5"] = {
+    id: "rca4-b5",
+    topic: "Reading Comprehension — Why Mention",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The author contrasts dishonest documents with scrupulous ones in order to",
+    options: [
+      "argue that institutional archives are more reliable than historians suppose",
+      "reverse the reader's expectation about which records are most misleading",
+      "recommend that records be written defensively so that errors can be detected",
+      "show that defensiveness is the most common style of official writing"
+    ],
+    answer: 1,
+    explanation:
+      "Key Concept: The contrast is counter-intuitive by design: the dishonest document can be detected by its tone, while the scrupulous one misleads through the confidence its completeness invites." + "\n" +
+      "Step-by-Step Solution: A reader expects falsehood to be the danger and accuracy to be the safeguard. The passage inverts this, locating the risk in the quality that appears most trustworthy. That is what makes the point about omissions land." + "\n" +
+      "Exam Trap: The passage does not conclude that archives are more reliable; it concludes that their reliability is beside the point. It never recommends defensive writing, which would be the opposite of its argument.",
+    evidence: "the most misleading documents are not the dishonest ones, which can often be detected by their defensiveness",
+    passage: PASSAGE_R
+  };
+
+  BANK["rca4-b6"] = {
+    id: "rca4-b6",
+    topic: "Reading Comprehension — Tone",
+    qtype: "mcq",
+    difficulty: "IPMAT Indore · exam standard",
+    prompt: "The description of staff rotation as 'resilience' is best described as",
+    options: [
+      "an endorsement of the practice, offered as a solution to the problem",
+      "a technical term borrowed from engineering and used without modification",
+      "an accurate term used in a sense narrower than the one it usually carries",
+      "a euphemism for a policy that the author regards as straightforwardly wrong"
+    ],
+    answer: 2,
+    explanation:
+      "Key Concept: The closing paragraph grants the word and narrows it: the description 'is accurate in a narrow sense'. The system survives the loss of any individual, and not the loss of the last person who knew." + "\n" +
+      "Step-by-Step Solution: The author does not deny that the system is resilient; the denial is of what that resilience is worth. The term is accepted and then shown to cover less than its ordinary use suggests, which is the pattern of the passage's concessions throughout." + "\n" +
+      "Exam Trap: Calling it a euphemism overstates the criticism — the author says the word is accurate. Reading it as an endorsement ignores the sentence that follows, which is about what the system does not survive.",
+    evidence: "the description is accurate in a narrow sense",
+    passage: PASSAGE_R
+  };
+
   /* ---------------------------------------------------------------------
    * Merge, then the shelf.
    * ------------------------------------------------------------------- */
@@ -921,6 +1187,15 @@
       durationMin: 20,
       ids: ['rca3-a1', 'rca3-a2', 'rca3-a3', 'rca3-a4', 'rca3-a5', 'rca3-a6',
             'rca3-b1', 'rca3-b2', 'rca3-b3', 'rca3-b4', 'rca3-b5', 'rca3-b6']
+    },
+    {
+      id: 'adv-rc-04',
+      title: 'Advanced RC 04 \u2014 Measures & Memory',
+      subtitle: 'When a number stops describing \u00b7 what a record cannot carry',
+      note: 'Two passages of six about knowledge that goes missing without anything being lost. In the first, a measure keeps rising after it has stopped standing for what it was chosen for; in the second, an accurate file is read by someone who cannot tell a complete account from a true one.',
+      durationMin: 20,
+      ids: ['rca4-a1', 'rca4-a2', 'rca4-a3', 'rca4-a4', 'rca4-a5', 'rca4-a6',
+            'rca4-b1', 'rca4-b2', 'rca4-b3', 'rca4-b4', 'rca4-b5', 'rca4-b6']
     }
   ];
 
