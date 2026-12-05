@@ -161,7 +161,7 @@ window.initOrbitMocks = function (deps) {
       exam: 'Topic practice',
       title: set.title,
       subtitle: set.subtitle || '',
-      difficulty: set.kind === 'sectional' ? 'Sectional practice' : 'Topic drill',
+      difficulty: 'Practice',
       durationMin: set.durationMin || Math.max(5, Math.round(ids.length * 1.5)),
       questionCount: ids.length,
       sections: [{
@@ -742,7 +742,7 @@ window.initOrbitMocks = function (deps) {
   function setCard(set, onStart) {
     const card = h('article', 'mx-card mx-pc-card');
     const top = h('div', 'mx-card-top');
-    top.append(h('span', 'mx-badge', set.kind === 'sectional' ? 'Sectional' : 'Drill'));
+    top.append(h('span', 'mx-badge', 'Practice'));
     top.append(h('span', 'mx-meta-pill', set.questionCount + 'q · ' + set.durationMin + 'm'));
     card.append(top);
     card.append(h('h4', 'mx-pc-title', set.title));

@@ -276,6 +276,16 @@ jobs:
       # different option than the one keyed after the options were permuted.
       # The offline probe checks the authoring data and the built page probe
       # checks the shelf a student actually opens.
+      # `kind` means "how this paper runs", not "which tab lists it". The Sectional
+      # tab read it as the second, so 89 timed practice sets were listed twice.
+      # This asserts the boundary: practice shelves hold practice, and only
+      # whole-section papers appear on the Sectional tab.
+      - name: Practice sets are not listed as sectionals
+        run: python3 tools/practice_not_sectional.py --check
+
+      - name: Sectional tab lists only whole-section papers
+        run: node tools/sectional_scope_probe.js
+
       - name: Critical reasoning sets pass the authoring checks
         run: python3 tools/criticalreasoning/probe_criticalreasoning.py
 

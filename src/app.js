@@ -500,7 +500,7 @@
   function practiceSetCard(group, set, onOpen) {
     const card = element('button', 'practice-set');
     const top = element('span', 'practice-set-top');
-    top.append(element('span', 'practice-set-kind', set.kind === 'sectional' ? 'Sectional' : 'Drill'));
+    top.append(element('span', 'practice-set-kind', 'Practice'));
     top.append(element('span', 'practice-set-meta', set.questionCount + 'q · ' + set.durationMin + 'm'));
     card.append(top, element('strong', 'practice-set-title', set.title || group.title));
     if (set.group && set.kind === 'sectional') card.append(element('span', 'practice-set-sub', set.group));
