@@ -893,61 +893,61 @@
     "type": "main-idea",
     "q": "The passage's central point is that",
     "options": [
-     "the choice between literal and purposive reading involves a real allocation of authority that judgments rarely acknowledge candidly.",
-     "judges should always follow the literal words of a statute.",
-     "legislatures are careless in drafting statutes.",
-     "the common law is superior to statute."
+     "the literal-versus-purposive choice allocates authority, and is seldom admitted",
+     "judges should always follow the literal words, whatever the result of doing so",
+     "legislatures draft carelessly, so courts should repair statutes as they think fit",
+     "the common law handles statutory interpretation better than Parliament ever does"
     ],
     "answer": 0,
-    "why": "The final paragraph locates the real question as how much a court may correct for legislative clumsiness, and criticises the pretence that no choice is made. The passage gives serious arguments to both readings and endorses neither."
+    "why": "The final paragraph locates the real question as how much a court may correct for legislative clumsiness and criticises the pretence that no choice is being made. The passage gives serious arguments to both readings and endorses neither, so the answer is the diagnosis of the choice, not a recommendation of one side."
    },
    {
     "type": "inference",
     "q": "The statement that a rule's value 'lies in what it refuses to hear' means that",
     "options": [
-     "predictability comes from not reopening the merits in every individual case.",
-     "rules are unjust by nature.",
-     "statutes should be short.",
-     "judges should be denied evidence."
+     "predictability comes from not reopening the merits in every individual case",
+     "rules are unjust by nature and cannot be made fair by any amount of drafting",
+     "judges should be denied access to evidence about the circumstances of the case",
+     "statutes should be kept as short as possible so courts cannot extend their reach"
     ],
     "answer": 0,
-    "why": "The preceding sentence contrasts the case-by-case judge, who might reach better results, with a system 'in which nobody could plan'. The point is the trade between individualised justice and predictability."
+    "why": "The preceding sentence contrasts the judge who weighs every circumstance afresh, who might reach a better result, with a system 'in which nobody could plan'. 'What it refuses to hear' is therefore the individual merits, and the gain is predictability."
    },
    {
     "type": "inference",
     "q": "The bicycle and the ambulance in the park example are used to show that",
     "options": [
-     "children's bicycles are not vehicles.",
-     "ambulances should be exempt from traffic law.",
-     "statutes are badly drafted.",
-     "the literal meaning of a rule and the purpose it serves can come apart, forcing a choice."
+     "the drafters of the statute were careless about the examples they chose",
+     "statutes should be read literally even where the result is obviously absurd",
+     "bicycles and ambulances are not really vehicles in the legal sense at all",
+     "a rule's words and its purpose can diverge, forcing a court to choose"
     ],
     "answer": 3,
-    "why": "Both are literally vehicles and neither fits the drafter's aim, which is exactly the divergence that generates the two judicial responses described immediately after."
+    "why": "Both are literally vehicles and neither fits the drafter's aim, which is exactly the divergence that generates the two judicial responses described in the next sentences. The example illustrates the choice; it does not settle which reading is right."
    },
    {
     "type": "application",
     "q": "A court is asked whether a rule banning 'printed material' in a public library covers a hand-written placard. Following the author's preferred approach, the judgment should",
     "options": [
-     "apply the literal words and exclude the placard.",
-     "refuse to hear the case.",
-     "state openly which reading it is adopting and why, rather than presenting the choice as compelled by the statute.",
-     "defer entirely to the library's own view."
+     "apply the literal words of the rule and exclude the placard from the library",
+     "decline to hear the case because the statute says nothing about handwriting",
+     "say openly which reading it adopts instead of presenting it as compelled",
+     "defer to the library's own view of what its rule was meant to cover"
     ],
     "answer": 2,
-    "why": "The author's complaint is about concealment of the choice, not about which way it goes: 'a candid judgment would say so'. Option 1 assumes a preference the passage does not assert."
+    "why": "The author's complaint is about concealment of the choice, not about which way it goes: 'a candid judgment would say so'. The first option assumes a preference for literalism that the passage nowhere asserts, and the other two abdicate the decision."
    },
    {
     "type": "tone",
     "q": "The phrase 'an invitation to it' at the close is",
     "options": [
-     "an endorsement of judicial activism.",
-     "a welcoming remark.",
-     "an ironic charge that concealment enables the very judicial legislation it is meant to deny.",
-     "a neutral description of judicial practice."
+     "a neutral description of how judgments are normally written and reasoned",
+     "a straightforward endorsement of judges making policy in the hard cases",
+     "an ironic charge that concealment enables the very thing it denies",
+     "a welcoming remark, treating judicial legislation as harmless in practice"
     ],
     "answer": 2,
-    "why": "The sentence says the fiction is not a defence against the charge 'but an invitation to it' — the concealment makes the thing more likely, which is a criticism, not a welcome or an endorsement."
+    "why": "The sentence says the fiction is not a defence against the charge 'but an invitation to it', so concealment makes the thing more likely. That is a criticism with a twist, not a welcome, an endorsement or a description."
    }
   ]
  },
@@ -966,61 +966,61 @@
     "type": "main-idea",
     "q": "The passage argues that the Green Revolution's main lesson concerns",
     "options": [
-     "the failure of new seed varieties.",
-     "the need for land reform, which was never attempted.",
-     "the superiority of traditional farming.",
-     "how a conditional success came to be read as a general one, with the exception treated as a deficiency."
+     "the failure of the new seed varieties in the districts without assured water",
+     "the need for land reform, which the programme never seriously attempted",
+     "the superiority of traditional farming over the new package of inputs",
+     "how a conditional success came to be read as a general one"
     ],
     "answer": 3,
-    "why": "The final paragraph states this explicitly and the author praises the varieties' contribution, ruling out options 1 and 4. Land reform is called 'true and unhelpful', not the lesson."
+    "why": "The final paragraph states this explicitly, and the author praises the varieties' contribution to food supply, ruling out the first and third options. Land reform is called 'true and unhelpful' and is a correction, not the lesson drawn."
    },
    {
     "type": "inference",
     "q": "The claim that regions without the necessary conditions 'were defined ... as unimproved' suggests that",
     "options": [
-     "the regions refused to adopt new seeds.",
-     "the framing transferred a shortcoming in the technology's preconditions onto the regions themselves.",
-     "those regions had no agriculture worth studying.",
-     "yields in those regions fell."
+     "those regions had no agriculture worth studying or counting in the returns",
+     "a shortcoming in the technology's preconditions was placed on the regions",
+     "the regions refused to adopt the new seeds when they were offered them",
+     "yields in those regions fell sharply once the new varieties arrived there"
     ],
     "answer": 1,
-    "why": "The following paragraphs argue that the failure was relational — the package needed water and credit — yet the description attaches the deficiency to the place. That is the transfer the phrase describes."
+    "why": "The following paragraphs argue that the failure was relational, since the package needed water and credit, yet the description attaches the deficiency to the place itself. That relocation of the shortcoming is what the phrase 'defined as unimproved' describes."
    },
    {
     "type": "inference",
     "q": "The author calls the land-reform correction 'true and unhelpful' because",
     "options": [
-     "it names the right accompanying measures but ignores why they were politically unavailable, so it does not explain the outcome.",
-     "yield statistics were falsified.",
-     "it has been tried and failed.",
-     "land reform is unnecessary."
+     "it names the right measures but not why they could not be passed",
+     "land reform would not have changed the distribution of the gains at all",
+     "the measures were tried in the 1970s and produced no measurable result",
+     "the yield statistics on which the correction rests were falsified"
     ],
     "answer": 0,
-    "why": "The passage says the measures were 'politically blocked for reasons that had nothing to do with agronomy', so the correction is accurate but empty as an explanation — which is why the author turns to measurement instead."
+    "why": "The passage says the measures were 'politically blocked for reasons that had nothing to do with agronomy', so the correction is accurate but empty as an explanation of the outcome, which is why the author turns to how success was measured instead."
    },
    {
     "type": "application",
     "q": "A drip-irrigation scheme raises yields dramatically in a district with reliable electricity and falls flat where supply is intermittent. The passage would predict that the second district is likely to be described as",
     "options": [
-     "a place whose farmers lack the aptitude for modern methods.",
-     "an argument against drip irrigation.",
-     "a place with a different set of conditions, whose failure reflects the scheme's preconditions rather than a deficiency in the place.",
-     "a success that needs more time."
+     "a place whose farmers lack the aptitude for modern methods of irrigation",
+     "straightforward evidence that drip irrigation does not really work",
+     "a place that differs in its conditions rather than being deficient",
+     "a success that has not yet had time to show its full potential in practice"
     ],
     "answer": 2,
-    "why": "The passage's warning is that failure under unmet preconditions gets read as a defect in the place (option 1, which the passage criticises). Option 3 states the reading the author recommends; option 2 is the overreaction the author explicitly avoids."
+    "why": "The passage's warning is that failure under unmet preconditions gets read as a defect in the place, and it recommends the opposite reading: a place that differs in conditions rather than lacks something. The first option states the misreading the author criticises."
    },
    {
     "type": "tone",
     "q": "The author's view of the Green Revolution itself is",
     "options": [
-     "nostalgic for pre-1965 agriculture.",
-     "appreciative of its contribution while critical of the inferential habit built on it.",
-     "hostile.",
-     "neutral to the point of having no view."
+     "neutral, offering no view on either the gains or the inferences drawn",
+     "appreciative of the gains, critical of what was inferred from them",
+     "nostalgic for the pre-1965 agriculture that the new varieties displaced",
+     "hostile to the programme and to the agronomists who promoted it abroad"
     ],
     "answer": 1,
-    "why": "The fourth paragraph concedes a real contribution to food supply while the rest of the passage criticises what was inferred from the demonstration."
+    "why": "The fourth paragraph concedes a real contribution to food supply and says withdrawal would have caused hunger, while the rest of the passage criticises what was inferred from the demonstration. The view is therefore mixed rather than nostalgic or neutral."
    }
   ]
  },
@@ -1039,61 +1039,61 @@
     "type": "main-idea",
     "q": "The passage's central claim is that",
     "options": [
-     "the mind-body problem is a pseudo-problem.",
-     "the explanatory gap proves that the mind is non-physical.",
-     "both main responses to the explanatory gap make strong claims about the future of science, so neither can claim modesty over the other.",
-     "the gap will definitely be closed by future science."
+     "the gap is certain to be closed once the science of the brain matures",
+     "the mind-body problem is a pseudo-problem produced by confused language",
+     "both responses are bets on science, so neither is the modest one",
+     "the explanatory gap shows that experience cannot be fully physical"
     ],
     "answer": 2,
-    "why": "The final paragraph does exactly this, and the author carefully describes both responses as uncomfortable rather than endorsing one. Options 2 and 2 are each one of the bets described, not the author's claim."
+    "why": "The final paragraph does exactly this, and the author describes both responses as uncomfortable rather than endorsing either. The second and fourth options are each one of the bets described, not the author's own claim."
    },
    {
     "type": "inference",
     "q": "An 'ordinary gap' is distinguished from the explanatory gap by the fact that",
     "options": [
-     "ordinary gaps involve no first-person reports.",
-     "in ordinary gaps the concepts on both sides already exist, so the task is only to connect them.",
-     "ordinary gaps cannot be closed.",
-     "ordinary gaps are about the distant past."
+     "ordinary gaps concern remote objects such as the sun's interior",
+     "the concepts on both sides exist, so the task is to connect them",
+     "ordinary gaps are in principle impossible to close by any means",
+     "ordinary gaps involve no first-person reports of the experience at all"
     ],
     "answer": 1,
-    "why": "The second paragraph defines the ordinary case as one where 'the concepts on both sides are already in place'. That is the contrast the passage builds on."
+    "why": "The second paragraph defines the ordinary case by saying 'the concepts on both sides are already in place', so the discovery is a matter of finding the connection. The other options deny that, or mistake one of the passage's examples for the definition."
    },
    {
     "type": "assumption",
     "q": "The argument that a complete physical account would still leave something out depends on",
     "options": [
-     "the premise that first-person reports are unreliable.",
-     "the premise that such a complete account could be recognised as complete from the outside.",
-     "the premise that physics is incomplete.",
-     "the premise that brain events cause experience."
+     "the premise that brain events are the causes of the experiences",
+     "the premise that completeness could be recognised from the outside",
+     "the premise that physics is at present an incomplete science",
+     "the premise that first-person reports are systematically unreliable"
     ],
     "answer": 1,
-    "why": "The passage says the argument's success 'depends on a premise that is rarely examined' and then names it: recognisability of completeness from outside. The others are not offered as the premise."
+    "why": "The passage says the argument's success 'depends on a premise that is rarely examined' and then names it: that a complete physical account could be recognised as complete from outside. The other options are not offered as that premise."
    },
    {
     "type": "application",
     "q": "A researcher says: 'Anyone who thinks consciousness will remain mysterious is just being unscientific about the history of science.' The passage would characterise this as",
     "options": [
-     "itself a strong bet about what future science will contain, dressed as a rejection of extravagance.",
-     "a neutral observation.",
-     "a proof that consciousness is physical.",
-     "a modest empirical finding."
+     "a bet about future science, dressed as a rejection of excess",
+     "a modest empirical finding about the current state of the evidence",
+     "a proof that consciousness will turn out to be entirely physical",
+     "a neutral observation about how the science has developed so far in practice"
     ],
     "answer": 0,
-    "why": "This maps onto the second response and the passage's closing point that such a prediction 'cannot be verified in advance'. The criticism is of the rhetorical framing, not of the bet itself."
+    "why": "This maps onto the second response, and the passage's closing point is that such a prediction 'cannot be verified in advance'. The criticism is of the rhetorical framing that presents a bet as the modest option, not of the bet itself."
    },
    {
     "type": "tone",
     "q": "The phrase 'the modesty is distributed evenly' is",
     "options": [
-     "an endorsement of dualism.",
-     "a corrective to the assumption that one position is the cautious one.",
-     "a complaint about impoliteness.",
-     "a compliment to both sides."
+     "a complaint about the impoliteness of the participants in the debate",
+     "a corrective to the assumption that one side is the cautious one",
+     "a compliment paid to both sides for the restraint they each show",
+     "an endorsement of the dualist position on the mind-body question"
     ],
     "answer": 1,
-    "why": "The sentence's role is to deny that either side has a monopoly on restraint. It is a corrective about how the debate is framed, not praise or a doctrinal choice."
+    "why": "The sentence denies that either side has a monopoly on restraint: both are bets about the future of a discipline. It corrects how the debate is framed rather than praising anyone or choosing a doctrine."
    }
   ]
  },
@@ -1113,61 +1113,61 @@
     "type": "main-idea",
     "q": "The passage's conclusion is that",
     "options": [
-     "living standards rose during the industrial revolution.",
-     "the debate is unresolvable and therefore unimportant.",
-     "living standards fell during the industrial revolution.",
-     "neither the wage series nor the consumption evidence can answer the household-level question they are used to settle."
+     "the debate is unresolvable and therefore of no historical importance",
+     "living standards fell for the households that lived through the period",
+     "living standards rose steadily through the industrial revolution",
+     "neither source observes the household whose standard is in question"
     ],
     "answer": 3,
-    "why": "The final paragraph is explicitly deflationary: both sources are sound, neither observes the household. Options 3 and 2 are the rival positions the passage refuses; option 2 adds a judgement of unimportance the author does not make."
+    "why": "The final paragraph is explicitly deflationary: both bodies of evidence are sound, and neither observes the unit that matters. The first and third options are the rival positions the passage refuses, and the second adds a judgement of unimportance the author does not make."
    },
    {
     "type": "inference",
     "q": "The wage series are described as 'narrower than the claim it is used to support' because",
     "options": [
-     "the records are unreliable.",
-     "wages are a poor measure of anything.",
-     "they cover too long a period.",
-     "they observe full-time male employment, while the household's wellbeing depended on several unrecorded sources."
+     "the surviving records are unreliable and were often altered later",
+     "wages are a poor measure of welfare in any period whatsoever",
+     "the series cover far too long a period to be compared across",
+     "they observe one wage, not the household's patchwork of sources"
     ],
     "answer": 3,
-    "why": "The passage grants the records are sound and identifies the mismatch in unit: a single wage against a household's combined resources."
+    "why": "The passage grants that the records are sound and then identifies the mismatch in unit: a single full-time male wage against a household's combined and largely unrecorded resources. The first option contradicts the passage's own concession."
    },
    {
     "type": "inference",
     "q": "The observation that 'the absence of an old thing is nearly invisible' implies that the consumption evidence",
     "options": [
-     "overstates the improvement it appears to show.",
-     "proves that living standards fell.",
-     "is fabricated.",
-     "is more reliable than the wage data."
+     "overstates the improvement that it appears to show",
+     "is fabricated by historians with a case to make",
+     "proves that living standards fell rather than rose",
+     "is more reliable than the wage data on the same period"
     ],
     "answer": 0,
-    "why": "New goods are counted while lost access to commons or gardens is not, so the record tilts towards apparent improvement. The passage treats the evidence as sound but biased in its coverage, not fabricated."
+    "why": "New goods are counted while lost access to commons or garden produce is not, so the record tilts towards apparent improvement. The passage treats the evidence as sound but biased in coverage, not fabricated and not proof of decline."
    },
    {
     "type": "application",
     "q": "A study finds that households in a region own more durable goods than a decade earlier while average male earnings are flat. Applying the passage's reasoning, the most defensible conclusion is that",
     "options": [
-     "the earnings data must be wrong.",
-     "living standards clearly rose.",
-     "the two findings are consistent, and what happened to household wellbeing requires evidence about the household's other resources and what it gave up.",
-     "living standards clearly fell."
+     "living standards clearly fell, since earnings did not keep pace",
+     "the earnings data must be wrong and should be revised downwards",
+     "both findings can be true; the household question stays open",
+     "living standards clearly rose, since more goods were in the home"
     ],
     "answer": 2,
-    "why": "The passage insists both records can be true and neither settles the household question. Options 2, 2 and 4 each collapse a distinction the passage maintains."
+    "why": "The passage insists both records can be true and that neither settles the household question, which needs evidence about the household's other resources and what it gave up. The other options each collapse a distinction the passage maintains."
    },
    {
     "type": "tone",
     "q": "Calling the conclusion 'deflationary' reflects the author's view that",
     "options": [
-     "a narrower, more honest answer is a real result even though it settles less than either side wanted.",
-     "economic history should be abandoned.",
-     "prices fell during the period.",
-     "the debate has been a waste of effort."
+     "a narrower answer is a real result, if a smaller one",
+     "the century of argument has been a waste of scholarly effort",
+     "prices fell during the period, so real incomes rose",
+     "economic history as a discipline should be abandoned"
     ],
     "answer": 0,
-    "why": "The author explains the debate's length charitably — documents were asked questions they were not built to answer — and treats the narrower conclusion as the defensible one. 'Deflationary' here describes a reduced claim, not a judgement of futility."
+    "why": "The author explains the debate's length charitably, saying each side asked its documents a question they were not built to answer, and treats the narrower conclusion as the defensible one. 'Deflationary' describes a reduced claim, not futility."
    }
   ]
  },
