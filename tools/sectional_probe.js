@@ -137,14 +137,19 @@ setTimeout(()=>{
   // Eleven areas. Para Jumbles (typed) is the eleven-set shelf of the 2026
   // type-in items, which the paper places among the standalone verbal blocks;
   // it is its own shelf because the answer is a typed ORDER, not an option.
-  ok('VARC shows three topic areas plus eight shelves', varcTiles.length===11, varcAreas);
+  // Twelve areas. Critical Reasoning (exam sets) is ten sets of twenty at
+  // +4/-1: the argument work the paper spreads across the verbal section, but
+  // drilled as its own product because twenty arguments in one sitting is a
+  // different exercise from a mixed paper.
+  ok('VARC shows three topic areas plus nine shelves', varcTiles.length===12, varcAreas);
   ok('the RC block shelf is first, Advanced RC second, the rest after',
      varcAreas[0]==='Reading Comprehension \u2014 12-Question Exam Blocks' &&
      varcAreas[1]==='Advanced RC' &&
      ['Grammar & usage','Vocabulary & idioms','Verbal logic',
       'IPMAT Indore VARC \u2014 Exam Standard','VARC Easy Practice \u2014 Warm-up',
       'VARC Sectionals \u2014 Starter','Cloze Passages',
-      'Fill in the Blanks','Para Jumbles (typed)'].every(a=>varcAreas.includes(a)),
+      'Fill in the Blanks','Para Jumbles (typed)',
+      'Critical Reasoning (exam sets)'].every(a=>varcAreas.includes(a)),
      varcAreas);
   ok('the retired Reading comprehension shelf is gone', !varcAreas.includes('Reading comprehension'), varcAreas);
   ok('VARC topic areas are the named ones',

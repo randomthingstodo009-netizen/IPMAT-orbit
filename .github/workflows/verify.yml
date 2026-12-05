@@ -269,6 +269,19 @@ jobs:
       - name: Typed para jumbles reach the practice shelf
         run: node tools/parajumbles/pj_site_probe.js
 
+      # The critical-reasoning sets are ordinary four-option MCQs, so nothing
+      # here is about a new renderer. It is about the two failure modes that
+      # would make 200 items useless: a key that is guessable because nearly
+      # every answer sits in one position, and an explanation that argues for a
+      # different option than the one keyed after the options were permuted.
+      # The offline probe checks the authoring data and the built page probe
+      # checks the shelf a student actually opens.
+      - name: Critical reasoning sets pass the authoring checks
+        run: python3 tools/criticalreasoning/probe_criticalreasoning.py
+
+      - name: Critical reasoning sets reach the practice shelf
+        run: node tools/criticalreasoning/cr_site_probe.js
+
       - name: Daily VARC course (data integrity, flow, speech fallback)
         run: node tools/daily_varc_probe.js
 
