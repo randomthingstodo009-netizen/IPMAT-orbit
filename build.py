@@ -226,6 +226,8 @@ def build():
         '/*__AUTH__*/': 'src/auth.js',
         '/*__MOCK_DATA__*/': 'src/mock-data.js',
         '/*__VARC_SECTIONAL__*/': 'src/varc-sectionals.js',
+        '/*__VARC_RC_SETS__*/': 'src/varc-rc-sets.js',
+        '/*__VARC_RC_ADVANCED__*/': 'src/varc-rc-advanced.js',
         '/*__CONTENT__*/': 'src/content.js',
         '/*__MOCKS__*/': 'src/mocks.js',
         '/*__DAILY_DATA__*/': 'src/daily-varc-data.js',

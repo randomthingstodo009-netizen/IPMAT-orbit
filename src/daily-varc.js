@@ -103,15 +103,38 @@
     return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
   }
 
-  // Day 1 is the first day the student opens the course. After that the day
-  // number advances with the calendar, so "Day 9" always means "your ninth
-  // day", and a missed day simply stays available.
+  // The day number follows work done, not the calendar. Day 1 stays open until
+  // the student finishes one of its tracks; the next day unlocks then, and a
+  // skipped day is still waiting rather than lost. A calendar cursor punished
+  // anyone who missed a Tuesday and rewarded leaving the tab open overnight.
+  //
+  // VARC has three tracks and they are meant to be independent, so a day
+  // counts as done when ANY one track on it is finished. The other two stay
+  // reachable through the previous-days list and the study sheet.
+  function isDayDone(day) {
+    var rec = state.days[String(day)];
+    if (!rec || !rec.tracks) return false;
+    var keys = TRACKS.map(function (t) { return t.id; });
+    for (var i = 0; i < keys.length; i++) {
+      var t = rec.tracks[keys[i]];
+      if (t && (t.answered || 0) > 0) return true;
+    }
+    return false;
+  }
+
   function currentDay() {
-    if (!state.startedOn) return 1;
-    var a = new Date(state.startedOn + 'T00:00:00');
-    var b = new Date(todayKey() + 'T00:00:00');
-    var diff = Math.round((b - a) / 86400000);
-    return Math.max(1, Math.min(DATA.lessons.length, 1 + Math.max(0, diff)));
+    var total = DATA.lessons.length;
+    for (var d = 1; d <= total; d++) {
+      if (!isDayDone(d)) return d;
+    }
+    return total;
+  }
+
+  function lastCompletedDay() {
+    for (var d = currentDay() - 1; d >= 1; d--) {
+      if (isDayDone(d)) return d;
+    }
+    return 0;
   }
 
   function lessonFor(day) {
@@ -283,7 +306,9 @@
   // ---------------------------------------------------------------- dashboard
   function renderDash(root, opts) {
     opts = opts || {};
-    var day = currentDay();
+    // A specific day can be asked for: the FINISHED DAYS and OPEN DAYS rows
+    // are how a student returns to a day that is not the current one.
+    var day = opts.day || currentDay();
     var lesson = lessonFor(day);
     var record = dayRecord(day);
 
@@ -291,7 +316,7 @@
 
     var head = el('div', 'dv-head');
     head.append(el('p', 'dv-eyebrow', 'DAILY VARC · DAY ' + day));
-    head.append(el('h3', 'dv-title', 'Pick today’s track'));
+    head.append(el('h3', 'dv-title', 'Pick a track to finish day ' + day));
     var done = TRACKS.filter(function (t) { return trackRecord(day, t.id); }).length;
     head.append(el('p', 'dv-sub', done
       ? done + ' of 3 done today. Each track teaches its own material and then tests it — sit whichever one you want.'
@@ -330,6 +355,45 @@
       grid.append(card);
     });
     root.append(grid);
+
+    // Days are no longer time-limited, so show every day still open. Without
+    // this, finishing vocabulary on day 4 would strand day 3's RC passage.
+    var open = [];
+    for (var od = 1; od <= DATA.lessons.length; od++) {
+      if (isDayDone(od)) continue;
+      open.push(od);
+      if (open.length >= 6) break;
+    }
+    if (open.length > 1) {
+      var openWrap = el('div', 'dv-head');
+      openWrap.append(el('p', 'dv-list-title', 'OPEN DAYS'));
+      var openRow = el('div', 'dv-actions');
+      open.forEach(function (d) {
+        var r = trackRecord(d);
+        openRow.append(button('Day ' + d, 'secondary-button', function () { opts.onPickDay(d); }));
+      });
+      openWrap.append(openRow);
+      root.append(openWrap);
+    }
+
+    // A finished day is not a closed day: it carries three tracks and any one
+    // of them finishes the day, so the other two must stay open. This row is
+    // how a student returns to sit them, or to look at what they scored.
+    var done = [];
+    for (var dd = DATA.lessons.length; dd >= 1 && done.length < 6; dd--) {
+      if (!isDayDone(dd)) continue;
+      done.push(dd);
+    }
+    if (done.length) {
+      var doneWrap = el('div', 'dv-head');
+      doneWrap.append(el('p', 'dv-list-title', 'FINISHED DAYS'));
+      var doneRow = el('div', 'dv-actions');
+      done.forEach(function (d) {
+        doneRow.append(button('Day ' + d, 'secondary-button', function () { opts.onPickDay(d); }));
+      });
+      doneWrap.append(doneRow);
+      root.append(doneWrap);
+    }
 
     var foot = el('div', 'dv-actions dv-dash-foot');
     foot.append(button('Everything today', 'secondary-button', function () { opts.onList(day, 'all'); }));
@@ -393,7 +457,7 @@
       papers.append(el('h4', 'dv-list-title', 'What the papers asked'));
       papers.append(el('p', 'dv-sub', (lesson.vocabulary ? lesson.vocabulary.paper.length : 0)
         + ' vocabulary questions and ' + (lesson.idioms ? lesson.idioms.paper.length : 0)
-        + ' idiom questions. Retake any of it from today’s screen.'));
+        + ' idiom questions. Retake any of it from this screen.'));
       root.append(papers);
     }
   }
@@ -443,6 +507,10 @@
         + (rec.tracks.idioms ? rec.tracks.idioms.correct : 0)
         + (rec.tracks.rc ? rec.tracks.rc.correct : 0);
       rec.taught = true;
+      // The real calendar date is stored, not derived. The day number no longer
+      // tracks the clock, so "day 3" could have been finished in week 4 and
+      // anything that needs the date has to read it from here.
+      if (!rec.doneOn) rec.doneOn = todayKey();
       state.days[String(day)] = rec;
       save(state);
     }
@@ -770,7 +838,7 @@
       }
 
       var actions = el('div', 'dv-actions');
-      actions.append(button('Back to today’s tracks', 'solid-button', function () { onExit(); }));
+      actions.append(button('Back to the tracks', 'solid-button', function () { onExit(); }));
       actions.append(button('Sit it again', 'secondary-button', function () {
         speech.stop();
         root.replaceChildren();

@@ -216,13 +216,34 @@ const check = (n, ok, d) => results.push({ n, ok, d });
 
   doc2.querySelector('[data-mode="daily"][data-subject="VARC"]').click();
   await sleep(300);
+  // The day number now follows work done, not the calendar, so finishing day 1
+  // moves the dashboard to day 2 — the finished tracks are therefore no longer
+  // on the screen that opens. What must survive a reload is the progress
+  // itself, plus a way to get back to the day that was done.
+  const dayAfterReload = w2.__orbitDaily.currentDay();
+  check('after finishing day 1 the course is on day 2', dayAfterReload === 2,
+    'currentDay=' + dayAfterReload);
   const cards = doc2.querySelectorAll('#content-dialog .dv-track');
   check('the daily dashboard renders after reload', cards.length === 3, String(cards.length));
-  const doneBadges = doc2.querySelectorAll('#content-dialog .dv-track-done');
-  check('the finished track still shows as done after reload', doneBadges.length >= 1,
-    'badges=' + doneBadges.length);
-  check('the done badge reports the score', doneBadges.length >= 1 && /\d+\/\d+/.test(doneBadges[0].textContent),
-    doneBadges.length ? doneBadges[0].textContent : 'none');
+  const openBtn = [...doc2.querySelectorAll('#content-dialog button')]
+    .find((b) => /^Day 1$/.test(b.textContent.trim()));
+  check('day 1 is still reachable after it was finished', !!openBtn,
+    [...doc2.querySelectorAll('#content-dialog button')].map((b) => b.textContent.trim()).join(' | ').slice(0, 160));
+  // Going back must show the finished track with its score, which is the
+  // thing the old badge asserted.
+  if (openBtn) {
+    openBtn.click();
+    await sleep(200);
+    const badges = doc2.querySelectorAll('#content-dialog .dv-track-done');
+    check('the finished track still shows as done after reload', badges.length >= 1,
+      'badges=' + badges.length);
+    check('the done badge reports the score',
+      badges.length >= 1 && /\d+\/\d+/.test(badges[0].textContent),
+      badges.length ? badges[0].textContent : 'none');
+  } else {
+    check('the finished track still shows as done after reload', false, 'no way back to day 1');
+    check('the done badge reports the score', false, 'no way back to day 1');
+  }
 
   // ---------- logout then back in on a third load ----------
   await a2.signOut();

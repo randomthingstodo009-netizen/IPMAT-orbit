@@ -243,6 +243,14 @@ jobs:
       - name: Sectional and practice probe
         run: node tools/sectional_probe.js
 
+      # The 12-question RC exam block, which is a different object from the 45
+      # question sectional: two passages of six, 20 minutes, on its own shelf at
+      # the top of Practice -> VARC. This drives the shelf, the card, the
+      # instructions and the first question, because an RC item that renders
+      # without its passage is a broken question that every data check passes.
+      - name: RC exam blocks are reachable, correctly shaped and sittable
+        run: node tools/rc_sets_probe.js
+
       # The six sectional QA papers: on the Practice shelf AND reachable from the
       # Sectional tab's MCQ block. They shipped on the shelf but not in the tab,
       # because the tab only knew about the SA block — a missing probe let that
@@ -269,6 +277,12 @@ jobs:
       # so this one presses the same buttons a student presses.
       - name: Daily QA is wired, and a full set can be sat
         run: node tools/daily_qa_probe.js
+
+      # The day number follows work done, not the calendar. This pins that: a
+      # stale start date must not advance the course, and finishing a day must
+      # unlock the next one on the same calendar day.
+      - name: Daily advances on completed work, not on the clock
+        run: node tools/daily_pacing_probe.js
 
       # The committed QA data must match what the generator produces, so a hand
       # edit cannot slip an unanswered or unexplained question into a day.

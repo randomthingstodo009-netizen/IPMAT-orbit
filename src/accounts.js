@@ -828,9 +828,16 @@
       Object.keys(daily.days).forEach((day) => {
         const entry = daily.days[day];
         if (entry && typeof entry === 'object' && Object.keys(entry).length) {
-          // Daily VARC keys its days by number from a fixed start, so the date
-          // is derived the same way the module does rather than guessed.
-          if (daily.startedOn) {
+          // Daily used to key its days to the calendar, so the date could be
+          // derived as startedOn + (day - 1). It no longer does: a day advances
+          // when the work is finished, so "day 3" might have been done in week
+          // 4 and that arithmetic now invents dates that were never studied.
+          // The modules record the real date (doneOn); read it, and fall back
+          // to the old derivation only for records written before it existed.
+          if (entry.doneOn) {
+            const done = new Date(entry.doneOn + 'T00:00:00');
+            if (!Number.isNaN(done.getTime())) dates.push(dayKey(done));
+          } else if (daily.startedOn) {
             const start = new Date(daily.startedOn);
             if (!Number.isNaN(start.getTime())) {
               const d = new Date(start);
