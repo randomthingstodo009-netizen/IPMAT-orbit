@@ -125,8 +125,12 @@ setTimeout(()=>{
   // 215-278 words is not a smaller version of a two-passage block at ~500 words,
   // it is a different and easier exercise, and offering it as the same thing
   // calibrated students against the wrong standard. Advanced RC is a second,
-  // deliberately different RC product (4 passages of 4) and sits beneath it.
-  ok('VARC shows three topic areas plus five shelves', varcTiles.length===8, varcAreas);
+  // deliberately different RC product (two passages of six, pitched harder) and sits beneath it.
+  // Nine areas. The Fill in the Blanks shelf is a third product on the same
+  // analysis as the RC shelves: the paper's blank items are decided by a signal
+  // in the sentence rather than by which word sounds appropriate, so they are
+  // drilled as their own shelf instead of being folded into Vocabulary.
+  ok('VARC shows three topic areas plus six shelves', varcTiles.length===9, varcAreas);
   ok('the RC block shelf is first, Advanced RC second, the rest after',
      varcAreas[0]==='Reading Comprehension \u2014 12-Question Exam Blocks' &&
      varcAreas[1]==='Advanced RC' &&
