@@ -351,6 +351,15 @@ jobs:
           python3 tools/build_daily_varc.py
           git diff --exit-code src/daily-varc-data.js
 
+      # The tutor's system prompt is in a file here and in a deployed function
+      # on Supabase, and nothing in this pipeline deploys one to the other. That
+      # is how the no-LaTeX rule was merged and still absent in production. This
+      # proves the file builds and carries every rule the tutor promises.
+      - name: The tutor prompt carries its rules and builds
+        run: |
+          npm install --no-save esbuild
+          python3 tools/check_edge_prompt.py
+
       - name: Phone layout resolves correctly at every breakpoint
         run: python3 tools/mobile_layout_audit.py
 
