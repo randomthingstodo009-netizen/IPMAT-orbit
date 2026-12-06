@@ -331,6 +331,43 @@ def main():
         else:
             print(f"  [{LAPTOP}px] Daily VARC {label}: {prop} = {got[1]}")
 
+    # Formula key: a long formula is scaled on a phone and full size on a laptop.
+    # The bug this guards is a formula clipped at the right edge, or every row
+    # shrunk to suit the longest one — both unreadable, neither a crash.
+    print("\nFormula key")
+    FX_ANCESTORS = [{"formula-dialog"}]
+    for width, rules_w, want_font, want_wide in (
+        (PHONE, rules, "0.95em", True),
+        (LAPTOP, rules_l, None, False),
+    ):
+        got = winner(rules_w, {"katex"}, "span", "font-size",
+                     FX_ANCESTORS + [{"fx-tex", "is-wide"}, {"katex"}])
+        if want_wide:
+            scaled = winner(rules_w, {"fx-tex", "is-wide"}, "span", "transform",
+                            FX_ANCESTORS)
+            if scaled is None or "scale" not in scaled[1].replace(" ", ""):
+                problems.append(f"[{width}px] a wide formula is not scaled "
+                                f"(got {scaled[1] if scaled else None!r})")
+            else:
+                print(f"  [{width}px] a wide formula is scaled: {scaled[1]}")
+            if got is None or got[1].strip() != want_font:
+                problems.append(f"[{width}px] wide formula font-size = "
+                                f"{got[1] if got else None!r}, expected {want_font!r}")
+            else:
+                print(f"  [{width}px] wide formula font-size: {got[1]}")
+        # A short formula must never be scaled: that is what makes every row
+        # smaller than it needs to be.
+        small = winner(rules_w, {"fx-tex"}, "span", "transform", FX_ANCESTORS)
+        if small is not None and "scale" in small[1].replace(" ", ""):
+            problems.append(f"[{width}px] a formula that fits is scaled by {small[2]}")
+        else:
+            print(f"  [{width}px] a formula that fits is not scaled")
+    # And the bar a fraction is drawn with has to be visible on both.
+    for width, rules_w in ((PHONE, rules), (LAPTOP, rules_l)):
+        clipped = winner(rules_w, {"fx-tex"}, "span", "overflow", FX_ANCESTORS)
+        if clipped is not None and clipped[1] == "hidden":
+            problems.append(f"[{width}px] a formula box clips its own content ({clipped[2]})")
+
     problems += problems_l
     print()
     if problems:
