@@ -118,12 +118,24 @@ async function main() {
   });
   check('every key is a permutation of its own numbering', lossy.length === 0, lossy.slice(0, 3).join(','));
 
-  const promptShape = ids.filter(k => {
-    const p = DATA.bank[k].prompt;
+  // A prompt is an instruction, sometimes more than one line of it, and then
+  // the numbered sentences. The instruction may or may not end with a blank
+  // line, and the previous-year papers print no instruction at all and start
+  // straight on "1. ...". So the count is taken from the first line that is
+  // numbered, not from the top of the prompt.
+  const numbered = (p) => {
     const lines = p.split('\n').filter(Boolean);
+    const first = lines.findIndex((l) => /^\s*1\.\s/.test(l));
+    if (first < 0) return [];
+    return lines.slice(first);
+  };
+  const promptShape = ids.filter((k) => {
+    const lines = numbered(DATA.bank[k].prompt);
     return lines.length !== DATA.bank[k].answerText.length ||
       !lines.every((l, i) => l.trim().startsWith((i + 1) + '.'));
   });
+  const unnumbered = ids.filter((k) => numbered(DATA.bank[k].prompt).length === 0);
+  check('every jumble prompt has numbered sentences', unnumbered.length === 0, unnumbered.slice(0, 3).join(','));
   check('every prompt prints as many numbered sentences as its key has digits',
     promptShape.length === 0, promptShape.slice(0, 3).join(','));
 

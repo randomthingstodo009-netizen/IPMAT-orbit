@@ -6,7 +6,7 @@ a browser. These files are generated from src/mock-data.js, so they cannot drift
 from what the app serves.
 
     python3 tools/fl_indore/print_paper.py            # both papers
-    python3 tools/fl_indore/print_paper.py indore-exam-01
+    python3 tools/fl_indore/print_paper.py indore-exam-03
 
 Output lands in papers/ as one question paper and one answer key per mock.
 """
@@ -19,12 +19,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "papers"
 
+# Only papers that still ship. The two Starter mocks and the four Foundation
+# mocks were withdrawn for falling below exam standard, so their printed papers
+# are gone from papers/ as well: a printed copy of a retired paper would outlive
+# the decision to retire it.
 PAPERS = {
-    # The exam-standard papers first, newest first: they are the ones worth printing.
     "indore-exam-04": ("ipmat-indore-exam-04", "Exam Mock 02"),
     "indore-exam-03": ("ipmat-indore-exam-03", "Exam Mock 01"),
-    "indore-exam-01": ("ipmat-indore-mock-01", "Starter Mock 01"),
-    "indore-exam-02": ("ipmat-indore-mock-02", "Starter Mock 02"),
 }
 
 # key, heading, count line, marking line

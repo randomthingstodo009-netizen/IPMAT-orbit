@@ -36,7 +36,7 @@ ITEMS = [
             "Iterate, or find the closed form. Iterating: f(1) = 2, f(2) = 7, f(3) = 22, f(4) = 67, "
             "f(5) = 202.\n"
             "The closed form comes from shifting by a constant: adding 1/2 to both sides turns the "
-            "recurrence into g(n+1) = 3g(n) where g(n) = f(n) + 1/2. Then g(5) = 3^4 g(1) = 81 x 2.5 "
+            "recurrence into g(n+1) = 3g(n) where g(n) = f(n) + 1/2. Then g(5) = 3⁴ g(1) = 81 x 2.5 "
             "= 202.5, so f(5) = 202.\n"
             "Answer: 202."
         ),
@@ -46,24 +46,24 @@ ITEMS = [
         ),
         trap=(
             "An off-by-one on the number of steps: reaching f(5) from f(1) takes four applications "
-            "of the rule, so the multiplier is 3^4 and not 3^5."
+            "of the rule, so the multiplier is 3⁴ and not 3⁵."
         ),
     ),
     dict(
         id="fl4-mc-02", section="qa-mcq", qtype="mcq", topic="Algebra — Symmetric Identities",
         difficulty="Hard",
         prompt=(
-            "If a + b + c = 0 and a^2 + b^2 + c^2 = 14, then a^4 + b^4 + c^4 equals"
+            "If a + b + c = 0 and a² + b² + c² = 14, then a⁴ + b⁴ + c⁴ equals"
         ),
         options=["98", "196", "49", "112"],
         answer=0,
         explanation=(
-            "From a + b + c = 0 we get ab + bc + ca = -(a^2 + b^2 + c^2)/2 = -7, because "
-            "(a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca).\n"
-            "Now a^2 + b^2 + c^2 = 14, so squaring it gives a^4 + b^4 + c^4 = 14^2 - 2(a^2b^2 + b^2c^2 "
-            "+ c^2a^2).\n"
-            "And a^2b^2 + b^2c^2 + c^2a^2 = (ab + bc + ca)^2 - 2abc(a + b + c) = 49 - 0 = 49.\n"
-            "So a^4 + b^4 + c^4 = 196 - 2(49) = 98.\n"
+            "From a + b + c = 0 we get ab + bc + ca = -(a² + b² + c²)/2 = -7, because "
+            "(a + b + c)² = a² + b² + c² + 2(ab + bc + ca).\n"
+            "Now a² + b² + c² = 14, so squaring it gives a⁴ + b⁴ + c⁴ = 14² - 2(a²b² + b²c² "
+            "+ c²a²).\n"
+            "And a²b² + b²c² + c²a² = (ab + bc + ca)² - 2abc(a + b + c) = 49 - 0 = 49.\n"
+            "So a⁴ + b⁴ + c⁴ = 196 - 2(49) = 98.\n"
             "Answer: 98."
         ),
         shortcut=(
@@ -71,22 +71,22 @@ ITEMS = [
             "the last term of the squared-pairs identity vanishes because a + b + c = 0."
         ),
         trap=(
-            "Answering 196, which is (a^2 + b^2 + c^2)^2. That counts the cross terms "
-            "2(a^2b^2 + ...) which have to be subtracted, not ignored."
+            "Answering 196, which is (a² + b² + c²)². That counts the cross terms "
+            "2(a²ᵇ² + ...) which have to be subtracted, not ignored."
         ),
     ),
     dict(
         id="fl4-mc-03", section="qa-mcq", qtype="mcq", topic="Matrices — Cayley-Hamilton",
         difficulty="Hard",
         prompt=(
-            "If A is the 2 x 2 matrix with rows (1, 2) and (3, 4), then A^2 - 5A + 2I equals"
+            "If A is the 2 x 2 matrix with rows (1, 2) and (3, 4), then A² - 5A + 2I equals"
         ),
         options=["4I", "2I", "the zero matrix", "5I"],
         answer=0,
         explanation=(
-            "For a 2 x 2 matrix, Cayley-Hamilton says A^2 - (trace)A + (det)I = 0.\n"
-            "The trace is 1 + 4 = 5 and the determinant is 1x4 - 2x3 = -2, so A^2 - 5A - 2I = 0.\n"
-            "Therefore A^2 = 5A + 2I, and A^2 - 5A + 2I = (5A + 2I) - 5A + 2I = 4I.\n"
+            "For a 2 x 2 matrix, Cayley-Hamilton says A² - (trace)A + (det)I = 0.\n"
+            "The trace is 1 + 4 = 5 and the determinant is 1x4 - 2x3 = -2, so A² - 5A - 2I = 0.\n"
+            "Therefore A² = 5A + 2I, and A² - 5A + 2I = (5A + 2I) - 5A + 2I = 4I.\n"
             "Answer: 4I."
         ),
         shortcut=(
@@ -103,21 +103,21 @@ ITEMS = [
         id="fl4-mc-04", section="qa-mcq", qtype="mcq", topic="Number System — Valuation",
         difficulty="Hard",
         prompt=(
-            "The largest integer n for which 2^n divides 3 raised to the power 1024, minus 1, is"
+            "The largest integer n for which 2ⁿ divides 3 raised to the power 1024, minus 1, is"
         ),
         options=["12", "11", "10", "1024"],
         answer=0,
         explanation=(
             "Use the standard result that 3 raised to an even power, minus 1, is divisible by 8 but "
             "not by 16.\n"
-            "More precisely, for a = 3 the exponent of 2 in a^k - 1 is 2 plus the exponent of 2 in k, "
+            "More precisely, for a = 3 the exponent of 2 in aᵏ - 1 is 2 plus the exponent of 2 in k, "
             "when k is even.\n"
-            "Here k = 1024 = 2^10, so the exponent of 32 in the factorisation is 10, and the total "
+            "Here k = 1024 = 2¹⁰, so the exponent of 32 in the factorisation is 10, and the total "
             "exponent of 2 is 2 + 10 = 12.\n"
             "Answer: 12."
         ),
         shortcut=(
-            "Lifting the exponent: for odd a and even k, v2(a^k - 1) = v2(a^2 - 1) + v2(k) = 3 + "
+            "Lifting the exponent: for odd a and even k, v2(aᵏ - 1) = v2(a² - 1) + v2(k) = 3 + "
             "v2(k)."
         ),
         trap=(
@@ -132,12 +132,12 @@ ITEMS = [
             "Two circles of radii 9 cm and 4 cm touch each other externally. The length of their "
             "common external tangent, in cm, is"
         ),
-        options=["12", "13", "sqrt(65)", "15"],
+        options=["12", "13", "√65", "15"],
         answer=0,
         explanation=(
             "The centres are 9 + 4 = 13 cm apart.\n"
             "For a common external tangent, the difference of the radii forms a right triangle with "
-            "the tangent: length^2 = d^2 - (r1 - r2)^2.\n"
+            "the tangent: length² = d² - (r1 - r2)².\n"
             "That is 169 - 25 = 144, so the length is 12 cm.\n"
             "Answer: 12."
         ),
@@ -147,8 +147,8 @@ ITEMS = [
         ),
         trap=(
             "Using the sum of the radii, 13, in place of the difference. That computes the internal "
-            "tangent length, sqrt(169 - 169) = 0, or with the sum inside the square root gives "
-            "sqrt(65)."
+            "tangent length, √(169 - 169) = 0, or with the sum inside the square root gives "
+            "√65."
         ),
     ),
     dict(
@@ -371,26 +371,28 @@ ITEMS = [
         ),
     ),
     dict(
-        id="fl4-mc-15", section="qa-mcq", qtype="mcq", topic="Trigonometry — Identities",
+        id="fl4-mc-15", section="qa-mcq", qtype="mcq", topic="Trigonometry — Equations",
         difficulty="Hard",
         prompt=(
-            "If sin x + cos x = 1/2, then sin x cos x equals"
+            "The number of solutions of 2 sin² x - 3 sin x + 1 = 0 in the interval 0 < x < 2π is"
         ),
-        options=["-3/8", "3/8", "-1/4", "1/8"],
-        answer=0,
+        options=["2", "4", "3", "1"],
+        answer=2,
         explanation=(
-            "Square the given equation: sin^2 x + 2 sin x cos x + cos^2 x = 1/4.\n"
-            "Since sin^2 x + cos^2 x = 1, this reads 1 + 2 sin x cos x = 1/4.\n"
-            "So 2 sin x cos x = -3/4, and sin x cos x = -3/8.\n"
-            "Answer: -3/8."
+            "Write u = sin x. The equation is 2u² - 3u + 1 = 0, which factors as (2u - 1)(u - 1) = 0, "
+            "so u = 1/2 or u = 1.\n"
+            "In 0 < x < 2π, sin x = 1/2 at x = π/6 and x = 5π/6.\n"
+            "sin x = 1 at x = π/2 only, since 0 and 2π are excluded by the open interval.\n"
+            "That is three solutions in total, so the answer is 3.\n"
+            "Answer: 3."
         ),
         shortcut=(
-            "The identity (sin x + cos x)^2 = 1 + 2 sin x cos x turns any sum into the product in one "
-            "squaring."
+            "Factor in sin x first, then count on the circle. Each value strictly between -1 and 1 "
+            "gives two solutions, and each of ±1 gives one."
         ),
         trap=(
-            "Dropping the minus sign. A value of sin x + cos x below 1 forces the product to be "
-            "negative, because the maximum of the sum given a positive product is 1."
+            "Counting two solutions for sin x = 1 as well, which double-counts x = π/2, or including "
+            "the endpoints of the interval where sin x = 0."
         ),
     ),
     dict(
@@ -403,8 +405,8 @@ ITEMS = [
         options=["765", "510", "380", "760"],
         answer=0,
         explanation=(
-            "96/12 = 8 = r^3, so r = 2. Then the third term is a r^2 = 4a = 12, giving a = 3.\n"
-            "The sum of eight terms is a(r^8 - 1)/(r - 1) = 3(256 - 1)/1 = 765.\n"
+            "96/12 = 8 = r³, so r = 2. Then the third term is a r² = 4a = 12, giving a = 3.\n"
+            "The sum of eight terms is a(r⁸ - 1)/(r - 1) = 3(256 - 1)/1 = 765.\n"
             "Answer: 765."
         ),
         shortcut=(
@@ -412,7 +414,7 @@ ITEMS = [
             "ratio falls out first."
         ),
         trap=(
-            "Using r^3 = 8 to conclude r = 8/3, or summing seven terms. The eighth term alone "
+            "Using r³ = 8 to conclude r = 8/3, or summing seven terms. The eighth term alone "
             "contributes 3 x 128 = 384."
         ),
     ),
@@ -449,18 +451,18 @@ ITEMS = [
         answer=0,
         explanation=(
             "A number N has d digits where d = floor(log base 10 of N) + 1.\n"
-            "log base 10 of 2^50 = 50 x 0.30103 = 15.0515.\n"
+            "log base 10 of 2⁵⁰ = 50 x 0.30103 = 15.0515.\n"
             "So the number has floor(15.0515) + 1 = 16 digits.\n"
             "Answer: 16."
         ),
         shortcut=(
-            "Estimate with 2^10 = 1024, roughly 10^3. Then 2^50 = (2^10)^5 is about 10^15, and "
-            "because each factor of 1024 is 2.4 per cent above 1000, five of them push past 10^15 "
+            "Estimate with 2¹⁰ = 1024, roughly 10³. Then 2⁵⁰ = (2¹⁰)⁵ is about 10¹⁵, and "
+            "because each factor of 1024 is 2.4 per cent above 1000, five of them push past 10¹⁵ "
             "into the 16-digit range."
         ),
         trap=(
             "Answering 15 by rounding the logarithm down and forgetting the plus one. Or answering "
-            "17 by treating 2^50 as larger than it is."
+            "17 by treating 2⁵⁰ as larger than it is."
         ),
     ),
     dict(
@@ -523,10 +525,10 @@ ITEMS = [
         explanation=(
             "Multiplying a 3 x 3 matrix by the scalar 2 multiplies every one of its three rows by 2, "
             "and a determinant is linear in each row.\n"
-            "So det(2A) = 2^3 x det(A) = 8 x 5 = 40.\n"
+            "So det(2A) = 2³ x det(A) = 8 x 5 = 40.\n"
             "Answer: 40."
         ),
-        shortcut="For an n x n matrix, det(kA) = k^n det(A). The exponent is the order, not one.",
+        shortcut="For an n x n matrix, det(kA) = kⁿ det(A). The exponent is the order, not one.",
         trap=(
             "Answering 10 by multiplying the determinant by 2 once. Each row contributes a factor of "
             "2, and there are three rows."
@@ -542,7 +544,7 @@ ITEMS = [
         options=["15", "10", "20", "25"],
         answer=0,
         explanation=(
-            "Doubling once takes 5 years, and 8 = 2^3, so the money must triple its doubling.\n"
+            "Doubling once takes 5 years, and 8 = 2³, so the money must triple its doubling.\n"
             "Three doubling periods of 5 years each give 15 years.\n"
             "Answer: 15."
         ),

@@ -1184,19 +1184,19 @@ ITEMS = [
 
     # ===== Para jumbles, 5, typed =====
     dict(
-        id="fl3-va-41", section="varc", qtype="sa", topic="Para Jumble",
+        id="fl3-va-41", section="varc", qtype="pj", topic="Para Jumble",
         difficulty="Hard",
         prompt=(
             "The five sentences below form a paragraph when arranged in the correct order. Type the order as "
             "a string of digits, for example 21435.\n"
-            "(1) The consequence is that the person who is best at the test is not always the person best "
+            "1. The consequence is that the person who is best at the test is not always the person best "
             "at the job.\n"
-            "(2) A test measures whatever it is possible to measure in a room, at a fixed time, with a "
+            "2. A test measures whatever it is possible to measure in a room, at a fixed time, with a "
             "pencil.\n"
-            "(3) This is not a scandal; it is a property of every instrument.\n"
-            "(4) Most employers know this, and most use the test anyway, because the alternative is an "
+            "3. This is not a scandal; it is a property of every instrument.\n"
+            "4. Most employers know this, and most use the test anyway, because the alternative is an "
             "interview.\n"
-            "(5) What is possible to measure in a room is a narrow slice of what the job requires."
+            "5. What is possible to measure in a room is a narrow slice of what the job requires."
         ),
         answerText="25413",
         explanation=(
@@ -1218,16 +1218,16 @@ ITEMS = [
               "'consequence' needs the decision described in 4.",
     ),
     dict(
-        id="fl3-va-42", section="varc", qtype="sa", topic="Para Jumble",
+        id="fl3-va-42", section="varc", qtype="pj", topic="Para Jumble",
         difficulty="Hard",
         prompt=(
             "The five sentences below form a paragraph when arranged in the correct order. Type the order as "
             "a string of digits, for example 21435.\n"
-            "(1) A map that showed every street would be unusable at the scale of a country.\n"
-            "(2) Cartographers call this generalisation, and it is not a defect.\n"
-            "(3) Every map, of necessity, leaves things out.\n"
-            "(4) The skill lies in choosing what to leave out, and in saying so on the map itself.\n"
-            "(5) It is a condition of the map being read at all."
+            "1. A map that showed every street would be unusable at the scale of a country.\n"
+            "2. Cartographers call this generalisation, and it is not a defect.\n"
+            "3. Every map, of necessity, leaves things out.\n"
+            "4. The skill lies in choosing what to leave out, and in saying so on the map itself.\n"
+            "5. It is a condition of the map being read at all."
         ),
         answerText="31254",
         explanation=(
@@ -1245,16 +1245,16 @@ ITEMS = [
         trap="Putting 4 before 5, which strands the explanation of why generalisation is necessary.",
     ),
     dict(
-        id="fl3-va-43", section="varc", qtype="sa", topic="Para Jumble",
+        id="fl3-va-43", section="varc", qtype="pj", topic="Para Jumble",
         difficulty="Medium",
         prompt=(
             "The five sentences below form a paragraph when arranged in the correct order. Type the order as "
             "a string of digits, for example 21435.\n"
-            "(1) The library extended its hours and the complaints fell by half.\n"
-            "(2) Nobody had asked the students what they wanted.\n"
-            "(3) When they were finally asked, the answer was not longer hours but quieter ones.\n"
-            "(4) The improvement was real enough, and it was measured carefully.\n"
-            "(5) It was also, in a sense, an answer to a question nobody had put to the people it "
+            "1. The library extended its hours and the complaints fell by half.\n"
+            "2. Nobody had asked the students what they wanted.\n"
+            "3. When they were finally asked, the answer was not longer hours but quieter ones.\n"
+            "4. The improvement was real enough, and it was measured carefully.\n"
+            "5. It was also, in a sense, an answer to a question nobody had put to the people it "
             "concerned."
         ),
         answerText="14253",
@@ -1275,16 +1275,16 @@ ITEMS = [
               "improvement' without antecedents.",
     ),
     dict(
-        id="fl3-va-44", section="varc", qtype="sa", topic="Para Jumble",
+        id="fl3-va-44", section="varc", qtype="pj", topic="Para Jumble",
         difficulty="Medium",
         prompt=(
             "The five sentences below form a paragraph when arranged in the correct order. Type the order as "
             "a string of digits, for example 21435.\n"
-            "(1) A prediction that cannot fail is not a prediction.\n"
-            "(2) The theory was defended so flexibly that every observation confirmed it.\n"
-            "(3) This is why the most persuasive theories are sometimes the least useful.\n"
-            "(4) When a result went against it, an auxiliary assumption was adjusted until it did not.\n"
-            "(5) Persuasion and testability, it turns out, pull in opposite directions here."
+            "1. A prediction that cannot fail is not a prediction.\n"
+            "2. The theory was defended so flexibly that every observation confirmed it.\n"
+            "3. This is why the most persuasive theories are sometimes the least useful.\n"
+            "4. When a result went against it, an auxiliary assumption was adjusted until it did not.\n"
+            "5. Persuasion and testability, it turns out, pull in opposite directions here."
         ),
         answerText="24153",
         explanation=(
@@ -1302,16 +1302,16 @@ ITEMS = [
         trap="Opening with 1, the general principle, which then has nothing to explain.",
     ),
     dict(
-        id="fl3-va-45", section="varc", qtype="sa", topic="Para Jumble",
+        id="fl3-va-45", section="varc", qtype="pj", topic="Para Jumble",
         difficulty="Hard",
         prompt=(
             "The five sentences below form a paragraph when arranged in the correct order. Type the order as "
             "a string of digits, for example 21435.\n"
-            "(1) Two colleagues disagree about a figure and spend an hour reconciling their spreadsheets.\n"
-            "(2) They discover that they were measuring different things, and the disagreement dissolves.\n"
-            "(3) Most disputes about numbers are not disputes about arithmetic.\n"
-            "(4) The hour was not wasted, but it was not spent on the problem either.\n"
-            "(5) It was spent discovering what the problem was."
+            "1. Two colleagues disagree about a figure and spend an hour reconciling their spreadsheets.\n"
+            "2. They discover that they were measuring different things, and the disagreement dissolves.\n"
+            "3. Most disputes about numbers are not disputes about arithmetic.\n"
+            "4. The hour was not wasted, but it was not spent on the problem either.\n"
+            "5. It was spent discovering what the problem was."
         ),
         answerText="31245",
         explanation=(
@@ -1877,10 +1877,10 @@ ITEMS = [
     dict(
         id='fl3-va-41',
         section='varc',
-        qtype='sa',
+        qtype='pj',
         topic='Para Jumble',
         difficulty='Hard',
-        prompt='The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) The consequence is that the person who is best at the test is not always the person best at the job.\n(2) A test measures whatever it is possible to measure in a room, at a fixed time, with a pencil.\n(3) This is not a scandal; it is a property of every instrument.\n(4) Most employers know this, and most use the test anyway, because the alternative is an interview.\n(5) What is possible to measure in a room is a narrow slice of what the job requires.',
+        prompt='The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n1. The consequence is that the person who is best at the test is not always the person best at the job.\n2. A test measures whatever it is possible to measure in a room, at a fixed time, with a pencil.\n3. This is not a scandal; it is a property of every instrument.\n4. Most employers know this, and most use the test anyway, because the alternative is an interview.\n5. What is possible to measure in a room is a narrow slice of what the job requires.',
         answerText='25413',
         explanation="Sentence 2 introduces the test and what it measures, and sentence 5 names the limitation of that. Sentence 4 draws the consequence, and 'This is not a scandal' in 3 refers back to that consequence.\nSentence 1 then generalises from the whole argument to the mismatch between test performance and job performance — but note that 1 must follow 4, since 4's 'the test anyway' needs the test to have been established as imperfect.\nReading the order 2, 5, 4, 1, 3: the test, its limit, why it is used, the consequence, and the refusal to call that a scandal.\nAnswer: 25413.",
         shortcut="Find the sentence that must come last: 3 is a defensive aside ('This is not a scandal') that closes a line of argument rather than opening one.",
@@ -1889,10 +1889,10 @@ ITEMS = [
     dict(
         id='fl3-va-42',
         section='varc',
-        qtype='sa',
+        qtype='pj',
         topic='Para Jumble',
         difficulty='Hard',
-        prompt='The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) A map that showed every street would be unusable at the scale of a country.\n(2) Cartographers call this generalisation, and it is not a defect.\n(3) Every map, of necessity, leaves things out.\n(4) The skill lies in choosing what to leave out, and in saying so on the map itself.\n(5) It is a condition of the map being read at all.',
+        prompt='The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n1. A map that showed every street would be unusable at the scale of a country.\n2. Cartographers call this generalisation, and it is not a defect.\n3. Every map, of necessity, leaves things out.\n4. The skill lies in choosing what to leave out, and in saying so on the map itself.\n5. It is a condition of the map being read at all.',
         answerText='31254',
         explanation='Sentence 3 is the general claim that opens the paragraph. Sentence 1 gives the illustration of it, and sentence 2 names the practice the illustration has just shown.\nSentence 5 explains why 2 says it is not a defect — it is a condition of legibility. Sentence 4 then moves to the practical conclusion about skill and disclosure.\nThe order is 3, 1, 2, 5, 4.\nAnswer: 31254.',
         shortcut="'It' in 5 and 'this' in 2 both need a preceding noun phrase: 2's 'generalisation' and the omission it describes must already be on the page.",
@@ -1901,10 +1901,10 @@ ITEMS = [
     dict(
         id='fl3-va-43',
         section='varc',
-        qtype='sa',
+        qtype='pj',
         topic='Para Jumble',
         difficulty='Medium',
-        prompt='The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) The library extended its hours and the complaints fell by half.\n(2) Nobody had asked the students what they wanted.\n(3) When they were finally asked, the answer was not longer hours but quieter ones.\n(4) The improvement was real enough, and it was measured carefully.\n(5) It was also, in a sense, an answer to a question nobody had put to the people it concerned.',
+        prompt='The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n1. The library extended its hours and the complaints fell by half.\n2. Nobody had asked the students what they wanted.\n3. When they were finally asked, the answer was not longer hours but quieter ones.\n4. The improvement was real enough, and it was measured carefully.\n5. It was also, in a sense, an answer to a question nobody had put to the people it concerned.',
         answerText='14253',
         explanation="Sentence 1 reports the change and its effect. Sentence 4 comments that the effect was real and measured, and sentence 5 adds the reservation with 'It was also'.\nSentence 2 states what had not been done, and sentence 3 gives what the students actually said when asked — which must follow 2, since 'finally asked' depends on 'nobody had asked'.\nThe order is 1, 4, 2, 5, 3 — with 5's 'a question nobody had put' leading naturally into 2's statement that nobody had asked.\nAnswer: 14253.",
         shortcut="Pairs with a tight lexical link go together: 'nobody had asked' (2) and 'finally asked' (3); 'it was also' (5) and the evaluation in 4.",
@@ -1913,10 +1913,10 @@ ITEMS = [
     dict(
         id='fl3-va-44',
         section='varc',
-        qtype='sa',
+        qtype='pj',
         topic='Para Jumble',
         difficulty='Medium',
-        prompt='The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) A prediction that cannot fail is not a prediction.\n(2) The theory was defended so flexibly that every observation confirmed it.\n(3) This is why the most persuasive theories are sometimes the least useful.\n(4) When a result went against it, an auxiliary assumption was adjusted until it did not.\n(5) Persuasion and testability, it turns out, pull in opposite directions here.',
+        prompt='The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n1. A prediction that cannot fail is not a prediction.\n2. The theory was defended so flexibly that every observation confirmed it.\n3. This is why the most persuasive theories are sometimes the least useful.\n4. When a result went against it, an auxiliary assumption was adjusted until it did not.\n5. Persuasion and testability, it turns out, pull in opposite directions here.',
         answerText='24153',
         explanation="Sentence 2 states the situation and sentence 4 gives the mechanism ('When a result went against it...'), which must follow it.\nSentence 1 draws the principle from that example, and sentence 5 extends the principle to the tension between persuasion and testability. Sentence 3 closes by applying it.\nThe order is 2, 4, 1, 5, 3.\nAnswer: 24153.",
         shortcut='An abstract principle (1) normally follows the concrete example (2, 4) that motivates it, not the other way round.',
@@ -1925,10 +1925,10 @@ ITEMS = [
     dict(
         id='fl3-va-45',
         section='varc',
-        qtype='sa',
+        qtype='pj',
         topic='Para Jumble',
         difficulty='Hard',
-        prompt='The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n(1) Two colleagues disagree about a figure and spend an hour reconciling their spreadsheets.\n(2) They discover that they were measuring different things, and the disagreement dissolves.\n(3) Most disputes about numbers are not disputes about arithmetic.\n(4) The hour was not wasted, but it was not spent on the problem either.\n(5) It was spent discovering what the problem was.',
+        prompt='The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n1. Two colleagues disagree about a figure and spend an hour reconciling their spreadsheets.\n2. They discover that they were measuring different things, and the disagreement dissolves.\n3. Most disputes about numbers are not disputes about arithmetic.\n4. The hour was not wasted, but it was not spent on the problem either.\n5. It was spent discovering what the problem was.',
         answerText='31245',
         explanation="Sentence 3 states the claim the rest illustrates. Sentences 1 and 2 give the anecdote that demonstrates it. Sentence 4 comments on the hour, and sentence 5 completes 4's contrast with 'It was spent ...'.\nThe order is 3, 1, 2, 4, 5.\nAnswer: 31245.",
         shortcut="4 and 5 form a fixed pair: 'not X, but Y' with 'It was spent' continuing the same sentence structure. Find that pair and the rest follows.",

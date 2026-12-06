@@ -80,7 +80,14 @@ Do not build it as the hardest part of the paper.
 - **Exam Mock 02 (`indore-exam-04`)** — the second paper built to this standard. Same
   block split, six keys corrected against an independent script before shipping.
 - **Exam Mock 01 (`indore-exam-03`)** — the first paper built from this analysis.
-- **Starters 01–02 (`indore-exam-01/02`)** — single-step items, below the real paper,
-  kept for interface and timing practice.
-- **Foundation 01–04 (`indore-01` … `indore-mixed-01`)** — original generation, written
-  before the real papers were read item by item; runs sections in a different order.
+- **Withdrawn: Starters 01–02 (`indore-exam-01/02`)** — single-step items, below the real
+  paper. Nothing was salvageable at exam level, so both papers are gone from the library,
+  along with their printable copies.
+- **Withdrawn: Foundation 01–04 (`indore-01` … `indore-mixed-01`)** — original generation,
+  written before the real papers were read item by item; ran sections in a different
+  order, carried no data-interpretation caselet and no typed jumbles. Removed rather than
+  reworked.
+
+The two exam mocks are the whole of the Indore pattern shelf. A paper is added back only
+by passing the house rules in `tools/fl_indore/rebuild.py`, which are the measured shape
+of the real papers rather than a matter of taste.

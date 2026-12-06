@@ -22,10 +22,10 @@ ITEMS = [
         ),
         answerText="27",
         explanation=(
-            "A number with exactly six divisors has one of two prime shapes: p^5, or p^2 x q with "
+            "A number with exactly six divisors has one of two prime shapes: p⁵, or p² x q with "
             "p and q distinct primes.\n"
-            "Shape p^5: 2^5 = 32 qualifies; 3^5 = 243 is already above 200. That is one number.\n"
-            "Shape p^2 x q, counting by the squared prime:\n"
+            "Shape p⁵: 2⁵ = 32 qualifies; 3⁵ = 243 is already above 200. That is one number.\n"
+            "Shape p² x q, counting by the squared prime:\n"
             "p = 2 gives 4q <= 200, so q <= 50 with q an odd prime: 3, 5, 7, 11, 13, 17, 19, 23, 29, "
             "31, 37, 41, 43, 47, which is fourteen.\n"
             "p = 3 gives 9q <= 200, so q <= 22: 2, 5, 7, 11, 13, 17, 19, which is seven.\n"
@@ -41,9 +41,9 @@ ITEMS = [
             "per prime."
         ),
         trap=(
-            "Forgetting that p and q must be distinct, which would let 2^2 x 2 = 8 and 3^2 x 3 = 27 "
+            "Forgetting that p and q must be distinct, which would let 2² x 2 = 8 and 3² x 3 = 27 "
             "in; those have four divisors, not six. Also easy to miss that 32 is the only fifth "
-            "power, since 3^5 overshoots 200."
+            "power, since 3⁵ overshoots 200."
         ),
     ),
     dict(
@@ -80,11 +80,11 @@ ITEMS = [
         ),
         answerText="29",
         explanation=(
-            "Work modulo 100 and look for the cycle. 3^4 = 81, 3^8 = 81^2 = 6561, so 3^8 = 61 "
-            "(mod 100), and 3^16 = 61^2 = 3721 = 21, then 3^20 = 3^16 x 3^4 = 21 x 81 = 1701 = 1 "
+            "Work modulo 100 and look for the cycle. 3⁴ = 81, 3⁸ = 81² = 6561, so 3⁸ = 61 "
+            "(mod 100), and 3¹⁶ = 61² = 3721 = 21, then 3²⁰ = 3¹⁶ x 3⁴ = 21 x 81 = 1701 = 1 "
             "(mod 100).\n"
             "So the powers of 3 repeat every 20 steps modulo 100.\n"
-            "Now 2026 = 20 x 101 + 6, so 3^2026 = (3^20)^101 x 3^6 = 1 x 729 = 29 (mod 100).\n"
+            "Now 2026 = 20 x 101 + 6, so 3²⁰²⁶ = (3²⁰)¹⁰¹ x 3⁶ = 1 x 729 = 29 (mod 100).\n"
             "Answer: 29."
         ),
         shortcut=(
@@ -100,15 +100,15 @@ ITEMS = [
         id="fl4-sa-04", section="qa-sa", qtype="sa", topic="Algebra — Infinite Nested Radicals",
         difficulty="Hard",
         prompt=(
-            "Let a be the value of sqrt(12 + sqrt(12 + sqrt(12 + ...))) and b the value of "
-            "sqrt(12 - sqrt(12 - sqrt(12 - ...))), both continuing without end. Then a - b equals"
+            "Let a be the value of √(12 + √(12 + √(12 + ...))) and b the value of "
+            "√(12 - √(12 - √(12 - ...))), both continuing without end. Then a - b equals"
         ),
         answerText="1",
         explanation=(
             "Self-similarity: the whole nested root reappears inside itself.\n"
-            "For a: a = sqrt(12 + a), so a^2 = 12 + a and a^2 - a - 12 = 0, giving (a - 4)(a + 3) = 0. "
+            "For a: a = √(12 + a), so a² = 12 + a and a² - a - 12 = 0, giving (a - 4)(a + 3) = 0. "
             "A square root is non-negative, so a = 4.\n"
-            "For b: b = sqrt(12 - b), so b^2 = 12 - b and b^2 + b - 12 = 0, giving (b + 4)(b - 3) = 0, "
+            "For b: b = √(12 - b), so b² = 12 - b and b² + b - 12 = 0, giving (b + 4)(b - 3) = 0, "
             "so b = 3.\n"
             "Then a - b = 4 - 3 = 1.\n"
             "Answer: 1."
@@ -127,13 +127,13 @@ ITEMS = [
         id="fl4-sa-05", section="qa-sa", qtype="sa", topic="Matrices — Determinants",
         difficulty="Hard",
         prompt=(
-            "The numbers x, y and z are the three roots of t^3 - 6t^2 + 11t - 6 = 0. The value of "
-            "the determinant of the matrix whose rows are (1, 1, 1), (x, y, z) and (x^2, y^2, z^2) is"
+            "The numbers x, y and z are the three roots of t³ - 6t² + 11t - 6 = 0. The value of "
+            "the determinant of the matrix whose rows are (1, 1, 1), (x, y, z) and (x², y², z²) is"
         ),
         answerText="2",
         explanation=(
             "This is a Vandermonde determinant, which equals (y - x)(z - x)(z - y).\n"
-            "The cubic t^3 - 6t^2 + 11t - 6 factors as (t - 1)(t - 2)(t - 3), since 1 + 2 + 3 = 6, "
+            "The cubic t³ - 6t² + 11t - 6 factors as (t - 1)(t - 2)(t - 3), since 1 + 2 + 3 = 6, "
             "1x2 + 2x3 + 3x1 = 11 and 1x2x3 = 6. So the roots are 1, 2 and 3 in some order.\n"
             "Take x = 1, y = 2, z = 3: (2 - 1)(3 - 1)(3 - 2) = 1 x 2 x 1 = 2.\n"
             "The sign depends on the order of the roots, but the roots of a cubic have a fixed "
@@ -207,7 +207,7 @@ ITEMS = [
         id="fl4-sa-08", section="qa-sa", qtype="sa", topic="Inequalities — Sign Analysis",
         difficulty="Hard",
         prompt=(
-            "The number of integers n for which (n - 4)^2 (n + 3)(n - 9) < 0 is"
+            "The number of integers n for which (n - 4)² (n + 3)(n - 9) < 0 is"
         ),
         answerText="10",
         explanation=(
@@ -242,7 +242,7 @@ ITEMS = [
             "Put every term over the same base 2. log_4 x = (log_2 x)/2 and log_8 x = (log_2 x)/3.\n"
             "Writing L = log_2 x, the equation becomes L + L/2 + L/3 = 11, so (11/6)L = 11 and "
             "L = 6.\n"
-            "Then x = 2^6 = 64. Check: 6 + 3 + 2 = 11.\n"
+            "Then x = 2⁶ = 64. Check: 6 + 3 + 2 = 11.\n"
             "Answer: 64."
         ),
         shortcut=(
@@ -250,7 +250,7 @@ ITEMS = [
             "1 + 1/2 + 1/3 does the rest."
         ),
         trap=(
-            "Adding the bases 2 + 4 + 8 and concluding something about x^14. Bases do not add; only "
+            "Adding the bases 2 + 4 + 8 and concluding something about x¹⁴. Bases do not add; only "
             "logs of the same base add, and the conversion has to happen first."
         ),
     ),
@@ -287,7 +287,7 @@ ITEMS = [
         answerText="12",
         explanation=(
             "Semi-perimeter s = (13 + 14 + 15)/2 = 21.\n"
-            "By Heron's formula the area is sqrt(21 x 8 x 7 x 6) = sqrt(7056) = 84.\n"
+            "By Heron's formula the area is √(21 x 8 x 7 x 6) = √7056 = 84.\n"
             "Area is also half of base times height, so 84 = (1/2) x 14 x h, giving h = 12.\n"
             "Answer: 12."
         ),
@@ -305,12 +305,12 @@ ITEMS = [
         id="fl4-sa-12", section="qa-sa", qtype="sa", topic="Functions — Inequalities",
         difficulty="Medium",
         prompt=(
-            "For the function f defined by f(x) = x^2 - x + 1, the number of integers x satisfying "
+            "For the function f defined by f(x) = x² - x + 1, the number of integers x satisfying "
             "f(x) < 7 is"
         ),
         answerText="4",
         explanation=(
-            "Solve x^2 - x + 1 < 7, so x^2 - x - 6 < 0, which factors as (x - 3)(x + 2) < 0.\n"
+            "Solve x² - x + 1 < 7, so x² - x - 6 < 0, which factors as (x - 3)(x + 2) < 0.\n"
             "The solution set is -2 < x < 3.\n"
             "The integers in that open interval are -1, 0, 1 and 2, that is four of them.\n"
             "Answer: 4."

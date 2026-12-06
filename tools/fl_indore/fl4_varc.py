@@ -164,26 +164,26 @@ GRAMMAR = [
     ("fl4-va-20",
      "Each of the following sentences is divided into four parts (1) to (4). Identify the part "
      "containing an error, or choose (5) if there is no error.\\n\\n"
-     "(1) Neither the manager nor the employees / (2) were informed about the change / "
-     "(3) in the schedule, / (4) which had been announced only that morning.",
-     ["(1)", "(2)", "(3)", "(5) No error"], 1,
+     "1. Neither the manager nor the employees / (2) were informed about the change / "
+     "3. in the schedule, / (4) which had been announced only that morning.",
+     ["(1)", "(2)", "(3)", "5. No error"], 1,
      "With 'neither ... nor', the verb agrees with the subject nearer to it. The nearer subject is "
      "'the employees', which is plural, so 'were' is correct. There is no error.",
      "Check the conjunction first: correlative pairs decide agreement by the second element.",
      "Changing 'were' to 'was' out of a habit of matching the first subject. With nor, the nearer "
      "noun governs."),
     ("fl4-va-21",
-     "(1) One of the reasons / (2) the proposal was rejected / (3) were that it had never been "
+     "1. One of the reasons / (2) the proposal was rejected / (3) were that it had never been "
      "costed properly / (4) before being put to the board.",
-     ["(1)", "(2)", "(3)", "(5) No error"], 2,
+     ["(1)", "(2)", "(3)", "5. No error"], 2,
      "The subject is 'one', which is singular, so the verb must be 'was'. 'One of the reasons ... "
      "were' is the standard proximity trap.",
      "Strip the prepositional phrase: 'one ... were that' reads wrong at once.",
      "Being distracted by 'reasons' immediately before the verb. The head of the subject is 'one'."),
     ("fl4-va-22",
-     "(1) Hardly had the session begun / (2) when the network failed, / (3) leaving the panel and "
+     "1. Hardly had the session begun / (2) when the network failed, / (3) leaving the panel and "
      "the audience / (4) with no way of continuing or rescheduling.",
-     ["(1)", "(2)", "(3)", "(5) No error"], 3,
+     ["(1)", "(2)", "(3)", "5. No error"], 3,
      "'Hardly ... when' is the correct pairing, the tense inversion after the negative opener is "
      "correct, and 'leaving ... with no way' is idiomatic. There is no error.",
      "When a sentence with a negative opener looks suspicious but each construction is licensed, "
@@ -191,19 +191,19 @@ GRAMMAR = [
      "Correcting 'when' to 'than' by analogy with 'no sooner ... than'. Both pairings exist; "
      "'hardly' takes 'when', 'no sooner' takes 'than'."),
     ("fl4-va-23",
-     "(1) The committee, after deliberating for six hours, / (2) finally agreed on a set of "
+     "1. The committee, after deliberating for six hours, / (2) finally agreed on a set of "
      "recommendations / (3) that was both expensive to implement / (4) and unlikely to be accepted "
      "by the ministry.",
-     ["(1)", "(2)", "(3)", "(5) No error"], 3,
+     ["(1)", "(2)", "(3)", "5. No error"], 3,
      "The relative clause 'that was both expensive ... and unlikely' correctly modifies 'a set', "
      "which is singular, and the parallel structure after 'both' is intact. There is no error.",
      "Check agreement and parallelism separately; here both hold.",
      "Reading 'expensive ... and unlikely' as a parallelism failure. Both are adjectives, so the "
      "pairing is sound."),
     ("fl4-va-24",
-     "(1) The report suggests that the number of households / (2) without access to clean water / "
-     "(3) have fallen sharply / (4) over the last decade.",
-     ["(1)", "(2)", "(3)", "(5) No error"], 2,
+     "1. The report suggests that the number of households / (2) without access to clean water / "
+     "3. have fallen sharply / (4) over the last decade.",
+     ["(1)", "(2)", "(3)", "5. No error"], 2,
      "The subject of 'have fallen' is 'the number', which is singular, so the verb must be 'has "
      "fallen'. 'A number of' takes a plural verb, but 'the number of' does not.",
      "Distinguish 'the number of' (singular) from 'a number of' (plural); it is the single most "
@@ -629,7 +629,7 @@ RC = [
      "Choosing the fourth option because it sounds critical of consumers. The passage says exactly "
      "this: products are priced by comparison with those that fail."),
     ("fl4-va-07", P2, "Reading Comprehension",
-     "The main point of the passage is that",
+     "The passage is chiefly arguing that",
      ["probability statements describe classes while their users must act once, and the mismatch is "
       "what produces misunderstanding.",
       "weather forecasters should stop issuing probabilities because the public cannot understand "
@@ -739,20 +739,19 @@ def _build():
             f"{printed + 1}. {sents[correct_index]}"
             for printed, correct_index in enumerate(display)
         )
-        options = [key, key[1] + key[0] + key[2:], key[:2] + key[3] + key[2] + key[4],
-                   key[4] + key[:4]]
-        deduped = []
-        for o in options:
-            if o not in deduped:
-                deduped.append(o)
-        assert len(deduped) == 4, (qid, deduped)
+        # The Indore paper prints the sentences and takes a TYPED order, with no
+        # options at all, from 2021 onwards. A four-option jumble is a habit from
+        # other exams and would make these items easier than the real ones, so the
+        # key is the typed digit string and qtype is 'pj'.
+        word = ["", "one", "two", "three", "four", "five", "six"][len(sents)]
         prompt = (
-            "Arrange the sentences below into the most coherent paragraph and type the resulting "
-            "five-digit order.\n\n" + numbered
+            "The sentences below form a paragraph when arranged in the correct order. Type the "
+            f"resulting {word}-digit order, for example "
+            + "".join(str(i + 1) for i in range(len(sents))) + ".\n\n" + numbered
         )
         items.append(dict(
-            id=qid, section="varc", qtype="mcq", topic="Para Jumbles", difficulty="Medium",
-            prompt=prompt, options=deduped, answer=0,
+            id=qid, section="varc", qtype="pj", topic="Para Jumbles", difficulty="Medium",
+            prompt=prompt, answerText=key,
             explanation=(
                 "Reading the sentences in the correct order, the digits are " + key + ".\n"
                 + expl + "\nAnswer: " + key + "."
