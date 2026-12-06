@@ -113147,7 +113147,12 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'Wage share = work done by that worker ÷ total work', w: 'The proportional split once the job is complete; count days worked, not days available.', ex: 'A alone 6 d works 3 days (= 1/2), B alone 10 d works 5 days (= 1/2) ⇒ equal shares' },
             { f: 'Two-part jobs: (rate₁ × days₁) + (rate₂ × days₂) = 1', w: 'Use it when a second worker joins or a worker speeds up part of the way through.', ex: 'A alone 12 d; A works all 8 days with B ⇒ A does 8/12 = 2/3, B does 1/3 in 8 d ⇒ B alone 24 d' },
             { f: 'A is 25% more efficient than B ⇒ time ratio A:B = 4:5', w: 'Convert any efficiency percentage into a time ratio by inverting.', ex: 'B 20 days ⇒ A 16' },
-            { f: 'Number of days for a group = total work / (group rate); adding one worker adds that worker\'s rate', w: 'For "how many men are needed" questions, set up the rate sum and solve.', ex: 'Rates 1/12 and 1/18 ⇒ third worker needs 1/36 to finish in 6 days' }
+            { f: 'Number of days for a group = total work / (group rate); adding one worker adds that worker\'s rate', w: 'For "how many men are needed" questions, set up the rate sum and solve.', ex: 'Rates 1/12 and 1/18 ⇒ third worker needs 1/36 to finish in 6 days' },
+            { f: 'Efficiency in people: if m men do a job in d days, one man does it in md days', w: 'Converts any "m men in d days" statement into a single rate you can combine with another.', ex: '6 men in 10 days ⇒ one man needs 60 days ⇒ rate 1/60' },
+            { f: 'Men and women: if a men or b women can finish in t days, then 1 man = (b/a) women in rate', w: 'The equivalence converts a mixed gang into one kind of worker before adding rates.', ex: '3 men or 5 women in 20 days ⇒ 1 man = 5/3 women ⇒ 2 men + 3 women = 19/3 women-…' },
+            { f: 'Mixed gang: workers × days is the same for each group, so m₁d₁ = m₂d₂ for the same job', w: 'The constancy of man-days, which is the whole of every "how many men" question.', ex: '8 men in 15 days = 12 men in 10 days' },
+            { f: 'Leak in a tank: inlet fills in a, leak empties in b separately; together the net rate is 1/a − 1/b', w: 'Signs before inversion. If the leak is slower, the tank still fills, more slowly.', ex: 'Fills in 4 h, leaks in 12 h ⇒ 1/4 − 1/12 = 1/6, so 6 h' },
+            { f: 'Pipe opened late: fill at rate r₁ for t₁, then r₁ + r₂ until full; solve r₁t₁ + (r₁ + r₂)t₂ = 1', w: 'The two-stage pipe problem, which needs the elapsed time on each rate.', ex: 'A alone 8 h; A runs 2 h, then A + B finish in 2 more ⇒ B alone 8 h' }
           ]
         },
         {
@@ -113178,7 +113183,10 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'Replacement: after n operations removing x from V, milk left = V(1 − x/V)^n', w: 'Repeated removal-and-refill. The fraction removed stays constant while the quantity shrinks.', ex: 'V 40, remove 4, thrice ⇒ 40(0.9)³ = 29.16 L' },
             { f: 'Alligation from the final ratio: mean = (n₁x₁ + n₂x₂)/(n₁ + n₂) rearranged for the unknown', w: 'When the quantities are known and the resulting concentration is given.', ex: '3 L at 20% and 2 L at 45% ⇒ 30%' },
             { f: 'Mixing with water: if the mixture is p% milk, the milk : water ratio is p : (100 − p)', w: 'Turns a percentage into a ratio before alligation.', ex: '72% milk ⇒ 72 : 28 = 18 : 7' },
-            { f: 'Dilution to a target concentration: V₁c₁ = V₂c₂', w: 'Adding pure solvent keeps the solute fixed and raises the volume.', ex: '200 mL of 40% diluted to 25% ⇒ 320 mL' }
+            { f: 'Dilution to a target concentration: V₁c₁ = V₂c₂', w: 'Adding pure solvent keeps the solute fixed and raises the volume.', ex: '200 mL of 40% diluted to 25% ⇒ 320 mL' },
+            { f: 'Alligation from three components: mix the two that lie either side of the target first, then mix the result with the third', w: 'A three-way mixture is always two two-way ones; doing it in one cross does not work.', ex: '₹20, ₹30, ₹45 to reach ₹32: 20 and 30 combine, then the blend meets 45' },
+            { f: 'Repeated dilution with replacement: final concentration = initial × (1 − x/V)ⁿ', w: 'The same formula as the milk-and-water replacement, written as a concentration.', ex: 'V 50 L, remove 5 L three times ⇒ 0.9³ = 72.9% of the original' },
+            { f: 'Average of a mixture = (Σ quantity × strength) / Σ quantity', w: 'The weighted mean of concentrations, which is what alligation is solving for.', ex: '3 L at 20% and 2 L at 45% ⇒ 150/5 = 30%' }
           ]
         },
         {
@@ -113261,7 +113269,11 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'Product of roots of a quadratic = constant/leading; for ax² + bx + c, both roots positive ⇒ −b/a > 0 and c/a > 0', w: 'The sign test on roots, without solving.', ex: 'x² − 5x + 6: sum 5 > 0, product 6 > 0 ⇒ both roots positive' },
             { f: 'If the roots are in ratio m : n, then m n b² = (m + n)² ac', w: 'A specific exam favourite for "roots are in the ratio 2:3" questions.', ex: 'Roots in ratio 1:2 ⇒ 2b² = 9ac' },
             { f: 'Perfect-square condition: b² = 4ac makes ax² + bx + c a perfect square', w: 'Used to find an unknown that makes an expression a perfect square.', ex: 'x² + kx + 9 is a perfect square ⇒ k² = 36 ⇒ k = ±6' },
-            { f: 'Number of real roots of a polynomial = number of sign changes handled case by case; for quadratics, always the discriminant', w: 'For IPMAT-level polynomials, reduce to a quadratic by substitution before counting roots.', ex: 'x⁴ − 5x² + 4 = 0 ⇒ y² − 5y + 4 ⇒ y = 1, 4 ⇒ four real roots' }
+            { f: 'Number of real roots of a polynomial = number of sign changes handled case by case; for quadratics, always the discriminant', w: 'For IPMAT-level polynomials, reduce to a quadratic by substitution before counting roots.', ex: 'x⁴ − 5x² + 4 = 0 ⇒ y² − 5y + 4 ⇒ y = 1, 4 ⇒ four real roots' },
+            { f: 'Remainder on division by a quadratic (x − a)(x − b): the remainder is linear, mx + c, found by substituting x = a and x = b', w: 'The quadratic-divisor remainder, which the simple remainder theorem cannot do in one step.', ex: 'p(x) = x³ − 2x + 4 by (x − 1)(x − 2): solve p(1) and p(2) for m and c' },
+            { f: 'Both roots positive: sum > 0 and product > 0 with D ≥ 0. Roots of opposite sign: product < 0', w: 'The sign tests on the roots, needed for "find k so the roots are of opposite sign" questions.', ex: 'x² − kx + 4 with opposite-sign roots ⇒ 4 < 0, impossible; check the constant' },
+            { f: 'If the coefficients of a quadratic are rational and one root is p + √q, the other is p − √q', w: 'The conjugate-pair rule, which fixes the other root without solving.', ex: 'Root 2 + √3 ⇒ the other is 2 − √3, so the equation is x² − 4x + 1 = 0' },
+            { f: 'A quadratic has equal roots ⇔ D = 0 ⇔ it is a perfect square', w: 'The double-root condition, and the reason a tangent to a parabola gives one intersection.', ex: 'x² + kx + 9 has equal roots ⇒ k = ±6' }
           ]
         },
         {
@@ -113284,7 +113296,11 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'a² + b² ≥ 2ab, with equality at a = b', w: 'The two-variable case, and the identity behind completing the square.', ex: 'x² + 1/x² ≥ 2' },
             { f: 'If a > b and c > d then a + c > b + d (but not a − c > b − d)', w: 'Inequalities add, they do not subtract. This is a favourite trap.', ex: '5 > 3 and 4 > 1 ⇒ 9 > 4 (true), 1 > 2 (false)' },
             { f: 'Maximum of a fraction with a fixed numerator: minimise the denominator, and check the domain', w: 'Domain restrictions decide the answer more often than calculus does.', ex: '6/(x² + 3) is largest at x = 0, value 2' },
-            { f: 'Wavy-curve method: plot all roots of the numerator and denominator on a number line, alternate signs from the right', w: 'Works for any number of factors once each is linear with a positive leading coefficient.', ex: '(x + 1)(x − 2)(x − 5) < 0 ⇒ x < −1 or 2 < x < 5' }
+            { f: 'Wavy-curve method: plot all roots of the numerator and denominator on a number line, alternate signs from the right', w: 'Works for any number of factors once each is linear with a positive leading coefficient.', ex: '(x + 1)(x − 2)(x − 5) < 0 ⇒ x < −1 or 2 < x < 5' },
+            { f: 'If a > 1 then log_a x < log_a y ⇔ x < y; if 0 < a < 1 the inequality reverses', w: 'The log inequality rule. The base decides the direction, and dropping the log without checking the base is the trap.', ex: 'log₂ x < 3 ⇒ x < 8, with x > 0' },
+            { f: 'For |x − a| + |x − b| the minimum value is |a − b|, attained for every x between a and b', w: 'The modulus-sum minimum, a standard "least value" question.', ex: '|x − 2| + |x − 7| ≥ 5, attained for 2 ≤ x ≤ 7' },
+            { f: 'Square-root inequalities: √(f(x)) < g(x) requires f(x) ≥ 0 AND g(x) > 0 before squaring', w: 'Squaring without the two conditions adds solutions that the original never had.', ex: '√(x − 1) < 3 ⇒ 1 ≤ x < 10' },
+            { f: 'Sum of two positive quantities is minimised when they are equal (for a fixed product)', w: 'The applied AM ≥ GM form, used for "minimum of x + k/x" types.', ex: 'x + 16/x ≥ 8 for x > 0' }
           ]
         },
         {
@@ -113309,7 +113325,10 @@ window.ORBIT_QA_FORMULAS = {
             { f: '√(a ± 2√b) = √x ± √y where x + y = a and xy = b', w: 'Denesting a surd. Only applies when the cross term is exactly 2√b.', ex: '√(7 + 4√3) = 2 + √3' },
             { f: 'If x = (a + √b)/c is a root, so is its conjugate (a − √b)/c', w: 'Irrational roots occur in conjugate pairs, and the same is true of complex roots.', ex: 'x² − 2x − 1 = 0 ⇒ 1 ± √2' },
             { f: 'Comparing surds: square both, or raise both to the LCM of the indices', w: 'A comparison question quietly rewards one line of algebra.', ex: '√3 vs ∛5 ⇒ cube both: 3^1.5 = 5.196 vs 5 ⇒ √3 is larger' },
-            { f: 'log of a number less than 1 is negative; log of 1 is 0; the log function is increasing for base > 1', w: 'The behaviour check that eliminates wrong options.', ex: 'log₁₀ 0.01 = −2' }
+            { f: 'log of a number less than 1 is negative; log of 1 is 0; the log function is increasing for base > 1', w: 'The behaviour check that eliminates wrong options.', ex: 'log₁₀ 0.01 = −2' },
+            { f: 'log_b a · log_c b · log_a c = 1', w: 'The cyclic product, a one-line answer whenever three logs with rotated bases are multiplied.', ex: 'log₂3 × log₃5 × log₅2 = 1' },
+            { f: 'If log_a b = x then a^x = b; always convert the log equation to its exponential form before solving', w: 'The conversion that turns an unfamiliar log equation into a familiar power equation.', ex: 'log₂ 8 = 3 ⇔ 2³ = 8' },
+            { f: 'Sum of logs with the same base = log of the product; difference = log of the quotient', w: 'The two laws in the direction they are usually needed — collapsing a sum into one log.', ex: 'log 2 + log 3 + log 5 = log 30' }
           ]
         },
         {
@@ -113338,7 +113357,11 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'AGP (a, (a + d)r, (a + 2d)r², …): Sₙ found by writing S − rS and subtracting', w: 'The subtract-the-shifted-sum trick, which turns an AGP into a GP plus a small remainder.', ex: '1 + 2x + 3x² + … ⇒ S = 1/(1 − x)² for |x| < 1' },
             { f: 'Arithmetic mean of two numbers m and n inserted as p means: each gap is (n − m)/(p + 1)', w: 'The insertion formula, in the form that avoids counting errors.', ex: 'Means between 5 and 25, five of them ⇒ gap = 20/6' },
             { f: 'Sum of n terms of a sequence defined by aₙ = aₙ₋₁ + f(n) is found by telescoping', w: 'Recurrence relations in IPMAT are almost always telescoping sums.', ex: 'aₙ₊₁ − aₙ = 2n with a₁ = 1 ⇒ aₙ = n² − n + 1' },
-            { f: 'If a, b, c are in AP, then a + c = 2b; if in GP, ac = b²; if in HP, 2/ac = 1/a + 1/c', w: 'The three conditions side by side — the pattern of the question decides which to apply.', ex: 'Checking 2, 4, 8: 2(4) ≠ 10, but 4² = 16 ✓, so GP' }
+            { f: 'If a, b, c are in AP, then a + c = 2b; if in GP, ac = b²; if in HP, 2/ac = 1/a + 1/c', w: 'The three conditions side by side — the pattern of the question decides which to apply.', ex: 'Checking 2, 4, 8: 2(4) ≠ 10, but 4² = 16 ✓, so GP' },
+            { f: 'Sum of an infinite AGP: S∞ = a/(1 − r) + dr/(1 − r)²', w: 'The closed form when the question asks for an infinite arithmetico-geometric series.', ex: '1 + 2/3 + 3/9 + … with a = 1, d = 1, r = 1/3 ⇒ 9/4' },
+            { f: 'If a, b, c are in AP and also in GP then a = b = c', w: 'The equality case, asked as "prove the three numbers are equal".', ex: 'AM = GM only when the numbers coincide' },
+            { f: 'Sum of n terms of a GP from the kth term = a r^(k − 1) (r^(n−k+1) − 1)/(r − 1)', w: 'The partial sum starting anywhere, not just at the first term.', ex: 'Sum of terms 3 to 7 of a GP is the whole sum minus the first two' },
+            { f: 'Number of terms in a GP: n = log(last/first)/log r + 1', w: 'Recovers the count from the first and last terms, which is what the sum formula needs.', ex: 'First 3, last 768, r = 2 ⇒ n = 9' }
           ]
         },
         {
@@ -113397,7 +113420,14 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'Triangle inequality: the sum of any two sides exceeds the third', w: 'The test for whether a triangle exists, and for the range of a third side.', ex: 'Sides 4 and 7 ⇒ the third is between 3 and 11' },
             { f: 'Equilateral triangle: area = (√3/4)a², height = (√3/2)a, inradius a/(2√3), circumradius a/√3', w: 'The whole set, because questions mix them.', ex: 'a = 6: area 9√3, height 3√3, R = 2√3' },
             { f: 'In an isosceles right triangle with legs a: hypotenuse a√2, area a²/2', w: 'The 45-45-90 shape, which turns up in every mensuration paper.', ex: 'Legs 5 ⇒ hypotenuse 5√2' },
-            { f: '30-60-90 triangle with hypotenuse 2a: sides a, a√3, 2a', w: 'The other standard triangle; identify it before using trigonometry.', ex: 'Short side 4 ⇒ sides 4, 4√3, 8' }
+            { f: '30-60-90 triangle with hypotenuse 2a: sides a, a√3, 2a', w: 'The other standard triangle; identify it before using trigonometry.', ex: 'Short side 4 ⇒ sides 4, 4√3, 8' },
+            { f: 'Sine rule: a/sin A = b/sin B = c/sin C = 2R', w: 'Any triangle where you know an angle and its opposite side. Also gives the circumradius at a glance.', ex: 'a = 7, A = 30° ⇒ 2R = 14 ⇒ R = 7' },
+            { f: 'Cosine rule: a² = b² + c² − 2bc cos A', w: 'Two sides and the included angle, or all three sides and no angle. The only way to find an angle from three sides.', ex: 'b = 5, c = 8, A = 60° ⇒ a² = 25 + 64 − 40 = 49 ⇒ a = 7' },
+            { f: 'Right triangle radii: inradius r = (a + b − c)/2, circumradius R = c/2 (c the hypotenuse)', w: 'Two one-line results that save the full area/inradius detour.', ex: '6-8-10 ⇒ r = 2, R = 5' },
+            { f: 'Stewart: for a cevian d to side a splitting it into m and n: b²m + c²n = a(d² + mn)', w: 'Any median, altitude or angle-bisector length in one formula; the median case is the Apollonius theorem.', ex: 'Median to side 6 in a 4-5-6 triangle: m = n = 3, solve for d' },
+            { f: 'Angle bisector length: l² = bc[1 − a²/(b + c)²]', w: 'The length of the bisector itself, distinct from where it cuts the opposite side.', ex: 'b = 6, c = 9, a = 10 ⇒ l² = 54(1 − 100/225)' },
+            { f: 'Two triangles on the same base and between the same parallels have equal area', w: 'The equal-area theorem, which is the standard route to proving an area relation in a diagram.', ex: 'Any apex sliding along a line parallel to the base keeps the area fixed' },
+            { f: 'Ratio of areas of two triangles with the same height = ratio of their bases; with the same base = ratio of their heights', w: 'The comparison rule that avoids computing either area.', ex: 'Bases 3:5, same height ⇒ areas 3:5' }
           ]
         },
         {
@@ -113477,7 +113507,17 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'Circle: (x − h)² + (y − k)² = r²; general x² + y² + 2gx + 2fy + c = 0 with centre (−g, −f), r = √(g² + f² − c)', w: 'Standard and general forms. Complete the square to switch between them.', ex: 'x² + y² − 4x − 6y + 9 = 0 ⇒ centre (2, 3), r = 2' },
             { f: 'Tangent to a circle at (x₁, y₁): replace x² by xx₁ and y² by yy₁ (T = 0 form)', w: 'The fastest tangent equation, avoiding the discriminant entirely.', ex: 'x² + y² = 25 at (3, 4) ⇒ 3x + 4y = 25' },
             { f: 'Line y = mx + c is a tangent to x² + y² = r² ⇔ c² = r²(1 + m²)', w: 'The tangency condition, asked as "find the slope of the tangent".', ex: 'r = 5, m = 3/4 ⇒ c = ±(25/4)' },
-            { f: 'A point moves so that its distance from two fixed points is equal ⇒ a perpendicular bisector', w: 'A locus statement, which is how "describe the locus" questions are answered.', ex: 'Equidistant from (0,0) and (4,0) ⇒ x = 2' }
+            { f: 'A point moves so that its distance from two fixed points is equal ⇒ a perpendicular bisector', w: 'A locus statement, which is how "describe the locus" questions are answered.', ex: 'Equidistant from (0,0) and (4,0) ⇒ x = 2' },
+            { f: 'Foot of the perpendicular from (x₁, y₁) to ax + by + c = 0: (x₁ − aD/(a²+b²), y₁ − bD/(a²+b²)) where D = ax₁ + by₁ + c', w: 'The perpendicular foot, needed for the shortest distance, the image, and the reflected point.', ex: '(1, 2) to 3x + 4y − 5 = 0: D = 6 ⇒ foot (1 − 18/25, 2 − 24/25)' },
+            { f: 'Image (reflection) of a point in a line: the foot, continued by the same vector — P′ = 2F − P', w: 'The reflection question, which is the foot of the perpendicular doubled.', ex: 'P (1, 2) reflected in x-axis ⇒ (1, −2)' },
+            { f: 'Line through (x₁, y₁) parallel to ax + by + c = 0: a(x − x₁) + b(y − y₁) = 0', w: 'Same coefficients, new constant. Faster than finding the slope.', ex: 'Parallel to 2x + 3y = 7 through (1, 1) ⇒ 2x + 3y = 5' },
+            { f: 'Line perpendicular to ax + by + c = 0 through (x₁, y₁): b(x − x₁) − a(y − y₁) = 0', w: 'Swap the coefficients and flip a sign; no slope algebra needed.', ex: 'Perpendicular to 2x + 3y = 7 through (1, 1) ⇒ 3x − 2y = 1' },
+            { f: 'Incentre from coordinates = (aA + bB + cC)/(a + b + c), weights being the opposite side lengths', w: 'The incentre formula; the weights are the sides opposite each vertex, not the coordinates themselves.', ex: '(0,0), (4,0), (0,3) with sides 3, 4, 5 ⇒ incentre at (1, 1)' },
+            { f: 'Circumcentre: equidistant from all three vertices, so solve two perpendicular bisectors together', w: 'The construction, stated as the equation pair you actually solve.', ex: 'Right triangle ⇒ the midpoint of the hypotenuse' },
+            { f: 'Area of a quadrilateral from coordinates: split into two triangles with the shoelace formula', w: 'No quadrilateral area formula is needed; two applications of the triangle formula always work.', ex: 'Split along the diagonal through the two known vertices' },
+            { f: 'Three lines a₁x + b₁y + c₁ = 0 etc. are concurrent ⇔ the determinant of their coefficients is 0', w: 'The concurrency test, asked as "find k so that the three lines meet".', ex: 'A zero determinant is the condition, with the constants in the third column' },
+            { f: 'Angle bisectors of two lines: (a₁x + b₁y + c₁)/√(a₁² + b₁²) = ±(a₂x + b₂y + c₂)/√(a₂² + b₂²)', w: 'Both bisectors come from the two signs; the one containing a given point is chosen by testing it.', ex: 'Two lines through the origin give the pair of bisectors' },
+            { f: 'A point on the x-axis: (x, 0). On the y-axis: (0, y). Midpoint of a segment on an axis lies on the other axis when the endpoints are symmetric', w: 'The axis conditions, which turn many locus questions into one substitution.', ex: 'Midpoint of (2, 3) and (4, −3) is (3, 0), on the x-axis' }
           ]
         },
         {
@@ -113506,7 +113546,9 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'Perimeter: a wire bent from one shape into another keeps its length constant', w: 'The conservation trick in "a wire is bent into a circle" questions.', ex: 'Square side 11 ⇒ wire 44 ⇒ circle r = 7' },
             { f: 'Maximum area for a given perimeter is a circle; for a given perimeter and a rectangle, it is a square', w: 'The extremal result that decides several "maximum area" questions.', ex: 'Perimeter 40 ⇒ square side 10 gives area 100' },
             { f: 'Area of a sector in terms of arc length: ½ × arc × r', w: 'The fastest sector formula when the arc length is given.', ex: 'Arc 10, r = 6 ⇒ 30' },
-            { f: 'Number of rotations of a wheel over a distance = distance / circumference', w: 'The rolling-wheel question, in one line.', ex: 'Distance 880 m, r = 0.7 m ⇒ 880/4.4 = 200' }
+            { f: 'Number of rotations of a wheel over a distance = distance / circumference', w: 'The rolling-wheel question, in one line.', ex: 'Distance 880 m, r = 0.7 m ⇒ 880/4.4 = 200' },
+            { f: 'Perimeter of a regular n-gon of side a = na; area = (1/4)na² cot(180°/n)', w: 'The closed form for any regular polygon, from which the hexagon and octagon cases follow.', ex: 'Regular octagon of side 4: perimeter 32, area ≈ 77.3' },
+            { f: 'Area swept by a wheel in one rotation = circumference × width', w: 'The road-roller question, distinct from the number-of-rotations question.', ex: 'r = 0.5 m, width 1.5 m ⇒ 3.3 m² per rotation' }
           ]
         },
         {
@@ -113532,7 +113574,10 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'Melting and recasting: volume is conserved', w: 'Every "melted into small spheres" question is one volume equation.', ex: 'Cylinder r 3, h 8 → spheres r 0.5: 72π / (π/6) = 432 spheres' },
             { f: 'Water flowing through a pipe: volume per second = πr² × speed', w: 'The rate question needs the cross-section in the same units as the speed.', ex: 'r = 0.05 m, speed 2 m/s ⇒ π(0.0025)(2) = 0.0157 m³/s' },
             { f: 'Wetted surface of a cylinder on its side = 2r × length (per unit) and the volume it holds = πr²L', w: 'For tank and half-filled vessel questions.', ex: 'r = 1 m, L = 5 m ⇒ holds 5π m³' },
-            { f: 'Number of smaller cubes from a large cube = (side ratio)³; cubes with paint on exactly k faces follow the standard counts', w: 'A cube cut into n³ unit cubes: 3 faces 8, 2 faces 12(n − 2), 1 face 6(n − 2)², 0 faces (n − 2)³.', ex: 'n = 4: 8, 24, 24, 8 = 64 total' }
+            { f: 'Number of smaller cubes from a large cube = (side ratio)³; cubes with paint on exactly k faces follow the standard counts', w: 'A cube cut into n³ unit cubes: 3 faces 8, 2 faces 12(n − 2), 1 face 6(n − 2)², 0 faces (n − 2)³.', ex: 'n = 4: 8, 24, 24, 8 = 64 total' },
+            { f: 'Cone cut parallel to the base: the small cone is similar to the whole, with the ratio of the heights', w: 'Sets the radius of the cut circle before any frustum formula is needed.', ex: 'Cone height 12 cut 4 from the top ⇒ small cone 1/3 scale ⇒ radius 1/3 of the base' },
+            { f: 'Sphere in a cylinder and cylinder in a sphere: the volume and surface ratios follow from the single radius', w: 'The two classic inscribed-solid ratios, both worth recognising.', ex: 'Cylinder inscribed in a sphere of radius r: height 2r, volume 2πr³' },
+            { f: 'Length of the longest rod in a rectangular room = √(l² + b² + h²)', w: 'The diagonal, which is the answer to the "longest ladder/pole" question.', ex: '10 × 8 × 6 room ⇒ diagonal √200' }
           ]
         },
         {
@@ -113562,7 +113607,12 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'Observer height matters: the height of the tower from a window = (distance) tan(elevation) + observer height', w: 'The window and lighthouse variants both need this addition.', ex: 'Window at 10 m, distance 20 m, elevation 45° ⇒ tower 30 m' },
             { f: 'Two towers of heights h₁ and h₂, angle of elevation of the top of one from the top of the other uses the difference in heights', w: 'The "from the top of one tower to the top of the other" question.', ex: 'Depression angle 30°, horizontal gap 30 m ⇒ difference in heights 10√3' },
             { f: 'Shadow length = h / tan(elevation); a shadow doubles when the elevation falls from 45° to about 26.5°', w: 'Shadow questions are inverse-tangent questions.', ex: 'h = 20, elevation 30° ⇒ shadow 20√3' },
-            { f: 'A ladder against a wall: cos θ = base/ladder, sin θ = height/ladder', w: 'The ladder is the hypotenuse in every one of these', ex: 'Ladder 10, base 6 ⇒ height 8, and sin θ = 0.8' }
+            { f: 'A ladder against a wall: cos θ = base/ladder, sin θ = height/ladder', w: 'The ladder is the hypotenuse in every one of these', ex: 'Ladder 10, base 6 ⇒ height 8, and sin θ = 0.8' },
+            { f: 'a sin θ + b cos θ lies between −√(a² + b²) and +√(a² + b²)', w: 'The range of a linear combination, which is the whole of most "maximum value" trigonometry questions.', ex: '3 sin θ + 4 cos θ lies between −5 and 5' },
+            { f: 'Maximum of a sin θ + b cos θ = √(a² + b²), at tan θ = a/b', w: 'The extremal value and where it occurs, both asked directly.', ex: 'sin θ + √3 cos θ has maximum 2 at θ = 30°' },
+            { f: 'If A + B + C = 180° then sin(A + B) = sin C, cos(A + B) = −cos C, tan(A + B) = −tan C', w: 'The triangle identities, which convert a sum of two angles into the third.', ex: 'In a triangle, sin(A + B) = sin C' },
+            { f: 'If A + B + C = 180°: sin²A + sin²B + sin²C = 2 + 2cos A cos B cos C', w: 'The conditional identity asked most often in this family.', ex: 'Equilateral: 3(3/4) = 2 + 2(1/8) = 2.25 ✓' },
+            { f: 'Eliminating θ: from x = a sec θ, y = b tan θ use sec²θ − tan²θ = 1 to get x²/a² − y²/b² = 1', w: 'The elimination method, which is how a parametric pair becomes an equation.', ex: 'x = 2 sec θ, y = 3 tan θ ⇒ x²/4 − y²/9 = 1' }
           ]
         }
       ]
@@ -113653,7 +113703,9 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'Numbers leaving the same remainder r on division by d form an AP with first term r (or d + r) and common difference d', w: 'The set-up for "the least number that leaves remainder 3 with 5, 7 and 9".', ex: 'Remainder 3 with 5 and 7 ⇒ 3, 38, 73, …' },
             { f: 'A number leaving remainders r₁, r₂, r₃ with divisors d₁, d₂, d₃: if the differences dᵢ − rᵢ are equal, the number is LCM − that difference', w: 'The "same shortfall" shortcut, much faster than solving congruences.', ex: 'Remainders 4, 5, 6 with 5, 6, 7 ⇒ shortfall 1 ⇒ LCM − 1 = 209' },
             { f: 'Remainder of a sum or product of large factorials: use Wilson for (p − 1)! ≡ −1 mod p', w: 'Wilson\'s theorem, the tool for factorial remainders with a prime modulus.', ex: '10! mod 11 = −1 = 10' },
-            { f: 'A number is divisible by 7, 11 or 13 using three-digit blocks from the right with alternating signs', w: 'The same 1001 trick as in divisibility; here it is written as a remainder.', ex: 'N = 4,235,104: blocks 4 | 235 | 104 ⇒ 4 − 235 + 104 = −127 ⇒ remainder 5 mod 11' }
+            { f: 'A number is divisible by 7, 11 or 13 using three-digit blocks from the right with alternating signs', w: 'The same 1001 trick as in divisibility; here it is written as a remainder.', ex: 'N = 4,235,104: blocks 4 | 235 | 104 ⇒ 4 − 235 + 104 = −127 ⇒ remainder 5 mod 11' },
+            { f: 'Last two digits of a power: reduce mod 100; the cycle length divides 20 for bases coprime to 100', w: 'The last-two-digits question, which needs a longer cycle than the units digit.', ex: '7⁴ = 2401, so 7⁴ᵏ ends in 01' },
+            { f: 'Remainder of a fraction expressed as (a/b) mod m is found by multiplying a by the modular inverse of b', w: 'A division inside modular arithmetic needs an inverse, not an ordinary divide.', ex: '(3/7) mod 11 = 3 × 8 = 24 ≡ 2, since 7 × 8 ≡ 1 mod 11' }
           ]
         },
         {
@@ -113800,7 +113852,10 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'Selection with at least one from a category = 1 − probability of none from it', w: 'The complement again, and the reason "at least one" is easy.', ex: 'At least one woman from 3 chosen out of 4 men, 3 women = 1 − ⁴C₃/⁷C₃' },
             { f: 'Geometric probability = favourable length or area / total length or area', w: 'The continuous case, which appears with points on a segment or in a square.', ex: 'A point on a 10 cm rod within 3 cm of an end ⇒ 6/10' },
             { f: 'Probability that two numbers chosen at random are coprime ≈ 6/π² ≈ 0.608', w: 'A known constant worth recognising in a competitive-exam option set.', ex: 'Exact counts are used when the numbers are small, this constant when they are not' },
-            { f: 'Expected number of trials until the first success = 1/p', w: 'The expectation of a geometric distribution, asked in "how many attempts on average" form.', ex: 'p = ¼ ⇒ 4 trials on average' }
+            { f: 'Expected number of trials until the first success = 1/p', w: 'The expectation of a geometric distribution, asked in "how many attempts on average" form.', ex: 'p = ¼ ⇒ 4 trials on average' },
+            { f: 'P(at least one) = 1 − P(none); P(exactly one) = P(A) + P(B) − 2P(A ∩ B)', w: 'The two most confused counts, and the formula for each.', ex: 'P(A) 0.5, P(B) 0.4, both 0.2 ⇒ exactly one = 0.5' },
+            { f: 'P(A ∩ B) = P(A) + P(B) − P(A ∪ B)', w: 'Rearranged addition theorem, used when the union is known and the overlap is asked.', ex: 'Union 0.7, singles 0.5 and 0.4 ⇒ both 0.2' },
+            { f: 'Bayes with three causes: P(Aᵢ|B) = P(B|Aᵢ)P(Aᵢ) / Σ P(B|Aⱼ)P(Aⱼ)', w: 'The three-machine or three-box version, which is the usual exam form.', ex: 'Denominator is the total probability across all three causes' }
           ]
         },
         {
@@ -113828,7 +113883,11 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'Quartile deviation = (Q₃ − Q₁)/2; interquartile range = Q₃ − Q₁', w: 'The spread measures that ignore the extremes.', ex: 'Q₁ 14, Q₃ 30 ⇒ range 16, deviation 8' },
             { f: 'Adding a new observation equal to the mean leaves the variance unchanged', w: 'A neat property that turns a long computation into an observation.', ex: 'Mean 10, add 10 ⇒ variance unchanged' },
             { f: 'Variance of the first n natural numbers = (n² − 1)/12', w: 'A standard result for the 1..n dataset.', ex: 'n = 5 ⇒ 24/12 = 2' },
-            { f: 'For two values a and b: mean = (a + b)/2, variance = ((a − b)/2)²', w: 'The two-value case, which appears in "the SD of two numbers is" questions.', ex: '4 and 8 ⇒ mean 6, variance 4, SD 2' }
+            { f: 'For two values a and b: mean = (a + b)/2, variance = ((a − b)/2)²', w: 'The two-value case, which appears in "the SD of two numbers is" questions.', ex: '4 and 8 ⇒ mean 6, variance 4, SD 2' },
+            { f: 'Combined variance: σ² = [n₁(σ₁² + d₁²) + n₂(σ₂² + d₂²)]/(n₁ + n₂), where dᵢ are the gaps between each group mean and the combined mean', w: 'The two-group SD question, where ignoring the mean gap is the standard error.', ex: 'Two groups with means 40 and 50, SDs 4 and 5, sizes 20 each ⇒ combined SD ≈ 7.07' },
+            { f: 'Mean deviation about the mean = Σ|xᵢ − x̄|/n; about the median it is smallest', w: 'The mean absolute deviation, and the property that makes the median the best centre for it.', ex: '2, 4, 6 about the mean 4 ⇒ (2 + 0 + 2)/3 = 4/3' },
+            { f: 'Weighted mean = Σwᵢxᵢ/Σwᵢ', w: 'The general form of every average with unequal importance, from marks to mixtures.', ex: 'Marks 60, 70 with weights 2, 3 ⇒ 66' },
+            { f: 'Adding a constant to every observation leaves the SD unchanged; multiplying by k multiplies the SD by |k|', w: 'The two invariance rules, which answer most SD questions without computing anything.', ex: 'Change every score x to 2x + 5 ⇒ SD doubles' }
           ]
         },
         {
