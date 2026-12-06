@@ -5,7 +5,7 @@
  *
  * Asserts the paper the site now ships as "IPMAT Indore 2026":
  *   - it is in the mock library under IIM Indore, named by its year
- *   - it is 90 questions in the real 15 / 30 / 45 split, 120 minutes
+ *   - it has the paper's own count and split (90 in 15 / 30 / 45 by default)
  *   - the short-answer block types on the pad and marks with no penalty
  *   - the caselet carries one passage across its five questions
  *   - the five jumbles take a four-digit typed order, not a number pad
@@ -21,6 +21,12 @@ const PAPER_ID = process.env.PY_PAPER_ID || 'indore-py-2026';
 const PAPER_TITLE = process.env.PY_PAPER_TITLE || 'IPMAT Indore 2026';
 // How many of the last questions are typed para-jumbles.
 const PJ_COUNT = Number(process.env.PY_PJ_COUNT || 5);
+// 2026, 2022 and the later papers are 90 questions in 15 / 30 / 45; the 2020
+// paper was 60 in 10 / 20 / 30. DEFAULTS describe the current pattern; a
+// paper with a different shape sets these.
+const TOTAL = Number(process.env.PY_TOTAL || 90);
+const SPLIT = process.env.PY_SPLIT || 'qa-sa:15 qa-mcq:30 varc:45';
+const DURATION = Number(process.env.PY_MINUTES || 120);
 
 let html = fs.readFileSync(
   process.argv[2] || path.join(__dirname, '..', '..', 'index.html'), 'utf8');
@@ -84,13 +90,16 @@ function boot() {
     leaked.map(q => q.id).slice(0, 3).join(','));
   const noted = allQ.filter(q => /Note: /.test(q.explanation || ''));
   check('reconstruction notes are kept with the working', noted.length >= 1, String(noted.length));
-  check('it has 90 questions', paper.questionCount === 90 && paper.sections
-    .reduce((n, s) => n + s.questionIds.length, 0) === 90, String(paper.questionCount));
-  check('it runs for 120 minutes', paper.durationMin === 120, String(paper.durationMin));
+  check(`it has ${TOTAL} questions`, paper.questionCount === TOTAL && paper.sections
+    .reduce((n, s) => n + s.questionIds.length, 0) === TOTAL, String(paper.questionCount));
+  check(`it runs for ${DURATION} minutes`, paper.durationMin === DURATION, String(paper.durationMin));
   const split = paper.sections.map(s => s.key + ':' + s.questionIds.length).join(' ');
-  check('the split is the real 15 / 30 / 45', split === 'qa-sa:15 qa-mcq:30 varc:45', split);
-  check('sections are timed at 40 minutes each',
-    paper.sections.every(s => s.durationMin === 40));
+  check(`the split is ${SPLIT}`, split === SPLIT, split);
+  const SEC_MIN = Number(process.env.PY_SECTION_MIN || 40);
+  check(`sections are timed at ${SEC_MIN} minutes each`,
+    paper.sections.every(s => s.durationMin === SEC_MIN),
+    paper.sections.map(s => s.durationMin).join(','));
+  check(`it runs for ${DURATION} minutes`, paper.durationMin === DURATION, String(paper.durationMin));
 
   const items = paper.sections.flatMap(s => s.questionIds.map(id => data.bank[id]));
   check('every question exists in the bank', items.every(Boolean));
@@ -146,8 +155,8 @@ check('the mock library opens', dialog && dialog.hasAttribute('open'));
 const libText = txt($('#mock-dialog-body') || dialog || document.body);
 check('the paper appears in the mock library', libText.includes(PAPER_TITLE),
   libText.slice(0, 160));
-check('the card advertises 90 questions', libText.includes('90 questions'));
-check('the card advertises 120 minutes', libText.includes('120 min'));
+check(`the card advertises ${TOTAL} questions`, libText.includes(`${TOTAL} questions`));
+check(`the card advertises ${DURATION} minutes`, libText.includes(`${DURATION} min`));
 check('the card is labelled as a previous year paper',
   /previous year/i.test(libText) || /Actual paper/i.test(libText));
 

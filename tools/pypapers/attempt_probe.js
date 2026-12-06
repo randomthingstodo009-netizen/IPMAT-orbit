@@ -19,6 +19,10 @@ const path = require('path');
 const { JSDOM } = require('jsdom');
 
 const PAPER_ID = process.env.PY_PAPER_ID || 'indore-py-2026';
+// Full marks for the paper being attempted: 360 on the 90-question pattern,
+// 240 on the 2020 paper (60 questions, +4 and no negative for short answers).
+const FULL_MARKS = Number(process.env.PY_FULL_MARKS || 360);
+const QUESTIONS = Number(process.env.PY_TOTAL || 90);
 
 let html = fs.readFileSync(
   process.argv[2] || path.join(__dirname, '..', '..', 'index.html'), 'utf8');
@@ -115,8 +119,14 @@ const click = (el) => el && el.dispatchEvent(new window.MouseEvent('click', { bu
       await wait(4);
     }
   }
-  check('every short answer was typed in', typed === 20, String(typed));
-  check('every multiple choice was clicked', chosen === 70, String(chosen));
+  // Count the expected mix from the paper itself rather than assuming 15/30
+  // and 40/45: the 2020 paper is 10 short answers and 20 multiple choice.
+  const saCount = paper.sections.flatMap(s => s.questionIds)
+    .filter(id => bank[id].qtype === 'sa' || bank[id].qtype === 'pj').length;
+  const mcqCount = paper.sections.flatMap(s => s.questionIds)
+    .filter(id => bank[id].qtype === 'mcq').length;
+  check(`every short answer was typed in (${saCount})`, typed === saCount, String(typed));
+  check(`every multiple choice was clicked (${mcqCount})`, chosen === mcqCount, String(chosen));
 
   click(btn(document, /Submit test/));
   await wait(60);
@@ -133,11 +143,12 @@ const click = (el) => el && el.dispatchEvent(new window.MouseEvent('click', { bu
   const attempt = attempts.find((a) => a.paperId === paper.id);
   check('the attempt was saved', !!attempt);
   if (attempt) {
-    check('a perfect attempt scores the paper full', Math.abs(attempt.score - 360) < 1e-6,
+    check('a perfect attempt scores the paper full', Math.abs(attempt.score - FULL_MARKS) < 1e-6,
       String(attempt.score));
-    check('the maximum is 360', Math.abs(attempt.maxScore - 360) < 1e-6, String(attempt.maxScore));
-    check('all 90 were counted correct',
-      (attempt.correct === 90) || (attempt.correctCount === 90),
+    check(`the maximum is ${FULL_MARKS}`, Math.abs(attempt.maxScore - FULL_MARKS) < 1e-6,
+      String(attempt.maxScore));
+    check(`all ${QUESTIONS} were counted correct`,
+      (attempt.correct === QUESTIONS) || (attempt.correctCount === QUESTIONS),
       JSON.stringify({ correct: attempt.correct, correctCount: attempt.correctCount }));
   }
 

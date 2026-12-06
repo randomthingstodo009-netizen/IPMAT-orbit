@@ -130,12 +130,16 @@ def validate(paper_id, items, existing_ids, problems, spec):
 
 
 def build_record(spec, items):
+    # The paper states its own duration and section timings: 2020 ran 60
+    # questions in 90 minutes (45 + 45), where the later papers run 90 in 120.
+    minutes = spec.get("durations", {})
     sections = []
     for key, short, label, qtype, count, dur in SECTIONS:
         ids = [i["id"] for i in items if i["section"] == key]
+        count = spec.get("counts", {}).get(key, count)
         sections.append({
             "key": key, "short": short, "label": label, "qtype": qtype,
-            "count": count, "questionIds": ids, "durationMin": dur,
+            "count": count, "questionIds": ids, "durationMin": minutes.get(key, dur),
         })
     return {
         "id": spec["id"],
@@ -144,8 +148,8 @@ def build_record(spec, items):
         "exam": "IPMAT Indore — previous year",
         "title": spec["title"],
         "subtitle": spec["subtitle"],
-        "durationMin": 120,
-        "questionCount": 90,
+        "durationMin": spec.get("durationMin", 120),
+        "questionCount": sum(len(s["questionIds"]) for s in sections),
         "sections": sections,
         "notes": spec["notes"],
         "routes": ["IIM Indore"],
