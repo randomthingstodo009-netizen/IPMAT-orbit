@@ -234,6 +234,8 @@ def build():
         '/*__DI_SETS__*/': 'src/di-sets.js',
         '/*__LR_SETS__*/': 'src/lr-sets.js',
         '/*__CONTENT__*/': 'src/content.js',
+        '/*__QA_FORMULAS__*/': 'src/qa-formulas.js',
+        '/*__FORMULAS__*/': 'src/formulas.js',
         '/*__MOCKS__*/': 'src/mocks.js',
         '/*__DAILY_DATA__*/': 'src/daily-varc-data.js',
         '/*__DAILY__*/': 'src/daily-varc.js',
