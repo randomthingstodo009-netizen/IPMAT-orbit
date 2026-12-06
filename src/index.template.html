@@ -31,6 +31,8 @@
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2"/><path d="M11 12h10m-3.5-3.5L21 12l-3.5 3.5"/></symbol>
     <!-- A WhatsApp mark. Drawn as a speech bubble with the handset negative-space
          inside it, so it reads at footer size and matches the 24x24 stroke family. -->
+    <!-- The formula sheet: a page with a rule, and a fraction bar inside it. -->
+    <symbol id="i-formula" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></symbol>
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M8.6 8.1c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.1-.2.3 0 .6.4.7 1 1.2 1.7 1.6.3.1.4 0 .6-.1l.4-.4c.1-.2.3-.2.5-.1l1.4.7c.2.1.3.2.3.4 0 .5-.2 1.1-.6 1.4-.3.3-.9.5-1.5.5-.6 0-1.3-.2-2.1-.6a8 8 0 0 1-3.2-3.2c-.4-.7-.6-1.4-.5-2 0-.4.2-.6.3-.8Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17l5-5 3.5 2.5L20 6"/><path d="M15 6h5v5"/></symbol>
   </svg>
@@ -48,6 +50,7 @@
         <a href="#practice" data-nav="practice">Practice</a>
         <a href="#mock" data-nav="mock">Mock</a>
         <a href="#daily-practice" data-nav="daily-practice" class="active" aria-current="location">Daily Practice</a>
+        <button type="button" class="nav-formula" id="formula-open" aria-haspopup="dialog">Formulas</button>
       </nav>
       <div class="header-actions">
         <button class="account-button" id="account-button" type="button" aria-haspopup="dialog" aria-label="Sign in or create an account">
@@ -386,6 +389,17 @@
     <div id="thanks-body" class="thanks-body"></div>
     <div class="dialog-actions"><button type="button" class="secondary-button close-dialog" id="thanks-close">No thanks, just studying</button></div>
   </dialog>
+  <!-- The QA formula sheet. Readable by signed-in students; a guest gets a gate
+       that says what it is and offers the one action that opens it. -->
+  <dialog id="formula-dialog" class="app-dialog formula-dialog" aria-labelledby="formula-title">
+    <div class="dialog-top">
+      <p class="eyebrow"><svg class="icon"><use href="#i-formula"/></svg>QA / FORMULA SHEET</p>
+      <button class="icon-button close-dialog" aria-label="Close the formula sheet" type="button"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <h2 id="formula-title">Every formula, in syllabus order</h2>
+    <p class="dialog-subtitle" id="formula-subtitle">Formulas, when to use them, and a worked example beside each one.</p>
+    <div id="formula-body" class="formula-body"></div>
+  </dialog>
   <dialog id="mock-dialog" class="app-dialog mock-dialog" aria-labelledby="mock-dialog-title">
     <div class="dialog-top"><p class="eyebrow" id="mock-dialog-eyebrow">MOCK</p><button class="icon-button close-dialog" aria-label="Close mock dialog"><svg class="icon"><use href="#i-close"/></svg></button></div>
     <h2 id="mock-dialog-title">Mock library</h2>
@@ -447,6 +461,8 @@
   <script>/*__DI_SETS__*/</script>
   <script>/*__LR_SETS__*/</script>
   <script>/*__CONTENT__*/</script>
+  <script>/*__QA_FORMULAS__*/</script>
+  <script>/*__FORMULAS__*/</script>
   <script>/*__MOCKS__*/</script>
   <script>/*__DAILY_AUDIO__*/</script>
   <script>/*__DAILY_DATA__*/</script>

@@ -253,6 +253,15 @@ jobs:
       - name: Sectional and practice probe
         run: node tools/sectional_probe.js
 
+      # The formula sheet is content, not logic, so the failures worth guarding
+      # are the quiet ones: a guest reading what should need an account, a sheet
+      # topic that does not exist on the practice shelf under the same name, a
+      # formula without its worked example, and an AI button that opens the
+      # tutor with no context. It also boots the built page twice, signed out and
+      # signed in, and drives both entry points.
+      - name: QA formula sheet probe
+        run: node tools/formulas_probe.js
+
       # The 12-question RC exam block, which is a different object from the 45
       # question sectional: two passages of six, 20 minutes, on its own shelf at
       # the top of Practice -> VARC. This drives the shelf, the card, the

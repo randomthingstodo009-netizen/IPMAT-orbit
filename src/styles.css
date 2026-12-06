@@ -47,6 +47,390 @@ html{font-size:16px}@media(min-width:1080px){html{font-size:clamp(16px,1.481481v
 @media (max-width: 42.5rem) {
   .ask-whatsapp { margin-top: 1rem; font-size: 0.6875rem; padding: 0.6rem 0.85rem; }
 }
+/* --- The QA formula sheet ---------------------------------------------------
+   A three-level read: area, then topic, then the formulas themselves. It uses
+   the same greens and the same tab vocabulary as the practice catalogue so it
+   reads as part of the site rather than a document bolted on. Every selector is
+   prefixed fx- and scoped to the dialog, so nothing here can reach the rest of
+   the page. */
+
+/* The header entry. It is a button, not a link, because it opens a dialog — the
+   nav's own link styling is borrowed so it sits level with the others. */
+.nav-formula {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 1rem;
+  color: #7c8177;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+}
+.nav-formula:hover { color: var(--green); }
+.nav-formula:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 3px; }
+
+/* The nav shrinks its links at two breakpoints; a sixth item has to shrink with
+   them or it sets the header's height and pushes the account button down. */
+@media (max-width: 56.25rem) {
+  .nav-formula { font-size: 12px; }
+}
+@media (max-width: 42.5rem) {
+  .nav-formula { font-size: 11px; min-height: 38px; padding: 0 5px; }
+}
+
+.mx-formula-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #eef2e3;
+  border: 1px solid #c8d7b4;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #3f5c46;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+.mx-formula-btn:hover { background: #e3ecd4; border-color: #aec79a; color: var(--green); }
+.mx-pc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.mx-formula-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  background: #f4f8ea;
+  border: 1px solid #e2ead2;
+  border-radius: 0.625rem;
+  padding: 0.6rem 0.85rem;
+  margin-bottom: 0.75rem;
+}
+.mx-formula-strip-text { font-size: 0.75rem; font-weight: 600; color: #5c6f52; }
+
+.formula-dialog { max-width: 62rem; width: calc(100% - 2.25rem); }
+.formula-dialog #formula-body { margin-top: 0.25rem; }
+body.formulas-open { overflow: hidden; }
+
+/* ---- toolbar ------------------------------------------------------------- */
+.fx-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.875rem;
+}
+.fx-search {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.875rem;
+  border: 1px solid #dfe6d2;
+  border-radius: 0.5rem;
+  background: #f7f9ee;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+.fx-search:focus { outline: 2px solid #b9d0a8; outline-offset: 1px; background: #fdfef8; }
+.fx-home {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ---- navigation ---------------------------------------------------------- */
+.fx-nav { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; }
+.fx-areatabs, .fx-topictabs {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.fx-tab-label {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.075rem;
+  text-transform: uppercase;
+  color: var(--soft-text);
+  margin-right: 0.25rem;
+}
+.fx-areatab, .fx-topicchip {
+  background: #eef2e3;
+  border: 1px solid #dfe6d2;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6f7d63;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.fx-areatab:hover, .fx-topicchip:hover { border-color: #c3d3ad; color: var(--green); }
+.fx-areatab.active, .fx-topicchip.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #f7faf0;
+}
+.fx-topicchip { font-size: 0.6875rem; padding: 0.3rem 0.625rem; }
+
+/* ---- area picker --------------------------------------------------------- */
+.fx-agrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.fx-area {
+  text-align: left;
+  background: #f9fbf2;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.fx-area:hover {
+  border-color: #c3d3ad;
+  transform: translateY(-0.0625rem);
+  box-shadow: 0 0.5rem 1.25rem #30452b12;
+}
+.fx-area-name { font-family: var(--heading); font-weight: 700; font-size: 1rem; color: #2f4636; }
+.fx-area-stats { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #5f7449; }
+.fx-area-blurb { font-size: 0.75rem; line-height: 1.55; color: #7d8578; }
+.fx-area-go { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.6875rem; font-weight: 700; color: var(--green); margin-top: 0.25rem; }
+.fx-area-go .icon { width: 0.75rem; height: 0.75rem; }
+
+.fx-allhead { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0 0.75rem; }
+.fx-allhead-title {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.075rem;
+  text-transform: uppercase;
+  color: var(--soft-text);
+}
+
+/* ---- a topic card -------------------------------------------------------- */
+.fx-card {
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  background: #fcfff5;
+  padding: 1.125rem;
+  margin-bottom: 0.875rem;
+}
+.fx-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.fx-card-eyebrow {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.075rem;
+  text-transform: uppercase;
+  color: #7d9068;
+  margin-bottom: 0.25rem;
+}
+.fx-card-title {
+  font-family: var(--heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #2c4a3a;
+  letter-spacing: -0.01em;
+}
+.fx-card-blurb { font-size: 0.75rem; line-height: 1.6; color: #7d8578; margin-top: 0.3rem; max-width: 34rem; }
+
+.fx-card-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.fx-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--green);
+  border: 1px solid var(--green);
+  color: #f7faf0;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.fx-ai-btn:hover { background: #2b5943; }
+.fx-ai-btn .icon { width: 0.8125rem; height: 0.8125rem; }
+.fx-ai-btn-ghost { background: #eef2e3; border-color: #dfe6d2; color: #4f6b52; }
+.fx-ai-btn-ghost:hover { background: #e4ecd6; color: var(--green); }
+
+.fx-practise {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.75rem 0 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--green);
+  text-decoration: none;
+  border-bottom: 1px dashed #c3d3ad;
+  padding-bottom: 0.1rem;
+}
+.fx-practise:hover { border-bottom-style: solid; }
+.fx-practise .icon { width: 0.6875rem; height: 0.6875rem; }
+
+/* ---- the formulas themselves --------------------------------------------- */
+.fx-formulas { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.fx-formula {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.7rem 0.75rem;
+  background: #f7f9ee;
+  border: 1px solid #e8eed9;
+  border-radius: 0.5rem;
+}
+.fx-formula-num {
+  font-family: var(--heading);
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #a7b393;
+  padding-top: 0.2rem;
+}
+.fx-formula-main { min-width: 0; }
+.fx-formula-f {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #27412f;
+  overflow-wrap: anywhere;
+}
+.fx-formula-w { font-size: 0.75rem; line-height: 1.6; color: #6f7a6b; margin-top: 0.2rem; }
+.fx-formula-ex {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #4f6b52;
+  margin-top: 0.35rem;
+  display: flex;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+.fx-ex-label {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+  color: #8a9b74;
+  padding-top: 0.15rem;
+}
+.fx-formula-ask {
+  background: none;
+  border: 1px solid #dfe6d2;
+  border-radius: 0.375rem;
+  padding: 0.3rem;
+  color: #7d9068;
+  cursor: pointer;
+  display: inline-flex;
+  transition: background 0.15s, color 0.15s;
+}
+.fx-formula-ask:hover { background: #e8f0d9; color: var(--green); border-color: #c3d3ad; }
+.fx-formula-ask .icon { width: 0.8125rem; height: 0.8125rem; }
+
+.fx-backtop {
+  margin-top: 0.75rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.fx-next {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #f2f6e7;
+  border: 1px solid #dfe6d2;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  margin-bottom: 0.5rem;
+}
+.fx-next:hover { border-color: #c3d3ad; background: #eef3e0; }
+.fx-next-label {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.075rem;
+  text-transform: uppercase;
+  color: var(--soft-text);
+}
+.fx-next-name { flex: 1; text-align: left; font-size: 0.875rem; font-weight: 700; color: #2c4a3a; }
+.fx-next .icon { width: 0.875rem; height: 0.875rem; color: var(--green); }
+
+/* ---- search results and the guest gate ----------------------------------- */
+.fx-search-summary { font-size: 0.75rem; color: #7d8578; margin-bottom: 0.875rem; }
+
+.fx-gate { max-width: 32rem; margin: 1.5rem auto 2rem; text-align: center; }
+.fx-gate-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--green);
+  margin-bottom: 0.875rem;
+}
+.fx-gate-icon .icon { width: 1.375rem; height: 1.375rem; }
+.fx-gate h3 { font-family: var(--heading); font-size: 1.125rem; font-weight: 700; color: #2c4a3a; margin-bottom: 0.5rem; }
+.fx-gate p { font-size: 0.8125rem; line-height: 1.7; color: #6f7a6b; }
+.fx-gate-actions { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.25rem; align-items: center; }
+.fx-gate-actions .solid-button { margin-top: 0; }
+.fx-gate-note { font-size: 0.6875rem !important; color: #92968b !important; margin-top: 1rem; }
+
+/* ---- narrow screens -------------------------------------------------------
+   The three-column formula row becomes two, the number is dropped so the text
+   keeps its width, and the topic strip scrolls sideways rather than wrapping
+   into six rows above the content. */
+@media (max-width: 42.5rem) {
+  .formula-dialog { padding: 1.125rem; max-height: 92dvh; }
+  .fx-agrid { grid-template-columns: 1fr; }
+  .fx-formula { grid-template-columns: 1fr auto; padding: 0.6rem; }
+  .fx-formula-num { display: none; }
+  .fx-formula-f { font-size: 0.78125rem; }
+  .fx-topictabs, .fx-areatabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: thin; }
+  .fx-topicchip, .fx-areatab { flex: 0 0 auto; }
+  .fx-card-head { flex-direction: column; gap: 0.6rem; }
+  .fx-card-actions { width: 100%; }
+  .fx-ai-btn { flex: 1; justify-content: center; }
+}
 .ask-orbits{position:absolute;height:24.375rem;width:38.125rem;right:5.625rem;top:-3.125rem;fill:none;stroke:#b4c5a0;stroke-width:.7;opacity:.15;pointer-events:none}.ask-orbits circle{fill:#e0edb9;stroke:none;opacity:1}.doubt-form{align-self:end;margin-bottom:0.625rem}.doubt-form>label{display:block;font-size:0.6875rem;color:#d1ddc8;margin-bottom:0.625rem}.doubt-input-wrap{display:flex;align-items:center;background:#ffffff08;border:0.0625rem solid #8aa4816b;border-radius:0.5625rem;padding:0.5625rem 0.625rem 0.5625rem 1rem;gap:0.625rem}.doubt-input-wrap:focus-within{border-color:#d6e799}.doubt-input-wrap input{width:100%;min-width:0;border:0;background:transparent;color:#f5f8e9;font-size:0.75rem;padding:0.5rem 0;outline:none}.doubt-input-wrap input::placeholder{color:#a9bea1}.doubt-input-wrap input:focus-visible{outline:0}.doubt-input-wrap button{width:2.25rem;height:1.9375rem;background:var(--lime);color:#365638;border-radius:0.3125rem;display:grid;place-items:center;flex-shrink:0;transition:background .2s}.doubt-input-wrap button:hover{background:#e7f4b6}.doubt-form>p{font-size:0.5625rem;color:#abc0a2;display:flex;align-items:center;gap:0.4375rem;margin-top:0.875rem}.doubt-form>p .icon{width:0.75rem;height:0.75rem}.site-footer{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding-top:1.875rem;padding-bottom:1.875rem;color:#919b86;font-size:0.625rem}.footer-brand{font-family:var(--heading);font-weight:800;font-size:1.375rem;letter-spacing:-0.0625rem;color:#426049}.footer-brand>span{color:var(--coral)}.site-footer>a:last-child{display:flex;gap:0.5625rem;align-items:center}.site-footer>a:last-child .icon{width:0.8125rem;height:0.8125rem;transform:rotate(-90deg)}.icon-button{width:2rem;height:2rem;display:grid;place-items:center;background:transparent;border-radius:0.375rem;color:#798770;flex-shrink:0}.icon-button:hover{background:#e9eede}.app-dialog{background:var(--paper);color:var(--ink);border:0.0625rem solid #dfe5d6;border-radius:1.125rem;padding:1.875rem;width:calc(100% - 2.25rem);max-width:40rem;max-height:85dvh;box-shadow:0 1.5rem 6.25rem #1d352d30;overflow:auto}.app-dialog::backdrop{background:#20382c60;backdrop-filter:blur(0.25rem)}.app-dialog[open]{animation:dialog-in .2s ease-out}.small-dialog{max-width:29.375rem}.dialog-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.9375rem}.dialog-top .eyebrow{font-size:0.5625rem;letter-spacing:0.075rem}.app-dialog h2{font-size:1.75rem;line-height:1.3;letter-spacing:-0.05rem;font-weight:750;overflow-wrap:anywhere}.dialog-subtitle{font-size:0.8125rem;line-height:1.8;color:#89917f;margin-top:0.75rem}.empty-state{text-align:center;padding:2.375rem 0.9375rem 1.25rem}.empty-icon{width:4rem;height:4rem;background:#eaf0dc;color:#829367;display:grid;place-items:center;margin:0 auto 1.25rem;border-radius:1.125rem}.empty-icon .icon{width:1.8125rem;height:1.8125rem}.empty-state h3{font-size:1.125rem;letter-spacing:-0.025rem}.empty-state p{font-size:0.8125rem;color:#909885;line-height:1.8;max-width:21.875rem;margin:0.625rem auto 0}.empty-state .secondary-button{margin-top:1.375rem}.field-label{display:block;font-size:0.75rem;font-weight:600;margin-top:1.5625rem;margin-bottom:0.5625rem;color:#5a6b4f}.app-dialog input[type=date],.app-dialog textarea{width:100%;border:0.0625rem solid #d9e0cf;background:#f7f9f0;padding:0.8125rem 0.875rem;border-radius:0.4375rem;color:#44553b;min-height:2.9375rem}.app-dialog textarea{resize:vertical;line-height:1.7;min-height:7.8125rem}.app-dialog textarea::placeholder{color:#9da58f}.dialog-actions{display:flex;justify-content:flex-end;align-items:center;gap:0.75rem;margin-top:1.5rem}.solid-button,.secondary-button{display:inline-flex;justify-content:center;align-items:center;gap:0.625rem;padding:0.75rem 1rem;border-radius:0.4375rem;font-size:0.75rem;line-height:1.4;min-height:2.5625rem}.solid-button{background:var(--green);color:white;border:0.0625rem solid var(--green)}.solid-button:hover{background:#244e39}.solid-button .icon{width:0.9375rem;height:0.9375rem}.secondary-button{background:#f4f6eb;border:0.0625rem solid #e0e6d5;color:#7a876b}.secondary-button:hover{background:#e9eede}.form-error{font-size:0.75rem;color:#b77458;margin-top:0.5rem;min-height:1rem}.saved-question{padding:1.125rem;background:#eef2e3;border:0.0625rem solid #e1e8d4;border-radius:0.5rem;margin-top:1.5rem;font-size:0.875rem;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;max-height:16.25rem;overflow:auto}.local-note{font-size:0.6875rem;color:#9ba48e;margin-top:0.75rem}.toast{position:fixed;bottom:1.5rem;left:50%;transform:translate(-50%,1.25rem);background:#2e5944;color:#f5f8eb;padding:0.8125rem 1.3125rem;border:0.0625rem solid #698361;border-radius:0.5625rem;box-shadow:0 0.3125rem 1.875rem #29412b20;font-size:0.75rem;z-index:100;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 2rem);text-align:center}.toast.visible{opacity:1;transform:translate(-50%,0)}.content-item{border:0.0625rem solid #e0e7d5;background:#f7f9ef;border-radius:0.5625rem;padding:1.125rem;margin-top:0.9375rem}.content-item h3{font-size:1rem;line-height:1.5}.content-item p{font-size:0.8125rem;line-height:1.8;color:#7d8970;margin-top:0.5rem;white-space:pre-wrap}.question-options{display:grid;gap:0.5rem;margin-top:1rem}.question-option{display:flex;text-align:left;gap:0.625rem;align-items:center;border:0.0625rem solid #dce3cf;border-radius:0.375rem;padding:0.6875rem;background:var(--paper);font-size:0.8125rem;line-height:1.5}.question-option:hover{background:#edf2e2}.question-option.chosen{border-color:#779465;background:#e6efd7}.question-option.correct{border-color:#799b66;background:#e2efd6}.question-option.incorrect{border-color:#c89982;background:#f6e8df}.question-option>span:first-child{font-weight:700;min-width:1.125rem}.answer-feedback{font-size:0.75rem;line-height:1.8;margin-top:0.75rem;color:#61784f}.content-list{margin-top:1.5rem}.content-counter{font-size:0.6875rem;color:#8a987a;margin-top:1.25rem}.mock-session-meta{display:flex;gap:1.125rem;font-size:0.75rem;color:#82916f;margin-top:1.125rem}.mock-result{padding:1.375rem;background:#eaf0db;border-radius:0.5625rem;margin-top:1.25rem;font-size:0.875rem;line-height:1.8}.mock-result strong{font-size:1.75rem;font-family:var(--heading);display:block}.dialog-pagination{display:flex;justify-content:space-between;gap:0.75rem;margin-top:1.375rem}.session-timer{font-variant-numeric:tabular-nums}/* --- Practice: grouped set shelf --------------------------------------- */
 .practice-group-head{margin-top:1.75rem;padding-bottom:0.625rem;border-bottom:0.0625rem solid #e6ead9}
 .practice-group-head:first-of-type{margin-top:1.25rem}

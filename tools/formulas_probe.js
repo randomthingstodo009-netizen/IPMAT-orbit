@@ -1,0 +1,307 @@
+/* The QA formula sheet.
+ *
+ * This is a content feature, so the things that can go wrong are not crashes:
+ * a guest reading it without signing in, a topic that the sheet names
+ * differently from the practice shelf, a formula with no worked example, a
+ * topic whose AI buttons open a tutor with no context, or a header entry that
+ * silently does nothing. Each is asserted below.
+
+   Run with NODE_PATH pointing at a node_modules that holds jsdom:
+     NODE_PATH=/tmp/np/node_modules node tools/formulas_probe.js
+*/
+const fs = require('fs');
+const path = require('path');
+const { JSDOM } = require('jsdom');
+
+const ROOT = path.resolve(__dirname, '..');
+const SOURCE = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+
+const results = [];
+function check(name, ok, detail) {
+  results.push({ name, ok });
+  console.log((ok ? '  ok   ' : '  FAIL ') + name + (ok || detail === undefined ? '' : ' :: ' + JSON.stringify(detail)));
+}
+
+/* The vendored Supabase client is replaced with a stub, the same way the other
+   probes do it, so a signed-in boot needs no network. */
+function boot({ signedIn }) {
+  let html = SOURCE;
+  const s0 = html.indexOf('<script>var supabase=');
+  const e0 = html.indexOf('</script>', s0) + '</script>'.length;
+  if (s0 < 0) throw new Error('vendored client block not found');
+  html = html.slice(0, s0) + `<script>
+var supabase = { createClient: function () {
+  var s = { access_token: 'tok', refresh_token: 'r',
+    user: { id: 'u1', email: 'probe@example.test', user_metadata: { user_name: 'granth' },
+            app_metadata: { provider: 'email', providers: ['email'] } } };
+  return {
+    auth: new Proxy({}, { get: function (t, k) {
+      if (k === 'getSession') return async () => ({ data: { session: ${signedIn ? 's' : 'null'} } });
+      if (k === 'onAuthStateChange') return () => ({ data: { subscription: { unsubscribe: function () {} } } });
+      if (k === 'getUser') return async () => ({ data: { user: s.user }, error: null });
+      return async () => ({ data: {}, error: null });
+    } }),
+    from: function () { return {
+      select: function () { return this; },
+      eq: function () { return this; },
+      order: function () { return this; },
+      limit: function () { return this; },
+      single: async () => ({ data: null, error: null }),
+      maybeSingle: async () => ({ data: null, error: null }),
+      insert: function () { return {
+        select: function () { return this; },
+        single: async () => ({ data: null, error: null }),
+        then: function (r) { return Promise.resolve({ error: null }).then(r); }
+      }; },
+      upsert: async () => ({ error: null }),
+      then: function (r) { return Promise.resolve({ data: [], error: null }).then(r); }
+    }; }
+  };
+} };
+</script>` + html.slice(e0);
+
+  return new JSDOM(html, {
+    runScripts: 'dangerously',
+    pretendToBeVisual: true,
+    url: 'https://orbit.test/',
+    beforeParse(w) {
+      w.HTMLMediaElement.prototype.play = () => Promise.resolve();
+      w.speechSynthesis = { getVoices: () => [], speak() {}, cancel() {} };
+      w.SpeechSynthesisUtterance = function () {};
+      w.HTMLDialogElement.prototype.showModal = function () { this.open = true; this.setAttribute('open', ''); };
+      // jsdom needs the page's own Event constructor here, not Node's.
+      w.HTMLDialogElement.prototype.close = function () {
+        this.open = false;
+        this.removeAttribute('open');
+        this.dispatchEvent(new w.Event('close'));
+      };
+      w.scrollTo = () => {};
+      w.fetch = async () => ({ ok: true, status: 200, json: async () => ({}), text: async () => '' });
+    }
+  });
+}
+
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+let failures = 0;
+
+async function run() {
+  /* ---------------------------------------------------------------- the data
+     Checked from the frozen data file rather than the rendered page, so a topic
+     that silently loses its formulas cannot hide behind a passing render. */
+  const dataSrc = fs.readFileSync(path.join(ROOT, 'src', 'qa-formulas.js'), 'utf8');
+  const sandbox = { window: {} };
+  // eslint-disable-next-line no-new-func
+  new Function('window', dataSrc)(sandbox.window);
+  const DATA = sandbox.window.ORBIT_QA_FORMULAS;
+  const practiceSrc = fs.readFileSync(path.join(ROOT, 'src', 'mock-data.js'), 'utf8');
+  const pStart = practiceSrc.indexOf('{', practiceSrc.indexOf('window.ORBIT_MOCK_DATA ='));
+  let depth = 0;
+  let pEnd = pStart;
+  for (let i = pStart; i < practiceSrc.length; i += 1) {
+    if (practiceSrc[i] === '{') depth += 1;
+    else if (practiceSrc[i] === '}') { depth -= 1; if (!depth) { pEnd = i + 1; break; } }
+  }
+  const MOCK = JSON.parse(practiceSrc.slice(pStart, pEnd));
+  const qaPractice = (MOCK.practice || []).find(p => p.stream === 'QA');
+
+  const allTopics = [];
+  DATA.areas.forEach(a => a.topics.forEach(t => allTopics.push({ area: a.key, topic: t })));
+  const formulaCount = allTopics.reduce((n, x) => n + x.topic.formulas.length, 0);
+
+  check('the sheet covers every QA area', DATA.areas.length === 5, DATA.areas.map(a => a.key));
+  check('the sheet holds a full bank of formulas', formulaCount >= 500, formulaCount);
+  check('every formula has an explanation line', allTopics.every(x => x.topic.formulas.every(f => f.f && f.w && f.w.length > 12)),
+    allTopics.filter(x => x.topic.formulas.some(f => !f.w)).map(x => x.topic.name));
+  check('every formula has a worked example', allTopics.every(x => x.topic.formulas.every(f => f.ex && f.ex.length > 3)),
+    allTopics.filter(x => x.topic.formulas.some(f => !f.ex)).map(x => x.topic.name));
+  check('no two formulas in a topic are the same line',
+    allTopics.every(x => new Set(x.topic.formulas.map(f => f.f)).size === x.topic.formulas.length),
+    allTopics.filter(x => new Set(x.topic.formulas.map(f => f.f)).size !== x.topic.formulas.length).map(x => x.topic.name));
+  check('no field contains raw markup',
+    allTopics.every(x => x.topic.formulas.every(f => !/<\/?[a-z]/i.test(f.f + f.w + f.ex))),
+    allTopics.filter(x => x.topic.formulas.some(f => /<\/?[a-z]/i.test(f.f + f.w + f.ex))).map(x => x.topic.name));
+
+  /* The order promise: area names and topic names must match the Practice shelf
+     exactly, or a student following the two side by side is misled. */
+  const practiceAreas = (qaPractice.groups || []).map(g => g.group)
+    .filter(g => g !== 'Sectional Mocks');
+  check('the areas match the practice shelf, in order',
+    JSON.stringify(DATA.areas.map(a => a.name)) === JSON.stringify(practiceAreas),
+    { sheet: DATA.areas.map(a => a.name), practice: practiceAreas });
+
+  // Topic names, from the same helper the shelf uses to label its chips.
+  const TOPIC_HEAD = {
+    'Divisor counts': 'Divisors & Primes', 'Cyclic powers': 'Remainders & Cyclicity',
+    'HCF-LCM products': 'HCF & LCM', 'Digit sums': 'Digits & Bases', 'Two- and three-set': 'Set Counting',
+    'Prime counting': 'Primes & Factorisation', 'Complements, conditioning': 'Probability',
+    'Arrangements with repeats': 'Permutations & Combinations', 'Weighted means': 'Statistics & Averages',
+    'Order, determinant rules': 'Matrices & Determinants', 'Composition, inverses': 'Functions & Graphs',
+    'Number theory, probability': 'Multi-Topic Hybrid'
+  };
+  function topicKeyOf(set, groupTitle) {
+    const raw = (set.subtopicGroup || '').trim();
+    if (raw) {
+      for (const prefix of Object.keys(TOPIC_HEAD)) if (raw.indexOf(prefix) === 0) return TOPIC_HEAD[prefix];
+      const head = raw.split(' - ')[0].split(':')[0].trim();
+      return head.length <= 34 ? head : head.split(',')[0].trim();
+    }
+    const title = (set.title || '').trim();
+    return title && title !== groupTitle ? title.split(' — ')[0] : 'Mixed';
+  }
+  let topicMismatch = [];
+  (qaPractice.groups || []).forEach(group => {
+    const sheetArea = DATA.areas.find(a => a.name === group.group);
+    if (!sheetArea) return;
+    const shelf = new Set((group.items || []).map(s => topicKeyOf(s, group.group)));
+    shelf.forEach(name => {
+      // "Master Mocks" and "Mixed" are shelf constructs, not syllabus topics,
+      // and the declared aggregates legitimately open the whole area.
+      if (name === 'Master Mocks' || name === 'Mixed') return;
+      if ((DATA.areaAggregates || []).indexOf(name) !== -1) return;
+      if (!sheetArea.topics.some(t => t.name === name || (t.alias || []).indexOf(name) !== -1)) {
+        topicMismatch.push(group.group + ' / ' + name);
+      }
+    });
+  });
+  check('every practice topic has a sheet topic of the same name', topicMismatch.length === 0, topicMismatch);
+
+  /* ------------------------------------------------------------ signed out */
+  {
+    const dom = boot({ signedIn: false });
+    await sleep(1400);
+    const w = dom.window;
+    const d = w.document;
+    const btn = d.getElementById('formula-open');
+    check('the header offers the formula sheet', !!btn && /Formulas/.test(btn.textContent));
+    btn.click();
+    await sleep(120);
+    const dlg = d.getElementById('formula-dialog');
+    check('a guest can open the panel', !!dlg && dlg.open === true);
+    const bodyText = (d.getElementById('formula-body').textContent || '');
+    check('a guest is asked to sign in, not silently shown the sheet', /Sign in to open the formula sheet/.test(bodyText));
+    check('no formula text reaches the DOM for a guest', bodyText.indexOf('SI = PRT/100') === -1 && bodyText.indexOf('Heron') === -1);
+    dom.window.close();
+  }
+
+  /* ------------------------------------------------------------- signed in */
+  {
+    const dom = boot({ signedIn: true });
+    await sleep(1600);
+    const w = dom.window;
+    const d = w.document;
+    check('the sheet registers itself', !!(w.ORBIT_FORMULAS && w.ORBIT_FORMULAS.open));
+
+    const btn = d.getElementById('formula-open');
+    btn.click();
+    await sleep(150);
+    const dlg = d.getElementById('formula-dialog');
+    const body = d.getElementById('formula-body');
+    check('the header opens the sheet for a signed-in student', dlg.open === true);
+    check('every area is offered', d.querySelectorAll('.fx-area').length === 5, d.querySelectorAll('.fx-area').length);
+    check('every topic is rendered, not just the picker',
+      d.querySelectorAll('.fx-card').length >= allTopics.length, d.querySelectorAll('.fx-card').length);
+    check('the subtitle states the size of the bank',
+      /\d+ formulas/.test(d.getElementById('formula-subtitle').textContent),
+      d.getElementById('formula-subtitle').textContent);
+
+    // A topic from the strip: the sheet must filter to that one card.
+    const chip = [...d.querySelectorAll('.fx-areatab')].find(b => b.textContent === 'Arithmetic');
+    chip.click();
+    await sleep(80);
+    const topicChip = [...d.querySelectorAll('.fx-topicchip')].find(b => /^Percentages/.test(b.textContent));
+    check('a topic chip exists for Percentages', !!topicChip);
+    topicChip.click();
+    await sleep(80);
+    check('choosing a topic shows that topic only', d.querySelectorAll('.fx-card').length === 1, d.querySelectorAll('.fx-card').length);
+    check('the chosen topic is Percentages',
+      /Percentages/.test((d.querySelector('.fx-card-title') || {}).textContent || ''));
+    check('the formulas are listed', d.querySelectorAll('.fx-formula').length >= 20, d.querySelectorAll('.fx-formula').length);
+    check('each formula row carries its example', d.querySelectorAll('.fx-formula-ex').length === d.querySelectorAll('.fx-formula').length);
+    check('the URL records the topic', /#formulas\/Arithmetic\/Percentages$/ .test(w.location.hash), w.location.hash);
+    check('a next-topic jump is offered', !!d.querySelector('.fx-next'));
+
+    // The AI buttons must reach the tutor with the topic in hand.
+    let openedWith = null;
+    const tutorStub = w.ORBIT_TUTOR;
+    const originalOpen = tutorStub && tutorStub.open;
+    if (tutorStub) {
+      tutorStub.open = (opts) => { openedWith = opts; };
+    }
+    const explain = [...d.querySelectorAll('.fx-ai-btn')].find(b => /Explain this topic/.test(b.textContent));
+    check('the topic card offers an explanation button', !!explain);
+    explain.click();
+    await sleep(60);
+    check('the explanation button opens the tutor', !!openedWith);
+    check('the tutor is told the topic', !!openedWith && /Percentages/.test(openedWith.context));
+    check('the tutor receives the formulas on screen',
+      !!openedWith && /Successive changes/.test(openedWith.context));
+    check('the question is sent, not left in the box', !!openedWith && !!openedWith.ask);
+
+    openedWith = null;
+    const examples = [...d.querySelectorAll('.fx-ai-btn')].find(b => /Give me examples/.test(b.textContent));
+    examples.click();
+    await sleep(60);
+    check('the examples button asks for worked questions', !!openedWith && /worked examples/i.test(openedWith.ask));
+
+    // One formula's own ask button.
+    openedWith = null;
+    d.querySelector('.fx-formula-ask').click();
+    await sleep(60);
+    check('a single formula can be asked about', !!openedWith && /exact line/.test(openedWith.context));
+
+    if (tutorStub && originalOpen) tutorStub.open = originalOpen;
+
+    // Search across every topic.
+    const search = d.getElementById('fx-search');
+    check('the sheet has a search box', !!search);
+    search.value = 'alligation';
+    search.dispatchEvent(new w.Event('input', { bubbles: true }));
+    await sleep(100);
+    check('search finds formulas by name', d.querySelectorAll('.fx-card').length >= 1, d.querySelectorAll('.fx-card').length);
+    check('search says where the hits came from', /mention/.test((d.querySelector('.fx-search-summary') || {}).textContent || ''));
+    search.value = '';
+    search.dispatchEvent(new w.Event('input', { bubbles: true }));
+    await sleep(80);
+
+    // Closing returns to the page.
+    const closeBtn = d.querySelector('#formula-dialog .close-dialog');
+    closeBtn.click();
+    await sleep(80);
+    check('the close button closes the sheet', dlg.open === false);
+    check('the page keeps its layout class off', !d.body.classList.contains('formulas-open'));
+
+    /* The practice shelf route: a topic chip offers that topic's formulas. */
+    w.ORBIT_FORMULAS.close();
+    w.__orbitMocks.openPractice('QA');
+    await sleep(250);
+    const areaTile = [...d.querySelectorAll('.mx-area-tile')].find(t => /Arithmetic/.test(t.textContent));
+    areaTile.click();
+    await sleep(200);
+    const areaFormulaBtn = [...d.querySelectorAll('.mx-formula-btn')].find(b => /Formulas for Arithmetic/.test(b.textContent));
+    check('the practice area offers its formulas', !!areaFormulaBtn);
+    const topicChip2 = [...d.querySelectorAll('.mx-topic-chips .mx-filter')].find(b => /^Percentages/.test(b.textContent));
+    topicChip2.click();
+    await sleep(200);
+    const strip = d.querySelector('.mx-formula-strip');
+    check('a topic chip offers the formulas for that topic', !!strip && /Percentages/.test(strip.textContent), strip && strip.textContent);
+    const openBtn = [...strip.querySelectorAll('button')].find(b => /Open formulas/.test(b.textContent));
+    openBtn.click();
+    await sleep(150);
+    check('that button opens the sheet on the same topic',
+      d.getElementById('formula-dialog').open === true
+      && /Percentages/.test((d.querySelector('.fx-card-title') || {}).textContent || ''));
+    dom.window.close();
+  }
+
+  failures = results.filter(r => !r.ok).length;
+  console.log('');
+  console.log(failures
+    ? 'FAILURES: ' + results.filter(r => !r.ok).map(r => r.name).join(', ')
+    : (results.length + '/' + results.length + ' formula sheet checks passed'));
+  process.exit(failures ? 1 : 0);
+}
+
+run().catch(err => {
+  console.error(err);
+  process.exit(1);
+});
