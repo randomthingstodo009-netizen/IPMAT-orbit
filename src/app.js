@@ -507,7 +507,13 @@
     card.addEventListener('click', () => onOpen(group, set));
     return card;
   }
-  $$('[data-mode]').forEach(button => button.addEventListener('click', () => showContent(button.dataset.mode, button.dataset.subject)));
+  /* One row can belong to a different feature than the card it sits in: QA in
+     the Learn card opens the QA Formula Key, and marks the click as handled so
+     only one thing opens. */
+  $$('[data-mode]').forEach(button => button.addEventListener('click', (event) => {
+    if (event.__orbitHandled) return;
+    showContent(button.dataset.mode, button.dataset.subject);
+  }));
 
   // A set can mix MCQ and short-answer items: the sectional papers are
   // 25 MCQ + 5 SA. Both count as valid, so neither is silently dropped.
