@@ -5,7 +5,7 @@ four lists: QA_SA (15), QA_MCQ (30 + the DI caselet), VARC_MCQ (40) and
 VARC_PJ (5). This script checks the shape, converts everything to the bank
 schema, and writes the file back in its existing JSON layout.
 
-    python3 tools/pypapers/build.py indore2026 [--dry-run]
+    python3 tools/pypapers/build.py indore2026 [--dry-run] [--replace]
 
 The rules enforced here are the ones the rest of the site already relies on:
 90 questions in the paper's own 15/30/45 split, four distinct options on every
@@ -57,7 +57,7 @@ def check_text(where: str, text: str, problems: list) -> None:
 
 def to_item(raw: dict, section: str, qtype: str) -> dict:
     note = raw.get("note")
-    prompt = raw["prompt"] + (f"\nNote: {note}" if note else "")
+    prompt = raw["prompt"]
     item = {
         "id": raw["id"],
         "section": section,
@@ -67,7 +67,10 @@ def to_item(raw: dict, section: str, qtype: str) -> dict:
         "prompt": prompt,
         "answerText" if qtype in ("sa", "pj") else "answer":
             raw["answerText"] if qtype in ("sa", "pj") else raw["answer"],
-        "explanation": raw["explanation"],
+        # A reconstruction note belongs with the working, not in the question:
+        # the prompt has to read as the paper prints it, and the jumbles in
+        # particular must be exactly four numbered sentences.
+        "explanation": raw["explanation"] + (f"\n\nNote: {note}" if note else ""),
         "tags": [raw["topic"]],
         "shortcut": raw.get("shortcut"),
         "trap": None,
@@ -95,6 +98,8 @@ def validate(paper_id, items, existing_ids, problems):
         seen.add(qid)
         if not it["prompt"].strip():
             problems.append(f"{qid}: empty prompt")
+        if "Note:" in it["prompt"]:
+            problems.append(f"{qid}: a reconstruction note leaked into the prompt")
         check_text(qid + " prompt", it["prompt"], problems)
         check_text(qid + " explanation", it["explanation"], problems)
         if it.get("shortcut"):
@@ -151,6 +156,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("papers", nargs="+")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--replace", action="store_true",
+                    help="rewrite a paper this script has already added")
     args = ap.parse_args()
 
     sys.path.insert(0, str(ROOT / "tools"))
@@ -164,8 +171,16 @@ def main():
         mod = __import__(f"pypapers.{name}", fromlist=["PAPER"])
         spec = mod.PAPER
         if spec["id"] in existing_papers:
-            problems.append(f"{spec['id']}: paper already exists")
-            continue
+            if not args.replace:
+                problems.append(f"{spec['id']}: paper already exists (pass --replace to rewrite it)")
+                continue
+            old = next(p for p in payload["papers"] if p["id"] == spec["id"])
+            for sec in old["sections"]:
+                for qid in sec["questionIds"]:
+                    bank.pop(qid, None)
+                    existing_ids.discard(qid)
+            payload["papers"].remove(old)
+            existing_papers.discard(spec["id"])
 
         items = []
         items += [to_item(r, "qa-sa", "sa") for r in mod.QA_SA]

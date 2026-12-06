@@ -76,6 +76,12 @@ function boot() {
   check('it is named by its year', paper.title === PAPER_TITLE, paper.title);
   check('it sits with the IIM Indore papers', paper.patternKey === 'indore', paper.patternKey);
   check('it is a full-length paper', paper.kind === 'full', paper.kind);
+  const allQ = paper.sections.flatMap(s => s.questionIds).map(id => data.bank[id]);
+  const leaked = allQ.filter(q => /(^|\n)Note: /.test(q.prompt));
+  check('no reconstruction note sits in a question stem', leaked.length === 0,
+    leaked.map(q => q.id).slice(0, 3).join(','));
+  const noted = allQ.filter(q => /Note: /.test(q.explanation || ''));
+  check('reconstruction notes are kept with the working', noted.length >= 1, String(noted.length));
   check('it has 90 questions', paper.questionCount === 90 && paper.sections
     .reduce((n, s) => n + s.questionIds.length, 0) === 90, String(paper.questionCount));
   check('it runs for 120 minutes', paper.durationMin === 120, String(paper.durationMin));

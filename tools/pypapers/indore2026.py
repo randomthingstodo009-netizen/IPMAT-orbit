@@ -36,8 +36,8 @@ QA_SA = [
             '\u2022 D likes only Countryside Sightseeing.\n'
             '\u2022 C likes more activities than D.\n'
             'The number of ways in which a pair of friends can be chosen for a trip from those who like Adventure Sports is ____\n'
-            'Note: The source prints \'B and E like exactly two activities each\' in this question, which leaves A unrestricted and gives several possible answers. The version of this set with a single answer says \'A, B and E\', as Q9 does, and that is used here.'
         ),
+        note='The source prints \'B and E like exactly two activities each\' in this question, which leaves A unrestricted and gives several possible answers. The version of this set with a single answer says \'A, B and E\', as Q9 does, and that is used here.',
         answerText='3',
         explanation=(
             'Set-up (used for Q2, Q8 and Q9). There are only three 2-activity sets: {Cs, Sh}, {Cs, Ad}, {Sh, Ad}.\n'
@@ -124,8 +124,8 @@ QA_SA = [
         id='ind26-sa-10', topic='Inequalities and modulus',
         prompt=(
             'If n is an integer such that √(100 - n³) / ( |n + 6| - |n - 3| ) \u2265 0, then the number of possible values of n is ____\n'
-            'Note: The expression is garbled in the source PDF; it is reconstructed here as √(100 - n³). A cube-root reading gives the same count (6).'
         ),
+        note='The expression is garbled in the source PDF; it is reconstructed here as √(100 - n³). A cube-root reading gives the same count (6).',
         answerText='6',
         explanation=(
             'Denominator: |n + 6| - |n - 3| is zero only at n = -3/2, so it is never zero for an integer. It is positive for n \u2265 -1 and negative for n \u2264 -2.\n'
@@ -188,8 +188,8 @@ QA_SA = [
         id='ind26-sa-15', topic='Time, speed and distance',
         prompt=(
             'A man starts walking from point A to point B at 4 km/hr. After 30 minutes, a woman starts from point A at 6 km/hr. If the woman reaches point B 20 minutes earlier than the man, then the distance between A and B in km is ____\n'
-            'Note: The woman\'s speed is garbled in the source PDF and read as 6 km/hr, which matches the answer key.'
         ),
+        note='The woman\'s speed is garbled in the source PDF and read as 6 km/hr, which matches the answer key.',
         answerText='10',
         explanation=(
             'The man takes d/4 hours, the woman d/6 hours. The woman starts 30 min later but finishes 20 min earlier, so the man\'s total time exceeds hers by 50 min = 5/6 h.\n'
@@ -218,8 +218,8 @@ QA_MCQ = [
         id='ind26-mc-17', topic='Algebra',
         prompt=(
             'Positive reals x, y satisfy x \u2260 y and (x² + y²)/(xy) = k. If replacing x by x + y and y by |x - y| leaves the value of k unchanged, then k equals\n'
-            'Note: The question asks for k; the symbol is missing in the source text.'
         ),
+        note='The question asks for k; the symbol is missing in the source text.',
         options=['√2', '2', '1', '2 √2'],
         answer=3,
         explanation=(
@@ -257,8 +257,8 @@ QA_MCQ = [
         id='ind26-mc-20', topic='Coordinate geometry',
         prompt=(
             'A circle of non-zero radius has the origin as its centre. If it passes through the point of intersection of the two curves y² = 4ax and x² = 4ay, then its equation is\n'
-            "Note: Option (c) is printed as 'x2 + x2 + y2 = a2' in the source and read here as x² + y² = a²."
         ),
+        note="Option (c) is printed as 'x2 + x2 + y2 = a2' in the source and read here as x² + y² = a².",
         options=['x² + y² = 32a²', 'x² + y² = 4a²', 'x² + y² = a²', 'x² + y² = 16a²'],
         answer=0,
         explanation=(
@@ -271,8 +271,8 @@ QA_MCQ = [
         id='ind26-mc-21', topic='Statistics',
         prompt=(
             'The possible values of x in the set {1, 5, 13} for which the mean of eight observations 5, 8, 3x + 2, 15, 27, 29, 36, 5x - 2 equals their median are\n'
-            "Note: Option (b) is garbled in the source ('2 only 5') and read as 'only 5'."
         ),
+        note="Option (b) is garbled in the source ('2 only 5') and read as 'only 5'.",
         options=['5 and 13', 'only 5', 'only 1', 'only 13'],
         answer=0,
         explanation=(
@@ -334,8 +334,8 @@ QA_MCQ = [
         id='ind26-mc-26', topic='Time and work',
         prompt=(
             'Painter A can paint a building in 12 days while Painter B can paint it in 16 days. If A and B work on alternate days, and A starts the work on the first day, then the number of days required to paint the building is\n'
-            "Note: A stray word ('ATREON') in the source text of this question is ignored."
         ),
+        note="A stray word ('ATREON') in the source text of this question is ignored.",
         options=['7 6/7', '13 1/2', '13 3/4', '13 2/3'],
         answer=3,
         explanation=(
@@ -455,8 +455,8 @@ QA_MCQ = [
         id='ind26-mc-36', topic='Mensuration',
         prompt=(
             'A person walks one lap along a circle at a speed v. Thereafter, he runs one lap along the boundary of the largest square that can be inscribed in the circle at a speed 3v. The ratio of the time he walks to the time he runs is\n'
-            "Note: The running speed is garbled in the source ('31') and read as 3v, which matches the answer key."
         ),
+        note="The running speed is garbled in the source ('31') and read as 3v, which matches the answer key.",
         options=['4\u03c0 / 3 √2', '3\u03c0 / 4 √2', '12 / \u03c0', '3\u03c0 / 2 √2'],
         answer=3,
         explanation=(
@@ -504,8 +504,8 @@ QA_MCQ = [
         id='ind26-mc-40', topic='Logarithms',
         prompt=(
             'The approximate value of the expression 2 log base 3 of 3n - log base 3 of (n² + 1) for a sufficiently large n is\n'
-            'Note: As printed, the limit is 2. If the original expression was 2 log base 3 of (√3 x n) (a radical lost in the PDF), the limit would be 1, option (a). Check this one against the official paper.'
         ),
+        note='As printed, the limit is 2. If the original expression was 2 log base 3 of (√3 x n) (a radical lost in the PDF), the limit would be 1, option (a). Check this one against the official paper.',
         options=['1', '2 - log base 3 of 2', '2', '3'],
         answer=2,
         explanation=(
