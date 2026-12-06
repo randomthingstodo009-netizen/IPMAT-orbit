@@ -80258,13 +80258,13 @@ window.ORBIT_MOCK_DATA = {
                     "iimb2-qa-24",
                     "iimb3-qa-23",
                     "iimb3-qa-30",
-                    "ind-mcq-08",
-                    "ind-mcq-21",
-                    "ind-mcq-25",
-                    "ind2-mcq-08",
-                    "ind2-mcq-09",
-                    "ind2-mcq-15",
-                    "ind2-mcq-19"
+                    "sa-p1-q10",
+                    "sa-p1-q11",
+                    "sa-p1-q12",
+                    "sa-p2-q10",
+                    "sa-p2-q11",
+                    "sa-p2-q12",
+                    "sa-p3-q10"
                   ]
                 }
               ]
@@ -80275,124 +80275,6 @@ window.ORBIT_MOCK_DATA = {
           "group": "Algebra",
           "blurb": "Linear systems, quadratics, inequalities, logs, sequences, functions",
           "items": [
-            {
-              "id": "topic-qa-algebra-01",
-              "kind": "practice",
-              "title": "Algebra Advanced Mock 01",
-              "subject": "QA",
-              "category": "QA",
-              "subcategory": "Algebra",
-              "subtopicGroup": "Algebra Advanced",
-              "durationMin": 45,
-              "questionCount": 30,
-              "correct": 4,
-              "negative": 1,
-              "negativeSA": 0,
-              "locked": false,
-              "note": "IIM Indore-focused mixed Algebra practice. Original curated Orbit bank questions; not official PYQs. 25 MCQs + 5 short-answer questions.",
-              "difficulty": "IIM Indore focus · Advanced · Mixed Algebra",
-              "sections": [
-                {
-                  "key": "main",
-                  "short": "QA",
-                  "label": "Algebra Advanced Mock 01",
-                  "qtype": "mixed",
-                  "count": 30,
-                  "questionIds": [
-                    "ind-mcq-05",
-                    "ind-mcq-13",
-                    "ind-mcq-23",
-                    "ind2-mcq-10",
-                    "ind2-mcq-18",
-                    "ind2-mcq-22",
-                    "ind3-qa-06",
-                    "ind3-qa-12",
-                    "ind3-qa-21",
-                    "ind3-qa-23",
-                    "ind3-qa-25",
-                    "ind-mcq-02",
-                    "ind-mcq-03",
-                    "ind-mcq-07",
-                    "ind-mcq-09",
-                    "ind-mcq-18",
-                    "ind2-mcq-02",
-                    "ind2-mcq-03",
-                    "ind2-mcq-05",
-                    "ind2-mcq-07",
-                    "ind2-mcq-13",
-                    "ind2-mcq-21",
-                    "ind2-mcq-24",
-                    "ind3-qa-02",
-                    "ind3-qa-17",
-                    "ind-sa-02",
-                    "ind-sa-03",
-                    "ind-sa-04",
-                    "ind2-sa-01",
-                    "ind2-sa-13"
-                  ]
-                }
-              ],
-              "stream": "QA"
-            },
-            {
-              "id": "topic-qa-algebra-master-01",
-              "kind": "practice",
-              "title": "Algebra Master Mock 01",
-              "subject": "QA",
-              "category": "QA",
-              "subcategory": "Algebra",
-              "subtopicGroup": "Master Mocks",
-              "durationMin": 45,
-              "questionCount": 30,
-              "correct": 4,
-              "negative": 1,
-              "negativeSA": 0,
-              "locked": false,
-              "note": "Mixed IIM Indore-focused Algebra and connected higher-math practice. 20 MCQs + 10 short-answer questions. Existing Orbit-authored questions, not official PYQs.",
-              "difficulty": "IIM Indore focus · Advanced · Master Mock",
-              "sections": [
-                {
-                  "key": "main",
-                  "short": "QA",
-                  "label": "Algebra Master Mock 01",
-                  "qtype": "mixed",
-                  "count": 30,
-                  "questionIds": [
-                    "ind-mcq-01",
-                    "ind-mcq-04",
-                    "ind-mcq-11",
-                    "ind-mcq-19",
-                    "ind-mcq-22",
-                    "ind-mcq-26",
-                    "ind-mcq-27",
-                    "ind-mcq-28",
-                    "ind-mcq-29",
-                    "ind-mcq-30",
-                    "ind2-mcq-04",
-                    "ind2-mcq-11",
-                    "ind2-mcq-16",
-                    "ind2-mcq-26",
-                    "ind2-mcq-27",
-                    "ind2-mcq-28",
-                    "ind2-mcq-29",
-                    "ind2-mcq-30",
-                    "ind3-qa-03",
-                    "ind3-qa-05",
-                    "ind-sa-01",
-                    "ind-sa-08",
-                    "ind-sa-11",
-                    "ind-sa-13",
-                    "ind2-sa-02",
-                    "ind2-sa-03",
-                    "ind2-sa-04",
-                    "ind2-sa-08",
-                    "ind2-sa-11",
-                    "ind3-sa-01"
-                  ]
-                }
-              ],
-              "stream": "QA"
-            },
             {
               "id": "topic-qa-algebra-lin-01",
               "kind": "practice",
@@ -82166,12 +82048,12 @@ window.ORBIT_MOCK_DATA = {
                   "questionIds": [
                     "iimb2-qa-28",
                     "iimb3-qa-25",
-                    "ind-mcq-10",
-                    "ind-mcq-12",
-                    "ind-mcq-16",
-                    "ind-mcq-20",
-                    "ind2-mcq-23",
-                    "ind3-qa-18",
+                    "sa-p1-q01",
+                    "sa-p1-q02",
+                    "sa-p1-q03",
+                    "sa-p2-q01",
+                    "sa-p2-q02",
+                    "sa-p2-q03",
                     "jip-qa-09",
                     "jip-qa-10"
                   ]
@@ -82534,7 +82416,7 @@ window.ORBIT_MOCK_DATA = {
                     "iimb3-qa-19",
                     "iimb3-qa-21",
                     "iimb3-qa-29",
-                    "ind-mcq-06"
+                    "sa-p1-q13"
                   ]
                 }
               ]
@@ -84229,7 +84111,7 @@ window.ORBIT_MOCK_DATA = {
               "stream": "VARC",
               "title": "Grammar & Usage",
               "subtitle": "Sentence correction and error spotting",
-              "questionCount": 10,
+              "questionCount": 4,
               "durationMin": 15,
               "sections": [
                 {
@@ -84237,19 +84119,13 @@ window.ORBIT_MOCK_DATA = {
                   "short": "Grammar & Usage",
                   "label": "Grammar & Usage",
                   "qtype": "mcq",
-                  "count": 10,
+                  "count": 4,
                   "durationMin": 15,
                   "questionIds": [
                     "iimb2-va-11",
                     "iimb2-va-14",
                     "iimb3-va-11",
-                    "iimb3-va-14",
-                    "ind-va-20",
-                    "ind-va-21",
-                    "ind-va-22",
-                    "ind-va-23",
-                    "ind-va-24",
-                    "ind2-va-25"
+                    "iimb3-va-14"
                   ]
                 }
               ]
@@ -84304,7 +84180,7 @@ window.ORBIT_MOCK_DATA = {
               "stream": "VARC",
               "title": "Vocabulary & Idioms",
               "subtitle": "Word meaning, idioms and usage in context",
-              "questionCount": 10,
+              "questionCount": 4,
               "durationMin": 15,
               "sections": [
                 {
@@ -84312,19 +84188,13 @@ window.ORBIT_MOCK_DATA = {
                   "short": "Vocabulary & Idioms",
                   "label": "Vocabulary & Idioms",
                   "qtype": "mcq",
-                  "count": 10,
+                  "count": 4,
                   "durationMin": 15,
                   "questionIds": [
                     "iimb2-va-07",
                     "iimb2-va-08",
                     "iimb3-va-07",
-                    "iimb3-va-08",
-                    "ind-va-13",
-                    "ind-va-14",
-                    "ind-va-15",
-                    "ind-va-16",
-                    "ind-va-17",
-                    "ind-va-18"
+                    "iimb3-va-08"
                   ]
                 }
               ]
@@ -84378,7 +84248,7 @@ window.ORBIT_MOCK_DATA = {
               "stream": "VARC",
               "title": "Para-jumbles & Critical Reasoning",
               "subtitle": "Para-jumbles, para completion, inference and critical reasoning",
-              "questionCount": 10,
+              "questionCount": 8,
               "durationMin": 15,
               "sections": [
                 {
@@ -84386,7 +84256,7 @@ window.ORBIT_MOCK_DATA = {
                   "short": "Para-jumbles & Critical Reasoning",
                   "label": "Para-jumbles & Critical Reasoning",
                   "qtype": "mcq",
-                  "count": 10,
+                  "count": 8,
                   "durationMin": 15,
                   "questionIds": [
                     "iimb2-lr-13",
@@ -84396,9 +84266,7 @@ window.ORBIT_MOCK_DATA = {
                     "iimb3-lr-13",
                     "iimb3-va-09",
                     "iimb3-va-12",
-                    "iimb3-va-15",
-                    "ind-va-36",
-                    "ind-va-37"
+                    "iimb3-va-15"
                   ]
                 }
               ]

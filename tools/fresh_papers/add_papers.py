@@ -287,16 +287,27 @@ def main(argv):
     if "--check" in argv:
         # CI runs this on a checkout where the paper is already committed, so
         # fall back to verification rather than reporting id collisions.
-        if any(f"indore-mixed-{n:02d}" in [p["id"] for p in data["papers"]]
-               for n, _, _ in PAPERS):
+        present = [n for n, _, _ in PAPERS
+                   if f"indore-mixed-{n:02d}" in [p["id"] for p in data["papers"]]]
+        if present:
             problems = verify_existing(data)
             if problems:
                 print(f"{len(problems)} PROBLEMS")
                 for p in problems[:40]:
                     print("  -", p)
                 raise SystemExit(1)
-            print(f"verified {len(PAPERS)} committed fresh paper(s)")
+            print(f"verified {len(present)} committed fresh paper(s)")
             return
+
+        # The paper this generator produced has been withdrawn: it was one of
+        # the Indore-pattern mocks the library now holds to the standard of the
+        # real 2019-2026 papers, and it did not meet it. The generator is kept
+        # because it is still the only way to add a paper with computed keys,
+        # but there is nothing committed left to verify, and generating a
+        # replacement is a content decision rather than a build step.
+        print("no committed paper from this generator: "
+              f"indore-mixed-{PAPERS[0][0]:02d} was withdrawn. Nothing to verify.")
+        return
 
     problems = validate(data, new_papers, new_items)
     if problems:
