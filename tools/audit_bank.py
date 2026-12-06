@@ -741,12 +741,15 @@ def audit(data: dict):
                 errors.append(("STRUCTURE", qid, "short answer without answerText"))
         elif q.get("qtype") == "pj":
             # A typed para jumble: the key is a SEQUENCE, not a number. It must
-            # be a permutation of 1234 -- four digits, each once -- because
-            # anything else cannot describe an order of four sentences. Options
-            # are forbidden: the 2026 paper prints none.
+            # be a permutation of 1..n, each digit once, where n is the number
+            # of stacked sentences -- four in most papers, five in the 2022
+            # paper. Anything else cannot describe an order. Options are
+            # forbidden: the papers print none.
             key = str(q.get("answerText") or "").strip()
-            if not re.fullmatch(r"[1-4]{4}", key) or sorted(key) != list("1234"):
-                errors.append(("STRUCTURE", qid, f"para-jumble key {key!r} is not a permutation of 1234"))
+            want = "".join(str(i) for i in range(1, len(key) + 1))
+            if not 4 <= len(key) <= 6 or sorted(key) != sorted(want):
+                errors.append(("STRUCTURE", qid,
+                               f"para-jumble key {key!r} is not a permutation of 1..{len(key)}"))
             if opts:
                 errors.append(("STRUCTURE", qid, "para jumble carries options"))
         else:

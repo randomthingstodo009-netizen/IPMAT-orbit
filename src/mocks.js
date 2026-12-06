@@ -1283,11 +1283,17 @@ window.initOrbitMocks = function (deps) {
       // pad is the right instrument, the field is capped at four, and the answer
       // is compared as a string rather than as a number.
       const pj = item.q.qtype === 'pj';
+      // A jumble is stacked in a fixed order, so its length is the length of
+      // the key: four sentences in most years, five in 2022 and in some
+      // practice sets. Nothing here is hard-coded to four.
+      const pjLen = pj ? String(item.q.answerText == null ? '' : item.q.answerText).trim().length : 0;
+      const pjWord = (n) => ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n] || String(n);
+      const pjSample = pj ? (pjLen === 5 ? '31425' : '3142') : '';
       const sequence = /[A-Za-z]/.test(rawKey);
       const legacy = !sequence && !/^\d+$/.test(rawKey);
       const wrap = h('div', 'mx-sa-wrap');
       const lab = h('label', 'mx-sa-label',
-        pj ? 'Answer (type the four-digit order, e.g. 3142)'
+        pj ? `Answer (type the ${pjWord(pjLen)}-digit order, e.g. ${pjSample})`
           : sequence ? 'Answer (type the six letters in order, e.g. CABEFD)' : 'Answer (enter a number)');
       const input = h('input', 'mx-sa-input');
       input.type = 'text';
@@ -1295,9 +1301,9 @@ window.initOrbitMocks = function (deps) {
       input.autocomplete = 'off';
       input.id = 'mx-sa-input';
       input.value = draft.typed;
-      input.placeholder = pj ? 'e.g. 3142'
+      input.placeholder = pj ? `e.g. ${pjSample}`
         : sequence ? 'e.g. CABEFD' : legacy ? 'Number, e.g. 36' : 'Type your answer';
-      if (pj) input.maxLength = 4;
+      if (pj) input.maxLength = pjLen;
       input.setAttribute('aria-describedby', 'mx-sa-hint');
       lab.htmlFor = 'mx-sa-input';
 
@@ -1317,7 +1323,7 @@ window.initOrbitMocks = function (deps) {
           const cur = String(draft.typed ?? '');
           if (k === 'back') setValue(cur.slice(0, -1));
           else if (k === 'clear') setValue('');
-          else if (cur.length < (pj ? 4 : 12)) setValue(cur + k);
+          else if (cur.length < (pj ? pjLen : 12)) setValue(cur + k);
           input.focus();
         });
         key.setAttribute('aria-label', k === 'back' ? 'Delete last digit' : k === 'clear' ? 'Clear' : k);
@@ -1331,7 +1337,7 @@ window.initOrbitMocks = function (deps) {
         let clean = sequence
           ? input.value.replace(allowed, '').toUpperCase()
           : input.value.replace(allowed, '');
-        if (pj) clean = clean.slice(0, 4);
+        if (pj) clean = clean.slice(0, pjLen);
         if (clean !== input.value) input.value = clean;
         draft.typed = clean;
       });
@@ -1340,7 +1346,7 @@ window.initOrbitMocks = function (deps) {
       if (!sequence) wrap.append(pad);
       const hint = h('p', 'mx-sa-note',
         pj
-          ? 'No options are given. Type the four-digit sequence in which the sentences should be read, and there is no negative marking for a wrong order.'
+          ? `No options are given. Type the ${pjWord(pjLen)}-digit sequence in which the sentences should be read, and there is no negative marking for a wrong order.`
           : sequence
           ? 'Type the order of the sentences as letters, for example CDAB. The order must match exactly.'
           : legacy
