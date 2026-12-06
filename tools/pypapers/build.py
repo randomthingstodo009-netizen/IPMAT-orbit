@@ -81,11 +81,12 @@ def to_item(raw: dict, section: str, qtype: str) -> dict:
     return item
 
 
-def validate(paper_id, items, existing_ids, problems):
+def validate(paper_id, items, existing_ids, problems, spec):
     counts = {}
     for it in items:
         counts[it["section"]] = counts.get(it["section"], 0) + 1
     for key, _s, _l, _q, want, _d in SECTIONS:
+        want = spec.get("counts", {}).get(key, want)
         if counts.get(key, 0) != want:
             problems.append(f"{key}: {counts.get(key, 0)} items, expected {want}")
     seen = set()
@@ -122,8 +123,10 @@ def validate(paper_id, items, existing_ids, problems):
                 problems.append(f"{qid}: no key")
             if it["qtype"] == "sa" and not re.fullmatch(r"[\d./\-]+", key):
                 problems.append(f"{qid}: short-answer key {key!r} is not typeable")
-            if it["qtype"] == "pj" and not re.fullmatch(r"\d{4}", key):
-                problems.append(f"{qid}: jumble key {key!r} is not four digits")
+            if it["qtype"] == "pj" and not re.fullmatch(r"\d{4,6}", key):
+                problems.append(f"{qid}: jumble key {key!r} is not a four-to-six digit order")
+            if it["qtype"] == "pj" and sorted(key) != [str(i) for i in range(1, len(key) + 1)]:
+                problems.append(f"{qid}: jumble key {key!r} is not the sentences 1 to {len(key)}")
 
 
 def build_record(spec, items):
@@ -189,7 +192,7 @@ def main():
         items += [to_item(r, "varc", "pj") for r in mod.VARC_PJ]
 
         before = len(problems)
-        validate(spec["id"], items, existing_ids, problems)
+        validate(spec["id"], items, existing_ids, problems, spec)
         if len(problems) > before:
             problems.insert(before, f"--- {spec['id']}")
             continue

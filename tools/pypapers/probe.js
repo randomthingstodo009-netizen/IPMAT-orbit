@@ -19,6 +19,8 @@ const { JSDOM } = require('jsdom');
 
 const PAPER_ID = process.env.PY_PAPER_ID || 'indore-py-2026';
 const PAPER_TITLE = process.env.PY_PAPER_TITLE || 'IPMAT Indore 2026';
+// How many of the last questions are typed para-jumbles.
+const PJ_COUNT = Number(process.env.PY_PJ_COUNT || 5);
 
 let html = fs.readFileSync(
   process.argv[2] || path.join(__dirname, '..', '..', 'index.html'), 'utf8');
@@ -107,19 +109,29 @@ function boot() {
     items.filter(i => i.qtype === 'mcq').every(i => i.options && i.options.length === 4));
   check('every multiple-choice key is in range',
     items.filter(i => i.qtype === 'mcq').every(i => i.answer >= 0 && i.answer < 4));
+  // Documents are counted from the data rather than hard-coded: 2026 carries
+  // two passages, a caselet and a conversation; 2022 carries two passages.
   const withPassage = items.filter(i => i.passage);
-  const distinct = new Set(withPassage.map(i => i.passage));
-  check('four documents carry the questions that read them',
-    distinct.size === 4, `${distinct.size} distinct passages, ${withPassage.length} questions`);
-  check('the caselet covers exactly five questions',
-    withPassage.filter(i => /Data Interpretation/.test(i.topic)).length === 5);
-  check('the two reading passages cover six questions each',
-    withPassage.filter(i => /Reading Comprehension/.test(i.topic)).length === 12);
-  check('the conversation covers six questions',
-    withPassage.filter(i => /Conversation analysis/.test(i.topic)).length === 6);
+  const docCounts = new Map();
+  withPassage.forEach(i => docCounts.set(i.passage, (docCounts.get(i.passage) || 0) + 1));
+  check('every document is read by more than one question',
+    [...docCounts.values()].every(n => n > 1),
+    [...docCounts.values()].join(','));
+  check('the paper carries more than one document',
+    withPassage.length > 0 && docCounts.size >= 2, `${docCounts.size} documents`);
+
   const jumbles = items.filter(i => i.qtype === 'pj');
-  check('the five jumbles are typed, four digits each', jumbles.length === 5
-    && jumbles.every(j => /^\d{4}$/.test(j.answerText)), String(jumbles.length));
+  check('five questions are typed para-jumbles', jumbles.length === PJ_COUNT, String(jumbles.length));
+  // The stack length is per question, not per paper: 2022's book mixes four and
+  // five, so each key is checked against its own prompt rather than a constant.
+  check('every jumble key is the order of its own sentences',
+    jumbles.every(j => j.answerText.split('').sort().join('') ===
+      Array.from({ length: j.answerText.length }, (_, i) => String(i + 1)).sort().join('')),
+    jumbles.map(j => j.answerText).join(' '));
+  check('every jumble prompt prints as many numbered sentences as its key has digits',
+    jumbles.every(j => j.prompt.split('\n').filter(Boolean).length === j.answerText.length),
+    jumbles.map(j => `${j.answerText.length}/${j.prompt.split('\n').filter(Boolean).length}`).join(' '));
+  check('the stacks are four or five sentences', jumbles.every(j => [4, 5].includes(j.answerText.length)));
   return { data, paper, items };
 }
 

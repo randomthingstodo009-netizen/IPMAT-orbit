@@ -100,8 +100,12 @@ async function main() {
   const ids = Object.keys(DATA.bank).filter(k => DATA.bank[k].qtype === 'pj');
   check('at least 100 typed jumbles in the bank', ids.length >= 100, ids.length);
 
-  const badKey = ids.filter(k => !/^[0-9]{4}$/.test(DATA.bank[k].answerText));
-  check('every key is four digits', badKey.length === 0, badKey.slice(0, 3).join(','));
+  // A jumble is typed as the order of its sentences, so the key is as long as
+  // the stack: the 2026 paper stacks four, the 2022 paper stacks five.
+  const badKey = ids.filter(k => !/^[0-9]{4,6}$/.test(DATA.bank[k].answerText));
+  check('every key is a four-to-six digit order', badKey.length === 0, badKey.slice(0, 3).join(','));
+  const fiveDeep = ids.filter(k => DATA.bank[k].answerText.length === 5);
+  check('five-sentence jumbles are in the bank too', fiveDeep.length >= 1, String(fiveDeep.length));
 
   const withOptions = ids.filter(k => (DATA.bank[k].options || []).length > 0);
   check('no jumble carries options', withOptions.length === 0, withOptions.slice(0, 3).join(','));
@@ -109,16 +113,19 @@ async function main() {
   // a four-digit order is not a number: every digit must survive
   const lossy = ids.filter(k => {
     const key = DATA.bank[k].answerText;
-    return key.split('').sort().join('') !== '1234';
+    const want = Array.from({ length: key.length }, (_, i) => String(i + 1)).sort().join('');
+    return key.split('').sort().join('') !== want;
   });
-  check('every key is a permutation of 1234', lossy.length === 0, lossy.slice(0, 3).join(','));
+  check('every key is a permutation of its own numbering', lossy.length === 0, lossy.slice(0, 3).join(','));
 
   const promptShape = ids.filter(k => {
     const p = DATA.bank[k].prompt;
     const lines = p.split('\n').filter(Boolean);
-    return lines.length !== 4 || !lines.every((l, i) => l.trim().startsWith((i + 1) + '.'));
+    return lines.length !== DATA.bank[k].answerText.length ||
+      !lines.every((l, i) => l.trim().startsWith((i + 1) + '.'));
   });
-  check('every prompt prints four numbered sentences', promptShape.length === 0, promptShape.slice(0, 3).join(','));
+  check('every prompt prints as many numbered sentences as its key has digits',
+    promptShape.length === 0, promptShape.slice(0, 3).join(','));
 
   const noWhy = ids.filter(k => !DATA.bank[k].explanation || DATA.bank[k].explanation.length < 40);
   check('every jumble carries its explanation', noWhy.length === 0, noWhy.slice(0, 3).join(','));
