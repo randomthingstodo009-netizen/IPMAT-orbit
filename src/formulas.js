@@ -78,6 +78,7 @@
 
     const frag = doc.createDocumentFragment();
     let failed = false;
+    const spans = [];
     blocks.forEach(block => {
       if (!block.math) { frag.append(doc.createTextNode(block.text)); return; }
       const span = doc.createElement('span');
@@ -91,13 +92,47 @@
       span.setAttribute('aria-label', block.tex);
       try {
         katex.render(block.tex, span, { throwOnError: true, strict: false, displayMode: false, output: 'html' });
+        /* An untouched KaTeX box wraps at its own width. That is fine inside a
+           full-width row and wrong inside a half-width one: the binomial for
+           ⁿCᵣ is 190px wide in the display face, and in a two-column grid on a
+           phone that is wider than its own box, so it would be clipped rather
+           than wrapped. Marking only the formulas that overflow lets the CSS
+           scale those alone down to the space they have, and leaves the short
+           ones at full size instead of shrinking every row to suit the worst. */
+        span.className = 'fx-tex';
         frag.append(span);
+        spans.push(span);
       } catch {
         failed = true;
       }
     });
     if (failed) { node.textContent = text; return; }
     node.append(frag);
+    measureWide(node);
+  }
+
+  /* Mark the formulas that do not fit the box they are in, and only those.
+     Measuring while detached gives every span a width of zero and the row no
+     room at all, so this runs after the row is in the document. A row that is
+     not laid out yet — the dialog is still hidden on the first paint — reports
+     a width of zero, which is why nothing is marked in that case: guessing
+     "everything is too wide" would shrink every formula on the page.
+
+     It runs again on resize, because the same formula fits a laptop and does
+     not fit a phone. Nothing here changes the formula, only how much room it is
+     allowed to take up. */
+  function measureAll() {
+    const container = body();
+    if (container) Array.from(container.querySelectorAll('.fx-formula-f, .fx-ex-value')).forEach(measureWide);
+  }
+
+  function measureWide(node) {
+    const room = node.clientWidth || 0;
+    if (!room) return;
+    Array.from(node.querySelectorAll('.fx-tex')).forEach((span) => {
+      const tooWide = span.scrollWidth > room + 1;
+      if (tooWide !== span.classList.contains('is-wide')) span.classList.toggle('is-wide', tooWide);
+    });
   }
 
   function areaOf(key) {
@@ -579,6 +614,15 @@
       state.watching = root.ORBIT_AUTH.subscribe(() => {
         if (dialog() && dialog().open) render();
       });
+    }
+
+    // The dialog is display:none until showModal, so the first measurement sees
+    // no room and marks nothing. One frame after it is open, every row has a
+    // width to measure against.
+    if (root.requestAnimationFrame) root.requestAnimationFrame(measureAll);
+    if (!state.measuring) {
+      state.measuring = true;
+      root.addEventListener('resize', measureAll);
     }
 
     setHash();

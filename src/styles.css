@@ -323,6 +323,26 @@ body.formulas-open { overflow: hidden; }
   color: #27412f;
   overflow-wrap: anywhere;
 }
+
+/* ---- typeset formulas -----------------------------------------------------
+   KaTeX sets a formula at its natural width, which is right until the row is
+   narrow. `is-wide` is put on only the spans that overflow their row (see
+   src/formulas.js), so a long binomial is drawn to fit while `Area = πr²` stays
+   at full size. Nothing is ever clipped and nothing scrolls sideways inside a
+   formula row: a student reading on a phone gets the whole formula, smaller. */
+.fx-tex { display: inline-block; max-width: 100%; vertical-align: middle; }
+.fx-tex .katex { font-size: 1.06em; }
+.fx-tex .katex-display { margin: 0; }
+.fx-tex.is-wide { max-width: 100%; overflow: hidden; }
+.fx-tex.is-wide .katex { font-size: 1em; }
+.fx-formula-ex .fx-tex .katex { font-size: 1em; }
+/* A fraction drawn with a bar needs a little air above and below, or it collides
+   with the line before it in a row that has no extra leading. */
+.fx-formula-f .fx-tex { line-height: 1.15; }
+.tutor-math { display: inline-block; max-width: 100%; vertical-align: middle; }
+.tutor-math .katex { font-size: 1.05em; }
+.tutor-math.is-display { display: block; margin: 0.35rem 0; overflow-x: auto; }
+
 .fx-formula-w { font-size: 0.75rem; line-height: 1.6; color: #6f7a6b; margin-top: 0.2rem; }
 .fx-formula-ex {
   font-size: 0.75rem;
@@ -425,6 +445,11 @@ body.formulas-open { overflow: hidden; }
   .fx-formula { grid-template-columns: 1fr auto; padding: 0.6rem; }
   .fx-formula-num { display: none; }
   .fx-formula-f { font-size: 0.78125rem; }
+  /* On a phone a wide formula is allowed to shrink to the width it has. The
+     alternative — clipping it or scrolling the row — hides part of the formula
+     the student came to read. */
+  .fx-tex.is-wide { transform-origin: left center; transform: scale(0.82); max-width: 122%; }
+  .fx-tex.is-wide .katex { font-size: 0.95em; }
   .fx-topictabs, .fx-areatabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: thin; }
   .fx-topicchip, .fx-areatab { flex: 0 0 auto; }
   .fx-card-head { flex-direction: column; gap: 0.6rem; }

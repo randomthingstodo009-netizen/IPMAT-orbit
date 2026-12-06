@@ -314,6 +314,26 @@ async function run() {
     d.querySelectorAll('#formula-body .fx-formula-f, #formula-body .fx-ex-value')
       .forEach(node => { if (node.textContent.indexOf(backslash) !== -1) leaks.push(node.textContent.slice(0, 80)); });
     check('no raw TeX leaks onto the page', leaks.length === 0, leaks.slice(0, 3));
+
+    /* A formula that does not fit its row has to be marked so the stylesheet can
+       scale it; a formula that does fit must not be, or every row shrinks to
+       suit the longest one. jsdom has no layout engine, so the widths are
+       stubbed for this one check: the point is that the marking is driven by
+       measurement, not by a fixed list of "long" formulas. */
+    const wide = d.querySelector('#formula-body .fx-tex');
+    if (wide) {
+      const row = wide.closest('.fx-formula-f, .fx-ex-value');
+      Object.defineProperty(row, 'clientWidth', { value: 120, configurable: true });
+      Object.defineProperty(wide, 'scrollWidth', { value: 240, configurable: true });
+      if (row) row.dispatchEvent(new w.Event('resize'));
+      w.dispatchEvent(new w.Event('resize'));
+      check('a formula wider than its row is marked for scaling', wide.classList.contains('is-wide'), wide.className);
+      Object.defineProperty(wide, 'scrollWidth', { value: 40, configurable: true });
+      w.dispatchEvent(new w.Event('resize'));
+      check('a formula that fits is not scaled', !wide.classList.contains('is-wide'), wide.className);
+    } else {
+      check('a formula wider than its row is marked for scaling', false, 'no .fx-tex on the page');
+    }
     dom.window.close();
   }
 
