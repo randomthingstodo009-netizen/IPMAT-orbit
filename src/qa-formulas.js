@@ -364,6 +364,36 @@ window.ORBIT_QA_FORMULAS = {
           ]
         },
         {
+          key: 'Advanced Algebra',
+          name: 'Advanced Algebra',
+          blurb: 'Binomial theorem, inequalities, logs in depth, complex numbers and the manipulation tricks CAT leans on.',
+          formulas: [
+            { f: '(a + b)^n = Σ C(n, k) a^(n−k) b^k for k = 0 to n', w: 'The binomial theorem. The fastest route to one coefficient without expanding.', ex: '(x + 2)^5 term in x³ is C(5,2) x³ 2² = 40x³' },
+            { f: 'General term: T(k+1) = C(n, k) a^(n−k) b^k', w: 'Term from position, and the way to find the term independent of x.', ex: 'Independent term of (x + 1/x)^6 ⇒ k = 3, C(6,3) = 20' },
+            { f: 'C(n,0) + C(n,1) + … + C(n,n) = 2^n', w: 'The sum of all binomial coefficients, asked directly.', ex: 'n = 6 ⇒ 64' },
+            { f: 'C(n,0) − C(n,1) + C(n,2) − … = 0 for n ≥ 1', w: 'The alternating sum, which is why the odd and even coefficients are equal.', ex: 'Sum of even-indexed = sum of odd-indexed = 2^(n−1)' },
+            { f: 'C(n,0) + C(n,2) + C(n,4) + … = 2^(n−1)', w: 'The even-indexed sum; the odd-indexed sum is the same.', ex: 'n = 5 ⇒ 16' },
+            { f: 'C(n, r) is greatest at r = n/2 for even n, and at r = (n−1)/2, (n+1)/2 for odd n', w: 'The largest-coefficient question.', ex: 'n = 8 ⇒ greatest at r = 4' },
+            { f: 'Number of terms in (a + b)^n is n + 1; in (a + b + c)^n it is C(n+2, 2)', w: 'The term counts, which appear as a standalone question.', ex: '(x + y + z)^4 has C(6,2) = 15 terms' },
+            { f: 'C(n, r) + C(n, r+1) = C(n+1, r+1)', w: 'Pascal, in the direction that collapses a sum of neighbouring coefficients.', ex: 'C(5,2) + C(5,3) = C(6,3) = 20' },
+            { f: 'C(n, r)/C(n, r−1) = (n − r + 1)/r', w: 'The coefficient ratio, the fast way to find where the coefficients stop growing.', ex: 'C(9,4)/C(9,3) = 6/4' },
+            { f: 'Number of non-negative integer solutions of x₁ + … + xᵣ = n is C(n + r − 1, r − 1)', w: 'Stars and bars in its algebraic dress.', ex: 'x + y + z = 5 ⇒ C(7,2) = 21' },
+            { f: 'Number of positive integer solutions of x₁ + … + xᵣ = n is C(n − 1, r − 1)', w: 'The at-least-one version.', ex: 'a + b + c = 5, all positive ⇒ C(4,2) = 6' },
+            { f: 'AM ≥ GM ≥ HM with equality only at equality of all terms', w: 'The master inequality; almost every maximum or minimum at this level is this line.', ex: 'a + b ≥ 2√ab' },
+            { f: 'If x + 1/x = k then x² + 1/x² = k² − 2, x³ + 1/x³ = k³ − 3k, x⁴ + 1/x⁴ = k⁴ − 4k² + 2', w: 'The symmetric-power ladder, which recurs with k given as a surd.', ex: 'k = 3 ⇒ 7, 18, 47' },
+            { f: 'If x + y + z = xyz then x = tan A etc. give A + B + C = 180°', w: 'The substitution that turns a symmetric algebraic condition into a triangle identity.', ex: 'x + y + z = xyz for tan values' },
+            { f: 'Complex: i² = −1; (a + ib)(c + id) = (ac − bd) + i(ad + bc)', w: 'The multiplication rule, needed before any modulus or argument question.', ex: '(1 + 2i)(3 − i) = 5 + 5i' },
+            { f: 'Modulus and conjugate: |z|² = z z̄ = a² + b²', w: 'The identity that turns a division into a multiplication by the conjugate.', ex: 'z = 3 + 4i ⇒ |z| = 5' },
+            { f: 'Argument: z = r(cos θ + i sin θ) with r = |z| and tan θ = b/a', w: 'The polar form, and de Moivre follows from it.', ex: '1 + i ⇒ r = √2, θ = 45°' },
+            { f: 'De Moivre: (cos θ + i sin θ)^n = cos nθ + i sin nθ', w: 'Powers of a complex number, and the way to read nth roots.', ex: '(cos 30° + i sin 30°)^6 = cos 180° = −1' },
+            { f: 'nth roots of unity: 1 + ω + ω² + … + ω^(n−1) = 0 and the roots multiply to (−1)^(n+1)', w: 'The cube-root identity 1 + ω + ω² = 0 is asked by name.', ex: 'ω³ = 1 ⇒ 1 + ω + ω² = 0' },
+            { f: 'Sum of n terms of a GP with |r| < 1 is a/(1 − r), and repeated infinity gives R = Σ rᵏ', w: 'The infinite-sum result, which reappears inside AGP and probability questions.', ex: 'Σ (1/3)ᵏ from 1 = 1/2' },
+            { f: 'Log in depth: a^(log_a x) = x; log_a(b·c) = log_a b + log_a c; log_a b = 1/log_b a', w: 'The three that combine into almost every manipulation question.', ex: 'log_2 3 · log_3 8 = log_2 8 = 3' },
+            { f: 'Number of positive integral solutions with constraints uses stars and bars after substituting a variable', w: 'x + y + z ≤ 10 becomes x + y + z + s = 10 with s the slack.', ex: 'Introduce a slack variable for each inequality and count' },
+            { f: 'If a/b = c/d = e/f = k then (pa + qc + re)/(pb + qd + rf) = k', w: 'The ratio identity, used to simplify a fraction of sums.', ex: 'All equal to 2 ⇒ the combined fraction is 2' }
+          ]
+        },
+        {
           key: 'Sequences & Series',
           name: 'Sequences & Series',
           blurb: 'AP, GP, HP, AGP, means and the standard summations.',
@@ -513,6 +543,32 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'Circle inscribed in an equilateral triangle: r = a/(2√3); circumscribed: R = a/√3', w: 'Both radii of the equilateral triangle, in ratio 1:2.', ex: 'a = 6√3 ⇒ r = 3, R = 6' },
             { f: 'Mid-points of the sides of any quadrilateral joined in order form a parallelogram', w: 'Varignon\'s theorem, and its area is half the quadrilateral\'s.', ex: 'Quadrilateral area 80 ⇒ Varignon parallelogram 40' },
             { f: 'In a quadrilateral, the line joining the midpoints of the diagonals is parallel to the line joining the midpoints of two opposite sides', w: 'A rarer but examinable result in the "quadrilateral with midpoints" family.', ex: 'Applies to any quadrilateral, not only parallelograms' }
+          ]
+        },
+        {
+          key: 'Advanced Geometry',
+          name: 'Advanced Geometry',
+          blurb: 'Ceva and Menelaus, the Euler line, tangency, Apollonius, and the theorems CAT reaches for.',
+          formulas: [
+            { f: 'Ceva: for cevians AD, BE, CF concurrent, (BD/DC)(CE/EA)(AF/FB) = 1', w: 'The concurrency test for three lines through the vertices, and the standard proof tool.', ex: 'All three medians give 1 · 1 · 1 = 1' },
+            { f: 'Menelaus: for a line cutting the sides (extended), (BD/DC)(CE/EA)(AF/FB) = −1', w: 'The collinearity test; the sign is what separates it from Ceva.', ex: 'Midpoints collinear with a vertex line give −1' },
+            { f: 'Stewart: b²m + c²n = a(d² + mn) for a cevian d dividing side a into m and n', w: 'The general cevian formula, of which Apollonius (a median) is the special case.', ex: 'Median: m = n = a/2 ⇒ d² = (2b² + 2c² − a²)/4' },
+            { f: 'Euler line: centroid, circumcentre and orthocentre are collinear with OG : GH = 1 : 2', w: 'The collinearity and ratio, asked as a one-line fact.', ex: 'OG 3 ⇒ GH 6' },
+            { f: 'Euler: R ≥ 2r, with equality only for the equilateral triangle', w: 'The inequality behind "which triangle has R = 2r".', ex: 'Equilateral of side a: R = a/√3, r = a/(2√3)' },
+            { f: 'Distance between O and I: OI² = R² − 2Rr', w: 'Euler\'s formula for the triangle, used to find OI from the two radii.', ex: 'R = 5, r = 2 ⇒ OI² = 25 − 20 = 5' },
+            { f: 'Area of a triangle from its medians: (4/3)√[s(s − m₁)(s − m₂)(s − m₃)]', w: 'When the medians, not the sides, are given.', ex: 'Medians 3, 4, 5 ⇒ s = 6, area = (4/3)√(6·3·2·1) = 8' },
+            { f: 'Apollonius: the locus of points P with PA/PB = k is a circle for k ≠ 1, and the perpendicular bisector for k = 1', w: 'The circle of Apollonius, a favourite locus question.', ex: 'PA = 2PB ⇒ a circle whose diameter splits AB in the ratio 2:1 internally and externally' },
+            { f: 'Power of a point: PA · PB = PC · PD = PT² for two secants and a tangent from P', w: 'The secant-tangent relation, which turns most circle-length questions into one equation.', ex: 'Tangent 6 ⇒ PA · PB = 36' },
+            { f: 'Tangent–secant distance: PT² = PO² − r²', w: 'The length of the tangent from an external point, via Pythagoras.', ex: 'PO 10, r 6 ⇒ PT 8' },
+            { f: 'Two circles: d > r₁ + r₂ disjoint; d = r₁ + r₂ externally tangent; |r₁ − r₂| < d < r₁ + r₂ intersect; d = |r₁ − r₂| internally tangent; d < |r₁ − r₂| one inside', w: 'The five position cases, as a single ordered test.', ex: 'r 5 and 3, d 2 ⇒ internally tangent' },
+            { f: 'Common chord length = 2√(r₁² − x₁²) where x₁ is the distance from the first centre to the chord', w: 'The radical axis, found by dropping the perpendicular.', ex: 'r 5, x 3 ⇒ chord 8' },
+            { f: 'Simson line: the feet of the perpendiculars from a point on the circumcircle to the three sides are collinear', w: 'The collinearity theorem, asked as a definition or a diagram proof.', ex: 'A point on the circumcircle always gives three collinear feet' },
+            { f: 'Nine-point circle radius = R/2, and it passes through the three midpoints, three altitude feet and three midpoints of AH, BH, CH', w: 'The nine-point circle facts, usually one mark each.', ex: 'R = 10 ⇒ nine-point radius 5' },
+            { f: 'Incentre and excentre: exradius r_a = Area/(s − a)', w: 'The three exradii, and the relation 1/r = 1/r_a + 1/r_b + 1/r_c is not generally true — use r_a = Δ/(s − a).', ex: 'Area 84, s 21, a 7 ⇒ r_a = 84/14 = 6' },
+            { f: 'For a cyclic quadrilateral, the area is √[(s − a)(s − b)(s − c)(s − d)] by Brahmagupta', w: 'The cyclic version of Heron, and the maximum-area quadrilateral for given sides.', ex: 'Sides 3, 4, 5, 6 ⇒ s = 9, area ≈ 18.97' },
+            { f: 'Ptolemy: for a cyclic quadrilateral, AC · BD = AB · CD + BC · AD', w: 'The diagonal product, and the test for cyclicity when the diagonals are known.', ex: 'Rectangle a by b: diagonals d each ⇒ d² = a² + b²' },
+            { f: 'For a tangential quadrilateral, a + c = b + d', w: 'The Pitot condition for a circle inscribed in a quadrilateral.', ex: 'Sides 3, 4, 5, 4 in order ⇒ 3 + 5 = 4 + 4' },
+            { f: 'Mass points: at a cevian intersection, the masses balance so that the ratios of the segments give the masses', w: 'The technique that solves Ceva-style ratio questions without algebra.', ex: 'A point dividing a median 2:1 carries masses 1:2 at the ends' }
           ]
         },
         {
@@ -768,6 +824,36 @@ window.ORBIT_QA_FORMULAS = {
           ]
         },
         {
+          key: 'Advanced Number Theory',
+          name: 'Advanced Number Theory',
+          blurb: 'Totients, Wilson, Euler and Chinese remainder, Legendre, unit digits and the divisibility machinery CAT pushes to.',
+          formulas: [
+            { f: 'Euler totient: φ(n) = n(1 − 1/p₁)(1 − 1/p₂)…', w: 'Counts the numbers up to n that are coprime to n.', ex: 'φ(36) = 36(1 − 1/2)(1 − 1/3) = 12' },
+            { f: 'If n = p₁^a₁ p₂^a₂ … then φ(n) = n ∏(1 − 1/pᵢ), and for a prime p, φ(p) = p − 1', w: 'The prime factorisation form, which is the version you actually compute with.', ex: 'φ(100) = 100(1/2)(4/5) = 40' },
+            { f: 'Euler: if gcd(a, n) = 1 then a^φ(n) ≡ 1 (mod n)', w: 'The generalisation of Fermat, and the way to shrink a huge exponent.', ex: '3^40 mod 100: φ = 40 ⇒ 3^40 ≡ 1' },
+            { f: 'Fermat: if p is prime and gcd(a, p) = 1 then a^(p−1) ≡ 1 (mod p)', w: 'The prime-modulus case, which is Euler with φ(p) = p − 1.', ex: '2^100 mod 101 ≡ 1' },
+            { f: 'Wilson: for a prime p, (p − 1)! ≡ −1 (mod p)', w: 'The factorial congruence; the fast way to reduce a factorial mod a prime.', ex: '10! mod 11 ≡ −1 ≡ 10' },
+            { f: 'Chinese remainder: coprime moduli m₁, m₂ give a unique solution mod m₁m₂', w: 'Two congruences with different moduli, solved by substitution.', ex: 'x ≡ 2 (mod 3), x ≡ 3 (mod 5) ⇒ x ≡ 8 (mod 15)' },
+            { f: 'Legendre: the exponent of prime p in n! is ⌊n/p⌋ + ⌊n/p²⌋ + ⌊n/p³⌋ + …', w: 'The trailing-zero and prime-power engine; every "how many zeros" question is this.', ex: 'Exponent of 5 in 100! is 20 + 4 = 24' },
+            { f: 'Number of trailing zeros in n! = min(exponent of 2, exponent of 5) in n!, which is the exponent of 5', w: 'The shortcut that follows from 2s always outnumbering 5s.', ex: '100! has 24 trailing zeros' },
+            { f: 'Number of factors of N = p₁^a₁ p₂^a₂ … is (a₁ + 1)(a₂ + 1)…', w: 'The divisor count, and the base of most of the divisor questions.', ex: '360 = 2³ 3² 5 ⇒ 4 · 3 · 2 = 24 factors' },
+            { f: 'Sum of factors = ∏ (p^(a+1) − 1)/(p − 1)', w: 'The divisor sum, including the factor 1 and N itself.', ex: 'σ(12) = (2³ − 1)(3² − 1)/(1 · 2) = 7 · 4 = 28' },
+            { f: 'Product of factors = N^(number of factors / 2)', w: 'The pairing trick; works because divisors come in pairs multiplying to N.', ex: 'Factors of 36 multiply to 36^4.5' },
+            { f: 'Number of ways to write N as a product of two factors = d(N)/2 rounded up; as a product of two coprime factors = 2 to the power (number of distinct primes − 1)', w: 'The unordered-pair counts, which is where most students double count.', ex: 'N with 3 distinct primes ⇒ 4 coprime pairs' },
+            { f: 'Number of ways to write N as a sum of two squares comes from the prime factorisation: primes ≡ 3 (mod 4) must appear to an even power', w: 'The sum-of-two-squares criterion, a standard higher-level question.', ex: 'N = 50 = 2 · 5² ⇒ 1 + 4 + 9 + 36 ⇒ 1² + 7² = 5² + 5²' },
+            { f: 'Unit digit cyclicity: the last digit of aⁿ repeats with period 4 for 2, 3, 7, 8 and period 2 for 4, 9, and period 1 for 0, 1, 5, 6', w: 'The cycle length by base digit, which is the whole unit-digit method.', ex: '7^99 ⇒ 99 mod 4 = 3 ⇒ last digit 3' },
+            { f: 'Divisibility by 7: double the last digit, subtract from the rest, repeat', w: 'The one rule that is not a digit sum, and the one most often got wrong.', ex: '343 ⇒ 34 − 6 = 28 ⇒ divisible by 7' },
+            { f: 'Divisibility by 11: (sum of odd places) − (sum of even places) is 0 or a multiple of 11', w: 'The alternating digit sum.', ex: '2728 ⇒ (2 + 2) − (7 + 8) = −11 ⇒ divisible' },
+            { f: 'Divisibility by 8: last three digits divisible by 8. By 4: last two digits. By 3 and 9: digit sum', w: 'The power-of-2 and digit-sum family, collected in one place.', ex: '51,208 ⇒ last three 208 ⇒ divisible by 8' },
+            { f: 'Highest power of a prime p dividing n! is Σ⌊n/pᵏ⌋; the highest power of n in m! uses the same sum on all its primes and takes the minimum', w: 'The generalised version, which is the usual "largest k such that 6^k divides 100!" question.', ex: '6 = 2 · 3: exponent of 3 in 100! is 48, so k = 48' },
+            { f: 'Number of primes up to n is approximately n/ln n', w: 'The prime-counting estimate; enough for an estimation question, not for an exact count.', ex: 'n = 1000 ⇒ about 145' },
+            { f: 'A number is a perfect square if and only if every exponent in its prime factorisation is even', w: 'The test that turns "smallest n to make 2^3·3^5·5 a square" into arithmetic.', ex: '2^3 3^5 5 ⇒ multiply by 2 · 3 · 5 = 30' },
+            { f: 'The sum of the first n odd numbers is n²', w: 'The identity used in difference-of-squares and pattern questions.', ex: '1 + 3 + 5 + 7 = 16' },
+            { f: 'gcd(a, b) · lcm(a, b) = a · b, and for more than two numbers it does not hold', w: 'The relation, plus the warning about the three-number case.', ex: '12, 18 ⇒ 6 · 36 = 216 = 12 · 18' },
+            { f: 'Number of times the digit d appears from 1 to N — count by position: full cycles of 10, plus the remainder', w: 'The digit-counting method, which replaces writing all the numbers out.', ex: 'Digit 7 in 1 to 100 appears 20 times' }
+          ]
+        },
+        {
           key: 'Digits & Bases',
           name: 'Digits & Bases',
           blurb: 'Digit sums, reversals, counting digits, and conversion between number bases.',
@@ -976,6 +1062,38 @@ window.ORBIT_QA_FORMULAS = {
           ]
         },
         {
+          key: 'Advanced Modern Maths',
+          name: 'Advanced Modern Maths',
+          blurb: 'Conditional probability, Bayes, the distribution toolkit, expectation algebra and the P&C cases CAT actually asks.',
+          formulas: [
+            { f: 'Conditional probability: P(A | B) = P(A ∩ B)/P(B)', w: 'The base of every "given that" question.', ex: 'Two aces drawn ⇒ P(second ace | first ace) = 3/51' },
+            { f: 'Bayes: P(A | B) = P(B | A)P(A)/[P(B | A)P(A) + P(B | A′)P(A′)]', w: 'The reversed conditional; the whole of the disease-test and bag-switch family.', ex: 'Test 99% sensitive, 1% false positive, 1% prevalence ⇒ P(disease | positive) = 1/2' },
+            { f: 'Independent events: P(A ∩ B) = P(A)P(B); mutually exclusive: P(A ∩ B) = 0', w: 'The two words that students swap; independence concerns multiplication, exclusivity concerns overlap.', ex: 'Fair coin twice ⇒ P(HT) = 1/4' },
+            { f: 'P(A ∪ B) = P(A) + P(B) − P(A ∩ B)', w: 'The addition rule, and the correction term is the whole point.', ex: 'P(A) = 0.5, P(B) = 0.4, both 0.2 ⇒ union 0.7' },
+            { f: 'Complement: P(at least one) = 1 − P(none)', w: 'The phrase "at least one" is a cue for the complement, not for adding cases.', ex: 'Two dice, at least one six ⇒ 1 − (5/6)² = 11/36' },
+            { f: 'Binomial: P(X = r) = C(n, r) pʳ (1 − p)^(n−r), mean np, variance np(1 − p)', w: 'Fixed trials, two outcomes, constant p — the distribution to name in a question like that.', ex: '10 coins, P(3 heads) = C(10,3)/2¹⁰ = 120/1024' },
+            { f: 'Expectation: E(aX + b) = aE(X) + b, and Var(aX + b) = a²Var(X)', w: 'The linearity rules, which is how a scaled variable\'s mean and spread are found.', ex: 'E(X) = 4, Var(X) = 9 ⇒ E(2X + 1) = 9, Var = 36' },
+            { f: 'E(X + Y) = E(X) + E(Y) always; Var(X + Y) = Var(X) + Var(Y) only when independent', w: 'The addition of means always works; the addition of variances needs independence.', ex: 'Independent ⇒ add variances; not independent ⇒ add the 2Cov term' },
+            { f: 'Symmetric difference of mean and median: for a symmetric distribution mean = median = mode; for a positively skewed one mean > median > mode', w: 'The skew relation, given as an empirical fact at this level.', ex: 'Right tail ⇒ mean pulls right' },
+            { f: 'Effect of an outlier: the median is unaffected, the mean shifts by (change)/(count)', w: 'The reason median is preferred for income and house-price data.', ex: 'Adding 100 to 10 values raises the mean by 10 and leaves the median' },
+            { f: 'New mean and SD on scaling: adding k adds k to the mean and leaves the SD; multiplying by k multiplies both by k', w: 'The transformation rules, a frequent one-line question.', ex: 'Scores ×2 then +5 ⇒ mean 2m + 5, SD 2s' },
+            { f: 'Combined mean of two groups: (n₁m₁ + n₂m₂)/(n₁ + n₂), and the combined variance includes the shift of the two means', w: 'The weighted mean, plus why the combined SD is not the average of the SDs.', ex: '20 at mean 60, 30 at mean 70 ⇒ 66' },
+            { f: 'Circular arrangement: (n − 1)! for a ring, (n − 1)!/2 for a necklace where reflection counts as the same', w: 'The ring and the necklace, which differ by the flip.', ex: '5 people round a table ⇒ 24; as a necklace ⇒ 12' },
+            { f: 'Arrangement with repetition: n!/(p! q! …) for identical items, and nʳ when repetition is allowed', w: 'The two repetition cases, one for identical objects and one for free choice.', ex: 'LETTER ⇒ 6!/2! = 360' },
+            { f: 'Distribution of identical objects into distinct boxes: C(n + r − 1, r − 1) unrestricted, C(n − 1, r − 1) with each box non-empty', w: 'Stars and bars, which is also the non-negative solutions formula.', ex: '10 sweets in 4 boxes, each non-empty ⇒ C(9,3) = 84' },
+            { f: 'Distribution into distinct boxes with at most one each: C(r, n) · n! = P(r, n)', w: 'The at-most-one case, which is a permutation rather than a combination.', ex: '4 boxes, 6 letters, one each ⇒ P(6,4) = 360' },
+            { f: 'Number of subsets of a set of n elements is 2ⁿ; of these, 2ⁿ⁻¹ contain a given element', w: 'The subset count, and the half-that-contain split.', ex: 'n = 5 ⇒ 32, of which 16 contain element a' },
+            { f: 'Number of selections of at least one object from p alike of one kind, q of another, r of another is (p + 1)(q + 1)(r + 1) − 1', w: 'The alike-object selection product, a favourite of the harder P&C sets.', ex: '2 red, 3 blue, 1 green ⇒ 3·4·2 − 1 = 23' },
+            { f: 'Derangement: D(n) = n![1 − 1/1! + 1/2! − … + (−1)ⁿ/n!], with D(n) ≈ n!/e', w: 'The nothing-in-its-right-place count, which appears as the "wrong envelope" question.', ex: 'D(4) = 9' },
+            { f: 'Handshake and round-robin counts: C(n, 2) hands, n(n − 1) matches with home and away', w: 'The pairing counts, one unordered and one ordered.', ex: '10 teams, single round robin ⇒ 45 matches' },
+            { f: 'Number of diagonals of an n-gon is C(n, 2) − n', w: 'The diagonal count, which follows from the handshake count.', ex: 'Hexagon ⇒ 15 − 6 = 9' },
+            { f: 'Number of rectangles in an m × n grid is C(m + 1, 2) · C(n + 1, 2)', w: 'The grid count, by choosing two vertical and two horizontal lines.', ex: '3 × 3 grid ⇒ 36 rectangles' },
+            { f: 'Catalan number: the number of paths that never rise above the diagonal is C(2n, n)/(n + 1)', w: 'The path-counting result that looks like a P&C question and is not.', ex: 'n = 3 ⇒ 5' },
+            { f: 'Sum of squares and cubes: Σn² = n(n + 1)(2n + 1)/6, Σn³ = [n(n + 1)/2]²', w: 'The power sums, needed in statistics and in series questions.', ex: '1 to 10 squares ⇒ 385' },
+            { f: 'Number of squares in an n × n grid is n² + (n − 1)² + … + 1²', w: 'The square count, as opposed to the rectangle count.', ex: 'n = 3 ⇒ 14' }
+          ]
+        },
+        {
           key: 'Multi-Topic Hybrid',
           name: 'Multi-Topic Hybrid',
           blurb: 'The connections IPMAT actually tests: number theory with probability, averages with sets, algebra with progressions.',
@@ -994,7 +1112,7 @@ window.ORBIT_QA_FORMULAS = {
             { f: 'Sets inside counting: |A ∪ B| questions where the elements are numbers with two divisibility properties', w: 'The standard hybrid: divisible by 3 or by 5 is a two-set union.', ex: 'Up to 100, divisible by 3 or 5 ⇒ 33 + 20 − 6 = 47' },
             { f: 'AM-GM inside word problems: maximum area for a fixed perimeter, minimum material for a fixed volume', w: 'The most common "optimisation" hybrid at IPMAT level.', ex: 'Fixed perimeter 40 ⇒ square of side 10 maximises the area' },
             { f: 'Logs and progressions: a GP becomes an AP when you take logarithms', w: 'The link that converts a geometric problem into an arithmetic one.', ex: 'Logs of 1, 10, 100 form 0, 1, 2' },
-            { f: 'Mensuration and ratios: if two similar solids have a volume ratio k, their surface ratio is k^(2/3)', w: 'Similarity plus mensuration, asked as "the ratio of their surface areas".', ex: 'Volumes 8:27 ⇒ surfaces 4:9' },
+            { f: 'Mensuration and ratios: if two similar solids have a volume ratio k, their surface area ratio is the square of the cube root of k', w: 'Similarity plus mensuration, asked as "the ratio of their surface areas".', ex: 'Volumes 8:27 ⇒ surfaces 4:9' },
             { f: 'Averages and mixtures: alligation is the weighted-mean formula solved for a ratio', w: 'Recognising alligation as an average makes the topic collapse into one formula.', ex: 'Target 35 from 30 and 45 ⇒ the 2:1 ratio is the weighted mean inverted' }
           ]
         }

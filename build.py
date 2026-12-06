@@ -203,6 +203,40 @@ def validate(url, key):
     return True
 
 
+def katex_css():
+    """KaTeX's stylesheet with its fonts inlined.
+
+    KaTeX's CSS points at `fonts/…woff2`, `…woff` and `…ttf` for every family.
+    Inlining all three would put three times the bytes in the page for no gain,
+    so this rewrites each @font-face to keep only the woff2 source, as a data
+    URI. Every browser this site supports decodes woff2; the other two formats
+    exist for browsers that do not.
+
+    The families are matched by name rather than by position, so a hand-edited
+    stylesheet cannot quietly shift one font onto another.
+    """
+    css = (ROOT / 'assets/vendor/katex-0.16.11.min.css').read_text(encoding='utf-8')
+    font_dir = ROOT / 'assets/vendor/katex-fonts'
+
+    def inline(match):
+        face = match.group(0)
+
+        def swap(src):
+            name = src.split('/')[-1]
+            path = font_dir / name
+            if not path.exists():
+                return src
+            return data_uri(path.relative_to(ROOT).as_posix(), 'font/woff2')
+
+        face = re.sub(r"url\(fonts/([A-Za-z0-9_\-]+\.woff2)\)", lambda m: 'url(' + swap(m.group(1)) + ')', face)
+        # Drop the two fallbacks so their bytes never reach the page.
+        face = re.sub(r',\s*url\(fonts/[A-Za-z0-9_\-]+\.woff\)\s*format\("woff"\)', '', face)
+        face = re.sub(r',\s*url\(fonts/[A-Za-z0-9_\-]+\.ttf\)\s*format\("truetype"\)', '', face)
+        return face
+
+    return re.sub(r'@font-face\{[^}]*\}', inline, css)
+
+
 def build():
     url = env_value('ORBIT_SUPABASE_URL')
     key = env_value('ORBIT_SUPABASE_KEY')
@@ -216,7 +250,7 @@ def build():
     css = (ROOT / 'src/styles.css').read_text()
     css = css.replace('__FONT_DM__', data_uri('assets/fonts/dm-sans-latin.woff2', 'font/woff2'))
     css = css.replace('__FONT_JAKARTA__', data_uri('assets/fonts/plus-jakarta-sans-latin.woff2', 'font/woff2'))
-    html = html.replace('/*__STYLES__*/', css)
+    html = html.replace('/*__STYLES__*/', css + katex_css())
     html = html.replace('__ILLUSTRATION__', data_uri('assets/study-illustration.png', 'image/png'))
     html = html.replace('<!--__CANONICAL__-->', canonical_tags())
 
@@ -235,6 +269,7 @@ def build():
         '/*__LR_SETS__*/': 'src/lr-sets.js',
         '/*__CONTENT__*/': 'src/content.js',
         '/*__QA_FORMULAS__*/': 'src/qa-formulas.js',
+        '/*__TEX__*/': 'src/tex.js',
         '/*__FORMULAS__*/': 'src/formulas.js',
         '/*__MOCKS__*/': 'src/mocks.js',
         '/*__DAILY_DATA__*/': 'src/daily-varc-data.js',
@@ -244,6 +279,10 @@ def build():
         '/*__APP__*/': 'src/app.js',
         '/*__ACCOUNTS__*/': 'src/accounts.js',
         '/*__TUTOR__*/': 'src/tutor.js',
+        # KaTeX renders the maths. The formula key needs real fraction bars and
+        # radicals, not ASCII approximations. Vendored and inlined, so the page
+        # still fetches nothing at runtime.
+        '/*__KATEX__*/': 'assets/vendor/katex-0.16.11.min.js',
         '/*__QRCODE__*/': 'assets/vendor/qrcode-2.0.4.js',
         '/*__THANKS__*/': 'src/thanks.js',
     }

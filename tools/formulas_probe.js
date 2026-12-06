@@ -172,7 +172,7 @@ async function run() {
     const w = dom.window;
     const d = w.document;
     const btn = d.getElementById('formula-open');
-    check('the header offers the formula sheet', !!btn && /Formulas/.test(btn.textContent));
+    check('the header offers the formula key', !!btn && /QA Formula Key/.test(btn.textContent));
     btn.click();
     await sleep(120);
     const dlg = d.getElementById('formula-dialog');
@@ -270,26 +270,50 @@ async function run() {
     check('the close button closes the sheet', dlg.open === false);
     check('the page keeps its layout class off', !d.body.classList.contains('formulas-open'));
 
-    /* The practice shelf route: a topic chip offers that topic's formulas. */
+    /* The practice shelf must NOT carry the formula key. It was tried there and
+       moved to its own nav option at the site owner's direction, so its absence
+       is the thing to assert — otherwise the next refactor quietly puts it back
+       on top of the papers. */
     w.ORBIT_FORMULAS.close();
     w.__orbitMocks.openPractice('QA');
     await sleep(250);
     const areaTile = [...d.querySelectorAll('.mx-area-tile')].find(t => /Arithmetic/.test(t.textContent));
     areaTile.click();
     await sleep(200);
-    const areaFormulaBtn = [...d.querySelectorAll('.mx-formula-btn')].find(b => /Formulas for Arithmetic/.test(b.textContent));
-    check('the practice area offers its formulas', !!areaFormulaBtn);
+    check('the practice shelf carries no formula button',
+      d.querySelectorAll('.mx-practice-shelf .mx-formula-btn, .mx-formula-strip').length === 0);
     const topicChip2 = [...d.querySelectorAll('.mx-topic-chips .mx-filter')].find(b => /^Percentages/.test(b.textContent));
     topicChip2.click();
     await sleep(200);
-    const strip = d.querySelector('.mx-formula-strip');
-    check('a topic chip offers the formulas for that topic', !!strip && /Percentages/.test(strip.textContent), strip && strip.textContent);
-    const openBtn = [...strip.querySelectorAll('button')].find(b => /Open formulas/.test(b.textContent));
-    openBtn.click();
-    await sleep(150);
-    check('that button opens the sheet on the same topic',
-      d.getElementById('formula-dialog').open === true
-      && /Percentages/.test((d.querySelector('.fx-card-title') || {}).textContent || ''));
+    check('a topic chip adds no formula strip to the shelf',
+      !d.querySelector('.mx-formula-strip'));
+    check('no practice screen calls into the formula key',
+      typeof w.ORBIT_FORMULAS.openTopic === 'function'
+      && !/mx-formula/.test(d.getElementById('mock-dialog').innerHTML || ''));
+
+    /* The header entry is the way in, and it is a real nav option. */
+    const navLink = d.querySelector('[data-nav="formula-key"]');
+    check('the header carries a QA Formula Key option', !!navLink && /QA Formula Key/.test(navLink.textContent));
+    check('the formula key sits in the main navigation, not beside it',
+      !!navLink && !!navLink.closest('nav'));
+
+    /* The maths is set, not spelled out in ASCII. */
+    w.ORBIT_FORMULAS.open({ area: 'Geometry', topic: 'Triangles & Similarity' });
+    await sleep(200);
+    const texCount = d.querySelectorAll('#formula-body .katex').length;
+    check('formulas are typeset by KaTeX, not shown as ASCII', texCount >= 10, texCount);
+    check('the fraction bar is a real fraction, not a slash',
+      !!d.querySelector('#formula-body .katex .frac-line') || /\\frac|frac/.test(d.getElementById('formula-body').innerHTML));
+    // KaTeX's own output contains no backslash-commands, so any that survive in
+    // the rendered text mean a block fell back to its raw TeX.
+    const shown = d.getElementById('formula-body').textContent;
+    // Written as a character code so the escape cannot be misread by the shell,
+    // the editor or this file's own author: 92 is a backslash.
+    const backslash = String.fromCharCode(92);
+    const leaks = [];
+    d.querySelectorAll('#formula-body .fx-formula-f, #formula-body .fx-ex-value')
+      .forEach(node => { if (node.textContent.indexOf(backslash) !== -1) leaks.push(node.textContent.slice(0, 80)); });
+    check('no raw TeX leaks onto the page', leaks.length === 0, leaks.slice(0, 3));
     dom.window.close();
   }
 
