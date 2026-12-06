@@ -192,6 +192,9 @@ def main():
         items = []
         items += [to_item(r, "qa-sa", "sa") for r in mod.QA_SA]
         items += [to_item(r, "qa-mcq", "mcq") for r in mod.QA_MCQ]
+        # A data-interpretation set follows the stand-alone MCQs and shares the
+        # same section; papers that have no set simply leave the list empty.
+        items += [to_item(r, "qa-mcq", "mcq") for r in getattr(mod, "QA_SET", [])]
         items += [to_item(r, "varc", "mcq") for r in mod.VARC_MCQ]
         items += [to_item(r, "varc", "pj") for r in mod.VARC_PJ]
 
