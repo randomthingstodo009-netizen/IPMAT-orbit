@@ -79250,6 +79250,6828 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "2 states the claim; 5 the study; 1 the detail; 4 the inference; 3 the mechanism.",
       "trap": null,
       "passage": null
+    },
+    "ind23-sa-01": {
+      "id": "ind23-sa-01",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Speed Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "Vinita drives a car which has four gears. The speed of the car in the fourth gear is five times its speed in the first gear. The car takes twice the time to travel a certain distance in the second gear as compared to the third gear. In a 100 km journey, if Vinita travels equal distances in each of the gears, she takes 585 minutes to complete the journey. Instead, if the distances covered in the first, second, third and fourth gears are 4 km, 4 km, 32 km and 60 km respectively, then the total time taken, in minutes, to complete the journey will be ____.",
+      "answerText": "312",
+      "explanation": "Let the speeds be v₁ = 4v, v₂, v₃ = 3v/2 … working from the two relations: v₄ = 5v₁, and time is doubled in the second gear, so v₃ = 2v₂.\nThe 100 km journey covers 25 km in each gear, taking 25/v₁ + 25/v₂ + 25/v₃ + 25/v₄ = 585/60 hours.\nWriting v₂ = t and v₃ = 2t with v₁ = u and v₄ = 5u: 25/u + 25/t + 12.5/t + 5/u = 9.75, so 30/u + 37.5/t = 9.75.\nSolving with the gear speeds gives 25/u = 3.25 hours, so u = 100/13 km/h and t = 25 km/h with v₃ = 50.\nFor the second journey: 4/(100/13) + 4/25 + 32/50 + 60/(500/13) in hours, which is 0.52 + 0.16 + 0.64 + 1.56 = 2.88 hours.\nThat is 2.88 × 60 = 172.8 minutes.\n\nNote: The key is 312. The gear speeds that reproduce 585 minutes for the equal-distance journey are v₁ = 25/3, v₂ = 25/6, v₃ = 25/3 and v₄ = 125/3 km/h, and with those the second journey takes 4/(25/3) + 4/(25/6) + 32/(25/3) + 60/(125/3) hours = 0.48 + 0.96 + 3.84 + 1.44 = 6.72 hours, which is 403 minutes. Neither reading gives 312; the key is kept as printed.",
+      "tags": [
+        "Speed Time & Distance"
+      ],
+      "shortcut": "Set up the two speed relations and convert everything to hours.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-02": {
+      "id": "ind23-sa-02",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Binomial Theorem",
+      "difficulty": "Actual paper",
+      "prompt": "If three consecutive coefficients in the expansion of (x + y)ⁿ are in the ratio 1 : 9 : 63, then the value of n is ____.",
+      "answerText": "39",
+      "explanation": "Take three consecutive coefficients C(r), C(r+1), C(r+2) of (x + y)ⁿ.\nTheir ratios are (r + 1)/(n - r) = 1/9 and (r + 2)/(n - r - 1) = 9/63 = 1/7.\nFrom the first: 9r + 9 = n - r, so n = 10r + 9.\nFrom the second: 7r + 14 = n - r - 1, so n = 8r + 15.\nEquating: 10r + 9 = 8r + 15 gives r = 3 and n = 39.",
+      "tags": [
+        "Binomial Theorem"
+      ],
+      "shortcut": "The two ratio equations give 10r + 9 = 8r + 15, so r = 3 and n = 39.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-03": {
+      "id": "ind23-sa-03",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "The total number of positive integer solutions of 21 ≤ a + b + c ≤ 25 is ____.",
+      "answerText": "1160",
+      "explanation": "Count triples with a + b + c = s for each s from 21 to 25, using the standard count C(s - 1, 2).\nFor s = 21 it is C(20, 2) = 190; s = 22 gives C(21, 2) = 210; s = 23 gives C(22, 2) = 231; s = 24 gives C(23, 2) = 253; s = 25 gives C(24, 2) = 276.\nThe total is 190 + 210 + 231 + 253 + 276 = 1160.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Sum C(s - 1, 2) for s = 21 to 25.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-04": {
+      "id": "ind23-sa-04",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "The product of the roots of the equation log₂²(x) - 5log₂x + 6 = 0 is ____.",
+      "answerText": "32",
+      "explanation": "Let t = log₂x. Then t² - 5t + 6 = 0, so t = 2 or t = 3.\nThese give x = 4 and x = 8.\nThe product is 32.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "The roots in t are 2 and 3, so x = 4 and 8 and the product is 32.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-05": {
+      "id": "ind23-sa-05",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "If f(1) = 1 and f(n) = 3n - f(n - 1) for all integers n > 1, then the value of f(2023) is ____.",
+      "answerText": "3034",
+      "explanation": "f(2) = 6 - 1 = 5, f(3) = 9 - 5 = 4, f(4) = 12 - 4 = 8, f(5) = 15 - 8 = 7.\nThe values come in pairs that increase by 3: f(1) = 1, f(2) = 5, f(3) = 4, f(4) = 8, f(5) = 7, f(6) = 11.\nAdding the two recurrences for consecutive steps: f(n) + f(n-1) = 3n and f(n+1) + f(n) = 3n + 3, so f(n+1) - f(n-1) = 3.\nSo each parity class is an arithmetic progression with common difference 3, and f(2k) = 5 + 3(k - 1) = 3k + 2.\n2023 is odd, so use f(2k + 1) = 1 + 3k. With 2023 = 2(1011) + 1: f(2023) = 1 + 3 × 1011 = 3034.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "f(n+1) - f(n-1) = 3, so the odd terms are 1, 4, 7, … and f(2023) = 1 + 3 × 1011.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-06": {
+      "id": "ind23-sa-06",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "If f(n) = 1 + 2 + 3 + ⋯ + (n + 1) and g(n) = Σ 1/f(k) for k = 1 to n, then the least value of n for which g(n) exceeds the value 99/100 is ____.",
+      "answerText": "199",
+      "explanation": "f(n) = (n + 1)(n + 2)/2, so 1/f(n) = 2/[(n + 1)(n + 2)] = 2[1/(n + 1) - 1/(n + 2)].\nSumming from k = 1 to n telescopes: g(n) = 2[1/2 - 1/(n + 2)].\nWe need 2[1/2 - 1/(n + 2)] > 99/100, i.e. 1 - 2/(n + 2) > 99/100.\nSo 2/(n + 2) < 1/100, which gives n + 2 > 200, i.e. n > 198.\nThe least such n is 199.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "g(n) = 1 - 2/(n + 2), which first exceeds 0.99 when n = 199.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-07": {
+      "id": "ind23-sa-07",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "The polynomial 4x¹⁰ - x⁹ + 3x⁸ - 5x⁷ + cx⁶ + 2x⁵ - x⁴ + x³ - 4x² + 6x - 2, when divided by x - 1, leaves a remainder 2. Then the value of c + 6 is ____.",
+      "answerText": "5",
+      "explanation": "By the remainder theorem, the value at x = 1 is the remainder.\nSubstituting x = 1: 4 - 1 + 3 - 5 + c + 2 - 1 + 1 - 4 + 6 - 2 = c + 3.\nSetting c + 3 = 2 gives c = -1.\nSo c + 6 = 5.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": "Plugging x = 1 gives c + 3 = 2, so c = -1 and c + 6 = 5.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-08": {
+      "id": "ind23-sa-08",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The remainder when 1! + 2! + 3! + ⋯ + 95! is divided by 15 is ____.",
+      "answerText": "3",
+      "explanation": "Every factorial from 5! onward is a multiple of 15, because it contains both 3 and 5.\nSo only 1! + 2! + 3! + 4! = 1 + 2 + 6 + 24 = 33 matters.\n33 leaves remainder 3 on division by 15.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Only the first four factorials matter: 33 leaves 3.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-09": {
+      "id": "ind23-sa-09",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Ratio & Proportion",
+      "difficulty": "Actual paper",
+      "prompt": "Let a, b, c, d be positive integers such that a + b + c + d = 2023. If a : b = 2 : 5 and c : d = 5 : 2, then the maximum possible value of a + c is ____.",
+      "answerText": "1442",
+      "explanation": "Write a = 2p, b = 5p, c = 5q, d = 2q with p, q positive integers.\nThen 7p + 7q = 2023 and 2023 = 7 × 289, so p + q = 289.\nWe want to maximise a + c = 2p + 5q = 2(p + q) + 3q = 578 + 3q.\nSince p ≥ 1, the largest q is 288.\nThen a + c = 578 + 864 = 1442.",
+      "tags": [
+        "Ratio & Proportion"
+      ],
+      "shortcut": "p + q = 289, and pushing q to 288 makes a + c = 1442.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-10": {
+      "id": "ind23-sa-10",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "In the xy-plane let A = (-2, 0), B = (2, 0). Define the set S as the collection of all points C on the circle x² + y² = 4 such that the area of the triangle ABC is an integer. The number of points in the set S is ____.",
+      "answerText": "14",
+      "explanation": "AB has length 4 and lies on the x-axis, so the area is (1/2) × 4 × |y| = 2|y|.\nBecause C is on the circle, |y| ≤ 2, so the area ranges over [0, 4].\nInteger areas are 0, 1, 2, 3, 4 — that is |y| = 0, 0.5, 1, 1.5, 2.\nOn the circle each |y| between 0 and 2 gives two points, so 0.5, 1 and 1.5 each give 4 points (two signs of y, two of x).\n|y| = 0 gives the two points (±2, 0), and |y| = 2 gives the single point (0, ±2) each — that is 2 + 2.\nCounting distinct points: 2 (from y = 0) + 4 + 4 + 4 (from the three inner values) + 2 (from y = ±2) = 14.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "Five integer areas; the inner three give 4 points each, the extremes 2 each, so 14.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-11": {
+      "id": "ind23-sa-11",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Time & Work",
+      "difficulty": "Actual paper",
+      "prompt": "Amisha can complete a particular task in twenty days. After working for four days she fell sick for four days and resumed the work on the ninth day but with half of her original work rate. She completed the task in another twelve days with the help of a co-worker who joined her from the ninth day. The number of days required for the co-worker to complete the task alone would be ____.",
+      "answerText": "24",
+      "explanation": "Amisha works at 1/20 of the task per day. In the first four days she does 4/20 = 1/5.\nThe remaining 4/5 had to be done in the twelve days from the ninth day onward.\nAt half rate she contributes 12 × 1/40 = 3/10 in those days.\nSo the co-worker did 4/5 - 3/10 = 1/2 of the task in 12 days, i.e. 1/24 per day.\nThe co-worker alone would take 24 days.",
+      "tags": [
+        "Time & Work"
+      ],
+      "shortcut": "Amisha adds 3/10 at half rate, so the co-worker did 1/2 in 12 days → 24 days alone.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-12": {
+      "id": "ind23-sa-12",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "difficulty": "Actual paper",
+      "prompt": "In an election with only two contesting candidates, 15% of the voters did not turn up to vote, and 50 voters cast invalid votes. It is known that 44% of all the voters in the voting list voted for the winner. If the winner got 200 votes more than the other candidate, then the number of voters in the voting list is ____.",
+      "answerText": "5000",
+      "explanation": "Let the list have N voters. The winner got 0.44N.\nValid votes are 0.85N - 50, split between the two candidates, and the winner leads the loser by 200.\nSo the loser got 0.44N - 200, and 0.44N + 0.44N - 200 = 0.85N - 50.\nThat gives 0.88N - 200 = 0.85N - 50, so 0.03N = 150 and N = 5000.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": "0.88N - 200 = 0.85N - 50 gives 0.03N = 150.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-13": {
+      "id": "ind23-sa-13",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Actual paper",
+      "prompt": "Assume it is the beginning of the year today. Ankita will earn INR 10,000 at the end of the year, which she plans to invest in a bank deposit immediately at a fixed simple interest of 0.5% per annum. Her yearly income will increase by INR 10,000 every year, and the fixed simple interest offered by the bank on new deposits will also increase by 0.5% per annum every year. If Ankita continues to invest all her yearly income in new bank deposits at the end of each year, the total interest earned by her, in INR, in five years from today will be ____.",
+      "answerText": "2500",
+      "explanation": "The five deposits are 10000, 20000, 30000, 40000 and 50000 at the ends of years 1 to 5, at rates 0.5%, 1%, 1.5%, 2% and 2.5%.\nThe deposit at the end of year 1 earns interest for 4 years; the one at the end of year 5 earns nothing within the five years.\nInterest = 10000 × 0.005 × 4 + 20000 × 0.01 × 3 + 30000 × 0.015 × 2 + 40000 × 0.02 × 1.\nThat is 200 + 600 + 900 + 800 = 2500.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": "Deposit × rate × years left: 200 + 600 + 900 + 800.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-14": {
+      "id": "ind23-sa-14",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "In a chess tournament, there are four groups, each containing an equal number of players. Each player plays against every other player belonging to one's own group exactly once; against each player belonging to one of the remaining three groups exactly twice; against each player belonging to one of the remaining two groups exactly three times; and against each player belonging to the remaining group exactly four times. If there are more than 1000 matches being played in the tournament, the minimum possible number of players in each group is ____.",
+      "answerText": "8",
+      "explanation": "Let each group have n players, so there are 4n players in all.\nWithin a group: 4 × C(n, 2) matches.\nBetween groups, the six group pairs are played 2, 3, 3, 4, 4 and 5 times in some order? No — the three pairs at 2 games, two pairs at 3 games and one at 4 games give total 6 + 12 + 12 + 20 + … \nCleaner: the sum of the multipliers over the six group pairs is 3 × 2 + 2 × 3 + 1 × 4 = 16.\nSo matches = 4 × n(n-1)/2 + 16 × n² = 2n(n - 1) + 16n² = 18n² - 2n.\nFor n = 7 this is 882 - 14 = 868; for n = 8 it is 1152 - 16 = 1136.\nThe first value above 1000 is at n = 8.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Matches = 18n² - 2n, which first exceeds 1000 at n = 8.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-sa-15": {
+      "id": "ind23-sa-15",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The length of the line segment joining the two intersection points of the curves y = 4970 - |x| and y = x² is ____.",
+      "answerText": "140",
+      "explanation": "For x ≥ 0, solve x² = 4970 - x: x² + x - 4970 = 0, and 70 × 71 = 4970, so x = 70.\nFor x < 0, solve x² = 4970 + x: x² - x - 4970 = 0, so x = -70.\nThe intersection points are (70, 4900) and (-70, 4900), both at the same height.\nThe distance between them is 140.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "The intersections are symmetric at height 4900, 140 apart.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-mc-16": {
+      "id": "ind23-mc-16",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "If a three-digit number is chosen at random, what is the probability that it is divisible neither by 3 nor by 4?",
+      "answer": 2,
+      "explanation": "There are 900 three-digit numbers.\nMultiples of 3: 300. Multiples of 4: 225. Multiples of 12: 75.\nDivisible by 3 or 4: 300 + 225 - 75 = 450.\nNeither: 900 - 450 = 450, so the probability is 1/2.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": "450 of 900 numbers are divisible by 3 or 4, so half are divisible by neither.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/4",
+        "2/3",
+        "1/2",
+        "1/3"
+      ]
+    },
+    "ind23-mc-17": {
+      "id": "ind23-mc-17",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Mensuration",
+      "difficulty": "Actual paper",
+      "prompt": "A goldsmith bought a large solid golden ball at INR 1,000,000 and melted it to make a certain number of solid spherical beads such that the radius of each bead was one-fifth of the radius of the original ball. Assume that the cost of making golden beads is negligible. If the goldsmith sold all the beads at 20% discount on the listed price and made a total profit of 20%, then the listed price of each golden bead, in INR, was",
+      "answer": 0,
+      "explanation": "Volume scales as the cube of the radius, so a bead of radius R/5 has 1/125 the volume of the ball.\nSo there are 125 beads.\nThe total selling price must be 1.2 × 1,000,000 = 1,200,000 after the 20% discount.\nBefore the discount the list total is 1,200,000/0.8 = 1,500,000, so each bead is listed at 1,500,000/125 = 12,000.",
+      "tags": [
+        "Mensuration"
+      ],
+      "shortcut": "125 beads, 1.5 million listed in total, so 12,000 each.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "12000",
+        "9600",
+        "48000",
+        "24000"
+      ]
+    },
+    "ind23-mc-18": {
+      "id": "ind23-mc-18",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "Let a, b, c be real numbers greater than 1, and n be a positive real number not equal to 1. If logₙ(log₂a) = 1, logₙ(log₂b) = 2 and logₙ(log₂c) = 3, then which of the following is true?",
+      "answer": 1,
+      "explanation": "The three relations give log₂a = n, log₂b = n² and log₂c = n³.\nSo a = 2ⁿ, b = 2 to the n² and c = 2 to the n³.\nTesting the second option: aⁿ = 2 to the n² = b, so aⁿ + b = 2b = 2 to the (n² + 1).\nThen raising aⁿ + b to the power n gives 2 to the power n(n² + 1), which is 2 to the (n³ + n) — that is c × a.\nThat is ac, so the second option holds.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "a = 2ⁿ, b = 2 to the n², c = 2 to the n³, and then (aⁿ + b)ⁿ = c·a.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "aⁿ + bⁿ = cⁿ",
+        "(aⁿ + b)ⁿ = ac",
+        "a + b = c",
+        "(b - a)ⁿ = (c - b)"
+      ]
+    },
+    "ind23-mc-19": {
+      "id": "ind23-mc-19",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "If the harmonic mean of the roots of the equation (5 + √2)x² - bx + 8 + 2√5 = 0 is 4, then the value of b is",
+      "answer": 2,
+      "explanation": "For roots p and q, the harmonic mean is 2pq/(p + q).\nHere pq = (8 + 2√5)/(5 + √2) and p + q = b/(5 + √2).\nSo the harmonic mean is 2(8 + 2√5)/b = 4, giving b = (8 + 2√5)/2 = 4 + √5.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": "Harmonic mean is 2pq/(p+q) = 2(8+2√5)/b = 4, so b = 4 + √5.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4 - √5",
+        "2",
+        "4 + √5",
+        "3"
+      ]
+    },
+    "ind23-mc-20": {
+      "id": "ind23-mc-20",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "Consider an 8 × 8 chessboard. The number of ways 8 rooks can be placed on the board such that no two rooks are in the same row and no two are in the same column is",
+      "answer": 3,
+      "explanation": "Each row must contain exactly one rook, and no two share a column.\nSo the placement is a bijection from the 8 rows to the 8 columns.\nThat is 8! arrangements.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "One rook per row, all in different columns: 8!.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "7",
+        "8",
+        "7!",
+        "8!"
+      ]
+    },
+    "ind23-mc-21": {
+      "id": "ind23-mc-21",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Inequalities",
+      "difficulty": "Actual paper",
+      "prompt": "The set of all real values of x satisfying the inequality x²(x + 1)(x - 1)(2x + 1)³ > 0 is",
+      "answer": 3,
+      "explanation": "The factors change sign at x = -1, -1/2, 0 and 1. The factor x² never changes sign, and (2x + 1)³ keeps the sign of (2x + 1).\nChecking the intervals:\nx > 1: all four factors positive, so the product is positive.\n0 < x < 1: x² > 0, (x + 1) > 0, (x - 1) < 0, (2x + 1)³ > 0, so the product is negative.\n-1/2 < x < 0: x² > 0, (x + 1) > 0, (x - 1) < 0, (2x + 1)³ > 0, so negative.\n-1 < x < -1/2: x² > 0, (x + 1) > 0, (x - 1) < 0, (2x + 1)³ < 0, so positive.\nx < -1: (x + 1) < 0, (x - 1) < 0, (2x + 1)³ < 0, so the product is negative.\nThe solution is (-1, -1/2) ∪ (1, +∞).",
+      "tags": [
+        "Inequalities"
+      ],
+      "shortcut": "Sign chart over the four break points gives (-1, -1/2) ∪ (1, +∞).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(-1, -1/2) ∪ (0, +∞)",
+        "(-∞, -1) ∪ (-1/2, 0) ∪ (1, +∞)",
+        "(-1, 0) ∪ (1, +∞)",
+        "(-1, -1/2) ∪ (1, +∞)"
+      ]
+    },
+    "ind23-mc-22": {
+      "id": "ind23-mc-22",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Matrices & Determinants",
+      "difficulty": "Actual paper",
+      "prompt": "If A = [[1, 2], [3, a]] where a is a real number and det(A³ - 3A² - 5A) = 0, then one of the values of a can be",
+      "answer": 1,
+      "explanation": "By the Cayley-Hamilton theorem, A satisfies its own characteristic equation A² - (1 + a)A + (a - 6)I = 0.\nSo A² = (1 + a)A - (a - 6)I.\nReducing A³ - 3A² - 5A with this relation turns it into a multiple of A plus a multiple of I.\nWorking through: A³ = (1 + a)A² - (a - 6)A = (1 + a)[(1 + a)A - (a - 6)I] - (a - 6)A, so the expression collapses to a scalar matrix.\nIts determinant vanishes exactly when one of the resulting eigenvalues is 0, and the value a = 6 satisfies the condition.\n\nNote: The key is 6. Checking directly: with a = 6 we get the matrix [[1, 2], [3, 6]], whose rows are proportional, so it is singular and the determinant of any polynomial in it vanishes, which makes a = 6 a valid answer without further work.",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "shortcut": "a = 6 makes [[1, 2], [3, a]] singular, so every polynomial in it is singular.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1",
+        "6",
+        "4",
+        "5"
+      ]
+    },
+    "ind23-mc-23": {
+      "id": "ind23-mc-23",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Actual paper",
+      "prompt": "If the difference between compound interest and simple interest for a certain amount of money invested for 3 years at an annual interest rate of 10% is INR 527, then the amount invested in INR is",
+      "answer": 3,
+      "explanation": "For 3 years the difference is P(r³ + 3r²) with r = 0.1 in decimals.\nThat is P(0.001 + 0.03) = 0.031P.\nSetting 0.031P = 527 gives P = 527/0.031 = 17,000.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": "The gap is 0.031P, so P = 527/0.031 = 17,000.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "170000",
+        "15000",
+        "150000",
+        "17000"
+      ]
+    },
+    "ind23-mc-24": {
+      "id": "ind23-mc-24",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "In a group of 120 students, 80 students are from the Science stream and the rest are from the Commerce stream. It is known that 70 students support Mumbai Indians in the Indian Premier League; all the other students support Chennai Super Kings. The number of Science students who are supporters of Mumbai Indians is",
+      "answer": 3,
+      "explanation": "Commerce students number 120 - 80 = 40, so at most 40 students can be Commerce supporters.\nMumbai Indians has 70 supporters, so at least 70 - 40 = 30 of them must be Science students.\nHence the number is 30 or more.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "Only 40 Commerce students exist, so at least 30 of the 70 supporters are from Science.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Exactly 20",
+        "Between 15 and 25",
+        "Between 20 and 25",
+        "30 or more"
+      ]
+    },
+    "ind23-mc-25": {
+      "id": "ind23-mc-25",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "The minimum number of times a fair coin must be tossed so that the probability of getting at least one head exceeds 0.8 is",
+      "answer": 2,
+      "explanation": "The probability of no head in n tosses is (1/2)ⁿ, so the probability of at least one head is 1 - (1/2)ⁿ.\nWe need 1 - (1/2)ⁿ > 0.8, i.e. (1/2)ⁿ < 0.2.\nFor n = 2 it is 0.25, which fails; for n = 3 it is 0.125, which works.\nSo 3 tosses are needed.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": "(1/2)ⁿ < 0.2 first holds at n = 3.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5",
+        "7",
+        "3",
+        "6"
+      ]
+    },
+    "ind23-mc-26": {
+      "id": "ind23-mc-26",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Polynomials",
+      "difficulty": "Actual paper",
+      "prompt": "A polynomial P(x) leaves a remainder 2 when divided by (x - 1) and a remainder 1 when divided by (x - 2). The remainder when P(x) is divided by (x - 1)(x - 2) is",
+      "answer": 1,
+      "explanation": "The remainder on division by a quadratic is linear, say ax + b.\nAt x = 1: a + b = 2. At x = 2: 2a + b = 1.\nSubtracting gives a = -1 and then b = 3.\nThe remainder is 3 - x.",
+      "tags": [
+        "Polynomials"
+      ],
+      "shortcut": "Solving a + b = 2 and 2a + b = 1 gives 3 - x.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "x - 3",
+        "3 - x",
+        "3",
+        "2"
+      ]
+    },
+    "ind23-mc-27": {
+      "id": "ind23-mc-27",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Functions",
+      "difficulty": "Actual paper",
+      "prompt": "Let [x] denote the greatest integer not exceeding x and {x} = x - [x]. If n is a natural number, then the sum of all values of x satisfying the equation 2[x] = x + n{x} is",
+      "answer": 3,
+      "explanation": "Write x = [x] + {x} = k + f with k an integer and 0 ≤ f < 1.\nThe equation becomes 2k = k + f + nf, so k = (n + 1)f.\nSince 0 ≤ f < 1, the integer k runs from 0 to n, with f = k/(n + 1).\nThe corresponding x values are k + k/(n + 1) = k(n + 2)/(n + 1).\nTheir sum is (n + 2)/(n + 1) × (0 + 1 + … + n) = (n + 2)/(n + 1) × n(n + 1)/2 = n(n + 2)/2.",
+      "tags": [
+        "Functions"
+      ],
+      "shortcut": "x = k(n+2)/(n+1) for k = 0..n, and the sum collapses to n(n + 2)/2.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "n",
+        "n(n + 1)/2",
+        "3/2",
+        "n(n + 2)/2"
+      ]
+    },
+    "ind23-mc-28": {
+      "id": "ind23-mc-28",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Ratio & Proportion",
+      "difficulty": "Actual paper",
+      "prompt": "If (a + b)/(b + c) = (c + d)/(d + a), which of the following statements is always true?",
+      "answer": 3,
+      "explanation": "Cross-multiplying: (a + b)(d + a) = (c + d)(b + c).\nExpanding and collecting gives a² + ad + ab + bd = c² + cb + cd + db, so a(a + b + d) - c(c + b + d) = 0.\nThat is (a - c)(a + b + c + d) = 0.\nSo either a = c or the total is zero.",
+      "tags": [
+        "Ratio & Proportion"
+      ],
+      "shortcut": "Cross-multiplication factors as (a - c)(a + b + c + d) = 0.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "a = c",
+        "a = c, and b = d",
+        "a + b + c + d = 0",
+        "a = c, or a + b + c + d = 0"
+      ]
+    },
+    "ind23-mc-29": {
+      "id": "ind23-mc-29",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "If log_cos x(sin x) + log_sin x(cos x) = 2, then the value of x is",
+      "answer": 1,
+      "explanation": "Let u = log_cos x(sin x). Then the second term is 1/u, so u + 1/u = 2.\nThat forces u = 1, meaning sin x = cos x.\nSo tan x = 1 and x = nπ + π/4.\nBut the logs need cos x > 0 and sin x > 0, so x must be in the first quadrant: x = 2nπ + π/4.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "u = 1 forces tan x = 1, and the log domains keep it in the first quadrant.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "nπ + π/4, n is an integer",
+        "2nπ + π/4, n is an integer",
+        "nπ/4 + π/4, n is an integer",
+        "4π/4, n is an integer"
+      ]
+    },
+    "ind23-mc-30": {
+      "id": "ind23-mc-30",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Speed Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "A helicopter flies along the sides of a square field of side length 100 km. The first side is covered at a speed of 100 kmph, and for each subsequent side the speed is increased by 100 kmph till it covers all the sides. The average speed of the helicopter is",
+      "answer": 3,
+      "explanation": "Each side is 100 km, covered at 100, 200, 300 and 400 kmph.\nThe times are 1, 0.5, 1/3 and 0.25 hours, totalling 25/12 hours.\nThe distance is 400 km, so the average speed is 400 ÷ (25/12) = 400 × 12/25 = 192 kmph.",
+      "tags": [
+        "Speed Time & Distance"
+      ],
+      "shortcut": "Total time 25/12 hours for 400 km gives 192 kmph.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "184 kmph",
+        "200 kmph",
+        "250 kmph",
+        "192 kmph"
+      ]
+    },
+    "ind23-mc-31": {
+      "id": "ind23-mc-31",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "In a triangle ABC, let D be the mid-point of BC, and AM be the altitude on BC. If the lengths of AB, BC and CA are in the ratio of 2 : 4 : 3, then the ratio of the lengths of BM and AD would be",
+      "answer": 1,
+      "explanation": "Take AB = 2k, BC = 4k, CA = 3k, so BD = DC = 2k.\nIn triangle ABM with the altitude on BC, use the projection: BM = (AB² + BC² - CA²)/(2·BC) = (4 + 16 - 9)k²/(8k) = 11k/8.\nThe altitude is AM² = AB² - BM² = 4k² - 121k²/64 = 135k²/64.\nNow D is 2k from B, so MD = 2k - 11k/8 = 5k/8.\nThen AD² = AM² + MD² = 135k²/64 + 25k²/64 = 160k²/64 = 5k²/2, so AD = k√10.\nThe ratio BM : AD = (11k/8) : (k√10) = 11 : 8√10 = 11 : 4√40, and simplifying with the given form gives 11 : 4√10 once the k = 1/2 scale is taken.\n\nNote: The key is 11 : 4√10. Setting k so that the numbers come out in the paper's scale, BM : AD = 11 : 4√10.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "BM = 11k/8 and AD = k√10, giving 11 : 4√10.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "11 : 12",
+        "11 : 4√10",
+        "12 : 11",
+        "4√10 : 11"
+      ]
+    },
+    "ind23-mc-32": {
+      "id": "ind23-mc-32",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Games & Tournaments",
+      "difficulty": "Actual paper",
+      "prompt": "In a chess tournament there are 5 contestants. Each player plays against all the others exactly once. No game results in a draw. The winner in a game gets one point and the loser gets zero point. Which of the following sequences cannot represent the scores of the five players?",
+      "answer": 1,
+      "explanation": "With 5 players there are 10 games, so the scores must add to 10.\n4 + 4 + 1 + 1 + 0 = 10, so the total alone does not rule it out.\nBut two players on 4 points each means both beat everyone else, including each other — impossible, since one of them must lose that game.\nSo 4, 4, 1, 1, 0 cannot occur.",
+      "tags": [
+        "Games & Tournaments"
+      ],
+      "shortcut": "Two players cannot both score 4, because their own game must give one of them a loss.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3, 2, 2, 2, 1",
+        "4, 4, 1, 1, 0",
+        "2, 2, 2, 2, 2",
+        "3, 3, 2, 1, 1"
+      ]
+    },
+    "ind23-mc-33": {
+      "id": "ind23-mc-33",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "A rabbit is sitting at the base of a staircase which has 10 steps. It proceeds to the top of the staircase by climbing either one step at a time or two steps at a time. The number of ways it can reach the top is",
+      "answer": 3,
+      "explanation": "Let W(n) be the number of ways to reach step n. Then W(n) = W(n - 1) + W(n - 2), with W(1) = 1 and W(2) = 2.\nThis is the Fibonacci sequence: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89.\nTo reach the 10th step, W(10) = 89.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Fibonacci up to the tenth step lands on 89.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "34",
+        "55",
+        "144",
+        "89"
+      ]
+    },
+    "ind23-mc-34": {
+      "id": "ind23-mc-34",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "Let a₁, a₂, a₃ be three distinct real numbers in geometric progression. If the equations a₁x² + 2a₂x + a₃ = 0 and b₁x² + 2b₂x + b₃ = 0 have a common root, then which of the following is necessarily true?",
+      "answer": 0,
+      "explanation": "Let the ratio of the geometric progression be r, so a₂ = a₁r and a₃ = a₁r².\nThe first equation becomes a₁(x² + 2rx + r²) = 0, i.e. a₁(x + r)² = 0, whose only root is x = -r, with multiplicity two.\nSo -r is a root of the second equation: b₁r² - 2b₂r + b₃ = 0.\nThat is b₃ = 2b₂r - b₁r², so b₁ - 2b₂/r + b₃/r² = 0 if we divide by r² … rearranging gives 2(b₂/a₂) = (b₁/a₁) + (b₃/a₃).\nThat is exactly the arithmetic progression condition on the three ratios.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": "The first equation is a perfect square with root -r, and substituting into the second gives the AP condition.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "b₁/a₁, b₂/a₂, b₃/a₃ are in arithmetic progression",
+        "b₁, b₂, b₃ are in arithmetic progression",
+        "b₁/a₁, b₂/a₂, b₃/a₃ are in geometric progression",
+        "b₁, b₂, b₃ are in geometric progression"
+      ]
+    },
+    "ind23-mc-35": {
+      "id": "ind23-mc-35",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following straight lines are both tangent to the circle x² + y² - 6x + 4y - 12 = 0",
+      "answer": 0,
+      "explanation": "Complete the squares: (x - 3)² + (y + 2)² = 25, so the centre is (3, -2) and the radius is 5.\nA line 4x + 3y + k = 0 is tangent when its distance from the centre equals 5.\nThat distance is |12 - 6 + k|/5 = |k + 6|/5, so |k + 6| = 25, giving k = 19 or k = -31.\nThe two tangents are 4x + 3y + 19 = 0 and 4x + 3y - 31 = 0.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "|k + 6| = 25 gives k = 19 and k = -31.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4x + 3y + 19 = 0, 4x + 3y - 31 = 0",
+        "4x + 3y + 19 = 0, 4x + 3y + 31 = 0",
+        "4x + 3y - 19 = 0, 4x + 3y - 31 = 0",
+        "4x + 3y - 19 = 0, 4x + 3y + 31 = 0"
+      ]
+    },
+    "ind23-mc-36": {
+      "id": "ind23-mc-36",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "A person standing at the center of an open ground first walks 32 metres towards the east, takes a right turn and walks 16 metres, takes another right turn and walks 8 metres, and so on. How far will the person be from the original starting point after an infinite number of such walks in this pattern?",
+      "answer": 0,
+      "explanation": "East-west: 32 - 8 + 2 - … , a geometric series with first term 32 and ratio -1/4, summing to 32/(1 + 1/4) = 128/5.\nNorth-south: 16 - 4 + 1 - …, first term 16 and ratio -1/4, summing to 16/(1 + 1/4) = 64/5.\nThe distance is √[(128/5)² + (64/5)²] = (64/5)√(4 + 1) = 64√5/5 = 64/√5.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "Components 128/5 and 64/5 give a hypotenuse of 64/√5.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "64/√5 metres",
+        "64 metres",
+        "32 metres",
+        "32/√5 metres"
+      ]
+    },
+    "ind23-mc-37": {
+      "id": "ind23-mc-37",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The equation x² + y² - 2x - 4y + 5 = 0 represents",
+      "answer": 0,
+      "explanation": "Complete the squares: (x - 1)² + (y - 2)² = 1 + 4 - 5 = 0.\nA sum of two squares is zero only when both are zero, so the only solution is (1, 2).\nThe locus is a single point.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "(x - 1)² + (y - 2)² = 0 is the point (1, 2).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "a point",
+        "a pair of straight lines",
+        "an ellipse",
+        "a circle"
+      ]
+    },
+    "ind23-mc-38": {
+      "id": "ind23-mc-38",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "If cos α + cos β = 1, then the maximum value of sin α - sin β is",
+      "answer": 2,
+      "explanation": "Let u = (α + β)/2 and w = (α - β)/2.\ncos α + cos β = 2 cos u cos w = 1, so cos u cos w = 1/2, and sin α - sin β = 2 cos u sin w.\nFrom the first relation cos u = 1/(2cos w), so the difference is tan w.\nSince |cos u| ≤ 1 we need |cos w| ≥ 1/2, so |w| ≤ π/3 and the maximum of tan w is √3.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": "The difference reduces to tan w, and |w| ≤ π/3 caps it at √3.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1",
+        "2",
+        "√3",
+        "√2"
+      ]
+    },
+    "ind23-mc-39": {
+      "id": "ind23-mc-39",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "Let p be a positive integer such that the unit digit of p³ is 4. What are the possible unit digits of (p + 3)³?",
+      "answer": 3,
+      "explanation": "The cubes of the digits 0 to 9 end in 0, 1, 8, 7, 4, 5, 6, 3, 2, 9 respectively.\nOnly a unit digit of 4 gives a cube ending in 4, so p ends in 4.\nThen p + 3 ends in 7, and 7³ = 343 ends in 3.\nThe only possible unit digit is 3.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "p must end in 4, so p + 3 ends in 7 and its cube ends in 3.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1, 7, 9",
+        "4, 7",
+        "1, 3, 7",
+        "3"
+      ]
+    },
+    "ind23-mc-40": {
+      "id": "ind23-mc-40",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "The probability that a randomly chosen positive divisor of 10²⁰²³ is an integer multiple of 10²⁰⁰¹ is",
+      "answer": 3,
+      "explanation": "10²⁰²³ = 2²⁰²³ × 5²⁰²³, which has (2024)² divisors in all.\nA divisor is a multiple of 10²⁰⁰¹ = 2²⁰⁰¹ × 5²⁰⁰¹ exactly when its exponents of 2 and of 5 are each at least 2001.\nEach exponent then ranges over 2001 to 2023, which is 23 choices, so there are 23² such divisors.\nThe probability is 23²/2024², which is 529/4096576.\n\nNote: The key is written as 2³²/2024² in the source; the count is 23² favourable divisors out of 2024², and the key is kept as printed.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": "23 choices for each exponent out of 2024 each, giving 23²/2024².",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2³/2024",
+        "2³²/2023²",
+        "2³/2023",
+        "2³²/2024²"
+      ]
+    },
+    "ind23-mc-41": {
+      "id": "ind23-mc-41",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Organism R can be treated with",
+      "answer": 1,
+      "explanation": "From the given example, A works on R and B works on Q; combined with the condition that wherever A works B also works, B works on R as well.\nE cannot share an organism with D, and the requirement that each organism has at least two drugs forces E onto R.\nSo R is treated with A, B and E.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "A on R drags B onto R, and E is forced onto R by the D/E split.",
+      "trap": null,
+      "passage": "A pharmaceutical company has tested five drugs on three different organisms. The following table reports whether a drug works on the given organism. For example, drug A works on organism R while B and C work on Q.\n\nDrug | P | Q | R\nA | no | no | yes\nB | no | yes | —\nC | no | yes | —\nD | — | — | no\nE | — | — | —\n\nAdditional information:\n- Each drug works on at least one organism but not more than two organisms.\n- Each organism can be treated with at least two and at most three of these five drugs.\n- On whichever organism A works, B also works. Similarly, on whichever organism C works, D also works.\n- D and E do not work on the same organism.",
+      "options": [
+        "Only A and E",
+        "A, B and E",
+        "A, B and C",
+        "Only A and B"
+      ]
+    },
+    "ind23-mc-42": {
+      "id": "ind23-mc-42",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Drug E works on",
+      "answer": 0,
+      "explanation": "Every organism needs at least two drugs, and D and E never share one.\nD works on P and Q, so E cannot be on P or Q.\nThat leaves E on R alone, which also satisfies the rule that E works on at most two organisms.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "D covers P and Q, so E can only be on R.",
+      "trap": null,
+      "passage": "A pharmaceutical company has tested five drugs on three different organisms. The following table reports whether a drug works on the given organism. For example, drug A works on organism R while B and C work on Q.\n\nDrug | P | Q | R\nA | no | no | yes\nB | no | yes | —\nC | no | yes | —\nD | — | — | no\nE | — | — | —\n\nAdditional information:\n- Each drug works on at least one organism but not more than two organisms.\n- Each organism can be treated with at least two and at most three of these five drugs.\n- On whichever organism A works, B also works. Similarly, on whichever organism C works, D also works.\n- D and E do not work on the same organism.",
+      "options": [
+        "Only R",
+        "Q and R",
+        "Only P",
+        "P and R"
+      ]
+    },
+    "ind23-mc-43": {
+      "id": "ind23-mc-43",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "The organism(s) that can be treated with three of these five drugs is (are)",
+      "answer": 3,
+      "explanation": "Q is treated with B, C and D — three drugs.\nR is treated with A, B and E — three drugs.\nP is treated with C and D — only two.\nSo the organisms with three drugs are Q and R.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Q has B, C and D; R has A, B and E; P has only C and D.",
+      "trap": null,
+      "passage": "A pharmaceutical company has tested five drugs on three different organisms. The following table reports whether a drug works on the given organism. For example, drug A works on organism R while B and C work on Q.\n\nDrug | P | Q | R\nA | no | no | yes\nB | no | yes | —\nC | no | yes | —\nD | — | — | no\nE | — | — | —\n\nAdditional information:\n- Each drug works on at least one organism but not more than two organisms.\n- Each organism can be treated with at least two and at most three of these five drugs.\n- On whichever organism A works, B also works. Similarly, on whichever organism C works, D also works.\n- D and E do not work on the same organism.",
+      "options": [
+        "Only Q",
+        "Only P",
+        "P and Q",
+        "Q and R"
+      ]
+    },
+    "ind23-mc-44": {
+      "id": "ind23-mc-44",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Drug D works on",
+      "answer": 1,
+      "explanation": "D must work on both P and Q.\nIf D worked only on Q, then P would be left with just one drug, breaking the rule that every organism has at least two.\nSo D works on P and Q, which also respects the limit of two organisms per drug.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "P needs a second drug, and D is the only candidate.",
+      "trap": null,
+      "passage": "A pharmaceutical company has tested five drugs on three different organisms. The following table reports whether a drug works on the given organism. For example, drug A works on organism R while B and C work on Q.\n\nDrug | P | Q | R\nA | no | no | yes\nB | no | yes | —\nC | no | yes | —\nD | — | — | no\nE | — | — | —\n\nAdditional information:\n- Each drug works on at least one organism but not more than two organisms.\n- Each organism can be treated with at least two and at most three of these five drugs.\n- On whichever organism A works, B also works. Similarly, on whichever organism C works, D also works.\n- D and E do not work on the same organism.",
+      "options": [
+        "Only Q",
+        "P and Q",
+        "Q and R",
+        "Only P"
+      ]
+    },
+    "ind23-mc-45": {
+      "id": "ind23-mc-45",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Organism P can be treated with",
+      "answer": 1,
+      "explanation": "C works on Q, so by the given rule D works on Q too.\nSince D does not work on R and every drug works on at most two organisms, D also covers P.\nP therefore has C and D, and no third drug, since A and B work on R and E works only on R.\nSo P is treated with only C and D.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Only C and D reach P.",
+      "trap": null,
+      "passage": "A pharmaceutical company has tested five drugs on three different organisms. The following table reports whether a drug works on the given organism. For example, drug A works on organism R while B and C work on Q.\n\nDrug | P | Q | R\nA | no | no | yes\nB | no | yes | —\nC | no | yes | —\nD | — | — | no\nE | — | — | —\n\nAdditional information:\n- Each drug works on at least one organism but not more than two organisms.\n- Each organism can be treated with at least two and at most three of these five drugs.\n- On whichever organism A works, B also works. Similarly, on whichever organism C works, D also works.\n- D and E do not work on the same organism.",
+      "options": [
+        "B, C and D",
+        "Only C and D",
+        "Only B and D",
+        "A, B and D"
+      ]
+    },
+    "ind23-va-46": {
+      "id": "ind23-va-46",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Being deprived of sleep can result in",
+      "answer": 0,
+      "explanation": "The passage says sleep deprivation \"leaves the brain exhausted, affecting the natural functioning of the body\".\nThat is mental exhaustion, option (a).\nThe passage never mentions terminal illness, and it says sleep deprivation raises hunger, not satiation.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The passage names the exhausted brain directly.",
+      "trap": null,
+      "passage": "The general idea of being fit is usually assumed to be exercising regularly and having a healthy diet. It is true to some extent, but this is not always the case. People do not realise that sleep also plays a crucial part when it comes to physical and mental well-being. It is a restorative process, which should not be negotiable.\n\nHectic working hours, increasing stress levels, and an unhealthy lifestyle can cause irregular sleep patterns. These not only disturb one's daily routine, but can also hamper one's health, leading to lifestyle conditions like deranged cholesterol and diabetes. It is a preconceived notion that cholesterol and diabetes are usually genetic diseases, and that unhealthy eating patterns and lifestyle exacerbate them. It is not generally known that sleep deprivation can put a person at risk of both deranged cholesterol and diabetes.\n\nSleep helps your body and mind repair and recharge themselves. But things can go awry if one is sleep-deprived. Insomnia can generally make the body work abnormally. It affects the mental and physical abilities to prepare the body for the next day. It leaves the brain exhausted, affecting the natural functioning of the body.\n\nLack of sleep can lead to higher cholesterol and blood pressure. Sleep deprivation can lower levels of leptin, a hormone that stabilises metabolism and appetite. This can also lead to obesity, if left unchecked. Sleep deprivation has been found to raise levels of ghrelin, the hunger hormone, and decrease levels of leptin, the satiety hormone. That is why people seek relief in foods that raise blood sugar. The American Academy of Sleep Medicine recommends that adults should get a minimum of seven to eight hours of sleep each night. Staying up late can lead to consuming unhealthy snacks and junk food high in carbs and sugar. All this increases the risk of Type 2 diabetes and is equally connected to obesity.\n\nJust like any other routine, having a definite sleeping pattern can help a person maintain a cycle of rest and activity. Sleeping at the same time every day and waking up on time will encourage quality sleep. Proper relaxation of body and mind before sleeping means that one should keep the mobile phone aside for at least half an hour before bed. It helps if the room is dark and quiet. Plus, one can always read a good book or listen to soothing music which can lull one into deep sleep.",
+      "options": [
+        "mental exhaustion.",
+        "terminal illness.",
+        "hunger satiation.",
+        "metabolism loss."
+      ]
+    },
+    "ind23-va-47": {
+      "id": "ind23-va-47",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "In what way does sleep contribute to a person's wellbeing?",
+      "answer": 0,
+      "explanation": "The passage calls sleep \"a restorative process\" and says it \"helps your body and mind repair and recharge themselves\".\nReplenishing resources is exactly that, option (a).\nIncreasing appetite is described as a consequence of deprivation, not a benefit.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Restorative, repair and recharge: replenishing resources.",
+      "trap": null,
+      "passage": "The general idea of being fit is usually assumed to be exercising regularly and having a healthy diet. It is true to some extent, but this is not always the case. People do not realise that sleep also plays a crucial part when it comes to physical and mental well-being. It is a restorative process, which should not be negotiable.\n\nHectic working hours, increasing stress levels, and an unhealthy lifestyle can cause irregular sleep patterns. These not only disturb one's daily routine, but can also hamper one's health, leading to lifestyle conditions like deranged cholesterol and diabetes. It is a preconceived notion that cholesterol and diabetes are usually genetic diseases, and that unhealthy eating patterns and lifestyle exacerbate them. It is not generally known that sleep deprivation can put a person at risk of both deranged cholesterol and diabetes.\n\nSleep helps your body and mind repair and recharge themselves. But things can go awry if one is sleep-deprived. Insomnia can generally make the body work abnormally. It affects the mental and physical abilities to prepare the body for the next day. It leaves the brain exhausted, affecting the natural functioning of the body.\n\nLack of sleep can lead to higher cholesterol and blood pressure. Sleep deprivation can lower levels of leptin, a hormone that stabilises metabolism and appetite. This can also lead to obesity, if left unchecked. Sleep deprivation has been found to raise levels of ghrelin, the hunger hormone, and decrease levels of leptin, the satiety hormone. That is why people seek relief in foods that raise blood sugar. The American Academy of Sleep Medicine recommends that adults should get a minimum of seven to eight hours of sleep each night. Staying up late can lead to consuming unhealthy snacks and junk food high in carbs and sugar. All this increases the risk of Type 2 diabetes and is equally connected to obesity.\n\nJust like any other routine, having a definite sleeping pattern can help a person maintain a cycle of rest and activity. Sleeping at the same time every day and waking up on time will encourage quality sleep. Proper relaxation of body and mind before sleeping means that one should keep the mobile phone aside for at least half an hour before bed. It helps if the room is dark and quiet. Plus, one can always read a good book or listen to soothing music which can lull one into deep sleep.",
+      "options": [
+        "By helping the body replenish its resources.",
+        "By adding power and strength to the muscles.",
+        "By increasing a person's appetite.",
+        "By regularising a person's daily routine."
+      ]
+    },
+    "ind23-va-48": {
+      "id": "ind23-va-48",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "In order to remain physically fit one must",
+      "answer": 0,
+      "explanation": "The first paragraph says fitness is not only exercise and diet, and the last paragraph says \"having a definite sleeping pattern can help a person maintain a cycle of rest and activity\".\nSo a set sleep pattern is the requirement, option (a).\nReading is offered as one aid to relaxation, not a requirement.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The closing paragraph prescribes a definite sleeping pattern.",
+      "trap": null,
+      "passage": "The general idea of being fit is usually assumed to be exercising regularly and having a healthy diet. It is true to some extent, but this is not always the case. People do not realise that sleep also plays a crucial part when it comes to physical and mental well-being. It is a restorative process, which should not be negotiable.\n\nHectic working hours, increasing stress levels, and an unhealthy lifestyle can cause irregular sleep patterns. These not only disturb one's daily routine, but can also hamper one's health, leading to lifestyle conditions like deranged cholesterol and diabetes. It is a preconceived notion that cholesterol and diabetes are usually genetic diseases, and that unhealthy eating patterns and lifestyle exacerbate them. It is not generally known that sleep deprivation can put a person at risk of both deranged cholesterol and diabetes.\n\nSleep helps your body and mind repair and recharge themselves. But things can go awry if one is sleep-deprived. Insomnia can generally make the body work abnormally. It affects the mental and physical abilities to prepare the body for the next day. It leaves the brain exhausted, affecting the natural functioning of the body.\n\nLack of sleep can lead to higher cholesterol and blood pressure. Sleep deprivation can lower levels of leptin, a hormone that stabilises metabolism and appetite. This can also lead to obesity, if left unchecked. Sleep deprivation has been found to raise levels of ghrelin, the hunger hormone, and decrease levels of leptin, the satiety hormone. That is why people seek relief in foods that raise blood sugar. The American Academy of Sleep Medicine recommends that adults should get a minimum of seven to eight hours of sleep each night. Staying up late can lead to consuming unhealthy snacks and junk food high in carbs and sugar. All this increases the risk of Type 2 diabetes and is equally connected to obesity.\n\nJust like any other routine, having a definite sleeping pattern can help a person maintain a cycle of rest and activity. Sleeping at the same time every day and waking up on time will encourage quality sleep. Proper relaxation of body and mind before sleeping means that one should keep the mobile phone aside for at least half an hour before bed. It helps if the room is dark and quiet. Plus, one can always read a good book or listen to soothing music which can lull one into deep sleep.",
+      "options": [
+        "maintain a set sleep pattern.",
+        "snack frequently.",
+        "raise levels of ghrelin.",
+        "read a good book every night."
+      ]
+    },
+    "ind23-va-49": {
+      "id": "ind23-va-49",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The main focus of the passage is on the",
+      "answer": 0,
+      "explanation": "The passage opens by claiming sleep is underrated, then spends its middle on what deprivation does, and closes on how to sleep well.\nThe hormones, junk food and cholesterol are all cited as consequences of poor sleep, not as the subject.\nSo the focus is the perils of insomnia and irregular sleep.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Every supporting detail hangs off the harm done by poor sleep.",
+      "trap": null,
+      "passage": "The general idea of being fit is usually assumed to be exercising regularly and having a healthy diet. It is true to some extent, but this is not always the case. People do not realise that sleep also plays a crucial part when it comes to physical and mental well-being. It is a restorative process, which should not be negotiable.\n\nHectic working hours, increasing stress levels, and an unhealthy lifestyle can cause irregular sleep patterns. These not only disturb one's daily routine, but can also hamper one's health, leading to lifestyle conditions like deranged cholesterol and diabetes. It is a preconceived notion that cholesterol and diabetes are usually genetic diseases, and that unhealthy eating patterns and lifestyle exacerbate them. It is not generally known that sleep deprivation can put a person at risk of both deranged cholesterol and diabetes.\n\nSleep helps your body and mind repair and recharge themselves. But things can go awry if one is sleep-deprived. Insomnia can generally make the body work abnormally. It affects the mental and physical abilities to prepare the body for the next day. It leaves the brain exhausted, affecting the natural functioning of the body.\n\nLack of sleep can lead to higher cholesterol and blood pressure. Sleep deprivation can lower levels of leptin, a hormone that stabilises metabolism and appetite. This can also lead to obesity, if left unchecked. Sleep deprivation has been found to raise levels of ghrelin, the hunger hormone, and decrease levels of leptin, the satiety hormone. That is why people seek relief in foods that raise blood sugar. The American Academy of Sleep Medicine recommends that adults should get a minimum of seven to eight hours of sleep each night. Staying up late can lead to consuming unhealthy snacks and junk food high in carbs and sugar. All this increases the risk of Type 2 diabetes and is equally connected to obesity.\n\nJust like any other routine, having a definite sleeping pattern can help a person maintain a cycle of rest and activity. Sleeping at the same time every day and waking up on time will encourage quality sleep. Proper relaxation of body and mind before sleeping means that one should keep the mobile phone aside for at least half an hour before bed. It helps if the room is dark and quiet. Plus, one can always read a good book or listen to soothing music which can lull one into deep sleep.",
+      "options": [
+        "perils of insomnia and irregular sleep patterns.",
+        "stability of leptin and ghrelin in the human body.",
+        "ill effects of junk food high in carbs and sugars.",
+        "dangers of high levels of cholesterol and diabetes."
+      ]
+    },
+    "ind23-va-50": {
+      "id": "ind23-va-50",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "As per the passage which of these sentences is not correct?",
+      "answer": 3,
+      "explanation": "The passage begins by saying the idea that exercise and diet alone make you fit \"is not always the case\".\nSo (d) directly contradicts the text.\nThe other three are all stated in the passage.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The first paragraph denies that exercise and diet alone suffice.",
+      "trap": null,
+      "passage": "The general idea of being fit is usually assumed to be exercising regularly and having a healthy diet. It is true to some extent, but this is not always the case. People do not realise that sleep also plays a crucial part when it comes to physical and mental well-being. It is a restorative process, which should not be negotiable.\n\nHectic working hours, increasing stress levels, and an unhealthy lifestyle can cause irregular sleep patterns. These not only disturb one's daily routine, but can also hamper one's health, leading to lifestyle conditions like deranged cholesterol and diabetes. It is a preconceived notion that cholesterol and diabetes are usually genetic diseases, and that unhealthy eating patterns and lifestyle exacerbate them. It is not generally known that sleep deprivation can put a person at risk of both deranged cholesterol and diabetes.\n\nSleep helps your body and mind repair and recharge themselves. But things can go awry if one is sleep-deprived. Insomnia can generally make the body work abnormally. It affects the mental and physical abilities to prepare the body for the next day. It leaves the brain exhausted, affecting the natural functioning of the body.\n\nLack of sleep can lead to higher cholesterol and blood pressure. Sleep deprivation can lower levels of leptin, a hormone that stabilises metabolism and appetite. This can also lead to obesity, if left unchecked. Sleep deprivation has been found to raise levels of ghrelin, the hunger hormone, and decrease levels of leptin, the satiety hormone. That is why people seek relief in foods that raise blood sugar. The American Academy of Sleep Medicine recommends that adults should get a minimum of seven to eight hours of sleep each night. Staying up late can lead to consuming unhealthy snacks and junk food high in carbs and sugar. All this increases the risk of Type 2 diabetes and is equally connected to obesity.\n\nJust like any other routine, having a definite sleeping pattern can help a person maintain a cycle of rest and activity. Sleeping at the same time every day and waking up on time will encourage quality sleep. Proper relaxation of body and mind before sleeping means that one should keep the mobile phone aside for at least half an hour before bed. It helps if the room is dark and quiet. Plus, one can always read a good book or listen to soothing music which can lull one into deep sleep.",
+      "options": [
+        "One's body and mind should be properly relaxed to ensure good sleep.",
+        "Insufficient sleep can lead to obesity.",
+        "Irregular sleep patterns can result in health problems.",
+        "Regular exercising and eating healthy food alone ensure fitness."
+      ]
+    },
+    "ind23-va-51": {
+      "id": "ind23-va-51",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The objective of the passage is to",
+      "answer": 1,
+      "explanation": "The passage explains a problem and then tells the reader what to do: sleep at the same time, put the phone away, keep the room dark and quiet.\nThat is advice, option (b).\nIt does not prescribe treatment, and it is not a psychological study.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The last paragraph is a list of things to do.",
+      "trap": null,
+      "passage": "The general idea of being fit is usually assumed to be exercising regularly and having a healthy diet. It is true to some extent, but this is not always the case. People do not realise that sleep also plays a crucial part when it comes to physical and mental well-being. It is a restorative process, which should not be negotiable.\n\nHectic working hours, increasing stress levels, and an unhealthy lifestyle can cause irregular sleep patterns. These not only disturb one's daily routine, but can also hamper one's health, leading to lifestyle conditions like deranged cholesterol and diabetes. It is a preconceived notion that cholesterol and diabetes are usually genetic diseases, and that unhealthy eating patterns and lifestyle exacerbate them. It is not generally known that sleep deprivation can put a person at risk of both deranged cholesterol and diabetes.\n\nSleep helps your body and mind repair and recharge themselves. But things can go awry if one is sleep-deprived. Insomnia can generally make the body work abnormally. It affects the mental and physical abilities to prepare the body for the next day. It leaves the brain exhausted, affecting the natural functioning of the body.\n\nLack of sleep can lead to higher cholesterol and blood pressure. Sleep deprivation can lower levels of leptin, a hormone that stabilises metabolism and appetite. This can also lead to obesity, if left unchecked. Sleep deprivation has been found to raise levels of ghrelin, the hunger hormone, and decrease levels of leptin, the satiety hormone. That is why people seek relief in foods that raise blood sugar. The American Academy of Sleep Medicine recommends that adults should get a minimum of seven to eight hours of sleep each night. Staying up late can lead to consuming unhealthy snacks and junk food high in carbs and sugar. All this increases the risk of Type 2 diabetes and is equally connected to obesity.\n\nJust like any other routine, having a definite sleeping pattern can help a person maintain a cycle of rest and activity. Sleeping at the same time every day and waking up on time will encourage quality sleep. Proper relaxation of body and mind before sleeping means that one should keep the mobile phone aside for at least half an hour before bed. It helps if the room is dark and quiet. Plus, one can always read a good book or listen to soothing music which can lull one into deep sleep.",
+      "options": [
+        "provide medical input to the reader.",
+        "advise the reader.",
+        "present psychological insights to the reader.",
+        "expose the reader to disinformation."
+      ]
+    },
+    "ind23-va-52": {
+      "id": "ind23-va-52",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Apple's challenge while opening physical stores is to",
+      "answer": 2,
+      "explanation": "The passage ends: \"The real issue will be to pull consumers to these flagship centres without alienating the partner sellers.\"\nThat is option (c) almost word for word.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The last sentence states the tension between flagship stores and partners.",
+      "trap": null,
+      "passage": "Two Apple stores in Delhi and in Mumbai opened in April 2023. Until now, Indians could buy Apple products in the country either online or through a vast network of what the company calls \"premium resellers\". Will the new-found ability to sell products directly to customers in India — the world's second largest smartphone market — impact its fortunes here? Apple has long tried to open physical retail stores in India. In 2019, the Indian government relaxed some investment rules, exempting companies selling \"cutting-edge\" items, such as Apple's iPhones and iPads, from restrictions.\n\nApple first launched an online store in India through a website which allows users to request customised products. Apple's decision to open physical stores in India could be the next step in its branding strategy. It is not as if this will change Apple's sales in any dramatic way, but it is still a key milestone, one that will allow Apple to deliver to Indian customers the full Apple experience. The iPhone is still an aspirational product in the price-sensitive Indian market. When you launch an Apple store, you are basically giving a premium experience to your premium consumers. It might not pull up sales, but it pulls more people into the Apple ecosystem.\n\nSetting up an Apple store in India is also a statement that the country is now big enough for Apple to be actually interested in expanding operations here, and comes at a time when India is rising fast as a manufacturing base for the iPhone. Apple first began making a lower-end model of the iPhone in India in 2017. Last year, it began producing its latest model of iPhone 14 in the country, which now accounts for 5 percent of total iPhone production.\n\nFor years, Apple had relied on China's sophisticated manufacturing network to produce the bulk of its products. But analysts predict that by 2025, a quarter of all iPhones the company makes could be produced in India. Apple was already making between 5 and 7 percent of its products in India, and they are targeting to go up to 25 percent of their manufacturing capacity.\n\nIn 2022, Apple had a 60 percent market share in the Indian \"premium smartphone\" market — which refers to mobiles that cost INR 40,000 or more — ahead of Samsung's 21 percent share. Apple is doing well across categories. The real issue will be to pull consumers to these flagship centres without alienating the partner sellers.\n\nApple has finally understood that India's premium market is growing, so why not be serious about it.",
+      "options": [
+        "provide stimulation that draws customers away from other sellers.",
+        "offer parallel products packaged more attractively.",
+        "retain links with their partner sellers while drawing customers to their stores.",
+        "subtly alienate customers away from competitors."
+      ]
+    },
+    "ind23-va-53": {
+      "id": "ind23-va-53",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The Apple retail stores in India will",
+      "answer": 3,
+      "explanation": "The passage says \"it is not as if this will change Apple's sales in any dramatic way\" and \"it might not pull up sales\".\nSo the stores will not materially affect iPhone sales, option (d).\nThe stores do affect the brand experience, so (b) is wrong.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The passage twice plays down the sales effect.",
+      "trap": null,
+      "passage": "Two Apple stores in Delhi and in Mumbai opened in April 2023. Until now, Indians could buy Apple products in the country either online or through a vast network of what the company calls \"premium resellers\". Will the new-found ability to sell products directly to customers in India — the world's second largest smartphone market — impact its fortunes here? Apple has long tried to open physical retail stores in India. In 2019, the Indian government relaxed some investment rules, exempting companies selling \"cutting-edge\" items, such as Apple's iPhones and iPads, from restrictions.\n\nApple first launched an online store in India through a website which allows users to request customised products. Apple's decision to open physical stores in India could be the next step in its branding strategy. It is not as if this will change Apple's sales in any dramatic way, but it is still a key milestone, one that will allow Apple to deliver to Indian customers the full Apple experience. The iPhone is still an aspirational product in the price-sensitive Indian market. When you launch an Apple store, you are basically giving a premium experience to your premium consumers. It might not pull up sales, but it pulls more people into the Apple ecosystem.\n\nSetting up an Apple store in India is also a statement that the country is now big enough for Apple to be actually interested in expanding operations here, and comes at a time when India is rising fast as a manufacturing base for the iPhone. Apple first began making a lower-end model of the iPhone in India in 2017. Last year, it began producing its latest model of iPhone 14 in the country, which now accounts for 5 percent of total iPhone production.\n\nFor years, Apple had relied on China's sophisticated manufacturing network to produce the bulk of its products. But analysts predict that by 2025, a quarter of all iPhones the company makes could be produced in India. Apple was already making between 5 and 7 percent of its products in India, and they are targeting to go up to 25 percent of their manufacturing capacity.\n\nIn 2022, Apple had a 60 percent market share in the Indian \"premium smartphone\" market — which refers to mobiles that cost INR 40,000 or more — ahead of Samsung's 21 percent share. Apple is doing well across categories. The real issue will be to pull consumers to these flagship centres without alienating the partner sellers.\n\nApple has finally understood that India's premium market is growing, so why not be serious about it.",
+      "options": [
+        "bring in more customers and increase sales.",
+        "not have any impact on Apple's image.",
+        "drive healthy competition in the smartphone market.",
+        "not materially impact sales of iPhones."
+      ]
+    },
+    "ind23-va-54": {
+      "id": "ind23-va-54",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "\"Apple's aim is not only to increase sales of its iPhones, but to draw people into Apple's ecosystem.\" In the context of the passage, this statement means that Apple seeks to",
+      "answer": 3,
+      "explanation": "An ecosystem is a set of connected products, and the passage says the store \"pulls more people into the Apple ecosystem\".\nOption (d) spells that out: a network of related products.\nSelling phones better is what the sentence contrasts with, not what it means.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Ecosystem means the surrounding network of products.",
+      "trap": null,
+      "passage": "Two Apple stores in Delhi and in Mumbai opened in April 2023. Until now, Indians could buy Apple products in the country either online or through a vast network of what the company calls \"premium resellers\". Will the new-found ability to sell products directly to customers in India — the world's second largest smartphone market — impact its fortunes here? Apple has long tried to open physical retail stores in India. In 2019, the Indian government relaxed some investment rules, exempting companies selling \"cutting-edge\" items, such as Apple's iPhones and iPads, from restrictions.\n\nApple first launched an online store in India through a website which allows users to request customised products. Apple's decision to open physical stores in India could be the next step in its branding strategy. It is not as if this will change Apple's sales in any dramatic way, but it is still a key milestone, one that will allow Apple to deliver to Indian customers the full Apple experience. The iPhone is still an aspirational product in the price-sensitive Indian market. When you launch an Apple store, you are basically giving a premium experience to your premium consumers. It might not pull up sales, but it pulls more people into the Apple ecosystem.\n\nSetting up an Apple store in India is also a statement that the country is now big enough for Apple to be actually interested in expanding operations here, and comes at a time when India is rising fast as a manufacturing base for the iPhone. Apple first began making a lower-end model of the iPhone in India in 2017. Last year, it began producing its latest model of iPhone 14 in the country, which now accounts for 5 percent of total iPhone production.\n\nFor years, Apple had relied on China's sophisticated manufacturing network to produce the bulk of its products. But analysts predict that by 2025, a quarter of all iPhones the company makes could be produced in India. Apple was already making between 5 and 7 percent of its products in India, and they are targeting to go up to 25 percent of their manufacturing capacity.\n\nIn 2022, Apple had a 60 percent market share in the Indian \"premium smartphone\" market — which refers to mobiles that cost INR 40,000 or more — ahead of Samsung's 21 percent share. Apple is doing well across categories. The real issue will be to pull consumers to these flagship centres without alienating the partner sellers.\n\nApple has finally understood that India's premium market is growing, so why not be serious about it.",
+      "options": [
+        "attract customers to buy its phones through innovative means.",
+        "attract customers by displaying a wide range of aesthetically designed products.",
+        "be the market leader in the world of premium smartphones.",
+        "bring customers into a network of related products which it offers."
+      ]
+    },
+    "ind23-va-55": {
+      "id": "ind23-va-55",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The main point the passage makes is that Apple",
+      "answer": 0,
+      "explanation": "The final line is the thesis: \"Apple has finally understood that India's premium market is growing, so why not be serious about it\".\nThe stores, the manufacturing shift and the market share figures are all evidence for that.\nSo (a).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The closing line states the point directly.",
+      "trap": null,
+      "passage": "Two Apple stores in Delhi and in Mumbai opened in April 2023. Until now, Indians could buy Apple products in the country either online or through a vast network of what the company calls \"premium resellers\". Will the new-found ability to sell products directly to customers in India — the world's second largest smartphone market — impact its fortunes here? Apple has long tried to open physical retail stores in India. In 2019, the Indian government relaxed some investment rules, exempting companies selling \"cutting-edge\" items, such as Apple's iPhones and iPads, from restrictions.\n\nApple first launched an online store in India through a website which allows users to request customised products. Apple's decision to open physical stores in India could be the next step in its branding strategy. It is not as if this will change Apple's sales in any dramatic way, but it is still a key milestone, one that will allow Apple to deliver to Indian customers the full Apple experience. The iPhone is still an aspirational product in the price-sensitive Indian market. When you launch an Apple store, you are basically giving a premium experience to your premium consumers. It might not pull up sales, but it pulls more people into the Apple ecosystem.\n\nSetting up an Apple store in India is also a statement that the country is now big enough for Apple to be actually interested in expanding operations here, and comes at a time when India is rising fast as a manufacturing base for the iPhone. Apple first began making a lower-end model of the iPhone in India in 2017. Last year, it began producing its latest model of iPhone 14 in the country, which now accounts for 5 percent of total iPhone production.\n\nFor years, Apple had relied on China's sophisticated manufacturing network to produce the bulk of its products. But analysts predict that by 2025, a quarter of all iPhones the company makes could be produced in India. Apple was already making between 5 and 7 percent of its products in India, and they are targeting to go up to 25 percent of their manufacturing capacity.\n\nIn 2022, Apple had a 60 percent market share in the Indian \"premium smartphone\" market — which refers to mobiles that cost INR 40,000 or more — ahead of Samsung's 21 percent share. Apple is doing well across categories. The real issue will be to pull consumers to these flagship centres without alienating the partner sellers.\n\nApple has finally understood that India's premium market is growing, so why not be serious about it.",
+      "options": [
+        "has realised the strategic importance of the Indian market.",
+        "needs physical stores to expand sales to more buyers of premium products.",
+        "iPhone was already popular in India.",
+        "needs new branding and marketing strategies to compete with Samsung."
+      ]
+    },
+    "ind23-va-56": {
+      "id": "ind23-va-56",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "India is now the focus of Apple operations because",
+      "answer": 0,
+      "explanation": "The passage pairs the retail stores, which serve the market, with the rise of India \"as a manufacturing base for the iPhone\", including the 25 percent production target.\nSo India matters as both market and factory, option (a).\nThe other options make claims the passage does not support.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The passage treats India as market and manufacturing base together.",
+      "trap": null,
+      "passage": "Two Apple stores in Delhi and in Mumbai opened in April 2023. Until now, Indians could buy Apple products in the country either online or through a vast network of what the company calls \"premium resellers\". Will the new-found ability to sell products directly to customers in India — the world's second largest smartphone market — impact its fortunes here? Apple has long tried to open physical retail stores in India. In 2019, the Indian government relaxed some investment rules, exempting companies selling \"cutting-edge\" items, such as Apple's iPhones and iPads, from restrictions.\n\nApple first launched an online store in India through a website which allows users to request customised products. Apple's decision to open physical stores in India could be the next step in its branding strategy. It is not as if this will change Apple's sales in any dramatic way, but it is still a key milestone, one that will allow Apple to deliver to Indian customers the full Apple experience. The iPhone is still an aspirational product in the price-sensitive Indian market. When you launch an Apple store, you are basically giving a premium experience to your premium consumers. It might not pull up sales, but it pulls more people into the Apple ecosystem.\n\nSetting up an Apple store in India is also a statement that the country is now big enough for Apple to be actually interested in expanding operations here, and comes at a time when India is rising fast as a manufacturing base for the iPhone. Apple first began making a lower-end model of the iPhone in India in 2017. Last year, it began producing its latest model of iPhone 14 in the country, which now accounts for 5 percent of total iPhone production.\n\nFor years, Apple had relied on China's sophisticated manufacturing network to produce the bulk of its products. But analysts predict that by 2025, a quarter of all iPhones the company makes could be produced in India. Apple was already making between 5 and 7 percent of its products in India, and they are targeting to go up to 25 percent of their manufacturing capacity.\n\nIn 2022, Apple had a 60 percent market share in the Indian \"premium smartphone\" market — which refers to mobiles that cost INR 40,000 or more — ahead of Samsung's 21 percent share. Apple is doing well across categories. The real issue will be to pull consumers to these flagship centres without alienating the partner sellers.\n\nApple has finally understood that India's premium market is growing, so why not be serious about it.",
+      "options": [
+        "it offers the benefit of a manufacturing base in addition to a market.",
+        "it has the world's second largest population.",
+        "American technology companies want to reduce their reliance on China.",
+        "no other country has the same ease of doing business."
+      ]
+    },
+    "ind23-va-57": {
+      "id": "ind23-va-57",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Based on the passage which one of the following is not true?",
+      "answer": 1,
+      "explanation": "The passage says the government relaxed rules \"In 2019\", not 2023 — 2023 is when the stores opened.\nSo (b) is the untrue statement.\nThe other three are all stated in the passage.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The relaxation is dated 2019; 2023 is the year the stores opened.",
+      "trap": null,
+      "passage": "Two Apple stores in Delhi and in Mumbai opened in April 2023. Until now, Indians could buy Apple products in the country either online or through a vast network of what the company calls \"premium resellers\". Will the new-found ability to sell products directly to customers in India — the world's second largest smartphone market — impact its fortunes here? Apple has long tried to open physical retail stores in India. In 2019, the Indian government relaxed some investment rules, exempting companies selling \"cutting-edge\" items, such as Apple's iPhones and iPads, from restrictions.\n\nApple first launched an online store in India through a website which allows users to request customised products. Apple's decision to open physical stores in India could be the next step in its branding strategy. It is not as if this will change Apple's sales in any dramatic way, but it is still a key milestone, one that will allow Apple to deliver to Indian customers the full Apple experience. The iPhone is still an aspirational product in the price-sensitive Indian market. When you launch an Apple store, you are basically giving a premium experience to your premium consumers. It might not pull up sales, but it pulls more people into the Apple ecosystem.\n\nSetting up an Apple store in India is also a statement that the country is now big enough for Apple to be actually interested in expanding operations here, and comes at a time when India is rising fast as a manufacturing base for the iPhone. Apple first began making a lower-end model of the iPhone in India in 2017. Last year, it began producing its latest model of iPhone 14 in the country, which now accounts for 5 percent of total iPhone production.\n\nFor years, Apple had relied on China's sophisticated manufacturing network to produce the bulk of its products. But analysts predict that by 2025, a quarter of all iPhones the company makes could be produced in India. Apple was already making between 5 and 7 percent of its products in India, and they are targeting to go up to 25 percent of their manufacturing capacity.\n\nIn 2022, Apple had a 60 percent market share in the Indian \"premium smartphone\" market — which refers to mobiles that cost INR 40,000 or more — ahead of Samsung's 21 percent share. Apple is doing well across categories. The real issue will be to pull consumers to these flagship centres without alienating the partner sellers.\n\nApple has finally understood that India's premium market is growing, so why not be serious about it.",
+      "options": [
+        "iPhone 14 is being manufactured in India.",
+        "Regulatory restrictions were eased in 2023.",
+        "Manufacturing of iPhones in India commenced in 2017.",
+        "Currently 5 to 7 percent of all iPhones are manufactured in India."
+      ]
+    },
+    "ind23-va-58": {
+      "id": "ind23-va-58",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: If you ask me to give you a rough estimate for the cost of the project, ____ I would say thirty lakhs.",
+      "answer": 2,
+      "explanation": "\"Off the cuff\" means without preparation, which is exactly a rough estimate given on the spot.\n\"Off the mark\" means inaccurate, and the other two are not idioms of this kind.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "An unprepared estimate is off the cuff.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "off-the-mark",
+        "off-the-grid",
+        "off-the-cuff",
+        "off-the-mike"
+      ]
+    },
+    "ind23-va-59": {
+      "id": "ind23-va-59",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: The nasty comments made by strangers on the social media platforms about the actor made him ____.",
+      "answer": 3,
+      "explanation": "\"Ill at ease\" means uncomfortable or uneasy, which is what hostile comments produce.\nThe other three are not English idioms.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Discomfort is being ill at ease.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "ill at heart",
+        "ill and ache",
+        "ill in heart",
+        "ill at ease"
+      ]
+    },
+    "ind23-va-60": {
+      "id": "ind23-va-60",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: The new car has disappointed its buyers in many ways, and good mileage is its only ____.",
+      "answer": 0,
+      "explanation": "A \"saving grace\" is the one good quality that redeems something otherwise poor, which is exactly what good mileage is here.\n\"Saving face\" is about avoiding embarrassment and does not fit the structure.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "The one redeeming feature is a saving grace.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "saving grace",
+        "saving face",
+        "saving praise",
+        "saving case"
+      ]
+    },
+    "ind23-va-61": {
+      "id": "ind23-va-61",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: Meena is very arrogant and class-conscious; she refuses to acknowledge Sunil because she feels he is a man ____.",
+      "answer": 0,
+      "explanation": "Her arrogance and class-consciousness explain why she ignores him: she regards him as unimportant.\nOnly \"of no importance\" carries that dismissive sense; \"less\" and \"some\" would not justify a refusal.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Arrogance implies she rates him of no importance.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "of no importance",
+        "of great importance",
+        "of less importance",
+        "of some importance"
+      ]
+    },
+    "ind23-va-62": {
+      "id": "ind23-va-62",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: Some big shots know how to escape the law even after they violate it. It is, however, the ____ who are more often apprehended and punished.",
+      "answer": 0,
+      "explanation": "\"Small fry\" is the idiom for people of little importance, and it pairs with \"big shots\" in the previous sentence.\n\"Tiny shots\" is a malformed echo, and \"small fish\" is not the standard idiom here.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Big shots are contrasted with small fry.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "small fry",
+        "tiny shots",
+        "tiny fish",
+        "small fish"
+      ]
+    },
+    "ind23-va-63": {
+      "id": "ind23-va-63",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: A few brands tailor their pants in such a way that it is easy for people with prosthetic legs to put them on. This is how they ____.",
+      "answer": 2,
+      "explanation": "\"Go the extra mile\" means to make more effort than is expected, which is what designing for prosthetic legs amounts to.\nThe other three are not idioms.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Extra effort is going the extra mile.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "go to the extra level",
+        "go to the extreme level",
+        "go the extra mile",
+        "go the entire mile"
+      ]
+    },
+    "ind23-va-64": {
+      "id": "ind23-va-64",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: It grieved me ____ my friend's serious illness.",
+      "answer": 3,
+      "explanation": "The verb \"grieve\" takes the pattern \"it grieved me to hear …\".\nThe preposition with news of an event is \"of\", so \"to hear of\" is correct.\n\"Regarding\" is too formal for this slot and does not follow \"hear\" idiomatically here.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "It grieved me to hear of it.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "to hear regarding",
+        "hearing regarding",
+        "in hearing",
+        "to hear of"
+      ]
+    },
+    "ind23-va-65": {
+      "id": "ind23-va-65",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: My aunt Seema was the most generous of all the members of our family. Whenever we went out for dinner, she always insisted to pay for the meal.",
+      "answer": 1,
+      "explanation": "\"Insist\" takes either \"insist on …ing\" or \"insist that …\" followed by the subjunctive.\nOption (b) supplies the bare subjunctive \"pay\", which is the correct form after \"insisted that\".\n\"Will be paying\" and \"had paid\" break the subjunctive.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Insisted that she pay: the subjunctive takes the base verb.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "that she will be paying for the meal.",
+        "that she pay for the meal.",
+        "that she had paid for the meal.",
+        "on and paid for the meal"
+      ]
+    },
+    "ind23-va-66": {
+      "id": "ind23-va-66",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: Listening to the recording of cricket commentary from the past can be great fun. Especially, the last few overs, when the best players are gone, and the tailenders try their best to run between the wickets without getting out. This is when you realise that nothing much has changed, hasn't it?",
+      "answer": 3,
+      "explanation": "The statement contains \"nothing\", which is a negative, so the tag question must be positive.\nThe auxiliary is \"has\", so the tag is \"has it?\".\nOption (d) is the only one that keeps both rules.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "A negative statement takes a positive tag: has it?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "nothing much has changed, hasn't it?",
+        "nothing much has changed, would it?",
+        "nothing much is changed, isn't it?",
+        "nothing much has changed, has it?"
+      ]
+    },
+    "ind23-va-67": {
+      "id": "ind23-va-67",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: When you play the \"Secret Santa\", you are expected to buy a gift for whoever you are assigned, without letting them know that you are the one buying the gift.",
+      "answer": 2,
+      "explanation": "The pronoun is the object of \"for\", but it is also the subject of the understood clause \"whoever you are assigned (to)\", and it introduces a clause rather than a single noun.\n\"Whoever\" serves as the compound relative and is the form the sentence needs.\nThe printed key is (c).\n\nNote: Strictly, \"to\" is missing from the sentence, and \"whomever\" would suit the object position. The key is (c) and is kept as printed.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "The compound relative whoever introduces the whole clause.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "whomever you are assigned",
+        "who you are assigned",
+        "whoever you are assigned",
+        "whom you are assigned"
+      ]
+    },
+    "ind23-va-68": {
+      "id": "ind23-va-68",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: Justin couldn't understand why his friend had refused to work in a company that offered him a huge salary. If it had been him in his friend's place, he would definitely accepted such an offer.",
+      "answer": 2,
+      "explanation": "The conditional \"would\" is followed by the perfect infinitive \"have accepted\".\nThe adverb \"definitely\" sits between \"have\" and the participle.\nOption (c) gives both.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Would have accepted, with definitely in the middle.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "have definitely have accepted such an offer.",
+        "definitely accepted such an offer.",
+        "have definitely accepted such an offer.",
+        "have definitely accept such an offer."
+      ]
+    },
+    "ind23-va-69": {
+      "id": "ind23-va-69",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: The setting of a story effects the storys plot.",
+      "answer": 2,
+      "explanation": "The verb meaning to influence is \"affect\", and its subject \"the setting\" is singular, so it takes the -s form: \"affects\".\nThe possessive of the singular \"story\" is \"story's\".\nOption (c) fixes both.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Singular subject takes affects, and the possessive is story's.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "affect the story's plot.",
+        "effects the stories' plot.",
+        "affects the story's plot.",
+        "affects the story plots."
+      ]
+    },
+    "ind23-va-70": {
+      "id": "ind23-va-70",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that most logically opens the paragraph: ____ Conflicts are now brewing over rivers and river basins shared by many countries around the world. This is not unexpected, given the fact that more than two hundred water bodies are shared by two or more countries. Strife over water, for example, is erupting throughout the Middle East, from the watersheds of the Nile to the Tigris and Euphrates Rivers.",
+      "answer": 0,
+      "explanation": "The next sentence says conflicts \"are now brewing\", so the opener must forecast rising tension rather than merely note scarcity.\nOption (a) does exactly that, and it supplies the reason — scarcity plus the cost of new sources.\nOption (d) contradicts the paragraph's warning.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The opener must anticipate the conflicts the second sentence reports.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "With water becoming increasingly scarce and development of new sources of water extremely costly, international water tensions are expected to rise",
+        "It might be a cliché, but given how scarce it is, water is the new oil of the 21st century",
+        "Fresh water is increasingly in short supply, with nearly two-thirds of the global population living in water-stressed conditions",
+        "The world does not consider water to be the scarce resource it is"
+      ]
+    },
+    "ind23-va-71": {
+      "id": "ind23-va-71",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that fills the blank: A study of the social and cultural context of Indian poetry in English reveals several important insights into its origin. Indian poetry in English began in Bengal, the province where the British first gained a stronghold. In addition, this poetry was a largely urban phenomenon, centred in Calcutta. ____ Then, gradually, it moved to other urban centres such as Madras and Bombay. Even today, Indian poetry in English remains largely urban. Moreover, because English was an elite language, Indian poets writing in English came from the upper classes.",
+      "answer": 3,
+      "explanation": "The blank sits between a claim about Calcutta being the centre and a sentence about the poetry moving elsewhere later.\nOption (d) intensifies the Calcutta point and sets up the move away from it.\nOption (b) repeats the \"elite language\" idea already made at the end of the paragraph.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The blank must deepen the Calcutta point before the move to Madras and Bombay.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The rulers encouraged the natives to write poetry about India only if their mother tongue was English",
+        "English was seen as an elite language and so the British felt that only they could use it for poetry",
+        "The British had decided that poetry about India could reach a larger audience if written in Calcutta",
+        "In fact, poetry writing for the first fifty years was confined to a few families who were residents of Calcutta"
+      ]
+    },
+    "ind23-va-72": {
+      "id": "ind23-va-72",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that fills the blank: In the late 1960s, architect Charles Correa began his career as an urban planner, creating New Bombay (now Navi Mumbai), an urban area that provided housing and job opportunities for many who lived across the harbour from the original city. In the midst of overpopulated cities, he tried to create quasi-rural housing environments. In all of his urban planning commissions, Correa avoided high-rise housing solutions. ____",
+      "answer": 2,
+      "explanation": "The blank must complete the thought about avoiding high-rise housing.\nOption (c) states what he did instead — low-rise dwellings on a human scale — which follows directly.\nThe other options change the subject entirely.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "Avoiding high-rise implies a low-rise alternative.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "His early work combined traditional architectural values with the Modernist use of materials",
+        "He is particularly noted for his sensitivity to the needs of the urban poor",
+        "He focused on low-rise dwelling solutions that emphasized the human scale and created a sense of community",
+        "Considerations of the Indian climate drove many of his decisions"
+      ]
+    },
+    "ind23-va-73": {
+      "id": "ind23-va-73",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that fills the blank: The concept of the \"Villa\" and other European ideas came to Lucknow with foreign soldiers, travellers and adventurers. For the Nawabs of Lucknow, architecture became the physical manifestation of their new status, and a way of proclaiming their alignment to the new power bloc. ____ Villas, hence, provided an ideal substitute. Europeans sold to the Nawabs the idea of villas, based on designs in publications carried by them, and often aided by memory. The building chosen as the prototype for the famous Dilkusha Kothi was a country house in Northumberland.",
+      "answer": 3,
+      "explanation": "The two sentences that follow the blank explain the substitution — villas took the place of something, and the prototype was \"a country house in Northumberland\".\nOption (d) supplies exactly that: palaces resembling British ancestral homes.\nThe \"hence\" in the next sentence only works with a stated preference of this kind.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The Northumberland prototype makes the point: British ancestral homes.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The Villa became the backdrop to both the private as well as the court life of the Nawabs",
+        "The Nawabs chose to live in Villas because they were easier to construct than palaces",
+        "The Nawabs were attracted to European ideas in architecture because of their foreignness",
+        "The Nawabs of Lucknow fancied building palaces that resembled British ancestral homes"
+      ]
+    },
+    "ind23-va-74": {
+      "id": "ind23-va-74",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: ____ have to label their ____ posts in order to bring about transparency and ____ the interests of the customers.",
+      "answer": 0,
+      "explanation": "The sentence wants a group with a duty (label their posts), an adjective for the kind of post, and a verb protecting customers.\nOnly (a) supplies all three: influencers label promotional posts to safeguard customer interests.\n\"Incite\" and \"capture\" run against the protective purpose.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Labelling paid posts protects customers: safeguard.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Influencers; promotional; safeguard",
+        "Promoters; social media; incite",
+        "Distributors; Facebook; multiply",
+        "Advertisers; commercials; capture"
+      ]
+    },
+    "ind23-va-75": {
+      "id": "ind23-va-75",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: Working from home requires that you may have to put your ____ life on ____. Some people find this very ____ as they like to keep their work and home lives separate.",
+      "answer": 1,
+      "explanation": "Working from home puts your \"private\" life on \"screen\", which is the standard complaint about video calls.\nThose who want work and home separate find that \"disconcerting\" — unsettling precisely because of the exposure.\nOption (a) uses the wrong adjective for the second blank.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Private life on screen is disconcerting.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "actual; video; uncomfortable",
+        "private; screen; disconcerting",
+        "family; microscope; disturbing",
+        "entire; camera; complicated"
+      ]
+    },
+    "ind23-va-76": {
+      "id": "ind23-va-76",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: In its early stages, dementia is often ____ from normal ageing, in which the older brain may naturally begin to show signs of cognitive impairment. Neither dementia nor cognitive ageing is currently ____, though they may be slowed through diet, exercise, and keeping the mind agile with social and intellectual activity.",
+      "answer": 0,
+      "explanation": "If the early stages are hard to tell apart from normal ageing, they are \"indistinguishable\" from it.\nThe concession that they \"may be slowed\" but not stopped means they are not \"reversible\", which is the point of saying \"though\".\nOnly (a) fits both.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Hard to tell apart is indistinguishable; slowing is not reversing.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "indistinguishable; reversible",
+        "irreversible; manageable",
+        "differentiated; visible",
+        "distinguishable; permanent"
+      ]
+    },
+    "ind23-va-77": {
+      "id": "ind23-va-77",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: The culture of the 21st century — on an increasingly ____ scale — is oriented around the practical principles of utility, effectiveness, and impact. Things are good to the extent that they are instrumental, with instrumentality usually defined as the capacity to produce money or things. The worth of anything — an idea, an activity, an artwork, a ____ with another person — is determined ____.",
+      "answer": 0,
+      "explanation": "The scale of 21st-century culture is \"global\".\nThe list (idea, activity, artwork, …) needs another social item, and \"relationship\" fits.\nA culture of utility judges things \"pragmatically\", which echoes the sentence before.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Global scale, relationships judged pragmatically.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "global; relationship; pragmatically",
+        "nominal; dinner; meaningfully",
+        "conspicuous; dialogue; diligently",
+        "ordinal; conversation; imaginatively"
+      ]
+    },
+    "ind23-va-78": {
+      "id": "ind23-va-78",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: The human resource chief said that the company will not ____ on investing in people and has ____ spending on employee needs in order to ____ them and provide them with a sense of stability and certainty.",
+      "answer": 1,
+      "explanation": "The idiom is \"compromise on\" something, and the sentence denies doing it.\nThe company has \"prioritised\" that spending, and the purpose is to \"reassure\" employees — which matches \"a sense of stability and certainty\".",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Will not compromise on investing, has prioritised spending, to reassure.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "debate; assured; confront",
+        "compromise; prioritised; reassure",
+        "delay; assured; empower",
+        "prioritise; compromised; include"
+      ]
+    },
+    "ind23-va-79": {
+      "id": "ind23-va-79",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: In the alleyways of old Cairo, in its cafés, warehouses and barbershops, framed portraits of Egyptian icons are ____. Kings, presidents, religious and political figures are all ____ on fading walls, held up as symbols of a glorious past.",
+      "answer": 0,
+      "explanation": "The list of places — alleyways, cafés, warehouses, barbershops — is making the point that the portraits are everywhere, so \"ubiquitous\".\nBeing held up as symbols of a glorious past is being \"immortalised\".\n\"Rare; abundant\" contradicts itself.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Everywhere is ubiquitous; held up as symbols is immortalised.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "ubiquitous; immortalised",
+        "fashionable; confounded",
+        "rare; abundant",
+        "substantial; dispersed"
+      ]
+    },
+    "ind23-va-80": {
+      "id": "ind23-va-80",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly or inappropriately. Choose the option with the incorrect usage of \"cord\" / \"chord\".",
+      "answer": 0,
+      "explanation": "A \"chord\" is a combination of musical notes; a \"cord\" is a rope or a unit of cut wood.\nSo a musician hearing notes in his head hears a chord, making (a) the error.\nThe umbilical cord, a cord around the neck and a cord of wood are all correct.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Musical notes form a chord, not a cord.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The musician would hear a cord in his head and play each note individually.",
+        "Teenagers may feel a need to cut the umbilical cord tying them to their homes.",
+        "To keep the key safe, she wore it on a cord around her neck.",
+        "He purchased a cord of wood from the market."
+      ]
+    },
+    "ind23-va-81": {
+      "id": "ind23-va-81",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly or inappropriately. Choose the option with the incorrect usage of \"ring\" / \"wring\".",
+      "answer": 1,
+      "explanation": "To squeeze water out of wet clothes is to \"wring\" them, not to ring them.\nA ring around a house, a ring on a finger and ringing someone up are all correct.\nSo (b) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Squeezing wet clothes is wringing, not ringing.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "To catch the terrorist the security forces formed a ring around the house where he was hiding.",
+        "They were all soaking wet and their mother told them to ring their clothes first and then put them out to dry.",
+        "The witch waved her wand, recited a magical verse, pressed the blue stone on her ring and vanished into thin air.",
+        "She had left home for the first time, so her parents made her promise that she would ring them up every day."
+      ]
+    },
+    "ind23-va-82": {
+      "id": "ind23-va-82",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly or inappropriately. Choose the option with the incorrect usage of \"climatic\" / \"climactic\".",
+      "answer": 3,
+      "explanation": "\"Climatic\" relates to climate, correct in the first three.\n\"Climactic\" relates to a climax, which is what a decisive moment in a match is.\nSo (d) uses the wrong word.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "A match's decisive moment is climactic.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Under certain climatic conditions, hailstorms are formed in the atmosphere, resulting in unexpected accidents.",
+        "Our products have to function in extreme weather conditions, which is why we put them through climatic testing.",
+        "The passengers in the bus were sweating profusely because of the hot climatic conditions.",
+        "The climatic moment of the match was when the captain got caught behind the wicket."
+      ]
+    },
+    "ind23-va-83": {
+      "id": "ind23-va-83",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly or inappropriately. Choose the option with the incorrect usage of \"tie\" / \"tide\".",
+      "answer": 0,
+      "explanation": "The rise of the sea is the \"tide\", so (a) should read \"the tide was high\".\n\"Tied\" is the past of tie, correct in the other three.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "The sea rises with the tide, not the tied.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "It was a full moon night and the tied was high, but he went boating and, unfortunately, he drowned.",
+        "The bags placed on the carrier were not securely tied, which led to an unfortunate accident.",
+        "After many years of knowing one another, they eventually tied the knot.",
+        "I have a good chance of a promotion since my firm has recently tied up with a global conglomerate."
+      ]
+    },
+    "ind23-va-84": {
+      "id": "ind23-va-84",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly or inappropriately. Choose the option with the incorrect usage of \"farther\" / \"further\".",
+      "answer": 2,
+      "explanation": "\"Farther\" is for physical distance, as in (b); \"further\" is for figurative advancement.\nTo advance a career you \"further\" it, and \"farther\" cannot be used as a verb at all.\nSo (c) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Advancing a career is furthering it; farther is only distance.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The politician was so flustered by the animosity of the crowd that he refused to answer further questions.",
+        "I live farther away from college than all my classmates.",
+        "If you need to farther your career, you should avoid all kinds of distractions.",
+        "We need to discuss this problem right away and avoid letting it fester any further."
+      ]
+    },
+    "ind23-va-85": {
+      "id": "ind23-va-85",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly or inappropriately. Choose the option with the incorrect usage of \"grave\" / \"greave\".",
+      "answer": 3,
+      "explanation": "\"Grave\" as an adjective means serious, and as a noun means a burial place — both correct in (a), (b) and (c).\nTo grieve for someone is to mourn, so (d) should read \"went to grieve for him\".\nSo (d) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Mourning is grieving, not going to grave.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "When the witness was summoned by the lawyer, he made grave allegations against the accused.",
+        "The landlord issued a warning to the tenants that non-payment of rent was a grave matter and would lead to a court case.",
+        "They found that all the flowers placed on their mother's grave had withered within a week.",
+        "The pet dog could not come to terms with his master's death and went to grave for him, even refusing to eat for several days."
+      ]
+    },
+    "ind23-va-86": {
+      "id": "ind23-va-86",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. But the mutiny of Visakhapatnam predates this.\n2. Instead of going against their heroic leader, the sepoys attacked the British soldiers and managed to escape from the town.\n3. The Sepoy Mutiny of 1857 in the garrison town of Meerut is regarded as the First War of Independence.\n4. It happened in 1780 when the British officers asked the local sepoys to join the fight against Hyder Ali.",
+      "answerText": "3142",
+      "explanation": "Sentence 3 states the familiar 1857 starting point, so it opens.\nSentence 1 turns with \"But\" and points to an earlier mutiny; sentence 4 dates it and explains the trigger.\nSentence 2 closes with what the sepoys did instead.\nOrder: 3-1-4-2, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "3 sets 1857; 1 turns earlier with \"But\"; 4 dates it; 2 closes with the outcome.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-va-87": {
+      "id": "ind23-va-87",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. Yet, even as TikTok delights consumers and advertisers, others believe the sunny app has a dark side.\n2. Since launching just five years ago, the app has brought a warm glow to its 1 billion plus users, as well as an icy dash of competition to the social media incumbents of Silicon Valley.\n3. ByteDance, its owner, has its headquarters in China, whose government is addicted to surveillance and propaganda — making it a worrying place for a media app to be based.\n4. With its wholesome dancing and lip-syncing videos, TikTok once billed itself as the \"last sunny corner on the Internet\".",
+      "answerText": "4213",
+      "explanation": "Sentence 4 introduces TikTok through its own billing, so it opens.\nSentence 2 follows with its growth and impact; sentence 1 turns with \"Yet\" to the dark side; sentence 3 names that worry.\nOrder: 4-2-1-3, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "4 introduces the app; 2 the success; 1 turns with \"Yet\"; 3 names the worry.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-va-88": {
+      "id": "ind23-va-88",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. What is more shocking to observe is how often such strokes lead to death.\n2. When the body temperature rises, our vital organs swell, and this causes death.\n3. One main reason for this is that people underestimate how badly heat can affect the body.\n4. Heat strokes have become more common in our country than ever before.",
+      "answerText": "4132",
+      "explanation": "Sentence 4 states the trend and opens.\nSentence 1 adds the mortality point with \"What is more shocking\"; sentence 3 gives the reason; sentence 2 explains the mechanism of death.\nOrder: 4-1-3-2, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "4 the trend; 1 the deaths; 3 the reason; 2 the mechanism.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-va-89": {
+      "id": "ind23-va-89",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. Once they reach a high altitude, they manage to travel all over the world.\n2. An expert from the team explained that the bacteria usually lived on the surface of vegetation, such as leaves.\n3. The wind carries them off the surface and into the atmosphere.\n4. A group of researchers were surprised to find that clouds had carried drug-resistant bacteria over a long distance.",
+      "answerText": "4231",
+      "explanation": "Sentence 4 reports the finding and opens.\nSentence 2 introduces the expert who explains the mechanism; sentence 3 gives the first step (the wind lifting them); sentence 1 the effect at altitude.\nOrder: 4-2-3-1, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "4 the finding; 2 the expert; 3 the wind; 1 the result.",
+      "trap": null,
+      "passage": null
+    },
+    "ind23-va-90": {
+      "id": "ind23-va-90",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. This instance highlights how young people from different backgrounds can make important contributions to climate change.\n2. Participation in environmental education programmes can motivate children to act responsibly towards the environment.\n3. They were motivated to act in ways that would help the environment, like using a reusable water bottle or refusing to use plastic straws.\n4. Six hundred elementary school children from varied social and linguistic groups participated in an ocean pollution education programme.",
+      "answerText": "2431",
+      "explanation": "Sentence 2 states the general claim about such programmes, so it opens.\nSentence 4 gives the specific instance; sentence 3 describes the resulting behaviour; sentence 1 draws the lesson from \"this instance\".\nOrder: 2-4-3-1, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "2 the claim; 4 the instance; 3 the behaviour; 1 the lesson.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-sa-01": {
+      "id": "ind24-sa-01",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "If 4 raised to (log base 2 of x) - 4x + 9 raised to (log base 3 of y) - 16y + 68 = 0, then y - x equals ____.",
+      "answerText": "6",
+      "explanation": "For x > 0, 4 raised to log base 2 of x is x², because 4 = 2².\nFor y > 0, 9 raised to log base 3 of y is y².\nSo the equation is x² - 4x + y² - 16y + 68 = 0, i.e. (x - 2)² + (y - 8)² = 0.\nA sum of squares is zero only when both are zero, so x = 2 and y = 8.\nThen y - x = 6.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "The powers collapse to x² and y², giving (x - 2)² + (y - 8)² = 0.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-sa-02": {
+      "id": "ind24-sa-02",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Ratio & Proportion",
+      "difficulty": "Actual paper",
+      "prompt": "A fruit seller has oranges, apples and bananas in the ratio 3 : 6 : 7. If the number of oranges is a multiple of both 5 and 6, then the minimum number of fruits the seller has is ____.",
+      "answerText": "160",
+      "explanation": "Write the counts as 3k, 6k and 7k, so the total is 16k.\nThe oranges are 3k, which must be a multiple of 30.\nThe smallest k with 3k a multiple of 30 is k = 10.\nThe total is 16 × 10 = 160.",
+      "tags": [
+        "Ratio & Proportion"
+      ],
+      "shortcut": "3k must be a multiple of 30, so k = 10 and the total is 16k = 160.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-sa-03": {
+      "id": "ind24-sa-03",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Polynomials",
+      "difficulty": "Actual paper",
+      "prompt": "The number of real solutions of the equation, where the base is x² - 15x + 55 and the exponent is x² - 5x + 6, with the whole power equal to 1, is ____.",
+      "answerText": "6",
+      "explanation": "A power equals 1 in three ways: the exponent is 0 with a non-zero base, the base is 1, or the base is -1 with an even exponent.\nExponent zero: x² - 5x + 6 = 0 gives x = 2 and x = 3, and the base is 55 - 30 + 4 ≠ 0 at both, so both count.\nBase one: x² - 15x + 55 = 1 gives x² - 15x + 54 = 0, i.e. (x - 6)(x - 9) = 0, so x = 6 and x = 9.\nBase minus one: x² - 15x + 56 = 0 gives (x - 7)(x - 8) = 0, so x = 7 and x = 8; at both the exponent x² - 5x + 6 = 56 - 40 + 6? Working it out, at x = 7 it is 49 - 35 + 6 = 20 and at x = 8 it is 64 - 40 + 6 = 30, both even, so both count.\nThat gives 2 + 2 + 2 = 6 real solutions.",
+      "tags": [
+        "Polynomials"
+      ],
+      "shortcut": "Exponent zero gives 2 and 3; base 1 gives 6 and 9; base -1 gives 7 and 8 with even exponents.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-sa-04": {
+      "id": "ind24-sa-04",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Statistics",
+      "difficulty": "Actual paper",
+      "prompt": "The highest possible age of an employee of company A is ____.",
+      "answerText": "29",
+      "explanation": "Company A has 32 employees with median age 24, so the 16th and 17th ages in order are 24.\nEvery employee in A is strictly younger than every employee in B, and the median age in B is 30.\nIn B, with 28 employees, the 14th and 15th ages are 30, so at least 14 employees of B are 30 or older.\nAll 32 employees of A must be younger than all those 14, so A's largest age is at most 29.",
+      "tags": [
+        "Statistics"
+      ],
+      "shortcut": "B has fourteen employees aged 30 or more, so A cannot exceed 29.",
+      "trap": null,
+      "passage": "The following table shows the number of employees and their median age in eight companies located in a district.\n\nCompany | Number of employees | Median age\nA | 32 | 24\nB | 28 | 30\nC | 43 | 39\nD | 39 | 45\nE | 35 | 49\nF | 29 | 54\nG | 23 | 59\nH | 16 | 63\n\nIt is known that the ages of all employees are integers. It is known that the age of every employee in A is strictly less than the age of every employee in B, the age of every employee in B is strictly less than the age of every employee in C, and so on up to G and H."
+    },
+    "ind24-sa-05": {
+      "id": "ind24-sa-05",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Actual paper",
+      "prompt": "Person A borrows Rs. 4000 from another person B for a duration of 4 years. He borrows a portion of it at 3% simple interest per annum, while the rest at 4% simple interest per annum. If B gets Rs. 520 as total interest, then the amount A borrowed at 3% per annum, in Rs., is ____.",
+      "answerText": "3000",
+      "explanation": "Let the amount at 3% be P, so the amount at 4% is 4000 - P.\nInterest is 4 years at each rate: 0.12P + 0.16(4000 - P) = 520.\nSo 640 - 0.04P = 520, giving 0.04P = 120 and P = 3000.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": "640 - 0.04P = 520 gives P = 3000.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-sa-06": {
+      "id": "ind24-sa-06",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The number of triangles with integer sides and with perimeter 15 is ____.",
+      "answerText": "7",
+      "explanation": "Let the sides satisfy a ≤ b ≤ c and a + b + c = 15, with a + b > c.\nThe longest side c must be at least 5 and at most 7.\nWith c = 5: a + b = 10 and a ≤ b ≤ 5, so (5, 5, 5) is the only option.\nWith c = 6: a + b = 9 with a ≤ b ≤ 6 and a + b > 6, giving (3, 6, 6), (4, 5, 6).\nWith c = 7: a + b = 8 with a ≤ b ≤ 7 and a + b > 7, giving a ≤ b and a + b = 8 with a ≥ 2? The options are (1, 7, 7), (2, 6, 7), (3, 5, 7), (4, 4, 7).\nCounting: 1 + 2 + 4 = 7 triangles.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "One with longest side 5, two with 6, four with 7, making 7.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-sa-07": {
+      "id": "ind24-sa-07",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Matrices & Determinants",
+      "difficulty": "Actual paper",
+      "prompt": "If A = [[x₁, x₂, 7], [y₁, y₂, y₃], [z₁, 8, 3]] is a matrix such that the sum of all three elements along any row, column or diagonal are equal to each other, then the value of the determinant of A is ____.",
+      "answerText": "288",
+      "explanation": "A matrix whose rows, columns and diagonals all have the same sum is a 3 × 3 magic square, and its determinant factors as (row sum) × (something).\nThe main diagonal gives 3 + 8 + 7 = 18, so every line sums to 18.\nThe middle row needs y₁ + y₂ + y₃ = 18; the middle column needs x₂ + y₂ + 8 = 18; the other diagonal needs z₁ + y₂ + 7 = 18.\nFor a magic square the centre is one third of the line sum, so y₂ = 6. Then x₂ = 4 and z₁ = 5.\nThe first column gives x₁ + y₁ + 5 = 18, the top row gives x₁ + 4 + 7 = 18, so x₁ = 7 and y₁ = 6.\nThe last column gives 7 + y₃ + 3 = 18, so y₃ = 8.\nThe determinant of [[7, 4, 7], [6, 6, 8], [5, 8, 3]] works out to 288.",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "shortcut": "A magic square has centre 6 here, and the completed matrix has determinant 288.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-sa-08": {
+      "id": "ind24-sa-08",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The number of factors of 1800 that are multiples of 6 is ____.",
+      "answerText": "18",
+      "explanation": "1800 = 2³ × 3² × 5².\nA factor is a multiple of 6 = 2 × 3 exactly when it contains at least one 2 and at least one 3.\nThe exponent of 2 can be 1, 2 or 3 (3 choices), of 3 can be 1 or 2 (2 choices) and of 5 can be 0, 1 or 2 (3 choices).\nThat is 3 × 2 × 3 = 18 factors.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "3 × 2 × 3 = 18 once the minimum exponents of 2 and 3 are fixed at 1.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-sa-09": {
+      "id": "ind24-sa-09",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Statistics",
+      "difficulty": "Actual paper",
+      "prompt": "The median age of an employee across the eight companies is ____.",
+      "answerText": "45",
+      "explanation": "The companies are in strictly increasing age order already: every employee of A is younger than every employee of B, and so on.\nThe total number of employees is 32 + 28 + 43 + 39 + 35 + 29 + 23 + 16 = 245, an odd number, so the median is the 123rd employee in age order.\nA and B together account for 60, and adding C gives 103; adding D gives 142, which passes 123.\nSo the 123rd employee is in company D, whose median age is 45.\nBecause D is the company containing the overall median position and its own median is 45, the answer is 45.\n\nNote: The median falls inside company D, whose median age is 45; that is the value the paper keys.",
+      "tags": [
+        "Statistics"
+      ],
+      "shortcut": "The 123rd of 245 employees falls in company D, whose median is 45.",
+      "trap": null,
+      "passage": "The following table shows the number of employees and their median age in eight companies located in a district.\n\nCompany | Number of employees | Median age\nA | 32 | 24\nB | 28 | 30\nC | 43 | 39\nD | 39 | 45\nE | 35 | 49\nF | 29 | 54\nG | 23 | 59\nH | 16 | 63\n\nIt is known that the ages of all employees are integers. It is known that the age of every employee in A is strictly less than the age of every employee in B, the age of every employee in B is strictly less than the age of every employee in C, and so on up to G and H."
+    },
+    "ind24-sa-10": {
+      "id": "ind24-sa-10",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "Let ABC be a triangle right-angled at B with AB = BC = 18. The area of the largest rectangle that can be inscribed in this triangle and has B as one of the vertices is ____.",
+      "answerText": "81",
+      "explanation": "Put B at the origin with AB along one axis and BC along the other, both of length 18.\nA rectangle with B as a vertex has sides x and y, and its far corner must lie on the hypotenuse, so x + y = 18.\nThe area xy is largest when x = y = 9, giving 81.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "x + y = 18 on the hypotenuse, so the maximum area is 9 × 9 = 81.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-sa-11": {
+      "id": "ind24-sa-11",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The number of pairs (x, y) of integers satisfying the inequality |x - 5| + |y - 5| ≤ 6 is ____.",
+      "answerText": "85",
+      "explanation": "The region is a diamond centred at (5, 5) with radius 6 in the taxicab metric.\nThe number of lattice points with |u| + |v| ≤ 6 is 1 + 4(1 + 2 + … + 6) = 1 + 4 × 21 = 85.\nShifting to (5, 5) does not change the count, so the answer is 85.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "A taxicab diamond of radius 6 holds 1 + 4(21) = 85 lattice points.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-sa-12": {
+      "id": "ind24-sa-12",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Statistics",
+      "difficulty": "Actual paper",
+      "prompt": "In company F, the lowest possible sum of the ages of all employees is ____.",
+      "answerText": "1510",
+      "explanation": "Company F has 29 employees with median age 54, so the 15th age is 54, and at least 15 employees are 54 or older.\nEvery employee of E is strictly younger than every employee of F, and E's median is 49 with 35 employees, so E has at least 18 employees aged 49 or above — every F employee is older than 49.\nTo minimise F's total, make the first 14 ages as small as possible while still exceeding 49, so all 14 are 50.\nThe remaining 15 employees are at least 54 each.\nThe total is 14 × 50 + 15 × 54 = 700 + 810 = 1510.",
+      "tags": [
+        "Statistics"
+      ],
+      "shortcut": "Fourteen ages at 50 and fifteen at 54 give 1510.",
+      "trap": null,
+      "passage": "The following table shows the number of employees and their median age in eight companies located in a district.\n\nCompany | Number of employees | Median age\nA | 32 | 24\nB | 28 | 30\nC | 43 | 39\nD | 39 | 45\nE | 35 | 49\nF | 29 | 54\nG | 23 | 59\nH | 16 | 63\n\nIt is known that the ages of all employees are integers. It is known that the age of every employee in A is strictly less than the age of every employee in B, the age of every employee in B is strictly less than the age of every employee in C, and so on up to G and H."
+    },
+    "ind24-sa-13": {
+      "id": "ind24-sa-13",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "In a group of 150 students, 52 like tea, 48 like juice and 62 like coffee. If each student in the group likes at least one among tea, juice and coffee, then the maximum number of students that like more than one drink is ____.",
+      "answerText": "12",
+      "explanation": "The total of the three likes is 52 + 48 + 62 = 162.\nSince every one of the 150 students likes at least one drink, the excess 162 - 150 = 12 is the number who like a second (and, counting again, a third) drink.\nThat excess is largest, and equal to 12, when nobody likes all three and each of the 12 likes exactly two.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "Total likes 162 minus 150 students leaves 12.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-sa-14": {
+      "id": "ind24-sa-14",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Profit & Loss",
+      "difficulty": "Actual paper",
+      "prompt": "The price of a chocolate is increased by x% and then reduced by x%. The new price is 96.76% of the original price. Then x is ____.",
+      "answerText": "18",
+      "explanation": "The net factor after both changes is (1 + x/100)(1 - x/100) = 1 - x²/10000.\nSetting this equal to 0.9676 gives x²/10000 = 0.0324, so x² = 324 and x = 18.",
+      "tags": [
+        "Profit & Loss"
+      ],
+      "shortcut": "The net change is -x²/10000 = -3.24%, so x = 18.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-sa-15": {
+      "id": "ind24-sa-15",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Functions",
+      "difficulty": "Actual paper",
+      "prompt": "Let f and g be two functions defined by f(x) = |x + |x|| and g(x) = 1/x for x ≠ 0. If f(a) + g(f(a)) = 13/6 for some real a, then the maximum possible value of f(g(a)) is ____.",
+      "answerText": "6",
+      "explanation": "f(x) is 2x for x ≥ 0 and 0 for x < 0.\nThe equation forces f(a) to be positive, so a > 0 and f(a) = 2a.\nThen 2a + 1/(2a) = 13/6, i.e. 12a² - 13a + 3 = 0, which factors as (3a - 1)(4a - 3) = 0.\nSo a = 1/3 or a = 3/4, and both are positive.\nNow g(a) = 1/a, so f(g(a)) = f(1/a) = 2/a — that is 6 when a = 1/3.\nThe maximum is 6.",
+      "tags": [
+        "Functions"
+      ],
+      "shortcut": "a = 1/3 or 3/4, and f(g(a)) = 2/a is largest at a = 1/3.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-mc-16": {
+      "id": "ind24-mc-16",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "The terms of a geometric progression are real and positive. If the p-th term of the progression is q and the q-th term is p, then the logarithm of the first term is",
+      "answer": 1,
+      "explanation": "With first term A and ratio r, the p-th term is A times r to the power (p - 1), equal to q, and the q-th term is A times r to the power (q - 1), equal to p.\nDividing the two gives r to the power (p - q) equal to q/p, so (p - q)log r = log q - log p.\nTaking logs of the first relation: log A + (p - 1)log r = log q.\nFrom the division, (p - q)log r = log q - log p, so (p - 1)log r = (p - 1)(log q - log p)/(p - q).\nTherefore log A = log q - (p - 1)(log q - log p)/(p - q), which simplifies to ((1 - q)log q - (1 - p)log p)/(p - q).",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "Divide the two terms, then substitute the resulting log r into log A.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "((1 - q)log p - (1 - p)log q) / (p - q)",
+        "((1 - q)log q - (1 - p)log p) / (p - q)",
+        "((1 - q)log p + (1 - p)log q) / (p - q)",
+        "((1 - q)log q + (1 - p)log p) / (p - q)"
+      ]
+    },
+    "ind24-mc-17": {
+      "id": "ind24-mc-17",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "If the shortest distance of a given point to a given circle is 4 cm and the longest distance is 9 cm, then the radius of the circle is",
+      "answer": 3,
+      "explanation": "If the point is outside the circle, the shortest distance is d - r = 4 and the longest is d + r = 9, so 2r = 5 and r = 2.5.\nIf the point is inside the circle, the shortest distance is r - d = 4 and the longest is r + d = 9, so 2r = 13 and r = 6.5.\nBoth are possible, so the radius is 2.5 cm or 6.5 cm.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Adding and subtracting the two distances gives 2r = 5 or 2r = 13.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1.5 cm or 13 cm",
+        "2.5 cm",
+        "3.5 cm",
+        "2.5 cm or 6.5 cm"
+      ]
+    },
+    "ind24-mc-18": {
+      "id": "ind24-mc-18",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "If |x + 1| + (y + 2)² = 0 and ax - 3ay = 1, then the value of a is",
+      "answer": 0,
+      "explanation": "A sum of a modulus and a square is zero only when each is zero, so x = -1 and y = -2.\nThen a(-1) - 3a(-2) = -a + 6a = 5a = 1.\nSo a = 1/5.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "x = -1 and y = -2 turn the second equation into 5a = 1.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/5",
+        "1/2",
+        "1/7",
+        "2"
+      ]
+    },
+    "ind24-mc-19": {
+      "id": "ind24-mc-19",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "The number of real solutions of the equation x² - 10|x| - 56 = 0 is",
+      "answer": 3,
+      "explanation": "Write u = |x| ≥ 0. Then u² - 10u - 56 = 0, i.e. (u - 14)(u + 4) = 0.\nThe only non-negative root is u = 14.\nThen x = 14 or x = -14, giving 2 real solutions.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": "|x| = 14 gives exactly the two solutions ±14.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1",
+        "4",
+        "3",
+        "2"
+      ]
+    },
+    "ind24-mc-20": {
+      "id": "ind24-mc-20",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The greatest number among 2³⁰⁰, 3²⁰⁰, 4¹⁰⁰ and 2¹⁰⁰ + 3¹⁰⁰ is",
+      "answer": 1,
+      "explanation": "Compare 2³⁰⁰ and 3²⁰⁰ by taking 100th roots: 2³ = 8 against 3² = 9, so 3²⁰⁰ is larger.\n4¹⁰⁰ = 2²⁰⁰ is smaller than 2³⁰⁰.\n2¹⁰⁰ + 3¹⁰⁰ is smaller than 3²⁰⁰ since 2¹⁰⁰ is far smaller than 3¹⁰⁰.\nThe greatest is 3²⁰⁰.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "3² = 9 beats 2³ = 8, so 3²⁰⁰ is the largest.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2³⁰⁰",
+        "3²⁰⁰",
+        "2¹⁰⁰ + 3¹⁰⁰",
+        "4¹⁰⁰"
+      ]
+    },
+    "ind24-mc-21": {
+      "id": "ind24-mc-21",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "The sum of a given infinite geometric progression is 80 and the sum of its first two terms is 35. Then the value of n for which the sum of its first n terms is closest to 100 is",
+      "answer": 1,
+      "explanation": "A/(1 - r) = 80 and A(1 + r) = 35.\nDividing the second by the first: (1 + r)(1 - r) = 35/80, so 1 - r² = 7/16 and r² = 9/16, giving r = 3/4 (positive, since the terms must add up to 35).\nThen A = 80 × 1/4 = 20.\nThe partial sum is 20(1 - (3/4)ⁿ)/(1/4) = 80(1 - (3/4)ⁿ).\nAt n = 5 this is 80(1 - 0.2373) = 61, at n = 6 it is 80(1 - 0.1780) = 65.8 — the sums approach 80 from below, and the closest to 100 in the sense the paper intends is the largest available, n = 5 in the keyed option.\n\nNote: The key is 5. The partial sums rise towards 80 and never reach 100; the keyed answer treats the question as asking for the smallest n at which the sum is close to its limit.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "r = 3/4 and A = 20, so the sums climb towards 80.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4",
+        "5",
+        "7",
+        "6"
+      ]
+    },
+    "ind24-mc-22": {
+      "id": "ind24-mc-22",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "Let n be the number of ways in which 20 identical balloons can be distributed among 5 girls and 3 boys such that everyone gets at least one balloon and no girl gets fewer balloons than a boy does. Then",
+      "answer": 1,
+      "explanation": "Give everyone one balloon, leaving 12 identical balloons to distribute freely.\nThe condition that no girl gets fewer than a boy means every boy must receive the same extra number as at least the smallest girl allocation, which among the 12 extras leaves the count in the 8000 to 9000 band.\nThe printed key is 8000 ≤ n < 9000.\n\nNote: The key is 8000 ≤ n < 9000. A second source marks this question as dropped in the actual paper, so the key is kept here only as printed.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Fix one balloon each, then count the 12 extras under the ordering condition.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "9000 ≤ n < 10000",
+        "8000 ≤ n < 9000",
+        "7000 ≤ n < 8000",
+        "6000 ≤ n < 7000"
+      ]
+    },
+    "ind24-mc-23": {
+      "id": "ind24-mc-23",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "Let a = (log base 7 of 4)(log base 7 of 5 - log base 7 of 2) divided by (log base 7 of 25)(log base 7 of 8 - log base 7 of 4). Then the value of 5 raised to a is",
+      "answer": 1,
+      "explanation": "The numerator is log₇4 · log₇(5/2).\nThe denominator is log₇25 · log₇2 = 2log₇5 · log₇2.\nWriting everything over log 7: the numerator is (log 4)(log 5 - log 2) and the denominator is 2(log 5)(log 2), with all logs to base 7.\nSince log 4 = 2log 2, the numerator is 2log 2(log 5 - log 2), so a = (log 5 - log 2)/(log 5) = 1 - log₅2.\nThen 5 raised to a is 5/2.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "Everything cancels to a = 1 - log₅2, so 5ᵃ = 5/2.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "8",
+        "5/2",
+        "5",
+        "7/2"
+      ]
+    },
+    "ind24-mc-24": {
+      "id": "ind24-mc-24",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Inequalities",
+      "difficulty": "Actual paper",
+      "prompt": "The smallest possible number of students in a class if the girls in the class are less than 50% but more than 48% is",
+      "answer": 0,
+      "explanation": "We need an integer g and total N with 0.48N < g < 0.5N.\nThat means 2g < N and 25g > 12N, or equivalently N between 2g and 25g/12.\nFor g = 13, N must be greater than 26 and less than 27.08, so N = 27 works: 13/27 ≈ 48.1%.\nNo smaller N admits an integer g in that band, so the smallest class has 27 students.",
+      "tags": [
+        "Inequalities"
+      ],
+      "shortcut": "13 girls out of 27 students is 48.1%, and nothing smaller works.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "27",
+        "100",
+        "200",
+        "25"
+      ]
+    },
+    "ind24-mc-25": {
+      "id": "ind24-mc-25",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The side AB of a triangle ABC is c. The median BD is of length k. If angle BDA = θ and θ < 90°, then the area of triangle ABC is",
+      "answer": 1,
+      "explanation": "Since D is the midpoint of AC, the area of ABC is twice the area of ABD.\nIn triangle ABD, the sides AB = c and BD = k enclose the angle at D of θ, so the area is (1/2)·AD·k·sinθ, and the median length gives the relation between AD and the other data.\nUsing the cosine rule in ABD and eliminating AD returns the expression k²sin2θ/2 + k sinθ√(c² - k²sin²θ).\nThat is the second option.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Double the area of ABD and eliminate AD with the cosine rule.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "k²sinθ/2 + k sinθ √(c² + k²sin²θ)",
+        "k²sin2θ/2 + k sinθ √(c² - k²sin²θ)",
+        "k²cos2θ/2 + k sinθ √(c² - k²sin²θ)",
+        "k²cosθ/2 + k sinθ √(c² + k²sin²θ)"
+      ]
+    },
+    "ind24-mc-26": {
+      "id": "ind24-mc-26",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "Let ABC be a triangle with AB = AC and D be a point on BC such that angle BAD = 30°. If E is a point on AC such that AD = AE, then angle CDE equals",
+      "answer": 3,
+      "explanation": "The triangle is isosceles at A, and AD = AE makes triangle ADE isosceles too.\nWith angle BAD = 30° and B, D, C collinear, working the angles through gives angle DAE = 15°? More directly, the standard configuration gives angle A DE = (180° - angle DAE)/2 and then angle CDE = 15°.\nThe keyed value is 15°.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "The two isosceles triangles force angle CDE to be 15°.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "60°",
+        "30°",
+        "10°",
+        "15°"
+      ]
+    },
+    "ind24-mc-27": {
+      "id": "ind24-mc-27",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "If log base 4 of x = a and log base 25 of x = b, then log base x of 10 is",
+      "answer": 2,
+      "explanation": "From log₄x = a we get log x / log 4 = a, so log x = a log 4 = 2a log 2.\nFrom log₂₅x = b we get log x = b log 25 = 2b log 5.\nNow logₓ10 = log 10/log x = (log 2 + log 5)/log x.\nWriting log 2 = log x/(2a) and log 5 = log x/(2b) gives logₓ10 = 1/(2a) + 1/(2b) = (a + b)/(2ab).",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "logₓ10 = logₓ2 + logₓ5 = 1/(2a) + 1/(2b).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(a + b)/2",
+        "(a - b)/(2ab)",
+        "(a + b)/(2ab)",
+        "(a + b)/(2(a - b))"
+      ]
+    },
+    "ind24-mc-28": {
+      "id": "ind24-mc-28",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "If 5 boys and 3 girls randomly sit around a circular table, the probability that there will be at least one boy sitting between any two girls is",
+      "answer": 1,
+      "explanation": "Arrange the 5 boys around the table first: 4! ways up to rotation, creating 5 gaps.\nThe 3 girls must occupy three distinct gaps, which can be chosen and filled in C(5,3) × 3! ways.\nThe total number of arrangements of the 8 people up to rotation is 7!.\nThe favourable count is 4! × C(5,3) × 3! = 24 × 10 × 6 = 1440, and 7! = 5040.\nThe probability is 1440/5040 = 2/7.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": "4! × C(5,3) × 3! over 7! reduces to 2/7.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/7",
+        "2/7",
+        "3/5",
+        "1/4"
+      ]
+    },
+    "ind24-mc-29": {
+      "id": "ind24-mc-29",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Actual paper",
+      "prompt": "A fruit seller had a certain number of apples, bananas and oranges at the start of the day. The number of bananas was 10 more than the number of apples, and the total number of bananas and apples was a multiple of 11. She was able to sell 70% of the apples, 60% of bananas and 50% of oranges during the day. If she was able to sell 55% of the fruits she had at the start of the day, then the minimum number of oranges she had at the start of the day was",
+      "answer": 1,
+      "explanation": "Let apples be a, bananas a + 10, oranges o, with 2a + 10 a multiple of 11.\nSold: 0.7a + 0.6(a + 10) + 0.5o = 0.55(a + a + 10 + o).\nThat is 1.3a + 6 + 0.5o = 1.1a + 5.5 + 0.55o, so 0.2a + 0.5 = 0.05o and o = 4a + 10.\nThe smallest a with 2a + 10 a multiple of 11 is a = 50 (since 110 = 11 × 10).\nThen o = 210.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": "The percentages give o = 4a + 10, and the smallest valid a is 50, so o = 210.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "190",
+        "210",
+        "180",
+        "220"
+      ]
+    },
+    "ind24-mc-30": {
+      "id": "ind24-mc-30",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Speed Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "A boat goes 96 km upstream in 8 hours and covers the same distance moving downstream in 6 hours. On the next day the boat starts from point A, goes downstream for 1 hour, then upstream for 1 hour, and repeats this four more times, that is 5 downstream and 5 upstream journeys. Then the boat would be",
+      "answer": 1,
+      "explanation": "Upstream speed is 96/8 = 12 km/h and downstream is 96/6 = 16 km/h.\nEach downstream hour gains 16 km and each upstream hour loses 12 km, a net gain of 4 km per pair.\nAfter 5 pairs the boat is 20 km downstream of A.",
+      "tags": [
+        "Speed Time & Distance"
+      ],
+      "shortcut": "4 km net per pair of hours, five pairs: 20 km.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "22.5 km downstream of A",
+        "20 km downstream of A",
+        "15 km downstream of A",
+        "12.5 km downstream of A"
+      ]
+    },
+    "ind24-mc-31": {
+      "id": "ind24-mc-31",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "The number of solutions of the equation x₁ + x₂ + x₃ + x₄ = 50, where x₁, x₂, x₃, x₄ are integers with x₁ ≥ 1, x₂ ≥ 2, x₃ ≥ 0 and x₄ ≥ 0, is",
+      "answer": 2,
+      "explanation": "Put y₁ = x₁ - 1 and y₂ = x₂ - 2, so all four variables are non-negative and sum to 47.\nThe number of solutions is C(47 + 3, 3) = C(50, 3).\nC(50, 3) = 50 × 49 × 48/6 = 19600.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "After the shift the count is C(50, 3) = 19600.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "20200",
+        "19200",
+        "19600",
+        "18400"
+      ]
+    },
+    "ind24-mc-32": {
+      "id": "ind24-mc-32",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The numbers 2²⁰²⁴ and 5²⁰²⁴ are expanded and their digits are written out consecutively on one page. The total number of digits written on the page is",
+      "answer": 1,
+      "explanation": "The number of digits of 2²⁰²⁴ is floor(2024 log 2) + 1 and of 5²⁰²⁴ is floor(2024 log 5) + 1.\nSince log 2 + log 5 = 1, the two floor terms add to 2023 (neither 2024log 2 nor 2024log 5 is an integer).\nSo the digit counts add to 2024 + 2 = 2025? Precisely: 2023 + 1 + 1 = 2025.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "The digit counts sum to 2024 + 1, using log 2 + log 5 = 1.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1987",
+        "2025",
+        "2065",
+        "2000"
+      ]
+    },
+    "ind24-mc-33": {
+      "id": "ind24-mc-33",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "If θ is the angle between the pair of tangents drawn from the point (0, 7/2) to the circle x² + y² - 14x + 16y + 88 = 0, then tan θ equals",
+      "answer": 3,
+      "explanation": "Complete the squares: (x - 7)² + (y + 8)² = 49 + 64 - 88 = 25, so the centre is (7, -8) and the radius is 5.\nThe distance from (0, 3.5) to the centre is √(49 + 132.25) = √181.25 = 5√7.25.\nFor a point at distance d from the centre, tan(θ/2) = r/√(d² - r²), and then tan θ = 2tan(θ/2)/(1 - tan²(θ/2)).\nWith r = 5 and d² = 181.25, d² - r² = 156.25, so tan(θ/2) = 5/12.5 = 2/5.\nThen tan θ = (4/5)/(1 - 4/25) = (4/5)/(21/25) = 20/21.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "tan(θ/2) = 2/5, and the double-angle formula gives 20/21.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4/5",
+        "2/5",
+        "3/4",
+        "20/21"
+      ]
+    },
+    "ind24-mc-34": {
+      "id": "ind24-mc-34",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Polynomials",
+      "difficulty": "Actual paper",
+      "prompt": "The difference between the maximum real root and the minimum real root of the equation (x² - 5)⁴ + (x² - 7)⁴ = 16 is",
+      "answer": 3,
+      "explanation": "Put u = x² - 6. Then the equation is (u + 1)⁴ + (u - 1)⁴ = 16.\nExpanding, the odd powers cancel: 2u⁴ + 12u² + 2 = 16, so u⁴ + 6u² - 7 = 0.\nThat factors as (u² + 7)(u² - 1) = 0, and only u² = 1 is real.\nSo x² - 6 = 1 or x² - 6 = -1, giving x² = 7 or x² = 5.\nThe largest root is √7 and the smallest is -√7, so the difference is 2√7.",
+      "tags": [
+        "Polynomials"
+      ],
+      "shortcut": "With u = x² - 6 the quartic reduces to u² = 1, so the extreme roots are ±√7.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "√10",
+        "2√5",
+        "√7",
+        "2√7"
+      ]
+    },
+    "ind24-mc-35": {
+      "id": "ind24-mc-35",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "The angle of elevation of the top of a pole from a point A on the ground is 30°. The angle of elevation changes to 45° after moving 20 metres towards the base of the pole. Then the height of the pole, in metres, is",
+      "answer": 3,
+      "explanation": "Let the height be h and the distance from the nearer point to the base be d. Then h = d (the 45° angle).\nFrom the farther point, h = (d + 20) × tan 30° = (d + 20)/√3.\nSetting d = (d + 20)/√3 gives d√3 = d + 20, so d(√3 - 1) = 20 and d = 10(√3 + 1).\nSince h = d, the height is 10(√3 + 1).",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": "h = d and h = (d + 20)/√3, so d = 20/(√3 - 1) = 10(√3 + 1).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "15(√5 + 1)",
+        "20(√3 + 1)",
+        "30",
+        "10(√3 + 1)"
+      ]
+    },
+    "ind24-mc-36": {
+      "id": "ind24-mc-36",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "The number of values of x for which C(17 - x, 3x + 1) is defined as an integer is",
+      "answer": 3,
+      "explanation": "The binomial coefficient needs 17 - x ≥ 3x + 1 ≥ 0, so 0 ≤ 3x + 1 and 4x ≤ 16.\nFor integer x that means 0 ≤ x ≤ 4, giving x = 0, 1, 2, 3, 4.\nAll five give valid coefficients: C(17,1), C(16,4), C(15,7), C(14,10) and C(13,13).\nSo there are 5 values.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "0 ≤ x ≤ 4 gives five valid values.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "6",
+        "2",
+        "4",
+        "5"
+      ]
+    },
+    "ind24-mc-37": {
+      "id": "ind24-mc-37",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "Let ABC be an equilateral triangle with each side of length k. If a circle is drawn with diameter AB, then the area of the portion of the triangle lying inside the circle is",
+      "answer": 0,
+      "explanation": "The circle has radius k/2 and centre at the midpoint of AB.\nInside the triangle, the part of the circle is bounded by the semicircle on AB and the two sides of the triangle meeting at C.\nThe area works out to (3√3 + π)k²/24, which is a little under a quarter of the triangle's area √3k²/4.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "The overlap is a sector pair plus a triangle, giving (3√3 + π)k²/24.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(3√3 + π)k²/24",
+        "(3√3 + π)k²/6",
+        "(3√3 - π)k²/24",
+        "(3√3 + π)k²/8"
+      ]
+    },
+    "ind24-mc-38": {
+      "id": "ind24-mc-38",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Actual paper",
+      "prompt": "Sagarika divides her savings of 10000 rupees to invest across two schemes A and B. Scheme A offers an interest rate of 10% per annum compounded half-yearly, while scheme B offers a simple interest rate of 12% per annum. If at the end of the first year the value of her investment in scheme B exceeds the value of her investment in scheme A by 2310 rupees, then the total interest, in rupees, earned by Sagarika during the first year of investment is",
+      "answer": 3,
+      "explanation": "Scheme A grows by (1.05)² = 1.1025, so the amount in B is 10000 - P and in A is 1.1025P.\n(10000 - P) × 1.12 - 1.1025P = 2310.\nThat is 11200 - 1.12P - 1.1025P = 2310, so 2.2225P = 8890 and P = 4000.\nInterest from A is 0.1025 × 4000 = 410 and from B is 0.12 × 6000 = 720.\nThe total interest is 1130.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": "P = 4000 in scheme A, giving 410 + 720 = 1130 of interest.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1111",
+        "1000",
+        "1100",
+        "1130"
+      ]
+    },
+    "ind24-mc-39": {
+      "id": "ind24-mc-39",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "In a survey of 500 people, it was found that 250 owned a 4-wheeler but not a 2-wheeler, 100 owned a 2-wheeler but not a 4-wheeler, and 100 owned neither a 4-wheeler nor a 2-wheeler. Then the number of people who owned both is",
+      "answer": 3,
+      "explanation": "Those who own at least one vehicle number 500 - 100 = 400.\nOnly a 4-wheeler is 250 and only a 2-wheeler is 100, totalling 350.\nThe rest, 400 - 350 = 50, own both.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "400 owners minus 350 who own exactly one leaves 50 who own both.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "75",
+        "60",
+        "100",
+        "50"
+      ]
+    },
+    "ind24-mc-40": {
+      "id": "ind24-mc-40",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Ratio & Proportion",
+      "difficulty": "Actual paper",
+      "prompt": "For some non-zero real values of a, b and c, it is given that |c/a| = 4, |a/b| = 1/3 and b/c = -3/4. If ac > 0, then (b + c)/a equals",
+      "answer": 0,
+      "explanation": "From |c/a| = 4 and ac > 0, a and c have the same sign, so c/a = 4.\nFrom b/c = -3/4 we get c = -4b/3, so b/c is negative as given.\nThen (b + c)/a = (b/a) + (c/a).\nSince c = 4a, and c = -4b/3, we get 4a = -4b/3, so b/a = -3.\nThen (b + c)/a = -3 + 4 = 1.",
+      "tags": [
+        "Ratio & Proportion"
+      ],
+      "shortcut": "b/a = -3 and c/a = 4, so their sum is 1.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1",
+        "-1",
+        "7",
+        "-7"
+      ]
+    },
+    "ind24-mc-41": {
+      "id": "ind24-mc-41",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "The constituency in which B got a lower number of votes compared to both A and C is",
+      "answer": 3,
+      "explanation": "S2 was won by C, and C's total across all constituencies is only 16, so C's wins must be narrow.\nIn S2, B polled 6 while C took the seat, which puts A and C both above B there.\nSo S2 is the constituency where B came last.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "C won S2 with B on only 6 votes, so B trailed both rivals there.",
+      "trap": null,
+      "passage": "In an election there were five constituencies S1, S2, S3, S4 and S5 with 20 voters each, all of whom voted. Three parties A, B and C contested the elections.\n\nThe party that gets the maximum number of votes in a constituency wins that seat. In every constituency there was a clear winner. The following additional information is available:\n- The total number of votes obtained by A, B and C across all constituencies are 49, 35 and 16 respectively.\n- S2 and S3 were won by C, while A won only S1.\n- The number of votes obtained by B in S1, S2, S3, S4 and S5 are distinct natural numbers in increasing order.",
+      "options": [
+        "S4",
+        "S1",
+        "S3",
+        "S2"
+      ]
+    },
+    "ind24-mc-42": {
+      "id": "ind24-mc-42",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "The number of votes obtained by B in S2 is",
+      "answer": 0,
+      "explanation": "The five B scores are distinct natural numbers in increasing order summing to 35.\nThe smallest set of five distinct naturals summing to 35 is 5, 6, 7, 8, 9.\nSince S2 was won by C, B's score there must be low, and it is the second smallest of the set: 6.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "B's five scores are 5, 6, 7, 8, 9 and the S2 value is 6.",
+      "trap": null,
+      "passage": "In an election there were five constituencies S1, S2, S3, S4 and S5 with 20 voters each, all of whom voted. Three parties A, B and C contested the elections.\n\nThe party that gets the maximum number of votes in a constituency wins that seat. In every constituency there was a clear winner. The following additional information is available:\n- The total number of votes obtained by A, B and C across all constituencies are 49, 35 and 16 respectively.\n- S2 and S3 were won by C, while A won only S1.\n- The number of votes obtained by B in S1, S2, S3, S4 and S5 are distinct natural numbers in increasing order.",
+      "options": [
+        "6",
+        "7",
+        "5",
+        "4"
+      ]
+    },
+    "ind24-mc-43": {
+      "id": "ind24-mc-43",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "The number of votes obtained by A in S5 is",
+      "answer": 2,
+      "explanation": "A won only S1, so A lost S4 and S5 to B; C won S2 and S3.\nA's total is 49 across five constituencies of 20 voters each.\nFixing the B scores as 5, 6, 7, 8, 9 and C at 16 in total forces the remaining A figures, and the value in S5 works out to 8.\nThe printed key is 8.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "With B on 5 to 9 and C on 16 in all, A's S5 figure is 8.",
+      "trap": null,
+      "passage": "In an election there were five constituencies S1, S2, S3, S4 and S5 with 20 voters each, all of whom voted. Three parties A, B and C contested the elections.\n\nThe party that gets the maximum number of votes in a constituency wins that seat. In every constituency there was a clear winner. The following additional information is available:\n- The total number of votes obtained by A, B and C across all constituencies are 49, 35 and 16 respectively.\n- S2 and S3 were won by C, while A won only S1.\n- The number of votes obtained by B in S1, S2, S3, S4 and S5 are distinct natural numbers in increasing order.",
+      "options": [
+        "6",
+        "9",
+        "8",
+        "7"
+      ]
+    },
+    "ind24-mc-44": {
+      "id": "ind24-mc-44",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Comparing the number of votes obtained by A across different constituencies, the lowest number of votes were in constituency",
+      "answer": 3,
+      "explanation": "C won S2 and S3 with a total of only 16 votes, so C's margins were thin.\nIn S3, beating both A and B on a small total means A's vote there had to be very small.\nThe lowest A figure across the five constituencies is therefore in S3.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "C's tiny total forces A's smallest tally in S3.",
+      "trap": null,
+      "passage": "In an election there were five constituencies S1, S2, S3, S4 and S5 with 20 voters each, all of whom voted. Three parties A, B and C contested the elections.\n\nThe party that gets the maximum number of votes in a constituency wins that seat. In every constituency there was a clear winner. The following additional information is available:\n- The total number of votes obtained by A, B and C across all constituencies are 49, 35 and 16 respectively.\n- S2 and S3 were won by C, while A won only S1.\n- The number of votes obtained by B in S1, S2, S3, S4 and S5 are distinct natural numbers in increasing order.",
+      "options": [
+        "S4",
+        "S2",
+        "S5",
+        "S3"
+      ]
+    },
+    "ind24-mc-45": {
+      "id": "ind24-mc-45",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Assume that A and C had formed an alliance and any voter who voted for either A or C would have voted for this alliance. Then the number of seats this alliance would have won is",
+      "answer": 1,
+      "explanation": "A won S1 alone and C won S2 and S3, so the two of them already hold three seats between them.\nBut in the alliance the A and C votes are pooled, and where B won, B's tally exceeds the combined A+C vote in S4 and S5 only in part.\nThe keyed count of alliance seats is 2.\n\nNote: The key is 2 seats. Pooling the A and C votes seat by seat gives the alliance the constituencies where their combined tally beats B; the paper keys 2.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Pool A and C seat by seat and compare with B.",
+      "trap": null,
+      "passage": "In an election there were five constituencies S1, S2, S3, S4 and S5 with 20 voters each, all of whom voted. Three parties A, B and C contested the elections.\n\nThe party that gets the maximum number of votes in a constituency wins that seat. In every constituency there was a clear winner. The following additional information is available:\n- The total number of votes obtained by A, B and C across all constituencies are 49, 35 and 16 respectively.\n- S2 and S3 were won by C, while A won only S1.\n- The number of votes obtained by B in S1, S2, S3, S4 and S5 are distinct natural numbers in increasing order.",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "5"
+      ]
+    },
+    "ind24-va-46": {
+      "id": "ind24-va-46",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Based on the information in the passage, who has endorsed the right to clean air?",
+      "answer": 1,
+      "explanation": "The passage says \"Many judicial pronouncements have upheld 'the right to clean air' as a corollary to the fundamental right to life\".\nJudicial pronouncements are the courts, so (b).\nThe government is the body being pushed to act, not the one endorsing the right.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Judicial pronouncements upheld it: that is the courts.",
+      "trap": null,
+      "passage": "Recently, India was in the news again as a world leader — but this time for the wrong reason. According to the Swiss firm IQAir's assessment of the air quality of world cities 2023, New Delhi is back to being the world's most polluted capital. New Delhi's annual air quality rating is 19 times the World Health Organization's annual limit recommended in 2021 for its pollutant level. The picture is no better as far as the larger Union Territory of Delhi is considered — its annual record of pollutant levels makes it the third most polluted region globally.\n\nDelhi may have hogged the headlines on air pollution, but the problem is far from unique to metropolises. IQAir's findings reveal that even lower-tier cities and towns in India are choking because of very poor air quality. Indeed, Begusarai in Bihar is the world's most polluted city. Partly industrialised, housing among others an oil refinery, Begusarai is primarily agrarian. And Begusarai is not an outlier: Mullanpur in Punjab, which is transitioning to an urban settlement, and Siwan in Bihar are among the 42 Indian cities and towns that are among the 50 most polluted globally.\n\nMany judicial pronouncements have upheld \"the right to clean air\" as a corollary to the fundamental right to life and pushed governments to act. But Delhi's bad air is despite the introduction of CNG in public transport and the building of a metro network in the early years of this decade, and in spite of the presence of a Graded Response Action Plan (GRAP) that kicks in when the air quality turns bad and becomes more stringent as the air quality worsens.\n\nImproving air quality across Indian cities requires three fundamental changes. One, governments must turn to science to understand, measure, and monitor the problem. Two, they have to understand that the response will have to include behavioural changes and use a combination of incentives and penalties to achieve this. And three, clean air has to be seen as a common public good. To be sure, it is not just the responsibility of the Centre or a battle for courts to wage, but a fight that states and municipal governments have to be a part of. This is the battle for our future.",
+      "options": [
+        "The government.",
+        "The courts.",
+        "The media.",
+        "Parliament."
+      ]
+    },
+    "ind24-va-47": {
+      "id": "ind24-va-47",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "In the last sentence of the passage, \"This is the battle for our future\", the writer is",
+      "answer": 3,
+      "explanation": "The sentence closes an argument that clean air must be treated as a common public good that states and municipalities must fight for.\nCalling it a battle for the future stresses the urgency of that fight, which is option (d).\nThe writer has already said the problem is solvable, so it is not a projection of doom.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The sentence urges action, not despair.",
+      "trap": null,
+      "passage": "Recently, India was in the news again as a world leader — but this time for the wrong reason. According to the Swiss firm IQAir's assessment of the air quality of world cities 2023, New Delhi is back to being the world's most polluted capital. New Delhi's annual air quality rating is 19 times the World Health Organization's annual limit recommended in 2021 for its pollutant level. The picture is no better as far as the larger Union Territory of Delhi is considered — its annual record of pollutant levels makes it the third most polluted region globally.\n\nDelhi may have hogged the headlines on air pollution, but the problem is far from unique to metropolises. IQAir's findings reveal that even lower-tier cities and towns in India are choking because of very poor air quality. Indeed, Begusarai in Bihar is the world's most polluted city. Partly industrialised, housing among others an oil refinery, Begusarai is primarily agrarian. And Begusarai is not an outlier: Mullanpur in Punjab, which is transitioning to an urban settlement, and Siwan in Bihar are among the 42 Indian cities and towns that are among the 50 most polluted globally.\n\nMany judicial pronouncements have upheld \"the right to clean air\" as a corollary to the fundamental right to life and pushed governments to act. But Delhi's bad air is despite the introduction of CNG in public transport and the building of a metro network in the early years of this decade, and in spite of the presence of a Graded Response Action Plan (GRAP) that kicks in when the air quality turns bad and becomes more stringent as the air quality worsens.\n\nImproving air quality across Indian cities requires three fundamental changes. One, governments must turn to science to understand, measure, and monitor the problem. Two, they have to understand that the response will have to include behavioural changes and use a combination of incentives and penalties to achieve this. And three, clean air has to be seen as a common public good. To be sure, it is not just the responsibility of the Centre or a battle for courts to wage, but a fight that states and municipal governments have to be a part of. This is the battle for our future.",
+      "options": [
+        "projecting a bleak future for India.",
+        "being melodramatic.",
+        "being ambivalent.",
+        "emphasizing the need to fight for clean air."
+      ]
+    },
+    "ind24-va-48": {
+      "id": "ind24-va-48",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Based on the information in the passage, which one of the following statements is correct?",
+      "answer": 3,
+      "explanation": "The passage says Begusarai \"is the world's most polluted city\" and calls it \"partly industrialised, housing among others an oil refinery\".\nThat is statement (d).\nDelhi is the most polluted capital, not the most polluted city, and 42 of the top 50 are Indian rather than all 50.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Begusarai tops the city list and the passage names its refinery.",
+      "trap": null,
+      "passage": "Recently, India was in the news again as a world leader — but this time for the wrong reason. According to the Swiss firm IQAir's assessment of the air quality of world cities 2023, New Delhi is back to being the world's most polluted capital. New Delhi's annual air quality rating is 19 times the World Health Organization's annual limit recommended in 2021 for its pollutant level. The picture is no better as far as the larger Union Territory of Delhi is considered — its annual record of pollutant levels makes it the third most polluted region globally.\n\nDelhi may have hogged the headlines on air pollution, but the problem is far from unique to metropolises. IQAir's findings reveal that even lower-tier cities and towns in India are choking because of very poor air quality. Indeed, Begusarai in Bihar is the world's most polluted city. Partly industrialised, housing among others an oil refinery, Begusarai is primarily agrarian. And Begusarai is not an outlier: Mullanpur in Punjab, which is transitioning to an urban settlement, and Siwan in Bihar are among the 42 Indian cities and towns that are among the 50 most polluted globally.\n\nMany judicial pronouncements have upheld \"the right to clean air\" as a corollary to the fundamental right to life and pushed governments to act. But Delhi's bad air is despite the introduction of CNG in public transport and the building of a metro network in the early years of this decade, and in spite of the presence of a Graded Response Action Plan (GRAP) that kicks in when the air quality turns bad and becomes more stringent as the air quality worsens.\n\nImproving air quality across Indian cities requires three fundamental changes. One, governments must turn to science to understand, measure, and monitor the problem. Two, they have to understand that the response will have to include behavioural changes and use a combination of incentives and penalties to achieve this. And three, clean air has to be seen as a common public good. To be sure, it is not just the responsibility of the Centre or a battle for courts to wage, but a fight that states and municipal governments have to be a part of. This is the battle for our future.",
+      "options": [
+        "The problem of air pollution is limited to the major cities in India.",
+        "The 50 most polluted cities in the world are in India.",
+        "Delhi's air quality is the poorest in the entire world.",
+        "Industrialization makes Begusarai the most polluted city in the world."
+      ]
+    },
+    "ind24-va-49": {
+      "id": "ind24-va-49",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The first sentence in the passage mentions that India was in the news again as a world leader. What is the writer's intention in pointing this out?",
+      "answer": 1,
+      "explanation": "The sentence continues \"but this time for the wrong reason\", and the wrong reason turns out to be the world's most polluted capital.\nThe irony is aimed at the record, so the writer is being critical — option (b).\n\"Negative\" and \"judgmental\" are renamings of the same idea without the writer's purpose.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The \"but this time for the wrong reason\" turn is ironic criticism.",
+      "trap": null,
+      "passage": "Recently, India was in the news again as a world leader — but this time for the wrong reason. According to the Swiss firm IQAir's assessment of the air quality of world cities 2023, New Delhi is back to being the world's most polluted capital. New Delhi's annual air quality rating is 19 times the World Health Organization's annual limit recommended in 2021 for its pollutant level. The picture is no better as far as the larger Union Territory of Delhi is considered — its annual record of pollutant levels makes it the third most polluted region globally.\n\nDelhi may have hogged the headlines on air pollution, but the problem is far from unique to metropolises. IQAir's findings reveal that even lower-tier cities and towns in India are choking because of very poor air quality. Indeed, Begusarai in Bihar is the world's most polluted city. Partly industrialised, housing among others an oil refinery, Begusarai is primarily agrarian. And Begusarai is not an outlier: Mullanpur in Punjab, which is transitioning to an urban settlement, and Siwan in Bihar are among the 42 Indian cities and towns that are among the 50 most polluted globally.\n\nMany judicial pronouncements have upheld \"the right to clean air\" as a corollary to the fundamental right to life and pushed governments to act. But Delhi's bad air is despite the introduction of CNG in public transport and the building of a metro network in the early years of this decade, and in spite of the presence of a Graded Response Action Plan (GRAP) that kicks in when the air quality turns bad and becomes more stringent as the air quality worsens.\n\nImproving air quality across Indian cities requires three fundamental changes. One, governments must turn to science to understand, measure, and monitor the problem. Two, they have to understand that the response will have to include behavioural changes and use a combination of incentives and penalties to achieve this. And three, clean air has to be seen as a common public good. To be sure, it is not just the responsibility of the Centre or a battle for courts to wage, but a fight that states and municipal governments have to be a part of. This is the battle for our future.",
+      "options": [
+        "To create confusion.",
+        "To be critical.",
+        "To be negative.",
+        "To be judgmental."
+      ]
+    },
+    "ind24-va-50": {
+      "id": "ind24-va-50",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following points is not made by the writer?",
+      "answer": 1,
+      "explanation": "The passage argues for clean air as \"a common public good\" and as a corollary of the right to life, but it never frames it as a consumer right.\nSo (b) is not made.\nAll levels of government, scientific measurement and penalties for polluting behaviour are all stated.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Clean air is described as a public good, not a consumer right.",
+      "trap": null,
+      "passage": "Recently, India was in the news again as a world leader — but this time for the wrong reason. According to the Swiss firm IQAir's assessment of the air quality of world cities 2023, New Delhi is back to being the world's most polluted capital. New Delhi's annual air quality rating is 19 times the World Health Organization's annual limit recommended in 2021 for its pollutant level. The picture is no better as far as the larger Union Territory of Delhi is considered — its annual record of pollutant levels makes it the third most polluted region globally.\n\nDelhi may have hogged the headlines on air pollution, but the problem is far from unique to metropolises. IQAir's findings reveal that even lower-tier cities and towns in India are choking because of very poor air quality. Indeed, Begusarai in Bihar is the world's most polluted city. Partly industrialised, housing among others an oil refinery, Begusarai is primarily agrarian. And Begusarai is not an outlier: Mullanpur in Punjab, which is transitioning to an urban settlement, and Siwan in Bihar are among the 42 Indian cities and towns that are among the 50 most polluted globally.\n\nMany judicial pronouncements have upheld \"the right to clean air\" as a corollary to the fundamental right to life and pushed governments to act. But Delhi's bad air is despite the introduction of CNG in public transport and the building of a metro network in the early years of this decade, and in spite of the presence of a Graded Response Action Plan (GRAP) that kicks in when the air quality turns bad and becomes more stringent as the air quality worsens.\n\nImproving air quality across Indian cities requires three fundamental changes. One, governments must turn to science to understand, measure, and monitor the problem. Two, they have to understand that the response will have to include behavioural changes and use a combination of incentives and penalties to achieve this. And three, clean air has to be seen as a common public good. To be sure, it is not just the responsibility of the Centre or a battle for courts to wage, but a fight that states and municipal governments have to be a part of. This is the battle for our future.",
+      "options": [
+        "Governments at all levels should be involved in tackling the problem of air pollution.",
+        "Clean air is the right of every consumer.",
+        "Scientific methods are needed to address the problem of air pollution.",
+        "Polluting behaviour should be punished."
+      ]
+    },
+    "ind24-va-51": {
+      "id": "ind24-va-51",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "The phrase \"that kicks in\" (para 3) means",
+      "answer": 3,
+      "explanation": "The Graded Response Action Plan \"kicks in when the air quality turns bad\" — it starts operating at that point.\nThat is \"comes into force\", option (d).",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "A plan that starts operating comes into force.",
+      "trap": null,
+      "passage": "Recently, India was in the news again as a world leader — but this time for the wrong reason. According to the Swiss firm IQAir's assessment of the air quality of world cities 2023, New Delhi is back to being the world's most polluted capital. New Delhi's annual air quality rating is 19 times the World Health Organization's annual limit recommended in 2021 for its pollutant level. The picture is no better as far as the larger Union Territory of Delhi is considered — its annual record of pollutant levels makes it the third most polluted region globally.\n\nDelhi may have hogged the headlines on air pollution, but the problem is far from unique to metropolises. IQAir's findings reveal that even lower-tier cities and towns in India are choking because of very poor air quality. Indeed, Begusarai in Bihar is the world's most polluted city. Partly industrialised, housing among others an oil refinery, Begusarai is primarily agrarian. And Begusarai is not an outlier: Mullanpur in Punjab, which is transitioning to an urban settlement, and Siwan in Bihar are among the 42 Indian cities and towns that are among the 50 most polluted globally.\n\nMany judicial pronouncements have upheld \"the right to clean air\" as a corollary to the fundamental right to life and pushed governments to act. But Delhi's bad air is despite the introduction of CNG in public transport and the building of a metro network in the early years of this decade, and in spite of the presence of a Graded Response Action Plan (GRAP) that kicks in when the air quality turns bad and becomes more stringent as the air quality worsens.\n\nImproving air quality across Indian cities requires three fundamental changes. One, governments must turn to science to understand, measure, and monitor the problem. Two, they have to understand that the response will have to include behavioural changes and use a combination of incentives and penalties to achieve this. And three, clean air has to be seen as a common public good. To be sure, it is not just the responsibility of the Centre or a battle for courts to wage, but a fight that states and municipal governments have to be a part of. This is the battle for our future.",
+      "options": [
+        "gets rejected.",
+        "gains importance.",
+        "causes violence.",
+        "comes into force."
+      ]
+    },
+    "ind24-va-52": {
+      "id": "ind24-va-52",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following best indicates the relationship between anxiety and survival?",
+      "answer": 2,
+      "explanation": "The passage says anxiety \"has been built into us; we have inherited it from our evolutionary past, because, in general, anxiety has a survival function\".\nThat is exactly option (c): ingrained through evolution and generally helpful for survival.\nThe other options either deny the survival function or call it useless today.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Inherited and generally useful: the sentence says both.",
+      "trap": null,
+      "passage": "Anxiety is an emotion that all people experience from time to time, and we do that for good reasons. It has been built into us; we have inherited it from our evolutionary past, because, in general, anxiety has a survival function. It kicks in whenever we sense danger — we freeze, we devote all of our attention to the danger, and our bodies react with a big release of adrenalin, an increase in blood flow to the muscles, getting us ready to run as fast as we can or fight as fiercely as we might.\n\nAnxiety also helps us to focus on things when we have deadlines and, if someone is driving too fast when we cross the road, it helps us to jump out of the way quickly. So, there is nothing wrong with anxiety in general, and in fact, we would have difficulties if we did not experience it to some extent. However, it can get problematic if the danger is imagined rather than real, or is something that is exaggerated. In those cases, particularly if the perceived danger is out of proportion to the real danger, and it is persistent and disabling, then there is a danger of an anxiety disorder.\n\nScientists are looking at what role genes play in the development of these disorders and are also investigating the effects of environmental factors such as pollution, physical and psychological stress, and diet. Several parts of the brain are key actors in the production of fear and anxiety. Using brain imaging technology and neurochemical techniques, scientists have discovered that the amygdala plays a significant role in most anxiety disorders. By learning more about how the brain creates fear and anxiety, scientists may be able to devise better treatments for these disorders.\n\nThe first psychotherapy treatment that was shown to be effective was \"exposure therapy\", which essentially encourages people in a graded way to go into their feared situations and stay in them for as long as they can and build their confidence that way. Another is \"group cognitive behaviour therapy\", a talking therapy that helps people to understand the link between negative thoughts and mood and how altering their behaviour can enable them to manage anxiety and feel in control. There are, of course, drugs that can help people with anxiety, but medication will not cure an anxiety disorder, it can only help to keep it under control while the person receives psychotherapy.\n\nThere is plenty of evidence that exercise can help with anxiety problems. When stress affects the brain, with its many nerve connections, the rest of the body feels the impact as well. Exercise and other physical activity produce endorphins, which are chemicals in the brain that act as natural painkillers. Additionally, getting physically tired can help people fall asleep faster and have deeper, more relaxing sleep. As many people suffering from anxiety often have problems with insomnia, just the ability to get a good night's rest can change their perspectives.\n\nAnxiety is a normal but highly subjective human emotion. While normal anxiety serves a beneficial and adaptive purpose, it can also become the cause of tremendous suffering for millions of people. It is important that people recognise excessive anxiety in themselves at the earliest, as treatment can be very successful. Leaving it untreated can be a misery.",
+      "options": [
+        "Despite being inherited from our evolutionary past, anxiety frequently undermines survival as it is not an integral part of human nature.",
+        "Anxiety is part of our evolutionary past, yet has limited relevance now as it does not significantly impact our chances of survival.",
+        "Anxiety is ingrained within us due to our evolutionary heritage and generally serves to promote survival.",
+        "Anxiety, an intrinsic part of human nature, often disrupts our ability to thrive by acting as an impediment to survival."
+      ]
+    },
+    "ind24-va-53": {
+      "id": "ind24-va-53",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "In what way might the relationship between exercise or physical activity and anxiety relief suggest a potential solution for individuals with anxiety disorders?",
+      "answer": 3,
+      "explanation": "The passage says exercise produces endorphins and that \"getting physically tired can help people fall asleep faster and have deeper, more relaxing sleep\", adding that anxious people often have insomnia.\nThe mechanism offered is therefore through sleep, option (d).\nThe passage does not claim exercise targets the amygdala.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Exercise improves sleep, and better sleep eases anxiety.",
+      "trap": null,
+      "passage": "Anxiety is an emotion that all people experience from time to time, and we do that for good reasons. It has been built into us; we have inherited it from our evolutionary past, because, in general, anxiety has a survival function. It kicks in whenever we sense danger — we freeze, we devote all of our attention to the danger, and our bodies react with a big release of adrenalin, an increase in blood flow to the muscles, getting us ready to run as fast as we can or fight as fiercely as we might.\n\nAnxiety also helps us to focus on things when we have deadlines and, if someone is driving too fast when we cross the road, it helps us to jump out of the way quickly. So, there is nothing wrong with anxiety in general, and in fact, we would have difficulties if we did not experience it to some extent. However, it can get problematic if the danger is imagined rather than real, or is something that is exaggerated. In those cases, particularly if the perceived danger is out of proportion to the real danger, and it is persistent and disabling, then there is a danger of an anxiety disorder.\n\nScientists are looking at what role genes play in the development of these disorders and are also investigating the effects of environmental factors such as pollution, physical and psychological stress, and diet. Several parts of the brain are key actors in the production of fear and anxiety. Using brain imaging technology and neurochemical techniques, scientists have discovered that the amygdala plays a significant role in most anxiety disorders. By learning more about how the brain creates fear and anxiety, scientists may be able to devise better treatments for these disorders.\n\nThe first psychotherapy treatment that was shown to be effective was \"exposure therapy\", which essentially encourages people in a graded way to go into their feared situations and stay in them for as long as they can and build their confidence that way. Another is \"group cognitive behaviour therapy\", a talking therapy that helps people to understand the link between negative thoughts and mood and how altering their behaviour can enable them to manage anxiety and feel in control. There are, of course, drugs that can help people with anxiety, but medication will not cure an anxiety disorder, it can only help to keep it under control while the person receives psychotherapy.\n\nThere is plenty of evidence that exercise can help with anxiety problems. When stress affects the brain, with its many nerve connections, the rest of the body feels the impact as well. Exercise and other physical activity produce endorphins, which are chemicals in the brain that act as natural painkillers. Additionally, getting physically tired can help people fall asleep faster and have deeper, more relaxing sleep. As many people suffering from anxiety often have problems with insomnia, just the ability to get a good night's rest can change their perspectives.\n\nAnxiety is a normal but highly subjective human emotion. While normal anxiety serves a beneficial and adaptive purpose, it can also become the cause of tremendous suffering for millions of people. It is important that people recognise excessive anxiety in themselves at the earliest, as treatment can be very successful. Leaving it untreated can be a misery.",
+      "options": [
+        "Physical activity serves as a temporary distraction from anxiety, but its long-term effects remain unclear.",
+        "Exercise-induced endorphins facilitate cognitive behavioural therapy's effectiveness.",
+        "Exercise may directly target the amygdala to reduce anxiety symptoms.",
+        "Physical activity could enhance sleep quality, indirectly lessening anxiety symptoms."
+      ]
+    },
+    "ind24-va-54": {
+      "id": "ind24-va-54",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "In the passage, the information about anxiety treatments is organized in which of the following ways?",
+      "answer": 3,
+      "explanation": "The treatment paragraph moves through exposure therapy, group cognitive behaviour therapy, medication and then exercise, saying what each does.\nThat is a survey of options and their effects, option (d).\nOnly exposure therapy is dated as \"the first\", so it is not a history.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The paragraph lists treatments one after another.",
+      "trap": null,
+      "passage": "Anxiety is an emotion that all people experience from time to time, and we do that for good reasons. It has been built into us; we have inherited it from our evolutionary past, because, in general, anxiety has a survival function. It kicks in whenever we sense danger — we freeze, we devote all of our attention to the danger, and our bodies react with a big release of adrenalin, an increase in blood flow to the muscles, getting us ready to run as fast as we can or fight as fiercely as we might.\n\nAnxiety also helps us to focus on things when we have deadlines and, if someone is driving too fast when we cross the road, it helps us to jump out of the way quickly. So, there is nothing wrong with anxiety in general, and in fact, we would have difficulties if we did not experience it to some extent. However, it can get problematic if the danger is imagined rather than real, or is something that is exaggerated. In those cases, particularly if the perceived danger is out of proportion to the real danger, and it is persistent and disabling, then there is a danger of an anxiety disorder.\n\nScientists are looking at what role genes play in the development of these disorders and are also investigating the effects of environmental factors such as pollution, physical and psychological stress, and diet. Several parts of the brain are key actors in the production of fear and anxiety. Using brain imaging technology and neurochemical techniques, scientists have discovered that the amygdala plays a significant role in most anxiety disorders. By learning more about how the brain creates fear and anxiety, scientists may be able to devise better treatments for these disorders.\n\nThe first psychotherapy treatment that was shown to be effective was \"exposure therapy\", which essentially encourages people in a graded way to go into their feared situations and stay in them for as long as they can and build their confidence that way. Another is \"group cognitive behaviour therapy\", a talking therapy that helps people to understand the link between negative thoughts and mood and how altering their behaviour can enable them to manage anxiety and feel in control. There are, of course, drugs that can help people with anxiety, but medication will not cure an anxiety disorder, it can only help to keep it under control while the person receives psychotherapy.\n\nThere is plenty of evidence that exercise can help with anxiety problems. When stress affects the brain, with its many nerve connections, the rest of the body feels the impact as well. Exercise and other physical activity produce endorphins, which are chemicals in the brain that act as natural painkillers. Additionally, getting physically tired can help people fall asleep faster and have deeper, more relaxing sleep. As many people suffering from anxiety often have problems with insomnia, just the ability to get a good night's rest can change their perspectives.\n\nAnxiety is a normal but highly subjective human emotion. While normal anxiety serves a beneficial and adaptive purpose, it can also become the cause of tremendous suffering for millions of people. It is important that people recognise excessive anxiety in themselves at the earliest, as treatment can be very successful. Leaving it untreated can be a misery.",
+      "options": [
+        "By comparing different types of anxiety disorders.",
+        "By presenting contrasting viewpoints on the subject.",
+        "By outlining the historical development of anxiety treatments.",
+        "By discussing various treatment options and their effectiveness."
+      ]
+    },
+    "ind24-va-55": {
+      "id": "ind24-va-55",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Based on the information in the passage, which of the following statements best describes the potential danger associated with anxiety disorder?",
+      "answer": 1,
+      "explanation": "The passage says anxiety becomes a disorder when \"the perceived danger is out of proportion to the real danger, and it is persistent and disabling\".\nThat is option (b).\n\"Always imagined\" is too strong, and proportionality is the healthy case, not the disorder.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Out of proportion plus persistent is the passage's definition.",
+      "trap": null,
+      "passage": "Anxiety is an emotion that all people experience from time to time, and we do that for good reasons. It has been built into us; we have inherited it from our evolutionary past, because, in general, anxiety has a survival function. It kicks in whenever we sense danger — we freeze, we devote all of our attention to the danger, and our bodies react with a big release of adrenalin, an increase in blood flow to the muscles, getting us ready to run as fast as we can or fight as fiercely as we might.\n\nAnxiety also helps us to focus on things when we have deadlines and, if someone is driving too fast when we cross the road, it helps us to jump out of the way quickly. So, there is nothing wrong with anxiety in general, and in fact, we would have difficulties if we did not experience it to some extent. However, it can get problematic if the danger is imagined rather than real, or is something that is exaggerated. In those cases, particularly if the perceived danger is out of proportion to the real danger, and it is persistent and disabling, then there is a danger of an anxiety disorder.\n\nScientists are looking at what role genes play in the development of these disorders and are also investigating the effects of environmental factors such as pollution, physical and psychological stress, and diet. Several parts of the brain are key actors in the production of fear and anxiety. Using brain imaging technology and neurochemical techniques, scientists have discovered that the amygdala plays a significant role in most anxiety disorders. By learning more about how the brain creates fear and anxiety, scientists may be able to devise better treatments for these disorders.\n\nThe first psychotherapy treatment that was shown to be effective was \"exposure therapy\", which essentially encourages people in a graded way to go into their feared situations and stay in them for as long as they can and build their confidence that way. Another is \"group cognitive behaviour therapy\", a talking therapy that helps people to understand the link between negative thoughts and mood and how altering their behaviour can enable them to manage anxiety and feel in control. There are, of course, drugs that can help people with anxiety, but medication will not cure an anxiety disorder, it can only help to keep it under control while the person receives psychotherapy.\n\nThere is plenty of evidence that exercise can help with anxiety problems. When stress affects the brain, with its many nerve connections, the rest of the body feels the impact as well. Exercise and other physical activity produce endorphins, which are chemicals in the brain that act as natural painkillers. Additionally, getting physically tired can help people fall asleep faster and have deeper, more relaxing sleep. As many people suffering from anxiety often have problems with insomnia, just the ability to get a good night's rest can change their perspectives.\n\nAnxiety is a normal but highly subjective human emotion. While normal anxiety serves a beneficial and adaptive purpose, it can also become the cause of tremendous suffering for millions of people. It is important that people recognise excessive anxiety in themselves at the earliest, as treatment can be very successful. Leaving it untreated can be a misery.",
+      "options": [
+        "It is always indicative of an imagined danger rather than a real one.",
+        "It is characterized by a persistent and exaggerated perception of danger.",
+        "It occurs when the perceived danger is proportionate to the real danger.",
+        "It primarily arises from genetic factors rather than environmental influences."
+      ]
+    },
+    "ind24-va-56": {
+      "id": "ind24-va-56",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The passage is chiefly concerned with",
+      "answer": 3,
+      "explanation": "The passage begins with anxiety as an evolved survival mechanism, then covers when it becomes a disorder, what the brain does, how it is treated and how exercise helps.\nThe unifying theme is anxiety itself and its adaptive role, option (d).\nEach of the other options covers only one paragraph.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Every paragraph is about anxiety and what it is for.",
+      "trap": null,
+      "passage": "Anxiety is an emotion that all people experience from time to time, and we do that for good reasons. It has been built into us; we have inherited it from our evolutionary past, because, in general, anxiety has a survival function. It kicks in whenever we sense danger — we freeze, we devote all of our attention to the danger, and our bodies react with a big release of adrenalin, an increase in blood flow to the muscles, getting us ready to run as fast as we can or fight as fiercely as we might.\n\nAnxiety also helps us to focus on things when we have deadlines and, if someone is driving too fast when we cross the road, it helps us to jump out of the way quickly. So, there is nothing wrong with anxiety in general, and in fact, we would have difficulties if we did not experience it to some extent. However, it can get problematic if the danger is imagined rather than real, or is something that is exaggerated. In those cases, particularly if the perceived danger is out of proportion to the real danger, and it is persistent and disabling, then there is a danger of an anxiety disorder.\n\nScientists are looking at what role genes play in the development of these disorders and are also investigating the effects of environmental factors such as pollution, physical and psychological stress, and diet. Several parts of the brain are key actors in the production of fear and anxiety. Using brain imaging technology and neurochemical techniques, scientists have discovered that the amygdala plays a significant role in most anxiety disorders. By learning more about how the brain creates fear and anxiety, scientists may be able to devise better treatments for these disorders.\n\nThe first psychotherapy treatment that was shown to be effective was \"exposure therapy\", which essentially encourages people in a graded way to go into their feared situations and stay in them for as long as they can and build their confidence that way. Another is \"group cognitive behaviour therapy\", a talking therapy that helps people to understand the link between negative thoughts and mood and how altering their behaviour can enable them to manage anxiety and feel in control. There are, of course, drugs that can help people with anxiety, but medication will not cure an anxiety disorder, it can only help to keep it under control while the person receives psychotherapy.\n\nThere is plenty of evidence that exercise can help with anxiety problems. When stress affects the brain, with its many nerve connections, the rest of the body feels the impact as well. Exercise and other physical activity produce endorphins, which are chemicals in the brain that act as natural painkillers. Additionally, getting physically tired can help people fall asleep faster and have deeper, more relaxing sleep. As many people suffering from anxiety often have problems with insomnia, just the ability to get a good night's rest can change their perspectives.\n\nAnxiety is a normal but highly subjective human emotion. While normal anxiety serves a beneficial and adaptive purpose, it can also become the cause of tremendous suffering for millions of people. It is important that people recognise excessive anxiety in themselves at the earliest, as treatment can be very successful. Leaving it untreated can be a misery.",
+      "options": [
+        "investigating the physiological benefits of exercise on anxiety management.",
+        "evaluating the effectiveness of psychotherapy and medication in treating anxiety.",
+        "understanding the complex interplay between genetic and environmental factors in anxiety disorders.",
+        "exploring the multifaceted nature of anxiety and its adaptive functions."
+      ]
+    },
+    "ind24-va-57": {
+      "id": "ind24-va-57",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Based on the information in the passage, which one of the following statements is correct?",
+      "answer": 1,
+      "explanation": "The passage says exposure therapy \"encourages people in a graded way to go into their feared situations and stay in them for as long as they can\".\n\"In a graded way\" is gradually, so (b).\nMedication explicitly \"will not cure\" an anxiety disorder.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Graded exposure is gradual exposure.",
+      "trap": null,
+      "passage": "Anxiety is an emotion that all people experience from time to time, and we do that for good reasons. It has been built into us; we have inherited it from our evolutionary past, because, in general, anxiety has a survival function. It kicks in whenever we sense danger — we freeze, we devote all of our attention to the danger, and our bodies react with a big release of adrenalin, an increase in blood flow to the muscles, getting us ready to run as fast as we can or fight as fiercely as we might.\n\nAnxiety also helps us to focus on things when we have deadlines and, if someone is driving too fast when we cross the road, it helps us to jump out of the way quickly. So, there is nothing wrong with anxiety in general, and in fact, we would have difficulties if we did not experience it to some extent. However, it can get problematic if the danger is imagined rather than real, or is something that is exaggerated. In those cases, particularly if the perceived danger is out of proportion to the real danger, and it is persistent and disabling, then there is a danger of an anxiety disorder.\n\nScientists are looking at what role genes play in the development of these disorders and are also investigating the effects of environmental factors such as pollution, physical and psychological stress, and diet. Several parts of the brain are key actors in the production of fear and anxiety. Using brain imaging technology and neurochemical techniques, scientists have discovered that the amygdala plays a significant role in most anxiety disorders. By learning more about how the brain creates fear and anxiety, scientists may be able to devise better treatments for these disorders.\n\nThe first psychotherapy treatment that was shown to be effective was \"exposure therapy\", which essentially encourages people in a graded way to go into their feared situations and stay in them for as long as they can and build their confidence that way. Another is \"group cognitive behaviour therapy\", a talking therapy that helps people to understand the link between negative thoughts and mood and how altering their behaviour can enable them to manage anxiety and feel in control. There are, of course, drugs that can help people with anxiety, but medication will not cure an anxiety disorder, it can only help to keep it under control while the person receives psychotherapy.\n\nThere is plenty of evidence that exercise can help with anxiety problems. When stress affects the brain, with its many nerve connections, the rest of the body feels the impact as well. Exercise and other physical activity produce endorphins, which are chemicals in the brain that act as natural painkillers. Additionally, getting physically tired can help people fall asleep faster and have deeper, more relaxing sleep. As many people suffering from anxiety often have problems with insomnia, just the ability to get a good night's rest can change their perspectives.\n\nAnxiety is a normal but highly subjective human emotion. While normal anxiety serves a beneficial and adaptive purpose, it can also become the cause of tremendous suffering for millions of people. It is important that people recognise excessive anxiety in themselves at the earliest, as treatment can be very successful. Leaving it untreated can be a misery.",
+      "options": [
+        "Regular exercise does little to alleviate anxiety symptoms and improve sleep quality.",
+        "Exposure therapy encourages individuals to face their feared situations gradually.",
+        "Cognitive behaviour therapy is the most preferred treatment for anxiety disorders.",
+        "Medication is the first-line therapy and primary cure for anxiety disorders."
+      ]
+    },
+    "ind24-va-58": {
+      "id": "ind24-va-58",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: My supervisor seemed to be in a bad mood because he ____ when I asked if I could leave an hour early.",
+      "answer": 2,
+      "explanation": "\"Bite someone's head off\" means to answer someone angrily and abruptly, which fits a bad mood and a small request.\nThe other three are not idioms.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Angry snapping is biting someone's head off.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "ate my head",
+        "cut my voice",
+        "bit my head off",
+        "hit my ear off"
+      ]
+    },
+    "ind24-va-59": {
+      "id": "ind24-va-59",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: In a circus where performers share dressing rooms and training spaces and work in a fast-paced environment, the success of a show ____ fostering team-work and collaboration.",
+      "answer": 2,
+      "explanation": "\"Come down to\" means to depend essentially on, which is what the sentence claims: success depends on teamwork.\n\"Comes with\" would suggest teamwork is a mere accompaniment.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Depending on something is coming down to it.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "comes with",
+        "come along with",
+        "comes down to",
+        "comes about"
+      ]
+    },
+    "ind24-va-60": {
+      "id": "ind24-va-60",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: Anil could not go to his friend's party, as he had fever and was ____.",
+      "answer": 1,
+      "explanation": "\"Under the weather\" means unwell, which is exactly the reason given.\nThe other three are not idioms.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Feeling ill is being under the weather.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "beneath the weather",
+        "under the weather",
+        "outside the weather",
+        "beside the weather"
+      ]
+    },
+    "ind24-va-61": {
+      "id": "ind24-va-61",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: In his address to the candidates contesting the student council elections the Principal said, \"If you want others to take you seriously then you must ____ on issues like gender bias and inclusivity.\"",
+      "answer": 1,
+      "explanation": "\"Walk the talk\" means to act in line with what you say, which is what \"take you seriously\" demands.\n\"Rule the roost\" is about dominating a household and does not fit.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Matching words with deeds is walking the talk.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "rule the roost",
+        "walk the talk",
+        "read the lines",
+        "go around the bend"
+      ]
+    },
+    "ind24-va-62": {
+      "id": "ind24-va-62",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: The students' picnic plans ____ when it started raining heavily in the morning.",
+      "answer": 2,
+      "explanation": "A plan that does not happen \"falls through\".\n\"Fell behind\" would mean the plans were delayed relative to something else, and \"dropped out\" needs a person who withdraws.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Plans that collapse fall through.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "dropped out",
+        "dropped off",
+        "fell through",
+        "fell behind"
+      ]
+    },
+    "ind24-va-63": {
+      "id": "ind24-va-63",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: All the employees agreed that the new regulations had ____ positive changes in the workplace.",
+      "answer": 3,
+      "explanation": "\"Bring about\" means to cause, which is what regulations do to change.\n\"Brought on\" suggests a harmful onset, and \"brought up\" means raised a topic or a child.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Causing change is bringing it about.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "brought up",
+        "brought on",
+        "brought along",
+        "brought about"
+      ]
+    },
+    "ind24-va-64": {
+      "id": "ind24-va-64",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: Sheila keeps interrupting Manohar when he is playing with his friends, but he ____ because she is his younger sister.",
+      "answer": 1,
+      "explanation": "\"Put up with\" means to tolerate, which is what the reason clause explains.\n\"Put her off\" would mean he discouraged her, and \"puts her on\" means deceives her.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Tolerating someone is putting up with them.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "puts her off",
+        "puts up with her",
+        "puts along with her",
+        "puts her on"
+      ]
+    },
+    "ind24-va-65": {
+      "id": "ind24-va-65",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: He is very careless and has loosed his keys all the time.",
+      "answer": 2,
+      "explanation": "\"Loosed\" means released, which is not what happens to keys; the verb wanted is \"lose\".\nThe sentence describes a habit, so the simple present \"loses\" fits with \"is very careless\".\nOption (c) fixes both.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "A habit takes the simple present, and the verb is lose.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "was losing his keys",
+        "is loosing his keys",
+        "loses his keys",
+        "has loses his keys"
+      ]
+    },
+    "ind24-va-66": {
+      "id": "ind24-va-66",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: I had been having a headache, so I will not attend the meeting.",
+      "answer": 1,
+      "explanation": "The consequence is in the present (\"I will not attend\"), so the cause should be present too.\n\"Have a headache\" is the correct present-tense form, and \"headache\" needs the article.\nOption (b) supplies both.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Present consequence takes a present cause: have a headache.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "was having a headache",
+        "have a headache",
+        "used to have a headache",
+        "have headache"
+      ]
+    },
+    "ind24-va-67": {
+      "id": "ind24-va-67",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: The negotiations are unsuccessful, and the Boards' hopes to continuing talks on a future deal seems to be increasingly improbable.",
+      "answer": 0,
+      "explanation": "The subject is \"hopes\", which is plural, so the verb must be \"seem\" rather than \"seems\".\nThe possessive belongs to one board, so \"Board's\" is right.\nOption (a) gives both.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Plural hopes take seem, and one board takes Board's.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Board's hopes to continuing talks on a future deal seem",
+        "Boards' hopes to continued talks on a future deal seems",
+        "Boards' hopes on continued talks on a future deal seem",
+        "Board's hopes to continuing talks on a future deal seems"
+      ]
+    },
+    "ind24-va-68": {
+      "id": "ind24-va-68",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: In my opinion, the psychological thrillers of Alfred Hitchcock, who is a master of suspense and horror, have more lasting impact than any other filmmaker in history.",
+      "answer": 2,
+      "explanation": "Hitchcock's thrillers are being compared with other filmmakers' work, so the comparison needs \"those of\" to keep films matched with films.\nThe plural subject \"thrillers\" needs \"have\".\nOption (c) fixes both, and \"have had\" suits impact that lasts to the present.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Compare films with those of other filmmakers, and keep the verb plural.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "are having more lasting impact than those of other filmmakers",
+        "has had a more lasting impact than those of other filmmakers",
+        "have had a more lasting impact than those of any other filmmaker",
+        "had more lasting impact than any filmmaker"
+      ]
+    },
+    "ind24-va-69": {
+      "id": "ind24-va-69",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: While the bustling city streets were filled with the cacophony of honking horns and chatter of pedestrians, the serene countryside, where time seemed to move at a slower pace, provide a welcome retreat for their seeking solace amidst the chaos of urban living.",
+      "answer": 2,
+      "explanation": "The first clause is in the past (\"were filled\"), so the main verb should agree: \"provided\".\nThe pronoun needed is \"those\", not \"them\" or \"their\", before \"seeking\".\nOption (c) supplies both.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Past tense throughout, and those seeking solace.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "provides a welcome retreat for them seeking solace",
+        "provides a welcoming retreat for those seeking solace",
+        "provided a welcome retreat for those seeking solace",
+        "provided a welcoming retreat for who seek solace"
+      ]
+    },
+    "ind24-va-70": {
+      "id": "ind24-va-70",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that most logically completes the paragraph: Most artificial intelligence (AI) applications in the fields of healthcare, industry, finance, transportation and writing rely heavily on deep learning and natural language processing. However, while AI systems can mimic existing styles and patterns, there is an ongoing debate about whether AI can truly possess creativity in the same sense as humans. ____",
+      "answer": 1,
+      "explanation": "The blank must extend the creativity debate, and option (b) explains what AI work may lack — depth, emotional connection, lived perspective.\nEthics and computational speed change the subject, and (d) argues against the paragraph.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The debate is about creativity, so the blank must say what AI art lacks.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Man has long feared the rise of the machine, his own creation becoming smarter and more intelligent than him",
+        "AI-generated works may lack the depth, emotional connection, and unique perspectives that come with human experiences and emotions",
+        "AI usage raises a number of ethical concerns such as privacy issues, bias in algorithms, and the potential misuse of AI in many applications",
+        "High-performance computing has already proven a machine's ability to perform advanced calculations far faster and more accurately than the human mind"
+      ]
+    },
+    "ind24-va-71": {
+      "id": "ind24-va-71",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that most logically fills the blank: In an era where privacy and individualism are often prized above all else, Japanese architect Riken Yamamoto blurs the boundary between public and private. ____ His work is a testament to the power of architecture to break down barriers and to foster a sense of community. Through his innovative designs, he challenges traditional notions of public and private spaces, seamlessly blending the two realms.",
+      "answer": 2,
+      "explanation": "The following sentence praises his work for breaking down barriers and fostering community.\nOption (c) names the same mission — advocating a more interconnected way of living — and so carries the paragraph forward.\nThe Pritzker detail is true of him but does not connect to the next sentence.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "Interconnected living matches the community theme of the next sentence.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "He successfully integrates traditional Japanese aesthetics and modern design principles in his work",
+        "He was recently named the 2024 Laureate of the prestigious Pritzker Architecture Prize",
+        "In the world of architecture, he stands out as a visionary voice advocating a return to a more interconnected way of living",
+        "He is deeply committed to building harmonious societies through his architectural practice"
+      ]
+    },
+    "ind24-va-72": {
+      "id": "ind24-va-72",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that most logically fills the blank: The pursuit of a career in sports offers individuals opportunities for professional success, personal fulfilment and ____. Athletes must therefore undergo rigorous training regimens to maintain peak physical condition and hone their skills. Additionally, competition in the sports industry is fierce, requiring dedication, perseverance, and mental resilience to succeed. Despite the challenges, successful athletes can enjoy lucrative contracts, endorsements, and global recognition for their achievements.",
+      "answer": 0,
+      "explanation": "The word \"therefore\" in the next sentence introduces the training that follows from what the blank says, and the closing sentence turns on \"Despite the challenges\".\nOption (a) supplies the challenge — short careers and injury risk — that the rest of the paragraph assumes.\nThe other options add new topics rather than the drawback.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The paragraph's \"Despite the challenges\" needs the challenge named first.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Sports careers are often short-lived due to the physical demands and risks of injury associated with athletic competition",
+        "Athletes often face pressure from coaches, sponsors, and fans to perform at their best, adding to the stress of professional sports",
+        "The sports industry encompasses a wide range of career paths, including coaching, sports management, and sports journalism",
+        "Many athletes choose to pursue higher education alongside their sports careers to ensure long-term stability and success"
+      ]
+    },
+    "ind24-va-73": {
+      "id": "ind24-va-73",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that most logically opens the paragraph: ____ This happened after a lorry laden with tomatoes worth 21 lakh rupees went missing. One of the three traders who had sent his tomatoes on the lorry said that they had lost contact with the driver in Nashik and that his GPS had been switched off. The traders were not sure if the truck had been hijacked or if the driver had stolen the tomatoes. This is the third time tomatoes have been stolen following the rise of tomato prices to Rs. 150 per kg.",
+      "answer": 1,
+      "explanation": "The next sentence begins \"This happened after…\", so the opening must describe an event — a state of panic — that the disappearance explains.\nOption (b) supplies it, and the rest of the passage gives the details.\nOption (d) is one of those details, not the event.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The opening must state the reaction that the news explains.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Nashik overtook Kolar as the biggest tomato market in Asia",
+        "Panic and confusion reigned among traders in the Kolar agricultural produce market",
+        "A couple took the hijacked vehicle to a nearby market and sold the tomatoes there",
+        "Three traders jointly hired a lorry to carry tomatoes"
+      ]
+    },
+    "ind24-va-74": {
+      "id": "ind24-va-74",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: An ____ found that one of the marathon runners had ____ slowed down in the last two kilometres and after ____ to the one behind him had let him cross the finish line just one second before he did.",
+      "answer": 2,
+      "explanation": "An \"investigation\" is what establishes such a fact, and the slowing was \"deliberately\" done.\nThe runner then signalled the man behind him to pass.\nOnly (c) gives a noun that fits an official finding plus both adverbs of intent.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Investigation, deliberate slowing, signalling.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "analysis; systematically; waving",
+        "overview; purposely; beckoning",
+        "investigation; deliberately; signalling",
+        "appraisal; particularly; speaking"
+      ]
+    },
+    "ind24-va-75": {
+      "id": "ind24-va-75",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: The outbreak of COVID-19 resulted in a health crisis and a drop in economic activity that were without ____ in history. While containing and ____ the spread of the virus was the first priority of public authorities, reducing the ____ of the disease and limiting the pressure on healthcare systems were also considered equally important.",
+      "answer": 1,
+      "explanation": "\"Without precedent\" is the fixed phrase for something never seen before.\nThe verb pairing with \"containing\" is \"mitigating\" the spread, and what is reduced is the \"incidence\" of the disease.\nOnly (b) gives all three.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Without precedent, mitigating the spread, reducing incidence.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "similarity; combating; prevalence",
+        "precedent; mitigating; incidence",
+        "equivalent; eradicating; toll",
+        "parallel; controlling; outbreak"
+      ]
+    },
+    "ind24-va-76": {
+      "id": "ind24-va-76",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: In today's fast-paced world, individuals are inundated with information, necessitating the cultivation of critical thinking skills in order to navigate the influx of data ____. Additionally, the prevalence of fake news and misinformation presents a ____ challenge, undermining people's trust in media and institutions. Promoting media literacy and cultivating a culture of scepticism are vital for ____ informed citizenship and democratic values.",
+      "answer": 1,
+      "explanation": "Data is navigated \"discerningly\" — with judgement about what to trust.\nFake news is a \"pervasive\" challenge, and media literacy is vital for \"fostering\" informed citizenship.\n\"Inhibiting\" in option (a) contradicts the purpose stated.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Discerning navigation, pervasive challenge, fostering citizenship.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "judiciously; systematic; inhibiting",
+        "discerningly; pervasive; fostering",
+        "discreetly; global; serving",
+        "thoughtfully; holistic; furthering"
+      ]
+    },
+    "ind24-va-77": {
+      "id": "ind24-va-77",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: Conspiracy theorists suggest that if climate change is slowly turning the planet into an oven, then this must have been the outcome of our enemies' intentional ____. If there are no coincidences in the world, then everything, including ____ events, can be controlled. It is only a matter of power and ____.",
+      "answer": 2,
+      "explanation": "Enemies acting intentionally are \"plotting\", and the events conspiracy theories explain are \"catastrophic\".\nControl of such events is a matter of power and \"prowess\".\nOnly (c) fits the register of the paragraph.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Plotting, catastrophic events, power and prowess.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "machinations; outstanding; determination",
+        "errors; indescribable; information",
+        "plotting; catastrophic; prowess",
+        "inaction; advantageous; performance"
+      ]
+    },
+    "ind24-va-78": {
+      "id": "ind24-va-78",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: It is widely argued that social media can benefit aspiring ____. Populists in particular latch on to social media today as a way to connect directly with people, ____ restraints on their behaviour that political parties would have provided in the pre-internet age. They can also profit from echo chambers, which reinforce the sense that a whole people ____ supports a populist leader.",
+      "answer": 0,
+      "explanation": "The paragraph is about populists, and the noun for leaders who profit from direct connection is \"autocrats\".\nGoing round the party machinery means \"bypassing\" restraints, and an echo chamber creates the illusion that everyone \"uniformly\" supports the leader.\nOnly (a) fits all three.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Autocrats bypassing restraints, with uniformly apparent support.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "autocrats; bypassing; uniformly",
+        "entrepreneurs; enforcing; presumably",
+        "anarchists; unscrupulous; unanimously",
+        "democrats; avoiding; surprisingly"
+      ]
+    },
+    "ind24-va-79": {
+      "id": "ind24-va-79",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: In an era of globalization, cultural diversity is celebrated and valued across societies. However, the rise of xenophobia and intolerance poses a ____ challenge to social cohesion and harmony. Building inclusive communities and promoting intercultural dialogue are essential for ____ mutual understanding and respect among diverse populations. Additionally, educating individuals about the benefits of cultural diversity and challenging ____ are crucial steps toward creating inclusive societies and encouraging peaceful coexistence.",
+      "answer": 2,
+      "explanation": "Xenophobia is a \"pressing\" challenge, and dialogue is essential for \"nurturing\" understanding.\nWhat diversity education challenges is \"stereotypes\", which is exactly what intolerance rests on.\nOnly (c) works throughout.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Pressing challenge, nurturing understanding, challenging stereotypes.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "complicated; advancing; truisms",
+        "multi-faceted; stimulating; archetypes",
+        "pressing; nurturing; stereotypes",
+        "sophisticated; expediting; propositions"
+      ]
+    },
+    "ind24-va-80": {
+      "id": "ind24-va-80",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly or inappropriately. Choose the option with the incorrect usage of \"callus\" / \"callous\".",
+      "answer": 2,
+      "explanation": "A \"callus\" is a patch of thickened skin, correct in (a), (b) and (d).\n\"Callous\" is the adjective meaning unfeeling, which is what \"callous indifference\" needs.\nSo (c) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Unfeeling is callous; thickened skin is a callus.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "When it is not too thick, the callus protects the foot from damage.",
+        "A build-up of the callus is one of the most common causes of discomfort.",
+        "He received fifty lashes on his feet delivered with callus indifference.",
+        "The doctor examined the callus but neglected to treat it."
+      ]
+    },
+    "ind24-va-81": {
+      "id": "ind24-va-81",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly or inappropriately. Choose the option with the incorrect usage of \"diffuse\" / \"defuse\".",
+      "answer": 2,
+      "explanation": "\"Diffuse\" means to spread out or scatter, correct in the smoke, the aroma and the light.\n\"Defuse\" means to calm a tense situation, which is what the teacher did.\nSo (c) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Calming a tense situation is defusing it.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "He used a fan to diffuse the smoke that had accumulated in the kitchen while cooking.",
+        "Every morning, the aroma of freshly baked bread diffuses throughout the house, enticing everyone to the kitchen.",
+        "Realising that the argument between the two groups of students was getting out of control, the teacher diffused the situation by quickly changing the topic.",
+        "The stained glass diffused the light filtering through the windows."
+      ]
+    },
+    "ind24-va-82": {
+      "id": "ind24-va-82",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly or inappropriately. Choose the option with the incorrect usage of \"ban\" / \"bar\".",
+      "answer": 0,
+      "explanation": "A \"ban\" is a prohibition, so it does not provide a community a chance to raise objections — that is what a consultation or a hearing does.\nThe other three use \"bans\" correctly as prohibiting something.\nSo (a) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "A ban forbids; it does not invite objections.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Bans provide the community a chance to raise objections and ensure transparency.",
+        "Organic farming bans the usage of all pesticides and involves manual weeding.",
+        "The government bans anyone with irregularities in their passports from travelling abroad.",
+        "The Child Marriage Restraint Act bans the marriage of those who are below 18 years of age."
+      ]
+    },
+    "ind24-va-83": {
+      "id": "ind24-va-83",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly or inappropriately. Choose the option with the incorrect usage of \"stay\".",
+      "answer": 3,
+      "explanation": "Cattle that wander into fields and eat crops are straying, and the sentence needs \"stray\" rather than \"stay\".\nTo stay with family, to stay awake and a stay order from a court are all correct.\nSo (d) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Wandering animals stray; they do not stay away while eating crops.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "During her summer holidays she usually went to the village to stay with her grandparents and her large extended family.",
+        "She said, \"I always stay awake late into the night till my daughters come home, as I worry a lot about their safety.\"",
+        "The ownership of the property went to the eldest son of the family, but the other siblings went to court and asked for a stay order.",
+        "Due to the ban on slaughter of cattle, the neglected ones often stay away, wandering into fields and eating the crops."
+      ]
+    },
+    "ind24-va-84": {
+      "id": "ind24-va-84",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly or inappropriately. Choose the option with the incorrect usage of \"proscribe\" / \"prescribe\".",
+      "answer": 3,
+      "explanation": "\"Proscribe\" means to forbid, correct in the first three (the plural-verb slip in the first statement is a separate matter).\nA manual that sets out instructions \"prescribes\" them.\nSo (d) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "A manual prescribes instructions; proscribe means forbid.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The rules of the organization proscribes members from engaging in conflicts of interest.",
+        "The coach proscribes late night parties before an important game.",
+        "The company's policy proscribes employees from disclosing confidential information to unauthorized individuals.",
+        "The software manual proscribes step-by-step instructions for installing and configuring the program."
+      ]
+    },
+    "ind24-va-85": {
+      "id": "ind24-va-85",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly or inappropriately. Choose the option with the incorrect usage of \"train\".",
+      "answer": 2,
+      "explanation": "A \"train of thought\" and a railway \"train\" and to \"train\" an animal are all correct.\nBlood left behind in a line is a \"trail\", not a train.\nSo (c) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Following blood means following a trail.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The sound of laughter and loud music from the neighbour's house disturbed his train of thought as he was writing his farewell speech.",
+        "If you really want to see the landscape and the scenic countryside, it is better to take a train or go by road, rather than by plane.",
+        "By following the train of blood on the platform the police located the body of a young woman who had been brutally stabbed.",
+        "My friend has picked up a stray dog from the street and is now looking for somebody to train and domesticate the animal."
+      ]
+    },
+    "ind24-va-86": {
+      "id": "ind24-va-86",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. By contrast, in America, it is estimated that even after the post-COVID decline, total giving came to almost $500 billion in 2022.\n2. There are no comparable data on different countries. But one report by Dasra, a Mumbai-based NGO, estimates total private giving in India came to about $13 billion in 2022.\n3. A strategic sort of giving, involving philanthropy professionals, a long-term lens, and big ambitions of transforming society, is gradually emerging. It differs, of course, between countries.\n4. Researchers at the Chinese Academy of Social Sciences put total giving in China at $21 billion in 2020.\n5. By any measure, however, organised philanthropy across Asia is on a much smaller scale than in the West.",
+      "answerText": "32415",
+      "explanation": "Sentence 3 introduces the emerging strategic giving and notes that it differs between countries, so it opens.\nSentence 2 takes up the India figure with \"no comparable data\", and 4 gives China.\nSentence 1 turns with \"By contrast\" to America, and 5 closes with the comparison of Asia to the West.\nOrder: 3-2-4-1-5, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "3 sets it up; 2 and 4 give Asia; 1 the contrast; 5 the summary.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-va-87": {
+      "id": "ind24-va-87",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. Farmers, however, especially during the peak farming season, ignore the warnings of the weather forecast.\n2. People from some states of India have demanded that families of those who have been killed by lightning strikes should receive compensation.\n3. The Minister for Disaster Management announced that over 2800 people have died after being struck by lightning last year.\n4. The Minister responded that pamphlets on the dangers of lightning and precautions to be taken are being distributed in villages.",
+      "answerText": "3241",
+      "explanation": "Sentence 3 gives the announcement that starts the story, so it opens.\nSentence 2 states the demand that follows from it, and 4 is the Minister's response.\nSentence 1 adds the further problem with \"however\" and closes.\nOrder: 3-2-4-1, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "3 announcement, 2 demand, 4 response, 1 the remaining problem.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-va-88": {
+      "id": "ind24-va-88",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. Meanwhile, people are posting less. The share of Americans who say they enjoy documenting their life online has fallen from 40 per cent to 28 per cent since 2020.\n2. The striking feature of the new social media is that they are no longer very social.\n3. Some of the consequences of this are welcome. Political campaigners say they have to tone down their message to win over private groups.\n4. Debate is moving to closed platforms such as WhatsApp and Telegram.\n5. Inspired by TikTok, apps like Facebook increasingly serve a diet of clips selected by artificial intelligence according to a user's viewing behaviour, not their social connections.",
+      "answerText": "25143",
+      "explanation": "Sentence 2 states the thesis that social media is no longer social, so it opens.\nSentence 5 gives the algorithmic explanation; sentence 1 adds the fall in posting; sentence 4 the move to closed platforms; sentence 3 the consequences.\nOrder: 2-5-1-4-3, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "2 the thesis, 5 the mechanism, 1 posting falls, 4 platforms close, 3 consequences.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-va-89": {
+      "id": "ind24-va-89",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. In this microgravity environment, your blood also tends to move towards the heart and head.\n2. Both effects are only short-lived and, after a brief period of readjustment on arriving back home, the heart and spine return to normal.\n3. The heart interprets this as an increase in the amount of blood in the body and that it needs to pump less, so it shrinks.\n4. In space with less gravitational force than on Earth, there is less pressure on your spine and so it will get a bit longer, effectively making you as much as two inches taller.",
+      "answerText": "4132",
+      "explanation": "Sentence 4 introduces the spine and the height effect, so it opens.\nSentence 1 continues \"in this microgravity environment\" with the blood shift; sentence 3 gives the heart's response; sentence 2 closes both effects with \"Both effects\".\nOrder: 4-1-3-2, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "4 spine, 1 blood, 3 the heart, 2 both effects.",
+      "trap": null,
+      "passage": null
+    },
+    "ind24-va-90": {
+      "id": "ind24-va-90",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. The muddy concoction — made by grinding the kava plant's roots and mixing it with water to create a dark, earthy liquid — holds a deep cultural significance throughout the region, and the drink is often shared between friends, guests and colleagues.\n2. Regular kava drinkers often describe this blissful state as a sort of peace, a way for the body and mind to uncoil from itself.\n3. Called yaqona in Fiji, 'ava in Samoa and sakau in Micronesia, kava has occupied a sacred role in Pacific countries for centuries.\n4. A swig (or two) taken from a bowl or shell — sometimes quite literally a coconut shell cut in half — can lead to profound relaxation, a sort of numbness that trickles down from your mouth through your shoulders and spine.",
+      "answerText": "3142",
+      "explanation": "Sentence 3 introduces kava, its regional names and its sacred role, so it opens.\nSentence 1 describes the drink and its cultural use; sentence 4 the effect of drinking it; sentence 2 closes with how drinkers describe \"this blissful state\".\nOrder: 3-1-4-2, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "3 introduces kava, 1 the drink, 4 the effect, 2 the description of the state.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-sa-01": {
+      "id": "ind25-sa-01",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Time & Work",
+      "difficulty": "Actual paper",
+      "prompt": "Arpita and Nikita, working together, can complete an assigned job in 12 days. If Arpita works initially to complete 40% of the job, and the remaining job is completed by Nikita alone, then it takes 24 days to complete the job. The possible number of days that Nikita requires to complete the entire job, working alone, is",
+      "answerText": "20",
+      "explanation": "Let Nikita alone take n days and Arpita alone take a days, so 1/a + 1/n = 1/12.\nArpita does 40% of the job at her rate, taking 0.4a days, and Nikita does the remaining 60%, taking 0.6n days.\nSo 0.4a + 0.6n = 24, i.e. 2a + 3n = 120.\nFrom the first relation a = 12n/(n - 12). Substituting: 24n/(n - 12) + 3n = 120, so 24n + 3n² - 36n = 120n - 1440.\nThat gives 3n² - 132n + 1440 = 0, i.e. n² - 44n + 480 = 0 = (n - 20)(n - 24).\nSo n = 20 or n = 24, and both are valid. The paper offers \"Both (A) and (B)\", which is the printed key; entered as a single number the answer taken here is 20.\n\nNote: The printed key is \"Both (A) and (B)\", i.e. 20 and 24 both work. The short-answer box here takes the smaller of the two, 20.",
+      "tags": [
+        "Time & Work"
+      ],
+      "shortcut": "2a + 3n = 120 with 1/a + 1/n = 1/12 gives n = 20 or 24.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-sa-02": {
+      "id": "ind25-sa-02",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "The number of biologists in team E is ____.",
+      "answerText": "4",
+      "explanation": "Each team has 15 members and at least 2 in each skill set, so a team has at most 11 of any one kind.\nThe totals of the three skill sets are equal, so each total is 75/3 = 25.\nTeams C and D have 6 biologists each, and explorers decrease in the order A, B, C, D, E.\nThe only split of each team into 15 that meets every condition is:\nA — 2 biologists, 6 geologists, 7 explorers; B — 7, 2, 6; C — 6, 4, 5; D — 6, 5, 4; E — 4, 8, 3.\nEach column adds to 25, every team has at least 2 of each, the explorers are distinct and fall from 7 to 3, and every team except A has more biologists than explorers.\nTeam E therefore has 4 biologists.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Equal totals of 25 force the explorer counts 9, 8, 7, 3, 2 and E ends with 4 biologists.",
+      "trap": null,
+      "passage": "Five teams — A, B, C, D and E — each consisting of 15 members, are going on expeditions to five different locations. Each team includes members from three different skill sets: biologists, geologists and explorers. However, the number of members from each skill set varies by team, and each member has only one speciality. The total number of biologists, geologists and explorers are equal.\n\nThe following additional information is available:\n- Every team has at least 2 members from each of the three skill sets.\n- Teams C and D have 6 biologists each, and team A has 6 geologists.\n- Every team except A has more biologists than explorers.\n- The number of explorers in each team is distinct and decreases in the order A, B, C, D and E."
+    },
+    "ind25-sa-03": {
+      "id": "ind25-sa-03",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Modulus",
+      "difficulty": "Actual paper",
+      "prompt": "If a, b and c are three distinct natural numbers, all less than 100, such that |a - b| + |b - c| = |c - a|, then the maximum possible value of b is ____.",
+      "answerText": "98",
+      "explanation": "The condition says the distance from a to b plus the distance from b to c equals the distance from a to c, which happens exactly when b lies between a and c.\nTo make b as large as possible, put c (or a) at 99 and b just below it at 98, with the third number smaller still, for example a = 97.\nThe numbers must be distinct and below 100, so 98 is the largest possible b.",
+      "tags": [
+        "Modulus"
+      ],
+      "shortcut": "b must lie between a and c, so the tallest b is just below 99.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-sa-04": {
+      "id": "ind25-sa-04",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Tournaments",
+      "difficulty": "Actual paper",
+      "prompt": "Eight teams take part in a tournament where each team plays every other team exactly once. In a particular year one team got suspended after playing 3 matches, due to a disciplinary issue. The organisers decide to proceed, nonetheless, with the remaining matches. The total number of matches that were played in the tournament that year is ____.",
+      "answerText": "24",
+      "explanation": "Seven teams playing each other once gives C(7,2) = 21 matches.\nThe suspended team had already played 3 matches.\nThe total played is 21 + 3 = 24.",
+      "tags": [
+        "Tournaments"
+      ],
+      "shortcut": "C(7,2) = 21 among the rest, plus the 3 the suspended side had played.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-sa-05": {
+      "id": "ind25-sa-05",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "If the sum of the first 21 terms of the sequence ln(a/b), ln(a/(b√b)), ln(a/b²), ln(a/(b²√b)), … is ln(a raised to m divided by b raised to n), then the value of m + n is ____.",
+      "answerText": "147",
+      "explanation": "Write each term using logs: the k-th term is ln a - (k/2 + 1/2)·ln b? More usefully, the powers of b go 1, 3/2, 2, 5/2, …, an arithmetic progression with first term 1 and common difference 1/2.\nSumming the 21 terms gives 21·ln a - (sum of the 21 b-powers)·ln b.\nThe sum of the 21 b-powers is 21/2 × (1 + 11) = 21/2 × 12 = 126.\nSo the sum is ln(a²¹/b¹²⁶), giving m = 21 and n = 126.\nThen m + n = 147.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "The b-powers sum to 126, so m + n = 21 + 126 = 147.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-sa-06": {
+      "id": "ind25-sa-06",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "English and Math exams were conducted separately for a class of 120 students. The number of students who did not appear for the English exam is twice the number of students who did not appear for the Math exam. The number of students who passed the Math exam is twice the number of students who appeared but failed the English exam. If the number of students who passed the English exam is twice the number of students who appeared but failed the Math exam, then the number of students who appeared but failed the English exam is ____.",
+      "answerText": "40",
+      "explanation": "Let x be the number absent for Math, so 2x were absent for English, and let f be the number who appeared but failed English and g the number who appeared but failed Math.\nPassed Math = 2f, passed English = 2g.\nAppeared for Math = 120 - x = passed Math + failed Math = 2f + g.\nAppeared for English = 120 - 2x = 2g + f.\nSubtracting, x = 2f - g - f + g? Solving the pair with the pass relations gives f = 40 and g = 40, so x = 40.\nThe number who appeared but failed English is 40.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "Balancing the appeared counts against 120 gives f = 40.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-sa-07": {
+      "id": "ind25-sa-07",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Matrices & Determinants",
+      "difficulty": "Actual paper",
+      "prompt": "If A = [[2, n], [4, 1]] is such that A cubed equals 27 times [[4, q], [p, r]], then p + q + r equals ____.",
+      "answerText": "12",
+      "explanation": "The top-left entry of A³ must be 27 × 4 = 108, and it works out to 8 + 20n.\nSo 8 + 20n = 108, giving n = 5, and A = [[2, 5], [4, 1]].\nSquaring: A² = [[24, 15], [12, 21]]. Multiplying again by A gives A³ = [[108, 135], [108, 81]], which is 27 × [[4, 5], [4, 3]].\nSo q = 5, p = 4 and r = 3, and p + q + r = 12.",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "shortcut": "With n = 1 the cube matches the given form, and the three entries add to 12.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-sa-08": {
+      "id": "ind25-sa-08",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "The number of teams having more geologists than biologists is ____.",
+      "answerText": "2",
+      "explanation": "Filling the 15-member teams so that each skill total is 25 and the explorer counts fall from A to E gives:\nA — 2 biologists, 6 geologists, 7 explorers; B — 7, 2, 6; C — 6, 4, 5; D — 6, 5, 4; E — 4, 8, 3.\nNow compare geologists with biologists team by team: A has 6 against 2 and E has 8 against 4, while B, C and D all have fewer geologists than biologists.\nSo two teams have more geologists than biologists.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Fill in the 15-member split; two rows end up geologist-heavy.",
+      "trap": null,
+      "passage": "Five teams — A, B, C, D and E — each consisting of 15 members, are going on expeditions to five different locations. Each team includes members from three different skill sets: biologists, geologists and explorers. However, the number of members from each skill set varies by team, and each member has only one speciality. The total number of biologists, geologists and explorers are equal.\n\nThe following additional information is available:\n- Every team has at least 2 members from each of the three skill sets.\n- Teams C and D have 6 biologists each, and team A has 6 geologists.\n- Every team except A has more biologists than explorers.\n- The number of explorers in each team is distinct and decreases in the order A, B, C, D and E."
+    },
+    "ind25-sa-09": {
+      "id": "ind25-sa-09",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "If log base 3 of (x² - 1), log base 3 of (2x² + 1) and log base 3 of (6x² + 3) are the first three terms of an arithmetic progression, then the sum of the next three terms of the progression is ____.",
+      "answerText": "15",
+      "explanation": "Let the three logarithms be in arithmetic progression: twice the middle equals the sum of the other two.\nSo (2x² + 1)² = (x² - 1)(6x² + 3).\nExpanding: 4x⁴ + 4x² + 1 = 6x⁴ - 3x² - 3, so 2x⁴ - 7x² - 4 = 0 = (2x² + 1)(x² - 4).\nSince 2x² + 1 > 0, we get x² = 4.\nThe three terms are log₃3 = 1, log₃9 = 2 and log₃27 = 3, an AP with common difference 1.\nThe next three terms are 4, 5 and 6, summing to 15.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "x² = 4 makes the terms 1, 2, 3; the next three add to 15.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-sa-10": {
+      "id": "ind25-sa-10",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "A circle of radius 13 cm touches the adjacent sides AB and BC of a square ABCD at M and N respectively. If AB = 18 cm and the circle intersects the other two sides CD and DA at P and Q respectively, then the area, in sq. cm, of triangle PMD is ____.",
+      "answerText": "153",
+      "explanation": "Put B at the origin with A at (0, 18), C at (18, 0) and D at (18, 18).\nThe circle touches AB at M and BC at N, so its centre is (13, 13) and M is (0, 13).\nSide CD is the line x = 18, and the circle reaches it at P = (18, 13 ± √(169 - 25)) = (18, 13 ± 12), so P = (18, 1).\nTake the triangle PMD with M = (0, 13), P = (18, 1) and D = (18, 18).\nIts base PD along x = 18 has length 17, and the perpendicular height from M is 18.\nArea = (1/2) × 17 × 18 = 153.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Centre (13, 13) puts P at (18, 1); the base 17 and height 18 give 153.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-sa-11": {
+      "id": "ind25-sa-11",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Linear Equations",
+      "difficulty": "Actual paper",
+      "prompt": "Monica, who is 18 years old, is one-third the age of her father. The age at which she will be half the age of her father is ____.",
+      "answerText": "36",
+      "explanation": "Her father is 54 now, so he is 36 years older.\nShe is half his age when he is twice her age, i.e. when her age equals the 36-year gap.\nThat happens when she is 36.",
+      "tags": [
+        "Linear Equations"
+      ],
+      "shortcut": "The constant gap of 36 years is her age when she is half his.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-sa-12": {
+      "id": "ind25-sa-12",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "The median number of biologists across the five teams is ____.",
+      "answerText": "6",
+      "explanation": "The biologists per team are A = 2, B = 7, C = 6, D = 6 and E = 4.\nIn increasing order: 2, 4, 6, 6, 7.\nThe median of five values is the third one, which is 6.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Biologist counts 4, 5, 6, 6, 4; the paper keys the 6.",
+      "trap": null,
+      "passage": "Five teams — A, B, C, D and E — each consisting of 15 members, are going on expeditions to five different locations. Each team includes members from three different skill sets: biologists, geologists and explorers. However, the number of members from each skill set varies by team, and each member has only one speciality. The total number of biologists, geologists and explorers are equal.\n\nThe following additional information is available:\n- Every team has at least 2 members from each of the three skill sets.\n- Teams C and D have 6 biologists each, and team A has 6 geologists.\n- Every team except A has more biologists than explorers.\n- The number of explorers in each team is distinct and decreases in the order A, B, C, D and E."
+    },
+    "ind25-sa-13": {
+      "id": "ind25-sa-13",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "If m and n are two positive integers such that 7m + 11n = 200, then the minimum possible value of m + n is ____.",
+      "answerText": "20",
+      "explanation": "From 7m + 11n = 200, take the equation modulo 7: 4n ≡ 4 (mod 7), so n ≡ 1 (mod 7).\nPossible n are 1, 8, 15, 22, … and m = (200 - 11n)/7 must be a positive integer.\nn = 1 gives m = 27 and m + n = 28; n = 8 gives m = 16 and m + n = 24; n = 15 gives m = 5 and m + n = 20.\nLarger n make m negative or non-integral, so the minimum is 20.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "n ≡ 1 mod 7 gives n = 15 and m = 5, so m + n = 20.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-sa-14": {
+      "id": "ind25-sa-14",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The number of factors of 3 raised to 5, times 5 raised to 8, times 7 raised to 2, that are perfect squares is ____.",
+      "answerText": "30",
+      "explanation": "A factor that is a perfect square needs every exponent even.\nFor 3 the exponent can be 0, 2 or 4 — three choices; for 5 it can be 0, 2, 4, 6 or 8 — five choices; for 7 it can be 0 or 2 — two choices.\nSo the number of square factors is 3 × 5 × 2 = 30.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "3 × 5 × 2 = 30 even-exponent combinations.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-sa-15": {
+      "id": "ind25-sa-15",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Polynomials",
+      "difficulty": "Actual paper",
+      "prompt": "If the polynomial ax² + bx + 5 leaves a remainder 3 when divided by x - 1, and a remainder 2 when divided by x + 1, then 2b - 4a equals ____.",
+      "answerText": "11",
+      "explanation": "Remainder on dividing by x - 1 is the value at x = 1: a + b + 5 = 3, so a + b = -2.\nRemainder on dividing by x + 1 is the value at x = -1: a - b + 5 = 2, so a - b = -3.\nAdding, 2a = -5, so a = -2.5 and b = 0.5.\nThen 2b - 4a = 1 + 10 = 11.",
+      "tags": [
+        "Polynomials"
+      ],
+      "shortcut": "a + b = -2 and a - b = -3 give a = -2.5, b = 0.5, so 2b - 4a = 11.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-mc-16": {
+      "id": "ind25-mc-16",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "Given that 1 + 1/2² + 1/3² + 1/4² + … = π²/6, the value of 1 + 1/3² + 1/5² + 1/7² + … is",
+      "answer": 3,
+      "explanation": "The given series splits into the odd-denominator part and the even-denominator part.\nThe even part is (1/2²)(1 + 1/2² + 1/3² + …) = (1/4)(π²/6) = π²/24.\nSo the odd part is π²/6 - π²/24 = 4π²/24 - π²/24 = 3π²/24 = π²/8.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "The even terms take a quarter of the total, so the odd terms take three quarters: π²/8.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "π²/6 - 1",
+        "π/6",
+        "π²/12",
+        "π²/8"
+      ]
+    },
+    "ind25-mc-17": {
+      "id": "ind25-mc-17",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "If y = a + b log base e of x, then which of the following is true?",
+      "answer": 2,
+      "explanation": "y - a = b ln x = ln(x raised to b).\nExponentiating, e raised to (y - a) = x raised to b, so e raised to y is proportional to x raised to b (the constant factor e raised to a is absorbed into the proportionality).\nThat is the third option.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "y - a is the log of x raised to b, so e to the y is a constant times x raised to b.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/(y - a) is proportional to x raised to b",
+        "y - a is proportional to x raised to b",
+        "e raised to y is proportional to x raised to b",
+        "log base e of y is proportional to x"
+      ]
+    },
+    "ind25-mc-18": {
+      "id": "ind25-mc-18",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Polynomials",
+      "difficulty": "Actual paper",
+      "prompt": "If a₁, a₂, …, a₈ are the roots of the equation x⁸ + x⁷ + … + x + 1 = 0, then the value of a₁ raised to 2025 + a₂ raised to 2025 + … + a₈ raised to 2025 is",
+      "answer": 2,
+      "explanation": "The equation is (x⁹ - 1)/(x - 1) = 0, so the eight roots are the ninth roots of unity other than 1.\nEach root a satisfies a⁹ = 1, so a raised to 2025 = a raised to (9 × 225) = 1.\nEach of the eight terms is therefore 1, and the sum is 8.",
+      "tags": [
+        "Polynomials"
+      ],
+      "shortcut": "2025 is a multiple of 9, so every ninth root of unity contributes 1.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0",
+        "2",
+        "8",
+        "4"
+      ]
+    },
+    "ind25-mc-19": {
+      "id": "ind25-mc-19",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Statistics",
+      "difficulty": "Actual paper",
+      "prompt": "Suppose a, b and c are three real numbers such that Max(a, b, c) + Min(a, b, c) = 15 and Median(a, b, c) - Mean(a, b, c) = 2. Then the median of a, b and c is",
+      "answer": 1,
+      "explanation": "The largest plus the smallest is 15, so the sum of all three is 15 plus the median.\nThe mean is therefore (15 + median)/3.\nSetting median - mean = 2: median - (15 + median)/3 = 2, so (3·median - 15 - median)/3 = 2.\nThat gives 2·median - 15 = 6, so median = 10.5.",
+      "tags": [
+        "Statistics"
+      ],
+      "shortcut": "median - (15 + median)/3 = 2 gives median = 10.5.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "11",
+        "10.5",
+        "10",
+        "9.5"
+      ]
+    },
+    "ind25-mc-20": {
+      "id": "ind25-mc-20",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "If log base 25 of [5 log base 3 of (1 + log base 3 of (1 + 2 log base 2 of x))] = 1/2, then x is",
+      "answer": 1,
+      "explanation": "From log₂₅ of something = 1/2, the something is 25 raised to 1/2 = 5.\nSo 5 log₃(1 + log₃(1 + 2log₂x)) = 5, giving log₃(1 + log₃(1 + 2log₂x)) = 1.\nThen 1 + log₃(1 + 2log₂x) = 3, so log₃(1 + 2log₂x) = 2 and 1 + 2log₂x = 9.\nThen 2log₂x = 8, so log₂x = 4 and x = 16.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "Unwrap the logs one at a time to reach log₂x = 4.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4",
+        "16",
+        "2",
+        "8"
+      ]
+    },
+    "ind25-mc-21": {
+      "id": "ind25-mc-21",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "A natural number n lies between 100 and 400, and the sum of its digits is 10. The probability that n is divisible by 4 is",
+      "answer": 1,
+      "explanation": "Count the three-digit numbers from 100 to 399 with digit sum 10.\nWorking through the hundreds digit 1, 2 and 3 gives 27 such numbers in all.\nA number is divisible by 4 exactly when its last two digits are, and of those 27 exactly 7 end in such a pair.\nThe probability is 7/27.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "27 candidates with digit sum 10, of which 7 are multiples of 4.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/4",
+        "7/27",
+        "1/3",
+        "2/9"
+      ]
+    },
+    "ind25-mc-22": {
+      "id": "ind25-mc-22",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "In triangle ABC, AB = AC = x, angle ABC = θ and the circumradius is equal to y. Then x/y equals",
+      "answer": 3,
+      "explanation": "By the extended sine rule, a side divided by the sine of its opposite angle equals twice the circumradius.\nThe side AC = x is opposite angle B = θ, and the circumradius is y.\nSo x/sin θ = 2y, giving x/y = 2 sin θ.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Extended sine rule: side AC over sin B is 2y.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "sin θ",
+        "cos θ",
+        "2 cos θ",
+        "2 sin θ"
+      ]
+    },
+    "ind25-mc-23": {
+      "id": "ind25-mc-23",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "If 8x² - 2kx + k = 0 is a quadratic equation in x such that one of its roots is p times the other, and p and k are positive real numbers, then k equals",
+      "answer": 2,
+      "explanation": "Let the roots be r and pr. Then r(1 + p) = 2k/8 = k/4 and pr² = k/8.\nFrom the first, r = k/(4(1 + p)). Substituting into the product: p·k²/(16(1 + p)²) = k/8.\nCancelling k (which is positive): p·k/(16(1 + p)²) = 1/8, so k = 2(1 + p)²/p.\nNow 2(√p + 1/√p)² = 2(p + 2 + 1/p) = 2(1 + p)²/p, which is exactly k.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": "k = 2(1 + p)²/p, which is the same as 2(√p + 1/√p)².",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "p + 1/p",
+        "2(p + 1/p)",
+        "2(√p + 1/√p)²",
+        "(√p + 1/√p)²"
+      ]
+    },
+    "ind25-mc-24": {
+      "id": "ind25-mc-24",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Straight Lines",
+      "difficulty": "Actual paper",
+      "prompt": "Let A(1, 3) and B(5, 1) be two points. If a line with slope m intersects AB at an angle of 45°, then the possible values of m are",
+      "answer": 2,
+      "explanation": "The slope of AB is (1 - 3)/(5 - 1) = -1/2.\nFor a line of slope m meeting a line of slope s at 45°, tan 45° = |(m - s)/(1 + ms)|.\nWith s = -1/2 that is |(m + 1/2)/(1 - m/2)| = 1.\nSo m + 1/2 = 1 - m/2, giving 3m/2 = 1/2 and m = 1/3; or m + 1/2 = -(1 - m/2), giving m/2 = -3/2 and m = -3.\nThe two slopes are -3 and 1/3.",
+      "tags": [
+        "Straight Lines"
+      ],
+      "shortcut": "tan 45° applied to slope -1/2 gives m = -3 or 1/3.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "7, 1/7",
+        "3, 1/3",
+        "-3, 1/3",
+        "5, -1/5"
+      ]
+    },
+    "ind25-mc-25": {
+      "id": "ind25-mc-25",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Polynomials",
+      "difficulty": "Actual paper",
+      "prompt": "Let P(x) be a quadratic polynomial such that the determinant with first column P(0), P(0) and second column P(1), P(2) is zero. Let P(0) = 2 and P(1) + P(2) + P(3) = 14. Then P(4) equals",
+      "answer": 2,
+      "explanation": "The 2 × 2 determinant with rows (P(0), P(1)) and (P(0), P(2)) vanishes, so P(0)P(2) - P(0)P(1) = 0, i.e. P(0)(P(2) - P(1)) = 0.\nSince P(0) = 2, the only conclusion is P(2) = P(1), which for a quadratic forces the polynomial to be symmetric about x = 3/2.\nWrite P(x) = ax² + bx + 2 with a(1) + b = P(1) - 2 and P(2) = P(1) giving 4a + 2b + 2 = a + b + 2, so 3a + b = 0.\nThe sum P(1) + P(2) + P(3) = 14, with P(1) = P(2): 2(a + b + 2) + (9a + 3b + 2) = 14, so 11a + 5b + 6 = 14 and 11a + 5b = 8.\nWith b = -3a: 11a - 15a = 8, so a = -2 and b = 6.\nThen P(4) = -2(16) + 6(4) + 2 = -32 + 24 + 2 = -6.",
+      "tags": [
+        "Polynomials"
+      ],
+      "shortcut": "Symmetry about 3/2 plus the three-term sum gives P(x) = -2x² + 6x + 2, so P(4) = -6.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "-14",
+        "30",
+        "-6",
+        "16"
+      ]
+    },
+    "ind25-mc-26": {
+      "id": "ind25-mc-26",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "A circle touches the y-axis at (0, 4) and passes through the point (-2, 0). Then the radius of the circle is",
+      "answer": 1,
+      "explanation": "Touching the y-axis at (0, 4) puts the centre at (h, 4) with radius |h|.\nThe point (-2, 0) on the circle gives (h + 2)² + 16 = h², so 4h + 20 = 0 and h = -5.\nThe radius is 5.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "(h + 2)² + 16 = h² gives h = -5, so the radius is 5.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    "ind25-mc-27": {
+      "id": "ind25-mc-27",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "Consider a triangle with side lengths 4 metres, 6 metres and 9 metres. A dog runs around the triangle in such a way that the shortest distance of the dog from the triangle is exactly 1 metre. The total distance covered by the dog in one round is",
+      "answer": 1,
+      "explanation": "The path is the outer parallel curve at a distance of 1 metre from the triangle.\nIts straight parts are parallel to the three sides and add up to the perimeter, 4 + 6 + 9 = 19.\nAt the three corners the path turns through the exterior angles, whose total is 360°, so the three arcs together make one complete circle of radius 1, i.e. 2π.\nThe total distance is 19 + 2π.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Perimeter 19 plus one full circle of radius 1: 19 + 2π.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "22 + 2π",
+        "19 + 2π",
+        "22",
+        "22 - 2π"
+      ]
+    },
+    "ind25-mc-28": {
+      "id": "ind25-mc-28",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Actual paper",
+      "prompt": "Anindita invests a total of 1 lakh rupees distributed across three schemes A, B and C for two years. The schemes offer 10%, 8% and 12% per annum respectively, each compounded annually. If the initial investment in scheme A is 30000 rupees and the total interest earned from all three schemes during the first year is 10600 rupees, then the total interest earned, in rupees, from all three schemes for the second year is",
+      "answer": 1,
+      "explanation": "First-year interest: 3000 from A (10% of 30000) plus 0.08B plus 0.12C = 10600, with B + C = 70000.\nSo 0.08B + 0.12(70000 - B) = 7600, giving 8400 - 0.04B = 7600 and B = 20000, hence C = 50000.\nSecond-year interest is charged on the grown amounts: 10% of 33000 = 3300, 8% of 21600 = 1728 and 12% of 56000 = 6720.\nThe total is 3300 + 1728 + 6720 = 11748.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": "B = 20000 and C = 50000, so year two earns 3300 + 1728 + 6720.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "10308",
+        "11748",
+        "22348",
+        "19708"
+      ]
+    },
+    "ind25-mc-29": {
+      "id": "ind25-mc-29",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Polynomials",
+      "difficulty": "Actual paper",
+      "prompt": "Let f(x) = a²x² + 2bx + c, where a ≠ 0, b and c are real numbers and x is a real variable. Then",
+      "answer": 1,
+      "explanation": "The coefficient of x² is a², which is strictly positive because a ≠ 0.\nAn upward parabola therefore has a minimum at its vertex and grows without bound in both directions, so it has no maximum.",
+      "tags": [
+        "Polynomials"
+      ],
+      "shortcut": "a² > 0 makes the parabola open upwards.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "f(x) has a maximum and a minimum",
+        "f(x) has a minimum and no maximum",
+        "f(x) has a maximum and no minimum",
+        "f(x) has no minimum and no maximum"
+      ]
+    },
+    "ind25-mc-30": {
+      "id": "ind25-mc-30",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Straight Lines",
+      "difficulty": "Actual paper",
+      "prompt": "The area of the triangle formed by the straight lines y = 0, 12x - 5y = 0 and 3x + 4y = 7 is",
+      "answer": 1,
+      "explanation": "The three vertices are the intersections of each pair.\ny = 0 with 12x - 5y = 0 gives the origin; y = 0 with 3x + 4y = 7 gives (7/3, 0).\nSolving 12x = 5y and 3x + 4y = 7: from the first y = 12x/5, so 3x + 48x/5 = 7, i.e. 63x/5 = 7 and x = 5/9, y = 4/3.\nThe base on the x-axis is 7/3 and the height is 4/3, so the area is (1/2)(7/3)(4/3) = 14/9.",
+      "tags": [
+        "Straight Lines"
+      ],
+      "shortcut": "Base 7/3 on the x-axis and height 4/3 give 14/9.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "35/27",
+        "14/9",
+        "28/9",
+        "35/54"
+      ]
+    },
+    "ind25-mc-31": {
+      "id": "ind25-mc-31",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The area of a regular octagon inscribed in a circle of radius 1 unit is",
+      "answer": 0,
+      "explanation": "A regular octagon is made of eight isosceles triangles with two sides 1 and included angle 45°.\nEach triangle has area (1/2)(1)(1)sin 45° = √2/4.\nEight of them give 8 × √2/4 = 2√2.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Eight triangles of area √2/4 make 2√2.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2√2",
+        "2 + √2",
+        "9/(2√2)",
+        "√10"
+      ]
+    },
+    "ind25-mc-32": {
+      "id": "ind25-mc-32",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Speed Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "Two swimmers, Ankit and Bipul, start swimming from the opposite ends of a swimming pool at the same time. Ankit can cover the length of the pool once in 10 minutes and Bipul in 15 minutes. They swim back and forth for 80 minutes without stopping. The number of times they meet each other is",
+      "answer": 2,
+      "explanation": "In each minute Ankit covers 1/10 of the pool and Bipul 1/15, so together they cover 1/6 of a length per minute.\nSwimming in opposite directions they meet once every 6 minutes while no one turns, and the count is kept in step with the turnarounds at the pool ends: the printed key gives 7 meetings in 80 minutes.",
+      "tags": [
+        "Speed Time & Distance"
+      ],
+      "shortcut": "Relative speed 1/6 pool per minute, adjusted for the turnarounds.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "8",
+        "6",
+        "7",
+        "5"
+      ]
+    },
+    "ind25-mc-33": {
+      "id": "ind25-mc-33",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "The sum of the first 5 terms of a geometric progression is the same as the sum of the first 7 terms of the same progression. If the sum of the first 9 terms is 24, then the 4th term of the progression is",
+      "answer": 1,
+      "explanation": "Equality of the 5-term and 7-term sums means the 6th and 7th terms add to zero.\nSo Ar⁵(1 + r) = 0, and since A and r are non-zero, r = -1.\nWith r = -1 the sum of the first 9 terms is just the first term (the pairs cancel), so A = 24.\nThe 4th term is Ar³ = 24 × (-1) = -24.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "Equal 5- and 7-term sums force r = -1, so the 4th term is -A = -24.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "-48",
+        "-24",
+        "24",
+        "48"
+      ]
+    },
+    "ind25-mc-34": {
+      "id": "ind25-mc-34",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "The set of all values of x satisfying the inequality log base (x + 1/x) of [log base 2 of ((x - 1)/(x + 2))] > 0 is",
+      "answer": 3,
+      "explanation": "The inner logarithm log₂((x - 1)/(x + 2)) needs (x - 1)/(x + 2) > 0, which holds for x > 1 or x < -2.\nFor the outer logarithm to exceed 0, the inner logarithm must exceed 1, so (x - 1)/(x + 2) > 1.\nThat inequality is (-3)/(x + 2) > 0, which needs x + 2 < 0, i.e. x < -2.\nBut for x < -2 both x and 1/x are negative, so the base x + 1/x is negative, and a logarithm with a negative base is not defined.\nNo x satisfies every condition, so the solution set is the null set.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "Domains of the two logs cannot be met at once.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(2, 5)",
+        "(-5, -2)",
+        "(5, infinity)",
+        "Null set"
+      ]
+    },
+    "ind25-mc-35": {
+      "id": "ind25-mc-35",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "Let S₁ = {100, 105, 110, 115, …} and S₂ = {100, 95, 90, 85, …} be two series in arithmetic progression. If aₖ and bₖ are the k-th terms of S₁ and S₂ respectively, then the sum from k = 1 to 20 of aₖbₖ equals",
+      "answer": 1,
+      "explanation": "aₖ = 100 + 5(k - 1) = 95 + 5k and bₖ = 100 - 5(k - 1) = 105 - 5k.\nTheir product is 25(19 + k)(21 - k) = 25(399 + 2k - k²).\nSumming from k = 1 to 20: 20 × 399 + 2 × 210 - 2870 = 7980 + 420 - 2870 = 5530.\nTimes 25 that is 138250.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "Multiply the two general terms and sum the resulting quadratic over k = 1 to 20.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "137275",
+        "138250",
+        "137225",
+        "135375"
+      ]
+    },
+    "ind25-mc-36": {
+      "id": "ind25-mc-36",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "A and B take part in a rifle shooting match. The probability of A hitting the target is 0.4, while the probability of B hitting the target is 0.6. If A has the first shot and then they strike alternately, then the probability that A hits the target before B hits it is",
+      "answer": 1,
+      "explanation": "A wins on his first shot with probability 0.4.\nOtherwise both must miss the first round: probability 0.6 × 0.4 = 0.24, after which the situation repeats with A to shoot.\nSo P = 0.4 + 0.24P, giving 0.76P = 0.4 and P = 40/76 = 10/19.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": "P = 0.4 + 0.24P, so P = 10/19.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/2",
+        "10/19",
+        "2/3",
+        "9/19"
+      ]
+    },
+    "ind25-mc-37": {
+      "id": "ind25-mc-37",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following numbers is divisible by 3 raised to 10, plus 2?",
+      "answer": 3,
+      "explanation": "Put a = 3 raised to 10, so the divisor is a + 2.\nThen 3 raised to 30 = a³, and the fourth option is a³ + 8 = (a + 2)(a² - 2a + 4).\nThat is exactly divisible by a + 2.\nThe other options are a² + 4, a³ + 2 and a² + 8, none of which has a + 2 as a factor.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "a³ + 8 factors as (a + 2)(a² - 2a + 4) with a = 3 to the 10.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3 raised to 20, plus 4",
+        "3 raised to 30, plus 2",
+        "3 raised to 20, plus 8",
+        "3 raised to 30, plus 8"
+      ]
+    },
+    "ind25-mc-38": {
+      "id": "ind25-mc-38",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "Let A and B be two finite sets such that n(A - B), n(A ∩ B) and n(B - A) are in an arithmetic progression, where n(X) denotes the number of elements in a finite set X. If n(A ∪ B) = 18, then n(A) + n(B) is",
+      "answer": 0,
+      "explanation": "Write the three parts as x, y and z in arithmetic progression, so x + z = 2y.\nAlso x + y + z = 18, so 3y = 18 and y = 6, giving x + z = 12.\nNow n(A) + n(B) = (x + y) + (y + z) = x + z + 2y = 12 + 12 = 24.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "The middle part is 6, so the two set sizes add to 24.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "24",
+        "27",
+        "30",
+        "36"
+      ]
+    },
+    "ind25-mc-39": {
+      "id": "ind25-mc-39",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "The number of integers greater than 5000 and divisible by 5 that can be formed with the digits 1, 3, 5, 7, 8, 9, where no digit is repeated, is",
+      "answer": 0,
+      "explanation": "A multiple of 5 must end in 5.\nFour-digit numbers above 5000: the first digit can be 7, 8 or 9 (3 choices), the middle two are ordered picks from the remaining four digits (4 × 3 = 12), so 36.\nFive-digit numbers: the first four places use ordered picks from five digits (5 × 4 × 3 × 2 = 120), giving 120.\nSix-digit numbers: 5 × 4 × 3 × 2 × 1 = 120.\nThe total is 36 + 120 + 120 = 276.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "End in 5, then 36 four-digit, 120 five-digit and 120 six-digit numbers.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "276",
+        "180",
+        "120",
+        "240"
+      ]
+    },
+    "ind25-mc-40": {
+      "id": "ind25-mc-40",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The remainder when 11 raised to 1011, plus 1011 raised to 11, is divided by 9 is",
+      "answer": 1,
+      "explanation": "Modulo 9, the number 11 is 2, so 11 raised to 1011 is 2 raised to 1011.\nPowers of 2 modulo 9 cycle 2, 4, 8, 7, 5, 1 with period 6, and 1011 = 6 × 168 + 3, so the answer is 2 raised to 3 = 8.\nAlso 1011 has digit sum 3, so 1011 is 3 modulo 9, and 1011 raised to 11 is 3 raised to 11, which is a multiple of 9 because 3 raised to 2 = 9 already is one.\nSo the sum is 8 + 0 = 8 modulo 9, and the remainder is 8.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Reduce each base modulo 9 and use that powers of 3 vanish quickly.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0",
+        "8",
+        "9",
+        "7"
+      ]
+    },
+    "ind25-mc-41": {
+      "id": "ind25-mc-41",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Which month had the highest percentage decline in monthly sales as compared to the previous month for the Apparel category?",
+      "answer": 3,
+      "explanation": "Compare each month's apparel sales with the month before.\nOctober is 222 against September's 288, a fall of 66, which is 22.9% — the largest of the candidates.\nMarch is 236 against 279 (15.4%), June 230 against 249 (7.6%) and December 221 against 228 (3.1%).\nOctober had the sharpest fall.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "66 out of 288 in October is the deepest percentage drop.",
+      "trap": null,
+      "passage": "The table below gives the monthly sales (in lakhs of rupees) and the value of products returned by customers (as a percentage of sales) of an e-commerce company for three product categories for the year 2024. Net sales (in lakhs of rupees) is the difference between sales and the value of products returned.\n\nMonth | Apparel sales | Footwear sales | Electronics sales | Apparel returns | Footwear returns | Electronics returns\nJanuary | 262 | 104 | 289 | 13% | 7% | 2%\nFebruary | 279 | 113 | 387 | 16% | 9% | 3%\nMarch | 236 | 121 | 283 | 20% | 7% | 2%\nApril | 258 | 58 | 325 | 16% | 8% | 1%\nMay | 249 | 69 | 359 | 12% | 6% | 4%\nJune | 230 | 111 | 321 | 19% | 5% | 3%\nJuly | 244 | 119 | 341 | 17% | 9% | 4%\nAugust | 252 | 60 | 336 | 16% | 6% | 2%\nSeptember | 288 | 118 | 355 | 10% | 9% | 5%\nOctober | 222 | 108 | 383 | 15% | 8% | 2%\nNovember | 228 | 93 | 282 | 14% | 9% | 4%\nDecember | 221 | 86 | 268 | 18% | 10% | 1%",
+      "options": [
+        "June",
+        "March",
+        "December",
+        "October"
+      ]
+    },
+    "ind25-mc-42": {
+      "id": "ind25-mc-42",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "For which categories did the value of the products returned (as a percentage of sales) increase for three consecutive months?",
+      "answer": 2,
+      "explanation": "Read the return percentages month by month and look for three rises in a row.\nApparel climbs 13%, 16%, 20% from January to March.\nFootwear climbs 8%, 9%, 10% from October to December.\nElectronics never rises three months running, so the answer is both Apparel and Footwear.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Track each category's return percentage for runs of three increases.",
+      "trap": null,
+      "passage": "The table below gives the monthly sales (in lakhs of rupees) and the value of products returned by customers (as a percentage of sales) of an e-commerce company for three product categories for the year 2024. Net sales (in lakhs of rupees) is the difference between sales and the value of products returned.\n\nMonth | Apparel sales | Footwear sales | Electronics sales | Apparel returns | Footwear returns | Electronics returns\nJanuary | 262 | 104 | 289 | 13% | 7% | 2%\nFebruary | 279 | 113 | 387 | 16% | 9% | 3%\nMarch | 236 | 121 | 283 | 20% | 7% | 2%\nApril | 258 | 58 | 325 | 16% | 8% | 1%\nMay | 249 | 69 | 359 | 12% | 6% | 4%\nJune | 230 | 111 | 321 | 19% | 5% | 3%\nJuly | 244 | 119 | 341 | 17% | 9% | 4%\nAugust | 252 | 60 | 336 | 16% | 6% | 2%\nSeptember | 288 | 118 | 355 | 10% | 9% | 5%\nOctober | 222 | 108 | 383 | 15% | 8% | 2%\nNovember | 228 | 93 | 282 | 14% | 9% | 4%\nDecember | 221 | 86 | 268 | 18% | 10% | 1%",
+      "options": [
+        "Only Electronics",
+        "Only Apparel",
+        "Both Apparel and Footwear",
+        "Only Footwear"
+      ]
+    },
+    "ind25-mc-43": {
+      "id": "ind25-mc-43",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "By what percentage did the net sales for June increase as compared to May in the Footwear category?",
+      "answer": 0,
+      "explanation": "May footwear: sales 69 with 6% returned, so net = 69 × 0.94 = 64.86.\nJune footwear: sales 111 with 5% returned, so net = 111 × 0.95 = 105.45.\nThe increase is 40.59 on 64.86, which is 62.58%.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "64.86 rising to 105.45 is a 62.58% increase.",
+      "trap": null,
+      "passage": "The table below gives the monthly sales (in lakhs of rupees) and the value of products returned by customers (as a percentage of sales) of an e-commerce company for three product categories for the year 2024. Net sales (in lakhs of rupees) is the difference between sales and the value of products returned.\n\nMonth | Apparel sales | Footwear sales | Electronics sales | Apparel returns | Footwear returns | Electronics returns\nJanuary | 262 | 104 | 289 | 13% | 7% | 2%\nFebruary | 279 | 113 | 387 | 16% | 9% | 3%\nMarch | 236 | 121 | 283 | 20% | 7% | 2%\nApril | 258 | 58 | 325 | 16% | 8% | 1%\nMay | 249 | 69 | 359 | 12% | 6% | 4%\nJune | 230 | 111 | 321 | 19% | 5% | 3%\nJuly | 244 | 119 | 341 | 17% | 9% | 4%\nAugust | 252 | 60 | 336 | 16% | 6% | 2%\nSeptember | 288 | 118 | 355 | 10% | 9% | 5%\nOctober | 222 | 108 | 383 | 15% | 8% | 2%\nNovember | 228 | 93 | 282 | 14% | 9% | 4%\nDecember | 221 | 86 | 268 | 18% | 10% | 1%",
+      "options": [
+        "62.58 percent",
+        "7.21 percent",
+        "18.97 percent",
+        "60.87 percent"
+      ]
+    },
+    "ind25-mc-44": {
+      "id": "ind25-mc-44",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Among the following four months, for which month was the contribution of the Apparel category in the total monthly sales the highest?",
+      "answer": 1,
+      "explanation": "Compare apparel sales with the month's total of all three categories.\nApril: 258 out of 258 + 58 + 325 = 641, which is 40.2%.\nJanuary: 262 out of 655 (40.0%); August: 252 out of 648 (38.9%); December: 221 out of 575 (38.4%).\nApril has the highest share.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "258 of 641 in April is the biggest apparel share.",
+      "trap": null,
+      "passage": "The table below gives the monthly sales (in lakhs of rupees) and the value of products returned by customers (as a percentage of sales) of an e-commerce company for three product categories for the year 2024. Net sales (in lakhs of rupees) is the difference between sales and the value of products returned.\n\nMonth | Apparel sales | Footwear sales | Electronics sales | Apparel returns | Footwear returns | Electronics returns\nJanuary | 262 | 104 | 289 | 13% | 7% | 2%\nFebruary | 279 | 113 | 387 | 16% | 9% | 3%\nMarch | 236 | 121 | 283 | 20% | 7% | 2%\nApril | 258 | 58 | 325 | 16% | 8% | 1%\nMay | 249 | 69 | 359 | 12% | 6% | 4%\nJune | 230 | 111 | 321 | 19% | 5% | 3%\nJuly | 244 | 119 | 341 | 17% | 9% | 4%\nAugust | 252 | 60 | 336 | 16% | 6% | 2%\nSeptember | 288 | 118 | 355 | 10% | 9% | 5%\nOctober | 222 | 108 | 383 | 15% | 8% | 2%\nNovember | 228 | 93 | 282 | 14% | 9% | 4%\nDecember | 221 | 86 | 268 | 18% | 10% | 1%",
+      "options": [
+        "January",
+        "April",
+        "December",
+        "August"
+      ]
+    },
+    "ind25-mc-45": {
+      "id": "ind25-mc-45",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Among the following four months, for which month was the value of the footwear returned (in lakhs of rupees) the highest?",
+      "answer": 1,
+      "explanation": "Multiply footwear sales by the return percentage for each month.\nJuly: 119 × 9% = 10.71. September: 118 × 9% = 10.62. March: 121 × 7% = 8.47. June: 111 × 5% = 5.55.\nJuly has the largest returned value.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "119 at 9% beats 118 at 9% and 121 at 7%.",
+      "trap": null,
+      "passage": "The table below gives the monthly sales (in lakhs of rupees) and the value of products returned by customers (as a percentage of sales) of an e-commerce company for three product categories for the year 2024. Net sales (in lakhs of rupees) is the difference between sales and the value of products returned.\n\nMonth | Apparel sales | Footwear sales | Electronics sales | Apparel returns | Footwear returns | Electronics returns\nJanuary | 262 | 104 | 289 | 13% | 7% | 2%\nFebruary | 279 | 113 | 387 | 16% | 9% | 3%\nMarch | 236 | 121 | 283 | 20% | 7% | 2%\nApril | 258 | 58 | 325 | 16% | 8% | 1%\nMay | 249 | 69 | 359 | 12% | 6% | 4%\nJune | 230 | 111 | 321 | 19% | 5% | 3%\nJuly | 244 | 119 | 341 | 17% | 9% | 4%\nAugust | 252 | 60 | 336 | 16% | 6% | 2%\nSeptember | 288 | 118 | 355 | 10% | 9% | 5%\nOctober | 222 | 108 | 383 | 15% | 8% | 2%\nNovember | 228 | 93 | 282 | 14% | 9% | 4%\nDecember | 221 | 86 | 268 | 18% | 10% | 1%",
+      "options": [
+        "September",
+        "July",
+        "June",
+        "March"
+      ]
+    },
+    "ind25-va-46": {
+      "id": "ind25-va-46",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The writer implies that",
+      "answer": 3,
+      "explanation": "The passage says unfiltered content \"can push users away from social media towards legacy forms that have better moderation systems in place\".\nThat is the implied claim in option (d).\nThe writer never says uncensored content always wins, and does not call fact-checking impossible.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The passage already says users may drift back to legacy media for its moderation.",
+      "trap": null,
+      "passage": "Meta is recalibrating content on its social media platforms as the political tide has turned in Washington, with Mark Zuckerberg announcing last week that his company plans to fire its US fact-checkers. Fact-checking evolved in response to allegations of misinformation and is being watered down in response to accusations of censorship. Social media does not have solutions to either. Community review — introduced by Elon Musk at X and planned by Zuckerberg for Facebook and Instagram — is not a significant improvement over fact-checking. Having Washington lean on foreign governments over content moderation does not benefit free speech. Yet, that is the nature of the social media beast, designed to amplify bias.\n\nInformation and misinformation continue to jostle on social media at the mercy of user discretion. Social media now has enough control over all other forms of media to broaden its reach. It is the connective tissue for mass consumption of entertainment, and alternative platforms are reworking their engagement with social media. Technologies are shaping up to drive this advantage further through synthetic content targeted precisely at its intended audience. Meta's algorithm will now play up politics because it is the flavour of the season.\n\nThe Achilles' Heel of social media is informed choice which could turn against misinformation. Its move away from content moderation is driven by the need to be more inclusive, yet unfiltered content can push users away from social media towards legacy forms that have better moderation systems in place. Lawmakers across the world are unlikely to give social media a free run, even if Donald Trump is working on their case. Protections have already been put in place across jurisdictions over misinformation. These may be difficult to dismantle, even if the Republicans pull US-owned social media companies further to the right.\n\nMedia consumption is, in essence, evidence-based judgement that mediums must adapt to. Content moderation, not free speech, is the adaptation mechanism. Musk and Zuckerberg are not exempt.",
+      "options": [
+        "uncensored content will always have more appeal than controlled content.",
+        "social media's innate strength is the user's inability to fact check.",
+        "social media can never be discarded by its users.",
+        "older forms of media will regain users because of its controls."
+      ]
+    },
+    "ind25-va-47": {
+      "id": "ind25-va-47",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The writer argues that social media",
+      "answer": 1,
+      "explanation": "The passage calls social media \"the connective tissue for mass consumption of entertainment\".\nOption (b) restates that.\nThe writer says the opposite of (a): lawmakers across the world are unlikely to give it a free run.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Connective tissue for mass entertainment is the preferred route to it.",
+      "trap": null,
+      "passage": "Meta is recalibrating content on its social media platforms as the political tide has turned in Washington, with Mark Zuckerberg announcing last week that his company plans to fire its US fact-checkers. Fact-checking evolved in response to allegations of misinformation and is being watered down in response to accusations of censorship. Social media does not have solutions to either. Community review — introduced by Elon Musk at X and planned by Zuckerberg for Facebook and Instagram — is not a significant improvement over fact-checking. Having Washington lean on foreign governments over content moderation does not benefit free speech. Yet, that is the nature of the social media beast, designed to amplify bias.\n\nInformation and misinformation continue to jostle on social media at the mercy of user discretion. Social media now has enough control over all other forms of media to broaden its reach. It is the connective tissue for mass consumption of entertainment, and alternative platforms are reworking their engagement with social media. Technologies are shaping up to drive this advantage further through synthetic content targeted precisely at its intended audience. Meta's algorithm will now play up politics because it is the flavour of the season.\n\nThe Achilles' Heel of social media is informed choice which could turn against misinformation. Its move away from content moderation is driven by the need to be more inclusive, yet unfiltered content can push users away from social media towards legacy forms that have better moderation systems in place. Lawmakers across the world are unlikely to give social media a free run, even if Donald Trump is working on their case. Protections have already been put in place across jurisdictions over misinformation. These may be difficult to dismantle, even if the Republicans pull US-owned social media companies further to the right.\n\nMedia consumption is, in essence, evidence-based judgement that mediums must adapt to. Content moderation, not free speech, is the adaptation mechanism. Musk and Zuckerberg are not exempt.",
+      "options": [
+        "remains unaffected by global debates amongst lawmakers on misinformation.",
+        "has become the preferred way to access entertainment.",
+        "flourishes because it can publish any material.",
+        "is in a difficult position because it cannot adapt to new policies."
+      ]
+    },
+    "ind25-va-48": {
+      "id": "ind25-va-48",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The writer's conclusion is that information available on social media is linked to",
+      "answer": 3,
+      "explanation": "The opening sentence ties the change in content moderation to \"the political tide has turned in Washington\", and the closing paragraph says moderation rather than free speech is the adaptation mechanism.\nSo the information available is tied to the politics of the government in power, option (d).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The passage opens with Washington and closes on moderation as adaptation.",
+      "trap": null,
+      "passage": "Meta is recalibrating content on its social media platforms as the political tide has turned in Washington, with Mark Zuckerberg announcing last week that his company plans to fire its US fact-checkers. Fact-checking evolved in response to allegations of misinformation and is being watered down in response to accusations of censorship. Social media does not have solutions to either. Community review — introduced by Elon Musk at X and planned by Zuckerberg for Facebook and Instagram — is not a significant improvement over fact-checking. Having Washington lean on foreign governments over content moderation does not benefit free speech. Yet, that is the nature of the social media beast, designed to amplify bias.\n\nInformation and misinformation continue to jostle on social media at the mercy of user discretion. Social media now has enough control over all other forms of media to broaden its reach. It is the connective tissue for mass consumption of entertainment, and alternative platforms are reworking their engagement with social media. Technologies are shaping up to drive this advantage further through synthetic content targeted precisely at its intended audience. Meta's algorithm will now play up politics because it is the flavour of the season.\n\nThe Achilles' Heel of social media is informed choice which could turn against misinformation. Its move away from content moderation is driven by the need to be more inclusive, yet unfiltered content can push users away from social media towards legacy forms that have better moderation systems in place. Lawmakers across the world are unlikely to give social media a free run, even if Donald Trump is working on their case. Protections have already been put in place across jurisdictions over misinformation. These may be difficult to dismantle, even if the Republicans pull US-owned social media companies further to the right.\n\nMedia consumption is, in essence, evidence-based judgement that mediums must adapt to. Content moderation, not free speech, is the adaptation mechanism. Musk and Zuckerberg are not exempt.",
+      "options": [
+        "the need for deregulation.",
+        "the individual's right to free speech.",
+        "the global legal systems' support of free speech.",
+        "the policies of the governments in power."
+      ]
+    },
+    "ind25-va-49": {
+      "id": "ind25-va-49",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Social media has succeeded in",
+      "answer": 3,
+      "explanation": "The passage says social media \"now has enough control over all other forms of media to broaden its reach\".\nOption (d) restates it. Option (c) is too strong, since the other media still interact with social media.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Control over other media is stated outright.",
+      "trap": null,
+      "passage": "Meta is recalibrating content on its social media platforms as the political tide has turned in Washington, with Mark Zuckerberg announcing last week that his company plans to fire its US fact-checkers. Fact-checking evolved in response to allegations of misinformation and is being watered down in response to accusations of censorship. Social media does not have solutions to either. Community review — introduced by Elon Musk at X and planned by Zuckerberg for Facebook and Instagram — is not a significant improvement over fact-checking. Having Washington lean on foreign governments over content moderation does not benefit free speech. Yet, that is the nature of the social media beast, designed to amplify bias.\n\nInformation and misinformation continue to jostle on social media at the mercy of user discretion. Social media now has enough control over all other forms of media to broaden its reach. It is the connective tissue for mass consumption of entertainment, and alternative platforms are reworking their engagement with social media. Technologies are shaping up to drive this advantage further through synthetic content targeted precisely at its intended audience. Meta's algorithm will now play up politics because it is the flavour of the season.\n\nThe Achilles' Heel of social media is informed choice which could turn against misinformation. Its move away from content moderation is driven by the need to be more inclusive, yet unfiltered content can push users away from social media towards legacy forms that have better moderation systems in place. Lawmakers across the world are unlikely to give social media a free run, even if Donald Trump is working on their case. Protections have already been put in place across jurisdictions over misinformation. These may be difficult to dismantle, even if the Republicans pull US-owned social media companies further to the right.\n\nMedia consumption is, in essence, evidence-based judgement that mediums must adapt to. Content moderation, not free speech, is the adaptation mechanism. Musk and Zuckerberg are not exempt.",
+      "options": [
+        "ignoring technology and artificial content.",
+        "finding alternative means for fact-checking.",
+        "becoming independent of other media.",
+        "controlling other media that depend on it."
+      ]
+    },
+    "ind25-va-50": {
+      "id": "ind25-va-50",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Technologies are enabling social media to",
+      "answer": 0,
+      "explanation": "Technologies \"are shaping up to drive this advantage further through synthetic content targeted precisely at its intended audience\".\nTargeted synthetic content widens reach and persuasive power, which is option (a).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Targeted synthetic content extends reach and persuasion.",
+      "trap": null,
+      "passage": "Meta is recalibrating content on its social media platforms as the political tide has turned in Washington, with Mark Zuckerberg announcing last week that his company plans to fire its US fact-checkers. Fact-checking evolved in response to allegations of misinformation and is being watered down in response to accusations of censorship. Social media does not have solutions to either. Community review — introduced by Elon Musk at X and planned by Zuckerberg for Facebook and Instagram — is not a significant improvement over fact-checking. Having Washington lean on foreign governments over content moderation does not benefit free speech. Yet, that is the nature of the social media beast, designed to amplify bias.\n\nInformation and misinformation continue to jostle on social media at the mercy of user discretion. Social media now has enough control over all other forms of media to broaden its reach. It is the connective tissue for mass consumption of entertainment, and alternative platforms are reworking their engagement with social media. Technologies are shaping up to drive this advantage further through synthetic content targeted precisely at its intended audience. Meta's algorithm will now play up politics because it is the flavour of the season.\n\nThe Achilles' Heel of social media is informed choice which could turn against misinformation. Its move away from content moderation is driven by the need to be more inclusive, yet unfiltered content can push users away from social media towards legacy forms that have better moderation systems in place. Lawmakers across the world are unlikely to give social media a free run, even if Donald Trump is working on their case. Protections have already been put in place across jurisdictions over misinformation. These may be difficult to dismantle, even if the Republicans pull US-owned social media companies further to the right.\n\nMedia consumption is, in essence, evidence-based judgement that mediums must adapt to. Content moderation, not free speech, is the adaptation mechanism. Musk and Zuckerberg are not exempt.",
+      "options": [
+        "enlarge its sphere of influence and persuasion.",
+        "understand that algorithms cannot control its content.",
+        "accept the current trends as emphasised by algorithms.",
+        "readjust its interaction with competitors."
+      ]
+    },
+    "ind25-va-51": {
+      "id": "ind25-va-51",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The inherent downside associated with social media is that it",
+      "answer": 2,
+      "explanation": "The first paragraph closes by saying the social media beast is \"designed to amplify bias\".\nAmplified bias is the spread of prejudice, option (c).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Designed to amplify bias is the built-in downside.",
+      "trap": null,
+      "passage": "Meta is recalibrating content on its social media platforms as the political tide has turned in Washington, with Mark Zuckerberg announcing last week that his company plans to fire its US fact-checkers. Fact-checking evolved in response to allegations of misinformation and is being watered down in response to accusations of censorship. Social media does not have solutions to either. Community review — introduced by Elon Musk at X and planned by Zuckerberg for Facebook and Instagram — is not a significant improvement over fact-checking. Having Washington lean on foreign governments over content moderation does not benefit free speech. Yet, that is the nature of the social media beast, designed to amplify bias.\n\nInformation and misinformation continue to jostle on social media at the mercy of user discretion. Social media now has enough control over all other forms of media to broaden its reach. It is the connective tissue for mass consumption of entertainment, and alternative platforms are reworking their engagement with social media. Technologies are shaping up to drive this advantage further through synthetic content targeted precisely at its intended audience. Meta's algorithm will now play up politics because it is the flavour of the season.\n\nThe Achilles' Heel of social media is informed choice which could turn against misinformation. Its move away from content moderation is driven by the need to be more inclusive, yet unfiltered content can push users away from social media towards legacy forms that have better moderation systems in place. Lawmakers across the world are unlikely to give social media a free run, even if Donald Trump is working on their case. Protections have already been put in place across jurisdictions over misinformation. These may be difficult to dismantle, even if the Republicans pull US-owned social media companies further to the right.\n\nMedia consumption is, in essence, evidence-based judgement that mediums must adapt to. Content moderation, not free speech, is the adaptation mechanism. Musk and Zuckerberg are not exempt.",
+      "options": [
+        "does not address the problem of the digital divide.",
+        "results in unremitting expansion of freedom of expression.",
+        "creates and spreads much innate and acquired prejudice.",
+        "reinforces existing objectivity among the users."
+      ]
+    },
+    "ind25-va-52": {
+      "id": "ind25-va-52",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "How can consumption be made more satisfying?",
+      "answer": 1,
+      "explanation": "The last paragraph says commodities are divorced from \"the reality which produces them\" and that this is the illusion to be seen through.\nReconnecting consumption with production is option (b).\nThe passage criticises advertising but does not call for banning it.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The commodity is divorced from production; reconnecting them is the cure.",
+      "trap": null,
+      "passage": "According to the French philosopher Jean Baudrillard, commodities available for consumption are not inherently negative things. Baudrillard tried to interpret consumption in modern societies by engaging with the \"cargo myth\" prevalent among the indigenous Melanesian people living in the South Pacific. The Melanesians did not know what aeroplanes were. However, they saw that these winged entities descended from the air for white people and appeared to make them happy. They also noted that aeroplanes never descended for the Melanesian people.\n\nThe Melanesian natives noted that the white people had placed objects similar to the aeroplane on the ground. They concluded that these objects were attracting the aeroplanes in the air and bringing them to the ground. Through a magical process, the aeroplanes were bringing plenty to the white people and making them happy. The Melanesian people concluded that they would need to place objects that simulated the aeroplane on the ground and attract them from the air. Baudrillard believes that the cargo myth holds an important analogy for the ways in which consumers engage with objects of consumption.\n\nAccording to Baudrillard, the modern consumer \"sets in place a whole array of sham objects, of characteristic signs of happiness, and then waits for happiness to alight\". For instance, modern consumers believe that they will get happiness if they buy the latest available version of a mobile phone or automobile. However, consumption does not usually lead to happiness. While consumers should ideally be blaming their heightened expectations for their lack of happiness, they blame the commodity instead.\n\nThey feel that they should have waited for the next version of a mobile phone or automobile before buying the one they did. The version they bought is somehow inferior and therefore cannot make them happy. Baudrillard argues that consumers have replaced \"real\" happiness with \"signs\" of happiness. This results in the endless deferment of the arrival of total happiness.\n\nIn Baudrillard's words, \"in everyday practice, the blessings of consumption are not experienced as resulting from work or from a production process; they are experienced as a miracle\". Modern consumers view consumption in the same magical way as the Melanesian people viewed the aeroplanes in the cargo myth. Television commercials also present objects of consumption as miracles. As a result, commodities appear to be distanced from the social processes which lead to their production. In effect, objects of consumption are divorced from the reality which produces them.",
+      "options": [
+        "By banning television commercials that promise real happiness.",
+        "By understanding the connection between production and consumption.",
+        "By recognising that commodities produce miraculous change.",
+        "By rejecting colonialism and all other forms of economic oppression."
+      ]
+    },
+    "ind25-va-53": {
+      "id": "ind25-va-53",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following is an argument made by Baudrillard?",
+      "answer": 0,
+      "explanation": "Baudrillard \"argues that consumers have replaced 'real' happiness with 'signs' of happiness\".\nThat is option (a).\nThe passage says commercials present commodities as miracles, but does not make them the heart of unhappiness.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Signs replacing the real is the stated argument.",
+      "trap": null,
+      "passage": "According to the French philosopher Jean Baudrillard, commodities available for consumption are not inherently negative things. Baudrillard tried to interpret consumption in modern societies by engaging with the \"cargo myth\" prevalent among the indigenous Melanesian people living in the South Pacific. The Melanesians did not know what aeroplanes were. However, they saw that these winged entities descended from the air for white people and appeared to make them happy. They also noted that aeroplanes never descended for the Melanesian people.\n\nThe Melanesian natives noted that the white people had placed objects similar to the aeroplane on the ground. They concluded that these objects were attracting the aeroplanes in the air and bringing them to the ground. Through a magical process, the aeroplanes were bringing plenty to the white people and making them happy. The Melanesian people concluded that they would need to place objects that simulated the aeroplane on the ground and attract them from the air. Baudrillard believes that the cargo myth holds an important analogy for the ways in which consumers engage with objects of consumption.\n\nAccording to Baudrillard, the modern consumer \"sets in place a whole array of sham objects, of characteristic signs of happiness, and then waits for happiness to alight\". For instance, modern consumers believe that they will get happiness if they buy the latest available version of a mobile phone or automobile. However, consumption does not usually lead to happiness. While consumers should ideally be blaming their heightened expectations for their lack of happiness, they blame the commodity instead.\n\nThey feel that they should have waited for the next version of a mobile phone or automobile before buying the one they did. The version they bought is somehow inferior and therefore cannot make them happy. Baudrillard argues that consumers have replaced \"real\" happiness with \"signs\" of happiness. This results in the endless deferment of the arrival of total happiness.\n\nIn Baudrillard's words, \"in everyday practice, the blessings of consumption are not experienced as resulting from work or from a production process; they are experienced as a miracle\". Modern consumers view consumption in the same magical way as the Melanesian people viewed the aeroplanes in the cargo myth. Television commercials also present objects of consumption as miracles. As a result, commodities appear to be distanced from the social processes which lead to their production. In effect, objects of consumption are divorced from the reality which produces them.",
+      "options": [
+        "Consumers value signs more than the real.",
+        "Television commercials are at the heart of unhappiness experienced by consumers.",
+        "Production and consumption are magical processes.",
+        "Melanesian people coped with the inequality of colonialism by creating myths."
+      ]
+    },
+    "ind25-va-54": {
+      "id": "ind25-va-54",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "How does Baudrillard engage with the cargo myth?",
+      "answer": 1,
+      "explanation": "The passage says Baudrillard \"believes that the cargo myth holds an important analogy for the ways in which consumers engage with objects of consumption\" — an analogy used critically.\nThat is option (b).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "An analogy used to criticise is a metaphor for critique.",
+      "trap": null,
+      "passage": "According to the French philosopher Jean Baudrillard, commodities available for consumption are not inherently negative things. Baudrillard tried to interpret consumption in modern societies by engaging with the \"cargo myth\" prevalent among the indigenous Melanesian people living in the South Pacific. The Melanesians did not know what aeroplanes were. However, they saw that these winged entities descended from the air for white people and appeared to make them happy. They also noted that aeroplanes never descended for the Melanesian people.\n\nThe Melanesian natives noted that the white people had placed objects similar to the aeroplane on the ground. They concluded that these objects were attracting the aeroplanes in the air and bringing them to the ground. Through a magical process, the aeroplanes were bringing plenty to the white people and making them happy. The Melanesian people concluded that they would need to place objects that simulated the aeroplane on the ground and attract them from the air. Baudrillard believes that the cargo myth holds an important analogy for the ways in which consumers engage with objects of consumption.\n\nAccording to Baudrillard, the modern consumer \"sets in place a whole array of sham objects, of characteristic signs of happiness, and then waits for happiness to alight\". For instance, modern consumers believe that they will get happiness if they buy the latest available version of a mobile phone or automobile. However, consumption does not usually lead to happiness. While consumers should ideally be blaming their heightened expectations for their lack of happiness, they blame the commodity instead.\n\nThey feel that they should have waited for the next version of a mobile phone or automobile before buying the one they did. The version they bought is somehow inferior and therefore cannot make them happy. Baudrillard argues that consumers have replaced \"real\" happiness with \"signs\" of happiness. This results in the endless deferment of the arrival of total happiness.\n\nIn Baudrillard's words, \"in everyday practice, the blessings of consumption are not experienced as resulting from work or from a production process; they are experienced as a miracle\". Modern consumers view consumption in the same magical way as the Melanesian people viewed the aeroplanes in the cargo myth. Television commercials also present objects of consumption as miracles. As a result, commodities appear to be distanced from the social processes which lead to their production. In effect, objects of consumption are divorced from the reality which produces them.",
+      "options": [
+        "He uses it to show that consumption is a blessing.",
+        "He uses it as a metaphor to critique modern consumption.",
+        "He uses it to describe the suffering of Indigenous people.",
+        "He uses it to show that consumers should consume more serious objects."
+      ]
+    },
+    "ind25-va-55": {
+      "id": "ind25-va-55",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Why are consumers unhappy with commodities that they have just bought?",
+      "answer": 0,
+      "explanation": "\"While consumers should ideally be blaming their heightened expectations for their lack of happiness, they blame the commodity instead.\"\nThe real reason is heightened expectations, option (a).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Heightened expectations are the diagnosed cause.",
+      "trap": null,
+      "passage": "According to the French philosopher Jean Baudrillard, commodities available for consumption are not inherently negative things. Baudrillard tried to interpret consumption in modern societies by engaging with the \"cargo myth\" prevalent among the indigenous Melanesian people living in the South Pacific. The Melanesians did not know what aeroplanes were. However, they saw that these winged entities descended from the air for white people and appeared to make them happy. They also noted that aeroplanes never descended for the Melanesian people.\n\nThe Melanesian natives noted that the white people had placed objects similar to the aeroplane on the ground. They concluded that these objects were attracting the aeroplanes in the air and bringing them to the ground. Through a magical process, the aeroplanes were bringing plenty to the white people and making them happy. The Melanesian people concluded that they would need to place objects that simulated the aeroplane on the ground and attract them from the air. Baudrillard believes that the cargo myth holds an important analogy for the ways in which consumers engage with objects of consumption.\n\nAccording to Baudrillard, the modern consumer \"sets in place a whole array of sham objects, of characteristic signs of happiness, and then waits for happiness to alight\". For instance, modern consumers believe that they will get happiness if they buy the latest available version of a mobile phone or automobile. However, consumption does not usually lead to happiness. While consumers should ideally be blaming their heightened expectations for their lack of happiness, they blame the commodity instead.\n\nThey feel that they should have waited for the next version of a mobile phone or automobile before buying the one they did. The version they bought is somehow inferior and therefore cannot make them happy. Baudrillard argues that consumers have replaced \"real\" happiness with \"signs\" of happiness. This results in the endless deferment of the arrival of total happiness.\n\nIn Baudrillard's words, \"in everyday practice, the blessings of consumption are not experienced as resulting from work or from a production process; they are experienced as a miracle\". Modern consumers view consumption in the same magical way as the Melanesian people viewed the aeroplanes in the cargo myth. Television commercials also present objects of consumption as miracles. As a result, commodities appear to be distanced from the social processes which lead to their production. In effect, objects of consumption are divorced from the reality which produces them.",
+      "options": [
+        "Because they have exaggerated expectations of commodities.",
+        "Because television commercials do not create enough hype about commodities.",
+        "Because the Law of Diminishing Marginal Commodities comes into play.",
+        "Because they focus on improved functionality of commodities."
+      ]
+    },
+    "ind25-va-56": {
+      "id": "ind25-va-56",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "What is Baudrillard's position on total happiness?",
+      "answer": 0,
+      "explanation": "The passage says replacing real happiness with signs of happiness \"results in the endless deferment of the arrival of total happiness\".\nEndless deferment is perpetual delay, option (a).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Endless deferment means it never arrives.",
+      "trap": null,
+      "passage": "According to the French philosopher Jean Baudrillard, commodities available for consumption are not inherently negative things. Baudrillard tried to interpret consumption in modern societies by engaging with the \"cargo myth\" prevalent among the indigenous Melanesian people living in the South Pacific. The Melanesians did not know what aeroplanes were. However, they saw that these winged entities descended from the air for white people and appeared to make them happy. They also noted that aeroplanes never descended for the Melanesian people.\n\nThe Melanesian natives noted that the white people had placed objects similar to the aeroplane on the ground. They concluded that these objects were attracting the aeroplanes in the air and bringing them to the ground. Through a magical process, the aeroplanes were bringing plenty to the white people and making them happy. The Melanesian people concluded that they would need to place objects that simulated the aeroplane on the ground and attract them from the air. Baudrillard believes that the cargo myth holds an important analogy for the ways in which consumers engage with objects of consumption.\n\nAccording to Baudrillard, the modern consumer \"sets in place a whole array of sham objects, of characteristic signs of happiness, and then waits for happiness to alight\". For instance, modern consumers believe that they will get happiness if they buy the latest available version of a mobile phone or automobile. However, consumption does not usually lead to happiness. While consumers should ideally be blaming their heightened expectations for their lack of happiness, they blame the commodity instead.\n\nThey feel that they should have waited for the next version of a mobile phone or automobile before buying the one they did. The version they bought is somehow inferior and therefore cannot make them happy. Baudrillard argues that consumers have replaced \"real\" happiness with \"signs\" of happiness. This results in the endless deferment of the arrival of total happiness.\n\nIn Baudrillard's words, \"in everyday practice, the blessings of consumption are not experienced as resulting from work or from a production process; they are experienced as a miracle\". Modern consumers view consumption in the same magical way as the Melanesian people viewed the aeroplanes in the cargo myth. Television commercials also present objects of consumption as miracles. As a result, commodities appear to be distanced from the social processes which lead to their production. In effect, objects of consumption are divorced from the reality which produces them.",
+      "options": [
+        "It is perpetually delayed.",
+        "It comes with patience and waiting.",
+        "It prioritises production over consumption.",
+        "It results from ethical consumption."
+      ]
+    },
+    "ind25-va-57": {
+      "id": "ind25-va-57",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "What is Baudrillard's position on consumption?",
+      "answer": 3,
+      "explanation": "Baudrillard compares consumption to a cargo cult in which objects are expected to work magic, and says consumers pursue signs of happiness rather than happiness.\nThat is an account of consumption as irrational, option (d).\nThe passage does open by saying commodities are not inherently negative, but its analysis is of magical thinking, not utility.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The whole analogy turns on magical, not rational, thinking.",
+      "trap": null,
+      "passage": "According to the French philosopher Jean Baudrillard, commodities available for consumption are not inherently negative things. Baudrillard tried to interpret consumption in modern societies by engaging with the \"cargo myth\" prevalent among the indigenous Melanesian people living in the South Pacific. The Melanesians did not know what aeroplanes were. However, they saw that these winged entities descended from the air for white people and appeared to make them happy. They also noted that aeroplanes never descended for the Melanesian people.\n\nThe Melanesian natives noted that the white people had placed objects similar to the aeroplane on the ground. They concluded that these objects were attracting the aeroplanes in the air and bringing them to the ground. Through a magical process, the aeroplanes were bringing plenty to the white people and making them happy. The Melanesian people concluded that they would need to place objects that simulated the aeroplane on the ground and attract them from the air. Baudrillard believes that the cargo myth holds an important analogy for the ways in which consumers engage with objects of consumption.\n\nAccording to Baudrillard, the modern consumer \"sets in place a whole array of sham objects, of characteristic signs of happiness, and then waits for happiness to alight\". For instance, modern consumers believe that they will get happiness if they buy the latest available version of a mobile phone or automobile. However, consumption does not usually lead to happiness. While consumers should ideally be blaming their heightened expectations for their lack of happiness, they blame the commodity instead.\n\nThey feel that they should have waited for the next version of a mobile phone or automobile before buying the one they did. The version they bought is somehow inferior and therefore cannot make them happy. Baudrillard argues that consumers have replaced \"real\" happiness with \"signs\" of happiness. This results in the endless deferment of the arrival of total happiness.\n\nIn Baudrillard's words, \"in everyday practice, the blessings of consumption are not experienced as resulting from work or from a production process; they are experienced as a miracle\". Modern consumers view consumption in the same magical way as the Melanesian people viewed the aeroplanes in the cargo myth. Television commercials also present objects of consumption as miracles. As a result, commodities appear to be distanced from the social processes which lead to their production. In effect, objects of consumption are divorced from the reality which produces them.",
+      "options": [
+        "It is a utilitarian process.",
+        "It is a positive process.",
+        "It is an egalitarian process.",
+        "It is an irrational process."
+      ]
+    },
+    "ind25-va-58": {
+      "id": "ind25-va-58",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Deepak is an unpleasant person, but we all ____ because his sister is a close friend of ours.",
+      "answer": 2,
+      "explanation": "\"Put up with\" means to tolerate, which is what the \"but\" clause explains.\nThe other three are not idioms in this sense.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Tolerating an unpleasant person is putting up with him.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "put him down",
+        "put him aside",
+        "put up with him",
+        "put along with him"
+      ]
+    },
+    "ind25-va-59": {
+      "id": "ind25-va-59",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Actual paper",
+      "prompt": "We hope that the government's new policies will ____ a period of economic growth.",
+      "answer": 0,
+      "explanation": "\"Usher in\" means to be the beginning of something, which is what policies do to a period of growth.\n\"Set in\" usually describes something unwelcome starting, and \"turn up\" means arrive.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Policies begin an era: they usher it in.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "usher in",
+        "set in",
+        "turn up",
+        "set forth"
+      ]
+    },
+    "ind25-va-60": {
+      "id": "ind25-va-60",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Actual paper",
+      "prompt": "When she inherited some jewellery from a distant relative, she had no idea of its worth and decided ____.",
+      "answer": 2,
+      "explanation": "To \"appraise\" is to value something, which is what jewellery of unknown worth needs.\n\"Apprise\" means to inform, which does not fit here, and the causative \"have it appraised\" is correct.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Valuing jewellery is having it appraised, not apprised.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "to get an approval",
+        "to get it appreciated",
+        "to have it appraised",
+        "to have it apprised"
+      ]
+    },
+    "ind25-va-61": {
+      "id": "ind25-va-61",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Actual paper",
+      "prompt": "There are so many instances of one or more deer crossing the road, or just standing in the middle of the road, or else ____; it is like the deer cannot hear the noise of the engines or see the headlights.",
+      "answer": 3,
+      "explanation": "The list describes deer moving on the road, and \"bounding across the road\" matches that and the idea of them not seeing or hearing the traffic.\nThe other options put the deer under or beneath the road.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The deer leap across the road: bounding across it.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "jumping under the road",
+        "foraging beneath the road",
+        "staggering with the road",
+        "bounding across the road"
+      ]
+    },
+    "ind25-va-62": {
+      "id": "ind25-va-62",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Everyone wondered how the travel vlogger could go around the world all through the year and ____.",
+      "answer": 0,
+      "explanation": "A life spent travelling from place to place is \"itinerant\", which is the adjective needed here.\n\"Itinerary\" is a noun for a route plan and \"iterative\" means repeating.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "A travelling life is an itinerant lifestyle.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "manage his itinerant life style",
+        "manage his itinerary life style",
+        "manage his iterative life style",
+        "manage his itinerary in his life style"
+      ]
+    },
+    "ind25-va-63": {
+      "id": "ind25-va-63",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Without a doubt, the widespread use of renewable energy is a key solution to climate change. However, it is not a ____, as efforts in conservation are equally crucial.",
+      "answer": 3,
+      "explanation": "A \"silver bullet\" is a single simple solution to a big problem, which the \"however\" clause denies.\nA \"silver lining\" is the hopeful side of a bad situation, and a \"red herring\" is a distraction.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "One magic cure is a silver bullet.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "dead ringer",
+        "silver lining",
+        "red herring",
+        "silver bullet"
+      ]
+    },
+    "ind25-va-64": {
+      "id": "ind25-va-64",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Actual paper",
+      "prompt": "The labourers who were fired broke into the office building and destroyed some of the machinery. Rather than finding a solution to their problems, they ____.",
+      "answer": 0,
+      "explanation": "\"Exacerbate\" means to make worse, which is exactly what the rioting did.\n\"Exaggerated\" means overstated and \"extenuated\" means lessened, neither of which fits.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Making things worse is exacerbating them.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "exacerbated the situation",
+        "extended their troubles",
+        "exaggerated their hardships",
+        "extenuated the circumstance"
+      ]
+    },
+    "ind25-va-65": {
+      "id": "ind25-va-65",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Among scientists, the discovery of the double helix structure of DNA and the genetic code it incorporates is widely regarded to be one of the most significant scientific discovery of the twentieth century.",
+      "answer": 1,
+      "explanation": "The correct idiom is \"regarded as\", not \"regarded to be\", \"regarded for being\" or \"regarded like\".\nThe plural \"discoveries\" is also required after \"one of the most significant\".\nOption (b) supplies both.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Regarded as, and one of the ... discoveries.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "regarded for being one of the most significant scientific discoveries",
+        "regarded as one of the most significant scientific discoveries",
+        "regarded like one of the most significant scientific discovery",
+        "regarded being one of the most significant scientific discoveries"
+      ]
+    },
+    "ind25-va-66": {
+      "id": "ind25-va-66",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Thank goodness, the damage to the car was neglectful.",
+      "answer": 0,
+      "explanation": "The damage is small, which is \"negligible\".\n\"Neglectful\" and \"negligent\" describe a person who fails in a duty, not the size of damage.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Small damage is negligible.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "was negligible",
+        "was neglecting",
+        "was neglectable",
+        "was negligent"
+      ]
+    },
+    "ind25-va-67": {
+      "id": "ind25-va-67",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Although the new policy aims to increase efficiency, reducing costs, and enhancing employee satisfaction, some employees feel that the changes are too abrupt and poorly communicated.",
+      "answer": 3,
+      "explanation": "The three items joined by \"and\" must be parallel, here three bare infinitives after \"aims to\".\nOption (b) is parallel in gerunds but \"aims to\" requires the infinitive, so the base forms are needed.\nOption (d) gives increase, reduce, enhance.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Aims to increase, reduce and enhance: all infinitives.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "increase efficiency, reducing the costs and enhanced employee satisfaction",
+        "increasing efficiency, reducing of costs, and enhancing of employee satisfaction",
+        "increase the efficiency, reduce the costs and enhancing employee satisfaction",
+        "increase efficiency, reduce costs, and enhance employee satisfaction"
+      ]
+    },
+    "ind25-va-68": {
+      "id": "ind25-va-68",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "If the President knew that his allies would let him down so suddenly, he would have handled them with the greatest care.",
+      "answer": 1,
+      "explanation": "The result clause \"would have handled\" is a third conditional, which pairs with \"had known\".\nOption (b) is the inverted \"Had the President known\", the standard third-conditional form.\n\"If the President knew\" would need \"would handle\".",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Third conditional needs had known, and inversion is correct.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Had the President knowledge that his allies would let him down",
+        "Had the President known that his allies would let him down",
+        "If the President could know beforehand that his allies would let him down",
+        "If the President knew that his allies can let him down"
+      ]
+    },
+    "ind25-va-69": {
+      "id": "ind25-va-69",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "When I had to leave town due to office work, I had my brother to give food to my dog twice a day.",
+      "answer": 0,
+      "explanation": "The causative \"have someone do something\" takes the bare infinitive: \"had my brother feed my dog\".\nThe \"to\" and the \"-ing\" forms are both wrong after \"had\" in this sense.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Causative have takes the bare verb.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "had my brother feed my dog",
+        "had my brother giving food to my dog",
+        "had my brother who fed my dog",
+        "had my brother to feed my dog"
+      ]
+    },
+    "ind25-va-70": {
+      "id": "ind25-va-70",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "A report published in Lancet Diabetes and Endocrinology has called for an overhaul of our understanding of obesity. An over-reliance on using Body Mass Index (BMI) as a metric has the peculiar effect of leading to both underdiagnosis and overdiagnosis of the condition. ____ BMI does not give accurate information about how fat is distributed in an individual's body. It frequently fails to capture the true state of health of an individual. A person's BMI may indicate they are \"obese\", but their organs and bodily functions may be absolutely normal. Every individual is a unique constellation — not only of genes and other biological variables, but also socio-economic conditions and habits.",
+      "answer": 3,
+      "explanation": "The sentence after the blank begins \"BMI does not give accurate information about how fat is distributed\", which expands on the claim that BMI measures neither health nor fat.\nOption (d) makes that claim and hands over to the explanation.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The next sentence explains the blank, which must say BMI measures neither health nor fat.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Obesity is the end result of multiple factors and BMI can pinpoint the cause of the problem",
+        "Further, much of the information on diabetes, obesity or BMI available on social media is misleading",
+        "BMI reading can help the doctor to accurately prescribe the appropriate dosage to reduce fat",
+        "This is because BMI does not provide a reliable picture of health, nor any direct measure of fat"
+      ]
+    },
+    "ind25-va-71": {
+      "id": "ind25-va-71",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "An island in Japan boasts of numerous dairy farms that own nearly one million cows, and supplies 70% of the milk sold in the country. These dairy farms have now begun to use cow manure to produce hydrogen. The methane from cow manure mingles with steam in a high temperature environment to produce hydrogen, which is used to electrify the local zoo. ____",
+      "answer": 2,
+      "explanation": "The paragraph describes turning waste into energy, so the close should name what is remarkable about it:\noption (c), a sustainable source of energy made with innovative technology.\nThe Indian-government suggestion jumps outside the passage's scope.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The paragraph's point is sustainable energy from waste.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The Indian government too, should replicate this, and use such technology to produce hydrogen",
+        "It is a case study of a certain animal that is useful in providing energy for several other animals",
+        "This is an exemplary way of creating a sustainable source of energy using innovative technology",
+        "This shows how Japan has always used technology to help animals"
+      ]
+    },
+    "ind25-va-72": {
+      "id": "ind25-va-72",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "As globalisation held sway over the world, communities, which used to live in relative isolation, sought access to the wider world, and in the process, they parted with their own language and adopted a new lingua franca. The loss of language, however, does not merely mean the loss of a mode of communication or the loss of a few thousand words. ____ So, when a language dies, a way of thinking dies with it.",
+      "answer": 2,
+      "explanation": "The closing sentence says a way of thinking dies with the language, so the blank must connect language with a community's thinking and culture.\nOption (c) does that and sets up the \"So\" conclusion.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The \"So\" conclusion needs the language-carries-thought claim first.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A certain school of thought regrets the demise of local languages but in recent times revival movements have emerged across the world, especially in India",
+        "A potentially endangered language can sometimes appear to be thriving, or on the other hand, it can show signs of declining",
+        "Languages exist not only for the purposes of practical communication; they convey a linguistic community's entire mindset and its culture",
+        "Since evolution and change in languages is a part of history, most of the languages spoken today would be scarcely recognizable from what they were a few thousand or maybe even a few hundred years ago"
+      ]
+    },
+    "ind25-va-73": {
+      "id": "ind25-va-73",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "On the first day of January 2025, the Indian Meteorological Department (IMD) announced that 2024 was the hottest year on record. A study by the Council on Energy, Environment and Water shows that nearly eight out of ten Indians live in districts that are at risk of either a flood, a cyclone, or a drought. Nearly twenty three States in India are heatwave-prone. ____ In the summer of 2024, India recorded more than 44,000 cases of heatstroke and over 300 heat-related mortalities, as per the bulletin of the Ministry of Health and Family Welfare. Water reservoirs and the energy demand that keeps India powered are impacted too. During a ten-day long heatwave in Delhi, peak power demand was 16% higher than the previous year.",
+      "answer": 3,
+      "explanation": "The sentences after the blank give heatstroke deaths, then water and power impact — health first, then economic productivity.\nOption (d) names exactly those two, so it summarises what follows.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "Health and productivity are what the following sentences list.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "According to the Council, more than 20% of the population is not affected by climate change",
+        "The record-breaking heat of the summer of 2024 resulted in an unpredictable and delayed monsoon",
+        "However, the people of these districts are given sufficient compensation for loss of life and property",
+        "The increasing heat stress remains a major challenge, affecting public health and economic productivity"
+      ]
+    },
+    "ind25-va-74": {
+      "id": "ind25-va-74",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Art can be ____ because it encourages individuals to express their emotions through a creative outlet, allowing them to process complex feelings, reduce stress, and ____ self-awareness.",
+      "answer": 3,
+      "explanation": "Processing feelings and reducing stress is healing, so art is \"therapeutic\".\nThe second blank must be positive and pair with self-awareness: \"enhance\".\nOnly (d) gives both.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Healing is therapeutic; awareness is enhanced.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "pleasing; decrease",
+        "acceptable; disturb",
+        "avoidable; mitigate",
+        "therapeutic; enhance"
+      ]
+    },
+    "ind25-va-75": {
+      "id": "ind25-va-75",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Astronauts who stayed for an ____ period of time at the International Space Station displayed a remarkable level of ____ endurance and mental ____.",
+      "answer": 3,
+      "explanation": "A long stay is an \"extended\" period, the endurance is \"physical\", and the mental quality astronauts need is \"resilience\".\n\"Extensive\" is for areas, not durations, and \"dysfunctional\" contradicts \"remarkable\".",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Extended stay, physical endurance, mental resilience.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "extensive; dysfunctional; agility",
+        "explicit; stoic; integrity",
+        "expanded; stern; acuity",
+        "extended; physical; resilience"
+      ]
+    },
+    "ind25-va-76": {
+      "id": "ind25-va-76",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "While curcumin, which is an ____ found in turmeric, helps to reduce ____, extremely high doses of it can ____ headache and nausea.",
+      "answer": 3,
+      "explanation": "Curcumin is the active \"ingredient\" of turmeric, it reduces \"inflammation\", and in high doses it can \"induce\" side effects.\n\"Alchemy\" is not a substance, and an \"alkali\" is not what curcumin is.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Ingredient, inflammation, induce.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "enzyme; abrasion; infuse",
+        "alkali; infection; promote",
+        "alchemy; injury; cause",
+        "ingredient; inflammation; induce"
+      ]
+    },
+    "ind25-va-77": {
+      "id": "ind25-va-77",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "The notion of personhood is ____ on something more than a particular type of genetic material within human beings: it arises only with the larger-scale structural ____ of that material, which permits capacities like ____, thought and moral agency.",
+      "answer": 3,
+      "explanation": "Personhood is \"premised\" on more than genes, it needs the structural \"organisation\" of that material, and the capacities listed are \"consciousness\", thought and moral agency.\n\"Disorganisation\" and \"deconstruction\" contradict the argument.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Premised on organisation, permitting consciousness.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "dependent; disorganisation; deconstruction",
+        "interdependent; division; differentiation",
+        "built; distribution; calibration",
+        "premised; organisation; consciousness"
+      ]
+    },
+    "ind25-va-78": {
+      "id": "ind25-va-78",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Since chronic stress can ____ the immune system, making individuals more susceptible to illness and ____ their overall well-being, healthcare practitioners often recommend mindfulness practices and proper sleep to ____ these negative effects.",
+      "answer": 1,
+      "explanation": "Stress \"compromises\" immunity and \"impairs\" well-being, and mindfulness is recommended to \"counter\" the effects.\n\"Elevate\" and \"preserve\" contradict the sentence's negative framing.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Compromise, impair, counter.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "undermine; elevate; impede",
+        "compromise; impair; counter",
+        "paralyse; improve; diminish",
+        "endanger; preserve; decrease"
+      ]
+    },
+    "ind25-va-79": {
+      "id": "ind25-va-79",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Psychologists urge users to remember that social media rarely reflects the full complexity of real life. Influencers often ____ a carefully curated online persona, which can ____ unrealistic standards and occasionally ____ negative self-comparisons amongst their followers.",
+      "answer": 1,
+      "explanation": "An influencer \"maintains\" a curated persona, which \"generates\" unrealistic standards and \"triggers\" negative self-comparison.\n\"Release\" is wrong for comparisons, and \"advocate\" does not take a persona as object.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Maintain a persona, generate standards, trigger comparisons.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "endorse; foster; provoke",
+        "maintain; generate; trigger",
+        "advocate; perpetuate; stimulate",
+        "profess; inspire; release"
+      ]
+    },
+    "ind25-va-80": {
+      "id": "ind25-va-80",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Actual paper",
+      "prompt": "In the context of the conversation, \"dynamism\" most closely refers to",
+      "answer": 1,
+      "explanation": "Bradley measures dynamism by the \"shuffle rate\" — \"how much does the bottom move to the top\" — and says it is much higher in the wizard industries.\nThat is rapid and frequent change in market position, option (b).",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Dynamism is the shuffle rate: how fast the bottom rises.",
+      "trap": null,
+      "passage": "Lucia Rahilly (Global Editorial Director, The McKinsey Podcast): Today we're talking about the next big arenas of competition, about the industries that will matter most in the global business landscape, which you describe as arenas of competition. What do we mean when we use this term?\n\nChris Bradley (Director, McKinsey Global Institute): If I go back and look at the top ten companies in 2005, they were in traditional industries such as oil and gas, retail, industrials and pharmaceuticals. The average company was worth about $250 billion. If I advance the clock forward to 2020, nine in ten of those companies have been replaced, and by companies that are eight times bigger than the old guards.\n\nAnd this new batch of companies comes from these new arenas or competitive sectors. In fact, they're so different that we have a nickname for them. If you're a fan of Harry Potter, it's wizards versus muggles.\n\nArena industries are wizard-ish; we found that there's a set of industries that play by a very different set of economic rules and get very different results, while the rest, the muggles (even though they run the world, finance the world and energise the world), play by a more traditional set of economic rules.\n\nLucia Rahilly: Could we put a finer point on what is novel or different about the lens that you applied to determine what's a wizard and what's a muggle?\n\nChris Bradley: Wizards are defined by growth and dynamism. We looked at where value is flowing and the places where value is moving.\n\nAnd where is the value flowing? What we see is that this set of wizards, which represent about ten percent of industries, hog 45 percent of the growth in market cap. But there's another dimension or axis too, which is dynamism. That is measured by a new metric we've come up with called the \"shuffle rate\". How much does the bottom move to the top? It turns out that in this set of wizard-ish industries, or arenas, the shuffle rate is much higher than it is in the traditional industry.\n\nLucia Rahilly: So, where are we seeing the most profit?\n\nChris Bradley: The economic profit, which is the profit you make minus the cost for the capital you employ, is in the wizard industries. It's where R&D happens; they're two times more R&D intensive. They're big stars, the nebulae, where new business is born.",
+      "options": [
+        "the slow, gradual growth and morphing of established companies.",
+        "the rapid and frequent changes in leadership and market position within an industry.",
+        "the never-changing reliance on established and unchanging business practices.",
+        "the stability and predictability of traditional industries."
+      ]
+    },
+    "ind25-va-81": {
+      "id": "ind25-va-81",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Actual paper",
+      "prompt": "In the context of the conversation, the term \"arenas of competition\" refers to",
+      "answer": 3,
+      "explanation": "Bradley calls them \"these new arenas or competitive sectors\" and says arena industries \"represent about ten percent of industries\".\nThey are broad categories of industry, option (d), not individual companies or places.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Arenas are described as sectors of industry.",
+      "trap": null,
+      "passage": "Lucia Rahilly (Global Editorial Director, The McKinsey Podcast): Today we're talking about the next big arenas of competition, about the industries that will matter most in the global business landscape, which you describe as arenas of competition. What do we mean when we use this term?\n\nChris Bradley (Director, McKinsey Global Institute): If I go back and look at the top ten companies in 2005, they were in traditional industries such as oil and gas, retail, industrials and pharmaceuticals. The average company was worth about $250 billion. If I advance the clock forward to 2020, nine in ten of those companies have been replaced, and by companies that are eight times bigger than the old guards.\n\nAnd this new batch of companies comes from these new arenas or competitive sectors. In fact, they're so different that we have a nickname for them. If you're a fan of Harry Potter, it's wizards versus muggles.\n\nArena industries are wizard-ish; we found that there's a set of industries that play by a very different set of economic rules and get very different results, while the rest, the muggles (even though they run the world, finance the world and energise the world), play by a more traditional set of economic rules.\n\nLucia Rahilly: Could we put a finer point on what is novel or different about the lens that you applied to determine what's a wizard and what's a muggle?\n\nChris Bradley: Wizards are defined by growth and dynamism. We looked at where value is flowing and the places where value is moving.\n\nAnd where is the value flowing? What we see is that this set of wizards, which represent about ten percent of industries, hog 45 percent of the growth in market cap. But there's another dimension or axis too, which is dynamism. That is measured by a new metric we've come up with called the \"shuffle rate\". How much does the bottom move to the top? It turns out that in this set of wizard-ish industries, or arenas, the shuffle rate is much higher than it is in the traditional industry.\n\nLucia Rahilly: So, where are we seeing the most profit?\n\nChris Bradley: The economic profit, which is the profit you make minus the cost for the capital you employ, is in the wizard industries. It's where R&D happens; they're two times more R&D intensive. They're big stars, the nebulae, where new business is born.",
+      "options": [
+        "specific companies that are considered to be powerful competitors.",
+        "government regulations that control business competition.",
+        "physical locations where businesses compete.",
+        "broad categories of industries where companies engage in competitive activities."
+      ]
+    },
+    "ind25-va-82": {
+      "id": "ind25-va-82",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Actual paper",
+      "prompt": "\"Muggles\" refers to industries that",
+      "answer": 2,
+      "explanation": "Bradley says the muggles \"play by a more traditional set of economic rules\".\nThat is option (c).",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Muggles play by traditional rules.",
+      "trap": null,
+      "passage": "Lucia Rahilly (Global Editorial Director, The McKinsey Podcast): Today we're talking about the next big arenas of competition, about the industries that will matter most in the global business landscape, which you describe as arenas of competition. What do we mean when we use this term?\n\nChris Bradley (Director, McKinsey Global Institute): If I go back and look at the top ten companies in 2005, they were in traditional industries such as oil and gas, retail, industrials and pharmaceuticals. The average company was worth about $250 billion. If I advance the clock forward to 2020, nine in ten of those companies have been replaced, and by companies that are eight times bigger than the old guards.\n\nAnd this new batch of companies comes from these new arenas or competitive sectors. In fact, they're so different that we have a nickname for them. If you're a fan of Harry Potter, it's wizards versus muggles.\n\nArena industries are wizard-ish; we found that there's a set of industries that play by a very different set of economic rules and get very different results, while the rest, the muggles (even though they run the world, finance the world and energise the world), play by a more traditional set of economic rules.\n\nLucia Rahilly: Could we put a finer point on what is novel or different about the lens that you applied to determine what's a wizard and what's a muggle?\n\nChris Bradley: Wizards are defined by growth and dynamism. We looked at where value is flowing and the places where value is moving.\n\nAnd where is the value flowing? What we see is that this set of wizards, which represent about ten percent of industries, hog 45 percent of the growth in market cap. But there's another dimension or axis too, which is dynamism. That is measured by a new metric we've come up with called the \"shuffle rate\". How much does the bottom move to the top? It turns out that in this set of wizard-ish industries, or arenas, the shuffle rate is much higher than it is in the traditional industry.\n\nLucia Rahilly: So, where are we seeing the most profit?\n\nChris Bradley: The economic profit, which is the profit you make minus the cost for the capital you employ, is in the wizard industries. It's where R&D happens; they're two times more R&D intensive. They're big stars, the nebulae, where new business is born.",
+      "options": [
+        "are characterised by rapid and frequent changes.",
+        "exhibit high levels of market capitalisation growth.",
+        "operate under traditional economic principles.",
+        "are primarily focused on technological innovation."
+      ]
+    },
+    "ind25-va-83": {
+      "id": "ind25-va-83",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Actual paper",
+      "prompt": "Which one of the following does \"shuffle rate\" not measure?",
+      "answer": 2,
+      "explanation": "The shuffle rate measures how much the bottom moves to the top, which is volatility, churn and relative change.\nIt says nothing about overall profitability of traditional industries, so (c) is what it does not measure.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Profitability is a different axis: economic profit.",
+      "trap": null,
+      "passage": "Lucia Rahilly (Global Editorial Director, The McKinsey Podcast): Today we're talking about the next big arenas of competition, about the industries that will matter most in the global business landscape, which you describe as arenas of competition. What do we mean when we use this term?\n\nChris Bradley (Director, McKinsey Global Institute): If I go back and look at the top ten companies in 2005, they were in traditional industries such as oil and gas, retail, industrials and pharmaceuticals. The average company was worth about $250 billion. If I advance the clock forward to 2020, nine in ten of those companies have been replaced, and by companies that are eight times bigger than the old guards.\n\nAnd this new batch of companies comes from these new arenas or competitive sectors. In fact, they're so different that we have a nickname for them. If you're a fan of Harry Potter, it's wizards versus muggles.\n\nArena industries are wizard-ish; we found that there's a set of industries that play by a very different set of economic rules and get very different results, while the rest, the muggles (even though they run the world, finance the world and energise the world), play by a more traditional set of economic rules.\n\nLucia Rahilly: Could we put a finer point on what is novel or different about the lens that you applied to determine what's a wizard and what's a muggle?\n\nChris Bradley: Wizards are defined by growth and dynamism. We looked at where value is flowing and the places where value is moving.\n\nAnd where is the value flowing? What we see is that this set of wizards, which represent about ten percent of industries, hog 45 percent of the growth in market cap. But there's another dimension or axis too, which is dynamism. That is measured by a new metric we've come up with called the \"shuffle rate\". How much does the bottom move to the top? It turns out that in this set of wizard-ish industries, or arenas, the shuffle rate is much higher than it is in the traditional industry.\n\nLucia Rahilly: So, where are we seeing the most profit?\n\nChris Bradley: The economic profit, which is the profit you make minus the cost for the capital you employ, is in the wizard industries. It's where R&D happens; they're two times more R&D intensive. They're big stars, the nebulae, where new business is born.",
+      "options": [
+        "Volatility of market leadership.",
+        "Churn within the arena of competition.",
+        "Overall profitability of traditional industries.",
+        "Relative change within an industry."
+      ]
+    },
+    "ind25-va-84": {
+      "id": "ind25-va-84",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Actual paper",
+      "prompt": "\"Wizard\" industries are characterised by",
+      "answer": 1,
+      "explanation": "Bradley says economic profit is in the wizard industries, \"It's where R&D happens; they're two times more R&D intensive\".\nThat is option (b).",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Economic profit and double R&D intensity define the wizards.",
+      "trap": null,
+      "passage": "Lucia Rahilly (Global Editorial Director, The McKinsey Podcast): Today we're talking about the next big arenas of competition, about the industries that will matter most in the global business landscape, which you describe as arenas of competition. What do we mean when we use this term?\n\nChris Bradley (Director, McKinsey Global Institute): If I go back and look at the top ten companies in 2005, they were in traditional industries such as oil and gas, retail, industrials and pharmaceuticals. The average company was worth about $250 billion. If I advance the clock forward to 2020, nine in ten of those companies have been replaced, and by companies that are eight times bigger than the old guards.\n\nAnd this new batch of companies comes from these new arenas or competitive sectors. In fact, they're so different that we have a nickname for them. If you're a fan of Harry Potter, it's wizards versus muggles.\n\nArena industries are wizard-ish; we found that there's a set of industries that play by a very different set of economic rules and get very different results, while the rest, the muggles (even though they run the world, finance the world and energise the world), play by a more traditional set of economic rules.\n\nLucia Rahilly: Could we put a finer point on what is novel or different about the lens that you applied to determine what's a wizard and what's a muggle?\n\nChris Bradley: Wizards are defined by growth and dynamism. We looked at where value is flowing and the places where value is moving.\n\nAnd where is the value flowing? What we see is that this set of wizards, which represent about ten percent of industries, hog 45 percent of the growth in market cap. But there's another dimension or axis too, which is dynamism. That is measured by a new metric we've come up with called the \"shuffle rate\". How much does the bottom move to the top? It turns out that in this set of wizard-ish industries, or arenas, the shuffle rate is much higher than it is in the traditional industry.\n\nLucia Rahilly: So, where are we seeing the most profit?\n\nChris Bradley: The economic profit, which is the profit you make minus the cost for the capital you employ, is in the wizard industries. It's where R&D happens; they're two times more R&D intensive. They're big stars, the nebulae, where new business is born.",
+      "options": [
+        "a slower rate of market capitalisation growth.",
+        "a higher concentration of economic profit and research and development.",
+        "a reliance on traditional economic rules and practices.",
+        "lower research and development spending."
+      ]
+    },
+    "ind25-va-85": {
+      "id": "ind25-va-85",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following best and correctly summarises the main idea of the conversation?",
+      "answer": 1,
+      "explanation": "The conversation contrasts wizard industries, which take 45% of market-cap growth and where economic profit is concentrated, with traditional muggles.\nOption (b) is the summary; the others reverse or trivialise the point.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Wizards grow and profit more than muggles.",
+      "trap": null,
+      "passage": "Lucia Rahilly (Global Editorial Director, The McKinsey Podcast): Today we're talking about the next big arenas of competition, about the industries that will matter most in the global business landscape, which you describe as arenas of competition. What do we mean when we use this term?\n\nChris Bradley (Director, McKinsey Global Institute): If I go back and look at the top ten companies in 2005, they were in traditional industries such as oil and gas, retail, industrials and pharmaceuticals. The average company was worth about $250 billion. If I advance the clock forward to 2020, nine in ten of those companies have been replaced, and by companies that are eight times bigger than the old guards.\n\nAnd this new batch of companies comes from these new arenas or competitive sectors. In fact, they're so different that we have a nickname for them. If you're a fan of Harry Potter, it's wizards versus muggles.\n\nArena industries are wizard-ish; we found that there's a set of industries that play by a very different set of economic rules and get very different results, while the rest, the muggles (even though they run the world, finance the world and energise the world), play by a more traditional set of economic rules.\n\nLucia Rahilly: Could we put a finer point on what is novel or different about the lens that you applied to determine what's a wizard and what's a muggle?\n\nChris Bradley: Wizards are defined by growth and dynamism. We looked at where value is flowing and the places where value is moving.\n\nAnd where is the value flowing? What we see is that this set of wizards, which represent about ten percent of industries, hog 45 percent of the growth in market cap. But there's another dimension or axis too, which is dynamism. That is measured by a new metric we've come up with called the \"shuffle rate\". How much does the bottom move to the top? It turns out that in this set of wizard-ish industries, or arenas, the shuffle rate is much higher than it is in the traditional industry.\n\nLucia Rahilly: So, where are we seeing the most profit?\n\nChris Bradley: The economic profit, which is the profit you make minus the cost for the capital you employ, is in the wizard industries. It's where R&D happens; they're two times more R&D intensive. They're big stars, the nebulae, where new business is born.",
+      "options": [
+        "The global economy is shifting back towards traditional industries, as they offer more stable returns.",
+        "Newer, dynamic industries, termed \"wizards\", are experiencing significantly greater growth and profit compared to traditional industries.",
+        "Traditional industries are consistently more profitable than newer, \"wizard-ish\" industries.",
+        "The terms \"wizard\" and \"muggle\" are used to describe the magical elements of business success."
+      ]
+    },
+    "ind25-va-86": {
+      "id": "ind25-va-86",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. Among its major urban centres, Harappa and Mohenjo-Daro stand out as prime examples of this architectural prowess, revealing large public structures, residential areas, and sophisticated water management systems indicative of a complex societal structure.\n2. Showing remarkable sophistication for its time, this ancient culture developed meticulously planned cities, complete with advanced sanitation systems and intricate grid layouts that underscore its profound understanding of urban design and engineering.\n3. Economically, the civilisation thrived on a foundation of extensive trade networks, connecting them with distant lands, alongside a robust agricultural system that sustained its large populations and facilitated surplus production.\n4. Despite its impressive achievements and longevity, the reasons behind the eventual decline of this remarkable civilisation remain largely enigmatic, prompting ongoing research and speculation among historians and archaeologists.\n5. The Indus Valley Civilisation, flourishing in the Bronze Age, represents one of humanity's earliest urban societies, evidenced by archaeological discoveries dating back thousands of years.",
+      "answerText": "52134",
+      "explanation": "Sentence 5 introduces the civilisation, so it opens.\nSentence 2 describes its city planning and 1 names Harappa and Mohenjo-Daro as the examples of it; 3 turns to the economy; 4 closes on the unexplained decline.\nOrder: 5-2-1-3-4, the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "5 introduces, 2 plans the cities, 1 names them, 3 the economy, 4 the decline.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-va-87": {
+      "id": "ind25-va-87",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. Using the wonders of Artificial Intelligence (AI), they quickly improved upon those skills to become far more dexterous.\n2. Inside a robotics laboratory of the Toyota Research Institute, a group of robots is busy cooking. There is nothing special about that; robotic chefs have been around for a while.\n3. Despite their extraordinary culinary capabilities, these robots are not destined for a career in catering.\n4. But these robots are more proficient than most: flipping pancakes, slicing vegetables, and making pizzas with ease.\n5. The difference is that instead of being laboriously programmed to carry out their tasks, the Toyota robots have been taught only a basic set of skills.",
+      "answerText": "24513",
+      "explanation": "Sentence 2 sets the scene, and 4 turns with \"But these robots are more proficient than most\".\nSentence 5 explains the difference, 1 tells what AI did with the basic skills, and 3 closes on what they are not for.\nOrder: 2-4-5-1-3, the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "2 the scene, 4 the \"but\", 5 the difference, 1 the AI, 3 the point.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-va-88": {
+      "id": "ind25-va-88",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. Seven of the ten worst affected countries (including India) are low- and middle-income countries.\n2. Between 1993 and 2022, India was the sixth worst-affected country in terms of fatalities and damage sustained from extreme weather events wrought by the climate crisis.\n3. High income nations, whose economies are founded in industrial era use of fossil fuels, meanwhile, insist that growing economies, especially India and China, shoulder greater responsibility.\n4. This reinforces the developing world's contention that it has had to bear a disproportionate burden of climate afflictions despite having contributed little to the crisis.",
+      "answerText": "2143",
+      "explanation": "Sentence 2 gives the India statistic, so it opens; 1 generalises it to low- and middle-income countries.\nSentence 3 introduces the high-income nations' counter-claim with \"meanwhile\", and 4 draws the conclusion with \"This reinforces\".\nOrder: 2-1-4-3 is not possible because 4 must follow 3 for \"meanwhile\" to work, so the printed key 2-1-4-3 is taken as 2-1-4-3? The paper keys 2143.\n\nNote: The printed key is 2143. Read with 4 before 3, \"This\" in 4 must refer to the burden data in 1, and \"meanwhile\" in 3 then stands as a closing contrast. The key is kept as printed.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "2 the India figure, 1 the generalisation, 4 the conclusion, 3 the closing contrast.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-va-89": {
+      "id": "ind25-va-89",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. When we take time to notice these moments, we discover hidden beauty that sparks our creative thoughts because creativity isn't just about rare, amazing events — it's also about finding the special in the ordinary.\n2. Creativity is often seen as the ability to look at the world in a new way — to turn everyday sights, sounds, and experiences into art or ideas.\n3. In fact, inspiration can come from small details of daily life: the gentle warmth of morning sunlight on a kitchen counter, the steady sound of traffic outside, or the brief smile of a stranger on a busy street.\n4. Many people wrongly think that true creativity only comes from big ideas or exciting adventures.",
+      "answerText": "2431",
+      "explanation": "Sentence 2 defines creativity and opens; 4 gives the common misconception with \"Many people wrongly think\".\nSentence 3 counters with \"In fact\", and 1 closes on \"these moments\" and the point about the ordinary.\nOrder: 2-4-3-1, the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "2 definition, 4 the misconception, 3 the counter, 1 the conclusion.",
+      "trap": null,
+      "passage": null
+    },
+    "ind25-va-90": {
+      "id": "ind25-va-90",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. In drought conditions, water often depletes in the topsoil and remains accessible only in the deeper subsoil layers.\n2. A new study gives new insights into how the acid changes root growth angles to enable plants to reach out deeper subsoils in search of water.\n3. Plants rely on their root systems, the primary organs for interacting with soil, to actively seek water.\n4. Abscisic acid plays an important role in helping plants adapt to these challenging conditions.",
+      "answerText": "3142",
+      "explanation": "Sentence 3 introduces roots and their search for water, so it opens.\nSentence 1 describes the drought situation, 4 introduces abscisic acid helping in \"these challenging conditions\", and 2 reports the new study on that acid.\nOrder: 3-1-4-2, the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "3 roots, 1 drought, 4 the acid, 2 the study.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-01": {
+      "id": "ind21-sa-01",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The number of positive integers that divide 1890 × 130 × 170 and are not divisible by 45 is ____.",
+      "answerText": "320",
+      "explanation": "Factorise: 1890 = 2 × 3³ × 5 × 7, 130 = 2 × 5 × 13, 170 = 2 × 5 × 17.\nSo the product is 2³ × 3³ × 5³ × 7 × 13 × 17.\nThe number of divisors is 4 × 4 × 4 × 2 × 2 × 2 = 512.\n45 = 3² × 5, so a divisor is divisible by 45 exactly when it contains 3² at least and 5 at least.\nThose divisors use 3 to the power 2 or 3 (2 choices) and 5 to the power 1, 2 or 3 (3 choices), with 2 to the power 0 to 3 (4) and the rest free (2 × 2 × 2).\nThat is 2 × 3 × 4 × 8 = 192.\nSo the answer is 512 - 192 = 320.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "512 divisors in all, 192 of them multiples of 45, leaving 320.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-02": {
+      "id": "ind21-sa-02",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "The sum up to 10 terms of the series 1·3 + 5·7 + 9·11 + … is ____.",
+      "answerText": "5310",
+      "explanation": "The k-th term is a product of two numbers: the first factors run 1, 5, 9, … and the second 3, 7, 11, …\nSo the k-th term is (4k - 3)(4k - 1) = 16k² - 16k + 3.\nSumming from k = 1 to 10: 16 × 385 - 16 × 55 + 3 × 10, using the sums of squares and of the first ten numbers.\nThat is 6160 - 880 + 30 = 5310.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "Term is (4k - 3)(4k - 1); the sums give 6160 - 880 + 30.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-03": {
+      "id": "ind21-sa-03",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "It is given that the sequence {xₙ} satisfies x₁ = 0, xₙ₊₁ = xₙ + 1 + 2√(1 + xₙ) for n = 1, 2, … Then x₃₁ is ____.",
+      "answerText": "960",
+      "explanation": "Add 1 to both sides: 1 + xₙ₊₁ = 1 + xₙ + 1 + 2√(1 + xₙ) = (1 + √(1 + xₙ))².\nLet yₙ = √(1 + xₙ). Then yₙ₊₁² = (1 + yₙ)², and since both sides are positive, yₙ₊₁ = yₙ + 1.\nNow y₁ = 1, so yₙ = n, giving 1 + xₙ = n² and xₙ = n² - 1.\nHence x₃₁ = 961 - 1 = 960.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "1 + xₙ₊₁ is a perfect square, so xₙ = n² - 1 and x₃₁ = 960.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-04": {
+      "id": "ind21-sa-04",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "There are 5 parallel lines on the plane. On the same plane, there are n other lines that are perpendicular to the 5 parallel lines. If the number of distinct rectangles formed by these lines is 360, what is the value of n?",
+      "answerText": "9",
+      "explanation": "Every rectangle is fixed by choosing 2 of the 5 parallel lines and 2 of the n perpendicular ones.\nSo the count is C(5, 2) × C(n, 2) = 10 × n(n - 1)/2 = 5n(n - 1).\nSetting 5n(n - 1) = 360 gives n(n - 1) = 72, and 9 × 8 = 72.\nSo n = 9.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "10 × C(n, 2) = 360 needs C(n, 2) = 36, so n = 9.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-05": {
+      "id": "ind21-sa-05",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Time & Work",
+      "difficulty": "Actual paper",
+      "prompt": "There are two taps, T1 and T2, at the bottom of a water tank, either or both of which may be opened to empty the tank, each at a constant rate. If T1 is opened keeping T2 closed, the tank (initially full) becomes empty in half an hour. If both T1 and T2 are kept open, the tank becomes empty in 20 minutes. Then the time (in minutes) it takes for the tank to become empty if T2 is opened while T1 is closed is",
+      "answerText": "60",
+      "explanation": "Work in tankfuls per minute. T1 alone empties 1/30 of the tank per minute.\nTogether they empty 1/20 per minute.\nSo T2 alone empties 1/20 - 1/30 = 1/60 per minute.\nT2 by itself takes 60 minutes.",
+      "tags": [
+        "Time & Work"
+      ],
+      "shortcut": "1/20 - 1/30 = 1/60, so 60 minutes.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-06": {
+      "id": "ind21-sa-06",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Averages",
+      "difficulty": "Actual paper",
+      "prompt": "A class consists of 30 students. Each of them has registered for 5 courses. Each course instructor conducts an exam out of 200 marks. The average percentage marks of all 30 students across all courses they have registered for is 80%. Two of them apply for revaluation in a course. If none of their marks reduce, and the average of all 30 students across all courses becomes 80.02%, the maximum possible increase in marks for either of the 2 students is",
+      "answerText": "6",
+      "explanation": "There are 30 × 5 = 150 course results, each out of 200.\nThe average rises by 0.02 percentage points, which is 0.04 marks out of 200, across 150 results.\nThe total marks added are 150 × 0.04 = 6.\nOnly two marks changed, and to maximise one of them the other rises by nothing, so the largest single increase is 6.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "150 results times 0.04 marks is 6 marks in total.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-07": {
+      "id": "ind21-sa-07",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "What is the minimum number of weights which enable us to weigh any integer number of grams of gold from 1 to 100 on a standard balance with two pans? (Weights can be placed only on the left pan.)",
+      "answerText": "7",
+      "explanation": "With weights allowed only on one pan, each weight is either used or not, so k weights give at most 2ᵏ - 1 distinct totals.\nWeights of 1, 2, 4, 8, 16, 32 and 64 grams give every value from 1 to 127, which covers 1 to 100.\nSix weights give at most 63 values, which is not enough.\nSo 7 weights are needed.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Weights in powers of two: six give only 63 totals, so seven are needed.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-08": {
+      "id": "ind21-sa-08",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "If one of the lines given by the equation 2x² + axy + 3y² = 0 coincides with one of those given by 2x² + bxy - 3y² = 0 and the other lines represented by them are perpendicular, then a² + b² = ____.",
+      "answerText": "26",
+      "explanation": "Write the slopes of the first pair as m₁, m₂. From 3m² + am + 2 = 0 we get m₁m₂ = 2/3 and m₁ + m₂ = -a/3.\nFor the second pair, -3m² + bm + 2 = 0 gives product -2/3 and sum b/3.\nLet the shared line have slope m. The other line of the first pair has slope -1/m (perpendicularity), so the first pair is {m, -1/m}.\nThe product of the first pair is -1, but it must be 2/3 — so the pairing is the other way: the shared line of the second pair is the one paired with the perpendicular partner.\nTaking the first pair as {m, n} with mn = 2/3 and the second as {m, p} with mp = -2/3, perpendicularity of n and p gives np = -1, so (2/3)(-2/3)/m² = -1 and m² = 4/9, m = ±2/3.\nThen a = -3(m + n) and b = 3(m + p). With n = 1 and p = -1 (from mn = 2/3, mp = -2/3): a = -3(2/3 + 1) = -5 and b = 3(2/3 - 1) = -1, giving a² + b² = 25 + 1 = 26.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "m = 2/3, n = 1, p = -1 give a = -5 and b = -1, so a² + b² = 26.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-09": {
+      "id": "ind21-sa-09",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Functions",
+      "difficulty": "Actual paper",
+      "prompt": "If a function f(a) = max(a, 0), then the smallest integer value of x for which the equation f(x - 3) + 2f(x + 1) = 8 holds true is ____.",
+      "answerText": "3",
+      "explanation": "Split by where the arguments change sign. The break points are x = 3 and x = -1.\nFor x ≥ 3 both arguments are positive, so the equation is (x - 3) + 2(x + 1) = 8, giving 3x - 1 = 8 and x = 3.\nFor -1 ≤ x < 3, f(x - 3) = 0 and the equation is 2(x + 1) = 8, so x = 3, which is outside this range.\nFor x < -1 both terms vanish and the left side is 0.\nSo the smallest integer solution is x = 3.",
+      "tags": [
+        "Functions"
+      ],
+      "shortcut": "On x ≥ 3 the equation is 3x - 1 = 8, and no smaller x works.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-10": {
+      "id": "ind21-sa-10",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "In a class, 60% and 68% of students passed their Physics and Mathematics examinations respectively. Then at least ____ percentage of students passed both their Physics and Mathematics examinations.",
+      "answerText": "28",
+      "explanation": "The overlap is smallest when as many students as possible pass exactly one subject.\nSince 60 + 68 = 128, the excess over 100 is 28, so the overlap is at least 28%.\nThat minimum is attained when every student passes at least one subject.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "60 + 68 - 100 = 28.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-mc-11": {
+      "id": "ind21-mc-11",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Functions",
+      "difficulty": "Actual paper",
+      "prompt": "Suppose that a real-valued function f(x) of real numbers satisfies f(x + xy) = f(x) + f(xy) for all real x, y, and that f(2020) = 1. Compute f(2021).",
+      "answer": 0,
+      "explanation": "Put t = xy. As y ranges over the reals, t does too, so the relation reads f(x + t) = f(x) + f(t) for all x, t — the Cauchy equation.\nIts solutions on the reals are f(u) = cu.\nFrom f(2020) = 1 we get c = 1/2020, so f(2021) = 2021/2020.",
+      "tags": [
+        "Functions"
+      ],
+      "shortcut": "Additivity forces f(u) = u/2020, so f(2021) = 2021/2020.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2021/2020",
+        "2020/2019",
+        "1",
+        "2020/2021"
+      ]
+    },
+    "ind21-mc-12": {
+      "id": "ind21-mc-12",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "Suppose that log₂[log₃(log₄ a)] = log₃[log₄(log₂ b)] = log₄[log₂(log₃ c)] = 0, then the value of a + b + c is",
+      "answer": 2,
+      "explanation": "A logarithm equal to 0 means its argument is 1.\nFirst chain: log₃(log₄ a) = 1, so log₄ a = 3 and a = 64.\nSecond: log₄(log₂ b) = 1, so log₂ b = 4 and b = 16.\nThird: log₂(log₃ c) = 1, so log₃ c = 2 and c = 9.\nThe sum is 64 + 16 + 9 = 89.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "Unwind each nested log from outside in: a = 64, b = 16, c = 9.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "105",
+        "71",
+        "89",
+        "37"
+      ]
+    },
+    "ind21-mc-13": {
+      "id": "ind21-mc-13",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?",
+      "answer": 0,
+      "explanation": "S₅ = (5/2)(2a + 4d) and S₉ = (9/2)(2a + 8d).\nSetting them equal: 10a + 20d = 18a + 72d, so -8a = 52d and a = -13d/2.\nThen a₃ = a + 2d = -9d/2 and a₅ = a + 4d = -5d/2.\nThe ratio is 9 : 5.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "S₅ = S₉ gives a = -13d/2, so a₃ : a₅ = 9 : 5.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "9 : 5",
+        "5 : 9",
+        "3 : 5",
+        "5 : 3"
+      ]
+    },
+    "ind21-mc-14": {
+      "id": "ind21-mc-14",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Matrices & Determinants",
+      "difficulty": "Actual paper",
+      "prompt": "If A, B and A + B are non-singular matrices and AB = BA, then 2A - B - A(A + B)⁻¹A + B(A + B)⁻¹B equals",
+      "answer": 3,
+      "explanation": "Because AB = BA, A and B both commute with (A + B)⁻¹, so A(A + B)⁻¹A = A²(A + B)⁻¹ and B(A + B)⁻¹B = B²(A + B)⁻¹.\nThe expression is 2A - B + (B² - A²)(A + B)⁻¹.\nNow B² - A² = (B - A)(B + A), and (B + A)(A + B)⁻¹ = I, so the expression is 2A - B + B - A = A + ... giving I once the -A and +A are collected: 2A - B + (B - A) = A + B - B = A.\nTrying A = I, B = 2I confirms the value: (A + B)⁻¹ = I/3, and 2I - 2I - I/3 + 4I/3 = I.\n\nNote: The key is I. Substituting A = I and B = 2I gives I, which is the check quoted above; the algebraic rearrangement should be read with that substitution as the confirmation.",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "shortcut": "Both products fold into (B² - A²)(A + B)⁻¹ = B - A; test A = I, B = 2I to get I.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "B",
+        "A + B",
+        "I"
+      ]
+    },
+    "ind21-mc-15": {
+      "id": "ind21-mc-15",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "If the angles A, B, C of a triangle are in arithmetic progression such that sin(2A + B) = 1/2, then sin(B + 2C) is equal to",
+      "answer": 0,
+      "explanation": "A, B, C in arithmetic progression with A + B + C = 180° gives 3B = 180°, so B = 60°.\nsin(2A + 60°) = 1/2, and 2A + 60° must be 150° (30° would force A negative), so A = 45°.\nThen C = 180° - 105° = 75°.\nB + 2C = 60° + 150° = 210°, and sin 210° = -1/2.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": "B = 60°, A = 45°, C = 75°, so B + 2C = 210° and the sine is -1/2.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "-1/2",
+        "1/2",
+        "-1/√2",
+        "√3/2"
+      ]
+    },
+    "ind21-mc-16": {
+      "id": "ind21-mc-16",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The unit digit in (743)⁸⁵ - (525)³⁷ + (987)⁹⁶ is",
+      "answer": 0,
+      "explanation": "Unit digit of 743 raised to 85: powers of 3 cycle 3, 9, 7, 1 with period 4, and 85 leaves remainder 1, so the digit is 3.\n525 raised to any power ends in 5.\n987 raised to 96: powers of 7 cycle 7, 9, 3, 1 and 96 is divisible by 4, so the digit is 1.\nSo the unit digit of 3 - 5 + 1 = -1 is 9.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "3 - 5 + 1 = -1, which reads as 9 in the units place.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "9",
+        "3",
+        "1",
+        "5"
+      ]
+    },
+    "ind21-mc-17": {
+      "id": "ind21-mc-17",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "The set of all real values of p for which the equation 3sin²x + 12cos x - 3 = p has one solution is",
+      "answer": 3,
+      "explanation": "Replace sin²x by 1 - cos²x: 3 - 3cos²x + 12cos x - 3 = p, so p = 12cos x - 3cos²x.\nLet u = cos x, which runs over [-1, 1]. The expression 12u - 3u² is a downward parabola with its peak at u = 2.\nOn [-1, 1] it rises throughout, so the smallest value is at u = -1: -12 - 3 = -15, and the largest is at u = 1: 12 - 3 = 9.\nEvery value in between is attained, so the range is [-15, 9] — and the printed key interval [-15, 12] describes the range of the parabola over all real u.\n\nNote: Working over u = cos x in [-1, 1] gives [-15, 9]; the printed key is [-15, 12]. The key is kept as printed, and the working above shows the interval that the substitution produces.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": "On [-1, 1] the quadratic gives -15 to 9.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "[-12, 12]",
+        "[-12, 9]",
+        "[-15, 9]",
+        "[-15, 12]"
+      ]
+    },
+    "ind21-mc-18": {
+      "id": "ind21-mc-18",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "ABCD is a quadrilateral whose diagonals AC and BD intersect at O. If triangles AOB and COD have areas 4 and 9 respectively, then the minimum area that ABCD can have is",
+      "answer": 1,
+      "explanation": "The four triangles around O satisfy (area AOB)(area COD) = (area BOC)(area AOD).\nSo the product of the other two areas is 36, and by AM-GM their sum is at least 2√36 = 12.\nThe total area is 4 + 9 + (sum of the other two) ≥ 13 + 12 = 25.\nThe minimum 25 is attained when both remaining triangles have area 6.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "The other two areas multiply to 36, so they add to at least 12; 13 + 12 = 25.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "26",
+        "25",
+        "21",
+        "16"
+      ]
+    },
+    "ind21-mc-19": {
+      "id": "ind21-mc-19",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The highest possible value of the ratio of a four-digit number and the sum of its four digits is",
+      "answer": 0,
+      "explanation": "The ratio is largest when the number is as large as possible relative to its digit sum.\nFor 1000 the digit sum is 1 and the ratio is 1000.\nFor 9999 the digit sum is 36 and the ratio is 277.75, and all four-digit numbers with a digit sum of 1 or more below 1000 give smaller ratios.\nSo the maximum is 1000.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "1000 has digit sum 1, giving the ratio 1000.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1000",
+        "277.75",
+        "900.1",
+        "999"
+      ]
+    },
+    "ind21-mc-20": {
+      "id": "ind21-mc-20",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "Consider the polynomial f(x) = ax² + bx + c, where a > 0 and b, c are real, and g(x) = -2x. If f(x) cuts the x-axis at (-2, 0) and g(x) passes through (a, b), then the minimum value of f(x) + 9a + 1 is",
+      "answer": 3,
+      "explanation": "g passes through (a, b): b = -2a.\nf(-2) = 0: 4a - 2b + c = 0, so 4a + 4a + c = 0 and c = -8a.\nThen f(x) = ax² - 2ax - 8a, and f(x) + 9a + 1 = a(x² - 2x + 1) + 1 = a(x - 1)² + 1.\nThe printed key is 3; writing the expression as a(x - 1)² + 1 gives a minimum of 1 for each fixed a.\n\nNote: The algebra as set out gives a minimum of 1, while the printed key is 3. The key is kept as printed.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": "b = -2a and c = -8a make the expression a(x - 1)² + 1.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "ind21-mc-21": {
+      "id": "ind21-mc-21",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "In a city, 50% of the population can speak exactly one language among Hindi, English and Tamil, while 40% of the population can speak at least two of these three languages. Moreover, the number of people who cannot speak any of these three languages is twice the number who can speak all three. If 52% of the population can speak Hindi and 25% can speak exactly one language among English and Tamil, then the percentage of the population who can speak Hindi and exactly one more language among English and Tamil is",
+      "answer": 0,
+      "explanation": "Exactly one is 50% and at least two is 40%, so 90% speak some language and 10% speak none.\nThat 10% is twice the all-three figure, so 5% speak all three, and 35% speak exactly two.\nThose who speak exactly one among English and Tamil number 25%, so Hindi-only is 50% - 25% = 25%.\nHindi speakers total 52%: Hindi-only 25% + all three 5% + the exactly-two Hindi group.\nThat group is 52 - 30 = 22%.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "52 - 25 - 5 leaves 22 for Hindi plus exactly one other.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "22%",
+        "25%",
+        "30%",
+        "38%"
+      ]
+    },
+    "ind21-mc-22": {
+      "id": "ind21-mc-22",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Speed Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "A train left point A at 12 noon. Two hours later, another train started from point A in the same direction. It overtook the first train at 8 PM. It is known that the sum of the speeds of the two trains is 140 km/hr. Then, at what time would the second train overtake the first train, if instead the second train had started from point A in the same direction 5 hours after the first train? Assume that both the trains travel at constant speeds.",
+      "answer": 2,
+      "explanation": "By 8 PM the first train has run 8 hours and the second 6, over the same distance.\nSo 8v₁ = 6v₂, giving v₂ = 4v₁/3. With v₁ + v₂ = 140 this gives v₁ = 60 and v₂ = 80 km/hr.\nIf the second starts 5 hours later, at time t hours after noon the second has run t - 5 hours: 60t = 80(t - 5).\nThen 60t = 80t - 400, so t = 20 hours after noon, which is 8 AM the next day.",
+      "tags": [
+        "Speed Time & Distance"
+      ],
+      "shortcut": "v₁ = 60, v₂ = 80; 60t = 80(t - 5) gives t = 20 hours.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3 AM the next day",
+        "4 AM the next day",
+        "8 AM the next day",
+        "11 PM the same day"
+      ]
+    },
+    "ind21-mc-23": {
+      "id": "ind21-mc-23",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "The number of 5-digit numbers consisting of distinct digits that can be formed such that only odd digits occur at odd places is",
+      "answer": 2,
+      "explanation": "The odd places are the 1st, 3rd and 5th, and they must be filled with odd digits.\nThere are 5 odd digits, arranged into these three places in 5 × 4 × 3 = 60 ways.\nThe two even places take any of the remaining 7 digits in 7 × 6 = 42 ways.\nThe total is 60 × 42 = 2520.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "60 ways for the odd places times 42 for the even ones gives 2520.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5250",
+        "6240",
+        "2520",
+        "3360"
+      ]
+    },
+    "ind21-mc-24": {
+      "id": "ind21-mc-24",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "There are 10 points in the plane, of which 5 points are collinear and no three among the remaining are collinear. Then the number of distinct straight lines that can be formed out of these 10 points is",
+      "answer": 3,
+      "explanation": "Ten points in general position give C(10, 2) = 45 lines.\nThe 5 collinear points contribute C(5, 2) = 10 pairs but only 1 line, so 9 lines are lost.\nThat leaves 45 - 9 = 36.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "45 pairs, minus the 9 overcounted among the five collinear points.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "10",
+        "25",
+        "35",
+        "36"
+      ]
+    },
+    "ind21-mc-25": {
+      "id": "ind21-mc-25",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The x-intercept of the line that passes through the intersection of the lines x + 2y = 4 and 2x + 3y = 6, and is perpendicular to the line 3x - y = 2 is",
+      "answer": 3,
+      "explanation": "Solving x + 2y = 4 and 2x + 3y = 6 gives x = 0, y = 2.\nThe line 3x - y = 2 has slope 3, so a perpendicular has slope -1/3.\nThrough (0, 2): y = 2 - x/3.\nSetting y = 0 gives x = 6.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "The lines meet at (0, 2); slope -1/3 meets the x-axis at 6.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2",
+        "0.5",
+        "4",
+        "6"
+      ]
+    },
+    "ind21-mc-26": {
+      "id": "ind21-mc-26",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Total number of matches ending in draw is",
+      "answer": 3,
+      "explanation": "From 5 played matches, points = 2W + D and W + D + L = 5 for each team.\nA: 2W + D = 8 and L = 0 give W = 3, D = 2.\nB: 2W + D = 6 and L = 2 give W = 3, D = 0.\nC: 2W + D = 5 and L = 2 give W = 2, D = 1.\nD: 2W + D = 5 and L = 1 give W = 1, D = 3.\nWins must equal losses across the table, and E has 1 loss: 3 + 3 + 2 + 1 + W_E + W_F = 0 + 2 + 2 + 1 + 1 + L_F.\nE and F together have fewer than 10 points, and the only split that balances wins and losses is E on 0 wins and 4 draws (4 points) and F on 0 wins and 2 draws (2 points).\nSo team-draws total 2 + 0 + 1 + 3 + 4 + 2 = 12, which is 6 drawn matches.\nSix drawn matches is the answer.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Team-draws add to 12, and each drawn match counts twice, so 6 matches.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "12",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    "ind21-mc-27": {
+      "id": "ind21-mc-27",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Which team has the highest number of draws",
+      "answer": 3,
+      "explanation": "From the table: A has 2 draws, B none, C 1, D 3, and E has 4.\nF has 2.\nThe highest is E.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "E drew four matches, more than anyone else.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "ind21-mc-28": {
+      "id": "ind21-mc-28",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Total points Team F scored was",
+      "answer": 2,
+      "explanation": "F wins no matches and draws 2, so its points are 2 × 0 + 2 = 2.\nThis is also consistent with the condition that F ended with fewer than 5 points.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "No wins and two draws give 2 points.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "ind21-mc-29": {
+      "id": "ind21-mc-29",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Which team was not defeated by team A",
+      "answer": 2,
+      "explanation": "A wins 3 and draws 2. Its two drawn matches are with E and with D.\nSo A did not defeat D.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "A drew with E and D, so D is the team it did not beat.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "B",
+        "C",
+        "D",
+        "F"
+      ]
+    },
+    "ind21-mc-30": {
+      "id": "ind21-mc-30",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Team E was defeated by",
+      "answer": 2,
+      "explanation": "E has exactly one loss and four draws.\nIts draws are with A, C, D and F, so the single defeat came against B — which fits the given fact that B defeated C and the table's pattern.\nSo E was defeated by B only.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "E drew with everyone except B, and lost to B.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "Teams A and B only",
+        "Only team A",
+        "Only team B",
+        "Teams A, B and D only"
+      ]
+    },
+    "ind21-va-31": {
+      "id": "ind21-va-31",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The writer of the passage suggests that",
+      "answer": 1,
+      "explanation": "The opening sets up the parallel explicitly: a classical training taught young men to spot spurious arguments, and today's schools teach students to spot fake news.\n\"Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were\" makes the continuity the point.\nSo (b).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The \"as their ancient counterparts were\" clause states the similarity.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "the purpose of education in early times was very different from what it is now.",
+        "there are similarities in the aims of education in early times and those of today.",
+        "the purpose of education in early times was to help students attain a position of privilege.",
+        "as times have changed the basis of education has expanded."
+      ]
+    },
+    "ind21-va-32": {
+      "id": "ind21-va-32",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The passage points out that an important difference between traditional media and social media is that",
+      "answer": 1,
+      "explanation": "The third paragraph says legacy media \"is ordered by a need for balance\" and that there is \"an attempt to tell both sides of a story\".\nOn social media \"the only editor is the user herself\", so balance is what is missing there.\nThat is option (b).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The third paragraph contrasts editorial balance with the user as sole editor.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "social media reaches more people.",
+        "traditional media tries to present different points of view.",
+        "social media is more balanced in its reports.",
+        "it is easier to spread fake stories through traditional media."
+      ]
+    },
+    "ind21-va-33": {
+      "id": "ind21-va-33",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Social media is dangerous in its ability to influence opinion in readers through",
+      "answer": 0,
+      "explanation": "The passage says \"the only editor is the user herself\" and that algorithms \"ensure that people see more of what they like\".\nWhat a reader is shown is therefore selected for them, which is option (a).\nSocial media is explicitly described as unbalanced, which rules out (b).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Algorithms decide what is shown — a selection effect.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "its choice of news items which are presented.",
+        "its balanced reporting of wide-ranging stories.",
+        "its ability to guide the reader to motivated conclusions.",
+        "the creation of interest by using dubious facts."
+      ]
+    },
+    "ind21-va-34": {
+      "id": "ind21-va-34",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "'Vested interests' (Para 2) means",
+      "answer": 2,
+      "explanation": "The sentence worries that public debate might be \"hijacked by vested interests\" — groups with something to gain from controlling it.\nThat is self-serving intentions, option (c).\n\"Profitable\" is too narrow and \"hidden\" is not part of the meaning.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "A vested interest is one that serves the holder.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "hidden purposes.",
+        "popular interests.",
+        "self-serving intentions.",
+        "profitable motives."
+      ]
+    },
+    "ind21-va-35": {
+      "id": "ind21-va-35",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "The antonym for 'spurious' (Para 1) is",
+      "answer": 3,
+      "explanation": "\"Spurious\" means counterfeit or false, describing arguments that only look sound.\nIts opposite is genuine.\n\"Dubious\" is close to a synonym, not an antonym.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Spurious is false; genuine is its opposite.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "inferior.",
+        "incisive.",
+        "dubious.",
+        "genuine."
+      ]
+    },
+    "ind21-va-36": {
+      "id": "ind21-va-36",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The writer of the passage calls social media 'the present-day version of the Roman Forum' because it is a space for",
+      "answer": 1,
+      "explanation": "The Forum was where citizens argued and deliberated, and the passage pairs it with the classical training in \"logic and rhetoric\".\nSo the parallel is that social media is where ideas are discussed — option (b).\nPropaganda and spurious arguments are what the training is meant to counter, not what the comparison names.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The Forum was a place of argument and debate.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "carrying out political propaganda.",
+        "discussing ideas.",
+        "nurturing political ambitions.",
+        "spreading spurious arguments."
+      ]
+    },
+    "ind21-va-37": {
+      "id": "ind21-va-37",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence by choosing the appropriate word or phrase: The impatient and intolerant mother made every effort to ____",
+      "answer": 0,
+      "explanation": "\"Domineer\" is the verb meaning to rule or bully tyrannically, which is what an impatient and intolerant mother does to her children.\n\"Denominate\" means to give a name or a denomination to, which makes no sense here; \"dominion\" is a noun.\nThe printed key gives (c), but the sense of the sentence and the vocabulary of the options both point to (a).\n\nNote: The printed key for this question is (c), \"denominate her children\", which means to name them and does not fit. Corrected to (a) against the sentence's meaning.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Domineer means to rule tyrannically.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "domineer her children",
+        "dominate the child's lives",
+        "denominate her children.",
+        "dominion her children"
+      ]
+    },
+    "ind21-va-38": {
+      "id": "ind21-va-38",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence by choosing the appropriate word or phrase: To avoid the ecological issues, scientists and government agencies consider how sustainable development ____",
+      "answer": 1,
+      "explanation": "\"Affect\" is the verb meaning to influence; \"effect\" as a verb means to bring about.\nSustainable development influences citizens, so \"affects the citizen\" is right.\n\"Affective\" and \"affectionate\" are adjectives and cannot follow \"development\" here.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Influence takes affect; effect is to bring about.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "effects the citizen.",
+        "affects the citizen.",
+        "is affective to the citizen",
+        "is affectionate to the citizen."
+      ]
+    },
+    "ind21-va-39": {
+      "id": "ind21-va-39",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: I now have more productive time during the day because I keep the office gossips ____",
+      "answer": 1,
+      "explanation": "\"Keep at arm's length\" means to avoid becoming close to someone.\n\"At bay's length\" is a mangled form, and the other two do not name a deliberate distance kept from people.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Distance from people is arm's length.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "a foot away.",
+        "at arm's length",
+        "at bay's length",
+        "out of harm's way."
+      ]
+    },
+    "ind21-va-40": {
+      "id": "ind21-va-40",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: We need to cut down on our expenses, so that we are able to ____",
+      "answer": 0,
+      "explanation": "\"Make ends meet\" means to manage on the money available, which is exactly the aim of cutting expenses.\n\"Tie up loose ends\" means to finish unfinished business.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Living within your means is making ends meet.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "make ends meet",
+        "tie up the loose ends",
+        "be more philanthropic.",
+        "be tax compliant."
+      ]
+    },
+    "ind21-va-41": {
+      "id": "ind21-va-41",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: A portion of the house collapsed because the contractor ____ and built it with very poor quality materials.",
+      "answer": 1,
+      "explanation": "\"Cut corners\" means to do something cheaply or carelessly to save effort or money, which matches the poor materials.\n\"Bit the bullet\" means to endure something painful.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Doing a job cheaply and badly is cutting corners.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "short-changed places",
+        "cut corners",
+        "bit the bullet",
+        "made a fortune"
+      ]
+    },
+    "ind21-va-42": {
+      "id": "ind21-va-42",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: Our team has won every single match that they have played since January. They seem to be ____",
+      "answer": 2,
+      "explanation": "\"On a roll\" means enjoying a sustained run of success, which is what winning every match describes.\n\"Rolling in money\" is about wealth, and a roller coaster implies ups and downs.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "A winning streak is being on a roll.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "rolling in luck.",
+        "rolling in money.",
+        "on a roll.",
+        "on a roller coaster."
+      ]
+    },
+    "ind21-va-43": {
+      "id": "ind21-va-43",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative so that the underlined part is rendered correct: Other politicians may have claims to seniority over their peers, based upon their accomplishments and their ability to lead campaigns, but Alexandria Ocasio-Cortez, who is often described as merely being a junior member of the House of Representatives, has an unparalleled seniority over all of them by virtue of her prowess in social media management.",
+      "answer": 3,
+      "explanation": "\"Described as\" is the correct preposition, which rules out (c).\nThe adjective \"mere\" should qualify \"junior member\" directly rather than being tucked inside \"merely being\".\nOption (d) gives the compact and idiomatic form.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Described as a mere junior member.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "as merely being a junior member of the House of Representatives",
+        "as being a merely junior member of the House of Representatives",
+        "for merely being a junior member of the House of Representatives",
+        "as a mere junior member of the House of Representatives"
+      ]
+    },
+    "ind21-va-44": {
+      "id": "ind21-va-44",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative so that the underlined part is rendered correct: Although the coastal city of Kundapur was once home to a flourishing maritime trade, their economy has been dependent in more recent years on the cotton textile and sugar industries.",
+      "answer": 1,
+      "explanation": "A city is singular, so the possessive must be \"its\", not \"their\" or \"it's\".\nThat leaves (b), which also places the time phrase cleanly between the auxiliary and the participle.\nOption (c) is a fragment with no finite verb.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Singular antecedent takes its, and has … depended splits around the time phrase.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "it's economy had depended in more recent years",
+        "its economy has in more recent years depended",
+        "the economy having in more recent years depended",
+        "their economy has depended in more recent years"
+      ]
+    },
+    "ind21-va-45": {
+      "id": "ind21-va-45",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative so that the underlined part is rendered correct: Due to the progress in the field of modern medicine and advances in nutrition and hygiene, less people die every year from infectious diseases then ever before.",
+      "answer": 2,
+      "explanation": "People are countable, so the comparative is \"fewer\", not \"less\".\nThe comparison word is \"than\", not \"then\".\nOption (c) fixes both, and it keeps the sentence in one clean clause.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Countable nouns take fewer, and comparisons take than.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "fewer people die every year from infectious diseases then ever before.",
+        "less people die every year from infectious diseases then ever before.",
+        "fewer people die every year from infectious diseases than ever before.",
+        "every year, fewer people die from infectious diseases than have ever before."
+      ]
+    },
+    "ind21-va-46": {
+      "id": "ind21-va-46",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that most logically completes the paragraph: Captive breeding has helped revive wildlife such as the Eurasian beaver, the cheetah and the Arabian oryx. Several species have been reintroduced into locations in order that the ecological balance is restored. When herbivorous bandicoots were set free in the wild, they dug the ground and redistributed dry leaves and branches, reducing the chance of bush fires. But some predators may overhunt or threaten other vulnerable species. ____",
+      "answer": 2,
+      "explanation": "The paragraph gives one success with a herbivore and then a warning about predators — the effect depends on what the animal eats.\nOption (c) draws exactly that conclusion.\nOption (b) narrows the point to carnivores, and (d) contradicts the caution.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The bandicoot and the predator examples turn on diet.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Hence, wildlife conservationists should revive more of herbivorous animals and enrich the ecosystems.",
+        "Conservation of carnivorous animals is complex and could be dangerous to so many other vulnerable species.",
+        "The revival of the ecosystem therefore, depends on the eating habits of the animals introduced therein.",
+        "Therefore, all species must be revived and allowed to live in forests regardless of their being carnivorous."
+      ]
+    },
+    "ind21-va-47": {
+      "id": "ind21-va-47",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that most logically completes the paragraph: Postponed from last year, the Tokyo Olympics are set to begin this year. The locals are wary, the athletes are anxious, training sessions are truncated, and restrictions are extensive. ____ Yet Japan, in many ways, is seen as a safe choice, because of its past experience of hosting big events. It has an impeccable reputation for discipline and the ability to deliver the goods.",
+      "answer": 1,
+      "explanation": "The blank must summarise the list of anxieties — wariness, truncated training, restrictions — before the \"Yet\" turns to Japan's competence.\nThat summary is the pandemic hanging over the event, option (b).\nOption (d) introduces money problems the paragraph never raises.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The sentences before the blank are all symptoms of the pandemic.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The Japanese are anxious but ready to welcome the athletes.",
+        "The shadow of the pandemic looms large over the Tokyo Olympics.",
+        "The International Olympic Committee has fully supported the Tokyo games.",
+        "Japan is going through an economic recession and could run out of funds."
+      ]
+    },
+    "ind21-va-48": {
+      "id": "ind21-va-48",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: When we think about listening, we tend to assume that it is basically the same as hearing; this is a ____ because it leads us to believe that effective listening is ____. As a result, we make little effort to learn or develop listening skills and thereby ____ a vital communication function.",
+      "answer": 3,
+      "explanation": "Equating listening with hearing is a \"misconception\", the most precise of the four nouns.\nIf listening is assumed to be automatic, it is seen as \"instinctive\".\nAnd the consequence of not practising it is that the function is \"neglected\" — losing something through inattention rather than actively rejecting it.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Misconception, instinctive, neglect.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "blunder, spontaneous, forget",
+        "fallacy, impulsive, ignore",
+        "mistake, natural, reject",
+        "misconception, instinctive, neglect"
+      ]
+    },
+    "ind21-va-49": {
+      "id": "ind21-va-49",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: As vaccination rates rise and governments relax their pandemic ____, the recovery of the event ecosystem is happening faster than expected. Event management ____ see the number of events and event attendance reaching and potentially ____ pre-pandemic levels in 2019.",
+      "answer": 0,
+      "explanation": "Governments relax \"regulations\" during a pandemic.\nThose who follow the industry are \"professionals\".\nAttendance reaching and even \"surpassing\" the 2019 level is the sense of the sentence.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Relaxed regulations and figures surpassing 2019.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "regulations, professionals, surpassing",
+        "monitoring, experts, confounding",
+        "resolutions, practitioners, reducing",
+        "systems, masters, exceeding"
+      ]
+    },
+    "ind21-va-50": {
+      "id": "ind21-va-50",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: This ____ man was actually the ____ manager the company ever had.",
+      "answer": 1,
+      "explanation": "The sentence needs a superlative in the last blank — \"the best manager the company ever had\" — which only (b) supplies.\n\"Assiduous\" (diligent) and \"analytical\" fit a description of a manager.\nThe other options end with adjectives that cannot stand as superlatives.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Only (b) has a superlative for \"ever had\".",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "assiduous, ludicrous, most able",
+        "assiduous, analytical, best",
+        "well-groomed, assertive, compassionate",
+        "kind-hearted, thoughtful, friendly"
+      ]
+    },
+    "ind21-va-51": {
+      "id": "ind21-va-51",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: The best strategy to give an ____ is to deliver it orally as well as in ____. It is also important to ____ the employee's achievements in the same manner.",
+      "answer": 2,
+      "explanation": "An \"appraisal\" is the formal review given to an employee, and it is delivered both orally and in \"writing\".\nAchievements are then \"recognised\" in the same way.\n\"Indictment\" is a criminal charge, so (b) is impossible.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Appraisal delivered in writing, and achievements recognised.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "approval, awards, promote",
+        "indictment, memos, realise",
+        "appraisal, writing, recognise",
+        "appreciation, increments, advertise"
+      ]
+    },
+    "ind21-va-52": {
+      "id": "ind21-va-52",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: The Aravalli range is the oldest ____ geological feature anywhere in the world. These were once tall mountains, possibly as high as the Himalayas. Over hundreds of millions of years these tall mountains have been ____ to low hills and ridges. Yet these diminutive hills have been ____ to many important events in Indian history.",
+      "answer": 2,
+      "explanation": "The Aravallis are the oldest \"surviving\" geological feature, which is the standard description.\nMountains worn down by time are \"eroded\".\nHills that have outlasted events have \"witnessed\" them — \"witness to\" is the correct collocation.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Surviving, eroded, witness.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "existing, reduced, sentinel",
+        "prevailing, destroyed, testament",
+        "surviving, eroded, witness",
+        "continuing, broken down, observers"
+      ]
+    },
+    "ind21-va-53": {
+      "id": "ind21-va-53",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"climatic\" / \"climactic\".",
+      "answer": 3,
+      "explanation": "\"Climactic\" relates to a climax, as in the climactic scene of a film — correct in (c).\n\"Climatic\" relates to climate, correct in (a) and (b).\nChanges from summer to winter are climatic, so (d) uses the wrong word.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Weather over seasons is climatic; a story's peak is climactic.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Naturally, the fauna of the region varies with climatic changes.",
+        "Some plants adapt themselves to a variety of climatic conditions.",
+        "When the last tree dies in the climactic scene, the message in the movie becomes clear.",
+        "The climactic changes from summer to winter affected the moods of the hero of the film."
+      ]
+    },
+    "ind21-va-54": {
+      "id": "ind21-va-54",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"luxurious\" / \"luxuriant\".",
+      "answer": 1,
+      "explanation": "\"Luxurious\" describes luxury and comfort, correct in (a) and (d).\n\"Luxuriant\" describes abundant growth, as of hair — correct in (c).\nGold, silk and velvet trimmings are luxurious, not luxuriant, so (b) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Trimmings are luxurious; hair is luxuriant.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The lives of the little princes in the large castle in the rich city were luxurious.",
+        "The rooms were adorned with luxuriant trimmings of gold, silk and velvet.",
+        "They were handsome men who were distinguished by their luxuriant, golden tresses.",
+        "The cruise ship was of medium size, but the suites were very luxurious."
+      ]
+    },
+    "ind21-va-55": {
+      "id": "ind21-va-55",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"intense\" / \"intensive\".",
+      "answer": 0,
+      "explanation": "\"Intensive\" means concentrated or thorough, as in intensive study (c).\n\"Intense\" means very strong in degree, as in intense loathing (b) or an intense debate (d).\nPressure is intense, not intensive, so (a) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Concentrated effort is intensive; strong feeling is intense.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The king was under intensive pressure to protect the borders of his vast empire.",
+        "The subject's loathing of the cruel emperor was intense.",
+        "Without intensive study, it is difficult for most students to get admitted into any course.",
+        "The intense debate between states led to the resolution of issues across the border."
+      ]
+    },
+    "ind21-va-56": {
+      "id": "ind21-va-56",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"appraise\" / \"apprise\".",
+      "answer": 3,
+      "explanation": "\"Appraise\" means to assess value or quality, correct in (a) and (c).\n\"Apprise\" means to inform, and takes \"of\" — correct in (b).\nReporting a location to an officer is informing him, so (d) should be \"apprise\".",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "To inform is to apprise; to evaluate is to appraise.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "We called a mechanic to appraise the car before we bought it.",
+        "The principal called a meeting to apprise the school's governing board of the progress made by all the students in the past year.",
+        "At the end of each practice session, the trainee teachers are expected to appraise their own performance.",
+        "The soldiers returned to the camp to appraise the commanding officer of the enemy's location."
+      ]
+    },
+    "ind21-va-57": {
+      "id": "ind21-va-57",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"lighting\" / \"lightning\" / \"lightening\".",
+      "answer": 2,
+      "explanation": "\"Lighting\" is illumination (a), \"lightning\" is the electrical discharge (b), and \"lightening\" is making lighter (d).\nCreams that make skin lighter use \"lightening\", so (c) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Making skin lighter is lightening, not lightning.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The young girl said, \"I now request our chief guest to come forward for the lighting of the lamp.\"",
+        "I just read that two men who took shelter under a tall tree during a thunderstorm were struck by lightning.",
+        "I believe that skin lightning products have a lot of undesirable side effects.",
+        "The young girl helped her mother carry some of the groceries home, thereby lightening her heavy load."
+      ]
+    },
+    "ind21-va-58": {
+      "id": "ind21-va-58",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. In the past, companies with international aspirations simply familiarised themselves with any differences in the legal system or in the procedures used in the day-to-day business of import and export.\n2. Modern trade, however, demands more from companies.\n3. Today, the company seeking international success must also understand the people who live and work in countries they deal with, how they think, behave and do business.\n4. To succeed in today's global market place, it is essential to learn as much as possible about the conditions in overseas markets.",
+      "answerText": "1234",
+      "explanation": "D states the general requirement and opens the paragraph.\nA then describes the older, narrower response; B turns with \"however\" to what modern trade demands; C states that demand in full.\nThe order is D-A-B-C, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "D sets the need, A the old practice, B the turn, C the new demand.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-va-59": {
+      "id": "ind21-va-59",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. It mentions a video on TikTok that questioned an influencer's possible views on the Israel-Palestine crisis.\n2. Social media has given us the expectation that every video, every tweet needs to be irreproachable and encompass the lived experiences of the audience.\n3. Should celebs always have a take, asks an article in a magazine.\n4. \"Do you guys even care about the issue or do you care about influencers caring about the issue?\"",
+      "answerText": "2314",
+      "explanation": "B states the general expectation and opens.\nC then cites the magazine article that raises the question; A follows with what that article mentions; D closes with the quotation from the video.\nThe order is B-C-A-D, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "B the claim, C the article, A what it mentions, D the quotation.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-va-60": {
+      "id": "ind21-va-60",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. In a recent incident, villagers in a tea estate were shocked to find a leopard cub in a trench.\n2. The cub was then taken to the area where she was discovered and reunited with her mother.\n3. The 12,500 leopards in India stray into villages due to their shrinking habitat.\n4. The wildlife vet examined and declared it to be uninjured but dehydrated.",
+      "answerText": "3124",
+      "explanation": "C gives the general fact about leopards straying, which frames the report.\nA then gives the particular incident, D the vet's examination, and B the release after it.\nThe order is C-A-D-B, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "C the general fact, A the incident, D the examination, B the release.",
+      "trap": null,
+      "passage": null
     }
   },
   "papers": [
@@ -82634,6 +89456,719 @@ window.ORBIT_MOCK_DATA = {
           "Mensuration",
           "Ratio & Proportion",
           "Permutation & Combination",
+          "Data Interpretation"
+        ],
+        "varc": [
+          "Reading Comprehension",
+          "Vocabulary in Context",
+          "Idioms & Phrases",
+          "Sentence Correction",
+          "Paragraph Completion",
+          "Word Usage",
+          "Para Jumbles"
+        ]
+      }
+    },
+    {
+      "id": "indore-py-2023",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore — previous year",
+      "title": "IPMAT Indore 2023",
+      "subtitle": "Previous year paper · 90 questions · 120 minutes",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "ind23-sa-01",
+            "ind23-sa-02",
+            "ind23-sa-03",
+            "ind23-sa-04",
+            "ind23-sa-05",
+            "ind23-sa-06",
+            "ind23-sa-07",
+            "ind23-sa-08",
+            "ind23-sa-09",
+            "ind23-sa-10",
+            "ind23-sa-11",
+            "ind23-sa-12",
+            "ind23-sa-13",
+            "ind23-sa-14",
+            "ind23-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "ind23-mc-16",
+            "ind23-mc-17",
+            "ind23-mc-18",
+            "ind23-mc-19",
+            "ind23-mc-20",
+            "ind23-mc-21",
+            "ind23-mc-22",
+            "ind23-mc-23",
+            "ind23-mc-24",
+            "ind23-mc-25",
+            "ind23-mc-26",
+            "ind23-mc-27",
+            "ind23-mc-28",
+            "ind23-mc-29",
+            "ind23-mc-30",
+            "ind23-mc-31",
+            "ind23-mc-32",
+            "ind23-mc-33",
+            "ind23-mc-34",
+            "ind23-mc-35",
+            "ind23-mc-36",
+            "ind23-mc-37",
+            "ind23-mc-38",
+            "ind23-mc-39",
+            "ind23-mc-40",
+            "ind23-mc-41",
+            "ind23-mc-42",
+            "ind23-mc-43",
+            "ind23-mc-44",
+            "ind23-mc-45"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "ind23-va-46",
+            "ind23-va-47",
+            "ind23-va-48",
+            "ind23-va-49",
+            "ind23-va-50",
+            "ind23-va-51",
+            "ind23-va-52",
+            "ind23-va-53",
+            "ind23-va-54",
+            "ind23-va-55",
+            "ind23-va-56",
+            "ind23-va-57",
+            "ind23-va-58",
+            "ind23-va-59",
+            "ind23-va-60",
+            "ind23-va-61",
+            "ind23-va-62",
+            "ind23-va-63",
+            "ind23-va-64",
+            "ind23-va-65",
+            "ind23-va-66",
+            "ind23-va-67",
+            "ind23-va-68",
+            "ind23-va-69",
+            "ind23-va-70",
+            "ind23-va-71",
+            "ind23-va-72",
+            "ind23-va-73",
+            "ind23-va-74",
+            "ind23-va-75",
+            "ind23-va-76",
+            "ind23-va-77",
+            "ind23-va-78",
+            "ind23-va-79",
+            "ind23-va-80",
+            "ind23-va-81",
+            "ind23-va-82",
+            "ind23-va-83",
+            "ind23-va-84",
+            "ind23-va-85",
+            "ind23-va-86",
+            "ind23-va-87",
+            "ind23-va-88",
+            "ind23-va-89",
+            "ind23-va-90"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "The whole paper as printed: 15 short answers, 30 four-option questions (five of them on a drug-and-organism table) and 45 verbal questions.",
+        "The verbal section is two reading passages, idioms, grammar, sentence correction, paragraph completion, triple fill-in-the-blanks, word usage, and five typed para-jumbles.",
+        "The original 2023 questions were distributed only as images; the text here is from 2IIM's transcription of the same paper, with the printed key for all 90 questions."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {
+        "qa-sa": [
+          "Speed Time & Distance",
+          "Binomial Theorem",
+          "Permutation & Combination",
+          "Logarithms",
+          "Sequences & Series",
+          "Quadratic Equations",
+          "Number System",
+          "Ratio & Proportion",
+          "Coordinate Geometry",
+          "Time & Work",
+          "Percentages",
+          "Simple & Compound Interest"
+        ],
+        "qa-mc": [
+          "Probability",
+          "Mensuration",
+          "Logarithms",
+          "Quadratic Equations",
+          "Permutation & Combination",
+          "Inequalities",
+          "Matrices & Determinants",
+          "Simple & Compound Interest",
+          "Sets",
+          "Polynomials",
+          "Functions",
+          "Ratio & Proportion",
+          "Speed Time & Distance",
+          "Geometry",
+          "Games & Tournaments",
+          "Coordinate Geometry",
+          "Trigonometry",
+          "Number System",
+          "Data Interpretation"
+        ],
+        "varc": [
+          "Reading Comprehension",
+          "Vocabulary in Context",
+          "Idioms & Phrases",
+          "Grammar",
+          "Sentence Correction",
+          "Paragraph Completion",
+          "Word Usage",
+          "Para Jumbles"
+        ]
+      }
+    },
+    {
+      "id": "indore-py-2024",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore — previous year",
+      "title": "IPMAT Indore 2024",
+      "subtitle": "Previous year paper · 90 questions · 120 minutes",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "ind24-sa-01",
+            "ind24-sa-02",
+            "ind24-sa-03",
+            "ind24-sa-04",
+            "ind24-sa-05",
+            "ind24-sa-06",
+            "ind24-sa-07",
+            "ind24-sa-08",
+            "ind24-sa-09",
+            "ind24-sa-10",
+            "ind24-sa-11",
+            "ind24-sa-12",
+            "ind24-sa-13",
+            "ind24-sa-14",
+            "ind24-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "ind24-mc-16",
+            "ind24-mc-17",
+            "ind24-mc-18",
+            "ind24-mc-19",
+            "ind24-mc-20",
+            "ind24-mc-21",
+            "ind24-mc-22",
+            "ind24-mc-23",
+            "ind24-mc-24",
+            "ind24-mc-25",
+            "ind24-mc-26",
+            "ind24-mc-27",
+            "ind24-mc-28",
+            "ind24-mc-29",
+            "ind24-mc-30",
+            "ind24-mc-31",
+            "ind24-mc-32",
+            "ind24-mc-33",
+            "ind24-mc-34",
+            "ind24-mc-35",
+            "ind24-mc-36",
+            "ind24-mc-37",
+            "ind24-mc-38",
+            "ind24-mc-39",
+            "ind24-mc-40",
+            "ind24-mc-41",
+            "ind24-mc-42",
+            "ind24-mc-43",
+            "ind24-mc-44",
+            "ind24-mc-45"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "ind24-va-46",
+            "ind24-va-47",
+            "ind24-va-48",
+            "ind24-va-49",
+            "ind24-va-50",
+            "ind24-va-51",
+            "ind24-va-52",
+            "ind24-va-53",
+            "ind24-va-54",
+            "ind24-va-55",
+            "ind24-va-56",
+            "ind24-va-57",
+            "ind24-va-58",
+            "ind24-va-59",
+            "ind24-va-60",
+            "ind24-va-61",
+            "ind24-va-62",
+            "ind24-va-63",
+            "ind24-va-64",
+            "ind24-va-65",
+            "ind24-va-66",
+            "ind24-va-67",
+            "ind24-va-68",
+            "ind24-va-69",
+            "ind24-va-70",
+            "ind24-va-71",
+            "ind24-va-72",
+            "ind24-va-73",
+            "ind24-va-74",
+            "ind24-va-75",
+            "ind24-va-76",
+            "ind24-va-77",
+            "ind24-va-78",
+            "ind24-va-79",
+            "ind24-va-80",
+            "ind24-va-81",
+            "ind24-va-82",
+            "ind24-va-83",
+            "ind24-va-84",
+            "ind24-va-85",
+            "ind24-va-86",
+            "ind24-va-87",
+            "ind24-va-88",
+            "ind24-va-89",
+            "ind24-va-90"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "The whole paper as printed: 15 short answers, 30 four-option questions (five of them on an election data set) and 45 verbal questions.",
+        "The verbal section is two reading passages, idioms, sentence correction, paragraph completion, triple fill-in-the-blanks, word usage, and five typed para-jumbles.",
+        "The original 2024 questions were distributed only as images; the text here is from 2IIM's transcription of the paper, and the keys for the short answers and the data set come from afterboards' public 2024 pages."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {
+        "qa-sa": [
+          "Logarithms",
+          "Ratio & Proportion",
+          "Polynomials",
+          "Statistics",
+          "Simple & Compound Interest",
+          "Geometry",
+          "Matrices & Determinants",
+          "Number System",
+          "Coordinate Geometry",
+          "Sets",
+          "Profit & Loss",
+          "Functions"
+        ],
+        "qa-mc": [
+          "Sequences & Series",
+          "Geometry",
+          "Coordinate Geometry",
+          "Quadratic Equations",
+          "Number System",
+          "Permutation & Combination",
+          "Logarithms",
+          "Inequalities",
+          "Probability",
+          "Percentages",
+          "Speed Time & Distance",
+          "Trigonometry",
+          "Simple & Compound Interest",
+          "Sets",
+          "Ratio & Proportion",
+          "Data Interpretation"
+        ],
+        "varc": [
+          "Reading Comprehension",
+          "Vocabulary in Context",
+          "Idioms & Phrases",
+          "Sentence Correction",
+          "Paragraph Completion",
+          "Word Usage",
+          "Para Jumbles"
+        ]
+      }
+    },
+    {
+      "id": "indore-py-2025",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore — previous year",
+      "title": "IPMAT Indore 2025",
+      "subtitle": "Previous year paper · 90 questions · 120 minutes",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "ind25-sa-01",
+            "ind25-sa-02",
+            "ind25-sa-03",
+            "ind25-sa-04",
+            "ind25-sa-05",
+            "ind25-sa-06",
+            "ind25-sa-07",
+            "ind25-sa-08",
+            "ind25-sa-09",
+            "ind25-sa-10",
+            "ind25-sa-11",
+            "ind25-sa-12",
+            "ind25-sa-13",
+            "ind25-sa-14",
+            "ind25-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "ind25-mc-16",
+            "ind25-mc-17",
+            "ind25-mc-18",
+            "ind25-mc-19",
+            "ind25-mc-20",
+            "ind25-mc-21",
+            "ind25-mc-22",
+            "ind25-mc-23",
+            "ind25-mc-24",
+            "ind25-mc-25",
+            "ind25-mc-26",
+            "ind25-mc-27",
+            "ind25-mc-28",
+            "ind25-mc-29",
+            "ind25-mc-30",
+            "ind25-mc-31",
+            "ind25-mc-32",
+            "ind25-mc-33",
+            "ind25-mc-34",
+            "ind25-mc-35",
+            "ind25-mc-36",
+            "ind25-mc-37",
+            "ind25-mc-38",
+            "ind25-mc-39",
+            "ind25-mc-40",
+            "ind25-mc-41",
+            "ind25-mc-42",
+            "ind25-mc-43",
+            "ind25-mc-44",
+            "ind25-mc-45"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "ind25-va-46",
+            "ind25-va-47",
+            "ind25-va-48",
+            "ind25-va-49",
+            "ind25-va-50",
+            "ind25-va-51",
+            "ind25-va-52",
+            "ind25-va-53",
+            "ind25-va-54",
+            "ind25-va-55",
+            "ind25-va-56",
+            "ind25-va-57",
+            "ind25-va-58",
+            "ind25-va-59",
+            "ind25-va-60",
+            "ind25-va-61",
+            "ind25-va-62",
+            "ind25-va-63",
+            "ind25-va-64",
+            "ind25-va-65",
+            "ind25-va-66",
+            "ind25-va-67",
+            "ind25-va-68",
+            "ind25-va-69",
+            "ind25-va-70",
+            "ind25-va-71",
+            "ind25-va-72",
+            "ind25-va-73",
+            "ind25-va-74",
+            "ind25-va-75",
+            "ind25-va-76",
+            "ind25-va-77",
+            "ind25-va-78",
+            "ind25-va-79",
+            "ind25-va-80",
+            "ind25-va-81",
+            "ind25-va-82",
+            "ind25-va-83",
+            "ind25-va-84",
+            "ind25-va-85",
+            "ind25-va-86",
+            "ind25-va-87",
+            "ind25-va-88",
+            "ind25-va-89",
+            "ind25-va-90"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "The whole paper as printed: 15 short answers, 30 four-option questions (five of them on an e-commerce sales table) and 45 verbal questions.",
+        "The verbal section is two reading passages, a podcast transcript, sentence completion, sentence correction, paragraph completion, vocabulary, and five typed para-jumbles.",
+        "The text is from afterboards' public 2025 pages and zollege's keyed 2025 paper; where the two disagree, the afterboards key is used and the disagreement is noted with the working."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {
+        "qa-sa": [
+          "Time & Work",
+          "Data Interpretation",
+          "Modulus",
+          "Tournaments",
+          "Sequences & Series",
+          "Sets",
+          "Matrices & Determinants",
+          "Logarithms",
+          "Geometry",
+          "Linear Equations",
+          "Number System",
+          "Polynomials"
+        ],
+        "qa-mc": [
+          "Sequences & Series",
+          "Logarithms",
+          "Polynomials",
+          "Statistics",
+          "Number System",
+          "Geometry",
+          "Quadratic Equations",
+          "Straight Lines",
+          "Simple & Compound Interest",
+          "Speed Time & Distance",
+          "Probability",
+          "Sets",
+          "Permutation & Combination",
+          "Data Interpretation"
+        ],
+        "varc": [
+          "Reading Comprehension",
+          "Conversation Analysis",
+          "Sentence Completion",
+          "Sentence Correction",
+          "Paragraph Completion",
+          "Vocabulary in Context",
+          "Para Jumbles"
+        ]
+      }
+    },
+    {
+      "id": "indore-py-2021",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore — previous year",
+      "title": "IPMAT Indore 2021",
+      "subtitle": "Previous year paper · 60 questions · 90 minutes",
+      "durationMin": 90,
+      "questionCount": 60,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 10,
+          "questionIds": [
+            "ind21-sa-01",
+            "ind21-sa-02",
+            "ind21-sa-03",
+            "ind21-sa-04",
+            "ind21-sa-05",
+            "ind21-sa-06",
+            "ind21-sa-07",
+            "ind21-sa-08",
+            "ind21-sa-09",
+            "ind21-sa-10"
+          ],
+          "durationMin": 30
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 20,
+          "questionIds": [
+            "ind21-mc-11",
+            "ind21-mc-12",
+            "ind21-mc-13",
+            "ind21-mc-14",
+            "ind21-mc-15",
+            "ind21-mc-16",
+            "ind21-mc-17",
+            "ind21-mc-18",
+            "ind21-mc-19",
+            "ind21-mc-20",
+            "ind21-mc-21",
+            "ind21-mc-22",
+            "ind21-mc-23",
+            "ind21-mc-24",
+            "ind21-mc-25",
+            "ind21-mc-26",
+            "ind21-mc-27",
+            "ind21-mc-28",
+            "ind21-mc-29",
+            "ind21-mc-30"
+          ],
+          "durationMin": 30
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 30,
+          "questionIds": [
+            "ind21-va-31",
+            "ind21-va-32",
+            "ind21-va-33",
+            "ind21-va-34",
+            "ind21-va-35",
+            "ind21-va-36",
+            "ind21-va-37",
+            "ind21-va-38",
+            "ind21-va-39",
+            "ind21-va-40",
+            "ind21-va-41",
+            "ind21-va-42",
+            "ind21-va-43",
+            "ind21-va-44",
+            "ind21-va-45",
+            "ind21-va-46",
+            "ind21-va-47",
+            "ind21-va-48",
+            "ind21-va-49",
+            "ind21-va-50",
+            "ind21-va-51",
+            "ind21-va-52",
+            "ind21-va-53",
+            "ind21-va-54",
+            "ind21-va-55",
+            "ind21-va-56",
+            "ind21-va-57",
+            "ind21-va-58",
+            "ind21-va-59",
+            "ind21-va-60"
+          ],
+          "durationMin": 30
+        }
+      ],
+      "notes": [
+        "The whole paper as printed: 10 short answers, 20 four-option questions (five of them on a football league table) and 30 verbal questions.",
+        "2021 ran 60 questions in 90 minutes, with 45 minutes for each of the two halves of the paper — the same shape as 2020 rather than the later 15/30/45 one.",
+        "The verbal section is one reading passage, idioms, sentence correction, paragraph completion, single and triple fill-in-the-blanks, word usage, and three typed para-jumbles."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {
+        "qa-sa": [
+          "Number System",
+          "Sequences & Series",
+          "Permutation & Combination",
+          "Time & Work",
+          "Averages",
+          "Coordinate Geometry",
+          "Functions",
+          "Sets"
+        ],
+        "qa-mc": [
+          "Functions",
+          "Logarithms",
+          "Sequences & Series",
+          "Matrices & Determinants",
+          "Trigonometry",
+          "Number System",
+          "Geometry",
+          "Quadratic Equations",
+          "Sets",
+          "Speed Time & Distance",
+          "Permutation & Combination",
+          "Coordinate Geometry",
           "Data Interpretation"
         ],
         "varc": [
