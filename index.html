@@ -4636,7 +4636,6 @@ dialog:has(> .tutor-panel) {
         <a href="#practice" data-nav="practice">Practice</a>
         <a href="#mock" data-nav="mock">Mock</a>
         <a href="#daily-practice" data-nav="daily-practice" class="active" aria-current="location">Daily Practice</a>
-        <a href="#formula-key" data-nav="formula-key" id="formula-open">QA Formula Key</a>
       </nav>
       <div class="header-actions">
         <button class="account-button" id="account-button" type="button" aria-haspopup="dialog" aria-label="Sign in or create an account">
@@ -4699,7 +4698,7 @@ dialog:has(> .tutor-panel) {
           <h3 id="learn-heading">Learn</h3>
           <p class="card-description">Make room for the concepts to click.</p>
           <div class="subject-list">
-            <button class="subject-row" data-mode="learn" data-subject="QA"><span class="subject-code">QA</span><span class="subject-name">Quantitative Ability</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="subject-row" data-mode="learn" data-subject="QA" id="formula-open"><span class="subject-code">QA</span><span class="subject-name">Quantitative Ability</span><svg class="icon"><use href="#i-arrow"/></svg></button>
             <button class="subject-row" data-mode="learn" data-subject="VARC"><span class="subject-code">VARC</span><span class="subject-name">Verbal Ability &amp; Reading Comprehension</span><svg class="icon"><use href="#i-arrow"/></svg></button>
             <button class="subject-row" data-mode="learn" data-subject="LRDI"><span class="subject-code">LRDI</span><span class="subject-name">Logical Reasoning &amp; Data Interpretation</span><svg class="icon"><use href="#i-arrow"/></svg></button>
           </div>
@@ -114524,10 +114523,10 @@ window.ORBIT_QA_FORMULAS = {
  * three columns — area, topic, formulas — and every state is a URL hash, which
  * means a link to "Percentages" can be pasted into a chat and still work.
  *
- * One way in: the "QA Formula Key" option in the main navigation, which opens
- * the key on the last topic read (remembered on this device). It is deliberately
- * a top-level page and not a button on the Practice shelf — it is a reference
- * the student studies from before choosing a topic, not an accessory to one.
+ * One way in: QA inside the Learn card, which opens the key on the last topic
+ * read (remembered on this device). Learn is where a student goes to make a
+ * concept click, and a formula key is a study reference, so it belongs there
+ * rather than in the Practice shelf, which is for sitting questions.
  *
  * The AI is the existing tutor. The two buttons under each formula topic send a
  * prompt that already carries the topic name and the formulas on screen, so
@@ -115175,12 +115174,24 @@ window.ORBIT_QA_FORMULAS = {
 
     $$('.close-dialog', d).forEach(b => b.addEventListener('click', close));
 
-    // The header entry. A guest pressing it gets the gate, which is the honest
-    // answer; the sheet itself never reaches the DOM for them.
-    const headerBtn = $('#formula-open');
-    if (headerBtn) {
-      headerBtn.addEventListener('click', () => open({}));
-    }
+    // The way in is QA inside the Learn card. A guest pressing it gets the gate,
+    // which is the honest answer; the key itself never reaches the DOM for them.
+    //
+    // That row is also a Learn subject row, so the site's generic handler would
+    // open the Learn dialog on the same click. Marking the click handled is the
+    // smallest way to say "this row belongs to the key": one flag on the event,
+    // and app.js skips a click that has already been dealt with.
+    /* Caught on the way down, at the document, on purpose. The row is a Learn
+       subject row as well, and the site's own handler for those is attached to
+       the row itself — which fires before anything a module adds afterwards.
+       A capture listener on the document always runs first, so the click is
+       marked as handled before the generic handler can look at it. */
+    root.document.addEventListener('click', (event) => {
+      const entry = event.target.closest && event.target.closest('#formula-open');
+      if (!entry) return;
+      event.__orbitHandled = true;
+      open({});
+    }, true);
 
     // Escape and backdrop behave like every other dialog on the site.
     d.addEventListener('click', (event) => {
@@ -121413,7 +121424,13 @@ var qrcode = function() {
     card.addEventListener('click', () => onOpen(group, set));
     return card;
   }
-  $$('[data-mode]').forEach(button => button.addEventListener('click', () => showContent(button.dataset.mode, button.dataset.subject)));
+  /* One row can belong to a different feature than the card it sits in: QA in
+     the Learn card opens the QA Formula Key, and marks the click as handled so
+     only one thing opens. */
+  $$('[data-mode]').forEach(button => button.addEventListener('click', (event) => {
+    if (event.__orbitHandled) return;
+    showContent(button.dataset.mode, button.dataset.subject);
+  }));
 
   // A set can mix MCQ and short-answer items: the sectional papers are
   // 25 MCQ + 5 SA. Both count as valid, so neither is silently dropped.
@@ -122624,7 +122641,7 @@ var qrcode = function() {
 
   const WHATS_NEW_KEY = 'orbit.whatsNewSeen';
   const WHATS_NEW = [
-    'QA Formula Key: 799 formulas in the main menu, typeset with real fractions and radicals, with a worked example and an explanation beside each one — from the IPMAT basics to the CAT advanced tier.',
+    'QA Formula Key: 799 formulas, now inside Learn → QA, typeset with real fractions and radicals, with a worked example and an explanation beside each one — from the IPMAT basics to the CAT advanced tier.',
     'The AI tutor: ask anything from the Ask button, or from a question you got wrong. It writes maths the way a teacher does, so nothing arrives as code.',
     'Daily VARC now remembers the day you are on across devices.',
     'Your progress is saved to this account, so it follows you to any device.'

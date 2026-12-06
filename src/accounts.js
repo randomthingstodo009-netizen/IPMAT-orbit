@@ -853,7 +853,7 @@
 
   const WHATS_NEW_KEY = 'orbit.whatsNewSeen';
   const WHATS_NEW = [
-    'QA Formula Key: 799 formulas in the main menu, typeset with real fractions and radicals, with a worked example and an explanation beside each one — from the IPMAT basics to the CAT advanced tier.',
+    'QA Formula Key: 799 formulas, now inside Learn → QA, typeset with real fractions and radicals, with a worked example and an explanation beside each one — from the IPMAT basics to the CAT advanced tier.',
     'The AI tutor: ask anything from the Ask button, or from a question you got wrong. It writes maths the way a teacher does, so nothing arrives as code.',
     'Daily VARC now remembers the day you are on across devices.',
     'Your progress is saved to this account, so it follows you to any device.'

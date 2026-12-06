@@ -172,11 +172,14 @@ async function run() {
     const w = dom.window;
     const d = w.document;
     const btn = d.getElementById('formula-open');
-    check('the header offers the formula key', !!btn && /QA Formula Key/.test(btn.textContent));
-    btn.click();
-    await sleep(120);
+    check('Learn offers the formula key on its QA row', !!btn && /Quantitative Ability/.test(btn.textContent),
+      btn && btn.textContent);
+    btn.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+    await sleep(140);
     const dlg = d.getElementById('formula-dialog');
     check('a guest can open the panel', !!dlg && dlg.open === true);
+    check('pressing it opens the key and not also the Learn dialog',
+      d.querySelector('#content-dialog').open !== true);
     const bodyText = (d.getElementById('formula-body').textContent || '');
     check('a guest is asked to sign in, not silently shown the sheet', /Sign in to open the formula sheet/.test(bodyText));
     check('no formula text reaches the DOM for a guest', bodyText.indexOf('SI = PRT/100') === -1 && bodyText.indexOf('Heron') === -1);
@@ -192,11 +195,11 @@ async function run() {
     check('the sheet registers itself', !!(w.ORBIT_FORMULAS && w.ORBIT_FORMULAS.open));
 
     const btn = d.getElementById('formula-open');
-    btn.click();
+    btn.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     await sleep(150);
     const dlg = d.getElementById('formula-dialog');
     const body = d.getElementById('formula-body');
-    check('the header opens the sheet for a signed-in student', dlg.open === true);
+    check('the Learn QA row opens the key for a signed-in student', dlg.open === true);
     check('every area is offered', d.querySelectorAll('.fx-area').length === 5, d.querySelectorAll('.fx-area').length);
     check('every topic is rendered, not just the picker',
       d.querySelectorAll('.fx-card').length >= allTopics.length, d.querySelectorAll('.fx-card').length);
@@ -291,11 +294,14 @@ async function run() {
       typeof w.ORBIT_FORMULAS.openTopic === 'function'
       && !/mx-formula/.test(d.getElementById('mock-dialog').innerHTML || ''));
 
-    /* The header entry is the way in, and it is a real nav option. */
-    const navLink = d.querySelector('[data-nav="formula-key"]');
-    check('the header carries a QA Formula Key option', !!navLink && /QA Formula Key/.test(navLink.textContent));
-    check('the formula key sits in the main navigation, not beside it',
-      !!navLink && !!navLink.closest('nav'));
+    /* The way in is QA inside the Learn card — a study reference filed under
+       Learn, not a sixth item in the main navigation. */
+    const entry = d.getElementById('formula-open');
+    check('the key is reached from the Learn card', !!entry && !!entry.closest('#learn'));
+    check('the key is not a main navigation option', !d.querySelector('#main-nav [data-nav="formula-key"]'));
+    check('the main navigation is back to five items',
+      d.querySelectorAll('#main-nav a').length === 5,
+      String(d.querySelectorAll('#main-nav a').length));
 
     /* The maths is set, not spelled out in ASCII. */
     w.ORBIT_FORMULAS.open({ area: 'Geometry', topic: 'Triangles & Similarity' });

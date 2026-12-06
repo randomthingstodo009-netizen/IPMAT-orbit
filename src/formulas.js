@@ -5,10 +5,10 @@
  * three columns — area, topic, formulas — and every state is a URL hash, which
  * means a link to "Percentages" can be pasted into a chat and still work.
  *
- * One way in: the "QA Formula Key" option in the main navigation, which opens
- * the key on the last topic read (remembered on this device). It is deliberately
- * a top-level page and not a button on the Practice shelf — it is a reference
- * the student studies from before choosing a topic, not an accessory to one.
+ * One way in: QA inside the Learn card, which opens the key on the last topic
+ * read (remembered on this device). Learn is where a student goes to make a
+ * concept click, and a formula key is a study reference, so it belongs there
+ * rather than in the Practice shelf, which is for sitting questions.
  *
  * The AI is the existing tutor. The two buttons under each formula topic send a
  * prompt that already carries the topic name and the formulas on screen, so
@@ -656,12 +656,24 @@
 
     $$('.close-dialog', d).forEach(b => b.addEventListener('click', close));
 
-    // The header entry. A guest pressing it gets the gate, which is the honest
-    // answer; the sheet itself never reaches the DOM for them.
-    const headerBtn = $('#formula-open');
-    if (headerBtn) {
-      headerBtn.addEventListener('click', () => open({}));
-    }
+    // The way in is QA inside the Learn card. A guest pressing it gets the gate,
+    // which is the honest answer; the key itself never reaches the DOM for them.
+    //
+    // That row is also a Learn subject row, so the site's generic handler would
+    // open the Learn dialog on the same click. Marking the click handled is the
+    // smallest way to say "this row belongs to the key": one flag on the event,
+    // and app.js skips a click that has already been dealt with.
+    /* Caught on the way down, at the document, on purpose. The row is a Learn
+       subject row as well, and the site's own handler for those is attached to
+       the row itself — which fires before anything a module adds afterwards.
+       A capture listener on the document always runs first, so the click is
+       marked as handled before the generic handler can look at it. */
+    root.document.addEventListener('click', (event) => {
+      const entry = event.target.closest && event.target.closest('#formula-open');
+      if (!entry) return;
+      event.__orbitHandled = true;
+      open({});
+    }, true);
 
     // Escape and backdrop behave like every other dialog on the site.
     d.addEventListener('click', (event) => {
