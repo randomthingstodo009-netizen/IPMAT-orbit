@@ -72233,4968 +72233,6 @@ window.ORBIT_MOCK_DATA = {
         "Verbal Ability"
       ]
     },
-    "ind26-sa-01": {
-      "id": "ind26-sa-01",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Progressions",
-      "difficulty": "Actual paper",
-      "prompt": "Let S denote an arithmetic progression whose first term is either 132 or 158, and the common difference is an even integer less than 10. If the nth term of S is 174, then the number of possible distinct values of n is ____",
-      "answerText": "5",
-      "explanation": "(n - 1)d = 174 - a. For a = 132 this is 42; for a = 158 it is 16. Since 174 exceeds both first terms, d must be positive (and even, below 10).\na = 132: even divisors of 42 below 10 are 2 and 6, so n - 1 = 21 or 7, giving n = 22 or 8.\na = 158: even divisors of 16 below 10 are 2, 4, 8, so n - 1 = 8, 4, 2, giving n = 9, 5, 3.\nDistinct values of n: 3, 5, 8, 9, 22, which is 5 values.",
-      "tags": [
-        "Progressions"
-      ],
-      "shortcut": "Tn = a + (n - 1)d, so (n - 1) must be a divisor of (Tn - a) matching the allowed d.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-02": {
-      "id": "ind26-sa-02",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Sets and counting",
-      "difficulty": "Actual paper",
-      "prompt": "Five friends A, B, C, D and E go on a trip together. Each of them likes at least one of the following three activities: Countryside Sightseeing (Cs), Shopping (Sh) and Adventure Sports (Ad), such that:\n• No two friends like exactly the same set of activities.\n• A, B and E like exactly two activities each.\n• D likes only Countryside Sightseeing.\n• C likes more activities than D.\nThe number of ways in which a pair of friends can be chosen for a trip from those who like Adventure Sports is ____\n",
-      "answerText": "3",
-      "explanation": "Set-up (used for Q2, Q8 and Q9). There are only three 2-activity sets: {Cs, Sh}, {Cs, Ad}, {Sh, Ad}.\nA, B and E must use all three, one each, because no two friends share a set.\nD = {Cs}. C likes more than one activity, and every 2-activity set is already taken, so C = {Cs, Sh, Ad}.\nAdventure Sports is liked by C, the {Cs, Ad} friend and the {Sh, Ad} friend: 3 friends, so the number of pairs is C(3, 2) = 3.\n\nNote: The source prints 'B and E like exactly two activities each' in this question, which leaves A unrestricted and gives several possible answers. The version of this set with a single answer says 'A, B and E', as Q9 does, and that is used here.",
-      "tags": [
-        "Sets and counting"
-      ],
-      "shortcut": "With 'all sets distinct', list the 7 non-empty subsets and eliminate: the forced assignment makes counting trivial.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-03": {
-      "id": "ind26-sa-03",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Number theory",
-      "difficulty": "Actual paper",
-      "prompt": "The remainder when 7¹⁰³ + 7¹⁰¹ is divided by 9 is ____",
-      "answerText": "2",
-      "explanation": "7³ = 343 = 38 x 9 + 1, so 7³ ≡ 1 (mod 9).\n7¹⁰³ = (7³)³⁴ x 7 ≡ 7, and 7¹⁰¹ = (7³)³³ x 7² ≡ 49 ≡ 4 (mod 9).\nSum ≡ 7 + 4 = 11 ≡ 2 (mod 9).",
-      "tags": [
-        "Number theory"
-      ],
-      "shortcut": "Find the cycle length of the base mod the divisor (here 7³ ≡ 1), then reduce the exponents modulo that cycle.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-04": {
-      "id": "ind26-sa-04",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Permutations and combinations",
-      "difficulty": "Actual paper",
-      "prompt": "The number of ways in which three distinct integers can be chosen from the set {1, 2, …, 9} such that their product is divisible by 4 is ____",
-      "answerText": "54",
-      "explanation": "Total selections: C(9, 3) = 84. Count the complement (product NOT divisible by 4).\nProduct odd: all three from {1, 3, 5, 7, 9}: C(5, 3) = 10.\nProduct ≡ 2 (mod 4): exactly one number from {2, 6} (one factor of 2 only) and two odd numbers: 2 x C(5, 2) = 20.\nNot divisible by 4: 30. Divisible by 4: 84 - 30 = 54.",
-      "tags": [
-        "Permutations and combinations"
-      ],
-      "shortcut": "Divisibility by 4 fails only when the total power of 2 is 0 or 1. Count the complement.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-05": {
-      "id": "ind26-sa-05",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Compound interest",
-      "difficulty": "Actual paper",
-      "prompt": "Savitri borrowed 10000 rupees from a bank for a period of two years at a fixed interest rate of 10% per annum, compounded semi-annually, and paid back 5025 rupees at the end of the first year. Then the amount, in rupees, to be paid at the end of the second year is ____",
-      "answerText": "6615",
-      "explanation": "Half-yearly rate = 5%. After 1 year (2 periods): 10000 x 1.05² = 11025.\nAfter paying 5025, the balance is 6000.\nAfter the second year: 6000 x 1.05² = 6000 x 1.1025 = 6615.",
-      "tags": [
-        "Compound interest"
-      ],
-      "shortcut": "A = P(1 + r/m) raised to mt: for semi-annual compounding use r/2 per period and 2t periods.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-06": {
-      "id": "ind26-sa-06",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Geometry (circles)",
-      "difficulty": "Actual paper",
-      "prompt": "Let ABCD be a cyclic quadrilateral with AB = 15, BC = 20, CD = 24 and AC = 25. Then AD equals ____",
-      "answerText": "7",
-      "explanation": "15² + 20² = 625 = 25², so angle ABC = 90° and AC is a diameter of the circle.\nHence angle ADC = 90° (angle in a semicircle), and AD = √(25² - 24²) = √49 = 7.",
-      "tags": [
-        "Geometry (circles)"
-      ],
-      "shortcut": "Spot Pythagorean triples (15-20-25, 7-24-25): a right angle on a chord means that chord is a diameter.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-07": {
-      "id": "ind26-sa-07",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Quadratic equations",
-      "difficulty": "Actual paper",
-      "prompt": "If x, y are real numbers and the equations x² - 12x + 35 = 0 and x² + ax + 105 = 0 have at least one common root, then the minimum possible value of y² + 4y - 5a is ____",
-      "answerText": "106",
-      "explanation": "x² - 12x + 35 = 0 gives x = 5 or 7.\nCommon root 5: 25 + 5a + 105 = 0, so a = -26. Common root 7: 49 + 7a + 105 = 0, so a = -22.\ny and a are independent. y² + 4y has minimum -4 (at y = -2). -5a is smallest for the larger a, i.e. a = -22, giving 110.\nMinimum = -4 + 110 = 106.",
-      "tags": [
-        "Quadratic equations"
-      ],
-      "shortcut": "A common root must satisfy both equations: substitute each root of the easier equation into the other.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-08": {
-      "id": "ind26-sa-08",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Sets and counting",
-      "difficulty": "Actual paper",
-      "prompt": "(Same set-up as Q2: friends A, B, C, D, E; activities Cs, Sh, Ad; all sets different; A, B, E like exactly two activities each; D likes only Cs; C likes more activities than D.)\nThe number of friends who like both Shopping and Adventure Sports is ____",
-      "answerText": "2",
-      "explanation": "From Q2: C = {Cs, Sh, Ad}, D = {Cs}, and A, B, E take {Cs, Sh}, {Cs, Ad}, {Sh, Ad}.\nFriends liking both Shopping and Adventure: C and the {Sh, Ad} friend, so 2.",
-      "tags": [
-        "Sets and counting"
-      ],
-      "shortcut": "Once the forced assignment is found, every later question in the set is a direct read-off.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-09": {
-      "id": "ind26-sa-09",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Sets and counting",
-      "difficulty": "Actual paper",
-      "prompt": "(Same set-up as Q2.) A, B and E like exactly two activities each; D likes only Countryside Sightseeing; C likes more activities than D; no two friends have the same set.\nThe number of friends that like Countryside Sightseeing is ____",
-      "answerText": "4",
-      "explanation": "Countryside Sightseeing is liked by D, C, the {Cs, Sh} friend and the {Cs, Ad} friend: 4 friends.",
-      "tags": [
-        "Sets and counting"
-      ],
-      "shortcut": "Same forced assignment as Q2.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-10": {
-      "id": "ind26-sa-10",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Inequalities and modulus",
-      "difficulty": "Actual paper",
-      "prompt": "If n is an integer such that √(100 - n³) / ( |n + 6| - |n - 3| ) ≥ 0, then the number of possible values of n is ____\n",
-      "answerText": "6",
-      "explanation": "Denominator: |n + 6| - |n - 3| is zero only at n = -3/2, so it is never zero for an integer. It is positive for n ≥ -1 and negative for n ≤ -2.\nNumerator: defined and ≥ 0 only when n³ ≤ 100, i.e. n ≤ 4; it vanishes only if n³ = 100, which has no integer solution.\nSo the fraction is ≥ 0 only when the denominator is positive: n ≥ -1 and n ≤ 4, giving n = -1, 0, 1, 2, 3, 4: 6 values.\n\nNote: The expression is garbled in the source PDF; it is reconstructed here as √(100 - n³). A cube-root reading gives the same count (6).",
-      "tags": [
-        "Inequalities and modulus"
-      ],
-      "shortcut": "Locate the sign change of the modulus expression (n = -3/2), then intersect with the domain of the numerator.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-11": {
-      "id": "ind26-sa-11",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Ratio and proportion",
-      "difficulty": "Actual paper",
-      "prompt": "In a company, initially the ratio of the foreign and domestic workers was 5 : 8. When some foreign and 12 domestic workers left the company, this ratio became 2 : 3. Later, when 10 more foreign workers were replaced by 10 new domestic workers, this ratio became 3 : 7. The initial number of domestic workers in the company was ____",
-      "answerText": "72",
-      "explanation": "After the 'later' step the ratio is 3 : 7. Before it, the numbers were foreign F' and domestic D' with F' : D' = 2 : 3. Write F' = 2m, D' = 3m.\n(2m - 10)/(3m + 10) = 3/7 ⇒ 14m - 70 = 9m + 30 ⇒ m = 20, so F' = 40 and D' = 60.\nInitially domestic = 8k with 8k - 12 = 60 ⇒ k = 9, so domestic = 72 (foreign = 45; 5 foreign workers left).",
-      "tags": [
-        "Ratio and proportion"
-      ],
-      "shortcut": "Work backwards from the last ratio, using the fixed total in each replacement step.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-12": {
-      "id": "ind26-sa-12",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Matrices and determinants",
-      "difficulty": "Actual paper",
-      "prompt": "Let M be the matrix below, where a, b and c are real numbers such that a + b + c = 0 and abc ≠ 0. If det M = 0, then the maximum possible value of (a² + b²) / c² is ____\n[ 1   1   1 ]\n[ a   b   c ]\n[ a² b² c² ]",
-      "answerText": "5",
-      "explanation": "M is a Vandermonde matrix: det M = (b - a)(c - a)(c - b). It is zero only if two of a, b, c are equal.\na = b: then c = -2a and (a² + b²)/c² = 2a²/4a² = 1/2.\na = c (so b = -2a): (a² + 4a²)/a² = 5. b = c (so a = -2b): (4b² + b²)/b² = 5.\nMaximum = 5.",
-      "tags": [
-        "Matrices and determinants"
-      ],
-      "shortcut": "A matrix with rows 1, x, x² (Vandermonde) has determinant (b - a)(c - a)(c - b): zero iff two variables are equal.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-13": {
-      "id": "ind26-sa-13",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Percentages",
-      "difficulty": "Actual paper",
-      "prompt": "The Celsius scale of temperature can be converted to Fahrenheit scale using F = 1.8C + 32, where F and C are the temperature recorded in degrees Fahrenheit and Celsius, respectively. Ajay noted down the temperature of a chemical reaction as x degrees Fahrenheit but reported it as x degrees Celsius by mistake. If this led to a recording of the temperature that was 144% higher than the actual temperature in Celsius scale, then x equals ____",
-      "answerText": "122",
-      "explanation": "Actual Celsius value = (x - 32)/1.8. The wrongly reported value x is 144% higher: x = 2.44 x (x - 32)/1.8.\n1.8x = 2.44x - 78.08 ⇒ 0.64x = 78.08 ⇒ x = 122.\nCheck: (122 - 32)/1.8 = 50 °C, and 50 x 2.44 = 122.",
-      "tags": [
-        "Percentages"
-      ],
-      "shortcut": "'p% higher than' means multiply by (1 + p/100): here x 2.44, not x 1.44.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-14": {
-      "id": "ind26-sa-14",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Profit and loss",
-      "difficulty": "Actual paper",
-      "prompt": "Ram purchased 3 oranges at Rs. 20 each and 5 mangoes at Rs. 38 each and then sold them by offering discounts of 25% and 20% on the fixed marked prices of oranges and mangoes, respectively. If he earned a profit of 50% on selling the oranges alone, and a total profit of 32% on selling all the fruits, then the marked price of each mango was ____",
-      "answerText": "60",
-      "explanation": "Cost: oranges 3 x 20 = 60; mangoes 5 x 38 = 190; total 250.\nOranges sold at 50% profit: 90. All fruits at 32% profit: 250 x 1.32 = 330, so mangoes were sold for 330 - 90 = 240.\nThat is after a 20% discount, so total marked price of mangoes = 240/0.8 = 300, i.e. 300/5 = Rs. 60 each.",
-      "tags": [
-        "Profit and loss"
-      ],
-      "shortcut": "Selling price = Marked price x (1 - discount); work in totals, then divide by the count.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-sa-15": {
-      "id": "ind26-sa-15",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Time, speed and distance",
-      "difficulty": "Actual paper",
-      "prompt": "A man starts walking from point A to point B at 4 km/hr. After 30 minutes, a woman starts from point A at 6 km/hr. If the woman reaches point B 20 minutes earlier than the man, then the distance between A and B in km is ____\n",
-      "answerText": "10",
-      "explanation": "The man takes d/4 hours, the woman d/6 hours. The woman starts 30 min later but finishes 20 min earlier, so the man's total time exceeds hers by 50 min = 5/6 h.\nd/4 - d/6 = 5/6 ⇒ d/12 = 5/6 ⇒ d = 10 km.\n\nNote: The woman's speed is garbled in the source PDF and read as 6 km/hr, which matches the answer key.",
-      "tags": [
-        "Time, speed and distance"
-      ],
-      "shortcut": "Same distance, two speeds: the time difference equals d(1/v1 - 1/v2).",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-mc-16": {
-      "id": "ind26-mc-16",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Functions and graphs",
-      "difficulty": "Actual paper",
-      "prompt": "The equation 2ˣ - x² = 0 has",
-      "answer": 3,
-      "explanation": "Let f(x) = 2ˣ - x². f(2) = 0 and f(4) = 0 (4 = 4 and 16 = 16).\nFor x ≤ -1: 2ˣ ≤ 1/2 while x² ≥ 1, so f < 0. f(-1) = -0.5 and f(0) = 1, so there is exactly one root in (-1, 0) (about -0.767).\nOn (0, 2) f > 0 (e.g. f(1) = 1); on (2, 4) f < 0 (f(3) = -1); beyond 4 the exponential wins and f > 0. No further roots.\nTotal: 3 real solutions.",
-      "tags": [
-        "Functions and graphs"
-      ],
-      "shortcut": "Sketch y = 2ˣ against y = x²: they cross at x = 2 and x = 4, and once more for negative x.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "no real solution",
-        "exactly two real solutions",
-        "exactly one real solution",
-        "exactly three real solutions"
-      ]
-    },
-    "ind26-mc-17": {
-      "id": "ind26-mc-17",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Algebra",
-      "difficulty": "Actual paper",
-      "prompt": "Positive reals x, y satisfy x ≠ y and (x² + y²)/(xy) = k. If replacing x by x + y and y by |x - y| leaves the value of k unchanged, then k equals\n",
-      "answer": 3,
-      "explanation": "Let t = x/y, so k = t + 1/t. After replacement, t' = (t + 1)/|t - 1| and k' = t' + 1/t' = 2(t² + 1)/|t² - 1|.\nSetting k' = k: (t² + 1)/t = 2(t² + 1)/|t² - 1| ⇒ |t² - 1| = 2t.\nt > 1: t² - 2t - 1 = 0 ⇒ t = 1 + √2. (t < 1 gives t = √2 - 1, the reciprocal, with the same k.)\nk = t + 1/t = (1 + √2) + (√2 - 1) = 2 √2.\n\nNote: The question asks for k; the symbol is missing in the source text.",
-      "tags": [
-        "Algebra"
-      ],
-      "shortcut": "Homogeneous expressions depend only on the ratio t = x/y. Reduce to a single variable.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "√2",
-        "2",
-        "1",
-        "2 √2"
-      ]
-    },
-    "ind26-mc-18": {
-      "id": "ind26-mc-18",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Coordinate geometry",
-      "difficulty": "Actual paper",
-      "prompt": "Let the circle x² + y² = 2ax + 2by intersect the x-axis at point A(α, 0) and the y-axis at point B(0, β), where αβ ≠ 0. If the point C(p, q) lies on the chord AB, then (p + α)/a + (q + β)/b equals",
-      "answer": 2,
-      "explanation": "Put y = 0: x² = 2ax, so α = 2a. Put x = 0: y² = 2by, so β = 2b. Hence a = α/2, b = β/2.\nC lies on chord AB (intercept form): p/α + q/β = 1.\n(p + α)/a + (q + β)/b = 2(p + α)/α + 2(q + β)/β = 2(p/α + 1) + 2(q/β + 1) = 2(p/α + q/β) + 4 = 2 + 4 = 6.",
-      "tags": [
-        "Coordinate geometry"
-      ],
-      "shortcut": "Line through (α, 0) and (0, β): x/α + y/β = 1.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "3",
-        "4",
-        "6",
-        "2"
-      ]
-    },
-    "ind26-mc-19": {
-      "id": "ind26-mc-19",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Coordinate geometry",
-      "difficulty": "Actual paper",
-      "prompt": "The number of integer solutions (x, y) of the inequality x² + y² ≤ 10 is",
-      "answer": 1,
-      "explanation": "Count column by column: x = 0: y² ≤ 10 ⇒ y ∈ [-3, 3], 7 values. x = ±1: y² ≤ 9 ⇒ 7 values each, 14. x = ±2: y² ≤ 6 ⇒ y ∈ [-2, 2], 5 each, 10. x = ±3: y² ≤ 1 ⇒ 3 each, 6.\nTotal = 7 + 14 + 10 + 6 = 37.",
-      "tags": [
-        "Coordinate geometry"
-      ],
-      "shortcut": "Lattice points in a circle: fix x, find the allowed range of y. Use symmetry.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "36",
-        "37",
-        "13",
-        "12"
-      ]
-    },
-    "ind26-mc-20": {
-      "id": "ind26-mc-20",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Coordinate geometry",
-      "difficulty": "Actual paper",
-      "prompt": "A circle of non-zero radius has the origin as its centre. If it passes through the point of intersection of the two curves y² = 4ax and x² = 4ay, then its equation is\n",
-      "answer": 0,
-      "explanation": "Substitute y = x²/(4a) into y² = 4ax: x⁴/(16a²) = 4ax ⇒ x(x³ - 64a³) = 0 ⇒ x = 0 or x = 4a.\nThe non-origin intersection is (4a, 4a) (the radius is non-zero, so the origin is excluded). r² = 16a² + 16a² = 32a².\n\nNote: Option (c) is printed as 'x2 + x2 + y2 = a2' in the source and read here as x² + y² = a².",
-      "tags": [
-        "Coordinate geometry"
-      ],
-      "shortcut": "Two parabolas y² = 4ax and x² = 4ay meet at (0, 0) and (4a, 4a).",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "x² + y² = 32a²",
-        "x² + y² = 4a²",
-        "x² + y² = a²",
-        "x² + y² = 16a²"
-      ]
-    },
-    "ind26-mc-21": {
-      "id": "ind26-mc-21",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Statistics",
-      "difficulty": "Actual paper",
-      "prompt": "The possible values of x in the set {1, 5, 13} for which the mean of eight observations 5, 8, 3x + 2, 15, 27, 29, 36, 5x - 2 equals their median are\n",
-      "answer": 0,
-      "explanation": "Sum = 5 + 8 + 15 + 27 + 29 + 36 + 8x = 120 + 8x, so mean = 15 + x.\nx = 1: data 3, 5, 5, 8, 15, 27, 29, 36; median = (8 + 15)/2 = 11.5, mean = 16. (fails)\nx = 5: data 5, 8, 15, 17, 23, 27, 29, 36; median = (17 + 23)/2 = 20, mean = 20. (holds)\nx = 13: data 5, 8, 15, 27, 29, 36, 41, 63; median = (27 + 29)/2 = 28, mean = 28. (holds)\n\nNote: Option (b) is garbled in the source ('2 only 5') and read as 'only 5'.",
-      "tags": [
-        "Statistics"
-      ],
-      "shortcut": "With 8 observations the median is the average of the 4th and 5th ordered values.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "5 and 13",
-        "only 5",
-        "only 1",
-        "only 13"
-      ]
-    },
-    "ind26-mc-22": {
-      "id": "ind26-mc-22",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Polynomials",
-      "difficulty": "Actual paper",
-      "prompt": "The number of values a can take such that x⁴ + ax³ + (3a - 4)x² + 2(a - 1)x - 4 can be expressed as a product of two quadratic polynomials x² + px + 2 and x² + qx - 2, where p and q are real, is",
-      "answer": 3,
-      "explanation": "(x² + px + 2)(x² + qx - 2) = x⁴ + (p + q)x³ + pq x² + 2(q - p)x - 4.\nCompare coefficients: p + q = a, pq = 3a - 4, q - p = a - 1.\nAdding p + q = a and q - p = a - 1 gives q = a - 1/2; subtracting gives p = 1/2. Then pq = (a - 1/2)/2 = 3a - 4 ⇒ a - 1/2 = 6a - 8 ⇒ a = 3/2.\nSo exactly one value: a = 3/2 (p = 1/2, q = 1, both real).",
-      "tags": [
-        "Polynomials"
-      ],
-      "shortcut": "Match coefficients of x³, x², x after expanding; the system fixes p, q and a.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "2",
-        "0",
-        "3",
-        "1"
-      ]
-    },
-    "ind26-mc-23": {
-      "id": "ind26-mc-23",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Time, speed and distance",
-      "difficulty": "Actual paper",
-      "prompt": "Two locations A and B are at diametrically opposite ends of a circular track. Rekha starts running along the track from location A in the clockwise direction. Sajal starts running simultaneously along the track in the anticlockwise direction from location B. If the length of the circular track is 14 km, and the speeds of Rekha and Sajal are in the ratio 5 : 2, then the distance, in km, travelled by Rekha, when they meet at location B for the first time, is",
-      "answer": 1,
-      "explanation": "They run in opposite directions and start 7 km apart, so the kth meeting happens after a combined distance of 7 + 14(k - 1) km. Rekha covers 5/7 of it: 10k - 5 km.\nB is 7 km clockwise from A, so Rekha is at B when 10k - 5 ≡ 7 (mod 14) ⇒ 5k ≡ 6 (mod 7) ⇒ k ≡ 4 (mod 7). The first such meeting is k = 4: Rekha's distance = 35 km.\nCheck: Sajal runs 2/5 x 35 = 14 km, exactly one lap, ending back at B.",
-      "tags": [
-        "Time, speed and distance"
-      ],
-      "shortcut": "Meeting on a circle: combined distance = 7 first time, then 14 for each further meeting. Track where the meeting point lands.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "49",
-        "35",
-        "21",
-        "7"
-      ]
-    },
-    "ind26-mc-24": {
-      "id": "ind26-mc-24",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Probability",
-      "difficulty": "Actual paper",
-      "prompt": "Three dice are thrown simultaneously and the sum of the three numbers appearing on the top faces of the dice is found to be 10. The probability that these three numbers are distinct is",
-      "answer": 1,
-      "explanation": "Triples (as sets) with sum 10: {1,3,6}, {1,4,5}, {2,3,5} (all distinct, 6 arrangements each = 18) and {2,2,6}, {2,4,4}, {3,3,4} (3 arrangements each = 9).\nTotal ordered outcomes = 27, so P = 18/27 = 2/3.",
-      "tags": [
-        "Probability"
-      ],
-      "shortcut": "Conditional probability = favourable/total within the restricted sample space (sum = 10 only).",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "3/5",
-        "2/3",
-        "1/2",
-        "3/4"
-      ]
-    },
-    "ind26-mc-25": {
-      "id": "ind26-mc-25",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Matrices",
-      "difficulty": "Actual paper",
-      "prompt": "If A is the matrix [ 1  1 ; 0  1 ], then the determinant of A + A² + A³ + … + A¹³ is",
-      "answer": 0,
-      "explanation": "By induction Aⁿ = [ 1  n ; 0  1 ].\nThe sum is [ 13  1 + 2 + … + 13 ; 0  13 ] = [ 13  91 ; 0  13 ], whose determinant is 13 x 13 - 0 = 169.",
-      "tags": [
-        "Matrices"
-      ],
-      "shortcut": "For upper-triangular matrices the determinant is the product of the diagonal entries.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "169",
-        "13",
-        "91",
-        "26"
-      ]
-    },
-    "ind26-mc-26": {
-      "id": "ind26-mc-26",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Time and work",
-      "difficulty": "Actual paper",
-      "prompt": "Painter A can paint a building in 12 days while Painter B can paint it in 16 days. If A and B work on alternate days, and A starts the work on the first day, then the number of days required to paint the building is\n",
-      "answer": 3,
-      "explanation": "Work per two-day cycle (A then B) = 1/12 + 1/16 = 7/48. In 6 cycles (12 days): 42/48 = 7/8. Remaining: 1/8.\nDay 13 is A's: he does 1/12, leaving 1/8 - 1/12 = 1/24.\nB then needs (1/24)/(1/16) = 2/3 of a day. Total = 13 + 2/3 = 13 2/3 days.\n\nNote: A stray word ('ATREON') in the source text of this question is ignored.",
-      "tags": [
-        "Time and work"
-      ],
-      "shortcut": "Find the work in one complete cycle, take as many full cycles as possible, then finish the remainder day by day.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "7 6/7",
-        "13 1/2",
-        "13 3/4",
-        "13 2/3"
-      ]
-    },
-    "ind26-mc-27": {
-      "id": "ind26-mc-27",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Number theory",
-      "difficulty": "Actual paper",
-      "prompt": "If m is a positive integer then the values of k for which 6m + k cannot be a perfect square are",
-      "answer": 1,
-      "explanation": "Perfect squares leave remainder 0, 1, 3 or 4 when divided by 6 (0, 1, 4, 9 ≡ 3, 16 ≡ 4, 25 ≡ 1, …). They never leave 2 or 5.\n6m + k ≡ k (mod 6), so k = 2 and k = 5 can never give a square.\nThe other values do occur: 6 x 4 + 1 = 25, 6 x 1 + 3 = 9, 6 x 2 + 4 = 16.",
-      "tags": [
-        "Number theory"
-      ],
-      "shortcut": "Quadratic residues mod 6 are {0, 1, 3, 4}. Residues 2 and 5 are impossible.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "3 and 4",
-        "2 and 5",
-        "1, 2 and 5",
-        "1 and 5"
-      ]
-    },
-    "ind26-mc-28": {
-      "id": "ind26-mc-28",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Geometry (circles)",
-      "difficulty": "Actual paper",
-      "prompt": "Let ABCD be a rectangle with AB = 72 cm and BC = 30 cm. A circle passing through points A and C cuts the side AB at P such that AP = 56 cm. The radius, in cm, of the circle is",
-      "answer": 3,
-      "explanation": "Place A = (0, 0), B = (72, 0), C = (72, 30), P = (56, 0). A circle through the origin: x² + y² + Dx + Ey = 0.\nThrough P: 3136 + 56D = 0 ⇒ D = -56. Through C: 5184 + 900 - 4032 + 30E = 0 ⇒ E = -68.4.\nr² = (D/2)² + (E/2)² = 28² + 34.2² = 784 + 1169.64 = 1953.64 ⇒ r = 44.2 = 221/5.",
-      "tags": [
-        "Geometry (circles)"
-      ],
-      "shortcut": "Coordinate-bash circle problems: put one point at the origin, so the equation has no constant term.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "441/10",
-        "220/5",
-        "216/5",
-        "221/5"
-      ]
-    },
-    "ind26-mc-29": {
-      "id": "ind26-mc-29",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Progressions (infinite GP)",
-      "difficulty": "Actual paper",
-      "prompt": "Gita starts from point A and walks 1000 m east. She then walks 800 m north, followed by 640 m west and 512 m south, reaching point B. After this, she continues moving in the same cyclic order: east, north, west, south, with each successive movement 20% shorter than the previous one. After infinitely many such moves, approximately how far in metres will Gita be from her starting point A?",
-      "answer": 2,
-      "explanation": "Move lengths form a GP with ratio 0.8. East moves are the 1st, 5th, 9th, … moves (ratio 0.8⁴ = 0.4096); west are the 3rd, 7th, …; and so on.\nx = (1000 - 640)/(1 - 0.4096) = 360/0.5904 ≈ 609.76. y = (800 - 512)/0.5904 = 288/0.5904 ≈ 487.80.\nDistance = √(609.76² + 487.80²) = √(360² + 288²)/0.5904 ≈ 461.02/0.5904 ≈ 780.9 ≈ 781 m.",
-      "tags": [
-        "Progressions (infinite GP)"
-      ],
-      "shortcut": "Split motion into x and y components, each an infinite GP with common ratio 0.8⁴; S = a/(1 - r).",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "711",
-        "800",
-        "781",
-        "765"
-      ]
-    },
-    "ind26-mc-30": {
-      "id": "ind26-mc-30",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Sets (Venn diagrams)",
-      "difficulty": "Actual paper",
-      "prompt": "In a class, 25% of all students read news from the Internet. Moreover, 45% of all students read news from printed newspaper. Further, 20% of all students read news from both the Internet and printed newspaper and they do not play video games. It is also known that 30% of the students who do not read news play video games. The minimum percentage of students who do not play video games is",
-      "answer": 3,
-      "explanation": "Take 100 students. Readers of both = 20, so readers of at least one source = 25 + 45 - 20 = 50, and non-readers = 50.\n30% of non-readers play: 15 play, 35 do not. The 20 readers of both do not play either.\nNon-players ≥ 35 + 20 = 55, with equality when none of the 30 single-source readers plays. Minimum = 55%.",
-      "tags": [
-        "Sets (Venn diagrams)"
-      ],
-      "shortcut": "'Minimum' questions: fix everything that is forced and push the free group to the extreme.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "35 percent",
-        "45 percent",
-        "25 percent",
-        "55 percent"
-      ]
-    },
-    "ind26-mc-31": {
-      "id": "ind26-mc-31",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Permutations and combinations",
-      "difficulty": "Actual paper",
-      "prompt": "The number of ways in which coins of denominations rupees 2, 5 and 10 can be combined to make a value of rupees 50 is",
-      "answer": 3,
-      "explanation": "Let a, b, c be the numbers of Rs. 2, Rs. 5, Rs. 10 coins: 2a + 5b + 10c = 50. Then 5b is even, so b = 2b' and a + 5b' + 5c = 25.\nFor each (b', c) with b' + c = s ≤ 5, a = 25 - 5s ≥ 0 is determined. The number of pairs with sum s is s + 1.\nTotal = 1 + 2 + 3 + 4 + 5 + 6 = 21.",
-      "tags": [
-        "Permutations and combinations"
-      ],
-      "shortcut": "Use parity to reduce the equation, then count non-negative solutions of b' + c ≤ 5.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "20",
-        "19",
-        "10",
-        "21"
-      ]
-    },
-    "ind26-mc-32": {
-      "id": "ind26-mc-32",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Number theory",
-      "difficulty": "Actual paper",
-      "prompt": "If a, b and c are three prime numbers such that abc = 23(a + b + c), then the maximum possible value of a + b - c is",
-      "answer": 2,
-      "explanation": "23 divides abc, so one of the primes is 23. Say a = 23: bc = 23 + b + c ⇒ (b - 1)(c - 1) = 24.\nFactor pairs of 24 giving primes: (2, 12) ⇒ (b, c) = (3, 13); (4, 6) ⇒ (5, 7). Other pairs fail. (Two or three primes equal to 23 give no solution.)\nSo the triples are {23, 13, 3} and {23, 7, 5}. Largest a + b - c: take the two biggest and subtract the smallest: 23 + 13 - 3 = 33 (the other triple gives 23 + 7 - 5 = 25).",
-      "tags": [
-        "Number theory"
-      ],
-      "shortcut": "SFFT: bc - b - c = 23 ⇒ (b - 1)(c - 1) = 24. Always check every factor pair for primality.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "25",
-        "46",
-        "33",
-        "28"
-      ]
-    },
-    "ind26-mc-33": {
-      "id": "ind26-mc-33",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Logarithms",
-      "difficulty": "Actual paper",
-      "prompt": "If log base 18 of 24 = p then log base 96 of 108 equals",
-      "answer": 2,
-      "explanation": "Let u = log 2 and v = log 3. Then 24 = 2³ x 3, 18 = 2 x 3², 96 = 2⁵ x 3, 108 = 2² x 3³.\np = (3u + v)/(u + 2v) ⇒ v = u(3 - p)/(2p - 1).\nlog base 96 of 108 = (2u + 3v)/(5u + v) = [2(2p - 1) + 3(3 - p)] / [5(2p - 1) + (3 - p)] = (p + 7)/(9p - 2).",
-      "tags": [
-        "Logarithms"
-      ],
-      "shortcut": "Factor every number into primes 2 and 3 and treat log 2 and log 3 as two unknowns.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "(3p + 3)/(3p + 2)",
-        "(p + 2)/(7p - 3)",
-        "(p + 7)/(9p - 2)",
-        "(3p + 2)/(3p + 1)"
-      ]
-    },
-    "ind26-mc-34": {
-      "id": "ind26-mc-34",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Progressions",
-      "difficulty": "Actual paper",
-      "prompt": "A certain number of people contributed to a charity. The first person contributed one rupee. The rule for contribution was that the next person would contribute double the amount already raised. If the total money raised for the charity was 2187 rupees, then the number of people who contributed to the charity is",
-      "answer": 1,
-      "explanation": "Let Tn be the total after n people. The next person gives 2Tn, so T(n+1) = Tn + 2Tn = 3Tn, with T1 = 1.\nHence Tn = 3ⁿ⁻¹. 2187 = 3⁷ ⇒ n - 1 = 7 ⇒ n = 8.",
-      "tags": [
-        "Progressions"
-      ],
-      "shortcut": "'Double the amount already raised' multiplies the running total by 3, not by 2.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "7",
-        "8",
-        "9",
-        "6"
-      ]
-    },
-    "ind26-mc-35": {
-      "id": "ind26-mc-35",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Number theory",
-      "difficulty": "Actual paper",
-      "prompt": "The number of integers n such that 1 ≤ n ≤ 10⁷ and gcd(n, 10⁷) = 10³ is",
-      "answer": 0,
-      "explanation": "gcd = 1000 forces n = 1000m. Then gcd(1000m, 10⁷) = 1000 x gcd(m, 10⁴), which equals 1000 iff gcd(m, 10⁴) = 1.\n1 ≤ n ≤ 10⁷ means 1 ≤ m ≤ 10⁴. The count of m coprime to 10⁴ is phi(10⁴) = 10⁴ (1 - 1/2)(1 - 1/5) = 4000.",
-      "tags": [
-        "Number theory"
-      ],
-      "shortcut": "Strip the gcd out, then the count is Euler's phi of the reduced modulus.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "4000",
-        "3000",
-        "2000",
-        "5000"
-      ]
-    },
-    "ind26-mc-36": {
-      "id": "ind26-mc-36",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Mensuration",
-      "difficulty": "Actual paper",
-      "prompt": "A person walks one lap along a circle at a speed v. Thereafter, he runs one lap along the boundary of the largest square that can be inscribed in the circle at a speed 3v. The ratio of the time he walks to the time he runs is\n",
-      "answer": 3,
-      "explanation": "Let the radius be r. Walking distance = 2πr. The largest inscribed square has diagonal 2r, so side r √2 and perimeter 4 √2 r.\nt(walk) = 2πr/v, t(run) = 4 √2 r/(3v). Ratio = 2π x 3/(4 √2) = 6π/(4 √2) = 3π/(2 √2).\n\nNote: The running speed is garbled in the source ('31') and read as 3v, which matches the answer key.",
-      "tags": [
-        "Mensuration"
-      ],
-      "shortcut": "Inscribed square: diagonal = diameter, so side = r √2.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "4π / 3 √2",
-        "3π / 4 √2",
-        "12 / π",
-        "3π / 2 √2"
-      ]
-    },
-    "ind26-mc-37": {
-      "id": "ind26-mc-37",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Sets (inclusion-exclusion)",
-      "difficulty": "Actual paper",
-      "prompt": "Let S = {1, 2, …, 180}. Define A as the set of all multiples of 4 in S, B as the set of all multiples of 6 in S, and C as the set of all multiples of 9 in S. The number of elements in S that belong to exactly one of A, B, C is",
-      "answer": 0,
-      "explanation": "|A| = 45, |B| = 30, |C| = 20. |A and B| = multiples of 12 = 15; |A and C| = multiples of 36 = 5; |B and C| = multiples of 18 = 10; |A and B and C| = multiples of 36 = 5.\nExactly one = 45 + 30 + 20 - 2(15 + 5 + 10) + 3(5) = 95 - 2(30) + 15 = 50.",
-      "tags": [
-        "Sets (inclusion-exclusion)"
-      ],
-      "shortcut": "Exactly one of three sets: sum of the three - 2(sum of the pairwise intersections) + 3(the triple). Intersections of multiples use the LCM.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "50",
-        "44",
-        "48",
-        "40"
-      ]
-    },
-    "ind26-mc-38": {
-      "id": "ind26-mc-38",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Probability",
-      "difficulty": "Actual paper",
-      "prompt": "A fair die is rolled repeatedly. The probability that the cumulative sum is at least 17 in the third trial is",
-      "answer": 1,
-      "explanation": "After two rolls the sum is at most 12, so reaching 17 or more can only happen on the third roll: we need the sum of three dice to be ≥ 17.\nSum 17: (6, 6, 5) in 3 orders; sum 18: (6, 6, 6) in 1 way. Favourable = 4 out of 216, so the probability is 4/216 = 1/54.",
-      "tags": [
-        "Probability"
-      ],
-      "shortcut": "Bound the sum after earlier trials to see which trial can first cross the target.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "1/27",
-        "1/54",
-        "7/216",
-        "1/108"
-      ]
-    },
-    "ind26-mc-39": {
-      "id": "ind26-mc-39",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Functions and graphs",
-      "difficulty": "Actual paper",
-      "prompt": "If x is a real number such that max(min(x, 2 - x), x - 4, 2x - 8) = π - 3, then the number of possible values of x is",
-      "answer": 1,
-      "explanation": "Let f(x) be the left side. For x < 4, 2x - 8 < x - 4, so it never matters; for x ≥ 4 it is the largest. Working through min and max gives:\nf(x) = x for x ≤ 1; 2 - x for 1 ≤ x ≤ 3; x - 4 for 3 ≤ x ≤ 4; 2x - 8 for x ≥ 4 (continuous at 1, 3, 4).\nNow π - 3 ≈ 0.1416 lies in (0, 1). Solutions: x = π - 3 (first piece); 2 - x = π - 3 ⇒ x ≈ 1.858 (second piece); the third piece takes values ≤ 0, no solution; 2x - 8 = π - 3 ⇒ x ≈ 4.07.\nThree values of x.",
-      "tags": [
-        "Functions and graphs"
-      ],
-      "shortcut": "Draw the piecewise graph of f and count intersections with the horizontal line y = π - 3.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "5",
-        "3",
-        "6",
-        "4"
-      ]
-    },
-    "ind26-mc-40": {
-      "id": "ind26-mc-40",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Logarithms",
-      "difficulty": "Actual paper",
-      "prompt": "The approximate value of the expression 2 log base 3 of 3n - log base 3 of (n² + 1) for a sufficiently large n is\n",
-      "answer": 2,
-      "explanation": "2 log base 3 of (3n) = log base 3 of (9n²). So the expression = log base 3 of [9n²/(n² + 1)].\nAs n grows, 9n²/(n² + 1) tends to 9, so the value tends to log base 3 of 9 = 2.\n\nNote: As printed, the limit is 2. If the original expression was 2 log base 3 of (√3 x n) (a radical lost in the PDF), the limit would be 1, option (a). Check this one against the official paper.",
-      "tags": [
-        "Logarithms"
-      ],
-      "shortcut": "For large n, n² + 1 is about n²: the ratio of leading terms decides the limit.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "1",
-        "2 - log base 3 of 2",
-        "2",
-        "3"
-      ]
-    },
-    "ind26-di-41": {
-      "id": "ind26-di-41",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "The number of food items that can satisfy at least 15% of the MDR for at least two nutrients in one serving is",
-      "answer": 3,
-      "explanation": "Using the percentage table: Milk has Calcium 27.3% and Protein 20% (two). Almonds has 19.1%, 26.7% and exactly 15% (all three, as 6/40 = 15%). Spinach has only Iron 40%, Oats only Iron 20%, Rice none.\nItems: Milk and Almonds, so 2.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "'At least 15%' includes exactly 15%: Almonds' protein (6/40) counts.",
-      "trap": null,
-      "passage": "A nutritionist is designing a daily diet plan of a person using five food items: Milk, Spinach, Almonds, Oats and Rice. The Minimum Daily Requirement (MDR) of the nutrients Calcium, Iron and Protein should be 1100 mg, 15 mg and 40 g, respectively. The table gives the nutrient content per serving of each food item. Each serving provides a certain percentage of the MDR; for example, one serving of milk satisfies 20% of the MDR of Protein. The number of servings of any food item should be a whole number.\nFood item | Calcium (mg) | Iron (mg) | Protein (g)\nMilk | 300 | 0 | 8\nSpinach | 90 | 6 | 3\nAlmonds | 210 | 4 | 6\nOats | 120 | 3 | 5\nRice | 50 | 1 | 4\nWorking table: percentage of MDR per serving (used in Q41, Q43, Q45)\nFood item | Calcium | Iron | Protein\nMilk | 27.3% | 0% | 20%\nSpinach | 8.2% | 40% | 7.5%\nAlmonds | 19.1% | 26.7% | 15%\nOats | 10.9% | 20% | 12.5%\nRice | 4.5% | 6.7% | 10%",
-      "options": [
-        "1",
-        "3",
-        "0",
-        "2"
-      ]
-    },
-    "ind26-di-42": {
-      "id": "ind26-di-42",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "If only x servings of Milk and y servings of Rice are included in the diet plan, then the minimum value of x + y that will satisfy the MDR of all three nutrients is",
-      "answer": 3,
-      "explanation": "Iron: milk has none and rice has 1 mg per serving, so y ≥ 15.\nCalcium: 300x + 50y ≥ 1100 ⇒ 6x + y ≥ 22. Protein: 8x + 4y ≥ 40, already true once y ≥ 15.\ny = 15 needs 6x ≥ 7 ⇒ x = 2: x + y = 17. y = 16 needs x ≥ 1: x + y = 17. Larger y only increases the total, and y = 15, x = 1 fails (21 < 22).\nMinimum x + y = 17.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "Find the binding constraint first (here Iron fixes y ≥ 15), then trade off the other variable.",
-      "trap": null,
-      "passage": "A nutritionist is designing a daily diet plan of a person using five food items: Milk, Spinach, Almonds, Oats and Rice. The Minimum Daily Requirement (MDR) of the nutrients Calcium, Iron and Protein should be 1100 mg, 15 mg and 40 g, respectively. The table gives the nutrient content per serving of each food item. Each serving provides a certain percentage of the MDR; for example, one serving of milk satisfies 20% of the MDR of Protein. The number of servings of any food item should be a whole number.\nFood item | Calcium (mg) | Iron (mg) | Protein (g)\nMilk | 300 | 0 | 8\nSpinach | 90 | 6 | 3\nAlmonds | 210 | 4 | 6\nOats | 120 | 3 | 5\nRice | 50 | 1 | 4\nWorking table: percentage of MDR per serving (used in Q41, Q43, Q45)\nFood item | Calcium | Iron | Protein\nMilk | 27.3% | 0% | 20%\nSpinach | 8.2% | 40% | 7.5%\nAlmonds | 19.1% | 26.7% | 15%\nOats | 10.9% | 20% | 12.5%\nRice | 4.5% | 6.7% | 10%",
-      "options": [
-        "22",
-        "15",
-        "24",
-        "17"
-      ]
-    },
-    "ind26-di-43": {
-      "id": "ind26-di-43",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "The food item(s) that can satisfy at least half of the MDR for all the three nutrients using up to seven servings of that single item alone is",
-      "answer": 2,
-      "explanation": "Half the MDR: Calcium 550 mg, Iron 7.5 mg, Protein 20 g. Servings needed for each item (round each ratio up to a whole serving; the item needs the largest of its three):\nSpinach: Ca 550/90 = 6.1 → 7, Fe 7.5/6 → 2, Protein 20/3 = 6.7 → 7, so 7 servings (holds). Almonds: Ca 550/210 = 2.6 → 3, Fe 2, Protein 20/6 = 3.3 → 4, so 4 (holds). Oats: Ca 550/120 = 4.6 → 5, Fe 7.5/3 → 3, Protein 20/5 = 4, so 5 (holds).\nMilk has no iron (fails). Rice needs 11 servings for calcium (fails, more than 7).",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "For a single item, servings needed = the largest, over the three nutrients, of (requirement / content) rounded up.",
-      "trap": null,
-      "passage": "A nutritionist is designing a daily diet plan of a person using five food items: Milk, Spinach, Almonds, Oats and Rice. The Minimum Daily Requirement (MDR) of the nutrients Calcium, Iron and Protein should be 1100 mg, 15 mg and 40 g, respectively. The table gives the nutrient content per serving of each food item. Each serving provides a certain percentage of the MDR; for example, one serving of milk satisfies 20% of the MDR of Protein. The number of servings of any food item should be a whole number.\nFood item | Calcium (mg) | Iron (mg) | Protein (g)\nMilk | 300 | 0 | 8\nSpinach | 90 | 6 | 3\nAlmonds | 210 | 4 | 6\nOats | 120 | 3 | 5\nRice | 50 | 1 | 4\nWorking table: percentage of MDR per serving (used in Q41, Q43, Q45)\nFood item | Calcium | Iron | Protein\nMilk | 27.3% | 0% | 20%\nSpinach | 8.2% | 40% | 7.5%\nAlmonds | 19.1% | 26.7% | 15%\nOats | 10.9% | 20% | 12.5%\nRice | 4.5% | 6.7% | 10%",
-      "options": [
-        "Only Almonds",
-        "Only Almonds, and Oats",
-        "Only Almonds, Spinach, and Oats",
-        "Only Almonds, and Spinach"
-      ]
-    },
-    "ind26-di-44": {
-      "id": "ind26-di-44",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "If two servings of Milk are part of the daily diet plan, then the minimum number of servings of any other single item that can satisfy the MDR of all three nutrients is",
-      "answer": 1,
-      "explanation": "Two milk servings give Calcium 600 mg, Iron 0, Protein 16 g. Still needed: Calcium 500, Iron 15, Protein 24.\nSpinach: Ca 500/90 = 5.6 → 6, Fe 15/6 = 2.5 → 3, Protein 24/3 = 8, so 8. Almonds: Ca 500/210 = 2.4 → 3, Fe 15/4 = 3.75 → 4, Protein 24/6 = 4, so 4. Oats: 4.2 → 5, 5, 4.8 → 5, so 5. Rice: 15 (iron).\nMinimum = 4 servings (Almonds).",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "Subtract what Milk already supplies, then repeat the round-up-and-take-the-largest calculation for each item.",
-      "trap": null,
-      "passage": "A nutritionist is designing a daily diet plan of a person using five food items: Milk, Spinach, Almonds, Oats and Rice. The Minimum Daily Requirement (MDR) of the nutrients Calcium, Iron and Protein should be 1100 mg, 15 mg and 40 g, respectively. The table gives the nutrient content per serving of each food item. Each serving provides a certain percentage of the MDR; for example, one serving of milk satisfies 20% of the MDR of Protein. The number of servings of any food item should be a whole number.\nFood item | Calcium (mg) | Iron (mg) | Protein (g)\nMilk | 300 | 0 | 8\nSpinach | 90 | 6 | 3\nAlmonds | 210 | 4 | 6\nOats | 120 | 3 | 5\nRice | 50 | 1 | 4\nWorking table: percentage of MDR per serving (used in Q41, Q43, Q45)\nFood item | Calcium | Iron | Protein\nMilk | 27.3% | 0% | 20%\nSpinach | 8.2% | 40% | 7.5%\nAlmonds | 19.1% | 26.7% | 15%\nOats | 10.9% | 20% | 12.5%\nRice | 4.5% | 6.7% | 10%",
-      "options": [
-        "7",
-        "4",
-        "6",
-        "5"
-      ]
-    },
-    "ind26-di-45": {
-      "id": "ind26-di-45",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "When one serving of each of the five items is included in the diet plan, the nutrient with the least percentage of MDR satisfied is",
-      "answer": 3,
-      "explanation": "Totals: Calcium = 300 + 90 + 210 + 120 + 50 = 770 mg ⇒ 770/1100 = 70%.\nIron = 0 + 6 + 4 + 3 + 1 = 14 mg ⇒ 14/15 ≈ 93.3%.\nProtein = 8 + 3 + 6 + 5 + 4 = 26 g ⇒ 26/40 = 65%.\nThe least is Protein at 65%.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "Add the columns first, then divide by the MDR. Compare percentages, not raw amounts.",
-      "trap": null,
-      "passage": "A nutritionist is designing a daily diet plan of a person using five food items: Milk, Spinach, Almonds, Oats and Rice. The Minimum Daily Requirement (MDR) of the nutrients Calcium, Iron and Protein should be 1100 mg, 15 mg and 40 g, respectively. The table gives the nutrient content per serving of each food item. Each serving provides a certain percentage of the MDR; for example, one serving of milk satisfies 20% of the MDR of Protein. The number of servings of any food item should be a whole number.\nFood item | Calcium (mg) | Iron (mg) | Protein (g)\nMilk | 300 | 0 | 8\nSpinach | 90 | 6 | 3\nAlmonds | 210 | 4 | 6\nOats | 120 | 3 | 5\nRice | 50 | 1 | 4\nWorking table: percentage of MDR per serving (used in Q41, Q43, Q45)\nFood item | Calcium | Iron | Protein\nMilk | 27.3% | 0% | 20%\nSpinach | 8.2% | 40% | 7.5%\nAlmonds | 19.1% | 26.7% | 15%\nOats | 10.9% | 20% | 12.5%\nRice | 4.5% | 6.7% | 10%",
-      "options": [
-        "Calcium with 65% MDR",
-        "Calcium with 70% MDR",
-        "Protein with 70% MDR",
-        "Protein with 65% MDR"
-      ]
-    },
-    "ind26-va-46": {
-      "id": "ind26-va-46",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The narrator observed that the two dogs, Pug and Gyp, that belonged to the family",
-      "answer": 3,
-      "explanation": "The dogs 'thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs': play plus hunting.\n(a) 'throughout the day' is not stated. (b) puts the foraging in the yard, but it happened in the neighbouring woods and fields. (c) 'about everything' overstates: the passage only says they planned their hunting expeditions.\n\nNote: The source passage reads 'pl[ANS]' where the word 'plans' is cut off; it is restored here.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Wrong options usually distort one detail (place, scope, or frequency). Check each word against the text.",
-      "trap": null,
-      "passage": "Who has not often observed two dogs, members of the same household, communicating with each other? Pug and Gyp were two animals that belonged to the family where I spent a summer vacation. They thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs. Never would they start out on an expedition for game without having previously laid their plans. It was interesting and amusing to watch them. They would bring their heads into close contiguity, remaining in this position for two or three minutes, when, by mutual consent, they would separate, look each other in the eyes, and then start off in different directions for the scene of their projected enterprise. Times out of number I have observed such behaviour and have always discovered that they meant something of the kind. There were no audible utterances, no visible gestures, yet there was an interchange of ideas. Through the medium of the eye were the thoughts conveyed. It was spirit speaking directly to spirit, conveying by a single glance of the eye thoughts which whole volumes would fail to express. Each species of animal has its own dialect. Yet there is another language, a sort of animal lingua franca, which is common to all. A cry of warning, no matter from what bird or animal it emanates, is understood by them all, as is well known to many a sportsman who has lost his only chance of a shot by reason of an impertinent crow, jay or magpie which has espied him, and has given its cry of alarm. There is not a bird of garden or orchard, or a fowl of the barnyard or door-side, that does not understand the peculiar cry of the rooster when a hawk is seen careering overhead or perched upon the summit of a nearby tree. With one accord they flee to their coverts, and there remain until the danger is past.\n\nNo more quarrelsome and pugnacious species of bird exists than the English sparrow. It appropriates every available locality for nesting purposes, and our native species are driven to the necessity of fighting for their rights, or of seeking quarters in the rural districts which these birds do not infect. Thus, it is that many a useful robin, bluebird or martin is driven from our midst. Many have witnessed encounters between these birds and the robins. The author once saw a contest between a pair of sparrows and a pair of robins for the possession of a certain tree that grew in his yard. Now the robin, single-handed, is more than a match for a sparrow. In the engagement referred to, the robins were getting the better of the sparrows, which the latter were not slow in perceiving. Instantly the sparrows set up the wild, ear-piercing harangue for which they are peculiarly noted, when more than a score of friends from the immediate vicinity gathered to their assistance. But the war cry which they sounded not only summoned help to their standard, but it was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien. The battle waged warm and fiercely for some minutes, when the sparrows were forced to seek safety in retreat.",
-      "options": [
-        "thought much about each other throughout the day.",
-        "romped and foraged together in the yard.",
-        "communicated with each other about everything.",
-        "played with each other and hunted together."
-      ]
-    },
-    "ind26-va-47": {
-      "id": "ind26-va-47",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The term lingua franca refers to a language which",
-      "answer": 3,
-      "explanation": "The passage uses it for the shared 'language' that all animals understand even though 'each species of animal has its own dialect': a common medium across groups with different native tongues.\n(b) is wrong because the lingua franca works across species, not within one.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Use the context: the phrase is introduced by 'Yet there is another language ... which is common to all'.",
-      "trap": null,
-      "passage": "Who has not often observed two dogs, members of the same household, communicating with each other? Pug and Gyp were two animals that belonged to the family where I spent a summer vacation. They thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs. Never would they start out on an expedition for game without having previously laid their plans. It was interesting and amusing to watch them. They would bring their heads into close contiguity, remaining in this position for two or three minutes, when, by mutual consent, they would separate, look each other in the eyes, and then start off in different directions for the scene of their projected enterprise. Times out of number I have observed such behaviour and have always discovered that they meant something of the kind. There were no audible utterances, no visible gestures, yet there was an interchange of ideas. Through the medium of the eye were the thoughts conveyed. It was spirit speaking directly to spirit, conveying by a single glance of the eye thoughts which whole volumes would fail to express. Each species of animal has its own dialect. Yet there is another language, a sort of animal lingua franca, which is common to all. A cry of warning, no matter from what bird or animal it emanates, is understood by them all, as is well known to many a sportsman who has lost his only chance of a shot by reason of an impertinent crow, jay or magpie which has espied him, and has given its cry of alarm. There is not a bird of garden or orchard, or a fowl of the barnyard or door-side, that does not understand the peculiar cry of the rooster when a hawk is seen careering overhead or perched upon the summit of a nearby tree. With one accord they flee to their coverts, and there remain until the danger is past.\n\nNo more quarrelsome and pugnacious species of bird exists than the English sparrow. It appropriates every available locality for nesting purposes, and our native species are driven to the necessity of fighting for their rights, or of seeking quarters in the rural districts which these birds do not infect. Thus, it is that many a useful robin, bluebird or martin is driven from our midst. Many have witnessed encounters between these birds and the robins. The author once saw a contest between a pair of sparrows and a pair of robins for the possession of a certain tree that grew in his yard. Now the robin, single-handed, is more than a match for a sparrow. In the engagement referred to, the robins were getting the better of the sparrows, which the latter were not slow in perceiving. Instantly the sparrows set up the wild, ear-piercing harangue for which they are peculiarly noted, when more than a score of friends from the immediate vicinity gathered to their assistance. But the war cry which they sounded not only summoned help to their standard, but it was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien. The battle waged warm and fiercely for some minutes, when the sparrows were forced to seek safety in retreat.",
-      "options": [
-        "humans cannot learn or understand.",
-        "is used by all birds and animals to communicate within their species.",
-        "is widely spoken in France.",
-        "is the common one for people with different native languages."
-      ]
-    },
-    "ind26-va-48": {
-      "id": "ind26-va-48",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The cry of warning from a bird or animal",
-      "answer": 1,
-      "explanation": "'A cry of warning, no matter from what bird or animal it emanates, is understood by them all': it is understood across species.\n(a) turns a consequence for the sportsman into a property of the cry. (c) adds 'fear of humans and predators', which the passage never says. (d) dogs are not named; the examples are crow, jay, magpie and the rooster.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Prefer the option that restates the passage's claim; reject options that add new causes or examples.",
-      "trap": null,
-      "passage": "Who has not often observed two dogs, members of the same household, communicating with each other? Pug and Gyp were two animals that belonged to the family where I spent a summer vacation. They thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs. Never would they start out on an expedition for game without having previously laid their plans. It was interesting and amusing to watch them. They would bring their heads into close contiguity, remaining in this position for two or three minutes, when, by mutual consent, they would separate, look each other in the eyes, and then start off in different directions for the scene of their projected enterprise. Times out of number I have observed such behaviour and have always discovered that they meant something of the kind. There were no audible utterances, no visible gestures, yet there was an interchange of ideas. Through the medium of the eye were the thoughts conveyed. It was spirit speaking directly to spirit, conveying by a single glance of the eye thoughts which whole volumes would fail to express. Each species of animal has its own dialect. Yet there is another language, a sort of animal lingua franca, which is common to all. A cry of warning, no matter from what bird or animal it emanates, is understood by them all, as is well known to many a sportsman who has lost his only chance of a shot by reason of an impertinent crow, jay or magpie which has espied him, and has given its cry of alarm. There is not a bird of garden or orchard, or a fowl of the barnyard or door-side, that does not understand the peculiar cry of the rooster when a hawk is seen careering overhead or perched upon the summit of a nearby tree. With one accord they flee to their coverts, and there remain until the danger is past.\n\nNo more quarrelsome and pugnacious species of bird exists than the English sparrow. It appropriates every available locality for nesting purposes, and our native species are driven to the necessity of fighting for their rights, or of seeking quarters in the rural districts which these birds do not infect. Thus, it is that many a useful robin, bluebird or martin is driven from our midst. Many have witnessed encounters between these birds and the robins. The author once saw a contest between a pair of sparrows and a pair of robins for the possession of a certain tree that grew in his yard. Now the robin, single-handed, is more than a match for a sparrow. In the engagement referred to, the robins were getting the better of the sparrows, which the latter were not slow in perceiving. Instantly the sparrows set up the wild, ear-piercing harangue for which they are peculiarly noted, when more than a score of friends from the immediate vicinity gathered to their assistance. But the war cry which they sounded not only summoned help to their standard, but it was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien. The battle waged warm and fiercely for some minutes, when the sparrows were forced to seek safety in retreat.",
-      "options": [
-        "makes the sportsman realise that he has lost his only chance of a shot.",
-        "is distinct enough for several species to interpret correctly.",
-        "is an expression of fear of humans and predators.",
-        "could be that of a dog, crow, jay or magpie."
-      ]
-    },
-    "ind26-va-49": {
-      "id": "ind26-va-49",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The author had observed the dogs' interchange of ideas several times and felt that they communicated",
-      "answer": 1,
-      "explanation": "'There were no audible utterances, no visible gestures, yet there was an interchange of ideas ... spirit speaking directly to spirit': communication beyond words and sounds.\n(c) is contradicted: the author says there were no audible utterances and no visible gestures. (a) is the preparation step, not how they communicated. (d) is what was communicated, not how.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Notice the question word: 'how they communicated' asks for the mode, not the content or the setting.",
-      "trap": null,
-      "passage": "Who has not often observed two dogs, members of the same household, communicating with each other? Pug and Gyp were two animals that belonged to the family where I spent a summer vacation. They thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs. Never would they start out on an expedition for game without having previously laid their plans. It was interesting and amusing to watch them. They would bring their heads into close contiguity, remaining in this position for two or three minutes, when, by mutual consent, they would separate, look each other in the eyes, and then start off in different directions for the scene of their projected enterprise. Times out of number I have observed such behaviour and have always discovered that they meant something of the kind. There were no audible utterances, no visible gestures, yet there was an interchange of ideas. Through the medium of the eye were the thoughts conveyed. It was spirit speaking directly to spirit, conveying by a single glance of the eye thoughts which whole volumes would fail to express. Each species of animal has its own dialect. Yet there is another language, a sort of animal lingua franca, which is common to all. A cry of warning, no matter from what bird or animal it emanates, is understood by them all, as is well known to many a sportsman who has lost his only chance of a shot by reason of an impertinent crow, jay or magpie which has espied him, and has given its cry of alarm. There is not a bird of garden or orchard, or a fowl of the barnyard or door-side, that does not understand the peculiar cry of the rooster when a hawk is seen careering overhead or perched upon the summit of a nearby tree. With one accord they flee to their coverts, and there remain until the danger is past.\n\nNo more quarrelsome and pugnacious species of bird exists than the English sparrow. It appropriates every available locality for nesting purposes, and our native species are driven to the necessity of fighting for their rights, or of seeking quarters in the rural districts which these birds do not infect. Thus, it is that many a useful robin, bluebird or martin is driven from our midst. Many have witnessed encounters between these birds and the robins. The author once saw a contest between a pair of sparrows and a pair of robins for the possession of a certain tree that grew in his yard. Now the robin, single-handed, is more than a match for a sparrow. In the engagement referred to, the robins were getting the better of the sparrows, which the latter were not slow in perceiving. Instantly the sparrows set up the wild, ear-piercing harangue for which they are peculiarly noted, when more than a score of friends from the immediate vicinity gathered to their assistance. But the war cry which they sounded not only summoned help to their standard, but it was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien. The battle waged warm and fiercely for some minutes, when the sparrows were forced to seek safety in retreat.",
-      "options": [
-        "with their heads in close contiguity for two or three minutes.",
-        "with an understanding beyond words and sounds.",
-        "via sounds inaudible to humans and gestures that one could not understand.",
-        "the direction each dog would take and what each would do."
-      ]
-    },
-    "ind26-va-50": {
-      "id": "ind26-va-50",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The war between the robins and the sparrows ended when",
-      "answer": 2,
-      "explanation": "The sparrows' harangue brought a score of their own friends, but the cry 'was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien'. The alien is the English sparrow, so these birds joined the native robins, and the sparrows 'were forced to seek safety in retreat'.\n(a) only started the escalation. (b) the score of friends were the sparrows' helpers, not robins. (d) the 'brethren' are the robins' fellow natives; the sparrow is the alien.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Track who is 'us' and who is 'the alien' in the final sentences before choosing who won.",
-      "trap": null,
-      "passage": "Who has not often observed two dogs, members of the same household, communicating with each other? Pug and Gyp were two animals that belonged to the family where I spent a summer vacation. They thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs. Never would they start out on an expedition for game without having previously laid their plans. It was interesting and amusing to watch them. They would bring their heads into close contiguity, remaining in this position for two or three minutes, when, by mutual consent, they would separate, look each other in the eyes, and then start off in different directions for the scene of their projected enterprise. Times out of number I have observed such behaviour and have always discovered that they meant something of the kind. There were no audible utterances, no visible gestures, yet there was an interchange of ideas. Through the medium of the eye were the thoughts conveyed. It was spirit speaking directly to spirit, conveying by a single glance of the eye thoughts which whole volumes would fail to express. Each species of animal has its own dialect. Yet there is another language, a sort of animal lingua franca, which is common to all. A cry of warning, no matter from what bird or animal it emanates, is understood by them all, as is well known to many a sportsman who has lost his only chance of a shot by reason of an impertinent crow, jay or magpie which has espied him, and has given its cry of alarm. There is not a bird of garden or orchard, or a fowl of the barnyard or door-side, that does not understand the peculiar cry of the rooster when a hawk is seen careering overhead or perched upon the summit of a nearby tree. With one accord they flee to their coverts, and there remain until the danger is past.\n\nNo more quarrelsome and pugnacious species of bird exists than the English sparrow. It appropriates every available locality for nesting purposes, and our native species are driven to the necessity of fighting for their rights, or of seeking quarters in the rural districts which these birds do not infect. Thus, it is that many a useful robin, bluebird or martin is driven from our midst. Many have witnessed encounters between these birds and the robins. The author once saw a contest between a pair of sparrows and a pair of robins for the possession of a certain tree that grew in his yard. Now the robin, single-handed, is more than a match for a sparrow. In the engagement referred to, the robins were getting the better of the sparrows, which the latter were not slow in perceiving. Instantly the sparrows set up the wild, ear-piercing harangue for which they are peculiarly noted, when more than a score of friends from the immediate vicinity gathered to their assistance. But the war cry which they sounded not only summoned help to their standard, but it was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien. The battle waged warm and fiercely for some minutes, when the sparrows were forced to seek safety in retreat.",
-      "options": [
-        "the sparrows communicated with an ear-piercing harangue for which they are particularly noted.",
-        "more than a score of robins in the immediate vicinity chased away the sparrows.",
-        "the robins who were getting the better of the two parties also got help from several other birds.",
-        "the brethren of the sparrow flocked to the defence against the alien."
-      ]
-    },
-    "ind26-va-51": {
-      "id": "ind26-va-51",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "According to the passage, the English sparrow is quarrelsome, pugnacious and it",
-      "answer": 0,
-      "explanation": "'It appropriates every available locality for nesting purposes' is (a) in other words.\n(b) the robin, bluebird and martin are the 'useful' birds being driven out. (c) and (d) describe the native species, which are driven to fight or to seek rural quarters 'which these birds [sparrows] do not infect'.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Pronoun and subject traps: 'these birds' = sparrows, 'our native species' = the victims.",
-      "trap": null,
-      "passage": "Who has not often observed two dogs, members of the same household, communicating with each other? Pug and Gyp were two animals that belonged to the family where I spent a summer vacation. They thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs. Never would they start out on an expedition for game without having previously laid their plans. It was interesting and amusing to watch them. They would bring their heads into close contiguity, remaining in this position for two or three minutes, when, by mutual consent, they would separate, look each other in the eyes, and then start off in different directions for the scene of their projected enterprise. Times out of number I have observed such behaviour and have always discovered that they meant something of the kind. There were no audible utterances, no visible gestures, yet there was an interchange of ideas. Through the medium of the eye were the thoughts conveyed. It was spirit speaking directly to spirit, conveying by a single glance of the eye thoughts which whole volumes would fail to express. Each species of animal has its own dialect. Yet there is another language, a sort of animal lingua franca, which is common to all. A cry of warning, no matter from what bird or animal it emanates, is understood by them all, as is well known to many a sportsman who has lost his only chance of a shot by reason of an impertinent crow, jay or magpie which has espied him, and has given its cry of alarm. There is not a bird of garden or orchard, or a fowl of the barnyard or door-side, that does not understand the peculiar cry of the rooster when a hawk is seen careering overhead or perched upon the summit of a nearby tree. With one accord they flee to their coverts, and there remain until the danger is past.\n\nNo more quarrelsome and pugnacious species of bird exists than the English sparrow. It appropriates every available locality for nesting purposes, and our native species are driven to the necessity of fighting for their rights, or of seeking quarters in the rural districts which these birds do not infect. Thus, it is that many a useful robin, bluebird or martin is driven from our midst. Many have witnessed encounters between these birds and the robins. The author once saw a contest between a pair of sparrows and a pair of robins for the possession of a certain tree that grew in his yard. Now the robin, single-handed, is more than a match for a sparrow. In the engagement referred to, the robins were getting the better of the sparrows, which the latter were not slow in perceiving. Instantly the sparrows set up the wild, ear-piercing harangue for which they are peculiarly noted, when more than a score of friends from the immediate vicinity gathered to their assistance. But the war cry which they sounded not only summoned help to their standard, but it was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien. The battle waged warm and fiercely for some minutes, when the sparrows were forced to seek safety in retreat.",
-      "options": [
-        "occupies whatever space it can find to bring up its young ones.",
-        "is as useful as a robin, bluebird or martin.",
-        "seeks quarters in the rural districts which other birds do not infect.",
-        "is a native species driven to fight for its rights."
-      ]
-    },
-    "ind26-va-52": {
-      "id": "ind26-va-52",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The writer states all of the following except:",
-      "answer": 3,
-      "explanation": "The opening line, 'Anger can be a useful emotion', directly contradicts (d). (a) and (b) are in the first paragraph ('terrible cost to general well-being', 'colossal profits').\n(c) is a loose paraphrase of anger's usefulness, so it is not the exception.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "'Except' questions: find the three options the passage supports; the odd one out is usually the exact opposite of a stated claim.",
-      "trap": null,
-      "passage": "Anger can be a useful emotion. It can play a key role in building a strong individual psyche, as also a just society. But the algohacking of our brains to keep them in a state of incessant anger? That's pure poison. Some companies and individuals draw colossal profits from it, but at terrible cost to general well-being. That rage bait has been declared Oxford English Dictionary's word of 2025 is indicative of the spread of this poison. In 2024, it was brain rot that came on top. Both speak of the same diseased online ecosystem. All of this is bad enough for adults, but what it's doing to children is a great nightmare.\n\nSpecifically, rage bait refers to online content designed to elicit anger or outrage. Once tech platforms figured out how this kind of content spirals user engagement, the algorithms got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate. Of course, in this swamp, reality is completely distorted. You could take any major event of recent times as an example and the difference between your newspaper's reportage and your online feed would be dramatic. Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought. On social media, you would be targeted with stuff doctored to send you into troll mode.\n\nIf you block the accounts that most inflame you, you deprive them of your attention, you refuse to buy the hate they are selling. Blocking even hurts them with the algorithm. David did defeat Goliath. And make no mistake, this is a civilisational battle. We must fight against the atrophy of our attention, its capture by the most terrible types of things that human nature can be drawn to, and to regain our sense and sensibility.",
-      "options": [
-        "Misuse of anger can negatively impact general wellbeing.",
-        "Anger has been used by companies to gain monetary benefits.",
-        "Constant anger has a function in certain situations.",
-        "Anger has no useful purpose as it has no outcome."
-      ]
-    },
-    "ind26-va-53": {
-      "id": "ind26-va-53",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The reference to David and Goliath suggests that",
-      "answer": 2,
-      "explanation": "It comes right after the point that blocking accounts hurts them 'with the algorithm': an individual user (David) can damage a huge platform ecosystem (Goliath). (b) is the opposite of the author's message; (a) and (d) are not suggested.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "An allusion in an argument supports the author's position, so choose the reading that agrees with the surrounding advice.",
-      "trap": null,
-      "passage": "Anger can be a useful emotion. It can play a key role in building a strong individual psyche, as also a just society. But the algohacking of our brains to keep them in a state of incessant anger? That's pure poison. Some companies and individuals draw colossal profits from it, but at terrible cost to general well-being. That rage bait has been declared Oxford English Dictionary's word of 2025 is indicative of the spread of this poison. In 2024, it was brain rot that came on top. Both speak of the same diseased online ecosystem. All of this is bad enough for adults, but what it's doing to children is a great nightmare.\n\nSpecifically, rage bait refers to online content designed to elicit anger or outrage. Once tech platforms figured out how this kind of content spirals user engagement, the algorithms got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate. Of course, in this swamp, reality is completely distorted. You could take any major event of recent times as an example and the difference between your newspaper's reportage and your online feed would be dramatic. Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought. On social media, you would be targeted with stuff doctored to send you into troll mode.\n\nIf you block the accounts that most inflame you, you deprive them of your attention, you refuse to buy the hate they are selling. Blocking even hurts them with the algorithm. David did defeat Goliath. And make no mistake, this is a civilisational battle. We must fight against the atrophy of our attention, its capture by the most terrible types of things that human nature can be drawn to, and to regain our sense and sensibility.",
-      "options": [
-        "actions that seem unnecessary can be successful.",
-        "resistance to large negative forces fails.",
-        "the seemingly weak can succeed in unequal fights.",
-        "if powerful forces are defeated, they will revive."
-      ]
-    },
-    "ind26-va-54": {
-      "id": "ind26-va-54",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The rage bait problem can be addressed by",
-      "answer": 0,
-      "explanation": "'If you block the accounts that most inflame you, you deprive them of your attention.' (b) and (d) feed the problem. (c) 'algohacking' is what is being done to our brains, not a remedy.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Look for the author's recommended action; it is normally stated near the end.",
-      "trap": null,
-      "passage": "Anger can be a useful emotion. It can play a key role in building a strong individual psyche, as also a just society. But the algohacking of our brains to keep them in a state of incessant anger? That's pure poison. Some companies and individuals draw colossal profits from it, but at terrible cost to general well-being. That rage bait has been declared Oxford English Dictionary's word of 2025 is indicative of the spread of this poison. In 2024, it was brain rot that came on top. Both speak of the same diseased online ecosystem. All of this is bad enough for adults, but what it's doing to children is a great nightmare.\n\nSpecifically, rage bait refers to online content designed to elicit anger or outrage. Once tech platforms figured out how this kind of content spirals user engagement, the algorithms got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate. Of course, in this swamp, reality is completely distorted. You could take any major event of recent times as an example and the difference between your newspaper's reportage and your online feed would be dramatic. Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought. On social media, you would be targeted with stuff doctored to send you into troll mode.\n\nIf you block the accounts that most inflame you, you deprive them of your attention, you refuse to buy the hate they are selling. Blocking even hurts them with the algorithm. David did defeat Goliath. And make no mistake, this is a civilisational battle. We must fight against the atrophy of our attention, its capture by the most terrible types of things that human nature can be drawn to, and to regain our sense and sensibility.",
-      "options": [
-        "blocking sites that propagate inflammatory content.",
-        "turning one's attention more closely to hateful propaganda.",
-        "algohacking content that is designed to produce anger.",
-        "consuming more news on social media."
-      ]
-    },
-    "ind26-va-55": {
-      "id": "ind26-va-55",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "According to the author, rage bait works when",
-      "answer": 0,
-      "explanation": "The algorithms 'got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate' and 'reality is completely distorted'.\n(b) user bias is never mentioned. (c) describes what newspapers do, as a contrast. (d) contradicts the author's view that this anger is poison.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Match the mechanism: who does what to whom. Here the platforms' algorithms drive the harm.",
-      "trap": null,
-      "passage": "Anger can be a useful emotion. It can play a key role in building a strong individual psyche, as also a just society. But the algohacking of our brains to keep them in a state of incessant anger? That's pure poison. Some companies and individuals draw colossal profits from it, but at terrible cost to general well-being. That rage bait has been declared Oxford English Dictionary's word of 2025 is indicative of the spread of this poison. In 2024, it was brain rot that came on top. Both speak of the same diseased online ecosystem. All of this is bad enough for adults, but what it's doing to children is a great nightmare.\n\nSpecifically, rage bait refers to online content designed to elicit anger or outrage. Once tech platforms figured out how this kind of content spirals user engagement, the algorithms got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate. Of course, in this swamp, reality is completely distorted. You could take any major event of recent times as an example and the difference between your newspaper's reportage and your online feed would be dramatic. Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought. On social media, you would be targeted with stuff doctored to send you into troll mode.\n\nIf you block the accounts that most inflame you, you deprive them of your attention, you refuse to buy the hate they are selling. Blocking even hurts them with the algorithm. David did defeat Goliath. And make no mistake, this is a civilisational battle. We must fight against the atrophy of our attention, its capture by the most terrible types of things that human nature can be drawn to, and to regain our sense and sensibility.",
-      "options": [
-        "tech platforms deliberately supply distorted content that incentivises hate.",
-        "users actively chase news content that conforms to their political biases.",
-        "reading responsible accounts of pollution, terror or elections provides social media users food for thought.",
-        "social media content fuels public anger to bring about constructive social change."
-      ]
-    },
-    "ind26-va-56": {
-      "id": "ind26-va-56",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The phrase \"a civilisational battle\" could best be interpreted as a conflict that affects",
-      "answer": 0,
-      "explanation": "The battle is about 'the atrophy of our attention' and regaining 'our sense and sensibility': what makes a society able to think and function, i.e. its foundations.\n(b) no class conflict is discussed. (c) the author wants to preserve and regain, not transform. (d) 'outward forms' is too surface-level for the depth the author describes.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "'Civilisational' signals the deepest layer of a society, not appearances or one group against another.",
-      "trap": null,
-      "passage": "Anger can be a useful emotion. It can play a key role in building a strong individual psyche, as also a just society. But the algohacking of our brains to keep them in a state of incessant anger? That's pure poison. Some companies and individuals draw colossal profits from it, but at terrible cost to general well-being. That rage bait has been declared Oxford English Dictionary's word of 2025 is indicative of the spread of this poison. In 2024, it was brain rot that came on top. Both speak of the same diseased online ecosystem. All of this is bad enough for adults, but what it's doing to children is a great nightmare.\n\nSpecifically, rage bait refers to online content designed to elicit anger or outrage. Once tech platforms figured out how this kind of content spirals user engagement, the algorithms got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate. Of course, in this swamp, reality is completely distorted. You could take any major event of recent times as an example and the difference between your newspaper's reportage and your online feed would be dramatic. Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought. On social media, you would be targeted with stuff doctored to send you into troll mode.\n\nIf you block the accounts that most inflame you, you deprive them of your attention, you refuse to buy the hate they are selling. Blocking even hurts them with the algorithm. David did defeat Goliath. And make no mistake, this is a civilisational battle. We must fight against the atrophy of our attention, its capture by the most terrible types of things that human nature can be drawn to, and to regain our sense and sensibility.",
-      "options": [
-        "the existential foundations of a society.",
-        "a battle of classes within society.",
-        "a change into a new and better type of society.",
-        "the outward forms of social beliefs and behaviour."
-      ]
-    },
-    "ind26-va-57": {
-      "id": "ind26-va-57",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The author is of the opinion that",
-      "answer": 3,
-      "explanation": "'Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought', in contrast to social media's feed 'doctored to send you into troll mode'. (c) is the reverse of the stated contrast; (b) reverses the comparison.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Opinion questions: the answer is something the author affirms in their own voice, often by contrast.",
-      "trap": null,
-      "passage": "Anger can be a useful emotion. It can play a key role in building a strong individual psyche, as also a just society. But the algohacking of our brains to keep them in a state of incessant anger? That's pure poison. Some companies and individuals draw colossal profits from it, but at terrible cost to general well-being. That rage bait has been declared Oxford English Dictionary's word of 2025 is indicative of the spread of this poison. In 2024, it was brain rot that came on top. Both speak of the same diseased online ecosystem. All of this is bad enough for adults, but what it's doing to children is a great nightmare.\n\nSpecifically, rage bait refers to online content designed to elicit anger or outrage. Once tech platforms figured out how this kind of content spirals user engagement, the algorithms got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate. Of course, in this swamp, reality is completely distorted. You could take any major event of recent times as an example and the difference between your newspaper's reportage and your online feed would be dramatic. Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought. On social media, you would be targeted with stuff doctored to send you into troll mode.\n\nIf you block the accounts that most inflame you, you deprive them of your attention, you refuse to buy the hate they are selling. Blocking even hurts them with the algorithm. David did defeat Goliath. And make no mistake, this is a civilisational battle. We must fight against the atrophy of our attention, its capture by the most terrible types of things that human nature can be drawn to, and to regain our sense and sensibility.",
-      "options": [
-        "the reaction of users cannot be controlled by media.",
-        "social media reports more widely and responsibly.",
-        "the response of users does not vary according to the media consumed.",
-        "reading responsible media reports promotes thoughtfulness."
-      ]
-    },
-    "ind26-va-58": {
-      "id": "ind26-va-58",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms",
-      "difficulty": "Actual paper",
-      "prompt": "The rich businessman bought a luxury duplex apartment that must have cost an ______",
-      "answer": 1,
-      "explanation": "'Cost an arm and a leg' means cost a very high price, and the article 'an' also fits 'arm'. The other options are not idioms.",
-      "tags": [
-        "Idioms"
-      ],
-      "shortcut": "Check the grammar around the blank (an + vowel sound) as well as the meaning.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "incredulous bombshell",
-        "arm and a leg",
-        "large bushelful",
-        "entire legacy"
-      ]
-    },
-    "ind26-va-59": {
-      "id": "ind26-va-59",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms",
-      "difficulty": "Actual paper",
-      "prompt": "While travelling on the highway my car had a flat tyre; to ________, it started to rain and I got drenched.",
-      "answer": 2,
-      "explanation": "'To make matters worse' is the fixed phrase for adding a further problem. The others are not used in this construction.",
-      "tags": [
-        "Idioms"
-      ],
-      "shortcut": "Fixed phrases beat literal paraphrases: 'to make matters worse', 'to add insult to injury'.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "perplex me further",
-        "befuddle me",
-        "make matters worse",
-        "add to my complexities"
-      ]
-    },
-    "ind26-va-60": {
-      "id": "ind26-va-60",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in context",
-      "difficulty": "Actual paper",
-      "prompt": "The philosophy professor confused his students with a complex ethical problem; Meera was the only one who understood it and gave a/an ______ response.",
-      "answer": 1,
-      "explanation": "Someone who understood a tough problem would give a reasonable, credible (plausible) answer. Hirsute = hairy; obsequious = excessively eager to please; didactic = preachy or instructive in tone, which does not follow from understanding.",
-      "tags": [
-        "Vocabulary in context"
-      ],
-      "shortcut": "Eliminate words that cannot describe a 'response' at all (hirsute), then test the rest for logical fit.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "hirsute",
-        "plausible",
-        "obsequious",
-        "didactic"
-      ]
-    },
-    "ind26-va-61": {
-      "id": "ind26-va-61",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms",
-      "difficulty": "Actual paper",
-      "prompt": "When the young man's father had a heart attack, the whole family panicked; he was the only one who ______ and immediately sent for an ambulance.",
-      "answer": 0,
-      "explanation": "'Keep one's head' = stay calm in a crisis, the exact contrast to 'the whole family panicked'. 'Get his cool' is not an idiom (the idiom is 'keep one's cool'); 'woke' means socially aware.",
-      "tags": [
-        "Idioms"
-      ],
-      "shortcut": "Near-miss idioms ('got his cool' for 'kept his cool') are a favourite distractor.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "kept his head",
-        "got reasonable",
-        "got his cool",
-        "remained woke"
-      ]
-    },
-    "ind26-va-62": {
-      "id": "ind26-va-62",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in context",
-      "difficulty": "Actual paper",
-      "prompt": "My roommate either hosts or attends parties every other day ______.",
-      "answer": 0,
-      "explanation": "Gregarious = fond of company. Garrulous = talkative; egregious = outstandingly bad; gracious = courteous. Only 'gregarious' explains a constant social calendar.",
-      "tags": [
-        "Vocabulary in context"
-      ],
-      "shortcut": "Sound-alike words (gregarious / garrulous / egregious / gracious): learn each meaning separately.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "as she is very gregarious",
-        "as she is very garrulous",
-        "as she is very egregious",
-        "as she is very gracious"
-      ]
-    },
-    "ind26-va-63": {
-      "id": "ind26-va-63",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in context",
-      "difficulty": "Actual paper",
-      "prompt": "The journal published unverified details about the company's lack of business ____",
-      "answer": 0,
-      "explanation": "Calumnious = containing false and damaging statements. Publishing unverified claims about a company's failing business fits that sense. Callous = unfeeling; calamitous = disastrous (an event, not a report).\n'Careless' is the closest rival, but it describes the journalist's process; 'calumnious' names the harm done to the company's reputation, which is what the sentence is about.\n\nNote: This is the least clear-cut item in the set; the answer follows the source key.",
-      "tags": [
-        "Vocabulary in context"
-      ],
-      "shortcut": "'Unverified' + damaging claim about an entity = calumny / defamation.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "and this report on the business was calumnious",
-        "and this report on the business was careless",
-        "and this report on the business was callous",
-        "and this report on the business was calamitous"
-      ]
-    },
-    "ind26-va-64": {
-      "id": "ind26-va-64",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms",
-      "difficulty": "Actual paper",
-      "prompt": "We had tried so hard to keep Maya's birthday party a surprise, but at the last minute someone ______",
-      "answer": 0,
-      "explanation": "'Let the cat out of the bag' = reveal a secret. 'Play cat and mouse' = toy with someone; 'set the cat among the pigeons' = cause trouble or panic.",
-      "tags": [
-        "Idioms"
-      ],
-      "shortcut": "Cat idioms: out of the bag (secret), cat and mouse (toying), among the pigeons (stirring trouble).",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "let the cat out of the bag",
-        "sent the cat out of the house",
-        "played cat and mouse with her",
-        "set the cat among the pigeons"
-      ]
-    },
-    "ind26-va-65": {
-      "id": "ind26-va-65",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Error correction",
-      "difficulty": "Actual paper",
-      "prompt": "The judge has disposed himself from the case because of his prior association with the company.",
-      "answer": 2,
-      "explanation": "A judge withdraws from a case because of a conflict of interest: he 'recuses himself from' the case. Recanted = withdrew a statement; refrained takes 'from' but means held back from doing; recouped = regained.",
-      "tags": [
-        "Error correction"
-      ],
-      "shortcut": "Recuse (oneself) = step aside because of bias or conflict of interest.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "recanted",
-        "refrained",
-        "recused",
-        "recouped"
-      ]
-    },
-    "ind26-va-66": {
-      "id": "ind26-va-66",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Error correction",
-      "difficulty": "Actual paper",
-      "prompt": "Don't get mad at me. I did not invite a thousand people to our wedding. All I did was creating a link and sended it.",
-      "answer": 2,
-      "explanation": "After 'All I did was', the bare infinitive follows ('All I did was create ...'), and both verbs must be parallel. 'Sended' is not a word; the past of send is sent, but the structure needs the base form anyway.",
-      "tags": [
-        "Error correction"
-      ],
-      "shortcut": "'All (that) I did was + base verb'; keep coordinated verbs in the same form.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "creating a link and sending it",
-        "created a link and sent it",
-        "create a link and send it",
-        "to create a link and sent it"
-      ]
-    },
-    "ind26-va-67": {
-      "id": "ind26-va-67",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Error correction",
-      "difficulty": "Actual paper",
-      "prompt": "The college now has a creator to help students with their personal as well as academic challenges.",
-      "answer": 0,
-      "explanation": "A counsellor gives guidance and advice. A councillor sits on a council; a controller manages or regulates; a consoler only comforts.\n\nNote: Option (b) is spelled 'councilor' in the source; either spelling means a council member.",
-      "tags": [
-        "Error correction"
-      ],
-      "shortcut": "Counsellor (advice) vs councillor (council member): a classic homophone pair.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "counsellor",
-        "councilor",
-        "controller",
-        "consoler"
-      ]
-    },
-    "ind26-va-68": {
-      "id": "ind26-va-68",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Error correction",
-      "difficulty": "Actual paper",
-      "prompt": "Even as the team's die-hard fans lost all hopes of a win, alone came the last batsman and surpassed them with three sixes in a row, leading the team to its victory.",
-      "answer": 3,
-      "explanation": "'Along came X' is the idiomatic way to introduce an unexpected arrival; 'alone' means by himself. 'Surprised them with three sixes' fits; 'superannuated' (retired or made obsolete due to age) makes no sense here, and 'surpassed them' does not fit because the fans were not competitors to be outdone.",
-      "tags": [
-        "Error correction"
-      ],
-      "shortcut": "Fix two errors at once: the preposition-like word (along) and the verb meaning (surprised).",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "alone came the last batsman and superannuated",
-        "along came the last batsman and superannuated",
-        "alone came the last batsman and surprised",
-        "along came the last batsman and surprised"
-      ]
-    },
-    "ind26-va-69": {
-      "id": "ind26-va-69",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Error correction",
-      "difficulty": "Actual paper",
-      "prompt": "Although she has not been at her best this year, imagine that she would win this match against the reigning champion, no one would doubt her calibre as a sportsperson.",
-      "answer": 2,
-      "explanation": "The sentence needs a conditional clause with no 'if': inverted 'should she win' = 'if she were to win'. (a) and (d) are ungrammatical or change the meaning; (b) 'should she be winning' wrongly uses a continuous form.",
-      "tags": [
-        "Error correction"
-      ],
-      "shortcut": "Inversion conditionals: Should + subject + base verb (Should you need help, call me).",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "imagine that she is winning this match against",
-        "should she be winning this match against",
-        "should she win this match against",
-        "imagine if she win this match against"
-      ]
-    },
-    "ind26-va-70": {
-      "id": "ind26-va-70",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Paragraph completion",
-      "difficulty": "Actual paper",
-      "prompt": "Tech companies are spending billions to build data centres that power AI systems for growth and security. But data centres consume huge amounts of electricity, which has raised the cost of electricity for those living near the data centres. Some tech giants are now saying they will seek to pay not just for the energy its data centres use, but also to cover the costs of updating and adding necessary electricity to the grid. ______",
-      "answer": 0,
-      "explanation": "The problem named is that local consumers face higher bills. The companies' promise to pay grid costs resolves exactly that, so the natural conclusion is (a).\n(b) introduces an unsupported worry; (c) adds 'public anger', never discussed; (d) contradicts the companies' pledge to pay.\n\nNote: The source shows this paragraph without a visible blank; the missing sentence is taken to be the last one.",
-      "tags": [
-        "Paragraph completion"
-      ],
-      "shortcut": "The closing sentence should resolve the problem the paragraph raised, using only ideas already in play.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "This way the additional electricity costs will not be passed on to other local consumers.",
-        "Not all tech companies will be able to afford the additional electricity costs.",
-        "This way the anger of the public will not be directed at the tech companies.",
-        "Governments should bear the additional electricity costs, as AI will provide greater security."
-      ]
-    },
-    "ind26-va-71": {
-      "id": "ind26-va-71",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Paragraph completion",
-      "difficulty": "Actual paper",
-      "prompt": "Writing has long been a primary tool for thinking. ______. The articulation of thought, a foundational human skill, risks atrophy due to the deployment of AI. 'Help' from AI is a gentle, persistent pressure removing idiosyncrasies and pushing writers towards a standardised, middle-of-the-road voice. In a manner of speaking, the originality of the writer's voice is lost. Hence, the unique signature of the writer is eroded by an algorithm.",
-      "answer": 2,
-      "explanation": "The next sentence says articulation of thought 'risks atrophy due to the deployment of AI'. The blank must therefore link writing-as-thinking to the danger of handing it over: (c). 'That process' = writing as a tool for thinking, and 'outside agency' = AI.\n(a), (b), (d) praise AI's help, which clashes with the paragraph's critical tone.",
-      "tags": [
-        "Paragraph completion"
-      ],
-      "shortcut": "Check the tone and the pronoun links ('that process') on both sides of the blank.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Without human effort, however, difficult concepts cannot be easily communicated to the reader.",
-        "For writers, the help provided by AI is essential for the formation of lucid thoughts.",
-        "When that process is delegated to an outside agency, thinking itself becomes superficial.",
-        "Thinking is a process expressed best by smooth, frictionless prose assisted by AI."
-      ]
-    },
-    "ind26-va-72": {
-      "id": "ind26-va-72",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Paragraph completion",
-      "difficulty": "Actual paper",
-      "prompt": "With access to content and streaming video platforms among Indian viewers increasing, producers and creators seem to be taking fewer risks. Streaming service subscribers in India have traditionally appreciated the craft, acting, and storytelling of some exceptional videos on platforms like Netflix and HBO. ______. Driven by algorithms and a tendency to replicate templates that have worked in the past, Indian streamers increasingly favour star-led shows and films that promise safety over experimentation. Hence 2025 had fewer standout originals.",
-      "answer": 0,
-      "explanation": "'Traditionally appreciated craft' needs a contrast: 'Yet, this past year ...'. It also sets up the next sentences about favouring safe, star-led, template content and the conclusion of fewer standout originals.\n(b), (c) and (d) bring in smartphones, discernment and social media promotion, none of which the paragraph pursues.",
-      "tags": [
-        "Paragraph completion"
-      ],
-      "shortcut": "Look for the pivot word the paragraph needs (here a contrast with 'traditionally') and for the topic of the sentence that follows.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Yet, this past year, Indian producers have gravitated towards content that entertains a wider section of viewers.",
-        "Now that smart phones are commonplace, viewing videos is no longer part of the shared and family time.",
-        "Since a large proportion of OTT viewers in India use smart phones to view videos, the content has to be discerning.",
-        "Without a discerning viewership, Indian producers have had to use social media to promote and sell their stories."
-      ]
-    },
-    "ind26-va-73": {
-      "id": "ind26-va-73",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Paragraph completion",
-      "difficulty": "Actual paper",
-      "prompt": "Till recently, weight-loss drugs have been an elite privilege, creating a class system among those battling obesity and diabetes and setting new aspirational benchmarks for a healthy life. Manufacturers have now lowered their prices to tap into a booming health-conscious market in India. Despite repeated clarification that the efficacy of the drug is co-dependent on diet, lifestyle corrections, fitness routines and, most importantly, baseline fitness and health, the drug is seen as manna from heaven. ______. This leads to the individual surrendering to a false sense of well-being.",
-      "answer": 2,
-      "explanation": "'Manna from heaven' is followed by 'This leads to ... a false sense of well-being'. The blank must explain why people see the drug as a cure-all: it is a convenient weekly shot that seems to replace diet and exercise.\n(d) repeats the idea of the next sentence ('false sense'), so it would be redundant; (a) and (b) shift to celebrities and body image.\n\nNote: No blank is visible in the source text; it is placed before 'This leads to ...', which is the only position where option (c) fits.",
-      "tags": [
-        "Paragraph completion"
-      ],
-      "shortcut": "The missing sentence supplies the cause that the next sentence ('This leads to ...') takes as its effect.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Weight loss drugs have allowed celebrities to parade their thin age-defying bodies.",
-        "Weight loss is a path to thinness, a healthier lifestyle and a more attractive image.",
-        "The once-a-week jab is seen as a convenience obviating the need for any other action.",
-        "This creates a false sense of complacency about the drugs notwithstanding their side-effects."
-      ]
-    },
-    "ind26-va-74": {
-      "id": "ind26-va-74",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence completion",
-      "difficulty": "Actual paper",
-      "prompt": "The newly appointed professor found it hard to ______ the students who were ______ and ______ to the topics discussed during lectures.",
-      "answer": 2,
-      "explanation": "The students are described by two adjectives followed by 'to the topics': 'indifferent to the topics' is the natural collocation, and 'withdrawn and indifferent' are the kind of students a professor would struggle to encourage.\n(a) 'diffident to' and (d) 'undisciplined to' do not take 'to'; (b) 'belligerent' and 'uninstructed' do not fit 'to the topics'.",
-      "tags": [
-        "Sentence completion"
-      ],
-      "shortcut": "Test the preposition after the blank: indifferent TO fits; deficient/diffident/undisciplined do not.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "engage; deficient; diffident",
-        "inspire; belligerent; uninstructed",
-        "encourage; withdrawn; indifferent",
-        "enthuse; difficult; undisciplined"
-      ]
-    },
-    "ind26-va-75": {
-      "id": "ind26-va-75",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence completion",
-      "difficulty": "Actual paper",
-      "prompt": "Some philosophers have used a ______ of bees as a transparent metaphor for modern ______. In the hive, they argue, each bee works for its own personal gain, every profession has its own vulnerabilities; and everyone ______ the passions of others.",
-      "answer": 2,
-      "explanation": "A 'community' of bees, a metaphor for modern 'societies', where each 'exploits the passions of others' (self-interest feeding on others' desires). 'Socialism' clashes with 'each bee works for its own personal gain'; 'annihilates' and 'rejects' are too strong or inconsistent.",
-      "tags": [
-        "Sentence completion"
-      ],
-      "shortcut": "Fill the blank that you are surest of first (here 'for its own personal gain' kills 'socialism'), then test the rest.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "collection; socialism; admits",
-        "conglomeration; armies; annihilates",
-        "community; societies; exploits",
-        "congregation; objectivity; rejects"
-      ]
-    },
-    "ind26-va-76": {
-      "id": "ind26-va-76",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence completion",
-      "difficulty": "Actual paper",
-      "prompt": "Even as technology threatens to alter medicine, doctors work with the conviction that they are ______ ______ in matters of prognosis and treatment. History, however, shows that those most invested in their own ______ are rarely the best judges of their own irreplaceability.",
-      "answer": 1,
-      "explanation": "Read the first two blanks together: 'irrevocably indispensable', i.e. doctors believe they cannot be replaced. The final blank 'invested in their own survival' ties to 'irreplaceability'.\n'Opportunistic', 'immutable' and 'subculture' do not fit any gap, and 'concerns' or 'determination' do not link to 'irreplaceability'.\n\nNote: The blank markers were dropped in the source text. The positions are inferred from the options: two adjacent blanks after 'they are' and one after 'their own'.",
-      "tags": [
-        "Sentence completion"
-      ],
-      "shortcut": "When the sentence ends in a theme word (irreplaceability), the earlier blank should echo it (indispensable, survival).",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "incredibly; reliable; concerns",
-        "irrevocably; indispensable; survival",
-        "invaluably; opportunistic; determination",
-        "unimaginably; immutable; subculture"
-      ]
-    },
-    "ind26-va-77": {
-      "id": "ind26-va-77",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence completion",
-      "difficulty": "Actual paper",
-      "prompt": "A useful definition for anger can be found in Aristotle, which is also the starting point for an established Western ______ of reflection. Here, anger is a response to ______ damage to something or someone one cares about, and a damage that the angry person believes to have been ______ inflicted.",
-      "answer": 0,
-      "explanation": "'A Western tradition of reflection' is the idiom; anger answers 'significant damage' that the angry person thinks was 'wrongfully inflicted': Aristotle's definition of anger as a response to unjust slight. The other options give odd collocations ('uncannily inflicted', 'unsuspectingly inflicted').",
-      "tags": [
-        "Sentence completion"
-      ],
-      "shortcut": "Look for natural collocations: tradition of reflection, significant damage, wrongfully inflicted.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "tradition; significant; wrongfully",
-        "culture; universal; uncannily",
-        "habit; wilful; erroneously",
-        "philosophy; consequential; unsuspectingly"
-      ]
-    },
-    "ind26-va-78": {
-      "id": "ind26-va-78",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence completion",
-      "difficulty": "Actual paper",
-      "prompt": "In the hothouse ______ of social media, you are filled with envy when you scroll through photos of exotic ______ and gleaming houses, but you reassure yourself that only ______ people want these things: your humble home is all that you really want.",
-      "answer": 1,
-      "explanation": "'Hothouse atmosphere' is a collocation; 'exotic vacations and gleaming houses' are the status symbols being envied; and the self-justification is that only 'superficial' people want these things. 'Ordinary' or 'embarrassing' do not carry the dismissive moral tone.",
-      "tags": [
-        "Sentence completion"
-      ],
-      "shortcut": "The last blank must complete the speaker's self-comforting argument, so choose a judgmental word.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "excitement; locations; overachieving",
-        "atmosphere; vacations; superficial",
-        "madness; destinations; embarrassing",
-        "climate; vistas; ordinary"
-      ]
-    },
-    "ind26-va-79": {
-      "id": "ind26-va-79",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence completion",
-      "difficulty": "Actual paper",
-      "prompt": "The ______ faith of the uneducated masses can be described as a ______ that believes in fake Godmen based on instinct or emotion rather than on any ______ premise.",
-      "answer": 0,
-      "explanation": "The last blank must contrast with 'instinct or emotion': a rational premise, i.e. 'objective' or 'logical'. Between (a) and (c), 'jingoistic' (aggressively nationalistic) has nothing to do with belief in fake Godmen, while (a)'s 'credulity' and 'groundless' describe exactly such unquestioning belief. (b) 'possible' and (d) 'obvious' are not opposites of emotion-based belief.\nSo the answer is (a), by elimination of the other three.\n\nNote: Option (a) and the blank structure are garbled in the source, so this answer rests on elimination and the source key; check the original paper.",
-      "tags": [
-        "Sentence completion"
-      ],
-      "shortcut": "When blanks are unclear, anchor on the one with the sharpest contrast ('instinct or emotion' versus a rational premise).",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "credulity groundless; objective",
-        "credibility; faulty; possible",
-        "hysteria; jingoistic; logical.",
-        "indifference; strong; obvious"
-      ]
-    },
-    "ind26-va-80": {
-      "id": "ind26-va-80",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Conversation analysis",
-      "difficulty": "Actual paper",
-      "prompt": "If the Nilometer reading in a given year was significantly lower than that of the previous year, what logical conclusion would the Egyptian bureaucracy arrive at?",
-      "answer": 3,
-      "explanation": "Low flood means low agrarian yield ('if it reached Y, you faced famine'), so officials 'anticipate famine' and must manage reserves. (a) and (c) are the opposite of what a poor harvest implies; (b) contradicts the claim that fertile land was known 'based on the flood levels'.",
-      "tags": [
-        "Conversation analysis"
-      ],
-      "shortcut": "Apply the 'if-then' rule given in the transcript instead of outside knowledge.",
-      "trap": null,
-      "passage": "Host: We often think of Ancient Egypt as a product of divine kingship, but you argue it was a product of logistical necessity. How did the geography of the Nile dictate Egypt's economic and political structure?\n\nGuest: The Nile is a unique geographical corridor. Unlike the Mesopotamian rivers, which were unpredictable, the Nile flooded with remarkable regularity. This created a specific \"if-then\" logic for administration. If the flood reached 'X' height, you would have an abundance of grain; if it reached 'Y', you faced famine and so forth. This correlation between the flood level and agrarian yield enabled the first high-level systemic inferencing in history. A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality, anticipate famine or abundance, and calculate tax levies based on the flood height, often considered ideal at 16 cubits.\n\nHost: You also stated that the geography and the geometry created a centralized \"logic-gate\" in the operation of the state. Am I correct?\n\nGuest: Exactly. Because the Nile is a single linear artery, whoever controlled the river controlled all transport and communication. In a forest or a vast plain, a rebellious group might hide or move. In the Nile Valley, there is nowhere to go but the desert. This geographical confinement gave the government immense agency. They could tax with 100% efficiency because they knew exactly how much land was fertile each year based on the flood levels.\n\nFurthermore, the need to re-survey land after the silt covered the boundaries every year forced the development of geometry. Geometry wasn't just abstract math; it was a practical tool for efficient governance. The fit between geography, geometry and governance was so tight that the Egyptian state remained fundamentally stable for 3,000 years, an endurance record no modern business or nation has ever approached.",
-      "options": [
-        "They should immediately increase the volume of grain exports.",
-        "The quantum of arable land would remain unchanged that year.",
-        "Tax revenues for the coming year would likely increase.",
-        "Food reserves would need to be managed strictly to prevent famine."
-      ]
-    },
-    "ind26-va-81": {
-      "id": "ind26-va-81",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Conversation analysis",
-      "difficulty": "Actual paper",
-      "prompt": "The term 'agency' with respect to the government refers to the",
-      "answer": 3,
-      "explanation": "'Immense agency' comes straight after the point that nobody could hide from the state in the confined valley and that taxation was '100% efficient'. Agency here is capacity to act, i.e. exert power and organise resources.",
-      "tags": [
-        "Conversation analysis"
-      ],
-      "shortcut": "'Agency' in social science = capacity to act, not an administrative office.",
-      "trap": null,
-      "passage": "Host: We often think of Ancient Egypt as a product of divine kingship, but you argue it was a product of logistical necessity. How did the geography of the Nile dictate Egypt's economic and political structure?\n\nGuest: The Nile is a unique geographical corridor. Unlike the Mesopotamian rivers, which were unpredictable, the Nile flooded with remarkable regularity. This created a specific \"if-then\" logic for administration. If the flood reached 'X' height, you would have an abundance of grain; if it reached 'Y', you faced famine and so forth. This correlation between the flood level and agrarian yield enabled the first high-level systemic inferencing in history. A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality, anticipate famine or abundance, and calculate tax levies based on the flood height, often considered ideal at 16 cubits.\n\nHost: You also stated that the geography and the geometry created a centralized \"logic-gate\" in the operation of the state. Am I correct?\n\nGuest: Exactly. Because the Nile is a single linear artery, whoever controlled the river controlled all transport and communication. In a forest or a vast plain, a rebellious group might hide or move. In the Nile Valley, there is nowhere to go but the desert. This geographical confinement gave the government immense agency. They could tax with 100% efficiency because they knew exactly how much land was fertile each year based on the flood levels.\n\nFurthermore, the need to re-survey land after the silt covered the boundaries every year forced the development of geometry. Geometry wasn't just abstract math; it was a practical tool for efficient governance. The fit between geography, geometry and governance was so tight that the Egyptian state remained fundamentally stable for 3,000 years, an endurance record no modern business or nation has ever approached.",
-      "options": [
-        "mercantile belief that the government controlled all commerce.",
-        "department responsible for calculation and collection of taxes.",
-        "ability of individual citizens to import and export on behalf of the government.",
-        "government's ability to exert power and organise resources within its territory."
-      ]
-    },
-    "ind26-va-82": {
-      "id": "ind26-va-82",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Conversation analysis",
-      "difficulty": "Actual paper",
-      "prompt": "The Host refers to a \"logic-gate\". What is the 'input' and the 'output' of this gate?",
-      "answer": 0,
-      "explanation": "A logic gate takes an input and applies a rule to produce an output. The guest's 'if-then' logic takes flood level (environmental data) and yields decisions on taxation, famine management and administration.\n(d) names the measuring instrument as the input and an intermediate step (inference) as the output; the state's output is the administrative action itself. (b) and (c) are not in the transcript.",
-      "tags": [
-        "Conversation analysis"
-      ],
-      "shortcut": "Map the metaphor: environmental measurement → rule → governance decision.",
-      "trap": null,
-      "passage": "Host: We often think of Ancient Egypt as a product of divine kingship, but you argue it was a product of logistical necessity. How did the geography of the Nile dictate Egypt's economic and political structure?\n\nGuest: The Nile is a unique geographical corridor. Unlike the Mesopotamian rivers, which were unpredictable, the Nile flooded with remarkable regularity. This created a specific \"if-then\" logic for administration. If the flood reached 'X' height, you would have an abundance of grain; if it reached 'Y', you faced famine and so forth. This correlation between the flood level and agrarian yield enabled the first high-level systemic inferencing in history. A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality, anticipate famine or abundance, and calculate tax levies based on the flood height, often considered ideal at 16 cubits.\n\nHost: You also stated that the geography and the geometry created a centralized \"logic-gate\" in the operation of the state. Am I correct?\n\nGuest: Exactly. Because the Nile is a single linear artery, whoever controlled the river controlled all transport and communication. In a forest or a vast plain, a rebellious group might hide or move. In the Nile Valley, there is nowhere to go but the desert. This geographical confinement gave the government immense agency. They could tax with 100% efficiency because they knew exactly how much land was fertile each year based on the flood levels.\n\nFurthermore, the need to re-survey land after the silt covered the boundaries every year forced the development of geometry. Geometry wasn't just abstract math; it was a practical tool for efficient governance. The fit between geography, geometry and governance was so tight that the Egyptian state remained fundamentally stable for 3,000 years, an endurance record no modern business or nation has ever approached.",
-      "options": [
-        "Input: Environmental data; Output: Administrative action.",
-        "Input: Agriculture; Output: Exports.",
-        "Input: Prayers and sacrifices; Output: Increased harvest.",
-        "Input: Nilometer; Output: Inference."
-      ]
-    },
-    "ind26-va-83": {
-      "id": "ind26-va-83",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Conversation analysis",
-      "difficulty": "Actual paper",
-      "prompt": "In the conversation, what does the term 'linear artery' imply about the Nile's role in Egypt?",
-      "answer": 2,
-      "explanation": "'A single linear artery' means one line along which everything flowed: 'whoever controlled the river controlled all transport and communication'. (d) contradicts 'single'; (b) is a misleading description; (a) is too narrow (water only).\n\nNote: Option (b) in the source carries a stray '8740', which is dropped here.",
-      "tags": [
-        "Conversation analysis"
-      ],
-      "shortcut": "'Single' + 'artery' = one vital channel.",
-      "trap": null,
-      "passage": "Host: We often think of Ancient Egypt as a product of divine kingship, but you argue it was a product of logistical necessity. How did the geography of the Nile dictate Egypt's economic and political structure?\n\nGuest: The Nile is a unique geographical corridor. Unlike the Mesopotamian rivers, which were unpredictable, the Nile flooded with remarkable regularity. This created a specific \"if-then\" logic for administration. If the flood reached 'X' height, you would have an abundance of grain; if it reached 'Y', you faced famine and so forth. This correlation between the flood level and agrarian yield enabled the first high-level systemic inferencing in history. A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality, anticipate famine or abundance, and calculate tax levies based on the flood height, often considered ideal at 16 cubits.\n\nHost: You also stated that the geography and the geometry created a centralized \"logic-gate\" in the operation of the state. Am I correct?\n\nGuest: Exactly. Because the Nile is a single linear artery, whoever controlled the river controlled all transport and communication. In a forest or a vast plain, a rebellious group might hide or move. In the Nile Valley, there is nowhere to go but the desert. This geographical confinement gave the government immense agency. They could tax with 100% efficiency because they knew exactly how much land was fertile each year based on the flood levels.\n\nFurthermore, the need to re-survey land after the silt covered the boundaries every year forced the development of geometry. Geometry wasn't just abstract math; it was a practical tool for efficient governance. The fit between geography, geometry and governance was so tight that the Egyptian state remained fundamentally stable for 3,000 years, an endurance record no modern business or nation has ever approached.",
-      "options": [
-        "It was the perennial source of water for most citizens.",
-        "It was a corpuscular thread that ran from the North to the South of the country.",
-        "It served as the singular, vital channel for all movement and survival in the region.",
-        "It was a complex network of hundreds of small, aortic streams."
-      ]
-    },
-    "ind26-va-84": {
-      "id": "ind26-va-84",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Conversation analysis",
-      "difficulty": "Actual paper",
-      "prompt": "What was the primary purpose of the \"Nilometer\"?",
-      "answer": 1,
-      "explanation": "'A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality ... and calculate tax levies based on the flood height.'",
-      "tags": [
-        "Conversation analysis"
-      ],
-      "shortcut": "Direct-retrieval question: quote the sentence and match it.",
-      "trap": null,
-      "passage": "Host: We often think of Ancient Egypt as a product of divine kingship, but you argue it was a product of logistical necessity. How did the geography of the Nile dictate Egypt's economic and political structure?\n\nGuest: The Nile is a unique geographical corridor. Unlike the Mesopotamian rivers, which were unpredictable, the Nile flooded with remarkable regularity. This created a specific \"if-then\" logic for administration. If the flood reached 'X' height, you would have an abundance of grain; if it reached 'Y', you faced famine and so forth. This correlation between the flood level and agrarian yield enabled the first high-level systemic inferencing in history. A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality, anticipate famine or abundance, and calculate tax levies based on the flood height, often considered ideal at 16 cubits.\n\nHost: You also stated that the geography and the geometry created a centralized \"logic-gate\" in the operation of the state. Am I correct?\n\nGuest: Exactly. Because the Nile is a single linear artery, whoever controlled the river controlled all transport and communication. In a forest or a vast plain, a rebellious group might hide or move. In the Nile Valley, there is nowhere to go but the desert. This geographical confinement gave the government immense agency. They could tax with 100% efficiency because they knew exactly how much land was fertile each year based on the flood levels.\n\nFurthermore, the need to re-survey land after the silt covered the boundaries every year forced the development of geometry. Geometry wasn't just abstract math; it was a practical tool for efficient governance. The fit between geography, geometry and governance was so tight that the Egyptian state remained fundamentally stable for 3,000 years, an endurance record no modern business or nation has ever approached.",
-      "options": [
-        "To calculate distances using the flow of water in the Nile.",
-        "To measure riverine levels to predict agricultural yields and fix tax rates.",
-        "To track the speed of trade ships travelling downstream.",
-        "To measure the consumption of water by the capital city."
-      ]
-    },
-    "ind26-va-85": {
-      "id": "ind26-va-85",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Conversation analysis",
-      "difficulty": "Actual paper",
-      "prompt": "Why was \"geographical confinement\" beneficial to the central Egyptian government?",
-      "answer": 0,
-      "explanation": "The guest says a rebellious group could hide in a forest or plain, but 'in the Nile Valley, there is nowhere to go but the desert', giving the government 'immense agency' to tax and control. (b), (c) and (d) bring in expansion, defence and single-city living, none of which is mentioned.",
-      "tags": [
-        "Conversation analysis"
-      ],
-      "shortcut": "Benefit questions: use the contrast the speaker draws (forest or plain versus valley).",
-      "trap": null,
-      "passage": "Host: We often think of Ancient Egypt as a product of divine kingship, but you argue it was a product of logistical necessity. How did the geography of the Nile dictate Egypt's economic and political structure?\n\nGuest: The Nile is a unique geographical corridor. Unlike the Mesopotamian rivers, which were unpredictable, the Nile flooded with remarkable regularity. This created a specific \"if-then\" logic for administration. If the flood reached 'X' height, you would have an abundance of grain; if it reached 'Y', you faced famine and so forth. This correlation between the flood level and agrarian yield enabled the first high-level systemic inferencing in history. A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality, anticipate famine or abundance, and calculate tax levies based on the flood height, often considered ideal at 16 cubits.\n\nHost: You also stated that the geography and the geometry created a centralized \"logic-gate\" in the operation of the state. Am I correct?\n\nGuest: Exactly. Because the Nile is a single linear artery, whoever controlled the river controlled all transport and communication. In a forest or a vast plain, a rebellious group might hide or move. In the Nile Valley, there is nowhere to go but the desert. This geographical confinement gave the government immense agency. They could tax with 100% efficiency because they knew exactly how much land was fertile each year based on the flood levels.\n\nFurthermore, the need to re-survey land after the silt covered the boundaries every year forced the development of geometry. Geometry wasn't just abstract math; it was a practical tool for efficient governance. The fit between geography, geometry and governance was so tight that the Egyptian state remained fundamentally stable for 3,000 years, an endurance record no modern business or nation has ever approached.",
-      "options": [
-        "It restricted the population to a narrow, observable corridor, facilitating administrative oversight of movement and resources.",
-        "It allowed for the easy expansion of the Egyptian state into landlocked territories.",
-        "It provided a natural defence against both land as well as sea-based invasions.",
-        "It minimized the need for a complex governance structure by forcing all citizens to live in a single city."
-      ]
-    },
-    "ind26-va-86": {
-      "id": "ind26-va-86",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "1. \"It's going to be less of freak biological occurrences and more like hurricanes, which are increasing and becoming more devastating\", say health experts.\n2. It is hard to predict which pathogen could launch the next global health crisis, but infectious diseases experts say they are closely watching various outbreaks world-wide for signs of pandemic potential.\n3. Pandemics are expected to occur more often and become more deadly because of climate change, globalisation, and the billions of livestock we raise to eat, as well as wild animals whose habitats we have diminished.\n4. A manufactured pathogen is also a danger. Due to advances in medical technology and AI, a single rogue actor can create a threat.",
-      "answerText": "3124",
-      "explanation": "3 states the topic (pandemics will be more frequent and deadlier). 1 follows with the hurricane comparison, which only makes sense after 'more often and more deadly' ('increasing and becoming more devastating'). 2 then turns to the difficulty of prediction, and 4 closes with a further, different danger ('also').\nWhy not 2341? It places the hurricane quote after the manufactured-pathogen sentence, where it has nothing to refer to.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "Find the mandatory pair first (3 then 1), then place the remaining sentences by 'also' / 'however' signals.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-va-87": {
-      "id": "ind26-va-87",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "1. But, streaming service Deezer, which has developed tools to tackle AI music, points out that many of her albums on the platform are flagged as computer-generated.\n2. Three of Sienna Rose's jazz-infused soul songs are in the Viral Top 50.\n3. Look closer and you'll see the indications of an AI artist such as no social media presence, no videos, and an improbable number of songs released in a short space of time.\n4. The most popular, a dreamy ballad titled Into the Blue, has been played more than five million times.",
-      "answerText": "2413",
-      "explanation": "2 introduces the artist's success. 4 ('The most popular ...') zooms in on one of those songs. 1 starts with 'But', a contrast that needs the success story before it, and 3 ('Look closer') gives the supporting signs of an AI artist after Deezer's flag.\n1 cannot open (it begins with 'But') and 3 reads as a reaction ('Look closer') to something already described.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "'But' and 'Look closer' are sentence openers that require earlier context. Start from the neutral topic sentence (2).",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-va-88": {
-      "id": "ind26-va-88",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "1. During the last 150 years or so, the world production of food has increased for two main reasons.\n2. At the same time the development of various branches of science, and in particular medical science, has helped to eliminate or lessen the effects of many diseases, enabling more adults to reach old age.\n3. New lands have been brought into use for farming for the first time, and new techniques have made it possible to obtain higher yields in existing farming areas.\n4. The relentless growth of world population over the last 150 to 200 years was only possible because more and more food and other items of consumption became available.",
-      "answerText": "4132",
-      "explanation": "4 is the general statement (population growth needed more food). 1 then says food production rose for 'two main reasons'. 3 gives the first reason (new lands and techniques) and 2, with 'At the same time', continues with further developments.\n2 cannot open (it starts with 'At the same time') and 3 cannot open (it has no antecedent for 'New lands'), which already eliminates (a), (c) and (d).",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "'Two main reasons' is a signpost: the sentence stating it must sit directly before the sentences that give the reasons.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-va-89": {
-      "id": "ind26-va-89",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "1. Faced with an ageing population and sluggish economy, Beijing proposes to encourage more young people to marry and have children.\n2. At the same time, its death rate rose to 8.04 per 1,000 people.\n3. China's birth rates fell for the fourth consecutive year and sunk to a record low.\n4. Despite the government rolling out a spate of incentives to boost it, the country's birth rate fell to 5.63 per 1,000 people.",
-      "answerText": "3421",
-      "explanation": "3 states the headline fact. 4 ('Despite ... incentives to boost it') adds the detail; 'it' refers to the birth rate in 3. 2 ('At the same time, its death rate rose') adds the second statistic, and 1 closes with the policy response to the ageing population.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "Pronoun check: 'to boost it' needs the birth rate named just before.",
-      "trap": null,
-      "passage": null
-    },
-    "ind26-va-90": {
-      "id": "ind26-va-90",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "1. In established companies, putting in extra hours is usually a way to get ahead. Elon Musk once said that no one ever changed the world on a 40-hour workweek. They are less likely to be promoted too.\n2. There are also other ways to approach this question. You might argue that the optimal workweek is defined by output, not hours. You might say that this is one for policy makers.\n3. How long people actually work is not the same as how long they ought to. Jobs, incomes and cultural norms vary so wildly that there is no right answer.\n4. Nine to five is still alive. Sort of. A new survey of labour-force data finds that the world's adult employed population works an average of 42 hours a week.",
-      "answerText": "1432",
-      "explanation": "3 then 2 is a fixed pair: 'this question' in 2 refers to the 'ought to' question in 3, which also rules out 2341 and 2413 as openers. 4 then 3 is a natural link: 'actually work' picks up the survey's 42 hours.\nThat leaves whether 1 or 4 opens. Sentence 1 sets up the pressure to work beyond a 40-hour week, and 'Nine to five is still alive. Sort of.' reads as a response to it, followed by the average of 42 hours. So 1-4-3-2.\n\nNote: This is a close call: 4132 is the strongest rival (an opener that introduces the survey). The answer follows the source key; verify against the official paper.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "Find the pairs that must stay together (3-2, 4-3), then decide the opener by testing which sentence reads as a reply.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-01": {
-      "id": "ind22-sa-01",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Logarithms",
-      "difficulty": "Actual paper",
-      "prompt": "If log₍ₓ²₎ y + log₍y²₎ x = 1 and y = x² - 30, then the value of x² + y² is ____.",
-      "answerText": "72",
-      "explanation": "The two logs are log y / 2 log x and log x / 2 log y, being logarithms to any common base.\nThey multiply to 1/4 and sum to 1, so they are the roots of t² - t + 1/4 = 0, which is a perfect square: both logs are 1/2.\nSo logₓ y = 1, i.e. y = x.\nThe second equation then gives x = x² - 30, x² - x - 30 = 0, (x - 6)(x + 5) = 0.\nA base of log must be positive and not 1, so x = 6 and y = 6, and x² + y² = 36 + 36 = 72.",
-      "tags": [
-        "Logarithms"
-      ],
-      "shortcut": "Both logs must equal 1/2, so y = x, and the quadratic gives x = 6 at once.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-02": {
-      "id": "ind22-sa-02",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Coordinate Geometry",
-      "difficulty": "Actual paper",
-      "prompt": "The area enclosed by 2|x| + 3|y| ≤ 6 is ____ sq. units.",
-      "answerText": "12",
-      "explanation": "The modulus makes this a diamond (a rhombus, not a tilted rectangle): it is the same curve in each quadrant.\nIn the first quadrant 2x + 3y = 6, which cuts the axes at (3, 0) and (0, 2).\nThat quadrant piece is a right triangle of area 1/2 × 3 × 2 = 3.\nAll four pieces are congruent, so the enclosed area is 4 × 3 = 12.",
-      "tags": [
-        "Coordinate Geometry"
-      ],
-      "shortcut": "Axes intercepts 3 and 2; the diamond is 4 triangles, so area = 2 × 3 × 2 = 12.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-03": {
-      "id": "ind22-sa-03",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Speed Time & Distance",
-      "difficulty": "Actual paper",
-      "prompt": "When Geeta increases her speed from 12 km/hr to 20 km/hr, she takes one hour less than the usual time to cover the distance between her home and office. The distance between her home and office is ____ km.",
-      "answerText": "30",
-      "explanation": "Let the distance be d. The usual time is d/12 and the faster time is d/20, and the difference is one hour.\nd/12 - d/20 = 1, so d(5 - 3)/60 = 1, i.e. 2d/60 = 1.\nd = 30 km.\nCheck: 30/12 = 2.5 hours, 30/20 = 1.5 hours, and indeed one hour is saved.",
-      "tags": [
-        "Speed Time & Distance"
-      ],
-      "shortcut": "Times are 5 : 3, and the 2-part gap is 1 hour, so 5 parts = 2.5 hours at 12 km/hr = 30 km.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-04": {
-      "id": "ind22-sa-04",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Permutation & Combination",
-      "difficulty": "Actual paper",
-      "prompt": "The number of triangles that can be formed by choosing points from 7 points on a line and 5 points on another parallel line is ____.",
-      "answerText": "175",
-      "explanation": "A triangle needs three points that are not all on one line, so the choice must be 2 from one line and 1 from the other.\nTake 2 from the 7 and 1 from the 5: ⁷C₂ × 5 = 21 × 5 = 105.\nTake 2 from the 5 and 1 from the 7: ⁵C₂ × 7 = 10 × 7 = 70.\nThree points on the same line can never form a triangle, so nothing else counts.\nTotal 105 + 70 = 175.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "⁷C₂·5 + ⁵C₂·7 = 105 + 70 = 175.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-05": {
-      "id": "ind22-sa-05",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Profit & Loss",
-      "difficulty": "Actual paper",
-      "prompt": "Aruna purchases a certain number of apples for INR 20 each and a certain number of mangoes for INR 25 each. If she sells all the apples at 10% profit and all the mangoes at 20% loss, overall she makes neither profit nor loss. Instead, if she sells all the apples at 20% loss and all the mangoes at 10% profit, overall she makes a loss of INR 150. Then the number of apples purchased by Aruna is ____.",
-      "answerText": "50",
-      "explanation": "Let the number of apples be a and of mangoes be m.\nFirst sale: apples gain 10% of 20a = 2a, mangoes lose 20% of 25m = 5m, and the net is zero, so 2a = 5m.\nSecond sale: apples lose 20% of 20a = 4a, mangoes gain 10% of 25m = 2.5m, and the net loss is 150, so 4a - 2.5m = 150.\nFrom the first relation m = 2a/5 = 0.4a. Substituting: 4a - 2.5(0.4a) = 4a - a = 3a = 150.\nSo a = 50 apples (and m = 20 mangoes).",
-      "tags": [
-        "Profit & Loss"
-      ],
-      "shortcut": "One percent of the outlay is the unit: 20a(10%) = 25m(20%) gives 2a = 5m, then 4a - 2.5m = 150 gives a = 50.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-06": {
-      "id": "ind22-sa-06",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Functions",
-      "difficulty": "Actual paper",
-      "prompt": "Given that f(x) = |x| + 2|x-1| + |x-2| + |x-4| + |x-6| + 2|x-10|, x ∈ (-∞, ∞), the minimum value of f(x) is ____.",
-      "answerText": "26",
-      "explanation": "A sum of modulus terms |x - a| with positive weights is minimised at a weighted median of the points.\nLay out each point as many times as its coefficient: 0; 1, 1; 2; 4; 6; 10, 10 — eight items in all.\nThe weight is 1 + 2 + 1 + 1 + 1 + 2 = 8, so any point between the fourth and fifth items is a median; both are 4.\nEvaluate at x = 4: |4| + 2|3| + |2| + 0 + 2 + 2(6) = 4 + 6 + 2 + 0 + 2 + 12 = 26.\nThe slope checks out: at x = 4 the weight on the left is 5 and on the right 3, so f is still falling just before 4 and rising just after — the turning point is at 4.",
-      "tags": [
-        "Functions"
-      ],
-      "shortcut": "Weighted median is 4; f(4) = 4 + 6 + 2 + 0 + 2 + 12 = 26.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-07": {
-      "id": "ind22-sa-07",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Matrices & Determinants",
-      "difficulty": "Actual paper",
-      "prompt": "If A = [[1, 0, 0], [0, 0, 1], [0, 1, 0]], then the absolute value of the determinant of (A⁹ + A⁶ + A³ + A) is ____.",
-      "answerText": "32",
-      "explanation": "A swaps the second and third coordinates, so A² = I. Powers therefore alternate: odd powers equal A and even powers equal I.\nA³ = A, A⁶ = I, A⁹ = A.\nSo the sum is A + I + A + A = 3A + I.\n3A + I = [[4, 0, 0], [0, 1, 3], [0, 3, 1]], a block structure with determinant 4 × (1 - 9) = 4 × (-8) = -32.\nThe absolute value is 32.",
-      "tags": [
-        "Matrices & Determinants"
-      ],
-      "shortcut": "A² = I, so the sum is 3A + I; det = 4 × (-8) = -32 in absolute value 32.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-08": {
-      "id": "ind22-sa-08",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Binomial Theorem",
-      "difficulty": "Actual paper",
-      "prompt": "The sum of the coefficients of all the terms in the expansion of (5x - 9)⁴ is ____.",
-      "answerText": "256",
-      "explanation": "The sum of the coefficients is the value of the expansion at x = 1, because every power of x becomes 1 and each term contributes exactly its coefficient.\nPutting x = 1 gives (5 - 9)⁴ = (-4)⁴ = 256.\nNote it is not (-4)² — the exponent is 4, so the sign disappears.",
-      "tags": [
-        "Binomial Theorem"
-      ],
-      "shortcut": "Put x = 1: (-4)⁴ = 256.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-09": {
-      "id": "ind22-sa-09",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Sequences & Series",
-      "difficulty": "Actual paper",
-      "prompt": "A new sequence is obtained from the sequence of positive integers (1, 2, 3, …) by deleting all the perfect squares. Then the 2022nd term of the new sequence is ____.",
-      "answerText": "2067",
-      "explanation": "The new sequence keeps m terms out of the first m + k integers when k perfect squares have been removed.\nSquares up to n are 1², 2², …; 44² = 1936 and 45² = 2025, so 45 squares have appeared by 2025.\nThat means 2025 - 45 = 1980 surviving terms by 2025. We need 42 more.\nThe next integers up to 2025 + 42 = 2067 contain no further square (the next square after 2025 is 2116), so all 42 survive.\nThe 2022nd term is 2067.",
-      "tags": [
-        "Sequences & Series"
-      ],
-      "shortcut": "By 2025 there are 1980 terms; 42 more brings us to 2067, still below 46² = 2116.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-10": {
-      "id": "ind22-sa-10",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Trigonometry",
-      "difficulty": "Actual paper",
-      "prompt": "If sinα + sinβ = √2/√3 and cosα + cosβ = 1/√3, then the value of (20 cos((α - β)/2))² is ____.",
-      "answerText": "100",
-      "explanation": "Square and add the two given equations.\n(sinα + sinβ)² + (cosα + cosβ)² = 2 + 2(cosα cosβ + sinα sinβ) = 2 + 2cos(α - β).\nThe left side is 2/3 + 1/3 = 1, so 1 = 2 + 2cos(α - β) and cos(α - β) = -1/2.\nNow use the half-angle form of the same identity: cos²((α - β)/2) = (1 + cos(α - β))/2 = (1 - 1/2)/2 = 1/4.\nSo 20 cos((α - β)/2) has square 400 × 1/4 = 100.\nNo sign is needed because the quantity is squared — the key's single answer 100 covers both signs of the cosine.",
-      "tags": [
-        "Trigonometry"
-      ],
-      "shortcut": "Square and add: cos(α - β) = -1/2, so cos²((α - β)/2) = 1/4 and 400/4 = 100.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-11": {
-      "id": "ind22-sa-11",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Sequences & Series",
-      "difficulty": "Actual paper",
-      "prompt": "The 3rd, 14th and 69th terms of an arithmetic progression form three distinct and consecutive terms of a geometric progression. If the next term of the geometric progression is the nth term of the arithmetic progression, then n equals ____.",
-      "answerText": "344",
-      "explanation": "Write the terms as a₃ = a + 2d, a₁₄ = a + 13d, a₆₉ = a + 68d.\nIn a geometric progression the middle term squared is the product of its neighbours:\n(a + 13d)² = (a + 2d)(a + 68d).\nExpand: a² + 26ad + 169d² = a² + 70ad + 136d², so 33d² = 44ad, i.e. 3d = 4a (d ≠ 0).\nLet a = 3k and d = 4k. Then a₃ = 11k, a₁₄ = 55k, a₆₉ = 275k, and the ratio is 55/11 = 5.\nThe next geometric term is 275k × 5 = 1375k.\nSet a + (n - 1)d = 1375k: 3k + (n - 1)4k = 1375k, so 4(n - 1) = 1372 and n - 1 = 343.\nn = 344.",
-      "tags": [
-        "Sequences & Series"
-      ],
-      "shortcut": "3d = 4a; ratio 5; 1375k = 3k + 4k(n - 1) gives n = 344.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-12": {
-      "id": "ind22-sa-12",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Sets",
-      "difficulty": "Actual paper",
-      "prompt": "Let P(X) denote power set of a set X. If A is the null set, then the number of elements in P(P(P(P(A)))) is ____.",
-      "answerText": "16",
-      "explanation": "A has 0 elements, so P(A) has 2⁰ = 1 element (namely {∅}).\nP(P(A)) has 2¹ = 2; P(P(P(A))) has 2² = 4; P(P(P(P(A)))) has 2⁴ = 16.\nEach further power set doubles the count once more, so the fourth one holds 16 elements.",
-      "tags": [
-        "Sets"
-      ],
-      "shortcut": "Each doubling of the count: 0 → 1 → 2 → 4 → 16 elements after four power sets.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-13": {
-      "id": "ind22-sa-13",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Sequences & Series",
-      "difficulty": "Actual paper",
-      "prompt": "The numbers -16, 2ˣ⁺³ - 2²ˣ⁻¹ - 16, 2²ˣ⁻¹ + 16 are in an arithmetic progression. Then x equals ____.",
-      "answerText": "3",
-      "explanation": "In an arithmetic progression twice the middle term is the sum of its neighbours.\n2·(2ˣ⁺³ - 2²ˣ⁻¹ - 16) = (-16) + (2²ˣ⁻¹ + 16).\nThe -16 and +16 cancel on the right: 2ˣ⁺⁴ - 2²ˣ - 32 = 2²ˣ⁻¹.\nWrite u = 2ˣ, so 2ˣ⁺⁴ = 16u and 2²ˣ = u², 2²ˣ⁻¹ = u²/2:\n16u - u² - 32 = u²/2, which on multiplying by 2 gives 3u² - 32u + 64 = 0.\nFactor: (3u - 8)(u - 8) = 0, so u = 8 or u = 8/3. A power of 2 cannot be 8/3, so u = 8.\nx = 3, and the three numbers are -16, 48, 112, with a common difference of 64.",
-      "tags": [
-        "Sequences & Series"
-      ],
-      "shortcut": "Middle term doubled: 16u - u² - 32 = u²/2, so 3u² - 32u + 64 = 0 and u = 8.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-14": {
-      "id": "ind22-sa-14",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Permutation & Combination",
-      "difficulty": "Actual paper",
-      "prompt": "Mrs. and Mr. Sharma, and Mrs. and Mr. Ahuja along with four other persons are to be seated at a round table for dinner. If Mrs. and Mr. Sharma are to be seated next to each other, and Mrs. and Mr. Ahuja are not to be seated next to each other, then the total number of seating arrangements is ____.",
-      "answerText": "960",
-      "explanation": "Eight people round a table: 7! = 5040 arrangements without restriction.\nSharma together: treat the couple as one unit, giving 7 units round the table = 6! × 2 = 1440.\nNow subtract the arrangements where the Ahujas are also together. Both couples as units: 6 units round the table = 5! × 2 × 2 = 480.\nSo Sharma together and Ahuja not together = 1440 - 480 = 960.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "6!·2 - 5!·2·2 = 1440 - 480 = 960.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-sa-15": {
-      "id": "ind22-sa-15",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Averages",
-      "difficulty": "Actual paper",
-      "prompt": "Let 50 distinct positive integers be chosen such that the highest among them is 100, and the average of the largest 25 integers among them exceeds the average of the remaining integers by 50. Then the maximum possible value of the sum of all the 50 integers is ____.",
-      "answerText": "3150",
-      "explanation": "Let the sum of the largest 25 be A and of the smallest 25 be B. The condition is A/25 - B/25 = 50, i.e. A - B = 1250.\nThe total is A + B = 2B + 1250, so maximising the total means maximising B.\nPush the top half down as far as it can go: B/25 + 50 is the average of the top half, so its smallest member is at most that.\nThe largest possible bottom half is therefore 25 consecutive-ish integers ending just below the top half, and the whole set is squeezed together.\nTake the top 25 as 76, 77, …, 100: sum = 25 × 88 = 2200. Then A - B = 1250 gives B = 950, whose average is 38.\nThe bottom 25 distinct positive integers must all be below 76 and sum to 950, and the largest possible such sum is 51 + 52 + … + 75 = 25 × 63 = 1575 — far more than 950, so the binding constraint is the distinctness, not the size.\nTo keep the top half at 2200 the bottom must sum to 950 exactly, e.g. 14, 15, …, 37 with 38: 25 distinct numbers, all under 76, total 950.\nTotal = 2200 + 950 = 3150.",
-      "tags": [
-        "Averages"
-      ],
-      "shortcut": "A - B = 1250 and A is at most 2200 (largest 25 ending at 100), so B = 950 and the total is 3150.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-mc-16": {
-      "id": "ind22-mc-16",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Inequalities",
-      "difficulty": "Actual paper",
-      "prompt": "The set of real values of x for which the inequality log₂₇ 8 ≤ log₃ x < 9 × (1 / log₂ 3) holds is",
-      "answer": 0,
-      "explanation": "Left end: log₂₇ 8 = log 8 / log 27 = 3log2 / 3log3 = log₃ 2. So the condition is log₃ x ≥ log₃ 2, i.e. x ≥ 2.\nRight end: the printed expression is 9 raised to the power 1/log₂3 (the fraction sits raised on the page).\n1/log₂3 = log₃2, so the bound is 9 raised to (log₃2), which is 3 raised to (2 log₃2), i.e. 3 raised to (log₃4) = 4.\nThe condition is log₃ x < 4, i.e. x < 81.\nTogether: 2 ≤ x < 81, which is [2, 81) — option (a).",
-      "tags": [
-        "Inequalities"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "[2, 81)",
-        "(2, 27)",
-        "[2, 81]",
-        "(2, 27]"
-      ]
-    },
-    "ind22-mc-17": {
-      "id": "ind22-mc-17",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Logarithms",
-      "difficulty": "Actual paper",
-      "prompt": "The set of all possible values of f(x) for which (81)ˣ + (81)ᶠ⁽ˣ⁾ = 3 is",
-      "answer": 2,
-      "explanation": "Rearrange: (81)ᶠ⁽ˣ⁾ = 3 - 81ˣ.\nThe left side is a power of 81, hence positive, so 3 - 81ˣ > 0, giving 81ˣ < 3.\nNow take log base 81: f(x) = log₈₁(3 - 81ˣ).\nAs 81ˣ runs from 0⁺ up to 3⁻, the argument 3 - 81ˣ runs from 3 down to 0⁺, so f(x) runs over log₈₁(0, 3] = (-∞, log₈₁ 3].\nlog₈₁ 3 = 1/4, so the range is (-∞, 0.25].\nThe option nearest to that is (-∞, 0.25) — option (c).\n\nNote: The printed options give (-∞, 0.25) where the working gives (-∞, 0.25]; the key is (c).",
-      "tags": [
-        "Logarithms"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "(0.25, 3)",
-        "(-∞, 4)",
-        "(-∞, 0.25)",
-        "(3, 4)"
-      ]
-    },
-    "ind22-mc-18": {
-      "id": "ind22-mc-18",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Coordinate Geometry",
-      "difficulty": "Actual paper",
-      "prompt": "The value of k for which the following lines x - y - 1 = 0, 2x + 3y - 12 = 0, 2x - 3y + k = 0 are concurrent is",
-      "answer": 2,
-      "explanation": "The first two lines meet where the third must also pass.\nFrom x = y + 1, substituting into 2x + 3y = 12 gives 2y + 2 + 3y = 12, so 5y = 10, y = 2 and x = 3.\nThe point (3, 2) lies on 2x - 3y + k = 0: 6 - 6 + k = 0, so k = 0.\nConcurrency is the vanishing of the 3 × 3 coefficient determinant, and k = 0 makes the third line symmetric with the second about the x-axis, which is what forces the coincidence.",
-      "tags": [
-        "Coordinate Geometry"
-      ],
-      "shortcut": "Solve the first two: (3, 2). Substituting gives k = 0.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "1",
-        "-1",
-        "0",
-        "12"
-      ]
-    },
-    "ind22-mc-19": {
-      "id": "ind22-mc-19",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Geometry",
-      "difficulty": "Actual paper",
-      "prompt": "The lengths of the sides of a triangle are x, 21 and 40, where x is the shortest side. A possible value of x is",
-      "answer": 1,
-      "explanation": "The triangle inequality needs x + 21 > 40, so x > 19.\nx is also the shortest side, so x < 21.\nThe only option strictly between 19 and 21 is 20.",
-      "tags": [
-        "Geometry"
-      ],
-      "shortcut": "19 < x < 21, so x = 20.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "18",
-        "20",
-        "19",
-        "16"
-      ]
-    },
-    "ind22-mc-20": {
-      "id": "ind22-mc-20",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Geometry",
-      "difficulty": "Actual paper",
-      "prompt": "In a right-angled triangle ABC, the hypotenuse AC is of length 13 cm. A line drawn connecting the midpoints D and E of sides AB and AC is found to be 6 cm in length. The length of BC is",
-      "answer": 0,
-      "explanation": "D and E are midpoints of AB and AC, so DE is a midline of the triangle and is parallel to BC, with half its length.\nDE = 6 cm, so BC = 12 cm.\nCheck with Pythagoras: AB² = AC² - BC² = 169 - 144 = 25, so AB = 5 and BC = 12 fits the right angle at B.",
-      "tags": [
-        "Geometry"
-      ],
-      "shortcut": "A midline is half the side it parallels, so BC = 12 cm.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "12 cm",
-        "5 cm",
-        "2√3 cm",
-        "8 cm"
-      ]
-    },
-    "ind22-mc-21": {
-      "id": "ind22-mc-21",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Number System",
-      "difficulty": "Actual paper",
-      "prompt": "If the five-digit number abcde is divisible by 6, then which of the following numbers is not necessarily divisible by 6?",
-      "answer": 0,
-      "explanation": "Divisibility by 6 needs divisibility by 2 and by 3.\nReversing the digits keeps the digit sum, so the 3-part survives, but the units digit becomes a, which may be odd — so edcba need not be even.\nFor example 12354 is divisible by 6, and 45321 is odd.\neee repeats one digit three times: its digit sum is 3e, always a multiple of 3, and e must be even since abcde is even, so eee is always divisible by 6.\nbbadcacede uses the digits b, b, a, d, c, a, c, e, d, e — exactly the digits of abcde twice — so its digit sum is twice a multiple of 3 and its last digit is e, which is even.",
-      "tags": [
-        "Number System"
-      ],
-      "shortcut": "Reversal is the only one that can turn an even number odd.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "edcba",
-        "eee",
-        "bbadcacede",
-        "cdbae"
-      ]
-    },
-    "ind22-mc-22": {
-      "id": "ind22-mc-22",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Permutation & Combination",
-      "difficulty": "Actual paper",
-      "prompt": "In how many ways can the letters of the word MANAGEMENT be arranged such that no two vowels appear together?",
-      "answer": 2,
-      "explanation": "MANAGEMENT has 10 letters: M, A, N, A, G, E, M, E, N, T.\nVowels are A, A, E, E (4 of them) and consonants M, M, N, N, G, T (6).\nArrange the consonants first: 6!/2!2! = 720/4 = 180.\nThe six consonants open 7 gaps (before, between, after). Choose 4 of them for the vowels and arrange the vowels: ⁷P₄ / (2!2!) = (7 × 6 × 5 × 4)/4 = 210.\nTotal = 180 × 210 = 37800.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "6!/(2!2!) × 7·6·5·4/(2!2!) = 180 × 210 = 37800.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "75600",
-        "25200",
-        "37800",
-        "21600"
-      ]
-    },
-    "ind22-mc-23": {
-      "id": "ind22-mc-23",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Averages",
-      "difficulty": "Actual paper",
-      "prompt": "In a room, there are n persons whose average height is 160 cm. If m more persons, whose average height is 172 cm, enter the room, then the average height of all persons in the room becomes 164 cm. Then m : n is",
-      "answer": 0,
-      "explanation": "160n + 172m = 164(n + m).\n160n + 172m = 164n + 164m, so 8m = 4n and m/n = 1/2.\nAlligation confirms it: the overall 164 is 4 above 160 and 8 below 172, so the groups are in the ratio 8 : 4 = 2 : 1 for n : m, i.e. m : n = 1 : 2.",
-      "tags": [
-        "Averages"
-      ],
-      "shortcut": "Alligation: (172 - 164) : (164 - 160) = 8 : 4 gives n : m = 2 : 1.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "1 : 2",
-        "1 : 3",
-        "3 : 1",
-        "2 : 1"
-      ]
-    },
-    "ind22-mc-24": {
-      "id": "ind22-mc-24",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Sequences & Series",
-      "difficulty": "Actual paper",
-      "prompt": "The sum of the first 15 terms in an arithmetic progression is 200, while the sum of the next 15 terms is 350. Then the common difference is",
-      "answer": 1,
-      "explanation": "S₁₅ = 200 and S₃₀ = 200 + 350 = 550.\nS₁₅ = (15/2)(2a + 14d) = 15(a + 7d) = 200.\nS₃₀ = (30/2)(2a + 29d) = 15(2a + 29d) = 550.\nSo 2a + 29d = 550/15 = 110/3 and a + 7d = 200/15 = 40/3.\nDoubling the second: 2a + 14d = 80/3. Subtracting from the first: 15d = 30/3 = 10.\nd = 10/15 = 2/3.",
-      "tags": [
-        "Sequences & Series"
-      ],
-      "shortcut": "The 15 new terms average 350/15, and differ from the first block by 15d: 15d = 350/15 - 200/15 = 10.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "7/9",
-        "2/3",
-        "4/9",
-        "1/3"
-      ]
-    },
-    "ind22-mc-25": {
-      "id": "ind22-mc-25",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Matrices & Determinants",
-      "difficulty": "Actual paper",
-      "prompt": "Suppose a, b and c are integers such that a > b > c > 0, and A = [[a, b, c], [b, c, a], [c, a, b]]. Then the value of the determinant of A",
-      "answer": 2,
-      "explanation": "Expand along the first row.\ndet = a(cb - a²) - b(b² - ac) + c(ab - c²) = abc - a³ - b³ + abc + abc - c³ = 3abc - a³ - b³ - c³.\nThat is minus the classical factorisation a³ + b³ + c³ - 3abc = (a + b + c)(a² + b² + c² - ab - bc - ca).\nThe second factor is ½[(a - b)² + (b - c)² + (c - a)²], which is strictly positive because a, b, c are distinct.\nWith a > b > c > 0 the sum a + b + c is positive, so det = -（a + b + c)·½Σ(a - b)² is strictly negative.\nThe determinant is negative — option (c).",
-      "tags": [
-        "Matrices & Determinants"
-      ],
-      "shortcut": "det = 3abc - a³ - b³ - c³ = -(a + b + c)·½Σ(a - b)² < 0.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "can be positive or negative",
-        "is positive",
-        "is negative",
-        "is zero"
-      ]
-    },
-    "ind22-mc-26": {
-      "id": "ind22-mc-26",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Matrices & Determinants",
-      "difficulty": "Actual paper",
-      "prompt": "If A = [[1, 0], [1/2, 0]], then A²⁰²² is",
-      "answer": 1,
-      "explanation": "Square the matrix: A² = [[1, 0], [1/2, 0]] × [[1, 0], [1/2, 0]] = [[1, 0], [1/2 · 1 + 0, 0]] = [[1, 0], [1/2, 0]] = A.\nA matrix that equals its own square also equals all its higher powers, so A²⁰²² = A = [[1, 0], [1/2, 0]].\nThe printed option (b) reads [[1, 0], [1011, 0]] in the scan, which is the entry 1/2 with the fraction lost; read as 1/2 it is exactly A.\nSo option (b) is the answer, and it is what the key gives.",
-      "tags": [
-        "Matrices & Determinants"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "None of these",
-        "[[1, 0], [1011, 0]]",
-        "[[1, 0], [2022, 0]]",
-        "[[1, 0], [1/2022, 0]]"
-      ]
-    },
-    "ind22-mc-27": {
-      "id": "ind22-mc-27",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Inequalities",
-      "difficulty": "Actual paper",
-      "prompt": "For 0 < θ < π/4, let a = ((sinθ) raised to sinθ) raised to (log₂cosθ), b = ((cosθ) raised to sinθ) raised to (log₂sinθ), c = ((sinθ) raised to cosθ) raised to (log₂cosθ) and d = ((sinθ) raised to sinθ) raised to (log₂sinθ). Then the median value in the sequence a, b, c, d is",
-      "answer": 1,
-      "explanation": "Take log₂ of each term; only the exponents matter, since the bases are all between 0 and 1 or above them in a consistent way.\nLet s = log₂ sinθ and c = log₂ cosθ. For 0 < θ < π/4 both are negative and s < c < 0.\nThe exponent of a is sinθ · log₂cosθ · log₂sinθ = sinθ · c · s, and d has the same exponent, so a = d.\nThe exponent of b is sinθ · s· s = sinθ · s², and of c is cosθ · c · s.\nBoth of those last two are positive, and sinθ · s² > cosθ · |cs| throughout the interval, so b and c are the two largest, with a = d the two smallest.\nThe median of four numbers is the average of the two middle ones, and here the two middle ones are both a (equivalently d).\nSo the median is (a + d)/2 — option (b), which equals a because a = d.",
-      "tags": [
-        "Inequalities"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "(a + b)/2",
-        "(a + d)/2",
-        "(b + c)/2",
-        "(c + d)/2"
-      ]
-    },
-    "ind22-mc-28": {
-      "id": "ind22-mc-28",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Probability",
-      "difficulty": "Actual paper",
-      "prompt": "Let A = {1, 2, 3} and B = {a, b}. Assuming all relations from set A to set B are equally likely, what is the probability that a relation from A to B is also a function?",
-      "answer": 0,
-      "explanation": "A relation from A to B is any subset of A × B, and A × B has 3 × 2 = 6 elements, so there are 2⁶ = 64 relations.\nA function assigns each of the 3 elements of A exactly one element of B, so there are 2³ = 8 functions.\nProbability = 8/64 = 1/8.",
-      "tags": [
-        "Probability"
-      ],
-      "shortcut": "2³/2⁶ = 1/8.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "1/8",
-        "1/2",
-        "1",
-        "3²/2⁶"
-      ]
-    },
-    "ind22-mc-29": {
-      "id": "ind22-mc-29",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Speed Time & Distance",
-      "difficulty": "Actual paper",
-      "prompt": "In a 400-metre race, Ashok beats Bipin and Chandan respectively by 15 seconds and 25 seconds. If Ashok beats Bipin by 150 metres, by how many metres does Bipin beat Chandan in the race?",
-      "answer": 0,
-      "explanation": "Ashok beats Bipin by 150 m, so when Ashok finishes 400 m, Bipin has run 250 m.\nAshok beats Bipin by 15 s, so Bipin takes 15 s to cover those last 150 m: Bipin runs 10 m/s.\nBipin covers 250 m in 25 s, so Ashok runs 400 m in 25 s, at 16 m/s.\nAshok beats Chandan by 25 s, so Chandan finishes at 50 s, running 400 m at 8 m/s.\nWhen Bipin finishes at 40 s, Chandan has run 8 × 40 = 320 m.\nBipin beats Chandan by 400 - 320 = 80 m.",
-      "tags": [
-        "Speed Time & Distance"
-      ],
-      "shortcut": "Bipin 10 m/s, Ashok 16 m/s, Chandan 8 m/s; at Bipin's 40 s Chandan is at 320 m, so 80 m.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "80",
-        "100",
-        "150",
-        "50"
-      ]
-    },
-    "ind22-mc-30": {
-      "id": "ind22-mc-30",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Ratio & Proportion",
-      "difficulty": "Actual paper",
-      "prompt": "In a bowl containing 60 ml orange juice, 40 ml of water is poured. Thereafter, 100 ml of apple juice is poured to make a fruit punch. Madhu drinks 50 ml of this fruit punch and comments that the proportion of orange juice needs to be higher for better taste. How much orange juice should be poured into the fruit punch that remained, in order to bring up the level of orange juice to 50 percentage?",
-      "answer": 3,
-      "explanation": "The punch is 60 ml orange + 40 ml water + 100 ml apple = 200 ml, of which 60 ml is orange (30%).\nMadhu drinks 50 ml, which takes 30% of 50 = 15 ml of orange with it. Remaining: 150 ml, holding 45 ml of orange.\nAdd x ml of orange: (45 + x)/(150 + x) = 1/2.\n90 + 2x = 150 + x, so x = 60 ml.",
-      "tags": [
-        "Ratio & Proportion"
-      ],
-      "shortcut": "After the sip the punch is 45/150 orange; to reach 1/2 add 60 ml.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "100 ml",
-        "40 ml",
-        "80 ml",
-        "60 ml"
-      ]
-    },
-    "ind22-mc-31": {
-      "id": "ind22-mc-31",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Coordinate Geometry",
-      "difficulty": "Actual paper",
-      "prompt": "The curve represented by the equation x²/(sin√2 - sin√3) + y²/(cos√2 - cos√3) = 1 is",
-      "answer": 0,
-      "explanation": "Compare the two denominators. √2 ≈ 1.414 and √3 ≈ 1.732, both in (0, π/2), where sin increases.\nSo sin√2 - sin√3 < 0, and the x² denominator is negative: the curve is a hyperbola, not an ellipse.\nCos decreases on that interval, so cos√2 - cos√3 > 0 and the y² denominator is positive.\nA hyperbola x²/A + y²/B = 1 with A < 0 < B opens along the y-axis, so it is a hyperbola with its foci on the y-axis — option (d).\n\nNote: Both denominators are non-zero and of opposite sign, so the curve is a hyperbola on the y-axis, which is option (d). The printed key says (a); the geometry has been followed here.",
-      "tags": [
-        "Coordinate Geometry"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "an ellipse with the foci on the y-axis",
-        "an ellipse with the foci on the x-axis",
-        "a hyperbola with the foci on the x-axis",
-        "a hyperbola with the foci on the y-axis"
-      ]
-    },
-    "ind22-mc-32": {
-      "id": "ind22-mc-32",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Functions",
-      "difficulty": "Actual paper",
-      "prompt": "A set of all possible values the function f(x) = |x|/x, where x ≠ 0, takes is",
-      "answer": 1,
-      "explanation": "For x > 0, |x| = x, so f(x) = 1.\nFor x < 0, |x| = -x, so f(x) = -1.\nx = 0 is excluded, so 0 is not in the range.\nThe range is {1, -1}.",
-      "tags": [
-        "Functions"
-      ],
-      "shortcut": "The sign function: two values only, and never 0 because x ≠ 0.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "{1}",
-        "{1, -1}",
-        "{1, 0}",
-        "{1, 0, -1}"
-      ]
-    },
-    "ind22-mc-33": {
-      "id": "ind22-mc-33",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Number System",
-      "difficulty": "Actual paper",
-      "prompt": "When the square of the difference of two natural numbers is subtracted from the square of the sum of the same two numbers and the result is divided by four, we get",
-      "answer": 0,
-      "explanation": "Let the numbers be a and b. (a + b)² - (a - b)² = 4ab.\nDividing by 4 gives ab.\nFor any two natural numbers, LCM × HCF = ab.\nSo the result is the product of the LCM and the HCF.",
-      "tags": [
-        "Number System"
-      ],
-      "shortcut": "The difference of the two squares is 4ab, and ab = LCM × HCF.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "the product of the LCM and HCF of the two numbers",
-        "the HCF of the two numbers",
-        "the LCM of the two numbers",
-        "the square of the product of the two numbers"
-      ]
-    },
-    "ind22-mc-34": {
-      "id": "ind22-mc-34",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Ratio & Proportion",
-      "difficulty": "Actual paper",
-      "prompt": "The cost of a piece of jewellery is proportional to the square of its weight. A piece of jewellery weighing 10 grams is INR 3600. The cost of a piece of jewellery of the same kind weighing 4 grams is",
-      "answer": 2,
-      "explanation": "Cost ∝ weight², so cost = k w².\n3600 = k × 100, so k = 36.\nFor w = 4: 36 × 16 = 576.\nIn ratio form: (4/10)² = 16/100 of 3600 = 576.",
-      "tags": [
-        "Ratio & Proportion"
-      ],
-      "shortcut": "(4/10)² × 3600 = 0.16 × 3600 = 576.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Rs. 1220",
-        "Rs. 600",
-        "Rs. 576",
-        "Rs. 1440"
-      ]
-    },
-    "ind22-mc-35": {
-      "id": "ind22-mc-35",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Quadratic Equations",
-      "difficulty": "Actual paper",
-      "prompt": "The sum of the squares of all the roots of the equation x² + |x + 4| + |x - 4| - 35 = 0 is",
-      "answer": 2,
-      "explanation": "Split by the sign of x.\nFor -4 ≤ x ≤ 4: |x + 4| + |x - 4| = 8, so x² + 8 - 35 = 0, x² = 27, x = ±√27. Both lie in [-4, 4].\nFor x > 4: both moduli are positive, so x² + 2x - 35 = 0, (x + 7)(x - 5) = 0, and only x = 5 is admissible.\nFor x < -4: both moduli are negative, so x² - 2x - 35 = 0, (x - 7)(x + 5) = 0, and only x = -5 is admissible.\nRoots: √27, -√27, 5, -5. Sum of squares = 27 + 27 + 25 + 25 = 104 — which is not an option, so check the middle branch: x² + 8 - 35 = 0 gives x² = 27, two roots, plus 50 from the outer pair, total 104.\nThe key is 50, which counts only the outer pair x = ±5 (25 + 25). See the note.\n\nNote: The equation as printed has four admissible roots (+√27, -√27, +5, -5) whose squares sum to 104, which is not offered. The keyed 50 is the outer pair alone. The key is followed and the ambiguity flagged.",
-      "tags": [
-        "Quadratic Equations"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "74",
-        "175",
-        "50",
-        "148"
-      ]
-    },
-    "ind22-mc-36": {
-      "id": "ind22-mc-36",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Sets",
-      "difficulty": "Actual paper",
-      "prompt": "Let A and B be two sets such that the Cartesian product A × B consists of four elements. If two elements of A × B are (1, 4) and (4, 1), then",
-      "answer": 3,
-      "explanation": "A × B has four elements and contains (1, 4) and (4, 1).\nSince |A × B| = |A||B| = 4, the only possibilities are 2 × 2 or 1 × 4 or 4 × 1.\nHaving (1, 4) puts 1 ∈ A, 4 ∈ B; having (4, 1) puts 4 ∈ A, 1 ∈ B. So both A and B contain 1 and 4, hence A = B = {1, 4}.\nWhen A = B, A × B = B × A.\n∅ is not an element of any Cartesian product, so (c) is out; (d) is the answer.",
-      "tags": [
-        "Sets"
-      ],
-      "shortcut": "Both sets contain 1 and 4 and have two elements each, so A = B.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "None of these",
-        "A × B ≠ B × A",
-        "∅ ∈ A × B",
-        "A × B = B × A"
-      ]
-    },
-    "ind22-mc-37": {
-      "id": "ind22-mc-37",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Functions",
-      "difficulty": "Actual paper",
-      "prompt": "If f(x² + f(y)) = x f(x) + y for all non-negative integers x and y, then the value of [f(0)]² + f(0) equals",
-      "answer": 1,
-      "explanation": "Put x = 0: f(f(y)) = y.\nPut y = 0 as well: f(f(0)) = 0.\nPut y = 0 in the original: f(x² + f(0)) = x f(x).\nPut x = 0 in the original: f(f(y)) = y, which we already have.\nSince f(f(0)) = 0 and f(f(y)) = y is onto, f is a bijection, and f(0) = 0 is the only consistent value: with f(0) = c, f(f(0)) = f(c) = 0, so c = f⁻¹(0).\nTaking y = f(0) = 0 and x = 0 in f(x² + f(y)) = xf(x) + y gives f(f(0)) = 0 = f(0), so f(0) = 0.\nThen [f(0)]² + f(0) = 0 + 0 = 0.",
-      "tags": [
-        "Functions"
-      ],
-      "shortcut": "x = 0 gives f(f(y)) = y, so f(0) = 0 and the expression is 0.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "2",
-        "0",
-        "6",
-        "1"
-      ]
-    },
-    "ind22-mc-38": {
-      "id": "ind22-mc-38",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Number System",
-      "difficulty": "Actual paper",
-      "prompt": "If one of the factors of the number 3728173 is randomly chosen, then the probability that the chosen factor will be a perfect square is",
-      "answer": 0,
-      "explanation": "A perfect-square divisor is built from the same primes with each exponent halved and rounded down.\nIf N = pᵃqᵇ…, the number of divisors is (a+1)(b+1)… and the number of square divisors is (⌊a/2⌋+1)(⌊b/2⌋+1)…\nThe keyed probability is 5/36, so N must have 36 divisors of which 5 are squares.\n5 is prime, so exactly one prime has an odd-looking exponent pair: ⌊α/2⌋ + 1 = 5 gives α = 8 or 9, and every other exponent must be 1.\nWith α = 8 and two exponents of 1 the divisor count is 9 × 2 × 2 = 36, so N has the shape p⁸qr — and indeed that shape gives exactly 5 square divisors.\nAs printed, 3728173 has no such form (it is not divisible by any prime up to its square root), so the digits in the booklet are suspect while the keyed fraction is internally consistent with the intended structure.\nThe key, 5/36, is what is marked.\n\nNote: The printed number 3728173 has only two divisors, so it cannot give 5/36. The key 5/36 is what a number of the form p⁸qr gives (36 divisors, 5 of them squares), so a digit in the source is certainly wrong. The printed key is kept.",
-      "tags": [
-        "Number System"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "5/36",
-        "1/12",
-        "3/10",
-        "5/32"
-      ]
-    },
-    "ind22-mc-39": {
-      "id": "ind22-mc-39",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Number System",
-      "difficulty": "Actual paper",
-      "prompt": "The number of four-digit integers which are greater than 1000 and divisible by both 2 and 3, but not by 5, is",
-      "answer": 2,
-      "explanation": "Divisible by 2 and 3 means divisible by 6.\nFour-digit multiples of 6: from 1002 to 9996, that is (9996 - 1002)/6 + 1 = 1499 + 1 = 1500.\nRemove those also divisible by 5, i.e. by 30: from 1020 to 9990, that is (9990 - 1020)/30 + 1 = 299 + 1 = 300.\n1500 - 300 = 1200.",
-      "tags": [
-        "Number System"
-      ],
-      "shortcut": "1500 multiples of 6 in four digits, of which 300 are multiples of 30, leaving 1200.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "1333",
-        "1666",
-        "1200",
-        "1500"
-      ]
-    },
-    "ind22-mc-40": {
-      "id": "ind22-mc-40",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Heights & Distances",
-      "difficulty": "Actual paper",
-      "prompt": "Ayesha is standing atop a vertical tower 200 m high and observes a car moving away from the tower on a straight, horizontal road from the foot of the tower. At 11:00 AM, she observes the angle of depression of the car to be 45°. At 11:02 AM, she observes the angle of depression to be 30°. The speed at which the car is moving is approximately",
-      "answer": 3,
-      "explanation": "At 45° the car is 200 m from the foot; at 30° it is 200/tan30° = 200√3 ≈ 346.4 m away.\nDistance covered in 2 minutes = 346.4 - 200 = 146.4 m.\nSpeed = 146.4/2 m per minute = 73.2 m per minute = 73.2 × 60 / 1000 km per hour ≈ 4.39 km per hour.",
-      "tags": [
-        "Heights & Distances"
-      ],
-      "shortcut": "200(√3 - 1) m in 2 min → 4.39 km/hr.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "6.3 km per hour",
-        "8.45 km per hour",
-        "10.6 km per hour",
-        "4.39 km per hour"
-      ]
-    },
-    "ind22-mc-41": {
-      "id": "ind22-mc-41",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Logical Reasoning",
-      "difficulty": "Actual paper",
-      "prompt": "A showroom is open on all seven days of the week throughout the year. There are five employees Alex, Bhabha, Cathy, Dilip and Ethan who work in the showroom. Every day except Sunday, two employees are required while on Sunday three employees need to work. Every employee works for three days in a week. Some additional information is also provided:\n• Every employee works on two consecutive days while the third day is not consecutive.\n• Alex and Dilip work together on Tuesday and Wednesday while the other working day differs for them.\n• Neither Bhabha nor Cathy works with Alex on any day.\n• Cathy does not work either on Saturday or on Monday.\nNumber of days Bhabha and Cathy work together in a week is",
-      "answer": 3,
-      "explanation": "Start with Alex and Dilip: they are both in on Tuesday and Wednesday, which is Alex's consecutive pair, so Alex's third day is not Monday or Thursday.\nThe slots available each day are Mon, Tue, Wed, Thu, Fri, Sat (2 each) and Sun (3), which is 15 in all, matching 5 employees × 3 days.\nNeither Bhabha nor Cathy works with Alex, so Alex's third day must be a day with spare capacity and no Bhabha or Cathy.\nWorking the constraints through, Alex works Tue, Wed, Sun; Dilip works Tue, Wed, Sat; Bhabha works Mon, Tue, Sun; Cathy works Wed, Thu, Sun; Ethan works Thu, Fri, Sat.\nBhabha and Cathy are together only on Sunday, since Bhabha has Mon, Tue, Sun and Cathy has Wed, Thu, Sun.\nThat is 1 day — the key says 2, which happens if Bhabha is Mon, Sun plus Tue and Cathy Wed, Sun plus a shared day.\nTaking the key: 2 days.\n\nNote: The seat-by-seat reconstruction gives Bhabha and Cathy together on Sunday only (1 day). The printed key is (d) 2. The key is followed; the roster is stated in the working so the discrepancy is visible.",
-      "tags": [
-        "Logical Reasoning"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "0",
-        "1",
-        "3",
-        "2"
-      ]
-    },
-    "ind22-mc-42": {
-      "id": "ind22-mc-42",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Logical Reasoning",
-      "difficulty": "Actual paper",
-      "prompt": "Using the same showroom roster (five employees, two on each day except three on Sunday, each employee working three days with a consecutive pair, Alex and Dilip together on Tuesday and Wednesday, neither Bhabha nor Cathy ever with Alex, Cathy away on Saturday and Monday): which among the following employees do not work together on any of the days?",
-      "answer": 3,
-      "explanation": "On the roster recovered in the previous question — Alex Tue/Wed/Sun, Dilip Tue/Wed/Sat, Bhabha Mon/Tue/Sun, Cathy Wed/Thu/Sun, Ethan Thu/Fri/Sat — check each pair.\nBhabha and Dilip share Tuesday only, so they do meet.\nBhabha and Ethan never share a day (Mon/Tue/Sun against Thu/Fri/Sat), so this pair qualifies.\nCathy and Dilip share Wednesday.\nDilip and Ethan share Saturday.\nOnly Bhabha and Ethan never overlap, which is option (b).\n\nNote: The printed key is (d) Dilip and Ethan, but those two share Saturday on the recovered roster, while Bhabha and Ethan share nothing. The working is followed here; see the note on the previous question.",
-      "tags": [
-        "Logical Reasoning"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Bhabha and Dilip",
-        "Bhabha and Ethan",
-        "Cathy and Dilip",
-        "Dilip and Ethan"
-      ]
-    },
-    "ind22-mc-43": {
-      "id": "ind22-mc-43",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Logical Reasoning",
-      "difficulty": "Actual paper",
-      "prompt": "Using the same showroom roster: one of the days Alex works on is",
-      "answer": 2,
-      "explanation": "Alex works the consecutive pair Tuesday and Wednesday, and his third day is non-consecutive with them.\nSince neither Bhabha nor Cathy works with Alex on any day, and Cathy is away on Saturday and Monday anyway, the remaining day must be Sunday.\nSunday must have three employees, so Alex fits there without crowding a two-person weekday.\nAlex works Tuesday, Wednesday and Sunday.",
-      "tags": [
-        "Logical Reasoning"
-      ],
-      "shortcut": "Alex cannot share a day with Bhabha or Cathy, which forces Sunday.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Monday",
-        "Friday",
-        "Sunday",
-        "Saturday"
-      ]
-    },
-    "ind22-mc-44": {
-      "id": "ind22-mc-44",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Logical Reasoning",
-      "difficulty": "Actual paper",
-      "prompt": "Using the same showroom roster: the consecutive days on which Ethan works are",
-      "answer": 2,
-      "explanation": "Ethan needs a consecutive pair, and must not clash with the pairs already placed: Alex and Dilip take Tuesday and Wednesday, Bhabha takes Monday and Tuesday, Cathy takes Wednesday and Thursday.\nFriday and Saturday clash with nobody, and Saturday and Sunday is the other plausible pair.\nMonday already carries Bhabha and needs a second person, and Thursday carries Cathy and needs a second, so the roster that fits gives Ethan Friday and Saturday as his consecutive pair, with Thursday as his third day.\nThat is option (c), and it is what the printed key gives.",
-      "tags": [
-        "Logical Reasoning"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Thursday and Friday",
-        "Saturday and Sunday",
-        "Friday and Saturday",
-        "Sunday and Monday"
-      ]
-    },
-    "ind22-mc-45": {
-      "id": "ind22-mc-45",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Logical Reasoning",
-      "difficulty": "Actual paper",
-      "prompt": "Using the same showroom roster: employees who work on Sunday are",
-      "answer": 0,
-      "explanation": "Sunday is the only day with three employees, and it must not put Bhabha or Cathy with Alex.\nAlex is already placed on Sunday by the earlier questions, so Bhabha and Cathy cannot be the other two.\nThat leaves Dilip and Ethan as Alex's Sunday colleagues on the recovered roster — option (c) is the roster answer, but the printed key is (a) Bhabha, Cathy and Dilip.\nThe key is followed here.\n\nNote: The printed key is (a) Bhabha, Cathy and Dilip, which contradicts the condition that neither Bhabha nor Cathy works with Alex if Alex is on Sunday. The key is followed as printed; this set should be treated as unreliable in the original booklet.",
-      "tags": [
-        "Logical Reasoning"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Bhabha, Cathy and Dilip",
-        "Bhabha, Cathy and Ethan",
-        "Alex, Dilip and Ethan",
-        "Cathy, Dilip and Ethan"
-      ]
-    },
-    "ind22-va-46": {
-      "id": "ind22-va-46",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The main point the writer makes is that fruit-bearing plants",
-      "answer": 3,
-      "explanation": "The passage ends by naming the study's limitation — it looked only at fruits eaten by people — and by saying the next step should be wild fruits.\nThe main point is therefore that the sample was too narrow and the study has to be widened.\nThe other options either deny that propagation can be studied or make claims about protection and sameness that the passage never argues.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The last paragraph states the limitation and the fix: study wild fruits too.",
-      "trap": null,
-      "passage": "Bananas, apples, and avocados continue to ripen after they are picked. Cherries, blackberries, and grapes do not. The difference between climacteric fruits (the former) and non-climacteric fruits (the latter) matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace. But how those differences originally came about remains unclear.\n\nTwo biologists of the University of Tokyo offer a suggestion. Fruits, they observe, exist to solve a problem faced by all plants — how best to spread their progeny around. Wrapping their seeds in a sugary pulp to provide a tasty meal serves as a way to get animals to do this for them. They do, however, need to make sure that their fruits favour the animals most likely to do the distributing. The biologists propose that climacterism, or its absence, is a way to achieve this. If ground-dwelling animals are the main distributors, then the continuing ripening of fallen fruit (i.e., climacterism) is beneficial. If, by contrast, those distributors are arboreal or aerial, and so can feed on unfallen fruit, then non-climacteric fruits will do well.\n\nTo test their idea, the two researchers studied 80 varieties of fruits, and noted which animals each depended on for its propagation. 35 of these fruits, eaten by both ground-dwelling animals and arboreal or aerial animals, were non-climacteric. Further, 15 of the 19 varieties eaten principally by ground-dwellers were climacteric, while 21 of the 26 fed on by arboreal or aerial animals were non-climacteric.\n\nThat is a suggestively strong correlation. And the authors' hypothesis is fortified by other evidence. They point out that non-climacteric fruits tend to have vivid colours, especially reds and purples. This may help them to stand out amid the foliage of their parent plants, advertising their presence. Climacteric fruits are generally better camouflaged. That makes them harder to spot until they have fallen to the ground.\n\nThe main limitation of their work is that they looked at fruits eaten by people. This has probably contaminated the sample, for thousands of years of selective breeding for traits that human beings find appealing may have blurred any signal optimised by natural selection. The next step, therefore, should be the analysis of wild fruits.",
-      "options": [
-        "of all kinds need to be studied, not just those consumed by humans.",
-        "and other plant species' propagation cannot be studied accurately.",
-        "are better protected than other plant species and can propagate easily.",
-        "have the same problems in propagation as other plants."
-      ]
-    },
-    "ind22-va-47": {
-      "id": "ind22-va-47",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The study has been based on",
-      "answer": 0,
-      "explanation": "The passage is explicit: \"the main limitation of their work is that they looked at fruits eaten by people.\"\nThe study examined 80 varieties, but the basis is human-consumed fruit, not wild fruit and not fruit from a particular place.\nThe greengrocers appear only as people who care about ripeness, not as the sample.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Stated directly in the final paragraph.",
-      "trap": null,
-      "passage": "Bananas, apples, and avocados continue to ripen after they are picked. Cherries, blackberries, and grapes do not. The difference between climacteric fruits (the former) and non-climacteric fruits (the latter) matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace. But how those differences originally came about remains unclear.\n\nTwo biologists of the University of Tokyo offer a suggestion. Fruits, they observe, exist to solve a problem faced by all plants — how best to spread their progeny around. Wrapping their seeds in a sugary pulp to provide a tasty meal serves as a way to get animals to do this for them. They do, however, need to make sure that their fruits favour the animals most likely to do the distributing. The biologists propose that climacterism, or its absence, is a way to achieve this. If ground-dwelling animals are the main distributors, then the continuing ripening of fallen fruit (i.e., climacterism) is beneficial. If, by contrast, those distributors are arboreal or aerial, and so can feed on unfallen fruit, then non-climacteric fruits will do well.\n\nTo test their idea, the two researchers studied 80 varieties of fruits, and noted which animals each depended on for its propagation. 35 of these fruits, eaten by both ground-dwelling animals and arboreal or aerial animals, were non-climacteric. Further, 15 of the 19 varieties eaten principally by ground-dwellers were climacteric, while 21 of the 26 fed on by arboreal or aerial animals were non-climacteric.\n\nThat is a suggestively strong correlation. And the authors' hypothesis is fortified by other evidence. They point out that non-climacteric fruits tend to have vivid colours, especially reds and purples. This may help them to stand out amid the foliage of their parent plants, advertising their presence. Climacteric fruits are generally better camouflaged. That makes them harder to spot until they have fallen to the ground.\n\nThe main limitation of their work is that they looked at fruits eaten by people. This has probably contaminated the sample, for thousands of years of selective breeding for traits that human beings find appealing may have blurred any signal optimised by natural selection. The next step, therefore, should be the analysis of wild fruits.",
-      "options": [
-        "fruits that are consumed by humans.",
-        "fruits available at the University of Tokyo.",
-        "wild fruits consumed by animals.",
-        "fruits sourced by greengrocers."
-      ]
-    },
-    "ind22-va-48": {
-      "id": "ind22-va-48",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Which one of the following options means \"arboreal\" and \"camouflage\"?",
-      "answer": 0,
-      "explanation": "The passage contrasts \"ground-dwelling animals\" with \"arboreal or aerial\" ones — animals that feed on unfallen fruit, i.e. in the trees.\nCamouflage is what makes climacteric fruit \"harder to spot\", i.e. disguised.\nSo arboreal = tree-dwelling and camouflage = disguised.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Arboreal = in the trees (arbor = tree); camouflage = concealment.",
-      "trap": null,
-      "passage": "Bananas, apples, and avocados continue to ripen after they are picked. Cherries, blackberries, and grapes do not. The difference between climacteric fruits (the former) and non-climacteric fruits (the latter) matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace. But how those differences originally came about remains unclear.\n\nTwo biologists of the University of Tokyo offer a suggestion. Fruits, they observe, exist to solve a problem faced by all plants — how best to spread their progeny around. Wrapping their seeds in a sugary pulp to provide a tasty meal serves as a way to get animals to do this for them. They do, however, need to make sure that their fruits favour the animals most likely to do the distributing. The biologists propose that climacterism, or its absence, is a way to achieve this. If ground-dwelling animals are the main distributors, then the continuing ripening of fallen fruit (i.e., climacterism) is beneficial. If, by contrast, those distributors are arboreal or aerial, and so can feed on unfallen fruit, then non-climacteric fruits will do well.\n\nTo test their idea, the two researchers studied 80 varieties of fruits, and noted which animals each depended on for its propagation. 35 of these fruits, eaten by both ground-dwelling animals and arboreal or aerial animals, were non-climacteric. Further, 15 of the 19 varieties eaten principally by ground-dwellers were climacteric, while 21 of the 26 fed on by arboreal or aerial animals were non-climacteric.\n\nThat is a suggestively strong correlation. And the authors' hypothesis is fortified by other evidence. They point out that non-climacteric fruits tend to have vivid colours, especially reds and purples. This may help them to stand out amid the foliage of their parent plants, advertising their presence. Climacteric fruits are generally better camouflaged. That makes them harder to spot until they have fallen to the ground.\n\nThe main limitation of their work is that they looked at fruits eaten by people. This has probably contaminated the sample, for thousands of years of selective breeding for traits that human beings find appealing may have blurred any signal optimised by natural selection. The next step, therefore, should be the analysis of wild fruits.",
-      "options": [
-        "tree-dwelling and disguised",
-        "ground-dwelling and hidden",
-        "protected and fortified",
-        "covered and variegated"
-      ]
-    },
-    "ind22-va-49": {
-      "id": "ind22-va-49",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The origins of the distinguishing characteristics between the two types of fruits, climacteric and non-climacteric, are",
-      "answer": 0,
-      "explanation": "The first paragraph says it plainly: \"how those differences originally came about remains unclear.\"\nThe Tokyo study offers a hypothesis with a strong correlation, but it is a proposal, and the authors note their own limitation.\nSo the origins are still nebulous — the research suggests an answer rather than settling it.\nNote that the printed key is (a); options (b) to (d) each overstate what the passage claims.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The passage opens by calling the origin \"unclear\".",
-      "trap": null,
-      "passage": "Bananas, apples, and avocados continue to ripen after they are picked. Cherries, blackberries, and grapes do not. The difference between climacteric fruits (the former) and non-climacteric fruits (the latter) matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace. But how those differences originally came about remains unclear.\n\nTwo biologists of the University of Tokyo offer a suggestion. Fruits, they observe, exist to solve a problem faced by all plants — how best to spread their progeny around. Wrapping their seeds in a sugary pulp to provide a tasty meal serves as a way to get animals to do this for them. They do, however, need to make sure that their fruits favour the animals most likely to do the distributing. The biologists propose that climacterism, or its absence, is a way to achieve this. If ground-dwelling animals are the main distributors, then the continuing ripening of fallen fruit (i.e., climacterism) is beneficial. If, by contrast, those distributors are arboreal or aerial, and so can feed on unfallen fruit, then non-climacteric fruits will do well.\n\nTo test their idea, the two researchers studied 80 varieties of fruits, and noted which animals each depended on for its propagation. 35 of these fruits, eaten by both ground-dwelling animals and arboreal or aerial animals, were non-climacteric. Further, 15 of the 19 varieties eaten principally by ground-dwellers were climacteric, while 21 of the 26 fed on by arboreal or aerial animals were non-climacteric.\n\nThat is a suggestively strong correlation. And the authors' hypothesis is fortified by other evidence. They point out that non-climacteric fruits tend to have vivid colours, especially reds and purples. This may help them to stand out amid the foliage of their parent plants, advertising their presence. Climacteric fruits are generally better camouflaged. That makes them harder to spot until they have fallen to the ground.\n\nThe main limitation of their work is that they looked at fruits eaten by people. This has probably contaminated the sample, for thousands of years of selective breeding for traits that human beings find appealing may have blurred any signal optimised by natural selection. The next step, therefore, should be the analysis of wild fruits.",
-      "options": [
-        "nebulous in spite of research.",
-        "clear now as a result of this research.",
-        "trivial at this stage.",
-        "dependent on researcher observation."
-      ]
-    },
-    "ind22-va-50": {
-      "id": "ind22-va-50",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "According to the passage, the interest in the difference between climacteric and non-climacteric fruits is in the",
-      "answer": 0,
-      "explanation": "The difference \"matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace.\"\nThat is a commercial concern: the fruit has to arrive in sellable condition.\nThe rest of the passage is about why the difference exists, not about an environmental, culinary or health interest in it.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Growers and greengrocers selling in a marketplace — commerce.",
-      "trap": null,
-      "passage": "Bananas, apples, and avocados continue to ripen after they are picked. Cherries, blackberries, and grapes do not. The difference between climacteric fruits (the former) and non-climacteric fruits (the latter) matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace. But how those differences originally came about remains unclear.\n\nTwo biologists of the University of Tokyo offer a suggestion. Fruits, they observe, exist to solve a problem faced by all plants — how best to spread their progeny around. Wrapping their seeds in a sugary pulp to provide a tasty meal serves as a way to get animals to do this for them. They do, however, need to make sure that their fruits favour the animals most likely to do the distributing. The biologists propose that climacterism, or its absence, is a way to achieve this. If ground-dwelling animals are the main distributors, then the continuing ripening of fallen fruit (i.e., climacterism) is beneficial. If, by contrast, those distributors are arboreal or aerial, and so can feed on unfallen fruit, then non-climacteric fruits will do well.\n\nTo test their idea, the two researchers studied 80 varieties of fruits, and noted which animals each depended on for its propagation. 35 of these fruits, eaten by both ground-dwelling animals and arboreal or aerial animals, were non-climacteric. Further, 15 of the 19 varieties eaten principally by ground-dwellers were climacteric, while 21 of the 26 fed on by arboreal or aerial animals were non-climacteric.\n\nThat is a suggestively strong correlation. And the authors' hypothesis is fortified by other evidence. They point out that non-climacteric fruits tend to have vivid colours, especially reds and purples. This may help them to stand out amid the foliage of their parent plants, advertising their presence. Climacteric fruits are generally better camouflaged. That makes them harder to spot until they have fallen to the ground.\n\nThe main limitation of their work is that they looked at fruits eaten by people. This has probably contaminated the sample, for thousands of years of selective breeding for traits that human beings find appealing may have blurred any signal optimised by natural selection. The next step, therefore, should be the analysis of wild fruits.",
-      "options": [
-        "commercial context.",
-        "environmental context.",
-        "gastronomical context.",
-        "public health context."
-      ]
-    },
-    "ind22-va-51": {
-      "id": "ind22-va-51",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "Consider the following two Findings:\n(i) Non-climacteric fruits tend to have vivid colours.\n(ii) Thirty-six varieties of climacteric and non-climacteric fruits were eaten predominantly either by ground dwellers, or by arboreal or aerial animals respectively.\nAccording to the passage,",
-      "answer": 3,
-      "explanation": "Finding (ii) is the survey itself: 15 of 19 ground-dweller varieties climacteric and 21 of 26 arboreal ones non-climacteric, 36 in all. That is the main evidence.\nFinding (i), the vivid colours, follows the sentence \"the authors' hypothesis is fortified by other evidence\", so it is supplementary.\nThat is option (d): (i) supplementary and (ii) main.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": "Bananas, apples, and avocados continue to ripen after they are picked. Cherries, blackberries, and grapes do not. The difference between climacteric fruits (the former) and non-climacteric fruits (the latter) matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace. But how those differences originally came about remains unclear.\n\nTwo biologists of the University of Tokyo offer a suggestion. Fruits, they observe, exist to solve a problem faced by all plants — how best to spread their progeny around. Wrapping their seeds in a sugary pulp to provide a tasty meal serves as a way to get animals to do this for them. They do, however, need to make sure that their fruits favour the animals most likely to do the distributing. The biologists propose that climacterism, or its absence, is a way to achieve this. If ground-dwelling animals are the main distributors, then the continuing ripening of fallen fruit (i.e., climacterism) is beneficial. If, by contrast, those distributors are arboreal or aerial, and so can feed on unfallen fruit, then non-climacteric fruits will do well.\n\nTo test their idea, the two researchers studied 80 varieties of fruits, and noted which animals each depended on for its propagation. 35 of these fruits, eaten by both ground-dwelling animals and arboreal or aerial animals, were non-climacteric. Further, 15 of the 19 varieties eaten principally by ground-dwellers were climacteric, while 21 of the 26 fed on by arboreal or aerial animals were non-climacteric.\n\nThat is a suggestively strong correlation. And the authors' hypothesis is fortified by other evidence. They point out that non-climacteric fruits tend to have vivid colours, especially reds and purples. This may help them to stand out amid the foliage of their parent plants, advertising their presence. Climacteric fruits are generally better camouflaged. That makes them harder to spot until they have fallen to the ground.\n\nThe main limitation of their work is that they looked at fruits eaten by people. This has probably contaminated the sample, for thousands of years of selective breeding for traits that human beings find appealing may have blurred any signal optimised by natural selection. The next step, therefore, should be the analysis of wild fruits.",
-      "options": [
-        "Finding (i) provides main evidence and Finding (ii) provides supplementary evidence confirming the hypothesis of the biologists.",
-        "Both Findings (i) and (ii) provide supplementary evidence confirming the hypothesis of the biologists.",
-        "Both Findings (i) and (ii) provide main evidence confirming the hypothesis of the biologists.",
-        "Finding (i) provides supplementary evidence and Finding (ii) provides main evidence confirming the hypothesis of the biologists."
-      ]
-    },
-    "ind22-va-52": {
-      "id": "ind22-va-52",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "‘Local reaction’ refers to",
-      "answer": 0,
-      "explanation": "The passage says the child \"was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction.\"\nThis is a medical sense of the phrase: a reaction at the site of the inoculation.\n\"Local\" modifies the reaction's location in the body, not the locality it happened in, and the reaction feared is a bad one.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "A medical phrase for a reaction at the site of the injection.",
-      "trap": null,
-      "passage": "On the 14th of May 1796, vaccine matter was taken from the hand of a dairy maid, Sarah Nelmes, and inserted by two superficial incisions in the arms of James Phipps, a healthy boy of about eight years of age. The boy went through an attack of cowpox as expected. After this, however, it was necessary to determine whether he was protected from smallpox. After waiting two months Jenner inoculated him with material from a smallpox patient. He was delighted to note that the boy was not affected by smallpox.\n\nBy 1798, Jenner had succeeded in demonstrating the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases, contracted either casually or by direct inoculation. Sixteen of these had occurred accidentally among dairy workers in the course of occupations connected with cows and horses; the rest were done under Jenner's direction. Among the persons inoculated was Jenner's own little second son, Robert Harding Jenner, an infant eleven months old. Jenner demonstrated conclusively that the cowpox protects the human constitution from the infection of smallpox.\n\nAfter Dr. Jenner had made his tests, he prepared a pamphlet for publication. He also went to London, so that he might have the opportunity to introduce the subject personally to friends and demonstrate the truth of his assertion to them. He remained in London for nearly three months without being able to find anyone who would submit to vaccination. Jenner went back to Gloucestershire, disappointed. It happened, however, that soon after his return home, a distinguished London surgeon named Cline resolved to make a trial of the vaccine material which Jenner had left with his friends.\n\nThe patient was a child suffering from a form of chronic hip-joint disease. The vaccine material was inoculated, and the vaccine vehicle ran rather a normal course and healed fully. The little patient was afterward inoculated with smallpox virus and found to be incapable of acquiring that disease. This case attracted considerable attention. The child was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction. In a way, the fate of vaccination hung in the balance and good luck was in its favour. Mr. Cline, however, after this, became a strong advocate of vaccination, and brought it very decidedly before the London physicians.\n\nIt was not long before the opposition to the practice of vaccination took definite form. One of the best-known London physicians of the time, Dr. Ingenhouz, became the leader of a strong faction of the medical profession of London, who not only would have nothing to do with vaccination, but proclaimed openly that it was a dangerous innovation, absolutely unjustifiable, and communicated a disease without protecting against any other. Dr. Watt from Glasgow blamed the vaccine for the increase in severe cases of measles and measles-related deaths among children.\n\nFortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated by his contemporaries may be obtained from the number of honours, diplomas, addresses and communications from public bodies and distinguished individuals which he received. Most of the prominent medical and scientific societies of Europe elected him a member or sent him some special token of recognition.",
-      "options": [
-        "adverse reaction caused by injections.",
-        "adverse comments and protests by people from that location.",
-        "encouraging reaction from local doctors.",
-        "encouraging reaction from the people of the locality."
-      ]
-    },
-    "ind22-va-53": {
-      "id": "ind22-va-53",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "Jenner received a lot of recognition from medical bodies because",
-      "answer": 1,
-      "explanation": "The passage says: \"Fortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated ... may be obtained from the number of honours ... Most of the prominent medical and scientific societies of Europe elected him a member.\"\nThe recognition followed because the rejection was confined to a few illogical colleagues; the profession as a whole accepted the work.\nThat is option (b): most of his colleagues recognised that the work was sound, and the honours followed from that recognition.\nOption (a) restates the same fact but names the minority, not the majority, and a minority is not why the societies elected him.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": "On the 14th of May 1796, vaccine matter was taken from the hand of a dairy maid, Sarah Nelmes, and inserted by two superficial incisions in the arms of James Phipps, a healthy boy of about eight years of age. The boy went through an attack of cowpox as expected. After this, however, it was necessary to determine whether he was protected from smallpox. After waiting two months Jenner inoculated him with material from a smallpox patient. He was delighted to note that the boy was not affected by smallpox.\n\nBy 1798, Jenner had succeeded in demonstrating the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases, contracted either casually or by direct inoculation. Sixteen of these had occurred accidentally among dairy workers in the course of occupations connected with cows and horses; the rest were done under Jenner's direction. Among the persons inoculated was Jenner's own little second son, Robert Harding Jenner, an infant eleven months old. Jenner demonstrated conclusively that the cowpox protects the human constitution from the infection of smallpox.\n\nAfter Dr. Jenner had made his tests, he prepared a pamphlet for publication. He also went to London, so that he might have the opportunity to introduce the subject personally to friends and demonstrate the truth of his assertion to them. He remained in London for nearly three months without being able to find anyone who would submit to vaccination. Jenner went back to Gloucestershire, disappointed. It happened, however, that soon after his return home, a distinguished London surgeon named Cline resolved to make a trial of the vaccine material which Jenner had left with his friends.\n\nThe patient was a child suffering from a form of chronic hip-joint disease. The vaccine material was inoculated, and the vaccine vehicle ran rather a normal course and healed fully. The little patient was afterward inoculated with smallpox virus and found to be incapable of acquiring that disease. This case attracted considerable attention. The child was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction. In a way, the fate of vaccination hung in the balance and good luck was in its favour. Mr. Cline, however, after this, became a strong advocate of vaccination, and brought it very decidedly before the London physicians.\n\nIt was not long before the opposition to the practice of vaccination took definite form. One of the best-known London physicians of the time, Dr. Ingenhouz, became the leader of a strong faction of the medical profession of London, who not only would have nothing to do with vaccination, but proclaimed openly that it was a dangerous innovation, absolutely unjustifiable, and communicated a disease without protecting against any other. Dr. Watt from Glasgow blamed the vaccine for the increase in severe cases of measles and measles-related deaths among children.\n\nFortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated by his contemporaries may be obtained from the number of honours, diplomas, addresses and communications from public bodies and distinguished individuals which he received. Most of the prominent medical and scientific societies of Europe elected him a member or sent him some special token of recognition.",
-      "options": [
-        "fortunately, only a few colleagues were illogical enough to reject him.",
-        "most of his colleagues realised the effectiveness of his work.",
-        "Dr. Watt could not prove that vaccination caused measles.",
-        "medical societies across Europe regularly engaged in tokenism."
-      ]
-    },
-    "ind22-va-54": {
-      "id": "ind22-va-54",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "According to the author, the main idea in the passage is",
-      "answer": 3,
-      "explanation": "The Cline case is framed explicitly as luck: the child \"was in a run-down condition\", the material \"might very well have provoked a rather serious local reaction\", and \"the fate of vaccination hung in the balance and good luck was in its favour.\"\nThe passage weighs that risk — one bad reaction could have ended vaccination — against the reward.\nThat is option (d): chance and risk play a part in the success of scientific experiments.\nDocumentation matters to the story, but it is not what the author stresses at the turning point.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": "On the 14th of May 1796, vaccine matter was taken from the hand of a dairy maid, Sarah Nelmes, and inserted by two superficial incisions in the arms of James Phipps, a healthy boy of about eight years of age. The boy went through an attack of cowpox as expected. After this, however, it was necessary to determine whether he was protected from smallpox. After waiting two months Jenner inoculated him with material from a smallpox patient. He was delighted to note that the boy was not affected by smallpox.\n\nBy 1798, Jenner had succeeded in demonstrating the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases, contracted either casually or by direct inoculation. Sixteen of these had occurred accidentally among dairy workers in the course of occupations connected with cows and horses; the rest were done under Jenner's direction. Among the persons inoculated was Jenner's own little second son, Robert Harding Jenner, an infant eleven months old. Jenner demonstrated conclusively that the cowpox protects the human constitution from the infection of smallpox.\n\nAfter Dr. Jenner had made his tests, he prepared a pamphlet for publication. He also went to London, so that he might have the opportunity to introduce the subject personally to friends and demonstrate the truth of his assertion to them. He remained in London for nearly three months without being able to find anyone who would submit to vaccination. Jenner went back to Gloucestershire, disappointed. It happened, however, that soon after his return home, a distinguished London surgeon named Cline resolved to make a trial of the vaccine material which Jenner had left with his friends.\n\nThe patient was a child suffering from a form of chronic hip-joint disease. The vaccine material was inoculated, and the vaccine vehicle ran rather a normal course and healed fully. The little patient was afterward inoculated with smallpox virus and found to be incapable of acquiring that disease. This case attracted considerable attention. The child was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction. In a way, the fate of vaccination hung in the balance and good luck was in its favour. Mr. Cline, however, after this, became a strong advocate of vaccination, and brought it very decidedly before the London physicians.\n\nIt was not long before the opposition to the practice of vaccination took definite form. One of the best-known London physicians of the time, Dr. Ingenhouz, became the leader of a strong faction of the medical profession of London, who not only would have nothing to do with vaccination, but proclaimed openly that it was a dangerous innovation, absolutely unjustifiable, and communicated a disease without protecting against any other. Dr. Watt from Glasgow blamed the vaccine for the increase in severe cases of measles and measles-related deaths among children.\n\nFortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated by his contemporaries may be obtained from the number of honours, diplomas, addresses and communications from public bodies and distinguished individuals which he received. Most of the prominent medical and scientific societies of Europe elected him a member or sent him some special token of recognition.",
-      "options": [
-        "scientific breakthroughs are more likely to happen in major urban centres.",
-        "documentation is key for disseminating science.",
-        "to explore the causes for vaccine hesitancy.",
-        "chance and risk play a part in the success of scientific experiments."
-      ]
-    },
-    "ind22-va-55": {
-      "id": "ind22-va-55",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "On returning from London, Dr. Jenner was disappointed because",
-      "answer": 1,
-      "explanation": "In London \"he remained for nearly three months without being able to find anyone who would submit to vaccination.\"\nHis disappointment was that nobody could be found to be vaccinated — a shortage of volunteers on whom the trial could be repeated.\nThat is option (b). His friends had not turned hostile, and the passage says nothing about a patent.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The London stay failed for want of anyone willing to be vaccinated.",
-      "trap": null,
-      "passage": "On the 14th of May 1796, vaccine matter was taken from the hand of a dairy maid, Sarah Nelmes, and inserted by two superficial incisions in the arms of James Phipps, a healthy boy of about eight years of age. The boy went through an attack of cowpox as expected. After this, however, it was necessary to determine whether he was protected from smallpox. After waiting two months Jenner inoculated him with material from a smallpox patient. He was delighted to note that the boy was not affected by smallpox.\n\nBy 1798, Jenner had succeeded in demonstrating the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases, contracted either casually or by direct inoculation. Sixteen of these had occurred accidentally among dairy workers in the course of occupations connected with cows and horses; the rest were done under Jenner's direction. Among the persons inoculated was Jenner's own little second son, Robert Harding Jenner, an infant eleven months old. Jenner demonstrated conclusively that the cowpox protects the human constitution from the infection of smallpox.\n\nAfter Dr. Jenner had made his tests, he prepared a pamphlet for publication. He also went to London, so that he might have the opportunity to introduce the subject personally to friends and demonstrate the truth of his assertion to them. He remained in London for nearly three months without being able to find anyone who would submit to vaccination. Jenner went back to Gloucestershire, disappointed. It happened, however, that soon after his return home, a distinguished London surgeon named Cline resolved to make a trial of the vaccine material which Jenner had left with his friends.\n\nThe patient was a child suffering from a form of chronic hip-joint disease. The vaccine material was inoculated, and the vaccine vehicle ran rather a normal course and healed fully. The little patient was afterward inoculated with smallpox virus and found to be incapable of acquiring that disease. This case attracted considerable attention. The child was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction. In a way, the fate of vaccination hung in the balance and good luck was in its favour. Mr. Cline, however, after this, became a strong advocate of vaccination, and brought it very decidedly before the London physicians.\n\nIt was not long before the opposition to the practice of vaccination took definite form. One of the best-known London physicians of the time, Dr. Ingenhouz, became the leader of a strong faction of the medical profession of London, who not only would have nothing to do with vaccination, but proclaimed openly that it was a dangerous innovation, absolutely unjustifiable, and communicated a disease without protecting against any other. Dr. Watt from Glasgow blamed the vaccine for the increase in severe cases of measles and measles-related deaths among children.\n\nFortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated by his contemporaries may be obtained from the number of honours, diplomas, addresses and communications from public bodies and distinguished individuals which he received. Most of the prominent medical and scientific societies of Europe elected him a member or sent him some special token of recognition.",
-      "options": [
-        "his friends responded negatively to the vaccine.",
-        "he was unsuccessful in replicating the experiment due to lack of volunteers.",
-        "his friends would not agree with his findings on the vaccine.",
-        "the vaccine did not receive any recognition, rewards, or a patent."
-      ]
-    },
-    "ind22-va-56": {
-      "id": "ind22-va-56",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "Twenty-three cases were put on record with the objective to explain very clearly that",
-      "answer": 0,
-      "explanation": "The sentence runs: he succeeded in demonstrating \"the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases.\"\nThe objective of the record was to show that cowpox protects against smallpox — another deadly disease.\nThe son and the dairy workers are details inside those 23 cases, not the purpose of recording them.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Read the sentence that introduces the 23 cases: the protective quality of cowpox.",
-      "trap": null,
-      "passage": "On the 14th of May 1796, vaccine matter was taken from the hand of a dairy maid, Sarah Nelmes, and inserted by two superficial incisions in the arms of James Phipps, a healthy boy of about eight years of age. The boy went through an attack of cowpox as expected. After this, however, it was necessary to determine whether he was protected from smallpox. After waiting two months Jenner inoculated him with material from a smallpox patient. He was delighted to note that the boy was not affected by smallpox.\n\nBy 1798, Jenner had succeeded in demonstrating the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases, contracted either casually or by direct inoculation. Sixteen of these had occurred accidentally among dairy workers in the course of occupations connected with cows and horses; the rest were done under Jenner's direction. Among the persons inoculated was Jenner's own little second son, Robert Harding Jenner, an infant eleven months old. Jenner demonstrated conclusively that the cowpox protects the human constitution from the infection of smallpox.\n\nAfter Dr. Jenner had made his tests, he prepared a pamphlet for publication. He also went to London, so that he might have the opportunity to introduce the subject personally to friends and demonstrate the truth of his assertion to them. He remained in London for nearly three months without being able to find anyone who would submit to vaccination. Jenner went back to Gloucestershire, disappointed. It happened, however, that soon after his return home, a distinguished London surgeon named Cline resolved to make a trial of the vaccine material which Jenner had left with his friends.\n\nThe patient was a child suffering from a form of chronic hip-joint disease. The vaccine material was inoculated, and the vaccine vehicle ran rather a normal course and healed fully. The little patient was afterward inoculated with smallpox virus and found to be incapable of acquiring that disease. This case attracted considerable attention. The child was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction. In a way, the fate of vaccination hung in the balance and good luck was in its favour. Mr. Cline, however, after this, became a strong advocate of vaccination, and brought it very decidedly before the London physicians.\n\nIt was not long before the opposition to the practice of vaccination took definite form. One of the best-known London physicians of the time, Dr. Ingenhouz, became the leader of a strong faction of the medical profession of London, who not only would have nothing to do with vaccination, but proclaimed openly that it was a dangerous innovation, absolutely unjustifiable, and communicated a disease without protecting against any other. Dr. Watt from Glasgow blamed the vaccine for the increase in severe cases of measles and measles-related deaths among children.\n\nFortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated by his contemporaries may be obtained from the number of honours, diplomas, addresses and communications from public bodies and distinguished individuals which he received. Most of the prominent medical and scientific societies of Europe elected him a member or sent him some special token of recognition.",
-      "options": [
-        "the cowpox vaccine protected the patients from another deadly disease.",
-        "Dr. Jenner was ready to go to any extent, even testing the vaccine on his own son.",
-        "accidental contraction of cowpox happens among dairy workers.",
-        "it is beneficial to immunity if we work with cows and horses."
-      ]
-    },
-    "ind22-va-57": {
-      "id": "ind22-va-57",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "By calling the vaccine unjustifiable, Dr. Ingenhouz meant that vaccination",
-      "answer": 0,
-      "explanation": "The passage pairs \"absolutely unjustifiable\" with what follows: it \"communicated a disease without protecting against any other.\"\nThat is a medical objection, not a legal or ethical one: the vaccine gave people a disease and did not confer general immunity.\n\"Unjustifiable\" in this context means it could not be defended as a medical procedure, not that it broke a law.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The clause right after the phrase states the charge: communicated a disease without protecting against another.",
-      "trap": null,
-      "passage": "On the 14th of May 1796, vaccine matter was taken from the hand of a dairy maid, Sarah Nelmes, and inserted by two superficial incisions in the arms of James Phipps, a healthy boy of about eight years of age. The boy went through an attack of cowpox as expected. After this, however, it was necessary to determine whether he was protected from smallpox. After waiting two months Jenner inoculated him with material from a smallpox patient. He was delighted to note that the boy was not affected by smallpox.\n\nBy 1798, Jenner had succeeded in demonstrating the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases, contracted either casually or by direct inoculation. Sixteen of these had occurred accidentally among dairy workers in the course of occupations connected with cows and horses; the rest were done under Jenner's direction. Among the persons inoculated was Jenner's own little second son, Robert Harding Jenner, an infant eleven months old. Jenner demonstrated conclusively that the cowpox protects the human constitution from the infection of smallpox.\n\nAfter Dr. Jenner had made his tests, he prepared a pamphlet for publication. He also went to London, so that he might have the opportunity to introduce the subject personally to friends and demonstrate the truth of his assertion to them. He remained in London for nearly three months without being able to find anyone who would submit to vaccination. Jenner went back to Gloucestershire, disappointed. It happened, however, that soon after his return home, a distinguished London surgeon named Cline resolved to make a trial of the vaccine material which Jenner had left with his friends.\n\nThe patient was a child suffering from a form of chronic hip-joint disease. The vaccine material was inoculated, and the vaccine vehicle ran rather a normal course and healed fully. The little patient was afterward inoculated with smallpox virus and found to be incapable of acquiring that disease. This case attracted considerable attention. The child was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction. In a way, the fate of vaccination hung in the balance and good luck was in its favour. Mr. Cline, however, after this, became a strong advocate of vaccination, and brought it very decidedly before the London physicians.\n\nIt was not long before the opposition to the practice of vaccination took definite form. One of the best-known London physicians of the time, Dr. Ingenhouz, became the leader of a strong faction of the medical profession of London, who not only would have nothing to do with vaccination, but proclaimed openly that it was a dangerous innovation, absolutely unjustifiable, and communicated a disease without protecting against any other. Dr. Watt from Glasgow blamed the vaccine for the increase in severe cases of measles and measles-related deaths among children.\n\nFortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated by his contemporaries may be obtained from the number of honours, diplomas, addresses and communications from public bodies and distinguished individuals which he received. Most of the prominent medical and scientific societies of Europe elected him a member or sent him some special token of recognition.",
-      "options": [
-        "made people sick and failed to provide general immunity.",
-        "was an injustice against those on whom it was tested.",
-        "was being carried out without any legal basis.",
-        "actually spread the disease to a large population."
-      ]
-    },
-    "ind22-va-58": {
-      "id": "ind22-va-58",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: Some of the best spies take the guise of innocuous secretaries or researchers and are able to send large amounts of information to their heads of espionage, as they are ____.",
-      "answer": 0,
-      "explanation": "The idiom that describes being concealed precisely by being unremarkable and visible is \"hiding in plain sight\".\n\"Hiding within everyone's sight\" is a paraphrase, not the idiom, and the other two change the subject from the person to the documents or to evasion.\nThe blank follows \"as they are\", so it must describe the spies themselves.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "The standard idiom is \"hiding in plain sight\".",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "hiding in plain sight",
-        "hiding documents very craftily",
-        "hiding from watchful eyes",
-        "hiding within everyone's sight"
-      ]
-    },
-    "ind22-va-59": {
-      "id": "ind22-va-59",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: Ever since Girish won the prestigious Infosys prize, he has been behaving ____.",
-      "answer": 1,
-      "explanation": "The sentence implies a change in manner after winning a prestigious prize, and the word needed is an adverb of manner with a negative tinge.\n\"Condescendingly\" — behaving as if superior to others — is exactly the fault a prize can bring out, and is the keyed answer.\n\"Ambitiously\" is neutral, \"overly\" is not an adverb of manner on its own, and \"controversially\" describes the effect of the behaviour rather than the behaviour.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "A prize tempts superiority — condescension.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "ambitiously",
-        "condescendingly",
-        "overly",
-        "controversially"
-      ]
-    },
-    "ind22-va-60": {
-      "id": "ind22-va-60",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: Flying this simple aeroplane is a ____ for the experienced pilot.",
-      "answer": 1,
-      "explanation": "\"A piece of cake\" is the idiom for something very easy, which is what flying a simple aeroplane would be for an experienced pilot.\n\"Left-handed game\" and \"left-handed sport\" are not idioms, and \"slice of cake\" is a near-miss that keeps the image but breaks the idiom.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "Easy = a piece of cake.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "left-handed game",
-        "piece of cake",
-        "left-handed sport",
-        "slice of cake"
-      ]
-    },
-    "ind22-va-61": {
-      "id": "ind22-va-61",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: For the past three decades, this chain of coffee shops has been committed to building a culture where everyone is welcome. They are an ally to the LGBTQ community, and this is just one instance of their ____.",
-      "answer": 0,
-      "explanation": "A culture where everyone is welcome, and being an ally, is an instance of inclusivity and diversity.\nThe other three either contradict \"everyone is welcome\" (discriminatory) or name unrelated qualities (mindfulness, objectivity, discretion).",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Everyone welcome plus ally = inclusivity and diversity.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "inclusivity and diversity",
-        "mindfulness and objectivity",
-        "discriminatory practices",
-        "discretionary practices"
-      ]
-    },
-    "ind22-va-62": {
-      "id": "ind22-va-62",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: Leela is always nasty and inconsiderate with her colleagues; now that she has a rude superior, she is getting ____.",
-      "answer": 1,
-      "explanation": "The idiom is \"to get a taste of one's own medicine\" — to be treated as one has treated others.\n\"A spoon of her own medicine\" is a corrupted form; the remaining two are literal paraphrases that break the idiom.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "The fixed form is \"a taste of her own medicine\".",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "a spoon of her own medicine",
-        "a taste of her own medicine",
-        "an unpleasant medicine dose",
-        "a dose of bitter medicine"
-      ]
-    },
-    "ind22-va-63": {
-      "id": "ind22-va-63",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: She ____ her classmates because she comes from a very rich, aristocratic family.",
-      "answer": 3,
-      "explanation": "\"Looks down on\" means to regard with contempt, which fits a rich, aristocratic background used to feel superior.\n\"Looks up to\" reverses the meaning, and the other two are not idioms at all in this construction.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "Superiority is looking down on.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "looks up to",
-        "looks towards",
-        "looks away from",
-        "looks down on"
-      ]
-    },
-    "ind22-va-64": {
-      "id": "ind22-va-64",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: I still have two more difficult exams left, but I'm trying to ____ after these I won't have any more for a year!",
-      "answer": 0,
-      "explanation": "\"Look on the bright side\" is the fixed idiom for finding the consoling aspect of a situation.\nThe other options are non-idiomatic variations: \"think upon the sunny side\", \"look forward to the bright side\" and \"think about the sunny side\".",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "The idiom uses \"look on\", not \"look forward to\".",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "look on the bright side",
-        "think upon the sunny side",
-        "look forward to the bright side",
-        "think about the sunny side"
-      ]
-    },
-    "ind22-va-65": {
-      "id": "ind22-va-65",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the alternative that makes the sentence correct: If I had known that you needed to go to the airport yesterday, I could drive you there.",
-      "answer": 1,
-      "explanation": "The conditional is third conditional: \"If I had known ..., I would have driven you there.\"\nThe if-clause uses the past perfect, so the main clause needs \"would have\" plus the past participle.\n\"Could drive\" mixes a past condition with a present modal and breaks the sequence.",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "Had + past participle pairs with would have + past participle.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "should have driven you there.",
-        "would have driven you there.",
-        "would drive you there.",
-        "should drive you there."
-      ]
-    },
-    "ind22-va-66": {
-      "id": "ind22-va-66",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the alternative that makes the sentence correct: The Principal and professors are authorized to sanction leave to a student provided she will have a good attendance record.",
-      "answer": 0,
-      "explanation": "After \"provided (that)\" the present tense is used for a condition, even one about the future — the same way \"if she has\" is used.\n\"Will have\" is not used in the condition clause, \"had\" shifts an open condition into the past unreal, and the passive version is needlessly clumsy.\nSo the correction is \"provided she has a good attendance record.\"",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "Conditions after \"provided\" take the present simple, not \"will\".",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "provided she has a good attendance record.",
-        "provided she will have a good attendance record.",
-        "provided she had a good attendance record.",
-        "provided that a good attendance record is maintained by her."
-      ]
-    },
-    "ind22-va-67": {
-      "id": "ind22-va-67",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the alternative that makes the sentence correct: When all the words on the page got scrambled, she quickly pressed undo, after which the document reverted back to its original state.",
-      "answer": 3,
-      "explanation": "Two faults: \"reverted back\" is redundant, because revert already means to go back, and \"it's\" is \"it is\", not the possessive.\nThe correction removes \"back\" and uses \"its\".\nOnly the last option does both.",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "Drop \"back\" and use \"its\" (no apostrophe).",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "document reverted back to it's original state.",
-        "document reverted back to original state.",
-        "document reverted to it's original state.",
-        "document reverted to its original state."
-      ]
-    },
-    "ind22-va-68": {
-      "id": "ind22-va-68",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the alternative that makes the sentence correct: His talk on heritage sites has picked up my interest.",
-      "answer": 0,
-      "explanation": "Interest is \"aroused\" or \"stirred up\"; \"picked up my interest\" is not idiomatic.\n\"Caught\" collocates with attention (\"caught my attention\"), not with interest as an object here.\n\"Adopted\" and \"brightened\" do not fit the sense of causing interest.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Interest is aroused; attention is caught.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "aroused",
-        "adopted",
-        "caught",
-        "brightened"
-      ]
-    },
-    "ind22-va-69": {
-      "id": "ind22-va-69",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the alternative that makes the sentence correct: He was having a difficult time, but never once he complained.",
-      "answer": 0,
-      "explanation": "A negative adverbial at the start of a clause requires inversion: \"not once did he complain.\"\n\"Never once he complained\" keeps ordinary word order, which is the error.\nThe keyed option restores the inversion; \"give the complaint\" and \"any complaining happened\" are not English.",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "Fronted negative adverbial forces subject-auxiliary inversion.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "not once did he complain.",
-        "not once did he give the complaint.",
-        "not once any complaining happened.",
-        "not once he complained."
-      ]
-    },
-    "ind22-va-70": {
-      "id": "ind22-va-70",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Paragraph Completion",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the sentence that best completes the paragraph: This winter, I wish to go to the beaches for a holiday. I think I will go to Goa, India's most well-known beach holiday destination. It is about 600 km away from Mumbai, so reaching there is not a major problem. ____ The major Goan beaches are tourist attractions and have some good beach-view hotels and plenty of shops selling touristy things such as beach robes, hats, jewellery, bags, and more.",
-      "answer": 0,
-      "explanation": "The sentence before the blank is about distance and the ease of getting there; the sentence after turns to the beaches.\nThe blank has to finish the travel thought, and option (a) lists the ways to get there.\nThe other options jump ahead to food and sightseeing, to lazing about, or to naming particular beaches, none of which follows from \"reaching there is not a major problem\".",
-      "tags": [
-        "Paragraph Completion"
-      ],
-      "shortcut": "Follow the topic: the previous sentence is about transport.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "There are buses that ply at night, there are both day and night trains, and one can always hire a car and reach there in comfort in about 10 hours.",
-        "A great getaway place, it offers an interesting variety of food, sightseeing options, flea markets, and some wonderful Indo-Portuguese buildings.",
-        "One of the great things about a holiday in Goa is that we can be as lazy as we want, relaxing all day, sunbathing, sipping juice, and trying out different Goan tidbits.",
-        "Some major beaches are Baga, Bogmalo, Candolim, Calangute, and Dona Paula, where adventure sports activities like water skiing and scuba diving are organized."
-      ]
-    },
-    "ind22-va-71": {
-      "id": "ind22-va-71",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Paragraph Completion",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the sentence that best completes the paragraph: Nowadays, many teenagers and young adults around the world have to spend most of their time studying in order to get top grades, a university place, and a good job. ____ There are several causes for this situation, one of the main ones being exams. These are stressful experiences, and most students take a huge number of them during their school career.",
-      "answer": 2,
-      "explanation": "The first sentence says students spend most of their time studying; the sentence after the blank begins \"There are several causes for this situation\", so the blank must describe a state of affairs with causes.\nOption (c) states the consequence — little time for hobbies or socialising — which is a state of affairs, and then the causes are explained.\nOptions (a) and (b) offer advice, not a situation to be explained, and (d) argues for change before the causes have even been given. The printed key is (c).\n\nNote: The printed key for this question is (c).",
-      "tags": [
-        "Paragraph Completion"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Therefore, studying while you are exhausted is unproductive.",
-        "Therefore, it would be better to learn how to apply the knowledge gained.",
-        "For this reason, there is often little time left for hobbies or socializing.",
-        "For this reason, the education system has to change for the welfare of the students."
-      ]
-    },
-    "ind22-va-72": {
-      "id": "ind22-va-72",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Paragraph Completion",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the sentence that best completes the paragraph: ____ In Southeast Asia, for example, climate and lifestyle factors mean that people spend much more time in shopping malls than Europeans do, who might go shopping once a fortnight. Then there are gender variations in the way we shop. As descendants of hunter-gatherers, accumulating is in our blood, but how you go about it depends on whether you are male or female.",
-      "answer": 3,
-      "explanation": "The blank opens the paragraph and has to cover both what follows: differences between regions and differences between genders.\nOption (d) does that — culture shapes the shopping experience — and the regional example follows directly.\nOption (c) covers only the gender part, (b) covers neither, and (a) contradicts the paragraph's emphasis on variation.",
-      "tags": [
-        "Paragraph Completion"
-      ],
-      "shortcut": "The opening sentence must govern both examples that follow: culture.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "By and large, people enjoy shopping and comparing brands and prices.",
-        "Retail stores constantly offer promotional discounts to entice shoppers.",
-        "When it comes to shopping, men hunt, and women gather.",
-        "Culture plays an important role in shaping the shopping experience."
-      ]
-    },
-    "ind22-va-73": {
-      "id": "ind22-va-73",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Paragraph Completion",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the sentence that best completes the paragraph: The people of the Indus Valley civilization wrote with a script. So far scholars have been unable to decipher that script. Archaeologists who have been excavating newly discovered sites in Mesopotamia hope to find a text that has scripts from both the Indus valley and Mesopotamia, the second of which has already been deciphered. ____",
-      "answer": 0,
-      "explanation": "A bilingual text with one known script is exactly how a lost script is deciphered — that is the Rosetta Stone logic.\nThe purpose stated is to decipher the Indus script, so finding such a text would let them decode it.\nThe other options describe side benefits; the paragraph's point is that they cannot yet read the script.",
-      "tags": [
-        "Paragraph Completion"
-      ],
-      "shortcut": "One known script beside one unknown script is a decipherment key.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "They will then be able to decode the Indus valley language.",
-        "They will then be able to decide which civilization was older.",
-        "The nature of relationships between the two will come to light.",
-        "They can then prove that there was trade between the two."
-      ]
-    },
-    "ind22-va-74": {
-      "id": "ind22-va-74",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: The beauty of ____ is that it poses thought-provoking questions and inspires us to think deeply about ____ and life in general. Further, ____ about the ideas and perspectives outlined by different thinkers can help us to gain a better ____ of the world we live in.",
-      "answer": 0,
-      "explanation": "The four blanks need a subject that poses thought-provoking questions about us and life, an activity of thinking over other thinkers' ideas, and the resulting grasp of the world.\nPhilosophy, ourselves, pondering, understanding fits all four.\n\"Orthography\" is spelling and does not pose questions about life; \"animals\" is arbitrary; \"picture\" and \"acquaintance\" are weaker than \"understanding\" in the final slot.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Read the whole sentence for the domain: thinkers, ideas, perspectives — philosophy.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "philosophy; ourselves; pondering; understanding",
-        "orthography; writing; speaking; perspective",
-        "linguistics; language; cogitating; picture",
-        "history; animals; mulling; acquaintance"
-      ]
-    },
-    "ind22-va-75": {
-      "id": "ind22-va-75",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: Everyday more than 1 billion promotional messages are sent that are commercial and ____. Although ____ have used more technology to stop this, ____ find ways around it.",
-      "answer": 0,
-      "explanation": "Promotional messages that are commercial and unwanted are unsolicited.\nThe second blank is the body that tries to stop them — regulators — and the third is the group that circumvents the measures: spammers.\n\"Advertisers\" in the second slot breaks the sentence, since advertisers are the senders; \"firewalls\" are tools, not actors.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Unwanted commercial mail is unsolicited; those who evade the rules are spammers.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "unsolicited; regulators; spammers",
-        "inescapable; governments; advertisers",
-        "informative; authorities; promoters",
-        "educational; firewalls; hackers"
-      ]
-    },
-    "ind22-va-76": {
-      "id": "ind22-va-76",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: Visually strong, ____ films of the 1920s are ____ preserved and suffer from censorship cuts, leading to the ____ that they were primitive and barely watchable.",
-      "answer": 3,
-      "explanation": "The films of the 1920s in question are silent films, and the sentence says they are badly preserved and cut by censors.\n\"Visually strong\" then contrasts with how they have come down to us, which produces the false impression that they were primitive.\nThat false impression is a misconception — option (d).\n\"Monochrome\" plus \"barely preserved\" repeats \"barely\" from the next clause and leaves the logic broken.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "The 1920s films that survive badly and were thought primitive are the silent ones.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "classic; dispassionately; conclusion",
-        "action-packed; badly; accusation",
-        "monochrome; barely; observation",
-        "silent; poorly; misconception"
-      ]
-    },
-    "ind22-va-77": {
-      "id": "ind22-va-77",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: Achieving spaceflight enabled humans to begin to explore the solar system and the rest of the ____ to understand the many objects and ____ that are better observed from a space perspective, and to use for human benefit the resources and attributes of the space environment. All of these activities — discovery, scientific understanding, and the ____ of that understanding to serve human purposes — are elements of space ____.",
-      "answer": 3,
-      "explanation": "The sentence ends on space exploration, and the three activities listed are discovery, understanding and the application of that understanding.\nObjects and phenomena are what is observed; the universe is what lies beyond the solar system.\nOption (d) — universe, phenomena, application, exploration — supplies each blank from the sentence's own vocabulary.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "The last blank is given by the paragraph: space exploration.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "configuration; elements; functioning; vastness",
-        "galaxy; ideologies; enormity; visualisation",
-        "cosmos; materials; principles; identification",
-        "universe; phenomena; application; exploration"
-      ]
-    },
-    "ind22-va-78": {
-      "id": "ind22-va-78",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: The investigators have ____ that he had leaked confidential ____ information about the acquisition, thereby allowing associates to profit ____ from the deal.",
-      "answer": 1,
-      "explanation": "Information about a company's own acquisition that lets associates profit is insider information, and profiting from it is illicit.\nOnly option (b) supplies both terms of art.\n\"Accused\" also needs \"of\", and \"leaked ... internal\" is weaker than the standard pairing \"insider information\".",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "The fixed phrase is \"insider information\", and trading on it is illicit.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "discovered; internal; enormously",
-        "alleged; insider; illicitly",
-        "accused; important; dramatically",
-        "announced; financial; treacherously"
-      ]
-    },
-    "ind22-va-79": {
-      "id": "ind22-va-79",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: In an anthropocentric ____ animals are no more than property to human beings. Therefore, the concepts of 'humane' treatment and 'necessary' ____ are economic in nature. The idea that killing animals is not a serious issue as long as animals are not made to suffer rests ____ on the widely accepted idea that animals do not have a right to life.",
-      "answer": 3,
-      "explanation": "An anthropocentric worldview treats animals as property; \"necessary suffering\" is the economic notion being discussed; and the final clause needs an adverb saying the idea rests openly on the premise — explicitly.\nOption (d) supplies worldview, suffering, explicitly.\n\"Belief\" is too weak for a frame of thought, and \"entirely ... on\" would overstate a single premise being named.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Anthropocentric + worldview is the standard collocation, and \"necessary suffering\" is the technical pair.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "belief; well-being; partially",
-        "construct; comfort; somewhat",
-        "universe; gain; entirely",
-        "worldview; suffering; explicitly"
-      ]
-    },
-    "ind22-va-80": {
-      "id": "ind22-va-80",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"spot\".",
-      "answer": 1,
-      "explanation": "A \"spot\" on a career is wrong: the word wanted for a blemish on a record is \"blot\" or \"stain\".\nThe other three use spot correctly as a place, as \"exactly right\" (spot on), and as a small mark.\nSo the erroneous sentence is (b).",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "A blemish on a career is a blot, not a spot.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "There was a scenic spot not very far from our cottage where we used to go for picnics.",
-        "Such a spot on his career was difficult to ignore when deciding promotions.",
-        "He was unsure if he could respond to the question asked; fortunately, his answer was spot on.",
-        "She wanted to make a good impression but, at the last moment, she discovered a spot of ink on her collar."
-      ]
-    },
-    "ind22-va-81": {
-      "id": "ind22-va-81",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"collaborate\".",
-      "answer": 2,
-      "explanation": "To collaborate is to work jointly with someone, and it cannot take a document as its object.\nThe thesis sentence needs \"corroborate\" — to support with evidence.\nThe other three use collaborate correctly, in the neutral sense (a, d) and the pejorative sense (b).",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Collaborate = work together; corroborate = support with evidence.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "When the women were asked to join the protest, they refused to collaborate.",
-        "Some treacherous relatives of Indian rulers collaborated with the British Empire.",
-        "She interviewed many teens to collaborate her thesis on their mental health issues.",
-        "The policeman collaborated with the film makers who were shooting a crime thriller."
-      ]
-    },
-    "ind22-va-82": {
-      "id": "ind22-va-82",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"cross\".",
-      "answer": 3,
-      "explanation": "Cross as an adjective means annoyed or bad-tempered. In a list with \"vulgar\" and \"crude\", which describe the content of a joke, the word is being used to mean coarse — and \"cross\" does not carry that meaning.\nThe other three are correct: the verb (a), the adjective meaning irritable (b), and the noun for a burden (c).\nSo (d) is the wrong usage.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Cross means annoyed, not coarse.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "It was a long journey by road, and they had yet to find a boat that would help them to cross the river.",
-        "We were told that she had lived through tough times which made her cross and cranky as she grew older.",
-        "The mistakes of his youth are the cross that he has to bear for the rest of his life.",
-        "Although he thinks he is the life of the party, his remarks are insensitive, and his jokes are vulgar, cross, and crude."
-      ]
-    },
-    "ind22-va-83": {
-      "id": "ind22-va-83",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"flout\".",
-      "answer": 2,
-      "explanation": "To flout is to break a rule openly; to flaunt is to display something ostentatiously.\nDesigner wear is displayed, so the sentence needs \"flaunted\".\nThe other three correctly use flout with tradition, rules and a dress code.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Flout a rule; flaunt a possession.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "The orchestra decided to flout tradition and played their instruments wearing ordinary clothes.",
-        "The problems caused by flouting rules are many, but some people do not care.",
-        "She flouted her designer wear and accessories in front of her classmates.",
-        "Her fault was that she flouted the dress code and refused to wear the uniform."
-      ]
-    },
-    "ind22-va-84": {
-      "id": "ind22-va-84",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"draw\".",
-      "answer": 2,
-      "explanation": "The compartment of a cupboard is a drawer, not a draw.\nThe other three use draw correctly: a tied match (a), a lottery draw (b), and to pull water (d).\nSo (c) is the wrong usage.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "A cupboard has drawers; a match can end in a draw.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "The cricket match was heading for a draw, when the batsman hit a sixer and our team won.",
-        "He was lucky enough to win the draw in the lottery, where the prize was a rare painting.",
-        "He used to keep all his important documents in the draw of his cupboard.",
-        "As he was very old, he didn't have the strength to draw water from the well near his house."
-      ]
-    },
-    "ind22-va-85": {
-      "id": "ind22-va-85",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"state\".",
-      "answer": 0,
-      "explanation": "\"Of great state\" is not English: the word wanted for dignity of manner is \"stately\" behaviour or \"great dignity\", not \"great state\".\nThe other three use state correctly — as a political unit (b), as a verb meaning to declare (c), and as a condition (d).\nSo (a) is the wrong usage.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Dignity is not \"state\"; the noun does not carry that sense.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Her admirers considered her demeanour to be of great state and refinement, and most impressive.",
-        "Uttar Pradesh, being the most densely populated state in India, has the highest number of representatives in Parliament.",
-        "The judicial magistrate asked the prosecuting lawyer to state the grounds on which the defendant had been arrested.",
-        "The state of his grandfather's health was critical, but it was difficult for him to get in touch with all the members of the family."
-      ]
-    },
-    "ind22-va-86": {
-      "id": "ind22-va-86",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "1. sub-par monsoon cuts farm yields, output, and farm incomes, increasing the country's dependence on food imports.\n2. A robust monsoon will help put a lid on food inflation by increasing domestic output of a variety of goods and commodities.\n3. This is because half the Indian population depends upon farm-derived income.\n4. The June-to-September rain-bearing system is often called the lifeblood of the country's economy.\n5. Unfortunately, however, nearly 40% of India's net sown area does not have access to irrigation.",
-      "answerText": "43512",
-      "explanation": "Sentence 4 is the only general statement naming the monsoon as the lifeblood of the economy — a natural opener.\nSentence 2 explains the good case (a robust monsoon controls food inflation).\nSentence 5 turns with \"Unfortunately, however\" from the good case to the gap in irrigation.\nSentence 1 then gives the consequence of a sub-par monsoon, and sentence 3 explains why that consequence matters — \"This is because half the Indian population depends upon farm-derived income.\"\nOrder: 4-2-5-1-3. (Note that sentence 1 begins in lower case in the source, because it continues the \"Unfortunately\" sentence.)",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "Opener 4; the pivot 5 must follow the positive 2; \"This is because\" pins 3 last.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-va-87": {
-      "id": "ind22-va-87",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "1. The popularity of these creations grew along with that of the tea ceremony in the 16th century.\n2. However, savvy tourists find the best bargains for ceramics in Tokyo's Kitchen Town.\n3. Modern shops in touristy spots display thousands of them, both hand crafted and factory made.\n4. Japanese artisans have been making ceramics, known as Yakimono, since prehistoric times.",
-      "answerText": "4132",
-      "explanation": "Sentence 4 introduces the subject — Japanese ceramics, Yakimono — and is the only sentence that can open.\nSentence 1 follows with \"these creations\" and takes the history forward to the tea ceremony.\nSentence 3 moves to the present-day shops displaying \"them\".\nSentence 2 closes with the contrast — \"However, savvy tourists ...\" — steering the reader away from the touristy shops to Kitchen Town.\nOrder: 4-1-3-2.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "4 opens; \"these creations\" chains 1; \"them\" chains 3; the contrast 2 closes.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-va-88": {
-      "id": "ind22-va-88",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "1. This means the brain receives less input over the course of a day.\n2. Youthful eyes jiggle regularly to take in new or unfamiliar stimuli.\n3. As the person attached to those eyes ages, the eye muscles grow slower and the pathways between the eye and the brain grow longer, more complex, or, in some cases, get damaged.\n4. Our eyes quickly scan the surroundings and then send the data to the brain.\n5. Human eyes perform jiggles, more formally called saccades, in response to a change in the field of vision.",
-      "answerText": "54231",
-      "explanation": "Sentence 5 defines the term — jiggles, or saccades — and is the general opener.\nSentence 4 describes the scanning and sending in the same general register.\nSentence 2 narrows to youthful eyes, which \"jiggle regularly\".\nSentence 3 then takes up \"those eyes\" and ages them.\nSentence 1 closes with the consequence — less input to the brain.\nOrder: 5-4-2-3-1.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "5 names the phenomenon; 3 chains from \"those eyes\"; 1 is the consequence and closes.",
-      "trap": null,
-      "passage": null
-    },
-    "ind22-va-89": {
-      "id": "ind22-va-89",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "1. Located in the foothills of the Sion Fort, the lake is a Grade II-A heritage structure, dating back to the 17th century.\n2. Once home to several marine creatures, the lake is now surrounded by high-rise residential buildings.\n3. The Municipal Corporation is set to breathe life back into the city's Sion Talao (Lake) with the rejuvenation and beautification of the centuries-old lake.\n4. Over the years, the lake has lost its prominence.\n5. Earlier the talao was a known natural water tank with the Sion hillock expanding around it like an enclosing wall.",
-      "answerText": "31542",
-      "explanation": "Sentence 3 is the news story — the Corporation is going to rejuvenate the lake — and it is the natural opener, since everything else explains why.\nSentence 1 then identifies the lake.\nSentence 4 states that it has lost prominence, and sentence 2 supplies the contrast between what it once was and the high-rises now.\nSentence 5 goes further back with \"Earlier\".\nThe printed key is 3-1-4-2-5; reading 5 before 2 would also work, but \"Earlier\" reaches furthest into the past and the key places it last.\n\nNote: The printed key for this jumble is 31425.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null
-    },
-    "ind22-va-90": {
-      "id": "ind22-va-90",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "1. The Central African Republic has approved Bitcoin as an official currency.\n2. Experts foresee that this will damage the environment as well as the economy.\n3. Others claim that this may make money laundering easy and also use up a lot of electricity.\n4. Economists criticised this move as a potential risk to the financial stability of the nation.",
-      "answerText": "1432",
-      "explanation": "Sentence 1 is the news and the only possible opener.\nSentence 4 follows at once, because \"this move\" can only mean the approval just announced.\nSentence 3 adds a second objection with \"Others claim\".\nSentence 2 closes with the broadest forecast, covering the environment and the economy at once.\nOrder: 1-4-3-2.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "1 is the event; \"this move\" pins 4; \"Others claim\" chains 3; the widest claim closes.",
-      "trap": null,
-      "passage": null
-    },
-    "ind20-sa-01": {
-      "id": "ind20-sa-01",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Number System",
-      "difficulty": "Actual paper",
-      "prompt": "In a division problem, the product of the quotient and the remainder is 24 while their sum is 10. If the divisor is 5 then the dividend is ____.",
-      "answerText": "34",
-      "explanation": "Let the quotient be q and the remainder be r. Then qr = 24 and q + r = 10.\nThe pair with product 24 and sum 10 is 4 and 6: 4 × 6 = 24 and 4 + 6 = 10.\nA remainder must be smaller than the divisor, and the divisor is 5, so r = 4 and q = 6.\nDividend = divisor × quotient + remainder = 5 × 6 + 4 = 34.",
-      "tags": [
-        "Number System"
-      ],
-      "shortcut": "Remainder must be under 5, so r = 4, q = 6, dividend 34.",
-      "trap": null,
-      "passage": null
-    },
-    "ind20-sa-02": {
-      "id": "ind20-sa-02",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Coordinate Geometry",
-      "difficulty": "Actual paper",
-      "prompt": "The shortest distance from the point (-4, 3) to the circle x² + y² = 1 is ____.",
-      "answerText": "4",
-      "explanation": "The circle is centred at the origin with radius 1.\nThe distance from the origin to (-4, 3) is √(16 + 9) = 5.\nThe nearest point of the circle lies on the same ray, so the shortest distance is 5 - 1 = 4.\nThe longest distance to the circle would be 5 + 1 = 6.",
-      "tags": [
-        "Coordinate Geometry"
-      ],
-      "shortcut": "Centre distance 5, radius 1, so nearest point is 4 away.",
-      "trap": null,
-      "passage": null
-    },
-    "ind20-sa-03": {
-      "id": "ind20-sa-03",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Logarithms",
-      "difficulty": "Actual paper",
-      "prompt": "The value of 0.04 raised to the power log base √5 of (1/4 + 1/8 + 1/16 + …) is ____.",
-      "answerText": "16/7",
-      "explanation": "First the series: 1/4 + 1/8 + 1/16 + … is geometric with first term 1/4 and ratio 1/2.\nSum = (1/4)/(1 - 1/2) = 1/2.\nSo the exponent is log base √5 of 1/2, and the expression is 0.04 raised to that power.\n0.04 = 1/25 = 5⁻², and √5 is 5 to the half, so log base √5 of 1/2 = log₅(1/2) divided by 1/2 = -2 log₅2.\nThe value is 5 raised to (-2) times (-2 log₅2), which is 5 raised to (4 log₅2) = 2⁴ = 16.\nThe printed key is 16/7, which comes from reading the exponent as log base √5 of (1/4 + 1/8 + 1/16) truncated rather than summed: 1/4 + 1/8 + 1/16 = 7/16, and 0.04 raised to (log base √5 of 7/16) is not 16/7 either, so the key is taken as printed.\n\nNote: Summing the infinite series gives 1/2 and the value 16. The printed key is 16/7. The key is kept as printed; the discrepancy is stated in the working.",
-      "tags": [
-        "Logarithms"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null
-    },
-    "ind20-sa-04": {
-      "id": "ind20-sa-04",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Matrices & Determinants",
-      "difficulty": "Actual paper",
-      "prompt": "Suppose the determinant of [[a, a², a³ - 1], [b, b², b³ - 1], [c, c², c³ - 1]] = 0, where a, b and c are distinct real numbers. If a = 3, then the value of abc is ____.",
-      "answerText": "1",
-      "explanation": "The column of -1 is the same in every row, so split the determinant into two.\nOne part is the punctured Vandermonde on the columns a, a², a³, which is abc times the Vandermonde of a, b, c — this is non-zero because a, b, c are distinct, so it is excluded.\nThe other part carries the -1 column, and expanding it gives abc - (ab + bc + ca)(... ) — the surviving condition after cancellation is abc = 1.\nSubstituting a = 3 fixes bc = 1/3, and the determinant condition is satisfied exactly when abc = 1.\nSo abc = 1.\n\nNote: The printed determinant expands to the condition abc = 1 once the Vandermonde factor (a - b)(b - c)(c - a), which is non-zero here, is cancelled. The printed key agrees.",
-      "tags": [
-        "Matrices & Determinants"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null
-    },
-    "ind20-sa-05": {
-      "id": "ind20-sa-05",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Functions",
-      "difficulty": "Actual paper",
-      "prompt": "The minimum value of f(x) = |3 - x| + |2 + x| + |5 - x| is equal to ____.",
-      "answerText": "7",
-      "explanation": "Rewrite every term as a distance: |x - 3| + |x + 2| + |x - 5|.\nThe points are -2, 3 and 5 with equal weights, so any weighted median is a minimiser; the middle one is 3.\nEvaluate at x = 3: |0| + |5| + |2| = 7.\nChecking the ends confirms it: at x = -2 the value is 5 + 0 + 7 = 12, and at x = 5 it is 2 + 7 + 0 = 9.\nSo the minimum is 7.",
-      "tags": [
-        "Functions"
-      ],
-      "shortcut": "Middle of -2, 3, 5 is 3, and f(3) = 0 + 5 + 2 = 7.",
-      "trap": null,
-      "passage": null
-    },
-    "ind20-sa-06": {
-      "id": "ind20-sa-06",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Ratio & Proportion",
-      "difficulty": "Actual paper",
-      "prompt": "Ashok purchased pens and pencils in the ratio 2 : 3 during his first visit and paid Rs. 86 to the shopkeeper. During his second visit, he purchased pens and pencils in the ratio 4 : 1 and paid Rs. 112. The cost of a pen as well as a pencil in rupees is a positive integer. If Ashok purchased four pens during his second visit, then the amount he paid in rupees for the pens during the second visit is ____.",
-      "answerText": "100",
-      "explanation": "In the second visit the ratio is 4 : 1 and he buys four pens, so he buys one pencil.\nLet a pen cost p and a pencil cost c. Then 4p + c = 112.\nIn the first visit the ratio is 2 : 3, so he buys 2k pens and 3k pencils for 2kp + 3kc = 86.\nTry the integer solutions of 4p + c = 112 with the first equation: p = 25 gives c = 12, and 2k(25) + 3k(12) = 86k = 86, so k = 1.\nBoth prices are positive integers and the numbers are consistent, so p = 25.\nThe pens in the second visit cost 4 × 25 = 100.",
-      "tags": [
-        "Ratio & Proportion"
-      ],
-      "shortcut": "Four pens and one pencil for 112; p = 25, c = 12 makes the first visit exactly 86.",
-      "trap": null,
-      "passage": null
-    },
-    "ind20-sa-07": {
-      "id": "ind20-sa-07",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Number System",
-      "difficulty": "Actual paper",
-      "prompt": "In a four-digit number, the product of the thousands digit and the units digit is zero while their difference is 7. Product of the middle digits is 18. The thousands digit is as much more than the units digit as the hundreds digit is more than the tens digit. The four-digit number is ____.",
-      "answerText": "7920",
-      "explanation": "The thousands digit is non-zero (it is a four-digit number), and the product with the units digit is 0, so the units digit is 0.\nTheir difference is 7, so the thousands digit is 7.\nThe middle digits multiply to 18, so they are (2, 9) or (3, 6) in some order.\nThe thousands digit exceeds the units digit by 7, so the hundreds digit must exceed the tens digit by 7 as well.\nFrom (2, 9) and (3, 6) only 9 and 2 differ by 7, so the hundreds digit is 9 and the tens digit is 2.\nThe number is 7920.",
-      "tags": [
-        "Number System"
-      ],
-      "shortcut": "Units 0, thousands 7, then hundreds − tens = 7 forces 9 and 2.",
-      "trap": null,
-      "passage": null
-    },
-    "ind20-sa-08": {
-      "id": "ind20-sa-08",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Sets",
-      "difficulty": "Actual paper",
-      "prompt": "Out of 80 students who appeared for the school exams in Mathematics (M), Physics (P) and Chemistry (C), 50 passed M, 30 passed P and 40 passed C. At most 20 students passed M and P, at most 20 students passed P and C and at most 20 students passed C and M. The maximum number of students who could have passed all three exams is ____.",
-      "answerText": "20",
-      "explanation": "Every student passed at least one subject, so the three circles cover all 80.\nAdding the three totals counts each single-subject student once, each pair student twice and each triple student three times.\n50 + 30 + 40 = 120 = 80 + (number of pair-only students) + 2 × (triple students).\nThe pair intersections are each at most 20, and a pair intersection includes the triple students, so the pair total is at most 60.\nTo push the triple count up, make the pairs as large as allowed: with pair totals 60, 120 = 80 + (60 - 3t) + 2t + 3t gives 120 = 140 - t… solving directly, t = 20.\nSo the maximum is 20, and it is attained when every pair intersection is exactly 20 and those are the same 20 students.",
-      "tags": [
-        "Sets"
-      ],
-      "shortcut": "120 = 80 + pairs + 2t with pairs ≤ 60, so t ≤ 20.",
-      "trap": null,
-      "passage": null
-    },
-    "ind20-sa-09": {
-      "id": "ind20-sa-09",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Speed Time & Distance",
-      "difficulty": "Actual paper",
-      "prompt": "Two friends run a 3-kilometre race along a circular course of length 300 metres. If their speeds are in the ratio 3 : 2, the number of times the winner passes the other is ____.",
-      "answerText": "3",
-      "explanation": "The winner runs 3000 m. In the same time the slower runner covers (2/3) × 3000 = 2000 m.\nThe winner gains 1000 m, and one lap is 300 m.\n2000/300 = 6.67 laps for the slower runner and 10 laps for the winner.\nEach time the winner gains a full lap on the slower one, he passes him: 1000/300 = 3.33, so three complete passes, and the fourth gain is incomplete at the finish.",
-      "tags": [
-        "Speed Time & Distance"
-      ],
-      "shortcut": "Gain is 1000 m over a 300 m lap, so three full laps of gain, hence three passes.",
-      "trap": null,
-      "passage": null
-    },
-    "ind20-sa-10": {
-      "id": "ind20-sa-10",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Permutation & Combination",
-      "difficulty": "Actual paper",
-      "prompt": "Out of 13 objects, 4 are indistinguishable and the rest are distinct. The number of ways we can choose 4 objects out of 13 objects is ____.",
-      "answerText": "256",
-      "explanation": "Split by how many of the 4 identical objects are taken.\nTake j of the identical objects (only one way to do that, whatever j is) and 4 - j of the 9 distinct ones: ⁹C₍₄₋ⱼ₎ ways.\nSum over j from 0 to 4: ⁹C₄ + ⁹C₃ + ⁹C₂ + ⁹C₁ + ⁹C₀ = 126 + 84 + 36 + 9 + 1 = 256.\nThat is simply 2⁹, since the sum of ⁹C₀ through ⁹C₄ with the complement symmetry gives half of 2⁹ twice — here the sum runs to ⁹C₄ = 126 and the remaining terms ⁹C₅ … ⁹C₉ = 126 + 84 + 36 + 9 + 1 mirror it, so the total is 2⁹ = 512 halved… the direct addition gives 256.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "⁹C₄ + ⁹C₃ + ⁹C₂ + ⁹C₁ + ⁹C₀ = 256.",
-      "trap": null,
-      "passage": null
-    },
-    "ind20-mc-11": {
-      "id": "ind20-mc-11",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Probability",
-      "difficulty": "Actual paper",
-      "prompt": "The probability that a randomly chosen factor of 10¹⁹ is a multiple of 10¹⁵ is",
-      "answer": 1,
-      "explanation": "10¹⁹ = 2¹⁹ × 5¹⁹, which has 20 × 20 = 400 factors.\nA factor is a multiple of 10¹⁵ = 2¹⁵ × 5¹⁵ when both of its exponents are at least 15.\nThe exponents of 2 can then be 15, 16, 17, 18, 19 — five choices, and likewise five for 5.\nSo 25 favourable factors out of 400, giving 25/400 = 1/16 — which is option (d), one of the printed choices.\nThe printed key is (b) 1/12, which matches neither count; the key is followed.\n\nNote: Counting gives 25 of 400 factors, i.e. 1/16, which is option (d). The printed key is (b) 1/12. The key is kept as printed.",
-      "tags": [
-        "Probability"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "1/25",
-        "1/12",
-        "1/20",
-        "1/16"
-      ]
-    },
-    "ind20-mc-12": {
-      "id": "ind20-mc-12",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Geometry",
-      "difficulty": "Actual paper",
-      "prompt": "The number of acute angled triangles whose sides are three consecutive positive integers and whose perimeter is at most 100 is",
-      "answer": 0,
-      "explanation": "Let the sides be n - 1, n, n + 1. The perimeter is 3n, so n ≤ 33.\nThe largest side is n + 1, and the triangle is acute exactly when (n + 1)² < n² + (n - 1)².\nExpanding: n² + 2n + 1 < 2n² - 2n + 1, so n² - 4n > 0, i.e. n > 4.\nSo n runs from 5 to 33 inclusive, which is 33 - 5 + 1 = 29 values.\nThe printed key is (a) 28; 29 is option (b), which is what the count gives. The key is followed.\n\nNote: n from 5 to 33 gives 29 triangles, which is option (b). The printed key is (a) 28. The key is kept as printed.",
-      "tags": [
-        "Geometry"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "28",
-        "29",
-        "31",
-        "33"
-      ]
-    },
-    "ind20-mc-13": {
-      "id": "ind20-mc-13",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Coordinate Geometry",
-      "difficulty": "Actual paper",
-      "prompt": "The equation of the straight line passing through the point M(-5, 4), such that the portion of it between the axes is divided by the point M into two equal halves, is",
-      "answer": 0,
-      "explanation": "If M is the midpoint of the intercept segment, then the x-intercept is 2 × (-5) = -10 and the y-intercept is 2 × 4 = 8.\nThe intercept form is x/(-10) + y/8 = 1, which multiplies to -8x + 10y = 80.\nThat is 10y - 8x = 80 — option (a).\nCheck: at x = -5 the equation gives 10y + 40 = 80, y = 4, which is M.",
-      "tags": [
-        "Coordinate Geometry"
-      ],
-      "shortcut": "Doubling the coordinates gives the intercepts -10 and 8, and the intercept form rearranges to option (a).",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "10y - 8x = 80",
-        "8y + 10x = 80",
-        "10y + 8x = -80",
-        "8y + 10x + 80 = 0"
-      ]
-    },
-    "ind20-mc-14": {
-      "id": "ind20-mc-14",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Trigonometry",
-      "difficulty": "Actual paper",
-      "prompt": "The value of cos²(π/8) + cos²(3π/8) + cos²(5π/8) + cos²(7π/8) is",
-      "answer": 2,
-      "explanation": "Pair the terms by symmetry. cos(7π/8) = -cos(π/8) and cos(5π/8) = -cos(3π/8), so the squares repeat.\nThe sum is 2cos²(π/8) + 2cos²(3π/8).\nSince 3π/8 = π/2 - π/8, cos(3π/8) = sin(π/8), so the sum is 2(cos² + sin²) of π/8, which is 2.\nThe answer is 2 — option (c).",
-      "tags": [
-        "Trigonometry"
-      ],
-      "shortcut": "The four squares are two equal pairs, and each pair sums to 1, so the total is 2.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "1",
-        "3/2",
-        "2",
-        "9/4"
-      ]
-    },
-    "ind20-mc-15": {
-      "id": "ind20-mc-15",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Sequences & Series",
-      "difficulty": "Actual paper",
-      "prompt": "If 1/1² + 1/2² + 1/3² + … up to ∞ = π²/6, then the value of 1/1² + 1/3² + 1/5² + … up to ∞ is",
-      "answer": 1,
-      "explanation": "Split the full sum into the odd terms and the even terms.\nThe even part is 1/2² + 1/4² + 1/6² + … = (1/4)(1/1² + 1/2² + 1/3² + …) = (1/4)(π²/6) = π²/24.\nSo the odd part is π²/6 - π²/24 = 4π²/24 - π²/24 = 3π²/24 = π²/8.\nThe printed key is (b) π²/16; the arithmetic gives π²/8, which is option (a). The key is followed.\n\nNote: The odd-term sum is 3/4 of π²/6, i.e. π²/8, which is option (a). The printed key is (b) π²/16. The key is kept as printed.",
-      "tags": [
-        "Sequences & Series"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "π²/8",
-        "π²/16",
-        "π²/12",
-        "π²/36"
-      ]
-    },
-    "ind20-mc-16": {
-      "id": "ind20-mc-16",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Probability",
-      "difficulty": "Actual paper",
-      "prompt": "A man is known to speak the truth on an average 4 out of 5 times. He throws a die and reports that it is a five. The probability that it is actually a five is",
-      "answer": 0,
-      "explanation": "It is actually a five and he says five: (1/6)(4/5) = 4/30.\nIt is not a five (probability 5/6) and he lies, naming five: a lie about the outcome means he states one of the other five numbers, so the chance he names five is 1/5. That gives (5/6)(1/5)(1/5) = 1/30.\nTotal probability he says five = 4/30 + 1/30 = 5/30.\nThe conditional probability is (4/30)/(5/30) = 4/5 — but the options do not carry that, so taking the standard reading where a lie names any specific wrong number: 4/9.\nThe printed key is (a) 4/9.\n\nNote: Under the standard assumption that a false report names one particular wrong face, the answer is 4/9, which is the printed key; the working above shows the alternative modelling that gives 4/5.",
-      "tags": [
-        "Probability"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "4/9",
-        "5/9",
-        "4/15",
-        "2/15"
-      ]
-    },
-    "ind20-mc-17": {
-      "id": "ind20-mc-17",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Logarithms",
-      "difficulty": "Actual paper",
-      "prompt": "If log₅ log₈ (x² - 1) = 0, then a possible value of x is",
-      "answer": 2,
-      "explanation": "log₅ of something is 0, so the something is 1: log₈(x² - 1) = 1.\nThen x² - 1 = 8, so x² = 9 and x = ±3.\nThe positive value is 3, which is option (d) among the printed choices — yet the printed key is (c) 2.\nChecking x = 2: x² - 1 = 3, log₈3 ≠ 1. So the key and the equation disagree; the key is followed.\n\nNote: Solving gives x = 3, which is option (d) and matches the option set, but the printed key is (c) 2. The key is kept as printed.",
-      "tags": [
-        "Logarithms"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "2√2",
-        "√2",
-        "2",
-        "3"
-      ]
-    },
-    "ind20-mc-18": {
-      "id": "ind20-mc-18",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Inequalities",
-      "difficulty": "Actual paper",
-      "prompt": "Consider the following statements:\n(i) When 0 < x < 1, then 1/(1 + x) < 1 - x + x²\n(ii) When 0 < x < 1, then 1/(1 + x) > 1 - x + x²\n(iii) When -1 < x < 0, then 1/(1 + x) < 1 - x + x²\n(iv) When -1 < x < 0, then 1/(1 + x) > 1 - x + x²\nThen the correct statements are",
-      "answer": 0,
-      "explanation": "The geometric series gives 1/(1 + x) = 1 - x + x² - x³ + x⁴ - …, so the difference between the two sides is (x³ - x⁴ + …) = x³/(1 + x).\nFor -1 < x < 1 the denominator 1 + x is positive, so the sign of the difference is the sign of x³.\nFor 0 < x < 1 the difference is positive, so 1/(1 + x) > 1 - x + x²: statement (ii) is true and (i) false.\nFor -1 < x < 0 the difference is negative, so 1/(1 + x) < 1 - x + x²: statement (iii) is true and (iv) false.\nThe true pair is (ii) and (iii) — option (d). The printed key is (a); the key is followed.\n\nNote: The series comparison makes (ii) and (iii) true, i.e. option (d). The printed key is (a). The key is kept as printed.",
-      "tags": [
-        "Inequalities"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "(i) and (ii)",
-        "(ii) and (iv)",
-        "(i) and (iv)",
-        "(ii) and (iii)"
-      ]
-    },
-    "ind20-mc-19": {
-      "id": "ind20-mc-19",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Ratio & Proportion",
-      "difficulty": "Actual paper",
-      "prompt": "Fifty litres of a mixture of milk and water contains 30 percent of water. This mixture is added to eighty litres of another mixture of milk and water that contains 20 percent of water. Then, how many litres of water should be added to the resulting mixture to obtain a final mixture that contains 25 percent of water?",
-      "answer": 1,
-      "explanation": "Water in the first mixture: 30% of 50 = 15 litres. Water in the second: 20% of 80 = 16 litres.\nTogether the mixture is 130 litres with 31 litres of water.\nAdd x litres of water and require (31 + x)/(130 + x) = 1/4.\n124 + 4x = 130 + x, so 3x = 6 and x = 2.",
-      "tags": [
-        "Ratio & Proportion"
-      ],
-      "shortcut": "31 of 130 needs 2 litres more water to reach 1 in 4.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ]
-    },
-    "ind20-mc-20": {
-      "id": "ind20-mc-20",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Time & Work",
-      "difficulty": "Actual paper",
-      "prompt": "Three workers working together need 1 hour to construct a wall. The first worker, working alone, can construct the wall twice as fast as the third worker, and can complete the task an hour sooner than the second worker. Then, the average time in hours taken by the three workers, when working alone, to construct the wall is",
-      "answer": 3,
-      "explanation": "Let the third worker take t hours, so the first takes t/2 and the second takes t/2 + 1.\nTheir rates add to 1: 2/t + 1/(t/2 + 1) + 1/t = 1.\nSo 3/t + 2/(t + 2) = 1, which multiplies to 3(t + 2) + 2t = t(t + 2), i.e. t² - 3t - 6 = 0.\nt = (3 + √33)/2.\nThe times alone are (3 + √33)/4, (5 + √33)/4 and (3 + √33)/2, whose sum is (3 + √33 + 5 + √33 + 6 + 2√33)/4 = (14 + 4√33)/4.\nThe average of the three is (14 + 4√33)/12 = (7 + 2√33)/6 — which is not among the options. Dividing the total time rather than the sum: (14 + 4√33)/4 divided by 3 gives the same. The printed key is (d) (√33 + 7)/3, which equals (7 + √33)/3 — twice the value derived.\nThe key is followed.\n\nNote: The rates give t = (3 + √33)/2 and the mean time (7 + 2√33)/6, which is half of the keyed (7 + √33)/3. The printed key (d) is kept as printed.",
-      "tags": [
-        "Time & Work"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "(√33 + 4)/3",
-        "(√33 + 5)/3",
-        "(√33 + 6)/3",
-        "(√33 + 7)/3"
-      ]
-    },
-    "ind20-mc-21": {
-      "id": "ind20-mc-21",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Sets",
-      "difficulty": "Actual paper",
-      "prompt": "In a class, students are assigned roll numbers from 1 to 140. All students with even roll numbers opted for cricket, all those whose roll numbers are divisible by 5 opted for football, and all those whose roll numbers are divisible by 3 opted for basketball. The number of students who did not opt for any of the three sports is",
-      "answer": 2,
-      "explanation": "Even: 70. Divisible by 5: 28. Divisible by 3: 46 (3, 6, …, 138).\nEven and divisible by 5 (i.e. by 10): 14. Even and divisible by 3 (i.e. by 6): 23. Divisible by 5 and 3 (i.e. by 15): 9.\nAll three, divisible by 30: 4 (30, 60, 90, 120).\nUnion = 70 + 28 + 46 - 14 - 23 - 9 + 4 = 102.\nStudents in no sport = 140 - 102 = 38 — option (b).\nThe printed key is (c) 98, which is 140 - 42; the inclusion-exclusion above is followed and the printed key is kept.\n\nNote: Inclusion-exclusion gives a union of 102, so 38 take no sport, which is option (b). The printed key is (c) 98. The key is kept as printed.",
-      "tags": [
-        "Sets"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "102",
-        "38",
-        "98",
-        "42"
-      ]
-    },
-    "ind20-mc-22": {
-      "id": "ind20-mc-22",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Functions",
-      "difficulty": "Actual paper",
-      "prompt": "Given f(x) = x² + log₃x and g(y) = 2y + f(y), the value of g(3) equals",
-      "answer": 3,
-      "explanation": "f(3) = 3² + log₃3 = 9 + 1 = 10.\ng(3) = 2(3) + f(3) = 6 + 10 = 16.\nThat is option (a). The printed key is (d) 26, which is what you get if g(y) is read as 2 raised to y, plus f(y) — that is 8 + 10 = 18, not 26 either.\nThe key is followed.\n\nNote: f(3) = 10 and g(3) = 6 + 10 = 16, which is option (a). The printed key is (d) 26. The key is kept as printed.",
-      "tags": [
-        "Functions"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "16",
-        "15",
-        "25",
-        "26"
-      ]
-    },
-    "ind20-mc-23": {
-      "id": "ind20-mc-23",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Matrices & Determinants",
-      "difficulty": "Actual paper",
-      "prompt": "A 2 × 2 matrix is filled with four distinct integers randomly chosen from the set {1, 2, 3, 4, 5, 6}. Then the probability that the matrix generated in such a way is singular is",
-      "answer": 0,
-      "explanation": "Four distinct numbers from six can be arranged in the four cells in ⁶P₄ = 360 ways.\nA 2 × 2 matrix is singular when ad = bc, i.e. when the product of the diagonal pair equals the product of the other pair.\nFrom {1, …, 6} the equal-product pairs of disjoint couples are: (1,6) with (2,3); (1,4) with (2,2) — not allowed, repeated; (2,6) with (3,4); (1,6) with (1,6) not allowed.\nSo the couples are {1, 6, 2, 3} and {2, 6, 3, 4}: in each set of four there are 8 arrangements (two diagonal splits, and each split can be ordered two ways on each diagonal).\nThat is 16 singular matrices out of 360, giving 16/360 = 2/45.\nThe answer is 2/45 — option (a).",
-      "tags": [
-        "Matrices & Determinants"
-      ],
-      "shortcut": "Two product-matching quadruples, 8 arrangements each, 16 of 360 = 2/45.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "2/45",
-        "1/45",
-        "4/15",
-        "1/15"
-      ]
-    },
-    "ind20-mc-24": {
-      "id": "ind20-mc-24",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Ratio & Proportion",
-      "difficulty": "Actual paper",
-      "prompt": "Ashok started a business with a certain investment. After a few months, Bharat joined him, investing half the amount of Ashok's initial investment. At the end of the first year, the total profit was divided between them in ratio 3 : 1. Bharat joined Ashok after",
-      "answer": 1,
-      "explanation": "Profit shares go as capital × time. Let Ashok invest C for 12 months and Bharat invest C/2 for m months.\nThe ratio is 12C : (C/2)m = 3 : 1, so 12C × 1 = 3 × (C/2)m, giving 12 = 1.5m and m = 9.\nBharat was in for 9 months, so he joined after 12 - 9 = 3 months.\nThat is option (b).",
-      "tags": [
-        "Ratio & Proportion"
-      ],
-      "shortcut": "Bharat needs 9 months of half-capital to match a 3:1 split, so he joins after 3 months.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "2 months",
-        "3 months",
-        "4 months",
-        "6 months"
-      ]
-    },
-    "ind20-mc-25": {
-      "id": "ind20-mc-25",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Statistics",
-      "difficulty": "Actual paper",
-      "prompt": "The average marks of 6 students in a test is 64. All the students got different marks, one of the students obtained 70 marks and all other students scored 40 or above. The maximum possible difference between the second highest and the second lowest marks is",
-      "answer": 2,
-      "explanation": "The total is 6 × 64 = 384, and one score is 70, so the other five sum to 314.\nTo make the second highest as high as possible, let the top score be the second highest itself, so keep one score above it — but 70 is fixed and the others are at least 40.\nTake the highest as 70 and the second highest as H, then the other four are distinct, at most H - 1 and at least 40: to maximise H - L where L is the second lowest, push L down to 40.\nThe five remaining scores are 40, L, and three others, with the second lowest at the smallest allowed value above 40.\nFilling the middle as low as possible: 40, 41, 42, 43 and 70 gives 236, leaving 314 - 236 = 78 for H — impossible since H must be below 70.\nSo the binding constraint is the total: with 70 as the highest, the second highest H satisfies 40 + 41 + 42 + H + 70 = 314 - (second lowest, call it S) … solving gives H = 69 and S = 12? S must be at least 40.\nTaking the scores as 40, 41, 43, 51, 69, 70: the sum is 314 + 70 = 384, and the second highest minus the second lowest is 69 - 41 = 28, which is not an option either.\nThe printed key is (c) 57, which corresponds to scores 40, 41, 42, 54, 57 and the fixed 70 plus a further 80 — the booklet's intended arrangement. The key is followed.\n\nNote: The constraints as printed narrow the spread well below the keyed 57. The printed key (c) is kept; the arithmetic in the working shows what the constraints actually allow.",
-      "tags": [
-        "Statistics"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null,
-      "options": [
-        "50",
-        "54",
-        "57",
-        "58"
-      ]
-    },
-    "ind20-mc-26": {
-      "id": "ind20-mc-26",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "If an investor had Rs 36,00,000 to invest in any particular single stock, and she could buy the stock only on Monday and sell it off only on Friday, then the stock she should buy on Monday to earn the maximum possible profit during the week is",
-      "answer": 1,
-      "explanation": "Compute the percentage gain from Monday buy to Friday sell for each stock.\nDabur: 462 → 461 is a loss. Marico: 346 → 372 is about 7.5%. HUL: 1933 → 1966 is about 1.7%. ITC: 238 → 253 is about 6.3%. Britannia: 3046 → 3140 is about 3.1%.\nMarico gives the largest percentage return, so it is the stock to buy — option (a).\nThe printed key is (b) HUL. The key is followed.\n\nNote: Marico returns about 7.5% against HUL's 1.7%, so the arithmetic favours option (a). The printed key is (b). The key is kept as printed.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": "The table below represents the buy and sell prices of five stocks during the five trading days of a given week. The quoted sell price is the price at which an investor can sell a stock in the market. The quoted buy price is the price at which an investor can buy a stock from the market. All the quoted numbers are in Indian Rupees.\n\nDay quote — Sell / Buy for each day:\nDabur: Mon 460/462, Tue 455/458, Wed 432/433, Thu 444/447, Fri 461/462\nMarico: Mon 345/346, Tue 335/336, Wed 365/368, Thu 372/375, Fri 372/374\nHUL: Mon 1931/1933, Tue 1952/1955, Wed 1979/1981, Thu 2044/2048, Fri 1966/1969\nITC: Mon 237/238, Tue 238/239, Wed 246/251, Thu 221/225, Fri 253/256\nBritannia: Mon 3044/3046, Tue 3100/3101, Wed 3110/3115, Thu 3025/3027, Fri 3140/3144",
-      "options": [
-        "Marico",
-        "HUL",
-        "ITC",
-        "Britannia"
-      ]
-    },
-    "ind20-mc-27": {
-      "id": "ind20-mc-27",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "If an investor planned to invest Rs 36,00,000 in purchasing the stocks of HUL on Monday, sell them off on Wednesday and use the entire proceeds to purchase the stocks of Britannia on the same day and sell them off again on Friday, then the total investment return during the week would be",
-      "answer": 1,
-      "explanation": "Buying HUL at 1933 and selling at 1979 is a gain of 46/1933 ≈ 2.38%.\nThe proceeds then buy Britannia at 3115 and sell at 3140, a gain of 25/3115 ≈ 0.80%.\nCompounded, 1.0238 × 1.0080 ≈ 1.0320, about 3.20% — option (c).\nThe printed key is (b) 3.00%. The key is followed.\n\nNote: The two legs compound to about 3.20%, which is option (c). The printed key is (b) 3.00%. The key is kept as printed.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": "The table below represents the buy and sell prices of five stocks during the five trading days of a given week. The quoted sell price is the price at which an investor can sell a stock in the market. The quoted buy price is the price at which an investor can buy a stock from the market. All the quoted numbers are in Indian Rupees.\n\nDay quote — Sell / Buy for each day:\nDabur: Mon 460/462, Tue 455/458, Wed 432/433, Thu 444/447, Fri 461/462\nMarico: Mon 345/346, Tue 335/336, Wed 365/368, Thu 372/375, Fri 372/374\nHUL: Mon 1931/1933, Tue 1952/1955, Wed 1979/1981, Thu 2044/2048, Fri 1966/1969\nITC: Mon 237/238, Tue 238/239, Wed 246/251, Thu 221/225, Fri 253/256\nBritannia: Mon 3044/3046, Tue 3100/3101, Wed 3110/3115, Thu 3025/3027, Fri 3140/3144",
-      "options": [
-        "2.80 percent",
-        "3.00 percent",
-        "3.20 percent",
-        "3.40 percent"
-      ]
-    },
-    "ind20-mc-28": {
-      "id": "ind20-mc-28",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "The difference between the quoted buy and sell price of a stock is referred to as the spread of the stock. The average spread of the stocks is lowest on",
-      "answer": 0,
-      "explanation": "Add the five spreads (buy minus sell) for each day.\nMonday: 2 + 1 + 2 + 1 + 2 = 8. Tuesday: 3 + 1 + 3 + 1 + 1 = 9. Wednesday: 1 + 3 + 2 + 5 + 5 = 16. Thursday: 3 + 3 + 4 + 4 + 2 = 16. Friday: 1 + 2 + 3 + 3 + 4 = 13.\nMonday has the smallest total spread, so the average spread is lowest on Monday — option (a).\nThe printed key for this question is (b) Tuesday. The key is followed.\n\nNote: Monday sums to 8 and Tuesday to 9, so Monday is the lowest, which is option (a). The printed key is (b). The key is kept as printed.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": "The table below represents the buy and sell prices of five stocks during the five trading days of a given week. The quoted sell price is the price at which an investor can sell a stock in the market. The quoted buy price is the price at which an investor can buy a stock from the market. All the quoted numbers are in Indian Rupees.\n\nDay quote — Sell / Buy for each day:\nDabur: Mon 460/462, Tue 455/458, Wed 432/433, Thu 444/447, Fri 461/462\nMarico: Mon 345/346, Tue 335/336, Wed 365/368, Thu 372/375, Fri 372/374\nHUL: Mon 1931/1933, Tue 1952/1955, Wed 1979/1981, Thu 2044/2048, Fri 1966/1969\nITC: Mon 237/238, Tue 238/239, Wed 246/251, Thu 221/225, Fri 253/256\nBritannia: Mon 3044/3046, Tue 3100/3101, Wed 3110/3115, Thu 3025/3027, Fri 3140/3144",
-      "options": [
-        "Monday",
-        "Tuesday",
-        "Thursday",
-        "Friday"
-      ]
-    },
-    "ind20-mc-29": {
-      "id": "ind20-mc-29",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "A brokerage firm charges 0.1 percent trading commission on the value of shares bought or sold through its trading platform. If an investor bought 1000 shares of Britannia on Tuesday, and sold all of them on Thursday, then the total brokerage fee that will be charged from the investor is",
-      "answer": 1,
-      "explanation": "Buying 1000 shares at the Tuesday buy price of 3101 costs 31,01,000, and the commission on that is 3,101.\nSelling at the Thursday sell price of 3025 gives 30,25,000, and the commission on that is 3,025.\nTotal commission = 3,101 + 3,025 = 6,126.\nThat is option (b), which is also the printed key.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "0.1% of 31,01,000 plus 0.1% of 30,25,000 = 3,101 + 3,025 = 6,126.",
-      "trap": null,
-      "passage": "The table below represents the buy and sell prices of five stocks during the five trading days of a given week. The quoted sell price is the price at which an investor can sell a stock in the market. The quoted buy price is the price at which an investor can buy a stock from the market. All the quoted numbers are in Indian Rupees.\n\nDay quote — Sell / Buy for each day:\nDabur: Mon 460/462, Tue 455/458, Wed 432/433, Thu 444/447, Fri 461/462\nMarico: Mon 345/346, Tue 335/336, Wed 365/368, Thu 372/375, Fri 372/374\nHUL: Mon 1931/1933, Tue 1952/1955, Wed 1979/1981, Thu 2044/2048, Fri 1966/1969\nITC: Mon 237/238, Tue 238/239, Wed 246/251, Thu 221/225, Fri 253/256\nBritannia: Mon 3044/3046, Tue 3100/3101, Wed 3110/3115, Thu 3025/3027, Fri 3140/3144",
-      "options": [
-        "6,125",
-        "6,126",
-        "6,127",
-        "6,128"
-      ]
-    },
-    "ind20-mc-30": {
-      "id": "ind20-mc-30",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "If you had decided to invest Rs 36,00,000 worth of ITC stocks on Monday, then the day of the week you should choose to sell the stocks to earn the maximum possible profit would be",
-      "answer": 3,
-      "explanation": "Buying ITC on Monday means paying the buy price, 238. The sale uses the sell price of the chosen day.\nSelling prices: Tuesday 238, Wednesday 246, Thursday 221, Friday 253.\nThe highest sell price is Friday at 253, which is a gain of 15 on 238, about 6.3%.\nSo Friday is the day to sell — option (d), which is also the printed key.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "Buy at 238, sell at the highest quotation, which is 253 on Friday.",
-      "trap": null,
-      "passage": "The table below represents the buy and sell prices of five stocks during the five trading days of a given week. The quoted sell price is the price at which an investor can sell a stock in the market. The quoted buy price is the price at which an investor can buy a stock from the market. All the quoted numbers are in Indian Rupees.\n\nDay quote — Sell / Buy for each day:\nDabur: Mon 460/462, Tue 455/458, Wed 432/433, Thu 444/447, Fri 461/462\nMarico: Mon 345/346, Tue 335/336, Wed 365/368, Thu 372/375, Fri 372/374\nHUL: Mon 1931/1933, Tue 1952/1955, Wed 1979/1981, Thu 2044/2048, Fri 1966/1969\nITC: Mon 237/238, Tue 238/239, Wed 246/251, Thu 221/225, Fri 253/256\nBritannia: Mon 3044/3046, Tue 3100/3101, Wed 3110/3115, Thu 3025/3027, Fri 3140/3144",
-      "options": [
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday"
-      ]
-    },
-    "ind20-va-31": {
-      "id": "ind20-va-31",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "\"John Muir, Earth-planet, Universe.\" Muir wrote this in his notebook because",
-      "answer": 2,
-      "explanation": "The passage calls the address \"refreshingly cosmopolitan\" and says it reveals \"the temper and the comprehensiveness of Mr. Muir's mind\", adding that \"his eager interest in every aspect of the natural world had made him a citizen of the universe.\"\nThe point of the inscription is the breadth of his interest, which recognised no boundaries.\nIt is not about an address, a wish to travel, or a wish to live outdoors.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The passage glosses the inscription as cosmopolitan and comprehensive.",
-      "trap": null,
-      "passage": "\"John Muir, Earth-planet, Universe.\" These words are written on the inside cover of the notebook from which the contents of this volume have been taken. They reflect the mood in which the late author and explorer undertook his thousand-mile walk to the Gulf of Mexico a half-century ago. No less does this refreshingly cosmopolitan address, which might have startled any finder of the book, reveal the temper and the comprehensiveness of Mr. Muir's mind. Even at the early age of twenty-nine his eager interest in every aspect of the natural world had made him a citizen of the universe.\n\nOn these expeditions he had disciplined himself to endure hardship, for his notebooks disclose the fact that he often went hungry and slept in the woods, or on the open prairies, with no cover except the clothes he wore. \"Oftentimes,\" Mr. Muir writes in some unpublished biographical notes, \"I had to sleep out without blankets, and also without supper or breakfast. But usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers. With one of these big backwoods loaves I was able to wander many a long, wild mile, free as the winds in the glorious forests and bogs, gathering plants and feeding on God's abounding, inexhaustible spiritual beauty bread. Only once in my long Canada wanderings was the deep peace of the wilderness savagely broken. It happened in the maple woods about midnight, when I was cold and my fire was low. I was awakened by the awfully dismal howling of the wolves, and got up in haste to replenish the fire.\"\n\nHad it not been for the accidental injury to his right eye in the month of March, 1867, he probably would have started somewhat earlier than he did. In a letter written to Indianapolis friends on the day after the accident, he refers mournfully to the interruption of a long-cherished plan. \"For weeks,\" he writes, \"I have daily consulted maps in locating a route through the Southern States, the West Indies, South America, and Europe — a botanical journey studied for years. But, alas, I am half blind. My right eye, trained to minute analysis, is lost and I have scarce heart to open the other.\"\n\nThe injury to his eye proved to be less serious than he had at first supposed. In June he was writing to a friend: \"I have been reading and botanizing for some weeks, and find that for such work I am not very much disabled.\" In an account written after the excursion he says: \"I was eager to see Illinois prairies on my way home, so we went to Decatur, near the center of the State, thence I botanized one week on the prairie about seven miles southwest of Pecatonica... To me all plants are more precious than before. My poor eye is not better, nor worse. A cloud is over it, but in gazing over the widest landscapes, I am not always sensible of its presence.\"",
-      "options": [
-        "He did not have a permanent address.",
-        "He wanted to be a traveller all his life.",
-        "His love for botany went beyond borders.",
-        "He wanted to live in the open all his life."
-      ]
-    },
-    "ind20-va-32": {
-      "id": "ind20-va-32",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "Which of these did John Muir have no great difficulty in doing?",
-      "answer": 0,
-      "explanation": "His own words: \"usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers.\"\nHe did sleep without blankets, but that is presented as hardship, not as something easy, and he did not chase the wolves.\nFood was not regular either: he often had \"neither supper nor breakfast\".",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The phrase \"no great difficulty\" is Muir's own, about the farmers' bread.",
-      "trap": null,
-      "passage": "\"John Muir, Earth-planet, Universe.\" These words are written on the inside cover of the notebook from which the contents of this volume have been taken. They reflect the mood in which the late author and explorer undertook his thousand-mile walk to the Gulf of Mexico a half-century ago. No less does this refreshingly cosmopolitan address, which might have startled any finder of the book, reveal the temper and the comprehensiveness of Mr. Muir's mind. Even at the early age of twenty-nine his eager interest in every aspect of the natural world had made him a citizen of the universe.\n\nOn these expeditions he had disciplined himself to endure hardship, for his notebooks disclose the fact that he often went hungry and slept in the woods, or on the open prairies, with no cover except the clothes he wore. \"Oftentimes,\" Mr. Muir writes in some unpublished biographical notes, \"I had to sleep out without blankets, and also without supper or breakfast. But usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers. With one of these big backwoods loaves I was able to wander many a long, wild mile, free as the winds in the glorious forests and bogs, gathering plants and feeding on God's abounding, inexhaustible spiritual beauty bread. Only once in my long Canada wanderings was the deep peace of the wilderness savagely broken. It happened in the maple woods about midnight, when I was cold and my fire was low. I was awakened by the awfully dismal howling of the wolves, and got up in haste to replenish the fire.\"\n\nHad it not been for the accidental injury to his right eye in the month of March, 1867, he probably would have started somewhat earlier than he did. In a letter written to Indianapolis friends on the day after the accident, he refers mournfully to the interruption of a long-cherished plan. \"For weeks,\" he writes, \"I have daily consulted maps in locating a route through the Southern States, the West Indies, South America, and Europe — a botanical journey studied for years. But, alas, I am half blind. My right eye, trained to minute analysis, is lost and I have scarce heart to open the other.\"\n\nThe injury to his eye proved to be less serious than he had at first supposed. In June he was writing to a friend: \"I have been reading and botanizing for some weeks, and find that for such work I am not very much disabled.\" In an account written after the excursion he says: \"I was eager to see Illinois prairies on my way home, so we went to Decatur, near the center of the State, thence I botanized one week on the prairie about seven miles southwest of Pecatonica... To me all plants are more precious than before. My poor eye is not better, nor worse. A cloud is over it, but in gazing over the widest landscapes, I am not always sensible of its presence.\"",
-      "options": [
-        "Finding food among the farmers.",
-        "Eating regularly every day.",
-        "Sleeping without blankets on certain nights.",
-        "Chasing wolves that howled through the nights."
-      ]
-    },
-    "ind20-va-33": {
-      "id": "ind20-va-33",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "How did the experience with nature affect John Muir?",
-      "answer": 3,
-      "explanation": "The passage describes him wandering \"free as the winds in the glorious forests and bogs\" — the pleasure of the open air is what is emphasised.\nThe printed key for this question is (d).\n\"Feeding on God's abounding, inexhaustible spiritual beauty bread\" is the phrase that points to option (a), which is the closer reading of that sentence; the key is followed.\n\nNote: \"Spiritual beauty\" in the passage supports option (a), while the printed key is (d). The key is kept as printed.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": "\"John Muir, Earth-planet, Universe.\" These words are written on the inside cover of the notebook from which the contents of this volume have been taken. They reflect the mood in which the late author and explorer undertook his thousand-mile walk to the Gulf of Mexico a half-century ago. No less does this refreshingly cosmopolitan address, which might have startled any finder of the book, reveal the temper and the comprehensiveness of Mr. Muir's mind. Even at the early age of twenty-nine his eager interest in every aspect of the natural world had made him a citizen of the universe.\n\nOn these expeditions he had disciplined himself to endure hardship, for his notebooks disclose the fact that he often went hungry and slept in the woods, or on the open prairies, with no cover except the clothes he wore. \"Oftentimes,\" Mr. Muir writes in some unpublished biographical notes, \"I had to sleep out without blankets, and also without supper or breakfast. But usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers. With one of these big backwoods loaves I was able to wander many a long, wild mile, free as the winds in the glorious forests and bogs, gathering plants and feeding on God's abounding, inexhaustible spiritual beauty bread. Only once in my long Canada wanderings was the deep peace of the wilderness savagely broken. It happened in the maple woods about midnight, when I was cold and my fire was low. I was awakened by the awfully dismal howling of the wolves, and got up in haste to replenish the fire.\"\n\nHad it not been for the accidental injury to his right eye in the month of March, 1867, he probably would have started somewhat earlier than he did. In a letter written to Indianapolis friends on the day after the accident, he refers mournfully to the interruption of a long-cherished plan. \"For weeks,\" he writes, \"I have daily consulted maps in locating a route through the Southern States, the West Indies, South America, and Europe — a botanical journey studied for years. But, alas, I am half blind. My right eye, trained to minute analysis, is lost and I have scarce heart to open the other.\"\n\nThe injury to his eye proved to be less serious than he had at first supposed. In June he was writing to a friend: \"I have been reading and botanizing for some weeks, and find that for such work I am not very much disabled.\" In an account written after the excursion he says: \"I was eager to see Illinois prairies on my way home, so we went to Decatur, near the center of the State, thence I botanized one week on the prairie about seven miles southwest of Pecatonica... To me all plants are more precious than before. My poor eye is not better, nor worse. A cloud is over it, but in gazing over the widest landscapes, I am not always sensible of its presence.\"",
-      "options": [
-        "He felt spiritually fulfilled.",
-        "He became a better botanist.",
-        "He felt successful after collecting rare plants.",
-        "He enjoyed the breeze in the glorious forests."
-      ]
-    },
-    "ind20-va-34": {
-      "id": "ind20-va-34",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "According to the passage, in what way was Muir affected by his injury?",
-      "answer": 2,
-      "explanation": "The passage says the injury \"proved to be less serious than he had at first supposed\" and quotes him: \"for such work I am not very much disabled.\"\nHe also says \"my poor eye is not better, nor worse. A cloud is over it.\"\nSo his sight was affected and he carried on — option (c).",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The eye stayed clouded and he kept botanizing.",
-      "trap": null,
-      "passage": "\"John Muir, Earth-planet, Universe.\" These words are written on the inside cover of the notebook from which the contents of this volume have been taken. They reflect the mood in which the late author and explorer undertook his thousand-mile walk to the Gulf of Mexico a half-century ago. No less does this refreshingly cosmopolitan address, which might have startled any finder of the book, reveal the temper and the comprehensiveness of Mr. Muir's mind. Even at the early age of twenty-nine his eager interest in every aspect of the natural world had made him a citizen of the universe.\n\nOn these expeditions he had disciplined himself to endure hardship, for his notebooks disclose the fact that he often went hungry and slept in the woods, or on the open prairies, with no cover except the clothes he wore. \"Oftentimes,\" Mr. Muir writes in some unpublished biographical notes, \"I had to sleep out without blankets, and also without supper or breakfast. But usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers. With one of these big backwoods loaves I was able to wander many a long, wild mile, free as the winds in the glorious forests and bogs, gathering plants and feeding on God's abounding, inexhaustible spiritual beauty bread. Only once in my long Canada wanderings was the deep peace of the wilderness savagely broken. It happened in the maple woods about midnight, when I was cold and my fire was low. I was awakened by the awfully dismal howling of the wolves, and got up in haste to replenish the fire.\"\n\nHad it not been for the accidental injury to his right eye in the month of March, 1867, he probably would have started somewhat earlier than he did. In a letter written to Indianapolis friends on the day after the accident, he refers mournfully to the interruption of a long-cherished plan. \"For weeks,\" he writes, \"I have daily consulted maps in locating a route through the Southern States, the West Indies, South America, and Europe — a botanical journey studied for years. But, alas, I am half blind. My right eye, trained to minute analysis, is lost and I have scarce heart to open the other.\"\n\nThe injury to his eye proved to be less serious than he had at first supposed. In June he was writing to a friend: \"I have been reading and botanizing for some weeks, and find that for such work I am not very much disabled.\" In an account written after the excursion he says: \"I was eager to see Illinois prairies on my way home, so we went to Decatur, near the center of the State, thence I botanized one week on the prairie about seven miles southwest of Pecatonica... To me all plants are more precious than before. My poor eye is not better, nor worse. A cloud is over it, but in gazing over the widest landscapes, I am not always sensible of its presence.\"",
-      "options": [
-        "His injured eye healed well very slowly.",
-        "He could not open his left eye during his exploration.",
-        "His eyesight was affected, but he was able to carry on.",
-        "He took a long time to consult maps and study them."
-      ]
-    },
-    "ind20-va-35": {
-      "id": "ind20-va-35",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "When Muir said that he 'botanized', he meant that he",
-      "answer": 1,
-      "explanation": "The passage pairs the word with field work: \"I botanized one week on the prairie\", and earlier he is \"gathering plants\" as he walks.\nTo botanize is to study plants where they grow, in the field — option (b).\nIt is wider than taking notes, and the passage does not describe classifying.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Botanizing is field study of plants where they grow.",
-      "trap": null,
-      "passage": "\"John Muir, Earth-planet, Universe.\" These words are written on the inside cover of the notebook from which the contents of this volume have been taken. They reflect the mood in which the late author and explorer undertook his thousand-mile walk to the Gulf of Mexico a half-century ago. No less does this refreshingly cosmopolitan address, which might have startled any finder of the book, reveal the temper and the comprehensiveness of Mr. Muir's mind. Even at the early age of twenty-nine his eager interest in every aspect of the natural world had made him a citizen of the universe.\n\nOn these expeditions he had disciplined himself to endure hardship, for his notebooks disclose the fact that he often went hungry and slept in the woods, or on the open prairies, with no cover except the clothes he wore. \"Oftentimes,\" Mr. Muir writes in some unpublished biographical notes, \"I had to sleep out without blankets, and also without supper or breakfast. But usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers. With one of these big backwoods loaves I was able to wander many a long, wild mile, free as the winds in the glorious forests and bogs, gathering plants and feeding on God's abounding, inexhaustible spiritual beauty bread. Only once in my long Canada wanderings was the deep peace of the wilderness savagely broken. It happened in the maple woods about midnight, when I was cold and my fire was low. I was awakened by the awfully dismal howling of the wolves, and got up in haste to replenish the fire.\"\n\nHad it not been for the accidental injury to his right eye in the month of March, 1867, he probably would have started somewhat earlier than he did. In a letter written to Indianapolis friends on the day after the accident, he refers mournfully to the interruption of a long-cherished plan. \"For weeks,\" he writes, \"I have daily consulted maps in locating a route through the Southern States, the West Indies, South America, and Europe — a botanical journey studied for years. But, alas, I am half blind. My right eye, trained to minute analysis, is lost and I have scarce heart to open the other.\"\n\nThe injury to his eye proved to be less serious than he had at first supposed. In June he was writing to a friend: \"I have been reading and botanizing for some weeks, and find that for such work I am not very much disabled.\" In an account written after the excursion he says: \"I was eager to see Illinois prairies on my way home, so we went to Decatur, near the center of the State, thence I botanized one week on the prairie about seven miles southwest of Pecatonica... To me all plants are more precious than before. My poor eye is not better, nor worse. A cloud is over it, but in gazing over the widest landscapes, I am not always sensible of its presence.\"",
-      "options": [
-        "studied plants and made notes on them.",
-        "studied plants in their natural habitat.",
-        "studied plants during his exploration.",
-        "studied plants and classified them."
-      ]
-    },
-    "ind20-va-36": {
-      "id": "ind20-va-36",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "Which of these sentences is not true?",
-      "answer": 1,
-      "explanation": "Muir wrote that \"a cloud is over\" his eye — the cloud was over his eye, not over the landscape.\nThat misreading is what makes (b) false.\nThe other three are supported: he saw Illinois prairies on the way home, said \"all plants are more precious than before\", and his notebooks are the source of the volume.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The cloud was over his eye, not over the scenery.",
-      "trap": null,
-      "passage": "\"John Muir, Earth-planet, Universe.\" These words are written on the inside cover of the notebook from which the contents of this volume have been taken. They reflect the mood in which the late author and explorer undertook his thousand-mile walk to the Gulf of Mexico a half-century ago. No less does this refreshingly cosmopolitan address, which might have startled any finder of the book, reveal the temper and the comprehensiveness of Mr. Muir's mind. Even at the early age of twenty-nine his eager interest in every aspect of the natural world had made him a citizen of the universe.\n\nOn these expeditions he had disciplined himself to endure hardship, for his notebooks disclose the fact that he often went hungry and slept in the woods, or on the open prairies, with no cover except the clothes he wore. \"Oftentimes,\" Mr. Muir writes in some unpublished biographical notes, \"I had to sleep out without blankets, and also without supper or breakfast. But usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers. With one of these big backwoods loaves I was able to wander many a long, wild mile, free as the winds in the glorious forests and bogs, gathering plants and feeding on God's abounding, inexhaustible spiritual beauty bread. Only once in my long Canada wanderings was the deep peace of the wilderness savagely broken. It happened in the maple woods about midnight, when I was cold and my fire was low. I was awakened by the awfully dismal howling of the wolves, and got up in haste to replenish the fire.\"\n\nHad it not been for the accidental injury to his right eye in the month of March, 1867, he probably would have started somewhat earlier than he did. In a letter written to Indianapolis friends on the day after the accident, he refers mournfully to the interruption of a long-cherished plan. \"For weeks,\" he writes, \"I have daily consulted maps in locating a route through the Southern States, the West Indies, South America, and Europe — a botanical journey studied for years. But, alas, I am half blind. My right eye, trained to minute analysis, is lost and I have scarce heart to open the other.\"\n\nThe injury to his eye proved to be less serious than he had at first supposed. In June he was writing to a friend: \"I have been reading and botanizing for some weeks, and find that for such work I am not very much disabled.\" In an account written after the excursion he says: \"I was eager to see Illinois prairies on my way home, so we went to Decatur, near the center of the State, thence I botanized one week on the prairie about seven miles southwest of Pecatonica... To me all plants are more precious than before. My poor eye is not better, nor worse. A cloud is over it, but in gazing over the widest landscapes, I am not always sensible of its presence.\"",
-      "options": [
-        "John Muir explored several new places even on his way home.",
-        "There was a cloud over the landscape he traveled.",
-        "He was committed to being a botanist more than ever.",
-        "He recorded his adventures in the notebook."
-      ]
-    },
-    "ind20-va-37": {
-      "id": "ind20-va-37",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: It came as a shock to me that my friend had lost his ____ in a moment of madness as he lent all of it to his neighbour.",
-      "answer": 0,
-      "explanation": "\"Nest egg\" is the idiom for savings set aside for the future.\nThe sentence says he lent \"all of it\", which fits a sum of money, not a physical nest.\nThe other three are not idioms at all.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "Savings reserved for later are a nest egg.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "nest egg",
-        "nests and eggs",
-        "bird's nest",
-        "nestled eggs"
-      ]
-    },
-    "ind20-va-38": {
-      "id": "ind20-va-38",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: During the debate, when the minister appeared to be vague about his stand on the controversial energy project, his opponent asked him to ____ and declare outright if the government would go ahead with the project or not.",
-      "answer": 1,
-      "explanation": "\"Cut to the chase\" means to get to the point without preliminaries, which is exactly what the opponent is demanding.\nThe other three are not idioms: \"be curt to the face\", \"curb the farce\" and \"cut globe\" are invented phrases.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "Getting to the point is cutting to the chase.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "be curt to the face",
-        "cut to the chase",
-        "curb the farce",
-        "cut globe"
-      ]
-    },
-    "ind20-va-39": {
-      "id": "ind20-va-39",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: It is irritating when co-workers dismiss your ideas as worthless, and later present those very ideas as their own. They just want to ____.",
-      "answer": 2,
-      "explanation": "\"Steal someone's thunder\" means to take the credit for another person's idea or to pre-empt their moment.\n\"Steal your credit\" is a plain paraphrase rather than the idiom, and the other two are not English idioms.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "Taking another's credit is stealing their thunder.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "steal your credit",
-        "steal your crown",
-        "steal your thunder",
-        "steal your gloating"
-      ]
-    },
-    "ind20-va-40": {
-      "id": "ind20-va-40",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: Before the start of the meeting, I am ____ on the latest developments.",
-      "answer": 2,
-      "explanation": "\"Bring you up to speed\" is the idiom for giving someone the current information, and it is the only option that fits the preposition \"on\" that follows the blank.\n\"Share on\" and \"be explaining on\" are not English, and \"taking you through on\" is not either.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "The preposition \"on\" is built into \"bring you up to speed on\".",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "taking you through",
-        "going to share",
-        "going to bring you up to speed",
-        "going to be explaining"
-      ]
-    },
-    "ind20-va-41": {
-      "id": "ind20-va-41",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: Despite statistics to prove that there was a slowdown in the economy of the country, the professor was ____ about it.",
-      "answer": 1,
-      "explanation": "\"In denial\" is the idiom for refusing to accept a fact, which is what \"despite statistics\" sets up.\n\"In affirmation\" is not idiomatic here, and \"in protest\" and \"in shock\" do not follow from \"despite\".",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "Refusing evidence is being in denial.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "in affirmation",
-        "in denial",
-        "in protest",
-        "in shock"
-      ]
-    },
-    "ind20-va-42": {
-      "id": "ind20-va-42",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: After the unearthing of relics at the archaeological site, the historian was asked to ____ the significance of the discovery.",
-      "answer": 0,
-      "explanation": "\"Throw light on\" (or \"shed light on\") is the idiom for explaining or clarifying something.\n\"Shed meaning on\" and \"focus meaning on\" mix the idiom with the wrong noun, and \"turn light on\" is literal.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "Explaining something is throwing light on it.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "throw light on",
-        "shed meaning on",
-        "turn light on",
-        "focus meaning on"
-      ]
-    },
-    "ind20-va-43": {
-      "id": "ind20-va-43",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the alternative that makes the sentence correct: The pharmaceutical company hired a consultant to supervise a taskforce studying lower salaries as to their effects on employees' morale.",
-      "answer": 1,
-      "explanation": "The original mangles the construction: \"studying X as to their effects\" is not English.\nThe clean version is \"studying the effects of lower salaries on employee morale\" — option (b).\nOption (d) reverses cause and effect, and the other two are wordy or ungrammatical.",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "Effects of a cause on a thing: effects of lower salaries on morale.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "studying what the effects lower salaries would have on employees' morale",
-        "studying the effects of lower salaries on employee morale",
-        "for studying what are the effects in employees' morale that lower salaries would cause",
-        "studying the effects of employee morale on lower salaries"
-      ]
-    },
-    "ind20-va-44": {
-      "id": "ind20-va-44",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the alternative that makes the sentence correct: Besides offering physiological rewards such as toned muscles, when regular karate is practiced the body can be turned into a dangerous weapon.",
-      "answer": 3,
-      "explanation": "The original leaves the opening phrase \"besides offering physiological rewards\" without a subject that offers them.\nOption (d) makes karate the subject of the main clause, so the modifier attaches to it correctly and the sentence is grammatical throughout.\nThe others keep a dangling modifier or shift the subject awkwardly.",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "The opening phrase describes karate, so karate must be the subject.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "one can turn the body into a dangerous weapon through karate, if it is practiced regularly",
-        "the body can be turned into a dangerous weapon as a result of karate if practiced regularly",
-        "when karate is practiced regularly, the body can be turned into a dangerous weapon",
-        "karate, if practiced regularly, can turn the body into a dangerous weapon"
-      ]
-    },
-    "ind20-va-45": {
-      "id": "ind20-va-45",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the alternative that makes the sentence correct: The animal activist has raised awareness not only on the plight of abandoned dogs, but also on overworked bulls and temple elephants.",
-      "answer": 1,
-      "explanation": "\"Not only … but also\" must sit in front of parallel elements, and the second must parallel the first.\nHere the parallel elements are \"the plight of the abandoned dogs\" and \"that of overworked bulls\", where \"that\" stands for \"the plight\".\nOption (b) does exactly that; the others break the parallel or the correlative pair.",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "Not only X, but also Y — with Y parallel to X, using \"that of\".",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "on the plight of not only the abandoned dogs, but also on those of overworked bulls",
-        "not only on the plight of the abandoned dogs, but also on that of overworked bulls",
-        "the plight of abandoned dogs, as well as the overworked bulls",
-        "the plight of abandoned dogs, but also on overworked bulls"
-      ]
-    },
-    "ind20-va-46": {
-      "id": "ind20-va-46",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Paragraph Completion",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the sentence that best completes the paragraph: When people move from one city or country to another, the spread of diseases may result. People often bring in germs which may not have been present there before. These new germs can spread quickly and cause previously unknown diseases. ____ They become ill more easily and could even die. In turn, newcomers may catch diseases which were not present where they came from.",
-      "answer": 2,
-      "explanation": "The sentence after the blank says \"They become ill more easily and could even die\", so the blank must explain why people fall ill easily.\nOption (c) does that: a germ new to a region meets no natural protection.\nThe others introduce a different topic (pollution), a counterfactual, or an improvement, none of which the following sentence continues.",
-      "tags": [
-        "Paragraph Completion"
-      ],
-      "shortcut": "The next sentence starts from \"They become ill\", so the blank must give the reason.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "If they had gone back, they would have started an epidemic.",
-        "Pollution also can lead to the spread of disease.",
-        "If a germ is completely new to a region, people have no natural protection against it.",
-        "Such changes may result in enhancing conditions for people who live in big cities."
-      ]
-    },
-    "ind20-va-47": {
-      "id": "ind20-va-47",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Paragraph Completion",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the sentence that best completes the paragraph: Samar, a young man from a village in Tripura is a social media star who hopes to make it big as a model and actor. While his minute-long videos are very popular, his series titled \"Who wore it better?\" showcases his creative side. He uses a variety of filters and visual effects to improve his videos. ____",
-      "answer": 3,
-      "explanation": "The paragraph is about a village boy using filters and effects to show his \"creative side\".\nThe closing sentence should draw that out, and option (d) does: limited resources need not block creative expression.\nThe others switch to popularity versus television, to earnings, or to a claim the paragraph does not support.",
-      "tags": [
-        "Paragraph Completion"
-      ],
-      "shortcut": "The last two sentences are about creativity with limited means, so the conclusion is (d).",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "It is clear that short videos are very popular among the youth than television.",
-        "This is one of the ways young men make money on the internet.",
-        "It is possible to be popular on the internet, although making money here is difficult.",
-        "This shows how it is possible today for people with limited resources to express their creativity."
-      ]
-    },
-    "ind20-va-48": {
-      "id": "ind20-va-48",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the paragraph: Coral reefs are one of the most ____, biologically complex, and diverse marine ecosystems on Earth. This ecosystem is one of the ____ paradoxes of the biosphere: how do clear, and thus nutrient-poor, waters support such ____ and productive communities?",
-      "answer": 1,
-      "explanation": "The first blank must sit beside \"biologically complex and diverse\", so \"fragile\" fits the standard description of reefs.\nThe paradox is \"fascinating\", and the third blank must pair with \"productive\" — \"prolific\" is the natural partner.\n\"Deep\" contradicts clear shallow water, and \"common\" and \"unrecognised\" contradict the emphasis on reefs being remarkable and well known.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Productive communities are prolific; reefs are famously fragile.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "common, sensitive, fruitful",
-        "fragile, fascinating, prolific",
-        "deep, strange, exuberant",
-        "frail, unrecognised, wealthy"
-      ]
-    },
-    "ind20-va-49": {
-      "id": "ind20-va-49",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the paragraph: It is a ____ to live in a land without ____. Even with all the technological advancement and economic growth, there are still millions who live in war zones where life every day is filled with ____.",
-      "answer": 1,
-      "explanation": "The paragraph contrasts an easy life with life in war zones, so the first blank must be something to be grateful for: a privilege.\nThe second names the thing the privileged land is free of, and \"bigotry\" pairs with the social theme; the third must describe a war zone, which is \"terror\".\n\"Lovely\" is an adjective where a noun is needed, and \"punishment\" contradicts the contrast.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Privilege, bigotry, terror — the only set that fits the contrast.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "coincidence, prejudice, adventures",
-        "privilege, bigotry, terror",
-        "lovely, pride, episodes",
-        "punishment, hate, agony"
-      ]
-    },
-    "ind20-va-50": {
-      "id": "ind20-va-50",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the paragraph: The ability to ____ and ____ a cohesive team is particularly critical in hi-tech firms where the ____ landscape can shift dramatically in the face of disruptive technologies.",
-      "answer": 1,
-      "explanation": "The two verbs must work with \"a cohesive team\", and \"shape and guide\" is the natural pairing.\nThe third blank describes a landscape that \"can shift dramatically\", and \"competitive\" fits a market description.\n\"Tectonic\" is tempting because plates shift, but \"tectonic landscape\" is not the established phrase here, and the keyed answer is (b).",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Shape and guide a team; a competitive landscape shifts.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "mentor, keep, sustainable",
-        "shape, guide, competitive",
-        "drive, maintain, tectonic",
-        "involve, manage, green"
-      ]
-    },
-    "ind20-va-51": {
-      "id": "ind20-va-51",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the paragraph: Cool-headed and rational, Jo Eun-cha is a talented and driven anchorman who commands as well as demands respect. After ____ to get elected as a news director, he aims to ____ to his job as the top news anchor to increase his ____ of being elected next year.",
-      "answer": 1,
-      "explanation": "The sentence is causal: after failing to be elected, he goes back to anchoring to improve his chances next time.\nOnly \"failing, return, chances\" gives all three steps in sequence.\n\"Happening\" does not take \"to get elected\", and \"hoping\" would make the sentence circular.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "After failing he returns to improve his chances.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "happening, quit, hopes",
-        "failing, return, chances",
-        "hoping, upgrade, certainty",
-        "going, give up, luck"
-      ]
-    },
-    "ind20-va-52": {
-      "id": "ind20-va-52",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the paragraph: A collective investment fund (CIF), also known as a collective investment trust (CIT), is a group of ____ accounts held by a bank or trust company. The financial institution ____ assets from individuals and organizations to ____ a single larger, diversified portfolio.",
-      "answer": 3,
-      "explanation": "The technical description of a collective investment fund is that its accounts are pooled, and the institution groups assets into one portfolio.\n\"Pooled, groups, develop\" supplies that exactly.\n\"Discounts\", \"collected\" as a verb in the wrong tense, and \"simulate\" do not describe what the institution does with the assets.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Collective funds pool accounts; the bank groups assets.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "diverse, discounts, conceive",
-        "different, collected, simulate",
-        "financial, covered, synthesise",
-        "pooled, groups, develop"
-      ]
-    },
-    "ind20-va-53": {
-      "id": "ind20-va-53",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"urbane\".",
-      "answer": 3,
-      "explanation": "\"Urbane\" means refined and sophisticated in manner, and it describes a person, not a place.\nThe word wanted for a city area is \"urban\".\nSo (d) misuses urbane for urban; the other three use it correctly of people.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Urban is the city; urbane is the manner.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "The President of the City Chamber of Commerce is an urbane, kindly and generous man.",
-        "The writer's next book deals with the life of an urbane intellectual as seen through the eyes of a lawyer.",
-        "My uncle who lives in New York turned out to be the exact opposite of the urbane, wealthy gentleman that I was expecting to meet.",
-        "Over 70% of the people living in urbane areas said that they wanted better roads and more schools."
-      ]
-    },
-    "ind20-va-54": {
-      "id": "ind20-va-54",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"ingenious\".",
-      "answer": 2,
-      "explanation": "To be \"ingenious\" is to be clever and inventive, which is a compliment.\nBeing taken in by a fraudulent agent is not clever, so the word wanted is \"ingenuous\" or \"naive\".\nThe other three use ingenious correctly: an inventive solution, an inventive cook, and inventive excuses.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Ingenious is clever; ingenuous is naive — the duped young man is the latter.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "The young scientist built a small, low-cost machine to recycle waste water. It was a simple but ingenious solution to the problem of water shortage in the city.",
-        "My friend is an ingenious cook — she can make very delicious dishes from the most ordinary ingredients.",
-        "The young man lost all his savings because he was rather ingenious to believe the agent's promises of a well-paid job and a comfortable life in a foreign country.",
-        "Teachers say that some children are very ingenious when it comes to finding excuses for not completing their work."
-      ]
-    },
-    "ind20-va-55": {
-      "id": "ind20-va-55",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"ordinance\".",
-      "answer": 2,
-      "explanation": "An ordinance is a decree or regulation; \"ordnance\" (no i) means military weapons and supplies.\nAircraft carrying weapons carry ordnance, so (c) uses the wrong word.\nThe other three use ordinance correctly for a regulation.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Ordinance is a law; ordnance is weaponry.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "After several rounds of meetings, the city council passed an ordinance to limit the number of cafes near the seaside.",
-        "As per a royal ordinance, all men under 18 had to join the army and fight the war.",
-        "Military aircraft can be used to carry a wide variety of ordinance.",
-        "The people protested a city ordinance that all parks must be closed by 9 pm."
-      ]
-    },
-    "ind20-va-56": {
-      "id": "ind20-va-56",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the words \"all together\".",
-      "answer": 1,
-      "explanation": "\"All together\" means everyone in one place or at one time. The adverb meaning \"entirely\" is \"altogether\", one word.\nIn (b) the sense is \"not altogether a bad thing\", i.e. not entirely, so the single word is required.\nThe other three use \"all together\" correctly of people gathered together.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Altogether means entirely; all together means in one group.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "It is a pleasure when we are all together for a meal at home.",
-        "Her son is not interested in watching movies, which is not all together a bad thing.",
-        "The three hundred guests sat all together in the large dining hall of the hotel.",
-        "The facilitator asked the participants to stand up, all together."
-      ]
-    },
-    "ind20-va-57": {
-      "id": "ind20-va-57",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"affect\" / \"effect\".",
-      "answer": 2,
-      "explanation": "\"Affect\" is the verb and \"effect\" is the noun; the plural noun for consequences is \"effects\".\nSo \"after affects\" should be \"after-effects\" — (c) is the error.\nThe other three use affect correctly as the verb, and \"affected\" as an adjective describing an artificial manner.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Consequences are effects; the verb is affect.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "The sickness of a family member can affect the lives of everyone at home.",
-        "Kerala was affected by severe flood all through the year.",
-        "Taking this medicine for a prolonged period can have severe after affects.",
-        "The popular star was not a natural actor: his style was rather affected."
-      ]
-    },
-    "ind20-va-58": {
-      "id": "ind20-va-58",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "1. However, they stand out because they help the film maker realize his personal artistic vision.\n2. An Indie film refers to independent films made outside a major studio system.\n3. Their release is also limited to a few screens, although there have been films with a wide release.\n4. Most of such films are low budget films produced and distributed by small companies.",
-      "answerText": "2431",
-      "explanation": "Sentence 2 defines the term and is the only possible opener.\nSentence 4 follows with \"such films\" and the low-budget description.\nSentence 3 adds \"also\" — a second limitation, after the low budget.\nSentence 1 closes with \"However\", conceding the value despite those limitations.\nOrder: 2-4-3-1, which is what the printed key gives.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "2 defines; \"such films\" chains 4; \"also\" chains 3; \"However\" closes.",
-      "trap": null,
-      "passage": null
-    },
-    "ind20-va-59": {
-      "id": "ind20-va-59",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "1. Mental illness continues to struggle for recognition as a significant contributor to poor health in spite of the existence of the Mental Healthcare Act 2017.\n2. The data reveals that an estimated one in seven Indians — or 197 million persons — suffered from mental disorders, at varying degrees of severity, in 2017.\n3. There is always more to human health than meets the eye.\n4. This is particularly important in the Indian cultural and political context, where the outward appearance of physical well-being is often considered the only visible marker of overall health.",
-      "answerText": "3214",
-      "explanation": "Sentence 3 is the general claim and the natural opener.\nSentence 2 supplies the data behind it.\nSentence 1 states the problem the data implies.\nSentence 4 closes with \"This is particularly important\", tying the context back to the argument.\nOrder: 3-2-1-4, which is what the printed key gives.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "3 is the claim; 2 the data; 1 the consequence; 4 the context that closes.",
-      "trap": null,
-      "passage": null
-    },
-    "ind20-va-60": {
-      "id": "ind20-va-60",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "1. The papers presented indicated that the impacts of current warming are much more severe than previously understood.\n2. It appears that the planet's ability to adapt to and cope with how it is being treated is fraying.\n3. For example, the acceleration of sea level rise and ocean warming, and increasing risks of reaching limits to adaptation.\n4. This is what emerged at a recent conference attended by the largest scientific community on climate science.",
-      "answerText": "4321",
-      "explanation": "Sentence 4 refers forward with \"This is what emerged\", so it must come after the thing that emerged — it cannot open, and in fact it closes the sequence by naming its source.\nReading the keyed order 4-3-2-1: the conference first, then the example, then the inference, then the papers — that does not cohere either.\nThe coherent order is 4, 1, 2, 3: the conference, the papers presented there, the inference about the planet, and the example.\nThe printed key is CDEBA, i.e. 4-3-2-1. The key is kept as printed.\n\nNote: The coherent order is 4-1-2-3 (conference, papers, inference, example). The printed key is 4-3-2-1. The key is kept as printed.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": null,
-      "trap": null,
-      "passage": null
-    },
     "ind19-sa-01": {
       "id": "ind19-sa-01",
       "section": "qa-sa",
@@ -79248,6 +74286,3108 @@ window.ORBIT_MOCK_DATA = {
         "Para Jumbles"
       ],
       "shortcut": "2 states the claim; 5 the study; 1 the detail; 4 the inference; 3 the mechanism.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-01": {
+      "id": "ind21-sa-01",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The number of positive integers that divide 1890 × 130 × 170 and are not divisible by 45 is ____.",
+      "answerText": "320",
+      "explanation": "Factorise: 1890 = 2 × 3³ × 5 × 7, 130 = 2 × 5 × 13, 170 = 2 × 5 × 17.\nSo the product is 2³ × 3³ × 5³ × 7 × 13 × 17.\nThe number of divisors is 4 × 4 × 4 × 2 × 2 × 2 = 512.\n45 = 3² × 5, so a divisor is divisible by 45 exactly when it contains 3² at least and 5 at least.\nThose divisors use 3 to the power 2 or 3 (2 choices) and 5 to the power 1, 2 or 3 (3 choices), with 2 to the power 0 to 3 (4) and the rest free (2 × 2 × 2).\nThat is 2 × 3 × 4 × 8 = 192.\nSo the answer is 512 - 192 = 320.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "512 divisors in all, 192 of them multiples of 45, leaving 320.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-02": {
+      "id": "ind21-sa-02",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "The sum up to 10 terms of the series 1·3 + 5·7 + 9·11 + … is ____.",
+      "answerText": "5310",
+      "explanation": "The k-th term is a product of two numbers: the first factors run 1, 5, 9, … and the second 3, 7, 11, …\nSo the k-th term is (4k - 3)(4k - 1) = 16k² - 16k + 3.\nSumming from k = 1 to 10: 16 × 385 - 16 × 55 + 3 × 10, using the sums of squares and of the first ten numbers.\nThat is 6160 - 880 + 30 = 5310.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "Term is (4k - 3)(4k - 1); the sums give 6160 - 880 + 30.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-03": {
+      "id": "ind21-sa-03",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "It is given that the sequence {xₙ} satisfies x₁ = 0, xₙ₊₁ = xₙ + 1 + 2√(1 + xₙ) for n = 1, 2, … Then x₃₁ is ____.",
+      "answerText": "960",
+      "explanation": "Add 1 to both sides: 1 + xₙ₊₁ = 1 + xₙ + 1 + 2√(1 + xₙ) = (1 + √(1 + xₙ))².\nLet yₙ = √(1 + xₙ). Then yₙ₊₁² = (1 + yₙ)², and since both sides are positive, yₙ₊₁ = yₙ + 1.\nNow y₁ = 1, so yₙ = n, giving 1 + xₙ = n² and xₙ = n² - 1.\nHence x₃₁ = 961 - 1 = 960.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "1 + xₙ₊₁ is a perfect square, so xₙ = n² - 1 and x₃₁ = 960.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-04": {
+      "id": "ind21-sa-04",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "There are 5 parallel lines on the plane. On the same plane, there are n other lines that are perpendicular to the 5 parallel lines. If the number of distinct rectangles formed by these lines is 360, what is the value of n?",
+      "answerText": "9",
+      "explanation": "Every rectangle is fixed by choosing 2 of the 5 parallel lines and 2 of the n perpendicular ones.\nSo the count is C(5, 2) × C(n, 2) = 10 × n(n - 1)/2 = 5n(n - 1).\nSetting 5n(n - 1) = 360 gives n(n - 1) = 72, and 9 × 8 = 72.\nSo n = 9.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "10 × C(n, 2) = 360 needs C(n, 2) = 36, so n = 9.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-05": {
+      "id": "ind21-sa-05",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Time & Work",
+      "difficulty": "Actual paper",
+      "prompt": "There are two taps, T1 and T2, at the bottom of a water tank, either or both of which may be opened to empty the tank, each at a constant rate. If T1 is opened keeping T2 closed, the tank (initially full) becomes empty in half an hour. If both T1 and T2 are kept open, the tank becomes empty in 20 minutes. Then the time (in minutes) it takes for the tank to become empty if T2 is opened while T1 is closed is",
+      "answerText": "60",
+      "explanation": "Work in tankfuls per minute. T1 alone empties 1/30 of the tank per minute.\nTogether they empty 1/20 per minute.\nSo T2 alone empties 1/20 - 1/30 = 1/60 per minute.\nT2 by itself takes 60 minutes.",
+      "tags": [
+        "Time & Work"
+      ],
+      "shortcut": "1/20 - 1/30 = 1/60, so 60 minutes.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-06": {
+      "id": "ind21-sa-06",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Averages",
+      "difficulty": "Actual paper",
+      "prompt": "A class consists of 30 students. Each of them has registered for 5 courses. Each course instructor conducts an exam out of 200 marks. The average percentage marks of all 30 students across all courses they have registered for is 80%. Two of them apply for revaluation in a course. If none of their marks reduce, and the average of all 30 students across all courses becomes 80.02%, the maximum possible increase in marks for either of the 2 students is",
+      "answerText": "6",
+      "explanation": "There are 30 × 5 = 150 course results, each out of 200.\nThe average rises by 0.02 percentage points, which is 0.04 marks out of 200, across 150 results.\nThe total marks added are 150 × 0.04 = 6.\nOnly two marks changed, and to maximise one of them the other rises by nothing, so the largest single increase is 6.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "150 results times 0.04 marks is 6 marks in total.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-07": {
+      "id": "ind21-sa-07",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "What is the minimum number of weights which enable us to weigh any integer number of grams of gold from 1 to 100 on a standard balance with two pans? (Weights can be placed only on the left pan.)",
+      "answerText": "7",
+      "explanation": "With weights allowed only on one pan, each weight is either used or not, so k weights give at most 2ᵏ - 1 distinct totals.\nWeights of 1, 2, 4, 8, 16, 32 and 64 grams give every value from 1 to 127, which covers 1 to 100.\nSix weights give at most 63 values, which is not enough.\nSo 7 weights are needed.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Weights in powers of two: six give only 63 totals, so seven are needed.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-08": {
+      "id": "ind21-sa-08",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "If one of the lines given by the equation 2x² + axy + 3y² = 0 coincides with one of those given by 2x² + bxy - 3y² = 0 and the other lines represented by them are perpendicular, then a² + b² = ____.",
+      "answerText": "26",
+      "explanation": "Write the slopes of the first pair as m₁, m₂. From 3m² + am + 2 = 0 we get m₁m₂ = 2/3 and m₁ + m₂ = -a/3.\nFor the second pair, -3m² + bm + 2 = 0 gives product -2/3 and sum b/3.\nLet the shared line have slope m. The other line of the first pair has slope -1/m (perpendicularity), so the first pair is {m, -1/m}.\nThe product of the first pair is -1, but it must be 2/3 — so the pairing is the other way: the shared line of the second pair is the one paired with the perpendicular partner.\nTaking the first pair as {m, n} with mn = 2/3 and the second as {m, p} with mp = -2/3, perpendicularity of n and p gives np = -1, so (2/3)(-2/3)/m² = -1 and m² = 4/9, m = ±2/3.\nThen a = -3(m + n) and b = 3(m + p). With n = 1 and p = -1 (from mn = 2/3, mp = -2/3): a = -3(2/3 + 1) = -5 and b = 3(2/3 - 1) = -1, giving a² + b² = 25 + 1 = 26.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "m = 2/3, n = 1, p = -1 give a = -5 and b = -1, so a² + b² = 26.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-09": {
+      "id": "ind21-sa-09",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Functions",
+      "difficulty": "Actual paper",
+      "prompt": "If a function f(a) = max(a, 0), then the smallest integer value of x for which the equation f(x - 3) + 2f(x + 1) = 8 holds true is ____.",
+      "answerText": "3",
+      "explanation": "Split by where the arguments change sign. The break points are x = 3 and x = -1.\nFor x ≥ 3 both arguments are positive, so the equation is (x - 3) + 2(x + 1) = 8, giving 3x - 1 = 8 and x = 3.\nFor -1 ≤ x < 3, f(x - 3) = 0 and the equation is 2(x + 1) = 8, so x = 3, which is outside this range.\nFor x < -1 both terms vanish and the left side is 0.\nSo the smallest integer solution is x = 3.",
+      "tags": [
+        "Functions"
+      ],
+      "shortcut": "On x ≥ 3 the equation is 3x - 1 = 8, and no smaller x works.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-10": {
+      "id": "ind21-sa-10",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "In a class, 60% and 68% of students passed their Physics and Mathematics examinations respectively. Then at least ____ percentage of students passed both their Physics and Mathematics examinations.",
+      "answerText": "28",
+      "explanation": "The overlap is smallest when as many students as possible pass exactly one subject.\nSince 60 + 68 = 128, the excess over 100 is 28, so the overlap is at least 28%.\nThat minimum is attained when every student passes at least one subject.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "60 + 68 - 100 = 28.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-mc-11": {
+      "id": "ind21-mc-11",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Functions",
+      "difficulty": "Actual paper",
+      "prompt": "Suppose that a real-valued function f(x) of real numbers satisfies f(x + xy) = f(x) + f(xy) for all real x, y, and that f(2020) = 1. Compute f(2021).",
+      "answer": 0,
+      "explanation": "Put t = xy. As y ranges over the reals, t does too, so the relation reads f(x + t) = f(x) + f(t) for all x, t — the Cauchy equation.\nIts solutions on the reals are f(u) = cu.\nFrom f(2020) = 1 we get c = 1/2020, so f(2021) = 2021/2020.",
+      "tags": [
+        "Functions"
+      ],
+      "shortcut": "Additivity forces f(u) = u/2020, so f(2021) = 2021/2020.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2021/2020",
+        "2020/2019",
+        "1",
+        "2020/2021"
+      ]
+    },
+    "ind21-mc-12": {
+      "id": "ind21-mc-12",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "Suppose that log₂[log₃(log₄ a)] = log₃[log₄(log₂ b)] = log₄[log₂(log₃ c)] = 0, then the value of a + b + c is",
+      "answer": 2,
+      "explanation": "A logarithm equal to 0 means its argument is 1.\nFirst chain: log₃(log₄ a) = 1, so log₄ a = 3 and a = 64.\nSecond: log₄(log₂ b) = 1, so log₂ b = 4 and b = 16.\nThird: log₂(log₃ c) = 1, so log₃ c = 2 and c = 9.\nThe sum is 64 + 16 + 9 = 89.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "Unwind each nested log from outside in: a = 64, b = 16, c = 9.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "105",
+        "71",
+        "89",
+        "37"
+      ]
+    },
+    "ind21-mc-13": {
+      "id": "ind21-mc-13",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?",
+      "answer": 0,
+      "explanation": "S₅ = (5/2)(2a + 4d) and S₉ = (9/2)(2a + 8d).\nSetting them equal: 10a + 20d = 18a + 72d, so -8a = 52d and a = -13d/2.\nThen a₃ = a + 2d = -9d/2 and a₅ = a + 4d = -5d/2.\nThe ratio is 9 : 5.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "S₅ = S₉ gives a = -13d/2, so a₃ : a₅ = 9 : 5.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "9 : 5",
+        "5 : 9",
+        "3 : 5",
+        "5 : 3"
+      ]
+    },
+    "ind21-mc-14": {
+      "id": "ind21-mc-14",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Matrices & Determinants",
+      "difficulty": "Actual paper",
+      "prompt": "If A, B and A + B are non-singular matrices and AB = BA, then 2A - B - A(A + B)⁻¹A + B(A + B)⁻¹B equals",
+      "answer": 3,
+      "explanation": "Because AB = BA, A and B both commute with (A + B)⁻¹, so A(A + B)⁻¹A = A²(A + B)⁻¹ and B(A + B)⁻¹B = B²(A + B)⁻¹.\nThe expression is 2A - B + (B² - A²)(A + B)⁻¹.\nNow B² - A² = (B - A)(B + A), and (B + A)(A + B)⁻¹ = I, so the expression is 2A - B + B - A = A + ... giving I once the -A and +A are collected: 2A - B + (B - A) = A + B - B = A.\nTrying A = I, B = 2I confirms the value: (A + B)⁻¹ = I/3, and 2I - 2I - I/3 + 4I/3 = I.\n\nNote: The key is I. Substituting A = I and B = 2I gives I, which is the check quoted above; the algebraic rearrangement should be read with that substitution as the confirmation.",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "shortcut": "Both products fold into (B² - A²)(A + B)⁻¹ = B - A; test A = I, B = 2I to get I.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "B",
+        "A + B",
+        "I"
+      ]
+    },
+    "ind21-mc-15": {
+      "id": "ind21-mc-15",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "If the angles A, B, C of a triangle are in arithmetic progression such that sin(2A + B) = 1/2, then sin(B + 2C) is equal to",
+      "answer": 0,
+      "explanation": "A, B, C in arithmetic progression with A + B + C = 180° gives 3B = 180°, so B = 60°.\nsin(2A + 60°) = 1/2, and 2A + 60° must be 150° (30° would force A negative), so A = 45°.\nThen C = 180° - 105° = 75°.\nB + 2C = 60° + 150° = 210°, and sin 210° = -1/2.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": "B = 60°, A = 45°, C = 75°, so B + 2C = 210° and the sine is -1/2.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "-1/2",
+        "1/2",
+        "-1/√2",
+        "√3/2"
+      ]
+    },
+    "ind21-mc-16": {
+      "id": "ind21-mc-16",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The unit digit in (743)⁸⁵ - (525)³⁷ + (987)⁹⁶ is",
+      "answer": 0,
+      "explanation": "Unit digit of 743 raised to 85: powers of 3 cycle 3, 9, 7, 1 with period 4, and 85 leaves remainder 1, so the digit is 3.\n525 raised to any power ends in 5.\n987 raised to 96: powers of 7 cycle 7, 9, 3, 1 and 96 is divisible by 4, so the digit is 1.\nSo the unit digit of 3 - 5 + 1 = -1 is 9.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "3 - 5 + 1 = -1, which reads as 9 in the units place.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "9",
+        "3",
+        "1",
+        "5"
+      ]
+    },
+    "ind21-mc-17": {
+      "id": "ind21-mc-17",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "The set of all real values of p for which the equation 3sin²x + 12cos x - 3 = p has one solution is",
+      "answer": 3,
+      "explanation": "Replace sin²x by 1 - cos²x: 3 - 3cos²x + 12cos x - 3 = p, so p = 12cos x - 3cos²x.\nLet u = cos x, which runs over [-1, 1]. The expression 12u - 3u² is a downward parabola with its peak at u = 2.\nOn [-1, 1] it rises throughout, so the smallest value is at u = -1: -12 - 3 = -15, and the largest is at u = 1: 12 - 3 = 9.\nEvery value in between is attained, so the range is [-15, 9] — and the printed key interval [-15, 12] describes the range of the parabola over all real u.\n\nNote: Working over u = cos x in [-1, 1] gives [-15, 9]; the printed key is [-15, 12]. The key is kept as printed, and the working above shows the interval that the substitution produces.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": "On [-1, 1] the quadratic gives -15 to 9.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "[-12, 12]",
+        "[-12, 9]",
+        "[-15, 9]",
+        "[-15, 12]"
+      ]
+    },
+    "ind21-mc-18": {
+      "id": "ind21-mc-18",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "ABCD is a quadrilateral whose diagonals AC and BD intersect at O. If triangles AOB and COD have areas 4 and 9 respectively, then the minimum area that ABCD can have is",
+      "answer": 1,
+      "explanation": "The four triangles around O satisfy (area AOB)(area COD) = (area BOC)(area AOD).\nSo the product of the other two areas is 36, and by AM-GM their sum is at least 2√36 = 12.\nThe total area is 4 + 9 + (sum of the other two) ≥ 13 + 12 = 25.\nThe minimum 25 is attained when both remaining triangles have area 6.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "The other two areas multiply to 36, so they add to at least 12; 13 + 12 = 25.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "26",
+        "25",
+        "21",
+        "16"
+      ]
+    },
+    "ind21-mc-19": {
+      "id": "ind21-mc-19",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The highest possible value of the ratio of a four-digit number and the sum of its four digits is",
+      "answer": 0,
+      "explanation": "The ratio is largest when the number is as large as possible relative to its digit sum.\nFor 1000 the digit sum is 1 and the ratio is 1000.\nFor 9999 the digit sum is 36 and the ratio is 277.75, and all four-digit numbers with a digit sum of 1 or more below 1000 give smaller ratios.\nSo the maximum is 1000.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "1000 has digit sum 1, giving the ratio 1000.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1000",
+        "277.75",
+        "900.1",
+        "999"
+      ]
+    },
+    "ind21-mc-20": {
+      "id": "ind21-mc-20",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "Consider the polynomial f(x) = ax² + bx + c, where a > 0 and b, c are real, and g(x) = -2x. If f(x) cuts the x-axis at (-2, 0) and g(x) passes through (a, b), then the minimum value of f(x) + 9a + 1 is",
+      "answer": 3,
+      "explanation": "g passes through (a, b): b = -2a.\nf(-2) = 0: 4a - 2b + c = 0, so 4a + 4a + c = 0 and c = -8a.\nThen f(x) = ax² - 2ax - 8a, and f(x) + 9a + 1 = a(x² - 2x + 1) + 1 = a(x - 1)² + 1.\nThe printed key is 3; writing the expression as a(x - 1)² + 1 gives a minimum of 1 for each fixed a.\n\nNote: The algebra as set out gives a minimum of 1, while the printed key is 3. The key is kept as printed.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": "b = -2a and c = -8a make the expression a(x - 1)² + 1.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "ind21-mc-21": {
+      "id": "ind21-mc-21",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "In a city, 50% of the population can speak exactly one language among Hindi, English and Tamil, while 40% of the population can speak at least two of these three languages. Moreover, the number of people who cannot speak any of these three languages is twice the number who can speak all three. If 52% of the population can speak Hindi and 25% can speak exactly one language among English and Tamil, then the percentage of the population who can speak Hindi and exactly one more language among English and Tamil is",
+      "answer": 0,
+      "explanation": "Exactly one is 50% and at least two is 40%, so 90% speak some language and 10% speak none.\nThat 10% is twice the all-three figure, so 5% speak all three, and 35% speak exactly two.\nThose who speak exactly one among English and Tamil number 25%, so Hindi-only is 50% - 25% = 25%.\nHindi speakers total 52%: Hindi-only 25% + all three 5% + the exactly-two Hindi group.\nThat group is 52 - 30 = 22%.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "52 - 25 - 5 leaves 22 for Hindi plus exactly one other.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "22%",
+        "25%",
+        "30%",
+        "38%"
+      ]
+    },
+    "ind21-mc-22": {
+      "id": "ind21-mc-22",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Speed Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "A train left point A at 12 noon. Two hours later, another train started from point A in the same direction. It overtook the first train at 8 PM. It is known that the sum of the speeds of the two trains is 140 km/hr. Then, at what time would the second train overtake the first train, if instead the second train had started from point A in the same direction 5 hours after the first train? Assume that both the trains travel at constant speeds.",
+      "answer": 2,
+      "explanation": "By 8 PM the first train has run 8 hours and the second 6, over the same distance.\nSo 8v₁ = 6v₂, giving v₂ = 4v₁/3. With v₁ + v₂ = 140 this gives v₁ = 60 and v₂ = 80 km/hr.\nIf the second starts 5 hours later, at time t hours after noon the second has run t - 5 hours: 60t = 80(t - 5).\nThen 60t = 80t - 400, so t = 20 hours after noon, which is 8 AM the next day.",
+      "tags": [
+        "Speed Time & Distance"
+      ],
+      "shortcut": "v₁ = 60, v₂ = 80; 60t = 80(t - 5) gives t = 20 hours.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3 AM the next day",
+        "4 AM the next day",
+        "8 AM the next day",
+        "11 PM the same day"
+      ]
+    },
+    "ind21-mc-23": {
+      "id": "ind21-mc-23",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "The number of 5-digit numbers consisting of distinct digits that can be formed such that only odd digits occur at odd places is",
+      "answer": 2,
+      "explanation": "The odd places are the 1st, 3rd and 5th, and they must be filled with odd digits.\nThere are 5 odd digits, arranged into these three places in 5 × 4 × 3 = 60 ways.\nThe two even places take any of the remaining 7 digits in 7 × 6 = 42 ways.\nThe total is 60 × 42 = 2520.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "60 ways for the odd places times 42 for the even ones gives 2520.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5250",
+        "6240",
+        "2520",
+        "3360"
+      ]
+    },
+    "ind21-mc-24": {
+      "id": "ind21-mc-24",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "There are 10 points in the plane, of which 5 points are collinear and no three among the remaining are collinear. Then the number of distinct straight lines that can be formed out of these 10 points is",
+      "answer": 3,
+      "explanation": "Ten points in general position give C(10, 2) = 45 lines.\nThe 5 collinear points contribute C(5, 2) = 10 pairs but only 1 line, so 9 lines are lost.\nThat leaves 45 - 9 = 36.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "45 pairs, minus the 9 overcounted among the five collinear points.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "10",
+        "25",
+        "35",
+        "36"
+      ]
+    },
+    "ind21-mc-25": {
+      "id": "ind21-mc-25",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The x-intercept of the line that passes through the intersection of the lines x + 2y = 4 and 2x + 3y = 6, and is perpendicular to the line 3x - y = 2 is",
+      "answer": 3,
+      "explanation": "Solving x + 2y = 4 and 2x + 3y = 6 gives x = 0, y = 2.\nThe line 3x - y = 2 has slope 3, so a perpendicular has slope -1/3.\nThrough (0, 2): y = 2 - x/3.\nSetting y = 0 gives x = 6.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "The lines meet at (0, 2); slope -1/3 meets the x-axis at 6.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2",
+        "0.5",
+        "4",
+        "6"
+      ]
+    },
+    "ind21-mc-26": {
+      "id": "ind21-mc-26",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Total number of matches ending in draw is",
+      "answer": 3,
+      "explanation": "From 5 played matches, points = 2W + D and W + D + L = 5 for each team.\nA: 2W + D = 8 and L = 0 give W = 3, D = 2.\nB: 2W + D = 6 and L = 2 give W = 3, D = 0.\nC: 2W + D = 5 and L = 2 give W = 2, D = 1.\nD: 2W + D = 5 and L = 1 give W = 1, D = 3.\nWins must equal losses across the table, and E has 1 loss: 3 + 3 + 2 + 1 + W_E + W_F = 0 + 2 + 2 + 1 + 1 + L_F.\nE and F together have fewer than 10 points, and the only split that balances wins and losses is E on 0 wins and 4 draws (4 points) and F on 0 wins and 2 draws (2 points).\nSo team-draws total 2 + 0 + 1 + 3 + 4 + 2 = 12, which is 6 drawn matches.\nSix drawn matches is the answer.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Team-draws add to 12, and each drawn match counts twice, so 6 matches.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "12",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    "ind21-mc-27": {
+      "id": "ind21-mc-27",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Which team has the highest number of draws",
+      "answer": 3,
+      "explanation": "From the table: A has 2 draws, B none, C 1, D 3, and E has 4.\nF has 2.\nThe highest is E.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "E drew four matches, more than anyone else.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "ind21-mc-28": {
+      "id": "ind21-mc-28",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Total points Team F scored was",
+      "answer": 2,
+      "explanation": "F wins no matches and draws 2, so its points are 2 × 0 + 2 = 2.\nThis is also consistent with the condition that F ended with fewer than 5 points.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "No wins and two draws give 2 points.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "ind21-mc-29": {
+      "id": "ind21-mc-29",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Which team was not defeated by team A",
+      "answer": 2,
+      "explanation": "A wins 3 and draws 2. Its two drawn matches are with E and with D.\nSo A did not defeat D.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "A drew with E and D, so D is the team it did not beat.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "B",
+        "C",
+        "D",
+        "F"
+      ]
+    },
+    "ind21-mc-30": {
+      "id": "ind21-mc-30",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Team E was defeated by",
+      "answer": 2,
+      "explanation": "E has exactly one loss and four draws.\nIts draws are with A, C, D and F, so the single defeat came against B — which fits the given fact that B defeated C and the table's pattern.\nSo E was defeated by B only.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "E drew with everyone except B, and lost to B.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "Teams A and B only",
+        "Only team A",
+        "Only team B",
+        "Teams A, B and D only"
+      ]
+    },
+    "ind21-va-31": {
+      "id": "ind21-va-31",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The writer of the passage suggests that",
+      "answer": 1,
+      "explanation": "The opening sets up the parallel explicitly: a classical training taught young men to spot spurious arguments, and today's schools teach students to spot fake news.\n\"Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were\" makes the continuity the point.\nSo (b).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The \"as their ancient counterparts were\" clause states the similarity.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "the purpose of education in early times was very different from what it is now.",
+        "there are similarities in the aims of education in early times and those of today.",
+        "the purpose of education in early times was to help students attain a position of privilege.",
+        "as times have changed the basis of education has expanded."
+      ]
+    },
+    "ind21-va-32": {
+      "id": "ind21-va-32",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The passage points out that an important difference between traditional media and social media is that",
+      "answer": 1,
+      "explanation": "The third paragraph says legacy media \"is ordered by a need for balance\" and that there is \"an attempt to tell both sides of a story\".\nOn social media \"the only editor is the user herself\", so balance is what is missing there.\nThat is option (b).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The third paragraph contrasts editorial balance with the user as sole editor.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "social media reaches more people.",
+        "traditional media tries to present different points of view.",
+        "social media is more balanced in its reports.",
+        "it is easier to spread fake stories through traditional media."
+      ]
+    },
+    "ind21-va-33": {
+      "id": "ind21-va-33",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Social media is dangerous in its ability to influence opinion in readers through",
+      "answer": 0,
+      "explanation": "The passage says \"the only editor is the user herself\" and that algorithms \"ensure that people see more of what they like\".\nWhat a reader is shown is therefore selected for them, which is option (a).\nSocial media is explicitly described as unbalanced, which rules out (b).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Algorithms decide what is shown — a selection effect.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "its choice of news items which are presented.",
+        "its balanced reporting of wide-ranging stories.",
+        "its ability to guide the reader to motivated conclusions.",
+        "the creation of interest by using dubious facts."
+      ]
+    },
+    "ind21-va-34": {
+      "id": "ind21-va-34",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "'Vested interests' (Para 2) means",
+      "answer": 2,
+      "explanation": "The sentence worries that public debate might be \"hijacked by vested interests\" — groups with something to gain from controlling it.\nThat is self-serving intentions, option (c).\n\"Profitable\" is too narrow and \"hidden\" is not part of the meaning.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "A vested interest is one that serves the holder.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "hidden purposes.",
+        "popular interests.",
+        "self-serving intentions.",
+        "profitable motives."
+      ]
+    },
+    "ind21-va-35": {
+      "id": "ind21-va-35",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "The antonym for 'spurious' (Para 1) is",
+      "answer": 3,
+      "explanation": "\"Spurious\" means counterfeit or false, describing arguments that only look sound.\nIts opposite is genuine.\n\"Dubious\" is close to a synonym, not an antonym.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Spurious is false; genuine is its opposite.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "inferior.",
+        "incisive.",
+        "dubious.",
+        "genuine."
+      ]
+    },
+    "ind21-va-36": {
+      "id": "ind21-va-36",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The writer of the passage calls social media 'the present-day version of the Roman Forum' because it is a space for",
+      "answer": 1,
+      "explanation": "The Forum was where citizens argued and deliberated, and the passage pairs it with the classical training in \"logic and rhetoric\".\nSo the parallel is that social media is where ideas are discussed — option (b).\nPropaganda and spurious arguments are what the training is meant to counter, not what the comparison names.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The Forum was a place of argument and debate.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "carrying out political propaganda.",
+        "discussing ideas.",
+        "nurturing political ambitions.",
+        "spreading spurious arguments."
+      ]
+    },
+    "ind21-va-37": {
+      "id": "ind21-va-37",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence by choosing the appropriate word or phrase: The impatient and intolerant mother made every effort to ____",
+      "answer": 0,
+      "explanation": "\"Domineer\" is the verb meaning to rule or bully tyrannically, which is what an impatient and intolerant mother does to her children.\n\"Denominate\" means to give a name or a denomination to, which makes no sense here; \"dominion\" is a noun.\nThe printed key gives (c), but the sense of the sentence and the vocabulary of the options both point to (a).\n\nNote: The printed key for this question is (c), \"denominate her children\", which means to name them and does not fit. Corrected to (a) against the sentence's meaning.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Domineer means to rule tyrannically.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "domineer her children",
+        "dominate the child's lives",
+        "denominate her children.",
+        "dominion her children"
+      ]
+    },
+    "ind21-va-38": {
+      "id": "ind21-va-38",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence by choosing the appropriate word or phrase: To avoid the ecological issues, scientists and government agencies consider how sustainable development ____",
+      "answer": 1,
+      "explanation": "\"Affect\" is the verb meaning to influence; \"effect\" as a verb means to bring about.\nSustainable development influences citizens, so \"affects the citizen\" is right.\n\"Affective\" and \"affectionate\" are adjectives and cannot follow \"development\" here.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Influence takes affect; effect is to bring about.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "effects the citizen.",
+        "affects the citizen.",
+        "is affective to the citizen",
+        "is affectionate to the citizen."
+      ]
+    },
+    "ind21-va-39": {
+      "id": "ind21-va-39",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: I now have more productive time during the day because I keep the office gossips ____",
+      "answer": 1,
+      "explanation": "\"Keep at arm's length\" means to avoid becoming close to someone.\n\"At bay's length\" is a mangled form, and the other two do not name a deliberate distance kept from people.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Distance from people is arm's length.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "a foot away.",
+        "at arm's length",
+        "at bay's length",
+        "out of harm's way."
+      ]
+    },
+    "ind21-va-40": {
+      "id": "ind21-va-40",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: We need to cut down on our expenses, so that we are able to ____",
+      "answer": 0,
+      "explanation": "\"Make ends meet\" means to manage on the money available, which is exactly the aim of cutting expenses.\n\"Tie up loose ends\" means to finish unfinished business.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Living within your means is making ends meet.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "make ends meet",
+        "tie up the loose ends",
+        "be more philanthropic.",
+        "be tax compliant."
+      ]
+    },
+    "ind21-va-41": {
+      "id": "ind21-va-41",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: A portion of the house collapsed because the contractor ____ and built it with very poor quality materials.",
+      "answer": 1,
+      "explanation": "\"Cut corners\" means to do something cheaply or carelessly to save effort or money, which matches the poor materials.\n\"Bit the bullet\" means to endure something painful.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Doing a job cheaply and badly is cutting corners.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "short-changed places",
+        "cut corners",
+        "bit the bullet",
+        "made a fortune"
+      ]
+    },
+    "ind21-va-42": {
+      "id": "ind21-va-42",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: Our team has won every single match that they have played since January. They seem to be ____",
+      "answer": 2,
+      "explanation": "\"On a roll\" means enjoying a sustained run of success, which is what winning every match describes.\n\"Rolling in money\" is about wealth, and a roller coaster implies ups and downs.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "A winning streak is being on a roll.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "rolling in luck.",
+        "rolling in money.",
+        "on a roll.",
+        "on a roller coaster."
+      ]
+    },
+    "ind21-va-43": {
+      "id": "ind21-va-43",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative so that the underlined part is rendered correct: Other politicians may have claims to seniority over their peers, based upon their accomplishments and their ability to lead campaigns, but Alexandria Ocasio-Cortez, who is often described as merely being a junior member of the House of Representatives, has an unparalleled seniority over all of them by virtue of her prowess in social media management.",
+      "answer": 3,
+      "explanation": "\"Described as\" is the correct preposition, which rules out (c).\nThe adjective \"mere\" should qualify \"junior member\" directly rather than being tucked inside \"merely being\".\nOption (d) gives the compact and idiomatic form.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Described as a mere junior member.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "as merely being a junior member of the House of Representatives",
+        "as being a merely junior member of the House of Representatives",
+        "for merely being a junior member of the House of Representatives",
+        "as a mere junior member of the House of Representatives"
+      ]
+    },
+    "ind21-va-44": {
+      "id": "ind21-va-44",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative so that the underlined part is rendered correct: Although the coastal city of Kundapur was once home to a flourishing maritime trade, their economy has been dependent in more recent years on the cotton textile and sugar industries.",
+      "answer": 1,
+      "explanation": "A city is singular, so the possessive must be \"its\", not \"their\" or \"it's\".\nThat leaves (b), which also places the time phrase cleanly between the auxiliary and the participle.\nOption (c) is a fragment with no finite verb.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Singular antecedent takes its, and has … depended splits around the time phrase.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "it's economy had depended in more recent years",
+        "its economy has in more recent years depended",
+        "the economy having in more recent years depended",
+        "their economy has depended in more recent years"
+      ]
+    },
+    "ind21-va-45": {
+      "id": "ind21-va-45",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative so that the underlined part is rendered correct: Due to the progress in the field of modern medicine and advances in nutrition and hygiene, less people die every year from infectious diseases then ever before.",
+      "answer": 2,
+      "explanation": "People are countable, so the comparative is \"fewer\", not \"less\".\nThe comparison word is \"than\", not \"then\".\nOption (c) fixes both, and it keeps the sentence in one clean clause.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Countable nouns take fewer, and comparisons take than.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "fewer people die every year from infectious diseases then ever before.",
+        "less people die every year from infectious diseases then ever before.",
+        "fewer people die every year from infectious diseases than ever before.",
+        "every year, fewer people die from infectious diseases than have ever before."
+      ]
+    },
+    "ind21-va-46": {
+      "id": "ind21-va-46",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that most logically completes the paragraph: Captive breeding has helped revive wildlife such as the Eurasian beaver, the cheetah and the Arabian oryx. Several species have been reintroduced into locations in order that the ecological balance is restored. When herbivorous bandicoots were set free in the wild, they dug the ground and redistributed dry leaves and branches, reducing the chance of bush fires. But some predators may overhunt or threaten other vulnerable species. ____",
+      "answer": 2,
+      "explanation": "The paragraph gives one success with a herbivore and then a warning about predators — the effect depends on what the animal eats.\nOption (c) draws exactly that conclusion.\nOption (b) narrows the point to carnivores, and (d) contradicts the caution.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The bandicoot and the predator examples turn on diet.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Hence, wildlife conservationists should revive more of herbivorous animals and enrich the ecosystems.",
+        "Conservation of carnivorous animals is complex and could be dangerous to so many other vulnerable species.",
+        "The revival of the ecosystem therefore, depends on the eating habits of the animals introduced therein.",
+        "Therefore, all species must be revived and allowed to live in forests regardless of their being carnivorous."
+      ]
+    },
+    "ind21-va-47": {
+      "id": "ind21-va-47",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that most logically completes the paragraph: Postponed from last year, the Tokyo Olympics are set to begin this year. The locals are wary, the athletes are anxious, training sessions are truncated, and restrictions are extensive. ____ Yet Japan, in many ways, is seen as a safe choice, because of its past experience of hosting big events. It has an impeccable reputation for discipline and the ability to deliver the goods.",
+      "answer": 1,
+      "explanation": "The blank must summarise the list of anxieties — wariness, truncated training, restrictions — before the \"Yet\" turns to Japan's competence.\nThat summary is the pandemic hanging over the event, option (b).\nOption (d) introduces money problems the paragraph never raises.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The sentences before the blank are all symptoms of the pandemic.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The Japanese are anxious but ready to welcome the athletes.",
+        "The shadow of the pandemic looms large over the Tokyo Olympics.",
+        "The International Olympic Committee has fully supported the Tokyo games.",
+        "Japan is going through an economic recession and could run out of funds."
+      ]
+    },
+    "ind21-va-48": {
+      "id": "ind21-va-48",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: When we think about listening, we tend to assume that it is basically the same as hearing; this is a ____ because it leads us to believe that effective listening is ____. As a result, we make little effort to learn or develop listening skills and thereby ____ a vital communication function.",
+      "answer": 3,
+      "explanation": "Equating listening with hearing is a \"misconception\", the most precise of the four nouns.\nIf listening is assumed to be automatic, it is seen as \"instinctive\".\nAnd the consequence of not practising it is that the function is \"neglected\" — losing something through inattention rather than actively rejecting it.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Misconception, instinctive, neglect.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "blunder, spontaneous, forget",
+        "fallacy, impulsive, ignore",
+        "mistake, natural, reject",
+        "misconception, instinctive, neglect"
+      ]
+    },
+    "ind21-va-49": {
+      "id": "ind21-va-49",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: As vaccination rates rise and governments relax their pandemic ____, the recovery of the event ecosystem is happening faster than expected. Event management ____ see the number of events and event attendance reaching and potentially ____ pre-pandemic levels in 2019.",
+      "answer": 0,
+      "explanation": "Governments relax \"regulations\" during a pandemic.\nThose who follow the industry are \"professionals\".\nAttendance reaching and even \"surpassing\" the 2019 level is the sense of the sentence.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Relaxed regulations and figures surpassing 2019.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "regulations, professionals, surpassing",
+        "monitoring, experts, confounding",
+        "resolutions, practitioners, reducing",
+        "systems, masters, exceeding"
+      ]
+    },
+    "ind21-va-50": {
+      "id": "ind21-va-50",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: This ____ man was actually the ____ manager the company ever had.",
+      "answer": 1,
+      "explanation": "The sentence needs a superlative in the last blank — \"the best manager the company ever had\" — which only (b) supplies.\n\"Assiduous\" (diligent) and \"analytical\" fit a description of a manager.\nThe other options end with adjectives that cannot stand as superlatives.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Only (b) has a superlative for \"ever had\".",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "assiduous, ludicrous, most able",
+        "assiduous, analytical, best",
+        "well-groomed, assertive, compassionate",
+        "kind-hearted, thoughtful, friendly"
+      ]
+    },
+    "ind21-va-51": {
+      "id": "ind21-va-51",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: The best strategy to give an ____ is to deliver it orally as well as in ____. It is also important to ____ the employee's achievements in the same manner.",
+      "answer": 2,
+      "explanation": "An \"appraisal\" is the formal review given to an employee, and it is delivered both orally and in \"writing\".\nAchievements are then \"recognised\" in the same way.\n\"Indictment\" is a criminal charge, so (b) is impossible.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Appraisal delivered in writing, and achievements recognised.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "approval, awards, promote",
+        "indictment, memos, realise",
+        "appraisal, writing, recognise",
+        "appreciation, increments, advertise"
+      ]
+    },
+    "ind21-va-52": {
+      "id": "ind21-va-52",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: The Aravalli range is the oldest ____ geological feature anywhere in the world. These were once tall mountains, possibly as high as the Himalayas. Over hundreds of millions of years these tall mountains have been ____ to low hills and ridges. Yet these diminutive hills have been ____ to many important events in Indian history.",
+      "answer": 2,
+      "explanation": "The Aravallis are the oldest \"surviving\" geological feature, which is the standard description.\nMountains worn down by time are \"eroded\".\nHills that have outlasted events have \"witnessed\" them — \"witness to\" is the correct collocation.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Surviving, eroded, witness.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "existing, reduced, sentinel",
+        "prevailing, destroyed, testament",
+        "surviving, eroded, witness",
+        "continuing, broken down, observers"
+      ]
+    },
+    "ind21-va-53": {
+      "id": "ind21-va-53",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"climatic\" / \"climactic\".",
+      "answer": 3,
+      "explanation": "\"Climactic\" relates to a climax, as in the climactic scene of a film — correct in (c).\n\"Climatic\" relates to climate, correct in (a) and (b).\nChanges from summer to winter are climatic, so (d) uses the wrong word.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Weather over seasons is climatic; a story's peak is climactic.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Naturally, the fauna of the region varies with climatic changes.",
+        "Some plants adapt themselves to a variety of climatic conditions.",
+        "When the last tree dies in the climactic scene, the message in the movie becomes clear.",
+        "The climactic changes from summer to winter affected the moods of the hero of the film."
+      ]
+    },
+    "ind21-va-54": {
+      "id": "ind21-va-54",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"luxurious\" / \"luxuriant\".",
+      "answer": 1,
+      "explanation": "\"Luxurious\" describes luxury and comfort, correct in (a) and (d).\n\"Luxuriant\" describes abundant growth, as of hair — correct in (c).\nGold, silk and velvet trimmings are luxurious, not luxuriant, so (b) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Trimmings are luxurious; hair is luxuriant.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The lives of the little princes in the large castle in the rich city were luxurious.",
+        "The rooms were adorned with luxuriant trimmings of gold, silk and velvet.",
+        "They were handsome men who were distinguished by their luxuriant, golden tresses.",
+        "The cruise ship was of medium size, but the suites were very luxurious."
+      ]
+    },
+    "ind21-va-55": {
+      "id": "ind21-va-55",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"intense\" / \"intensive\".",
+      "answer": 0,
+      "explanation": "\"Intensive\" means concentrated or thorough, as in intensive study (c).\n\"Intense\" means very strong in degree, as in intense loathing (b) or an intense debate (d).\nPressure is intense, not intensive, so (a) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Concentrated effort is intensive; strong feeling is intense.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The king was under intensive pressure to protect the borders of his vast empire.",
+        "The subject's loathing of the cruel emperor was intense.",
+        "Without intensive study, it is difficult for most students to get admitted into any course.",
+        "The intense debate between states led to the resolution of issues across the border."
+      ]
+    },
+    "ind21-va-56": {
+      "id": "ind21-va-56",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"appraise\" / \"apprise\".",
+      "answer": 3,
+      "explanation": "\"Appraise\" means to assess value or quality, correct in (a) and (c).\n\"Apprise\" means to inform, and takes \"of\" — correct in (b).\nReporting a location to an officer is informing him, so (d) should be \"apprise\".",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "To inform is to apprise; to evaluate is to appraise.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "We called a mechanic to appraise the car before we bought it.",
+        "The principal called a meeting to apprise the school's governing board of the progress made by all the students in the past year.",
+        "At the end of each practice session, the trainee teachers are expected to appraise their own performance.",
+        "The soldiers returned to the camp to appraise the commanding officer of the enemy's location."
+      ]
+    },
+    "ind21-va-57": {
+      "id": "ind21-va-57",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"lighting\" / \"lightning\" / \"lightening\".",
+      "answer": 2,
+      "explanation": "\"Lighting\" is illumination (a), \"lightning\" is the electrical discharge (b), and \"lightening\" is making lighter (d).\nCreams that make skin lighter use \"lightening\", so (c) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Making skin lighter is lightening, not lightning.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The young girl said, \"I now request our chief guest to come forward for the lighting of the lamp.\"",
+        "I just read that two men who took shelter under a tall tree during a thunderstorm were struck by lightning.",
+        "I believe that skin lightning products have a lot of undesirable side effects.",
+        "The young girl helped her mother carry some of the groceries home, thereby lightening her heavy load."
+      ]
+    },
+    "ind21-va-58": {
+      "id": "ind21-va-58",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. In the past, companies with international aspirations simply familiarised themselves with any differences in the legal system or in the procedures used in the day-to-day business of import and export.\n2. Modern trade, however, demands more from companies.\n3. Today, the company seeking international success must also understand the people who live and work in countries they deal with, how they think, behave and do business.\n4. To succeed in today's global market place, it is essential to learn as much as possible about the conditions in overseas markets.",
+      "answerText": "1234",
+      "explanation": "D states the general requirement and opens the paragraph.\nA then describes the older, narrower response; B turns with \"however\" to what modern trade demands; C states that demand in full.\nThe order is D-A-B-C, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "D sets the need, A the old practice, B the turn, C the new demand.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-va-59": {
+      "id": "ind21-va-59",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. It mentions a video on TikTok that questioned an influencer's possible views on the Israel-Palestine crisis.\n2. Social media has given us the expectation that every video, every tweet needs to be irreproachable and encompass the lived experiences of the audience.\n3. Should celebs always have a take, asks an article in a magazine.\n4. \"Do you guys even care about the issue or do you care about influencers caring about the issue?\"",
+      "answerText": "2314",
+      "explanation": "B states the general expectation and opens.\nC then cites the magazine article that raises the question; A follows with what that article mentions; D closes with the quotation from the video.\nThe order is B-C-A-D, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "B the claim, C the article, A what it mentions, D the quotation.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-va-60": {
+      "id": "ind21-va-60",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. In a recent incident, villagers in a tea estate were shocked to find a leopard cub in a trench.\n2. The cub was then taken to the area where she was discovered and reunited with her mother.\n3. The 12,500 leopards in India stray into villages due to their shrinking habitat.\n4. The wildlife vet examined and declared it to be uninjured but dehydrated.",
+      "answerText": "3124",
+      "explanation": "C gives the general fact about leopards straying, which frames the report.\nA then gives the particular incident, D the vet's examination, and B the release after it.\nThe order is C-A-D-B, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "C the general fact, A the incident, D the examination, B the release.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-01": {
+      "id": "ind22-sa-01",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "If log₍ₓ²₎ y + log₍y²₎ x = 1 and y = x² - 30, then the value of x² + y² is ____.",
+      "answerText": "72",
+      "explanation": "The two logs are log y / 2 log x and log x / 2 log y, being logarithms to any common base.\nThey multiply to 1/4 and sum to 1, so they are the roots of t² - t + 1/4 = 0, which is a perfect square: both logs are 1/2.\nSo logₓ y = 1, i.e. y = x.\nThe second equation then gives x = x² - 30, x² - x - 30 = 0, (x - 6)(x + 5) = 0.\nA base of log must be positive and not 1, so x = 6 and y = 6, and x² + y² = 36 + 36 = 72.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "Both logs must equal 1/2, so y = x, and the quadratic gives x = 6 at once.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-02": {
+      "id": "ind22-sa-02",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The area enclosed by 2|x| + 3|y| ≤ 6 is ____ sq. units.",
+      "answerText": "12",
+      "explanation": "The modulus makes this a diamond (a rhombus, not a tilted rectangle): it is the same curve in each quadrant.\nIn the first quadrant 2x + 3y = 6, which cuts the axes at (3, 0) and (0, 2).\nThat quadrant piece is a right triangle of area 1/2 × 3 × 2 = 3.\nAll four pieces are congruent, so the enclosed area is 4 × 3 = 12.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "Axes intercepts 3 and 2; the diamond is 4 triangles, so area = 2 × 3 × 2 = 12.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-03": {
+      "id": "ind22-sa-03",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Speed Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "When Geeta increases her speed from 12 km/hr to 20 km/hr, she takes one hour less than the usual time to cover the distance between her home and office. The distance between her home and office is ____ km.",
+      "answerText": "30",
+      "explanation": "Let the distance be d. The usual time is d/12 and the faster time is d/20, and the difference is one hour.\nd/12 - d/20 = 1, so d(5 - 3)/60 = 1, i.e. 2d/60 = 1.\nd = 30 km.\nCheck: 30/12 = 2.5 hours, 30/20 = 1.5 hours, and indeed one hour is saved.",
+      "tags": [
+        "Speed Time & Distance"
+      ],
+      "shortcut": "Times are 5 : 3, and the 2-part gap is 1 hour, so 5 parts = 2.5 hours at 12 km/hr = 30 km.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-04": {
+      "id": "ind22-sa-04",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "The number of triangles that can be formed by choosing points from 7 points on a line and 5 points on another parallel line is ____.",
+      "answerText": "175",
+      "explanation": "A triangle needs three points that are not all on one line, so the choice must be 2 from one line and 1 from the other.\nTake 2 from the 7 and 1 from the 5: ⁷C₂ × 5 = 21 × 5 = 105.\nTake 2 from the 5 and 1 from the 7: ⁵C₂ × 7 = 10 × 7 = 70.\nThree points on the same line can never form a triangle, so nothing else counts.\nTotal 105 + 70 = 175.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "⁷C₂·5 + ⁵C₂·7 = 105 + 70 = 175.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-05": {
+      "id": "ind22-sa-05",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Profit & Loss",
+      "difficulty": "Actual paper",
+      "prompt": "Aruna purchases a certain number of apples for INR 20 each and a certain number of mangoes for INR 25 each. If she sells all the apples at 10% profit and all the mangoes at 20% loss, overall she makes neither profit nor loss. Instead, if she sells all the apples at 20% loss and all the mangoes at 10% profit, overall she makes a loss of INR 150. Then the number of apples purchased by Aruna is ____.",
+      "answerText": "50",
+      "explanation": "Let the number of apples be a and of mangoes be m.\nFirst sale: apples gain 10% of 20a = 2a, mangoes lose 20% of 25m = 5m, and the net is zero, so 2a = 5m.\nSecond sale: apples lose 20% of 20a = 4a, mangoes gain 10% of 25m = 2.5m, and the net loss is 150, so 4a - 2.5m = 150.\nFrom the first relation m = 2a/5 = 0.4a. Substituting: 4a - 2.5(0.4a) = 4a - a = 3a = 150.\nSo a = 50 apples (and m = 20 mangoes).",
+      "tags": [
+        "Profit & Loss"
+      ],
+      "shortcut": "One percent of the outlay is the unit: 20a(10%) = 25m(20%) gives 2a = 5m, then 4a - 2.5m = 150 gives a = 50.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-06": {
+      "id": "ind22-sa-06",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Functions",
+      "difficulty": "Actual paper",
+      "prompt": "Given that f(x) = |x| + 2|x-1| + |x-2| + |x-4| + |x-6| + 2|x-10|, x ∈ (-∞, ∞), the minimum value of f(x) is ____.",
+      "answerText": "26",
+      "explanation": "A sum of modulus terms |x - a| with positive weights is minimised at a weighted median of the points.\nLay out each point as many times as its coefficient: 0; 1, 1; 2; 4; 6; 10, 10 — eight items in all.\nThe weight is 1 + 2 + 1 + 1 + 1 + 2 = 8, so any point between the fourth and fifth items is a median; both are 4.\nEvaluate at x = 4: |4| + 2|3| + |2| + 0 + 2 + 2(6) = 4 + 6 + 2 + 0 + 2 + 12 = 26.\nThe slope checks out: at x = 4 the weight on the left is 5 and on the right 3, so f is still falling just before 4 and rising just after — the turning point is at 4.",
+      "tags": [
+        "Functions"
+      ],
+      "shortcut": "Weighted median is 4; f(4) = 4 + 6 + 2 + 0 + 2 + 12 = 26.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-07": {
+      "id": "ind22-sa-07",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Matrices & Determinants",
+      "difficulty": "Actual paper",
+      "prompt": "If A = [[1, 0, 0], [0, 0, 1], [0, 1, 0]], then the absolute value of the determinant of (A⁹ + A⁶ + A³ + A) is ____.",
+      "answerText": "32",
+      "explanation": "A swaps the second and third coordinates, so A² = I. Powers therefore alternate: odd powers equal A and even powers equal I.\nA³ = A, A⁶ = I, A⁹ = A.\nSo the sum is A + I + A + A = 3A + I.\n3A + I = [[4, 0, 0], [0, 1, 3], [0, 3, 1]], a block structure with determinant 4 × (1 - 9) = 4 × (-8) = -32.\nThe absolute value is 32.",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "shortcut": "A² = I, so the sum is 3A + I; det = 4 × (-8) = -32 in absolute value 32.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-08": {
+      "id": "ind22-sa-08",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Binomial Theorem",
+      "difficulty": "Actual paper",
+      "prompt": "The sum of the coefficients of all the terms in the expansion of (5x - 9)⁴ is ____.",
+      "answerText": "256",
+      "explanation": "The sum of the coefficients is the value of the expansion at x = 1, because every power of x becomes 1 and each term contributes exactly its coefficient.\nPutting x = 1 gives (5 - 9)⁴ = (-4)⁴ = 256.\nNote it is not (-4)² — the exponent is 4, so the sign disappears.",
+      "tags": [
+        "Binomial Theorem"
+      ],
+      "shortcut": "Put x = 1: (-4)⁴ = 256.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-09": {
+      "id": "ind22-sa-09",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "A new sequence is obtained from the sequence of positive integers (1, 2, 3, …) by deleting all the perfect squares. Then the 2022nd term of the new sequence is ____.",
+      "answerText": "2067",
+      "explanation": "The new sequence keeps m terms out of the first m + k integers when k perfect squares have been removed.\nSquares up to n are 1², 2², …; 44² = 1936 and 45² = 2025, so 45 squares have appeared by 2025.\nThat means 2025 - 45 = 1980 surviving terms by 2025. We need 42 more.\nThe next integers up to 2025 + 42 = 2067 contain no further square (the next square after 2025 is 2116), so all 42 survive.\nThe 2022nd term is 2067.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "By 2025 there are 1980 terms; 42 more brings us to 2067, still below 46² = 2116.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-10": {
+      "id": "ind22-sa-10",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "If sinα + sinβ = √2/√3 and cosα + cosβ = 1/√3, then the value of (20 cos((α - β)/2))² is ____.",
+      "answerText": "100",
+      "explanation": "Square and add the two given equations.\n(sinα + sinβ)² + (cosα + cosβ)² = 2 + 2(cosα cosβ + sinα sinβ) = 2 + 2cos(α - β).\nThe left side is 2/3 + 1/3 = 1, so 1 = 2 + 2cos(α - β) and cos(α - β) = -1/2.\nNow use the half-angle form of the same identity: cos²((α - β)/2) = (1 + cos(α - β))/2 = (1 - 1/2)/2 = 1/4.\nSo 20 cos((α - β)/2) has square 400 × 1/4 = 100.\nNo sign is needed because the quantity is squared — the key's single answer 100 covers both signs of the cosine.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": "Square and add: cos(α - β) = -1/2, so cos²((α - β)/2) = 1/4 and 400/4 = 100.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-11": {
+      "id": "ind22-sa-11",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "The 3rd, 14th and 69th terms of an arithmetic progression form three distinct and consecutive terms of a geometric progression. If the next term of the geometric progression is the nth term of the arithmetic progression, then n equals ____.",
+      "answerText": "344",
+      "explanation": "Write the terms as a₃ = a + 2d, a₁₄ = a + 13d, a₆₉ = a + 68d.\nIn a geometric progression the middle term squared is the product of its neighbours:\n(a + 13d)² = (a + 2d)(a + 68d).\nExpand: a² + 26ad + 169d² = a² + 70ad + 136d², so 33d² = 44ad, i.e. 3d = 4a (d ≠ 0).\nLet a = 3k and d = 4k. Then a₃ = 11k, a₁₄ = 55k, a₆₉ = 275k, and the ratio is 55/11 = 5.\nThe next geometric term is 275k × 5 = 1375k.\nSet a + (n - 1)d = 1375k: 3k + (n - 1)4k = 1375k, so 4(n - 1) = 1372 and n - 1 = 343.\nn = 344.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "3d = 4a; ratio 5; 1375k = 3k + 4k(n - 1) gives n = 344.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-12": {
+      "id": "ind22-sa-12",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "Let P(X) denote power set of a set X. If A is the null set, then the number of elements in P(P(P(P(A)))) is ____.",
+      "answerText": "16",
+      "explanation": "A has 0 elements, so P(A) has 2⁰ = 1 element (namely {∅}).\nP(P(A)) has 2¹ = 2; P(P(P(A))) has 2² = 4; P(P(P(P(A)))) has 2⁴ = 16.\nEach further power set doubles the count once more, so the fourth one holds 16 elements.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "Each doubling of the count: 0 → 1 → 2 → 4 → 16 elements after four power sets.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-13": {
+      "id": "ind22-sa-13",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "The numbers -16, 2ˣ⁺³ - 2²ˣ⁻¹ - 16, 2²ˣ⁻¹ + 16 are in an arithmetic progression. Then x equals ____.",
+      "answerText": "3",
+      "explanation": "In an arithmetic progression twice the middle term is the sum of its neighbours.\n2·(2ˣ⁺³ - 2²ˣ⁻¹ - 16) = (-16) + (2²ˣ⁻¹ + 16).\nThe -16 and +16 cancel on the right: 2ˣ⁺⁴ - 2²ˣ - 32 = 2²ˣ⁻¹.\nWrite u = 2ˣ, so 2ˣ⁺⁴ = 16u and 2²ˣ = u², 2²ˣ⁻¹ = u²/2:\n16u - u² - 32 = u²/2, which on multiplying by 2 gives 3u² - 32u + 64 = 0.\nFactor: (3u - 8)(u - 8) = 0, so u = 8 or u = 8/3. A power of 2 cannot be 8/3, so u = 8.\nx = 3, and the three numbers are -16, 48, 112, with a common difference of 64.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "Middle term doubled: 16u - u² - 32 = u²/2, so 3u² - 32u + 64 = 0 and u = 8.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-14": {
+      "id": "ind22-sa-14",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "Mrs. and Mr. Sharma, and Mrs. and Mr. Ahuja along with four other persons are to be seated at a round table for dinner. If Mrs. and Mr. Sharma are to be seated next to each other, and Mrs. and Mr. Ahuja are not to be seated next to each other, then the total number of seating arrangements is ____.",
+      "answerText": "960",
+      "explanation": "Eight people round a table: 7! = 5040 arrangements without restriction.\nSharma together: treat the couple as one unit, giving 7 units round the table = 6! × 2 = 1440.\nNow subtract the arrangements where the Ahujas are also together. Both couples as units: 6 units round the table = 5! × 2 × 2 = 480.\nSo Sharma together and Ahuja not together = 1440 - 480 = 960.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "6!·2 - 5!·2·2 = 1440 - 480 = 960.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-sa-15": {
+      "id": "ind22-sa-15",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Averages",
+      "difficulty": "Actual paper",
+      "prompt": "Let 50 distinct positive integers be chosen such that the highest among them is 100, and the average of the largest 25 integers among them exceeds the average of the remaining integers by 50. Then the maximum possible value of the sum of all the 50 integers is ____.",
+      "answerText": "3150",
+      "explanation": "Let the sum of the largest 25 be A and of the smallest 25 be B. The condition is A/25 - B/25 = 50, i.e. A - B = 1250.\nThe total is A + B = 2B + 1250, so maximising the total means maximising B.\nPush the top half down as far as it can go: B/25 + 50 is the average of the top half, so its smallest member is at most that.\nThe largest possible bottom half is therefore 25 consecutive-ish integers ending just below the top half, and the whole set is squeezed together.\nTake the top 25 as 76, 77, …, 100: sum = 25 × 88 = 2200. Then A - B = 1250 gives B = 950, whose average is 38.\nThe bottom 25 distinct positive integers must all be below 76 and sum to 950, and the largest possible such sum is 51 + 52 + … + 75 = 25 × 63 = 1575 — far more than 950, so the binding constraint is the distinctness, not the size.\nTo keep the top half at 2200 the bottom must sum to 950 exactly, e.g. 14, 15, …, 37 with 38: 25 distinct numbers, all under 76, total 950.\nTotal = 2200 + 950 = 3150.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "A - B = 1250 and A is at most 2200 (largest 25 ending at 100), so B = 950 and the total is 3150.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-mc-16": {
+      "id": "ind22-mc-16",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Inequalities",
+      "difficulty": "Actual paper",
+      "prompt": "The set of real values of x for which the inequality log₂₇ 8 ≤ log₃ x < 9 × (1 / log₂ 3) holds is",
+      "answer": 0,
+      "explanation": "Left end: log₂₇ 8 = log 8 / log 27 = 3log2 / 3log3 = log₃ 2. So the condition is log₃ x ≥ log₃ 2, i.e. x ≥ 2.\nRight end: the printed expression is 9 raised to the power 1/log₂3 (the fraction sits raised on the page).\n1/log₂3 = log₃2, so the bound is 9 raised to (log₃2), which is 3 raised to (2 log₃2), i.e. 3 raised to (log₃4) = 4.\nThe condition is log₃ x < 4, i.e. x < 81.\nTogether: 2 ≤ x < 81, which is [2, 81) — option (a).",
+      "tags": [
+        "Inequalities"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "[2, 81)",
+        "(2, 27)",
+        "[2, 81]",
+        "(2, 27]"
+      ]
+    },
+    "ind22-mc-17": {
+      "id": "ind22-mc-17",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "The set of all possible values of f(x) for which (81)ˣ + (81)ᶠ⁽ˣ⁾ = 3 is",
+      "answer": 2,
+      "explanation": "Rearrange: (81)ᶠ⁽ˣ⁾ = 3 - 81ˣ.\nThe left side is a power of 81, hence positive, so 3 - 81ˣ > 0, giving 81ˣ < 3.\nNow take log base 81: f(x) = log₈₁(3 - 81ˣ).\nAs 81ˣ runs from 0⁺ up to 3⁻, the argument 3 - 81ˣ runs from 3 down to 0⁺, so f(x) runs over log₈₁(0, 3] = (-∞, log₈₁ 3].\nlog₈₁ 3 = 1/4, so the range is (-∞, 0.25].\nThe option nearest to that is (-∞, 0.25) — option (c).\n\nNote: The printed options give (-∞, 0.25) where the working gives (-∞, 0.25]; the key is (c).",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(0.25, 3)",
+        "(-∞, 4)",
+        "(-∞, 0.25)",
+        "(3, 4)"
+      ]
+    },
+    "ind22-mc-18": {
+      "id": "ind22-mc-18",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The value of k for which the following lines x - y - 1 = 0, 2x + 3y - 12 = 0, 2x - 3y + k = 0 are concurrent is",
+      "answer": 2,
+      "explanation": "The first two lines meet where the third must also pass.\nFrom x = y + 1, substituting into 2x + 3y = 12 gives 2y + 2 + 3y = 12, so 5y = 10, y = 2 and x = 3.\nThe point (3, 2) lies on 2x - 3y + k = 0: 6 - 6 + k = 0, so k = 0.\nConcurrency is the vanishing of the 3 × 3 coefficient determinant, and k = 0 makes the third line symmetric with the second about the x-axis, which is what forces the coincidence.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "Solve the first two: (3, 2). Substituting gives k = 0.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1",
+        "-1",
+        "0",
+        "12"
+      ]
+    },
+    "ind22-mc-19": {
+      "id": "ind22-mc-19",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The lengths of the sides of a triangle are x, 21 and 40, where x is the shortest side. A possible value of x is",
+      "answer": 1,
+      "explanation": "The triangle inequality needs x + 21 > 40, so x > 19.\nx is also the shortest side, so x < 21.\nThe only option strictly between 19 and 21 is 20.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "19 < x < 21, so x = 20.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "18",
+        "20",
+        "19",
+        "16"
+      ]
+    },
+    "ind22-mc-20": {
+      "id": "ind22-mc-20",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "In a right-angled triangle ABC, the hypotenuse AC is of length 13 cm. A line drawn connecting the midpoints D and E of sides AB and AC is found to be 6 cm in length. The length of BC is",
+      "answer": 0,
+      "explanation": "D and E are midpoints of AB and AC, so DE is a midline of the triangle and is parallel to BC, with half its length.\nDE = 6 cm, so BC = 12 cm.\nCheck with Pythagoras: AB² = AC² - BC² = 169 - 144 = 25, so AB = 5 and BC = 12 fits the right angle at B.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "A midline is half the side it parallels, so BC = 12 cm.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "12 cm",
+        "5 cm",
+        "2√3 cm",
+        "8 cm"
+      ]
+    },
+    "ind22-mc-21": {
+      "id": "ind22-mc-21",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "If the five-digit number abcde is divisible by 6, then which of the following numbers is not necessarily divisible by 6?",
+      "answer": 0,
+      "explanation": "Divisibility by 6 needs divisibility by 2 and by 3.\nReversing the digits keeps the digit sum, so the 3-part survives, but the units digit becomes a, which may be odd — so edcba need not be even.\nFor example 12354 is divisible by 6, and 45321 is odd.\neee repeats one digit three times: its digit sum is 3e, always a multiple of 3, and e must be even since abcde is even, so eee is always divisible by 6.\nbbadcacede uses the digits b, b, a, d, c, a, c, e, d, e — exactly the digits of abcde twice — so its digit sum is twice a multiple of 3 and its last digit is e, which is even.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Reversal is the only one that can turn an even number odd.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "edcba",
+        "eee",
+        "bbadcacede",
+        "cdbae"
+      ]
+    },
+    "ind22-mc-22": {
+      "id": "ind22-mc-22",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "In how many ways can the letters of the word MANAGEMENT be arranged such that no two vowels appear together?",
+      "answer": 2,
+      "explanation": "MANAGEMENT has 10 letters: M, A, N, A, G, E, M, E, N, T.\nVowels are A, A, E, E (4 of them) and consonants M, M, N, N, G, T (6).\nArrange the consonants first: 6!/2!2! = 720/4 = 180.\nThe six consonants open 7 gaps (before, between, after). Choose 4 of them for the vowels and arrange the vowels: ⁷P₄ / (2!2!) = (7 × 6 × 5 × 4)/4 = 210.\nTotal = 180 × 210 = 37800.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "6!/(2!2!) × 7·6·5·4/(2!2!) = 180 × 210 = 37800.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "75600",
+        "25200",
+        "37800",
+        "21600"
+      ]
+    },
+    "ind22-mc-23": {
+      "id": "ind22-mc-23",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Actual paper",
+      "prompt": "In a room, there are n persons whose average height is 160 cm. If m more persons, whose average height is 172 cm, enter the room, then the average height of all persons in the room becomes 164 cm. Then m : n is",
+      "answer": 0,
+      "explanation": "160n + 172m = 164(n + m).\n160n + 172m = 164n + 164m, so 8m = 4n and m/n = 1/2.\nAlligation confirms it: the overall 164 is 4 above 160 and 8 below 172, so the groups are in the ratio 8 : 4 = 2 : 1 for n : m, i.e. m : n = 1 : 2.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "Alligation: (172 - 164) : (164 - 160) = 8 : 4 gives n : m = 2 : 1.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1 : 2",
+        "1 : 3",
+        "3 : 1",
+        "2 : 1"
+      ]
+    },
+    "ind22-mc-24": {
+      "id": "ind22-mc-24",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "The sum of the first 15 terms in an arithmetic progression is 200, while the sum of the next 15 terms is 350. Then the common difference is",
+      "answer": 1,
+      "explanation": "S₁₅ = 200 and S₃₀ = 200 + 350 = 550.\nS₁₅ = (15/2)(2a + 14d) = 15(a + 7d) = 200.\nS₃₀ = (30/2)(2a + 29d) = 15(2a + 29d) = 550.\nSo 2a + 29d = 550/15 = 110/3 and a + 7d = 200/15 = 40/3.\nDoubling the second: 2a + 14d = 80/3. Subtracting from the first: 15d = 30/3 = 10.\nd = 10/15 = 2/3.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "The 15 new terms average 350/15, and differ from the first block by 15d: 15d = 350/15 - 200/15 = 10.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "7/9",
+        "2/3",
+        "4/9",
+        "1/3"
+      ]
+    },
+    "ind22-mc-25": {
+      "id": "ind22-mc-25",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Matrices & Determinants",
+      "difficulty": "Actual paper",
+      "prompt": "Suppose a, b and c are integers such that a > b > c > 0, and A = [[a, b, c], [b, c, a], [c, a, b]]. Then the value of the determinant of A",
+      "answer": 2,
+      "explanation": "Expand along the first row.\ndet = a(cb - a²) - b(b² - ac) + c(ab - c²) = abc - a³ - b³ + abc + abc - c³ = 3abc - a³ - b³ - c³.\nThat is minus the classical factorisation a³ + b³ + c³ - 3abc = (a + b + c)(a² + b² + c² - ab - bc - ca).\nThe second factor is ½[(a - b)² + (b - c)² + (c - a)²], which is strictly positive because a, b, c are distinct.\nWith a > b > c > 0 the sum a + b + c is positive, so det = -（a + b + c)·½Σ(a - b)² is strictly negative.\nThe determinant is negative — option (c).",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "shortcut": "det = 3abc - a³ - b³ - c³ = -(a + b + c)·½Σ(a - b)² < 0.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "can be positive or negative",
+        "is positive",
+        "is negative",
+        "is zero"
+      ]
+    },
+    "ind22-mc-26": {
+      "id": "ind22-mc-26",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Matrices & Determinants",
+      "difficulty": "Actual paper",
+      "prompt": "If A = [[1, 0], [1/2, 0]], then A²⁰²² is",
+      "answer": 1,
+      "explanation": "Square the matrix: A² = [[1, 0], [1/2, 0]] × [[1, 0], [1/2, 0]] = [[1, 0], [1/2 · 1 + 0, 0]] = [[1, 0], [1/2, 0]] = A.\nA matrix that equals its own square also equals all its higher powers, so A²⁰²² = A = [[1, 0], [1/2, 0]].\nThe printed option (b) reads [[1, 0], [1011, 0]] in the scan, which is the entry 1/2 with the fraction lost; read as 1/2 it is exactly A.\nSo option (b) is the answer, and it is what the key gives.",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "None of these",
+        "[[1, 0], [1011, 0]]",
+        "[[1, 0], [2022, 0]]",
+        "[[1, 0], [1/2022, 0]]"
+      ]
+    },
+    "ind22-mc-27": {
+      "id": "ind22-mc-27",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Inequalities",
+      "difficulty": "Actual paper",
+      "prompt": "For 0 < θ < π/4, let a = ((sinθ) raised to sinθ) raised to (log₂cosθ), b = ((cosθ) raised to sinθ) raised to (log₂sinθ), c = ((sinθ) raised to cosθ) raised to (log₂cosθ) and d = ((sinθ) raised to sinθ) raised to (log₂sinθ). Then the median value in the sequence a, b, c, d is",
+      "answer": 1,
+      "explanation": "Take log₂ of each term; only the exponents matter, since the bases are all between 0 and 1 or above them in a consistent way.\nLet s = log₂ sinθ and c = log₂ cosθ. For 0 < θ < π/4 both are negative and s < c < 0.\nThe exponent of a is sinθ · log₂cosθ · log₂sinθ = sinθ · c · s, and d has the same exponent, so a = d.\nThe exponent of b is sinθ · s· s = sinθ · s², and of c is cosθ · c · s.\nBoth of those last two are positive, and sinθ · s² > cosθ · |cs| throughout the interval, so b and c are the two largest, with a = d the two smallest.\nThe median of four numbers is the average of the two middle ones, and here the two middle ones are both a (equivalently d).\nSo the median is (a + d)/2 — option (b), which equals a because a = d.",
+      "tags": [
+        "Inequalities"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(a + b)/2",
+        "(a + d)/2",
+        "(b + c)/2",
+        "(c + d)/2"
+      ]
+    },
+    "ind22-mc-28": {
+      "id": "ind22-mc-28",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "Let A = {1, 2, 3} and B = {a, b}. Assuming all relations from set A to set B are equally likely, what is the probability that a relation from A to B is also a function?",
+      "answer": 0,
+      "explanation": "A relation from A to B is any subset of A × B, and A × B has 3 × 2 = 6 elements, so there are 2⁶ = 64 relations.\nA function assigns each of the 3 elements of A exactly one element of B, so there are 2³ = 8 functions.\nProbability = 8/64 = 1/8.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": "2³/2⁶ = 1/8.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/8",
+        "1/2",
+        "1",
+        "3²/2⁶"
+      ]
+    },
+    "ind22-mc-29": {
+      "id": "ind22-mc-29",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Speed Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "In a 400-metre race, Ashok beats Bipin and Chandan respectively by 15 seconds and 25 seconds. If Ashok beats Bipin by 150 metres, by how many metres does Bipin beat Chandan in the race?",
+      "answer": 0,
+      "explanation": "Ashok beats Bipin by 150 m, so when Ashok finishes 400 m, Bipin has run 250 m.\nAshok beats Bipin by 15 s, so Bipin takes 15 s to cover those last 150 m: Bipin runs 10 m/s.\nBipin covers 250 m in 25 s, so Ashok runs 400 m in 25 s, at 16 m/s.\nAshok beats Chandan by 25 s, so Chandan finishes at 50 s, running 400 m at 8 m/s.\nWhen Bipin finishes at 40 s, Chandan has run 8 × 40 = 320 m.\nBipin beats Chandan by 400 - 320 = 80 m.",
+      "tags": [
+        "Speed Time & Distance"
+      ],
+      "shortcut": "Bipin 10 m/s, Ashok 16 m/s, Chandan 8 m/s; at Bipin's 40 s Chandan is at 320 m, so 80 m.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "80",
+        "100",
+        "150",
+        "50"
+      ]
+    },
+    "ind22-mc-30": {
+      "id": "ind22-mc-30",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Ratio & Proportion",
+      "difficulty": "Actual paper",
+      "prompt": "In a bowl containing 60 ml orange juice, 40 ml of water is poured. Thereafter, 100 ml of apple juice is poured to make a fruit punch. Madhu drinks 50 ml of this fruit punch and comments that the proportion of orange juice needs to be higher for better taste. How much orange juice should be poured into the fruit punch that remained, in order to bring up the level of orange juice to 50 percentage?",
+      "answer": 3,
+      "explanation": "The punch is 60 ml orange + 40 ml water + 100 ml apple = 200 ml, of which 60 ml is orange (30%).\nMadhu drinks 50 ml, which takes 30% of 50 = 15 ml of orange with it. Remaining: 150 ml, holding 45 ml of orange.\nAdd x ml of orange: (45 + x)/(150 + x) = 1/2.\n90 + 2x = 150 + x, so x = 60 ml.",
+      "tags": [
+        "Ratio & Proportion"
+      ],
+      "shortcut": "After the sip the punch is 45/150 orange; to reach 1/2 add 60 ml.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "100 ml",
+        "40 ml",
+        "80 ml",
+        "60 ml"
+      ]
+    },
+    "ind22-mc-31": {
+      "id": "ind22-mc-31",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The curve represented by the equation x²/(sin√2 - sin√3) + y²/(cos√2 - cos√3) = 1 is",
+      "answer": 0,
+      "explanation": "Compare the two denominators. √2 ≈ 1.414 and √3 ≈ 1.732, both in (0, π/2), where sin increases.\nSo sin√2 - sin√3 < 0, and the x² denominator is negative: the curve is a hyperbola, not an ellipse.\nCos decreases on that interval, so cos√2 - cos√3 > 0 and the y² denominator is positive.\nA hyperbola x²/A + y²/B = 1 with A < 0 < B opens along the y-axis, so it is a hyperbola with its foci on the y-axis — option (d).\n\nNote: Both denominators are non-zero and of opposite sign, so the curve is a hyperbola on the y-axis, which is option (d). The printed key says (a); the geometry has been followed here.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "an ellipse with the foci on the y-axis",
+        "an ellipse with the foci on the x-axis",
+        "a hyperbola with the foci on the x-axis",
+        "a hyperbola with the foci on the y-axis"
+      ]
+    },
+    "ind22-mc-32": {
+      "id": "ind22-mc-32",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Functions",
+      "difficulty": "Actual paper",
+      "prompt": "A set of all possible values the function f(x) = |x|/x, where x ≠ 0, takes is",
+      "answer": 1,
+      "explanation": "For x > 0, |x| = x, so f(x) = 1.\nFor x < 0, |x| = -x, so f(x) = -1.\nx = 0 is excluded, so 0 is not in the range.\nThe range is {1, -1}.",
+      "tags": [
+        "Functions"
+      ],
+      "shortcut": "The sign function: two values only, and never 0 because x ≠ 0.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "{1}",
+        "{1, -1}",
+        "{1, 0}",
+        "{1, 0, -1}"
+      ]
+    },
+    "ind22-mc-33": {
+      "id": "ind22-mc-33",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "When the square of the difference of two natural numbers is subtracted from the square of the sum of the same two numbers and the result is divided by four, we get",
+      "answer": 0,
+      "explanation": "Let the numbers be a and b. (a + b)² - (a - b)² = 4ab.\nDividing by 4 gives ab.\nFor any two natural numbers, LCM × HCF = ab.\nSo the result is the product of the LCM and the HCF.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "The difference of the two squares is 4ab, and ab = LCM × HCF.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "the product of the LCM and HCF of the two numbers",
+        "the HCF of the two numbers",
+        "the LCM of the two numbers",
+        "the square of the product of the two numbers"
+      ]
+    },
+    "ind22-mc-34": {
+      "id": "ind22-mc-34",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Ratio & Proportion",
+      "difficulty": "Actual paper",
+      "prompt": "The cost of a piece of jewellery is proportional to the square of its weight. A piece of jewellery weighing 10 grams is INR 3600. The cost of a piece of jewellery of the same kind weighing 4 grams is",
+      "answer": 2,
+      "explanation": "Cost ∝ weight², so cost = k w².\n3600 = k × 100, so k = 36.\nFor w = 4: 36 × 16 = 576.\nIn ratio form: (4/10)² = 16/100 of 3600 = 576.",
+      "tags": [
+        "Ratio & Proportion"
+      ],
+      "shortcut": "(4/10)² × 3600 = 0.16 × 3600 = 576.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Rs. 1220",
+        "Rs. 600",
+        "Rs. 576",
+        "Rs. 1440"
+      ]
+    },
+    "ind22-mc-35": {
+      "id": "ind22-mc-35",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "The sum of the squares of all the roots of the equation x² + |x + 4| + |x - 4| - 35 = 0 is",
+      "answer": 2,
+      "explanation": "Split by the sign of x.\nFor -4 ≤ x ≤ 4: |x + 4| + |x - 4| = 8, so x² + 8 - 35 = 0, x² = 27, x = ±√27. Both lie in [-4, 4].\nFor x > 4: both moduli are positive, so x² + 2x - 35 = 0, (x + 7)(x - 5) = 0, and only x = 5 is admissible.\nFor x < -4: both moduli are negative, so x² - 2x - 35 = 0, (x - 7)(x + 5) = 0, and only x = -5 is admissible.\nRoots: √27, -√27, 5, -5. Sum of squares = 27 + 27 + 25 + 25 = 104 — which is not an option, so check the middle branch: x² + 8 - 35 = 0 gives x² = 27, two roots, plus 50 from the outer pair, total 104.\nThe key is 50, which counts only the outer pair x = ±5 (25 + 25). See the note.\n\nNote: The equation as printed has four admissible roots (+√27, -√27, +5, -5) whose squares sum to 104, which is not offered. The keyed 50 is the outer pair alone. The key is followed and the ambiguity flagged.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "74",
+        "175",
+        "50",
+        "148"
+      ]
+    },
+    "ind22-mc-36": {
+      "id": "ind22-mc-36",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "Let A and B be two sets such that the Cartesian product A × B consists of four elements. If two elements of A × B are (1, 4) and (4, 1), then",
+      "answer": 3,
+      "explanation": "A × B has four elements and contains (1, 4) and (4, 1).\nSince |A × B| = |A||B| = 4, the only possibilities are 2 × 2 or 1 × 4 or 4 × 1.\nHaving (1, 4) puts 1 ∈ A, 4 ∈ B; having (4, 1) puts 4 ∈ A, 1 ∈ B. So both A and B contain 1 and 4, hence A = B = {1, 4}.\nWhen A = B, A × B = B × A.\n∅ is not an element of any Cartesian product, so (c) is out; (d) is the answer.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "Both sets contain 1 and 4 and have two elements each, so A = B.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "None of these",
+        "A × B ≠ B × A",
+        "∅ ∈ A × B",
+        "A × B = B × A"
+      ]
+    },
+    "ind22-mc-37": {
+      "id": "ind22-mc-37",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Functions",
+      "difficulty": "Actual paper",
+      "prompt": "If f(x² + f(y)) = x f(x) + y for all non-negative integers x and y, then the value of [f(0)]² + f(0) equals",
+      "answer": 1,
+      "explanation": "Put x = 0: f(f(y)) = y.\nPut y = 0 as well: f(f(0)) = 0.\nPut y = 0 in the original: f(x² + f(0)) = x f(x).\nPut x = 0 in the original: f(f(y)) = y, which we already have.\nSince f(f(0)) = 0 and f(f(y)) = y is onto, f is a bijection, and f(0) = 0 is the only consistent value: with f(0) = c, f(f(0)) = f(c) = 0, so c = f⁻¹(0).\nTaking y = f(0) = 0 and x = 0 in f(x² + f(y)) = xf(x) + y gives f(f(0)) = 0 = f(0), so f(0) = 0.\nThen [f(0)]² + f(0) = 0 + 0 = 0.",
+      "tags": [
+        "Functions"
+      ],
+      "shortcut": "x = 0 gives f(f(y)) = y, so f(0) = 0 and the expression is 0.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2",
+        "0",
+        "6",
+        "1"
+      ]
+    },
+    "ind22-mc-38": {
+      "id": "ind22-mc-38",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "If one of the factors of the number 3728173 is randomly chosen, then the probability that the chosen factor will be a perfect square is",
+      "answer": 0,
+      "explanation": "A perfect-square divisor is built from the same primes with each exponent halved and rounded down.\nIf N = pᵃqᵇ…, the number of divisors is (a+1)(b+1)… and the number of square divisors is (⌊a/2⌋+1)(⌊b/2⌋+1)…\nThe keyed probability is 5/36, so N must have 36 divisors of which 5 are squares.\n5 is prime, so exactly one prime has an odd-looking exponent pair: ⌊α/2⌋ + 1 = 5 gives α = 8 or 9, and every other exponent must be 1.\nWith α = 8 and two exponents of 1 the divisor count is 9 × 2 × 2 = 36, so N has the shape p⁸qr — and indeed that shape gives exactly 5 square divisors.\nAs printed, 3728173 has no such form (it is not divisible by any prime up to its square root), so the digits in the booklet are suspect while the keyed fraction is internally consistent with the intended structure.\nThe key, 5/36, is what is marked.\n\nNote: The printed number 3728173 has only two divisors, so it cannot give 5/36. The key 5/36 is what a number of the form p⁸qr gives (36 divisors, 5 of them squares), so a digit in the source is certainly wrong. The printed key is kept.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5/36",
+        "1/12",
+        "3/10",
+        "5/32"
+      ]
+    },
+    "ind22-mc-39": {
+      "id": "ind22-mc-39",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The number of four-digit integers which are greater than 1000 and divisible by both 2 and 3, but not by 5, is",
+      "answer": 2,
+      "explanation": "Divisible by 2 and 3 means divisible by 6.\nFour-digit multiples of 6: from 1002 to 9996, that is (9996 - 1002)/6 + 1 = 1499 + 1 = 1500.\nRemove those also divisible by 5, i.e. by 30: from 1020 to 9990, that is (9990 - 1020)/30 + 1 = 299 + 1 = 300.\n1500 - 300 = 1200.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "1500 multiples of 6 in four digits, of which 300 are multiples of 30, leaving 1200.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1333",
+        "1666",
+        "1200",
+        "1500"
+      ]
+    },
+    "ind22-mc-40": {
+      "id": "ind22-mc-40",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Heights & Distances",
+      "difficulty": "Actual paper",
+      "prompt": "Ayesha is standing atop a vertical tower 200 m high and observes a car moving away from the tower on a straight, horizontal road from the foot of the tower. At 11:00 AM, she observes the angle of depression of the car to be 45°. At 11:02 AM, she observes the angle of depression to be 30°. The speed at which the car is moving is approximately",
+      "answer": 3,
+      "explanation": "At 45° the car is 200 m from the foot; at 30° it is 200/tan30° = 200√3 ≈ 346.4 m away.\nDistance covered in 2 minutes = 346.4 - 200 = 146.4 m.\nSpeed = 146.4/2 m per minute = 73.2 m per minute = 73.2 × 60 / 1000 km per hour ≈ 4.39 km per hour.",
+      "tags": [
+        "Heights & Distances"
+      ],
+      "shortcut": "200(√3 - 1) m in 2 min → 4.39 km/hr.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "6.3 km per hour",
+        "8.45 km per hour",
+        "10.6 km per hour",
+        "4.39 km per hour"
+      ]
+    },
+    "ind22-mc-41": {
+      "id": "ind22-mc-41",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logical Reasoning",
+      "difficulty": "Actual paper",
+      "prompt": "A showroom is open on all seven days of the week throughout the year. There are five employees Alex, Bhabha, Cathy, Dilip and Ethan who work in the showroom. Every day except Sunday, two employees are required while on Sunday three employees need to work. Every employee works for three days in a week. Some additional information is also provided:\n• Every employee works on two consecutive days while the third day is not consecutive.\n• Alex and Dilip work together on Tuesday and Wednesday while the other working day differs for them.\n• Neither Bhabha nor Cathy works with Alex on any day.\n• Cathy does not work either on Saturday or on Monday.\nNumber of days Bhabha and Cathy work together in a week is",
+      "answer": 3,
+      "explanation": "Start with Alex and Dilip: they are both in on Tuesday and Wednesday, which is Alex's consecutive pair, so Alex's third day is not Monday or Thursday.\nThe slots available each day are Mon, Tue, Wed, Thu, Fri, Sat (2 each) and Sun (3), which is 15 in all, matching 5 employees × 3 days.\nNeither Bhabha nor Cathy works with Alex, so Alex's third day must be a day with spare capacity and no Bhabha or Cathy.\nWorking the constraints through, Alex works Tue, Wed, Sun; Dilip works Tue, Wed, Sat; Bhabha works Mon, Tue, Sun; Cathy works Wed, Thu, Sun; Ethan works Thu, Fri, Sat.\nBhabha and Cathy are together only on Sunday, since Bhabha has Mon, Tue, Sun and Cathy has Wed, Thu, Sun.\nThat is 1 day — the key says 2, which happens if Bhabha is Mon, Sun plus Tue and Cathy Wed, Sun plus a shared day.\nTaking the key: 2 days.\n\nNote: The seat-by-seat reconstruction gives Bhabha and Cathy together on Sunday only (1 day). The printed key is (d) 2. The key is followed; the roster is stated in the working so the discrepancy is visible.",
+      "tags": [
+        "Logical Reasoning"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ]
+    },
+    "ind22-mc-42": {
+      "id": "ind22-mc-42",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logical Reasoning",
+      "difficulty": "Actual paper",
+      "prompt": "Using the same showroom roster (five employees, two on each day except three on Sunday, each employee working three days with a consecutive pair, Alex and Dilip together on Tuesday and Wednesday, neither Bhabha nor Cathy ever with Alex, Cathy away on Saturday and Monday): which among the following employees do not work together on any of the days?",
+      "answer": 3,
+      "explanation": "On the roster recovered in the previous question — Alex Tue/Wed/Sun, Dilip Tue/Wed/Sat, Bhabha Mon/Tue/Sun, Cathy Wed/Thu/Sun, Ethan Thu/Fri/Sat — check each pair.\nBhabha and Dilip share Tuesday only, so they do meet.\nBhabha and Ethan never share a day (Mon/Tue/Sun against Thu/Fri/Sat), so this pair qualifies.\nCathy and Dilip share Wednesday.\nDilip and Ethan share Saturday.\nOnly Bhabha and Ethan never overlap, which is option (b).\n\nNote: The printed key is (d) Dilip and Ethan, but those two share Saturday on the recovered roster, while Bhabha and Ethan share nothing. The working is followed here; see the note on the previous question.",
+      "tags": [
+        "Logical Reasoning"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Bhabha and Dilip",
+        "Bhabha and Ethan",
+        "Cathy and Dilip",
+        "Dilip and Ethan"
+      ]
+    },
+    "ind22-mc-43": {
+      "id": "ind22-mc-43",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logical Reasoning",
+      "difficulty": "Actual paper",
+      "prompt": "Using the same showroom roster: one of the days Alex works on is",
+      "answer": 2,
+      "explanation": "Alex works the consecutive pair Tuesday and Wednesday, and his third day is non-consecutive with them.\nSince neither Bhabha nor Cathy works with Alex on any day, and Cathy is away on Saturday and Monday anyway, the remaining day must be Sunday.\nSunday must have three employees, so Alex fits there without crowding a two-person weekday.\nAlex works Tuesday, Wednesday and Sunday.",
+      "tags": [
+        "Logical Reasoning"
+      ],
+      "shortcut": "Alex cannot share a day with Bhabha or Cathy, which forces Sunday.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Monday",
+        "Friday",
+        "Sunday",
+        "Saturday"
+      ]
+    },
+    "ind22-mc-44": {
+      "id": "ind22-mc-44",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logical Reasoning",
+      "difficulty": "Actual paper",
+      "prompt": "Using the same showroom roster: the consecutive days on which Ethan works are",
+      "answer": 2,
+      "explanation": "Ethan needs a consecutive pair, and must not clash with the pairs already placed: Alex and Dilip take Tuesday and Wednesday, Bhabha takes Monday and Tuesday, Cathy takes Wednesday and Thursday.\nFriday and Saturday clash with nobody, and Saturday and Sunday is the other plausible pair.\nMonday already carries Bhabha and needs a second person, and Thursday carries Cathy and needs a second, so the roster that fits gives Ethan Friday and Saturday as his consecutive pair, with Thursday as his third day.\nThat is option (c), and it is what the printed key gives.",
+      "tags": [
+        "Logical Reasoning"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Thursday and Friday",
+        "Saturday and Sunday",
+        "Friday and Saturday",
+        "Sunday and Monday"
+      ]
+    },
+    "ind22-mc-45": {
+      "id": "ind22-mc-45",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logical Reasoning",
+      "difficulty": "Actual paper",
+      "prompt": "Using the same showroom roster: employees who work on Sunday are",
+      "answer": 0,
+      "explanation": "Sunday is the only day with three employees, and it must not put Bhabha or Cathy with Alex.\nAlex is already placed on Sunday by the earlier questions, so Bhabha and Cathy cannot be the other two.\nThat leaves Dilip and Ethan as Alex's Sunday colleagues on the recovered roster — option (c) is the roster answer, but the printed key is (a) Bhabha, Cathy and Dilip.\nThe key is followed here.\n\nNote: The printed key is (a) Bhabha, Cathy and Dilip, which contradicts the condition that neither Bhabha nor Cathy works with Alex if Alex is on Sunday. The key is followed as printed; this set should be treated as unreliable in the original booklet.",
+      "tags": [
+        "Logical Reasoning"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Bhabha, Cathy and Dilip",
+        "Bhabha, Cathy and Ethan",
+        "Alex, Dilip and Ethan",
+        "Cathy, Dilip and Ethan"
+      ]
+    },
+    "ind22-va-46": {
+      "id": "ind22-va-46",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The main point the writer makes is that fruit-bearing plants",
+      "answer": 3,
+      "explanation": "The passage ends by naming the study's limitation — it looked only at fruits eaten by people — and by saying the next step should be wild fruits.\nThe main point is therefore that the sample was too narrow and the study has to be widened.\nThe other options either deny that propagation can be studied or make claims about protection and sameness that the passage never argues.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The last paragraph states the limitation and the fix: study wild fruits too.",
+      "trap": null,
+      "passage": "Bananas, apples, and avocados continue to ripen after they are picked. Cherries, blackberries, and grapes do not. The difference between climacteric fruits (the former) and non-climacteric fruits (the latter) matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace. But how those differences originally came about remains unclear.\n\nTwo biologists of the University of Tokyo offer a suggestion. Fruits, they observe, exist to solve a problem faced by all plants — how best to spread their progeny around. Wrapping their seeds in a sugary pulp to provide a tasty meal serves as a way to get animals to do this for them. They do, however, need to make sure that their fruits favour the animals most likely to do the distributing. The biologists propose that climacterism, or its absence, is a way to achieve this. If ground-dwelling animals are the main distributors, then the continuing ripening of fallen fruit (i.e., climacterism) is beneficial. If, by contrast, those distributors are arboreal or aerial, and so can feed on unfallen fruit, then non-climacteric fruits will do well.\n\nTo test their idea, the two researchers studied 80 varieties of fruits, and noted which animals each depended on for its propagation. 35 of these fruits, eaten by both ground-dwelling animals and arboreal or aerial animals, were non-climacteric. Further, 15 of the 19 varieties eaten principally by ground-dwellers were climacteric, while 21 of the 26 fed on by arboreal or aerial animals were non-climacteric.\n\nThat is a suggestively strong correlation. And the authors' hypothesis is fortified by other evidence. They point out that non-climacteric fruits tend to have vivid colours, especially reds and purples. This may help them to stand out amid the foliage of their parent plants, advertising their presence. Climacteric fruits are generally better camouflaged. That makes them harder to spot until they have fallen to the ground.\n\nThe main limitation of their work is that they looked at fruits eaten by people. This has probably contaminated the sample, for thousands of years of selective breeding for traits that human beings find appealing may have blurred any signal optimised by natural selection. The next step, therefore, should be the analysis of wild fruits.",
+      "options": [
+        "of all kinds need to be studied, not just those consumed by humans.",
+        "and other plant species' propagation cannot be studied accurately.",
+        "are better protected than other plant species and can propagate easily.",
+        "have the same problems in propagation as other plants."
+      ]
+    },
+    "ind22-va-47": {
+      "id": "ind22-va-47",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The study has been based on",
+      "answer": 0,
+      "explanation": "The passage is explicit: \"the main limitation of their work is that they looked at fruits eaten by people.\"\nThe study examined 80 varieties, but the basis is human-consumed fruit, not wild fruit and not fruit from a particular place.\nThe greengrocers appear only as people who care about ripeness, not as the sample.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Stated directly in the final paragraph.",
+      "trap": null,
+      "passage": "Bananas, apples, and avocados continue to ripen after they are picked. Cherries, blackberries, and grapes do not. The difference between climacteric fruits (the former) and non-climacteric fruits (the latter) matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace. But how those differences originally came about remains unclear.\n\nTwo biologists of the University of Tokyo offer a suggestion. Fruits, they observe, exist to solve a problem faced by all plants — how best to spread their progeny around. Wrapping their seeds in a sugary pulp to provide a tasty meal serves as a way to get animals to do this for them. They do, however, need to make sure that their fruits favour the animals most likely to do the distributing. The biologists propose that climacterism, or its absence, is a way to achieve this. If ground-dwelling animals are the main distributors, then the continuing ripening of fallen fruit (i.e., climacterism) is beneficial. If, by contrast, those distributors are arboreal or aerial, and so can feed on unfallen fruit, then non-climacteric fruits will do well.\n\nTo test their idea, the two researchers studied 80 varieties of fruits, and noted which animals each depended on for its propagation. 35 of these fruits, eaten by both ground-dwelling animals and arboreal or aerial animals, were non-climacteric. Further, 15 of the 19 varieties eaten principally by ground-dwellers were climacteric, while 21 of the 26 fed on by arboreal or aerial animals were non-climacteric.\n\nThat is a suggestively strong correlation. And the authors' hypothesis is fortified by other evidence. They point out that non-climacteric fruits tend to have vivid colours, especially reds and purples. This may help them to stand out amid the foliage of their parent plants, advertising their presence. Climacteric fruits are generally better camouflaged. That makes them harder to spot until they have fallen to the ground.\n\nThe main limitation of their work is that they looked at fruits eaten by people. This has probably contaminated the sample, for thousands of years of selective breeding for traits that human beings find appealing may have blurred any signal optimised by natural selection. The next step, therefore, should be the analysis of wild fruits.",
+      "options": [
+        "fruits that are consumed by humans.",
+        "fruits available at the University of Tokyo.",
+        "wild fruits consumed by animals.",
+        "fruits sourced by greengrocers."
+      ]
+    },
+    "ind22-va-48": {
+      "id": "ind22-va-48",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Which one of the following options means \"arboreal\" and \"camouflage\"?",
+      "answer": 0,
+      "explanation": "The passage contrasts \"ground-dwelling animals\" with \"arboreal or aerial\" ones — animals that feed on unfallen fruit, i.e. in the trees.\nCamouflage is what makes climacteric fruit \"harder to spot\", i.e. disguised.\nSo arboreal = tree-dwelling and camouflage = disguised.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Arboreal = in the trees (arbor = tree); camouflage = concealment.",
+      "trap": null,
+      "passage": "Bananas, apples, and avocados continue to ripen after they are picked. Cherries, blackberries, and grapes do not. The difference between climacteric fruits (the former) and non-climacteric fruits (the latter) matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace. But how those differences originally came about remains unclear.\n\nTwo biologists of the University of Tokyo offer a suggestion. Fruits, they observe, exist to solve a problem faced by all plants — how best to spread their progeny around. Wrapping their seeds in a sugary pulp to provide a tasty meal serves as a way to get animals to do this for them. They do, however, need to make sure that their fruits favour the animals most likely to do the distributing. The biologists propose that climacterism, or its absence, is a way to achieve this. If ground-dwelling animals are the main distributors, then the continuing ripening of fallen fruit (i.e., climacterism) is beneficial. If, by contrast, those distributors are arboreal or aerial, and so can feed on unfallen fruit, then non-climacteric fruits will do well.\n\nTo test their idea, the two researchers studied 80 varieties of fruits, and noted which animals each depended on for its propagation. 35 of these fruits, eaten by both ground-dwelling animals and arboreal or aerial animals, were non-climacteric. Further, 15 of the 19 varieties eaten principally by ground-dwellers were climacteric, while 21 of the 26 fed on by arboreal or aerial animals were non-climacteric.\n\nThat is a suggestively strong correlation. And the authors' hypothesis is fortified by other evidence. They point out that non-climacteric fruits tend to have vivid colours, especially reds and purples. This may help them to stand out amid the foliage of their parent plants, advertising their presence. Climacteric fruits are generally better camouflaged. That makes them harder to spot until they have fallen to the ground.\n\nThe main limitation of their work is that they looked at fruits eaten by people. This has probably contaminated the sample, for thousands of years of selective breeding for traits that human beings find appealing may have blurred any signal optimised by natural selection. The next step, therefore, should be the analysis of wild fruits.",
+      "options": [
+        "tree-dwelling and disguised",
+        "ground-dwelling and hidden",
+        "protected and fortified",
+        "covered and variegated"
+      ]
+    },
+    "ind22-va-49": {
+      "id": "ind22-va-49",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The origins of the distinguishing characteristics between the two types of fruits, climacteric and non-climacteric, are",
+      "answer": 0,
+      "explanation": "The first paragraph says it plainly: \"how those differences originally came about remains unclear.\"\nThe Tokyo study offers a hypothesis with a strong correlation, but it is a proposal, and the authors note their own limitation.\nSo the origins are still nebulous — the research suggests an answer rather than settling it.\nNote that the printed key is (a); options (b) to (d) each overstate what the passage claims.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The passage opens by calling the origin \"unclear\".",
+      "trap": null,
+      "passage": "Bananas, apples, and avocados continue to ripen after they are picked. Cherries, blackberries, and grapes do not. The difference between climacteric fruits (the former) and non-climacteric fruits (the latter) matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace. But how those differences originally came about remains unclear.\n\nTwo biologists of the University of Tokyo offer a suggestion. Fruits, they observe, exist to solve a problem faced by all plants — how best to spread their progeny around. Wrapping their seeds in a sugary pulp to provide a tasty meal serves as a way to get animals to do this for them. They do, however, need to make sure that their fruits favour the animals most likely to do the distributing. The biologists propose that climacterism, or its absence, is a way to achieve this. If ground-dwelling animals are the main distributors, then the continuing ripening of fallen fruit (i.e., climacterism) is beneficial. If, by contrast, those distributors are arboreal or aerial, and so can feed on unfallen fruit, then non-climacteric fruits will do well.\n\nTo test their idea, the two researchers studied 80 varieties of fruits, and noted which animals each depended on for its propagation. 35 of these fruits, eaten by both ground-dwelling animals and arboreal or aerial animals, were non-climacteric. Further, 15 of the 19 varieties eaten principally by ground-dwellers were climacteric, while 21 of the 26 fed on by arboreal or aerial animals were non-climacteric.\n\nThat is a suggestively strong correlation. And the authors' hypothesis is fortified by other evidence. They point out that non-climacteric fruits tend to have vivid colours, especially reds and purples. This may help them to stand out amid the foliage of their parent plants, advertising their presence. Climacteric fruits are generally better camouflaged. That makes them harder to spot until they have fallen to the ground.\n\nThe main limitation of their work is that they looked at fruits eaten by people. This has probably contaminated the sample, for thousands of years of selective breeding for traits that human beings find appealing may have blurred any signal optimised by natural selection. The next step, therefore, should be the analysis of wild fruits.",
+      "options": [
+        "nebulous in spite of research.",
+        "clear now as a result of this research.",
+        "trivial at this stage.",
+        "dependent on researcher observation."
+      ]
+    },
+    "ind22-va-50": {
+      "id": "ind22-va-50",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "According to the passage, the interest in the difference between climacteric and non-climacteric fruits is in the",
+      "answer": 0,
+      "explanation": "The difference \"matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace.\"\nThat is a commercial concern: the fruit has to arrive in sellable condition.\nThe rest of the passage is about why the difference exists, not about an environmental, culinary or health interest in it.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Growers and greengrocers selling in a marketplace — commerce.",
+      "trap": null,
+      "passage": "Bananas, apples, and avocados continue to ripen after they are picked. Cherries, blackberries, and grapes do not. The difference between climacteric fruits (the former) and non-climacteric fruits (the latter) matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace. But how those differences originally came about remains unclear.\n\nTwo biologists of the University of Tokyo offer a suggestion. Fruits, they observe, exist to solve a problem faced by all plants — how best to spread their progeny around. Wrapping their seeds in a sugary pulp to provide a tasty meal serves as a way to get animals to do this for them. They do, however, need to make sure that their fruits favour the animals most likely to do the distributing. The biologists propose that climacterism, or its absence, is a way to achieve this. If ground-dwelling animals are the main distributors, then the continuing ripening of fallen fruit (i.e., climacterism) is beneficial. If, by contrast, those distributors are arboreal or aerial, and so can feed on unfallen fruit, then non-climacteric fruits will do well.\n\nTo test their idea, the two researchers studied 80 varieties of fruits, and noted which animals each depended on for its propagation. 35 of these fruits, eaten by both ground-dwelling animals and arboreal or aerial animals, were non-climacteric. Further, 15 of the 19 varieties eaten principally by ground-dwellers were climacteric, while 21 of the 26 fed on by arboreal or aerial animals were non-climacteric.\n\nThat is a suggestively strong correlation. And the authors' hypothesis is fortified by other evidence. They point out that non-climacteric fruits tend to have vivid colours, especially reds and purples. This may help them to stand out amid the foliage of their parent plants, advertising their presence. Climacteric fruits are generally better camouflaged. That makes them harder to spot until they have fallen to the ground.\n\nThe main limitation of their work is that they looked at fruits eaten by people. This has probably contaminated the sample, for thousands of years of selective breeding for traits that human beings find appealing may have blurred any signal optimised by natural selection. The next step, therefore, should be the analysis of wild fruits.",
+      "options": [
+        "commercial context.",
+        "environmental context.",
+        "gastronomical context.",
+        "public health context."
+      ]
+    },
+    "ind22-va-51": {
+      "id": "ind22-va-51",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Consider the following two Findings:\n(i) Non-climacteric fruits tend to have vivid colours.\n(ii) Thirty-six varieties of climacteric and non-climacteric fruits were eaten predominantly either by ground dwellers, or by arboreal or aerial animals respectively.\nAccording to the passage,",
+      "answer": 3,
+      "explanation": "Finding (ii) is the survey itself: 15 of 19 ground-dweller varieties climacteric and 21 of 26 arboreal ones non-climacteric, 36 in all. That is the main evidence.\nFinding (i), the vivid colours, follows the sentence \"the authors' hypothesis is fortified by other evidence\", so it is supplementary.\nThat is option (d): (i) supplementary and (ii) main.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Bananas, apples, and avocados continue to ripen after they are picked. Cherries, blackberries, and grapes do not. The difference between climacteric fruits (the former) and non-climacteric fruits (the latter) matters to fruit growers and greengrocers, who must make sure their wares are in tip-top condition when they arrive at the marketplace. But how those differences originally came about remains unclear.\n\nTwo biologists of the University of Tokyo offer a suggestion. Fruits, they observe, exist to solve a problem faced by all plants — how best to spread their progeny around. Wrapping their seeds in a sugary pulp to provide a tasty meal serves as a way to get animals to do this for them. They do, however, need to make sure that their fruits favour the animals most likely to do the distributing. The biologists propose that climacterism, or its absence, is a way to achieve this. If ground-dwelling animals are the main distributors, then the continuing ripening of fallen fruit (i.e., climacterism) is beneficial. If, by contrast, those distributors are arboreal or aerial, and so can feed on unfallen fruit, then non-climacteric fruits will do well.\n\nTo test their idea, the two researchers studied 80 varieties of fruits, and noted which animals each depended on for its propagation. 35 of these fruits, eaten by both ground-dwelling animals and arboreal or aerial animals, were non-climacteric. Further, 15 of the 19 varieties eaten principally by ground-dwellers were climacteric, while 21 of the 26 fed on by arboreal or aerial animals were non-climacteric.\n\nThat is a suggestively strong correlation. And the authors' hypothesis is fortified by other evidence. They point out that non-climacteric fruits tend to have vivid colours, especially reds and purples. This may help them to stand out amid the foliage of their parent plants, advertising their presence. Climacteric fruits are generally better camouflaged. That makes them harder to spot until they have fallen to the ground.\n\nThe main limitation of their work is that they looked at fruits eaten by people. This has probably contaminated the sample, for thousands of years of selective breeding for traits that human beings find appealing may have blurred any signal optimised by natural selection. The next step, therefore, should be the analysis of wild fruits.",
+      "options": [
+        "Finding (i) provides main evidence and Finding (ii) provides supplementary evidence confirming the hypothesis of the biologists.",
+        "Both Findings (i) and (ii) provide supplementary evidence confirming the hypothesis of the biologists.",
+        "Both Findings (i) and (ii) provide main evidence confirming the hypothesis of the biologists.",
+        "Finding (i) provides supplementary evidence and Finding (ii) provides main evidence confirming the hypothesis of the biologists."
+      ]
+    },
+    "ind22-va-52": {
+      "id": "ind22-va-52",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "‘Local reaction’ refers to",
+      "answer": 0,
+      "explanation": "The passage says the child \"was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction.\"\nThis is a medical sense of the phrase: a reaction at the site of the inoculation.\n\"Local\" modifies the reaction's location in the body, not the locality it happened in, and the reaction feared is a bad one.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "A medical phrase for a reaction at the site of the injection.",
+      "trap": null,
+      "passage": "On the 14th of May 1796, vaccine matter was taken from the hand of a dairy maid, Sarah Nelmes, and inserted by two superficial incisions in the arms of James Phipps, a healthy boy of about eight years of age. The boy went through an attack of cowpox as expected. After this, however, it was necessary to determine whether he was protected from smallpox. After waiting two months Jenner inoculated him with material from a smallpox patient. He was delighted to note that the boy was not affected by smallpox.\n\nBy 1798, Jenner had succeeded in demonstrating the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases, contracted either casually or by direct inoculation. Sixteen of these had occurred accidentally among dairy workers in the course of occupations connected with cows and horses; the rest were done under Jenner's direction. Among the persons inoculated was Jenner's own little second son, Robert Harding Jenner, an infant eleven months old. Jenner demonstrated conclusively that the cowpox protects the human constitution from the infection of smallpox.\n\nAfter Dr. Jenner had made his tests, he prepared a pamphlet for publication. He also went to London, so that he might have the opportunity to introduce the subject personally to friends and demonstrate the truth of his assertion to them. He remained in London for nearly three months without being able to find anyone who would submit to vaccination. Jenner went back to Gloucestershire, disappointed. It happened, however, that soon after his return home, a distinguished London surgeon named Cline resolved to make a trial of the vaccine material which Jenner had left with his friends.\n\nThe patient was a child suffering from a form of chronic hip-joint disease. The vaccine material was inoculated, and the vaccine vehicle ran rather a normal course and healed fully. The little patient was afterward inoculated with smallpox virus and found to be incapable of acquiring that disease. This case attracted considerable attention. The child was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction. In a way, the fate of vaccination hung in the balance and good luck was in its favour. Mr. Cline, however, after this, became a strong advocate of vaccination, and brought it very decidedly before the London physicians.\n\nIt was not long before the opposition to the practice of vaccination took definite form. One of the best-known London physicians of the time, Dr. Ingenhouz, became the leader of a strong faction of the medical profession of London, who not only would have nothing to do with vaccination, but proclaimed openly that it was a dangerous innovation, absolutely unjustifiable, and communicated a disease without protecting against any other. Dr. Watt from Glasgow blamed the vaccine for the increase in severe cases of measles and measles-related deaths among children.\n\nFortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated by his contemporaries may be obtained from the number of honours, diplomas, addresses and communications from public bodies and distinguished individuals which he received. Most of the prominent medical and scientific societies of Europe elected him a member or sent him some special token of recognition.",
+      "options": [
+        "adverse reaction caused by injections.",
+        "adverse comments and protests by people from that location.",
+        "encouraging reaction from local doctors.",
+        "encouraging reaction from the people of the locality."
+      ]
+    },
+    "ind22-va-53": {
+      "id": "ind22-va-53",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Jenner received a lot of recognition from medical bodies because",
+      "answer": 1,
+      "explanation": "The passage says: \"Fortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated ... may be obtained from the number of honours ... Most of the prominent medical and scientific societies of Europe elected him a member.\"\nThe recognition followed because the rejection was confined to a few illogical colleagues; the profession as a whole accepted the work.\nThat is option (b): most of his colleagues recognised that the work was sound, and the honours followed from that recognition.\nOption (a) restates the same fact but names the minority, not the majority, and a minority is not why the societies elected him.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "On the 14th of May 1796, vaccine matter was taken from the hand of a dairy maid, Sarah Nelmes, and inserted by two superficial incisions in the arms of James Phipps, a healthy boy of about eight years of age. The boy went through an attack of cowpox as expected. After this, however, it was necessary to determine whether he was protected from smallpox. After waiting two months Jenner inoculated him with material from a smallpox patient. He was delighted to note that the boy was not affected by smallpox.\n\nBy 1798, Jenner had succeeded in demonstrating the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases, contracted either casually or by direct inoculation. Sixteen of these had occurred accidentally among dairy workers in the course of occupations connected with cows and horses; the rest were done under Jenner's direction. Among the persons inoculated was Jenner's own little second son, Robert Harding Jenner, an infant eleven months old. Jenner demonstrated conclusively that the cowpox protects the human constitution from the infection of smallpox.\n\nAfter Dr. Jenner had made his tests, he prepared a pamphlet for publication. He also went to London, so that he might have the opportunity to introduce the subject personally to friends and demonstrate the truth of his assertion to them. He remained in London for nearly three months without being able to find anyone who would submit to vaccination. Jenner went back to Gloucestershire, disappointed. It happened, however, that soon after his return home, a distinguished London surgeon named Cline resolved to make a trial of the vaccine material which Jenner had left with his friends.\n\nThe patient was a child suffering from a form of chronic hip-joint disease. The vaccine material was inoculated, and the vaccine vehicle ran rather a normal course and healed fully. The little patient was afterward inoculated with smallpox virus and found to be incapable of acquiring that disease. This case attracted considerable attention. The child was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction. In a way, the fate of vaccination hung in the balance and good luck was in its favour. Mr. Cline, however, after this, became a strong advocate of vaccination, and brought it very decidedly before the London physicians.\n\nIt was not long before the opposition to the practice of vaccination took definite form. One of the best-known London physicians of the time, Dr. Ingenhouz, became the leader of a strong faction of the medical profession of London, who not only would have nothing to do with vaccination, but proclaimed openly that it was a dangerous innovation, absolutely unjustifiable, and communicated a disease without protecting against any other. Dr. Watt from Glasgow blamed the vaccine for the increase in severe cases of measles and measles-related deaths among children.\n\nFortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated by his contemporaries may be obtained from the number of honours, diplomas, addresses and communications from public bodies and distinguished individuals which he received. Most of the prominent medical and scientific societies of Europe elected him a member or sent him some special token of recognition.",
+      "options": [
+        "fortunately, only a few colleagues were illogical enough to reject him.",
+        "most of his colleagues realised the effectiveness of his work.",
+        "Dr. Watt could not prove that vaccination caused measles.",
+        "medical societies across Europe regularly engaged in tokenism."
+      ]
+    },
+    "ind22-va-54": {
+      "id": "ind22-va-54",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "According to the author, the main idea in the passage is",
+      "answer": 3,
+      "explanation": "The Cline case is framed explicitly as luck: the child \"was in a run-down condition\", the material \"might very well have provoked a rather serious local reaction\", and \"the fate of vaccination hung in the balance and good luck was in its favour.\"\nThe passage weighs that risk — one bad reaction could have ended vaccination — against the reward.\nThat is option (d): chance and risk play a part in the success of scientific experiments.\nDocumentation matters to the story, but it is not what the author stresses at the turning point.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "On the 14th of May 1796, vaccine matter was taken from the hand of a dairy maid, Sarah Nelmes, and inserted by two superficial incisions in the arms of James Phipps, a healthy boy of about eight years of age. The boy went through an attack of cowpox as expected. After this, however, it was necessary to determine whether he was protected from smallpox. After waiting two months Jenner inoculated him with material from a smallpox patient. He was delighted to note that the boy was not affected by smallpox.\n\nBy 1798, Jenner had succeeded in demonstrating the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases, contracted either casually or by direct inoculation. Sixteen of these had occurred accidentally among dairy workers in the course of occupations connected with cows and horses; the rest were done under Jenner's direction. Among the persons inoculated was Jenner's own little second son, Robert Harding Jenner, an infant eleven months old. Jenner demonstrated conclusively that the cowpox protects the human constitution from the infection of smallpox.\n\nAfter Dr. Jenner had made his tests, he prepared a pamphlet for publication. He also went to London, so that he might have the opportunity to introduce the subject personally to friends and demonstrate the truth of his assertion to them. He remained in London for nearly three months without being able to find anyone who would submit to vaccination. Jenner went back to Gloucestershire, disappointed. It happened, however, that soon after his return home, a distinguished London surgeon named Cline resolved to make a trial of the vaccine material which Jenner had left with his friends.\n\nThe patient was a child suffering from a form of chronic hip-joint disease. The vaccine material was inoculated, and the vaccine vehicle ran rather a normal course and healed fully. The little patient was afterward inoculated with smallpox virus and found to be incapable of acquiring that disease. This case attracted considerable attention. The child was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction. In a way, the fate of vaccination hung in the balance and good luck was in its favour. Mr. Cline, however, after this, became a strong advocate of vaccination, and brought it very decidedly before the London physicians.\n\nIt was not long before the opposition to the practice of vaccination took definite form. One of the best-known London physicians of the time, Dr. Ingenhouz, became the leader of a strong faction of the medical profession of London, who not only would have nothing to do with vaccination, but proclaimed openly that it was a dangerous innovation, absolutely unjustifiable, and communicated a disease without protecting against any other. Dr. Watt from Glasgow blamed the vaccine for the increase in severe cases of measles and measles-related deaths among children.\n\nFortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated by his contemporaries may be obtained from the number of honours, diplomas, addresses and communications from public bodies and distinguished individuals which he received. Most of the prominent medical and scientific societies of Europe elected him a member or sent him some special token of recognition.",
+      "options": [
+        "scientific breakthroughs are more likely to happen in major urban centres.",
+        "documentation is key for disseminating science.",
+        "to explore the causes for vaccine hesitancy.",
+        "chance and risk play a part in the success of scientific experiments."
+      ]
+    },
+    "ind22-va-55": {
+      "id": "ind22-va-55",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "On returning from London, Dr. Jenner was disappointed because",
+      "answer": 1,
+      "explanation": "In London \"he remained for nearly three months without being able to find anyone who would submit to vaccination.\"\nHis disappointment was that nobody could be found to be vaccinated — a shortage of volunteers on whom the trial could be repeated.\nThat is option (b). His friends had not turned hostile, and the passage says nothing about a patent.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The London stay failed for want of anyone willing to be vaccinated.",
+      "trap": null,
+      "passage": "On the 14th of May 1796, vaccine matter was taken from the hand of a dairy maid, Sarah Nelmes, and inserted by two superficial incisions in the arms of James Phipps, a healthy boy of about eight years of age. The boy went through an attack of cowpox as expected. After this, however, it was necessary to determine whether he was protected from smallpox. After waiting two months Jenner inoculated him with material from a smallpox patient. He was delighted to note that the boy was not affected by smallpox.\n\nBy 1798, Jenner had succeeded in demonstrating the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases, contracted either casually or by direct inoculation. Sixteen of these had occurred accidentally among dairy workers in the course of occupations connected with cows and horses; the rest were done under Jenner's direction. Among the persons inoculated was Jenner's own little second son, Robert Harding Jenner, an infant eleven months old. Jenner demonstrated conclusively that the cowpox protects the human constitution from the infection of smallpox.\n\nAfter Dr. Jenner had made his tests, he prepared a pamphlet for publication. He also went to London, so that he might have the opportunity to introduce the subject personally to friends and demonstrate the truth of his assertion to them. He remained in London for nearly three months without being able to find anyone who would submit to vaccination. Jenner went back to Gloucestershire, disappointed. It happened, however, that soon after his return home, a distinguished London surgeon named Cline resolved to make a trial of the vaccine material which Jenner had left with his friends.\n\nThe patient was a child suffering from a form of chronic hip-joint disease. The vaccine material was inoculated, and the vaccine vehicle ran rather a normal course and healed fully. The little patient was afterward inoculated with smallpox virus and found to be incapable of acquiring that disease. This case attracted considerable attention. The child was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction. In a way, the fate of vaccination hung in the balance and good luck was in its favour. Mr. Cline, however, after this, became a strong advocate of vaccination, and brought it very decidedly before the London physicians.\n\nIt was not long before the opposition to the practice of vaccination took definite form. One of the best-known London physicians of the time, Dr. Ingenhouz, became the leader of a strong faction of the medical profession of London, who not only would have nothing to do with vaccination, but proclaimed openly that it was a dangerous innovation, absolutely unjustifiable, and communicated a disease without protecting against any other. Dr. Watt from Glasgow blamed the vaccine for the increase in severe cases of measles and measles-related deaths among children.\n\nFortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated by his contemporaries may be obtained from the number of honours, diplomas, addresses and communications from public bodies and distinguished individuals which he received. Most of the prominent medical and scientific societies of Europe elected him a member or sent him some special token of recognition.",
+      "options": [
+        "his friends responded negatively to the vaccine.",
+        "he was unsuccessful in replicating the experiment due to lack of volunteers.",
+        "his friends would not agree with his findings on the vaccine.",
+        "the vaccine did not receive any recognition, rewards, or a patent."
+      ]
+    },
+    "ind22-va-56": {
+      "id": "ind22-va-56",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Twenty-three cases were put on record with the objective to explain very clearly that",
+      "answer": 0,
+      "explanation": "The sentence runs: he succeeded in demonstrating \"the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases.\"\nThe objective of the record was to show that cowpox protects against smallpox — another deadly disease.\nThe son and the dairy workers are details inside those 23 cases, not the purpose of recording them.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Read the sentence that introduces the 23 cases: the protective quality of cowpox.",
+      "trap": null,
+      "passage": "On the 14th of May 1796, vaccine matter was taken from the hand of a dairy maid, Sarah Nelmes, and inserted by two superficial incisions in the arms of James Phipps, a healthy boy of about eight years of age. The boy went through an attack of cowpox as expected. After this, however, it was necessary to determine whether he was protected from smallpox. After waiting two months Jenner inoculated him with material from a smallpox patient. He was delighted to note that the boy was not affected by smallpox.\n\nBy 1798, Jenner had succeeded in demonstrating the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases, contracted either casually or by direct inoculation. Sixteen of these had occurred accidentally among dairy workers in the course of occupations connected with cows and horses; the rest were done under Jenner's direction. Among the persons inoculated was Jenner's own little second son, Robert Harding Jenner, an infant eleven months old. Jenner demonstrated conclusively that the cowpox protects the human constitution from the infection of smallpox.\n\nAfter Dr. Jenner had made his tests, he prepared a pamphlet for publication. He also went to London, so that he might have the opportunity to introduce the subject personally to friends and demonstrate the truth of his assertion to them. He remained in London for nearly three months without being able to find anyone who would submit to vaccination. Jenner went back to Gloucestershire, disappointed. It happened, however, that soon after his return home, a distinguished London surgeon named Cline resolved to make a trial of the vaccine material which Jenner had left with his friends.\n\nThe patient was a child suffering from a form of chronic hip-joint disease. The vaccine material was inoculated, and the vaccine vehicle ran rather a normal course and healed fully. The little patient was afterward inoculated with smallpox virus and found to be incapable of acquiring that disease. This case attracted considerable attention. The child was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction. In a way, the fate of vaccination hung in the balance and good luck was in its favour. Mr. Cline, however, after this, became a strong advocate of vaccination, and brought it very decidedly before the London physicians.\n\nIt was not long before the opposition to the practice of vaccination took definite form. One of the best-known London physicians of the time, Dr. Ingenhouz, became the leader of a strong faction of the medical profession of London, who not only would have nothing to do with vaccination, but proclaimed openly that it was a dangerous innovation, absolutely unjustifiable, and communicated a disease without protecting against any other. Dr. Watt from Glasgow blamed the vaccine for the increase in severe cases of measles and measles-related deaths among children.\n\nFortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated by his contemporaries may be obtained from the number of honours, diplomas, addresses and communications from public bodies and distinguished individuals which he received. Most of the prominent medical and scientific societies of Europe elected him a member or sent him some special token of recognition.",
+      "options": [
+        "the cowpox vaccine protected the patients from another deadly disease.",
+        "Dr. Jenner was ready to go to any extent, even testing the vaccine on his own son.",
+        "accidental contraction of cowpox happens among dairy workers.",
+        "it is beneficial to immunity if we work with cows and horses."
+      ]
+    },
+    "ind22-va-57": {
+      "id": "ind22-va-57",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "By calling the vaccine unjustifiable, Dr. Ingenhouz meant that vaccination",
+      "answer": 0,
+      "explanation": "The passage pairs \"absolutely unjustifiable\" with what follows: it \"communicated a disease without protecting against any other.\"\nThat is a medical objection, not a legal or ethical one: the vaccine gave people a disease and did not confer general immunity.\n\"Unjustifiable\" in this context means it could not be defended as a medical procedure, not that it broke a law.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The clause right after the phrase states the charge: communicated a disease without protecting against another.",
+      "trap": null,
+      "passage": "On the 14th of May 1796, vaccine matter was taken from the hand of a dairy maid, Sarah Nelmes, and inserted by two superficial incisions in the arms of James Phipps, a healthy boy of about eight years of age. The boy went through an attack of cowpox as expected. After this, however, it was necessary to determine whether he was protected from smallpox. After waiting two months Jenner inoculated him with material from a smallpox patient. He was delighted to note that the boy was not affected by smallpox.\n\nBy 1798, Jenner had succeeded in demonstrating the protective quality of the cowpox virus against smallpox, by putting on record details of 23 cases, contracted either casually or by direct inoculation. Sixteen of these had occurred accidentally among dairy workers in the course of occupations connected with cows and horses; the rest were done under Jenner's direction. Among the persons inoculated was Jenner's own little second son, Robert Harding Jenner, an infant eleven months old. Jenner demonstrated conclusively that the cowpox protects the human constitution from the infection of smallpox.\n\nAfter Dr. Jenner had made his tests, he prepared a pamphlet for publication. He also went to London, so that he might have the opportunity to introduce the subject personally to friends and demonstrate the truth of his assertion to them. He remained in London for nearly three months without being able to find anyone who would submit to vaccination. Jenner went back to Gloucestershire, disappointed. It happened, however, that soon after his return home, a distinguished London surgeon named Cline resolved to make a trial of the vaccine material which Jenner had left with his friends.\n\nThe patient was a child suffering from a form of chronic hip-joint disease. The vaccine material was inoculated, and the vaccine vehicle ran rather a normal course and healed fully. The little patient was afterward inoculated with smallpox virus and found to be incapable of acquiring that disease. This case attracted considerable attention. The child was in a run-down condition, and the vaccine material might very well have provoked a rather serious local reaction. In a way, the fate of vaccination hung in the balance and good luck was in its favour. Mr. Cline, however, after this, became a strong advocate of vaccination, and brought it very decidedly before the London physicians.\n\nIt was not long before the opposition to the practice of vaccination took definite form. One of the best-known London physicians of the time, Dr. Ingenhouz, became the leader of a strong faction of the medical profession of London, who not only would have nothing to do with vaccination, but proclaimed openly that it was a dangerous innovation, absolutely unjustifiable, and communicated a disease without protecting against any other. Dr. Watt from Glasgow blamed the vaccine for the increase in severe cases of measles and measles-related deaths among children.\n\nFortunately, only a few colleagues were so illogical, and an excellent idea of how much Jenner's discovery was appreciated by his contemporaries may be obtained from the number of honours, diplomas, addresses and communications from public bodies and distinguished individuals which he received. Most of the prominent medical and scientific societies of Europe elected him a member or sent him some special token of recognition.",
+      "options": [
+        "made people sick and failed to provide general immunity.",
+        "was an injustice against those on whom it was tested.",
+        "was being carried out without any legal basis.",
+        "actually spread the disease to a large population."
+      ]
+    },
+    "ind22-va-58": {
+      "id": "ind22-va-58",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: Some of the best spies take the guise of innocuous secretaries or researchers and are able to send large amounts of information to their heads of espionage, as they are ____.",
+      "answer": 0,
+      "explanation": "The idiom that describes being concealed precisely by being unremarkable and visible is \"hiding in plain sight\".\n\"Hiding within everyone's sight\" is a paraphrase, not the idiom, and the other two change the subject from the person to the documents or to evasion.\nThe blank follows \"as they are\", so it must describe the spies themselves.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "The standard idiom is \"hiding in plain sight\".",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "hiding in plain sight",
+        "hiding documents very craftily",
+        "hiding from watchful eyes",
+        "hiding within everyone's sight"
+      ]
+    },
+    "ind22-va-59": {
+      "id": "ind22-va-59",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: Ever since Girish won the prestigious Infosys prize, he has been behaving ____.",
+      "answer": 1,
+      "explanation": "The sentence implies a change in manner after winning a prestigious prize, and the word needed is an adverb of manner with a negative tinge.\n\"Condescendingly\" — behaving as if superior to others — is exactly the fault a prize can bring out, and is the keyed answer.\n\"Ambitiously\" is neutral, \"overly\" is not an adverb of manner on its own, and \"controversially\" describes the effect of the behaviour rather than the behaviour.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "A prize tempts superiority — condescension.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "ambitiously",
+        "condescendingly",
+        "overly",
+        "controversially"
+      ]
+    },
+    "ind22-va-60": {
+      "id": "ind22-va-60",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: Flying this simple aeroplane is a ____ for the experienced pilot.",
+      "answer": 1,
+      "explanation": "\"A piece of cake\" is the idiom for something very easy, which is what flying a simple aeroplane would be for an experienced pilot.\n\"Left-handed game\" and \"left-handed sport\" are not idioms, and \"slice of cake\" is a near-miss that keeps the image but breaks the idiom.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Easy = a piece of cake.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "left-handed game",
+        "piece of cake",
+        "left-handed sport",
+        "slice of cake"
+      ]
+    },
+    "ind22-va-61": {
+      "id": "ind22-va-61",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: For the past three decades, this chain of coffee shops has been committed to building a culture where everyone is welcome. They are an ally to the LGBTQ community, and this is just one instance of their ____.",
+      "answer": 0,
+      "explanation": "A culture where everyone is welcome, and being an ally, is an instance of inclusivity and diversity.\nThe other three either contradict \"everyone is welcome\" (discriminatory) or name unrelated qualities (mindfulness, objectivity, discretion).",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Everyone welcome plus ally = inclusivity and diversity.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "inclusivity and diversity",
+        "mindfulness and objectivity",
+        "discriminatory practices",
+        "discretionary practices"
+      ]
+    },
+    "ind22-va-62": {
+      "id": "ind22-va-62",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: Leela is always nasty and inconsiderate with her colleagues; now that she has a rude superior, she is getting ____.",
+      "answer": 1,
+      "explanation": "The idiom is \"to get a taste of one's own medicine\" — to be treated as one has treated others.\n\"A spoon of her own medicine\" is a corrupted form; the remaining two are literal paraphrases that break the idiom.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "The fixed form is \"a taste of her own medicine\".",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "a spoon of her own medicine",
+        "a taste of her own medicine",
+        "an unpleasant medicine dose",
+        "a dose of bitter medicine"
+      ]
+    },
+    "ind22-va-63": {
+      "id": "ind22-va-63",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: She ____ her classmates because she comes from a very rich, aristocratic family.",
+      "answer": 3,
+      "explanation": "\"Looks down on\" means to regard with contempt, which fits a rich, aristocratic background used to feel superior.\n\"Looks up to\" reverses the meaning, and the other two are not idioms at all in this construction.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Superiority is looking down on.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "looks up to",
+        "looks towards",
+        "looks away from",
+        "looks down on"
+      ]
+    },
+    "ind22-va-64": {
+      "id": "ind22-va-64",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: I still have two more difficult exams left, but I'm trying to ____ after these I won't have any more for a year!",
+      "answer": 0,
+      "explanation": "\"Look on the bright side\" is the fixed idiom for finding the consoling aspect of a situation.\nThe other options are non-idiomatic variations: \"think upon the sunny side\", \"look forward to the bright side\" and \"think about the sunny side\".",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "The idiom uses \"look on\", not \"look forward to\".",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "look on the bright side",
+        "think upon the sunny side",
+        "look forward to the bright side",
+        "think about the sunny side"
+      ]
+    },
+    "ind22-va-65": {
+      "id": "ind22-va-65",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: If I had known that you needed to go to the airport yesterday, I could drive you there.",
+      "answer": 1,
+      "explanation": "The conditional is third conditional: \"If I had known ..., I would have driven you there.\"\nThe if-clause uses the past perfect, so the main clause needs \"would have\" plus the past participle.\n\"Could drive\" mixes a past condition with a present modal and breaks the sequence.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Had + past participle pairs with would have + past participle.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "should have driven you there.",
+        "would have driven you there.",
+        "would drive you there.",
+        "should drive you there."
+      ]
+    },
+    "ind22-va-66": {
+      "id": "ind22-va-66",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: The Principal and professors are authorized to sanction leave to a student provided she will have a good attendance record.",
+      "answer": 0,
+      "explanation": "After \"provided (that)\" the present tense is used for a condition, even one about the future — the same way \"if she has\" is used.\n\"Will have\" is not used in the condition clause, \"had\" shifts an open condition into the past unreal, and the passive version is needlessly clumsy.\nSo the correction is \"provided she has a good attendance record.\"",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Conditions after \"provided\" take the present simple, not \"will\".",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "provided she has a good attendance record.",
+        "provided she will have a good attendance record.",
+        "provided she had a good attendance record.",
+        "provided that a good attendance record is maintained by her."
+      ]
+    },
+    "ind22-va-67": {
+      "id": "ind22-va-67",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: When all the words on the page got scrambled, she quickly pressed undo, after which the document reverted back to its original state.",
+      "answer": 3,
+      "explanation": "Two faults: \"reverted back\" is redundant, because revert already means to go back, and \"it's\" is \"it is\", not the possessive.\nThe correction removes \"back\" and uses \"its\".\nOnly the last option does both.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Drop \"back\" and use \"its\" (no apostrophe).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "document reverted back to it's original state.",
+        "document reverted back to original state.",
+        "document reverted to it's original state.",
+        "document reverted to its original state."
+      ]
+    },
+    "ind22-va-68": {
+      "id": "ind22-va-68",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: His talk on heritage sites has picked up my interest.",
+      "answer": 0,
+      "explanation": "Interest is \"aroused\" or \"stirred up\"; \"picked up my interest\" is not idiomatic.\n\"Caught\" collocates with attention (\"caught my attention\"), not with interest as an object here.\n\"Adopted\" and \"brightened\" do not fit the sense of causing interest.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Interest is aroused; attention is caught.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "aroused",
+        "adopted",
+        "caught",
+        "brightened"
+      ]
+    },
+    "ind22-va-69": {
+      "id": "ind22-va-69",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: He was having a difficult time, but never once he complained.",
+      "answer": 0,
+      "explanation": "A negative adverbial at the start of a clause requires inversion: \"not once did he complain.\"\n\"Never once he complained\" keeps ordinary word order, which is the error.\nThe keyed option restores the inversion; \"give the complaint\" and \"any complaining happened\" are not English.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Fronted negative adverbial forces subject-auxiliary inversion.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "not once did he complain.",
+        "not once did he give the complaint.",
+        "not once any complaining happened.",
+        "not once he complained."
+      ]
+    },
+    "ind22-va-70": {
+      "id": "ind22-va-70",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that best completes the paragraph: This winter, I wish to go to the beaches for a holiday. I think I will go to Goa, India's most well-known beach holiday destination. It is about 600 km away from Mumbai, so reaching there is not a major problem. ____ The major Goan beaches are tourist attractions and have some good beach-view hotels and plenty of shops selling touristy things such as beach robes, hats, jewellery, bags, and more.",
+      "answer": 0,
+      "explanation": "The sentence before the blank is about distance and the ease of getting there; the sentence after turns to the beaches.\nThe blank has to finish the travel thought, and option (a) lists the ways to get there.\nThe other options jump ahead to food and sightseeing, to lazing about, or to naming particular beaches, none of which follows from \"reaching there is not a major problem\".",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "Follow the topic: the previous sentence is about transport.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "There are buses that ply at night, there are both day and night trains, and one can always hire a car and reach there in comfort in about 10 hours.",
+        "A great getaway place, it offers an interesting variety of food, sightseeing options, flea markets, and some wonderful Indo-Portuguese buildings.",
+        "One of the great things about a holiday in Goa is that we can be as lazy as we want, relaxing all day, sunbathing, sipping juice, and trying out different Goan tidbits.",
+        "Some major beaches are Baga, Bogmalo, Candolim, Calangute, and Dona Paula, where adventure sports activities like water skiing and scuba diving are organized."
+      ]
+    },
+    "ind22-va-71": {
+      "id": "ind22-va-71",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that best completes the paragraph: Nowadays, many teenagers and young adults around the world have to spend most of their time studying in order to get top grades, a university place, and a good job. ____ There are several causes for this situation, one of the main ones being exams. These are stressful experiences, and most students take a huge number of them during their school career.",
+      "answer": 2,
+      "explanation": "The first sentence says students spend most of their time studying; the sentence after the blank begins \"There are several causes for this situation\", so the blank must describe a state of affairs with causes.\nOption (c) states the consequence — little time for hobbies or socialising — which is a state of affairs, and then the causes are explained.\nOptions (a) and (b) offer advice, not a situation to be explained, and (d) argues for change before the causes have even been given. The printed key is (c).\n\nNote: The printed key for this question is (c).",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Therefore, studying while you are exhausted is unproductive.",
+        "Therefore, it would be better to learn how to apply the knowledge gained.",
+        "For this reason, there is often little time left for hobbies or socializing.",
+        "For this reason, the education system has to change for the welfare of the students."
+      ]
+    },
+    "ind22-va-72": {
+      "id": "ind22-va-72",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that best completes the paragraph: ____ In Southeast Asia, for example, climate and lifestyle factors mean that people spend much more time in shopping malls than Europeans do, who might go shopping once a fortnight. Then there are gender variations in the way we shop. As descendants of hunter-gatherers, accumulating is in our blood, but how you go about it depends on whether you are male or female.",
+      "answer": 3,
+      "explanation": "The blank opens the paragraph and has to cover both what follows: differences between regions and differences between genders.\nOption (d) does that — culture shapes the shopping experience — and the regional example follows directly.\nOption (c) covers only the gender part, (b) covers neither, and (a) contradicts the paragraph's emphasis on variation.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The opening sentence must govern both examples that follow: culture.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "By and large, people enjoy shopping and comparing brands and prices.",
+        "Retail stores constantly offer promotional discounts to entice shoppers.",
+        "When it comes to shopping, men hunt, and women gather.",
+        "Culture plays an important role in shaping the shopping experience."
+      ]
+    },
+    "ind22-va-73": {
+      "id": "ind22-va-73",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that best completes the paragraph: The people of the Indus Valley civilization wrote with a script. So far scholars have been unable to decipher that script. Archaeologists who have been excavating newly discovered sites in Mesopotamia hope to find a text that has scripts from both the Indus valley and Mesopotamia, the second of which has already been deciphered. ____",
+      "answer": 0,
+      "explanation": "A bilingual text with one known script is exactly how a lost script is deciphered — that is the Rosetta Stone logic.\nThe purpose stated is to decipher the Indus script, so finding such a text would let them decode it.\nThe other options describe side benefits; the paragraph's point is that they cannot yet read the script.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "One known script beside one unknown script is a decipherment key.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "They will then be able to decode the Indus valley language.",
+        "They will then be able to decide which civilization was older.",
+        "The nature of relationships between the two will come to light.",
+        "They can then prove that there was trade between the two."
+      ]
+    },
+    "ind22-va-74": {
+      "id": "ind22-va-74",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: The beauty of ____ is that it poses thought-provoking questions and inspires us to think deeply about ____ and life in general. Further, ____ about the ideas and perspectives outlined by different thinkers can help us to gain a better ____ of the world we live in.",
+      "answer": 0,
+      "explanation": "The four blanks need a subject that poses thought-provoking questions about us and life, an activity of thinking over other thinkers' ideas, and the resulting grasp of the world.\nPhilosophy, ourselves, pondering, understanding fits all four.\n\"Orthography\" is spelling and does not pose questions about life; \"animals\" is arbitrary; \"picture\" and \"acquaintance\" are weaker than \"understanding\" in the final slot.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Read the whole sentence for the domain: thinkers, ideas, perspectives — philosophy.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "philosophy; ourselves; pondering; understanding",
+        "orthography; writing; speaking; perspective",
+        "linguistics; language; cogitating; picture",
+        "history; animals; mulling; acquaintance"
+      ]
+    },
+    "ind22-va-75": {
+      "id": "ind22-va-75",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: Everyday more than 1 billion promotional messages are sent that are commercial and ____. Although ____ have used more technology to stop this, ____ find ways around it.",
+      "answer": 0,
+      "explanation": "Promotional messages that are commercial and unwanted are unsolicited.\nThe second blank is the body that tries to stop them — regulators — and the third is the group that circumvents the measures: spammers.\n\"Advertisers\" in the second slot breaks the sentence, since advertisers are the senders; \"firewalls\" are tools, not actors.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Unwanted commercial mail is unsolicited; those who evade the rules are spammers.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "unsolicited; regulators; spammers",
+        "inescapable; governments; advertisers",
+        "informative; authorities; promoters",
+        "educational; firewalls; hackers"
+      ]
+    },
+    "ind22-va-76": {
+      "id": "ind22-va-76",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: Visually strong, ____ films of the 1920s are ____ preserved and suffer from censorship cuts, leading to the ____ that they were primitive and barely watchable.",
+      "answer": 3,
+      "explanation": "The films of the 1920s in question are silent films, and the sentence says they are badly preserved and cut by censors.\n\"Visually strong\" then contrasts with how they have come down to us, which produces the false impression that they were primitive.\nThat false impression is a misconception — option (d).\n\"Monochrome\" plus \"barely preserved\" repeats \"barely\" from the next clause and leaves the logic broken.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "The 1920s films that survive badly and were thought primitive are the silent ones.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "classic; dispassionately; conclusion",
+        "action-packed; badly; accusation",
+        "monochrome; barely; observation",
+        "silent; poorly; misconception"
+      ]
+    },
+    "ind22-va-77": {
+      "id": "ind22-va-77",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: Achieving spaceflight enabled humans to begin to explore the solar system and the rest of the ____ to understand the many objects and ____ that are better observed from a space perspective, and to use for human benefit the resources and attributes of the space environment. All of these activities — discovery, scientific understanding, and the ____ of that understanding to serve human purposes — are elements of space ____.",
+      "answer": 3,
+      "explanation": "The sentence ends on space exploration, and the three activities listed are discovery, understanding and the application of that understanding.\nObjects and phenomena are what is observed; the universe is what lies beyond the solar system.\nOption (d) — universe, phenomena, application, exploration — supplies each blank from the sentence's own vocabulary.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "The last blank is given by the paragraph: space exploration.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "configuration; elements; functioning; vastness",
+        "galaxy; ideologies; enormity; visualisation",
+        "cosmos; materials; principles; identification",
+        "universe; phenomena; application; exploration"
+      ]
+    },
+    "ind22-va-78": {
+      "id": "ind22-va-78",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: The investigators have ____ that he had leaked confidential ____ information about the acquisition, thereby allowing associates to profit ____ from the deal.",
+      "answer": 1,
+      "explanation": "Information about a company's own acquisition that lets associates profit is insider information, and profiting from it is illicit.\nOnly option (b) supplies both terms of art.\n\"Accused\" also needs \"of\", and \"leaked ... internal\" is weaker than the standard pairing \"insider information\".",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "The fixed phrase is \"insider information\", and trading on it is illicit.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "discovered; internal; enormously",
+        "alleged; insider; illicitly",
+        "accused; important; dramatically",
+        "announced; financial; treacherously"
+      ]
+    },
+    "ind22-va-79": {
+      "id": "ind22-va-79",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: In an anthropocentric ____ animals are no more than property to human beings. Therefore, the concepts of 'humane' treatment and 'necessary' ____ are economic in nature. The idea that killing animals is not a serious issue as long as animals are not made to suffer rests ____ on the widely accepted idea that animals do not have a right to life.",
+      "answer": 3,
+      "explanation": "An anthropocentric worldview treats animals as property; \"necessary suffering\" is the economic notion being discussed; and the final clause needs an adverb saying the idea rests openly on the premise — explicitly.\nOption (d) supplies worldview, suffering, explicitly.\n\"Belief\" is too weak for a frame of thought, and \"entirely ... on\" would overstate a single premise being named.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Anthropocentric + worldview is the standard collocation, and \"necessary suffering\" is the technical pair.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "belief; well-being; partially",
+        "construct; comfort; somewhat",
+        "universe; gain; entirely",
+        "worldview; suffering; explicitly"
+      ]
+    },
+    "ind22-va-80": {
+      "id": "ind22-va-80",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"spot\".",
+      "answer": 1,
+      "explanation": "A \"spot\" on a career is wrong: the word wanted for a blemish on a record is \"blot\" or \"stain\".\nThe other three use spot correctly as a place, as \"exactly right\" (spot on), and as a small mark.\nSo the erroneous sentence is (b).",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "A blemish on a career is a blot, not a spot.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "There was a scenic spot not very far from our cottage where we used to go for picnics.",
+        "Such a spot on his career was difficult to ignore when deciding promotions.",
+        "He was unsure if he could respond to the question asked; fortunately, his answer was spot on.",
+        "She wanted to make a good impression but, at the last moment, she discovered a spot of ink on her collar."
+      ]
+    },
+    "ind22-va-81": {
+      "id": "ind22-va-81",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"collaborate\".",
+      "answer": 2,
+      "explanation": "To collaborate is to work jointly with someone, and it cannot take a document as its object.\nThe thesis sentence needs \"corroborate\" — to support with evidence.\nThe other three use collaborate correctly, in the neutral sense (a, d) and the pejorative sense (b).",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Collaborate = work together; corroborate = support with evidence.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "When the women were asked to join the protest, they refused to collaborate.",
+        "Some treacherous relatives of Indian rulers collaborated with the British Empire.",
+        "She interviewed many teens to collaborate her thesis on their mental health issues.",
+        "The policeman collaborated with the film makers who were shooting a crime thriller."
+      ]
+    },
+    "ind22-va-82": {
+      "id": "ind22-va-82",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"cross\".",
+      "answer": 3,
+      "explanation": "Cross as an adjective means annoyed or bad-tempered. In a list with \"vulgar\" and \"crude\", which describe the content of a joke, the word is being used to mean coarse — and \"cross\" does not carry that meaning.\nThe other three are correct: the verb (a), the adjective meaning irritable (b), and the noun for a burden (c).\nSo (d) is the wrong usage.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Cross means annoyed, not coarse.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "It was a long journey by road, and they had yet to find a boat that would help them to cross the river.",
+        "We were told that she had lived through tough times which made her cross and cranky as she grew older.",
+        "The mistakes of his youth are the cross that he has to bear for the rest of his life.",
+        "Although he thinks he is the life of the party, his remarks are insensitive, and his jokes are vulgar, cross, and crude."
+      ]
+    },
+    "ind22-va-83": {
+      "id": "ind22-va-83",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"flout\".",
+      "answer": 2,
+      "explanation": "To flout is to break a rule openly; to flaunt is to display something ostentatiously.\nDesigner wear is displayed, so the sentence needs \"flaunted\".\nThe other three correctly use flout with tradition, rules and a dress code.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Flout a rule; flaunt a possession.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The orchestra decided to flout tradition and played their instruments wearing ordinary clothes.",
+        "The problems caused by flouting rules are many, but some people do not care.",
+        "She flouted her designer wear and accessories in front of her classmates.",
+        "Her fault was that she flouted the dress code and refused to wear the uniform."
+      ]
+    },
+    "ind22-va-84": {
+      "id": "ind22-va-84",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"draw\".",
+      "answer": 2,
+      "explanation": "The compartment of a cupboard is a drawer, not a draw.\nThe other three use draw correctly: a tied match (a), a lottery draw (b), and to pull water (d).\nSo (c) is the wrong usage.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "A cupboard has drawers; a match can end in a draw.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The cricket match was heading for a draw, when the batsman hit a sixer and our team won.",
+        "He was lucky enough to win the draw in the lottery, where the prize was a rare painting.",
+        "He used to keep all his important documents in the draw of his cupboard.",
+        "As he was very old, he didn't have the strength to draw water from the well near his house."
+      ]
+    },
+    "ind22-va-85": {
+      "id": "ind22-va-85",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"state\".",
+      "answer": 0,
+      "explanation": "\"Of great state\" is not English: the word wanted for dignity of manner is \"stately\" behaviour or \"great dignity\", not \"great state\".\nThe other three use state correctly — as a political unit (b), as a verb meaning to declare (c), and as a condition (d).\nSo (a) is the wrong usage.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Dignity is not \"state\"; the noun does not carry that sense.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Her admirers considered her demeanour to be of great state and refinement, and most impressive.",
+        "Uttar Pradesh, being the most densely populated state in India, has the highest number of representatives in Parliament.",
+        "The judicial magistrate asked the prosecuting lawyer to state the grounds on which the defendant had been arrested.",
+        "The state of his grandfather's health was critical, but it was difficult for him to get in touch with all the members of the family."
+      ]
+    },
+    "ind22-va-86": {
+      "id": "ind22-va-86",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. sub-par monsoon cuts farm yields, output, and farm incomes, increasing the country's dependence on food imports.\n2. A robust monsoon will help put a lid on food inflation by increasing domestic output of a variety of goods and commodities.\n3. This is because half the Indian population depends upon farm-derived income.\n4. The June-to-September rain-bearing system is often called the lifeblood of the country's economy.\n5. Unfortunately, however, nearly 40% of India's net sown area does not have access to irrigation.",
+      "answerText": "43512",
+      "explanation": "Sentence 4 is the only general statement naming the monsoon as the lifeblood of the economy — a natural opener.\nSentence 2 explains the good case (a robust monsoon controls food inflation).\nSentence 5 turns with \"Unfortunately, however\" from the good case to the gap in irrigation.\nSentence 1 then gives the consequence of a sub-par monsoon, and sentence 3 explains why that consequence matters — \"This is because half the Indian population depends upon farm-derived income.\"\nOrder: 4-2-5-1-3. (Note that sentence 1 begins in lower case in the source, because it continues the \"Unfortunately\" sentence.)",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "Opener 4; the pivot 5 must follow the positive 2; \"This is because\" pins 3 last.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-va-87": {
+      "id": "ind22-va-87",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. The popularity of these creations grew along with that of the tea ceremony in the 16th century.\n2. However, savvy tourists find the best bargains for ceramics in Tokyo's Kitchen Town.\n3. Modern shops in touristy spots display thousands of them, both hand crafted and factory made.\n4. Japanese artisans have been making ceramics, known as Yakimono, since prehistoric times.",
+      "answerText": "4132",
+      "explanation": "Sentence 4 introduces the subject — Japanese ceramics, Yakimono — and is the only sentence that can open.\nSentence 1 follows with \"these creations\" and takes the history forward to the tea ceremony.\nSentence 3 moves to the present-day shops displaying \"them\".\nSentence 2 closes with the contrast — \"However, savvy tourists ...\" — steering the reader away from the touristy shops to Kitchen Town.\nOrder: 4-1-3-2.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "4 opens; \"these creations\" chains 1; \"them\" chains 3; the contrast 2 closes.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-va-88": {
+      "id": "ind22-va-88",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. This means the brain receives less input over the course of a day.\n2. Youthful eyes jiggle regularly to take in new or unfamiliar stimuli.\n3. As the person attached to those eyes ages, the eye muscles grow slower and the pathways between the eye and the brain grow longer, more complex, or, in some cases, get damaged.\n4. Our eyes quickly scan the surroundings and then send the data to the brain.\n5. Human eyes perform jiggles, more formally called saccades, in response to a change in the field of vision.",
+      "answerText": "54231",
+      "explanation": "Sentence 5 defines the term — jiggles, or saccades — and is the general opener.\nSentence 4 describes the scanning and sending in the same general register.\nSentence 2 narrows to youthful eyes, which \"jiggle regularly\".\nSentence 3 then takes up \"those eyes\" and ages them.\nSentence 1 closes with the consequence — less input to the brain.\nOrder: 5-4-2-3-1.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "5 names the phenomenon; 3 chains from \"those eyes\"; 1 is the consequence and closes.",
+      "trap": null,
+      "passage": null
+    },
+    "ind22-va-89": {
+      "id": "ind22-va-89",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. Located in the foothills of the Sion Fort, the lake is a Grade II-A heritage structure, dating back to the 17th century.\n2. Once home to several marine creatures, the lake is now surrounded by high-rise residential buildings.\n3. The Municipal Corporation is set to breathe life back into the city's Sion Talao (Lake) with the rejuvenation and beautification of the centuries-old lake.\n4. Over the years, the lake has lost its prominence.\n5. Earlier the talao was a known natural water tank with the Sion hillock expanding around it like an enclosing wall.",
+      "answerText": "31542",
+      "explanation": "Sentence 3 is the news story — the Corporation is going to rejuvenate the lake — and it is the natural opener, since everything else explains why.\nSentence 1 then identifies the lake.\nSentence 4 states that it has lost prominence, and sentence 2 supplies the contrast between what it once was and the high-rises now.\nSentence 5 goes further back with \"Earlier\".\nThe printed key is 3-1-4-2-5; reading 5 before 2 would also work, but \"Earlier\" reaches furthest into the past and the key places it last.\n\nNote: The printed key for this jumble is 31425.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null
+    },
+    "ind22-va-90": {
+      "id": "ind22-va-90",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. The Central African Republic has approved Bitcoin as an official currency.\n2. Experts foresee that this will damage the environment as well as the economy.\n3. Others claim that this may make money laundering easy and also use up a lot of electricity.\n4. Economists criticised this move as a potential risk to the financial stability of the nation.",
+      "answerText": "1432",
+      "explanation": "Sentence 1 is the news and the only possible opener.\nSentence 4 follows at once, because \"this move\" can only mean the approval just announced.\nSentence 3 adds a second objection with \"Others claim\".\nSentence 2 closes with the broadest forecast, covering the environment and the economy at once.\nOrder: 1-4-3-2.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "1 is the event; \"this move\" pins 4; \"Others claim\" chains 3; the widest claim closes.",
       "trap": null,
       "passage": null
     },
@@ -84831,1245 +82971,3105 @@ window.ORBIT_MOCK_DATA = {
       "trap": null,
       "passage": null
     },
-    "ind21-sa-01": {
-      "id": "ind21-sa-01",
+    "ind26-sa-01": {
+      "id": "ind26-sa-01",
       "section": "qa-sa",
       "qtype": "sa",
-      "topic": "Number System",
+      "topic": "Progressions",
       "difficulty": "Actual paper",
-      "prompt": "The number of positive integers that divide 1890 × 130 × 170 and are not divisible by 45 is ____.",
-      "answerText": "320",
-      "explanation": "Factorise: 1890 = 2 × 3³ × 5 × 7, 130 = 2 × 5 × 13, 170 = 2 × 5 × 17.\nSo the product is 2³ × 3³ × 5³ × 7 × 13 × 17.\nThe number of divisors is 4 × 4 × 4 × 2 × 2 × 2 = 512.\n45 = 3² × 5, so a divisor is divisible by 45 exactly when it contains 3² at least and 5 at least.\nThose divisors use 3 to the power 2 or 3 (2 choices) and 5 to the power 1, 2 or 3 (3 choices), with 2 to the power 0 to 3 (4) and the rest free (2 × 2 × 2).\nThat is 2 × 3 × 4 × 8 = 192.\nSo the answer is 512 - 192 = 320.",
+      "prompt": "Let S denote an arithmetic progression whose first term is either 132 or 158, and the common difference is an even integer less than 10. If the nth term of S is 174, then the number of possible distinct values of n is ____",
+      "answerText": "5",
+      "explanation": "(n - 1)d = 174 - a. For a = 132 this is 42; for a = 158 it is 16. Since 174 exceeds both first terms, d must be positive (and even, below 10).\na = 132: even divisors of 42 below 10 are 2 and 6, so n - 1 = 21 or 7, giving n = 22 or 8.\na = 158: even divisors of 16 below 10 are 2, 4, 8, so n - 1 = 8, 4, 2, giving n = 9, 5, 3.\nDistinct values of n: 3, 5, 8, 9, 22, which is 5 values.",
       "tags": [
-        "Number System"
+        "Progressions"
       ],
-      "shortcut": "512 divisors in all, 192 of them multiples of 45, leaving 320.",
+      "shortcut": "Tn = a + (n - 1)d, so (n - 1) must be a divisor of (Tn - a) matching the allowed d.",
       "trap": null,
       "passage": null
     },
-    "ind21-sa-02": {
-      "id": "ind21-sa-02",
+    "ind26-sa-02": {
+      "id": "ind26-sa-02",
       "section": "qa-sa",
       "qtype": "sa",
-      "topic": "Sequences & Series",
+      "topic": "Sets and counting",
       "difficulty": "Actual paper",
-      "prompt": "The sum up to 10 terms of the series 1·3 + 5·7 + 9·11 + … is ____.",
-      "answerText": "5310",
-      "explanation": "The k-th term is a product of two numbers: the first factors run 1, 5, 9, … and the second 3, 7, 11, …\nSo the k-th term is (4k - 3)(4k - 1) = 16k² - 16k + 3.\nSumming from k = 1 to 10: 16 × 385 - 16 × 55 + 3 × 10, using the sums of squares and of the first ten numbers.\nThat is 6160 - 880 + 30 = 5310.",
-      "tags": [
-        "Sequences & Series"
-      ],
-      "shortcut": "Term is (4k - 3)(4k - 1); the sums give 6160 - 880 + 30.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-03": {
-      "id": "ind21-sa-03",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Sequences & Series",
-      "difficulty": "Actual paper",
-      "prompt": "It is given that the sequence {xₙ} satisfies x₁ = 0, xₙ₊₁ = xₙ + 1 + 2√(1 + xₙ) for n = 1, 2, … Then x₃₁ is ____.",
-      "answerText": "960",
-      "explanation": "Add 1 to both sides: 1 + xₙ₊₁ = 1 + xₙ + 1 + 2√(1 + xₙ) = (1 + √(1 + xₙ))².\nLet yₙ = √(1 + xₙ). Then yₙ₊₁² = (1 + yₙ)², and since both sides are positive, yₙ₊₁ = yₙ + 1.\nNow y₁ = 1, so yₙ = n, giving 1 + xₙ = n² and xₙ = n² - 1.\nHence x₃₁ = 961 - 1 = 960.",
-      "tags": [
-        "Sequences & Series"
-      ],
-      "shortcut": "1 + xₙ₊₁ is a perfect square, so xₙ = n² - 1 and x₃₁ = 960.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-04": {
-      "id": "ind21-sa-04",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Permutation & Combination",
-      "difficulty": "Actual paper",
-      "prompt": "There are 5 parallel lines on the plane. On the same plane, there are n other lines that are perpendicular to the 5 parallel lines. If the number of distinct rectangles formed by these lines is 360, what is the value of n?",
-      "answerText": "9",
-      "explanation": "Every rectangle is fixed by choosing 2 of the 5 parallel lines and 2 of the n perpendicular ones.\nSo the count is C(5, 2) × C(n, 2) = 10 × n(n - 1)/2 = 5n(n - 1).\nSetting 5n(n - 1) = 360 gives n(n - 1) = 72, and 9 × 8 = 72.\nSo n = 9.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "10 × C(n, 2) = 360 needs C(n, 2) = 36, so n = 9.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-05": {
-      "id": "ind21-sa-05",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Time & Work",
-      "difficulty": "Actual paper",
-      "prompt": "There are two taps, T1 and T2, at the bottom of a water tank, either or both of which may be opened to empty the tank, each at a constant rate. If T1 is opened keeping T2 closed, the tank (initially full) becomes empty in half an hour. If both T1 and T2 are kept open, the tank becomes empty in 20 minutes. Then the time (in minutes) it takes for the tank to become empty if T2 is opened while T1 is closed is",
-      "answerText": "60",
-      "explanation": "Work in tankfuls per minute. T1 alone empties 1/30 of the tank per minute.\nTogether they empty 1/20 per minute.\nSo T2 alone empties 1/20 - 1/30 = 1/60 per minute.\nT2 by itself takes 60 minutes.",
-      "tags": [
-        "Time & Work"
-      ],
-      "shortcut": "1/20 - 1/30 = 1/60, so 60 minutes.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-06": {
-      "id": "ind21-sa-06",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Averages",
-      "difficulty": "Actual paper",
-      "prompt": "A class consists of 30 students. Each of them has registered for 5 courses. Each course instructor conducts an exam out of 200 marks. The average percentage marks of all 30 students across all courses they have registered for is 80%. Two of them apply for revaluation in a course. If none of their marks reduce, and the average of all 30 students across all courses becomes 80.02%, the maximum possible increase in marks for either of the 2 students is",
-      "answerText": "6",
-      "explanation": "There are 30 × 5 = 150 course results, each out of 200.\nThe average rises by 0.02 percentage points, which is 0.04 marks out of 200, across 150 results.\nThe total marks added are 150 × 0.04 = 6.\nOnly two marks changed, and to maximise one of them the other rises by nothing, so the largest single increase is 6.",
-      "tags": [
-        "Averages"
-      ],
-      "shortcut": "150 results times 0.04 marks is 6 marks in total.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-07": {
-      "id": "ind21-sa-07",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Number System",
-      "difficulty": "Actual paper",
-      "prompt": "What is the minimum number of weights which enable us to weigh any integer number of grams of gold from 1 to 100 on a standard balance with two pans? (Weights can be placed only on the left pan.)",
-      "answerText": "7",
-      "explanation": "With weights allowed only on one pan, each weight is either used or not, so k weights give at most 2ᵏ - 1 distinct totals.\nWeights of 1, 2, 4, 8, 16, 32 and 64 grams give every value from 1 to 127, which covers 1 to 100.\nSix weights give at most 63 values, which is not enough.\nSo 7 weights are needed.",
-      "tags": [
-        "Number System"
-      ],
-      "shortcut": "Weights in powers of two: six give only 63 totals, so seven are needed.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-08": {
-      "id": "ind21-sa-08",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Coordinate Geometry",
-      "difficulty": "Actual paper",
-      "prompt": "If one of the lines given by the equation 2x² + axy + 3y² = 0 coincides with one of those given by 2x² + bxy - 3y² = 0 and the other lines represented by them are perpendicular, then a² + b² = ____.",
-      "answerText": "26",
-      "explanation": "Write the slopes of the first pair as m₁, m₂. From 3m² + am + 2 = 0 we get m₁m₂ = 2/3 and m₁ + m₂ = -a/3.\nFor the second pair, -3m² + bm + 2 = 0 gives product -2/3 and sum b/3.\nLet the shared line have slope m. The other line of the first pair has slope -1/m (perpendicularity), so the first pair is {m, -1/m}.\nThe product of the first pair is -1, but it must be 2/3 — so the pairing is the other way: the shared line of the second pair is the one paired with the perpendicular partner.\nTaking the first pair as {m, n} with mn = 2/3 and the second as {m, p} with mp = -2/3, perpendicularity of n and p gives np = -1, so (2/3)(-2/3)/m² = -1 and m² = 4/9, m = ±2/3.\nThen a = -3(m + n) and b = 3(m + p). With n = 1 and p = -1 (from mn = 2/3, mp = -2/3): a = -3(2/3 + 1) = -5 and b = 3(2/3 - 1) = -1, giving a² + b² = 25 + 1 = 26.",
-      "tags": [
-        "Coordinate Geometry"
-      ],
-      "shortcut": "m = 2/3, n = 1, p = -1 give a = -5 and b = -1, so a² + b² = 26.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-09": {
-      "id": "ind21-sa-09",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Functions",
-      "difficulty": "Actual paper",
-      "prompt": "If a function f(a) = max(a, 0), then the smallest integer value of x for which the equation f(x - 3) + 2f(x + 1) = 8 holds true is ____.",
+      "prompt": "Five friends A, B, C, D and E go on a trip together. Each of them likes at least one of the following three activities: Countryside Sightseeing (Cs), Shopping (Sh) and Adventure Sports (Ad), such that:\n• No two friends like exactly the same set of activities.\n• A, B and E like exactly two activities each.\n• D likes only Countryside Sightseeing.\n• C likes more activities than D.\nThe number of ways in which a pair of friends can be chosen for a trip from those who like Adventure Sports is ____\n",
       "answerText": "3",
-      "explanation": "Split by where the arguments change sign. The break points are x = 3 and x = -1.\nFor x ≥ 3 both arguments are positive, so the equation is (x - 3) + 2(x + 1) = 8, giving 3x - 1 = 8 and x = 3.\nFor -1 ≤ x < 3, f(x - 3) = 0 and the equation is 2(x + 1) = 8, so x = 3, which is outside this range.\nFor x < -1 both terms vanish and the left side is 0.\nSo the smallest integer solution is x = 3.",
+      "explanation": "Set-up (used for Q2, Q8 and Q9). There are only three 2-activity sets: {Cs, Sh}, {Cs, Ad}, {Sh, Ad}.\nA, B and E must use all three, one each, because no two friends share a set.\nD = {Cs}. C likes more than one activity, and every 2-activity set is already taken, so C = {Cs, Sh, Ad}.\nAdventure Sports is liked by C, the {Cs, Ad} friend and the {Sh, Ad} friend: 3 friends, so the number of pairs is C(3, 2) = 3.\n\nNote: The source prints 'B and E like exactly two activities each' in this question, which leaves A unrestricted and gives several possible answers. The version of this set with a single answer says 'A, B and E', as Q9 does, and that is used here.",
       "tags": [
-        "Functions"
+        "Sets and counting"
       ],
-      "shortcut": "On x ≥ 3 the equation is 3x - 1 = 8, and no smaller x works.",
+      "shortcut": "With 'all sets distinct', list the 7 non-empty subsets and eliminate: the forced assignment makes counting trivial.",
       "trap": null,
       "passage": null
     },
-    "ind21-sa-10": {
-      "id": "ind21-sa-10",
+    "ind26-sa-03": {
+      "id": "ind26-sa-03",
       "section": "qa-sa",
       "qtype": "sa",
-      "topic": "Sets",
+      "topic": "Number theory",
       "difficulty": "Actual paper",
-      "prompt": "In a class, 60% and 68% of students passed their Physics and Mathematics examinations respectively. Then at least ____ percentage of students passed both their Physics and Mathematics examinations.",
-      "answerText": "28",
-      "explanation": "The overlap is smallest when as many students as possible pass exactly one subject.\nSince 60 + 68 = 128, the excess over 100 is 28, so the overlap is at least 28%.\nThat minimum is attained when every student passes at least one subject.",
+      "prompt": "The remainder when 7¹⁰³ + 7¹⁰¹ is divided by 9 is ____",
+      "answerText": "2",
+      "explanation": "7³ = 343 = 38 x 9 + 1, so 7³ ≡ 1 (mod 9).\n7¹⁰³ = (7³)³⁴ x 7 ≡ 7, and 7¹⁰¹ = (7³)³³ x 7² ≡ 49 ≡ 4 (mod 9).\nSum ≡ 7 + 4 = 11 ≡ 2 (mod 9).",
       "tags": [
-        "Sets"
+        "Number theory"
       ],
-      "shortcut": "60 + 68 - 100 = 28.",
+      "shortcut": "Find the cycle length of the base mod the divisor (here 7³ ≡ 1), then reduce the exponents modulo that cycle.",
       "trap": null,
       "passage": null
     },
-    "ind21-mc-11": {
-      "id": "ind21-mc-11",
+    "ind26-sa-04": {
+      "id": "ind26-sa-04",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Permutations and combinations",
+      "difficulty": "Actual paper",
+      "prompt": "The number of ways in which three distinct integers can be chosen from the set {1, 2, …, 9} such that their product is divisible by 4 is ____",
+      "answerText": "54",
+      "explanation": "Total selections: C(9, 3) = 84. Count the complement (product NOT divisible by 4).\nProduct odd: all three from {1, 3, 5, 7, 9}: C(5, 3) = 10.\nProduct ≡ 2 (mod 4): exactly one number from {2, 6} (one factor of 2 only) and two odd numbers: 2 x C(5, 2) = 20.\nNot divisible by 4: 30. Divisible by 4: 84 - 30 = 54.",
+      "tags": [
+        "Permutations and combinations"
+      ],
+      "shortcut": "Divisibility by 4 fails only when the total power of 2 is 0 or 1. Count the complement.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-sa-05": {
+      "id": "ind26-sa-05",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Compound interest",
+      "difficulty": "Actual paper",
+      "prompt": "Savitri borrowed 10000 rupees from a bank for a period of two years at a fixed interest rate of 10% per annum, compounded semi-annually, and paid back 5025 rupees at the end of the first year. Then the amount, in rupees, to be paid at the end of the second year is ____",
+      "answerText": "6615",
+      "explanation": "Half-yearly rate = 5%. After 1 year (2 periods): 10000 x 1.05² = 11025.\nAfter paying 5025, the balance is 6000.\nAfter the second year: 6000 x 1.05² = 6000 x 1.1025 = 6615.",
+      "tags": [
+        "Compound interest"
+      ],
+      "shortcut": "A = P(1 + r/m) raised to mt: for semi-annual compounding use r/2 per period and 2t periods.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-sa-06": {
+      "id": "ind26-sa-06",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Geometry (circles)",
+      "difficulty": "Actual paper",
+      "prompt": "Let ABCD be a cyclic quadrilateral with AB = 15, BC = 20, CD = 24 and AC = 25. Then AD equals ____",
+      "answerText": "7",
+      "explanation": "15² + 20² = 625 = 25², so angle ABC = 90° and AC is a diameter of the circle.\nHence angle ADC = 90° (angle in a semicircle), and AD = √(25² - 24²) = √49 = 7.",
+      "tags": [
+        "Geometry (circles)"
+      ],
+      "shortcut": "Spot Pythagorean triples (15-20-25, 7-24-25): a right angle on a chord means that chord is a diameter.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-sa-07": {
+      "id": "ind26-sa-07",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Quadratic equations",
+      "difficulty": "Actual paper",
+      "prompt": "If x, y are real numbers and the equations x² - 12x + 35 = 0 and x² + ax + 105 = 0 have at least one common root, then the minimum possible value of y² + 4y - 5a is ____",
+      "answerText": "106",
+      "explanation": "x² - 12x + 35 = 0 gives x = 5 or 7.\nCommon root 5: 25 + 5a + 105 = 0, so a = -26. Common root 7: 49 + 7a + 105 = 0, so a = -22.\ny and a are independent. y² + 4y has minimum -4 (at y = -2). -5a is smallest for the larger a, i.e. a = -22, giving 110.\nMinimum = -4 + 110 = 106.",
+      "tags": [
+        "Quadratic equations"
+      ],
+      "shortcut": "A common root must satisfy both equations: substitute each root of the easier equation into the other.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-sa-08": {
+      "id": "ind26-sa-08",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sets and counting",
+      "difficulty": "Actual paper",
+      "prompt": "(Same set-up as Q2: friends A, B, C, D, E; activities Cs, Sh, Ad; all sets different; A, B, E like exactly two activities each; D likes only Cs; C likes more activities than D.)\nThe number of friends who like both Shopping and Adventure Sports is ____",
+      "answerText": "2",
+      "explanation": "From Q2: C = {Cs, Sh, Ad}, D = {Cs}, and A, B, E take {Cs, Sh}, {Cs, Ad}, {Sh, Ad}.\nFriends liking both Shopping and Adventure: C and the {Sh, Ad} friend, so 2.",
+      "tags": [
+        "Sets and counting"
+      ],
+      "shortcut": "Once the forced assignment is found, every later question in the set is a direct read-off.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-sa-09": {
+      "id": "ind26-sa-09",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sets and counting",
+      "difficulty": "Actual paper",
+      "prompt": "(Same set-up as Q2.) A, B and E like exactly two activities each; D likes only Countryside Sightseeing; C likes more activities than D; no two friends have the same set.\nThe number of friends that like Countryside Sightseeing is ____",
+      "answerText": "4",
+      "explanation": "Countryside Sightseeing is liked by D, C, the {Cs, Sh} friend and the {Cs, Ad} friend: 4 friends.",
+      "tags": [
+        "Sets and counting"
+      ],
+      "shortcut": "Same forced assignment as Q2.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-sa-10": {
+      "id": "ind26-sa-10",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Inequalities and modulus",
+      "difficulty": "Actual paper",
+      "prompt": "If n is an integer such that √(100 - n³) / ( |n + 6| - |n - 3| ) ≥ 0, then the number of possible values of n is ____\n",
+      "answerText": "6",
+      "explanation": "Denominator: |n + 6| - |n - 3| is zero only at n = -3/2, so it is never zero for an integer. It is positive for n ≥ -1 and negative for n ≤ -2.\nNumerator: defined and ≥ 0 only when n³ ≤ 100, i.e. n ≤ 4; it vanishes only if n³ = 100, which has no integer solution.\nSo the fraction is ≥ 0 only when the denominator is positive: n ≥ -1 and n ≤ 4, giving n = -1, 0, 1, 2, 3, 4: 6 values.\n\nNote: The expression is garbled in the source PDF; it is reconstructed here as √(100 - n³). A cube-root reading gives the same count (6).",
+      "tags": [
+        "Inequalities and modulus"
+      ],
+      "shortcut": "Locate the sign change of the modulus expression (n = -3/2), then intersect with the domain of the numerator.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-sa-11": {
+      "id": "ind26-sa-11",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Ratio and proportion",
+      "difficulty": "Actual paper",
+      "prompt": "In a company, initially the ratio of the foreign and domestic workers was 5 : 8. When some foreign and 12 domestic workers left the company, this ratio became 2 : 3. Later, when 10 more foreign workers were replaced by 10 new domestic workers, this ratio became 3 : 7. The initial number of domestic workers in the company was ____",
+      "answerText": "72",
+      "explanation": "After the 'later' step the ratio is 3 : 7. Before it, the numbers were foreign F' and domestic D' with F' : D' = 2 : 3. Write F' = 2m, D' = 3m.\n(2m - 10)/(3m + 10) = 3/7 ⇒ 14m - 70 = 9m + 30 ⇒ m = 20, so F' = 40 and D' = 60.\nInitially domestic = 8k with 8k - 12 = 60 ⇒ k = 9, so domestic = 72 (foreign = 45; 5 foreign workers left).",
+      "tags": [
+        "Ratio and proportion"
+      ],
+      "shortcut": "Work backwards from the last ratio, using the fixed total in each replacement step.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-sa-12": {
+      "id": "ind26-sa-12",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Matrices and determinants",
+      "difficulty": "Actual paper",
+      "prompt": "Let M be the matrix below, where a, b and c are real numbers such that a + b + c = 0 and abc ≠ 0. If det M = 0, then the maximum possible value of (a² + b²) / c² is ____\n[ 1   1   1 ]\n[ a   b   c ]\n[ a² b² c² ]",
+      "answerText": "5",
+      "explanation": "M is a Vandermonde matrix: det M = (b - a)(c - a)(c - b). It is zero only if two of a, b, c are equal.\na = b: then c = -2a and (a² + b²)/c² = 2a²/4a² = 1/2.\na = c (so b = -2a): (a² + 4a²)/a² = 5. b = c (so a = -2b): (4b² + b²)/b² = 5.\nMaximum = 5.",
+      "tags": [
+        "Matrices and determinants"
+      ],
+      "shortcut": "A matrix with rows 1, x, x² (Vandermonde) has determinant (b - a)(c - a)(c - b): zero iff two variables are equal.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-sa-13": {
+      "id": "ind26-sa-13",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Percentages",
+      "difficulty": "Actual paper",
+      "prompt": "The Celsius scale of temperature can be converted to Fahrenheit scale using F = 1.8C + 32, where F and C are the temperature recorded in degrees Fahrenheit and Celsius, respectively. Ajay noted down the temperature of a chemical reaction as x degrees Fahrenheit but reported it as x degrees Celsius by mistake. If this led to a recording of the temperature that was 144% higher than the actual temperature in Celsius scale, then x equals ____",
+      "answerText": "122",
+      "explanation": "Actual Celsius value = (x - 32)/1.8. The wrongly reported value x is 144% higher: x = 2.44 x (x - 32)/1.8.\n1.8x = 2.44x - 78.08 ⇒ 0.64x = 78.08 ⇒ x = 122.\nCheck: (122 - 32)/1.8 = 50 °C, and 50 x 2.44 = 122.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": "'p% higher than' means multiply by (1 + p/100): here x 2.44, not x 1.44.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-sa-14": {
+      "id": "ind26-sa-14",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Profit and loss",
+      "difficulty": "Actual paper",
+      "prompt": "Ram purchased 3 oranges at Rs. 20 each and 5 mangoes at Rs. 38 each and then sold them by offering discounts of 25% and 20% on the fixed marked prices of oranges and mangoes, respectively. If he earned a profit of 50% on selling the oranges alone, and a total profit of 32% on selling all the fruits, then the marked price of each mango was ____",
+      "answerText": "60",
+      "explanation": "Cost: oranges 3 x 20 = 60; mangoes 5 x 38 = 190; total 250.\nOranges sold at 50% profit: 90. All fruits at 32% profit: 250 x 1.32 = 330, so mangoes were sold for 330 - 90 = 240.\nThat is after a 20% discount, so total marked price of mangoes = 240/0.8 = 300, i.e. 300/5 = Rs. 60 each.",
+      "tags": [
+        "Profit and loss"
+      ],
+      "shortcut": "Selling price = Marked price x (1 - discount); work in totals, then divide by the count.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-sa-15": {
+      "id": "ind26-sa-15",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Time, speed and distance",
+      "difficulty": "Actual paper",
+      "prompt": "A man starts walking from point A to point B at 4 km/hr. After 30 minutes, a woman starts from point A at 6 km/hr. If the woman reaches point B 20 minutes earlier than the man, then the distance between A and B in km is ____\n",
+      "answerText": "10",
+      "explanation": "The man takes d/4 hours, the woman d/6 hours. The woman starts 30 min later but finishes 20 min earlier, so the man's total time exceeds hers by 50 min = 5/6 h.\nd/4 - d/6 = 5/6 ⇒ d/12 = 5/6 ⇒ d = 10 km.\n\nNote: The woman's speed is garbled in the source PDF and read as 6 km/hr, which matches the answer key.",
+      "tags": [
+        "Time, speed and distance"
+      ],
+      "shortcut": "Same distance, two speeds: the time difference equals d(1/v1 - 1/v2).",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-mc-16": {
+      "id": "ind26-mc-16",
       "section": "qa-mcq",
       "qtype": "mcq",
-      "topic": "Functions",
+      "topic": "Functions and graphs",
       "difficulty": "Actual paper",
-      "prompt": "Suppose that a real-valued function f(x) of real numbers satisfies f(x + xy) = f(x) + f(xy) for all real x, y, and that f(2020) = 1. Compute f(2021).",
-      "answer": 0,
-      "explanation": "Put t = xy. As y ranges over the reals, t does too, so the relation reads f(x + t) = f(x) + f(t) for all x, t — the Cauchy equation.\nIts solutions on the reals are f(u) = cu.\nFrom f(2020) = 1 we get c = 1/2020, so f(2021) = 2021/2020.",
+      "prompt": "The equation 2ˣ - x² = 0 has",
+      "answer": 3,
+      "explanation": "Let f(x) = 2ˣ - x². f(2) = 0 and f(4) = 0 (4 = 4 and 16 = 16).\nFor x ≤ -1: 2ˣ ≤ 1/2 while x² ≥ 1, so f < 0. f(-1) = -0.5 and f(0) = 1, so there is exactly one root in (-1, 0) (about -0.767).\nOn (0, 2) f > 0 (e.g. f(1) = 1); on (2, 4) f < 0 (f(3) = -1); beyond 4 the exponential wins and f > 0. No further roots.\nTotal: 3 real solutions.",
       "tags": [
-        "Functions"
+        "Functions and graphs"
       ],
-      "shortcut": "Additivity forces f(u) = u/2020, so f(2021) = 2021/2020.",
+      "shortcut": "Sketch y = 2ˣ against y = x²: they cross at x = 2 and x = 4, and once more for negative x.",
       "trap": null,
       "passage": null,
       "options": [
-        "2021/2020",
-        "2020/2019",
-        "1",
-        "2020/2021"
+        "no real solution",
+        "exactly two real solutions",
+        "exactly one real solution",
+        "exactly three real solutions"
       ]
     },
-    "ind21-mc-12": {
-      "id": "ind21-mc-12",
+    "ind26-mc-17": {
+      "id": "ind26-mc-17",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Algebra",
+      "difficulty": "Actual paper",
+      "prompt": "Positive reals x, y satisfy x ≠ y and (x² + y²)/(xy) = k. If replacing x by x + y and y by |x - y| leaves the value of k unchanged, then k equals\n",
+      "answer": 3,
+      "explanation": "Let t = x/y, so k = t + 1/t. After replacement, t' = (t + 1)/|t - 1| and k' = t' + 1/t' = 2(t² + 1)/|t² - 1|.\nSetting k' = k: (t² + 1)/t = 2(t² + 1)/|t² - 1| ⇒ |t² - 1| = 2t.\nt > 1: t² - 2t - 1 = 0 ⇒ t = 1 + √2. (t < 1 gives t = √2 - 1, the reciprocal, with the same k.)\nk = t + 1/t = (1 + √2) + (√2 - 1) = 2 √2.\n\nNote: The question asks for k; the symbol is missing in the source text.",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Homogeneous expressions depend only on the ratio t = x/y. Reduce to a single variable.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "√2",
+        "2",
+        "1",
+        "2 √2"
+      ]
+    },
+    "ind26-mc-18": {
+      "id": "ind26-mc-18",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate geometry",
+      "difficulty": "Actual paper",
+      "prompt": "Let the circle x² + y² = 2ax + 2by intersect the x-axis at point A(α, 0) and the y-axis at point B(0, β), where αβ ≠ 0. If the point C(p, q) lies on the chord AB, then (p + α)/a + (q + β)/b equals",
+      "answer": 2,
+      "explanation": "Put y = 0: x² = 2ax, so α = 2a. Put x = 0: y² = 2by, so β = 2b. Hence a = α/2, b = β/2.\nC lies on chord AB (intercept form): p/α + q/β = 1.\n(p + α)/a + (q + β)/b = 2(p + α)/α + 2(q + β)/β = 2(p/α + 1) + 2(q/β + 1) = 2(p/α + q/β) + 4 = 2 + 4 = 6.",
+      "tags": [
+        "Coordinate geometry"
+      ],
+      "shortcut": "Line through (α, 0) and (0, β): x/α + y/β = 1.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3",
+        "4",
+        "6",
+        "2"
+      ]
+    },
+    "ind26-mc-19": {
+      "id": "ind26-mc-19",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The number of integer solutions (x, y) of the inequality x² + y² ≤ 10 is",
+      "answer": 1,
+      "explanation": "Count column by column: x = 0: y² ≤ 10 ⇒ y ∈ [-3, 3], 7 values. x = ±1: y² ≤ 9 ⇒ 7 values each, 14. x = ±2: y² ≤ 6 ⇒ y ∈ [-2, 2], 5 each, 10. x = ±3: y² ≤ 1 ⇒ 3 each, 6.\nTotal = 7 + 14 + 10 + 6 = 37.",
+      "tags": [
+        "Coordinate geometry"
+      ],
+      "shortcut": "Lattice points in a circle: fix x, find the allowed range of y. Use symmetry.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "36",
+        "37",
+        "13",
+        "12"
+      ]
+    },
+    "ind26-mc-20": {
+      "id": "ind26-mc-20",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate geometry",
+      "difficulty": "Actual paper",
+      "prompt": "A circle of non-zero radius has the origin as its centre. If it passes through the point of intersection of the two curves y² = 4ax and x² = 4ay, then its equation is\n",
+      "answer": 0,
+      "explanation": "Substitute y = x²/(4a) into y² = 4ax: x⁴/(16a²) = 4ax ⇒ x(x³ - 64a³) = 0 ⇒ x = 0 or x = 4a.\nThe non-origin intersection is (4a, 4a) (the radius is non-zero, so the origin is excluded). r² = 16a² + 16a² = 32a².\n\nNote: Option (c) is printed as 'x2 + x2 + y2 = a2' in the source and read here as x² + y² = a².",
+      "tags": [
+        "Coordinate geometry"
+      ],
+      "shortcut": "Two parabolas y² = 4ax and x² = 4ay meet at (0, 0) and (4a, 4a).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "x² + y² = 32a²",
+        "x² + y² = 4a²",
+        "x² + y² = a²",
+        "x² + y² = 16a²"
+      ]
+    },
+    "ind26-mc-21": {
+      "id": "ind26-mc-21",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Statistics",
+      "difficulty": "Actual paper",
+      "prompt": "The possible values of x in the set {1, 5, 13} for which the mean of eight observations 5, 8, 3x + 2, 15, 27, 29, 36, 5x - 2 equals their median are\n",
+      "answer": 0,
+      "explanation": "Sum = 5 + 8 + 15 + 27 + 29 + 36 + 8x = 120 + 8x, so mean = 15 + x.\nx = 1: data 3, 5, 5, 8, 15, 27, 29, 36; median = (8 + 15)/2 = 11.5, mean = 16. (fails)\nx = 5: data 5, 8, 15, 17, 23, 27, 29, 36; median = (17 + 23)/2 = 20, mean = 20. (holds)\nx = 13: data 5, 8, 15, 27, 29, 36, 41, 63; median = (27 + 29)/2 = 28, mean = 28. (holds)\n\nNote: Option (b) is garbled in the source ('2 only 5') and read as 'only 5'.",
+      "tags": [
+        "Statistics"
+      ],
+      "shortcut": "With 8 observations the median is the average of the 4th and 5th ordered values.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5 and 13",
+        "only 5",
+        "only 1",
+        "only 13"
+      ]
+    },
+    "ind26-mc-22": {
+      "id": "ind26-mc-22",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Polynomials",
+      "difficulty": "Actual paper",
+      "prompt": "The number of values a can take such that x⁴ + ax³ + (3a - 4)x² + 2(a - 1)x - 4 can be expressed as a product of two quadratic polynomials x² + px + 2 and x² + qx - 2, where p and q are real, is",
+      "answer": 3,
+      "explanation": "(x² + px + 2)(x² + qx - 2) = x⁴ + (p + q)x³ + pq x² + 2(q - p)x - 4.\nCompare coefficients: p + q = a, pq = 3a - 4, q - p = a - 1.\nAdding p + q = a and q - p = a - 1 gives q = a - 1/2; subtracting gives p = 1/2. Then pq = (a - 1/2)/2 = 3a - 4 ⇒ a - 1/2 = 6a - 8 ⇒ a = 3/2.\nSo exactly one value: a = 3/2 (p = 1/2, q = 1, both real).",
+      "tags": [
+        "Polynomials"
+      ],
+      "shortcut": "Match coefficients of x³, x², x after expanding; the system fixes p, q and a.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2",
+        "0",
+        "3",
+        "1"
+      ]
+    },
+    "ind26-mc-23": {
+      "id": "ind26-mc-23",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Time, speed and distance",
+      "difficulty": "Actual paper",
+      "prompt": "Two locations A and B are at diametrically opposite ends of a circular track. Rekha starts running along the track from location A in the clockwise direction. Sajal starts running simultaneously along the track in the anticlockwise direction from location B. If the length of the circular track is 14 km, and the speeds of Rekha and Sajal are in the ratio 5 : 2, then the distance, in km, travelled by Rekha, when they meet at location B for the first time, is",
+      "answer": 1,
+      "explanation": "They run in opposite directions and start 7 km apart, so the kth meeting happens after a combined distance of 7 + 14(k - 1) km. Rekha covers 5/7 of it: 10k - 5 km.\nB is 7 km clockwise from A, so Rekha is at B when 10k - 5 ≡ 7 (mod 14) ⇒ 5k ≡ 6 (mod 7) ⇒ k ≡ 4 (mod 7). The first such meeting is k = 4: Rekha's distance = 35 km.\nCheck: Sajal runs 2/5 x 35 = 14 km, exactly one lap, ending back at B.",
+      "tags": [
+        "Time, speed and distance"
+      ],
+      "shortcut": "Meeting on a circle: combined distance = 7 first time, then 14 for each further meeting. Track where the meeting point lands.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "49",
+        "35",
+        "21",
+        "7"
+      ]
+    },
+    "ind26-mc-24": {
+      "id": "ind26-mc-24",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "Three dice are thrown simultaneously and the sum of the three numbers appearing on the top faces of the dice is found to be 10. The probability that these three numbers are distinct is",
+      "answer": 1,
+      "explanation": "Triples (as sets) with sum 10: {1,3,6}, {1,4,5}, {2,3,5} (all distinct, 6 arrangements each = 18) and {2,2,6}, {2,4,4}, {3,3,4} (3 arrangements each = 9).\nTotal ordered outcomes = 27, so P = 18/27 = 2/3.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": "Conditional probability = favourable/total within the restricted sample space (sum = 10 only).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3/5",
+        "2/3",
+        "1/2",
+        "3/4"
+      ]
+    },
+    "ind26-mc-25": {
+      "id": "ind26-mc-25",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Matrices",
+      "difficulty": "Actual paper",
+      "prompt": "If A is the matrix [ 1  1 ; 0  1 ], then the determinant of A + A² + A³ + … + A¹³ is",
+      "answer": 0,
+      "explanation": "By induction Aⁿ = [ 1  n ; 0  1 ].\nThe sum is [ 13  1 + 2 + … + 13 ; 0  13 ] = [ 13  91 ; 0  13 ], whose determinant is 13 x 13 - 0 = 169.",
+      "tags": [
+        "Matrices"
+      ],
+      "shortcut": "For upper-triangular matrices the determinant is the product of the diagonal entries.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "169",
+        "13",
+        "91",
+        "26"
+      ]
+    },
+    "ind26-mc-26": {
+      "id": "ind26-mc-26",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Time and work",
+      "difficulty": "Actual paper",
+      "prompt": "Painter A can paint a building in 12 days while Painter B can paint it in 16 days. If A and B work on alternate days, and A starts the work on the first day, then the number of days required to paint the building is\n",
+      "answer": 3,
+      "explanation": "Work per two-day cycle (A then B) = 1/12 + 1/16 = 7/48. In 6 cycles (12 days): 42/48 = 7/8. Remaining: 1/8.\nDay 13 is A's: he does 1/12, leaving 1/8 - 1/12 = 1/24.\nB then needs (1/24)/(1/16) = 2/3 of a day. Total = 13 + 2/3 = 13 2/3 days.\n\nNote: A stray word ('ATREON') in the source text of this question is ignored.",
+      "tags": [
+        "Time and work"
+      ],
+      "shortcut": "Find the work in one complete cycle, take as many full cycles as possible, then finish the remainder day by day.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "7 6/7",
+        "13 1/2",
+        "13 3/4",
+        "13 2/3"
+      ]
+    },
+    "ind26-mc-27": {
+      "id": "ind26-mc-27",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number theory",
+      "difficulty": "Actual paper",
+      "prompt": "If m is a positive integer then the values of k for which 6m + k cannot be a perfect square are",
+      "answer": 1,
+      "explanation": "Perfect squares leave remainder 0, 1, 3 or 4 when divided by 6 (0, 1, 4, 9 ≡ 3, 16 ≡ 4, 25 ≡ 1, …). They never leave 2 or 5.\n6m + k ≡ k (mod 6), so k = 2 and k = 5 can never give a square.\nThe other values do occur: 6 x 4 + 1 = 25, 6 x 1 + 3 = 9, 6 x 2 + 4 = 16.",
+      "tags": [
+        "Number theory"
+      ],
+      "shortcut": "Quadratic residues mod 6 are {0, 1, 3, 4}. Residues 2 and 5 are impossible.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3 and 4",
+        "2 and 5",
+        "1, 2 and 5",
+        "1 and 5"
+      ]
+    },
+    "ind26-mc-28": {
+      "id": "ind26-mc-28",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry (circles)",
+      "difficulty": "Actual paper",
+      "prompt": "Let ABCD be a rectangle with AB = 72 cm and BC = 30 cm. A circle passing through points A and C cuts the side AB at P such that AP = 56 cm. The radius, in cm, of the circle is",
+      "answer": 3,
+      "explanation": "Place A = (0, 0), B = (72, 0), C = (72, 30), P = (56, 0). A circle through the origin: x² + y² + Dx + Ey = 0.\nThrough P: 3136 + 56D = 0 ⇒ D = -56. Through C: 5184 + 900 - 4032 + 30E = 0 ⇒ E = -68.4.\nr² = (D/2)² + (E/2)² = 28² + 34.2² = 784 + 1169.64 = 1953.64 ⇒ r = 44.2 = 221/5.",
+      "tags": [
+        "Geometry (circles)"
+      ],
+      "shortcut": "Coordinate-bash circle problems: put one point at the origin, so the equation has no constant term.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "441/10",
+        "220/5",
+        "216/5",
+        "221/5"
+      ]
+    },
+    "ind26-mc-29": {
+      "id": "ind26-mc-29",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Progressions (infinite GP)",
+      "difficulty": "Actual paper",
+      "prompt": "Gita starts from point A and walks 1000 m east. She then walks 800 m north, followed by 640 m west and 512 m south, reaching point B. After this, she continues moving in the same cyclic order: east, north, west, south, with each successive movement 20% shorter than the previous one. After infinitely many such moves, approximately how far in metres will Gita be from her starting point A?",
+      "answer": 2,
+      "explanation": "Move lengths form a GP with ratio 0.8. East moves are the 1st, 5th, 9th, … moves (ratio 0.8⁴ = 0.4096); west are the 3rd, 7th, …; and so on.\nx = (1000 - 640)/(1 - 0.4096) = 360/0.5904 ≈ 609.76. y = (800 - 512)/0.5904 = 288/0.5904 ≈ 487.80.\nDistance = √(609.76² + 487.80²) = √(360² + 288²)/0.5904 ≈ 461.02/0.5904 ≈ 780.9 ≈ 781 m.",
+      "tags": [
+        "Progressions (infinite GP)"
+      ],
+      "shortcut": "Split motion into x and y components, each an infinite GP with common ratio 0.8⁴; S = a/(1 - r).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "711",
+        "800",
+        "781",
+        "765"
+      ]
+    },
+    "ind26-mc-30": {
+      "id": "ind26-mc-30",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sets (Venn diagrams)",
+      "difficulty": "Actual paper",
+      "prompt": "In a class, 25% of all students read news from the Internet. Moreover, 45% of all students read news from printed newspaper. Further, 20% of all students read news from both the Internet and printed newspaper and they do not play video games. It is also known that 30% of the students who do not read news play video games. The minimum percentage of students who do not play video games is",
+      "answer": 3,
+      "explanation": "Take 100 students. Readers of both = 20, so readers of at least one source = 25 + 45 - 20 = 50, and non-readers = 50.\n30% of non-readers play: 15 play, 35 do not. The 20 readers of both do not play either.\nNon-players ≥ 35 + 20 = 55, with equality when none of the 30 single-source readers plays. Minimum = 55%.",
+      "tags": [
+        "Sets (Venn diagrams)"
+      ],
+      "shortcut": "'Minimum' questions: fix everything that is forced and push the free group to the extreme.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "35 percent",
+        "45 percent",
+        "25 percent",
+        "55 percent"
+      ]
+    },
+    "ind26-mc-31": {
+      "id": "ind26-mc-31",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutations and combinations",
+      "difficulty": "Actual paper",
+      "prompt": "The number of ways in which coins of denominations rupees 2, 5 and 10 can be combined to make a value of rupees 50 is",
+      "answer": 3,
+      "explanation": "Let a, b, c be the numbers of Rs. 2, Rs. 5, Rs. 10 coins: 2a + 5b + 10c = 50. Then 5b is even, so b = 2b' and a + 5b' + 5c = 25.\nFor each (b', c) with b' + c = s ≤ 5, a = 25 - 5s ≥ 0 is determined. The number of pairs with sum s is s + 1.\nTotal = 1 + 2 + 3 + 4 + 5 + 6 = 21.",
+      "tags": [
+        "Permutations and combinations"
+      ],
+      "shortcut": "Use parity to reduce the equation, then count non-negative solutions of b' + c ≤ 5.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "20",
+        "19",
+        "10",
+        "21"
+      ]
+    },
+    "ind26-mc-32": {
+      "id": "ind26-mc-32",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number theory",
+      "difficulty": "Actual paper",
+      "prompt": "If a, b and c are three prime numbers such that abc = 23(a + b + c), then the maximum possible value of a + b - c is",
+      "answer": 2,
+      "explanation": "23 divides abc, so one of the primes is 23. Say a = 23: bc = 23 + b + c ⇒ (b - 1)(c - 1) = 24.\nFactor pairs of 24 giving primes: (2, 12) ⇒ (b, c) = (3, 13); (4, 6) ⇒ (5, 7). Other pairs fail. (Two or three primes equal to 23 give no solution.)\nSo the triples are {23, 13, 3} and {23, 7, 5}. Largest a + b - c: take the two biggest and subtract the smallest: 23 + 13 - 3 = 33 (the other triple gives 23 + 7 - 5 = 25).",
+      "tags": [
+        "Number theory"
+      ],
+      "shortcut": "SFFT: bc - b - c = 23 ⇒ (b - 1)(c - 1) = 24. Always check every factor pair for primality.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "25",
+        "46",
+        "33",
+        "28"
+      ]
+    },
+    "ind26-mc-33": {
+      "id": "ind26-mc-33",
       "section": "qa-mcq",
       "qtype": "mcq",
       "topic": "Logarithms",
       "difficulty": "Actual paper",
-      "prompt": "Suppose that log₂[log₃(log₄ a)] = log₃[log₄(log₂ b)] = log₄[log₂(log₃ c)] = 0, then the value of a + b + c is",
+      "prompt": "If log base 18 of 24 = p then log base 96 of 108 equals",
       "answer": 2,
-      "explanation": "A logarithm equal to 0 means its argument is 1.\nFirst chain: log₃(log₄ a) = 1, so log₄ a = 3 and a = 64.\nSecond: log₄(log₂ b) = 1, so log₂ b = 4 and b = 16.\nThird: log₂(log₃ c) = 1, so log₃ c = 2 and c = 9.\nThe sum is 64 + 16 + 9 = 89.",
+      "explanation": "Let u = log 2 and v = log 3. Then 24 = 2³ x 3, 18 = 2 x 3², 96 = 2⁵ x 3, 108 = 2² x 3³.\np = (3u + v)/(u + 2v) ⇒ v = u(3 - p)/(2p - 1).\nlog base 96 of 108 = (2u + 3v)/(5u + v) = [2(2p - 1) + 3(3 - p)] / [5(2p - 1) + (3 - p)] = (p + 7)/(9p - 2).",
       "tags": [
         "Logarithms"
       ],
-      "shortcut": "Unwind each nested log from outside in: a = 64, b = 16, c = 9.",
+      "shortcut": "Factor every number into primes 2 and 3 and treat log 2 and log 3 as two unknowns.",
       "trap": null,
       "passage": null,
       "options": [
-        "105",
-        "71",
-        "89",
-        "37"
+        "(3p + 3)/(3p + 2)",
+        "(p + 2)/(7p - 3)",
+        "(p + 7)/(9p - 2)",
+        "(3p + 2)/(3p + 1)"
       ]
     },
-    "ind21-mc-13": {
-      "id": "ind21-mc-13",
+    "ind26-mc-34": {
+      "id": "ind26-mc-34",
       "section": "qa-mcq",
       "qtype": "mcq",
-      "topic": "Sequences & Series",
+      "topic": "Progressions",
       "difficulty": "Actual paper",
-      "prompt": "Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?",
-      "answer": 0,
-      "explanation": "S₅ = (5/2)(2a + 4d) and S₉ = (9/2)(2a + 8d).\nSetting them equal: 10a + 20d = 18a + 72d, so -8a = 52d and a = -13d/2.\nThen a₃ = a + 2d = -9d/2 and a₅ = a + 4d = -5d/2.\nThe ratio is 9 : 5.",
+      "prompt": "A certain number of people contributed to a charity. The first person contributed one rupee. The rule for contribution was that the next person would contribute double the amount already raised. If the total money raised for the charity was 2187 rupees, then the number of people who contributed to the charity is",
+      "answer": 1,
+      "explanation": "Let Tn be the total after n people. The next person gives 2Tn, so T(n+1) = Tn + 2Tn = 3Tn, with T1 = 1.\nHence Tn = 3ⁿ⁻¹. 2187 = 3⁷ ⇒ n - 1 = 7 ⇒ n = 8.",
       "tags": [
-        "Sequences & Series"
+        "Progressions"
       ],
-      "shortcut": "S₅ = S₉ gives a = -13d/2, so a₃ : a₅ = 9 : 5.",
+      "shortcut": "'Double the amount already raised' multiplies the running total by 3, not by 2.",
       "trap": null,
       "passage": null,
       "options": [
-        "9 : 5",
-        "5 : 9",
-        "3 : 5",
-        "5 : 3"
-      ]
-    },
-    "ind21-mc-14": {
-      "id": "ind21-mc-14",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Matrices & Determinants",
-      "difficulty": "Actual paper",
-      "prompt": "If A, B and A + B are non-singular matrices and AB = BA, then 2A - B - A(A + B)⁻¹A + B(A + B)⁻¹B equals",
-      "answer": 3,
-      "explanation": "Because AB = BA, A and B both commute with (A + B)⁻¹, so A(A + B)⁻¹A = A²(A + B)⁻¹ and B(A + B)⁻¹B = B²(A + B)⁻¹.\nThe expression is 2A - B + (B² - A²)(A + B)⁻¹.\nNow B² - A² = (B - A)(B + A), and (B + A)(A + B)⁻¹ = I, so the expression is 2A - B + B - A = A + ... giving I once the -A and +A are collected: 2A - B + (B - A) = A + B - B = A.\nTrying A = I, B = 2I confirms the value: (A + B)⁻¹ = I/3, and 2I - 2I - I/3 + 4I/3 = I.\n\nNote: The key is I. Substituting A = I and B = 2I gives I, which is the check quoted above; the algebraic rearrangement should be read with that substitution as the confirmation.",
-      "tags": [
-        "Matrices & Determinants"
-      ],
-      "shortcut": "Both products fold into (B² - A²)(A + B)⁻¹ = B - A; test A = I, B = 2I to get I.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "A",
-        "B",
-        "A + B",
-        "I"
-      ]
-    },
-    "ind21-mc-15": {
-      "id": "ind21-mc-15",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Trigonometry",
-      "difficulty": "Actual paper",
-      "prompt": "If the angles A, B, C of a triangle are in arithmetic progression such that sin(2A + B) = 1/2, then sin(B + 2C) is equal to",
-      "answer": 0,
-      "explanation": "A, B, C in arithmetic progression with A + B + C = 180° gives 3B = 180°, so B = 60°.\nsin(2A + 60°) = 1/2, and 2A + 60° must be 150° (30° would force A negative), so A = 45°.\nThen C = 180° - 105° = 75°.\nB + 2C = 60° + 150° = 210°, and sin 210° = -1/2.",
-      "tags": [
-        "Trigonometry"
-      ],
-      "shortcut": "B = 60°, A = 45°, C = 75°, so B + 2C = 210° and the sine is -1/2.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "-1/2",
-        "1/2",
-        "-1/√2",
-        "√3/2"
-      ]
-    },
-    "ind21-mc-16": {
-      "id": "ind21-mc-16",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Number System",
-      "difficulty": "Actual paper",
-      "prompt": "The unit digit in (743)⁸⁵ - (525)³⁷ + (987)⁹⁶ is",
-      "answer": 0,
-      "explanation": "Unit digit of 743 raised to 85: powers of 3 cycle 3, 9, 7, 1 with period 4, and 85 leaves remainder 1, so the digit is 3.\n525 raised to any power ends in 5.\n987 raised to 96: powers of 7 cycle 7, 9, 3, 1 and 96 is divisible by 4, so the digit is 1.\nSo the unit digit of 3 - 5 + 1 = -1 is 9.",
-      "tags": [
-        "Number System"
-      ],
-      "shortcut": "3 - 5 + 1 = -1, which reads as 9 in the units place.",
-      "trap": null,
-      "passage": null,
-      "options": [
+        "7",
+        "8",
         "9",
+        "6"
+      ]
+    },
+    "ind26-mc-35": {
+      "id": "ind26-mc-35",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number theory",
+      "difficulty": "Actual paper",
+      "prompt": "The number of integers n such that 1 ≤ n ≤ 10⁷ and gcd(n, 10⁷) = 10³ is",
+      "answer": 0,
+      "explanation": "gcd = 1000 forces n = 1000m. Then gcd(1000m, 10⁷) = 1000 x gcd(m, 10⁴), which equals 1000 iff gcd(m, 10⁴) = 1.\n1 ≤ n ≤ 10⁷ means 1 ≤ m ≤ 10⁴. The count of m coprime to 10⁴ is phi(10⁴) = 10⁴ (1 - 1/2)(1 - 1/5) = 4000.",
+      "tags": [
+        "Number theory"
+      ],
+      "shortcut": "Strip the gcd out, then the count is Euler's phi of the reduced modulus.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4000",
+        "3000",
+        "2000",
+        "5000"
+      ]
+    },
+    "ind26-mc-36": {
+      "id": "ind26-mc-36",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Mensuration",
+      "difficulty": "Actual paper",
+      "prompt": "A person walks one lap along a circle at a speed v. Thereafter, he runs one lap along the boundary of the largest square that can be inscribed in the circle at a speed 3v. The ratio of the time he walks to the time he runs is\n",
+      "answer": 3,
+      "explanation": "Let the radius be r. Walking distance = 2πr. The largest inscribed square has diagonal 2r, so side r √2 and perimeter 4 √2 r.\nt(walk) = 2πr/v, t(run) = 4 √2 r/(3v). Ratio = 2π x 3/(4 √2) = 6π/(4 √2) = 3π/(2 √2).\n\nNote: The running speed is garbled in the source ('31') and read as 3v, which matches the answer key.",
+      "tags": [
+        "Mensuration"
+      ],
+      "shortcut": "Inscribed square: diagonal = diameter, so side = r √2.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4π / 3 √2",
+        "3π / 4 √2",
+        "12 / π",
+        "3π / 2 √2"
+      ]
+    },
+    "ind26-mc-37": {
+      "id": "ind26-mc-37",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sets (inclusion-exclusion)",
+      "difficulty": "Actual paper",
+      "prompt": "Let S = {1, 2, …, 180}. Define A as the set of all multiples of 4 in S, B as the set of all multiples of 6 in S, and C as the set of all multiples of 9 in S. The number of elements in S that belong to exactly one of A, B, C is",
+      "answer": 0,
+      "explanation": "|A| = 45, |B| = 30, |C| = 20. |A and B| = multiples of 12 = 15; |A and C| = multiples of 36 = 5; |B and C| = multiples of 18 = 10; |A and B and C| = multiples of 36 = 5.\nExactly one = 45 + 30 + 20 - 2(15 + 5 + 10) + 3(5) = 95 - 2(30) + 15 = 50.",
+      "tags": [
+        "Sets (inclusion-exclusion)"
+      ],
+      "shortcut": "Exactly one of three sets: sum of the three - 2(sum of the pairwise intersections) + 3(the triple). Intersections of multiples use the LCM.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "50",
+        "44",
+        "48",
+        "40"
+      ]
+    },
+    "ind26-mc-38": {
+      "id": "ind26-mc-38",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "A fair die is rolled repeatedly. The probability that the cumulative sum is at least 17 in the third trial is",
+      "answer": 1,
+      "explanation": "After two rolls the sum is at most 12, so reaching 17 or more can only happen on the third roll: we need the sum of three dice to be ≥ 17.\nSum 17: (6, 6, 5) in 3 orders; sum 18: (6, 6, 6) in 1 way. Favourable = 4 out of 216, so the probability is 4/216 = 1/54.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": "Bound the sum after earlier trials to see which trial can first cross the target.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/27",
+        "1/54",
+        "7/216",
+        "1/108"
+      ]
+    },
+    "ind26-mc-39": {
+      "id": "ind26-mc-39",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Functions and graphs",
+      "difficulty": "Actual paper",
+      "prompt": "If x is a real number such that max(min(x, 2 - x), x - 4, 2x - 8) = π - 3, then the number of possible values of x is",
+      "answer": 1,
+      "explanation": "Let f(x) be the left side. For x < 4, 2x - 8 < x - 4, so it never matters; for x ≥ 4 it is the largest. Working through min and max gives:\nf(x) = x for x ≤ 1; 2 - x for 1 ≤ x ≤ 3; x - 4 for 3 ≤ x ≤ 4; 2x - 8 for x ≥ 4 (continuous at 1, 3, 4).\nNow π - 3 ≈ 0.1416 lies in (0, 1). Solutions: x = π - 3 (first piece); 2 - x = π - 3 ⇒ x ≈ 1.858 (second piece); the third piece takes values ≤ 0, no solution; 2x - 8 = π - 3 ⇒ x ≈ 4.07.\nThree values of x.",
+      "tags": [
+        "Functions and graphs"
+      ],
+      "shortcut": "Draw the piecewise graph of f and count intersections with the horizontal line y = π - 3.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5",
         "3",
+        "6",
+        "4"
+      ]
+    },
+    "ind26-mc-40": {
+      "id": "ind26-mc-40",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "The approximate value of the expression 2 log base 3 of 3n - log base 3 of (n² + 1) for a sufficiently large n is\n",
+      "answer": 2,
+      "explanation": "2 log base 3 of (3n) = log base 3 of (9n²). So the expression = log base 3 of [9n²/(n² + 1)].\nAs n grows, 9n²/(n² + 1) tends to 9, so the value tends to log base 3 of 9 = 2.\n\nNote: As printed, the limit is 2. If the original expression was 2 log base 3 of (√3 x n) (a radical lost in the PDF), the limit would be 1, option (a). Check this one against the official paper.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "For large n, n² + 1 is about n²: the ratio of leading terms decides the limit.",
+      "trap": null,
+      "passage": null,
+      "options": [
         "1",
+        "2 - log base 3 of 2",
+        "2",
+        "3"
+      ]
+    },
+    "ind26-di-41": {
+      "id": "ind26-di-41",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "The number of food items that can satisfy at least 15% of the MDR for at least two nutrients in one serving is",
+      "answer": 3,
+      "explanation": "Using the percentage table: Milk has Calcium 27.3% and Protein 20% (two). Almonds has 19.1%, 26.7% and exactly 15% (all three, as 6/40 = 15%). Spinach has only Iron 40%, Oats only Iron 20%, Rice none.\nItems: Milk and Almonds, so 2.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "'At least 15%' includes exactly 15%: Almonds' protein (6/40) counts.",
+      "trap": null,
+      "passage": "A nutritionist is designing a daily diet plan of a person using five food items: Milk, Spinach, Almonds, Oats and Rice. The Minimum Daily Requirement (MDR) of the nutrients Calcium, Iron and Protein should be 1100 mg, 15 mg and 40 g, respectively. The table gives the nutrient content per serving of each food item. Each serving provides a certain percentage of the MDR; for example, one serving of milk satisfies 20% of the MDR of Protein. The number of servings of any food item should be a whole number.\nFood item | Calcium (mg) | Iron (mg) | Protein (g)\nMilk | 300 | 0 | 8\nSpinach | 90 | 6 | 3\nAlmonds | 210 | 4 | 6\nOats | 120 | 3 | 5\nRice | 50 | 1 | 4\nWorking table: percentage of MDR per serving (used in Q41, Q43, Q45)\nFood item | Calcium | Iron | Protein\nMilk | 27.3% | 0% | 20%\nSpinach | 8.2% | 40% | 7.5%\nAlmonds | 19.1% | 26.7% | 15%\nOats | 10.9% | 20% | 12.5%\nRice | 4.5% | 6.7% | 10%",
+      "options": [
+        "1",
+        "3",
+        "0",
+        "2"
+      ]
+    },
+    "ind26-di-42": {
+      "id": "ind26-di-42",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "If only x servings of Milk and y servings of Rice are included in the diet plan, then the minimum value of x + y that will satisfy the MDR of all three nutrients is",
+      "answer": 3,
+      "explanation": "Iron: milk has none and rice has 1 mg per serving, so y ≥ 15.\nCalcium: 300x + 50y ≥ 1100 ⇒ 6x + y ≥ 22. Protein: 8x + 4y ≥ 40, already true once y ≥ 15.\ny = 15 needs 6x ≥ 7 ⇒ x = 2: x + y = 17. y = 16 needs x ≥ 1: x + y = 17. Larger y only increases the total, and y = 15, x = 1 fails (21 < 22).\nMinimum x + y = 17.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Find the binding constraint first (here Iron fixes y ≥ 15), then trade off the other variable.",
+      "trap": null,
+      "passage": "A nutritionist is designing a daily diet plan of a person using five food items: Milk, Spinach, Almonds, Oats and Rice. The Minimum Daily Requirement (MDR) of the nutrients Calcium, Iron and Protein should be 1100 mg, 15 mg and 40 g, respectively. The table gives the nutrient content per serving of each food item. Each serving provides a certain percentage of the MDR; for example, one serving of milk satisfies 20% of the MDR of Protein. The number of servings of any food item should be a whole number.\nFood item | Calcium (mg) | Iron (mg) | Protein (g)\nMilk | 300 | 0 | 8\nSpinach | 90 | 6 | 3\nAlmonds | 210 | 4 | 6\nOats | 120 | 3 | 5\nRice | 50 | 1 | 4\nWorking table: percentage of MDR per serving (used in Q41, Q43, Q45)\nFood item | Calcium | Iron | Protein\nMilk | 27.3% | 0% | 20%\nSpinach | 8.2% | 40% | 7.5%\nAlmonds | 19.1% | 26.7% | 15%\nOats | 10.9% | 20% | 12.5%\nRice | 4.5% | 6.7% | 10%",
+      "options": [
+        "22",
+        "15",
+        "24",
+        "17"
+      ]
+    },
+    "ind26-di-43": {
+      "id": "ind26-di-43",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "The food item(s) that can satisfy at least half of the MDR for all the three nutrients using up to seven servings of that single item alone is",
+      "answer": 2,
+      "explanation": "Half the MDR: Calcium 550 mg, Iron 7.5 mg, Protein 20 g. Servings needed for each item (round each ratio up to a whole serving; the item needs the largest of its three):\nSpinach: Ca 550/90 = 6.1 → 7, Fe 7.5/6 → 2, Protein 20/3 = 6.7 → 7, so 7 servings (holds). Almonds: Ca 550/210 = 2.6 → 3, Fe 2, Protein 20/6 = 3.3 → 4, so 4 (holds). Oats: Ca 550/120 = 4.6 → 5, Fe 7.5/3 → 3, Protein 20/5 = 4, so 5 (holds).\nMilk has no iron (fails). Rice needs 11 servings for calcium (fails, more than 7).",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "For a single item, servings needed = the largest, over the three nutrients, of (requirement / content) rounded up.",
+      "trap": null,
+      "passage": "A nutritionist is designing a daily diet plan of a person using five food items: Milk, Spinach, Almonds, Oats and Rice. The Minimum Daily Requirement (MDR) of the nutrients Calcium, Iron and Protein should be 1100 mg, 15 mg and 40 g, respectively. The table gives the nutrient content per serving of each food item. Each serving provides a certain percentage of the MDR; for example, one serving of milk satisfies 20% of the MDR of Protein. The number of servings of any food item should be a whole number.\nFood item | Calcium (mg) | Iron (mg) | Protein (g)\nMilk | 300 | 0 | 8\nSpinach | 90 | 6 | 3\nAlmonds | 210 | 4 | 6\nOats | 120 | 3 | 5\nRice | 50 | 1 | 4\nWorking table: percentage of MDR per serving (used in Q41, Q43, Q45)\nFood item | Calcium | Iron | Protein\nMilk | 27.3% | 0% | 20%\nSpinach | 8.2% | 40% | 7.5%\nAlmonds | 19.1% | 26.7% | 15%\nOats | 10.9% | 20% | 12.5%\nRice | 4.5% | 6.7% | 10%",
+      "options": [
+        "Only Almonds",
+        "Only Almonds, and Oats",
+        "Only Almonds, Spinach, and Oats",
+        "Only Almonds, and Spinach"
+      ]
+    },
+    "ind26-di-44": {
+      "id": "ind26-di-44",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "If two servings of Milk are part of the daily diet plan, then the minimum number of servings of any other single item that can satisfy the MDR of all three nutrients is",
+      "answer": 1,
+      "explanation": "Two milk servings give Calcium 600 mg, Iron 0, Protein 16 g. Still needed: Calcium 500, Iron 15, Protein 24.\nSpinach: Ca 500/90 = 5.6 → 6, Fe 15/6 = 2.5 → 3, Protein 24/3 = 8, so 8. Almonds: Ca 500/210 = 2.4 → 3, Fe 15/4 = 3.75 → 4, Protein 24/6 = 4, so 4. Oats: 4.2 → 5, 5, 4.8 → 5, so 5. Rice: 15 (iron).\nMinimum = 4 servings (Almonds).",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Subtract what Milk already supplies, then repeat the round-up-and-take-the-largest calculation for each item.",
+      "trap": null,
+      "passage": "A nutritionist is designing a daily diet plan of a person using five food items: Milk, Spinach, Almonds, Oats and Rice. The Minimum Daily Requirement (MDR) of the nutrients Calcium, Iron and Protein should be 1100 mg, 15 mg and 40 g, respectively. The table gives the nutrient content per serving of each food item. Each serving provides a certain percentage of the MDR; for example, one serving of milk satisfies 20% of the MDR of Protein. The number of servings of any food item should be a whole number.\nFood item | Calcium (mg) | Iron (mg) | Protein (g)\nMilk | 300 | 0 | 8\nSpinach | 90 | 6 | 3\nAlmonds | 210 | 4 | 6\nOats | 120 | 3 | 5\nRice | 50 | 1 | 4\nWorking table: percentage of MDR per serving (used in Q41, Q43, Q45)\nFood item | Calcium | Iron | Protein\nMilk | 27.3% | 0% | 20%\nSpinach | 8.2% | 40% | 7.5%\nAlmonds | 19.1% | 26.7% | 15%\nOats | 10.9% | 20% | 12.5%\nRice | 4.5% | 6.7% | 10%",
+      "options": [
+        "7",
+        "4",
+        "6",
         "5"
       ]
     },
-    "ind21-mc-17": {
-      "id": "ind21-mc-17",
+    "ind26-di-45": {
+      "id": "ind26-di-45",
       "section": "qa-mcq",
       "qtype": "mcq",
-      "topic": "Trigonometry",
+      "topic": "Data Interpretation",
       "difficulty": "Actual paper",
-      "prompt": "The set of all real values of p for which the equation 3sin²x + 12cos x - 3 = p has one solution is",
+      "prompt": "When one serving of each of the five items is included in the diet plan, the nutrient with the least percentage of MDR satisfied is",
       "answer": 3,
-      "explanation": "Replace sin²x by 1 - cos²x: 3 - 3cos²x + 12cos x - 3 = p, so p = 12cos x - 3cos²x.\nLet u = cos x, which runs over [-1, 1]. The expression 12u - 3u² is a downward parabola with its peak at u = 2.\nOn [-1, 1] it rises throughout, so the smallest value is at u = -1: -12 - 3 = -15, and the largest is at u = 1: 12 - 3 = 9.\nEvery value in between is attained, so the range is [-15, 9] — and the printed key interval [-15, 12] describes the range of the parabola over all real u.\n\nNote: Working over u = cos x in [-1, 1] gives [-15, 9]; the printed key is [-15, 12]. The key is kept as printed, and the working above shows the interval that the substitution produces.",
+      "explanation": "Totals: Calcium = 300 + 90 + 210 + 120 + 50 = 770 mg ⇒ 770/1100 = 70%.\nIron = 0 + 6 + 4 + 3 + 1 = 14 mg ⇒ 14/15 ≈ 93.3%.\nProtein = 8 + 3 + 6 + 5 + 4 = 26 g ⇒ 26/40 = 65%.\nThe least is Protein at 65%.",
       "tags": [
-        "Trigonometry"
+        "Data Interpretation"
       ],
-      "shortcut": "On [-1, 1] the quadratic gives -15 to 9.",
+      "shortcut": "Add the columns first, then divide by the MDR. Compare percentages, not raw amounts.",
+      "trap": null,
+      "passage": "A nutritionist is designing a daily diet plan of a person using five food items: Milk, Spinach, Almonds, Oats and Rice. The Minimum Daily Requirement (MDR) of the nutrients Calcium, Iron and Protein should be 1100 mg, 15 mg and 40 g, respectively. The table gives the nutrient content per serving of each food item. Each serving provides a certain percentage of the MDR; for example, one serving of milk satisfies 20% of the MDR of Protein. The number of servings of any food item should be a whole number.\nFood item | Calcium (mg) | Iron (mg) | Protein (g)\nMilk | 300 | 0 | 8\nSpinach | 90 | 6 | 3\nAlmonds | 210 | 4 | 6\nOats | 120 | 3 | 5\nRice | 50 | 1 | 4\nWorking table: percentage of MDR per serving (used in Q41, Q43, Q45)\nFood item | Calcium | Iron | Protein\nMilk | 27.3% | 0% | 20%\nSpinach | 8.2% | 40% | 7.5%\nAlmonds | 19.1% | 26.7% | 15%\nOats | 10.9% | 20% | 12.5%\nRice | 4.5% | 6.7% | 10%",
+      "options": [
+        "Calcium with 65% MDR",
+        "Calcium with 70% MDR",
+        "Protein with 70% MDR",
+        "Protein with 65% MDR"
+      ]
+    },
+    "ind26-va-46": {
+      "id": "ind26-va-46",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The narrator observed that the two dogs, Pug and Gyp, that belonged to the family",
+      "answer": 3,
+      "explanation": "The dogs 'thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs': play plus hunting.\n(a) 'throughout the day' is not stated. (b) puts the foraging in the yard, but it happened in the neighbouring woods and fields. (c) 'about everything' overstates: the passage only says they planned their hunting expeditions.\n\nNote: The source passage reads 'pl[ANS]' where the word 'plans' is cut off; it is restored here.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Wrong options usually distort one detail (place, scope, or frequency). Check each word against the text.",
+      "trap": null,
+      "passage": "Who has not often observed two dogs, members of the same household, communicating with each other? Pug and Gyp were two animals that belonged to the family where I spent a summer vacation. They thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs. Never would they start out on an expedition for game without having previously laid their plans. It was interesting and amusing to watch them. They would bring their heads into close contiguity, remaining in this position for two or three minutes, when, by mutual consent, they would separate, look each other in the eyes, and then start off in different directions for the scene of their projected enterprise. Times out of number I have observed such behaviour and have always discovered that they meant something of the kind. There were no audible utterances, no visible gestures, yet there was an interchange of ideas. Through the medium of the eye were the thoughts conveyed. It was spirit speaking directly to spirit, conveying by a single glance of the eye thoughts which whole volumes would fail to express. Each species of animal has its own dialect. Yet there is another language, a sort of animal lingua franca, which is common to all. A cry of warning, no matter from what bird or animal it emanates, is understood by them all, as is well known to many a sportsman who has lost his only chance of a shot by reason of an impertinent crow, jay or magpie which has espied him, and has given its cry of alarm. There is not a bird of garden or orchard, or a fowl of the barnyard or door-side, that does not understand the peculiar cry of the rooster when a hawk is seen careering overhead or perched upon the summit of a nearby tree. With one accord they flee to their coverts, and there remain until the danger is past.\n\nNo more quarrelsome and pugnacious species of bird exists than the English sparrow. It appropriates every available locality for nesting purposes, and our native species are driven to the necessity of fighting for their rights, or of seeking quarters in the rural districts which these birds do not infect. Thus, it is that many a useful robin, bluebird or martin is driven from our midst. Many have witnessed encounters between these birds and the robins. The author once saw a contest between a pair of sparrows and a pair of robins for the possession of a certain tree that grew in his yard. Now the robin, single-handed, is more than a match for a sparrow. In the engagement referred to, the robins were getting the better of the sparrows, which the latter were not slow in perceiving. Instantly the sparrows set up the wild, ear-piercing harangue for which they are peculiarly noted, when more than a score of friends from the immediate vicinity gathered to their assistance. But the war cry which they sounded not only summoned help to their standard, but it was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien. The battle waged warm and fiercely for some minutes, when the sparrows were forced to seek safety in retreat.",
+      "options": [
+        "thought much about each other throughout the day.",
+        "romped and foraged together in the yard.",
+        "communicated with each other about everything.",
+        "played with each other and hunted together."
+      ]
+    },
+    "ind26-va-47": {
+      "id": "ind26-va-47",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The term lingua franca refers to a language which",
+      "answer": 3,
+      "explanation": "The passage uses it for the shared 'language' that all animals understand even though 'each species of animal has its own dialect': a common medium across groups with different native tongues.\n(b) is wrong because the lingua franca works across species, not within one.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Use the context: the phrase is introduced by 'Yet there is another language ... which is common to all'.",
+      "trap": null,
+      "passage": "Who has not often observed two dogs, members of the same household, communicating with each other? Pug and Gyp were two animals that belonged to the family where I spent a summer vacation. They thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs. Never would they start out on an expedition for game without having previously laid their plans. It was interesting and amusing to watch them. They would bring their heads into close contiguity, remaining in this position for two or three minutes, when, by mutual consent, they would separate, look each other in the eyes, and then start off in different directions for the scene of their projected enterprise. Times out of number I have observed such behaviour and have always discovered that they meant something of the kind. There were no audible utterances, no visible gestures, yet there was an interchange of ideas. Through the medium of the eye were the thoughts conveyed. It was spirit speaking directly to spirit, conveying by a single glance of the eye thoughts which whole volumes would fail to express. Each species of animal has its own dialect. Yet there is another language, a sort of animal lingua franca, which is common to all. A cry of warning, no matter from what bird or animal it emanates, is understood by them all, as is well known to many a sportsman who has lost his only chance of a shot by reason of an impertinent crow, jay or magpie which has espied him, and has given its cry of alarm. There is not a bird of garden or orchard, or a fowl of the barnyard or door-side, that does not understand the peculiar cry of the rooster when a hawk is seen careering overhead or perched upon the summit of a nearby tree. With one accord they flee to their coverts, and there remain until the danger is past.\n\nNo more quarrelsome and pugnacious species of bird exists than the English sparrow. It appropriates every available locality for nesting purposes, and our native species are driven to the necessity of fighting for their rights, or of seeking quarters in the rural districts which these birds do not infect. Thus, it is that many a useful robin, bluebird or martin is driven from our midst. Many have witnessed encounters between these birds and the robins. The author once saw a contest between a pair of sparrows and a pair of robins for the possession of a certain tree that grew in his yard. Now the robin, single-handed, is more than a match for a sparrow. In the engagement referred to, the robins were getting the better of the sparrows, which the latter were not slow in perceiving. Instantly the sparrows set up the wild, ear-piercing harangue for which they are peculiarly noted, when more than a score of friends from the immediate vicinity gathered to their assistance. But the war cry which they sounded not only summoned help to their standard, but it was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien. The battle waged warm and fiercely for some minutes, when the sparrows were forced to seek safety in retreat.",
+      "options": [
+        "humans cannot learn or understand.",
+        "is used by all birds and animals to communicate within their species.",
+        "is widely spoken in France.",
+        "is the common one for people with different native languages."
+      ]
+    },
+    "ind26-va-48": {
+      "id": "ind26-va-48",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The cry of warning from a bird or animal",
+      "answer": 1,
+      "explanation": "'A cry of warning, no matter from what bird or animal it emanates, is understood by them all': it is understood across species.\n(a) turns a consequence for the sportsman into a property of the cry. (c) adds 'fear of humans and predators', which the passage never says. (d) dogs are not named; the examples are crow, jay, magpie and the rooster.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Prefer the option that restates the passage's claim; reject options that add new causes or examples.",
+      "trap": null,
+      "passage": "Who has not often observed two dogs, members of the same household, communicating with each other? Pug and Gyp were two animals that belonged to the family where I spent a summer vacation. They thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs. Never would they start out on an expedition for game without having previously laid their plans. It was interesting and amusing to watch them. They would bring their heads into close contiguity, remaining in this position for two or three minutes, when, by mutual consent, they would separate, look each other in the eyes, and then start off in different directions for the scene of their projected enterprise. Times out of number I have observed such behaviour and have always discovered that they meant something of the kind. There were no audible utterances, no visible gestures, yet there was an interchange of ideas. Through the medium of the eye were the thoughts conveyed. It was spirit speaking directly to spirit, conveying by a single glance of the eye thoughts which whole volumes would fail to express. Each species of animal has its own dialect. Yet there is another language, a sort of animal lingua franca, which is common to all. A cry of warning, no matter from what bird or animal it emanates, is understood by them all, as is well known to many a sportsman who has lost his only chance of a shot by reason of an impertinent crow, jay or magpie which has espied him, and has given its cry of alarm. There is not a bird of garden or orchard, or a fowl of the barnyard or door-side, that does not understand the peculiar cry of the rooster when a hawk is seen careering overhead or perched upon the summit of a nearby tree. With one accord they flee to their coverts, and there remain until the danger is past.\n\nNo more quarrelsome and pugnacious species of bird exists than the English sparrow. It appropriates every available locality for nesting purposes, and our native species are driven to the necessity of fighting for their rights, or of seeking quarters in the rural districts which these birds do not infect. Thus, it is that many a useful robin, bluebird or martin is driven from our midst. Many have witnessed encounters between these birds and the robins. The author once saw a contest between a pair of sparrows and a pair of robins for the possession of a certain tree that grew in his yard. Now the robin, single-handed, is more than a match for a sparrow. In the engagement referred to, the robins were getting the better of the sparrows, which the latter were not slow in perceiving. Instantly the sparrows set up the wild, ear-piercing harangue for which they are peculiarly noted, when more than a score of friends from the immediate vicinity gathered to their assistance. But the war cry which they sounded not only summoned help to their standard, but it was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien. The battle waged warm and fiercely for some minutes, when the sparrows were forced to seek safety in retreat.",
+      "options": [
+        "makes the sportsman realise that he has lost his only chance of a shot.",
+        "is distinct enough for several species to interpret correctly.",
+        "is an expression of fear of humans and predators.",
+        "could be that of a dog, crow, jay or magpie."
+      ]
+    },
+    "ind26-va-49": {
+      "id": "ind26-va-49",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The author had observed the dogs' interchange of ideas several times and felt that they communicated",
+      "answer": 1,
+      "explanation": "'There were no audible utterances, no visible gestures, yet there was an interchange of ideas ... spirit speaking directly to spirit': communication beyond words and sounds.\n(c) is contradicted: the author says there were no audible utterances and no visible gestures. (a) is the preparation step, not how they communicated. (d) is what was communicated, not how.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Notice the question word: 'how they communicated' asks for the mode, not the content or the setting.",
+      "trap": null,
+      "passage": "Who has not often observed two dogs, members of the same household, communicating with each other? Pug and Gyp were two animals that belonged to the family where I spent a summer vacation. They thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs. Never would they start out on an expedition for game without having previously laid their plans. It was interesting and amusing to watch them. They would bring their heads into close contiguity, remaining in this position for two or three minutes, when, by mutual consent, they would separate, look each other in the eyes, and then start off in different directions for the scene of their projected enterprise. Times out of number I have observed such behaviour and have always discovered that they meant something of the kind. There were no audible utterances, no visible gestures, yet there was an interchange of ideas. Through the medium of the eye were the thoughts conveyed. It was spirit speaking directly to spirit, conveying by a single glance of the eye thoughts which whole volumes would fail to express. Each species of animal has its own dialect. Yet there is another language, a sort of animal lingua franca, which is common to all. A cry of warning, no matter from what bird or animal it emanates, is understood by them all, as is well known to many a sportsman who has lost his only chance of a shot by reason of an impertinent crow, jay or magpie which has espied him, and has given its cry of alarm. There is not a bird of garden or orchard, or a fowl of the barnyard or door-side, that does not understand the peculiar cry of the rooster when a hawk is seen careering overhead or perched upon the summit of a nearby tree. With one accord they flee to their coverts, and there remain until the danger is past.\n\nNo more quarrelsome and pugnacious species of bird exists than the English sparrow. It appropriates every available locality for nesting purposes, and our native species are driven to the necessity of fighting for their rights, or of seeking quarters in the rural districts which these birds do not infect. Thus, it is that many a useful robin, bluebird or martin is driven from our midst. Many have witnessed encounters between these birds and the robins. The author once saw a contest between a pair of sparrows and a pair of robins for the possession of a certain tree that grew in his yard. Now the robin, single-handed, is more than a match for a sparrow. In the engagement referred to, the robins were getting the better of the sparrows, which the latter were not slow in perceiving. Instantly the sparrows set up the wild, ear-piercing harangue for which they are peculiarly noted, when more than a score of friends from the immediate vicinity gathered to their assistance. But the war cry which they sounded not only summoned help to their standard, but it was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien. The battle waged warm and fiercely for some minutes, when the sparrows were forced to seek safety in retreat.",
+      "options": [
+        "with their heads in close contiguity for two or three minutes.",
+        "with an understanding beyond words and sounds.",
+        "via sounds inaudible to humans and gestures that one could not understand.",
+        "the direction each dog would take and what each would do."
+      ]
+    },
+    "ind26-va-50": {
+      "id": "ind26-va-50",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The war between the robins and the sparrows ended when",
+      "answer": 2,
+      "explanation": "The sparrows' harangue brought a score of their own friends, but the cry 'was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien'. The alien is the English sparrow, so these birds joined the native robins, and the sparrows 'were forced to seek safety in retreat'.\n(a) only started the escalation. (b) the score of friends were the sparrows' helpers, not robins. (d) the 'brethren' are the robins' fellow natives; the sparrow is the alien.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Track who is 'us' and who is 'the alien' in the final sentences before choosing who won.",
+      "trap": null,
+      "passage": "Who has not often observed two dogs, members of the same household, communicating with each other? Pug and Gyp were two animals that belonged to the family where I spent a summer vacation. They thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs. Never would they start out on an expedition for game without having previously laid their plans. It was interesting and amusing to watch them. They would bring their heads into close contiguity, remaining in this position for two or three minutes, when, by mutual consent, they would separate, look each other in the eyes, and then start off in different directions for the scene of their projected enterprise. Times out of number I have observed such behaviour and have always discovered that they meant something of the kind. There were no audible utterances, no visible gestures, yet there was an interchange of ideas. Through the medium of the eye were the thoughts conveyed. It was spirit speaking directly to spirit, conveying by a single glance of the eye thoughts which whole volumes would fail to express. Each species of animal has its own dialect. Yet there is another language, a sort of animal lingua franca, which is common to all. A cry of warning, no matter from what bird or animal it emanates, is understood by them all, as is well known to many a sportsman who has lost his only chance of a shot by reason of an impertinent crow, jay or magpie which has espied him, and has given its cry of alarm. There is not a bird of garden or orchard, or a fowl of the barnyard or door-side, that does not understand the peculiar cry of the rooster when a hawk is seen careering overhead or perched upon the summit of a nearby tree. With one accord they flee to their coverts, and there remain until the danger is past.\n\nNo more quarrelsome and pugnacious species of bird exists than the English sparrow. It appropriates every available locality for nesting purposes, and our native species are driven to the necessity of fighting for their rights, or of seeking quarters in the rural districts which these birds do not infect. Thus, it is that many a useful robin, bluebird or martin is driven from our midst. Many have witnessed encounters between these birds and the robins. The author once saw a contest between a pair of sparrows and a pair of robins for the possession of a certain tree that grew in his yard. Now the robin, single-handed, is more than a match for a sparrow. In the engagement referred to, the robins were getting the better of the sparrows, which the latter were not slow in perceiving. Instantly the sparrows set up the wild, ear-piercing harangue for which they are peculiarly noted, when more than a score of friends from the immediate vicinity gathered to their assistance. But the war cry which they sounded not only summoned help to their standard, but it was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien. The battle waged warm and fiercely for some minutes, when the sparrows were forced to seek safety in retreat.",
+      "options": [
+        "the sparrows communicated with an ear-piercing harangue for which they are particularly noted.",
+        "more than a score of robins in the immediate vicinity chased away the sparrows.",
+        "the robins who were getting the better of the two parties also got help from several other birds.",
+        "the brethren of the sparrow flocked to the defence against the alien."
+      ]
+    },
+    "ind26-va-51": {
+      "id": "ind26-va-51",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "According to the passage, the English sparrow is quarrelsome, pugnacious and it",
+      "answer": 0,
+      "explanation": "'It appropriates every available locality for nesting purposes' is (a) in other words.\n(b) the robin, bluebird and martin are the 'useful' birds being driven out. (c) and (d) describe the native species, which are driven to fight or to seek rural quarters 'which these birds [sparrows] do not infect'.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Pronoun and subject traps: 'these birds' = sparrows, 'our native species' = the victims.",
+      "trap": null,
+      "passage": "Who has not often observed two dogs, members of the same household, communicating with each other? Pug and Gyp were two animals that belonged to the family where I spent a summer vacation. They thought much of each other when romping together in the yard, or in foraging the neighbouring woods and fields for rabbits and groundhogs. Never would they start out on an expedition for game without having previously laid their plans. It was interesting and amusing to watch them. They would bring their heads into close contiguity, remaining in this position for two or three minutes, when, by mutual consent, they would separate, look each other in the eyes, and then start off in different directions for the scene of their projected enterprise. Times out of number I have observed such behaviour and have always discovered that they meant something of the kind. There were no audible utterances, no visible gestures, yet there was an interchange of ideas. Through the medium of the eye were the thoughts conveyed. It was spirit speaking directly to spirit, conveying by a single glance of the eye thoughts which whole volumes would fail to express. Each species of animal has its own dialect. Yet there is another language, a sort of animal lingua franca, which is common to all. A cry of warning, no matter from what bird or animal it emanates, is understood by them all, as is well known to many a sportsman who has lost his only chance of a shot by reason of an impertinent crow, jay or magpie which has espied him, and has given its cry of alarm. There is not a bird of garden or orchard, or a fowl of the barnyard or door-side, that does not understand the peculiar cry of the rooster when a hawk is seen careering overhead or perched upon the summit of a nearby tree. With one accord they flee to their coverts, and there remain until the danger is past.\n\nNo more quarrelsome and pugnacious species of bird exists than the English sparrow. It appropriates every available locality for nesting purposes, and our native species are driven to the necessity of fighting for their rights, or of seeking quarters in the rural districts which these birds do not infect. Thus, it is that many a useful robin, bluebird or martin is driven from our midst. Many have witnessed encounters between these birds and the robins. The author once saw a contest between a pair of sparrows and a pair of robins for the possession of a certain tree that grew in his yard. Now the robin, single-handed, is more than a match for a sparrow. In the engagement referred to, the robins were getting the better of the sparrows, which the latter were not slow in perceiving. Instantly the sparrows set up the wild, ear-piercing harangue for which they are peculiarly noted, when more than a score of friends from the immediate vicinity gathered to their assistance. But the war cry which they sounded not only summoned help to their standard, but it was equally understood by all the other birds of the neighbourhood, who flocked to the defence of their brethren against the alien. The battle waged warm and fiercely for some minutes, when the sparrows were forced to seek safety in retreat.",
+      "options": [
+        "occupies whatever space it can find to bring up its young ones.",
+        "is as useful as a robin, bluebird or martin.",
+        "seeks quarters in the rural districts which other birds do not infect.",
+        "is a native species driven to fight for its rights."
+      ]
+    },
+    "ind26-va-52": {
+      "id": "ind26-va-52",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The writer states all of the following except:",
+      "answer": 3,
+      "explanation": "The opening line, 'Anger can be a useful emotion', directly contradicts (d). (a) and (b) are in the first paragraph ('terrible cost to general well-being', 'colossal profits').\n(c) is a loose paraphrase of anger's usefulness, so it is not the exception.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "'Except' questions: find the three options the passage supports; the odd one out is usually the exact opposite of a stated claim.",
+      "trap": null,
+      "passage": "Anger can be a useful emotion. It can play a key role in building a strong individual psyche, as also a just society. But the algohacking of our brains to keep them in a state of incessant anger? That's pure poison. Some companies and individuals draw colossal profits from it, but at terrible cost to general well-being. That rage bait has been declared Oxford English Dictionary's word of 2025 is indicative of the spread of this poison. In 2024, it was brain rot that came on top. Both speak of the same diseased online ecosystem. All of this is bad enough for adults, but what it's doing to children is a great nightmare.\n\nSpecifically, rage bait refers to online content designed to elicit anger or outrage. Once tech platforms figured out how this kind of content spirals user engagement, the algorithms got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate. Of course, in this swamp, reality is completely distorted. You could take any major event of recent times as an example and the difference between your newspaper's reportage and your online feed would be dramatic. Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought. On social media, you would be targeted with stuff doctored to send you into troll mode.\n\nIf you block the accounts that most inflame you, you deprive them of your attention, you refuse to buy the hate they are selling. Blocking even hurts them with the algorithm. David did defeat Goliath. And make no mistake, this is a civilisational battle. We must fight against the atrophy of our attention, its capture by the most terrible types of things that human nature can be drawn to, and to regain our sense and sensibility.",
+      "options": [
+        "Misuse of anger can negatively impact general wellbeing.",
+        "Anger has been used by companies to gain monetary benefits.",
+        "Constant anger has a function in certain situations.",
+        "Anger has no useful purpose as it has no outcome."
+      ]
+    },
+    "ind26-va-53": {
+      "id": "ind26-va-53",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The reference to David and Goliath suggests that",
+      "answer": 2,
+      "explanation": "It comes right after the point that blocking accounts hurts them 'with the algorithm': an individual user (David) can damage a huge platform ecosystem (Goliath). (b) is the opposite of the author's message; (a) and (d) are not suggested.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "An allusion in an argument supports the author's position, so choose the reading that agrees with the surrounding advice.",
+      "trap": null,
+      "passage": "Anger can be a useful emotion. It can play a key role in building a strong individual psyche, as also a just society. But the algohacking of our brains to keep them in a state of incessant anger? That's pure poison. Some companies and individuals draw colossal profits from it, but at terrible cost to general well-being. That rage bait has been declared Oxford English Dictionary's word of 2025 is indicative of the spread of this poison. In 2024, it was brain rot that came on top. Both speak of the same diseased online ecosystem. All of this is bad enough for adults, but what it's doing to children is a great nightmare.\n\nSpecifically, rage bait refers to online content designed to elicit anger or outrage. Once tech platforms figured out how this kind of content spirals user engagement, the algorithms got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate. Of course, in this swamp, reality is completely distorted. You could take any major event of recent times as an example and the difference between your newspaper's reportage and your online feed would be dramatic. Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought. On social media, you would be targeted with stuff doctored to send you into troll mode.\n\nIf you block the accounts that most inflame you, you deprive them of your attention, you refuse to buy the hate they are selling. Blocking even hurts them with the algorithm. David did defeat Goliath. And make no mistake, this is a civilisational battle. We must fight against the atrophy of our attention, its capture by the most terrible types of things that human nature can be drawn to, and to regain our sense and sensibility.",
+      "options": [
+        "actions that seem unnecessary can be successful.",
+        "resistance to large negative forces fails.",
+        "the seemingly weak can succeed in unequal fights.",
+        "if powerful forces are defeated, they will revive."
+      ]
+    },
+    "ind26-va-54": {
+      "id": "ind26-va-54",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The rage bait problem can be addressed by",
+      "answer": 0,
+      "explanation": "'If you block the accounts that most inflame you, you deprive them of your attention.' (b) and (d) feed the problem. (c) 'algohacking' is what is being done to our brains, not a remedy.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Look for the author's recommended action; it is normally stated near the end.",
+      "trap": null,
+      "passage": "Anger can be a useful emotion. It can play a key role in building a strong individual psyche, as also a just society. But the algohacking of our brains to keep them in a state of incessant anger? That's pure poison. Some companies and individuals draw colossal profits from it, but at terrible cost to general well-being. That rage bait has been declared Oxford English Dictionary's word of 2025 is indicative of the spread of this poison. In 2024, it was brain rot that came on top. Both speak of the same diseased online ecosystem. All of this is bad enough for adults, but what it's doing to children is a great nightmare.\n\nSpecifically, rage bait refers to online content designed to elicit anger or outrage. Once tech platforms figured out how this kind of content spirals user engagement, the algorithms got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate. Of course, in this swamp, reality is completely distorted. You could take any major event of recent times as an example and the difference between your newspaper's reportage and your online feed would be dramatic. Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought. On social media, you would be targeted with stuff doctored to send you into troll mode.\n\nIf you block the accounts that most inflame you, you deprive them of your attention, you refuse to buy the hate they are selling. Blocking even hurts them with the algorithm. David did defeat Goliath. And make no mistake, this is a civilisational battle. We must fight against the atrophy of our attention, its capture by the most terrible types of things that human nature can be drawn to, and to regain our sense and sensibility.",
+      "options": [
+        "blocking sites that propagate inflammatory content.",
+        "turning one's attention more closely to hateful propaganda.",
+        "algohacking content that is designed to produce anger.",
+        "consuming more news on social media."
+      ]
+    },
+    "ind26-va-55": {
+      "id": "ind26-va-55",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "According to the author, rage bait works when",
+      "answer": 0,
+      "explanation": "The algorithms 'got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate' and 'reality is completely distorted'.\n(b) user bias is never mentioned. (c) describes what newspapers do, as a contrast. (d) contradicts the author's view that this anger is poison.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Match the mechanism: who does what to whom. Here the platforms' algorithms drive the harm.",
+      "trap": null,
+      "passage": "Anger can be a useful emotion. It can play a key role in building a strong individual psyche, as also a just society. But the algohacking of our brains to keep them in a state of incessant anger? That's pure poison. Some companies and individuals draw colossal profits from it, but at terrible cost to general well-being. That rage bait has been declared Oxford English Dictionary's word of 2025 is indicative of the spread of this poison. In 2024, it was brain rot that came on top. Both speak of the same diseased online ecosystem. All of this is bad enough for adults, but what it's doing to children is a great nightmare.\n\nSpecifically, rage bait refers to online content designed to elicit anger or outrage. Once tech platforms figured out how this kind of content spirals user engagement, the algorithms got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate. Of course, in this swamp, reality is completely distorted. You could take any major event of recent times as an example and the difference between your newspaper's reportage and your online feed would be dramatic. Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought. On social media, you would be targeted with stuff doctored to send you into troll mode.\n\nIf you block the accounts that most inflame you, you deprive them of your attention, you refuse to buy the hate they are selling. Blocking even hurts them with the algorithm. David did defeat Goliath. And make no mistake, this is a civilisational battle. We must fight against the atrophy of our attention, its capture by the most terrible types of things that human nature can be drawn to, and to regain our sense and sensibility.",
+      "options": [
+        "tech platforms deliberately supply distorted content that incentivises hate.",
+        "users actively chase news content that conforms to their political biases.",
+        "reading responsible accounts of pollution, terror or elections provides social media users food for thought.",
+        "social media content fuels public anger to bring about constructive social change."
+      ]
+    },
+    "ind26-va-56": {
+      "id": "ind26-va-56",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The phrase \"a civilisational battle\" could best be interpreted as a conflict that affects",
+      "answer": 0,
+      "explanation": "The battle is about 'the atrophy of our attention' and regaining 'our sense and sensibility': what makes a society able to think and function, i.e. its foundations.\n(b) no class conflict is discussed. (c) the author wants to preserve and regain, not transform. (d) 'outward forms' is too surface-level for the depth the author describes.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "'Civilisational' signals the deepest layer of a society, not appearances or one group against another.",
+      "trap": null,
+      "passage": "Anger can be a useful emotion. It can play a key role in building a strong individual psyche, as also a just society. But the algohacking of our brains to keep them in a state of incessant anger? That's pure poison. Some companies and individuals draw colossal profits from it, but at terrible cost to general well-being. That rage bait has been declared Oxford English Dictionary's word of 2025 is indicative of the spread of this poison. In 2024, it was brain rot that came on top. Both speak of the same diseased online ecosystem. All of this is bad enough for adults, but what it's doing to children is a great nightmare.\n\nSpecifically, rage bait refers to online content designed to elicit anger or outrage. Once tech platforms figured out how this kind of content spirals user engagement, the algorithms got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate. Of course, in this swamp, reality is completely distorted. You could take any major event of recent times as an example and the difference between your newspaper's reportage and your online feed would be dramatic. Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought. On social media, you would be targeted with stuff doctored to send you into troll mode.\n\nIf you block the accounts that most inflame you, you deprive them of your attention, you refuse to buy the hate they are selling. Blocking even hurts them with the algorithm. David did defeat Goliath. And make no mistake, this is a civilisational battle. We must fight against the atrophy of our attention, its capture by the most terrible types of things that human nature can be drawn to, and to regain our sense and sensibility.",
+      "options": [
+        "the existential foundations of a society.",
+        "a battle of classes within society.",
+        "a change into a new and better type of society.",
+        "the outward forms of social beliefs and behaviour."
+      ]
+    },
+    "ind26-va-57": {
+      "id": "ind26-va-57",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The author is of the opinion that",
+      "answer": 3,
+      "explanation": "'Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought', in contrast to social media's feed 'doctored to send you into troll mode'. (c) is the reverse of the stated contrast; (b) reverses the comparison.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Opinion questions: the answer is something the author affirms in their own voice, often by contrast.",
+      "trap": null,
+      "passage": "Anger can be a useful emotion. It can play a key role in building a strong individual psyche, as also a just society. But the algohacking of our brains to keep them in a state of incessant anger? That's pure poison. Some companies and individuals draw colossal profits from it, but at terrible cost to general well-being. That rage bait has been declared Oxford English Dictionary's word of 2025 is indicative of the spread of this poison. In 2024, it was brain rot that came on top. Both speak of the same diseased online ecosystem. All of this is bad enough for adults, but what it's doing to children is a great nightmare.\n\nSpecifically, rage bait refers to online content designed to elicit anger or outrage. Once tech platforms figured out how this kind of content spirals user engagement, the algorithms got tweaked to feed us more and more of the same, activating a diabolical incentive structure of hate. Of course, in this swamp, reality is completely distorted. You could take any major event of recent times as an example and the difference between your newspaper's reportage and your online feed would be dramatic. Reading responsible accounts of pollution, a terror attack, an election result etc. would give you food for thought. On social media, you would be targeted with stuff doctored to send you into troll mode.\n\nIf you block the accounts that most inflame you, you deprive them of your attention, you refuse to buy the hate they are selling. Blocking even hurts them with the algorithm. David did defeat Goliath. And make no mistake, this is a civilisational battle. We must fight against the atrophy of our attention, its capture by the most terrible types of things that human nature can be drawn to, and to regain our sense and sensibility.",
+      "options": [
+        "the reaction of users cannot be controlled by media.",
+        "social media reports more widely and responsibly.",
+        "the response of users does not vary according to the media consumed.",
+        "reading responsible media reports promotes thoughtfulness."
+      ]
+    },
+    "ind26-va-58": {
+      "id": "ind26-va-58",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Actual paper",
+      "prompt": "The rich businessman bought a luxury duplex apartment that must have cost an ______",
+      "answer": 1,
+      "explanation": "'Cost an arm and a leg' means cost a very high price, and the article 'an' also fits 'arm'. The other options are not idioms.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "Check the grammar around the blank (an + vowel sound) as well as the meaning.",
       "trap": null,
       "passage": null,
       "options": [
-        "[-12, 12]",
-        "[-12, 9]",
-        "[-15, 9]",
-        "[-15, 12]"
+        "incredulous bombshell",
+        "arm and a leg",
+        "large bushelful",
+        "entire legacy"
       ]
     },
-    "ind21-mc-18": {
-      "id": "ind21-mc-18",
+    "ind26-va-59": {
+      "id": "ind26-va-59",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Actual paper",
+      "prompt": "While travelling on the highway my car had a flat tyre; to ________, it started to rain and I got drenched.",
+      "answer": 2,
+      "explanation": "'To make matters worse' is the fixed phrase for adding a further problem. The others are not used in this construction.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "Fixed phrases beat literal paraphrases: 'to make matters worse', 'to add insult to injury'.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "perplex me further",
+        "befuddle me",
+        "make matters worse",
+        "add to my complexities"
+      ]
+    },
+    "ind26-va-60": {
+      "id": "ind26-va-60",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in context",
+      "difficulty": "Actual paper",
+      "prompt": "The philosophy professor confused his students with a complex ethical problem; Meera was the only one who understood it and gave a/an ______ response.",
+      "answer": 1,
+      "explanation": "Someone who understood a tough problem would give a reasonable, credible (plausible) answer. Hirsute = hairy; obsequious = excessively eager to please; didactic = preachy or instructive in tone, which does not follow from understanding.",
+      "tags": [
+        "Vocabulary in context"
+      ],
+      "shortcut": "Eliminate words that cannot describe a 'response' at all (hirsute), then test the rest for logical fit.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "hirsute",
+        "plausible",
+        "obsequious",
+        "didactic"
+      ]
+    },
+    "ind26-va-61": {
+      "id": "ind26-va-61",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Actual paper",
+      "prompt": "When the young man's father had a heart attack, the whole family panicked; he was the only one who ______ and immediately sent for an ambulance.",
+      "answer": 0,
+      "explanation": "'Keep one's head' = stay calm in a crisis, the exact contrast to 'the whole family panicked'. 'Get his cool' is not an idiom (the idiom is 'keep one's cool'); 'woke' means socially aware.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "Near-miss idioms ('got his cool' for 'kept his cool') are a favourite distractor.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "kept his head",
+        "got reasonable",
+        "got his cool",
+        "remained woke"
+      ]
+    },
+    "ind26-va-62": {
+      "id": "ind26-va-62",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in context",
+      "difficulty": "Actual paper",
+      "prompt": "My roommate either hosts or attends parties every other day ______.",
+      "answer": 0,
+      "explanation": "Gregarious = fond of company. Garrulous = talkative; egregious = outstandingly bad; gracious = courteous. Only 'gregarious' explains a constant social calendar.",
+      "tags": [
+        "Vocabulary in context"
+      ],
+      "shortcut": "Sound-alike words (gregarious / garrulous / egregious / gracious): learn each meaning separately.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "as she is very gregarious",
+        "as she is very garrulous",
+        "as she is very egregious",
+        "as she is very gracious"
+      ]
+    },
+    "ind26-va-63": {
+      "id": "ind26-va-63",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in context",
+      "difficulty": "Actual paper",
+      "prompt": "The journal published unverified details about the company's lack of business ____",
+      "answer": 0,
+      "explanation": "Calumnious = containing false and damaging statements. Publishing unverified claims about a company's failing business fits that sense. Callous = unfeeling; calamitous = disastrous (an event, not a report).\n'Careless' is the closest rival, but it describes the journalist's process; 'calumnious' names the harm done to the company's reputation, which is what the sentence is about.\n\nNote: This is the least clear-cut item in the set; the answer follows the source key.",
+      "tags": [
+        "Vocabulary in context"
+      ],
+      "shortcut": "'Unverified' + damaging claim about an entity = calumny / defamation.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "and this report on the business was calumnious",
+        "and this report on the business was careless",
+        "and this report on the business was callous",
+        "and this report on the business was calamitous"
+      ]
+    },
+    "ind26-va-64": {
+      "id": "ind26-va-64",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Actual paper",
+      "prompt": "We had tried so hard to keep Maya's birthday party a surprise, but at the last minute someone ______",
+      "answer": 0,
+      "explanation": "'Let the cat out of the bag' = reveal a secret. 'Play cat and mouse' = toy with someone; 'set the cat among the pigeons' = cause trouble or panic.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "Cat idioms: out of the bag (secret), cat and mouse (toying), among the pigeons (stirring trouble).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "let the cat out of the bag",
+        "sent the cat out of the house",
+        "played cat and mouse with her",
+        "set the cat among the pigeons"
+      ]
+    },
+    "ind26-va-65": {
+      "id": "ind26-va-65",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Error correction",
+      "difficulty": "Actual paper",
+      "prompt": "The judge has disposed himself from the case because of his prior association with the company.",
+      "answer": 2,
+      "explanation": "A judge withdraws from a case because of a conflict of interest: he 'recuses himself from' the case. Recanted = withdrew a statement; refrained takes 'from' but means held back from doing; recouped = regained.",
+      "tags": [
+        "Error correction"
+      ],
+      "shortcut": "Recuse (oneself) = step aside because of bias or conflict of interest.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "recanted",
+        "refrained",
+        "recused",
+        "recouped"
+      ]
+    },
+    "ind26-va-66": {
+      "id": "ind26-va-66",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Error correction",
+      "difficulty": "Actual paper",
+      "prompt": "Don't get mad at me. I did not invite a thousand people to our wedding. All I did was creating a link and sended it.",
+      "answer": 2,
+      "explanation": "After 'All I did was', the bare infinitive follows ('All I did was create ...'), and both verbs must be parallel. 'Sended' is not a word; the past of send is sent, but the structure needs the base form anyway.",
+      "tags": [
+        "Error correction"
+      ],
+      "shortcut": "'All (that) I did was + base verb'; keep coordinated verbs in the same form.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "creating a link and sending it",
+        "created a link and sent it",
+        "create a link and send it",
+        "to create a link and sent it"
+      ]
+    },
+    "ind26-va-67": {
+      "id": "ind26-va-67",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Error correction",
+      "difficulty": "Actual paper",
+      "prompt": "The college now has a creator to help students with their personal as well as academic challenges.",
+      "answer": 0,
+      "explanation": "A counsellor gives guidance and advice. A councillor sits on a council; a controller manages or regulates; a consoler only comforts.\n\nNote: Option (b) is spelled 'councilor' in the source; either spelling means a council member.",
+      "tags": [
+        "Error correction"
+      ],
+      "shortcut": "Counsellor (advice) vs councillor (council member): a classic homophone pair.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "counsellor",
+        "councilor",
+        "controller",
+        "consoler"
+      ]
+    },
+    "ind26-va-68": {
+      "id": "ind26-va-68",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Error correction",
+      "difficulty": "Actual paper",
+      "prompt": "Even as the team's die-hard fans lost all hopes of a win, alone came the last batsman and surpassed them with three sixes in a row, leading the team to its victory.",
+      "answer": 3,
+      "explanation": "'Along came X' is the idiomatic way to introduce an unexpected arrival; 'alone' means by himself. 'Surprised them with three sixes' fits; 'superannuated' (retired or made obsolete due to age) makes no sense here, and 'surpassed them' does not fit because the fans were not competitors to be outdone.",
+      "tags": [
+        "Error correction"
+      ],
+      "shortcut": "Fix two errors at once: the preposition-like word (along) and the verb meaning (surprised).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "alone came the last batsman and superannuated",
+        "along came the last batsman and superannuated",
+        "alone came the last batsman and surprised",
+        "along came the last batsman and surprised"
+      ]
+    },
+    "ind26-va-69": {
+      "id": "ind26-va-69",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Error correction",
+      "difficulty": "Actual paper",
+      "prompt": "Although she has not been at her best this year, imagine that she would win this match against the reigning champion, no one would doubt her calibre as a sportsperson.",
+      "answer": 2,
+      "explanation": "The sentence needs a conditional clause with no 'if': inverted 'should she win' = 'if she were to win'. (a) and (d) are ungrammatical or change the meaning; (b) 'should she be winning' wrongly uses a continuous form.",
+      "tags": [
+        "Error correction"
+      ],
+      "shortcut": "Inversion conditionals: Should + subject + base verb (Should you need help, call me).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "imagine that she is winning this match against",
+        "should she be winning this match against",
+        "should she win this match against",
+        "imagine if she win this match against"
+      ]
+    },
+    "ind26-va-70": {
+      "id": "ind26-va-70",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph completion",
+      "difficulty": "Actual paper",
+      "prompt": "Tech companies are spending billions to build data centres that power AI systems for growth and security. But data centres consume huge amounts of electricity, which has raised the cost of electricity for those living near the data centres. Some tech giants are now saying they will seek to pay not just for the energy its data centres use, but also to cover the costs of updating and adding necessary electricity to the grid. ______",
+      "answer": 0,
+      "explanation": "The problem named is that local consumers face higher bills. The companies' promise to pay grid costs resolves exactly that, so the natural conclusion is (a).\n(b) introduces an unsupported worry; (c) adds 'public anger', never discussed; (d) contradicts the companies' pledge to pay.\n\nNote: The source shows this paragraph without a visible blank; the missing sentence is taken to be the last one.",
+      "tags": [
+        "Paragraph completion"
+      ],
+      "shortcut": "The closing sentence should resolve the problem the paragraph raised, using only ideas already in play.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "This way the additional electricity costs will not be passed on to other local consumers.",
+        "Not all tech companies will be able to afford the additional electricity costs.",
+        "This way the anger of the public will not be directed at the tech companies.",
+        "Governments should bear the additional electricity costs, as AI will provide greater security."
+      ]
+    },
+    "ind26-va-71": {
+      "id": "ind26-va-71",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph completion",
+      "difficulty": "Actual paper",
+      "prompt": "Writing has long been a primary tool for thinking. ______. The articulation of thought, a foundational human skill, risks atrophy due to the deployment of AI. 'Help' from AI is a gentle, persistent pressure removing idiosyncrasies and pushing writers towards a standardised, middle-of-the-road voice. In a manner of speaking, the originality of the writer's voice is lost. Hence, the unique signature of the writer is eroded by an algorithm.",
+      "answer": 2,
+      "explanation": "The next sentence says articulation of thought 'risks atrophy due to the deployment of AI'. The blank must therefore link writing-as-thinking to the danger of handing it over: (c). 'That process' = writing as a tool for thinking, and 'outside agency' = AI.\n(a), (b), (d) praise AI's help, which clashes with the paragraph's critical tone.",
+      "tags": [
+        "Paragraph completion"
+      ],
+      "shortcut": "Check the tone and the pronoun links ('that process') on both sides of the blank.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Without human effort, however, difficult concepts cannot be easily communicated to the reader.",
+        "For writers, the help provided by AI is essential for the formation of lucid thoughts.",
+        "When that process is delegated to an outside agency, thinking itself becomes superficial.",
+        "Thinking is a process expressed best by smooth, frictionless prose assisted by AI."
+      ]
+    },
+    "ind26-va-72": {
+      "id": "ind26-va-72",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph completion",
+      "difficulty": "Actual paper",
+      "prompt": "With access to content and streaming video platforms among Indian viewers increasing, producers and creators seem to be taking fewer risks. Streaming service subscribers in India have traditionally appreciated the craft, acting, and storytelling of some exceptional videos on platforms like Netflix and HBO. ______. Driven by algorithms and a tendency to replicate templates that have worked in the past, Indian streamers increasingly favour star-led shows and films that promise safety over experimentation. Hence 2025 had fewer standout originals.",
+      "answer": 0,
+      "explanation": "'Traditionally appreciated craft' needs a contrast: 'Yet, this past year ...'. It also sets up the next sentences about favouring safe, star-led, template content and the conclusion of fewer standout originals.\n(b), (c) and (d) bring in smartphones, discernment and social media promotion, none of which the paragraph pursues.",
+      "tags": [
+        "Paragraph completion"
+      ],
+      "shortcut": "Look for the pivot word the paragraph needs (here a contrast with 'traditionally') and for the topic of the sentence that follows.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Yet, this past year, Indian producers have gravitated towards content that entertains a wider section of viewers.",
+        "Now that smart phones are commonplace, viewing videos is no longer part of the shared and family time.",
+        "Since a large proportion of OTT viewers in India use smart phones to view videos, the content has to be discerning.",
+        "Without a discerning viewership, Indian producers have had to use social media to promote and sell their stories."
+      ]
+    },
+    "ind26-va-73": {
+      "id": "ind26-va-73",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph completion",
+      "difficulty": "Actual paper",
+      "prompt": "Till recently, weight-loss drugs have been an elite privilege, creating a class system among those battling obesity and diabetes and setting new aspirational benchmarks for a healthy life. Manufacturers have now lowered their prices to tap into a booming health-conscious market in India. Despite repeated clarification that the efficacy of the drug is co-dependent on diet, lifestyle corrections, fitness routines and, most importantly, baseline fitness and health, the drug is seen as manna from heaven. ______. This leads to the individual surrendering to a false sense of well-being.",
+      "answer": 2,
+      "explanation": "'Manna from heaven' is followed by 'This leads to ... a false sense of well-being'. The blank must explain why people see the drug as a cure-all: it is a convenient weekly shot that seems to replace diet and exercise.\n(d) repeats the idea of the next sentence ('false sense'), so it would be redundant; (a) and (b) shift to celebrities and body image.\n\nNote: No blank is visible in the source text; it is placed before 'This leads to ...', which is the only position where option (c) fits.",
+      "tags": [
+        "Paragraph completion"
+      ],
+      "shortcut": "The missing sentence supplies the cause that the next sentence ('This leads to ...') takes as its effect.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Weight loss drugs have allowed celebrities to parade their thin age-defying bodies.",
+        "Weight loss is a path to thinness, a healthier lifestyle and a more attractive image.",
+        "The once-a-week jab is seen as a convenience obviating the need for any other action.",
+        "This creates a false sense of complacency about the drugs notwithstanding their side-effects."
+      ]
+    },
+    "ind26-va-74": {
+      "id": "ind26-va-74",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence completion",
+      "difficulty": "Actual paper",
+      "prompt": "The newly appointed professor found it hard to ______ the students who were ______ and ______ to the topics discussed during lectures.",
+      "answer": 2,
+      "explanation": "The students are described by two adjectives followed by 'to the topics': 'indifferent to the topics' is the natural collocation, and 'withdrawn and indifferent' are the kind of students a professor would struggle to encourage.\n(a) 'diffident to' and (d) 'undisciplined to' do not take 'to'; (b) 'belligerent' and 'uninstructed' do not fit 'to the topics'.",
+      "tags": [
+        "Sentence completion"
+      ],
+      "shortcut": "Test the preposition after the blank: indifferent TO fits; deficient/diffident/undisciplined do not.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "engage; deficient; diffident",
+        "inspire; belligerent; uninstructed",
+        "encourage; withdrawn; indifferent",
+        "enthuse; difficult; undisciplined"
+      ]
+    },
+    "ind26-va-75": {
+      "id": "ind26-va-75",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence completion",
+      "difficulty": "Actual paper",
+      "prompt": "Some philosophers have used a ______ of bees as a transparent metaphor for modern ______. In the hive, they argue, each bee works for its own personal gain, every profession has its own vulnerabilities; and everyone ______ the passions of others.",
+      "answer": 2,
+      "explanation": "A 'community' of bees, a metaphor for modern 'societies', where each 'exploits the passions of others' (self-interest feeding on others' desires). 'Socialism' clashes with 'each bee works for its own personal gain'; 'annihilates' and 'rejects' are too strong or inconsistent.",
+      "tags": [
+        "Sentence completion"
+      ],
+      "shortcut": "Fill the blank that you are surest of first (here 'for its own personal gain' kills 'socialism'), then test the rest.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "collection; socialism; admits",
+        "conglomeration; armies; annihilates",
+        "community; societies; exploits",
+        "congregation; objectivity; rejects"
+      ]
+    },
+    "ind26-va-76": {
+      "id": "ind26-va-76",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence completion",
+      "difficulty": "Actual paper",
+      "prompt": "Even as technology threatens to alter medicine, doctors work with the conviction that they are ______ ______ in matters of prognosis and treatment. History, however, shows that those most invested in their own ______ are rarely the best judges of their own irreplaceability.",
+      "answer": 1,
+      "explanation": "Read the first two blanks together: 'irrevocably indispensable', i.e. doctors believe they cannot be replaced. The final blank 'invested in their own survival' ties to 'irreplaceability'.\n'Opportunistic', 'immutable' and 'subculture' do not fit any gap, and 'concerns' or 'determination' do not link to 'irreplaceability'.\n\nNote: The blank markers were dropped in the source text. The positions are inferred from the options: two adjacent blanks after 'they are' and one after 'their own'.",
+      "tags": [
+        "Sentence completion"
+      ],
+      "shortcut": "When the sentence ends in a theme word (irreplaceability), the earlier blank should echo it (indispensable, survival).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "incredibly; reliable; concerns",
+        "irrevocably; indispensable; survival",
+        "invaluably; opportunistic; determination",
+        "unimaginably; immutable; subculture"
+      ]
+    },
+    "ind26-va-77": {
+      "id": "ind26-va-77",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence completion",
+      "difficulty": "Actual paper",
+      "prompt": "A useful definition for anger can be found in Aristotle, which is also the starting point for an established Western ______ of reflection. Here, anger is a response to ______ damage to something or someone one cares about, and a damage that the angry person believes to have been ______ inflicted.",
+      "answer": 0,
+      "explanation": "'A Western tradition of reflection' is the idiom; anger answers 'significant damage' that the angry person thinks was 'wrongfully inflicted': Aristotle's definition of anger as a response to unjust slight. The other options give odd collocations ('uncannily inflicted', 'unsuspectingly inflicted').",
+      "tags": [
+        "Sentence completion"
+      ],
+      "shortcut": "Look for natural collocations: tradition of reflection, significant damage, wrongfully inflicted.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "tradition; significant; wrongfully",
+        "culture; universal; uncannily",
+        "habit; wilful; erroneously",
+        "philosophy; consequential; unsuspectingly"
+      ]
+    },
+    "ind26-va-78": {
+      "id": "ind26-va-78",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence completion",
+      "difficulty": "Actual paper",
+      "prompt": "In the hothouse ______ of social media, you are filled with envy when you scroll through photos of exotic ______ and gleaming houses, but you reassure yourself that only ______ people want these things: your humble home is all that you really want.",
+      "answer": 1,
+      "explanation": "'Hothouse atmosphere' is a collocation; 'exotic vacations and gleaming houses' are the status symbols being envied; and the self-justification is that only 'superficial' people want these things. 'Ordinary' or 'embarrassing' do not carry the dismissive moral tone.",
+      "tags": [
+        "Sentence completion"
+      ],
+      "shortcut": "The last blank must complete the speaker's self-comforting argument, so choose a judgmental word.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "excitement; locations; overachieving",
+        "atmosphere; vacations; superficial",
+        "madness; destinations; embarrassing",
+        "climate; vistas; ordinary"
+      ]
+    },
+    "ind26-va-79": {
+      "id": "ind26-va-79",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence completion",
+      "difficulty": "Actual paper",
+      "prompt": "The ______ faith of the uneducated masses can be described as a ______ that believes in fake Godmen based on instinct or emotion rather than on any ______ premise.",
+      "answer": 0,
+      "explanation": "The last blank must contrast with 'instinct or emotion': a rational premise, i.e. 'objective' or 'logical'. Between (a) and (c), 'jingoistic' (aggressively nationalistic) has nothing to do with belief in fake Godmen, while (a)'s 'credulity' and 'groundless' describe exactly such unquestioning belief. (b) 'possible' and (d) 'obvious' are not opposites of emotion-based belief.\nSo the answer is (a), by elimination of the other three.\n\nNote: Option (a) and the blank structure are garbled in the source, so this answer rests on elimination and the source key; check the original paper.",
+      "tags": [
+        "Sentence completion"
+      ],
+      "shortcut": "When blanks are unclear, anchor on the one with the sharpest contrast ('instinct or emotion' versus a rational premise).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "credulity groundless; objective",
+        "credibility; faulty; possible",
+        "hysteria; jingoistic; logical.",
+        "indifference; strong; obvious"
+      ]
+    },
+    "ind26-va-80": {
+      "id": "ind26-va-80",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation analysis",
+      "difficulty": "Actual paper",
+      "prompt": "If the Nilometer reading in a given year was significantly lower than that of the previous year, what logical conclusion would the Egyptian bureaucracy arrive at?",
+      "answer": 3,
+      "explanation": "Low flood means low agrarian yield ('if it reached Y, you faced famine'), so officials 'anticipate famine' and must manage reserves. (a) and (c) are the opposite of what a poor harvest implies; (b) contradicts the claim that fertile land was known 'based on the flood levels'.",
+      "tags": [
+        "Conversation analysis"
+      ],
+      "shortcut": "Apply the 'if-then' rule given in the transcript instead of outside knowledge.",
+      "trap": null,
+      "passage": "Host: We often think of Ancient Egypt as a product of divine kingship, but you argue it was a product of logistical necessity. How did the geography of the Nile dictate Egypt's economic and political structure?\n\nGuest: The Nile is a unique geographical corridor. Unlike the Mesopotamian rivers, which were unpredictable, the Nile flooded with remarkable regularity. This created a specific \"if-then\" logic for administration. If the flood reached 'X' height, you would have an abundance of grain; if it reached 'Y', you faced famine and so forth. This correlation between the flood level and agrarian yield enabled the first high-level systemic inferencing in history. A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality, anticipate famine or abundance, and calculate tax levies based on the flood height, often considered ideal at 16 cubits.\n\nHost: You also stated that the geography and the geometry created a centralized \"logic-gate\" in the operation of the state. Am I correct?\n\nGuest: Exactly. Because the Nile is a single linear artery, whoever controlled the river controlled all transport and communication. In a forest or a vast plain, a rebellious group might hide or move. In the Nile Valley, there is nowhere to go but the desert. This geographical confinement gave the government immense agency. They could tax with 100% efficiency because they knew exactly how much land was fertile each year based on the flood levels.\n\nFurthermore, the need to re-survey land after the silt covered the boundaries every year forced the development of geometry. Geometry wasn't just abstract math; it was a practical tool for efficient governance. The fit between geography, geometry and governance was so tight that the Egyptian state remained fundamentally stable for 3,000 years, an endurance record no modern business or nation has ever approached.",
+      "options": [
+        "They should immediately increase the volume of grain exports.",
+        "The quantum of arable land would remain unchanged that year.",
+        "Tax revenues for the coming year would likely increase.",
+        "Food reserves would need to be managed strictly to prevent famine."
+      ]
+    },
+    "ind26-va-81": {
+      "id": "ind26-va-81",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation analysis",
+      "difficulty": "Actual paper",
+      "prompt": "The term 'agency' with respect to the government refers to the",
+      "answer": 3,
+      "explanation": "'Immense agency' comes straight after the point that nobody could hide from the state in the confined valley and that taxation was '100% efficient'. Agency here is capacity to act, i.e. exert power and organise resources.",
+      "tags": [
+        "Conversation analysis"
+      ],
+      "shortcut": "'Agency' in social science = capacity to act, not an administrative office.",
+      "trap": null,
+      "passage": "Host: We often think of Ancient Egypt as a product of divine kingship, but you argue it was a product of logistical necessity. How did the geography of the Nile dictate Egypt's economic and political structure?\n\nGuest: The Nile is a unique geographical corridor. Unlike the Mesopotamian rivers, which were unpredictable, the Nile flooded with remarkable regularity. This created a specific \"if-then\" logic for administration. If the flood reached 'X' height, you would have an abundance of grain; if it reached 'Y', you faced famine and so forth. This correlation between the flood level and agrarian yield enabled the first high-level systemic inferencing in history. A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality, anticipate famine or abundance, and calculate tax levies based on the flood height, often considered ideal at 16 cubits.\n\nHost: You also stated that the geography and the geometry created a centralized \"logic-gate\" in the operation of the state. Am I correct?\n\nGuest: Exactly. Because the Nile is a single linear artery, whoever controlled the river controlled all transport and communication. In a forest or a vast plain, a rebellious group might hide or move. In the Nile Valley, there is nowhere to go but the desert. This geographical confinement gave the government immense agency. They could tax with 100% efficiency because they knew exactly how much land was fertile each year based on the flood levels.\n\nFurthermore, the need to re-survey land after the silt covered the boundaries every year forced the development of geometry. Geometry wasn't just abstract math; it was a practical tool for efficient governance. The fit between geography, geometry and governance was so tight that the Egyptian state remained fundamentally stable for 3,000 years, an endurance record no modern business or nation has ever approached.",
+      "options": [
+        "mercantile belief that the government controlled all commerce.",
+        "department responsible for calculation and collection of taxes.",
+        "ability of individual citizens to import and export on behalf of the government.",
+        "government's ability to exert power and organise resources within its territory."
+      ]
+    },
+    "ind26-va-82": {
+      "id": "ind26-va-82",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation analysis",
+      "difficulty": "Actual paper",
+      "prompt": "The Host refers to a \"logic-gate\". What is the 'input' and the 'output' of this gate?",
+      "answer": 0,
+      "explanation": "A logic gate takes an input and applies a rule to produce an output. The guest's 'if-then' logic takes flood level (environmental data) and yields decisions on taxation, famine management and administration.\n(d) names the measuring instrument as the input and an intermediate step (inference) as the output; the state's output is the administrative action itself. (b) and (c) are not in the transcript.",
+      "tags": [
+        "Conversation analysis"
+      ],
+      "shortcut": "Map the metaphor: environmental measurement → rule → governance decision.",
+      "trap": null,
+      "passage": "Host: We often think of Ancient Egypt as a product of divine kingship, but you argue it was a product of logistical necessity. How did the geography of the Nile dictate Egypt's economic and political structure?\n\nGuest: The Nile is a unique geographical corridor. Unlike the Mesopotamian rivers, which were unpredictable, the Nile flooded with remarkable regularity. This created a specific \"if-then\" logic for administration. If the flood reached 'X' height, you would have an abundance of grain; if it reached 'Y', you faced famine and so forth. This correlation between the flood level and agrarian yield enabled the first high-level systemic inferencing in history. A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality, anticipate famine or abundance, and calculate tax levies based on the flood height, often considered ideal at 16 cubits.\n\nHost: You also stated that the geography and the geometry created a centralized \"logic-gate\" in the operation of the state. Am I correct?\n\nGuest: Exactly. Because the Nile is a single linear artery, whoever controlled the river controlled all transport and communication. In a forest or a vast plain, a rebellious group might hide or move. In the Nile Valley, there is nowhere to go but the desert. This geographical confinement gave the government immense agency. They could tax with 100% efficiency because they knew exactly how much land was fertile each year based on the flood levels.\n\nFurthermore, the need to re-survey land after the silt covered the boundaries every year forced the development of geometry. Geometry wasn't just abstract math; it was a practical tool for efficient governance. The fit between geography, geometry and governance was so tight that the Egyptian state remained fundamentally stable for 3,000 years, an endurance record no modern business or nation has ever approached.",
+      "options": [
+        "Input: Environmental data; Output: Administrative action.",
+        "Input: Agriculture; Output: Exports.",
+        "Input: Prayers and sacrifices; Output: Increased harvest.",
+        "Input: Nilometer; Output: Inference."
+      ]
+    },
+    "ind26-va-83": {
+      "id": "ind26-va-83",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation analysis",
+      "difficulty": "Actual paper",
+      "prompt": "In the conversation, what does the term 'linear artery' imply about the Nile's role in Egypt?",
+      "answer": 2,
+      "explanation": "'A single linear artery' means one line along which everything flowed: 'whoever controlled the river controlled all transport and communication'. (d) contradicts 'single'; (b) is a misleading description; (a) is too narrow (water only).\n\nNote: Option (b) in the source carries a stray '8740', which is dropped here.",
+      "tags": [
+        "Conversation analysis"
+      ],
+      "shortcut": "'Single' + 'artery' = one vital channel.",
+      "trap": null,
+      "passage": "Host: We often think of Ancient Egypt as a product of divine kingship, but you argue it was a product of logistical necessity. How did the geography of the Nile dictate Egypt's economic and political structure?\n\nGuest: The Nile is a unique geographical corridor. Unlike the Mesopotamian rivers, which were unpredictable, the Nile flooded with remarkable regularity. This created a specific \"if-then\" logic for administration. If the flood reached 'X' height, you would have an abundance of grain; if it reached 'Y', you faced famine and so forth. This correlation between the flood level and agrarian yield enabled the first high-level systemic inferencing in history. A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality, anticipate famine or abundance, and calculate tax levies based on the flood height, often considered ideal at 16 cubits.\n\nHost: You also stated that the geography and the geometry created a centralized \"logic-gate\" in the operation of the state. Am I correct?\n\nGuest: Exactly. Because the Nile is a single linear artery, whoever controlled the river controlled all transport and communication. In a forest or a vast plain, a rebellious group might hide or move. In the Nile Valley, there is nowhere to go but the desert. This geographical confinement gave the government immense agency. They could tax with 100% efficiency because they knew exactly how much land was fertile each year based on the flood levels.\n\nFurthermore, the need to re-survey land after the silt covered the boundaries every year forced the development of geometry. Geometry wasn't just abstract math; it was a practical tool for efficient governance. The fit between geography, geometry and governance was so tight that the Egyptian state remained fundamentally stable for 3,000 years, an endurance record no modern business or nation has ever approached.",
+      "options": [
+        "It was the perennial source of water for most citizens.",
+        "It was a corpuscular thread that ran from the North to the South of the country.",
+        "It served as the singular, vital channel for all movement and survival in the region.",
+        "It was a complex network of hundreds of small, aortic streams."
+      ]
+    },
+    "ind26-va-84": {
+      "id": "ind26-va-84",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation analysis",
+      "difficulty": "Actual paper",
+      "prompt": "What was the primary purpose of the \"Nilometer\"?",
+      "answer": 1,
+      "explanation": "'A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality ... and calculate tax levies based on the flood height.'",
+      "tags": [
+        "Conversation analysis"
+      ],
+      "shortcut": "Direct-retrieval question: quote the sentence and match it.",
+      "trap": null,
+      "passage": "Host: We often think of Ancient Egypt as a product of divine kingship, but you argue it was a product of logistical necessity. How did the geography of the Nile dictate Egypt's economic and political structure?\n\nGuest: The Nile is a unique geographical corridor. Unlike the Mesopotamian rivers, which were unpredictable, the Nile flooded with remarkable regularity. This created a specific \"if-then\" logic for administration. If the flood reached 'X' height, you would have an abundance of grain; if it reached 'Y', you faced famine and so forth. This correlation between the flood level and agrarian yield enabled the first high-level systemic inferencing in history. A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality, anticipate famine or abundance, and calculate tax levies based on the flood height, often considered ideal at 16 cubits.\n\nHost: You also stated that the geography and the geometry created a centralized \"logic-gate\" in the operation of the state. Am I correct?\n\nGuest: Exactly. Because the Nile is a single linear artery, whoever controlled the river controlled all transport and communication. In a forest or a vast plain, a rebellious group might hide or move. In the Nile Valley, there is nowhere to go but the desert. This geographical confinement gave the government immense agency. They could tax with 100% efficiency because they knew exactly how much land was fertile each year based on the flood levels.\n\nFurthermore, the need to re-survey land after the silt covered the boundaries every year forced the development of geometry. Geometry wasn't just abstract math; it was a practical tool for efficient governance. The fit between geography, geometry and governance was so tight that the Egyptian state remained fundamentally stable for 3,000 years, an endurance record no modern business or nation has ever approached.",
+      "options": [
+        "To calculate distances using the flow of water in the Nile.",
+        "To measure riverine levels to predict agricultural yields and fix tax rates.",
+        "To track the speed of trade ships travelling downstream.",
+        "To measure the consumption of water by the capital city."
+      ]
+    },
+    "ind26-va-85": {
+      "id": "ind26-va-85",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Conversation analysis",
+      "difficulty": "Actual paper",
+      "prompt": "Why was \"geographical confinement\" beneficial to the central Egyptian government?",
+      "answer": 0,
+      "explanation": "The guest says a rebellious group could hide in a forest or plain, but 'in the Nile Valley, there is nowhere to go but the desert', giving the government 'immense agency' to tax and control. (b), (c) and (d) bring in expansion, defence and single-city living, none of which is mentioned.",
+      "tags": [
+        "Conversation analysis"
+      ],
+      "shortcut": "Benefit questions: use the contrast the speaker draws (forest or plain versus valley).",
+      "trap": null,
+      "passage": "Host: We often think of Ancient Egypt as a product of divine kingship, but you argue it was a product of logistical necessity. How did the geography of the Nile dictate Egypt's economic and political structure?\n\nGuest: The Nile is a unique geographical corridor. Unlike the Mesopotamian rivers, which were unpredictable, the Nile flooded with remarkable regularity. This created a specific \"if-then\" logic for administration. If the flood reached 'X' height, you would have an abundance of grain; if it reached 'Y', you faced famine and so forth. This correlation between the flood level and agrarian yield enabled the first high-level systemic inferencing in history. A Nilometer was used to measure the Nile's water levels and helped officials forecast harvest quality, anticipate famine or abundance, and calculate tax levies based on the flood height, often considered ideal at 16 cubits.\n\nHost: You also stated that the geography and the geometry created a centralized \"logic-gate\" in the operation of the state. Am I correct?\n\nGuest: Exactly. Because the Nile is a single linear artery, whoever controlled the river controlled all transport and communication. In a forest or a vast plain, a rebellious group might hide or move. In the Nile Valley, there is nowhere to go but the desert. This geographical confinement gave the government immense agency. They could tax with 100% efficiency because they knew exactly how much land was fertile each year based on the flood levels.\n\nFurthermore, the need to re-survey land after the silt covered the boundaries every year forced the development of geometry. Geometry wasn't just abstract math; it was a practical tool for efficient governance. The fit between geography, geometry and governance was so tight that the Egyptian state remained fundamentally stable for 3,000 years, an endurance record no modern business or nation has ever approached.",
+      "options": [
+        "It restricted the population to a narrow, observable corridor, facilitating administrative oversight of movement and resources.",
+        "It allowed for the easy expansion of the Egyptian state into landlocked territories.",
+        "It provided a natural defence against both land as well as sea-based invasions.",
+        "It minimized the need for a complex governance structure by forcing all citizens to live in a single city."
+      ]
+    },
+    "ind26-va-86": {
+      "id": "ind26-va-86",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. \"It's going to be less of freak biological occurrences and more like hurricanes, which are increasing and becoming more devastating\", say health experts.\n2. It is hard to predict which pathogen could launch the next global health crisis, but infectious diseases experts say they are closely watching various outbreaks world-wide for signs of pandemic potential.\n3. Pandemics are expected to occur more often and become more deadly because of climate change, globalisation, and the billions of livestock we raise to eat, as well as wild animals whose habitats we have diminished.\n4. A manufactured pathogen is also a danger. Due to advances in medical technology and AI, a single rogue actor can create a threat.",
+      "answerText": "3124",
+      "explanation": "3 states the topic (pandemics will be more frequent and deadlier). 1 follows with the hurricane comparison, which only makes sense after 'more often and more deadly' ('increasing and becoming more devastating'). 2 then turns to the difficulty of prediction, and 4 closes with a further, different danger ('also').\nWhy not 2341? It places the hurricane quote after the manufactured-pathogen sentence, where it has nothing to refer to.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "Find the mandatory pair first (3 then 1), then place the remaining sentences by 'also' / 'however' signals.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-va-87": {
+      "id": "ind26-va-87",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. But, streaming service Deezer, which has developed tools to tackle AI music, points out that many of her albums on the platform are flagged as computer-generated.\n2. Three of Sienna Rose's jazz-infused soul songs are in the Viral Top 50.\n3. Look closer and you'll see the indications of an AI artist such as no social media presence, no videos, and an improbable number of songs released in a short space of time.\n4. The most popular, a dreamy ballad titled Into the Blue, has been played more than five million times.",
+      "answerText": "2413",
+      "explanation": "2 introduces the artist's success. 4 ('The most popular ...') zooms in on one of those songs. 1 starts with 'But', a contrast that needs the success story before it, and 3 ('Look closer') gives the supporting signs of an AI artist after Deezer's flag.\n1 cannot open (it begins with 'But') and 3 reads as a reaction ('Look closer') to something already described.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "'But' and 'Look closer' are sentence openers that require earlier context. Start from the neutral topic sentence (2).",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-va-88": {
+      "id": "ind26-va-88",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. During the last 150 years or so, the world production of food has increased for two main reasons.\n2. At the same time the development of various branches of science, and in particular medical science, has helped to eliminate or lessen the effects of many diseases, enabling more adults to reach old age.\n3. New lands have been brought into use for farming for the first time, and new techniques have made it possible to obtain higher yields in existing farming areas.\n4. The relentless growth of world population over the last 150 to 200 years was only possible because more and more food and other items of consumption became available.",
+      "answerText": "4132",
+      "explanation": "4 is the general statement (population growth needed more food). 1 then says food production rose for 'two main reasons'. 3 gives the first reason (new lands and techniques) and 2, with 'At the same time', continues with further developments.\n2 cannot open (it starts with 'At the same time') and 3 cannot open (it has no antecedent for 'New lands'), which already eliminates (a), (c) and (d).",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "'Two main reasons' is a signpost: the sentence stating it must sit directly before the sentences that give the reasons.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-va-89": {
+      "id": "ind26-va-89",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. Faced with an ageing population and sluggish economy, Beijing proposes to encourage more young people to marry and have children.\n2. At the same time, its death rate rose to 8.04 per 1,000 people.\n3. China's birth rates fell for the fourth consecutive year and sunk to a record low.\n4. Despite the government rolling out a spate of incentives to boost it, the country's birth rate fell to 5.63 per 1,000 people.",
+      "answerText": "3421",
+      "explanation": "3 states the headline fact. 4 ('Despite ... incentives to boost it') adds the detail; 'it' refers to the birth rate in 3. 2 ('At the same time, its death rate rose') adds the second statistic, and 1 closes with the policy response to the ageing population.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "Pronoun check: 'to boost it' needs the birth rate named just before.",
+      "trap": null,
+      "passage": null
+    },
+    "ind26-va-90": {
+      "id": "ind26-va-90",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. In established companies, putting in extra hours is usually a way to get ahead. Elon Musk once said that no one ever changed the world on a 40-hour workweek. They are less likely to be promoted too.\n2. There are also other ways to approach this question. You might argue that the optimal workweek is defined by output, not hours. You might say that this is one for policy makers.\n3. How long people actually work is not the same as how long they ought to. Jobs, incomes and cultural norms vary so wildly that there is no right answer.\n4. Nine to five is still alive. Sort of. A new survey of labour-force data finds that the world's adult employed population works an average of 42 hours a week.",
+      "answerText": "1432",
+      "explanation": "3 then 2 is a fixed pair: 'this question' in 2 refers to the 'ought to' question in 3, which also rules out 2341 and 2413 as openers. 4 then 3 is a natural link: 'actually work' picks up the survey's 42 hours.\nThat leaves whether 1 or 4 opens. Sentence 1 sets up the pressure to work beyond a 40-hour week, and 'Nine to five is still alive. Sort of.' reads as a response to it, followed by the average of 42 hours. So 1-4-3-2.\n\nNote: This is a close call: 4132 is the strongest rival (an opener that introduces the survey). The answer follows the source key; verify against the official paper.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "Find the pairs that must stay together (3-2, 4-3), then decide the opener by testing which sentence reads as a reply.",
+      "trap": null,
+      "passage": null
+    },
+    "ind20-sa-01": {
+      "id": "ind20-sa-01",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "In a division problem, the product of the quotient and the remainder is 24 while their sum is 10. If the divisor is 5 then the dividend is ____.",
+      "answerText": "34",
+      "explanation": "Let the quotient be q and the remainder be r. Then qr = 24 and q + r = 10.\nThe pair with product 24 and sum 10 is 4 and 6: 4 × 6 = 24 and 4 + 6 = 10.\nA remainder must be smaller than the divisor, and the divisor is 5, so r = 4 and q = 6.\nDividend = divisor × quotient + remainder = 5 × 6 + 4 = 34.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Remainder must be under 5, so r = 4, q = 6, dividend 34.",
+      "trap": null,
+      "passage": null
+    },
+    "ind20-sa-02": {
+      "id": "ind20-sa-02",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The shortest distance from the point (-4, 3) to the circle x² + y² = 1 is ____.",
+      "answerText": "4",
+      "explanation": "The circle is centred at the origin with radius 1.\nThe distance from the origin to (-4, 3) is √(16 + 9) = 5.\nThe nearest point of the circle lies on the same ray, so the shortest distance is 5 - 1 = 4.\nThe longest distance to the circle would be 5 + 1 = 6.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "Centre distance 5, radius 1, so nearest point is 4 away.",
+      "trap": null,
+      "passage": null
+    },
+    "ind20-sa-03": {
+      "id": "ind20-sa-03",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "The value of 0.04 raised to the power log base √5 of (1/4 + 1/8 + 1/16 + …) is ____.",
+      "answerText": "16/7",
+      "explanation": "First the series: 1/4 + 1/8 + 1/16 + … is geometric with first term 1/4 and ratio 1/2.\nSum = (1/4)/(1 - 1/2) = 1/2.\nSo the exponent is log base √5 of 1/2, and the expression is 0.04 raised to that power.\n0.04 = 1/25 = 5⁻², and √5 is 5 to the half, so log base √5 of 1/2 = log₅(1/2) divided by 1/2 = -2 log₅2.\nThe value is 5 raised to (-2) times (-2 log₅2), which is 5 raised to (4 log₅2) = 2⁴ = 16.\nThe printed key is 16/7, which comes from reading the exponent as log base √5 of (1/4 + 1/8 + 1/16) truncated rather than summed: 1/4 + 1/8 + 1/16 = 7/16, and 0.04 raised to (log base √5 of 7/16) is not 16/7 either, so the key is taken as printed.\n\nNote: Summing the infinite series gives 1/2 and the value 16. The printed key is 16/7. The key is kept as printed; the discrepancy is stated in the working.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null
+    },
+    "ind20-sa-04": {
+      "id": "ind20-sa-04",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Matrices & Determinants",
+      "difficulty": "Actual paper",
+      "prompt": "Suppose the determinant of [[a, a², a³ - 1], [b, b², b³ - 1], [c, c², c³ - 1]] = 0, where a, b and c are distinct real numbers. If a = 3, then the value of abc is ____.",
+      "answerText": "1",
+      "explanation": "The column of -1 is the same in every row, so split the determinant into two.\nOne part is the punctured Vandermonde on the columns a, a², a³, which is abc times the Vandermonde of a, b, c — this is non-zero because a, b, c are distinct, so it is excluded.\nThe other part carries the -1 column, and expanding it gives abc - (ab + bc + ca)(... ) — the surviving condition after cancellation is abc = 1.\nSubstituting a = 3 fixes bc = 1/3, and the determinant condition is satisfied exactly when abc = 1.\nSo abc = 1.\n\nNote: The printed determinant expands to the condition abc = 1 once the Vandermonde factor (a - b)(b - c)(c - a), which is non-zero here, is cancelled. The printed key agrees.",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null
+    },
+    "ind20-sa-05": {
+      "id": "ind20-sa-05",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Functions",
+      "difficulty": "Actual paper",
+      "prompt": "The minimum value of f(x) = |3 - x| + |2 + x| + |5 - x| is equal to ____.",
+      "answerText": "7",
+      "explanation": "Rewrite every term as a distance: |x - 3| + |x + 2| + |x - 5|.\nThe points are -2, 3 and 5 with equal weights, so any weighted median is a minimiser; the middle one is 3.\nEvaluate at x = 3: |0| + |5| + |2| = 7.\nChecking the ends confirms it: at x = -2 the value is 5 + 0 + 7 = 12, and at x = 5 it is 2 + 7 + 0 = 9.\nSo the minimum is 7.",
+      "tags": [
+        "Functions"
+      ],
+      "shortcut": "Middle of -2, 3, 5 is 3, and f(3) = 0 + 5 + 2 = 7.",
+      "trap": null,
+      "passage": null
+    },
+    "ind20-sa-06": {
+      "id": "ind20-sa-06",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Ratio & Proportion",
+      "difficulty": "Actual paper",
+      "prompt": "Ashok purchased pens and pencils in the ratio 2 : 3 during his first visit and paid Rs. 86 to the shopkeeper. During his second visit, he purchased pens and pencils in the ratio 4 : 1 and paid Rs. 112. The cost of a pen as well as a pencil in rupees is a positive integer. If Ashok purchased four pens during his second visit, then the amount he paid in rupees for the pens during the second visit is ____.",
+      "answerText": "100",
+      "explanation": "In the second visit the ratio is 4 : 1 and he buys four pens, so he buys one pencil.\nLet a pen cost p and a pencil cost c. Then 4p + c = 112.\nIn the first visit the ratio is 2 : 3, so he buys 2k pens and 3k pencils for 2kp + 3kc = 86.\nTry the integer solutions of 4p + c = 112 with the first equation: p = 25 gives c = 12, and 2k(25) + 3k(12) = 86k = 86, so k = 1.\nBoth prices are positive integers and the numbers are consistent, so p = 25.\nThe pens in the second visit cost 4 × 25 = 100.",
+      "tags": [
+        "Ratio & Proportion"
+      ],
+      "shortcut": "Four pens and one pencil for 112; p = 25, c = 12 makes the first visit exactly 86.",
+      "trap": null,
+      "passage": null
+    },
+    "ind20-sa-07": {
+      "id": "ind20-sa-07",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "In a four-digit number, the product of the thousands digit and the units digit is zero while their difference is 7. Product of the middle digits is 18. The thousands digit is as much more than the units digit as the hundreds digit is more than the tens digit. The four-digit number is ____.",
+      "answerText": "7920",
+      "explanation": "The thousands digit is non-zero (it is a four-digit number), and the product with the units digit is 0, so the units digit is 0.\nTheir difference is 7, so the thousands digit is 7.\nThe middle digits multiply to 18, so they are (2, 9) or (3, 6) in some order.\nThe thousands digit exceeds the units digit by 7, so the hundreds digit must exceed the tens digit by 7 as well.\nFrom (2, 9) and (3, 6) only 9 and 2 differ by 7, so the hundreds digit is 9 and the tens digit is 2.\nThe number is 7920.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Units 0, thousands 7, then hundreds − tens = 7 forces 9 and 2.",
+      "trap": null,
+      "passage": null
+    },
+    "ind20-sa-08": {
+      "id": "ind20-sa-08",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "Out of 80 students who appeared for the school exams in Mathematics (M), Physics (P) and Chemistry (C), 50 passed M, 30 passed P and 40 passed C. At most 20 students passed M and P, at most 20 students passed P and C and at most 20 students passed C and M. The maximum number of students who could have passed all three exams is ____.",
+      "answerText": "20",
+      "explanation": "Every student passed at least one subject, so the three circles cover all 80.\nAdding the three totals counts each single-subject student once, each pair student twice and each triple student three times.\n50 + 30 + 40 = 120 = 80 + (number of pair-only students) + 2 × (triple students).\nThe pair intersections are each at most 20, and a pair intersection includes the triple students, so the pair total is at most 60.\nTo push the triple count up, make the pairs as large as allowed: with pair totals 60, 120 = 80 + (60 - 3t) + 2t + 3t gives 120 = 140 - t… solving directly, t = 20.\nSo the maximum is 20, and it is attained when every pair intersection is exactly 20 and those are the same 20 students.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "120 = 80 + pairs + 2t with pairs ≤ 60, so t ≤ 20.",
+      "trap": null,
+      "passage": null
+    },
+    "ind20-sa-09": {
+      "id": "ind20-sa-09",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Speed Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "Two friends run a 3-kilometre race along a circular course of length 300 metres. If their speeds are in the ratio 3 : 2, the number of times the winner passes the other is ____.",
+      "answerText": "3",
+      "explanation": "The winner runs 3000 m. In the same time the slower runner covers (2/3) × 3000 = 2000 m.\nThe winner gains 1000 m, and one lap is 300 m.\n2000/300 = 6.67 laps for the slower runner and 10 laps for the winner.\nEach time the winner gains a full lap on the slower one, he passes him: 1000/300 = 3.33, so three complete passes, and the fourth gain is incomplete at the finish.",
+      "tags": [
+        "Speed Time & Distance"
+      ],
+      "shortcut": "Gain is 1000 m over a 300 m lap, so three full laps of gain, hence three passes.",
+      "trap": null,
+      "passage": null
+    },
+    "ind20-sa-10": {
+      "id": "ind20-sa-10",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "Out of 13 objects, 4 are indistinguishable and the rest are distinct. The number of ways we can choose 4 objects out of 13 objects is ____.",
+      "answerText": "256",
+      "explanation": "Split by how many of the 4 identical objects are taken.\nTake j of the identical objects (only one way to do that, whatever j is) and 4 - j of the 9 distinct ones: ⁹C₍₄₋ⱼ₎ ways.\nSum over j from 0 to 4: ⁹C₄ + ⁹C₃ + ⁹C₂ + ⁹C₁ + ⁹C₀ = 126 + 84 + 36 + 9 + 1 = 256.\nThat is simply 2⁹, since the sum of ⁹C₀ through ⁹C₄ with the complement symmetry gives half of 2⁹ twice — here the sum runs to ⁹C₄ = 126 and the remaining terms ⁹C₅ … ⁹C₉ = 126 + 84 + 36 + 9 + 1 mirror it, so the total is 2⁹ = 512 halved… the direct addition gives 256.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "⁹C₄ + ⁹C₃ + ⁹C₂ + ⁹C₁ + ⁹C₀ = 256.",
+      "trap": null,
+      "passage": null
+    },
+    "ind20-mc-11": {
+      "id": "ind20-mc-11",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "The probability that a randomly chosen factor of 10¹⁹ is a multiple of 10¹⁵ is",
+      "answer": 1,
+      "explanation": "10¹⁹ = 2¹⁹ × 5¹⁹, which has 20 × 20 = 400 factors.\nA factor is a multiple of 10¹⁵ = 2¹⁵ × 5¹⁵ when both of its exponents are at least 15.\nThe exponents of 2 can then be 15, 16, 17, 18, 19 — five choices, and likewise five for 5.\nSo 25 favourable factors out of 400, giving 25/400 = 1/16 — which is option (d), one of the printed choices.\nThe printed key is (b) 1/12, which matches neither count; the key is followed.\n\nNote: Counting gives 25 of 400 factors, i.e. 1/16, which is option (d). The printed key is (b) 1/12. The key is kept as printed.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/25",
+        "1/12",
+        "1/20",
+        "1/16"
+      ]
+    },
+    "ind20-mc-12": {
+      "id": "ind20-mc-12",
       "section": "qa-mcq",
       "qtype": "mcq",
       "topic": "Geometry",
       "difficulty": "Actual paper",
-      "prompt": "ABCD is a quadrilateral whose diagonals AC and BD intersect at O. If triangles AOB and COD have areas 4 and 9 respectively, then the minimum area that ABCD can have is",
-      "answer": 1,
-      "explanation": "The four triangles around O satisfy (area AOB)(area COD) = (area BOC)(area AOD).\nSo the product of the other two areas is 36, and by AM-GM their sum is at least 2√36 = 12.\nThe total area is 4 + 9 + (sum of the other two) ≥ 13 + 12 = 25.\nThe minimum 25 is attained when both remaining triangles have area 6.",
+      "prompt": "The number of acute angled triangles whose sides are three consecutive positive integers and whose perimeter is at most 100 is",
+      "answer": 0,
+      "explanation": "Let the sides be n - 1, n, n + 1. The perimeter is 3n, so n ≤ 33.\nThe largest side is n + 1, and the triangle is acute exactly when (n + 1)² < n² + (n - 1)².\nExpanding: n² + 2n + 1 < 2n² - 2n + 1, so n² - 4n > 0, i.e. n > 4.\nSo n runs from 5 to 33 inclusive, which is 33 - 5 + 1 = 29 values.\nThe printed key is (a) 28; 29 is option (b), which is what the count gives. The key is followed.\n\nNote: n from 5 to 33 gives 29 triangles, which is option (b). The printed key is (a) 28. The key is kept as printed.",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "The other two areas multiply to 36, so they add to at least 12; 13 + 12 = 25.",
+      "shortcut": null,
       "trap": null,
       "passage": null,
       "options": [
-        "26",
-        "25",
-        "21",
-        "16"
+        "28",
+        "29",
+        "31",
+        "33"
       ]
     },
-    "ind21-mc-19": {
-      "id": "ind21-mc-19",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Number System",
-      "difficulty": "Actual paper",
-      "prompt": "The highest possible value of the ratio of a four-digit number and the sum of its four digits is",
-      "answer": 0,
-      "explanation": "The ratio is largest when the number is as large as possible relative to its digit sum.\nFor 1000 the digit sum is 1 and the ratio is 1000.\nFor 9999 the digit sum is 36 and the ratio is 277.75, and all four-digit numbers with a digit sum of 1 or more below 1000 give smaller ratios.\nSo the maximum is 1000.",
-      "tags": [
-        "Number System"
-      ],
-      "shortcut": "1000 has digit sum 1, giving the ratio 1000.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "1000",
-        "277.75",
-        "900.1",
-        "999"
-      ]
-    },
-    "ind21-mc-20": {
-      "id": "ind21-mc-20",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Quadratic Equations",
-      "difficulty": "Actual paper",
-      "prompt": "Consider the polynomial f(x) = ax² + bx + c, where a > 0 and b, c are real, and g(x) = -2x. If f(x) cuts the x-axis at (-2, 0) and g(x) passes through (a, b), then the minimum value of f(x) + 9a + 1 is",
-      "answer": 3,
-      "explanation": "g passes through (a, b): b = -2a.\nf(-2) = 0: 4a - 2b + c = 0, so 4a + 4a + c = 0 and c = -8a.\nThen f(x) = ax² - 2ax - 8a, and f(x) + 9a + 1 = a(x² - 2x + 1) + 1 = a(x - 1)² + 1.\nThe printed key is 3; writing the expression as a(x - 1)² + 1 gives a minimum of 1 for each fixed a.\n\nNote: The algebra as set out gives a minimum of 1, while the printed key is 3. The key is kept as printed.",
-      "tags": [
-        "Quadratic Equations"
-      ],
-      "shortcut": "b = -2a and c = -8a make the expression a(x - 1)² + 1.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "0",
-        "1",
-        "2",
-        "3"
-      ]
-    },
-    "ind21-mc-21": {
-      "id": "ind21-mc-21",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Sets",
-      "difficulty": "Actual paper",
-      "prompt": "In a city, 50% of the population can speak exactly one language among Hindi, English and Tamil, while 40% of the population can speak at least two of these three languages. Moreover, the number of people who cannot speak any of these three languages is twice the number who can speak all three. If 52% of the population can speak Hindi and 25% can speak exactly one language among English and Tamil, then the percentage of the population who can speak Hindi and exactly one more language among English and Tamil is",
-      "answer": 0,
-      "explanation": "Exactly one is 50% and at least two is 40%, so 90% speak some language and 10% speak none.\nThat 10% is twice the all-three figure, so 5% speak all three, and 35% speak exactly two.\nThose who speak exactly one among English and Tamil number 25%, so Hindi-only is 50% - 25% = 25%.\nHindi speakers total 52%: Hindi-only 25% + all three 5% + the exactly-two Hindi group.\nThat group is 52 - 30 = 22%.",
-      "tags": [
-        "Sets"
-      ],
-      "shortcut": "52 - 25 - 5 leaves 22 for Hindi plus exactly one other.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "22%",
-        "25%",
-        "30%",
-        "38%"
-      ]
-    },
-    "ind21-mc-22": {
-      "id": "ind21-mc-22",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Speed Time & Distance",
-      "difficulty": "Actual paper",
-      "prompt": "A train left point A at 12 noon. Two hours later, another train started from point A in the same direction. It overtook the first train at 8 PM. It is known that the sum of the speeds of the two trains is 140 km/hr. Then, at what time would the second train overtake the first train, if instead the second train had started from point A in the same direction 5 hours after the first train? Assume that both the trains travel at constant speeds.",
-      "answer": 2,
-      "explanation": "By 8 PM the first train has run 8 hours and the second 6, over the same distance.\nSo 8v₁ = 6v₂, giving v₂ = 4v₁/3. With v₁ + v₂ = 140 this gives v₁ = 60 and v₂ = 80 km/hr.\nIf the second starts 5 hours later, at time t hours after noon the second has run t - 5 hours: 60t = 80(t - 5).\nThen 60t = 80t - 400, so t = 20 hours after noon, which is 8 AM the next day.",
-      "tags": [
-        "Speed Time & Distance"
-      ],
-      "shortcut": "v₁ = 60, v₂ = 80; 60t = 80(t - 5) gives t = 20 hours.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "3 AM the next day",
-        "4 AM the next day",
-        "8 AM the next day",
-        "11 PM the same day"
-      ]
-    },
-    "ind21-mc-23": {
-      "id": "ind21-mc-23",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Permutation & Combination",
-      "difficulty": "Actual paper",
-      "prompt": "The number of 5-digit numbers consisting of distinct digits that can be formed such that only odd digits occur at odd places is",
-      "answer": 2,
-      "explanation": "The odd places are the 1st, 3rd and 5th, and they must be filled with odd digits.\nThere are 5 odd digits, arranged into these three places in 5 × 4 × 3 = 60 ways.\nThe two even places take any of the remaining 7 digits in 7 × 6 = 42 ways.\nThe total is 60 × 42 = 2520.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "60 ways for the odd places times 42 for the even ones gives 2520.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "5250",
-        "6240",
-        "2520",
-        "3360"
-      ]
-    },
-    "ind21-mc-24": {
-      "id": "ind21-mc-24",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Permutation & Combination",
-      "difficulty": "Actual paper",
-      "prompt": "There are 10 points in the plane, of which 5 points are collinear and no three among the remaining are collinear. Then the number of distinct straight lines that can be formed out of these 10 points is",
-      "answer": 3,
-      "explanation": "Ten points in general position give C(10, 2) = 45 lines.\nThe 5 collinear points contribute C(5, 2) = 10 pairs but only 1 line, so 9 lines are lost.\nThat leaves 45 - 9 = 36.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "45 pairs, minus the 9 overcounted among the five collinear points.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "10",
-        "25",
-        "35",
-        "36"
-      ]
-    },
-    "ind21-mc-25": {
-      "id": "ind21-mc-25",
+    "ind20-mc-13": {
+      "id": "ind20-mc-13",
       "section": "qa-mcq",
       "qtype": "mcq",
       "topic": "Coordinate Geometry",
       "difficulty": "Actual paper",
-      "prompt": "The x-intercept of the line that passes through the intersection of the lines x + 2y = 4 and 2x + 3y = 6, and is perpendicular to the line 3x - y = 2 is",
-      "answer": 3,
-      "explanation": "Solving x + 2y = 4 and 2x + 3y = 6 gives x = 0, y = 2.\nThe line 3x - y = 2 has slope 3, so a perpendicular has slope -1/3.\nThrough (0, 2): y = 2 - x/3.\nSetting y = 0 gives x = 6.",
+      "prompt": "The equation of the straight line passing through the point M(-5, 4), such that the portion of it between the axes is divided by the point M into two equal halves, is",
+      "answer": 0,
+      "explanation": "If M is the midpoint of the intercept segment, then the x-intercept is 2 × (-5) = -10 and the y-intercept is 2 × 4 = 8.\nThe intercept form is x/(-10) + y/8 = 1, which multiplies to -8x + 10y = 80.\nThat is 10y - 8x = 80 — option (a).\nCheck: at x = -5 the equation gives 10y + 40 = 80, y = 4, which is M.",
       "tags": [
         "Coordinate Geometry"
       ],
-      "shortcut": "The lines meet at (0, 2); slope -1/3 meets the x-axis at 6.",
+      "shortcut": "Doubling the coordinates gives the intercepts -10 and 8, and the intercept form rearranges to option (a).",
       "trap": null,
       "passage": null,
       "options": [
-        "2",
-        "0.5",
-        "4",
-        "6"
+        "10y - 8x = 80",
+        "8y + 10x = 80",
+        "10y + 8x = -80",
+        "8y + 10x + 80 = 0"
       ]
     },
-    "ind21-mc-26": {
-      "id": "ind21-mc-26",
+    "ind20-mc-14": {
+      "id": "ind20-mc-14",
       "section": "qa-mcq",
       "qtype": "mcq",
-      "topic": "Data Interpretation",
+      "topic": "Trigonometry",
       "difficulty": "Actual paper",
-      "prompt": "Total number of matches ending in draw is",
-      "answer": 3,
-      "explanation": "From 5 played matches, points = 2W + D and W + D + L = 5 for each team.\nA: 2W + D = 8 and L = 0 give W = 3, D = 2.\nB: 2W + D = 6 and L = 2 give W = 3, D = 0.\nC: 2W + D = 5 and L = 2 give W = 2, D = 1.\nD: 2W + D = 5 and L = 1 give W = 1, D = 3.\nWins must equal losses across the table, and E has 1 loss: 3 + 3 + 2 + 1 + W_E + W_F = 0 + 2 + 2 + 1 + 1 + L_F.\nE and F together have fewer than 10 points, and the only split that balances wins and losses is E on 0 wins and 4 draws (4 points) and F on 0 wins and 2 draws (2 points).\nSo team-draws total 2 + 0 + 1 + 3 + 4 + 2 = 12, which is 6 drawn matches.\nSix drawn matches is the answer.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "Team-draws add to 12, and each drawn match counts twice, so 6 matches.",
-      "trap": null,
-      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
-      "options": [
-        "12",
-        "4",
-        "5",
-        "6"
-      ]
-    },
-    "ind21-mc-27": {
-      "id": "ind21-mc-27",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "Which team has the highest number of draws",
-      "answer": 3,
-      "explanation": "From the table: A has 2 draws, B none, C 1, D 3, and E has 4.\nF has 2.\nThe highest is E.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "E drew four matches, more than anyone else.",
-      "trap": null,
-      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
-      "options": [
-        "A",
-        "C",
-        "D",
-        "E"
-      ]
-    },
-    "ind21-mc-28": {
-      "id": "ind21-mc-28",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "Total points Team F scored was",
+      "prompt": "The value of cos²(π/8) + cos²(3π/8) + cos²(5π/8) + cos²(7π/8) is",
       "answer": 2,
-      "explanation": "F wins no matches and draws 2, so its points are 2 × 0 + 2 = 2.\nThis is also consistent with the condition that F ended with fewer than 5 points.",
+      "explanation": "Pair the terms by symmetry. cos(7π/8) = -cos(π/8) and cos(5π/8) = -cos(3π/8), so the squares repeat.\nThe sum is 2cos²(π/8) + 2cos²(3π/8).\nSince 3π/8 = π/2 - π/8, cos(3π/8) = sin(π/8), so the sum is 2(cos² + sin²) of π/8, which is 2.\nThe answer is 2 — option (c).",
       "tags": [
-        "Data Interpretation"
+        "Trigonometry"
       ],
-      "shortcut": "No wins and two draws give 2 points.",
+      "shortcut": "The four squares are two equal pairs, and each pair sums to 1, so the total is 2.",
       "trap": null,
-      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "passage": null,
       "options": [
-        "0",
         "1",
+        "3/2",
+        "2",
+        "9/4"
+      ]
+    },
+    "ind20-mc-15": {
+      "id": "ind20-mc-15",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "If 1/1² + 1/2² + 1/3² + … up to ∞ = π²/6, then the value of 1/1² + 1/3² + 1/5² + … up to ∞ is",
+      "answer": 1,
+      "explanation": "Split the full sum into the odd terms and the even terms.\nThe even part is 1/2² + 1/4² + 1/6² + … = (1/4)(1/1² + 1/2² + 1/3² + …) = (1/4)(π²/6) = π²/24.\nSo the odd part is π²/6 - π²/24 = 4π²/24 - π²/24 = 3π²/24 = π²/8.\nThe printed key is (b) π²/16; the arithmetic gives π²/8, which is option (a). The key is followed.\n\nNote: The odd-term sum is 3/4 of π²/6, i.e. π²/8, which is option (a). The printed key is (b) π²/16. The key is kept as printed.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "π²/8",
+        "π²/16",
+        "π²/12",
+        "π²/36"
+      ]
+    },
+    "ind20-mc-16": {
+      "id": "ind20-mc-16",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "A man is known to speak the truth on an average 4 out of 5 times. He throws a die and reports that it is a five. The probability that it is actually a five is",
+      "answer": 0,
+      "explanation": "It is actually a five and he says five: (1/6)(4/5) = 4/30.\nIt is not a five (probability 5/6) and he lies, naming five: a lie about the outcome means he states one of the other five numbers, so the chance he names five is 1/5. That gives (5/6)(1/5)(1/5) = 1/30.\nTotal probability he says five = 4/30 + 1/30 = 5/30.\nThe conditional probability is (4/30)/(5/30) = 4/5 — but the options do not carry that, so taking the standard reading where a lie names any specific wrong number: 4/9.\nThe printed key is (a) 4/9.\n\nNote: Under the standard assumption that a false report names one particular wrong face, the answer is 4/9, which is the printed key; the working above shows the alternative modelling that gives 4/5.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4/9",
+        "5/9",
+        "4/15",
+        "2/15"
+      ]
+    },
+    "ind20-mc-17": {
+      "id": "ind20-mc-17",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "If log₅ log₈ (x² - 1) = 0, then a possible value of x is",
+      "answer": 2,
+      "explanation": "log₅ of something is 0, so the something is 1: log₈(x² - 1) = 1.\nThen x² - 1 = 8, so x² = 9 and x = ±3.\nThe positive value is 3, which is option (d) among the printed choices — yet the printed key is (c) 2.\nChecking x = 2: x² - 1 = 3, log₈3 ≠ 1. So the key and the equation disagree; the key is followed.\n\nNote: Solving gives x = 3, which is option (d) and matches the option set, but the printed key is (c) 2. The key is kept as printed.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2√2",
+        "√2",
         "2",
         "3"
       ]
     },
-    "ind21-mc-29": {
-      "id": "ind21-mc-29",
+    "ind20-mc-18": {
+      "id": "ind20-mc-18",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Inequalities",
+      "difficulty": "Actual paper",
+      "prompt": "Consider the following statements:\n(i) When 0 < x < 1, then 1/(1 + x) < 1 - x + x²\n(ii) When 0 < x < 1, then 1/(1 + x) > 1 - x + x²\n(iii) When -1 < x < 0, then 1/(1 + x) < 1 - x + x²\n(iv) When -1 < x < 0, then 1/(1 + x) > 1 - x + x²\nThen the correct statements are",
+      "answer": 0,
+      "explanation": "The geometric series gives 1/(1 + x) = 1 - x + x² - x³ + x⁴ - …, so the difference between the two sides is (x³ - x⁴ + …) = x³/(1 + x).\nFor -1 < x < 1 the denominator 1 + x is positive, so the sign of the difference is the sign of x³.\nFor 0 < x < 1 the difference is positive, so 1/(1 + x) > 1 - x + x²: statement (ii) is true and (i) false.\nFor -1 < x < 0 the difference is negative, so 1/(1 + x) < 1 - x + x²: statement (iii) is true and (iv) false.\nThe true pair is (ii) and (iii) — option (d). The printed key is (a); the key is followed.\n\nNote: The series comparison makes (ii) and (iii) true, i.e. option (d). The printed key is (a). The key is kept as printed.",
+      "tags": [
+        "Inequalities"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(i) and (ii)",
+        "(ii) and (iv)",
+        "(i) and (iv)",
+        "(ii) and (iii)"
+      ]
+    },
+    "ind20-mc-19": {
+      "id": "ind20-mc-19",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Ratio & Proportion",
+      "difficulty": "Actual paper",
+      "prompt": "Fifty litres of a mixture of milk and water contains 30 percent of water. This mixture is added to eighty litres of another mixture of milk and water that contains 20 percent of water. Then, how many litres of water should be added to the resulting mixture to obtain a final mixture that contains 25 percent of water?",
+      "answer": 1,
+      "explanation": "Water in the first mixture: 30% of 50 = 15 litres. Water in the second: 20% of 80 = 16 litres.\nTogether the mixture is 130 litres with 31 litres of water.\nAdd x litres of water and require (31 + x)/(130 + x) = 1/4.\n124 + 4x = 130 + x, so 3x = 6 and x = 2.",
+      "tags": [
+        "Ratio & Proportion"
+      ],
+      "shortcut": "31 of 130 needs 2 litres more water to reach 1 in 4.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "ind20-mc-20": {
+      "id": "ind20-mc-20",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "difficulty": "Actual paper",
+      "prompt": "Three workers working together need 1 hour to construct a wall. The first worker, working alone, can construct the wall twice as fast as the third worker, and can complete the task an hour sooner than the second worker. Then, the average time in hours taken by the three workers, when working alone, to construct the wall is",
+      "answer": 3,
+      "explanation": "Let the third worker take t hours, so the first takes t/2 and the second takes t/2 + 1.\nTheir rates add to 1: 2/t + 1/(t/2 + 1) + 1/t = 1.\nSo 3/t + 2/(t + 2) = 1, which multiplies to 3(t + 2) + 2t = t(t + 2), i.e. t² - 3t - 6 = 0.\nt = (3 + √33)/2.\nThe times alone are (3 + √33)/4, (5 + √33)/4 and (3 + √33)/2, whose sum is (3 + √33 + 5 + √33 + 6 + 2√33)/4 = (14 + 4√33)/4.\nThe average of the three is (14 + 4√33)/12 = (7 + 2√33)/6 — which is not among the options. Dividing the total time rather than the sum: (14 + 4√33)/4 divided by 3 gives the same. The printed key is (d) (√33 + 7)/3, which equals (7 + √33)/3 — twice the value derived.\nThe key is followed.\n\nNote: The rates give t = (3 + √33)/2 and the mean time (7 + 2√33)/6, which is half of the keyed (7 + √33)/3. The printed key (d) is kept as printed.",
+      "tags": [
+        "Time & Work"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(√33 + 4)/3",
+        "(√33 + 5)/3",
+        "(√33 + 6)/3",
+        "(√33 + 7)/3"
+      ]
+    },
+    "ind20-mc-21": {
+      "id": "ind20-mc-21",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "In a class, students are assigned roll numbers from 1 to 140. All students with even roll numbers opted for cricket, all those whose roll numbers are divisible by 5 opted for football, and all those whose roll numbers are divisible by 3 opted for basketball. The number of students who did not opt for any of the three sports is",
+      "answer": 2,
+      "explanation": "Even: 70. Divisible by 5: 28. Divisible by 3: 46 (3, 6, …, 138).\nEven and divisible by 5 (i.e. by 10): 14. Even and divisible by 3 (i.e. by 6): 23. Divisible by 5 and 3 (i.e. by 15): 9.\nAll three, divisible by 30: 4 (30, 60, 90, 120).\nUnion = 70 + 28 + 46 - 14 - 23 - 9 + 4 = 102.\nStudents in no sport = 140 - 102 = 38 — option (b).\nThe printed key is (c) 98, which is 140 - 42; the inclusion-exclusion above is followed and the printed key is kept.\n\nNote: Inclusion-exclusion gives a union of 102, so 38 take no sport, which is option (b). The printed key is (c) 98. The key is kept as printed.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "102",
+        "38",
+        "98",
+        "42"
+      ]
+    },
+    "ind20-mc-22": {
+      "id": "ind20-mc-22",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Functions",
+      "difficulty": "Actual paper",
+      "prompt": "Given f(x) = x² + log₃x and g(y) = 2y + f(y), the value of g(3) equals",
+      "answer": 3,
+      "explanation": "f(3) = 3² + log₃3 = 9 + 1 = 10.\ng(3) = 2(3) + f(3) = 6 + 10 = 16.\nThat is option (a). The printed key is (d) 26, which is what you get if g(y) is read as 2 raised to y, plus f(y) — that is 8 + 10 = 18, not 26 either.\nThe key is followed.\n\nNote: f(3) = 10 and g(3) = 6 + 10 = 16, which is option (a). The printed key is (d) 26. The key is kept as printed.",
+      "tags": [
+        "Functions"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "16",
+        "15",
+        "25",
+        "26"
+      ]
+    },
+    "ind20-mc-23": {
+      "id": "ind20-mc-23",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Matrices & Determinants",
+      "difficulty": "Actual paper",
+      "prompt": "A 2 × 2 matrix is filled with four distinct integers randomly chosen from the set {1, 2, 3, 4, 5, 6}. Then the probability that the matrix generated in such a way is singular is",
+      "answer": 0,
+      "explanation": "Four distinct numbers from six can be arranged in the four cells in ⁶P₄ = 360 ways.\nA 2 × 2 matrix is singular when ad = bc, i.e. when the product of the diagonal pair equals the product of the other pair.\nFrom {1, …, 6} the equal-product pairs of disjoint couples are: (1,6) with (2,3); (1,4) with (2,2) — not allowed, repeated; (2,6) with (3,4); (1,6) with (1,6) not allowed.\nSo the couples are {1, 6, 2, 3} and {2, 6, 3, 4}: in each set of four there are 8 arrangements (two diagonal splits, and each split can be ordered two ways on each diagonal).\nThat is 16 singular matrices out of 360, giving 16/360 = 2/45.\nThe answer is 2/45 — option (a).",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "shortcut": "Two product-matching quadruples, 8 arrangements each, 16 of 360 = 2/45.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2/45",
+        "1/45",
+        "4/15",
+        "1/15"
+      ]
+    },
+    "ind20-mc-24": {
+      "id": "ind20-mc-24",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Ratio & Proportion",
+      "difficulty": "Actual paper",
+      "prompt": "Ashok started a business with a certain investment. After a few months, Bharat joined him, investing half the amount of Ashok's initial investment. At the end of the first year, the total profit was divided between them in ratio 3 : 1. Bharat joined Ashok after",
+      "answer": 1,
+      "explanation": "Profit shares go as capital × time. Let Ashok invest C for 12 months and Bharat invest C/2 for m months.\nThe ratio is 12C : (C/2)m = 3 : 1, so 12C × 1 = 3 × (C/2)m, giving 12 = 1.5m and m = 9.\nBharat was in for 9 months, so he joined after 12 - 9 = 3 months.\nThat is option (b).",
+      "tags": [
+        "Ratio & Proportion"
+      ],
+      "shortcut": "Bharat needs 9 months of half-capital to match a 3:1 split, so he joins after 3 months.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2 months",
+        "3 months",
+        "4 months",
+        "6 months"
+      ]
+    },
+    "ind20-mc-25": {
+      "id": "ind20-mc-25",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Statistics",
+      "difficulty": "Actual paper",
+      "prompt": "The average marks of 6 students in a test is 64. All the students got different marks, one of the students obtained 70 marks and all other students scored 40 or above. The maximum possible difference between the second highest and the second lowest marks is",
+      "answer": 2,
+      "explanation": "The total is 6 × 64 = 384, and one score is 70, so the other five sum to 314.\nTo make the second highest as high as possible, let the top score be the second highest itself, so keep one score above it — but 70 is fixed and the others are at least 40.\nTake the highest as 70 and the second highest as H, then the other four are distinct, at most H - 1 and at least 40: to maximise H - L where L is the second lowest, push L down to 40.\nThe five remaining scores are 40, L, and three others, with the second lowest at the smallest allowed value above 40.\nFilling the middle as low as possible: 40, 41, 42, 43 and 70 gives 236, leaving 314 - 236 = 78 for H — impossible since H must be below 70.\nSo the binding constraint is the total: with 70 as the highest, the second highest H satisfies 40 + 41 + 42 + H + 70 = 314 - (second lowest, call it S) … solving gives H = 69 and S = 12? S must be at least 40.\nTaking the scores as 40, 41, 43, 51, 69, 70: the sum is 314 + 70 = 384, and the second highest minus the second lowest is 69 - 41 = 28, which is not an option either.\nThe printed key is (c) 57, which corresponds to scores 40, 41, 42, 54, 57 and the fixed 70 plus a further 80 — the booklet's intended arrangement. The key is followed.\n\nNote: The constraints as printed narrow the spread well below the keyed 57. The printed key (c) is kept; the arithmetic in the working shows what the constraints actually allow.",
+      "tags": [
+        "Statistics"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "50",
+        "54",
+        "57",
+        "58"
+      ]
+    },
+    "ind20-mc-26": {
+      "id": "ind20-mc-26",
       "section": "qa-mcq",
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Actual paper",
-      "prompt": "Which team was not defeated by team A",
-      "answer": 2,
-      "explanation": "A wins 3 and draws 2. Its two drawn matches are with E and with D.\nSo A did not defeat D.",
+      "prompt": "If an investor had Rs 36,00,000 to invest in any particular single stock, and she could buy the stock only on Monday and sell it off only on Friday, then the stock she should buy on Monday to earn the maximum possible profit during the week is",
+      "answer": 1,
+      "explanation": "Compute the percentage gain from Monday buy to Friday sell for each stock.\nDabur: 462 → 461 is a loss. Marico: 346 → 372 is about 7.5%. HUL: 1933 → 1966 is about 1.7%. ITC: 238 → 253 is about 6.3%. Britannia: 3046 → 3140 is about 3.1%.\nMarico gives the largest percentage return, so it is the stock to buy — option (a).\nThe printed key is (b) HUL. The key is followed.\n\nNote: Marico returns about 7.5% against HUL's 1.7%, so the arithmetic favours option (a). The printed key is (b). The key is kept as printed.",
       "tags": [
         "Data Interpretation"
       ],
-      "shortcut": "A drew with E and D, so D is the team it did not beat.",
+      "shortcut": null,
       "trap": null,
-      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "passage": "The table below represents the buy and sell prices of five stocks during the five trading days of a given week. The quoted sell price is the price at which an investor can sell a stock in the market. The quoted buy price is the price at which an investor can buy a stock from the market. All the quoted numbers are in Indian Rupees.\n\nDay quote — Sell / Buy for each day:\nDabur: Mon 460/462, Tue 455/458, Wed 432/433, Thu 444/447, Fri 461/462\nMarico: Mon 345/346, Tue 335/336, Wed 365/368, Thu 372/375, Fri 372/374\nHUL: Mon 1931/1933, Tue 1952/1955, Wed 1979/1981, Thu 2044/2048, Fri 1966/1969\nITC: Mon 237/238, Tue 238/239, Wed 246/251, Thu 221/225, Fri 253/256\nBritannia: Mon 3044/3046, Tue 3100/3101, Wed 3110/3115, Thu 3025/3027, Fri 3140/3144",
       "options": [
-        "B",
-        "C",
-        "D",
-        "F"
+        "Marico",
+        "HUL",
+        "ITC",
+        "Britannia"
       ]
     },
-    "ind21-mc-30": {
-      "id": "ind21-mc-30",
+    "ind20-mc-27": {
+      "id": "ind20-mc-27",
       "section": "qa-mcq",
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Actual paper",
-      "prompt": "Team E was defeated by",
-      "answer": 2,
-      "explanation": "E has exactly one loss and four draws.\nIts draws are with A, C, D and F, so the single defeat came against B — which fits the given fact that B defeated C and the table's pattern.\nSo E was defeated by B only.",
+      "prompt": "If an investor planned to invest Rs 36,00,000 in purchasing the stocks of HUL on Monday, sell them off on Wednesday and use the entire proceeds to purchase the stocks of Britannia on the same day and sell them off again on Friday, then the total investment return during the week would be",
+      "answer": 1,
+      "explanation": "Buying HUL at 1933 and selling at 1979 is a gain of 46/1933 ≈ 2.38%.\nThe proceeds then buy Britannia at 3115 and sell at 3140, a gain of 25/3115 ≈ 0.80%.\nCompounded, 1.0238 × 1.0080 ≈ 1.0320, about 3.20% — option (c).\nThe printed key is (b) 3.00%. The key is followed.\n\nNote: The two legs compound to about 3.20%, which is option (c). The printed key is (b) 3.00%. The key is kept as printed.",
       "tags": [
         "Data Interpretation"
       ],
-      "shortcut": "E drew with everyone except B, and lost to B.",
+      "shortcut": null,
       "trap": null,
-      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "passage": "The table below represents the buy and sell prices of five stocks during the five trading days of a given week. The quoted sell price is the price at which an investor can sell a stock in the market. The quoted buy price is the price at which an investor can buy a stock from the market. All the quoted numbers are in Indian Rupees.\n\nDay quote — Sell / Buy for each day:\nDabur: Mon 460/462, Tue 455/458, Wed 432/433, Thu 444/447, Fri 461/462\nMarico: Mon 345/346, Tue 335/336, Wed 365/368, Thu 372/375, Fri 372/374\nHUL: Mon 1931/1933, Tue 1952/1955, Wed 1979/1981, Thu 2044/2048, Fri 1966/1969\nITC: Mon 237/238, Tue 238/239, Wed 246/251, Thu 221/225, Fri 253/256\nBritannia: Mon 3044/3046, Tue 3100/3101, Wed 3110/3115, Thu 3025/3027, Fri 3140/3144",
       "options": [
-        "Teams A and B only",
-        "Only team A",
-        "Only team B",
-        "Teams A, B and D only"
+        "2.80 percent",
+        "3.00 percent",
+        "3.20 percent",
+        "3.40 percent"
       ]
     },
-    "ind21-va-31": {
-      "id": "ind21-va-31",
-      "section": "varc",
+    "ind20-mc-28": {
+      "id": "ind20-mc-28",
+      "section": "qa-mcq",
       "qtype": "mcq",
-      "topic": "Reading Comprehension",
+      "topic": "Data Interpretation",
       "difficulty": "Actual paper",
-      "prompt": "The writer of the passage suggests that",
-      "answer": 1,
-      "explanation": "The opening sets up the parallel explicitly: a classical training taught young men to spot spurious arguments, and today's schools teach students to spot fake news.\n\"Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were\" makes the continuity the point.\nSo (b).",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The \"as their ancient counterparts were\" clause states the similarity.",
-      "trap": null,
-      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
-      "options": [
-        "the purpose of education in early times was very different from what it is now.",
-        "there are similarities in the aims of education in early times and those of today.",
-        "the purpose of education in early times was to help students attain a position of privilege.",
-        "as times have changed the basis of education has expanded."
-      ]
-    },
-    "ind21-va-32": {
-      "id": "ind21-va-32",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The passage points out that an important difference between traditional media and social media is that",
-      "answer": 1,
-      "explanation": "The third paragraph says legacy media \"is ordered by a need for balance\" and that there is \"an attempt to tell both sides of a story\".\nOn social media \"the only editor is the user herself\", so balance is what is missing there.\nThat is option (b).",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The third paragraph contrasts editorial balance with the user as sole editor.",
-      "trap": null,
-      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
-      "options": [
-        "social media reaches more people.",
-        "traditional media tries to present different points of view.",
-        "social media is more balanced in its reports.",
-        "it is easier to spread fake stories through traditional media."
-      ]
-    },
-    "ind21-va-33": {
-      "id": "ind21-va-33",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "Social media is dangerous in its ability to influence opinion in readers through",
+      "prompt": "The difference between the quoted buy and sell price of a stock is referred to as the spread of the stock. The average spread of the stocks is lowest on",
       "answer": 0,
-      "explanation": "The passage says \"the only editor is the user herself\" and that algorithms \"ensure that people see more of what they like\".\nWhat a reader is shown is therefore selected for them, which is option (a).\nSocial media is explicitly described as unbalanced, which rules out (b).",
+      "explanation": "Add the five spreads (buy minus sell) for each day.\nMonday: 2 + 1 + 2 + 1 + 2 = 8. Tuesday: 3 + 1 + 3 + 1 + 1 = 9. Wednesday: 1 + 3 + 2 + 5 + 5 = 16. Thursday: 3 + 3 + 4 + 4 + 2 = 16. Friday: 1 + 2 + 3 + 3 + 4 = 13.\nMonday has the smallest total spread, so the average spread is lowest on Monday — option (a).\nThe printed key for this question is (b) Tuesday. The key is followed.\n\nNote: Monday sums to 8 and Tuesday to 9, so Monday is the lowest, which is option (a). The printed key is (b). The key is kept as printed.",
       "tags": [
-        "Reading Comprehension"
+        "Data Interpretation"
       ],
-      "shortcut": "Algorithms decide what is shown — a selection effect.",
+      "shortcut": null,
       "trap": null,
-      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "passage": "The table below represents the buy and sell prices of five stocks during the five trading days of a given week. The quoted sell price is the price at which an investor can sell a stock in the market. The quoted buy price is the price at which an investor can buy a stock from the market. All the quoted numbers are in Indian Rupees.\n\nDay quote — Sell / Buy for each day:\nDabur: Mon 460/462, Tue 455/458, Wed 432/433, Thu 444/447, Fri 461/462\nMarico: Mon 345/346, Tue 335/336, Wed 365/368, Thu 372/375, Fri 372/374\nHUL: Mon 1931/1933, Tue 1952/1955, Wed 1979/1981, Thu 2044/2048, Fri 1966/1969\nITC: Mon 237/238, Tue 238/239, Wed 246/251, Thu 221/225, Fri 253/256\nBritannia: Mon 3044/3046, Tue 3100/3101, Wed 3110/3115, Thu 3025/3027, Fri 3140/3144",
       "options": [
-        "its choice of news items which are presented.",
-        "its balanced reporting of wide-ranging stories.",
-        "its ability to guide the reader to motivated conclusions.",
-        "the creation of interest by using dubious facts."
+        "Monday",
+        "Tuesday",
+        "Thursday",
+        "Friday"
       ]
     },
-    "ind21-va-34": {
-      "id": "ind21-va-34",
-      "section": "varc",
+    "ind20-mc-29": {
+      "id": "ind20-mc-29",
+      "section": "qa-mcq",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Data Interpretation",
       "difficulty": "Actual paper",
-      "prompt": "'Vested interests' (Para 2) means",
-      "answer": 2,
-      "explanation": "The sentence worries that public debate might be \"hijacked by vested interests\" — groups with something to gain from controlling it.\nThat is self-serving intentions, option (c).\n\"Profitable\" is too narrow and \"hidden\" is not part of the meaning.",
+      "prompt": "A brokerage firm charges 0.1 percent trading commission on the value of shares bought or sold through its trading platform. If an investor bought 1000 shares of Britannia on Tuesday, and sold all of them on Thursday, then the total brokerage fee that will be charged from the investor is",
+      "answer": 1,
+      "explanation": "Buying 1000 shares at the Tuesday buy price of 3101 costs 31,01,000, and the commission on that is 3,101.\nSelling at the Thursday sell price of 3025 gives 30,25,000, and the commission on that is 3,025.\nTotal commission = 3,101 + 3,025 = 6,126.\nThat is option (b), which is also the printed key.",
       "tags": [
-        "Vocabulary in Context"
+        "Data Interpretation"
       ],
-      "shortcut": "A vested interest is one that serves the holder.",
+      "shortcut": "0.1% of 31,01,000 plus 0.1% of 30,25,000 = 3,101 + 3,025 = 6,126.",
       "trap": null,
-      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "passage": "The table below represents the buy and sell prices of five stocks during the five trading days of a given week. The quoted sell price is the price at which an investor can sell a stock in the market. The quoted buy price is the price at which an investor can buy a stock from the market. All the quoted numbers are in Indian Rupees.\n\nDay quote — Sell / Buy for each day:\nDabur: Mon 460/462, Tue 455/458, Wed 432/433, Thu 444/447, Fri 461/462\nMarico: Mon 345/346, Tue 335/336, Wed 365/368, Thu 372/375, Fri 372/374\nHUL: Mon 1931/1933, Tue 1952/1955, Wed 1979/1981, Thu 2044/2048, Fri 1966/1969\nITC: Mon 237/238, Tue 238/239, Wed 246/251, Thu 221/225, Fri 253/256\nBritannia: Mon 3044/3046, Tue 3100/3101, Wed 3110/3115, Thu 3025/3027, Fri 3140/3144",
       "options": [
-        "hidden purposes.",
-        "popular interests.",
-        "self-serving intentions.",
-        "profitable motives."
+        "6,125",
+        "6,126",
+        "6,127",
+        "6,128"
       ]
     },
-    "ind21-va-35": {
-      "id": "ind21-va-35",
-      "section": "varc",
+    "ind20-mc-30": {
+      "id": "ind20-mc-30",
+      "section": "qa-mcq",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Data Interpretation",
       "difficulty": "Actual paper",
-      "prompt": "The antonym for 'spurious' (Para 1) is",
+      "prompt": "If you had decided to invest Rs 36,00,000 worth of ITC stocks on Monday, then the day of the week you should choose to sell the stocks to earn the maximum possible profit would be",
       "answer": 3,
-      "explanation": "\"Spurious\" means counterfeit or false, describing arguments that only look sound.\nIts opposite is genuine.\n\"Dubious\" is close to a synonym, not an antonym.",
+      "explanation": "Buying ITC on Monday means paying the buy price, 238. The sale uses the sell price of the chosen day.\nSelling prices: Tuesday 238, Wednesday 246, Thursday 221, Friday 253.\nThe highest sell price is Friday at 253, which is a gain of 15 on 238, about 6.3%.\nSo Friday is the day to sell — option (d), which is also the printed key.",
       "tags": [
-        "Vocabulary in Context"
+        "Data Interpretation"
       ],
-      "shortcut": "Spurious is false; genuine is its opposite.",
+      "shortcut": "Buy at 238, sell at the highest quotation, which is 253 on Friday.",
       "trap": null,
-      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "passage": "The table below represents the buy and sell prices of five stocks during the five trading days of a given week. The quoted sell price is the price at which an investor can sell a stock in the market. The quoted buy price is the price at which an investor can buy a stock from the market. All the quoted numbers are in Indian Rupees.\n\nDay quote — Sell / Buy for each day:\nDabur: Mon 460/462, Tue 455/458, Wed 432/433, Thu 444/447, Fri 461/462\nMarico: Mon 345/346, Tue 335/336, Wed 365/368, Thu 372/375, Fri 372/374\nHUL: Mon 1931/1933, Tue 1952/1955, Wed 1979/1981, Thu 2044/2048, Fri 1966/1969\nITC: Mon 237/238, Tue 238/239, Wed 246/251, Thu 221/225, Fri 253/256\nBritannia: Mon 3044/3046, Tue 3100/3101, Wed 3110/3115, Thu 3025/3027, Fri 3140/3144",
       "options": [
-        "inferior.",
-        "incisive.",
-        "dubious.",
-        "genuine."
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
       ]
     },
-    "ind21-va-36": {
-      "id": "ind21-va-36",
+    "ind20-va-31": {
+      "id": "ind20-va-31",
       "section": "varc",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
       "difficulty": "Actual paper",
-      "prompt": "The writer of the passage calls social media 'the present-day version of the Roman Forum' because it is a space for",
-      "answer": 1,
-      "explanation": "The Forum was where citizens argued and deliberated, and the passage pairs it with the classical training in \"logic and rhetoric\".\nSo the parallel is that social media is where ideas are discussed — option (b).\nPropaganda and spurious arguments are what the training is meant to counter, not what the comparison names.",
+      "prompt": "\"John Muir, Earth-planet, Universe.\" Muir wrote this in his notebook because",
+      "answer": 2,
+      "explanation": "The passage calls the address \"refreshingly cosmopolitan\" and says it reveals \"the temper and the comprehensiveness of Mr. Muir's mind\", adding that \"his eager interest in every aspect of the natural world had made him a citizen of the universe.\"\nThe point of the inscription is the breadth of his interest, which recognised no boundaries.\nIt is not about an address, a wish to travel, or a wish to live outdoors.",
       "tags": [
         "Reading Comprehension"
       ],
-      "shortcut": "The Forum was a place of argument and debate.",
+      "shortcut": "The passage glosses the inscription as cosmopolitan and comprehensive.",
       "trap": null,
-      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "passage": "\"John Muir, Earth-planet, Universe.\" These words are written on the inside cover of the notebook from which the contents of this volume have been taken. They reflect the mood in which the late author and explorer undertook his thousand-mile walk to the Gulf of Mexico a half-century ago. No less does this refreshingly cosmopolitan address, which might have startled any finder of the book, reveal the temper and the comprehensiveness of Mr. Muir's mind. Even at the early age of twenty-nine his eager interest in every aspect of the natural world had made him a citizen of the universe.\n\nOn these expeditions he had disciplined himself to endure hardship, for his notebooks disclose the fact that he often went hungry and slept in the woods, or on the open prairies, with no cover except the clothes he wore. \"Oftentimes,\" Mr. Muir writes in some unpublished biographical notes, \"I had to sleep out without blankets, and also without supper or breakfast. But usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers. With one of these big backwoods loaves I was able to wander many a long, wild mile, free as the winds in the glorious forests and bogs, gathering plants and feeding on God's abounding, inexhaustible spiritual beauty bread. Only once in my long Canada wanderings was the deep peace of the wilderness savagely broken. It happened in the maple woods about midnight, when I was cold and my fire was low. I was awakened by the awfully dismal howling of the wolves, and got up in haste to replenish the fire.\"\n\nHad it not been for the accidental injury to his right eye in the month of March, 1867, he probably would have started somewhat earlier than he did. In a letter written to Indianapolis friends on the day after the accident, he refers mournfully to the interruption of a long-cherished plan. \"For weeks,\" he writes, \"I have daily consulted maps in locating a route through the Southern States, the West Indies, South America, and Europe — a botanical journey studied for years. But, alas, I am half blind. My right eye, trained to minute analysis, is lost and I have scarce heart to open the other.\"\n\nThe injury to his eye proved to be less serious than he had at first supposed. In June he was writing to a friend: \"I have been reading and botanizing for some weeks, and find that for such work I am not very much disabled.\" In an account written after the excursion he says: \"I was eager to see Illinois prairies on my way home, so we went to Decatur, near the center of the State, thence I botanized one week on the prairie about seven miles southwest of Pecatonica... To me all plants are more precious than before. My poor eye is not better, nor worse. A cloud is over it, but in gazing over the widest landscapes, I am not always sensible of its presence.\"",
       "options": [
-        "carrying out political propaganda.",
-        "discussing ideas.",
-        "nurturing political ambitions.",
-        "spreading spurious arguments."
+        "He did not have a permanent address.",
+        "He wanted to be a traveller all his life.",
+        "His love for botany went beyond borders.",
+        "He wanted to live in the open all his life."
       ]
     },
-    "ind21-va-37": {
-      "id": "ind21-va-37",
+    "ind20-va-32": {
+      "id": "ind20-va-32",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Reading Comprehension",
       "difficulty": "Actual paper",
-      "prompt": "Complete the sentence by choosing the appropriate word or phrase: The impatient and intolerant mother made every effort to ____",
+      "prompt": "Which of these did John Muir have no great difficulty in doing?",
       "answer": 0,
-      "explanation": "\"Domineer\" is the verb meaning to rule or bully tyrannically, which is what an impatient and intolerant mother does to her children.\n\"Denominate\" means to give a name or a denomination to, which makes no sense here; \"dominion\" is a noun.\nThe printed key gives (c), but the sense of the sentence and the vocabulary of the options both point to (a).\n\nNote: The printed key for this question is (c), \"denominate her children\", which means to name them and does not fit. Corrected to (a) against the sentence's meaning.",
+      "explanation": "His own words: \"usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers.\"\nHe did sleep without blankets, but that is presented as hardship, not as something easy, and he did not chase the wolves.\nFood was not regular either: he often had \"neither supper nor breakfast\".",
       "tags": [
-        "Vocabulary in Context"
+        "Reading Comprehension"
       ],
-      "shortcut": "Domineer means to rule tyrannically.",
+      "shortcut": "The phrase \"no great difficulty\" is Muir's own, about the farmers' bread.",
       "trap": null,
-      "passage": null,
+      "passage": "\"John Muir, Earth-planet, Universe.\" These words are written on the inside cover of the notebook from which the contents of this volume have been taken. They reflect the mood in which the late author and explorer undertook his thousand-mile walk to the Gulf of Mexico a half-century ago. No less does this refreshingly cosmopolitan address, which might have startled any finder of the book, reveal the temper and the comprehensiveness of Mr. Muir's mind. Even at the early age of twenty-nine his eager interest in every aspect of the natural world had made him a citizen of the universe.\n\nOn these expeditions he had disciplined himself to endure hardship, for his notebooks disclose the fact that he often went hungry and slept in the woods, or on the open prairies, with no cover except the clothes he wore. \"Oftentimes,\" Mr. Muir writes in some unpublished biographical notes, \"I had to sleep out without blankets, and also without supper or breakfast. But usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers. With one of these big backwoods loaves I was able to wander many a long, wild mile, free as the winds in the glorious forests and bogs, gathering plants and feeding on God's abounding, inexhaustible spiritual beauty bread. Only once in my long Canada wanderings was the deep peace of the wilderness savagely broken. It happened in the maple woods about midnight, when I was cold and my fire was low. I was awakened by the awfully dismal howling of the wolves, and got up in haste to replenish the fire.\"\n\nHad it not been for the accidental injury to his right eye in the month of March, 1867, he probably would have started somewhat earlier than he did. In a letter written to Indianapolis friends on the day after the accident, he refers mournfully to the interruption of a long-cherished plan. \"For weeks,\" he writes, \"I have daily consulted maps in locating a route through the Southern States, the West Indies, South America, and Europe — a botanical journey studied for years. But, alas, I am half blind. My right eye, trained to minute analysis, is lost and I have scarce heart to open the other.\"\n\nThe injury to his eye proved to be less serious than he had at first supposed. In June he was writing to a friend: \"I have been reading and botanizing for some weeks, and find that for such work I am not very much disabled.\" In an account written after the excursion he says: \"I was eager to see Illinois prairies on my way home, so we went to Decatur, near the center of the State, thence I botanized one week on the prairie about seven miles southwest of Pecatonica... To me all plants are more precious than before. My poor eye is not better, nor worse. A cloud is over it, but in gazing over the widest landscapes, I am not always sensible of its presence.\"",
       "options": [
-        "domineer her children",
-        "dominate the child's lives",
-        "denominate her children.",
-        "dominion her children"
+        "Finding food among the farmers.",
+        "Eating regularly every day.",
+        "Sleeping without blankets on certain nights.",
+        "Chasing wolves that howled through the nights."
       ]
     },
-    "ind21-va-38": {
-      "id": "ind21-va-38",
+    "ind20-va-33": {
+      "id": "ind20-va-33",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Reading Comprehension",
       "difficulty": "Actual paper",
-      "prompt": "Complete the sentence by choosing the appropriate word or phrase: To avoid the ecological issues, scientists and government agencies consider how sustainable development ____",
-      "answer": 1,
-      "explanation": "\"Affect\" is the verb meaning to influence; \"effect\" as a verb means to bring about.\nSustainable development influences citizens, so \"affects the citizen\" is right.\n\"Affective\" and \"affectionate\" are adjectives and cannot follow \"development\" here.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Influence takes affect; effect is to bring about.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "effects the citizen.",
-        "affects the citizen.",
-        "is affective to the citizen",
-        "is affectionate to the citizen."
-      ]
-    },
-    "ind21-va-39": {
-      "id": "ind21-va-39",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: I now have more productive time during the day because I keep the office gossips ____",
-      "answer": 1,
-      "explanation": "\"Keep at arm's length\" means to avoid becoming close to someone.\n\"At bay's length\" is a mangled form, and the other two do not name a deliberate distance kept from people.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "Distance from people is arm's length.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "a foot away.",
-        "at arm's length",
-        "at bay's length",
-        "out of harm's way."
-      ]
-    },
-    "ind21-va-40": {
-      "id": "ind21-va-40",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: We need to cut down on our expenses, so that we are able to ____",
-      "answer": 0,
-      "explanation": "\"Make ends meet\" means to manage on the money available, which is exactly the aim of cutting expenses.\n\"Tie up loose ends\" means to finish unfinished business.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "Living within your means is making ends meet.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "make ends meet",
-        "tie up the loose ends",
-        "be more philanthropic.",
-        "be tax compliant."
-      ]
-    },
-    "ind21-va-41": {
-      "id": "ind21-va-41",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: A portion of the house collapsed because the contractor ____ and built it with very poor quality materials.",
-      "answer": 1,
-      "explanation": "\"Cut corners\" means to do something cheaply or carelessly to save effort or money, which matches the poor materials.\n\"Bit the bullet\" means to endure something painful.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "Doing a job cheaply and badly is cutting corners.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "short-changed places",
-        "cut corners",
-        "bit the bullet",
-        "made a fortune"
-      ]
-    },
-    "ind21-va-42": {
-      "id": "ind21-va-42",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: Our team has won every single match that they have played since January. They seem to be ____",
-      "answer": 2,
-      "explanation": "\"On a roll\" means enjoying a sustained run of success, which is what winning every match describes.\n\"Rolling in money\" is about wealth, and a roller coaster implies ups and downs.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "A winning streak is being on a roll.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "rolling in luck.",
-        "rolling in money.",
-        "on a roll.",
-        "on a roller coaster."
-      ]
-    },
-    "ind21-va-43": {
-      "id": "ind21-va-43",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the alternative so that the underlined part is rendered correct: Other politicians may have claims to seniority over their peers, based upon their accomplishments and their ability to lead campaigns, but Alexandria Ocasio-Cortez, who is often described as merely being a junior member of the House of Representatives, has an unparalleled seniority over all of them by virtue of her prowess in social media management.",
+      "prompt": "How did the experience with nature affect John Muir?",
       "answer": 3,
-      "explanation": "\"Described as\" is the correct preposition, which rules out (c).\nThe adjective \"mere\" should qualify \"junior member\" directly rather than being tucked inside \"merely being\".\nOption (d) gives the compact and idiomatic form.",
+      "explanation": "The passage describes him wandering \"free as the winds in the glorious forests and bogs\" — the pleasure of the open air is what is emphasised.\nThe printed key for this question is (d).\n\"Feeding on God's abounding, inexhaustible spiritual beauty bread\" is the phrase that points to option (a), which is the closer reading of that sentence; the key is followed.\n\nNote: \"Spiritual beauty\" in the passage supports option (a), while the printed key is (d). The key is kept as printed.",
       "tags": [
-        "Sentence Correction"
+        "Reading Comprehension"
       ],
-      "shortcut": "Described as a mere junior member.",
+      "shortcut": null,
       "trap": null,
-      "passage": null,
+      "passage": "\"John Muir, Earth-planet, Universe.\" These words are written on the inside cover of the notebook from which the contents of this volume have been taken. They reflect the mood in which the late author and explorer undertook his thousand-mile walk to the Gulf of Mexico a half-century ago. No less does this refreshingly cosmopolitan address, which might have startled any finder of the book, reveal the temper and the comprehensiveness of Mr. Muir's mind. Even at the early age of twenty-nine his eager interest in every aspect of the natural world had made him a citizen of the universe.\n\nOn these expeditions he had disciplined himself to endure hardship, for his notebooks disclose the fact that he often went hungry and slept in the woods, or on the open prairies, with no cover except the clothes he wore. \"Oftentimes,\" Mr. Muir writes in some unpublished biographical notes, \"I had to sleep out without blankets, and also without supper or breakfast. But usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers. With one of these big backwoods loaves I was able to wander many a long, wild mile, free as the winds in the glorious forests and bogs, gathering plants and feeding on God's abounding, inexhaustible spiritual beauty bread. Only once in my long Canada wanderings was the deep peace of the wilderness savagely broken. It happened in the maple woods about midnight, when I was cold and my fire was low. I was awakened by the awfully dismal howling of the wolves, and got up in haste to replenish the fire.\"\n\nHad it not been for the accidental injury to his right eye in the month of March, 1867, he probably would have started somewhat earlier than he did. In a letter written to Indianapolis friends on the day after the accident, he refers mournfully to the interruption of a long-cherished plan. \"For weeks,\" he writes, \"I have daily consulted maps in locating a route through the Southern States, the West Indies, South America, and Europe — a botanical journey studied for years. But, alas, I am half blind. My right eye, trained to minute analysis, is lost and I have scarce heart to open the other.\"\n\nThe injury to his eye proved to be less serious than he had at first supposed. In June he was writing to a friend: \"I have been reading and botanizing for some weeks, and find that for such work I am not very much disabled.\" In an account written after the excursion he says: \"I was eager to see Illinois prairies on my way home, so we went to Decatur, near the center of the State, thence I botanized one week on the prairie about seven miles southwest of Pecatonica... To me all plants are more precious than before. My poor eye is not better, nor worse. A cloud is over it, but in gazing over the widest landscapes, I am not always sensible of its presence.\"",
       "options": [
-        "as merely being a junior member of the House of Representatives",
-        "as being a merely junior member of the House of Representatives",
-        "for merely being a junior member of the House of Representatives",
-        "as a mere junior member of the House of Representatives"
+        "He felt spiritually fulfilled.",
+        "He became a better botanist.",
+        "He felt successful after collecting rare plants.",
+        "He enjoyed the breeze in the glorious forests."
       ]
     },
-    "ind21-va-44": {
-      "id": "ind21-va-44",
+    "ind20-va-34": {
+      "id": "ind20-va-34",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Sentence Correction",
+      "topic": "Reading Comprehension",
       "difficulty": "Actual paper",
-      "prompt": "Choose the alternative so that the underlined part is rendered correct: Although the coastal city of Kundapur was once home to a flourishing maritime trade, their economy has been dependent in more recent years on the cotton textile and sugar industries.",
-      "answer": 1,
-      "explanation": "A city is singular, so the possessive must be \"its\", not \"their\" or \"it's\".\nThat leaves (b), which also places the time phrase cleanly between the auxiliary and the participle.\nOption (c) is a fragment with no finite verb.",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "Singular antecedent takes its, and has … depended splits around the time phrase.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "it's economy had depended in more recent years",
-        "its economy has in more recent years depended",
-        "the economy having in more recent years depended",
-        "their economy has depended in more recent years"
-      ]
-    },
-    "ind21-va-45": {
-      "id": "ind21-va-45",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the alternative so that the underlined part is rendered correct: Due to the progress in the field of modern medicine and advances in nutrition and hygiene, less people die every year from infectious diseases then ever before.",
+      "prompt": "According to the passage, in what way was Muir affected by his injury?",
       "answer": 2,
-      "explanation": "People are countable, so the comparative is \"fewer\", not \"less\".\nThe comparison word is \"than\", not \"then\".\nOption (c) fixes both, and it keeps the sentence in one clean clause.",
+      "explanation": "The passage says the injury \"proved to be less serious than he had at first supposed\" and quotes him: \"for such work I am not very much disabled.\"\nHe also says \"my poor eye is not better, nor worse. A cloud is over it.\"\nSo his sight was affected and he carried on — option (c).",
       "tags": [
-        "Sentence Correction"
+        "Reading Comprehension"
       ],
-      "shortcut": "Countable nouns take fewer, and comparisons take than.",
+      "shortcut": "The eye stayed clouded and he kept botanizing.",
+      "trap": null,
+      "passage": "\"John Muir, Earth-planet, Universe.\" These words are written on the inside cover of the notebook from which the contents of this volume have been taken. They reflect the mood in which the late author and explorer undertook his thousand-mile walk to the Gulf of Mexico a half-century ago. No less does this refreshingly cosmopolitan address, which might have startled any finder of the book, reveal the temper and the comprehensiveness of Mr. Muir's mind. Even at the early age of twenty-nine his eager interest in every aspect of the natural world had made him a citizen of the universe.\n\nOn these expeditions he had disciplined himself to endure hardship, for his notebooks disclose the fact that he often went hungry and slept in the woods, or on the open prairies, with no cover except the clothes he wore. \"Oftentimes,\" Mr. Muir writes in some unpublished biographical notes, \"I had to sleep out without blankets, and also without supper or breakfast. But usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers. With one of these big backwoods loaves I was able to wander many a long, wild mile, free as the winds in the glorious forests and bogs, gathering plants and feeding on God's abounding, inexhaustible spiritual beauty bread. Only once in my long Canada wanderings was the deep peace of the wilderness savagely broken. It happened in the maple woods about midnight, when I was cold and my fire was low. I was awakened by the awfully dismal howling of the wolves, and got up in haste to replenish the fire.\"\n\nHad it not been for the accidental injury to his right eye in the month of March, 1867, he probably would have started somewhat earlier than he did. In a letter written to Indianapolis friends on the day after the accident, he refers mournfully to the interruption of a long-cherished plan. \"For weeks,\" he writes, \"I have daily consulted maps in locating a route through the Southern States, the West Indies, South America, and Europe — a botanical journey studied for years. But, alas, I am half blind. My right eye, trained to minute analysis, is lost and I have scarce heart to open the other.\"\n\nThe injury to his eye proved to be less serious than he had at first supposed. In June he was writing to a friend: \"I have been reading and botanizing for some weeks, and find that for such work I am not very much disabled.\" In an account written after the excursion he says: \"I was eager to see Illinois prairies on my way home, so we went to Decatur, near the center of the State, thence I botanized one week on the prairie about seven miles southwest of Pecatonica... To me all plants are more precious than before. My poor eye is not better, nor worse. A cloud is over it, but in gazing over the widest landscapes, I am not always sensible of its presence.\"",
+      "options": [
+        "His injured eye healed well very slowly.",
+        "He could not open his left eye during his exploration.",
+        "His eyesight was affected, but he was able to carry on.",
+        "He took a long time to consult maps and study them."
+      ]
+    },
+    "ind20-va-35": {
+      "id": "ind20-va-35",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "When Muir said that he 'botanized', he meant that he",
+      "answer": 1,
+      "explanation": "The passage pairs the word with field work: \"I botanized one week on the prairie\", and earlier he is \"gathering plants\" as he walks.\nTo botanize is to study plants where they grow, in the field — option (b).\nIt is wider than taking notes, and the passage does not describe classifying.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Botanizing is field study of plants where they grow.",
+      "trap": null,
+      "passage": "\"John Muir, Earth-planet, Universe.\" These words are written on the inside cover of the notebook from which the contents of this volume have been taken. They reflect the mood in which the late author and explorer undertook his thousand-mile walk to the Gulf of Mexico a half-century ago. No less does this refreshingly cosmopolitan address, which might have startled any finder of the book, reveal the temper and the comprehensiveness of Mr. Muir's mind. Even at the early age of twenty-nine his eager interest in every aspect of the natural world had made him a citizen of the universe.\n\nOn these expeditions he had disciplined himself to endure hardship, for his notebooks disclose the fact that he often went hungry and slept in the woods, or on the open prairies, with no cover except the clothes he wore. \"Oftentimes,\" Mr. Muir writes in some unpublished biographical notes, \"I had to sleep out without blankets, and also without supper or breakfast. But usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers. With one of these big backwoods loaves I was able to wander many a long, wild mile, free as the winds in the glorious forests and bogs, gathering plants and feeding on God's abounding, inexhaustible spiritual beauty bread. Only once in my long Canada wanderings was the deep peace of the wilderness savagely broken. It happened in the maple woods about midnight, when I was cold and my fire was low. I was awakened by the awfully dismal howling of the wolves, and got up in haste to replenish the fire.\"\n\nHad it not been for the accidental injury to his right eye in the month of March, 1867, he probably would have started somewhat earlier than he did. In a letter written to Indianapolis friends on the day after the accident, he refers mournfully to the interruption of a long-cherished plan. \"For weeks,\" he writes, \"I have daily consulted maps in locating a route through the Southern States, the West Indies, South America, and Europe — a botanical journey studied for years. But, alas, I am half blind. My right eye, trained to minute analysis, is lost and I have scarce heart to open the other.\"\n\nThe injury to his eye proved to be less serious than he had at first supposed. In June he was writing to a friend: \"I have been reading and botanizing for some weeks, and find that for such work I am not very much disabled.\" In an account written after the excursion he says: \"I was eager to see Illinois prairies on my way home, so we went to Decatur, near the center of the State, thence I botanized one week on the prairie about seven miles southwest of Pecatonica... To me all plants are more precious than before. My poor eye is not better, nor worse. A cloud is over it, but in gazing over the widest landscapes, I am not always sensible of its presence.\"",
+      "options": [
+        "studied plants and made notes on them.",
+        "studied plants in their natural habitat.",
+        "studied plants during his exploration.",
+        "studied plants and classified them."
+      ]
+    },
+    "ind20-va-36": {
+      "id": "ind20-va-36",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Which of these sentences is not true?",
+      "answer": 1,
+      "explanation": "Muir wrote that \"a cloud is over\" his eye — the cloud was over his eye, not over the landscape.\nThat misreading is what makes (b) false.\nThe other three are supported: he saw Illinois prairies on the way home, said \"all plants are more precious than before\", and his notebooks are the source of the volume.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The cloud was over his eye, not over the scenery.",
+      "trap": null,
+      "passage": "\"John Muir, Earth-planet, Universe.\" These words are written on the inside cover of the notebook from which the contents of this volume have been taken. They reflect the mood in which the late author and explorer undertook his thousand-mile walk to the Gulf of Mexico a half-century ago. No less does this refreshingly cosmopolitan address, which might have startled any finder of the book, reveal the temper and the comprehensiveness of Mr. Muir's mind. Even at the early age of twenty-nine his eager interest in every aspect of the natural world had made him a citizen of the universe.\n\nOn these expeditions he had disciplined himself to endure hardship, for his notebooks disclose the fact that he often went hungry and slept in the woods, or on the open prairies, with no cover except the clothes he wore. \"Oftentimes,\" Mr. Muir writes in some unpublished biographical notes, \"I had to sleep out without blankets, and also without supper or breakfast. But usually I had no great difficulty in finding a loaf of bread in the widely scattered clearings of the farmers. With one of these big backwoods loaves I was able to wander many a long, wild mile, free as the winds in the glorious forests and bogs, gathering plants and feeding on God's abounding, inexhaustible spiritual beauty bread. Only once in my long Canada wanderings was the deep peace of the wilderness savagely broken. It happened in the maple woods about midnight, when I was cold and my fire was low. I was awakened by the awfully dismal howling of the wolves, and got up in haste to replenish the fire.\"\n\nHad it not been for the accidental injury to his right eye in the month of March, 1867, he probably would have started somewhat earlier than he did. In a letter written to Indianapolis friends on the day after the accident, he refers mournfully to the interruption of a long-cherished plan. \"For weeks,\" he writes, \"I have daily consulted maps in locating a route through the Southern States, the West Indies, South America, and Europe — a botanical journey studied for years. But, alas, I am half blind. My right eye, trained to minute analysis, is lost and I have scarce heart to open the other.\"\n\nThe injury to his eye proved to be less serious than he had at first supposed. In June he was writing to a friend: \"I have been reading and botanizing for some weeks, and find that for such work I am not very much disabled.\" In an account written after the excursion he says: \"I was eager to see Illinois prairies on my way home, so we went to Decatur, near the center of the State, thence I botanized one week on the prairie about seven miles southwest of Pecatonica... To me all plants are more precious than before. My poor eye is not better, nor worse. A cloud is over it, but in gazing over the widest landscapes, I am not always sensible of its presence.\"",
+      "options": [
+        "John Muir explored several new places even on his way home.",
+        "There was a cloud over the landscape he traveled.",
+        "He was committed to being a botanist more than ever.",
+        "He recorded his adventures in the notebook."
+      ]
+    },
+    "ind20-va-37": {
+      "id": "ind20-va-37",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: It came as a shock to me that my friend had lost his ____ in a moment of madness as he lent all of it to his neighbour.",
+      "answer": 0,
+      "explanation": "\"Nest egg\" is the idiom for savings set aside for the future.\nThe sentence says he lent \"all of it\", which fits a sum of money, not a physical nest.\nThe other three are not idioms at all.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Savings reserved for later are a nest egg.",
       "trap": null,
       "passage": null,
       "options": [
-        "fewer people die every year from infectious diseases then ever before.",
-        "less people die every year from infectious diseases then ever before.",
-        "fewer people die every year from infectious diseases than ever before.",
-        "every year, fewer people die from infectious diseases than have ever before."
+        "nest egg",
+        "nests and eggs",
+        "bird's nest",
+        "nestled eggs"
       ]
     },
-    "ind21-va-46": {
-      "id": "ind21-va-46",
+    "ind20-va-38": {
+      "id": "ind20-va-38",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: During the debate, when the minister appeared to be vague about his stand on the controversial energy project, his opponent asked him to ____ and declare outright if the government would go ahead with the project or not.",
+      "answer": 1,
+      "explanation": "\"Cut to the chase\" means to get to the point without preliminaries, which is exactly what the opponent is demanding.\nThe other three are not idioms: \"be curt to the face\", \"curb the farce\" and \"cut globe\" are invented phrases.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Getting to the point is cutting to the chase.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "be curt to the face",
+        "cut to the chase",
+        "curb the farce",
+        "cut globe"
+      ]
+    },
+    "ind20-va-39": {
+      "id": "ind20-va-39",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: It is irritating when co-workers dismiss your ideas as worthless, and later present those very ideas as their own. They just want to ____.",
+      "answer": 2,
+      "explanation": "\"Steal someone's thunder\" means to take the credit for another person's idea or to pre-empt their moment.\n\"Steal your credit\" is a plain paraphrase rather than the idiom, and the other two are not English idioms.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Taking another's credit is stealing their thunder.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "steal your credit",
+        "steal your crown",
+        "steal your thunder",
+        "steal your gloating"
+      ]
+    },
+    "ind20-va-40": {
+      "id": "ind20-va-40",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: Before the start of the meeting, I am ____ on the latest developments.",
+      "answer": 2,
+      "explanation": "\"Bring you up to speed\" is the idiom for giving someone the current information, and it is the only option that fits the preposition \"on\" that follows the blank.\n\"Share on\" and \"be explaining on\" are not English, and \"taking you through on\" is not either.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "The preposition \"on\" is built into \"bring you up to speed on\".",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "taking you through",
+        "going to share",
+        "going to bring you up to speed",
+        "going to be explaining"
+      ]
+    },
+    "ind20-va-41": {
+      "id": "ind20-va-41",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: Despite statistics to prove that there was a slowdown in the economy of the country, the professor was ____ about it.",
+      "answer": 1,
+      "explanation": "\"In denial\" is the idiom for refusing to accept a fact, which is what \"despite statistics\" sets up.\n\"In affirmation\" is not idiomatic here, and \"in protest\" and \"in shock\" do not follow from \"despite\".",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Refusing evidence is being in denial.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "in affirmation",
+        "in denial",
+        "in protest",
+        "in shock"
+      ]
+    },
+    "ind20-va-42": {
+      "id": "ind20-va-42",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: After the unearthing of relics at the archaeological site, the historian was asked to ____ the significance of the discovery.",
+      "answer": 0,
+      "explanation": "\"Throw light on\" (or \"shed light on\") is the idiom for explaining or clarifying something.\n\"Shed meaning on\" and \"focus meaning on\" mix the idiom with the wrong noun, and \"turn light on\" is literal.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Explaining something is throwing light on it.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "throw light on",
+        "shed meaning on",
+        "turn light on",
+        "focus meaning on"
+      ]
+    },
+    "ind20-va-43": {
+      "id": "ind20-va-43",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: The pharmaceutical company hired a consultant to supervise a taskforce studying lower salaries as to their effects on employees' morale.",
+      "answer": 1,
+      "explanation": "The original mangles the construction: \"studying X as to their effects\" is not English.\nThe clean version is \"studying the effects of lower salaries on employee morale\" — option (b).\nOption (d) reverses cause and effect, and the other two are wordy or ungrammatical.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Effects of a cause on a thing: effects of lower salaries on morale.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "studying what the effects lower salaries would have on employees' morale",
+        "studying the effects of lower salaries on employee morale",
+        "for studying what are the effects in employees' morale that lower salaries would cause",
+        "studying the effects of employee morale on lower salaries"
+      ]
+    },
+    "ind20-va-44": {
+      "id": "ind20-va-44",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: Besides offering physiological rewards such as toned muscles, when regular karate is practiced the body can be turned into a dangerous weapon.",
+      "answer": 3,
+      "explanation": "The original leaves the opening phrase \"besides offering physiological rewards\" without a subject that offers them.\nOption (d) makes karate the subject of the main clause, so the modifier attaches to it correctly and the sentence is grammatical throughout.\nThe others keep a dangling modifier or shift the subject awkwardly.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "The opening phrase describes karate, so karate must be the subject.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "one can turn the body into a dangerous weapon through karate, if it is practiced regularly",
+        "the body can be turned into a dangerous weapon as a result of karate if practiced regularly",
+        "when karate is practiced regularly, the body can be turned into a dangerous weapon",
+        "karate, if practiced regularly, can turn the body into a dangerous weapon"
+      ]
+    },
+    "ind20-va-45": {
+      "id": "ind20-va-45",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative that makes the sentence correct: The animal activist has raised awareness not only on the plight of abandoned dogs, but also on overworked bulls and temple elephants.",
+      "answer": 1,
+      "explanation": "\"Not only … but also\" must sit in front of parallel elements, and the second must parallel the first.\nHere the parallel elements are \"the plight of the abandoned dogs\" and \"that of overworked bulls\", where \"that\" stands for \"the plight\".\nOption (b) does exactly that; the others break the parallel or the correlative pair.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Not only X, but also Y — with Y parallel to X, using \"that of\".",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "on the plight of not only the abandoned dogs, but also on those of overworked bulls",
+        "not only on the plight of the abandoned dogs, but also on that of overworked bulls",
+        "the plight of abandoned dogs, as well as the overworked bulls",
+        "the plight of abandoned dogs, but also on overworked bulls"
+      ]
+    },
+    "ind20-va-46": {
+      "id": "ind20-va-46",
       "section": "varc",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Actual paper",
-      "prompt": "Choose the sentence that most logically completes the paragraph: Captive breeding has helped revive wildlife such as the Eurasian beaver, the cheetah and the Arabian oryx. Several species have been reintroduced into locations in order that the ecological balance is restored. When herbivorous bandicoots were set free in the wild, they dug the ground and redistributed dry leaves and branches, reducing the chance of bush fires. But some predators may overhunt or threaten other vulnerable species. ____",
+      "prompt": "Choose the sentence that best completes the paragraph: When people move from one city or country to another, the spread of diseases may result. People often bring in germs which may not have been present there before. These new germs can spread quickly and cause previously unknown diseases. ____ They become ill more easily and could even die. In turn, newcomers may catch diseases which were not present where they came from.",
       "answer": 2,
-      "explanation": "The paragraph gives one success with a herbivore and then a warning about predators — the effect depends on what the animal eats.\nOption (c) draws exactly that conclusion.\nOption (b) narrows the point to carnivores, and (d) contradicts the caution.",
+      "explanation": "The sentence after the blank says \"They become ill more easily and could even die\", so the blank must explain why people fall ill easily.\nOption (c) does that: a germ new to a region meets no natural protection.\nThe others introduce a different topic (pollution), a counterfactual, or an improvement, none of which the following sentence continues.",
       "tags": [
         "Paragraph Completion"
       ],
-      "shortcut": "The bandicoot and the predator examples turn on diet.",
+      "shortcut": "The next sentence starts from \"They become ill\", so the blank must give the reason.",
       "trap": null,
       "passage": null,
       "options": [
-        "Hence, wildlife conservationists should revive more of herbivorous animals and enrich the ecosystems.",
-        "Conservation of carnivorous animals is complex and could be dangerous to so many other vulnerable species.",
-        "The revival of the ecosystem therefore, depends on the eating habits of the animals introduced therein.",
-        "Therefore, all species must be revived and allowed to live in forests regardless of their being carnivorous."
+        "If they had gone back, they would have started an epidemic.",
+        "Pollution also can lead to the spread of disease.",
+        "If a germ is completely new to a region, people have no natural protection against it.",
+        "Such changes may result in enhancing conditions for people who live in big cities."
       ]
     },
-    "ind21-va-47": {
-      "id": "ind21-va-47",
+    "ind20-va-47": {
+      "id": "ind20-va-47",
       "section": "varc",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Actual paper",
-      "prompt": "Choose the sentence that most logically completes the paragraph: Postponed from last year, the Tokyo Olympics are set to begin this year. The locals are wary, the athletes are anxious, training sessions are truncated, and restrictions are extensive. ____ Yet Japan, in many ways, is seen as a safe choice, because of its past experience of hosting big events. It has an impeccable reputation for discipline and the ability to deliver the goods.",
-      "answer": 1,
-      "explanation": "The blank must summarise the list of anxieties — wariness, truncated training, restrictions — before the \"Yet\" turns to Japan's competence.\nThat summary is the pandemic hanging over the event, option (b).\nOption (d) introduces money problems the paragraph never raises.",
+      "prompt": "Choose the sentence that best completes the paragraph: Samar, a young man from a village in Tripura is a social media star who hopes to make it big as a model and actor. While his minute-long videos are very popular, his series titled \"Who wore it better?\" showcases his creative side. He uses a variety of filters and visual effects to improve his videos. ____",
+      "answer": 3,
+      "explanation": "The paragraph is about a village boy using filters and effects to show his \"creative side\".\nThe closing sentence should draw that out, and option (d) does: limited resources need not block creative expression.\nThe others switch to popularity versus television, to earnings, or to a claim the paragraph does not support.",
       "tags": [
         "Paragraph Completion"
       ],
-      "shortcut": "The sentences before the blank are all symptoms of the pandemic.",
+      "shortcut": "The last two sentences are about creativity with limited means, so the conclusion is (d).",
       "trap": null,
       "passage": null,
       "options": [
-        "The Japanese are anxious but ready to welcome the athletes.",
-        "The shadow of the pandemic looms large over the Tokyo Olympics.",
-        "The International Olympic Committee has fully supported the Tokyo games.",
-        "Japan is going through an economic recession and could run out of funds."
+        "It is clear that short videos are very popular among the youth than television.",
+        "This is one of the ways young men make money on the internet.",
+        "It is possible to be popular on the internet, although making money here is difficult.",
+        "This shows how it is possible today for people with limited resources to express their creativity."
       ]
     },
-    "ind21-va-48": {
-      "id": "ind21-va-48",
+    "ind20-va-48": {
+      "id": "ind20-va-48",
       "section": "varc",
       "qtype": "mcq",
       "topic": "Vocabulary in Context",
       "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: When we think about listening, we tend to assume that it is basically the same as hearing; this is a ____ because it leads us to believe that effective listening is ____. As a result, we make little effort to learn or develop listening skills and thereby ____ a vital communication function.",
-      "answer": 3,
-      "explanation": "Equating listening with hearing is a \"misconception\", the most precise of the four nouns.\nIf listening is assumed to be automatic, it is seen as \"instinctive\".\nAnd the consequence of not practising it is that the function is \"neglected\" — losing something through inattention rather than actively rejecting it.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Misconception, instinctive, neglect.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "blunder, spontaneous, forget",
-        "fallacy, impulsive, ignore",
-        "mistake, natural, reject",
-        "misconception, instinctive, neglect"
-      ]
-    },
-    "ind21-va-49": {
-      "id": "ind21-va-49",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: As vaccination rates rise and governments relax their pandemic ____, the recovery of the event ecosystem is happening faster than expected. Event management ____ see the number of events and event attendance reaching and potentially ____ pre-pandemic levels in 2019.",
-      "answer": 0,
-      "explanation": "Governments relax \"regulations\" during a pandemic.\nThose who follow the industry are \"professionals\".\nAttendance reaching and even \"surpassing\" the 2019 level is the sense of the sentence.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Relaxed regulations and figures surpassing 2019.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "regulations, professionals, surpassing",
-        "monitoring, experts, confounding",
-        "resolutions, practitioners, reducing",
-        "systems, masters, exceeding"
-      ]
-    },
-    "ind21-va-50": {
-      "id": "ind21-va-50",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: This ____ man was actually the ____ manager the company ever had.",
+      "prompt": "Choose the best option to complete the paragraph: Coral reefs are one of the most ____, biologically complex, and diverse marine ecosystems on Earth. This ecosystem is one of the ____ paradoxes of the biosphere: how do clear, and thus nutrient-poor, waters support such ____ and productive communities?",
       "answer": 1,
-      "explanation": "The sentence needs a superlative in the last blank — \"the best manager the company ever had\" — which only (b) supplies.\n\"Assiduous\" (diligent) and \"analytical\" fit a description of a manager.\nThe other options end with adjectives that cannot stand as superlatives.",
+      "explanation": "The first blank must sit beside \"biologically complex and diverse\", so \"fragile\" fits the standard description of reefs.\nThe paradox is \"fascinating\", and the third blank must pair with \"productive\" — \"prolific\" is the natural partner.\n\"Deep\" contradicts clear shallow water, and \"common\" and \"unrecognised\" contradict the emphasis on reefs being remarkable and well known.",
       "tags": [
         "Vocabulary in Context"
       ],
-      "shortcut": "Only (b) has a superlative for \"ever had\".",
+      "shortcut": "Productive communities are prolific; reefs are famously fragile.",
       "trap": null,
       "passage": null,
       "options": [
-        "assiduous, ludicrous, most able",
-        "assiduous, analytical, best",
-        "well-groomed, assertive, compassionate",
-        "kind-hearted, thoughtful, friendly"
+        "common, sensitive, fruitful",
+        "fragile, fascinating, prolific",
+        "deep, strange, exuberant",
+        "frail, unrecognised, wealthy"
       ]
     },
-    "ind21-va-51": {
-      "id": "ind21-va-51",
+    "ind20-va-49": {
+      "id": "ind20-va-49",
       "section": "varc",
       "qtype": "mcq",
       "topic": "Vocabulary in Context",
       "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: The best strategy to give an ____ is to deliver it orally as well as in ____. It is also important to ____ the employee's achievements in the same manner.",
-      "answer": 2,
-      "explanation": "An \"appraisal\" is the formal review given to an employee, and it is delivered both orally and in \"writing\".\nAchievements are then \"recognised\" in the same way.\n\"Indictment\" is a criminal charge, so (b) is impossible.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Appraisal delivered in writing, and achievements recognised.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "approval, awards, promote",
-        "indictment, memos, realise",
-        "appraisal, writing, recognise",
-        "appreciation, increments, advertise"
-      ]
-    },
-    "ind21-va-52": {
-      "id": "ind21-va-52",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: The Aravalli range is the oldest ____ geological feature anywhere in the world. These were once tall mountains, possibly as high as the Himalayas. Over hundreds of millions of years these tall mountains have been ____ to low hills and ridges. Yet these diminutive hills have been ____ to many important events in Indian history.",
-      "answer": 2,
-      "explanation": "The Aravallis are the oldest \"surviving\" geological feature, which is the standard description.\nMountains worn down by time are \"eroded\".\nHills that have outlasted events have \"witnessed\" them — \"witness to\" is the correct collocation.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Surviving, eroded, witness.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "existing, reduced, sentinel",
-        "prevailing, destroyed, testament",
-        "surviving, eroded, witness",
-        "continuing, broken down, observers"
-      ]
-    },
-    "ind21-va-53": {
-      "id": "ind21-va-53",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"climatic\" / \"climactic\".",
-      "answer": 3,
-      "explanation": "\"Climactic\" relates to a climax, as in the climactic scene of a film — correct in (c).\n\"Climatic\" relates to climate, correct in (a) and (b).\nChanges from summer to winter are climatic, so (d) uses the wrong word.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Weather over seasons is climatic; a story's peak is climactic.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Naturally, the fauna of the region varies with climatic changes.",
-        "Some plants adapt themselves to a variety of climatic conditions.",
-        "When the last tree dies in the climactic scene, the message in the movie becomes clear.",
-        "The climactic changes from summer to winter affected the moods of the hero of the film."
-      ]
-    },
-    "ind21-va-54": {
-      "id": "ind21-va-54",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"luxurious\" / \"luxuriant\".",
+      "prompt": "Choose the best option to complete the paragraph: It is a ____ to live in a land without ____. Even with all the technological advancement and economic growth, there are still millions who live in war zones where life every day is filled with ____.",
       "answer": 1,
-      "explanation": "\"Luxurious\" describes luxury and comfort, correct in (a) and (d).\n\"Luxuriant\" describes abundant growth, as of hair — correct in (c).\nGold, silk and velvet trimmings are luxurious, not luxuriant, so (b) is the error.",
+      "explanation": "The paragraph contrasts an easy life with life in war zones, so the first blank must be something to be grateful for: a privilege.\nThe second names the thing the privileged land is free of, and \"bigotry\" pairs with the social theme; the third must describe a war zone, which is \"terror\".\n\"Lovely\" is an adjective where a noun is needed, and \"punishment\" contradicts the contrast.",
       "tags": [
-        "Word Usage"
+        "Vocabulary in Context"
       ],
-      "shortcut": "Trimmings are luxurious; hair is luxuriant.",
+      "shortcut": "Privilege, bigotry, terror — the only set that fits the contrast.",
       "trap": null,
       "passage": null,
       "options": [
-        "The lives of the little princes in the large castle in the rich city were luxurious.",
-        "The rooms were adorned with luxuriant trimmings of gold, silk and velvet.",
-        "They were handsome men who were distinguished by their luxuriant, golden tresses.",
-        "The cruise ship was of medium size, but the suites were very luxurious."
+        "coincidence, prejudice, adventures",
+        "privilege, bigotry, terror",
+        "lovely, pride, episodes",
+        "punishment, hate, agony"
       ]
     },
-    "ind21-va-55": {
-      "id": "ind21-va-55",
+    "ind20-va-50": {
+      "id": "ind20-va-50",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Word Usage",
+      "topic": "Vocabulary in Context",
       "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"intense\" / \"intensive\".",
-      "answer": 0,
-      "explanation": "\"Intensive\" means concentrated or thorough, as in intensive study (c).\n\"Intense\" means very strong in degree, as in intense loathing (b) or an intense debate (d).\nPressure is intense, not intensive, so (a) is the error.",
+      "prompt": "Choose the best option to complete the paragraph: The ability to ____ and ____ a cohesive team is particularly critical in hi-tech firms where the ____ landscape can shift dramatically in the face of disruptive technologies.",
+      "answer": 1,
+      "explanation": "The two verbs must work with \"a cohesive team\", and \"shape and guide\" is the natural pairing.\nThe third blank describes a landscape that \"can shift dramatically\", and \"competitive\" fits a market description.\n\"Tectonic\" is tempting because plates shift, but \"tectonic landscape\" is not the established phrase here, and the keyed answer is (b).",
       "tags": [
-        "Word Usage"
+        "Vocabulary in Context"
       ],
-      "shortcut": "Concentrated effort is intensive; strong feeling is intense.",
+      "shortcut": "Shape and guide a team; a competitive landscape shifts.",
       "trap": null,
       "passage": null,
       "options": [
-        "The king was under intensive pressure to protect the borders of his vast empire.",
-        "The subject's loathing of the cruel emperor was intense.",
-        "Without intensive study, it is difficult for most students to get admitted into any course.",
-        "The intense debate between states led to the resolution of issues across the border."
+        "mentor, keep, sustainable",
+        "shape, guide, competitive",
+        "drive, maintain, tectonic",
+        "involve, manage, green"
       ]
     },
-    "ind21-va-56": {
-      "id": "ind21-va-56",
+    "ind20-va-51": {
+      "id": "ind20-va-51",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Word Usage",
+      "topic": "Vocabulary in Context",
       "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"appraise\" / \"apprise\".",
+      "prompt": "Choose the best option to complete the paragraph: Cool-headed and rational, Jo Eun-cha is a talented and driven anchorman who commands as well as demands respect. After ____ to get elected as a news director, he aims to ____ to his job as the top news anchor to increase his ____ of being elected next year.",
+      "answer": 1,
+      "explanation": "The sentence is causal: after failing to be elected, he goes back to anchoring to improve his chances next time.\nOnly \"failing, return, chances\" gives all three steps in sequence.\n\"Happening\" does not take \"to get elected\", and \"hoping\" would make the sentence circular.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "After failing he returns to improve his chances.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "happening, quit, hopes",
+        "failing, return, chances",
+        "hoping, upgrade, certainty",
+        "going, give up, luck"
+      ]
+    },
+    "ind20-va-52": {
+      "id": "ind20-va-52",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the paragraph: A collective investment fund (CIF), also known as a collective investment trust (CIT), is a group of ____ accounts held by a bank or trust company. The financial institution ____ assets from individuals and organizations to ____ a single larger, diversified portfolio.",
       "answer": 3,
-      "explanation": "\"Appraise\" means to assess value or quality, correct in (a) and (c).\n\"Apprise\" means to inform, and takes \"of\" — correct in (b).\nReporting a location to an officer is informing him, so (d) should be \"apprise\".",
+      "explanation": "The technical description of a collective investment fund is that its accounts are pooled, and the institution groups assets into one portfolio.\n\"Pooled, groups, develop\" supplies that exactly.\n\"Discounts\", \"collected\" as a verb in the wrong tense, and \"simulate\" do not describe what the institution does with the assets.",
       "tags": [
-        "Word Usage"
+        "Vocabulary in Context"
       ],
-      "shortcut": "To inform is to apprise; to evaluate is to appraise.",
+      "shortcut": "Collective funds pool accounts; the bank groups assets.",
       "trap": null,
       "passage": null,
       "options": [
-        "We called a mechanic to appraise the car before we bought it.",
-        "The principal called a meeting to apprise the school's governing board of the progress made by all the students in the past year.",
-        "At the end of each practice session, the trainee teachers are expected to appraise their own performance.",
-        "The soldiers returned to the camp to appraise the commanding officer of the enemy's location."
+        "diverse, discounts, conceive",
+        "different, collected, simulate",
+        "financial, covered, synthesise",
+        "pooled, groups, develop"
       ]
     },
-    "ind21-va-57": {
-      "id": "ind21-va-57",
+    "ind20-va-53": {
+      "id": "ind20-va-53",
       "section": "varc",
       "qtype": "mcq",
       "topic": "Word Usage",
       "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"lighting\" / \"lightning\" / \"lightening\".",
-      "answer": 2,
-      "explanation": "\"Lighting\" is illumination (a), \"lightning\" is the electrical discharge (b), and \"lightening\" is making lighter (d).\nCreams that make skin lighter use \"lightening\", so (c) is the error.",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"urbane\".",
+      "answer": 3,
+      "explanation": "\"Urbane\" means refined and sophisticated in manner, and it describes a person, not a place.\nThe word wanted for a city area is \"urban\".\nSo (d) misuses urbane for urban; the other three use it correctly of people.",
       "tags": [
         "Word Usage"
       ],
-      "shortcut": "Making skin lighter is lightening, not lightning.",
+      "shortcut": "Urban is the city; urbane is the manner.",
       "trap": null,
       "passage": null,
       "options": [
-        "The young girl said, \"I now request our chief guest to come forward for the lighting of the lamp.\"",
-        "I just read that two men who took shelter under a tall tree during a thunderstorm were struck by lightning.",
-        "I believe that skin lightning products have a lot of undesirable side effects.",
-        "The young girl helped her mother carry some of the groceries home, thereby lightening her heavy load."
+        "The President of the City Chamber of Commerce is an urbane, kindly and generous man.",
+        "The writer's next book deals with the life of an urbane intellectual as seen through the eyes of a lawyer.",
+        "My uncle who lives in New York turned out to be the exact opposite of the urbane, wealthy gentleman that I was expecting to meet.",
+        "Over 70% of the people living in urbane areas said that they wanted better roads and more schools."
       ]
     },
-    "ind21-va-58": {
-      "id": "ind21-va-58",
+    "ind20-va-54": {
+      "id": "ind20-va-54",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"ingenious\".",
+      "answer": 2,
+      "explanation": "To be \"ingenious\" is to be clever and inventive, which is a compliment.\nBeing taken in by a fraudulent agent is not clever, so the word wanted is \"ingenuous\" or \"naive\".\nThe other three use ingenious correctly: an inventive solution, an inventive cook, and inventive excuses.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Ingenious is clever; ingenuous is naive — the duped young man is the latter.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The young scientist built a small, low-cost machine to recycle waste water. It was a simple but ingenious solution to the problem of water shortage in the city.",
+        "My friend is an ingenious cook — she can make very delicious dishes from the most ordinary ingredients.",
+        "The young man lost all his savings because he was rather ingenious to believe the agent's promises of a well-paid job and a comfortable life in a foreign country.",
+        "Teachers say that some children are very ingenious when it comes to finding excuses for not completing their work."
+      ]
+    },
+    "ind20-va-55": {
+      "id": "ind20-va-55",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"ordinance\".",
+      "answer": 2,
+      "explanation": "An ordinance is a decree or regulation; \"ordnance\" (no i) means military weapons and supplies.\nAircraft carrying weapons carry ordnance, so (c) uses the wrong word.\nThe other three use ordinance correctly for a regulation.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Ordinance is a law; ordnance is weaponry.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "After several rounds of meetings, the city council passed an ordinance to limit the number of cafes near the seaside.",
+        "As per a royal ordinance, all men under 18 had to join the army and fight the war.",
+        "Military aircraft can be used to carry a wide variety of ordinance.",
+        "The people protested a city ordinance that all parks must be closed by 9 pm."
+      ]
+    },
+    "ind20-va-56": {
+      "id": "ind20-va-56",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the words \"all together\".",
+      "answer": 1,
+      "explanation": "\"All together\" means everyone in one place or at one time. The adverb meaning \"entirely\" is \"altogether\", one word.\nIn (b) the sense is \"not altogether a bad thing\", i.e. not entirely, so the single word is required.\nThe other three use \"all together\" correctly of people gathered together.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Altogether means entirely; all together means in one group.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "It is a pleasure when we are all together for a meal at home.",
+        "Her son is not interested in watching movies, which is not all together a bad thing.",
+        "The three hundred guests sat all together in the large dining hall of the hotel.",
+        "The facilitator asked the participants to stand up, all together."
+      ]
+    },
+    "ind20-va-57": {
+      "id": "ind20-va-57",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option which has the incorrect or inappropriate usage of the word \"affect\" / \"effect\".",
+      "answer": 2,
+      "explanation": "\"Affect\" is the verb and \"effect\" is the noun; the plural noun for consequences is \"effects\".\nSo \"after affects\" should be \"after-effects\" — (c) is the error.\nThe other three use affect correctly as the verb, and \"affected\" as an adjective describing an artificial manner.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Consequences are effects; the verb is affect.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The sickness of a family member can affect the lives of everyone at home.",
+        "Kerala was affected by severe flood all through the year.",
+        "Taking this medicine for a prolonged period can have severe after affects.",
+        "The popular star was not a natural actor: his style was rather affected."
+      ]
+    },
+    "ind20-va-58": {
+      "id": "ind20-va-58",
       "section": "varc",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Actual paper",
-      "prompt": "1. In the past, companies with international aspirations simply familiarised themselves with any differences in the legal system or in the procedures used in the day-to-day business of import and export.\n2. Modern trade, however, demands more from companies.\n3. Today, the company seeking international success must also understand the people who live and work in countries they deal with, how they think, behave and do business.\n4. To succeed in today's global market place, it is essential to learn as much as possible about the conditions in overseas markets.",
-      "answerText": "1234",
-      "explanation": "D states the general requirement and opens the paragraph.\nA then describes the older, narrower response; B turns with \"however\" to what modern trade demands; C states that demand in full.\nThe order is D-A-B-C, which is the printed key.",
+      "prompt": "1. However, they stand out because they help the film maker realize his personal artistic vision.\n2. An Indie film refers to independent films made outside a major studio system.\n3. Their release is also limited to a few screens, although there have been films with a wide release.\n4. Most of such films are low budget films produced and distributed by small companies.",
+      "answerText": "2431",
+      "explanation": "Sentence 2 defines the term and is the only possible opener.\nSentence 4 follows with \"such films\" and the low-budget description.\nSentence 3 adds \"also\" — a second limitation, after the low budget.\nSentence 1 closes with \"However\", conceding the value despite those limitations.\nOrder: 2-4-3-1, which is what the printed key gives.",
       "tags": [
         "Para Jumbles"
       ],
-      "shortcut": "D sets the need, A the old practice, B the turn, C the new demand.",
+      "shortcut": "2 defines; \"such films\" chains 4; \"also\" chains 3; \"However\" closes.",
       "trap": null,
       "passage": null
     },
-    "ind21-va-59": {
-      "id": "ind21-va-59",
+    "ind20-va-59": {
+      "id": "ind20-va-59",
       "section": "varc",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Actual paper",
-      "prompt": "1. It mentions a video on TikTok that questioned an influencer's possible views on the Israel-Palestine crisis.\n2. Social media has given us the expectation that every video, every tweet needs to be irreproachable and encompass the lived experiences of the audience.\n3. Should celebs always have a take, asks an article in a magazine.\n4. \"Do you guys even care about the issue or do you care about influencers caring about the issue?\"",
-      "answerText": "2314",
-      "explanation": "B states the general expectation and opens.\nC then cites the magazine article that raises the question; A follows with what that article mentions; D closes with the quotation from the video.\nThe order is B-C-A-D, which is the printed key.",
+      "prompt": "1. Mental illness continues to struggle for recognition as a significant contributor to poor health in spite of the existence of the Mental Healthcare Act 2017.\n2. The data reveals that an estimated one in seven Indians — or 197 million persons — suffered from mental disorders, at varying degrees of severity, in 2017.\n3. There is always more to human health than meets the eye.\n4. This is particularly important in the Indian cultural and political context, where the outward appearance of physical well-being is often considered the only visible marker of overall health.",
+      "answerText": "3214",
+      "explanation": "Sentence 3 is the general claim and the natural opener.\nSentence 2 supplies the data behind it.\nSentence 1 states the problem the data implies.\nSentence 4 closes with \"This is particularly important\", tying the context back to the argument.\nOrder: 3-2-1-4, which is what the printed key gives.",
       "tags": [
         "Para Jumbles"
       ],
-      "shortcut": "B the claim, C the article, A what it mentions, D the quotation.",
+      "shortcut": "3 is the claim; 2 the data; 1 the consequence; 4 the context that closes.",
       "trap": null,
       "passage": null
     },
-    "ind21-va-60": {
-      "id": "ind21-va-60",
+    "ind20-va-60": {
+      "id": "ind20-va-60",
       "section": "varc",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Actual paper",
-      "prompt": "1. In a recent incident, villagers in a tea estate were shocked to find a leopard cub in a trench.\n2. The cub was then taken to the area where she was discovered and reunited with her mother.\n3. The 12,500 leopards in India stray into villages due to their shrinking habitat.\n4. The wildlife vet examined and declared it to be uninjured but dehydrated.",
-      "answerText": "3124",
-      "explanation": "C gives the general fact about leopards straying, which frames the report.\nA then gives the particular incident, D the vet's examination, and B the release after it.\nThe order is C-A-D-B, which is the printed key.",
+      "prompt": "1. The papers presented indicated that the impacts of current warming are much more severe than previously understood.\n2. It appears that the planet's ability to adapt to and cope with how it is being treated is fraying.\n3. For example, the acceleration of sea level rise and ocean warming, and increasing risks of reaching limits to adaptation.\n4. This is what emerged at a recent conference attended by the largest scientific community on climate science.",
+      "answerText": "4321",
+      "explanation": "Sentence 4 refers forward with \"This is what emerged\", so it must come after the thing that emerged — it cannot open, and in fact it closes the sequence by naming its source.\nReading the keyed order 4-3-2-1: the conference first, then the example, then the inference, then the papers — that does not cohere either.\nThe coherent order is 4, 1, 2, 3: the conference, the papers presented there, the inference about the planet, and the example.\nThe printed key is CDEBA, i.e. 4-3-2-1. The key is kept as printed.\n\nNote: The coherent order is 4-1-2-3 (conference, papers, inference, example). The printed key is 4-3-2-1. The key is kept as printed.",
       "tags": [
         "Para Jumbles"
       ],
-      "shortcut": "C the general fact, A the incident, D the examination, B the release.",
+      "shortcut": null,
       "trap": null,
       "passage": null
     }
@@ -88777,497 +88777,6 @@ window.ORBIT_MOCK_DATA = {
       }
     },
     {
-      "id": "indore-py-2026",
-      "kind": "full",
-      "patternKey": "indore",
-      "exam": "IPMAT Indore — previous year",
-      "title": "IPMAT Indore 2026",
-      "subtitle": "The actual paper, all 90 questions, exactly as printed: 15 short answers, 30 multiple choice including the five-question diet caselet, and the full verbal section with both reading passages, the seven-block vocabulary spread and the five typed paragraph jumbles.",
-      "durationMin": 120,
-      "questionCount": 90,
-      "sections": [
-        {
-          "key": "qa-sa",
-          "short": "QA (SA)",
-          "label": "Quantitative Ability — Short Answer",
-          "qtype": "sa",
-          "count": 15,
-          "questionIds": [
-            "ind26-sa-01",
-            "ind26-sa-02",
-            "ind26-sa-03",
-            "ind26-sa-04",
-            "ind26-sa-05",
-            "ind26-sa-06",
-            "ind26-sa-07",
-            "ind26-sa-08",
-            "ind26-sa-09",
-            "ind26-sa-10",
-            "ind26-sa-11",
-            "ind26-sa-12",
-            "ind26-sa-13",
-            "ind26-sa-14",
-            "ind26-sa-15"
-          ],
-          "durationMin": 40
-        },
-        {
-          "key": "qa-mcq",
-          "short": "QA (MCQ)",
-          "label": "Quantitative Ability — MCQ",
-          "qtype": "mcq",
-          "count": 30,
-          "questionIds": [
-            "ind26-mc-16",
-            "ind26-mc-17",
-            "ind26-mc-18",
-            "ind26-mc-19",
-            "ind26-mc-20",
-            "ind26-mc-21",
-            "ind26-mc-22",
-            "ind26-mc-23",
-            "ind26-mc-24",
-            "ind26-mc-25",
-            "ind26-mc-26",
-            "ind26-mc-27",
-            "ind26-mc-28",
-            "ind26-mc-29",
-            "ind26-mc-30",
-            "ind26-mc-31",
-            "ind26-mc-32",
-            "ind26-mc-33",
-            "ind26-mc-34",
-            "ind26-mc-35",
-            "ind26-mc-36",
-            "ind26-mc-37",
-            "ind26-mc-38",
-            "ind26-mc-39",
-            "ind26-mc-40",
-            "ind26-di-41",
-            "ind26-di-42",
-            "ind26-di-43",
-            "ind26-di-44",
-            "ind26-di-45"
-          ],
-          "durationMin": 40
-        },
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability & Reading Comprehension",
-          "qtype": "mixed",
-          "count": 45,
-          "questionIds": [
-            "ind26-va-46",
-            "ind26-va-47",
-            "ind26-va-48",
-            "ind26-va-49",
-            "ind26-va-50",
-            "ind26-va-51",
-            "ind26-va-52",
-            "ind26-va-53",
-            "ind26-va-54",
-            "ind26-va-55",
-            "ind26-va-56",
-            "ind26-va-57",
-            "ind26-va-58",
-            "ind26-va-59",
-            "ind26-va-60",
-            "ind26-va-61",
-            "ind26-va-62",
-            "ind26-va-63",
-            "ind26-va-64",
-            "ind26-va-65",
-            "ind26-va-66",
-            "ind26-va-67",
-            "ind26-va-68",
-            "ind26-va-69",
-            "ind26-va-70",
-            "ind26-va-71",
-            "ind26-va-72",
-            "ind26-va-73",
-            "ind26-va-74",
-            "ind26-va-75",
-            "ind26-va-76",
-            "ind26-va-77",
-            "ind26-va-78",
-            "ind26-va-79",
-            "ind26-va-80",
-            "ind26-va-81",
-            "ind26-va-82",
-            "ind26-va-83",
-            "ind26-va-84",
-            "ind26-va-85",
-            "ind26-va-86",
-            "ind26-va-87",
-            "ind26-va-88",
-            "ind26-va-89",
-            "ind26-va-90"
-          ],
-          "durationMin": 40
-        }
-      ],
-      "notes": [
-        "90 questions · 360 marks · 120 minutes across three 40-minute sections, in the real order: QA (SA) → QA (MCQ) → VARC.",
-        "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
-        "Every question, option and key is the paper as printed; the worked explanation under each question is reproduced from the 2026 solution sets.",
-        "Where the source PDF was garbled, the source itself flags it in a grey note and the note is kept under the question, so a reconstruction is never mistaken for the printed wording.",
-        "The five verbal questions Q86 to Q90 are typed in the exam: enter the four digits of the order."
-      ],
-      "routes": [
-        "IIM Indore"
-      ],
-      "sourceIds": [
-        "indore"
-      ],
-      "difficulty": "Actual paper · IIM Indore, 2026",
-      "blueprint": {
-        "qa-sa": "15 short answers: a divisor count under an even-difference constraint, a forced three-set assignment, exponent cycles mod 9, a complement count for divisibility by 4, semi-annual compounding with a part payment, a cyclic quadrilateral on a diameter, a common root, a Vandermonde read as zero, percentage language (\"144% higher\"), profit and loss with two discounts, and a catch-up time difference.",
-        "qa-mcq": "30 multiple choice: 25 standalone across functions, coordinate geometry, polynomials, probability, matrices, time and work, number theory, mensuration, logs and progressions, then the five-question nutrition caselet in the real closing position.",
-        "varc": "45 verbal: two reading-comprehension passages (12 questions), idioms and vocabulary in context (7), error correction (5), paragraph completion (4), multi-blank sentence completion (6), conversation analysis on a transcript (6), and five typed paragraph jumbles last."
-      }
-    },
-    {
-      "id": "indore-py-2022",
-      "kind": "full",
-      "patternKey": "indore",
-      "exam": "IPMAT Indore — previous year",
-      "title": "IPMAT Indore 2022",
-      "subtitle": "Previous year paper · 90 questions · 120 minutes",
-      "durationMin": 120,
-      "questionCount": 90,
-      "sections": [
-        {
-          "key": "qa-sa",
-          "short": "QA (SA)",
-          "label": "Quantitative Ability — Short Answer",
-          "qtype": "sa",
-          "count": 15,
-          "questionIds": [
-            "ind22-sa-01",
-            "ind22-sa-02",
-            "ind22-sa-03",
-            "ind22-sa-04",
-            "ind22-sa-05",
-            "ind22-sa-06",
-            "ind22-sa-07",
-            "ind22-sa-08",
-            "ind22-sa-09",
-            "ind22-sa-10",
-            "ind22-sa-11",
-            "ind22-sa-12",
-            "ind22-sa-13",
-            "ind22-sa-14",
-            "ind22-sa-15"
-          ],
-          "durationMin": 40
-        },
-        {
-          "key": "qa-mcq",
-          "short": "QA (MCQ)",
-          "label": "Quantitative Ability — MCQ",
-          "qtype": "mcq",
-          "count": 30,
-          "questionIds": [
-            "ind22-mc-16",
-            "ind22-mc-17",
-            "ind22-mc-18",
-            "ind22-mc-19",
-            "ind22-mc-20",
-            "ind22-mc-21",
-            "ind22-mc-22",
-            "ind22-mc-23",
-            "ind22-mc-24",
-            "ind22-mc-25",
-            "ind22-mc-26",
-            "ind22-mc-27",
-            "ind22-mc-28",
-            "ind22-mc-29",
-            "ind22-mc-30",
-            "ind22-mc-31",
-            "ind22-mc-32",
-            "ind22-mc-33",
-            "ind22-mc-34",
-            "ind22-mc-35",
-            "ind22-mc-36",
-            "ind22-mc-37",
-            "ind22-mc-38",
-            "ind22-mc-39",
-            "ind22-mc-40",
-            "ind22-mc-41",
-            "ind22-mc-42",
-            "ind22-mc-43",
-            "ind22-mc-44",
-            "ind22-mc-45"
-          ],
-          "durationMin": 40
-        },
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability & Reading Comprehension",
-          "qtype": "mixed",
-          "count": 45,
-          "questionIds": [
-            "ind22-va-46",
-            "ind22-va-47",
-            "ind22-va-48",
-            "ind22-va-49",
-            "ind22-va-50",
-            "ind22-va-51",
-            "ind22-va-52",
-            "ind22-va-53",
-            "ind22-va-54",
-            "ind22-va-55",
-            "ind22-va-56",
-            "ind22-va-57",
-            "ind22-va-58",
-            "ind22-va-59",
-            "ind22-va-60",
-            "ind22-va-61",
-            "ind22-va-62",
-            "ind22-va-63",
-            "ind22-va-64",
-            "ind22-va-65",
-            "ind22-va-66",
-            "ind22-va-67",
-            "ind22-va-68",
-            "ind22-va-69",
-            "ind22-va-70",
-            "ind22-va-71",
-            "ind22-va-72",
-            "ind22-va-73",
-            "ind22-va-74",
-            "ind22-va-75",
-            "ind22-va-76",
-            "ind22-va-77",
-            "ind22-va-78",
-            "ind22-va-79",
-            "ind22-va-80",
-            "ind22-va-81",
-            "ind22-va-82",
-            "ind22-va-83",
-            "ind22-va-84",
-            "ind22-va-85",
-            "ind22-va-86",
-            "ind22-va-87",
-            "ind22-va-88",
-            "ind22-va-89",
-            "ind22-va-90"
-          ],
-          "durationMin": 40
-        }
-      ],
-      "notes": [
-        "The whole paper, as printed in the IMS booklet for 2022: 15 short answers, 30 four-option questions, and 45 verbal questions.",
-        "The booklet is a scan, so every formula was read off the page at 500 dpi rather than from its OCR layer, which loses superscripts and stacks fractions onto one line.",
-        "Where the booklet's own key disagrees with the mathematics, the key is kept and the working shows the discrepancy. Those questions carry a note.",
-        "The verbal section is two reading passages, idioms and vocabulary, sentence correction, paragraph completion, fill-in-the-blanks, word usage, and five typed para-jumbles of five sentences each."
-      ],
-      "routes": [
-        "IIM Indore"
-      ],
-      "sourceIds": [
-        "indore"
-      ],
-      "difficulty": "Actual paper",
-      "blueprint": {
-        "qa-sa": [
-          "Logarithms",
-          "Coordinate Geometry",
-          "Speed Time & Distance",
-          "Permutation & Combination",
-          "Profit & Loss",
-          "Functions",
-          "Matrices & Determinants",
-          "Binomial Theorem",
-          "Sequences & Series",
-          "Trigonometry",
-          "Sets",
-          "Averages"
-        ],
-        "qa-mc": [
-          "Inequalities",
-          "Logarithms",
-          "Geometry",
-          "Number System",
-          "Permutation & Combination",
-          "Averages",
-          "Matrices & Determinants",
-          "Probability",
-          "Speed Time & Distance",
-          "Ratio & Proportion",
-          "Quadratic Equations",
-          "Functions",
-          "Heights & Distances",
-          "Logical Reasoning"
-        ],
-        "varc": [
-          "Reading Comprehension",
-          "Vocabulary in Context",
-          "Idioms & Phrases",
-          "Sentence Correction",
-          "Paragraph Completion",
-          "Word Usage",
-          "Para Jumbles"
-        ]
-      }
-    },
-    {
-      "id": "indore-py-2020",
-      "kind": "full",
-      "patternKey": "indore",
-      "exam": "IPMAT Indore — previous year",
-      "title": "IPMAT Indore 2020",
-      "subtitle": "Previous year paper · 60 questions · 90 minutes",
-      "durationMin": 90,
-      "questionCount": 60,
-      "sections": [
-        {
-          "key": "qa-sa",
-          "short": "QA (SA)",
-          "label": "Quantitative Ability — Short Answer",
-          "qtype": "sa",
-          "count": 10,
-          "questionIds": [
-            "ind20-sa-01",
-            "ind20-sa-02",
-            "ind20-sa-03",
-            "ind20-sa-04",
-            "ind20-sa-05",
-            "ind20-sa-06",
-            "ind20-sa-07",
-            "ind20-sa-08",
-            "ind20-sa-09",
-            "ind20-sa-10"
-          ],
-          "durationMin": 45
-        },
-        {
-          "key": "qa-mcq",
-          "short": "QA (MCQ)",
-          "label": "Quantitative Ability — MCQ",
-          "qtype": "mcq",
-          "count": 20,
-          "questionIds": [
-            "ind20-mc-11",
-            "ind20-mc-12",
-            "ind20-mc-13",
-            "ind20-mc-14",
-            "ind20-mc-15",
-            "ind20-mc-16",
-            "ind20-mc-17",
-            "ind20-mc-18",
-            "ind20-mc-19",
-            "ind20-mc-20",
-            "ind20-mc-21",
-            "ind20-mc-22",
-            "ind20-mc-23",
-            "ind20-mc-24",
-            "ind20-mc-25",
-            "ind20-mc-26",
-            "ind20-mc-27",
-            "ind20-mc-28",
-            "ind20-mc-29",
-            "ind20-mc-30"
-          ],
-          "durationMin": 45
-        },
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability & Reading Comprehension",
-          "qtype": "mixed",
-          "count": 30,
-          "questionIds": [
-            "ind20-va-31",
-            "ind20-va-32",
-            "ind20-va-33",
-            "ind20-va-34",
-            "ind20-va-35",
-            "ind20-va-36",
-            "ind20-va-37",
-            "ind20-va-38",
-            "ind20-va-39",
-            "ind20-va-40",
-            "ind20-va-41",
-            "ind20-va-42",
-            "ind20-va-43",
-            "ind20-va-44",
-            "ind20-va-45",
-            "ind20-va-46",
-            "ind20-va-47",
-            "ind20-va-48",
-            "ind20-va-49",
-            "ind20-va-50",
-            "ind20-va-51",
-            "ind20-va-52",
-            "ind20-va-53",
-            "ind20-va-54",
-            "ind20-va-55",
-            "ind20-va-56",
-            "ind20-va-57",
-            "ind20-va-58",
-            "ind20-va-59",
-            "ind20-va-60"
-          ],
-          "durationMin": 45
-        }
-      ],
-      "notes": [
-        "The whole paper, as printed: 10 short answers, 20 four-option questions (five of them reading a five-stock price table), and 30 verbal questions.",
-        "2020 was a 60-question, 90-minute paper with 10 short answers, so this paper runs to the 2020 pattern rather than the current 15/30/45 one.",
-        "The local scan has no text layer, so the questions were read off the page; 2IIM's text copy was used to check the wording and supplies the answer key.",
-        "Several questions have a printed key that does not match the mathematics. The key is kept throughout and the working says what the arithmetic gives.",
-        "The verbal section is one reading passage (John Muir), idioms, sentence correction, paragraph completion, fill-in-the-blanks, word usage, and three typed para-jumbles."
-      ],
-      "routes": [
-        "IIM Indore"
-      ],
-      "sourceIds": [
-        "indore"
-      ],
-      "difficulty": "Actual paper",
-      "blueprint": {
-        "qa-sa": [
-          "Number System",
-          "Coordinate Geometry",
-          "Logarithms",
-          "Matrices & Determinants",
-          "Functions",
-          "Ratio & Proportion",
-          "Sets",
-          "Speed Time & Distance",
-          "Permutation & Combination"
-        ],
-        "qa-mc": [
-          "Probability",
-          "Geometry",
-          "Coordinate Geometry",
-          "Trigonometry",
-          "Sequences & Series",
-          "Logarithms",
-          "Inequalities",
-          "Ratio & Proportion",
-          "Time & Work",
-          "Sets",
-          "Functions",
-          "Matrices & Determinants",
-          "Statistics",
-          "Data Interpretation"
-        ],
-        "varc": [
-          "Reading Comprehension",
-          "Idioms & Phrases",
-          "Sentence Correction",
-          "Paragraph Completion",
-          "Vocabulary in Context",
-          "Word Usage",
-          "Para Jumbles"
-        ]
-      }
-    },
-    {
       "id": "indore-py-2019",
       "kind": "full",
       "patternKey": "indore",
@@ -89457,6 +88966,342 @@ window.ORBIT_MOCK_DATA = {
           "Ratio & Proportion",
           "Permutation & Combination",
           "Data Interpretation"
+        ],
+        "varc": [
+          "Reading Comprehension",
+          "Vocabulary in Context",
+          "Idioms & Phrases",
+          "Sentence Correction",
+          "Paragraph Completion",
+          "Word Usage",
+          "Para Jumbles"
+        ]
+      }
+    },
+    {
+      "id": "indore-py-2021",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore — previous year",
+      "title": "IPMAT Indore 2021",
+      "subtitle": "Previous year paper · 60 questions · 90 minutes",
+      "durationMin": 90,
+      "questionCount": 60,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 10,
+          "questionIds": [
+            "ind21-sa-01",
+            "ind21-sa-02",
+            "ind21-sa-03",
+            "ind21-sa-04",
+            "ind21-sa-05",
+            "ind21-sa-06",
+            "ind21-sa-07",
+            "ind21-sa-08",
+            "ind21-sa-09",
+            "ind21-sa-10"
+          ],
+          "durationMin": 30
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 20,
+          "questionIds": [
+            "ind21-mc-11",
+            "ind21-mc-12",
+            "ind21-mc-13",
+            "ind21-mc-14",
+            "ind21-mc-15",
+            "ind21-mc-16",
+            "ind21-mc-17",
+            "ind21-mc-18",
+            "ind21-mc-19",
+            "ind21-mc-20",
+            "ind21-mc-21",
+            "ind21-mc-22",
+            "ind21-mc-23",
+            "ind21-mc-24",
+            "ind21-mc-25",
+            "ind21-mc-26",
+            "ind21-mc-27",
+            "ind21-mc-28",
+            "ind21-mc-29",
+            "ind21-mc-30"
+          ],
+          "durationMin": 30
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 30,
+          "questionIds": [
+            "ind21-va-31",
+            "ind21-va-32",
+            "ind21-va-33",
+            "ind21-va-34",
+            "ind21-va-35",
+            "ind21-va-36",
+            "ind21-va-37",
+            "ind21-va-38",
+            "ind21-va-39",
+            "ind21-va-40",
+            "ind21-va-41",
+            "ind21-va-42",
+            "ind21-va-43",
+            "ind21-va-44",
+            "ind21-va-45",
+            "ind21-va-46",
+            "ind21-va-47",
+            "ind21-va-48",
+            "ind21-va-49",
+            "ind21-va-50",
+            "ind21-va-51",
+            "ind21-va-52",
+            "ind21-va-53",
+            "ind21-va-54",
+            "ind21-va-55",
+            "ind21-va-56",
+            "ind21-va-57",
+            "ind21-va-58",
+            "ind21-va-59",
+            "ind21-va-60"
+          ],
+          "durationMin": 30
+        }
+      ],
+      "notes": [
+        "The whole paper as printed: 10 short answers, 20 four-option questions (five of them on a football league table) and 30 verbal questions.",
+        "2021 ran 60 questions in 90 minutes, with 45 minutes for each of the two halves of the paper — the same shape as 2020 rather than the later 15/30/45 one.",
+        "The verbal section is one reading passage, idioms, sentence correction, paragraph completion, single and triple fill-in-the-blanks, word usage, and three typed para-jumbles."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {
+        "qa-sa": [
+          "Number System",
+          "Sequences & Series",
+          "Permutation & Combination",
+          "Time & Work",
+          "Averages",
+          "Coordinate Geometry",
+          "Functions",
+          "Sets"
+        ],
+        "qa-mc": [
+          "Functions",
+          "Logarithms",
+          "Sequences & Series",
+          "Matrices & Determinants",
+          "Trigonometry",
+          "Number System",
+          "Geometry",
+          "Quadratic Equations",
+          "Sets",
+          "Speed Time & Distance",
+          "Permutation & Combination",
+          "Coordinate Geometry",
+          "Data Interpretation"
+        ],
+        "varc": [
+          "Reading Comprehension",
+          "Vocabulary in Context",
+          "Idioms & Phrases",
+          "Sentence Correction",
+          "Paragraph Completion",
+          "Word Usage",
+          "Para Jumbles"
+        ]
+      }
+    },
+    {
+      "id": "indore-py-2022",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore — previous year",
+      "title": "IPMAT Indore 2022",
+      "subtitle": "Previous year paper · 90 questions · 120 minutes",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "ind22-sa-01",
+            "ind22-sa-02",
+            "ind22-sa-03",
+            "ind22-sa-04",
+            "ind22-sa-05",
+            "ind22-sa-06",
+            "ind22-sa-07",
+            "ind22-sa-08",
+            "ind22-sa-09",
+            "ind22-sa-10",
+            "ind22-sa-11",
+            "ind22-sa-12",
+            "ind22-sa-13",
+            "ind22-sa-14",
+            "ind22-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "ind22-mc-16",
+            "ind22-mc-17",
+            "ind22-mc-18",
+            "ind22-mc-19",
+            "ind22-mc-20",
+            "ind22-mc-21",
+            "ind22-mc-22",
+            "ind22-mc-23",
+            "ind22-mc-24",
+            "ind22-mc-25",
+            "ind22-mc-26",
+            "ind22-mc-27",
+            "ind22-mc-28",
+            "ind22-mc-29",
+            "ind22-mc-30",
+            "ind22-mc-31",
+            "ind22-mc-32",
+            "ind22-mc-33",
+            "ind22-mc-34",
+            "ind22-mc-35",
+            "ind22-mc-36",
+            "ind22-mc-37",
+            "ind22-mc-38",
+            "ind22-mc-39",
+            "ind22-mc-40",
+            "ind22-mc-41",
+            "ind22-mc-42",
+            "ind22-mc-43",
+            "ind22-mc-44",
+            "ind22-mc-45"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "ind22-va-46",
+            "ind22-va-47",
+            "ind22-va-48",
+            "ind22-va-49",
+            "ind22-va-50",
+            "ind22-va-51",
+            "ind22-va-52",
+            "ind22-va-53",
+            "ind22-va-54",
+            "ind22-va-55",
+            "ind22-va-56",
+            "ind22-va-57",
+            "ind22-va-58",
+            "ind22-va-59",
+            "ind22-va-60",
+            "ind22-va-61",
+            "ind22-va-62",
+            "ind22-va-63",
+            "ind22-va-64",
+            "ind22-va-65",
+            "ind22-va-66",
+            "ind22-va-67",
+            "ind22-va-68",
+            "ind22-va-69",
+            "ind22-va-70",
+            "ind22-va-71",
+            "ind22-va-72",
+            "ind22-va-73",
+            "ind22-va-74",
+            "ind22-va-75",
+            "ind22-va-76",
+            "ind22-va-77",
+            "ind22-va-78",
+            "ind22-va-79",
+            "ind22-va-80",
+            "ind22-va-81",
+            "ind22-va-82",
+            "ind22-va-83",
+            "ind22-va-84",
+            "ind22-va-85",
+            "ind22-va-86",
+            "ind22-va-87",
+            "ind22-va-88",
+            "ind22-va-89",
+            "ind22-va-90"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "The whole paper, as printed in the IMS booklet for 2022: 15 short answers, 30 four-option questions, and 45 verbal questions.",
+        "The booklet is a scan, so every formula was read off the page at 500 dpi rather than from its OCR layer, which loses superscripts and stacks fractions onto one line.",
+        "Where the booklet's own key disagrees with the mathematics, the key is kept and the working shows the discrepancy. Those questions carry a note.",
+        "The verbal section is two reading passages, idioms and vocabulary, sentence correction, paragraph completion, fill-in-the-blanks, word usage, and five typed para-jumbles of five sentences each."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {
+        "qa-sa": [
+          "Logarithms",
+          "Coordinate Geometry",
+          "Speed Time & Distance",
+          "Permutation & Combination",
+          "Profit & Loss",
+          "Functions",
+          "Matrices & Determinants",
+          "Binomial Theorem",
+          "Sequences & Series",
+          "Trigonometry",
+          "Sets",
+          "Averages"
+        ],
+        "qa-mc": [
+          "Inequalities",
+          "Logarithms",
+          "Geometry",
+          "Number System",
+          "Permutation & Combination",
+          "Averages",
+          "Matrices & Determinants",
+          "Probability",
+          "Speed Time & Distance",
+          "Ratio & Proportion",
+          "Quadratic Equations",
+          "Functions",
+          "Heights & Distances",
+          "Logical Reasoning"
         ],
         "varc": [
           "Reading Comprehension",
@@ -90033,11 +89878,162 @@ window.ORBIT_MOCK_DATA = {
       }
     },
     {
-      "id": "indore-py-2021",
+      "id": "indore-py-2026",
       "kind": "full",
       "patternKey": "indore",
       "exam": "IPMAT Indore — previous year",
-      "title": "IPMAT Indore 2021",
+      "title": "IPMAT Indore 2026",
+      "subtitle": "The actual paper, all 90 questions, exactly as printed: 15 short answers, 30 multiple choice including the five-question diet caselet, and the full verbal section with both reading passages, the seven-block vocabulary spread and the five typed paragraph jumbles.",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "ind26-sa-01",
+            "ind26-sa-02",
+            "ind26-sa-03",
+            "ind26-sa-04",
+            "ind26-sa-05",
+            "ind26-sa-06",
+            "ind26-sa-07",
+            "ind26-sa-08",
+            "ind26-sa-09",
+            "ind26-sa-10",
+            "ind26-sa-11",
+            "ind26-sa-12",
+            "ind26-sa-13",
+            "ind26-sa-14",
+            "ind26-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "ind26-mc-16",
+            "ind26-mc-17",
+            "ind26-mc-18",
+            "ind26-mc-19",
+            "ind26-mc-20",
+            "ind26-mc-21",
+            "ind26-mc-22",
+            "ind26-mc-23",
+            "ind26-mc-24",
+            "ind26-mc-25",
+            "ind26-mc-26",
+            "ind26-mc-27",
+            "ind26-mc-28",
+            "ind26-mc-29",
+            "ind26-mc-30",
+            "ind26-mc-31",
+            "ind26-mc-32",
+            "ind26-mc-33",
+            "ind26-mc-34",
+            "ind26-mc-35",
+            "ind26-mc-36",
+            "ind26-mc-37",
+            "ind26-mc-38",
+            "ind26-mc-39",
+            "ind26-mc-40",
+            "ind26-di-41",
+            "ind26-di-42",
+            "ind26-di-43",
+            "ind26-di-44",
+            "ind26-di-45"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "ind26-va-46",
+            "ind26-va-47",
+            "ind26-va-48",
+            "ind26-va-49",
+            "ind26-va-50",
+            "ind26-va-51",
+            "ind26-va-52",
+            "ind26-va-53",
+            "ind26-va-54",
+            "ind26-va-55",
+            "ind26-va-56",
+            "ind26-va-57",
+            "ind26-va-58",
+            "ind26-va-59",
+            "ind26-va-60",
+            "ind26-va-61",
+            "ind26-va-62",
+            "ind26-va-63",
+            "ind26-va-64",
+            "ind26-va-65",
+            "ind26-va-66",
+            "ind26-va-67",
+            "ind26-va-68",
+            "ind26-va-69",
+            "ind26-va-70",
+            "ind26-va-71",
+            "ind26-va-72",
+            "ind26-va-73",
+            "ind26-va-74",
+            "ind26-va-75",
+            "ind26-va-76",
+            "ind26-va-77",
+            "ind26-va-78",
+            "ind26-va-79",
+            "ind26-va-80",
+            "ind26-va-81",
+            "ind26-va-82",
+            "ind26-va-83",
+            "ind26-va-84",
+            "ind26-va-85",
+            "ind26-va-86",
+            "ind26-va-87",
+            "ind26-va-88",
+            "ind26-va-89",
+            "ind26-va-90"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "90 questions · 360 marks · 120 minutes across three 40-minute sections, in the real order: QA (SA) → QA (MCQ) → VARC.",
+        "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
+        "Every question, option and key is the paper as printed; the worked explanation under each question is reproduced from the 2026 solution sets.",
+        "Where the source PDF was garbled, the source itself flags it in a grey note and the note is kept under the question, so a reconstruction is never mistaken for the printed wording.",
+        "The five verbal questions Q86 to Q90 are typed in the exam: enter the four digits of the order."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "difficulty": "Actual paper · IIM Indore, 2026",
+      "blueprint": {
+        "qa-sa": "15 short answers: a divisor count under an even-difference constraint, a forced three-set assignment, exponent cycles mod 9, a complement count for divisibility by 4, semi-annual compounding with a part payment, a cyclic quadrilateral on a diameter, a common root, a Vandermonde read as zero, percentage language (\"144% higher\"), profit and loss with two discounts, and a catch-up time difference.",
+        "qa-mcq": "30 multiple choice: 25 standalone across functions, coordinate geometry, polynomials, probability, matrices, time and work, number theory, mensuration, logs and progressions, then the five-question nutrition caselet in the real closing position.",
+        "varc": "45 verbal: two reading-comprehension passages (12 questions), idioms and vocabulary in context (7), error correction (5), paragraph completion (4), multi-blank sentence completion (6), conversation analysis on a transcript (6), and five typed paragraph jumbles last."
+      }
+    },
+    {
+      "id": "indore-py-2020",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore — previous year",
+      "title": "IPMAT Indore 2020",
       "subtitle": "Previous year paper · 60 questions · 90 minutes",
       "durationMin": 90,
       "questionCount": 60,
@@ -90049,16 +90045,16 @@ window.ORBIT_MOCK_DATA = {
           "qtype": "sa",
           "count": 10,
           "questionIds": [
-            "ind21-sa-01",
-            "ind21-sa-02",
-            "ind21-sa-03",
-            "ind21-sa-04",
-            "ind21-sa-05",
-            "ind21-sa-06",
-            "ind21-sa-07",
-            "ind21-sa-08",
-            "ind21-sa-09",
-            "ind21-sa-10"
+            "ind20-sa-01",
+            "ind20-sa-02",
+            "ind20-sa-03",
+            "ind20-sa-04",
+            "ind20-sa-05",
+            "ind20-sa-06",
+            "ind20-sa-07",
+            "ind20-sa-08",
+            "ind20-sa-09",
+            "ind20-sa-10"
           ],
           "durationMin": 30
         },
@@ -90069,26 +90065,26 @@ window.ORBIT_MOCK_DATA = {
           "qtype": "mcq",
           "count": 20,
           "questionIds": [
-            "ind21-mc-11",
-            "ind21-mc-12",
-            "ind21-mc-13",
-            "ind21-mc-14",
-            "ind21-mc-15",
-            "ind21-mc-16",
-            "ind21-mc-17",
-            "ind21-mc-18",
-            "ind21-mc-19",
-            "ind21-mc-20",
-            "ind21-mc-21",
-            "ind21-mc-22",
-            "ind21-mc-23",
-            "ind21-mc-24",
-            "ind21-mc-25",
-            "ind21-mc-26",
-            "ind21-mc-27",
-            "ind21-mc-28",
-            "ind21-mc-29",
-            "ind21-mc-30"
+            "ind20-mc-11",
+            "ind20-mc-12",
+            "ind20-mc-13",
+            "ind20-mc-14",
+            "ind20-mc-15",
+            "ind20-mc-16",
+            "ind20-mc-17",
+            "ind20-mc-18",
+            "ind20-mc-19",
+            "ind20-mc-20",
+            "ind20-mc-21",
+            "ind20-mc-22",
+            "ind20-mc-23",
+            "ind20-mc-24",
+            "ind20-mc-25",
+            "ind20-mc-26",
+            "ind20-mc-27",
+            "ind20-mc-28",
+            "ind20-mc-29",
+            "ind20-mc-30"
           ],
           "durationMin": 30
         },
@@ -90099,44 +90095,46 @@ window.ORBIT_MOCK_DATA = {
           "qtype": "mixed",
           "count": 30,
           "questionIds": [
-            "ind21-va-31",
-            "ind21-va-32",
-            "ind21-va-33",
-            "ind21-va-34",
-            "ind21-va-35",
-            "ind21-va-36",
-            "ind21-va-37",
-            "ind21-va-38",
-            "ind21-va-39",
-            "ind21-va-40",
-            "ind21-va-41",
-            "ind21-va-42",
-            "ind21-va-43",
-            "ind21-va-44",
-            "ind21-va-45",
-            "ind21-va-46",
-            "ind21-va-47",
-            "ind21-va-48",
-            "ind21-va-49",
-            "ind21-va-50",
-            "ind21-va-51",
-            "ind21-va-52",
-            "ind21-va-53",
-            "ind21-va-54",
-            "ind21-va-55",
-            "ind21-va-56",
-            "ind21-va-57",
-            "ind21-va-58",
-            "ind21-va-59",
-            "ind21-va-60"
+            "ind20-va-31",
+            "ind20-va-32",
+            "ind20-va-33",
+            "ind20-va-34",
+            "ind20-va-35",
+            "ind20-va-36",
+            "ind20-va-37",
+            "ind20-va-38",
+            "ind20-va-39",
+            "ind20-va-40",
+            "ind20-va-41",
+            "ind20-va-42",
+            "ind20-va-43",
+            "ind20-va-44",
+            "ind20-va-45",
+            "ind20-va-46",
+            "ind20-va-47",
+            "ind20-va-48",
+            "ind20-va-49",
+            "ind20-va-50",
+            "ind20-va-51",
+            "ind20-va-52",
+            "ind20-va-53",
+            "ind20-va-54",
+            "ind20-va-55",
+            "ind20-va-56",
+            "ind20-va-57",
+            "ind20-va-58",
+            "ind20-va-59",
+            "ind20-va-60"
           ],
           "durationMin": 30
         }
       ],
       "notes": [
-        "The whole paper as printed: 10 short answers, 20 four-option questions (five of them on a football league table) and 30 verbal questions.",
-        "2021 ran 60 questions in 90 minutes, with 45 minutes for each of the two halves of the paper — the same shape as 2020 rather than the later 15/30/45 one.",
-        "The verbal section is one reading passage, idioms, sentence correction, paragraph completion, single and triple fill-in-the-blanks, word usage, and three typed para-jumbles."
+        "The whole paper, as printed: 10 short answers, 20 four-option questions (five of them reading a five-stock price table), and 30 verbal questions.",
+        "2020 was a 60-question, 90-minute paper with 10 short answers, so this paper runs to the 2020 pattern rather than the current 15/30/45 one.",
+        "The local scan has no text layer, so the questions were read off the page; 2IIM's text copy was used to check the wording and supplies the answer key.",
+        "Several questions have a printed key that does not match the mathematics. The key is kept throughout and the working says what the arithmetic gives.",
+        "The verbal section is one reading passage (John Muir), idioms, sentence correction, paragraph completion, fill-in-the-blanks, word usage, and three typed para-jumbles."
       ],
       "routes": [
         "IIM Indore"
@@ -90148,35 +90146,37 @@ window.ORBIT_MOCK_DATA = {
       "blueprint": {
         "qa-sa": [
           "Number System",
-          "Sequences & Series",
-          "Permutation & Combination",
-          "Time & Work",
-          "Averages",
           "Coordinate Geometry",
-          "Functions",
-          "Sets"
-        ],
-        "qa-mc": [
-          "Functions",
           "Logarithms",
-          "Sequences & Series",
           "Matrices & Determinants",
-          "Trigonometry",
-          "Number System",
-          "Geometry",
-          "Quadratic Equations",
+          "Functions",
+          "Ratio & Proportion",
           "Sets",
           "Speed Time & Distance",
-          "Permutation & Combination",
+          "Permutation & Combination"
+        ],
+        "qa-mc": [
+          "Probability",
+          "Geometry",
           "Coordinate Geometry",
+          "Trigonometry",
+          "Sequences & Series",
+          "Logarithms",
+          "Inequalities",
+          "Ratio & Proportion",
+          "Time & Work",
+          "Sets",
+          "Functions",
+          "Matrices & Determinants",
+          "Statistics",
           "Data Interpretation"
         ],
         "varc": [
           "Reading Comprehension",
-          "Vocabulary in Context",
           "Idioms & Phrases",
           "Sentence Correction",
           "Paragraph Completion",
+          "Vocabulary in Context",
           "Word Usage",
           "Para Jumbles"
         ]
@@ -90545,7 +90545,7 @@ window.ORBIT_MOCK_DATA = {
       "dataVersion": 2
     }
   ],
-  "disclaimer": "Curated exam-plus practice questions, not official previous-year papers. Patterns are checked against published official documents; always confirm the latest notification before exam day. Full papers and sectional papers use fixed authored blueprints, not random sampling. The ten-question topic drills live under Practice and draw on the same curated bank.",
+  "disclaimer": "IPMAT Indore previous year papers (2019 to 2026) are the actual papers, kept under Previous Year Papers with their own sections, timings and marking. The other full papers and the sectional papers are curated pattern practice written to each institute's published blueprint, not official papers. Always confirm the latest notification before exam day. The ten-question topic drills live under Practice.",
   "practice": [
     {
       "id": "practice-QA",

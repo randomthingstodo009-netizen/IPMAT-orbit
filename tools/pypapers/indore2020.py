@@ -1281,7 +1281,7 @@ PAPER = dict(
     ],
     counts={"qa-sa": 10, "qa-mcq": 20, "varc": 30},
     durationMin=90,
-    durations={"qa-sa": 45, "qa-mcq": 45, "varc": 45},
+    durations={"qa-sa": 30, "qa-mcq": 30, "varc": 30},
     blueprint={
         "qa-sa": ["Number System", "Coordinate Geometry", "Logarithms", "Matrices & Determinants",
                   "Functions", "Ratio & Proportion", "Sets", "Speed Time & Distance",

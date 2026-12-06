@@ -200,6 +200,16 @@ def facts(*pairs):
 
 def page_mock_tests(mocks, by_section, by_type):
     total_q = sum(by_section.values())
+    # The real Indore papers, by year, listed before the pattern mocks so a
+    # visitor looking for "the actual paper" finds it without scrolling.
+    previous = sorted((p for p in mocks['papers'] if 'previous year' in (p.get('exam') or '').lower()),
+                      key=lambda p: p['title'])
+    previous_rows = ''.join(
+        f'<tr><td>{esc(p["title"].split()[-1])}</td><td class="num">{p["questionCount"]}</td>'
+        f'<td class="num">{p["durationMin"]} min</td>'
+        f'<td>{esc(", ".join(s["label"] for s in p["sections"]))}</td></tr>'
+        for p in previous
+    )
     rows = ''.join(
         f'<tr><td>{esc(p["title"])}</td><td class="num">{p["questionCount"]}</td>'
         f'<td class="num">{p["durationMin"]} min</td>'
@@ -216,7 +226,10 @@ def page_mock_tests(mocks, by_section, by_type):
 <h2>The {len(mocks['papers'])} papers</h2>
 <table><thead><tr><th>Paper</th><th>Questions</th><th>Duration</th><th>Sections</th></tr></thead>
 <tbody>{rows}</tbody></table>
-<p class="note">These are curated exam-plus papers, not official previous-year questions. Each pattern is checked against the institute's published admission document; always confirm the latest notification before exam day.</p>
+<h2>IPMAT Indore previous year papers, 2019 to 2026</h2>
+<p>The eight actual IIM Indore papers are here too, one per year and named by year, sitting under <strong>Mock &rarr; Previous Year Papers</strong>. Each runs as a full-length mock with the paper&rsquo;s own sections, timings and marking, and the review screen shows the real key with a worked solution.</p>
+<table><thead><tr><th>Year</th><th>Questions</th><th>Duration</th><th>Sections</th></tr></thead><tbody>{previous_rows}</tbody></table>
+<p class="note">The previous year papers are the real papers. The other full mocks on this page are curated pattern practice written to each institute&rsquo;s published blueprint, not official papers. Always confirm the latest notification before exam day.</p>
 <h2>What a paper actually contains</h2>
 <p>An IPMAT Indore paper here is 90 questions in 120 minutes across three locked 40-minute sections: 15 numeric short answers, then 30 quantitative MCQs ending in a data-interpretation caselet, then 45 verbal-ability items (two passages of six, vocabulary, correction, paragraph completion, multi-blank, a conversation set, and five typed jumbles). The short-answer section is answered on an on-screen number pad &mdash; no options, no negative marking &mdash; exactly like the real thing.</p>
 <h2>Printable papers</h2>
@@ -430,6 +443,24 @@ def page_previous_papers(mocks):
     # One row per distinct exam pattern. Taking the first six papers instead
     # printed IPMAT Indore four times and omitted JIPMAT and Rohtak entirely —
     # which the prose below then referred to anyway.
+    previous = sorted((p for p in mocks['papers'] if 'previous year' in (p.get('exam') or '').lower()),
+                      key=lambda p: p['title'])
+    pattern_count = len(mocks['papers']) - len(previous)
+    previous_rows = ''.join(
+        f'<tr><td>{esc(p["title"])}</td><td class="num">{p["questionCount"]}</td>'
+        f'<td class="num">{p["durationMin"]} min</td>'
+        f'<td>{esc(section_list(p))}</td></tr>'
+        for p in previous
+    )
+    previous_table = (
+        '<h2>The papers, year by year</h2>'
+        '<p>Each year sits as its own full-length mock. The shape changes across the years &mdash; '
+        '2019 ran 100 questions, 2020 and 2021 ran 60, and 2022 onwards run 90 &mdash; so each paper '
+        'keeps its own count, section timings and marking rather than being forced into today&rsquo;s pattern.</p>'
+        '<table><thead><tr><th>Paper</th><th>Questions</th><th>Time</th><th>Sections</th></tr></thead>'
+        f'<tbody>{previous_rows}</tbody></table>'
+        '<p><a class="cta" href="../ipmat-mock-tests">Sit a previous year paper</a></p>'
+    ) if previous else ''
     seen_patterns, pattern_papers = set(), []
     for paper in mocks['papers']:
         key = paper.get('patternKey') or paper['id']
@@ -456,7 +487,8 @@ def page_previous_papers(mocks):
     body = f"""
 <h1>IPMAT previous year papers &mdash; what is actually available, and what to practise</h1>
 <p class="lede">IPMAT papers are not all published. This page links the official documents that do exist, shows the pattern each institute sets, and explains how to practise when there is no paper to download.</p>
-<p class="note"><strong>Straight answer first:</strong> Orbit&rsquo;s question bank is curated exam-plus material, not official previous-year questions. Nothing here is sold as a real paper. What Orbit does give you is {len(mocks['papers'])} full mocks built to each institute&rsquo;s published pattern, with worked solutions.</p>
+<p class="note"><strong>Straight answer first:</strong> the eight IPMAT Indore papers from 2019 to 2026 are here in full, as full-length mocks under <strong>Mock &rarr; Previous Year Papers</strong>, with the paper&rsquo;s own sections, timings and marking. The other {pattern_count} papers in the library are curated practice written to each institute&rsquo;s published pattern.</p>
+{previous_table}
 <h2>Official documents</h2>
 <p>These are the primary sources the patterns here are checked against. Use them to confirm dates, marking and eligibility &mdash; never a coaching blog.</p>
 <table><thead><tr><th>Document</th><th>Link</th></tr></thead><tbody>{source_rows}</tbody></table>
