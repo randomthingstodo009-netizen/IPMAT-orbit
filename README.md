@@ -260,6 +260,12 @@ and every table is guarded by Row Level Security. A **service-role key must neve
 go here: `build.py` refuses to build if it detects one, and the deploy workflow
 refuses to publish a page that contains one.
 
+The live project ref is `pwqqmgysmvvjnycnjjel`. **`SUPABASE_SETUP.md`** records
+which project is live, which one is not, how the tutor function is deployed, and
+what to check when a deploy appears to do nothing. Read that before touching a
+function: a merged pull request is not a deploy, and a deploy to the wrong
+project changes nothing at all.
+
 Keeping the pair in the repository (rather than only in CI secrets) is
 deliberate: a fork, a local build, or an unset secret then still produces a page
 where sign-in works. `ORBIT_SUPABASE_URL` / `ORBIT_SUPABASE_KEY` in the
