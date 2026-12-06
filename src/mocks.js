@@ -1300,13 +1300,16 @@ window.initOrbitMocks = function (deps) {
       const rawKey = String(item.q.answerText || '').trim();
       // A para jumble is a sequence, but typed as DIGITS (the 2026 Indore form
       // keys 3124, not CDAB). It is therefore a sequence with a digit key: the
-      // pad is the right instrument, the field is capped at four, and the answer
-      // is compared as a string rather than as a number.
+      // pad is the right instrument, the field is capped at the length of the
+      // stack, and the answer is compared as a string rather than a number.
       const pj = item.q.qtype === 'pj';
-      // A jumble is stacked in a fixed order, so its length is the length of
-      // the key: four sentences in most years, five in 2022 and in some
-      // practice sets. Nothing here is hard-coded to four.
-      const pjLen = pj ? String(item.q.answerText == null ? '' : item.q.answerText).trim().length : 0;
+      // A jumble is stacked in a fixed order, so the length of the key is the
+      // length of the stack: four sentences in most years, five in 2022 and
+      // from 2023 on. Every key in the library is digits (144 of 144), so this
+      // needs no special case. Every site that sizes the field or the pad reads
+      // this one value, so a five-sentence stack is typed in full and a
+      // four-digit one cannot accept a fifth digit.
+      const pjLen = pj ? rawKey.length : 0;
       const pjWord = (n) => ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n] || String(n);
       const pjSample = pj ? (pjLen === 5 ? '31425' : '3142') : '';
       const sequence = /[A-Za-z]/.test(rawKey);

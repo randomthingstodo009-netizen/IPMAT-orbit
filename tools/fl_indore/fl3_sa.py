@@ -12,112 +12,116 @@ from __future__ import annotations
 
 ITEMS = [
     dict(
-        id="fl3-sa-01", section="qa-sa", qtype="sa", topic="Progressions",
+        id="fl3-sa-01", section="qa-sa", qtype="sa", topic="Number System — Counting",
         difficulty="Hard",
         prompt=(
-            "S is an arithmetic progression whose first term is either 108 or 146, and whose common "
-            "difference is an even integer less than 10. If the 162 is a term of S, the number of "
-            "possible distinct positions at which 162 can occur is"
+            "How many positive integers n below 1000 are divisible by 6 but not by 10?"
         ),
-        answerText="5",
+        answerText="133",
         explanation=(
-            "With first term a, the term 162 sits at position n where (n - 1)d = 162 - a.\n"
-            "For a = 108 this needs (n - 1)d = 54; for a = 146 it needs (n - 1)d = 16.\n"
-            "The common difference is even and below 10, so d is 2, 4, 6 or 8.\n"
-            "a = 108: 54 is divisible by 2 and 6 only, giving n - 1 = 27 or 9, so n = 28 or 10.\n"
-            "a = 146: 16 is divisible by 2, 4 and 8, giving n - 1 = 8, 4 or 2, so n = 9, 5 or 3.\n"
-            "The distinct values of n are 3, 5, 9, 10, 28, which is five values.\n"
-            "Answer: 5."
+            "Multiples of 6 below 1000: 6, 12, ..., 996, which is 996/6 = 166 of them.\n"
+            "Multiples of both 6 and 10 are multiples of lcm(6, 10) = 30: 30, 60, ..., 990, which is "
+            "990/30 = 33 of them.\n"
+            "So 166 - 33 = 133 are divisible by 6 and not by 10.\n"
+            "Answer: 133."
         ),
         shortcut=(
-            "A term sits at a valid position exactly when (162 - a) has an even divisor below 10; "
-            "count those divisors rather than the progresses."
+            "Count the multiples of the lcm once and subtract, rather than testing the condition "
+            "number by number."
         ),
         trap=(
-            "Counting eleven positions instead of five by treating each (a, d) pair as a separate "
-            "position, when a = 108 with d = 6 gives n = 10 and a = 146 with d = 2 gives n = 9 — "
-            "distinct pairs can still collide on n, and duplicates must be dropped."
+            "Subtracting the multiples of 10 rather than the multiples of 30. A number divisible by "
+            "both is divisible by their lcm, not by both factors counted separately."
         ),
     ),
+
     dict(
         id="fl3-sa-02", section="qa-sa", qtype="sa", topic="Number System — Remainders",
         difficulty="Hard",
         prompt=(
-            "The remainder when 3^101 + 3^99 is divided by 7 is"
+            "The smallest positive integer n that leaves a remainder of 7 when divided by 12 and a "
+            "remainder of 13 when divided by 18 is"
         ),
-        answerText="4",
+        answerText="31",
         explanation=(
-            "Work modulo 7. The powers of 3 cycle with period 6: 3, 2, 6, 4, 5, 1, then repeats.\n"
-            "101 = 6 x 16 + 5, so 3^101 = (3^6)^16 x 3^5 = 1 x 3^5. And 3^5 = 243 = 34 x 7 + 5, so 3^101 = 5 (mod 7).\n"
-            "99 = 6 x 16 + 3, so 3^99 = 3^3 = 27 = 3 x 7 + 6, so 3^99 = 6 (mod 7).\n"
-            "The sum is 5 + 6 = 11 = 7 + 4, so the remainder is 4.\n"
-            "Answer: 4."
+            "A solution needs the two conditions to agree modulo the gcd of 12 and 18, which is 6: "
+            "7 = 1 (mod 6) and 13 = 1 (mod 6), so a solution exists.\n"
+            "The solutions of n = 13 (mod 18) are 13, 31, 49, ...; test them against n = 7 (mod 12). "
+            "13 = 1 (mod 12) fails, and 31 = 2 x 12 + 7 succeeds.\n"
+            "By the Chinese remainder theorem the solutions then repeat every lcm(12, 18) = 36, so 31 "
+            "is the smallest.\n"
+            "Answer: 31."
         ),
-        shortcut="Find the cycle length of 3 modulo 7 (it is 6), then reduce the exponents modulo 6.",
+        shortcut=(
+            "List the residues of the larger modulus in increasing order and test each against the "
+            "smaller one; by the CRT you never need more than gcd(12, 18) = 6 candidates."
+        ),
         trap=(
-            "Reducing the exponents modulo 7 instead of modulo 6, the cycle length. The exponents "
-            "live on a cycle of six, not seven."
+            "Answering 13, the first number that fits the modulus-18 condition, without testing it "
+            "against the modulus-12 condition. There is no solution at all unless the two residues "
+            "agree modulo the gcd."
         ),
     ),
+
     dict(
         id="fl3-sa-03", section="qa-sa", qtype="sa", topic="Geometry — Circles",
         difficulty="Hard",
         prompt=(
-            "ABCD is a cyclic quadrilateral with AB = 13, BC = 84, CD = 36 and AC = 85. Then AD equals"
+            "A chord of a circle is 48 cm long and its distance from the centre is 7 cm. The radius of "
+            "the circle, in cm, is"
         ),
-        answerText="77",
+        answerText="25",
         explanation=(
-            "In triangle ABC, AB^2 + BC^2 = 169 + 7056 = 7225 = 85^2 = AC^2, so angle ABC is 90 degrees.\n"
-            "A right angle standing on the chord AC means AC is a diameter of the circle.\n"
-            "Then angle ADC also stands on that diameter, so angle ADC is 90 degrees as well, and "
-            "triangle ADC is right-angled at D with hypotenuse AC = 85 and leg CD = 36.\n"
-            "So AD^2 = 85^2 - 36^2 = 7225 - 1296 = 5929, and AD = 77.\n"
-            "Answer: 77."
+            "The perpendicular from the centre bisects the chord, so the chord gives a half-chord of "
+            "24 cm.\n"
+            "That half-chord, the distance 7 cm and the radius r form a right triangle with r as the "
+            "hypotenuse: r² = 24² + 7² = 576 + 49 = 625, so r = 25.\n"
+            "Answer: 25."
         ),
         shortcut=(
-            "Spot the Pythagorean triple 13-84-85: a right angle on a chord turns that chord into a "
-            "diameter, which makes the opposite angle right too. Then use the 36-77-85 triple."
+            "24 and 7 are two legs of the 7-24-25 triple, so the radius is 25 without any square "
+            "roots. Recognising scaled triples saves the arithmetic."
         ),
         trap=(
-            "Assuming AD = BC or reconstructing the quadrilateral from the side lengths alone, when "
-            "the only thing that fixes AD is the second right angle at D."
+            "Using the full chord 48 as the leg, which gives r² = 48² + 7² = 2353 and no clean answer. "
+            "The perpendicular from the centre always bisects the chord."
         ),
     ),
+
     dict(
-        id="fl3-sa-04", section="qa-sa", qtype="sa", topic="Permutations and Combinations",
+        id="fl3-sa-04", section="qa-sa", qtype="sa", topic="Number System — Digits",
         difficulty="Hard",
         prompt=(
-            "Three distinct integers are chosen from the set {1, 2, 3, ..., 10}. The number of choices "
-            "whose product is divisible by 4 is"
+            "How many four-digit numbers use only the digits 1, 2 and 3, allow repetition, and have no "
+            "two adjacent digits equal?"
         ),
-        answerText="80",
+        answerText="24",
         explanation=(
-            "There are C(10, 3) = 120 selections in all. Count the complement: products NOT divisible by 4.\n"
-            "A product fails to be divisible by 4 exactly when the total power of 2 in it is 0 or 1.\n"
-            "Power 0 means all three numbers are odd: C(5, 3) = 10 selections from {1, 3, 5, 7, 9}.\n"
-            "Power 1 means exactly one number carries a single factor of 2 and the other two are odd. "
-            "The numbers with exactly one factor of 2 are 2, 6, 10, so there are 3 ways to pick that "
-            "one, and C(5, 2) = 10 ways to pick the two odds: 3 x 10 = 30 selections.\n"
-            "(Picking 4 or 8 would already give a power of at least 2, so those never appear here.)\n"
-            "The complement is 10 + 30 = 40, so the answer is 120 - 40 = 80.\n"
-            "Answer: 80."
+            "The first digit can be any of the three, so there are 3 choices for it.\n"
+            "Each later digit cannot repeat the one before it, which leaves 2 choices each time.\n"
+            "Three further positions give 2 x 2 x 2 = 8 possibilities, so the total is 3 x 8 = 24.\n"
+            "Answer: 24."
         ),
-        shortcut="Count the complement: divisible by 4 fails only when the power of 2 is 0 or 1.",
+        shortcut=(
+            "Under a no-repeat-neighbours rule the choice count is constant after the first position, "
+            "so the answer is (choices for first) x (choices - 1) raised to the remaining positions."
+        ),
         trap=(
-            "Forgetting that 10 contributes exactly one factor of 2 and lumping it with 4 and 8, which "
-            "gives 2 x C(5,2) = 20 instead of 30 and an answer of 90."
+            "Counting 3⁴ = 81 by forgetting the adjacency rule, or starting the product at 3 and "
+            "losing one factor."
         ),
     ),
+
     dict(
         id="fl3-sa-05", section="qa-sa", qtype="sa", topic="Inequalities",
         difficulty="Hard",
         prompt=(
-            "The number of integers n satisfying (n^2 - 7n + 10)(n^2 - 11n + 30) < 0 is"
+            "The number of integers n satisfying (n² - 7n + 10)(n² - 11n + 30) < 0 is"
         ),
         answerText="2",
         explanation=(
-            "Factor both quadratics: n^2 - 7n + 10 = (n - 2)(n - 5) and n^2 - 11n + 30 = (n - 5)(n - 6).\n"
-            "The product is (n - 2)(n - 5)^2 (n - 6).\n"
+            "Factor both quadratics: n² - 7n + 10 = (n - 2)(n - 5) and n² - 11n + 30 = (n - 5)(n - 6).\n"
+            "The product is (n - 2)(n - 5)² (n - 6).\n"
             "The squared factor is never negative and is zero at n = 5, so the sign of the product is "
             "the sign of (n - 2)(n - 6) except at n = 5, where the product is 0, not negative.\n"
             "(n - 2)(n - 6) < 0 on the open interval (2, 6), whose integers are 3, 4 and 5 — and 5 must "
@@ -146,12 +150,12 @@ ITEMS = [
         explanation=(
             "Each operation leaves three quarters of the milk behind, because drawing 16 of 64 litres "
             "removes a quarter of whatever milk is present at that moment.\n"
-            "After three operations the milk is 64 x (3/4)^3 = 64 x 27/64 = 27 litres.\n"
+            "After three operations the milk is 64 x (3/4)³ = 64 x 27/64 = 27 litres.\n"
             "Check it operation by operation: 64 -> 48 -> 36 -> 27.\n"
             "Answer: 27."
         ),
         shortcut=(
-            "For repeated draw-and-replace with a fixed fraction, milk left = initial x (1 - f)^n, where "
+            "For repeated draw-and-replace with a fixed fraction, milk left = initial x (1 - f)ⁿ, where "
             "f is the fraction of the vessel drawn each time."
         ),
         trap=(
@@ -165,12 +169,12 @@ ITEMS = [
         difficulty="Hard",
         prompt=(
             "Let A = [[3, 1], [5, 2]], B = [[2, 1], [3, 2]] and C = [[2, -1], [-3, 2]]. Then "
-            "tr(A) + tr(ABC/2) + tr(A(BC)^2/4) + tr(A(BC)^3/8) + ... to infinity equals"
+            "tr(A) + tr(ABC/2) + tr(A(BC)²/4) + tr(A(BC)³/8) + ... to infinity equals"
         ),
         answerText="10",
         explanation=(
             "First compute BC = [[2, 1], [3, 2]] x [[2, -1], [-3, 2]] = [[4 - 3, -2 + 2], [6 - 6, -3 + 4]] = [[1, 0], [0, 1]].\n"
-            "So BC is the identity matrix, and (BC)^k = I for every k.\n"
+            "So BC is the identity matrix, and (BC)ᵏ = I for every k.\n"
             "The series collapses to tr(A) + tr(A)/2 + tr(A)/4 + tr(A)/8 + ... = tr(A)(1 + 1/2 + 1/4 + ...) = 2 tr(A).\n"
             "Here tr(A) = 3 + 2 = 5, so the sum is 10.\n"
             "Answer: 10."
@@ -180,7 +184,7 @@ ITEMS = [
             "every higher power is trivial and the series is geometric."
         ),
         trap=(
-            "Summing the traces as if (BC)^k had to be computed term by term, which is impossible to do "
+            "Summing the traces as if (BC)ᵏ had to be computed term by term, which is impossible to do "
             "by hand and unnecessary once BC is seen to be the identity."
         ),
     ),
@@ -264,49 +268,48 @@ ITEMS = [
         ),
     ),
     dict(
-        id="fl3-sa-11", section="qa-sa", qtype="sa", topic="Quadratic Equations",
+        id="fl3-sa-11", section="qa-sa", qtype="sa", topic="Algebra — Quadratics",
         difficulty="Hard",
         prompt=(
-            "The equations x^2 - 14x + 40 = 0 and x^2 + ax + 60 = 0 have at least one common root. The "
-            "minimum possible value of y^2 + 6y - 4a over all real y and all such a is"
+            "The equation x² - 9x + 20 = 0 and the equation x² - bx + 12 = 0 share exactly one root, "
+            "and b is positive. The smallest possible value of b is"
         ),
-        answerText="55",
+        answerText="7",
         explanation=(
-            "x^2 - 14x + 40 = (x - 4)(x - 10), so the common root is 4 or 10.\n"
-            "If 4 is a root of the second equation, 16 + 4a + 60 = 0 so a = -19.\n"
-            "If 10 is a root, 100 + 10a + 60 = 0 so a = -16.\n"
-            "For a fixed a, y^2 + 6y - 4a is a parabola with minimum value -9 - 4a (attained at y = -3).\n"
-            "This is smallest when a is largest, so take a = -16, giving -9 + 64 = 55. "
-            "With a = -19 the value would be -9 + 76 = 67, which is larger.\n"
-            "Answer: 55."
+            "x² - 9x + 20 factors as (x - 4)(x - 5), so the shared root is 4 or 5.\n"
+            "If 4 is a root of x² - bx + 12, then 16 - 4b + 12 = 0, so b = 7.\n"
+            "If 5 is a root, then 25 - 5b + 12 = 0, so b = 37/5 = 7.4.\n"
+            "Both are positive, and 7 < 7.4, so the smallest possible value is 7.\n"
+            "Answer: 7."
         ),
         shortcut=(
-            "A common root must satisfy both equations: substitute each root of the easier one into the "
-            "other. Then minimise the quadratic part separately, since y and a are independent."
+            "Factor the equation whose roots are visible, then substitute each root into the second "
+            "equation. Two roots give two candidates and no quadratic formula is needed."
         ),
         trap=(
-            "Taking the smaller a = -19 because it looks like it should give the smaller value. The term "
-            "is -4a, so the largest a minimises the expression."
+            "Stopping at the first root you try. The other shared root gives a larger b here, and "
+            "'smallest' is a strict comparison of the two candidates, not of their integer parts."
         ),
     ),
+
     dict(
         id="fl3-sa-12", section="qa-sa", qtype="sa", topic="Number System — Powers",
         difficulty="Hard",
         prompt=(
-            "The last three digits of 7^103 - 3^103 are xyz. Then x + y + z equals"
+            "The last three digits of 7¹⁰³ - 3¹⁰³ are xyz. Then x + y + z equals"
         ),
         answerText="10",
         explanation=(
             "Work modulo 1000 = 8 x 125.\n"
-            "Modulo 8: 7 is odd, so 7^103 = 7 = -1 (mod 8) since 7^2 = 49 = 1 (mod 8) and 103 is odd. "
-            "Likewise 3^103: 3^2 = 9 = 1 (mod 8), so 3^103 = 3 (mod 8). The difference is -1 - 3 = -4 = 4 (mod 8).\n"
+            "Modulo 8: 7 is odd, so 7¹⁰³ = 7 = -1 (mod 8) since 7² = 49 = 1 (mod 8) and 103 is odd. "
+            "Likewise 3¹⁰³: 3² = 9 = 1 (mod 8), so 3¹⁰³ = 3 (mod 8). The difference is -1 - 3 = -4 = 4 (mod 8).\n"
             "Modulo 125: the powers of 7 modulo 125 repeat with period 100 (Euler's theorem, "
-            "since 7 and 125 are coprime). So 7^103 = 7^3 = 343 = 93 (mod 125), because 343 - 250 = 93.\n"
-            "The powers of 3 modulo 125 also repeat with period 100, so 3^103 = 3^3 = 27 (mod 125).\n"
+            "since 7 and 125 are coprime). So 7¹⁰³ = 7³ = 343 = 93 (mod 125), because 343 - 250 = 93.\n"
+            "The powers of 3 modulo 125 also repeat with period 100, so 3¹⁰³ = 3³ = 27 (mod 125).\n"
             "The difference is 93 - 27 = 66 (mod 125).\n"
             "Now find N with N = 66 (mod 125) and N = 4 (mod 8). The candidates are 66, 191, 316, 441, ... "
             "and 316 = 39 x 8 + 4, so N = 316.\n"
-            "Check by direct computation: 7^103 - 3^103 ends in 316.\n"
+            "Check by direct computation: 7¹⁰³ - 3¹⁰³ ends in 316.\n"
             "So x + y + z = 3 + 1 + 6 = 10.\n"
             "Answer: 10."
         ),
@@ -315,8 +318,8 @@ ITEMS = [
             "the Chinese remainder theorem."
         ),
         trap=(
-            "Working modulo 1000 directly by spotting a cycle in the last three digits of 7^n and "
-            "3^n separately, then subtracting the two cycles. They have different lengths, so the "
+            "Working modulo 1000 directly by spotting a cycle in the last three digits of 7ⁿ and "
+            "3ⁿ separately, then subtracting the two cycles. They have different lengths, so the "
             "cycle of the difference is not either of them."
         ),
     ),
@@ -329,10 +332,10 @@ ITEMS = [
         ),
         answerText="28",
         explanation=(
-            "log_b a = 3/2 means a = b^(3/2), so a^2 = b^3. For a and b to be integers with the smallest "
-            "such pair, b must be a perfect square: b = 4 gives a = 4^(3/2) = 8.\n"
-            "log_d c = 4/5 means c = d^(4/5), so c^5 = d^4, which needs d to be a fifth power: d = 32 "
-            "gives c = 32^(4/5) = 16.\n"
+            "log_b a = 3/2 means a = b raised to (3/2), so a² = b³. For a and b to be integers with the smallest "
+            "such pair, b must be a perfect square: b = 4 gives a = 4 raised to (3/2) = 8.\n"
+            "log_d c = 4/5 means c = d raised to (4/5), so c⁵ = d⁴, which needs d to be a fifth power: d = 32 "
+            "gives c = 32 raised to (4/5) = 16.\n"
             "Check the difference: c - a = 16 - 8 = 8, which matches.\n"
             "So |b - d| = |4 - 32| = 28.\n"
             "Answer: 28."
@@ -377,22 +380,22 @@ ITEMS = [
         id="fl3-sa-15", section="qa-sa", qtype="sa", topic="Matrices and Determinants",
         difficulty="Hard",
         prompt=(
-            "Let M be the matrix with rows (1, 1, 1), (a, b, c) and (a^2, b^2, c^2), where a, b, c are "
+            "Let M be the matrix with rows (1, 1, 1), (a, b, c) and (a², b², c²), where a, b, c are "
             "real numbers with a + b + c = 0 and abc not equal to 0. If det M = 0, the maximum possible "
-            "value of (a^2 + b^2)/c^2 is"
+            "value of (a² + b²)/c² is"
         ),
         answerText="5",
         explanation=(
             "This is a Vandermonde matrix, so det M = (b - a)(c - a)(c - b).\n"
             "det M = 0 exactly when two of a, b, c are equal.\n"
-            "Case a = b: then c = -2a, and (a^2 + b^2)/c^2 = 2a^2/4a^2 = 1/2.\n"
-            "Case a = c: then b = -2a, and (a^2 + b^2)/c^2 = (a^2 + 4a^2)/a^2 = 5.\n"
-            "Case b = c: then a = -2b, and (a^2 + b^2)/c^2 = (4b^2 + b^2)/b^2 = 5.\n"
+            "Case a = b: then c = -2a, and (a² + b²)/c² = 2a²/4a² = 1/2.\n"
+            "Case a = c: then b = -2a, and (a² + b²)/c² = (a² + 4a²)/a² = 5.\n"
+            "Case b = c: then a = -2b, and (a² + b²)/c² = (4b² + b²)/b² = 5.\n"
             "The maximum is therefore 5.\n"
             "Answer: 5."
         ),
         shortcut=(
-            "Rows of the form 1, x, x^2 form a Vandermonde matrix, whose determinant is the product of "
+            "Rows of the form 1, x, x² form a Vandermonde matrix, whose determinant is the product of "
             "all pairwise differences — so singularity just means two variables coincide."
         ),
         trap=(

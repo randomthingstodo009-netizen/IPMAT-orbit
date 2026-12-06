@@ -54,28 +54,28 @@ ITEMS = [
         id="fl3-mc-02", section="qa-mcq", qtype="mcq", topic="Geometry — Circles",
         difficulty="Hard",
         prompt=(
-            "An equilateral triangle of side 18 sqrt(3) cm is drawn. A circle is inscribed in it, then a "
+            "An equilateral triangle of side 18 √3 cm is drawn. A circle is inscribed in it, then a "
             "second equilateral triangle is inscribed in that circle, then a circle in that triangle, and "
             "so on without end. The sum of the areas of all the circles drawn is"
         ),
-        options=["108 pi cm^2", "216 pi cm^2", "54 pi cm^2", "144 pi cm^2"],
+        options=["108 pi cm²", "216 pi cm²", "54 pi cm²", "144 pi cm²"],
         answer=0,
         explanation=(
-            "For an equilateral triangle of side s, the inradius is s sqrt(3)/6. With s = 18 sqrt(3) the "
+            "For an equilateral triangle of side s, the inradius is s √3/6. With s = 18 √3 the "
             "first radius is 18 x 3/6 = 9 cm.\n"
             "Each new triangle is inscribed in a circle, and the next circle is inscribed in that "
             "triangle. Going from a triangle to the circle inside it halves the linear scale each time: "
             "the second triangle's side is half the first, so each successive radius is half the previous one.\n"
             "The radii are 9, 9/2, 9/4, ... and the areas are 81 pi, 81 pi/4, 81 pi/16, ...\n"
             "This is a geometric series with first term 81 pi and ratio 1/4: sum = 81 pi/(1 - 1/4) = 81 pi x 4/3 = 108 pi.\n"
-            "Answer: 108 pi cm^2."
+            "Answer: 108 pi cm²."
         ),
         shortcut=(
             "Find the ratio between one circle and the next first — here 1/4 in area — then use "
             "a/(1 - r). Do not compute more than two terms."
         ),
         trap=(
-            "Using the circumradius s sqrt(3)/3 = 18 cm for the first circle, which belongs to a triangle "
+            "Using the circumradius s √3/3 = 18 cm for the first circle, which belongs to a triangle "
             "circumscribing that circle, not inscribed in it."
         ),
     ),
@@ -94,15 +94,15 @@ ITEMS = [
         ],
         answer=0,
         explanation=(
-            "Multiply the first matrix by cos theta: [[cos^2, cos sin], [-sin cos, cos^2]].\n"
-            "Multiply the second by sin theta: [[sin^2, -sin cos], [sin cos, sin^2]].\n"
-            "Add them entry by entry. Top left: cos^2 + sin^2 = 1. Top right: cos sin - sin cos = 0. "
-            "Bottom left: -sin cos + sin cos = 0. Bottom right: cos^2 + sin^2 = 1.\n"
+            "Multiply the first matrix by cos theta: [[cos², cos sin], [-sin cos, cos²]].\n"
+            "Multiply the second by sin theta: [[sin², -sin cos], [sin cos, sin²]].\n"
+            "Add them entry by entry. Top left: cos² + sin² = 1. Top right: cos sin - sin cos = 0. "
+            "Bottom left: -sin cos + sin cos = 0. Bottom right: cos² + sin² = 1.\n"
             "The sum is the identity matrix.\n"
             "Answer: [[1, 0], [0, 1]]."
         ),
         shortcut=(
-            "Add the two matrices symbolically first and collect cos^2 + sin^2 in each diagonal entry; "
+            "Add the two matrices symbolically first and collect cos² + sin² in each diagonal entry; "
             "the off-diagonal terms cancel in pairs."
         ),
         trap=(
@@ -114,14 +114,14 @@ ITEMS = [
         id="fl3-mc-04", section="qa-mcq", qtype="mcq", topic="Number System — Powers",
         difficulty="Medium",
         prompt=(
-            "The rightmost non-zero digit of 30^2025 is"
+            "The rightmost non-zero digit of 30²⁰²⁵ is"
         ),
         options=["3", "9", "7", "1"],
         answer=0,
         explanation=(
-            "30^2025 = (3 x 10)^2025 = 3^2025 x 10^2025.\n"
-            "The factor 10^2025 only appends zeros, so the rightmost non-zero digit is the last digit of "
-            "3^2025.\n"
+            "30²⁰²⁵ = (3 x 10)²⁰²⁵ = 3²⁰²⁵ x 10²⁰²⁵.\n"
+            "The factor 10²⁰²⁵ only appends zeros, so the rightmost non-zero digit is the last digit of "
+            "3²⁰²⁵.\n"
             "The last digit of powers of 3 cycles 3, 9, 7, 1 with period 4. Since 2025 = 4 x 506 + 1, the "
             "last digit is the first in the cycle, which is 3.\n"
             "Answer: 3."
@@ -131,7 +131,7 @@ ITEMS = [
             "question reduces to the units digit of a power of 3."
         ),
         trap=(
-            "Looking for the last digit of 30^2025, which is 0, and reporting 0 — but the question asks "
+            "Looking for the last digit of 30²⁰²⁵, which is 0, and reporting 0 — but the question asks "
             "for the rightmost digit that is not zero."
         ),
     ),
@@ -197,17 +197,17 @@ ITEMS = [
         id="fl3-mc-07", section="qa-mcq", qtype="mcq", topic="Matrices and Determinants",
         difficulty="Medium",
         prompt=(
-            "A, B and C are n by n matrices with det(A) = 2, det(B) = 3 and det(C) = 5. Then det(A^2 B C^-1) "
+            "A, B and C are n by n matrices with det(A) = 2, det(B) = 3 and det(C) = 5. Then det(A² B C⁻¹) "
             "equals"
         ),
         options=["12/5", "6/5", "18/5", "24/5"],
         answer=0,
         explanation=(
-            "The determinant is multiplicative: det(A^2 B C^-1) = det(A)^2 x det(B) x det(C)^-1.\n"
-            "That is 2^2 x 3 / 5 = 4 x 3/5 = 12/5.\n"
+            "The determinant is multiplicative: det(A² B C⁻¹) = det(A)² x det(B) x det(C)⁻¹.\n"
+            "That is 2² x 3 / 5 = 4 x 3/5 = 12/5.\n"
             "Answer: 12/5."
         ),
-        shortcut="Push each exponent through: det(A^2) = det(A)^2 and det(C^-1) = 1/det(C).",
+        shortcut="Push each exponent through: det(A²) = det(A)² and det(C⁻¹) = 1/det(C).",
         trap=(
             "Squaring only A and forgetting that C is inverted, giving 4 x 3 x 5 = 60 or 12/25."
         ),
@@ -217,7 +217,7 @@ ITEMS = [
         difficulty="Hard",
         prompt=(
             "Let a be a fixed real number greater than 1, and let S be the set of positive real numbers x "
-            "satisfying a^(2 log base 2 of x) = 5 + 4 x^(log base 2 of a). Then"
+            "satisfying a raised to (2 log base 2 of x) = 5 + 4 x raised to (log base 2 of a). Then"
         ),
         options=[
             "S is empty",
@@ -227,17 +227,17 @@ ITEMS = [
         ],
         answer=3,
         explanation=(
-            "Write t = x^(log base 2 of a). Then a^(log base 2 of x) = x^(log base 2 of a) = t, because "
-            "each expression is the other with base and exponent swapped — both equal a^(log2 x).\n"
-            "So a^(2 log2 x) = t^2, and the equation becomes t^2 = 5 + 4t, that is t^2 - 4t - 5 = 0, "
+            "Write t = x raised to (log base 2 of a). Then a raised to (log base 2 of x) = x raised to (log base 2 of a) = t, because "
+            "each expression is the other with base and exponent swapped — both equal a raised to (log base 2 of x).\n"
+            "So a raised to (2 log base 2 of x) = t², and the equation becomes t² = 5 + 4t, that is t² - 4t - 5 = 0, "
             "so (t - 5)(t + 1) = 0.\n"
-            "Since t = x^(log2 a) and x > 0, t is positive, so t = -1 is rejected and t = 5.\n"
-            "Because a > 1, log2 a is positive, and x^(log2 a) = 5 has exactly one positive solution "
-            "x = 5^(1/log2 a).\n"
+            "Since t = x raised to (log base 2 of a) and x > 0, t is positive, so t = -1 is rejected and t = 5.\n"
+            "Because a > 1, log2 a is positive, and x raised to (log base 2 of a) = 5 has exactly one positive solution "
+            "x = 5 raised to (1/log base 2 of a).\n"
             "Answer: S has exactly one element."
         ),
         shortcut=(
-            "Both sides are powers of the same quantity once you set t = x^(log2 a); the problem then "
+            "Both sides are powers of the same quantity once you set t = x raised to (log base 2 of a); the problem then "
             "collapses to an ordinary quadratic."
         ),
         trap=(
@@ -261,12 +261,12 @@ ITEMS = [
         answer=0,
         explanation=(
             "Half-yearly compounding at 12% a year means 6% per half-year over 4 half-years.\n"
-            "Amount = 100000 x (1.06)^4. Now (1.06)^2 = 1.1236, so (1.06)^4 = 1.1236^2 = 1.26247696.\n"
+            "Amount = 100000 x (1.06)⁴. Now (1.06)² = 1.1236, so (1.06)⁴ = 1.1236² = 1.26247696.\n"
             "Amount = Rs. 1,26,247.70.\n"
             "Answer: Rs. 1,26,247.70."
         ),
         shortcut=(
-            "Square once instead of multiplying four times: (1 + r)^4 = ((1 + r)^2)^2."
+            "Square once instead of multiplying four times: (1 + r)⁴ = ((1 + r)²)²."
         ),
         trap=(
             "Using 12% over 4 periods, or halving the number of periods to 2. Half-yearly compounding "
@@ -280,22 +280,22 @@ ITEMS = [
             "A right-angled triangle has legs of length a and b, hypotenuse c and area k. Then (a + b) "
             "equals"
         ),
-        options=["c + 2 sqrt(k)", "sqrt(c^2 + 4k)", "c^2/(4 sqrt(k))", "4k/c"],
+        options=["c + 2 √k", "√(c² + 4k)", "c²/(4 √k)", "4k/c"],
         answer=1,
         explanation=(
-            "(a + b)^2 = a^2 + 2ab + b^2 = (a^2 + b^2) + 2ab.\n"
-            "Since the triangle is right-angled, a^2 + b^2 = c^2, and since its area is k = ab/2, we have "
+            "(a + b)² = a² + 2ab + b² = (a² + b²) + 2ab.\n"
+            "Since the triangle is right-angled, a² + b² = c², and since its area is k = ab/2, we have "
             "2ab = 4k.\n"
-            "So (a + b)^2 = c^2 + 4k and a + b = sqrt(c^2 + 4k).\n"
-            "Answer: sqrt(c^2 + 4k)."
+            "So (a + b)² = c² + 4k and a + b = √(c² + 4k).\n"
+            "Answer: √(c² + 4k)."
         ),
         shortcut=(
-            "Expand (a + b)^2 and replace a^2 + b^2 by c^2 and ab by 2k. Both substitutes come straight "
+            "Expand (a + b)² and replace a² + b² by c² and ab by 2k. Both substitutes come straight "
             "from the right angle and the area."
         ),
         trap=(
-            "Choosing c + 2 sqrt(k), which is not the same expression: squaring it gives c^2 + 4k + "
-            "4c sqrt(k), an extra term."
+            "Choosing c + 2 √k, which is not the same expression: squaring it gives c² + 4k + "
+            "4c √k, an extra term."
         ),
     ),
     dict(
@@ -514,14 +514,14 @@ ITEMS = [
         id="fl3-mc-18", section="qa-mcq", qtype="mcq", topic="Algebra — Nested Radicals",
         difficulty="Hard",
         prompt=(
-            "The value of log base 5 of (4 + sqrt(6 + sqrt(6 + sqrt(6 + ... to infinity)))) is"
+            "The value of log base 5 of (4 + √(6 + √(6 + √(6 + ... to infinity)))) is"
         ),
         options=["log base 5 of 7", "1", "2", "log base 5 of 12"],
         answer=0,
         explanation=(
-            "Let x = sqrt(6 + sqrt(6 + ...)). Then the expression under the outer radical repeats itself, "
-            "so x = sqrt(6 + x).\n"
-            "Squaring: x^2 = 6 + x, so x^2 - x - 6 = 0 and (x - 3)(x + 2) = 0. As a square root x must be "
+            "Let x = √(6 + √(6 + ...)). Then the expression under the outer radical repeats itself, "
+            "so x = √(6 + x).\n"
+            "Squaring: x² = 6 + x, so x² - x - 6 = 0 and (x - 3)(x + 2) = 0. As a square root x must be "
             "positive, so x = 3.\n"
             "The required value is log base 5 of (4 + 3) = log base 5 of 7.\n"
             "Answer: log base 5 of 7."
@@ -531,7 +531,7 @@ ITEMS = [
             "once, and solve the quadratic."
         ),
         trap=(
-            "Setting x = sqrt(6) + x and concluding the expression diverges, or keeping the negative root "
+            "Setting x = √6 + x and concluding the expression diverges, or keeping the negative root "
             "-2 and computing log base 5 of 2."
         ),
     ),
@@ -567,14 +567,14 @@ ITEMS = [
         id="fl3-mc-20", section="qa-mcq", qtype="mcq", topic="Trigonometry",
         difficulty="Easy",
         prompt=(
-            "If sin theta + cosec theta = 2, then sin^50 theta + cosec^50 theta equals"
+            "If sin theta + cosec theta = 2, then sin⁵⁰ theta + cosec⁵⁰ theta equals"
         ),
-        options=["0", "50", "2^50", "2"],
+        options=["0", "50", "2⁵⁰", "2"],
         answer=3,
         explanation=(
-            "Let s = sin theta, so cosec theta = 1/s and s + 1/s = 2. Multiplying by s gives s^2 - 2s + 1 = 0, "
-            "so (s - 1)^2 = 0 and s = 1.\n"
-            "Then sin^50 + cosec^50 = 1^50 + 1^50 = 2.\n"
+            "Let s = sin theta, so cosec theta = 1/s and s + 1/s = 2. Multiplying by s gives s² - 2s + 1 = 0, "
+            "so (s - 1)² = 0 and s = 1.\n"
+            "Then sin⁵⁰ + cosec⁵⁰ = 1⁵⁰ + 1⁵⁰ = 2.\n"
             "Answer: 2."
         ),
         shortcut=(
@@ -582,7 +582,7 @@ ITEMS = [
             "follows immediately."
         ),
         trap=(
-            "Answering 2^50 by assuming sin theta = cosec theta = 2, which is impossible since sin theta "
+            "Answering 2⁵⁰ by assuming sin theta = cosec theta = 2, which is impossible since sin theta "
             "cannot exceed 1."
         ),
     ),
@@ -611,54 +611,49 @@ ITEMS = [
         ),
     ),
     dict(
-        id="fl3-mc-22", section="qa-mcq", qtype="mcq", topic="Coordinate Geometry",
-        difficulty="Medium",
+        id="fl3-mc-22", section="qa-mcq", qtype="mcq", topic="Coordinate Geometry — Lines",
+        difficulty="Hard",
         prompt=(
-            "A straight line passes through the point M(4, -5) in such a way that the portion of the line "
-            "between the axes is divided internally by M in the ratio 2 : 3. The equation of the line is"
+            "A line cuts the positive axes at P and Q. The point (2, 3) lies on PQ and divides it "
+            "internally in the ratio 1 : 2 measured from P. The equation of the line is"
         ),
-        options=[
-            "15x + 8y + 100 = 0",
-            "15x - 8y - 100 = 0",
-            "8x + 15y + 100 = 0",
-            "8x - 15y - 100 = 0",
-        ],
-        answer=1,
+        options=["3x + y - 9 = 0", "x + 3y - 9 = 0", "3x + y + 9 = 0", "3x - y - 9 = 0"],
+        answer=0,
         explanation=(
-            "Let the line meet the axes at (a, 0) and (0, b). A point dividing the segment between them in "
-            "the ratio 2 : 3 divides it from (a, 0) towards (0, b), so its coordinates are the weighted "
-            "averages with weights 3 and 2.\n"
-            "Hence 4 = 3a/5 and -5 = 2b/5, giving a = 20/3 and b = -25/2.\n"
-            "The intercept form is x/a + y/b = 1, so 3x/20 - 2y/25 = 1. Multiplying by 100 gives "
-            "15x - 8y = 100.\n"
-            "Check with M: 15(4) - 8(-5) - 100 = 60 + 40 - 100 = 0.\n"
-            "Answer: 15x - 8y - 100 = 0."
+            "Write P = (a, 0) and Q = (0, b) with a, b > 0. A point dividing PQ in the ratio 1 : 2 from "
+            "P is (2a/3, b/3).\n"
+            "Setting that equal to (2, 3) gives 2a/3 = 2, so a = 3, and b/3 = 3, so b = 9.\n"
+            "The intercept form is x/3 + y/9 = 1, and multiplying by 9 gives 3x + y = 9.\n"
+            "Check: 3(2) + 3 = 9.\n"
+            "Answer: 3x + y - 9 = 0."
         ),
         shortcut=(
-            "Use the section formula with the intercepts as unknowns, then the intercept form of the line. "
-            "Always substitute the given point back as a check."
+            "Section formula on the intercepts, then the intercept form. Two equations, two intercepts, "
+            "no line-equation algebra."
         ),
         trap=(
-            "Swapping the weights, which gives a = 10 and b = -12.5 and a line that misses M."
+            "Using the ratio the wrong way round, which swaps the 2a/3 and b/3 weights and sends the "
+            "point to the wrong quadrant. The ratio is measured from P, so the weight on a is the "
+            "second number of the ratio."
         ),
     ),
     dict(
         id="fl3-mc-23", section="qa-mcq", qtype="mcq", topic="Number System — Divisibility",
         difficulty="Hard",
         prompt=(
-            "If B = 13^(2A) - 4^A, where A is a natural number, then B must be divisible by"
+            "If B = 13 raised to (2A) - 4 raised to A, where A is a natural number, then B must be divisible by"
         ),
         options=["11 only", "15 only", "both 11 and 15", "neither 11 nor 15"],
         answer=2,
         explanation=(
-            "Write B = 13^(2A) - 4^A = 169^A - 4^A, which is of the form u^A - v^A.\n"
-            "For any integer A, u^A - v^A is divisible by u - v, so B is divisible by 169 - 4 = 165.\n"
+            "Write B = 13 raised to (2A) - 4 raised to A = 169 raised to A - 4 raised to A, which is of the form u raised to A - v raised to A.\n"
+            "For any integer A, u raised to A - v raised to A is divisible by u - v, so B is divisible by 169 - 4 = 165.\n"
             "Since 165 = 3 x 5 x 11, B is divisible by 11 and by 3 and 5, hence by 15 as well.\n"
             "Check with A = 1: B = 169 - 4 = 165, which is divisible by both 11 and 15.\n"
             "Answer: both 11 and 15."
         ),
         shortcut=(
-            "Recognise u^A - v^A and factor out u - v. The value at A = 1 is the factor you need."
+            "Recognise u raised to A - v raised to A and factor out u - v. The value at A = 1 is the factor you need."
         ),
         trap=(
             "Testing only A = 1 and then wondering which divisor is intended, when the factorisation "
@@ -673,20 +668,20 @@ ITEMS = [
             "B to AC is p : q : r. Which relation holds?"
         ),
         options=[
-            "1/r^2 = 1/p^2 - 1/q^2",
-            "1/r^2 = 1/q^2 - 1/p^2",
-            "1/r^2 = 1/p^2 + 1/q^2",
+            "1/r² = 1/p² - 1/q²",
+            "1/r² = 1/q² - 1/p²",
+            "1/r² = 1/p² + 1/q²",
             "None of these",
         ],
         answer=2,
         explanation=(
-            "Let AB = p, BC = q. By Pythagoras, AC = sqrt(p^2 + q^2).\n"
-            "The area of the triangle computed two ways gives (1/2) p q = (1/2) x AC x r, so r = pq/sqrt(p^2 + q^2).\n"
-            "Then 1/r^2 = (p^2 + q^2)/(p^2 q^2) = 1/p^2 + 1/q^2.\n"
-            "Answer: 1/r^2 = 1/p^2 + 1/q^2."
+            "Let AB = p, BC = q. By Pythagoras, AC = √(p² + q²).\n"
+            "The area of the triangle computed two ways gives (1/2) p q = (1/2) x AC x r, so r = pq/√(p² + q²).\n"
+            "Then 1/r² = (p² + q²)/(p² q²) = 1/p² + 1/q².\n"
+            "Answer: 1/r² = 1/p² + 1/q²."
         ),
         shortcut=(
-            "The altitude to the hypotenuse satisfies 1/(altitude)^2 = 1/(leg)^2 + 1/(leg)^2. Derive it "
+            "The altitude to the hypotenuse satisfies 1/(altitude)² = 1/(leg)² + 1/(leg)². Derive it "
             "once from the two area formulas and it is yours for good."
         ),
         trap=(
@@ -709,16 +704,16 @@ ITEMS = [
             "They meet when the difference of their arrival times is at most 25 minutes, the band between "
             "the lines y = x + 25 and y = x - 25.\n"
             "The two corner triangles that miss the band have legs of 60 - 25 = 35 minutes each, so their "
-            "combined area is 35^2 = 1225.\n"
+            "combined area is 35² = 1225.\n"
             "The area of the band is 3600 - 1225 = 2375, and the probability is 2375/3600 = 95/144.\n"
             "Answer: 95/144."
         ),
         shortcut=(
-            "For a waiting time w in a window of length L, the probability of meeting is 1 - (L - w)^2/L^2. "
-            "Here it is 1 - (35/60)^2 = 1 - 1225/3600."
+            "For a waiting time w in a window of length L, the probability of meeting is 1 - (L - w)²/L². "
+            "Here it is 1 - (35/60)² = 1 - 1225/3600."
         ),
         trap=(
-            "Computing the complement as w^2/60^2 = 625/3600 and answering 49/144 — that is the answer to "
+            "Computing the complement as w²/60² = 625/3600 and answering 49/144 — that is the answer to "
             "a different question, where the waiting time is the part that fails."
         ),
     ),
@@ -761,8 +756,9 @@ ITEMS = [
         id="fl3-di-02", section="qa-mcq", qtype="mcq", topic="Data Interpretation",
         difficulty="Hard", passage=DI_TABLE,
         prompt=(
-            "Three servings of milk are already part of the daily plan. The smallest number of servings of "
-            "any one other item that then completes the full requirement of all three nutrients is"
+            "The mess has already fixed three servings of milk into the day. Counting only that, how few "
+            "servings of a single other item can finish the job — meeting all three requirements on its "
+            "own? The minimum is"
         ),
         options=["9", "15", "10", "31"],
         answer=0,
@@ -788,8 +784,8 @@ ITEMS = [
         id="fl3-di-03", section="qa-mcq", qtype="mcq", topic="Data Interpretation",
         difficulty="Medium", passage=DI_TABLE,
         prompt=(
-            "One serving of each of the five items is included in the plan. The nutrient with the lowest "
-            "percentage of its daily requirement satisfied is"
+            "Suppose the plan contains exactly one serving of every item and nothing else. Which "
+            "nutrient is then furthest from being met, as a share of its own daily requirement?"
         ),
         options=[
             "Calories, at 37.5%",
@@ -902,12 +898,12 @@ ITEMS = [
         qtype='mcq',
         topic='Geometry — Circles',
         difficulty='Hard',
-        prompt='An equilateral triangle of side 18 sqrt(3) cm is drawn. A circle is inscribed in it, then a second equilateral triangle is inscribed in that circle, then a circle in that triangle, and so on without end. The sum of the areas of all the circles drawn is',
-        options=['216 pi cm^2', '144 pi cm^2', '54 pi cm^2', '108 pi cm^2'],
+        prompt='An equilateral triangle of side 18 √3 cm is drawn. A circle is inscribed in it, then a second equilateral triangle is inscribed in that circle, then a circle in that triangle, and so on without end. The sum of the areas of all the circles drawn is',
+        options=['216 pi cm²', '144 pi cm²', '54 pi cm²', '108 pi cm²'],
         answer=3,
-        explanation="For an equilateral triangle of side s, the inradius is s sqrt(3)/6. With s = 18 sqrt(3) the first radius is 18 x 3/6 = 9 cm.\nEach new triangle is inscribed in a circle, and the next circle is inscribed in that triangle. Going from a triangle to the circle inside it halves the linear scale each time: the second triangle's side is half the first, so each successive radius is half the previous one.\nThe radii are 9, 9/2, 9/4, ... and the areas are 81 pi, 81 pi/4, 81 pi/16, ...\nThis is a geometric series with first term 81 pi and ratio 1/4: sum = 81 pi/(1 - 1/4) = 81 pi x 4/3 = 108 pi.\nAnswer: 108 pi cm^2.",
+        explanation="For an equilateral triangle of side s, the inradius is s √3/6. With s = 18 √3 the first radius is 18 x 3/6 = 9 cm.\nEach new triangle is inscribed in a circle, and the next circle is inscribed in that triangle. Going from a triangle to the circle inside it halves the linear scale each time: the second triangle's side is half the first, so each successive radius is half the previous one.\nThe radii are 9, 9/2, 9/4, ... and the areas are 81 pi, 81 pi/4, 81 pi/16, ...\nThis is a geometric series with first term 81 pi and ratio 1/4: sum = 81 pi/(1 - 1/4) = 81 pi x 4/3 = 108 pi.\nAnswer: 108 pi cm².",
         shortcut='Find the ratio between one circle and the next first — here 1/4 in area — then use a/(1 - r). Do not compute more than two terms.',
-        trap='Using the circumradius s sqrt(3)/3 = 18 cm for the first circle, which belongs to a triangle circumscribing that circle, not inscribed in it.',
+        trap='Using the circumradius s √3/3 = 18 cm for the first circle, which belongs to a triangle circumscribing that circle, not inscribed in it.',
     ),
     dict(
         id='fl3-mc-03',
@@ -918,8 +914,8 @@ ITEMS = [
         prompt='For any angle theta, cos theta [[cos theta, sin theta], [-sin theta, cos theta]] + sin theta [[sin theta, -cos theta], [cos theta, sin theta]] equals',
         options=['[[0, 1], [1, 0]]', '[[0, 1], [1, 1]]', '[[1, 1], [1, 0]]', '[[1, 0], [0, 1]]'],
         answer=3,
-        explanation='Multiply the first matrix by cos theta: [[cos^2, cos sin], [-sin cos, cos^2]].\nMultiply the second by sin theta: [[sin^2, -sin cos], [sin cos, sin^2]].\nAdd them entry by entry. Top left: cos^2 + sin^2 = 1. Top right: cos sin - sin cos = 0. Bottom left: -sin cos + sin cos = 0. Bottom right: cos^2 + sin^2 = 1.\nThe sum is the identity matrix.\nAnswer: [[1, 0], [0, 1]].',
-        shortcut='Add the two matrices symbolically first and collect cos^2 + sin^2 in each diagonal entry; the off-diagonal terms cancel in pairs.',
+        explanation='Multiply the first matrix by cos theta: [[cos², cos sin], [-sin cos, cos²]].\nMultiply the second by sin theta: [[sin², -sin cos], [sin cos, sin²]].\nAdd them entry by entry. Top left: cos² + sin² = 1. Top right: cos sin - sin cos = 0. Bottom left: -sin cos + sin cos = 0. Bottom right: cos² + sin² = 1.\nThe sum is the identity matrix.\nAnswer: [[1, 0], [0, 1]].',
+        shortcut='Add the two matrices symbolically first and collect cos² + sin² in each diagonal entry; the off-diagonal terms cancel in pairs.',
         trap='Treating the two bracketed matrices as a single matrix and scaling it by cos + sin, which gives a matrix whose entries are not the identity.',
     ),
     dict(
@@ -928,12 +924,12 @@ ITEMS = [
         qtype='mcq',
         topic='Number System — Powers',
         difficulty='Medium',
-        prompt='The rightmost non-zero digit of 30^2025 is',
+        prompt='The rightmost non-zero digit of 30²⁰²⁵ is',
         options=['1', '9', '3', '7'],
         answer=2,
-        explanation='30^2025 = (3 x 10)^2025 = 3^2025 x 10^2025.\nThe factor 10^2025 only appends zeros, so the rightmost non-zero digit is the last digit of 3^2025.\nThe last digit of powers of 3 cycles 3, 9, 7, 1 with period 4. Since 2025 = 4 x 506 + 1, the last digit is the first in the cycle, which is 3.\nAnswer: 3.',
+        explanation='30²⁰²⁵ = (3 x 10)²⁰²⁵ = 3²⁰²⁵ x 10²⁰²⁵.\nThe factor 10²⁰²⁵ only appends zeros, so the rightmost non-zero digit is the last digit of 3²⁰²⁵.\nThe last digit of powers of 3 cycles 3, 9, 7, 1 with period 4. Since 2025 = 4 x 506 + 1, the last digit is the first in the cycle, which is 3.\nAnswer: 3.',
         shortcut='Pull out every factor of 10 first. Zeros never affect the rightmost non-zero digit, so the question reduces to the units digit of a power of 3.',
-        trap='Looking for the last digit of 30^2025, which is 0, and reporting 0 — but the question asks for the rightmost digit that is not zero.',
+        trap='Looking for the last digit of 30²⁰²⁵, which is 0, and reporting 0 — but the question asks for the rightmost digit that is not zero.',
     ),
     dict(
         id='fl3-mc-05',
@@ -967,11 +963,11 @@ ITEMS = [
         qtype='mcq',
         topic='Matrices and Determinants',
         difficulty='Medium',
-        prompt='A, B and C are n by n matrices with det(A) = 2, det(B) = 3 and det(C) = 5. Then det(A^2 B C^-1) equals',
+        prompt='A, B and C are n by n matrices with det(A) = 2, det(B) = 3 and det(C) = 5. Then det(A² B C⁻¹) equals',
         options=['18/5', '24/5', '12/5', '6/5'],
         answer=2,
-        explanation='The determinant is multiplicative: det(A^2 B C^-1) = det(A)^2 x det(B) x det(C)^-1.\nThat is 2^2 x 3 / 5 = 4 x 3/5 = 12/5.\nAnswer: 12/5.',
-        shortcut='Push each exponent through: det(A^2) = det(A)^2 and det(C^-1) = 1/det(C).',
+        explanation='The determinant is multiplicative: det(A² B C⁻¹) = det(A)² x det(B) x det(C)⁻¹.\nThat is 2² x 3 / 5 = 4 x 3/5 = 12/5.\nAnswer: 12/5.',
+        shortcut='Push each exponent through: det(A²) = det(A)² and det(C⁻¹) = 1/det(C).',
         trap='Squaring only A and forgetting that C is inverted, giving 4 x 3 x 5 = 60 or 12/25.',
     ),
     dict(
@@ -980,11 +976,11 @@ ITEMS = [
         qtype='mcq',
         topic='Logarithms',
         difficulty='Hard',
-        prompt='Let a be a fixed real number greater than 1, and let S be the set of positive real numbers x satisfying a^(2 log base 2 of x) = 5 + 4 x^(log base 2 of a). Then',
+        prompt='Let a be a fixed real number greater than 1, and let S be the set of positive real numbers x satisfying a raised to (2 log base 2 of x) = 5 + 4 x raised to (log base 2 of a). Then',
         options=['S has exactly two elements', 'S is an infinite set', 'S is empty', 'S has exactly one element'],
         answer=3,
-        explanation='Write t = x^(log base 2 of a). Then a^(log base 2 of x) = x^(log base 2 of a) = t, because each expression is the other with base and exponent swapped — both equal a^(log2 x).\nSo a^(2 log2 x) = t^2, and the equation becomes t^2 = 5 + 4t, that is t^2 - 4t - 5 = 0, so (t - 5)(t + 1) = 0.\nSince t = x^(log2 a) and x > 0, t is positive, so t = -1 is rejected and t = 5.\nBecause a > 1, log2 a is positive, and x^(log2 a) = 5 has exactly one positive solution x = 5^(1/log2 a).\nAnswer: S has exactly one element.',
-        shortcut='Both sides are powers of the same quantity once you set t = x^(log2 a); the problem then collapses to an ordinary quadratic.',
+        explanation='Write t = x raised to (log base 2 of a). Then a raised to (log base 2 of x) = x raised to (log base 2 of a) = t, because each expression is the other with base and exponent swapped — both equal a raised to (log base 2 of x).\nSo a raised to (2 log base 2 of x) = t², and the equation becomes t² = 5 + 4t, that is t² - 4t - 5 = 0, so (t - 5)(t + 1) = 0.\nSince t = x raised to (log base 2 of a) and x > 0, t is positive, so t = -1 is rejected and t = 5.\nBecause a > 1, log2 a is positive, and x raised to (log base 2 of a) = 5 has exactly one positive solution x = 5 raised to (1/log base 2 of a).\nAnswer: S has exactly one element.',
+        shortcut='Both sides are powers of the same quantity once you set t = x raised to (log base 2 of a); the problem then collapses to an ordinary quadratic.',
         trap="Keeping both roots of the quadratic and answering 'exactly two elements'. The substitution forces t > 0, which kills the negative root.",
     ),
     dict(
@@ -996,8 +992,8 @@ ITEMS = [
         prompt='Vinod deposits Rs. 1,00,000 in a bank for 2 years at 12% per annum compounded half-yearly. The amount he receives at the end of 2 years is',
         options=['Rs. 1,24,864.00', 'Rs. 1,25,436.79', 'Rs. 1,26,247.70', 'Rs. 1,22,436.89'],
         answer=2,
-        explanation='Half-yearly compounding at 12% a year means 6% per half-year over 4 half-years.\nAmount = 100000 x (1.06)^4. Now (1.06)^2 = 1.1236, so (1.06)^4 = 1.1236^2 = 1.26247696.\nAmount = Rs. 1,26,247.70.\nAnswer: Rs. 1,26,247.70.',
-        shortcut='Square once instead of multiplying four times: (1 + r)^4 = ((1 + r)^2)^2.',
+        explanation='Half-yearly compounding at 12% a year means 6% per half-year over 4 half-years.\nAmount = 100000 x (1.06)⁴. Now (1.06)² = 1.1236, so (1.06)⁴ = 1.1236² = 1.26247696.\nAmount = Rs. 1,26,247.70.\nAnswer: Rs. 1,26,247.70.',
+        shortcut='Square once instead of multiplying four times: (1 + r)⁴ = ((1 + r)²)².',
         trap='Using 12% over 4 periods, or halving the number of periods to 2. Half-yearly compounding halves the rate and doubles the count.',
     ),
     dict(
@@ -1007,11 +1003,11 @@ ITEMS = [
         topic='Geometry — Triangles',
         difficulty='Medium',
         prompt='A right-angled triangle has legs of length a and b, hypotenuse c and area k. Then (a + b) equals',
-        options=['c^2/(4 sqrt(k))', 'sqrt(c^2 + 4k)', '4k/c', 'c + 2 sqrt(k)'],
+        options=['c²/(4 √k)', '√(c² + 4k)', '4k/c', 'c + 2 √k'],
         answer=1,
-        explanation='(a + b)^2 = a^2 + 2ab + b^2 = (a^2 + b^2) + 2ab.\nSince the triangle is right-angled, a^2 + b^2 = c^2, and since its area is k = ab/2, we have 2ab = 4k.\nSo (a + b)^2 = c^2 + 4k and a + b = sqrt(c^2 + 4k).\nAnswer: sqrt(c^2 + 4k).',
-        shortcut='Expand (a + b)^2 and replace a^2 + b^2 by c^2 and ab by 2k. Both substitutes come straight from the right angle and the area.',
-        trap='Choosing c + 2 sqrt(k), which is not the same expression: squaring it gives c^2 + 4k + 4c sqrt(k), an extra term.',
+        explanation='(a + b)² = a² + 2ab + b² = (a² + b²) + 2ab.\nSince the triangle is right-angled, a² + b² = c², and since its area is k = ab/2, we have 2ab = 4k.\nSo (a + b)² = c² + 4k and a + b = √(c² + 4k).\nAnswer: √(c² + 4k).',
+        shortcut='Expand (a + b)² and replace a² + b² by c² and ab by 2k. Both substitutes come straight from the right angle and the area.',
+        trap='Choosing c + 2 √k, which is not the same expression: squaring it gives c² + 4k + 4c √k, an extra term.',
     ),
     dict(
         id='fl3-mc-11',
@@ -1110,12 +1106,12 @@ ITEMS = [
         qtype='mcq',
         topic='Algebra — Nested Radicals',
         difficulty='Hard',
-        prompt='The value of log base 5 of (4 + sqrt(6 + sqrt(6 + sqrt(6 + ... to infinity)))) is',
+        prompt='The value of log base 5 of (4 + √(6 + √(6 + √(6 + ... to infinity)))) is',
         options=['1', 'log base 5 of 7', 'log base 5 of 12', '2'],
         answer=1,
-        explanation='Let x = sqrt(6 + sqrt(6 + ...)). Then the expression under the outer radical repeats itself, so x = sqrt(6 + x).\nSquaring: x^2 = 6 + x, so x^2 - x - 6 = 0 and (x - 3)(x + 2) = 0. As a square root x must be positive, so x = 3.\nThe required value is log base 5 of (4 + 3) = log base 5 of 7.\nAnswer: log base 5 of 7.',
+        explanation='Let x = √(6 + √(6 + ...)). Then the expression under the outer radical repeats itself, so x = √(6 + x).\nSquaring: x² = 6 + x, so x² - x - 6 = 0 and (x - 3)(x + 2) = 0. As a square root x must be positive, so x = 3.\nThe required value is log base 5 of (4 + 3) = log base 5 of 7.\nAnswer: log base 5 of 7.',
         shortcut='An infinite nested radical satisfies its own defining equation. Set it equal to x, square once, and solve the quadratic.',
-        trap='Setting x = sqrt(6) + x and concluding the expression diverges, or keeping the negative root -2 and computing log base 5 of 2.',
+        trap='Setting x = √6 + x and concluding the expression diverges, or keeping the negative root -2 and computing log base 5 of 2.',
     ),
     dict(
         id='fl3-mc-19',
@@ -1136,12 +1132,12 @@ ITEMS = [
         qtype='mcq',
         topic='Trigonometry',
         difficulty='Easy',
-        prompt='If sin theta + cosec theta = 2, then sin^50 theta + cosec^50 theta equals',
-        options=['2^50', '50', '2', '0'],
+        prompt='If sin theta + cosec theta = 2, then sin⁵⁰ theta + cosec⁵⁰ theta equals',
+        options=['2⁵⁰', '50', '2', '0'],
         answer=2,
-        explanation='Let s = sin theta, so cosec theta = 1/s and s + 1/s = 2. Multiplying by s gives s^2 - 2s + 1 = 0, so (s - 1)^2 = 0 and s = 1.\nThen sin^50 + cosec^50 = 1^50 + 1^50 = 2.\nAnswer: 2.',
+        explanation='Let s = sin theta, so cosec theta = 1/s and s + 1/s = 2. Multiplying by s gives s² - 2s + 1 = 0, so (s - 1)² = 0 and s = 1.\nThen sin⁵⁰ + cosec⁵⁰ = 1⁵⁰ + 1⁵⁰ = 2.\nAnswer: 2.',
         shortcut='For a positive quantity, u + 1/u is at least 2 with equality only when u = 1. So sin theta = 1 follows immediately.',
-        trap='Answering 2^50 by assuming sin theta = cosec theta = 2, which is impossible since sin theta cannot exceed 1.',
+        trap='Answering 2⁵⁰ by assuming sin theta = cosec theta = 2, which is impossible since sin theta cannot exceed 1.',
     ),
     dict(
         id='fl3-mc-21',
@@ -1160,26 +1156,27 @@ ITEMS = [
         id='fl3-mc-22',
         section='qa-mcq',
         qtype='mcq',
-        topic='Coordinate Geometry',
-        difficulty='Medium',
-        prompt='A straight line passes through the point M(4, -5) in such a way that the portion of the line between the axes is divided internally by M in the ratio 2 : 3. The equation of the line is',
-        options=['15x - 8y - 100 = 0', '8x + 15y + 100 = 0', '8x - 15y - 100 = 0', '15x + 8y + 100 = 0'],
+        topic='Coordinate Geometry — Lines',
+        difficulty='Hard',
+        prompt='A line cuts the positive axes at P and Q. The point (2, 3) lies on PQ and divides it internally in the ratio 1 : 2 measured from P. The equation of the line is',
+        options=['3x + y - 9 = 0', 'x + 3y - 9 = 0', '3x + y + 9 = 0', '3x - y - 9 = 0'],
         answer=0,
-        explanation='Let the line meet the axes at (a, 0) and (0, b). A point dividing the segment between them in the ratio 2 : 3 divides it from (a, 0) towards (0, b), so its coordinates are the weighted averages with weights 3 and 2.\nHence 4 = 3a/5 and -5 = 2b/5, giving a = 20/3 and b = -25/2.\nThe intercept form is x/a + y/b = 1, so 3x/20 - 2y/25 = 1. Multiplying by 100 gives 15x - 8y = 100.\nCheck with M: 15(4) - 8(-5) - 100 = 60 + 40 - 100 = 0.\nAnswer: 15x - 8y - 100 = 0.',
-        shortcut='Use the section formula with the intercepts as unknowns, then the intercept form of the line. Always substitute the given point back as a check.',
-        trap='Swapping the weights, which gives a = 10 and b = -12.5 and a line that misses M.',
+        explanation='Write P = (a, 0) and Q = (0, b) with a, b > 0. A point dividing PQ in the ratio 1 : 2 measured from P has coordinates (2a/3, b/3).\nSetting that equal to (2, 3) gives a = 3 and b = 9.\nThe intercept form is x/3 + y/9 = 1, which becomes 3x + y = 9 on multiplying by 9.\nCheck: 3(2) + 3 = 9.\nAnswer: 3x + y - 9 = 0.',
+        shortcut='Section formula on the intercepts, then the intercept form. Two equations, two intercepts, no line-equation algebra.',
+        trap='Using the ratio the wrong way round, which puts the weight 1 on a and sends the point to the wrong place. The ratio is measured from P, so the weight on a is the second number.',
     ),
+
     dict(
         id='fl3-mc-23',
         section='qa-mcq',
         qtype='mcq',
         topic='Number System — Divisibility',
         difficulty='Hard',
-        prompt='If B = 13^(2A) - 4^A, where A is a natural number, then B must be divisible by',
+        prompt='If B = 13 raised to (2A) - 4 raised to A, where A is a natural number, then B must be divisible by',
         options=['both 11 and 15', '11 only', 'neither 11 nor 15', '15 only'],
         answer=0,
-        explanation='Write B = 13^(2A) - 4^A = 169^A - 4^A, which is of the form u^A - v^A.\nFor any integer A, u^A - v^A is divisible by u - v, so B is divisible by 169 - 4 = 165.\nSince 165 = 3 x 5 x 11, B is divisible by 11 and by 3 and 5, hence by 15 as well.\nCheck with A = 1: B = 169 - 4 = 165, which is divisible by both 11 and 15.\nAnswer: both 11 and 15.',
-        shortcut='Recognise u^A - v^A and factor out u - v. The value at A = 1 is the factor you need.',
+        explanation='Write B = 13 raised to (2A) - 4 raised to A = 169 raised to A - 4 raised to A, which is of the form u raised to A - v raised to A.\nFor any integer A, u raised to A - v raised to A is divisible by u - v, so B is divisible by 169 - 4 = 165.\nSince 165 = 3 x 5 x 11, B is divisible by 11 and by 3 and 5, hence by 15 as well.\nCheck with A = 1: B = 169 - 4 = 165, which is divisible by both 11 and 15.\nAnswer: both 11 and 15.',
+        shortcut='Recognise u raised to A - v raised to A and factor out u - v. The value at A = 1 is the factor you need.',
         trap='Testing only A = 1 and then wondering which divisor is intended, when the factorisation shows that every A gives a multiple of 165.',
     ),
     dict(
@@ -1189,10 +1186,10 @@ ITEMS = [
         topic='Geometry — Triangles',
         difficulty='Hard',
         prompt='In triangle ABC, angle B is 90 degrees. The ratio of the lengths of AB, BC and the altitude from B to AC is p : q : r. Which relation holds?',
-        options=['1/r^2 = 1/p^2 + 1/q^2', 'None of these', '1/r^2 = 1/q^2 - 1/p^2', '1/r^2 = 1/p^2 - 1/q^2'],
+        options=['1/r² = 1/p² + 1/q²', 'None of these', '1/r² = 1/q² - 1/p²', '1/r² = 1/p² - 1/q²'],
         answer=0,
-        explanation='Let AB = p, BC = q. By Pythagoras, AC = sqrt(p^2 + q^2).\nThe area of the triangle computed two ways gives (1/2) p q = (1/2) x AC x r, so r = pq/sqrt(p^2 + q^2).\nThen 1/r^2 = (p^2 + q^2)/(p^2 q^2) = 1/p^2 + 1/q^2.\nAnswer: 1/r^2 = 1/p^2 + 1/q^2.',
-        shortcut='The altitude to the hypotenuse satisfies 1/(altitude)^2 = 1/(leg)^2 + 1/(leg)^2. Derive it once from the two area formulas and it is yours for good.',
+        explanation='Let AB = p, BC = q. By Pythagoras, AC = √(p² + q²).\nThe area of the triangle computed two ways gives (1/2) p q = (1/2) x AC x r, so r = pq/√(p² + q²).\nThen 1/r² = (p² + q²)/(p² q²) = 1/p² + 1/q².\nAnswer: 1/r² = 1/p² + 1/q².',
+        shortcut='The altitude to the hypotenuse satisfies 1/(altitude)² = 1/(leg)² + 1/(leg)². Derive it once from the two area formulas and it is yours for good.',
         trap='Picking a minus sign because the altitude is shorter than the legs — shorter lengths mean larger reciprocals, which is a plus, not a minus.',
     ),
     dict(
@@ -1204,9 +1201,9 @@ ITEMS = [
         prompt='Two people agree to meet at a cafe between 7 p.m. and 8 p.m. Whoever arrives first waits exactly 25 minutes and then leaves. Both arrival times are uniformly random within the hour. The probability that they meet is',
         options=['35/144', '49/144', '95/144', '25/144'],
         answer=2,
-        explanation='Plot arrival times on a 60 by 60 minute square, whose area is 3600.\nThey meet when the difference of their arrival times is at most 25 minutes, the band between the lines y = x + 25 and y = x - 25.\nThe two corner triangles that miss the band have legs of 60 - 25 = 35 minutes each, so their combined area is 35^2 = 1225.\nThe area of the band is 3600 - 1225 = 2375, and the probability is 2375/3600 = 95/144.\nAnswer: 95/144.',
-        shortcut='For a waiting time w in a window of length L, the probability of meeting is 1 - (L - w)^2/L^2. Here it is 1 - (35/60)^2 = 1 - 1225/3600.',
-        trap='Computing the complement as w^2/60^2 = 625/3600 and answering 49/144 — that is the answer to a different question, where the waiting time is the part that fails.',
+        explanation='Plot arrival times on a 60 by 60 minute square, whose area is 3600.\nThey meet when the difference of their arrival times is at most 25 minutes, the band between the lines y = x + 25 and y = x - 25.\nThe two corner triangles that miss the band have legs of 60 - 25 = 35 minutes each, so their combined area is 35² = 1225.\nThe area of the band is 3600 - 1225 = 2375, and the probability is 2375/3600 = 95/144.\nAnswer: 95/144.',
+        shortcut='For a waiting time w in a window of length L, the probability of meeting is 1 - (L - w)²/L². Here it is 1 - (35/60)² = 1 - 1225/3600.',
+        trap='Computing the complement as w²/60² = 625/3600 and answering 49/144 — that is the answer to a different question, where the waiting time is the part that fails.',
     ),
     dict(
         id='fl3-di-01',
@@ -1229,7 +1226,7 @@ ITEMS = [
         topic='Data Interpretation',
         difficulty='Hard',
         passage='A hostel mess plans a daily diet from five items. The table gives what one serving of each item supplies, and its cost.\n\n| Item | Cost per serving (Rs.) | Calories | Protein (g) | Iron (mg) |\n| Rice | 15 | 200 | 4 | 1.0 |\n| Dal | 20 | 180 | 9 | 2.5 |\n| Milk | 25 | 150 | 8 | 0.1 |\n| Spinach | 12 | 50 | 3 | 3.0 |\n| Almonds | 60 | 170 | 6 | 1.5 |\n\nThe daily requirement is 2000 calories, 50 g of protein and 15 mg of iron. Servings are whole numbers, so the number of servings of an item needed to reach a target in one nutrient is the target divided by the content and rounded up.',
-        prompt='Three servings of milk are already part of the daily plan. The smallest number of servings of any one other item that then completes the full requirement of all three nutrients is',
+        prompt='The mess has already fixed three servings of milk into the day. Counting only that, how few servings of a single other item can finish the job — meeting all three requirements on its own? The minimum is',
         options=['9', '10', '15', '31'],
         answer=0,
         explanation='Three servings of milk supply 450 calories, 24 g protein and 0.3 mg iron.\nStill needed: 2000 - 450 = 1550 calories, 50 - 24 = 26 g protein and 15 - 0.3 = 14.7 mg iron.\nRice: 1550/200 = 7.75 so 8, 26/4 = 6.5 so 7, 14.7/1 = 14.7 so 15 — needs 15 servings.\nDal: 1550/180 = 8.61 so 9, 26/9 = 2.89 so 3, 14.7/2.5 = 5.88 so 6 — needs 9.\nAlmonds: 1550/170 = 9.12 so 10, 26/6 = 4.33 so 5, 14.7/1.5 = 9.8 so 10 — needs 10.\nSpinach: 1550/50 = 31 exactly, 26/3 = 8.67 so 9, 14.7/3 = 4.9 so 5 — needs 31.\nThe smallest is Dal at 9 servings.\nAnswer: 9 servings, using Dal.',
@@ -1243,7 +1240,7 @@ ITEMS = [
         topic='Data Interpretation',
         difficulty='Medium',
         passage='A hostel mess plans a daily diet from five items. The table gives what one serving of each item supplies, and its cost.\n\n| Item | Cost per serving (Rs.) | Calories | Protein (g) | Iron (mg) |\n| Rice | 15 | 200 | 4 | 1.0 |\n| Dal | 20 | 180 | 9 | 2.5 |\n| Milk | 25 | 150 | 8 | 0.1 |\n| Spinach | 12 | 50 | 3 | 3.0 |\n| Almonds | 60 | 170 | 6 | 1.5 |\n\nThe daily requirement is 2000 calories, 50 g of protein and 15 mg of iron. Servings are whole numbers, so the number of servings of an item needed to reach a target in one nutrient is the target divided by the content and rounded up.',
-        prompt='One serving of each of the five items is included in the plan. The nutrient with the lowest percentage of its daily requirement satisfied is',
+        prompt='Suppose the plan contains exactly one serving of every item and nothing else. Which nutrient is then furthest from being met, as a share of its own daily requirement?',
         options=['Calories, at 37.5%', 'Calories, at 30%', 'Iron, at 54%', 'Protein, at 60%'],
         answer=0,
         explanation='Add each column across one serving of every item.\nCalories: 200 + 180 + 150 + 50 + 170 = 750, and 750/2000 = 37.5%.\nProtein: 4 + 9 + 8 + 3 + 6 = 30, and 30/50 = 60%.\nIron: 1.0 + 2.5 + 0.1 + 3.0 + 1.5 = 8.1, and 8.1/15 = 54%.\nThe lowest is calories at 37.5%.\nAnswer: Calories, at 37.5%.',

@@ -121,15 +121,19 @@ const overlayButton = (re) => {
   const cards = body().querySelectorAll('.mx-card');
   check('catalogue shows all papers', cards.length >= data.papers.length, `${cards.length} cards`);
 
-  // ---- open an Indore paper that starts with the MCQ section ----------- //
-  // Selected by the section line, not by card position. The shelf order is a
-  // product decision and changes; the runner test needs a paper whose FIRST
-  // section is MCQ, which is what the rest of this file drives.
-  const indoreCard = [...cards].find((c) => {
+  // ---- open an Indore paper --------------------------------------------- //
+  // Every Indore paper in the library now opens on QA (SA): that is how the
+  // real 2021 to 2026 papers are laid out, and the 2019 and 2020 papers are
+  // adapted onto the same locked order so the runner has one shape to drive.
+  // The test therefore starts on the short-answer section of a 90-question
+  // paper and switches to the 30-question MCQ section by tab, which exercises
+  // the section lock as well as the number pad.
+  const indoreCard = [...body().querySelectorAll('.mx-card')].find((c) => {
     const secs = text(c.querySelector('.mx-sections') || c);
-    return /Indore/.test(text(c)) && /^QA \(MCQ\)/.test(secs);
+    return /Indore/.test(text(c)) && /^QA \(SA\) 15 /.test(secs);
   });
-  check('Indore paper starting with MCQ present', !!indoreCard);
+  check('Indore paper with a 15-item SA section present', !!indoreCard,
+    [...cards].map((c) => text(c.querySelector('.mx-sections') || c)).slice(0, 4).join(' // '));
   const startPaper = indoreCard && buttonByText(indoreCard, /Start paper|Resume attempt/);
   click(startPaper);
   await wait(30);
@@ -147,27 +151,44 @@ const overlayButton = (re) => {
   await wait(60);
   const prompt = text(document.querySelector('.mx-prompt'));
   check('first question rendered', prompt.length > 10, prompt.slice(0, 50));
-  const opts = document.querySelectorAll('.mx-option input[type=radio]');
-  check('four MCQ options', opts.length === 4, String(opts.length));
-  check('palette lists section questions', document.querySelectorAll('.mx-palette-item').length === 30,
+  check('short-answer section shows a typed input', !!document.querySelector('.mx-sa-input'));
+  check('short-answer section shows no options', document.querySelectorAll('.mx-option input[type=radio]').length === 0,
+    String(document.querySelectorAll('.mx-option input[type=radio]').length));
+  check('palette lists section questions', document.querySelectorAll('.mx-palette-item').length === 15,
     String(document.querySelectorAll('.mx-palette-item').length));
   check('section timer running', /^\d\d:\d\d$/.test(text(document.querySelector('#mx-sec-timer'))), text(document.querySelector('#mx-sec-timer')));
   check('total timer running', /\d\d:\d\d/.test(text(document.querySelector('#mx-total-timer'))), text(document.querySelector('#mx-total-timer')));
 
-  // answer question 1, save, confirm the palette updates
-  opts[0].click();
+  // answer question 1 on the number pad, save, confirm the palette updates
+  const sa = document.querySelector('.mx-sa-input');
+  sa.value = '0';
+  sa.dispatchEvent(new window.Event('input', { bubbles: true }));
   await wait(5);
   const saveNext = buttonByText(document, /Save & next/);
   check('save & next present', !!saveNext);
   click(saveNext);
   await wait(30);
-  check('advanced to question 2', /Question 2 of 30/.test(text(document.querySelector('.mx-question-bar'))),
+  check('advanced to question 2', /Question 2 of 15/.test(text(document.querySelector('.mx-question-bar'))),
     text(document.querySelector('.mx-question-bar')));
   check('palette marks answered question', document.querySelectorAll('.mx-palette-item.answered').length === 1,
     String(document.querySelectorAll('.mx-palette-item.answered').length));
 
+  // ---- cross into the MCQ section -------------------------------------- //
+  // The first section is locked until the student moves on; the runner asks
+  // before the switch, and the MCQ section has to come up with four options.
+  const mockSectionTabs = [...document.querySelectorAll('.mx-section-tab')];
+  check('three section tabs', mockSectionTabs.length === 3, String(mockSectionTabs.length));
+  click(mockSectionTabs[1]);
+  await wait(20);
+  const gate = document.querySelector('.mx-overlay');
+  if (gate) { const go = buttonByText(gate, /Continue|Yes|Switch|Proceed/); if (go) { click(go); await wait(40); } }
+  const opts = document.querySelectorAll('.mx-option input[type=radio]');
+  check('four MCQ options', opts.length === 4, String(opts.length));
+  check('MCQ section palette holds 30 questions', document.querySelectorAll('.mx-palette-item').length === 30,
+    String(document.querySelectorAll('.mx-palette-item').length));
+
   // mark for review, confirm it toggles
-  document.querySelectorAll('.mx-option input[type=radio]')[1].click();
+  opts[1].click();
   click(buttonByText(document, /Mark for review/));
   await wait(30);
   check('palette marks review question',
@@ -182,7 +203,12 @@ const overlayButton = (re) => {
     document.querySelectorAll('.mx-palette-item.visited, .mx-palette-item.not-visited').length >= 28, clearedBar);
 
   // ---- run the whole paper: walk the palette, answer every question -------- //
-  const paper = data.papers.find((p) => p.id === 'indore-01');
+  // Whichever paper the runner actually opened, read back from the instruction
+  // screen by its title rather than by a hard-coded id: the shelf is a product
+  // decision and the id has already been retired once.
+  const opened = text(document.querySelector('#mock-dialog-title'));
+  const paper = (opened && data.papers.find((p) => p.title === opened))
+    || data.papers.find((p) => p.id === 'indore-py-2019');
   const allIds = paper.sections.flatMap((s) => s.questionIds);
   let touched = 0;
   for (const qid of allIds) {
@@ -266,10 +292,30 @@ const overlayButton = (re) => {
     click(reviewBtn);
     await wait(80);
     check('review screen shows a banner', !!document.querySelector('.mx-rev-banner'), text(body()).slice(0, 80));
-    check('review marks option states', document.querySelectorAll('.mx-rev-opt-badge').length > 0,
-      String(document.querySelectorAll('.mx-rev-opt-badge').length));
-    check('review palette rendered', document.querySelectorAll('.mx-rev-pal-btn').length > 0,
-      String(document.querySelectorAll('.mx-rev-pal-btn').length));
+    // Review opens on question 1, which is now a short answer: it shows the
+    // accepted answer instead of option badges.
+    const firstBanner = document.querySelector('.mx-rev-banner');
+    check('review of a short answer states the accepted answer',
+      /Correct:/.test(text(firstBanner)) && !document.querySelector('.mx-rev-options'),
+      text(firstBanner).slice(0, 90));
+    // The review palette is per section, ten to fifteen pills at a time, and the
+    // section is named by the badge above it.
+    const revPills = [...document.querySelectorAll('.mx-rev-pal-btn')];
+    check('review palette lists the current section', revPills.length === 15, String(revPills.length));
+    const revSectionBadge = document.querySelector('.mx-sec-badge');
+    check('review names the section being reviewed', /QA \(SA\)/.test(text(revSectionBadge)), text(revSectionBadge));
+
+    // Step across the section boundary to the MCQ block and check that the
+    // review marks options as right, wrong and not-chosen there.
+    for (let i = 0; i < 15; i++) {
+      const next = buttonByText(body(), /Next >/);
+      if (!next || next.disabled) break;
+      click(next);
+      await wait(8);
+    }
+    await wait(30);
+    const badgeCount = document.querySelectorAll('.mx-rev-opt-badge').length;
+    check('review marks option states in the MCQ section', badgeCount > 0, String(badgeCount));
   }
 
   // ---- topic drills (home card -> Topic-wise tab) ----------------------- //
