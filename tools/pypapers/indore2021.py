@@ -1116,13 +1116,13 @@ VARC_PJ = [
         id="ind21-va-58",
         topic="Para Jumbles",
         prompt=(
-            'A. In the past, companies with international aspirations simply familiarised themselves with any '
+            '1. In the past, companies with international aspirations simply familiarised themselves with any '
             'differences in the legal system or in the procedures used in the day-to-day business of import and '
             'export.\n'
-            'B. Modern trade, however, demands more from companies.\n'
-            'C. Today, the company seeking international success must also understand the people who live and work '
+            '2. Modern trade, however, demands more from companies.\n'
+            '3. Today, the company seeking international success must also understand the people who live and work '
             'in countries they deal with, how they think, behave and do business.\n'
-            'D. To succeed in today\'s global market place, it is essential to learn as much as possible about the '
+            '4. To succeed in today\'s global market place, it is essential to learn as much as possible about the '
             'conditions in overseas markets.'
         ),
         answerText="1234",
@@ -1143,12 +1143,12 @@ VARC_PJ = [
         id="ind21-va-59",
         topic="Para Jumbles",
         prompt=(
-            'A. It mentions a video on TikTok that questioned an influencer\'s possible views on the Israel-Palestine '
+            '1. It mentions a video on TikTok that questioned an influencer\'s possible views on the Israel-Palestine '
             'crisis.\n'
-            'B. Social media has given us the expectation that every video, every tweet needs to be irreproachable '
+            '2. Social media has given us the expectation that every video, every tweet needs to be irreproachable '
             'and encompass the lived experiences of the audience.\n'
-            'C. Should celebs always have a take, asks an article in a magazine.\n'
-            'D. "Do you guys even care about the issue or do you care about influencers caring about the issue?"'
+            '3. Should celebs always have a take, asks an article in a magazine.\n'
+            '4. "Do you guys even care about the issue or do you care about influencers caring about the issue?"'
         ),
         answerText="2314",
         options=[
@@ -1168,10 +1168,10 @@ VARC_PJ = [
         id="ind21-va-60",
         topic="Para Jumbles",
         prompt=(
-            'A. In a recent incident, villagers in a tea estate were shocked to find a leopard cub in a trench.\n'
-            'B. The cub was then taken to the area where she was discovered and reunited with her mother.\n'
-            'C. The 12,500 leopards in India stray into villages due to their shrinking habitat.\n'
-            'D. The wildlife vet examined and declared it to be uninjured but dehydrated.'
+            '1. In a recent incident, villagers in a tea estate were shocked to find a leopard cub in a trench.\n'
+            '2. The cub was then taken to the area where she was discovered and reunited with her mother.\n'
+            '3. The 12,500 leopards in India stray into villages due to their shrinking habitat.\n'
+            '4. The wildlife vet examined and declared it to be uninjured but dehydrated.'
         ),
         answerText="3124",
         options=[
@@ -1201,7 +1201,7 @@ PAPER = dict(
     ],
     counts={"qa-sa": 10, "qa-mcq": 20, "varc": 30},
     durationMin=90,
-    durations={"qa-sa": 45, "qa-mcq": 45, "varc": 45},
+    durations={"qa-sa": 30, "qa-mcq": 30, "varc": 30},
     blueprint={
         "qa-sa": ["Number System", "Sequences & Series", "Permutation & Combination", "Time & Work",
                   "Averages", "Coordinate Geometry", "Functions", "Sets"],

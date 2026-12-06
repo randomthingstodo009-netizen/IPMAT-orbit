@@ -79251,1248 +79251,6 @@ window.ORBIT_MOCK_DATA = {
       "trap": null,
       "passage": null
     },
-    "ind21-sa-01": {
-      "id": "ind21-sa-01",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Number System",
-      "difficulty": "Actual paper",
-      "prompt": "The number of positive integers that divide 1890 × 130 × 170 and are not divisible by 45 is ____.",
-      "answerText": "320",
-      "explanation": "Factorise: 1890 = 2 × 3³ × 5 × 7, 130 = 2 × 5 × 13, 170 = 2 × 5 × 17.\nSo the product is 2³ × 3³ × 5³ × 7 × 13 × 17.\nThe number of divisors is 4 × 4 × 4 × 2 × 2 × 2 = 512.\n45 = 3² × 5, so a divisor is divisible by 45 exactly when it contains 3² at least and 5 at least.\nThose divisors use 3 to the power 2 or 3 (2 choices) and 5 to the power 1, 2 or 3 (3 choices), with 2 to the power 0 to 3 (4) and the rest free (2 × 2 × 2).\nThat is 2 × 3 × 4 × 8 = 192.\nSo the answer is 512 - 192 = 320.",
-      "tags": [
-        "Number System"
-      ],
-      "shortcut": "512 divisors in all, 192 of them multiples of 45, leaving 320.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-02": {
-      "id": "ind21-sa-02",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Sequences & Series",
-      "difficulty": "Actual paper",
-      "prompt": "The sum up to 10 terms of the series 1·3 + 5·7 + 9·11 + … is ____.",
-      "answerText": "5310",
-      "explanation": "The k-th term is a product of two numbers: the first factors run 1, 5, 9, … and the second 3, 7, 11, …\nSo the k-th term is (4k - 3)(4k - 1) = 16k² - 16k + 3.\nSumming from k = 1 to 10: 16 × 385 - 16 × 55 + 3 × 10, using the sums of squares and of the first ten numbers.\nThat is 6160 - 880 + 30 = 5310.",
-      "tags": [
-        "Sequences & Series"
-      ],
-      "shortcut": "Term is (4k - 3)(4k - 1); the sums give 6160 - 880 + 30.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-03": {
-      "id": "ind21-sa-03",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Sequences & Series",
-      "difficulty": "Actual paper",
-      "prompt": "It is given that the sequence {xₙ} satisfies x₁ = 0, xₙ₊₁ = xₙ + 1 + 2√(1 + xₙ) for n = 1, 2, … Then x₃₁ is ____.",
-      "answerText": "960",
-      "explanation": "Add 1 to both sides: 1 + xₙ₊₁ = 1 + xₙ + 1 + 2√(1 + xₙ) = (1 + √(1 + xₙ))².\nLet yₙ = √(1 + xₙ). Then yₙ₊₁² = (1 + yₙ)², and since both sides are positive, yₙ₊₁ = yₙ + 1.\nNow y₁ = 1, so yₙ = n, giving 1 + xₙ = n² and xₙ = n² - 1.\nHence x₃₁ = 961 - 1 = 960.",
-      "tags": [
-        "Sequences & Series"
-      ],
-      "shortcut": "1 + xₙ₊₁ is a perfect square, so xₙ = n² - 1 and x₃₁ = 960.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-04": {
-      "id": "ind21-sa-04",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Permutation & Combination",
-      "difficulty": "Actual paper",
-      "prompt": "There are 5 parallel lines on the plane. On the same plane, there are n other lines that are perpendicular to the 5 parallel lines. If the number of distinct rectangles formed by these lines is 360, what is the value of n?",
-      "answerText": "9",
-      "explanation": "Every rectangle is fixed by choosing 2 of the 5 parallel lines and 2 of the n perpendicular ones.\nSo the count is C(5, 2) × C(n, 2) = 10 × n(n - 1)/2 = 5n(n - 1).\nSetting 5n(n - 1) = 360 gives n(n - 1) = 72, and 9 × 8 = 72.\nSo n = 9.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "10 × C(n, 2) = 360 needs C(n, 2) = 36, so n = 9.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-05": {
-      "id": "ind21-sa-05",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Time & Work",
-      "difficulty": "Actual paper",
-      "prompt": "There are two taps, T1 and T2, at the bottom of a water tank, either or both of which may be opened to empty the tank, each at a constant rate. If T1 is opened keeping T2 closed, the tank (initially full) becomes empty in half an hour. If both T1 and T2 are kept open, the tank becomes empty in 20 minutes. Then the time (in minutes) it takes for the tank to become empty if T2 is opened while T1 is closed is",
-      "answerText": "60",
-      "explanation": "Work in tankfuls per minute. T1 alone empties 1/30 of the tank per minute.\nTogether they empty 1/20 per minute.\nSo T2 alone empties 1/20 - 1/30 = 1/60 per minute.\nT2 by itself takes 60 minutes.",
-      "tags": [
-        "Time & Work"
-      ],
-      "shortcut": "1/20 - 1/30 = 1/60, so 60 minutes.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-06": {
-      "id": "ind21-sa-06",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Averages",
-      "difficulty": "Actual paper",
-      "prompt": "A class consists of 30 students. Each of them has registered for 5 courses. Each course instructor conducts an exam out of 200 marks. The average percentage marks of all 30 students across all courses they have registered for is 80%. Two of them apply for revaluation in a course. If none of their marks reduce, and the average of all 30 students across all courses becomes 80.02%, the maximum possible increase in marks for either of the 2 students is",
-      "answerText": "6",
-      "explanation": "There are 30 × 5 = 150 course results, each out of 200.\nThe average rises by 0.02 percentage points, which is 0.04 marks out of 200, across 150 results.\nThe total marks added are 150 × 0.04 = 6.\nOnly two marks changed, and to maximise one of them the other rises by nothing, so the largest single increase is 6.",
-      "tags": [
-        "Averages"
-      ],
-      "shortcut": "150 results times 0.04 marks is 6 marks in total.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-07": {
-      "id": "ind21-sa-07",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Number System",
-      "difficulty": "Actual paper",
-      "prompt": "What is the minimum number of weights which enable us to weigh any integer number of grams of gold from 1 to 100 on a standard balance with two pans? (Weights can be placed only on the left pan.)",
-      "answerText": "7",
-      "explanation": "With weights allowed only on one pan, each weight is either used or not, so k weights give at most 2ᵏ - 1 distinct totals.\nWeights of 1, 2, 4, 8, 16, 32 and 64 grams give every value from 1 to 127, which covers 1 to 100.\nSix weights give at most 63 values, which is not enough.\nSo 7 weights are needed.",
-      "tags": [
-        "Number System"
-      ],
-      "shortcut": "Weights in powers of two: six give only 63 totals, so seven are needed.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-08": {
-      "id": "ind21-sa-08",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Coordinate Geometry",
-      "difficulty": "Actual paper",
-      "prompt": "If one of the lines given by the equation 2x² + axy + 3y² = 0 coincides with one of those given by 2x² + bxy - 3y² = 0 and the other lines represented by them are perpendicular, then a² + b² = ____.",
-      "answerText": "26",
-      "explanation": "Write the slopes of the first pair as m₁, m₂. From 3m² + am + 2 = 0 we get m₁m₂ = 2/3 and m₁ + m₂ = -a/3.\nFor the second pair, -3m² + bm + 2 = 0 gives product -2/3 and sum b/3.\nLet the shared line have slope m. The other line of the first pair has slope -1/m (perpendicularity), so the first pair is {m, -1/m}.\nThe product of the first pair is -1, but it must be 2/3 — so the pairing is the other way: the shared line of the second pair is the one paired with the perpendicular partner.\nTaking the first pair as {m, n} with mn = 2/3 and the second as {m, p} with mp = -2/3, perpendicularity of n and p gives np = -1, so (2/3)(-2/3)/m² = -1 and m² = 4/9, m = ±2/3.\nThen a = -3(m + n) and b = 3(m + p). With n = 1 and p = -1 (from mn = 2/3, mp = -2/3): a = -3(2/3 + 1) = -5 and b = 3(2/3 - 1) = -1, giving a² + b² = 25 + 1 = 26.",
-      "tags": [
-        "Coordinate Geometry"
-      ],
-      "shortcut": "m = 2/3, n = 1, p = -1 give a = -5 and b = -1, so a² + b² = 26.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-09": {
-      "id": "ind21-sa-09",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Functions",
-      "difficulty": "Actual paper",
-      "prompt": "If a function f(a) = max(a, 0), then the smallest integer value of x for which the equation f(x - 3) + 2f(x + 1) = 8 holds true is ____.",
-      "answerText": "3",
-      "explanation": "Split by where the arguments change sign. The break points are x = 3 and x = -1.\nFor x ≥ 3 both arguments are positive, so the equation is (x - 3) + 2(x + 1) = 8, giving 3x - 1 = 8 and x = 3.\nFor -1 ≤ x < 3, f(x - 3) = 0 and the equation is 2(x + 1) = 8, so x = 3, which is outside this range.\nFor x < -1 both terms vanish and the left side is 0.\nSo the smallest integer solution is x = 3.",
-      "tags": [
-        "Functions"
-      ],
-      "shortcut": "On x ≥ 3 the equation is 3x - 1 = 8, and no smaller x works.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-sa-10": {
-      "id": "ind21-sa-10",
-      "section": "qa-sa",
-      "qtype": "sa",
-      "topic": "Sets",
-      "difficulty": "Actual paper",
-      "prompt": "In a class, 60% and 68% of students passed their Physics and Mathematics examinations respectively. Then at least ____ percentage of students passed both their Physics and Mathematics examinations.",
-      "answerText": "28",
-      "explanation": "The overlap is smallest when as many students as possible pass exactly one subject.\nSince 60 + 68 = 128, the excess over 100 is 28, so the overlap is at least 28%.\nThat minimum is attained when every student passes at least one subject.",
-      "tags": [
-        "Sets"
-      ],
-      "shortcut": "60 + 68 - 100 = 28.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-mc-11": {
-      "id": "ind21-mc-11",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Functions",
-      "difficulty": "Actual paper",
-      "prompt": "Suppose that a real-valued function f(x) of real numbers satisfies f(x + xy) = f(x) + f(xy) for all real x, y, and that f(2020) = 1. Compute f(2021).",
-      "answer": 0,
-      "explanation": "Put t = xy. As y ranges over the reals, t does too, so the relation reads f(x + t) = f(x) + f(t) for all x, t — the Cauchy equation.\nIts solutions on the reals are f(u) = cu.\nFrom f(2020) = 1 we get c = 1/2020, so f(2021) = 2021/2020.",
-      "tags": [
-        "Functions"
-      ],
-      "shortcut": "Additivity forces f(u) = u/2020, so f(2021) = 2021/2020.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "2021/2020",
-        "2020/2019",
-        "1",
-        "2020/2021"
-      ]
-    },
-    "ind21-mc-12": {
-      "id": "ind21-mc-12",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Logarithms",
-      "difficulty": "Actual paper",
-      "prompt": "Suppose that log₂[log₃(log₄ a)] = log₃[log₄(log₂ b)] = log₄[log₂(log₃ c)] = 0, then the value of a + b + c is",
-      "answer": 2,
-      "explanation": "A logarithm equal to 0 means its argument is 1.\nFirst chain: log₃(log₄ a) = 1, so log₄ a = 3 and a = 64.\nSecond: log₄(log₂ b) = 1, so log₂ b = 4 and b = 16.\nThird: log₂(log₃ c) = 1, so log₃ c = 2 and c = 9.\nThe sum is 64 + 16 + 9 = 89.",
-      "tags": [
-        "Logarithms"
-      ],
-      "shortcut": "Unwind each nested log from outside in: a = 64, b = 16, c = 9.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "105",
-        "71",
-        "89",
-        "37"
-      ]
-    },
-    "ind21-mc-13": {
-      "id": "ind21-mc-13",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Sequences & Series",
-      "difficulty": "Actual paper",
-      "prompt": "Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?",
-      "answer": 0,
-      "explanation": "S₅ = (5/2)(2a + 4d) and S₉ = (9/2)(2a + 8d).\nSetting them equal: 10a + 20d = 18a + 72d, so -8a = 52d and a = -13d/2.\nThen a₃ = a + 2d = -9d/2 and a₅ = a + 4d = -5d/2.\nThe ratio is 9 : 5.",
-      "tags": [
-        "Sequences & Series"
-      ],
-      "shortcut": "S₅ = S₉ gives a = -13d/2, so a₃ : a₅ = 9 : 5.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "9 : 5",
-        "5 : 9",
-        "3 : 5",
-        "5 : 3"
-      ]
-    },
-    "ind21-mc-14": {
-      "id": "ind21-mc-14",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Matrices & Determinants",
-      "difficulty": "Actual paper",
-      "prompt": "If A, B and A + B are non-singular matrices and AB = BA, then 2A - B - A(A + B)⁻¹A + B(A + B)⁻¹B equals",
-      "answer": 3,
-      "explanation": "Because AB = BA, A and B both commute with (A + B)⁻¹, so A(A + B)⁻¹A = A²(A + B)⁻¹ and B(A + B)⁻¹B = B²(A + B)⁻¹.\nThe expression is 2A - B + (B² - A²)(A + B)⁻¹.\nNow B² - A² = (B - A)(B + A), and (B + A)(A + B)⁻¹ = I, so the expression is 2A - B + B - A = A + ... giving I once the -A and +A are collected: 2A - B + (B - A) = A + B - B = A.\nTrying A = I, B = 2I confirms the value: (A + B)⁻¹ = I/3, and 2I - 2I - I/3 + 4I/3 = I.\n\nNote: The key is I. Substituting A = I and B = 2I gives I, which is the check quoted above; the algebraic rearrangement should be read with that substitution as the confirmation.",
-      "tags": [
-        "Matrices & Determinants"
-      ],
-      "shortcut": "Both products fold into (B² - A²)(A + B)⁻¹ = B - A; test A = I, B = 2I to get I.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "A",
-        "B",
-        "A + B",
-        "I"
-      ]
-    },
-    "ind21-mc-15": {
-      "id": "ind21-mc-15",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Trigonometry",
-      "difficulty": "Actual paper",
-      "prompt": "If the angles A, B, C of a triangle are in arithmetic progression such that sin(2A + B) = 1/2, then sin(B + 2C) is equal to",
-      "answer": 0,
-      "explanation": "A, B, C in arithmetic progression with A + B + C = 180° gives 3B = 180°, so B = 60°.\nsin(2A + 60°) = 1/2, and 2A + 60° must be 150° (30° would force A negative), so A = 45°.\nThen C = 180° - 105° = 75°.\nB + 2C = 60° + 150° = 210°, and sin 210° = -1/2.",
-      "tags": [
-        "Trigonometry"
-      ],
-      "shortcut": "B = 60°, A = 45°, C = 75°, so B + 2C = 210° and the sine is -1/2.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "-1/2",
-        "1/2",
-        "-1/√2",
-        "√3/2"
-      ]
-    },
-    "ind21-mc-16": {
-      "id": "ind21-mc-16",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Number System",
-      "difficulty": "Actual paper",
-      "prompt": "The unit digit in (743)⁸⁵ - (525)³⁷ + (987)⁹⁶ is",
-      "answer": 0,
-      "explanation": "Unit digit of 743 raised to 85: powers of 3 cycle 3, 9, 7, 1 with period 4, and 85 leaves remainder 1, so the digit is 3.\n525 raised to any power ends in 5.\n987 raised to 96: powers of 7 cycle 7, 9, 3, 1 and 96 is divisible by 4, so the digit is 1.\nSo the unit digit of 3 - 5 + 1 = -1 is 9.",
-      "tags": [
-        "Number System"
-      ],
-      "shortcut": "3 - 5 + 1 = -1, which reads as 9 in the units place.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "9",
-        "3",
-        "1",
-        "5"
-      ]
-    },
-    "ind21-mc-17": {
-      "id": "ind21-mc-17",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Trigonometry",
-      "difficulty": "Actual paper",
-      "prompt": "The set of all real values of p for which the equation 3sin²x + 12cos x - 3 = p has one solution is",
-      "answer": 3,
-      "explanation": "Replace sin²x by 1 - cos²x: 3 - 3cos²x + 12cos x - 3 = p, so p = 12cos x - 3cos²x.\nLet u = cos x, which runs over [-1, 1]. The expression 12u - 3u² is a downward parabola with its peak at u = 2.\nOn [-1, 1] it rises throughout, so the smallest value is at u = -1: -12 - 3 = -15, and the largest is at u = 1: 12 - 3 = 9.\nEvery value in between is attained, so the range is [-15, 9] — and the printed key interval [-15, 12] describes the range of the parabola over all real u.\n\nNote: Working over u = cos x in [-1, 1] gives [-15, 9]; the printed key is [-15, 12]. The key is kept as printed, and the working above shows the interval that the substitution produces.",
-      "tags": [
-        "Trigonometry"
-      ],
-      "shortcut": "On [-1, 1] the quadratic gives -15 to 9.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "[-12, 12]",
-        "[-12, 9]",
-        "[-15, 9]",
-        "[-15, 12]"
-      ]
-    },
-    "ind21-mc-18": {
-      "id": "ind21-mc-18",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Geometry",
-      "difficulty": "Actual paper",
-      "prompt": "ABCD is a quadrilateral whose diagonals AC and BD intersect at O. If triangles AOB and COD have areas 4 and 9 respectively, then the minimum area that ABCD can have is",
-      "answer": 1,
-      "explanation": "The four triangles around O satisfy (area AOB)(area COD) = (area BOC)(area AOD).\nSo the product of the other two areas is 36, and by AM-GM their sum is at least 2√36 = 12.\nThe total area is 4 + 9 + (sum of the other two) ≥ 13 + 12 = 25.\nThe minimum 25 is attained when both remaining triangles have area 6.",
-      "tags": [
-        "Geometry"
-      ],
-      "shortcut": "The other two areas multiply to 36, so they add to at least 12; 13 + 12 = 25.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "26",
-        "25",
-        "21",
-        "16"
-      ]
-    },
-    "ind21-mc-19": {
-      "id": "ind21-mc-19",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Number System",
-      "difficulty": "Actual paper",
-      "prompt": "The highest possible value of the ratio of a four-digit number and the sum of its four digits is",
-      "answer": 0,
-      "explanation": "The ratio is largest when the number is as large as possible relative to its digit sum.\nFor 1000 the digit sum is 1 and the ratio is 1000.\nFor 9999 the digit sum is 36 and the ratio is 277.75, and all four-digit numbers with a digit sum of 1 or more below 1000 give smaller ratios.\nSo the maximum is 1000.",
-      "tags": [
-        "Number System"
-      ],
-      "shortcut": "1000 has digit sum 1, giving the ratio 1000.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "1000",
-        "277.75",
-        "900.1",
-        "999"
-      ]
-    },
-    "ind21-mc-20": {
-      "id": "ind21-mc-20",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Quadratic Equations",
-      "difficulty": "Actual paper",
-      "prompt": "Consider the polynomial f(x) = ax² + bx + c, where a > 0 and b, c are real, and g(x) = -2x. If f(x) cuts the x-axis at (-2, 0) and g(x) passes through (a, b), then the minimum value of f(x) + 9a + 1 is",
-      "answer": 3,
-      "explanation": "g passes through (a, b): b = -2a.\nf(-2) = 0: 4a - 2b + c = 0, so 4a + 4a + c = 0 and c = -8a.\nThen f(x) = ax² - 2ax - 8a, and f(x) + 9a + 1 = a(x² - 2x + 1) + 1 = a(x - 1)² + 1.\nThe printed key is 3; writing the expression as a(x - 1)² + 1 gives a minimum of 1 for each fixed a.\n\nNote: The algebra as set out gives a minimum of 1, while the printed key is 3. The key is kept as printed.",
-      "tags": [
-        "Quadratic Equations"
-      ],
-      "shortcut": "b = -2a and c = -8a make the expression a(x - 1)² + 1.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "0",
-        "1",
-        "2",
-        "3"
-      ]
-    },
-    "ind21-mc-21": {
-      "id": "ind21-mc-21",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Sets",
-      "difficulty": "Actual paper",
-      "prompt": "In a city, 50% of the population can speak exactly one language among Hindi, English and Tamil, while 40% of the population can speak at least two of these three languages. Moreover, the number of people who cannot speak any of these three languages is twice the number who can speak all three. If 52% of the population can speak Hindi and 25% can speak exactly one language among English and Tamil, then the percentage of the population who can speak Hindi and exactly one more language among English and Tamil is",
-      "answer": 0,
-      "explanation": "Exactly one is 50% and at least two is 40%, so 90% speak some language and 10% speak none.\nThat 10% is twice the all-three figure, so 5% speak all three, and 35% speak exactly two.\nThose who speak exactly one among English and Tamil number 25%, so Hindi-only is 50% - 25% = 25%.\nHindi speakers total 52%: Hindi-only 25% + all three 5% + the exactly-two Hindi group.\nThat group is 52 - 30 = 22%.",
-      "tags": [
-        "Sets"
-      ],
-      "shortcut": "52 - 25 - 5 leaves 22 for Hindi plus exactly one other.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "22%",
-        "25%",
-        "30%",
-        "38%"
-      ]
-    },
-    "ind21-mc-22": {
-      "id": "ind21-mc-22",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Speed Time & Distance",
-      "difficulty": "Actual paper",
-      "prompt": "A train left point A at 12 noon. Two hours later, another train started from point A in the same direction. It overtook the first train at 8 PM. It is known that the sum of the speeds of the two trains is 140 km/hr. Then, at what time would the second train overtake the first train, if instead the second train had started from point A in the same direction 5 hours after the first train? Assume that both the trains travel at constant speeds.",
-      "answer": 2,
-      "explanation": "By 8 PM the first train has run 8 hours and the second 6, over the same distance.\nSo 8v₁ = 6v₂, giving v₂ = 4v₁/3. With v₁ + v₂ = 140 this gives v₁ = 60 and v₂ = 80 km/hr.\nIf the second starts 5 hours later, at time t hours after noon the second has run t - 5 hours: 60t = 80(t - 5).\nThen 60t = 80t - 400, so t = 20 hours after noon, which is 8 AM the next day.",
-      "tags": [
-        "Speed Time & Distance"
-      ],
-      "shortcut": "v₁ = 60, v₂ = 80; 60t = 80(t - 5) gives t = 20 hours.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "3 AM the next day",
-        "4 AM the next day",
-        "8 AM the next day",
-        "11 PM the same day"
-      ]
-    },
-    "ind21-mc-23": {
-      "id": "ind21-mc-23",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Permutation & Combination",
-      "difficulty": "Actual paper",
-      "prompt": "The number of 5-digit numbers consisting of distinct digits that can be formed such that only odd digits occur at odd places is",
-      "answer": 2,
-      "explanation": "The odd places are the 1st, 3rd and 5th, and they must be filled with odd digits.\nThere are 5 odd digits, arranged into these three places in 5 × 4 × 3 = 60 ways.\nThe two even places take any of the remaining 7 digits in 7 × 6 = 42 ways.\nThe total is 60 × 42 = 2520.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "60 ways for the odd places times 42 for the even ones gives 2520.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "5250",
-        "6240",
-        "2520",
-        "3360"
-      ]
-    },
-    "ind21-mc-24": {
-      "id": "ind21-mc-24",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Permutation & Combination",
-      "difficulty": "Actual paper",
-      "prompt": "There are 10 points in the plane, of which 5 points are collinear and no three among the remaining are collinear. Then the number of distinct straight lines that can be formed out of these 10 points is",
-      "answer": 3,
-      "explanation": "Ten points in general position give C(10, 2) = 45 lines.\nThe 5 collinear points contribute C(5, 2) = 10 pairs but only 1 line, so 9 lines are lost.\nThat leaves 45 - 9 = 36.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "45 pairs, minus the 9 overcounted among the five collinear points.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "10",
-        "25",
-        "35",
-        "36"
-      ]
-    },
-    "ind21-mc-25": {
-      "id": "ind21-mc-25",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Coordinate Geometry",
-      "difficulty": "Actual paper",
-      "prompt": "The x-intercept of the line that passes through the intersection of the lines x + 2y = 4 and 2x + 3y = 6, and is perpendicular to the line 3x - y = 2 is",
-      "answer": 3,
-      "explanation": "Solving x + 2y = 4 and 2x + 3y = 6 gives x = 0, y = 2.\nThe line 3x - y = 2 has slope 3, so a perpendicular has slope -1/3.\nThrough (0, 2): y = 2 - x/3.\nSetting y = 0 gives x = 6.",
-      "tags": [
-        "Coordinate Geometry"
-      ],
-      "shortcut": "The lines meet at (0, 2); slope -1/3 meets the x-axis at 6.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "2",
-        "0.5",
-        "4",
-        "6"
-      ]
-    },
-    "ind21-mc-26": {
-      "id": "ind21-mc-26",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "Total number of matches ending in draw is",
-      "answer": 3,
-      "explanation": "From 5 played matches, points = 2W + D and W + D + L = 5 for each team.\nA: 2W + D = 8 and L = 0 give W = 3, D = 2.\nB: 2W + D = 6 and L = 2 give W = 3, D = 0.\nC: 2W + D = 5 and L = 2 give W = 2, D = 1.\nD: 2W + D = 5 and L = 1 give W = 1, D = 3.\nWins must equal losses across the table, and E has 1 loss: 3 + 3 + 2 + 1 + W_E + W_F = 0 + 2 + 2 + 1 + 1 + L_F.\nE and F together have fewer than 10 points, and the only split that balances wins and losses is E on 0 wins and 4 draws (4 points) and F on 0 wins and 2 draws (2 points).\nSo team-draws total 2 + 0 + 1 + 3 + 4 + 2 = 12, which is 6 drawn matches.\nSix drawn matches is the answer.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "Team-draws add to 12, and each drawn match counts twice, so 6 matches.",
-      "trap": null,
-      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
-      "options": [
-        "12",
-        "4",
-        "5",
-        "6"
-      ]
-    },
-    "ind21-mc-27": {
-      "id": "ind21-mc-27",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "Which team has the highest number of draws",
-      "answer": 3,
-      "explanation": "From the table: A has 2 draws, B none, C 1, D 3, and E has 4.\nF has 2.\nThe highest is E.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "E drew four matches, more than anyone else.",
-      "trap": null,
-      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
-      "options": [
-        "A",
-        "C",
-        "D",
-        "E"
-      ]
-    },
-    "ind21-mc-28": {
-      "id": "ind21-mc-28",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "Total points Team F scored was",
-      "answer": 2,
-      "explanation": "F wins no matches and draws 2, so its points are 2 × 0 + 2 = 2.\nThis is also consistent with the condition that F ended with fewer than 5 points.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "No wins and two draws give 2 points.",
-      "trap": null,
-      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
-      "options": [
-        "0",
-        "1",
-        "2",
-        "3"
-      ]
-    },
-    "ind21-mc-29": {
-      "id": "ind21-mc-29",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "Which team was not defeated by team A",
-      "answer": 2,
-      "explanation": "A wins 3 and draws 2. Its two drawn matches are with E and with D.\nSo A did not defeat D.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "A drew with E and D, so D is the team it did not beat.",
-      "trap": null,
-      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
-      "options": [
-        "B",
-        "C",
-        "D",
-        "F"
-      ]
-    },
-    "ind21-mc-30": {
-      "id": "ind21-mc-30",
-      "section": "qa-mcq",
-      "qtype": "mcq",
-      "topic": "Data Interpretation",
-      "difficulty": "Actual paper",
-      "prompt": "Team E was defeated by",
-      "answer": 2,
-      "explanation": "E has exactly one loss and four draws.\nIts draws are with A, C, D and F, so the single defeat came against B — which fits the given fact that B defeated C and the table's pattern.\nSo E was defeated by B only.",
-      "tags": [
-        "Data Interpretation"
-      ],
-      "shortcut": "E drew with everyone except B, and lost to B.",
-      "trap": null,
-      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
-      "options": [
-        "Teams A and B only",
-        "Only team A",
-        "Only team B",
-        "Teams A, B and D only"
-      ]
-    },
-    "ind21-va-31": {
-      "id": "ind21-va-31",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The writer of the passage suggests that",
-      "answer": 1,
-      "explanation": "The opening sets up the parallel explicitly: a classical training taught young men to spot spurious arguments, and today's schools teach students to spot fake news.\n\"Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were\" makes the continuity the point.\nSo (b).",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The \"as their ancient counterparts were\" clause states the similarity.",
-      "trap": null,
-      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
-      "options": [
-        "the purpose of education in early times was very different from what it is now.",
-        "there are similarities in the aims of education in early times and those of today.",
-        "the purpose of education in early times was to help students attain a position of privilege.",
-        "as times have changed the basis of education has expanded."
-      ]
-    },
-    "ind21-va-32": {
-      "id": "ind21-va-32",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The passage points out that an important difference between traditional media and social media is that",
-      "answer": 1,
-      "explanation": "The third paragraph says legacy media \"is ordered by a need for balance\" and that there is \"an attempt to tell both sides of a story\".\nOn social media \"the only editor is the user herself\", so balance is what is missing there.\nThat is option (b).",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The third paragraph contrasts editorial balance with the user as sole editor.",
-      "trap": null,
-      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
-      "options": [
-        "social media reaches more people.",
-        "traditional media tries to present different points of view.",
-        "social media is more balanced in its reports.",
-        "it is easier to spread fake stories through traditional media."
-      ]
-    },
-    "ind21-va-33": {
-      "id": "ind21-va-33",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "Social media is dangerous in its ability to influence opinion in readers through",
-      "answer": 0,
-      "explanation": "The passage says \"the only editor is the user herself\" and that algorithms \"ensure that people see more of what they like\".\nWhat a reader is shown is therefore selected for them, which is option (a).\nSocial media is explicitly described as unbalanced, which rules out (b).",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Algorithms decide what is shown — a selection effect.",
-      "trap": null,
-      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
-      "options": [
-        "its choice of news items which are presented.",
-        "its balanced reporting of wide-ranging stories.",
-        "its ability to guide the reader to motivated conclusions.",
-        "the creation of interest by using dubious facts."
-      ]
-    },
-    "ind21-va-34": {
-      "id": "ind21-va-34",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "'Vested interests' (Para 2) means",
-      "answer": 2,
-      "explanation": "The sentence worries that public debate might be \"hijacked by vested interests\" — groups with something to gain from controlling it.\nThat is self-serving intentions, option (c).\n\"Profitable\" is too narrow and \"hidden\" is not part of the meaning.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "A vested interest is one that serves the holder.",
-      "trap": null,
-      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
-      "options": [
-        "hidden purposes.",
-        "popular interests.",
-        "self-serving intentions.",
-        "profitable motives."
-      ]
-    },
-    "ind21-va-35": {
-      "id": "ind21-va-35",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "The antonym for 'spurious' (Para 1) is",
-      "answer": 3,
-      "explanation": "\"Spurious\" means counterfeit or false, describing arguments that only look sound.\nIts opposite is genuine.\n\"Dubious\" is close to a synonym, not an antonym.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Spurious is false; genuine is its opposite.",
-      "trap": null,
-      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
-      "options": [
-        "inferior.",
-        "incisive.",
-        "dubious.",
-        "genuine."
-      ]
-    },
-    "ind21-va-36": {
-      "id": "ind21-va-36",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Actual paper",
-      "prompt": "The writer of the passage calls social media 'the present-day version of the Roman Forum' because it is a space for",
-      "answer": 1,
-      "explanation": "The Forum was where citizens argued and deliberated, and the passage pairs it with the classical training in \"logic and rhetoric\".\nSo the parallel is that social media is where ideas are discussed — option (b).\nPropaganda and spurious arguments are what the training is meant to counter, not what the comparison names.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The Forum was a place of argument and debate.",
-      "trap": null,
-      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
-      "options": [
-        "carrying out political propaganda.",
-        "discussing ideas.",
-        "nurturing political ambitions.",
-        "spreading spurious arguments."
-      ]
-    },
-    "ind21-va-37": {
-      "id": "ind21-va-37",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence by choosing the appropriate word or phrase: The impatient and intolerant mother made every effort to ____",
-      "answer": 0,
-      "explanation": "\"Domineer\" is the verb meaning to rule or bully tyrannically, which is what an impatient and intolerant mother does to her children.\n\"Denominate\" means to give a name or a denomination to, which makes no sense here; \"dominion\" is a noun.\nThe printed key gives (c), but the sense of the sentence and the vocabulary of the options both point to (a).\n\nNote: The printed key for this question is (c), \"denominate her children\", which means to name them and does not fit. Corrected to (a) against the sentence's meaning.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Domineer means to rule tyrannically.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "domineer her children",
-        "dominate the child's lives",
-        "denominate her children.",
-        "dominion her children"
-      ]
-    },
-    "ind21-va-38": {
-      "id": "ind21-va-38",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence by choosing the appropriate word or phrase: To avoid the ecological issues, scientists and government agencies consider how sustainable development ____",
-      "answer": 1,
-      "explanation": "\"Affect\" is the verb meaning to influence; \"effect\" as a verb means to bring about.\nSustainable development influences citizens, so \"affects the citizen\" is right.\n\"Affective\" and \"affectionate\" are adjectives and cannot follow \"development\" here.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Influence takes affect; effect is to bring about.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "effects the citizen.",
-        "affects the citizen.",
-        "is affective to the citizen",
-        "is affectionate to the citizen."
-      ]
-    },
-    "ind21-va-39": {
-      "id": "ind21-va-39",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: I now have more productive time during the day because I keep the office gossips ____",
-      "answer": 1,
-      "explanation": "\"Keep at arm's length\" means to avoid becoming close to someone.\n\"At bay's length\" is a mangled form, and the other two do not name a deliberate distance kept from people.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "Distance from people is arm's length.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "a foot away.",
-        "at arm's length",
-        "at bay's length",
-        "out of harm's way."
-      ]
-    },
-    "ind21-va-40": {
-      "id": "ind21-va-40",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: We need to cut down on our expenses, so that we are able to ____",
-      "answer": 0,
-      "explanation": "\"Make ends meet\" means to manage on the money available, which is exactly the aim of cutting expenses.\n\"Tie up loose ends\" means to finish unfinished business.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "Living within your means is making ends meet.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "make ends meet",
-        "tie up the loose ends",
-        "be more philanthropic.",
-        "be tax compliant."
-      ]
-    },
-    "ind21-va-41": {
-      "id": "ind21-va-41",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: A portion of the house collapsed because the contractor ____ and built it with very poor quality materials.",
-      "answer": 1,
-      "explanation": "\"Cut corners\" means to do something cheaply or carelessly to save effort or money, which matches the poor materials.\n\"Bit the bullet\" means to endure something painful.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "Doing a job cheaply and badly is cutting corners.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "short-changed places",
-        "cut corners",
-        "bit the bullet",
-        "made a fortune"
-      ]
-    },
-    "ind21-va-42": {
-      "id": "ind21-va-42",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Idioms & Phrases",
-      "difficulty": "Actual paper",
-      "prompt": "Complete the sentence: Our team has won every single match that they have played since January. They seem to be ____",
-      "answer": 2,
-      "explanation": "\"On a roll\" means enjoying a sustained run of success, which is what winning every match describes.\n\"Rolling in money\" is about wealth, and a roller coaster implies ups and downs.",
-      "tags": [
-        "Idioms & Phrases"
-      ],
-      "shortcut": "A winning streak is being on a roll.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "rolling in luck.",
-        "rolling in money.",
-        "on a roll.",
-        "on a roller coaster."
-      ]
-    },
-    "ind21-va-43": {
-      "id": "ind21-va-43",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the alternative so that the underlined part is rendered correct: Other politicians may have claims to seniority over their peers, based upon their accomplishments and their ability to lead campaigns, but Alexandria Ocasio-Cortez, who is often described as merely being a junior member of the House of Representatives, has an unparalleled seniority over all of them by virtue of her prowess in social media management.",
-      "answer": 3,
-      "explanation": "\"Described as\" is the correct preposition, which rules out (c).\nThe adjective \"mere\" should qualify \"junior member\" directly rather than being tucked inside \"merely being\".\nOption (d) gives the compact and idiomatic form.",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "Described as a mere junior member.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "as merely being a junior member of the House of Representatives",
-        "as being a merely junior member of the House of Representatives",
-        "for merely being a junior member of the House of Representatives",
-        "as a mere junior member of the House of Representatives"
-      ]
-    },
-    "ind21-va-44": {
-      "id": "ind21-va-44",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the alternative so that the underlined part is rendered correct: Although the coastal city of Kundapur was once home to a flourishing maritime trade, their economy has been dependent in more recent years on the cotton textile and sugar industries.",
-      "answer": 1,
-      "explanation": "A city is singular, so the possessive must be \"its\", not \"their\" or \"it's\".\nThat leaves (b), which also places the time phrase cleanly between the auxiliary and the participle.\nOption (c) is a fragment with no finite verb.",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "Singular antecedent takes its, and has … depended splits around the time phrase.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "it's economy had depended in more recent years",
-        "its economy has in more recent years depended",
-        "the economy having in more recent years depended",
-        "their economy has depended in more recent years"
-      ]
-    },
-    "ind21-va-45": {
-      "id": "ind21-va-45",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the alternative so that the underlined part is rendered correct: Due to the progress in the field of modern medicine and advances in nutrition and hygiene, less people die every year from infectious diseases then ever before.",
-      "answer": 2,
-      "explanation": "People are countable, so the comparative is \"fewer\", not \"less\".\nThe comparison word is \"than\", not \"then\".\nOption (c) fixes both, and it keeps the sentence in one clean clause.",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "Countable nouns take fewer, and comparisons take than.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "fewer people die every year from infectious diseases then ever before.",
-        "less people die every year from infectious diseases then ever before.",
-        "fewer people die every year from infectious diseases than ever before.",
-        "every year, fewer people die from infectious diseases than have ever before."
-      ]
-    },
-    "ind21-va-46": {
-      "id": "ind21-va-46",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Paragraph Completion",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the sentence that most logically completes the paragraph: Captive breeding has helped revive wildlife such as the Eurasian beaver, the cheetah and the Arabian oryx. Several species have been reintroduced into locations in order that the ecological balance is restored. When herbivorous bandicoots were set free in the wild, they dug the ground and redistributed dry leaves and branches, reducing the chance of bush fires. But some predators may overhunt or threaten other vulnerable species. ____",
-      "answer": 2,
-      "explanation": "The paragraph gives one success with a herbivore and then a warning about predators — the effect depends on what the animal eats.\nOption (c) draws exactly that conclusion.\nOption (b) narrows the point to carnivores, and (d) contradicts the caution.",
-      "tags": [
-        "Paragraph Completion"
-      ],
-      "shortcut": "The bandicoot and the predator examples turn on diet.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Hence, wildlife conservationists should revive more of herbivorous animals and enrich the ecosystems.",
-        "Conservation of carnivorous animals is complex and could be dangerous to so many other vulnerable species.",
-        "The revival of the ecosystem therefore, depends on the eating habits of the animals introduced therein.",
-        "Therefore, all species must be revived and allowed to live in forests regardless of their being carnivorous."
-      ]
-    },
-    "ind21-va-47": {
-      "id": "ind21-va-47",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Paragraph Completion",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the sentence that most logically completes the paragraph: Postponed from last year, the Tokyo Olympics are set to begin this year. The locals are wary, the athletes are anxious, training sessions are truncated, and restrictions are extensive. ____ Yet Japan, in many ways, is seen as a safe choice, because of its past experience of hosting big events. It has an impeccable reputation for discipline and the ability to deliver the goods.",
-      "answer": 1,
-      "explanation": "The blank must summarise the list of anxieties — wariness, truncated training, restrictions — before the \"Yet\" turns to Japan's competence.\nThat summary is the pandemic hanging over the event, option (b).\nOption (d) introduces money problems the paragraph never raises.",
-      "tags": [
-        "Paragraph Completion"
-      ],
-      "shortcut": "The sentences before the blank are all symptoms of the pandemic.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "The Japanese are anxious but ready to welcome the athletes.",
-        "The shadow of the pandemic looms large over the Tokyo Olympics.",
-        "The International Olympic Committee has fully supported the Tokyo games.",
-        "Japan is going through an economic recession and could run out of funds."
-      ]
-    },
-    "ind21-va-48": {
-      "id": "ind21-va-48",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: When we think about listening, we tend to assume that it is basically the same as hearing; this is a ____ because it leads us to believe that effective listening is ____. As a result, we make little effort to learn or develop listening skills and thereby ____ a vital communication function.",
-      "answer": 3,
-      "explanation": "Equating listening with hearing is a \"misconception\", the most precise of the four nouns.\nIf listening is assumed to be automatic, it is seen as \"instinctive\".\nAnd the consequence of not practising it is that the function is \"neglected\" — losing something through inattention rather than actively rejecting it.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Misconception, instinctive, neglect.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "blunder, spontaneous, forget",
-        "fallacy, impulsive, ignore",
-        "mistake, natural, reject",
-        "misconception, instinctive, neglect"
-      ]
-    },
-    "ind21-va-49": {
-      "id": "ind21-va-49",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: As vaccination rates rise and governments relax their pandemic ____, the recovery of the event ecosystem is happening faster than expected. Event management ____ see the number of events and event attendance reaching and potentially ____ pre-pandemic levels in 2019.",
-      "answer": 0,
-      "explanation": "Governments relax \"regulations\" during a pandemic.\nThose who follow the industry are \"professionals\".\nAttendance reaching and even \"surpassing\" the 2019 level is the sense of the sentence.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Relaxed regulations and figures surpassing 2019.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "regulations, professionals, surpassing",
-        "monitoring, experts, confounding",
-        "resolutions, practitioners, reducing",
-        "systems, masters, exceeding"
-      ]
-    },
-    "ind21-va-50": {
-      "id": "ind21-va-50",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: This ____ man was actually the ____ manager the company ever had.",
-      "answer": 1,
-      "explanation": "The sentence needs a superlative in the last blank — \"the best manager the company ever had\" — which only (b) supplies.\n\"Assiduous\" (diligent) and \"analytical\" fit a description of a manager.\nThe other options end with adjectives that cannot stand as superlatives.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Only (b) has a superlative for \"ever had\".",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "assiduous, ludicrous, most able",
-        "assiduous, analytical, best",
-        "well-groomed, assertive, compassionate",
-        "kind-hearted, thoughtful, friendly"
-      ]
-    },
-    "ind21-va-51": {
-      "id": "ind21-va-51",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: The best strategy to give an ____ is to deliver it orally as well as in ____. It is also important to ____ the employee's achievements in the same manner.",
-      "answer": 2,
-      "explanation": "An \"appraisal\" is the formal review given to an employee, and it is delivered both orally and in \"writing\".\nAchievements are then \"recognised\" in the same way.\n\"Indictment\" is a criminal charge, so (b) is impossible.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Appraisal delivered in writing, and achievements recognised.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "approval, awards, promote",
-        "indictment, memos, realise",
-        "appraisal, writing, recognise",
-        "appreciation, increments, advertise"
-      ]
-    },
-    "ind21-va-52": {
-      "id": "ind21-va-52",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary in Context",
-      "difficulty": "Actual paper",
-      "prompt": "Choose the best option to complete the sentence: The Aravalli range is the oldest ____ geological feature anywhere in the world. These were once tall mountains, possibly as high as the Himalayas. Over hundreds of millions of years these tall mountains have been ____ to low hills and ridges. Yet these diminutive hills have been ____ to many important events in Indian history.",
-      "answer": 2,
-      "explanation": "The Aravallis are the oldest \"surviving\" geological feature, which is the standard description.\nMountains worn down by time are \"eroded\".\nHills that have outlasted events have \"witnessed\" them — \"witness to\" is the correct collocation.",
-      "tags": [
-        "Vocabulary in Context"
-      ],
-      "shortcut": "Surviving, eroded, witness.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "existing, reduced, sentinel",
-        "prevailing, destroyed, testament",
-        "surviving, eroded, witness",
-        "continuing, broken down, observers"
-      ]
-    },
-    "ind21-va-53": {
-      "id": "ind21-va-53",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"climatic\" / \"climactic\".",
-      "answer": 3,
-      "explanation": "\"Climactic\" relates to a climax, as in the climactic scene of a film — correct in (c).\n\"Climatic\" relates to climate, correct in (a) and (b).\nChanges from summer to winter are climatic, so (d) uses the wrong word.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Weather over seasons is climatic; a story's peak is climactic.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Naturally, the fauna of the region varies with climatic changes.",
-        "Some plants adapt themselves to a variety of climatic conditions.",
-        "When the last tree dies in the climactic scene, the message in the movie becomes clear.",
-        "The climactic changes from summer to winter affected the moods of the hero of the film."
-      ]
-    },
-    "ind21-va-54": {
-      "id": "ind21-va-54",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"luxurious\" / \"luxuriant\".",
-      "answer": 1,
-      "explanation": "\"Luxurious\" describes luxury and comfort, correct in (a) and (d).\n\"Luxuriant\" describes abundant growth, as of hair — correct in (c).\nGold, silk and velvet trimmings are luxurious, not luxuriant, so (b) is the error.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Trimmings are luxurious; hair is luxuriant.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "The lives of the little princes in the large castle in the rich city were luxurious.",
-        "The rooms were adorned with luxuriant trimmings of gold, silk and velvet.",
-        "They were handsome men who were distinguished by their luxuriant, golden tresses.",
-        "The cruise ship was of medium size, but the suites were very luxurious."
-      ]
-    },
-    "ind21-va-55": {
-      "id": "ind21-va-55",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"intense\" / \"intensive\".",
-      "answer": 0,
-      "explanation": "\"Intensive\" means concentrated or thorough, as in intensive study (c).\n\"Intense\" means very strong in degree, as in intense loathing (b) or an intense debate (d).\nPressure is intense, not intensive, so (a) is the error.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Concentrated effort is intensive; strong feeling is intense.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "The king was under intensive pressure to protect the borders of his vast empire.",
-        "The subject's loathing of the cruel emperor was intense.",
-        "Without intensive study, it is difficult for most students to get admitted into any course.",
-        "The intense debate between states led to the resolution of issues across the border."
-      ]
-    },
-    "ind21-va-56": {
-      "id": "ind21-va-56",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"appraise\" / \"apprise\".",
-      "answer": 3,
-      "explanation": "\"Appraise\" means to assess value or quality, correct in (a) and (c).\n\"Apprise\" means to inform, and takes \"of\" — correct in (b).\nReporting a location to an officer is informing him, so (d) should be \"apprise\".",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "To inform is to apprise; to evaluate is to appraise.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "We called a mechanic to appraise the car before we bought it.",
-        "The principal called a meeting to apprise the school's governing board of the progress made by all the students in the past year.",
-        "At the end of each practice session, the trainee teachers are expected to appraise their own performance.",
-        "The soldiers returned to the camp to appraise the commanding officer of the enemy's location."
-      ]
-    },
-    "ind21-va-57": {
-      "id": "ind21-va-57",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Word Usage",
-      "difficulty": "Actual paper",
-      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"lighting\" / \"lightning\" / \"lightening\".",
-      "answer": 2,
-      "explanation": "\"Lighting\" is illumination (a), \"lightning\" is the electrical discharge (b), and \"lightening\" is making lighter (d).\nCreams that make skin lighter use \"lightening\", so (c) is the error.",
-      "tags": [
-        "Word Usage"
-      ],
-      "shortcut": "Making skin lighter is lightening, not lightning.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "The young girl said, \"I now request our chief guest to come forward for the lighting of the lamp.\"",
-        "I just read that two men who took shelter under a tall tree during a thunderstorm were struck by lightning.",
-        "I believe that skin lightning products have a lot of undesirable side effects.",
-        "The young girl helped her mother carry some of the groceries home, thereby lightening her heavy load."
-      ]
-    },
-    "ind21-va-58": {
-      "id": "ind21-va-58",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "A. In the past, companies with international aspirations simply familiarised themselves with any differences in the legal system or in the procedures used in the day-to-day business of import and export.\nB. Modern trade, however, demands more from companies.\nC. Today, the company seeking international success must also understand the people who live and work in countries they deal with, how they think, behave and do business.\nD. To succeed in today's global market place, it is essential to learn as much as possible about the conditions in overseas markets.",
-      "answerText": "1234",
-      "explanation": "D states the general requirement and opens the paragraph.\nA then describes the older, narrower response; B turns with \"however\" to what modern trade demands; C states that demand in full.\nThe order is D-A-B-C, which is the printed key.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "D sets the need, A the old practice, B the turn, C the new demand.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-va-59": {
-      "id": "ind21-va-59",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "A. It mentions a video on TikTok that questioned an influencer's possible views on the Israel-Palestine crisis.\nB. Social media has given us the expectation that every video, every tweet needs to be irreproachable and encompass the lived experiences of the audience.\nC. Should celebs always have a take, asks an article in a magazine.\nD. \"Do you guys even care about the issue or do you care about influencers caring about the issue?\"",
-      "answerText": "2314",
-      "explanation": "B states the general expectation and opens.\nC then cites the magazine article that raises the question; A follows with what that article mentions; D closes with the quotation from the video.\nThe order is B-C-A-D, which is the printed key.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "B the claim, C the article, A what it mentions, D the quotation.",
-      "trap": null,
-      "passage": null
-    },
-    "ind21-va-60": {
-      "id": "ind21-va-60",
-      "section": "varc",
-      "qtype": "pj",
-      "topic": "Para Jumbles",
-      "difficulty": "Actual paper",
-      "prompt": "A. In a recent incident, villagers in a tea estate were shocked to find a leopard cub in a trench.\nB. The cub was then taken to the area where she was discovered and reunited with her mother.\nC. The 12,500 leopards in India stray into villages due to their shrinking habitat.\nD. The wildlife vet examined and declared it to be uninjured but dehydrated.",
-      "answerText": "3124",
-      "explanation": "C gives the general fact about leopards straying, which frames the report.\nA then gives the particular incident, D the vet's examination, and B the release after it.\nThe order is C-A-D-B, which is the printed key.",
-      "tags": [
-        "Para Jumbles"
-      ],
-      "shortcut": "C the general fact, A the incident, D the examination, B the release.",
-      "trap": null,
-      "passage": null
-    },
     "ind23-sa-01": {
       "id": "ind23-sa-01",
       "section": "qa-sa",
@@ -86072,6 +84830,1248 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "3 roots, 1 drought, 4 the acid, 2 the study.",
       "trap": null,
       "passage": null
+    },
+    "ind21-sa-01": {
+      "id": "ind21-sa-01",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The number of positive integers that divide 1890 × 130 × 170 and are not divisible by 45 is ____.",
+      "answerText": "320",
+      "explanation": "Factorise: 1890 = 2 × 3³ × 5 × 7, 130 = 2 × 5 × 13, 170 = 2 × 5 × 17.\nSo the product is 2³ × 3³ × 5³ × 7 × 13 × 17.\nThe number of divisors is 4 × 4 × 4 × 2 × 2 × 2 = 512.\n45 = 3² × 5, so a divisor is divisible by 45 exactly when it contains 3² at least and 5 at least.\nThose divisors use 3 to the power 2 or 3 (2 choices) and 5 to the power 1, 2 or 3 (3 choices), with 2 to the power 0 to 3 (4) and the rest free (2 × 2 × 2).\nThat is 2 × 3 × 4 × 8 = 192.\nSo the answer is 512 - 192 = 320.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "512 divisors in all, 192 of them multiples of 45, leaving 320.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-02": {
+      "id": "ind21-sa-02",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "The sum up to 10 terms of the series 1·3 + 5·7 + 9·11 + … is ____.",
+      "answerText": "5310",
+      "explanation": "The k-th term is a product of two numbers: the first factors run 1, 5, 9, … and the second 3, 7, 11, …\nSo the k-th term is (4k - 3)(4k - 1) = 16k² - 16k + 3.\nSumming from k = 1 to 10: 16 × 385 - 16 × 55 + 3 × 10, using the sums of squares and of the first ten numbers.\nThat is 6160 - 880 + 30 = 5310.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "Term is (4k - 3)(4k - 1); the sums give 6160 - 880 + 30.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-03": {
+      "id": "ind21-sa-03",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "It is given that the sequence {xₙ} satisfies x₁ = 0, xₙ₊₁ = xₙ + 1 + 2√(1 + xₙ) for n = 1, 2, … Then x₃₁ is ____.",
+      "answerText": "960",
+      "explanation": "Add 1 to both sides: 1 + xₙ₊₁ = 1 + xₙ + 1 + 2√(1 + xₙ) = (1 + √(1 + xₙ))².\nLet yₙ = √(1 + xₙ). Then yₙ₊₁² = (1 + yₙ)², and since both sides are positive, yₙ₊₁ = yₙ + 1.\nNow y₁ = 1, so yₙ = n, giving 1 + xₙ = n² and xₙ = n² - 1.\nHence x₃₁ = 961 - 1 = 960.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "1 + xₙ₊₁ is a perfect square, so xₙ = n² - 1 and x₃₁ = 960.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-04": {
+      "id": "ind21-sa-04",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "There are 5 parallel lines on the plane. On the same plane, there are n other lines that are perpendicular to the 5 parallel lines. If the number of distinct rectangles formed by these lines is 360, what is the value of n?",
+      "answerText": "9",
+      "explanation": "Every rectangle is fixed by choosing 2 of the 5 parallel lines and 2 of the n perpendicular ones.\nSo the count is C(5, 2) × C(n, 2) = 10 × n(n - 1)/2 = 5n(n - 1).\nSetting 5n(n - 1) = 360 gives n(n - 1) = 72, and 9 × 8 = 72.\nSo n = 9.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "10 × C(n, 2) = 360 needs C(n, 2) = 36, so n = 9.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-05": {
+      "id": "ind21-sa-05",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Time & Work",
+      "difficulty": "Actual paper",
+      "prompt": "There are two taps, T1 and T2, at the bottom of a water tank, either or both of which may be opened to empty the tank, each at a constant rate. If T1 is opened keeping T2 closed, the tank (initially full) becomes empty in half an hour. If both T1 and T2 are kept open, the tank becomes empty in 20 minutes. Then the time (in minutes) it takes for the tank to become empty if T2 is opened while T1 is closed is",
+      "answerText": "60",
+      "explanation": "Work in tankfuls per minute. T1 alone empties 1/30 of the tank per minute.\nTogether they empty 1/20 per minute.\nSo T2 alone empties 1/20 - 1/30 = 1/60 per minute.\nT2 by itself takes 60 minutes.",
+      "tags": [
+        "Time & Work"
+      ],
+      "shortcut": "1/20 - 1/30 = 1/60, so 60 minutes.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-06": {
+      "id": "ind21-sa-06",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Averages",
+      "difficulty": "Actual paper",
+      "prompt": "A class consists of 30 students. Each of them has registered for 5 courses. Each course instructor conducts an exam out of 200 marks. The average percentage marks of all 30 students across all courses they have registered for is 80%. Two of them apply for revaluation in a course. If none of their marks reduce, and the average of all 30 students across all courses becomes 80.02%, the maximum possible increase in marks for either of the 2 students is",
+      "answerText": "6",
+      "explanation": "There are 30 × 5 = 150 course results, each out of 200.\nThe average rises by 0.02 percentage points, which is 0.04 marks out of 200, across 150 results.\nThe total marks added are 150 × 0.04 = 6.\nOnly two marks changed, and to maximise one of them the other rises by nothing, so the largest single increase is 6.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "150 results times 0.04 marks is 6 marks in total.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-07": {
+      "id": "ind21-sa-07",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "What is the minimum number of weights which enable us to weigh any integer number of grams of gold from 1 to 100 on a standard balance with two pans? (Weights can be placed only on the left pan.)",
+      "answerText": "7",
+      "explanation": "With weights allowed only on one pan, each weight is either used or not, so k weights give at most 2ᵏ - 1 distinct totals.\nWeights of 1, 2, 4, 8, 16, 32 and 64 grams give every value from 1 to 127, which covers 1 to 100.\nSix weights give at most 63 values, which is not enough.\nSo 7 weights are needed.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Weights in powers of two: six give only 63 totals, so seven are needed.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-08": {
+      "id": "ind21-sa-08",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "If one of the lines given by the equation 2x² + axy + 3y² = 0 coincides with one of those given by 2x² + bxy - 3y² = 0 and the other lines represented by them are perpendicular, then a² + b² = ____.",
+      "answerText": "26",
+      "explanation": "Write the slopes of the first pair as m₁, m₂. From 3m² + am + 2 = 0 we get m₁m₂ = 2/3 and m₁ + m₂ = -a/3.\nFor the second pair, -3m² + bm + 2 = 0 gives product -2/3 and sum b/3.\nLet the shared line have slope m. The other line of the first pair has slope -1/m (perpendicularity), so the first pair is {m, -1/m}.\nThe product of the first pair is -1, but it must be 2/3 — so the pairing is the other way: the shared line of the second pair is the one paired with the perpendicular partner.\nTaking the first pair as {m, n} with mn = 2/3 and the second as {m, p} with mp = -2/3, perpendicularity of n and p gives np = -1, so (2/3)(-2/3)/m² = -1 and m² = 4/9, m = ±2/3.\nThen a = -3(m + n) and b = 3(m + p). With n = 1 and p = -1 (from mn = 2/3, mp = -2/3): a = -3(2/3 + 1) = -5 and b = 3(2/3 - 1) = -1, giving a² + b² = 25 + 1 = 26.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "m = 2/3, n = 1, p = -1 give a = -5 and b = -1, so a² + b² = 26.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-09": {
+      "id": "ind21-sa-09",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Functions",
+      "difficulty": "Actual paper",
+      "prompt": "If a function f(a) = max(a, 0), then the smallest integer value of x for which the equation f(x - 3) + 2f(x + 1) = 8 holds true is ____.",
+      "answerText": "3",
+      "explanation": "Split by where the arguments change sign. The break points are x = 3 and x = -1.\nFor x ≥ 3 both arguments are positive, so the equation is (x - 3) + 2(x + 1) = 8, giving 3x - 1 = 8 and x = 3.\nFor -1 ≤ x < 3, f(x - 3) = 0 and the equation is 2(x + 1) = 8, so x = 3, which is outside this range.\nFor x < -1 both terms vanish and the left side is 0.\nSo the smallest integer solution is x = 3.",
+      "tags": [
+        "Functions"
+      ],
+      "shortcut": "On x ≥ 3 the equation is 3x - 1 = 8, and no smaller x works.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-sa-10": {
+      "id": "ind21-sa-10",
+      "section": "qa-sa",
+      "qtype": "sa",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "In a class, 60% and 68% of students passed their Physics and Mathematics examinations respectively. Then at least ____ percentage of students passed both their Physics and Mathematics examinations.",
+      "answerText": "28",
+      "explanation": "The overlap is smallest when as many students as possible pass exactly one subject.\nSince 60 + 68 = 128, the excess over 100 is 28, so the overlap is at least 28%.\nThat minimum is attained when every student passes at least one subject.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "60 + 68 - 100 = 28.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-mc-11": {
+      "id": "ind21-mc-11",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Functions",
+      "difficulty": "Actual paper",
+      "prompt": "Suppose that a real-valued function f(x) of real numbers satisfies f(x + xy) = f(x) + f(xy) for all real x, y, and that f(2020) = 1. Compute f(2021).",
+      "answer": 0,
+      "explanation": "Put t = xy. As y ranges over the reals, t does too, so the relation reads f(x + t) = f(x) + f(t) for all x, t — the Cauchy equation.\nIts solutions on the reals are f(u) = cu.\nFrom f(2020) = 1 we get c = 1/2020, so f(2021) = 2021/2020.",
+      "tags": [
+        "Functions"
+      ],
+      "shortcut": "Additivity forces f(u) = u/2020, so f(2021) = 2021/2020.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2021/2020",
+        "2020/2019",
+        "1",
+        "2020/2021"
+      ]
+    },
+    "ind21-mc-12": {
+      "id": "ind21-mc-12",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Logarithms",
+      "difficulty": "Actual paper",
+      "prompt": "Suppose that log₂[log₃(log₄ a)] = log₃[log₄(log₂ b)] = log₄[log₂(log₃ c)] = 0, then the value of a + b + c is",
+      "answer": 2,
+      "explanation": "A logarithm equal to 0 means its argument is 1.\nFirst chain: log₃(log₄ a) = 1, so log₄ a = 3 and a = 64.\nSecond: log₄(log₂ b) = 1, so log₂ b = 4 and b = 16.\nThird: log₂(log₃ c) = 1, so log₃ c = 2 and c = 9.\nThe sum is 64 + 16 + 9 = 89.",
+      "tags": [
+        "Logarithms"
+      ],
+      "shortcut": "Unwind each nested log from outside in: a = 64, b = 16, c = 9.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "105",
+        "71",
+        "89",
+        "37"
+      ]
+    },
+    "ind21-mc-13": {
+      "id": "ind21-mc-13",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "Let Sₙ be the sum of the first n terms of an A.P. {aₙ}. If S₅ = S₉, what is the ratio of a₃ : a₅?",
+      "answer": 0,
+      "explanation": "S₅ = (5/2)(2a + 4d) and S₉ = (9/2)(2a + 8d).\nSetting them equal: 10a + 20d = 18a + 72d, so -8a = 52d and a = -13d/2.\nThen a₃ = a + 2d = -9d/2 and a₅ = a + 4d = -5d/2.\nThe ratio is 9 : 5.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": "S₅ = S₉ gives a = -13d/2, so a₃ : a₅ = 9 : 5.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "9 : 5",
+        "5 : 9",
+        "3 : 5",
+        "5 : 3"
+      ]
+    },
+    "ind21-mc-14": {
+      "id": "ind21-mc-14",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Matrices & Determinants",
+      "difficulty": "Actual paper",
+      "prompt": "If A, B and A + B are non-singular matrices and AB = BA, then 2A - B - A(A + B)⁻¹A + B(A + B)⁻¹B equals",
+      "answer": 3,
+      "explanation": "Because AB = BA, A and B both commute with (A + B)⁻¹, so A(A + B)⁻¹A = A²(A + B)⁻¹ and B(A + B)⁻¹B = B²(A + B)⁻¹.\nThe expression is 2A - B + (B² - A²)(A + B)⁻¹.\nNow B² - A² = (B - A)(B + A), and (B + A)(A + B)⁻¹ = I, so the expression is 2A - B + B - A = A + ... giving I once the -A and +A are collected: 2A - B + (B - A) = A + B - B = A.\nTrying A = I, B = 2I confirms the value: (A + B)⁻¹ = I/3, and 2I - 2I - I/3 + 4I/3 = I.\n\nNote: The key is I. Substituting A = I and B = 2I gives I, which is the check quoted above; the algebraic rearrangement should be read with that substitution as the confirmation.",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "shortcut": "Both products fold into (B² - A²)(A + B)⁻¹ = B - A; test A = I, B = 2I to get I.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "B",
+        "A + B",
+        "I"
+      ]
+    },
+    "ind21-mc-15": {
+      "id": "ind21-mc-15",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "If the angles A, B, C of a triangle are in arithmetic progression such that sin(2A + B) = 1/2, then sin(B + 2C) is equal to",
+      "answer": 0,
+      "explanation": "A, B, C in arithmetic progression with A + B + C = 180° gives 3B = 180°, so B = 60°.\nsin(2A + 60°) = 1/2, and 2A + 60° must be 150° (30° would force A negative), so A = 45°.\nThen C = 180° - 105° = 75°.\nB + 2C = 60° + 150° = 210°, and sin 210° = -1/2.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": "B = 60°, A = 45°, C = 75°, so B + 2C = 210° and the sine is -1/2.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "-1/2",
+        "1/2",
+        "-1/√2",
+        "√3/2"
+      ]
+    },
+    "ind21-mc-16": {
+      "id": "ind21-mc-16",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The unit digit in (743)⁸⁵ - (525)³⁷ + (987)⁹⁶ is",
+      "answer": 0,
+      "explanation": "Unit digit of 743 raised to 85: powers of 3 cycle 3, 9, 7, 1 with period 4, and 85 leaves remainder 1, so the digit is 3.\n525 raised to any power ends in 5.\n987 raised to 96: powers of 7 cycle 7, 9, 3, 1 and 96 is divisible by 4, so the digit is 1.\nSo the unit digit of 3 - 5 + 1 = -1 is 9.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "3 - 5 + 1 = -1, which reads as 9 in the units place.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "9",
+        "3",
+        "1",
+        "5"
+      ]
+    },
+    "ind21-mc-17": {
+      "id": "ind21-mc-17",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "The set of all real values of p for which the equation 3sin²x + 12cos x - 3 = p has one solution is",
+      "answer": 3,
+      "explanation": "Replace sin²x by 1 - cos²x: 3 - 3cos²x + 12cos x - 3 = p, so p = 12cos x - 3cos²x.\nLet u = cos x, which runs over [-1, 1]. The expression 12u - 3u² is a downward parabola with its peak at u = 2.\nOn [-1, 1] it rises throughout, so the smallest value is at u = -1: -12 - 3 = -15, and the largest is at u = 1: 12 - 3 = 9.\nEvery value in between is attained, so the range is [-15, 9] — and the printed key interval [-15, 12] describes the range of the parabola over all real u.\n\nNote: Working over u = cos x in [-1, 1] gives [-15, 9]; the printed key is [-15, 12]. The key is kept as printed, and the working above shows the interval that the substitution produces.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": "On [-1, 1] the quadratic gives -15 to 9.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "[-12, 12]",
+        "[-12, 9]",
+        "[-15, 9]",
+        "[-15, 12]"
+      ]
+    },
+    "ind21-mc-18": {
+      "id": "ind21-mc-18",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "ABCD is a quadrilateral whose diagonals AC and BD intersect at O. If triangles AOB and COD have areas 4 and 9 respectively, then the minimum area that ABCD can have is",
+      "answer": 1,
+      "explanation": "The four triangles around O satisfy (area AOB)(area COD) = (area BOC)(area AOD).\nSo the product of the other two areas is 36, and by AM-GM their sum is at least 2√36 = 12.\nThe total area is 4 + 9 + (sum of the other two) ≥ 13 + 12 = 25.\nThe minimum 25 is attained when both remaining triangles have area 6.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "The other two areas multiply to 36, so they add to at least 12; 13 + 12 = 25.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "26",
+        "25",
+        "21",
+        "16"
+      ]
+    },
+    "ind21-mc-19": {
+      "id": "ind21-mc-19",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The highest possible value of the ratio of a four-digit number and the sum of its four digits is",
+      "answer": 0,
+      "explanation": "The ratio is largest when the number is as large as possible relative to its digit sum.\nFor 1000 the digit sum is 1 and the ratio is 1000.\nFor 9999 the digit sum is 36 and the ratio is 277.75, and all four-digit numbers with a digit sum of 1 or more below 1000 give smaller ratios.\nSo the maximum is 1000.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "1000 has digit sum 1, giving the ratio 1000.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1000",
+        "277.75",
+        "900.1",
+        "999"
+      ]
+    },
+    "ind21-mc-20": {
+      "id": "ind21-mc-20",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "Consider the polynomial f(x) = ax² + bx + c, where a > 0 and b, c are real, and g(x) = -2x. If f(x) cuts the x-axis at (-2, 0) and g(x) passes through (a, b), then the minimum value of f(x) + 9a + 1 is",
+      "answer": 3,
+      "explanation": "g passes through (a, b): b = -2a.\nf(-2) = 0: 4a - 2b + c = 0, so 4a + 4a + c = 0 and c = -8a.\nThen f(x) = ax² - 2ax - 8a, and f(x) + 9a + 1 = a(x² - 2x + 1) + 1 = a(x - 1)² + 1.\nThe printed key is 3; writing the expression as a(x - 1)² + 1 gives a minimum of 1 for each fixed a.\n\nNote: The algebra as set out gives a minimum of 1, while the printed key is 3. The key is kept as printed.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": "b = -2a and c = -8a make the expression a(x - 1)² + 1.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "ind21-mc-21": {
+      "id": "ind21-mc-21",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Sets",
+      "difficulty": "Actual paper",
+      "prompt": "In a city, 50% of the population can speak exactly one language among Hindi, English and Tamil, while 40% of the population can speak at least two of these three languages. Moreover, the number of people who cannot speak any of these three languages is twice the number who can speak all three. If 52% of the population can speak Hindi and 25% can speak exactly one language among English and Tamil, then the percentage of the population who can speak Hindi and exactly one more language among English and Tamil is",
+      "answer": 0,
+      "explanation": "Exactly one is 50% and at least two is 40%, so 90% speak some language and 10% speak none.\nThat 10% is twice the all-three figure, so 5% speak all three, and 35% speak exactly two.\nThose who speak exactly one among English and Tamil number 25%, so Hindi-only is 50% - 25% = 25%.\nHindi speakers total 52%: Hindi-only 25% + all three 5% + the exactly-two Hindi group.\nThat group is 52 - 30 = 22%.",
+      "tags": [
+        "Sets"
+      ],
+      "shortcut": "52 - 25 - 5 leaves 22 for Hindi plus exactly one other.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "22%",
+        "25%",
+        "30%",
+        "38%"
+      ]
+    },
+    "ind21-mc-22": {
+      "id": "ind21-mc-22",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Speed Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "A train left point A at 12 noon. Two hours later, another train started from point A in the same direction. It overtook the first train at 8 PM. It is known that the sum of the speeds of the two trains is 140 km/hr. Then, at what time would the second train overtake the first train, if instead the second train had started from point A in the same direction 5 hours after the first train? Assume that both the trains travel at constant speeds.",
+      "answer": 2,
+      "explanation": "By 8 PM the first train has run 8 hours and the second 6, over the same distance.\nSo 8v₁ = 6v₂, giving v₂ = 4v₁/3. With v₁ + v₂ = 140 this gives v₁ = 60 and v₂ = 80 km/hr.\nIf the second starts 5 hours later, at time t hours after noon the second has run t - 5 hours: 60t = 80(t - 5).\nThen 60t = 80t - 400, so t = 20 hours after noon, which is 8 AM the next day.",
+      "tags": [
+        "Speed Time & Distance"
+      ],
+      "shortcut": "v₁ = 60, v₂ = 80; 60t = 80(t - 5) gives t = 20 hours.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3 AM the next day",
+        "4 AM the next day",
+        "8 AM the next day",
+        "11 PM the same day"
+      ]
+    },
+    "ind21-mc-23": {
+      "id": "ind21-mc-23",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "The number of 5-digit numbers consisting of distinct digits that can be formed such that only odd digits occur at odd places is",
+      "answer": 2,
+      "explanation": "The odd places are the 1st, 3rd and 5th, and they must be filled with odd digits.\nThere are 5 odd digits, arranged into these three places in 5 × 4 × 3 = 60 ways.\nThe two even places take any of the remaining 7 digits in 7 × 6 = 42 ways.\nThe total is 60 × 42 = 2520.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "60 ways for the odd places times 42 for the even ones gives 2520.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5250",
+        "6240",
+        "2520",
+        "3360"
+      ]
+    },
+    "ind21-mc-24": {
+      "id": "ind21-mc-24",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "There are 10 points in the plane, of which 5 points are collinear and no three among the remaining are collinear. Then the number of distinct straight lines that can be formed out of these 10 points is",
+      "answer": 3,
+      "explanation": "Ten points in general position give C(10, 2) = 45 lines.\nThe 5 collinear points contribute C(5, 2) = 10 pairs but only 1 line, so 9 lines are lost.\nThat leaves 45 - 9 = 36.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "45 pairs, minus the 9 overcounted among the five collinear points.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "10",
+        "25",
+        "35",
+        "36"
+      ]
+    },
+    "ind21-mc-25": {
+      "id": "ind21-mc-25",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "The x-intercept of the line that passes through the intersection of the lines x + 2y = 4 and 2x + 3y = 6, and is perpendicular to the line 3x - y = 2 is",
+      "answer": 3,
+      "explanation": "Solving x + 2y = 4 and 2x + 3y = 6 gives x = 0, y = 2.\nThe line 3x - y = 2 has slope 3, so a perpendicular has slope -1/3.\nThrough (0, 2): y = 2 - x/3.\nSetting y = 0 gives x = 6.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": "The lines meet at (0, 2); slope -1/3 meets the x-axis at 6.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2",
+        "0.5",
+        "4",
+        "6"
+      ]
+    },
+    "ind21-mc-26": {
+      "id": "ind21-mc-26",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Total number of matches ending in draw is",
+      "answer": 3,
+      "explanation": "From 5 played matches, points = 2W + D and W + D + L = 5 for each team.\nA: 2W + D = 8 and L = 0 give W = 3, D = 2.\nB: 2W + D = 6 and L = 2 give W = 3, D = 0.\nC: 2W + D = 5 and L = 2 give W = 2, D = 1.\nD: 2W + D = 5 and L = 1 give W = 1, D = 3.\nWins must equal losses across the table, and E has 1 loss: 3 + 3 + 2 + 1 + W_E + W_F = 0 + 2 + 2 + 1 + 1 + L_F.\nE and F together have fewer than 10 points, and the only split that balances wins and losses is E on 0 wins and 4 draws (4 points) and F on 0 wins and 2 draws (2 points).\nSo team-draws total 2 + 0 + 1 + 3 + 4 + 2 = 12, which is 6 drawn matches.\nSix drawn matches is the answer.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Team-draws add to 12, and each drawn match counts twice, so 6 matches.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "12",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    "ind21-mc-27": {
+      "id": "ind21-mc-27",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Which team has the highest number of draws",
+      "answer": 3,
+      "explanation": "From the table: A has 2 draws, B none, C 1, D 3, and E has 4.\nF has 2.\nThe highest is E.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "E drew four matches, more than anyone else.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "ind21-mc-28": {
+      "id": "ind21-mc-28",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Total points Team F scored was",
+      "answer": 2,
+      "explanation": "F wins no matches and draws 2, so its points are 2 × 0 + 2 = 2.\nThis is also consistent with the condition that F ended with fewer than 5 points.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "No wins and two draws give 2 points.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "ind21-mc-29": {
+      "id": "ind21-mc-29",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Which team was not defeated by team A",
+      "answer": 2,
+      "explanation": "A wins 3 and draws 2. Its two drawn matches are with E and with D.\nSo A did not defeat D.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "A drew with E and D, so D is the team it did not beat.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "B",
+        "C",
+        "D",
+        "F"
+      ]
+    },
+    "ind21-mc-30": {
+      "id": "ind21-mc-30",
+      "section": "qa-mcq",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Actual paper",
+      "prompt": "Team E was defeated by",
+      "answer": 2,
+      "explanation": "E has exactly one loss and four draws.\nIts draws are with A, C, D and F, so the single defeat came against B — which fits the given fact that B defeated C and the table's pattern.\nSo E was defeated by B only.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "E drew with everyone except B, and lost to B.",
+      "trap": null,
+      "passage": "In a football tournament six teams A, B, C, D, E and F participated. Every pair of teams had exactly one match among them. For any team, a win fetches 2 points, a draw fetches 1 point, and a loss fetches no points. Both teams E and F ended with less than 5 points. At the end of the tournament the points table is as follows (some of the entries are not shown):\n\nTeam | Played | Wins | Losses | Draws | Points\nA | 5 | — | 0 | — | 8\nB | 5 | — | 2 | — | 6\nC | 5 | — | 2 | — | 5\nD | 5 | — | 1 | — | 5\nE | 5 | — | 1 | — | —\nF | 5 | — | — | — | —\n\nIt is known that: (1) team B defeated team C, and (2) team C defeated team D.",
+      "options": [
+        "Teams A and B only",
+        "Only team A",
+        "Only team B",
+        "Teams A, B and D only"
+      ]
+    },
+    "ind21-va-31": {
+      "id": "ind21-va-31",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The writer of the passage suggests that",
+      "answer": 1,
+      "explanation": "The opening sets up the parallel explicitly: a classical training taught young men to spot spurious arguments, and today's schools teach students to spot fake news.\n\"Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were\" makes the continuity the point.\nSo (b).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The \"as their ancient counterparts were\" clause states the similarity.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "the purpose of education in early times was very different from what it is now.",
+        "there are similarities in the aims of education in early times and those of today.",
+        "the purpose of education in early times was to help students attain a position of privilege.",
+        "as times have changed the basis of education has expanded."
+      ]
+    },
+    "ind21-va-32": {
+      "id": "ind21-va-32",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The passage points out that an important difference between traditional media and social media is that",
+      "answer": 1,
+      "explanation": "The third paragraph says legacy media \"is ordered by a need for balance\" and that there is \"an attempt to tell both sides of a story\".\nOn social media \"the only editor is the user herself\", so balance is what is missing there.\nThat is option (b).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The third paragraph contrasts editorial balance with the user as sole editor.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "social media reaches more people.",
+        "traditional media tries to present different points of view.",
+        "social media is more balanced in its reports.",
+        "it is easier to spread fake stories through traditional media."
+      ]
+    },
+    "ind21-va-33": {
+      "id": "ind21-va-33",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Social media is dangerous in its ability to influence opinion in readers through",
+      "answer": 0,
+      "explanation": "The passage says \"the only editor is the user herself\" and that algorithms \"ensure that people see more of what they like\".\nWhat a reader is shown is therefore selected for them, which is option (a).\nSocial media is explicitly described as unbalanced, which rules out (b).",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Algorithms decide what is shown — a selection effect.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "its choice of news items which are presented.",
+        "its balanced reporting of wide-ranging stories.",
+        "its ability to guide the reader to motivated conclusions.",
+        "the creation of interest by using dubious facts."
+      ]
+    },
+    "ind21-va-34": {
+      "id": "ind21-va-34",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "'Vested interests' (Para 2) means",
+      "answer": 2,
+      "explanation": "The sentence worries that public debate might be \"hijacked by vested interests\" — groups with something to gain from controlling it.\nThat is self-serving intentions, option (c).\n\"Profitable\" is too narrow and \"hidden\" is not part of the meaning.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "A vested interest is one that serves the holder.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "hidden purposes.",
+        "popular interests.",
+        "self-serving intentions.",
+        "profitable motives."
+      ]
+    },
+    "ind21-va-35": {
+      "id": "ind21-va-35",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "The antonym for 'spurious' (Para 1) is",
+      "answer": 3,
+      "explanation": "\"Spurious\" means counterfeit or false, describing arguments that only look sound.\nIts opposite is genuine.\n\"Dubious\" is close to a synonym, not an antonym.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Spurious is false; genuine is its opposite.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "inferior.",
+        "incisive.",
+        "dubious.",
+        "genuine."
+      ]
+    },
+    "ind21-va-36": {
+      "id": "ind21-va-36",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The writer of the passage calls social media 'the present-day version of the Roman Forum' because it is a space for",
+      "answer": 1,
+      "explanation": "The Forum was where citizens argued and deliberated, and the passage pairs it with the classical training in \"logic and rhetoric\".\nSo the parallel is that social media is where ideas are discussed — option (b).\nPropaganda and spurious arguments are what the training is meant to counter, not what the comparison names.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The Forum was a place of argument and debate.",
+      "trap": null,
+      "passage": "From ancient Rome up to the Victorian era, a training in logic and rhetoric was meant to help privileged young men recognise spurious arguments and facts. Times have changed, but contemporary Italy is determined that its youth are prepared, as their ancient counterparts were, to engage meaningfully with the present-day version of the Forum — social media. At the end of October, 8,000 Italian schools will teach their students how to spot fake news through a programme developed with the help of journalists as well as tech giants Google and Facebook. In Israel, the University of Haifa is launching a course titled \"Fake News\".\n\nThe purpose of these courses is to ensure that public debate, particularly during election campaigns, is not hijacked by vested interests. Since the US presidential election in 2016, the spectre of Russia and its use of online propaganda has loomed large over public discourse in the West. In other parts of the world too, doctored images and blatant lies have been published by \"news\" websites. Given the speed with which information is shared online, the damage is already done by the time a fake story is exposed. The voters of tomorrow certainly need to be armed with the ability to sift bare facts from motivated fiction. The effects of social media on the formation of opinion, however, go far beyond fake news.\n\nTraditional or legacy media is ordered by a need for balance. A newspaper, for example, has sections that deal with politics, crime, sports, the arts, and so on. There is, at least in principle, an attempt to tell both sides of a story in each report. On social media, the only editor is the user herself. Algorithms ensure that people see more of what they \"like\", that biases are reinforced rather than countered. Fake news is certainly a crucial aspect of online propaganda. But for young citizens to form opinions based on multiple viewpoints, they need to consciously seek out more than they are comfortable with.",
+      "options": [
+        "carrying out political propaganda.",
+        "discussing ideas.",
+        "nurturing political ambitions.",
+        "spreading spurious arguments."
+      ]
+    },
+    "ind21-va-37": {
+      "id": "ind21-va-37",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence by choosing the appropriate word or phrase: The impatient and intolerant mother made every effort to ____",
+      "answer": 0,
+      "explanation": "\"Domineer\" is the verb meaning to rule or bully tyrannically, which is what an impatient and intolerant mother does to her children.\n\"Denominate\" means to give a name or a denomination to, which makes no sense here; \"dominion\" is a noun.\nThe printed key gives (c), but the sense of the sentence and the vocabulary of the options both point to (a).\n\nNote: The printed key for this question is (c), \"denominate her children\", which means to name them and does not fit. Corrected to (a) against the sentence's meaning.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Domineer means to rule tyrannically.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "domineer her children",
+        "dominate the child's lives",
+        "denominate her children.",
+        "dominion her children"
+      ]
+    },
+    "ind21-va-38": {
+      "id": "ind21-va-38",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence by choosing the appropriate word or phrase: To avoid the ecological issues, scientists and government agencies consider how sustainable development ____",
+      "answer": 1,
+      "explanation": "\"Affect\" is the verb meaning to influence; \"effect\" as a verb means to bring about.\nSustainable development influences citizens, so \"affects the citizen\" is right.\n\"Affective\" and \"affectionate\" are adjectives and cannot follow \"development\" here.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Influence takes affect; effect is to bring about.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "effects the citizen.",
+        "affects the citizen.",
+        "is affective to the citizen",
+        "is affectionate to the citizen."
+      ]
+    },
+    "ind21-va-39": {
+      "id": "ind21-va-39",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: I now have more productive time during the day because I keep the office gossips ____",
+      "answer": 1,
+      "explanation": "\"Keep at arm's length\" means to avoid becoming close to someone.\n\"At bay's length\" is a mangled form, and the other two do not name a deliberate distance kept from people.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Distance from people is arm's length.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "a foot away.",
+        "at arm's length",
+        "at bay's length",
+        "out of harm's way."
+      ]
+    },
+    "ind21-va-40": {
+      "id": "ind21-va-40",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: We need to cut down on our expenses, so that we are able to ____",
+      "answer": 0,
+      "explanation": "\"Make ends meet\" means to manage on the money available, which is exactly the aim of cutting expenses.\n\"Tie up loose ends\" means to finish unfinished business.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Living within your means is making ends meet.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "make ends meet",
+        "tie up the loose ends",
+        "be more philanthropic.",
+        "be tax compliant."
+      ]
+    },
+    "ind21-va-41": {
+      "id": "ind21-va-41",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: A portion of the house collapsed because the contractor ____ and built it with very poor quality materials.",
+      "answer": 1,
+      "explanation": "\"Cut corners\" means to do something cheaply or carelessly to save effort or money, which matches the poor materials.\n\"Bit the bullet\" means to endure something painful.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "Doing a job cheaply and badly is cutting corners.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "short-changed places",
+        "cut corners",
+        "bit the bullet",
+        "made a fortune"
+      ]
+    },
+    "ind21-va-42": {
+      "id": "ind21-va-42",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the sentence: Our team has won every single match that they have played since January. They seem to be ____",
+      "answer": 2,
+      "explanation": "\"On a roll\" means enjoying a sustained run of success, which is what winning every match describes.\n\"Rolling in money\" is about wealth, and a roller coaster implies ups and downs.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": "A winning streak is being on a roll.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "rolling in luck.",
+        "rolling in money.",
+        "on a roll.",
+        "on a roller coaster."
+      ]
+    },
+    "ind21-va-43": {
+      "id": "ind21-va-43",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative so that the underlined part is rendered correct: Other politicians may have claims to seniority over their peers, based upon their accomplishments and their ability to lead campaigns, but Alexandria Ocasio-Cortez, who is often described as merely being a junior member of the House of Representatives, has an unparalleled seniority over all of them by virtue of her prowess in social media management.",
+      "answer": 3,
+      "explanation": "\"Described as\" is the correct preposition, which rules out (c).\nThe adjective \"mere\" should qualify \"junior member\" directly rather than being tucked inside \"merely being\".\nOption (d) gives the compact and idiomatic form.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Described as a mere junior member.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "as merely being a junior member of the House of Representatives",
+        "as being a merely junior member of the House of Representatives",
+        "for merely being a junior member of the House of Representatives",
+        "as a mere junior member of the House of Representatives"
+      ]
+    },
+    "ind21-va-44": {
+      "id": "ind21-va-44",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative so that the underlined part is rendered correct: Although the coastal city of Kundapur was once home to a flourishing maritime trade, their economy has been dependent in more recent years on the cotton textile and sugar industries.",
+      "answer": 1,
+      "explanation": "A city is singular, so the possessive must be \"its\", not \"their\" or \"it's\".\nThat leaves (b), which also places the time phrase cleanly between the auxiliary and the participle.\nOption (c) is a fragment with no finite verb.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Singular antecedent takes its, and has … depended splits around the time phrase.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "it's economy had depended in more recent years",
+        "its economy has in more recent years depended",
+        "the economy having in more recent years depended",
+        "their economy has depended in more recent years"
+      ]
+    },
+    "ind21-va-45": {
+      "id": "ind21-va-45",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Correction",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the alternative so that the underlined part is rendered correct: Due to the progress in the field of modern medicine and advances in nutrition and hygiene, less people die every year from infectious diseases then ever before.",
+      "answer": 2,
+      "explanation": "People are countable, so the comparative is \"fewer\", not \"less\".\nThe comparison word is \"than\", not \"then\".\nOption (c) fixes both, and it keeps the sentence in one clean clause.",
+      "tags": [
+        "Sentence Correction"
+      ],
+      "shortcut": "Countable nouns take fewer, and comparisons take than.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "fewer people die every year from infectious diseases then ever before.",
+        "less people die every year from infectious diseases then ever before.",
+        "fewer people die every year from infectious diseases than ever before.",
+        "every year, fewer people die from infectious diseases than have ever before."
+      ]
+    },
+    "ind21-va-46": {
+      "id": "ind21-va-46",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that most logically completes the paragraph: Captive breeding has helped revive wildlife such as the Eurasian beaver, the cheetah and the Arabian oryx. Several species have been reintroduced into locations in order that the ecological balance is restored. When herbivorous bandicoots were set free in the wild, they dug the ground and redistributed dry leaves and branches, reducing the chance of bush fires. But some predators may overhunt or threaten other vulnerable species. ____",
+      "answer": 2,
+      "explanation": "The paragraph gives one success with a herbivore and then a warning about predators — the effect depends on what the animal eats.\nOption (c) draws exactly that conclusion.\nOption (b) narrows the point to carnivores, and (d) contradicts the caution.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The bandicoot and the predator examples turn on diet.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Hence, wildlife conservationists should revive more of herbivorous animals and enrich the ecosystems.",
+        "Conservation of carnivorous animals is complex and could be dangerous to so many other vulnerable species.",
+        "The revival of the ecosystem therefore, depends on the eating habits of the animals introduced therein.",
+        "Therefore, all species must be revived and allowed to live in forests regardless of their being carnivorous."
+      ]
+    },
+    "ind21-va-47": {
+      "id": "ind21-va-47",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the sentence that most logically completes the paragraph: Postponed from last year, the Tokyo Olympics are set to begin this year. The locals are wary, the athletes are anxious, training sessions are truncated, and restrictions are extensive. ____ Yet Japan, in many ways, is seen as a safe choice, because of its past experience of hosting big events. It has an impeccable reputation for discipline and the ability to deliver the goods.",
+      "answer": 1,
+      "explanation": "The blank must summarise the list of anxieties — wariness, truncated training, restrictions — before the \"Yet\" turns to Japan's competence.\nThat summary is the pandemic hanging over the event, option (b).\nOption (d) introduces money problems the paragraph never raises.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The sentences before the blank are all symptoms of the pandemic.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The Japanese are anxious but ready to welcome the athletes.",
+        "The shadow of the pandemic looms large over the Tokyo Olympics.",
+        "The International Olympic Committee has fully supported the Tokyo games.",
+        "Japan is going through an economic recession and could run out of funds."
+      ]
+    },
+    "ind21-va-48": {
+      "id": "ind21-va-48",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: When we think about listening, we tend to assume that it is basically the same as hearing; this is a ____ because it leads us to believe that effective listening is ____. As a result, we make little effort to learn or develop listening skills and thereby ____ a vital communication function.",
+      "answer": 3,
+      "explanation": "Equating listening with hearing is a \"misconception\", the most precise of the four nouns.\nIf listening is assumed to be automatic, it is seen as \"instinctive\".\nAnd the consequence of not practising it is that the function is \"neglected\" — losing something through inattention rather than actively rejecting it.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Misconception, instinctive, neglect.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "blunder, spontaneous, forget",
+        "fallacy, impulsive, ignore",
+        "mistake, natural, reject",
+        "misconception, instinctive, neglect"
+      ]
+    },
+    "ind21-va-49": {
+      "id": "ind21-va-49",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: As vaccination rates rise and governments relax their pandemic ____, the recovery of the event ecosystem is happening faster than expected. Event management ____ see the number of events and event attendance reaching and potentially ____ pre-pandemic levels in 2019.",
+      "answer": 0,
+      "explanation": "Governments relax \"regulations\" during a pandemic.\nThose who follow the industry are \"professionals\".\nAttendance reaching and even \"surpassing\" the 2019 level is the sense of the sentence.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Relaxed regulations and figures surpassing 2019.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "regulations, professionals, surpassing",
+        "monitoring, experts, confounding",
+        "resolutions, practitioners, reducing",
+        "systems, masters, exceeding"
+      ]
+    },
+    "ind21-va-50": {
+      "id": "ind21-va-50",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: This ____ man was actually the ____ manager the company ever had.",
+      "answer": 1,
+      "explanation": "The sentence needs a superlative in the last blank — \"the best manager the company ever had\" — which only (b) supplies.\n\"Assiduous\" (diligent) and \"analytical\" fit a description of a manager.\nThe other options end with adjectives that cannot stand as superlatives.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Only (b) has a superlative for \"ever had\".",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "assiduous, ludicrous, most able",
+        "assiduous, analytical, best",
+        "well-groomed, assertive, compassionate",
+        "kind-hearted, thoughtful, friendly"
+      ]
+    },
+    "ind21-va-51": {
+      "id": "ind21-va-51",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: The best strategy to give an ____ is to deliver it orally as well as in ____. It is also important to ____ the employee's achievements in the same manner.",
+      "answer": 2,
+      "explanation": "An \"appraisal\" is the formal review given to an employee, and it is delivered both orally and in \"writing\".\nAchievements are then \"recognised\" in the same way.\n\"Indictment\" is a criminal charge, so (b) is impossible.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Appraisal delivered in writing, and achievements recognised.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "approval, awards, promote",
+        "indictment, memos, realise",
+        "appraisal, writing, recognise",
+        "appreciation, increments, advertise"
+      ]
+    },
+    "ind21-va-52": {
+      "id": "ind21-va-52",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the best option to complete the sentence: The Aravalli range is the oldest ____ geological feature anywhere in the world. These were once tall mountains, possibly as high as the Himalayas. Over hundreds of millions of years these tall mountains have been ____ to low hills and ridges. Yet these diminutive hills have been ____ to many important events in Indian history.",
+      "answer": 2,
+      "explanation": "The Aravallis are the oldest \"surviving\" geological feature, which is the standard description.\nMountains worn down by time are \"eroded\".\nHills that have outlasted events have \"witnessed\" them — \"witness to\" is the correct collocation.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Surviving, eroded, witness.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "existing, reduced, sentinel",
+        "prevailing, destroyed, testament",
+        "surviving, eroded, witness",
+        "continuing, broken down, observers"
+      ]
+    },
+    "ind21-va-53": {
+      "id": "ind21-va-53",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"climatic\" / \"climactic\".",
+      "answer": 3,
+      "explanation": "\"Climactic\" relates to a climax, as in the climactic scene of a film — correct in (c).\n\"Climatic\" relates to climate, correct in (a) and (b).\nChanges from summer to winter are climatic, so (d) uses the wrong word.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Weather over seasons is climatic; a story's peak is climactic.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Naturally, the fauna of the region varies with climatic changes.",
+        "Some plants adapt themselves to a variety of climatic conditions.",
+        "When the last tree dies in the climactic scene, the message in the movie becomes clear.",
+        "The climactic changes from summer to winter affected the moods of the hero of the film."
+      ]
+    },
+    "ind21-va-54": {
+      "id": "ind21-va-54",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"luxurious\" / \"luxuriant\".",
+      "answer": 1,
+      "explanation": "\"Luxurious\" describes luxury and comfort, correct in (a) and (d).\n\"Luxuriant\" describes abundant growth, as of hair — correct in (c).\nGold, silk and velvet trimmings are luxurious, not luxuriant, so (b) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Trimmings are luxurious; hair is luxuriant.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The lives of the little princes in the large castle in the rich city were luxurious.",
+        "The rooms were adorned with luxuriant trimmings of gold, silk and velvet.",
+        "They were handsome men who were distinguished by their luxuriant, golden tresses.",
+        "The cruise ship was of medium size, but the suites were very luxurious."
+      ]
+    },
+    "ind21-va-55": {
+      "id": "ind21-va-55",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"intense\" / \"intensive\".",
+      "answer": 0,
+      "explanation": "\"Intensive\" means concentrated or thorough, as in intensive study (c).\n\"Intense\" means very strong in degree, as in intense loathing (b) or an intense debate (d).\nPressure is intense, not intensive, so (a) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Concentrated effort is intensive; strong feeling is intense.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The king was under intensive pressure to protect the borders of his vast empire.",
+        "The subject's loathing of the cruel emperor was intense.",
+        "Without intensive study, it is difficult for most students to get admitted into any course.",
+        "The intense debate between states led to the resolution of issues across the border."
+      ]
+    },
+    "ind21-va-56": {
+      "id": "ind21-va-56",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"appraise\" / \"apprise\".",
+      "answer": 3,
+      "explanation": "\"Appraise\" means to assess value or quality, correct in (a) and (c).\n\"Apprise\" means to inform, and takes \"of\" — correct in (b).\nReporting a location to an officer is informing him, so (d) should be \"apprise\".",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "To inform is to apprise; to evaluate is to appraise.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "We called a mechanic to appraise the car before we bought it.",
+        "The principal called a meeting to apprise the school's governing board of the progress made by all the students in the past year.",
+        "At the end of each practice session, the trainee teachers are expected to appraise their own performance.",
+        "The soldiers returned to the camp to appraise the commanding officer of the enemy's location."
+      ]
+    },
+    "ind21-va-57": {
+      "id": "ind21-va-57",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Word Usage",
+      "difficulty": "Actual paper",
+      "prompt": "One of the statements below contains a word used incorrectly. Choose the option with the incorrect usage of \"lighting\" / \"lightning\" / \"lightening\".",
+      "answer": 2,
+      "explanation": "\"Lighting\" is illumination (a), \"lightning\" is the electrical discharge (b), and \"lightening\" is making lighter (d).\nCreams that make skin lighter use \"lightening\", so (c) is the error.",
+      "tags": [
+        "Word Usage"
+      ],
+      "shortcut": "Making skin lighter is lightening, not lightning.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The young girl said, \"I now request our chief guest to come forward for the lighting of the lamp.\"",
+        "I just read that two men who took shelter under a tall tree during a thunderstorm were struck by lightning.",
+        "I believe that skin lightning products have a lot of undesirable side effects.",
+        "The young girl helped her mother carry some of the groceries home, thereby lightening her heavy load."
+      ]
+    },
+    "ind21-va-58": {
+      "id": "ind21-va-58",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. In the past, companies with international aspirations simply familiarised themselves with any differences in the legal system or in the procedures used in the day-to-day business of import and export.\n2. Modern trade, however, demands more from companies.\n3. Today, the company seeking international success must also understand the people who live and work in countries they deal with, how they think, behave and do business.\n4. To succeed in today's global market place, it is essential to learn as much as possible about the conditions in overseas markets.",
+      "answerText": "1234",
+      "explanation": "D states the general requirement and opens the paragraph.\nA then describes the older, narrower response; B turns with \"however\" to what modern trade demands; C states that demand in full.\nThe order is D-A-B-C, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "D sets the need, A the old practice, B the turn, C the new demand.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-va-59": {
+      "id": "ind21-va-59",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. It mentions a video on TikTok that questioned an influencer's possible views on the Israel-Palestine crisis.\n2. Social media has given us the expectation that every video, every tweet needs to be irreproachable and encompass the lived experiences of the audience.\n3. Should celebs always have a take, asks an article in a magazine.\n4. \"Do you guys even care about the issue or do you care about influencers caring about the issue?\"",
+      "answerText": "2314",
+      "explanation": "B states the general expectation and opens.\nC then cites the magazine article that raises the question; A follows with what that article mentions; D closes with the quotation from the video.\nThe order is B-C-A-D, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "B the claim, C the article, A what it mentions, D the quotation.",
+      "trap": null,
+      "passage": null
+    },
+    "ind21-va-60": {
+      "id": "ind21-va-60",
+      "section": "varc",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "1. In a recent incident, villagers in a tea estate were shocked to find a leopard cub in a trench.\n2. The cub was then taken to the area where she was discovered and reunited with her mother.\n3. The 12,500 leopards in India stray into villages due to their shrinking habitat.\n4. The wildlife vet examined and declared it to be uninjured but dehydrated.",
+      "answerText": "3124",
+      "explanation": "C gives the general fact about leopards straying, which frames the report.\nA then gives the particular incident, D the vet's examination, and B the release after it.\nThe order is C-A-D-B, which is the printed key.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "C the general fact, A the incident, D the examination, B the release.",
+      "trap": null,
+      "passage": null
     }
   },
   "papers": [
@@ -89470,156 +89470,6 @@ window.ORBIT_MOCK_DATA = {
       }
     },
     {
-      "id": "indore-py-2021",
-      "kind": "full",
-      "patternKey": "indore",
-      "exam": "IPMAT Indore — previous year",
-      "title": "IPMAT Indore 2021",
-      "subtitle": "Previous year paper · 60 questions · 90 minutes",
-      "durationMin": 90,
-      "questionCount": 60,
-      "sections": [
-        {
-          "key": "qa-sa",
-          "short": "QA (SA)",
-          "label": "Quantitative Ability — Short Answer",
-          "qtype": "sa",
-          "count": 10,
-          "questionIds": [
-            "ind21-sa-01",
-            "ind21-sa-02",
-            "ind21-sa-03",
-            "ind21-sa-04",
-            "ind21-sa-05",
-            "ind21-sa-06",
-            "ind21-sa-07",
-            "ind21-sa-08",
-            "ind21-sa-09",
-            "ind21-sa-10"
-          ],
-          "durationMin": 45
-        },
-        {
-          "key": "qa-mcq",
-          "short": "QA (MCQ)",
-          "label": "Quantitative Ability — MCQ",
-          "qtype": "mcq",
-          "count": 20,
-          "questionIds": [
-            "ind21-mc-11",
-            "ind21-mc-12",
-            "ind21-mc-13",
-            "ind21-mc-14",
-            "ind21-mc-15",
-            "ind21-mc-16",
-            "ind21-mc-17",
-            "ind21-mc-18",
-            "ind21-mc-19",
-            "ind21-mc-20",
-            "ind21-mc-21",
-            "ind21-mc-22",
-            "ind21-mc-23",
-            "ind21-mc-24",
-            "ind21-mc-25",
-            "ind21-mc-26",
-            "ind21-mc-27",
-            "ind21-mc-28",
-            "ind21-mc-29",
-            "ind21-mc-30"
-          ],
-          "durationMin": 45
-        },
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability & Reading Comprehension",
-          "qtype": "mixed",
-          "count": 30,
-          "questionIds": [
-            "ind21-va-31",
-            "ind21-va-32",
-            "ind21-va-33",
-            "ind21-va-34",
-            "ind21-va-35",
-            "ind21-va-36",
-            "ind21-va-37",
-            "ind21-va-38",
-            "ind21-va-39",
-            "ind21-va-40",
-            "ind21-va-41",
-            "ind21-va-42",
-            "ind21-va-43",
-            "ind21-va-44",
-            "ind21-va-45",
-            "ind21-va-46",
-            "ind21-va-47",
-            "ind21-va-48",
-            "ind21-va-49",
-            "ind21-va-50",
-            "ind21-va-51",
-            "ind21-va-52",
-            "ind21-va-53",
-            "ind21-va-54",
-            "ind21-va-55",
-            "ind21-va-56",
-            "ind21-va-57",
-            "ind21-va-58",
-            "ind21-va-59",
-            "ind21-va-60"
-          ],
-          "durationMin": 45
-        }
-      ],
-      "notes": [
-        "The whole paper as printed: 10 short answers, 20 four-option questions (five of them on a football league table) and 30 verbal questions.",
-        "2021 ran 60 questions in 90 minutes, with 45 minutes for each of the two halves of the paper — the same shape as 2020 rather than the later 15/30/45 one.",
-        "The verbal section is one reading passage, idioms, sentence correction, paragraph completion, single and triple fill-in-the-blanks, word usage, and three typed para-jumbles."
-      ],
-      "routes": [
-        "IIM Indore"
-      ],
-      "sourceIds": [
-        "indore"
-      ],
-      "difficulty": "Actual paper",
-      "blueprint": {
-        "qa-sa": [
-          "Number System",
-          "Sequences & Series",
-          "Permutation & Combination",
-          "Time & Work",
-          "Averages",
-          "Coordinate Geometry",
-          "Functions",
-          "Sets"
-        ],
-        "qa-mc": [
-          "Functions",
-          "Logarithms",
-          "Sequences & Series",
-          "Matrices & Determinants",
-          "Trigonometry",
-          "Number System",
-          "Geometry",
-          "Quadratic Equations",
-          "Sets",
-          "Speed Time & Distance",
-          "Permutation & Combination",
-          "Coordinate Geometry",
-          "Data Interpretation"
-        ],
-        "varc": [
-          "Reading Comprehension",
-          "Vocabulary in Context",
-          "Idioms & Phrases",
-          "Sentence Correction",
-          "Paragraph Completion",
-          "Word Usage",
-          "Para Jumbles"
-        ]
-      }
-    },
-    {
       "id": "indore-py-2023",
       "kind": "full",
       "patternKey": "indore",
@@ -90178,6 +90028,156 @@ window.ORBIT_MOCK_DATA = {
           "Sentence Correction",
           "Paragraph Completion",
           "Vocabulary in Context",
+          "Para Jumbles"
+        ]
+      }
+    },
+    {
+      "id": "indore-py-2021",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore — previous year",
+      "title": "IPMAT Indore 2021",
+      "subtitle": "Previous year paper · 60 questions · 90 minutes",
+      "durationMin": 90,
+      "questionCount": 60,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 10,
+          "questionIds": [
+            "ind21-sa-01",
+            "ind21-sa-02",
+            "ind21-sa-03",
+            "ind21-sa-04",
+            "ind21-sa-05",
+            "ind21-sa-06",
+            "ind21-sa-07",
+            "ind21-sa-08",
+            "ind21-sa-09",
+            "ind21-sa-10"
+          ],
+          "durationMin": 30
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 20,
+          "questionIds": [
+            "ind21-mc-11",
+            "ind21-mc-12",
+            "ind21-mc-13",
+            "ind21-mc-14",
+            "ind21-mc-15",
+            "ind21-mc-16",
+            "ind21-mc-17",
+            "ind21-mc-18",
+            "ind21-mc-19",
+            "ind21-mc-20",
+            "ind21-mc-21",
+            "ind21-mc-22",
+            "ind21-mc-23",
+            "ind21-mc-24",
+            "ind21-mc-25",
+            "ind21-mc-26",
+            "ind21-mc-27",
+            "ind21-mc-28",
+            "ind21-mc-29",
+            "ind21-mc-30"
+          ],
+          "durationMin": 30
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 30,
+          "questionIds": [
+            "ind21-va-31",
+            "ind21-va-32",
+            "ind21-va-33",
+            "ind21-va-34",
+            "ind21-va-35",
+            "ind21-va-36",
+            "ind21-va-37",
+            "ind21-va-38",
+            "ind21-va-39",
+            "ind21-va-40",
+            "ind21-va-41",
+            "ind21-va-42",
+            "ind21-va-43",
+            "ind21-va-44",
+            "ind21-va-45",
+            "ind21-va-46",
+            "ind21-va-47",
+            "ind21-va-48",
+            "ind21-va-49",
+            "ind21-va-50",
+            "ind21-va-51",
+            "ind21-va-52",
+            "ind21-va-53",
+            "ind21-va-54",
+            "ind21-va-55",
+            "ind21-va-56",
+            "ind21-va-57",
+            "ind21-va-58",
+            "ind21-va-59",
+            "ind21-va-60"
+          ],
+          "durationMin": 30
+        }
+      ],
+      "notes": [
+        "The whole paper as printed: 10 short answers, 20 four-option questions (five of them on a football league table) and 30 verbal questions.",
+        "2021 ran 60 questions in 90 minutes, with 45 minutes for each of the two halves of the paper — the same shape as 2020 rather than the later 15/30/45 one.",
+        "The verbal section is one reading passage, idioms, sentence correction, paragraph completion, single and triple fill-in-the-blanks, word usage, and three typed para-jumbles."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [
+        "indore"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {
+        "qa-sa": [
+          "Number System",
+          "Sequences & Series",
+          "Permutation & Combination",
+          "Time & Work",
+          "Averages",
+          "Coordinate Geometry",
+          "Functions",
+          "Sets"
+        ],
+        "qa-mc": [
+          "Functions",
+          "Logarithms",
+          "Sequences & Series",
+          "Matrices & Determinants",
+          "Trigonometry",
+          "Number System",
+          "Geometry",
+          "Quadratic Equations",
+          "Sets",
+          "Speed Time & Distance",
+          "Permutation & Combination",
+          "Coordinate Geometry",
+          "Data Interpretation"
+        ],
+        "varc": [
+          "Reading Comprehension",
+          "Vocabulary in Context",
+          "Idioms & Phrases",
+          "Sentence Correction",
+          "Paragraph Completion",
+          "Word Usage",
           "Para Jumbles"
         ]
       }
