@@ -20,9 +20,12 @@ jobs:
           node-version: "20"
 
       # jsdom to drive the page, jsqr to read the "say thanks" QR code back the
-      # way a phone camera would.
-      - name: Install jsdom and a QR decoder (dev-only)
-        run: npm install --no-save jsdom jsqr
+      # way a phone camera would, esbuild to build the tutor function the way
+      # Supabase does. ONE install for all three on purpose: a later
+      # `npm install --no-save <x>` in npm 7+ prunes every package that is not
+      # named in it, which silently deletes jsdom half way down the job.
+      - name: Install the dev-only tools
+        run: npm install --no-save jsdom jsqr esbuild
 
       - name: Audit the question bank
         run: |
@@ -356,9 +359,7 @@ jobs:
       # is how the no-LaTeX rule was merged and still absent in production. This
       # proves the file builds and carries every rule the tutor promises.
       - name: The tutor prompt carries its rules and builds
-        run: |
-          npm install --no-save esbuild
-          python3 tools/check_edge_prompt.py
+        run: python3 tools/check_edge_prompt.py
 
       - name: Phone layout resolves correctly at every breakpoint
         run: python3 tools/mobile_layout_audit.py

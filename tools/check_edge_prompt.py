@@ -51,7 +51,7 @@ def build():
     if not esbuild.exists():
         esbuild = Path("/tmp/node_modules/.bin/esbuild")
     if not esbuild.exists():
-        return None, "no esbuild available (npm install --no-save esbuild)"
+        return None, "no esbuild on this machine (npm install --no-save esbuild)"
     proc = subprocess.run(
         [str(esbuild), "--charset=utf8", "--format=esm",
          str(SOURCE), f"--outfile={out}"],
