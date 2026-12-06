@@ -3,8 +3,8 @@
  *
  *   node tools/sectional_probe.js [path/to/index.html]
  *
- * Asserts the shape the app now ships: Practice is a grouped shelf of 75 sets
- * (69 sectional papers + drills), and Mock's Sectional tab offers the three exam
+ * Asserts the shape the app now ships: Practice is a grouped shelf of papers and
+ * drills, and Mock's Sectional tab offers the three exam
  * sections — QA, VARC, LRDI — with QA split into its two real blocks, short
  * answer and multiple choice. RC is not a section of the paper (it belongs to
  * VARC), so it has no tab of its own.
@@ -170,16 +170,21 @@ setTimeout(()=>{
   const lrdiAreas=[...$('#mock-dialog-body').querySelectorAll('.mx-area-tile')]
     .map(x=>x.querySelector('.mx-area-tile-name').textContent.trim());
   console.log('   LRDI areas:', lrdiAreas);
-  ok('LRDI shows its five shelves', lrdiAreas.length===5, lrdiAreas);
+  // Six now: the three topic areas, the 18-question DI shelf, the 6-question DI
+  // drills, and the 25-question LR sectionals. The old 12-question DI shelf was
+  // withdrawn, so its name must be gone rather than merely uncounted.
+  ok('LRDI shows its six shelves', lrdiAreas.length===6, lrdiAreas);
   ok('LRDI keeps its three topic areas',
      ['Data interpretation','Arrangements & ranking','Logical reasoning'].every(a=>lrdiAreas.includes(a)),
      lrdiAreas);
-  ok('LRDI carries the DI sectional shelf',
-     lrdiAreas.some(a=>/Data Interpretation .{0,3} 12-Question Sectional Sets/.test(a)), lrdiAreas);
+  ok('LRDI carries the 18-question DI shelf',
+     lrdiAreas.some(a=>/Data Interpretation .{0,3} 18-Question Sets/.test(a)), lrdiAreas);
+  ok('LRDI carries the 6-question DI drills',
+     lrdiAreas.some(a=>/Data Interpretation .{0,3} 6-Question Drills/.test(a)), lrdiAreas);
   ok('LRDI carries the 25-question LR sectional shelf',
      lrdiAreas.some(a=>/Logical Reasoning .{0,3} 25-Question Sectional Sets/.test(a)), lrdiAreas);
-  ok('the DI sectionals live under LRDI',
-     lrdiAreas.some(a=>/^Data Interpretation \u2014 12-Question Sectional Sets/.test(a)), lrdiAreas);
+  ok('the withdrawn 12-question DI shelf is gone',
+     !lrdiAreas.some(a=>/12-Question/.test(a)), lrdiAreas);
 
   // ---- Mock Sectional ----
   $('#content-dialog').close();
