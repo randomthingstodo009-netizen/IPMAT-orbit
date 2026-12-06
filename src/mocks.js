@@ -884,18 +884,8 @@ window.initOrbitMocks = function (deps) {
       const back = btn('← All ' + streamKey + ' areas', 'mx-link', () => renderPracticeCatalogue(streamKey, null));
       body.append(back);
       const heading = h('div', 'mx-pc-head');
-      const headingCopy = h('div', '');
-      headingCopy.append(h('h3', '', areaSlug));
-      if (area.blurb) headingCopy.append(h('p', '', area.blurb));
-      heading.append(headingCopy);
-      /* The formula sheet, offered exactly where a student is about to start
-         work on this area — "read it before practice" is the point of it, and a
-         header link alone would not be where they are looking. */
-      const formulasForArea = btn('Formulas for ' + areaSlug, 'mx-formula-btn', () => {
-        const sheet = window.ORBIT_FORMULAS;
-        if (sheet && sheet.open) sheet.openTopic(streamKey, null, 'practice');
-      });
-      heading.append(formulasForArea);
+      heading.append(h('h3', '', areaSlug));
+      if (area.blurb) heading.append(h('p', '', area.blurb));
       body.append(heading);
 
       // "All" first so the area's whole shelf is always one click away, then
@@ -920,17 +910,6 @@ window.initOrbitMocks = function (deps) {
       function drawTopic(topic) {
         const list = topic === null ? area.all : (area.topics.get(topic) || []);
         topicWrap.replaceChildren();
-        /* A topic chip has just been pressed, so the student is about to work on
-           exactly that topic: offer its formulas by name, above the papers. */
-        if (topic) {
-          const strip = h('div', 'mx-formula-strip');
-          strip.append(h('span', 'mx-formula-strip-text', 'Revise the formulas for ' + topic + ' first'));
-          strip.append(btn('Open formulas', 'mx-formula-btn', () => {
-            const sheet = window.ORBIT_FORMULAS;
-            if (sheet && sheet.open) sheet.openTopic(streamKey, topic, 'practice');
-          }));
-          topicWrap.append(strip);
-        }
         const grid = h('div', 'mx-grid');
         list.forEach(set => {
           const card = setCard(set, startSet);

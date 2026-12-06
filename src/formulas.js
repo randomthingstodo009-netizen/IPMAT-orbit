@@ -1,16 +1,14 @@
-/* Orbit — the formula sheet.
+/* Orbit — the QA Formula Key.
  *
  * A student opening this wants one thing: the formulas for the topic they are
  * about to practise, in the order the site already uses. So the whole view is
  * three columns — area, topic, formulas — and every state is a URL hash, which
  * means a link to "Percentages" can be pasted into a chat and still work.
  *
- * Two ways in:
- *   - the header, which opens the sheet on the last topic read (remembered on
- *     this device), and
- *   - a "Formulas" button on every QA practice topic, which opens the sheet
- *     already on that topic. That button is the whole point: the student sees
- *     the shelf, presses Formulas, and lands on the same words.
+ * One way in: the "QA Formula Key" option in the main navigation, which opens
+ * the key on the last topic read (remembered on this device). It is deliberately
+ * a top-level page and not a button on the Practice shelf — it is a reference
+ * the student studies from before choosing a topic, not an accessory to one.
  *
  * The AI is the existing tutor. The two buttons under each formula topic send a
  * prompt that already carries the topic name and the formulas on screen, so
@@ -34,7 +32,7 @@
   const DATA = root.ORBIT_QA_FORMULAS || { areas: [] };
   const LAST_KEY = 'orbit.formulas.last';
 
-  // Where the sheet currently is. `area` and `topic` are keys from DATA; null
+  // Where the key currently is. `area` and `topic` are keys from DATA; null
   // means "the picker". Kept in memory because it drives rendering, and mirrored
   // into the URL hash so a specific topic is a linkable place.
   const state = { area: null, topic: null, query: '', host: null };
@@ -61,6 +59,45 @@
     use.setAttribute('href', '#i-' + name);
     svg.append(use);
     return svg;
+  }
+
+  /* Set a line properly: maths through KaTeX, prose as it is.
+     The bank is authored in plain notation, so a line arrives as a mix of the
+     two; ORBIT_TEX decides where the boundary is. If KaTeX is absent, or a line
+     will not parse, the original text is kept — a formula that reads a little
+     flat is better than a red error or an empty row. */
+  function setMathInto(node, text) {
+    const tex = root.ORBIT_TEX;
+    const katex = root.katex;
+    if (!text || !tex || !tex.toBlocks || !katex || !katex.render) {
+      node.textContent = text || '';
+      return;
+    }
+    const blocks = tex.toBlocks(text);
+    if (!blocks.some(b => b.math)) { node.textContent = text; return; }
+
+    const frag = doc.createDocumentFragment();
+    let failed = false;
+    blocks.forEach(block => {
+      if (!block.math) { frag.append(doc.createTextNode(block.text)); return; }
+      const span = doc.createElement('span');
+      span.className = 'fx-tex';
+      /* output: 'html' on purpose. KaTeX's default also emits a MathML copy that
+         carries the original TeX in an <annotation>; that copy is invisible but
+         it lands in the element's text, so copying a formula would paste the
+         TeX as well as the formula. The readable text is kept where it belongs
+         instead: on the element's own label, which a screen reader announces. */
+      span.setAttribute('role', 'math');
+      span.setAttribute('aria-label', block.tex);
+      try {
+        katex.render(block.tex, span, { throwOnError: true, strict: false, displayMode: false, output: 'html' });
+        frag.append(span);
+      } catch {
+        failed = true;
+      }
+    });
+    if (failed) { node.textContent = text; return; }
+    node.append(frag);
   }
 
   function areaOf(key) {
@@ -127,8 +164,8 @@
     badge.append(icon('shield'));
     wrap.append(badge);
     wrap.append(el('h3', '', 'Formulas are part of your study space'));
-    wrap.append(el('p', '', 'The sheet holds every QA formula — ' + totals().formulas
-      + ' of them, in the same areas and topics as Practice — with a worked example beside each one and the tutor to explain any of them.'
+    wrap.append(el('p', '', 'The key holds every QA formula — ' + totals().formulas
+      + ' of them, from the IPMAT basics to the advanced CAT and IIM tier — with a worked example beside each one and the tutor to explain any of them.'
       + ' Signing in takes a moment and is free; it also keeps your progress and your doubt history in one account.'));
     const row = el('div', 'fx-gate-actions');
     const signIn = el('button', 'solid-button');
@@ -221,12 +258,16 @@
     row.append(num);
 
     const main = el('div', 'fx-formula-main');
-    main.append(el('p', 'fx-formula-f', item.f));
+    const formula = el('p', 'fx-formula-f');
+    setMathInto(formula, item.f);
+    main.append(formula);
     if (item.w) main.append(el('p', 'fx-formula-w', item.w));
     if (item.ex) {
       const ex = el('p', 'fx-formula-ex');
       ex.append(el('span', 'fx-ex-label', 'For example'));
-      ex.append(el('span', '', item.ex));
+      const value = el('span', 'fx-ex-value');
+      setMathInto(value, item.ex);
+      ex.append(value);
       main.append(ex);
     }
     row.append(main);

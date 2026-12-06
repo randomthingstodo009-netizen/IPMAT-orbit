@@ -91,20 +91,81 @@
      HTML (which would let a reply inject markup), walk the text and build
      nodes. **bold**, `code`, and line breaks only — nothing else is honoured,
      which is enough for formulas and step lists and impossible to exploit. */
+  /* A model that has been told not to write LaTeX will still occasionally write
+     it, and a student who sees $a\\sqrt{3}$ on screen learns nothing. So maths is
+     rendered when it is written in dollars and written back in plain notation
+     when the maths engine is missing or refuses the string — never printed raw.
+     Plain notation is also what the rest of Orbit uses, so the tutor ends up
+     looking like the formula key rather than like a document. */
+  function appendMath(container, token) {
+    const display = token.startsWith('$$');
+    const tex = token.slice(display ? 2 : 1, display ? -2 : -1).trim();
+    const katex = root.katex;
+    if (katex && tex) {
+      const span = doc.createElement('span');
+      span.className = 'tutor-math' + (display ? ' is-display' : '');
+      span.setAttribute('role', 'math');
+      span.setAttribute('aria-label', tex);
+      try {
+        katex.render(tex, span, { throwOnError: true, strict: false, displayMode: display, output: 'html' });
+        container.append(span);
+        return;
+      } catch (_) { /* fall through to plain notation */ }
+    }
+    container.append(doc.createTextNode(plainMath(tex)));
+  }
+
+  /* The last resort: the few LaTeX commands a tutor actually reaches for,
+     turned into the characters they stand for. Anything unrecognised is
+     dropped rather than shown, because a backslash on screen is the bug. */
+  function plainMath(tex) {
+    return String(tex)
+      .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
+      .replace(/\\sqrt\{([^{}]*)\}/g, '√($1)')
+      .replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g, '$2^(1/$1)')
+      .replace(/\\binom\{([^{}]*)\}\{([^{}]*)\}/g, 'C($1,$2)')
+      .replace(/\\times/g, '×').replace(/\\div/g, '÷')
+      .replace(/\\pm/g, '±').replace(/\\cdot/g, '·')
+      .replace(/\\le(q)?/g, '≤').replace(/\\ge(q)?/g, '≥')
+      .replace(/\\ne(q)?/g, '≠').replace(/\\approx/g, '≈')
+      .replace(/\\pi/g, 'π').replace(/\\theta/g, 'θ')
+      .replace(/\\alpha/g, 'α').replace(/\\beta/g, 'β')
+      .replace(/\\left|\\right|\\,|\\;|\\!|\\quad|\\qquad/g, '')
+      .replace(/\\text\{([^{}]*)\}/g, '$1')
+      .replace(/\\[a-zA-Z]+/g, '')
+      .replace(/[{}]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /* Text that was not written as maths can still be LaTeX: a model that ignores
+     the instruction writes \\frac with no dollars around it. That is still a
+     backslash on a student's screen, so a chunk carrying a command is reduced to
+     plain notation before it is shown. A chunk with none is appended as-is,
+     because most text is just text. */
+  function appendText(container, chunk) {
+    const text = /\\[a-zA-Z]{2,}/.test(chunk) ? plainMath(chunk) : chunk;
+    container.append(doc.createTextNode(text));
+  }
+
   function formatInto(container, text) {
     const lines = String(text).split('\n');
     lines.forEach((line, i) => {
       if (i) container.append(doc.createElement('br'));
       let rest = line;
-      // bold then code, repeatedly, left to right
-      const pattern = /(\*\*[^*]+\*\*|`[^`]+`)/;
+      /* bold, code, and maths, repeatedly, left to right. Maths is last in the
+         alternation so that a $ inside a code span is never treated as a
+         formula opener. $$…$$ is display maths, $…$ is inline. */
+      const pattern = /(\*\*[^*]+\*\*|`[^`]+`|\$\$[^$]+\$\$|\$[^$\n]+\$)/;
       while (rest.length) {
         const m = pattern.exec(rest);
-        if (!m) { container.append(doc.createTextNode(rest)); break; }
-        if (m.index) container.append(doc.createTextNode(rest.slice(0, m.index)));
+        if (!m) { appendText(container, rest); break; }
+        if (m.index) appendText(container, rest.slice(0, m.index));
         const token = m[0];
         if (token.startsWith('**')) {
           container.append(el('strong', '', token.slice(2, -2)));
+        } else if (token[0] === '$') {
+          appendMath(container, token);
         } else {
           container.append(el('code', 'tutor-code', token.slice(1, -1)));
         }
