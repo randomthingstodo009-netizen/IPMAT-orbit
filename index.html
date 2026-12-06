@@ -114611,14 +114611,6 @@ window.ORBIT_QA_FORMULAS = {
       span.setAttribute('aria-label', block.tex);
       try {
         katex.render(block.tex, span, { throwOnError: true, strict: false, displayMode: false, output: 'html' });
-        /* An untouched KaTeX box wraps at its own width. That is fine inside a
-           full-width row and wrong inside a half-width one: the binomial for
-           ⁿCᵣ is 190px wide in the display face, and in a two-column grid on a
-           phone that is wider than its own box, so it would be clipped rather
-           than wrapped. Marking only the formulas that overflow lets the CSS
-           scale those alone down to the space they have, and leaves the short
-           ones at full size instead of shrinking every row to suit the worst. */
-        span.className = 'fx-tex';
         frag.append(span);
         spans.push(span);
       } catch {
