@@ -1,0 +1,225 @@
+"""Add the IPMAT Indore previous-year papers to src/mock-data.js.
+
+Each year lives in its own module under tools/pypapers/ and exposes the same
+four lists: QA_SA (15), QA_MCQ (30 + the DI caselet), VARC_MCQ (40) and
+VARC_PJ (5). This script checks the shape, converts everything to the bank
+schema, and writes the file back in its existing JSON layout.
+
+    python3 tools/pypapers/build.py indore2026 [--dry-run] [--replace]
+
+The rules enforced here are the ones the rest of the site already relies on:
+90 questions in the paper's own 15/30/45 split, four distinct options on every
+multiple-choice item, a typeable key on every short answer, no identifier that
+already exists in the bank, and no LaTeX or caret markup in anything the page
+would render.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA_PATH = ROOT / "src" / "mock-data.js"
+PREFIX = "window.ORBIT_MOCK_DATA = "
+
+SECTIONS = [
+    ("qa-sa", "QA (SA)", "Quantitative Ability — Short Answer", "sa", 15, 40),
+    ("qa-mcq", "QA (MCQ)", "Quantitative Ability — MCQ", "mcq", 30, 40),
+    ("varc", "VARC", "Verbal Ability & Reading Comprehension", "mixed", 45, 40),
+]
+
+# Anything that would be rendered literally and read as markup by a student.
+BAD_MARKUP = re.compile(r"\^|_\{|\\\\[a-z]+\{")
+
+
+def load():
+    src = DATA_PATH.read_text(encoding="utf-8")
+    if not src.startswith(PREFIX):
+        raise SystemExit("mock-data.js no longer starts with the global")
+    payload = json.loads(src[len(PREFIX): src.rindex("}") + 1])
+    return src, payload
+
+
+def norm(text: str) -> str:
+    """Two options are the same option when they read the same after case and
+    spacing are flattened. Symbols are kept: \u221a2 and 2 are different answers."""
+    return " ".join(text.lower().replace("\u2212", "-").split())
+
+
+def check_text(where: str, text: str, problems: list) -> None:
+    hit = BAD_MARKUP.search(text)
+    if hit:
+        problems.append(f"{where}: markup {hit.group(0)!r} would render literally")
+
+
+def to_item(raw: dict, section: str, qtype: str) -> dict:
+    note = raw.get("note")
+    prompt = raw["prompt"]
+    item = {
+        "id": raw["id"],
+        "section": section,
+        "qtype": qtype,
+        "topic": raw["topic"],
+        "difficulty": raw.get("difficulty", "Actual paper"),
+        "prompt": prompt,
+        "answerText" if qtype in ("sa", "pj") else "answer":
+            raw["answerText"] if qtype in ("sa", "pj") else raw["answer"],
+        # A reconstruction note belongs with the working, not in the question:
+        # the prompt has to read as the paper prints it, and the jumbles in
+        # particular must be exactly four numbered sentences.
+        "explanation": raw["explanation"] + (f"\n\nNote: {note}" if note else ""),
+        "tags": [raw["topic"]],
+        "shortcut": raw.get("shortcut"),
+        "trap": None,
+        "passage": raw.get("passage"),
+    }
+    if qtype == "mcq":
+        item["options"] = raw["options"]
+    return item
+
+
+def validate(paper_id, items, existing_ids, problems):
+    counts = {}
+    for it in items:
+        counts[it["section"]] = counts.get(it["section"], 0) + 1
+    for key, _s, _l, _q, want, _d in SECTIONS:
+        if counts.get(key, 0) != want:
+            problems.append(f"{key}: {counts.get(key, 0)} items, expected {want}")
+    seen = set()
+    for it in items:
+        qid = it["id"]
+        if qid in seen:
+            problems.append(f"{qid}: duplicate inside the paper")
+        if qid in existing_ids:
+            problems.append(f"{qid}: id already in the bank")
+        seen.add(qid)
+        if not it["prompt"].strip():
+            problems.append(f"{qid}: empty prompt")
+        if "Note:" in it["prompt"]:
+            problems.append(f"{qid}: a reconstruction note leaked into the prompt")
+        check_text(qid + " prompt", it["prompt"], problems)
+        check_text(qid + " explanation", it["explanation"], problems)
+        if it.get("shortcut"):
+            check_text(qid + " shortcut", it["shortcut"], problems)
+        if it.get("passage"):
+            check_text(qid + " passage", it["passage"], problems)
+        if it["qtype"] == "mcq":
+            opts = it["options"]
+            if len(opts) != 4:
+                problems.append(f"{qid}: {len(opts)} options, expected 4")
+            elif len({norm(o) for o in opts}) != 4:
+                problems.append(f"{qid}: duplicate options")
+            if not isinstance(it.get("answer"), int) or not 0 <= it["answer"] < 4:
+                problems.append(f"{qid}: answer index out of range")
+            for o in opts:
+                check_text(qid + " option", o, problems)
+        else:
+            key = str(it.get("answerText", "")).strip()
+            if not key:
+                problems.append(f"{qid}: no key")
+            if it["qtype"] == "sa" and not re.fullmatch(r"[\d./\-]+", key):
+                problems.append(f"{qid}: short-answer key {key!r} is not typeable")
+            if it["qtype"] == "pj" and not re.fullmatch(r"\d{4}", key):
+                problems.append(f"{qid}: jumble key {key!r} is not four digits")
+
+
+def build_record(spec, items):
+    sections = []
+    for key, short, label, qtype, count, dur in SECTIONS:
+        ids = [i["id"] for i in items if i["section"] == key]
+        sections.append({
+            "key": key, "short": short, "label": label, "qtype": qtype,
+            "count": count, "questionIds": ids, "durationMin": dur,
+        })
+    return {
+        "id": spec["id"],
+        "kind": "full",
+        "patternKey": "indore",
+        "exam": "IPMAT Indore — previous year",
+        "title": spec["title"],
+        "subtitle": spec["subtitle"],
+        "durationMin": 120,
+        "questionCount": 90,
+        "sections": sections,
+        "notes": spec["notes"],
+        "routes": ["IIM Indore"],
+        "sourceIds": ["indore"],
+        "difficulty": spec["difficulty"],
+        "blueprint": spec.get("blueprint", {}),
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("papers", nargs="+")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--replace", action="store_true",
+                    help="rewrite a paper this script has already added")
+    args = ap.parse_args()
+
+    sys.path.insert(0, str(ROOT / "tools"))
+    src, payload = load()
+    bank = payload["bank"]
+    existing_ids = set(bank)
+    existing_papers = {p["id"] for p in payload["papers"]}
+
+    new_papers, new_items, problems = [], [], []
+    for name in args.papers:
+        mod = __import__(f"pypapers.{name}", fromlist=["PAPER"])
+        spec = mod.PAPER
+        if spec["id"] in existing_papers:
+            if not args.replace:
+                problems.append(f"{spec['id']}: paper already exists (pass --replace to rewrite it)")
+                continue
+            old = next(p for p in payload["papers"] if p["id"] == spec["id"])
+            for sec in old["sections"]:
+                for qid in sec["questionIds"]:
+                    bank.pop(qid, None)
+                    existing_ids.discard(qid)
+            payload["papers"].remove(old)
+            existing_papers.discard(spec["id"])
+
+        items = []
+        items += [to_item(r, "qa-sa", "sa") for r in mod.QA_SA]
+        items += [to_item(r, "qa-mcq", "mcq") for r in mod.QA_MCQ]
+        items += [to_item(r, "varc", "mcq") for r in mod.VARC_MCQ]
+        items += [to_item(r, "varc", "pj") for r in mod.VARC_PJ]
+
+        before = len(problems)
+        validate(spec["id"], items, existing_ids, problems)
+        if len(problems) > before:
+            problems.insert(before, f"--- {spec['id']}")
+            continue
+
+        existing_ids |= {i["id"] for i in items}
+        new_items.extend(items)
+        new_papers.append(build_record(spec, items))
+
+    if problems:
+        print("\n".join(problems))
+        print(f"\nrefusing to write: {len(problems)} problem(s)")
+        return 1
+
+    for it in new_items:
+        bank[it["id"]] = it
+    payload["papers"].extend(new_papers)
+    payload["generated"] = "2026-11-07"
+
+    out = PREFIX + json.dumps(payload, ensure_ascii=False, indent=2) + ";\n"
+    for p in new_papers:
+        print(f"  {p['id']}  {p['title']}  "
+              + " ".join(f"{s['key']}={len(s['questionIds'])}" for s in p["sections"]))
+    print(f"{len(new_items)} items, {len(out)} bytes")
+    if args.dry_run:
+        print("dry run: nothing written")
+        return 0
+    DATA_PATH.write_text(out, encoding="utf-8")
+    print("wrote", DATA_PATH)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

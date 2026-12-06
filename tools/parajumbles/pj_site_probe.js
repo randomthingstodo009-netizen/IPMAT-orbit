@@ -98,7 +98,7 @@ async function main() {
 
   /* ---- 1. the bank shape ------------------------------------------- */
   const ids = Object.keys(DATA.bank).filter(k => DATA.bank[k].qtype === 'pj');
-  check('100 typed jumbles in the bank', ids.length === 100, ids.length);
+  check('at least 100 typed jumbles in the bank', ids.length >= 100, ids.length);
 
   const badKey = ids.filter(k => !/^[0-9]{4}$/.test(DATA.bank[k].answerText));
   check('every key is four digits', badKey.length === 0, badKey.slice(0, 3).join(','));
