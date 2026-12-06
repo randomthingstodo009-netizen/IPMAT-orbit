@@ -216,6 +216,18 @@ def main():
     for it in new_items:
         bank[it["id"]] = it
     payload["papers"].extend(new_papers)
+
+    # The mock library used to say, in one sentence, that nothing in it was an
+    # official paper. That is no longer true: the eight Indore papers are the
+    # real thing. The sentence is rewritten here rather than by hand, so the
+    # disclaimer a student reads always matches what the shelf holds.
+    payload["disclaimer"] = (
+        "IPMAT Indore previous year papers (2019 to 2026) are the actual papers, kept under "
+        "Previous Year Papers with their own sections, timings and marking. The other full papers "
+        "and the sectional papers are curated pattern practice written to each institute's "
+        "published blueprint, not official papers. Always confirm the latest notification before "
+        "exam day. The ten-question topic drills live under Practice."
+    )
     payload["generated"] = "2026-11-07"
 
     out = PREFIX + json.dumps(payload, ensure_ascii=False, indent=2) + ";\n"

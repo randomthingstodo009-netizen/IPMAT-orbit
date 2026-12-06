@@ -160,7 +160,44 @@ check(`the card advertises ${DURATION} minutes`, libText.includes(`${DURATION} m
 check('the card is labelled as a previous year paper',
   /previous year/i.test(libText) || /Actual paper/i.test(libText));
 
-// Open the paper and inspect the first screen.
+// The eight real papers have a shelf of their own. Every year has to be on it,
+// the pattern mocks must stay off it, and each card must still open its paper.
+const tabs = $$('button').filter(b => /^Previous Year Papers \(/i.test(txt(b)));
+check('the library has a Previous Year Papers tab', tabs.length === 1,
+  tabs.map(t => txt(t)).join(' | '));
+const years = ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
+if (tabs.length) {
+  tabs[0].click();
+  const shelf = txt($('#mock-dialog-body') || document.body);
+  const missing = years.filter(y => !shelf.includes('IPMAT Indore ' + y));
+  check('the shelf holds every year from 2019 to 2026', missing.length === 0,
+    'missing ' + missing.join(','));
+  check('the shelf tab counts all eight', /\(8\)/.test(txt(tabs[0])) || /8/.test(txt(tabs[0])),
+    txt(tabs[0]));
+  check('pattern mocks stay off the previous year shelf',
+    !/Pattern — /i.test(shelf), shelf.slice(0, 160));
+  const header = txt($('#mock-dialog-title')) + ' ' + txt($('#mock-dialog-subtitle'));
+  check('the shelf is titled as the previous year papers',
+    /previous year papers/i.test(header), header.slice(0, 160));
+  check('the shelf says these are the actual papers',
+    /actual IIM Indore papers/i.test(header), header.slice(0, 200));
+  // Each year advertises its own shape, so the shelf cannot be one card cloned.
+  check('each card carries its own question count and time',
+    shelf.includes('90 questions') && shelf.includes('60 questions') &&
+    shelf.includes('100 questions'), shelf.slice(0, 200));
+  // The paper's own card has to be on the shelf, with a door into the paper.
+  const cards = $$('article.mx-card');
+  const mine = cards.find(c => txt(c).includes(PAPER_TITLE));
+  check('the paper has its own card on the shelf', !!mine);
+  check('the card offers a way into the paper', !!mine &&
+    Array.from(mine.querySelectorAll('button'))
+      .some(b => /start paper|resume attempt/i.test(txt(b))));
+}
+
+// Open this paper the way the app opens it, so the rest of the probe runs
+// against the paper a student would actually sit.
+const api = window.__orbitMocks;
+if (api && api.openCatalogue) api.openCatalogue('previous');
 const startBtns = $$('button').filter(b => /start paper/i.test(txt(b)));
 check('a start button is offered', startBtns.length > 0, String(startBtns.length));
 

@@ -149,7 +149,18 @@ window.initOrbitMocks = function (deps) {
   // full-length library, so every "back to catalogue" path honours that.
   function catalogueFor(paper) {
     if (paper.practiceId) return 'practice';
-    return (paper.kind === 'topic' || paper.kind === 'sectional') ? 'section' : 'all';
+    if (paper.kind === 'topic' || paper.kind === 'sectional') return 'section';
+    // A real Indore paper keeps its own shelf, so the eight years are one click
+    // from the node and never mixed in with the pattern mocks.
+    return isPreviousYear(paper) ? 'previous' : 'all';
+  }
+
+  // The eight IPMAT Indore papers of 2019 to 2026 sit on their own shelf. They
+  // carry patternKey 'indore' like the pattern mocks, so the marker has to be
+  // their exam line: only the pypapers build writes "IPMAT Indore — previous
+  // year", and it writes it on nothing else.
+  function isPreviousYear(paper) {
+    return /previous year/i.test(paper.exam || '');
   }
 
   // A practice set, converted into the shape the exam engine already runs.
@@ -465,9 +476,13 @@ window.initOrbitMocks = function (deps) {
     const curBlock = streamSections.some(b => b.key === blockFilter)
       ? blockFilter
       : (streamSections[0] ? streamSections[0].key : null);
-    setHeader('MOCK / ' + (curCat === 'section' ? 'SECTIONAL' : 'ALL IIMS'),
-      curCat === 'section' ? 'Sectional papers' : 'Full-length mock library',
-      curCat === 'section' ? 'One section, one stream, one block — exactly like sitting a real exam section. Pick the section, then the block, then a paper.' : 'Curated exam-plus papers in each exam’s published format. Fixed blueprints, multi-step questions, no random easy-template sampling. Not official previous-year papers.');
+    setHeader('MOCK / ' + (curCat === 'section' ? 'SECTIONAL' : curCat === 'previous' ? 'PREVIOUS YEAR' : 'ALL IIMS'),
+      curCat === 'section' ? 'Sectional papers'
+        : curCat === 'previous' ? 'IPMAT previous year papers'
+        : 'Full-length mock library',
+      curCat === 'section' ? 'One section, one stream, one block — exactly like sitting a real exam section. Pick the section, then the block, then a paper.'
+        : curCat === 'previous' ? 'The actual IIM Indore papers, one per year from 2019 to 2026, each sitting as a full-length mock with the paper’s own sections, timings and marking.'
+        : 'Pattern mocks written to each exam’s published blueprint, plus the real IPMAT Indore papers under Previous Year. Fixed blueprints, multi-step questions, no random easy-template sampling.');
     body.replaceChildren();
 
     // Category Tabs: All Mocks, exam groups, then the sectional library
@@ -477,8 +492,11 @@ window.initOrbitMocks = function (deps) {
     const jipmatCount = DATA.papers.filter(p => p.patternKey === 'jipmat').length;
     const iimbCount = DATA.papers.filter(p => p.patternKey === 'iimb-ug').length;
     const otherCount = DATA.papers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug').length;
+    const previousCount = DATA.papers.filter(p => isPreviousYear(p)).length;
     const tabsDef = [
       { id: 'all', label: 'All Mocks (' + DATA.papers.length + ')' },
+      // The real papers: one per year, kept apart from the pattern mocks.
+      { id: 'previous', label: 'Previous Year Papers (' + previousCount + ')' },
       // These are practice papers, not IIM-published mocks, so the tab says so.
       { id: 'indore', label: 'IPMAT Indore pattern (' + indoreCount + ' practice)' },
       { id: 'rohtak', label: 'IPMAT Rohtak (' + rohtakCount + ' Mocks)' },
@@ -673,7 +691,9 @@ window.initOrbitMocks = function (deps) {
     } else {
       // Full length mocks catalogue
       let items = DATA.papers;
-      if (curCat === 'indore') items = DATA.papers.filter(p => p.patternKey === 'indore');
+      if (curCat === 'previous') items = DATA.papers.filter(p => isPreviousYear(p))
+        .sort((a, b) => a.title.localeCompare(b.title));
+      else if (curCat === 'indore') items = DATA.papers.filter(p => p.patternKey === 'indore');
       else if (curCat === 'rohtak') items = DATA.papers.filter(p => p.patternKey === 'rohtak');
       else if (curCat === 'jipmat') items = DATA.papers.filter(p => p.patternKey === 'jipmat');
       else if (curCat === 'iimb-ug') items = DATA.papers.filter(p => p.patternKey === 'iimb-ug');
