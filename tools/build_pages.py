@@ -515,39 +515,40 @@ def page_previous_papers(mocks):
 
 
 def page_orbit_daily():
-    """The first Orbit Daily editorial post and its crawlable journal landing page."""
+    """The current Orbit Daily editorial post and its crawlable journal landing page."""
     body = """
 <h1>Orbit Daily</h1>
-<p class="lede">Short, useful reads for the IPMAT journey: better practice, clearer thinking and calmer preparation.</p>
-<p class="note">One focused read at a time. This journal is educational; always check official institute notices for current exam dates, eligibility and paper patterns.</p>
+<p class="lede">Short, practical reads for the IPMAT journey: better practice, clearer thinking and calmer preparation.</p>
+<p class="note">A daily learning note from Orbit. For dates, eligibility and exam-pattern changes, always verify the latest official institute notice.</p>
 <article>
-<p class="meta">5 December 2026 &middot; Preparation strategy &middot; 5 minute read</p>
-<h2>Your mock score is a diagnosis, not a verdict</h2>
-<p>A mock test is most useful after the timer stops. The score tells you where you are today; the review tells you what to do next. Instead of judging the result, turn it into a short list of skills to improve.</p>
-<h3>1. Sort every missed or guessed question</h3>
-<p>Give each question one reason: concept gap, method not recognised, reading mistake, calculation slip, or time pressure. Include questions you guessed correctly too. A lucky answer is not yet a reliable skill.</p>
-<h3>2. Choose one correction, not ten</h3>
-<p>For a concept gap, revisit the rule and solve a few basic examples. If you could not recognise the method, write down the clue in the question that should have pointed you towards it. For a reading mistake, underline the exact phrase you overlooked. For time pressure, practise a small set with a sensible time limit.</p>
-<h3>3. Keep a simple review log</h3>
+<p class="meta">6 December 2026 &middot; Study strategy &middot; 5 minute read</p>
+<h2>Stop collecting study hours. Start measuring what you can solve.</h2>
+<p>It is easy to finish a long study session and still feel unsure whether anything improved. Hours matter less than the skills you can use independently. A useful weekly review connects your practice to a clear next step.</p>
+<svg viewBox="0 0 720 220" role="img" aria-labelledby="weekly-title weekly-desc" style="display:block;width:100%;height:auto;margin:22px 0;border-radius:14px;background:#e9eee7"><title id="weekly-title">A simple weekly IPMAT learning loop</title><desc id="weekly-desc">Plan, practise, review and revisit, connected in a repeating cycle.</desc><g fill="none" stroke="#306450" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M155 110 H255 M465 110 H565 M360 62 V38 M360 182 V158"/></g><g fill="#fff" stroke="#dfe3d8"><rect x="25" y="72" width="130" height="76" rx="13"/><rect x="255" y="72" width="130" height="76" rx="13"/><rect x="485" y="72" width="130" height="76" rx="13"/></g><g fill="#1d2a24" font-family="Arial,sans-serif" text-anchor="middle"><text x="90" y="105" font-size="18" font-weight="700">Plan</text><text x="90" y="127" font-size="12">Choose one target</text><text x="320" y="105" font-size="18" font-weight="700">Practise</text><text x="320" y="127" font-size="12">Solve with focus</text><text x="550" y="105" font-size="18" font-weight="700">Review</text><text x="550" y="127" font-size="12">Find the real gap</text><text x="360" y="25" font-size="12" fill="#306450">Repeat each week</text><text x="360" y="205" font-size="12" fill="#306450">Revisit weak skills</text></g></svg>
+<h3>1. Pick a small number of targets</h3>
+<p>Choose one quantitative topic and one verbal skill for the week. Make the target observable: for example, identify the correct method in a set of percentage questions, or distinguish an author's main claim from supporting detail in a reading passage.</p>
+<h3>2. Practise before checking the explanation</h3>
+<p>Attempt a manageable set without looking at hints. Mark each answer as confident, uncertain or guessed. A correct guess is worth reviewing too, because it may not be repeatable under exam pressure.</p>
+<h3>3. Diagnose the reason, not just the score</h3>
 <table>
-<thead><tr><th>What happened</th><th>What to do next</th></tr></thead>
+<thead><tr><th>What you notice</th><th>Your next move</th></tr></thead>
 <tbody>
-<tr><td>I did not know the concept</td><td>Review the concept, then solve fresh questions.</td></tr>
-<tr><td>I knew it but chose the wrong method</td><td>Write the clue that identifies the right approach.</td></tr>
-<tr><td>I misread a condition</td><td>Restate the question before solving.</td></tr>
-<tr><td>I made a calculation slip</td><td>Check the working line by line and practise accuracy.</td></tr>
-<tr><td>I ran out of time</td><td>Practise a short timed set and decide when to move on.</td></tr>
+<tr><td>The concept is unfamiliar</td><td>Review the rule and solve a few basic examples.</td></tr>
+<tr><td>You know the concept but miss the method</td><td>Write down the clue that should trigger the method.</td></tr>
+<tr><td>You misread the passage or condition</td><td>Practise restating the question in your own words.</td></tr>
+<tr><td>You make avoidable calculation errors</td><td>Slow down on the working line and check units/signs.</td></tr>
+<tr><td>You run out of time</td><td>Use a short timed set and practise moving on when stuck.</td></tr>
 </tbody>
 </table>
-<h3>4. Revisit the skill later</h3>
-<p>Try a few new questions on the same skill after a day or two. If you can solve them without looking at your notes, the review has turned into progress. If not, that is useful information too: choose a smaller step and try again.</p>
-<p class="note"><strong>Today's small task:</strong> Pick three questions from your latest mock that you got wrong, guessed, or took too long on. Write one reason and one next action for each. Keep the log short enough that you will actually use it.</p>
+<h3>4. Revisit the same skill later</h3>
+<p>Return to the topic after a day or two and solve fresh questions. If the method comes to mind without notes, that is evidence of progress. If it does not, reduce the step and practise again instead of adding more topics.</p>
+<p class="note"><strong>Today's 15-minute task:</strong> Open your latest mock or practice set. Choose three questions that were wrong, guessed or unusually slow. For each, write the reason and one action you will take next. Then schedule a short revisit.</p>
 </article>
 <p><a class="cta" href="../">Open Orbit and continue practising</a></p>
-<p>Next: explore <a href="../ipmat-mock-tests">full-length mocks</a>, <a href="../ipmat-sectional-mocks">sectional practice</a> and <a href="../ipmat-practice-questions">topic-wise questions</a>.</p>
+<p>Keep building with <a href="../ipmat-mock-tests">full-length mocks</a>, <a href="../ipmat-sectional-mocks">sectional practice</a> and <a href="../ipmat-practice-questions">topic-wise questions</a>.</p>
 """
-    return ('Orbit Daily — IPMAT preparation notes and strategies',
-            'Practical IPMAT preparation reads on mock analysis, quantitative aptitude, verbal ability and study strategy.',
+    return ('Orbit Daily — IPMAT study strategy: measure what you can solve',
+            'A practical weekly IPMAT study loop: plan focused targets, practise independently, review mistakes and revisit weak skills.',
             body)
 
 def build(canonical_url):
