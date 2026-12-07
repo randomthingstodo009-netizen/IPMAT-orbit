@@ -142,15 +142,21 @@ def specificity(selector):
     return (ids, classes, elements)
 
 
-def compound_matches(compound, classes, tag=None, element_id=None):
+def compound_matches(compound, classes, tag=None, element_id=None, attrs=None):
     """Does one compound selector (e.g. `div.mock-dialog.exam-mode`) match?
 
     An id in the selector only matches an element with that exact id, so
-    `#mock-dialog-title` never applies to the palette button.
+    `#mock-dialog-title` never applies to the palette button. The same goes for
+    attribute selectors: a bare `[hidden]` applies only to an element that
+    actually carries the attribute, which is what stopped the global
+    `[hidden]{display:none}` rule from being read as hiding every element.
     """
     ids = re.findall(r"#([\w-]+)", compound)
     if ids and (element_id is None or ids[0] != element_id):
         return False
+    for attr in re.findall(r"\[([\w-]+)\]", compound):
+        if not attrs or attr not in attrs:
+            return False
     tag_match = re.match(r"^([a-z][a-z0-9]*)", compound)
     if tag_match and tag is not None and tag_match.group(1) != tag:
         return False
@@ -158,7 +164,7 @@ def compound_matches(compound, classes, tag=None, element_id=None):
     return all(c in classes for c in needed)
 
 
-def selector_matches(selector, element_classes, element_tag, ancestors=(), element_id=None):
+def selector_matches(selector, element_classes, element_tag, ancestors=(), element_id=None, attrs=None):
     """Does `selector` apply to the element, given its ancestors?
 
     Every compound in the selector must match, in order: the last compound
@@ -169,7 +175,7 @@ def selector_matches(selector, element_classes, element_tag, ancestors=(), eleme
     parts = selector.split()
     if not parts:
         return False
-    if not compound_matches(parts[-1], element_classes, element_tag, element_id):
+    if not compound_matches(parts[-1], element_classes, element_tag, element_id, attrs):
         return False
     # Match the remaining compounds against the ancestor chain, in order.
     remaining = list(ancestors)
@@ -186,12 +192,12 @@ def selector_matches(selector, element_classes, element_tag, ancestors=(), eleme
     return True
 
 
-def winner(rules, element_classes, element_tag, prop, ancestors=()):
+def winner(rules, element_classes, element_tag, prop, ancestors=(), attrs=None):
     best = None
     for spec, important, order, selector, p, value in rules:
         if p != prop:
             continue
-        if not selector_matches(selector, element_classes, element_tag, ancestors):
+        if not selector_matches(selector, element_classes, element_tag, ancestors, attrs=attrs):
             continue
         key = (1 if important else 0, spec, order)
         if best is None or key > best[0]:
@@ -417,6 +423,43 @@ def main():
             problems.append(f"[{width}px] the calculator button is hidden by {got[2]}")
         else:
             print(f"  [{width}px] calculator button is available")
+
+    # Reading comprehension on a phone: one view at a time, not two columns
+    # squeezed onto a screen that cannot hold them.
+    w = winner(rules, {"mx-question-area", "with-passage"}, "div",
+               "grid-template-columns", ANCESTORS)
+    if w is not None and "fr" in w[1] and "1.2fr" in w[1].replace(" ", ""):
+        problems.append(
+            f"[{PHONE}px] the passage and the question are still laid out in two "
+            f"columns ({w[1]} from {w[2]}); on a phone neither is readable")
+    else:
+        print(f"  [{PHONE}px] passage and question share one column")
+    disp = winner(rules, {"mx-question-box"}, "section", "display",
+                  ANCESTORS + [{"mx-question-area", "with-passage", "show-passage"}])
+    if disp is not None and disp[1] != "none":
+        problems.append(
+            f"[{PHONE}px] the question is visible while the passage tab is open")
+    else:
+        print(f"  [{PHONE}px] only one of passage and question is shown at a time")
+    tabdisp = winner(rules, {"mx-rw-tabs"}, "div", "display", ANCESTORS)
+    if tabdisp is None or tabdisp[1] == "none":
+        problems.append(f"[{PHONE}px] there is no Passage/Question switch")
+    else:
+        print(f"  [{PHONE}px] the Passage/Question switch is shown")
+
+    # On the laptop both are on screen, so the switch must stay out of the way.
+    tabdisp_l = winner(rules_l, {"mx-rw-tabs"}, "div", "display", ANCESTORS)
+    if tabdisp_l is None or tabdisp_l[1] != "none":
+        problems.append("[1440px] the Passage/Question switch is rendered on a "
+                        "laptop, where both are already on screen")
+    else:
+        print("  [1440px] no Passage/Question switch, both are on screen")
+    wl = winner(rules_l, {"mx-question-area", "with-passage"}, "div",
+                "grid-template-columns", ANCESTORS)
+    if wl is None or "fr" not in wl[1]:
+        problems.append("[1440px] the passage and the question are no longer side by side")
+    else:
+        print(f"  [1440px] passage and question stay side by side: {wl[1]}")
 
     # A 360px phone is the narrowest viewport still in common use, and it is
     # where a five-column toolbar runs out of room. The controls have to stay

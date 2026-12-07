@@ -1309,7 +1309,9 @@ window.initOrbitMocks = function (deps) {
     // The exam provides a basic on-screen calculator in both the MCQ and the
     // short-answer sections. It is a click-only window, as at the centre, and
     // it is mounted once per question render and torn down with the runner.
-    const calcBtn = btn('🧮 Calculator', 'mx-btn-calc', () => {
+    // The word is in its own span so a narrow phone can drop it and keep the
+    // glyph; the accessible name stays "Calculator" through aria-label.
+    const calcBtn = btn('', 'mx-btn-calc', () => {
       const c = ensureCalculator();
       // ensureCalculator honours the remembered state, so toggle from it and
       // then let syncCalcToggle publish the result to aria-expanded. Updating
@@ -1317,6 +1319,8 @@ window.initOrbitMocks = function (deps) {
       // when the window is opened by a tap rather than by the keyboard.
       if (c) { c.toggle(); syncCalcToggle(); }
     });
+    calcBtn.append(h('span', 'mx-btn-glyph', '🧮'), h('span', 'mx-btn-word', 'Calculator'));
+    calcBtn.setAttribute('aria-label', 'Calculator');
     calcBtn.id = 'mx-calc-toggle';
     calcBtn.setAttribute('aria-expanded', 'false');
     calcBtn.title = 'Open the on-screen calculator (basic: + − × ÷, %, √, 1/x, memory)';
@@ -1351,7 +1355,9 @@ window.initOrbitMocks = function (deps) {
     const marks = (item.q.qtype === 'sa' || item.q.qtype === 'pj')
       ? `+${fmtScore(pat.correct)} · no negative`
       : `+${fmtScore(pat.correct)} / −${fmtScore(neg)}`;
-    bar.append(h('span', '', `${(item.q.qtype === 'sa' || item.q.qtype === 'pj') ? 'Short answer' : 'MCQ'} · ${marks} · ${item.q.topic}`));
+    // "Short answer" is too wide for a phone's question bar, where it wrapped
+    // into the chip above and read as part of the question number.
+    bar.append(h('span', '', `${(item.q.qtype === 'sa' || item.q.qtype === 'pj') ? 'SA' : 'MCQ'} · ${marks} · ${item.q.topic}`));
     main.append(strip, bar);
     // passage + question
     const area = h('div', 'mx-question-area' + (item.q.passage ? ' with-passage' : ''));
@@ -1475,6 +1481,40 @@ window.initOrbitMocks = function (deps) {
       qbox.append(field);
     }
     area.append(qbox);
+
+    // On a phone the passage and the question cannot share the screen, so each
+    // gets its own view and the student moves between them. The exam opens on
+    // the passage, because a comprehension question read before its text is a
+    // question read blind. On a laptop both are on screen and neither tab is
+    // rendered by the stylesheet.
+    if (item.q.passage) {
+      const setMobileView = (which) => {
+        area.classList.toggle('show-question', which === 'question');
+        area.classList.toggle('show-passage', which === 'passage');
+        $$('.mx-rw-tab', area).forEach((t) => {
+          t.classList.toggle('active', t.getAttribute('data-view') === which);
+          t.setAttribute('aria-selected', t.getAttribute('data-view') === which ? 'true' : 'false');
+        });
+      };
+      const tabsRow = h('div', 'mx-rw-tabs');
+      tabsRow.setAttribute('role', 'tablist');
+      const passTab = btn('Passage', 'mx-rw-tab active', () => setMobileView('passage'));
+      passTab.setAttribute('data-view', 'passage');
+      passTab.setAttribute('role', 'tab');
+      passTab.setAttribute('aria-selected', 'true');
+      const qTab = btn('Question', 'mx-rw-tab', () => setMobileView('question'));
+      qTab.setAttribute('data-view', 'question');
+      qTab.setAttribute('role', 'tab');
+      qTab.setAttribute('aria-selected', 'false');
+      tabsRow.append(passTab, qTab);
+      area.append(tabsRow);
+      area.classList.add('show-passage');
+      // Answering takes the student to the question, so a reader who picks an
+      // option never has to find the tab to move on.
+      $$('.mx-option input[type=radio]', area).forEach((radio) => {
+        radio.addEventListener('change', () => setMobileView('question'));
+      });
+    }
     main.append(area);
     // actions bar matching mock_real_look.jpg
     const actions = h('div', 'mx-actions');

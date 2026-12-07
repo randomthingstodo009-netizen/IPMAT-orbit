@@ -5060,3 +5060,216 @@ dialog:has(> .tutor-panel) {
   background: #f1f5f9 !important;
   border-color: #e2e8f0 !important;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Reading comprehension on a phone: passage first, then the question          */
+/* -------------------------------------------------------------------------- */
+
+/* On a laptop the passage and the question sit side by side. On a phone there
+   is no room for two columns, and the old rule squeezed them into one anyway:
+   a ~100px-wide passage column beside a question cut off at the right edge, so
+   neither could be read. The exam gives each its own view with a Passage /
+   Question switch, and so does this.
+
+   This has to come after the laptop rule and carry !important, because that
+   rule sets two columns with !important and would otherwise win. */
+
+.mx-rw-tabs { display: none; }
+
+@media (max-width: 56.25rem) {
+  .mock-dialog.exam-mode .mx-question-area.with-passage {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  /* One view at a time. */
+  .mock-dialog.exam-mode .mx-question-area.with-passage.show-passage .mx-question-box,
+  .mock-dialog.exam-mode .mx-question-area.with-passage:not(.show-question) .mx-question-box {
+    display: none !important;
+  }
+  .mock-dialog.exam-mode .mx-question-area.with-passage.show-question .mx-passage {
+    display: none !important;
+  }
+
+  .mock-dialog.exam-mode .mx-question-area.with-passage .mx-passage,
+  .mock-dialog.exam-mode .mx-question-area.with-passage .mx-question-box {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none !important;
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+
+  .mock-dialog.exam-mode .mx-question-area.with-passage.show-question .mx-question-box {
+    padding: 0.9rem 0.85rem !important;
+  }
+
+  /* The switch itself: two equal halves, the active one underlined in the
+     exam's blue, sticky so it stays reachable while the passage scrolls. */
+  .mock-dialog.exam-mode .mx-rw-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    flex: 0 0 auto;
+  }
+  .mock-dialog.exam-mode .mx-rw-tab {
+    appearance: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    padding: 0.85rem 0.5rem;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    min-height: 2.9rem;
+    touch-action: manipulation;
+  }
+  .mock-dialog.exam-mode .mx-rw-tab.active {
+    color: #1a73e8;
+    border-bottom-color: #1a73e8;
+  }
+
+  /* The passage header's Expand control makes no sense when the passage has
+     the whole screen anyway; the font controls stay. */
+  .mock-dialog.exam-mode .mx-rw-tabs ~ .mx-passage .mx-expand-btn,
+  .mock-dialog.exam-mode .mx-question-area.with-passage .mx-expand-btn {
+    display: none !important;
+  }
+}
+
+/* The pinned phone mode has to behave the same way, which is why the rule is
+   repeated rather than shared. */
+html[data-viewmode="phone"] .mx-rw-tabs{ display: none; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-area.with-passage{
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-area.with-passage.show-passage .mx-question-box,
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-area.with-passage:not(.show-question) .mx-question-box{
+    display: none !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-area.with-passage.show-question .mx-passage{
+    display: none !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-area.with-passage .mx-passage,
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-area.with-passage .mx-question-box{
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none !important;
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-area.with-passage.show-question .mx-question-box{
+    padding: 0.9rem 0.85rem !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-rw-tabs{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    flex: 0 0 auto;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-rw-tab{
+    appearance: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    padding: 0.85rem 0.5rem;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    min-height: 2.9rem;
+    touch-action: manipulation;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-rw-tab.active{
+    color: #1a73e8;
+    border-bottom-color: #1a73e8;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-area.with-passage .mx-expand-btn{
+    display: none !important;
+  }
+
+/* -------------------------------------------------------------------------- */
+/* Narrow phones: the toolbar has to fit on one line per row                   */
+/* -------------------------------------------------------------------------- */
+
+/* Five columns on a 360px screen leaves about 60px for the calculator and Exit
+   buttons together, and "🧮 Calculator" does not fit in 60px. The exam's own
+   toolbar says "Calculator" too, but it has the width for it; here the words
+   shorten and the tap target stays a full 2.5rem. */
+@media (max-width: 26rem) {
+  .mock-dialog.exam-mode .mx-exam-top {
+    grid-template-columns: auto auto 1fr auto;
+    grid-template-areas:
+      "back tabs tabs  timer"
+      "paltog calc calc exit";
+    gap: 0.35rem 0.4rem !important;
+    padding: 0.45rem 0.5rem !important;
+  }
+  .mock-dialog.exam-mode .mx-btn-calc,
+  .mock-dialog.exam-mode .mx-btn-palette {
+    min-height: 2.5rem;
+    padding: 0 0.5rem !important;
+  }
+  /* The word is dropped, the glyph stays: a calculator icon is unambiguous,
+     and aria-label keeps it announced in full. */
+  .mock-dialog.exam-mode .mx-btn-calc .mx-btn-word {
+    display: none;
+  }
+  .mock-dialog.exam-mode .mx-exam-back-btn,
+  .mock-dialog.exam-mode .mx-exam-exit-btn {
+    padding: 0 0.55rem !important;
+    min-height: 2.5rem;
+  }
+}
+
+/* The same squeeze applies when the phone layout is pinned on a wide screen
+   that has been resized narrow, so the mirror needs the rule too. */
+@media (max-width: 26rem) {
+  html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-top {
+    grid-template-columns: auto auto 1fr auto;
+    grid-template-areas:
+      "back tabs tabs  timer"
+      "paltog calc calc exit";
+    gap: 0.35rem 0.4rem !important;
+    padding: 0.45rem 0.5rem !important;
+  }
+  html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-btn-calc,
+  html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-btn-palette {
+    min-height: 2.5rem;
+    padding: 0 0.5rem !important;
+  }
+  html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-btn-calc .mx-btn-word {
+    display: none;
+  }
+  html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-back-btn,
+  html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-exit-btn {
+    padding: 0 0.55rem !important;
+    min-height: 2.5rem;
+  }
+}

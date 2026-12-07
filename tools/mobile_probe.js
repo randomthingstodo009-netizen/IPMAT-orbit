@@ -189,6 +189,68 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await wait(20);
   ok('the calculator closes again', !$('.mx-calc').classList.contains('is-open'));
 
+  // ---- 4c. a passage question opens on the passage ---------------------
+  // A phone cannot show a passage and its question side by side, so each gets
+  // its own view with a Passage/Question switch, as the exam does. The passage
+  // comes first: a comprehension question read before its text is read blind.
+  // This needs a full mock, because an SA sectional has no VARC section.
+  const wRC = newDom();
+  const dRC = wRC.document;
+  const $2 = (sel) => dRC.querySelector(sel);
+  const $$2 = (sel) => [...dRC.querySelectorAll(sel)];
+  const clickRC = (el) => el && el.dispatchEvent(new wRC.MouseEvent('click', { bubbles: true }));
+  const btnByRC = (root, re) => [...root.querySelectorAll('button')].find((b) => re.test(b.textContent));
+  await wait(400);
+  clickRC($2('#tab-mock'));
+  await wait(30);
+  clickRC($2('#mock-option'));
+  await wait(80);
+  const bodyRC = $2('#mock-dialog-body');
+  const fullCard = [...bodyRC.querySelectorAll('.mx-card')]
+    .find((c) => /Indore/i.test(c.textContent) && /(Full|Simulation|Mock 0)/i.test(c.textContent));
+  ok('a full mock is offered', !!fullCard, fullCard && fullCard.textContent.slice(0, 40));
+  clickRC(btnByRC(fullCard, /Start paper/));
+  await wait(60);
+  const agree2 = $2('#mx-agree');
+  if (agree2) {
+    agree2.checked = true;
+    agree2.dispatchEvent(new wRC.Event('change', { bubbles: true }));
+  }
+  clickRC(btnByRC(bodyRC, /Begin test/));
+  await wait(140);
+  const varcTab = $$2('.mx-section-tab').find((t) => /VARC|Verbal/i.test(t.textContent));
+  ok('the VARC section is reachable on a phone', !!varcTab,
+    $$2('.mx-section-tab').map((t) => t.textContent).join('/'));
+  clickRC(varcTab);
+  await wait(80);
+  const gate2 = $2('.mx-overlay');
+  if (gate2) {
+    const go2 = btnByRC(gate2, /Continue|Yes|Switch|Proceed/);
+    if (go2) { clickRC(go2); await wait(120); }
+  }
+  const rwTabs = $$2('.mx-rw-tab');
+  ok('a passage question offers Passage and Question',
+    rwTabs.length === 2, rwTabs.map((t) => t.textContent).join('/'));
+  ok('it opens on the passage', rwTabs[0] && rwTabs[0].classList.contains('active'),
+    rwTabs[0] && rwTabs[0].className);
+  ok('the question is hidden behind its tab',
+    $2('.mx-question-area').classList.contains('show-passage'),
+    $2('.mx-question-area').className);
+  clickRC(rwTabs[1]);
+  await wait(30);
+  ok('the Question tab brings the question in',
+    $2('.mx-question-area').classList.contains('show-question'));
+  ok('the question offers its four options', $$2('.mx-option').length === 4,
+    String($$2('.mx-option').length));
+  clickRC(rwTabs[0]);
+  await wait(30);
+  ok('the Passage tab goes back to the passage',
+    $2('.mx-question-area').classList.contains('show-passage'));
+  clickRC($$2('.mx-option')[0]);
+  await wait(30);
+  ok('answering moves the student on to the question',
+    $2('.mx-question-area').classList.contains('show-question'));
+
   // ---- 5. a pinned choice is remembered --------------------------------
   // storage.set() adds the "orbit." prefix itself, so seed the prefixed key.
   const w2 = newDom(412, 915, { 'orbit.viewmode': 'desktop' });
