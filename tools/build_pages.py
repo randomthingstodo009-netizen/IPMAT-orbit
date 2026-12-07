@@ -515,39 +515,53 @@ def page_previous_papers(mocks):
 
 
 def page_orbit_daily():
-    """The first Orbit Daily editorial post and its crawlable journal landing page."""
+    """The Orbit Daily editorial post and its crawlable journal landing page."""
     body = """
 <h1>Orbit Daily</h1>
 <p class="lede">Short, useful reads for the IPMAT journey: better practice, clearer thinking and calmer preparation.</p>
 <p class="note">One focused read at a time. This journal is educational; always check official institute notices for current exam dates, eligibility and paper patterns.</p>
 <article>
-<p class="meta">5 December 2026 &middot; Preparation strategy &middot; 5 minute read</p>
-<h2>Your mock score is a diagnosis, not a verdict</h2>
-<p>A mock test is most useful after the timer stops. The score tells you where you are today; the review tells you what to do next. Instead of judging the result, turn it into a short list of skills to improve.</p>
-<h3>1. Sort every missed or guessed question</h3>
-<p>Give each question one reason: concept gap, method not recognised, reading mistake, calculation slip, or time pressure. Include questions you guessed correctly too. A lucky answer is not yet a reliable skill.</p>
-<h3>2. Choose one correction, not ten</h3>
-<p>For a concept gap, revisit the rule and solve a few basic examples. If you could not recognise the method, write down the clue in the question that should have pointed you towards it. For a reading mistake, underline the exact phrase you overlooked. For time pressure, practise a small set with a sensible time limit.</p>
-<h3>3. Keep a simple review log</h3>
-<table>
-<thead><tr><th>What happened</th><th>What to do next</th></tr></thead>
-<tbody>
-<tr><td>I did not know the concept</td><td>Review the concept, then solve fresh questions.</td></tr>
-<tr><td>I knew it but chose the wrong method</td><td>Write the clue that identifies the right approach.</td></tr>
-<tr><td>I misread a condition</td><td>Restate the question before solving.</td></tr>
-<tr><td>I made a calculation slip</td><td>Check the working line by line and practise accuracy.</td></tr>
-<tr><td>I ran out of time</td><td>Practise a short timed set and decide when to move on.</td></tr>
-</tbody>
-</table>
-<h3>4. Revisit the skill later</h3>
-<p>Try a few new questions on the same skill after a day or two. If you can solve them without looking at your notes, the review has turned into progress. If not, that is useful information too: choose a smaller step and try again.</p>
-<p class="note"><strong>Today's small task:</strong> Pick three questions from your latest mock that you got wrong, guessed, or took too long on. Write one reason and one next action for each. Keep the log short enough that you will actually use it.</p>
+<p class="meta">7 December 2026 &middot; Preparation strategy &middot; 6 minute read</p>
+<h2>How to Analyse an IPMAT Mock Test: A 7-Day Improvement Strategy</h2>
+<p>A mock score is a snapshot, not a study plan. The real value comes from finding out why marks were lost and turning those patterns into focused practice. A useful review should leave you with a short list of actions for the next week.</p>
+<figure role="img" aria-label="A simple mock-analysis cycle: attempt, review, practise, retest" style="margin:22px 0;padding:18px;border:1px solid #dfe3d8;border-radius:14px;background:#fff">
+<svg viewBox="0 0 640 150" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g fill="none" stroke="#306450" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M145 75H190m-10 -9 10 9-10 9M305 75h45m-10 -9 10 9-10 9M460 75h45m-10 -9 10 9-10 9"/></g>
+<g font-family="Arial,sans-serif" text-anchor="middle"><rect x="5" y="30" width="140" height="90" rx="14" fill="#edf3ee" stroke="#306450"/><text x="75" y="68" font-size="17" font-weight="700" fill="#1d2a24">Attempt</text><text x="75" y="91" font-size="12" fill="#5c6b62">Take the mock</text><rect x="190" y="30" width="115" height="90" rx="14" fill="#f8eee8" stroke="#dc987b"/><text x="247" y="68" font-size="17" font-weight="700" fill="#1d2a24">Review</text><text x="247" y="91" font-size="12" fill="#5c6b62">Find patterns</text><rect x="350" y="30" width="110" height="90" rx="14" fill="#edf3ee" stroke="#306450"/><text x="405" y="68" font-size="17" font-weight="700" fill="#1d2a24">Practise</text><text x="405" y="91" font-size="12" fill="#5c6b62">Fix one skill</text><rect x="510" y="30" width="125" height="90" rx="14" fill="#f8eee8" stroke="#dc987b"/><text x="572" y="68" font-size="17" font-weight="700" fill="#1d2a24">Retest</text><text x="572" y="91" font-size="12" fill="#5c6b62">Check progress</text></g>
+</svg>
+<figcaption style="font-size:13px;color:#5c6b62;text-align:center">The improvement loop: attempt, review, practise, then retest.</figcaption>
+</figure>
+<h3>1. Review more than the wrong answers</h3>
+<p>Include incorrect answers, skipped questions, lucky guesses and questions that took much longer than expected. A correct guess may still reveal a gap in understanding, while a slow correct answer may point to an inefficient method.</p>
+<h3>2. Give each question one reason</h3>
+<table><thead><tr><th>Reason</th><th>What it means</th><th>Next action</th></tr></thead><tbody>
+<tr><td>Concept gap</td><td>You did not know the rule or idea.</td><td>Relearn the concept and solve basic examples.</td></tr>
+<tr><td>Method gap</td><td>You knew the topic but did not spot the approach.</td><td>Write the clue that should have suggested the method.</td></tr>
+<tr><td>Reading error</td><td>You missed a condition, qualifier or keyword.</td><td>Restate what the question is asking before solving.</td></tr>
+<tr><td>Calculation error</td><td>Your approach was sound but the arithmetic went wrong.</td><td>Check each working line and practise careful execution.</td></tr>
+<tr><td>Time pressure</td><td>You spent too long or could not finish.</td><td>Practise timed sets and set a sensible move-on point.</td></tr>
+</tbody></table>
+<h3>3. Read QA and VARC differently</h3>
+<p>For Quantitative Ability, record the topic, the first step you missed and whether the solution needed a concept you have already studied. For VARC, record whether the issue was vocabulary, passage evidence, tone, inference, grammar or sentence structure. Do not label every verbal mistake as simply a reading problem.</p>
+<h3>4. Follow this seven-day review cycle</h3>
+<ol>
+<li><strong>Day 1:</strong> Complete the mock and note your section-wise score, attempts and time pressure.</li>
+<li><strong>Day 2:</strong> Review every wrong, skipped, guessed or unusually slow question. Assign one reason to each.</li>
+<li><strong>Day 3:</strong> Revisit the two most frequent concept or method gaps. Use worked examples before attempting fresh questions.</li>
+<li><strong>Day 4:</strong> Practise a short, focused QA set based on the review log.</li>
+<li><strong>Day 5:</strong> Practise a focused VARC set. For every answer, identify the sentence or rule that supports it.</li>
+<li><strong>Day 6:</strong> Retry selected questions without looking at the solutions, then attempt a short timed sectional.</li>
+<li><strong>Day 7:</strong> Compare accuracy and time with the original mock. Choose the next priority from the evidence.</li>
+</ol>
+<h3>5. Track patterns, not just total marks</h3>
+<p>Use a small log with four columns: date, topic or question type, reason for the error, and the next action. After two or three mocks, look for repeated causes. If the same topic appears repeatedly, give it focused practice; if errors are scattered, work on reading each question carefully and reviewing your method.</p>
+<p class="note"><strong>Today's task:</strong> Open your latest mock review. Choose five questions that were wrong, guessed or slow. Write one reason and one specific next action for each. Keep the list short enough to finish.</p>
 </article>
 <p><a class="cta" href="../">Open Orbit and continue practising</a></p>
 <p>Next: explore <a href="../ipmat-mock-tests">full-length mocks</a>, <a href="../ipmat-sectional-mocks">sectional practice</a> and <a href="../ipmat-practice-questions">topic-wise questions</a>.</p>
 """
-    return ('Orbit Daily — IPMAT preparation notes and strategies',
-            'Practical IPMAT preparation reads on mock analysis, quantitative aptitude, verbal ability and study strategy.',
+    return ('Orbit Daily — How to Analyse an IPMAT Mock Test',
+            'Learn how to analyse IPMAT mock tests, identify weak topics, reduce avoidable mistakes and follow a practical seven-day improvement strategy.',
             body)
 
 def build(canonical_url):
