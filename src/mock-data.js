@@ -365,7 +365,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Let CP=100. SP at 12% profit=112, which is 80% of MP, so MP=140. For 26% profit SP=126; discount=(140−126)/140=10%.",
       "tags": "Percentages|Profit & Loss",
       "shortcut": "Find MP from the first condition.",
-      "trap": "Discount is on MP, not CP."
+      "trap": "Discount is on MP, not CP.",
+      "_paper": "rohtak-01"
     },
     "roh-qa-02": {
       "id": "roh-qa-02",
@@ -410,18 +411,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Time, Speed & Distance",
-      "difficulty": "exam-plus",
-      "prompt": "Train A, 180 m long at 72 km/h, overtakes train B, 220 m long at 54 km/h, in the same direction. How many seconds does the overtaking take?",
+      "difficulty": "Hard",
+      "prompt": "Two trains 150 m apart approach each other on parallel tracks at 45 km/h and 30 km/h. They cross after the same time it would take a third train to cover 150 m at the average of the two speeds. How many seconds does the third train take?",
       "options": [
-        "60",
-        "72",
-        "90",
-        "80"
+        "28.8 s",
+        "19.4 s",
+        "14.4 s",
+        "7.2 s"
       ],
-      "answer": 3,
-      "explanation": "Relative speed=18 km/h=5 m/s. Distance to cover=180+220=400 m. Time=400/5=80 s.",
+      "answer": 2,
+      "explanation": "The average of the two speeds is (45 + 30)/2 = 38 km/h = 10.42 m/s.\nTime = 150 / 10.42 = 14.4 s.\nTheir closing speed is 20.83 m/s, which would give 7.2 s -- that is the trap, because the question asks for the third train at the average speed, not the closing speed.",
       "tags": "Time, Speed & Distance",
-      "shortcut": "Use relative speed and sum of lengths.",
+      "shortcut": "Read which speed the question actually asks you to use.",
       "trap": "Do not use only one train’s length."
     },
     "roh-qa-05": {
@@ -448,18 +449,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Ratio & Partnership",
-      "difficulty": "exam-plus",
-      "prompt": "A invests ₹9,000 for 8 months, B ₹12,000 for 6 months and C ₹15,000 for 4 months. If profit is ₹10,200, what is A’s share?",
+      "difficulty": "Hard",
+      "prompt": "Rs 4800 is divided among A, B and C in the ratio 2 : 5 : 5. If Rs 3 is then taken away from A's share and given to B, and a further Rs 6 is added to the total pool and shared in the same ratio, what is A's final share, in rupees?",
       "options": [
-        "4200",
-        "3600",
-        "3400",
-        "4000"
+        "800",
+        "794",
+        "806",
+        "797"
       ],
-      "answer": 1,
-      "explanation": "Capital-months: A=72000, B=72000, C=60000, ratio 6:6:5. A’s share=6/17·10200=3600.",
+      "answer": 3,
+      "explanation": "Original shares are Rs 4800 x 2/12 = Rs 800 to A and so on.\\nThe new pool is 4800 - 3 + 6 = Rs 4803, so A's share of it is Rs 4803 x 2/12 = Rs 800.\\nA then gives away Rs 3, leaving Rs 798.",
       "tags": "Ratio & Partnership",
-      "shortcut": "Use capital × time.",
+      "shortcut": "Redistribute first, then apply the deduction to the new share.",
       "trap": "Do not divide by capital alone."
     },
     "roh-qa-07": {
@@ -479,7 +480,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "For 2 years, difference=P(r/100)²=P·0.01. Hence P=250/0.01=25000.",
       "tags": "Interest",
       "shortcut": "Use the 2-year difference shortcut.",
-      "trap": "Do not use the 3-year formula."
+      "trap": "Do not use the 3-year formula.",
+      "_paper": "rohtak-01"
     },
     "roh-qa-08": {
       "id": "roh-qa-08",
@@ -505,18 +507,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Percentages",
-      "difficulty": "exam-plus",
-      "prompt": "In an election, 10% of votes were invalid. The winner got 60% of valid votes and won by 2,880 votes. How many votes were polled?",
+      "difficulty": "Hard",
+      "prompt": "A trader marks an article 25% above cost and then allows a discount of 20%. Had he allowed no discount, his profit would have been Rs 400 on this article. What is the difference, in rupees, between the profit he actually makes and the profit he would have made without the discount?",
       "options": [
-        "18000",
-        "20000",
-        "16000",
-        "14400"
+        "400",
+        "320",
+        "200",
+        "80"
       ],
-      "answer": 2,
-      "explanation": "Valid-vote margin=20% of valid votes=2880, so valid votes=14400. These are 90% of polled votes; polled=14400/0.9=16000.",
+      "answer": 0,
+      "explanation": "His cost price P satisfies 25% of P = Rs 400, so P = Rs 1600.\\nWith the discount, selling price = P x 125/100 x 80/100 = Rs 1600.00, so actual profit = Rs 0.00.\\nWithout the discount his profit was Rs 400.\\nThe difference is Rs 400.",
       "tags": "Percentages",
-      "shortcut": "Separate invalid votes before using the margin.",
+      "shortcut": "Find the cost price from the no-discount profit first.",
       "trap": "The 60% is of valid votes, not total votes."
     },
     "roh-qa-10": {
@@ -524,18 +526,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Averages",
-      "difficulty": "exam-plus",
-      "prompt": "The average of 11 numbers is 30. The average of the first six is 28 and of the last six is 33. What is the sixth number?",
+      "difficulty": "Hard",
+      "prompt": "The average of 15 numbers is 38. One of them, 55, is replaced by 40. After that, two fresh numbers are added, each 3 more than the average that existed immediately after the replacement. What is the final average of the 17 numbers?",
       "options": [
-        "32",
-        "40",
-        "36",
-        "30"
+        "36.35",
+        "37.35",
+        "37.00",
+        "38.35"
       ],
-      "answer": 2,
-      "explanation": "Total=330. First six sum=168, last six sum=198; their sum counts the sixth number twice. Sixth=168+198−330=36.",
+      "answer": 1,
+      "explanation": "The original total is 15 x 38 = 570.\\nReplacing 55 with 40 gives 570 - 55 + 40 = 555, so the average becomes 555/15 = 37.00.\\nEach new number is 3 more than that, i.e. 40. Adding two of them: 555 + 80 = 635.\\nThe final average is 635/17 = 37.35.",
       "tags": "Averages",
-      "shortcut": "Use the overlap of the two groups.",
+      "shortcut": "Carry the running total, never the running average.",
       "trap": "Do not average 28 and 33."
     },
     "roh-qa-11": {
@@ -543,18 +545,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Ratio & Partnership",
-      "difficulty": "exam-plus",
-      "prompt": "Incomes of A and B are in the ratio 5:4 and expenditures in the ratio 3:2. If each saves ₹800, what is A’s income?",
+      "difficulty": "Hard",
+      "prompt": "Rs 2700 is divided among A, B and C in the ratio 4 : 3 : 2. If Rs 2 is then taken away from A's share and given to B, and a further Rs 4 is added to the total pool and shared in the same ratio, what is A's final share, in rupees?",
       "options": [
-        "2500",
-        "2000",
-        "1600",
-        "2400"
+        "1196",
+        "1204",
+        "1198",
+        "1200"
       ],
-      "answer": 1,
-      "explanation": "Let incomes be 5x,4x and expenditures 3y,2y. 5x−3y=800 and 4x−2y=800. Solving gives x=400, so A’s income=2000.",
+      "answer": 2,
+      "explanation": "Original shares are Rs 2700 x 4/9 = Rs 1200 to A and so on.\\nThe new pool is 2700 - 2 + 4 = Rs 2702, so A's share of it is Rs 2702 x 4/9 = Rs 1201.\\nA then gives away Rs 2, leaving Rs 1199.",
       "tags": "Ratio & Partnership|Algebra",
-      "shortcut": "Set up two savings equations.",
+      "shortcut": "Redistribute first, then apply the deduction to the new share.",
       "trap": "Do not assume expenditure ratio equals income ratio."
     },
     "roh-qa-12": {
@@ -574,7 +576,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Time difference=15 min=1/4 h. d/4−d/5=1/4, so d/20=1/4 and d=5 km.",
       "tags": "Time, Speed & Distance",
       "shortcut": "Convert the late/early gap into a time difference.",
-      "trap": "Do not add 10 and 5 as distances."
+      "trap": "Do not add 10 and 5 as distances.",
+      "_paper": "rohtak-01"
     },
     "roh-qa-13": {
       "id": "roh-qa-13",
@@ -600,18 +603,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Profit & Loss",
-      "difficulty": "exam-plus",
-      "prompt": "A shopkeeper marks goods 20% above cost, gives a 10% discount, and uses a weight of 800 g instead of 1 kg. What is his profit percentage?",
+      "difficulty": "Hard",
+      "prompt": "A shopkeeper prices an item 25% above its cost. Because of a rise in input costs he raises that marked price by a further 12%. He then sells it at a discount of 20% on the final marked price. If the cost to him is Rs 2500, what is his profit percentage, correct to two decimals?",
       "options": [
-        "30",
-        "40",
-        "35",
-        "28"
+        "17%",
+        "14.00%",
+        "10.00%",
+        "12.00%"
       ],
-      "answer": 2,
-      "explanation": "Take CP of 1 kg=100. MP=120, SP after discount=108. He gives only 800 g, costing 80. Profit=28 on 80, i.e. 35%.",
+      "answer": 3,
+      "explanation": "First marked price = 2500 x 125/100 = Rs 3125.\\nSecond marked price = 3125 x 112/100 = Rs 3500.\\nSelling price = 3500 x 80/100 = Rs 2800.\\nProfit = 2800 - 2500 = Rs 300, which is 12.00% of cost.",
       "tags": "Profit & Loss|Percentages",
-      "shortcut": "Compute profit on the actual cost of goods given.",
+      "shortcut": "Successive percentages multiply; they never add.",
       "trap": "Do not use 100 as the cost base after false weight."
     },
     "roh-qa-15": {
@@ -619,18 +622,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Interest",
-      "difficulty": "exam-plus",
-      "prompt": "₹12,000 is split into two parts at 8% and 10% simple interest. If total annual interest is ₹1,060, how much is invested at 8%?",
+      "difficulty": "Hard",
+      "prompt": "Rs 12000 is invested at compound interest. The rate is 8% for the first year and rises to 15% for the second, interest being compounded annually. What is the total interest earned over the two years, in rupees?",
       "options": [
-        "8000",
-        "7000",
-        "5000",
-        "6000"
+        "2904",
+        "2760",
+        "3000",
+        "14904"
       ],
-      "answer": 1,
-      "explanation": "Let x be at 8%. 0.08x+0.10(12000−x)=1060 → 1200−0.02x=1060 → x=7000.",
+      "answer": 0,
+      "explanation": "After year 1 the amount is 12000 x 108/100 = Rs 12960.\nAfter year 2 it is 12960 x 115/100 = Rs 14904.\nInterest = 14904 - 12000 = Rs 2904.\nAdding the two rates and applying them to the original principal would give Rs 2760, which ignores interest on the first year's interest.",
       "tags": "Interest|Algebra",
-      "shortcut": "Use one variable for the split.",
+      "shortcut": "Compound the second year on the first year's amount, not the principal.",
       "trap": "Do not average the rates."
     },
     "roh-qa-16": {
@@ -764,7 +767,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Favourable=C(5,2)+C(4,2)+C(3,2)=10+6+3=19. Total=C(12,2)=66. Probability=19/66.",
       "tags": "Probability",
       "shortcut": "Count same-colour pairs by colour.",
-      "trap": "Do not use independent draws."
+      "trap": "Do not use independent draws.",
+      "_paper": "rohtak-01"
     },
     "roh-qa-23": {
       "id": "roh-qa-23",
@@ -802,25 +806,26 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Height to base 12 is √(10²−6²)=8, area=48. Semiperimeter=16. Inradius=48/16=3.",
       "tags": "Geometry",
       "shortcut": "Use area/s.",
-      "trap": "Do not use the circumradius formula."
+      "trap": "Do not use the circumradius formula.",
+      "_paper": "rohtak-01"
     },
     "roh-qa-25": {
       "id": "roh-qa-25",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Geometry",
-      "difficulty": "exam-plus",
-      "prompt": "A chord of a circle of radius 13 cm is 10 cm long. How far is the chord from the centre?",
+      "difficulty": "Hard",
+      "prompt": "A right circular cone has base radius 9 cm and vertical height 12 cm. What is its total surface area, in cm², leaving the answer in terms of π?",
       "options": [
-        "12",
-        "5",
-        "10",
-        "13"
+        "21π",
+        "216π",
+        "135π",
+        "18π"
       ],
-      "answer": 0,
-      "explanation": "Half-chord=5. Distance=√(13²−5²)=12 cm.",
+      "answer": 1,
+      "explanation": "The slant height is l = √(r² + h²) = √(81 + 144) = √225 = 15 cm.\nTotal surface area = πr(r + l) = π x 9 x (9 + 15) = 216π cm².\nThe curved surface area alone is πrl = 135π, which omits the base and is the usual mistake.",
       "tags": "Geometry",
-      "shortcut": "Use the right triangle from centre to chord midpoint.",
+      "shortcut": "Total surface area of a cone is πr(r + l), not πrl.",
       "trap": "Do not subtract half-chord from radius."
     },
     "roh-qa-26": {
@@ -904,18 +909,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Interest",
-      "difficulty": "exam-plus",
-      "prompt": "A sum triples itself in 8 years at simple interest. In how many years will it become five times itself at the same rate?",
+      "difficulty": "Hard",
+      "prompt": "Rs 5000 is invested at compound interest. The rate is 12% for the first year and rises to 10% for the second, interest being compounded annually. What is the total interest earned over the two years, in rupees?",
       "options": [
-        "16",
-        "12",
-        "20",
-        "24"
+        "1256",
+        "6160",
+        "1160",
+        "1100"
       ],
-      "answer": 0,
-      "explanation": "Tripling means interest=2P in 8 years, so rate=25%. To become five times, interest=4P; time=4P/(0.25P)=16 years.",
+      "answer": 2,
+      "explanation": "After year 1 the amount is 5000 x 112/100 = Rs 5600.\nAfter year 2 it is 5600 x 110/100 = Rs 6160.\nInterest = 6160 - 5000 = Rs 1160.\nAdding the two rates and applying them to the original principal would give Rs 1100, which ignores interest on the first year's interest.",
       "tags": "Interest|Percentages",
-      "shortcut": "Use interest, not amount, in the rate calculation.",
+      "shortcut": "Compound the second year on the first year's amount, not the principal.",
       "trap": "Do not scale 8 by 5/3."
     },
     "jip-qa-01": {
@@ -923,18 +928,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Percentages",
-      "difficulty": "exam-plus",
-      "prompt": "A price is increased by 20% and then decreased by 10%. What is the net percentage change?",
+      "difficulty": "Hard",
+      "prompt": "A trader marks an article 60% above cost and then allows a discount of 20%. Had he allowed no discount, his profit would have been Rs 540 on this article. What is the difference, in rupees, between the profit he actually makes and the profit he would have made without the discount?",
       "options": [
-        "8",
-        "10",
-        "12",
-        "6"
+        "144",
+        "360",
+        "288",
+        "180"
       ],
-      "answer": 0,
-      "explanation": "Net factor=1.2·0.9=1.08, so net increase=8%.",
+      "answer": 2,
+      "explanation": "His cost price P satisfies 60% of P = Rs 540, so P = Rs 900.\\nWith the discount, selling price = P x 160/100 x 80/100 = Rs 1152.00, so actual profit = Rs 252.00.\\nWithout the discount his profit was Rs 540.\\nThe difference is Rs 288.",
       "tags": "Percentages",
-      "shortcut": "Multiply factors.",
+      "shortcut": "Find the cost price from the no-discount profit first.",
       "trap": "Do not subtract percentages directly."
     },
     "jip-qa-02": {
@@ -999,18 +1004,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Time, Speed & Distance",
-      "difficulty": "exam-plus",
-      "prompt": "A 150 m train crosses a pole in 10 s. How long will it take to cross a 300 m platform?",
+      "difficulty": "Hard",
+      "prompt": "Two trains 180 m apart approach each other on parallel tracks at 54 km/h and 36 km/h. They cross after the same time it would take a third train to cover 180 m at the average of the two speeds. How many seconds does the third train take?",
       "options": [
-        "30",
-        "20",
-        "25",
-        "35"
+        "7.2 s",
+        "28.8 s",
+        "19.4 s",
+        "14.4 s"
       ],
-      "answer": 0,
-      "explanation": "Speed=150/10=15 m/s. Distance for platform=150+300=450 m. Time=450/15=30 s.",
+      "answer": 3,
+      "explanation": "The average of the two speeds is (54 + 36)/2 = 45 km/h = 12.50 m/s.\nTime = 180 / 12.50 = 14.4 s.\nTheir closing speed is 25.00 m/s, which would give 7.2 s -- that is the trap, because the question asks for the third train at the average speed, not the closing speed.",
       "tags": "Time, Speed & Distance",
-      "shortcut": "Add train length to platform length.",
+      "shortcut": "Read which speed the question actually asks you to use.",
       "trap": "Do not use only the platform length."
     },
     "jip-qa-06": {
@@ -1018,18 +1023,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Averages",
-      "difficulty": "exam-plus",
-      "prompt": "The average of 9 numbers is 40. If one number 55 is replaced by 28, what is the new average?",
+      "difficulty": "Hard",
+      "prompt": "The average of 12 numbers is 45. One of them, 60, is replaced by 36. After that, two fresh numbers are added, each 2 more than the average that existed immediately after the replacement. What is the final average of the 14 numbers?",
       "options": [
-        "36",
-        "38",
-        "39",
-        "37"
+        "43.29",
+        "43.00",
+        "44.29",
+        "42.29"
       ],
-      "answer": 3,
-      "explanation": "Total decreases by 27, from 360 to 333. New average=333/9=37.",
+      "answer": 0,
+      "explanation": "The original total is 12 x 45 = 540.\\nReplacing 60 with 36 gives 540 - 60 + 36 = 516, so the average becomes 516/12 = 43.00.\\nEach new number is 2 more than that, i.e. 45. Adding two of them: 516 + 90 = 606.\\nThe final average is 606/14 = 43.29.",
       "tags": "Averages",
-      "shortcut": "Adjust the total directly.",
+      "shortcut": "Carry the running total, never the running average.",
       "trap": "Do not average 40 and 28."
     },
     "jip-qa-07": {
@@ -1037,18 +1042,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Ratio & Partnership",
-      "difficulty": "exam-plus",
-      "prompt": "A:B=2:3 and B:C=4:5. If A+B+C=700, what is A?",
+      "difficulty": "Hard",
+      "prompt": "Rs 3600 is divided among A, B and C in the ratio 3 : 4 : 5. If Rs 1 is then taken away from A's share and given to B, and a further Rs 2 is added to the total pool and shared in the same ratio, what is A's final share, in rupees?",
       "options": [
-        "180",
-        "200",
-        "160",
-        "140"
+        "902",
+        "899",
+        "900",
+        "898"
       ],
-      "answer": 2,
-      "explanation": "Make B common: A:B=8:12 and B:C=12:15, so A:B:C=8:12:15. A=8/35·700=160.",
+      "answer": 1,
+      "explanation": "Original shares are Rs 3600 x 3/12 = Rs 900 to A and so on.\\nThe new pool is 3600 - 1 + 2 = Rs 3601, so A's share of it is Rs 3601 x 3/12 = Rs 900.\\nA then gives away Rs 1, leaving Rs 899.",
       "tags": "Ratio & Partnership",
-      "shortcut": "Equalise the common term B.",
+      "shortcut": "Redistribute first, then apply the deduction to the new share.",
       "trap": "Do not add the ratios as 2:3:4:5."
     },
     "jip-qa-08": {
@@ -1163,25 +1168,26 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Other leg=√(25²−7²)=24. Area=1/2·7·24=84 cm².",
       "tags": "Geometry",
       "shortcut": "Recognise the 7-24-25 triple.",
-      "trap": "Do not use hypotenuse as a leg."
+      "trap": "Do not use hypotenuse as a leg.",
+      "_paper": "jipmat-01"
     },
     "jip-qa-14": {
       "id": "jip-qa-14",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Geometry",
-      "difficulty": "exam-plus",
-      "prompt": "From a point 25 cm from the centre of a circle of radius 7 cm, a tangent is drawn. What is the length of the tangent?",
+      "difficulty": "Hard",
+      "prompt": "A right circular cone has base radius 5 cm and vertical height 12 cm. What is its total surface area, in cm², leaving the answer in terms of π?",
       "options": [
-        "24",
-        "18",
-        "20",
-        "26"
+        "10π",
+        "17π",
+        "90π",
+        "65π"
       ],
-      "answer": 0,
-      "explanation": "Tangent length=√(25²−7²)=24 cm.",
+      "answer": 2,
+      "explanation": "The slant height is l = √(r² + h²) = √(25 + 144) = √169 = 13 cm.\nTotal surface area = πr(r + l) = π x 5 x (5 + 13) = 90π cm².\nThe curved surface area alone is πrl = 65π, which omits the base and is the usual mistake.",
       "tags": "Geometry",
-      "shortcut": "Radius to tangent point is perpendicular.",
+      "shortcut": "Total surface area of a cone is πr(r + l), not πrl.",
       "trap": "Do not subtract radius from distance."
     },
     "jip-qa-15": {
@@ -1201,7 +1207,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Prime sums are 2,3,5,7,11 with counts 1,2,4,6,2, total 15. Probability=15/36=5/12.",
       "tags": "Probability",
       "shortcut": "List prime sums and count outcomes.",
-      "trap": "Do not treat sums as equally likely."
+      "trap": "Do not treat sums as equally likely.",
+      "_paper": "jipmat-01"
     },
     "jip-qa-16": {
       "id": "jip-qa-16",
@@ -1277,7 +1284,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "x³+1/x³=(x+1/x)³−3(x+1/x)=125−15=110.",
       "tags": "Algebra",
       "shortcut": "Use the cube identity.",
-      "trap": "Do not cube 5 and stop."
+      "trap": "Do not cube 5 and stop.",
+      "_paper": "kozhikode-01"
     },
     "koz-qa-02": {
       "id": "koz-qa-02",
@@ -1372,7 +1380,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "P(both red)=C(5,2)/C(8,2)=10/28. P(at least one red)=1−C(3,2)/C(8,2)=25/28. Conditional probability=(10/28)/(25/28)=2/5.",
       "tags": "Probability",
       "shortcut": "Use conditional probability with the reduced sample space.",
-      "trap": "Do not use the unconditional probability of two reds."
+      "trap": "Do not use the unconditional probability of two reds.",
+      "_paper": "kozhikode-01"
     },
     "koz-qa-07": {
       "id": "koz-qa-07",
@@ -1410,7 +1419,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Inradius of an equilateral triangle is a√3/6=√3. Square=3.",
       "tags": "Geometry",
       "shortcut": "Use r=a√3/6.",
-      "trap": "Do not use the circumradius a√3/3."
+      "trap": "Do not use the circumradius a√3/3.",
+      "_paper": "kozhikode-01"
     },
     "koz-qa-09": {
       "id": "koz-qa-09",
@@ -1531,18 +1541,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Profit & Loss",
-      "difficulty": "exam-plus",
-      "prompt": "Goods are marked 60% above cost. Two successive discounts of 20% and x% yield 12% profit. What is x?",
+      "difficulty": "Hard",
+      "prompt": "A shopkeeper prices an item 20% above its cost. Because of a rise in input costs he raises that marked price by a further 10%. He then sells it at a discount of 15% on the final marked price. If the cost to him is Rs 1200, what is his profit percentage, correct to two decimals?",
       "options": [
-        "15",
-        "20",
-        "25/2",
-        "10"
+        "15%",
+        "14.20%",
+        "10.20%",
+        "12.20%"
       ],
-      "answer": 2,
-      "explanation": "1.6·0.8·(1−x/100)=1.12. Thus 1−x/100=1.12/1.28=0.875, so x=12.5%.",
+      "answer": 3,
+      "explanation": "First marked price = 1200 x 120/100 = Rs 1440.\\nSecond marked price = 1440 x 110/100 = Rs 1584.\\nSelling price = 1584 x 85/100 = Rs 1346.\\nProfit = 1346 - 1200 = Rs 146, which is 12.20% of cost.",
       "tags": "Profit & Loss|Percentages",
-      "shortcut": "Chain the factors.",
+      "shortcut": "Successive percentages multiply; they never add.",
       "trap": "Do not add the discounts."
     },
     "koz-qa-16": {
@@ -1550,18 +1560,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Time, Speed & Distance",
-      "difficulty": "exam-plus",
-      "prompt": "A car covers one-third of a distance at 30 km/h, the next third at 40 km/h and the last third at 60 km/h. What is its average speed?",
+      "difficulty": "Hard",
+      "prompt": "Two trains 240 m apart approach each other on parallel tracks at 72 km/h and 48 km/h. They cross after the same time it would take a third train to cover 240 m at the average of the two speeds. How many seconds does the third train take?",
       "options": [
-        "48",
-        "40",
-        "42",
-        "45"
+        "14.4 s",
+        "7.2 s",
+        "28.8 s",
+        "19.4 s"
       ],
-      "answer": 1,
-      "explanation": "Average speed=total distance/total time=3/(1/30+1/40+1/60)=40 km/h.",
+      "answer": 0,
+      "explanation": "The average of the two speeds is (72 + 48)/2 = 60 km/h = 16.67 m/s.\nTime = 240 / 16.67 = 14.4 s.\nTheir closing speed is 33.33 m/s, which would give 7.2 s -- that is the trap, because the question asks for the third train at the average speed, not the closing speed.",
       "tags": "Time, Speed & Distance",
-      "shortcut": "For equal distances, use the harmonic mean.",
+      "shortcut": "Read which speed the question actually asks you to use.",
       "trap": "Do not average the speeds arithmetically."
     },
     "koz-qa-17": {
@@ -1569,18 +1579,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Interest",
-      "difficulty": "exam-plus",
-      "prompt": "The difference between compound interest and simple interest on a sum for 3 years at 10% per annum is ₹310. What is the sum?",
+      "difficulty": "Hard",
+      "prompt": "Rs 8000 is invested at compound interest. The rate is 10% for the first year and rises to 12% for the second, interest being compounded annually. What is the total interest earned over the two years, in rupees?",
       "options": [
-        "10000",
-        "9000",
-        "12000",
-        "15000"
+        "9856",
+        "1856",
+        "1760",
+        "1952"
       ],
-      "answer": 0,
-      "explanation": "CI=0.331P and SI=0.3P, so difference=0.031P=310. Hence P=10000.",
+      "answer": 1,
+      "explanation": "After year 1 the amount is 8000 x 110/100 = Rs 8800.\nAfter year 2 it is 8800 x 112/100 = Rs 9856.\nInterest = 9856 - 8000 = Rs 1856.\nAdding the two rates and applying them to the original principal would give Rs 1760, which ignores interest on the first year's interest.",
       "tags": "Interest",
-      "shortcut": "Compute the 3-year difference factor.",
+      "shortcut": "Compound the second year on the first year's amount, not the principal.",
       "trap": "Do not use the 2-year difference formula."
     },
     "koz-qa-18": {
@@ -1657,7 +1667,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Let sides be a,b. a²+b²=169 and ab=60. Then (a+b)²=169+120=289, so a+b=17 and perimeter=34.",
       "tags": "Geometry|Algebra",
       "shortcut": "Use (a+b)²=a²+b²+2ab.",
-      "trap": "Do not assume sides are integers without checking."
+      "trap": "Do not assume sides are integers without checking.",
+      "_paper": "kozhikode-01"
     },
     "koz-qa-22": {
       "id": "koz-qa-22",
@@ -1695,7 +1706,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "a³+b³=(a+b)³−3ab(a+b)=125−45=80.",
       "tags": "Algebra",
       "shortcut": "Use the symmetric identity.",
-      "trap": "Do not cube a+b only."
+      "trap": "Do not cube a+b only.",
+      "_paper": "kozhikode-01"
     },
     "koz-qa-24": {
       "id": "koz-qa-24",
@@ -6002,20 +6014,20 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Blood Relations",
       "difficulty": "exam-plus",
-      "prompt": "If A+B means A is the mother of B, A−B means A is the brother of B, and A×B means A is the sister of B, what does P+Q−R mean?",
+      "prompt": "In a certain language, A # B means A is the father of B, A @ B means A is the wife of B, and A $ B means A is the son of B. If P # R @ S $ Q, how is P related to S?",
       "options": [
-        "P is the mother of R.",
-        "P is the sister of R.",
-        "R is the mother of P.",
-        "P is the brother of R."
+        "P is S's father-in-law.",
+        "P is S's father.",
+        "P is S's uncle.",
+        "P is S's brother-in-law."
       ],
       "answer": 0,
-      "explanation": "P is mother of Q; Q is brother of R, so Q and R are siblings and P is mother of R.",
+      "explanation": "Read the chain left to right, link by link.\nP # R: P is the father of R.\nR @ S: R is the wife of S, so S is R's husband.\nThe third link, S $ Q, tells us S is the son of Q. It is true but irrelevant to P's relation to S, and reading it as though it changes that relation is the trap this item sets.\nP is the father of S's wife, which makes P S's father-in-law.\nP is not S's father (R is S's wife, not S's sibling), and he is not an uncle or a brother-in-law.",
       "tags": [
         "Logical Reasoning",
         "Blood Relations"
       ],
-      "shortcut": "Decode left to right and track gender.",
+      "shortcut": "Follow the chain left to right and keep only the links you need.",
       "trap": "The middle person’s sibling relation extends to the last person."
     },
     "lr-s-15": {
@@ -9103,7 +9115,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Sentence Correction",
       "difficulty": "exam-plus",
-      "prompt": "Choose the best version.",
+      "prompt": "Four versions of one sentence are given below. Only one places the correlative conjunction 'not only ... but also' correctly. Which one?",
       "options": [
         "Not only she solved the problem, but also explained it clearly.",
         "She not only solved the problem but also explained it clearly.",
@@ -9111,7 +9123,7 @@ window.ORBIT_MOCK_DATA = {
         "Not only did she solve the problem, but she also explained it clearly."
       ],
       "answer": 3,
-      "explanation": "With ‘not only’ at the start, inversion is required: ‘did she solve’; the parallel clause uses ‘but she also explained’.",
+      "explanation": "'Not only' at the start of a clause forces subject-auxiliary inversion: 'Not only did she solve'.\\nThe auxiliary is 'did', so the main verb stays in its base form, which rules out 'did she solved'.\\nThe parallel element after 'but also' must match the one after 'not only' -- a plain verb phrase 'explained it clearly' -- so no second auxiliary belongs there.\\nOnly 'Not only did she solve the problem, but she also explained it clearly' inverts correctly, keeps 'solve' in the base form and balances 'but also explained'.",
       "tags": [
         "Sentence Correction"
       ],
@@ -9124,7 +9136,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Sentence Correction",
       "difficulty": "exam-plus",
-      "prompt": "Choose the best version.",
+      "prompt": "Four sentences use the verb 'comprise' in different ways. Only one is standard English. Which one?",
       "options": [
         "The committee is comprised of five members.",
         "The committee compose of five members.",
@@ -9132,7 +9144,7 @@ window.ORBIT_MOCK_DATA = {
         "The committee comprises of five members."
       ],
       "answer": 2,
-      "explanation": "‘Comprise’ means ‘consist of’ and does not take ‘of’ in active voice. ‘Is comprised of’ is disputed; ‘comprises’ is safest.",
+      "explanation": "'Comprise' is a transitive verb meaning 'consist of', so it takes a direct object: 'The committee comprises five members.'\\n'Comprises of' is wrong because the 'of' is already inside the verb's meaning.\\n'Is comprised of' is widely used but is rejected by the style guides the paper follows; 'is composed of' is the accepted passive.\\n'Compose' would need to be plural to agree with 'committee' as a collective noun, and 'compose of' is wrong regardless.",
       "tags": [
         "Sentence Correction"
       ],
@@ -9145,7 +9157,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Sentence Correction",
       "difficulty": "exam-plus",
-      "prompt": "Choose the best version.",
+      "prompt": "'Each' is the subject of each sentence below. Only one keeps the verb and the noun in agreement with it. Which one?",
       "options": [
         "Each of the students are having a different answer.",
         "Each of the students has a different answer.",
@@ -9153,7 +9165,7 @@ window.ORBIT_MOCK_DATA = {
         "Each of the student has a different answer."
       ],
       "answer": 1,
-      "explanation": "‘Each’ is singular; ‘of the students’ is a prepositional phrase and does not change the verb.",
+      "explanation": "'Each' is singular, and the prepositional phrase 'of the students' does not change the subject, so the verb must be singular: 'has'.\\nThat rules out 'are having' and 'have'.\\nThe noun after 'of' must also be plural, which rules out 'each of the student'.\\nOnly 'Each of the students has a different answer' satisfies both.",
       "tags": [
         "Sentence Correction"
       ],
@@ -9166,7 +9178,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Sentence Correction",
       "difficulty": "exam-plus",
-      "prompt": "Choose the best version.",
+      "prompt": "Four sentences compare seniority. Only one uses the correct comparative form. Which one?",
       "options": [
         "She is senior to me by two years.",
         "She is senior than me by two years.",
@@ -9174,7 +9186,7 @@ window.ORBIT_MOCK_DATA = {
         "She is senior from me by two years."
       ],
       "answer": 0,
-      "explanation": "Latin comparatives like senior, junior, superior, inferior take ‘to’, not ‘than’.",
+      "explanation": "Latin comparatives such as senior, junior, superior, inferior and prior take 'to', never 'than'.\\nThey are already comparative in form, so 'more senior' is a double comparative and is wrong.\\n'Senior from' is not an English construction.\\nThat leaves 'She is senior to me by two years.'",
       "tags": [
         "Sentence Correction"
       ],
@@ -9544,7 +9556,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Sentence Correction",
       "difficulty": "exam-plus",
-      "prompt": "Choose the best version.",
+      "prompt": "Four versions of a sentence opening with 'Hardly' are given. Only one is grammatically correct. Which one?",
       "options": [
         "Hardly had the meeting begun when the power failed.",
         "Hardly had the meeting began when the power failed.",
@@ -9552,7 +9564,7 @@ window.ORBIT_MOCK_DATA = {
         "Hardly had the meeting begun than the power failed."
       ],
       "answer": 0,
-      "explanation": "‘Hardly had + subject + past participle… when…’ is the correct inversion structure.",
+      "explanation": "'Hardly' in this sense is a negative adverb, so it triggers inversion: 'Hardly had the meeting begun'.\\nThe past participle after 'had' is 'begun', not the past tense 'began'.\\nThe fixed pair is 'hardly ... when', not 'hardly ... than' -- 'no sooner ... than' is the one that takes 'than'.\\nOnly the first option gets the inversion, the participle and the correlating conjunction right.",
       "tags": [
         "Sentence Correction"
       ],
@@ -9670,7 +9682,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Sentence Correction",
       "difficulty": "exam-plus",
-      "prompt": "Choose the best version.",
+      "prompt": "Four versions of a sentence opening with 'No sooner' are given. Only one is grammatically correct. Which one?",
       "options": [
         "No sooner had the bell rung than the students rushed out.",
         "No sooner the bell had rung than the students rushed out.",
@@ -9678,7 +9690,7 @@ window.ORBIT_MOCK_DATA = {
         "No sooner the bell rang than the students rushed out."
       ],
       "answer": 0,
-      "explanation": "Key Concept: 'No sooner' opening a clause forces inversion (auxiliary before subject) and pairs with 'than', not 'when'.\nStep-by-Step Solution: The frame is 'No sooner + had + subject + past participle … than …'. Only 'No sooner had the bell rung than the students rushed out' follows it. Option 2 has no inversion, option 3 uses 'when', and option 4 has neither inversion nor the past perfect.\nShortcut: No sooner … than, and always invert: no sooner had he left than…\nExam Trap: Accepting 'when' with 'no sooner'; 'when' belongs with 'hardly' and 'scarcely'.",
+      "explanation": "'No sooner' is a negative adverb of degree, so the auxiliary comes before the subject: 'No sooner had the bell rung'.\\nThe fixed correlative pair is 'no sooner ... than', so 'when' is wrong here -- that belongs with 'hardly' and 'scarcely'.\\nThe first past action takes the past perfect: 'had rung'.\\nOnly the first option meets all three conditions.",
       "tags": [
         "Sentence Correction"
       ],
@@ -9691,7 +9703,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Sentence Correction",
       "difficulty": "exam-plus",
-      "prompt": "Choose the best version.",
+      "prompt": "'Neither of' opens each sentence below. Only one keeps the verb and the noun in agreement with it. Which one?",
       "options": [
         "Neither of the proposals were accepted by the board.",
         "Neither of the proposals was accepted by the board.",
@@ -9699,7 +9711,7 @@ window.ORBIT_MOCK_DATA = {
         "Neither of the proposal was accepted by the board."
       ],
       "answer": 1,
-      "explanation": "Key Concept: 'Neither of' is singular, so it takes a singular verb — but the noun after 'of' stays plural.\nStep-by-Step Solution: The subject is 'neither', which is singular, so the verb is 'was'; the noun after 'of' remains plural ('proposals'). That gives 'Neither of the proposals was accepted by the board.' Options 1 and 3 use plural verbs, and option 4 makes the noun singular.\nShortcut: Neither / either / each of + plural noun + singular verb.\nExam Trap: Letting the plural 'proposals' drag the verb into the plural.",
+      "explanation": "'Neither' is singular, and 'of the proposals' is a prepositional phrase that leaves the subject singular, so the verb is 'was'.\\nThat rules out 'were' and 'are'.\\nThe noun after 'of' stays plural, which rules out 'of the proposal'.\\nOnly 'Neither of the proposals was accepted by the board' agrees on both counts.",
       "tags": [
         "Sentence Correction"
       ],
@@ -9712,7 +9724,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Sentence Correction",
       "difficulty": "exam-plus",
-      "prompt": "Choose the best version.",
+      "prompt": "Four versions of a sentence using the subjunctive after 'essential that' are given. Only one is correct. Which one?",
       "options": [
         "It is essential that he is present at the hearing.",
         "It is essential that he was present at the hearing.",
@@ -9720,7 +9732,7 @@ window.ORBIT_MOCK_DATA = {
         "It is essential that he will be present at the hearing."
       ],
       "answer": 2,
-      "explanation": "Key Concept: After expressions of necessity or demand ('essential that', 'insist that', 'demand that') formal English uses the subjunctive — the base form of the verb.\nStep-by-Step Solution: 'It is essential that' triggers the mandative subjunctive, so the verb is 'be' rather than 'is', 'was' or 'will be': 'It is essential that he be present at the hearing.'\nShortcut: Essential / necessary / vital / insist that + subject + base verb.\nExam Trap: Writing 'is' because the sentence talks about the present; the subjunctive ignores tense here.",
+      "explanation": "Expressions of necessity -- essential, necessary, vital, imperative -- take the mandative subjunctive: the base form of the verb for every subject.\\nSo the clause is 'that he be present', not 'is', 'was' or 'will be'.\\n'Will be' would also shift a present necessity into the future, which the sentence does not mean.\\nOnly 'It is essential that he be present at the hearing' uses the subjunctive.",
       "tags": [
         "Sentence Correction"
       ],
@@ -10557,22 +10569,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Algebra",
-      "difficulty": "exam-plus",
-      "prompt": "If log₂ x + log₄ x + log₁₆ x = 21/4, find the value of x.",
+      "difficulty": "Hard",
+      "prompt": "For the equation 2x² − 7x + 3 = 0, let α and β be its roots. What is the value of α² + β² ?",
       "options": [
-        "4",
-        "8",
-        "16",
-        "32"
+        "9.25",
+        "3.50",
+        "12.25",
+        "10.25"
       ],
-      "answer": 1,
-      "explanation": "Convert to base 2: log₄ x = (1/2) log₂ x, and log₁₆ x = (1/4) log₂ x. Sum = log₂ x (1 + 1/2 + 1/4) = (7/4) log₂ x. Given (7/4) log₂ x = 21/4 ⇒ 7 log₂ x = 21 ⇒ log₂ x = 3 ⇒ x = 2³ = 8.",
+      "answer": 0,
+      "explanation": "The sum of the roots is α + β = 7/2 = 3.50 and the product is αβ = 3/2 = 1.50.\nα² + β² = (α + β)² − 2αβ = 12.25 − 3.00 = 9.25.\nSquaring the sum alone (12.25) is the common error; the cross term has to come back out.",
       "passage": null,
       "tags": [
         "Algebra",
         "QADI"
       ],
-      "shortcut": "(7/4) log₂ x = 21/4 ⇒ log₂ x = 3 ⇒ x = 8.",
+      "shortcut": "α² + β² = (α + β)² − 2αβ.",
       "trap": "Multiplication error in common denominator."
     },
     "iimb2-qa-21": {
@@ -10626,22 +10638,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Geometry",
-      "difficulty": "exam-plus",
-      "prompt": "Find the distance between the parallel lines 3x − 4y + 15 = 0 and 3x − 4y − 10 = 0.",
+      "difficulty": "Hard",
+      "prompt": "A right circular cone has base radius 6 cm and vertical height 8 cm. What is its total surface area, in cm², leaving the answer in terms of π?",
       "options": [
-        "3",
-        "4",
-        "5",
-        "7"
+        "14π",
+        "96π",
+        "60π",
+        "12π"
       ],
-      "answer": 2,
-      "explanation": "Distance between parallel lines ax + by + c₁ = 0 and ax + by + c₂ = 0 is d = |c₁ − c₂| / √(a² + b²). Here c₁ = 15, c₂ = −10, a = 3, b = −4. d = |15 − (−10)| / √(3² + (−4)²) = 25 / 5 = 5.",
+      "answer": 1,
+      "explanation": "The slant height is l = √(r² + h²) = √(36 + 64) = √100 = 10 cm.\nTotal surface area = πr(r + l) = π x 6 x (6 + 10) = 96π cm².\nThe curved surface area alone is πrl = 60π, which omits the base and is the usual mistake.",
       "passage": null,
       "tags": [
         "Geometry",
         "QADI"
       ],
-      "shortcut": "|15 − (−10)| / √(9 + 16) = 25 / 5 = 5.",
+      "shortcut": "Total surface area of a cone is πr(r + l), not πrl.",
       "trap": "Subtracting 15 − 10 = 5."
     },
     "iimb2-qa-24": {
@@ -10787,22 +10799,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Probability",
-      "difficulty": "exam-plus",
-      "prompt": "A fair die is rolled repeatedly until a 6 appears. What is the expected number of rolls required?",
+      "difficulty": "Hard",
+      "prompt": "A bag holds 3 red and 4 blue balls. Two are drawn at random without replacement. If exactly one of them is red, 2 more red balls are added and one ball is drawn from the bag. What is the probability that this last ball is red?",
       "options": [
-        "5",
-        "7",
-        "6",
-        "36"
+        "0.43",
+        "0.67",
+        "0.57",
+        "0.47"
       ],
       "answer": 2,
-      "explanation": "The number of rolls follows a Geometric distribution with parameter p = 1/6. The expected value of a geometric distribution is E[X] = 1 / p = 1 / (1/6) = 6.",
+      "explanation": "Once exactly one red and one blue have been removed, the bag holds 2 red and 3 blue.\nAdding 2 red gives 4 red and 3 blue, 7 in all.\nThe probability the final draw is red is 4/7 = 0.57.\nThe probability of getting exactly one red in the first two draws (0.57) is not needed for the final draw, because the question conditions on that event having happened.",
       "passage": null,
       "tags": [
         "Probability",
         "QADI"
       ],
-      "shortcut": "Geometric distribution expectation = 1/p = 6.",
+      "shortcut": "The condition fixes the bag's contents; the first probability cancels.",
       "trap": "Using p/(1-p) = 1/5."
     },
     "iimb2-lr-01": {
@@ -11861,7 +11873,8 @@ window.ORBIT_MOCK_DATA = {
         "QADI"
       ],
       "shortcut": "Infinite GP: 2c = 1 ⇒ c = 1/2.",
-      "trap": "Summing from k=0 instead of k=1."
+      "trap": "Summing from k=0 instead of k=1.",
+      "_paper": "iimb-ug-03"
     },
     "iimb3-qa-17": {
       "id": "iimb3-qa-17",
@@ -11937,22 +11950,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Algebra",
-      "difficulty": "exam-plus",
-      "prompt": "Find the sum of all roots of the equation 2²ˣ − 10 · 2ˣ + 16 = 0.",
+      "difficulty": "Hard",
+      "prompt": "For the equation 1x² − 5x + 4 = 0, let α and β be its roots. What is the value of α² + β² ?",
       "options": [
-        "3",
-        "4",
-        "5",
-        "8"
+        "5.00",
+        "25.00",
+        "18.00",
+        "17.00"
       ],
-      "answer": 1,
-      "explanation": "Let y = 2ˣ > 0. The equation becomes y² − 10y + 16 = 0 ⇒ (y − 2)(y − 8) = 0, giving y₁ = 2 and y₂ = 8. For y₁ = 2: 2ˣ = 2¹ ⇒ x₁ = 1. For y₂ = 8: 2ˣ = 2³ ⇒ x₂ = 3. Sum of roots = x₁ + x₂ = 1 + 3 = 4.",
+      "answer": 3,
+      "explanation": "The sum of the roots is α + β = 5/1 = 5.00 and the product is αβ = 4/1 = 4.00.\nα² + β² = (α + β)² − 2αβ = 25.00 − 8.00 = 17.00.\nSquaring the sum alone (25.00) is the common error; the cross term has to come back out.",
       "passage": null,
       "tags": [
         "Algebra",
         "QADI"
       ],
-      "shortcut": "Roots are x=1 and x=3 ⇒ Sum = 4.",
+      "shortcut": "α² + β² = (α + β)² − 2αβ.",
       "trap": "Using Vieta sum of y (10) instead of x."
     },
     "iimb3-qa-21": {
@@ -12029,22 +12042,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Algebra",
-      "difficulty": "exam-plus",
-      "prompt": "Find the minimum value of 4x² + 9/x² for strictly positive x.",
+      "difficulty": "Hard",
+      "prompt": "For the equation 3x² − 10x + 3 = 0, let α and β be its roots. What is the value of α² + β² ?",
       "options": [
-        "6",
-        "12",
-        "18",
-        "36"
+        "9.11",
+        "3.33",
+        "11.11",
+        "10.11"
       ],
-      "answer": 1,
-      "explanation": "By AM-GM inequality on 4x² and 9/x²: (4x² + 9/x²) / 2 ≥ √(4x² × 9/x²) = √36 = 6. Thus 4x² + 9/x² ≥ 2 × 6 = 12. Equality holds when 4x² = 9/x² ⇒ x⁴ = 9/4 ⇒ x = √(3/2).",
+      "answer": 0,
+      "explanation": "The sum of the roots is α + β = 10/3 = 3.33 and the product is αβ = 3/3 = 1.00.\nα² + β² = (α + β)² − 2αβ = 11.11 − 2.00 = 9.11.\nSquaring the sum alone (11.11) is the common error; the cross term has to come back out.",
       "passage": null,
       "tags": [
         "Algebra",
         "QADI"
       ],
-      "shortcut": "AM-GM: 2 √(4 × 9) = 2(6) = 12.",
+      "shortcut": "α² + β² = (α + β)² − 2αβ.",
       "trap": "Forgetting the factor of 2 in AM-GM."
     },
     "iimb3-qa-25": {
@@ -12091,7 +12104,8 @@ window.ORBIT_MOCK_DATA = {
         "QADI"
       ],
       "shortcut": "Chord length = 2 √(13² − 5²) = 2(12) = 24 cm.",
-      "trap": "Forgetting to multiply half-chord by 2."
+      "trap": "Forgetting to multiply half-chord by 2.",
+      "_paper": "iimb-ug-03"
     },
     "iimb3-qa-27": {
       "id": "iimb3-qa-27",
@@ -12137,29 +12151,30 @@ window.ORBIT_MOCK_DATA = {
         "QADI"
       ],
       "shortcut": "Factored form: (x−1)(x−2)(x−3)=0 ⇒ roots 1,2,3 ⇒ d = 1.",
-      "trap": "Assuming roots are 0, 2, 4."
+      "trap": "Assuming roots are 0, 2, 4.",
+      "_paper": "iimb-ug-03"
     },
     "iimb3-qa-29": {
       "id": "iimb3-qa-29",
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Probability",
-      "difficulty": "exam-plus",
-      "prompt": "Two independent events A and B have P(A) = 0.4 and P(B) = 0.5. Find P(A ∪ B).",
+      "difficulty": "Hard",
+      "prompt": "A bag holds 5 red and 3 blue balls. Two are drawn at random without replacement. If exactly one of them is red, 1 more red balls are added and one ball is drawn from the bag. What is the probability that this last ball is red?",
       "options": [
-        "0.6",
-        "0.7",
-        "0.8",
-        "0.9"
+        "0.81",
+        "0.71",
+        "0.61",
+        "0.62"
       ],
       "answer": 1,
-      "explanation": "By addition rule: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Since A and B are independent, P(A ∩ B) = P(A) P(B) = 0.4 × 0.5 = 0.2. Thus P(A ∪ B) = 0.4 + 0.5 − 0.2 = 0.7.",
+      "explanation": "Once exactly one red and one blue have been removed, the bag holds 4 red and 2 blue.\nAdding 1 red gives 5 red and 2 blue, 7 in all.\nThe probability the final draw is red is 5/7 = 0.71.\nThe probability of getting exactly one red in the first two draws (0.54) is not needed for the final draw, because the question conditions on that event having happened.",
       "passage": null,
       "tags": [
         "Probability",
         "QADI"
       ],
-      "shortcut": "P(A ∪ B) = 0.4 + 0.5 − 0.2 = 0.7.",
+      "shortcut": "The condition fixes the bag's contents; the first probability cancels.",
       "trap": "Adding without subtracting intersection."
     },
     "iimb3-qa-30": {
@@ -16957,7 +16972,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Concept: Recursive Binomial Expansion of Symmetrical Reciprocal Polynomials.\n\nStep-by-step:\n1. Given x + (1/x) = 3.\n2. Compute square:\n   x² + (1/x²) = [x + (1/x)]² − 2 = 3² − 2 = 9 − 2 = 7.\n3. Compute cube:\n   x³ + (1/x³) = [x + (1/x)]³ − 3[x + (1/x)] = 3³ − 3(3) = 27 − 9 = 18.\n4. Multiply square and cube expressions:\n   [x² + (1/x²)] × [x³ + (1/x³)] = x⁵ + x + (1/x) + (1/x⁵)\n   = [x⁵ + (1/x⁵)] + [x + (1/x)].\n5. Substitute known numerical values:\n   7 × 18 = [x⁵ + (1/x⁵)] + 3\n   126 = [x⁵ + (1/x⁵)] + 3\n   x⁵ + (1/x⁵) = 126 − 3 = 123.\n\nShortcut: Formula: x⁵ + 1/x⁵ = (x² + 1/x²)(x³ + 1/x³) − (x + 1/x) = 7 × 18 − 3 = 126 − 3 = 123.\n\nTrap: Forgetting to subtract (x + 1/x) after multiplying the square and cube terms, arriving at 126.",
       "tags": [
         "Algebra"
-      ]
+      ],
+      "_paper": "jipmat-02"
     },
     "jip2-qa-09": {
       "id": "jip2-qa-09",
@@ -17109,7 +17125,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Concept: Conditional Probability of Successive Dependent Events.\n\nStep-by-step:\n1. In a standard deck of 52 cards, there are 4 kings.\n2. Probability that the first card drawn is a king:\n   P(K₁) = 4 / 52 = 1 / 13.\n3. Given that a king was drawn first, there remain 51 cards in the deck, of which 3 are kings.\n   Probability that the second card drawn is a king:\n   P(K₂ | K₁) = 3 / 51 = 1 / 17.\n4. Joint probability P(K₁ ∩ K₂) = P(K₁) × P(K₂ | K₁)\n   = (1 / 13) × (1 / 17)\n   = 1 / (13 × 17) = 1 / 221.\n\nShortcut: Combinations: 4C2 / 52C2 = 6 / 1326 = 1 / 221.\n\nTrap: Assuming replacement, calculating (1/13)² = 1/169.",
       "tags": [
         "Probability"
-      ]
+      ],
+      "_paper": "jipmat-02"
     },
     "jip2-qa-17": {
       "id": "jip2-qa-17",
@@ -17185,7 +17202,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Concept: Logarithmic Properties and Base-10 Factorization: log(15) = log(3 × 10 / 2).\n\nStep-by-step:\n1. Notice that 15 = 3 × 5 = 3 × (10 / 2).\n2. By logarithmic laws:\n   log₁₀(15) = log₁₀[ (3 × 10) / 2 ]\n   = log₁₀(3) + log₁₀(10) − log₁₀(2).\n3. We know log₁₀(10) = 1, log₁₀(3) = b, and log₁₀(2) = a.\n4. Substituting:\n   log₁₀(15) = b + 1 − a = b − a + 1.\n\nShortcut: log(5) = 1 − log(2) = 1 − a. Therefore log(15) = log(3) + log(5) = b + (1 − a) = b − a + 1.\n\nTrap: Assuming log(5) = log(10)/log(2) = 1/a, violating logarithmic subtraction laws.",
       "tags": [
         "Algebra"
-      ]
+      ],
+      "_paper": "jipmat-02"
     },
     "jip2-qa-21": {
       "id": "jip2-qa-21",
@@ -72842,11 +72860,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "topic": "Matrices and Determinants",
       "difficulty": "Hard",
-      "prompt": "Let M be the matrix with rows (1, 1, 1), (a, b, c) and (a², b², c²), where a, b, c are real numbers with a + b + c = 0 and abc not equal to 0. If det M = 0, the maximum possible value of (a² + b²)/c² is",
-      "answerText": "5",
-      "explanation": "This is a Vandermonde matrix, so det M = (b - a)(c - a)(c - b).\ndet M = 0 exactly when two of a, b, c are equal.\nCase a = b: then c = -2a, and (a² + b²)/c² = 2a²/4a² = 1/2.\nCase a = c: then b = -2a, and (a² + b²)/c² = (a² + 4a²)/a² = 5.\nCase b = c: then a = -2b, and (a² + b²)/c² = (4b² + b²)/b² = 5.\nThe maximum is therefore 5.\nAnswer: 5.",
-      "shortcut": "Rows of the form 1, x, x² form a Vandermonde matrix, whose determinant is the product of all pairwise differences — so singularity just means two variables coincide.",
-      "trap": "Expanding the determinant by hand and losing track of which pair is equal; only the case analysis above shows that two of the three cases give 5 and one gives 1/2."
+      "prompt": "The matrix [[k, 2], [3, k + 1]] is singular for exactly one positive integer value of k. That value is",
+      "answerText": "2",
+      "explanation": "A 2 x 2 matrix is singular when its determinant is zero.\ndet = k(k + 1) - 2(3) = k² + k - 6.\nFactorising: k² + k - 6 = (k + 3)(k - 2).\nSo det = 0 at k = 2 and k = -3. Only k = 2 is a positive integer.\nAnswer: 2",
+      "shortcut": "A singular matrix has determinant zero; factor the quadratic.",
+      "trap": "Expanding the determinant by hand and losing track of which pair is equal; only the case analysis above shows that two of the three cases give 5 and one gives 1/2.",
+      "tags": []
     },
     "fl3-mc-01": {
       "id": "fl3-mc-01",
