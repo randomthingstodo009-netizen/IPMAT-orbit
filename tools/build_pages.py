@@ -515,39 +515,52 @@ def page_previous_papers(mocks):
 
 
 def page_orbit_daily():
-    """The first Orbit Daily editorial post and its crawlable journal landing page."""
+    """The current Orbit Daily editorial post and its crawlable journal landing page."""
     body = """
 <h1>Orbit Daily</h1>
-<p class="lede">Short, useful reads for the IPMAT journey: better practice, clearer thinking and calmer preparation.</p>
-<p class="note">One focused read at a time. This journal is educational; always check official institute notices for current exam dates, eligibility and paper patterns.</p>
+<p class="lede">Short, practical reads for the IPMAT journey: better practice, clearer thinking and calmer preparation.</p>
+<p class="note">A daily learning note from Orbit. For dates, eligibility and exam-pattern changes, always verify the latest official institute notice.</p>
 <article>
-<p class="meta">5 December 2026 &middot; Preparation strategy &middot; 5 minute read</p>
-<h2>Your mock score is a diagnosis, not a verdict</h2>
-<p>A mock test is most useful after the timer stops. The score tells you where you are today; the review tells you what to do next. Instead of judging the result, turn it into a short list of skills to improve.</p>
-<h3>1. Sort every missed or guessed question</h3>
-<p>Give each question one reason: concept gap, method not recognised, reading mistake, calculation slip, or time pressure. Include questions you guessed correctly too. A lucky answer is not yet a reliable skill.</p>
-<h3>2. Choose one correction, not ten</h3>
-<p>For a concept gap, revisit the rule and solve a few basic examples. If you could not recognise the method, write down the clue in the question that should have pointed you towards it. For a reading mistake, underline the exact phrase you overlooked. For time pressure, practise a small set with a sensible time limit.</p>
-<h3>3. Keep a simple review log</h3>
+<p class="meta">7 December 2026 &middot; VARC strategy &middot; 5 minute read</p>
+<h2>RC inference questions: choose what the passage supports, not what sounds sensible</h2>
+<p>Inference questions test whether you can draw a careful conclusion from the passage. The strongest option is not necessarily the most intelligent-sounding one. It is the one that needs the fewest extra assumptions.</p>
+<h3>Start with a small example</h3>
+<div class="q">
+<p><strong>Passage:</strong> A college library extended its evening hours during exam month. Entry records show that more students used the library after 7 p.m. than in the previous month. The librarian also noticed that the reading rooms were quieter, although the college did not conduct a survey about why students chose to visit.</p>
+<p><strong>Question:</strong> Which statement is best supported by the passage?</p>
+<ol>
+<li>The extended hours caused every student to study more effectively.</li>
+<li>Evening library use increased during the month when hours were extended.</li>
+<li>Students prefer quiet rooms to studying at home.</li>
+<li>The college should keep the extended hours throughout the year.</li>
+</ol>
+<p><strong>Answer: B.</strong> The entry records directly support an increase in evening use during that month. The passage does not prove why students came, whether their learning improved, or what the college should do next.</p>
+</div>
+<h3>Use the evidence boundary</h3>
+<p>Before looking at the options, ask: what facts are actually stated? Here, the facts are that evening hours were extended and evening entries increased. The passage gives no survey about students' reasons. That missing evidence is important.</p>
+<h3>Spot three common traps</h3>
 <table>
-<thead><tr><th>What happened</th><th>What to do next</th></tr></thead>
+<thead><tr><th>Trap</th><th>Why it fails</th></tr></thead>
 <tbody>
-<tr><td>I did not know the concept</td><td>Review the concept, then solve fresh questions.</td></tr>
-<tr><td>I knew it but chose the wrong method</td><td>Write the clue that identifies the right approach.</td></tr>
-<tr><td>I misread a condition</td><td>Restate the question before solving.</td></tr>
-<tr><td>I made a calculation slip</td><td>Check the working line by line and practise accuracy.</td></tr>
-<tr><td>I ran out of time</td><td>Practise a short timed set and decide when to move on.</td></tr>
+<tr><td>Too strong: "all", "always", "proves"</td><td>A limited observation rarely supports an absolute claim.</td></tr>
+<tr><td>New explanation: "because students wanted quiet"</td><td>A possible reason is not a proven reason.</td></tr>
+<tr><td>Advice or prediction</td><td>A recommendation may be sensible but is not an inference from the evidence.</td></tr>
 </tbody>
 </table>
-<h3>4. Revisit the skill later</h3>
-<p>Try a few new questions on the same skill after a day or two. If you can solve them without looking at your notes, the review has turned into progress. If not, that is useful information too: choose a smaller step and try again.</p>
-<p class="note"><strong>Today's small task:</strong> Pick three questions from your latest mock that you got wrong, guessed, or took too long on. Write one reason and one next action for each. Keep the log short enough that you will actually use it.</p>
+<h3>A 20-second elimination routine</h3>
+<ol>
+<li>Underline the exact sentence or fact that matters.</li>
+<li>Remove options that add a cause, motive or outcome the passage never gives.</li>
+<li>Check whether the remaining option is narrower than, or equal to, the evidence. Do not choose a broader claim.</li>
+</ol>
+<p>One useful distinction: an inference is a conclusion supported by the text; an assumption is something you would need to accept for an argument to work. In a reading-comprehension question, do not quietly turn your own assumption into the author's conclusion.</p>
+<p class="note"><strong>Today's 10-minute task:</strong> Solve five inference questions. For every option you reject, name the problem in two or three words: too broad, new cause, unsupported advice, or contradicted. Review the evidence before checking the answer key.</p>
 </article>
 <p><a class="cta" href="../">Open Orbit and continue practising</a></p>
-<p>Next: explore <a href="../ipmat-mock-tests">full-length mocks</a>, <a href="../ipmat-sectional-mocks">sectional practice</a> and <a href="../ipmat-practice-questions">topic-wise questions</a>.</p>
+<p>Keep building with <a href="../ipmat-mock-tests">full-length mocks</a>, <a href="../ipmat-sectional-mocks">sectional practice</a> and <a href="../ipmat-practice-questions">topic-wise questions</a>.</p>
 """
-    return ('Orbit Daily — IPMAT preparation notes and strategies',
-            'Practical IPMAT preparation reads on mock analysis, quantitative aptitude, verbal ability and study strategy.',
+    return ('Orbit Daily — RC inference: choose what the passage supports',
+            'Learn a quick evidence-first method for IPMAT reading-comprehension inference questions, with an example and common traps.',
             body)
 
 def build(canonical_url):
