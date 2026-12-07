@@ -118,6 +118,27 @@ async function openPaper(d, w, match) {
       active && active.textContent);
   }
 
+  // ---- the partial 2019 paper says so on its card ----------------------- //
+  const w3 = newDom();
+  const d3 = w3.document;
+  const DATA3 = d3.defaultView.ORBIT_MOCK_DATA;
+  const p19 = DATA3.papers.find((x) => x.id === 'rohtak-py-2019');
+  ok('the 2019 paper is in the library', !!p19);
+  if (p19) {
+    ok('and it is labelled partial in its title', /\(partial\)/.test(p19.title), p19.title);
+    ok('and says so in its first note', /PARTIAL PAPER/.test(p19.notes[0]), p19.notes[0].slice(0, 40));
+    ok('and names what was left out', /QA-01 to QA-05/.test(p19.notes.join(' ')));
+    ok('it carries no figure-dependent items', !Object.keys(DATA3.bank)
+      .filter((k) => k.startsWith('roh19-'))
+      .some((k) => /diagram|figure shows/i.test(JSON.stringify(DATA3.bank[k]))));
+  }
+  const p20 = DATA3.papers.find((x) => x.id === 'rohtak-py-2020');
+  ok('the 2020 paper is complete, not partial', !!p20 && !/\(partial\)/.test(p20.title),
+    p20 && p20.title);
+  ok('the disclaimer lists both Rohtak years',
+    /2019 and 2020/.test(DATA3.disclaimer),
+    DATA3.disclaimer.slice(0, 120));
+
   // ---- an Indore paper still explains its lock -------------------------- //
   const w2 = newDom();
   const d2 = w2.document;

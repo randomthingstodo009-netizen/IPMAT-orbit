@@ -263,7 +263,10 @@ def main():
     if rohtak:
         # Named from the papers actually on the shelf, so the sentence cannot
         # promise a year that is not there.
-        years = ", ".join(sorted({t.rsplit(" ", 1)[-1] for t in rohtak}))
+        # Take the four-digit year, not the last word: a partial paper's title
+        # ends "(partial)", which would otherwise be read as a year.
+        ys = sorted({y for t in rohtak for y in re.findall(r"\b(?:19|20)\d{2}\b", t)})
+        years = ys[0] if len(ys) == 1 else f"{', '.join(ys[:-1])} and {ys[-1]}"
         plural = "papers" if len(rohtak) > 1 else "paper"
         parts.append(
             f"The IPMAT Rohtak {plural} for {years} {'are' if len(rohtak) > 1 else 'is'} also "
