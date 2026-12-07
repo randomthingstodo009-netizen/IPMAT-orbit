@@ -20,6 +20,7 @@ from pathlib import Path
 CSS_PATH = Path(__file__).resolve().parents[1] / "src" / "styles.css"
 
 PHONE = 412      # the screenshot's width, a very common Android viewport
+SMALL_PHONE = 360  # the narrowest viewport still in common use
 LAPTOP = 1440
 
 
@@ -416,6 +417,28 @@ def main():
             problems.append(f"[{width}px] the calculator button is hidden by {got[2]}")
         else:
             print(f"  [{width}px] calculator button is available")
+
+    # A 360px phone is the narrowest viewport still in common use, and it is
+    # where a five-column toolbar runs out of room. The controls have to stay
+    # in their grid rows rather than being pushed onto an unexpected third one.
+    print("\nSmall phone (360px)")
+    rules_s = parse_rules(CSS_PATH.read_text(), SMALL_PHONE)
+    for name, classes, tag, prop, want in (
+        ("toolbar stays a two-row grid", {"mx-exam-top"}, "div",
+         "grid-template-areas", None),
+        ("calculator docks to the bottom", {"mx-calc"}, "div", "position", "fixed"),
+        ("calculator button is still shown", {"mx-btn-calc"}, "button", "display", None),
+    ):
+        got = winner(rules_s, classes, tag, prop, ANCESTORS)
+        if got is None:
+            problems.append(f"[{SMALL_PHONE}px] {name}: no rule sets {prop}")
+        elif want is not None and got[1] != want:
+            problems.append(f"[{SMALL_PHONE}px] {name}: {prop} = {got[1]!r} ({got[2]}), expected {want}")
+        else:
+            print(f"  [{SMALL_PHONE}px] {name}: {prop} = {got[1]}")
+    areas = winner(rules_s, {"mx-exam-top"}, "div", "grid-template-areas", ANCESTORS)
+    if areas is not None and areas[1].count('"') > 4:
+        problems.append(f"[{SMALL_PHONE}px] the toolbar has more than two rows")
 
     problems += problems_l
     print()
