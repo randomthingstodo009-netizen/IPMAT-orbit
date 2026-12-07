@@ -25,7 +25,7 @@ VARC is **45 questions in 40 minutes**, MCQ, +4 / −1:
 | Vocabulary & idiom | 7 | In context, near-miss sets, never definitional |
 | Error correction | 5 | (a)–(d) + (e) No error |
 | Paragraph completion | 4 | One blank; the sentence after the blank decides it |
-| Multi-blank | 6 | Two blanks joined by a colon or a "far from X, Y" frame |
+| Sentence completion | 6 | Two or three blanks joined by a colon or a "far from X, Y" frame; labelled as the source papers label it |
 | Conversation analysis | 6 | One exchange, six questions |
 | Para jumbles | 5 | 5-digit string answer |
 

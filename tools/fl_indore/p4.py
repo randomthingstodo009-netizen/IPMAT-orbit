@@ -25,7 +25,7 @@ PAPER = dict(
         "answers are hard or multi-step. Hardness comes from a rule that must be discovered — a valuation "
         "formula, a Vandermonde, a self-similar radical, an even-power factor that cannot change sign.",
         "Verbal Ability follows the 2026 block structure exactly: reading comprehension 12, vocabulary and "
-        "idiom 7, error correction 5, paragraph completion 4, multi-blank completion 6, conversation "
+        "idiom 7, error correction 5, paragraph completion 4, sentence completion 6, conversation "
         "analysis 6, and five typed paragraph jumbles last.",
         "Every key was computed independently by tools/fl4_keys.py before the prose was written, and the "
         "working is repeated in each explanation so you can check it without trusting me.",
@@ -50,7 +50,7 @@ PAPER = dict(
         "varc": (
             "Two passages of six questions each (the economics of repair; the language of probability), "
             "then vocabulary and idiom in context 7, error correction 5 including two genuine 'no error' "
-            "items, paragraph completion 4, multi-blank completion 6, a conversation-analysis set of 6 on "
+            "items, paragraph completion 4, sentence completion 6, a conversation-analysis set of 6 on "
             "one school-committee exchange, and five typed paragraph jumbles. All prose is new to this paper."
         ),
     },

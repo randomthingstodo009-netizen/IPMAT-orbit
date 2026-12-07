@@ -17,7 +17,7 @@ PAPER = dict(
         "answers are hard. Hardness comes from a rule that must be discovered — a cycle length, a "
         "Vandermonde, a reduction to one variable — not from larger arithmetic.",
         "Verbal Ability follows the 2026 block structure: reading comprehension 12, vocabulary and idiom 7, "
-        "error correction 5, paragraph completion 4, multi-blank completion 6, conversation analysis 6, and "
+        "error correction 5, paragraph completion 4, sentence completion 6, conversation analysis 6, and "
         "five typed paragraph jumbles last.",
         "Every key was computed by a script before the question was written; the arithmetic is repeated in "
         "each explanation so you can check it without trusting me.",
