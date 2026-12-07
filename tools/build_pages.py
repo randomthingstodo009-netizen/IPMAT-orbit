@@ -200,12 +200,21 @@ def facts(*pairs):
 
 def page_mock_tests(mocks, by_section, by_type):
     total_q = sum(by_section.values())
+    # Two kinds of paper on this page, and the prose says which is which.
+    pyp_n = len([p for p in mocks['papers'] if 'previous year' in (p.get('exam') or '').lower()])
+    pattern_n = len(mocks['papers']) - pyp_n
     # The real Indore papers, by year, listed before the pattern mocks so a
     # visitor looking for "the actual paper" finds it without scrolling.
     previous = sorted((p for p in mocks['papers'] if 'previous year' in (p.get('exam') or '').lower()),
                       key=lambda p: p['title'])
+    # Label each row by its year, not by the last word of its title: a partial
+    # paper's title ends "(partial)", which printed as a year on this page.
+    def year_of(title):
+        found = re.findall(r"\b(?:19|20)\d{2}\b", title)
+        return found[0] if found else title
+
     previous_rows = ''.join(
-        f'<tr><td>{esc(p["title"].split()[-1])}</td><td class="num">{p["questionCount"]}</td>'
+        f'<tr><td>{esc(year_of(p["title"]))}</td><td class="num">{p["questionCount"]}</td>'
         f'<td class="num">{p["durationMin"]} min</td>'
         f'<td>{esc(", ".join(s["label"] for s in p["sections"]))}</td></tr>'
         for p in previous
@@ -219,15 +228,15 @@ def page_mock_tests(mocks, by_section, by_type):
     sample = render_question(mocks, 'ind-mcq-01', 'Sample from IPMAT Indore Mock 01')
     body = f"""
 <h1>Free IPMAT mock tests with timers, marking and solutions</h1>
-<p class="lede">{len(mocks['papers'])} full-length mocks written against the published patterns of IIM Indore, IPMAT Rohtak, JIPMAT, IIM Bangalore and IIM Kozhikode &mdash; {total_q:,} curated questions in all.</p>
+<p class="lede">{len(mocks['papers'])} full-length papers for IIM Indore, IPMAT Rohtak, JIPMAT, IIM Bangalore and IIM Kozhikode &mdash; {pattern_n} written against each institute&rsquo;s published pattern and {pyp_n} the real published papers &mdash; {total_q:,} curated questions in all.</p>
 {facts((len(mocks['papers']), 'full-length mocks'), (f'{total_q:,}', 'questions in the bank'),
        (f'{by_type.get("mcq", 0):,}', 'MCQs'), (f'{by_type.get("sa", 0)}', 'short-answer items'))}
 <p>Each paper is timed, marked with negative marking where the real exam applies it, and ships with a worked solution for every question. Nothing is randomly sampled: every paper has a fixed blueprint, so two students sitting "Mock 03" see the same paper and a score is comparable.</p>
 <h2>The {len(mocks['papers'])} papers</h2>
 <table><thead><tr><th>Paper</th><th>Questions</th><th>Duration</th><th>Sections</th></tr></thead>
 <tbody>{rows}</tbody></table>
-<h2>IPMAT Indore previous year papers, 2019 to 2026</h2>
-<p>The eight actual IIM Indore papers are here too, one per year and named by year, sitting under <strong>Mock &rarr; Previous Year Papers</strong>. Each runs as a full-length mock with the paper&rsquo;s own sections, timings and marking, and the review screen shows the real key with a worked solution.</p>
+<h2>IPMAT previous year papers, 2019 to 2026</h2>
+<p>The actual papers are here too, one per year and named by year, sitting under <strong>Mock &rarr; Previous Year Papers</strong> and kept apart from the pattern mocks. Each runs as a full-length mock with its own sections, timings and marking, and the review screen shows the real key with a worked solution. IIM Indore has published every year from 2019 to 2026; IIM Rohtak published 2019 and 2020 and has published nothing since.</p>
 <table><thead><tr><th>Year</th><th>Questions</th><th>Duration</th><th>Sections</th></tr></thead><tbody>{previous_rows}</tbody></table>
 <p class="note">The previous year papers are the real papers. The other full mocks on this page are curated pattern practice written to each institute&rsquo;s published blueprint, not official papers. The Indore pattern mocks are held to the standard of the real papers, measured section by section &mdash; anything that could not meet it has been withdrawn rather than left on the shelf. Always confirm the latest notification before exam day.</p>
 <h2>What a paper actually contains</h2>
@@ -452,11 +461,47 @@ def page_previous_papers(mocks):
         f'<td>{esc(section_list(p))}</td></tr>'
         for p in previous
     )
+    # Derived, never written in: which institutes actually have papers, and how
+    # many. This prose used to hard-code "the eight IPMAT Indore papers", which
+    # was wrong the moment a Rohtak paper was added beside them.
+    def institute_of(paper):
+        return re.split(r'\s+20\d{2}', paper['title'])[0].strip()
+
+    by_institute = {}
+    for paper in previous:
+        by_institute.setdefault(institute_of(paper), []).append(paper)
+    parts = []
+    for name, papers in by_institute.items():
+        years = sorted({y for p in papers for y in re.findall(r'\b(?:19|20)\d{2}\b', p['title'])})
+        span = years[0] if len(years) == 1 else f'{years[0]} to {years[-1]}'
+        # "here in full" is false for a declared partial, so count only the
+        # complete papers in that clause and name the partials separately.
+        complete = [p for p in papers if 'partial' not in p['title'].lower()]
+        if complete:
+            cyears = sorted({y for p in complete for y in re.findall(r'\b(?:19|20)\d{2}\b', p['title'])})
+            if len(complete) == 1:
+                # "the 1 ... papers" is not English.
+                parts.append(f'the {cyears[0]} {name} paper')
+            else:
+                parts.append(f'the {len(complete)} {name} papers from {cyears[0]} to {cyears[-1]}')
+    previous_note = ' and '.join(parts) if len(parts) <= 2 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
+
+    partials = [p['title'] for p in previous if 'partial' in p['title'].lower()]
+    partial_note = ''
+    if partials:
+        partial_note = (' One of them is a partial paper, '
+                        + ', '.join(esc(t) for t in partials)
+                        + ', which declares on its card exactly which questions could not be '
+                          'reproduced and why.')
+
     previous_table = (
         '<h2>The papers, year by year</h2>'
-        '<p>Each year sits as its own full-length mock. The shape changes across the years &mdash; '
-        '2019 ran 100 questions, 2020 and 2021 ran 60, and 2022 onwards run 90 &mdash; so each paper '
-        'keeps its own count, section timings and marking rather than being forced into today&rsquo;s pattern.</p>'
+        '<p>Each year sits as its own full-length mock, and no two institutes are the same shape: '
+        'an Indore paper runs 100 questions in 2019, 60 in 2020 and 2021, and 90 from 2022 across '
+        'three locked 40-minute sections, while a Rohtak paper gives the whole 120 minutes for one '
+        'paper with no sectional lock. Each paper keeps its own count, section timings and marking '
+        'rather than being forced into today&rsquo;s pattern.'
+        + partial_note + '</p>'
         '<table><thead><tr><th>Paper</th><th>Questions</th><th>Time</th><th>Sections</th></tr></thead>'
         f'<tbody>{previous_rows}</tbody></table>'
         '<p><a class="cta" href="../ipmat-mock-tests">Sit a previous year paper</a></p>'
@@ -487,7 +532,7 @@ def page_previous_papers(mocks):
     body = f"""
 <h1>IPMAT previous year papers &mdash; what is actually available, and what to practise</h1>
 <p class="lede">IPMAT papers are not all published. This page links the official documents that do exist, shows the pattern each institute sets, and explains how to practise when there is no paper to download.</p>
-<p class="note"><strong>Straight answer first:</strong> the eight IPMAT Indore papers from 2019 to 2026 are here in full, as full-length mocks under <strong>Mock &rarr; Previous Year Papers</strong>, with the paper&rsquo;s own sections, timings and marking. The other {pattern_count} papers in the library are curated practice written to each institute&rsquo;s published pattern.</p>
+<p class="note"><strong>Straight answer first:</strong> {previous_note} are here, as full-length mocks under <strong>Mock &rarr; Previous Year Papers</strong>, with each paper&rsquo;s own sections, timings and marking. The other {pattern_count} papers in the library are curated practice written to each institute&rsquo;s published pattern.</p>
 {previous_table}
 <h2>Official documents</h2>
 <p>These are the primary sources the patterns here are checked against. Use them to confirm dates, marking and eligibility &mdash; never a coaching blog.</p>

@@ -124539,20 +124539,24 @@ window.initOrbitMocks = function (deps) {
         : curCat === 'previous' ? 'IPMAT previous year papers'
         : 'Full-length mock library',
       curCat === 'section' ? 'One section, one stream, one block — exactly like sitting a real exam section. Pick the section, then the block, then a paper.'
-        : curCat === 'previous' ? 'The actual IIM Indore papers, one per year from 2019 to 2026, each sitting as a full-length mock with the paper’s own sections, timings and marking.'
+        : curCat === 'previous' ? 'The actual papers, each sitting as a full-length mock with its own sections, timings and marking: IIM Indore 2019 to 2026, and IIM Rohtak 2019 and 2020, every year either institute has published. Nothing on this shelf is a pattern mock.'
         : 'Pattern mocks written to each exam’s published blueprint, plus the real IPMAT Indore papers under Previous Year. Fixed blueprints, multi-step questions, no random easy-template sampling.');
     body.replaceChildren();
 
     // Category Tabs: All Mocks, exam groups, then the sectional library
     const catBar = h('div', 'mx-cat-tabs');
-    const indoreCount = DATA.papers.filter(p => p.patternKey === 'indore').length;
-    const rohtakCount = DATA.papers.filter(p => p.patternKey === 'rohtak').length;
-    const jipmatCount = DATA.papers.filter(p => p.patternKey === 'jipmat').length;
-    const iimbCount = DATA.papers.filter(p => p.patternKey === 'iimb-ug').length;
-    const otherCount = DATA.papers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug').length;
+    // A real paper lives on the Previous Year shelf and nowhere else. The exam
+    // tabs below are the mock library, and an actual paper sitting among the
+    // pattern mocks is the one thing a student must not have to sort out.
+    const mockPapers = DATA.papers.filter(p => !isPreviousYear(p));
+    const indoreCount = mockPapers.filter(p => p.patternKey === 'indore').length;
+    const rohtakCount = mockPapers.filter(p => p.patternKey === 'rohtak').length;
+    const jipmatCount = mockPapers.filter(p => p.patternKey === 'jipmat').length;
+    const iimbCount = mockPapers.filter(p => p.patternKey === 'iimb-ug').length;
+    const otherCount = mockPapers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug').length;
     const previousCount = DATA.papers.filter(p => isPreviousYear(p)).length;
     const tabsDef = [
-      { id: 'all', label: 'All Mocks (' + DATA.papers.length + ')' },
+      { id: 'all', label: 'All Mocks (' + mockPapers.length + ')' },
       // The real papers: one per year, kept apart from the pattern mocks.
       { id: 'previous', label: 'Previous Year Papers (' + previousCount + ')' },
       // These are practice papers, not IIM-published mocks, so the tab says so.
@@ -124748,14 +124752,14 @@ window.initOrbitMocks = function (deps) {
       }
     } else {
       // Full length mocks catalogue
-      let items = DATA.papers;
+      let items = mockPapers;
       if (curCat === 'previous') items = DATA.papers.filter(p => isPreviousYear(p))
         .sort((a, b) => a.title.localeCompare(b.title));
-      else if (curCat === 'indore') items = DATA.papers.filter(p => p.patternKey === 'indore');
-      else if (curCat === 'rohtak') items = DATA.papers.filter(p => p.patternKey === 'rohtak');
-      else if (curCat === 'jipmat') items = DATA.papers.filter(p => p.patternKey === 'jipmat');
-      else if (curCat === 'iimb-ug') items = DATA.papers.filter(p => p.patternKey === 'iimb-ug');
-      else if (curCat === 'other') items = DATA.papers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug');
+      else if (curCat === 'indore') items = mockPapers.filter(p => p.patternKey === 'indore');
+      else if (curCat === 'rohtak') items = mockPapers.filter(p => p.patternKey === 'rohtak');
+      else if (curCat === 'jipmat') items = mockPapers.filter(p => p.patternKey === 'jipmat');
+      else if (curCat === 'iimb-ug') items = mockPapers.filter(p => p.patternKey === 'iimb-ug');
+      else if (curCat === 'other') items = mockPapers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug');
 
       items.forEach(paper => {
         const pat = patternFor(paper);
@@ -124778,7 +124782,14 @@ window.initOrbitMocks = function (deps) {
         card.append(meta);
         if (paper.routes) card.append(h('p', 'mx-routes', 'For: ' + paper.routes.join(' · ')));
         if (paper.note) card.append(h('p', 'mx-sub', paper.note));
-        const sectionLine = h('p', 'mx-sections', paper.sections.map(s => `${s.short} ${s.count} ${s.qtype === 'mixed' ? '(MCQ+SA)' : s.qtype === 'sa' ? '(SA)' : '(MCQ)'}${s.durationMin ? ' · ' + s.durationMin + 'm' : ''}`).join('  |  '));
+        // A locked paper gives each section its own clock, so the per-section
+        // minutes are the truth. An unlocked one gives the whole paper one
+        // window, and printing "· 40m" beside each section would read as the
+        // sectional lock Rohtak does not have. There the time lives in the
+        // card's meta row instead.
+        const lockedPaper = !!(DATA.patterns[paper.patternKey] || {}).locked;
+        const perSectionMin = (s) => (lockedPaper && s.durationMin ? ' · ' + s.durationMin + 'm' : '');
+        const sectionLine = h('p', 'mx-sections', paper.sections.map(s => `${s.short} ${s.count} ${s.qtype === 'mixed' ? '(MCQ+SA)' : s.qtype === 'sa' ? '(SA)' : '(MCQ)'}${perSectionMin(s)}`).join('  |  '));
         card.append(sectionLine);
         const actions = h('div', 'mx-row');
         const hasSaved = saved && saved.paperId === paper.id && !saved.finished;

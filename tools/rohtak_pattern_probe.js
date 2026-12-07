@@ -71,11 +71,14 @@ async function openPaper(d, w, match) {
   const $all = (s) => [...d.querySelectorAll(s)];
   const click = (el) => el && el.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
   const btnBy = (root, re) => [...root.querySelectorAll('button')].find((b) => re.test(b.textContent));
-  click($('#tab-mock'));
-  await wait(40);
   click($('#mock-option'));
   await wait(90);
   const body = $('#mock-dialog-body');
+  // Every paper this helper opens is a real one, and real papers live only on
+  // the Previous Year shelf.
+  const shelf = $all('.mx-cat-tab').find((t) => /^Previous Year Papers/.test(t.textContent.trim()));
+  click(shelf);
+  await wait(110);
   const card = $all('.mx-card').find((c) => match.test(c.textContent));
   if (!card) return null;
   click(btnBy(card, /Start paper|Start|Open|Resume/));
@@ -138,6 +141,80 @@ async function openPaper(d, w, match) {
   ok('the disclaimer lists both Rohtak years',
     /2019 and 2020/.test(DATA3.disclaimer),
     DATA3.disclaimer.slice(0, 120));
+
+  // ---- a real paper is never listed among the pattern mocks ------------- //
+  const w4 = newDom();
+  await wait(400);            // the shell renders the catalogue trigger on boot
+  const d4 = w4.document;
+  const DATA4 = d4.defaultView.ORBIT_MOCK_DATA;
+  const isPyp = (p) => /previous year/i.test(p.exam || '');
+  // Read the rendered tabs: the data still carries patternKey 'indore' on a
+  // real Indore paper, so only the listing proves the shelf split.
+  const openCatalogue = async () => {
+    const q = (sel) => d4.querySelector(sel);
+    const all = (sel) => [...d4.querySelectorAll(sel)];
+    q('#mock-option').dispatchEvent(new w4.MouseEvent('click', { bubbles: true }));
+    await wait(120);
+    return { all, q };
+  };
+  {
+    const { all, q } = await openCatalogue();
+    const body = q('#mock-dialog-body');
+    const tabs = all('.mx-cat-tab');
+    const tabTexts = tabs.map((t) => t.textContent.trim());
+    ok('the Mock inventory excludes real papers',
+      /^All Mocks \(12\)$/.test(tabTexts[0]), tabTexts[0]);
+    for (const name of ['IPMAT Indore pattern', 'IPMAT Rohtak', 'JIPMAT', 'IIM Bangalore UG', 'Other IIMs']) {
+      const tab = tabs.find((t) => t.textContent.includes(name));
+      tab.dispatchEvent(new w4.MouseEvent('click', { bubbles: true }));
+      await wait(120);
+      const leaked = all('.mx-card')
+        .map((c) => (c.querySelector('h3') || {}).textContent || '')
+        .filter((t) => /20\d{2}/.test(t) && !/Pattern — Exam Mock/.test(t));
+      ok('exam tab "' + name + '" shows no real papers', leaked.length === 0, leaked.join(', '));
+    }
+    // And the shelf really does carry them all.
+    tabs.find((t) => /^Previous Year Papers/.test(t.textContent))
+      .dispatchEvent(new w4.MouseEvent('click', { bubbles: true }));
+    await wait(120);
+    const shelfTitles = all('.mx-card')
+      .map((c) => (c.querySelector('h3') || {}).textContent || '').filter(Boolean);
+    ok('the Previous Year tab lists all 10 real papers', shelfTitles.length === 10,
+      String(shelfTitles.length));
+    ok('including both Rohtak papers',
+      shelfTitles.some((t) => /Rohtak 2019/.test(t)) && shelfTitles.some((t) => /Rohtak 2020/.test(t)),
+      shelfTitles.filter((t) => /Rohtak/.test(t)).join(', '));
+    // A Rohtak card must not print a clock per section: "· 40m" beside QA, LR
+    // and VARC reads as Indore's three locked blocks, which Rohtak does not have.
+    const rohtakLines = all('.mx-card')
+      .filter((c) => /Rohtak/.test((c.querySelector('h3') || {}).textContent || ''))
+      .map((c) => ((c.querySelector('.mx-sections') || {}).textContent || ''));
+    ok('a Rohtak card shows no per-section clock',
+      rohtakLines.length > 0 && rohtakLines.every((l) => !/\d+m\b/.test(l)),
+      rohtakLines.join(' // '));
+    const indoreLine = all('.mx-card')
+      .filter((c) => /Indore 2025/.test((c.querySelector('h3') || {}).textContent || ''))
+      .map((c) => ((c.querySelector('.mx-sections') || {}).textContent || ''))[0] || '';
+    ok('an Indore card still shows its locked sections', /· 40m/.test(indoreLine), indoreLine);
+    void body;
+  }
+  ok('the Previous Year shelf holds all 10 real papers',
+    DATA4.papers.filter(isPyp).length === 10,
+    String(DATA4.papers.filter(isPyp).length));
+  ok('and holds every Rohtak paper that exists',
+    DATA4.papers.filter((p) => isPyp(p) && p.patternKey === 'rohtak').length === 2);
+
+  // The static pages must label a paper by its year, never by the last word
+  // of its title -- a partial paper printed "(partial)" where the year goes.
+  const fs = require('fs');
+  const pypPage = fs.readFileSync(
+    require('path').join(__dirname, '..', 'pages', 'ipmat-previous-year-papers', 'index.html'), 'utf8');
+  ok('the previous-year page names 2019, not "(partial)"',
+    !/<td>\(partial\)<\/td>/.test(pypPage));
+  ok('and lists both Rohtak papers by year',
+    /IPMAT Rohtak 2019 \(partial\)/.test(pypPage) && /IPMAT Rohtak 2020/.test(pypPage));
+  ok('and does not claim the eight Indore papers are the whole shelf',
+    !/the eight IPMAT Indore papers/.test(pypPage));
 
   // ---- an Indore paper still explains its lock -------------------------- //
   const w2 = newDom();

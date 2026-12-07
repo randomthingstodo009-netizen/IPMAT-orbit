@@ -119,7 +119,14 @@ const overlayButton = (re) => {
   const dialog = document.querySelector('#mock-dialog');
   check('mock library opens', dialog.hasAttribute('open'));
   const cards = body().querySelectorAll('.mx-card');
-  check('catalogue shows all papers', cards.length >= data.papers.length, `${cards.length} cards`);
+  // All Mocks is the pattern-mock library. The real papers sit on their own
+  // Previous Year shelf and are deliberately not listed here, so this counts
+  // what the tab promises rather than every paper in the bank.
+  const isPyp = (p) => /previous year/i.test(p.exam || '');
+  const mockPapers = data.papers.filter((p) => !isPyp(p));
+  check('All Mocks shows every pattern mock and no real paper',
+    cards.length === mockPapers.length && cards.length < data.papers.length,
+    `${cards.length} cards, ${mockPapers.length} pattern mocks, ${data.papers.length} in the bank`);
 
   // ---- open an Indore paper --------------------------------------------- //
   // Every Indore paper in the library now opens on QA (SA): that is how the
