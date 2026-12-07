@@ -22,6 +22,12 @@ window.initOrbitMocks = function (deps) {
   let tickHandle = null;
   let session = null;
   let draft = { choice: null, typed: '' };
+  // One calculator per sitting. The runner re-renders on every answer and on
+  // every navigation, so the instance is created once, kept, and moved into the
+  // new host element on each render — otherwise opening it would close itself
+  // the moment the student tapped Save & Next.
+  let calc = null;
+  let calcOpen = false;
   let reviewFilter = 'all';
 
   function h(tag, cls, text) { return element(tag, cls, text); }
@@ -459,6 +465,7 @@ window.initOrbitMocks = function (deps) {
 
   function renderCatalogue(format, streamFilter, blockFilter, subtopicFilter) {
     stopTick();
+    destroyCalculator();
     dialog.classList.remove('exam-mode');
     const curCat = (format === 'topic' || format === 'section') ? 'section' : (format || 'all');
     if (curCat === 'practice') {
@@ -1159,6 +1166,45 @@ window.initOrbitMocks = function (deps) {
   // Mobile palette sheet. On a phone the question owns the screen and the
   // palette is a dismissible sheet; on desktop these classes are inert because
   // the media query never hides the sidebar in the first place.
+  /* The on-screen calculator.
+   *
+   * IPMAT Indore supplies a basic calculator inside the exam, in both the MCQ
+   * and the short-answer sections. It evaluates left to right and has no
+   * scientific keys, so this one is deliberately not a scientific calculator:
+   * practising with a more capable tool than the exam provides is how students
+   * lose time on the day.
+   *
+   * The instance is created once and re-parented into the current host on each
+   * render; calcOpen remembers whether it was open, so navigating while it is
+   * open leaves it open, exactly as the real window behaves.
+   */
+  function ensureCalculator() {
+    const lib = window.ORBIT_CALC;
+    const host = $('.mx-calc-host', body);
+    if (!lib || !host) return null;
+    if (!calc) {
+      calc = lib.mount(null, {});
+      calc.panel.addEventListener('mx-calc-close', () => syncCalcToggle());
+    }
+    if (calc.panel.parentNode !== host) host.append(calc.panel);
+    if (calcOpen) calc.open(); else calc.close();
+    syncCalcToggle();
+    return calc;
+  }
+  function syncCalcToggle() {
+    const t = $('#mx-calc-toggle');
+    if (!t) return;
+    const on = !!(calc && calc.isOpen());
+    calcOpen = on;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  function destroyCalculator() {
+    if (calc) calc.destroy();
+    calc = null;
+    calcOpen = false;
+  }
+
   function toggleMobilePalette(open) {
     const shell = document.querySelector('.mx-exam');
     const toggle = document.getElementById('mx-palette-toggle');
@@ -1260,15 +1306,43 @@ window.initOrbitMocks = function (deps) {
     sheetBtn.id = 'mx-palette-toggle';
     sheetBtn.setAttribute('aria-controls', 'mx-exam-side');
     sheetBtn.setAttribute('aria-expanded', 'false');
+    // The exam provides a basic on-screen calculator in both the MCQ and the
+    // short-answer sections. It is a click-only window, as at the centre, and
+    // it is mounted once per question render and torn down with the runner.
+    const calcBtn = btn('🧮 Calculator', 'mx-btn-calc', () => {
+      const c = ensureCalculator();
+      // ensureCalculator honours the remembered state, so toggle from it and
+      // then let syncCalcToggle publish the result to aria-expanded. Updating
+      // the attribute here as well is what keeps assistive technology honest
+      // when the window is opened by a tap rather than by the keyboard.
+      if (c) { c.toggle(); syncCalcToggle(); }
+    });
+    calcBtn.id = 'mx-calc-toggle';
+    calcBtn.setAttribute('aria-expanded', 'false');
+    calcBtn.title = 'Open the on-screen calculator (basic: + − × ÷, %, √, 1/x, memory)';
     const timers = h('div', 'mx-timers');
     const secTimer = h('span', 'mx-timer'); secTimer.id = 'mx-sec-timer';
     const totalTimer = h('span', 'mx-total-timer'); totalTimer.id = 'mx-total-timer';
-    timers.append(h('span', 'mx-timer-label', pat.locked ? 'Section time' : 'Time left'), secTimer, totalTimer);
+    timers.append(h('span', 'mx-timer-label', 'Time Left:'), secTimer, totalTimer);
     const exitBtn = btn('✕ Exit', 'mx-exam-exit-btn', () => confirmExit(paper));
     timers.append(exitBtn);
-    top.append(backBtn, tabs, sheetBtn, fsBtn, timers);
+    top.append(backBtn, tabs, sheetBtn, calcBtn, fsBtn, timers);
     main.append(top);
+    // The calculator lives beside the question, absolutely positioned, so it
+    // never pushes the paper around when it opens.
+    const calcHost = h('div', 'mx-calc-host');
+    main.append(calcHost);
     // question bar
+    // The reference interface carries a thin strip under the palette with a
+    // running "Show Time Spent" on the left and "Time Left" on the right. It is
+    // the clearest part of that screen and costs one row, so it is reproduced.
+    const strip = h('div', 'mx-status-strip');
+    const spentEl = h('span', 'mx-spent-timer');
+    spentEl.id = 'mx-spent-timer';
+    strip.append(spentEl);
+    strip.append(h('span', 'mx-strip-right',
+      paper.sections[session.currentSection].short + ' · Question ' +
+      (session.currentIndex + 1) + ' of ' + items.length));
     const bar = h('div', 'mx-question-bar');
     bar.append(h('strong', '', `Question ${session.currentIndex + 1} of ${items.length}`));
     const neg = (item.q.qtype === 'sa' || item.q.qtype === 'pj') ? pat.negativeSA : pat.negative;
@@ -1278,7 +1352,7 @@ window.initOrbitMocks = function (deps) {
       ? `+${fmtScore(pat.correct)} · no negative`
       : `+${fmtScore(pat.correct)} / −${fmtScore(neg)}`;
     bar.append(h('span', '', `${(item.q.qtype === 'sa' || item.q.qtype === 'pj') ? 'Short answer' : 'MCQ'} · ${marks} · ${item.q.topic}`));
-    main.append(bar);
+    main.append(strip, bar);
     // passage + question
     const area = h('div', 'mx-question-area' + (item.q.passage ? ' with-passage' : ''));
     if (item.q.passage) {
@@ -1431,7 +1505,10 @@ window.initOrbitMocks = function (deps) {
     secLabel.innerHTML = `<span class="mx-sec-label">SECTIONS</span><span class="mx-sec-pill">${paper.sections[session.currentSection].short}</span>`;
     side.append(secLabel);
     const legend = h('div', 'mx-legend');
-    [['answered', 'Answered'], ['not-visited', 'Not visited'], ['visited', 'Not answered'], ['marked', 'Marked'], ['answered-marked', 'Answered & marked']].forEach(([cls, label]) => {
+    // Order matches the legend printed by the exam interface: the three plain
+    // states first, then the two marked states.
+    [['answered', 'Answered'], ['not-visited', 'Not Answered'], ['marked', 'Marked'],
+     ['answered-marked', 'Answered & Marked'], ['visited', 'Not Visited']].forEach(([cls, label]) => {
       const count = items.filter(it => statusOf(it) === cls).length;
       const row = h('div', 'mx-legend-row');
       row.append(h('span', 'mx-dot ' + cls, String(count)), h('span', '', label));
@@ -1454,6 +1531,7 @@ window.initOrbitMocks = function (deps) {
     side.append(instr);
     updateTimers(paper);
     updatePaletteCount();
+    ensureCalculator();
   }
   function saveDraft() {
     const item = currentItem();
@@ -1511,13 +1589,21 @@ window.initOrbitMocks = function (deps) {
     if (!session) return;
     const pat = patternFor(paper);
     const now = Date.now();
-    const secEl = $('#mx-sec-timer'), totalEl = $('#mx-total-timer');
+    const secEl = $('#mx-sec-timer'), totalEl = $('#mx-total-timer'), spentEl = $('#mx-spent-timer');
     const totalLeft = Math.max(0, (session.overallDeadline - now) / 1000);
     if (totalEl) totalEl.textContent = 'Total ' + fmtTime(totalLeft);
     if (secEl) {
       const left = pat.locked ? Math.max(0, (session.deadlines[session.currentSection] - now) / 1000) : totalLeft;
       secEl.textContent = fmtTime(left);
       secEl.classList.toggle('urgent', left < 300);
+    }
+    // The real interface carries a "Show Time Spent" readout beside the clock.
+    // It is off by default there and nobody finds it in time, so here it is
+    // always on and always counting: knowing that twelve minutes have gone on
+    // four questions is the single most useful number in the room.
+    if (spentEl) {
+      const spent = Math.max(0, (now - (session.startedAt || now)) / 1000);
+      spentEl.textContent = 'Show Time Spent: ' + fmtTime(spent);
     }
   }
   function showSwitchWarning(targetTitle, onConfirm) {
@@ -1668,6 +1754,7 @@ window.initOrbitMocks = function (deps) {
     dialog.scrollTop = 0;
     const db = $('#mock-dialog-body'); if (db) db.scrollTop = 0;
     stopTick();
+    destroyCalculator();
     dialog.classList.remove('exam-mode');
     dialog.classList.add('analysis-mode');
     setHeader((paper.practiceId ? 'PRACTICE / ANALYSIS' : 'MOCK / ANALYSIS'), paper.title, paper.practiceId

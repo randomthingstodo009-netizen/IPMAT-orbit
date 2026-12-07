@@ -368,6 +368,55 @@ def main():
         if clipped is not None and clipped[1] == "hidden":
             problems.append(f"[{width}px] a formula box clips its own content ({clipped[2]})")
 
+    # ---- the exam toolbar and the calculator ---------------------------- #
+    # The reference interface has two things this audit can check without a
+    # browser: the tools must fit the bar at both widths, and the calculator
+    # must be a window on a laptop but a bottom sheet on a phone (a 17.5rem
+    # window covers half a 412px screen).
+    print("\nExam toolbar and calculator")
+    CALC = {"mx-calc"}
+    CALC_KEY = {"mx-calc-key"}
+
+    for label, classes, tag, prop, want, rules_w, width in (
+        ("calculator is hidden until opened", CALC, "div", "display", "none", rules, PHONE),
+        ("calculator opens as a sheet on a phone", CALC, "div", "position", "fixed", rules, PHONE),
+        ("calculator is a window on a laptop", CALC, "div", "position", "absolute", rules_l, LAPTOP),
+        ("calculator is hidden until opened (laptop)", CALC, "div", "display", "none", rules_l, LAPTOP),
+    ):
+        got = winner(rules_w, classes, tag, prop, ANCESTORS)
+        if got is None or got[1].strip() != want:
+            problems.append(f"[{width}px] {label}: {prop} = {got[1] if got else None!r}, "
+                            f"expected {want!r}")
+        else:
+            print(f"  [{width}px] {label}: {prop} = {got[1]}")
+
+    # A calculator key must be big enough to hit with a thumb on a phone.
+    got = winner(rules, CALC_KEY, "button", "min-height", ANCESTORS)
+    if got is None:
+        problems.append(f"[{PHONE}px] calculator keys have no minimum height")
+    else:
+        value = got[1].replace("rem", "")
+        try:
+            if float(value) < 2.25:
+                problems.append(f"[{PHONE}px] a calculator key is only {got[1]} tall; "
+                                f"a thumb target needs 2.25rem")
+            else:
+                print(f"  [{PHONE}px] calculator key tap target: {got[1]}")
+        except ValueError:
+            problems.append(f"[{PHONE}px] cannot read calculator key height {got[1]!r}")
+
+    # The calculator button must be visible at both widths: it is a required
+    # tool in the real exam, in every section. A `display:none` that comes from
+    # the element's own selector hides it; the global `[hidden]` rule is about
+    # other elements and must not be read as hiding this one.
+    for width, rules_w in ((PHONE, rules), (LAPTOP, rules_l)):
+        got = winner(rules_w, {"mx-btn-calc"}, "button", "display", ANCESTORS)
+        own = got is not None and "mx-btn-calc" in got[2]
+        if own and got[1] == "none":
+            problems.append(f"[{width}px] the calculator button is hidden by {got[2]}")
+        else:
+            print(f"  [{width}px] calculator button is available")
+
     problems += problems_l
     print()
     if problems:

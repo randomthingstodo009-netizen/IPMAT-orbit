@@ -173,6 +173,40 @@ const overlayButton = (re) => {
   check('palette marks answered question', document.querySelectorAll('.mx-palette-item.answered').length === 1,
     String(document.querySelectorAll('.mx-palette-item.answered').length));
 
+  // ---- the on-screen calculator ----------------------------------------- //
+  // IPMAT Indore provides a basic calculator in both the MCQ and the
+  // short-answer sections. It has to be reachable from the toolbar, has to do
+  // the exam's arithmetic (left to right, and % against the running total),
+  // and has to survive Save & Next, which re-renders the whole question.
+  const calcBtn = document.querySelector('#mx-calc-toggle');
+  check('calculator button on the exam toolbar', !!calcBtn, String(!!calcBtn));
+  const calcPanel = () => document.querySelector('.mx-calc');
+  check('calculator starts closed', calcPanel() && !calcPanel().classList.contains('is-open'));
+  click(calcBtn);
+  await wait(20);
+  check('calculator opens', calcPanel().classList.contains('is-open'));
+  check('calculator says it is open', calcBtn.getAttribute('aria-expanded') === 'true',
+    calcBtn.getAttribute('aria-expanded'));
+  const calcKeys = [...calcPanel().querySelectorAll('.mx-calc-key')];
+  check('calculator has the exam key set', calcKeys.length === 29, String(calcKeys.length));
+  const key = (k) => calcPanel().querySelector(`[data-key="${k}"]`);
+  const type = (seq) => seq.split(' ').forEach((k) => click(key(k)));
+  type('2 5 0 + 1 5 % =');
+  check('250 + 15% is 287.5', text(calcPanel().querySelector('.mx-calc-out')) === '287.5',
+    text(calcPanel().querySelector('.mx-calc-out')));
+  click(key('AC'));
+  type('2 + 3 x 4 =');
+  check('calculator works left to right', text(calcPanel().querySelector('.mx-calc-out')) === '20',
+    text(calcPanel().querySelector('.mx-calc-out')));
+  click(key('AC'));
+  type('9 sqrt');
+  check('square root key', text(calcPanel().querySelector('.mx-calc-out')) === '3',
+    text(calcPanel().querySelector('.mx-calc-out')));
+  click(key('AC'));
+  type('8 MS'), click(key('C')), type('4 M+'), click(key('C')), click(key('MR'));
+  check('memory store and recall', text(calcPanel().querySelector('.mx-calc-out')) === '12',
+    text(calcPanel().querySelector('.mx-calc-out')));
+
   // ---- cross into the MCQ section -------------------------------------- //
   // The first section is locked until the student moves on; the runner asks
   // before the switch, and the MCQ section has to come up with four options.

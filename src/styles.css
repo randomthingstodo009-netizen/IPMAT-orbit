@@ -2753,14 +2753,17 @@ body.formulas-open { overflow: hidden; }
   }
 
   /* Top bar: three tidy rows instead of a vertical stack. */
+  /* Row 1: Back, section tabs, clock.  Row 2: the three tools a phone needs —
+     palette, calculator, exit — spread across the width so each is a full
+     thumb target instead of a 6mm chip. */
   .mock-dialog.exam-mode .mx-exam-top {
     display: grid !important;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto auto 1fr auto auto;
     grid-template-areas:
-      "back  tabs   timer"
-      "back  paltog timer";
-    gap: 0.35rem 0.5rem !important;
-    padding: 0.55rem 0.7rem !important;
+      "back tabs tabs  timer timer"
+      "paltog calc exit exit exit";
+    gap: 0.4rem 0.45rem !important;
+    padding: 0.5rem 0.6rem !important;
     align-items: center !important;
     position: sticky;
     top: 0;
@@ -2829,8 +2832,45 @@ body.formulas-open { overflow: hidden; }
   }
 
   .mock-dialog.exam-mode .mx-exam-exit-btn {
-    padding: 0.4rem 0.5rem !important;
+    grid-area: exit;
+    justify-self: end;
+    padding: 0.5rem 0.7rem !important;
+    font-size: 0.78rem !important;
+    border: 1px solid #cfd4da !important;
+    border-radius: 0.3rem !important;
+  }
+
+  /* The calculator button becomes a real target on a phone. */
+  .mock-dialog.exam-mode .mx-btn-calc {
+    grid-area: calc;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.7rem !important;
+    font-size: 0.78rem !important;
+    border: 1px solid #cfd4da !important;
+    border-radius: 0.3rem !important;
+    background: #f7f8fa !important;
+  }
+  .mock-dialog.exam-mode .mx-btn-calc.on {
+    background: #e8f0fe !important;
+    border-color: #8fb4ee !important;
+    color: #1a56c4 !important;
+  }
+  /* The clock row keeps its own line; the exit button has moved out of it. */
+  .mock-dialog.exam-mode .mx-timers { grid-area: timer; }
+
+  /* "Show Time Spent" on a phone: one line, no wrapping. */
+  .mx-status-strip {
+    padding: 0.4rem 0.7rem !important;
     font-size: 0.72rem !important;
+    gap: 0.5rem !important;
+  }
+  .mx-status-strip .mx-strip-right {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   /* Question bar: wrap the marks line instead of clipping it. */
@@ -2863,30 +2903,43 @@ body.formulas-open { overflow: hidden; }
     min-height: 3rem;
   }
 
-  /* Action bar pinned to the bottom, thumb-reachable. */
+  /* Action bar: two balanced columns, all four controls visible at once.
+     The previous version let the three left-hand buttons scroll sideways,
+     which hid "Mark for review" off the right edge on a narrow phone — the one
+     button an unsure student reaches for most. Nothing scrolls now. */
   .mock-dialog.exam-mode .mx-actions {
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap !important;
     gap: 0.4rem !important;
-    padding: 0.55rem 0.7rem !important;
-    padding-bottom: calc(0.55rem + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 0.5rem 0.6rem !important;
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)) !important;
     border-top: 1px solid #e2e8f0 !important;
+    background: #f7f8fa !important;
   }
 
   .mock-dialog.exam-mode .mx-act-left {
-    gap: 0.35rem !important;
-    flex: 1 1 auto;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.4rem !important;
+    flex: 1 1 100% !important;
     min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
+    overflow: visible !important;
   }
-  .mock-dialog.exam-mode .mx-act-left::-webkit-scrollbar { display: none; }
+
+  .mock-dialog.exam-mode .mx-act-right {
+    flex: 1 1 100% !important;
+  }
+  .mock-dialog.exam-mode .mx-act-right .solid-button {
+    width: 100%;
+  }
 
   .mock-dialog.exam-mode .mx-actions .secondary-button,
   .mock-dialog.exam-mode .mx-actions .solid-button {
-    flex: 0 0 auto !important;
-    font-size: 0.78rem !important;
-    padding: 0.6rem 0.7rem !important;
+    flex: 1 1 auto !important;
+    font-size: 0.8rem !important;
+    padding: 0.7rem 0.5rem !important;
+    min-height: 2.75rem;
     white-space: nowrap;
+    border-radius: 0.3rem !important;
   }
 
   /* ---- palette as a sheet ---------------------------------------------- */
@@ -2969,12 +3022,12 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-main{
   }
 html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-top{
     display: grid !important;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto auto 1fr auto auto;
     grid-template-areas:
-      "back  tabs   timer"
-      "back  paltog timer";
-    gap: 0.35rem 0.5rem !important;
-    padding: 0.55rem 0.7rem !important;
+      "back tabs tabs  timer timer"
+      "paltog calc exit exit exit";
+    gap: 0.4rem 0.45rem !important;
+    padding: 0.5rem 0.6rem !important;
     align-items: center !important;
     position: sticky;
     top: 0;
@@ -3030,8 +3083,40 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-btn-palette{
     white-space: nowrap;
   }
 html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-exit-btn{
-    padding: 0.4rem 0.5rem !important;
+    grid-area: exit;
+    justify-self: end;
+    padding: 0.5rem 0.7rem !important;
+    font-size: 0.78rem !important;
+    border: 1px solid #cfd4da !important;
+    border-radius: 0.3rem !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-btn-calc{
+    grid-area: calc;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.7rem !important;
+    font-size: 0.78rem !important;
+    border: 1px solid #cfd4da !important;
+    border-radius: 0.3rem !important;
+    background: #f7f8fa !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-btn-calc.on{
+    background: #e8f0fe !important;
+    border-color: #8fb4ee !important;
+    color: #1a56c4 !important;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-timers{ grid-area: timer; }
+html[data-viewmode="phone"] .mx-status-strip{
+    padding: 0.4rem 0.7rem !important;
     font-size: 0.72rem !important;
+    gap: 0.5rem !important;
+  }
+html[data-viewmode="phone"] .mx-status-strip .mx-strip-right{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-bar{
     flex-wrap: wrap;
@@ -3057,25 +3142,30 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-option{
     min-height: 3rem;
   }
 html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-actions{
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap !important;
     gap: 0.4rem !important;
-    padding: 0.55rem 0.7rem !important;
-    padding-bottom: calc(0.55rem + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 0.5rem 0.6rem !important;
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)) !important;
     border-top: 1px solid #e2e8f0 !important;
+    background: #f7f8fa !important;
   }
 html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-left{
-    gap: 0.35rem !important;
-    flex: 1 1 auto;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.4rem !important;
+    flex: 1 1 100% !important;
     min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
+    overflow: visible !important;
   }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-left::-webkit-scrollbar{ display: none; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-right{ flex: 1 1 100% !important; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-right .solid-button{ width: 100%; }
 html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-actions .secondary-button, html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-actions .solid-button{
-    flex: 0 0 auto !important;
-    font-size: 0.78rem !important;
-    padding: 0.6rem 0.7rem !important;
+    flex: 1 1 auto !important;
+    font-size: 0.8rem !important;
+    padding: 0.7rem 0.5rem !important;
+    min-height: 2.75rem;
     white-space: nowrap;
+    border-radius: 0.3rem !important;
   }
 html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-side{
     position: fixed !important;
@@ -4570,4 +4660,362 @@ dialog:has(> .tutor-panel) {
   font-size: 0.76rem;
   line-height: 1.65;
   color: #4d6b52;
+}
+
+/* ==========================================================================
+   Exam shell — the reference interface, reproduced
+   ==========================================================================
+
+   The interface the student meets at the centre is a TCS iON screen: a thin
+   white toolbar across the top, a row of coloured section tabs and a Submit
+   button, a strip of question shapes, a "Show Time Spent" line, then the
+   question. Three things are reproduced here because they change how the paper
+   feels rather than how it looks:
+
+     1. the toolbar reads as a toolbar, not a dark banner;
+     2. the question strip shows the shapes the real screen uses, so the
+        palette can be read at a glance rather than decoded from a legend;
+     3. the action bar sits at the foot of the paper, in the exam's order.
+
+   Everything below is scoped to .exam-mode, so the ordinary catalogue and the
+   results screens are untouched.
+   ========================================================================== */
+
+/* ---- top toolbar -------------------------------------------------------- */
+
+.mock-dialog.exam-mode .mx-exam-top {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border-bottom: 1px solid #d6d9de !important;
+  padding: 0.5rem 0.75rem !important;
+  gap: 0.5rem !important;
+}
+
+/* The exam's toolbar words are plain, dark and close together. */
+.mock-dialog.exam-mode .mx-exam-back-btn,
+.mock-dialog.exam-mode .mx-exam-exit-btn {
+  background: transparent !important;
+  border: 0 !important;
+  color: #374151 !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  padding: 0.4rem 0.45rem !important;
+  border-radius: 0.25rem !important;
+}
+.mock-dialog.exam-mode .mx-exam-back-btn:hover,
+.mock-dialog.exam-mode .mx-exam-exit-btn:hover {
+  background: #f1f3f5 !important;
+}
+
+/* Section tabs: the real screen puts a blue block on the active section and a
+   full-width Submit block on the right of the same row. */
+.mock-dialog.exam-mode .mx-section-tabs {
+  gap: 0 !important;
+  border: 1px solid #cfd4da;
+  border-radius: 0.125rem;
+  overflow: hidden;
+}
+.mock-dialog.exam-mode .mx-section-tab {
+  background: #f7f8fa !important;
+  border: 0 !important;
+  border-right: 1px solid #cfd4da !important;
+  border-radius: 0 !important;
+  color: #374151 !important;
+  font-weight: 600 !important;
+  font-size: 0.78rem !important;
+  padding: 0.5rem 0.9rem !important;
+  min-height: 2.25rem;
+}
+.mock-dialog.exam-mode .mx-section-tab:last-child { border-right: 0 !important; }
+.mock-dialog.exam-mode .mx-section-tab.active {
+  background: #1a73e8 !important;
+  color: #ffffff !important;
+}
+
+/* Calculator + fullscreen read as toolbar words on the real screen. */
+.mock-dialog.exam-mode .mx-btn-calc,
+.mock-dialog.exam-mode .mx-btn-fs {
+  background: transparent !important;
+  border: 0 !important;
+  color: #374151 !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  padding: 0.4rem 0.45rem !important;
+  border-radius: 0.25rem !important;
+  white-space: nowrap;
+}
+.mock-dialog.exam-mode .mx-btn-calc:hover,
+.mock-dialog.exam-mode .mx-btn-fs:hover { background: #f1f3f5 !important; }
+.mock-dialog.exam-mode .mx-btn-calc.on {
+  background: #e8f0fe !important;
+  color: #1a56c4 !important;
+  box-shadow: inset 0 0 0 1px #b9d0f7;
+}
+
+/* The clock: the real one is plain text, not a blue pill. */
+.mock-dialog.exam-mode .mx-timers { gap: 0.5rem !important; }
+.mock-dialog.exam-mode .mx-timer-label {
+  font-size: 0.78rem !important;
+  color: #374151 !important;
+  font-weight: 600 !important;
+}
+.mock-dialog.exam-mode .mx-timer {
+  background: transparent !important;
+  border: 0 !important;
+  color: #1f2937 !important;
+  font-size: 0.85rem !important;
+  padding: 0 !important;
+  font-weight: 700 !important;
+}
+.mock-dialog.exam-mode .mx-timer.urgent { color: #c62828 !important; }
+.mock-dialog.exam-mode .mx-total-timer {
+  font-size: 0.72rem !important;
+  color: #6b7280 !important;
+  font-weight: 600 !important;
+}
+
+/* ---- status strip: Show Time Spent / Time Left -------------------------- */
+
+.mx-status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e4e7eb;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.78rem;
+  color: #374151;
+  font-variant-numeric: tabular-nums;
+}
+.mx-spent-timer { font-weight: 600; }
+.mx-strip-right { color: #6b7280; font-weight: 600; }
+
+/* ---- question bar ------------------------------------------------------- */
+
+.mock-dialog.exam-mode .mx-question-bar {
+  background: #fbfbfc !important;
+  border-bottom: 1px solid #e4e7eb !important;
+  padding: 0.6rem 0.9rem !important;
+  gap: 0.25rem 0.75rem !important;
+}
+.mock-dialog.exam-mode .mx-question-bar strong { font-size: 0.88rem !important; }
+.mock-dialog.exam-mode .mx-question-bar span { font-size: 0.74rem !important; }
+
+/* ---- question text ------------------------------------------------------ */
+
+/* The reference uses a generous line height and a serif-free face; the exam
+   reads like a printed paper, not an app. */
+.mock-dialog.exam-mode .mx-prompt {
+  font-size: 1rem !important;
+  line-height: 1.85 !important;
+  color: #1f2937 !important;
+}
+
+/* ---- palette shapes ----------------------------------------------------- */
+
+/* Hexagons for the answered and current question, matching the strip in the
+   reference screenshots. A clip-path keeps the number centred and the shape
+   crisp at any size, and the border is drawn with a filter-free outline so it
+   survives the clip. */
+.mx-palette-item.answered,
+.mx-dot.answered {
+  background: #e8622a !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 2px #b8461a;
+}
+.mx-palette-item.current {
+  background: #e8622a !important;
+  color: #ffffff !important;
+  outline: 0 !important;
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 5px #8a3413;
+  transform: scale(1.14);
+  z-index: 2;
+}
+/* A answered-and-current cell keeps the tick. */
+.mx-palette-item.current::after { border-radius: 50%; }
+
+.mx-palette-item.marked,
+.mx-dot.marked {
+  background: #6b4fa8 !important;
+  border: 0 !important;
+  color: #ffffff !important;
+}
+.mx-palette-item.visited,
+.mx-dot.visited {
+  background: #e8622a !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  border-radius: 0 !important;
+}
+.mx-palette-item.not-visited,
+.mx-dot.not-visited {
+  background: #ffffff !important;
+  border: 1px solid #c3c8cf !important;
+  color: #374151 !important;
+  border-radius: 0.125rem !important;
+  clip-path: none;
+}
+
+/* The legend dot is a small version of the same shape. */
+.mx-dot {
+  border-radius: 0 !important;
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+}
+.mx-dot.not-visited { clip-path: none; }
+
+/* ---- on-screen calculator ----------------------------------------------- */
+
+.mx-calc-host { position: relative; height: 0; }
+
+.mx-calc {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 17.5rem;
+  z-index: 40;
+  display: none;
+  background: #eef0f3;
+  border: 1px solid #b9bfc7;
+  border-radius: 0.25rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.28);
+  padding: 0.4rem;
+  user-select: none;
+}
+.mx-calc.is-open { display: block; }
+
+.mx-calc-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.1rem 0.2rem 0.35rem;
+}
+.mx-calc-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #374151;
+  flex: 1 1 auto;
+}
+.mx-calc-lamp {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #9aa1ab;
+  border: 1px solid #c3c8cf;
+  border-radius: 0.15rem;
+  padding: 0 0.2rem;
+  line-height: 1.3;
+}
+.mx-calc-lamp.on { color: #ffffff; background: #1a73e8; border-color: #1a73e8; }
+.mx-calc-close {
+  background: transparent;
+  border: 0;
+  color: #4b5563;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.15rem;
+}
+.mx-calc-close:hover { background: #d8dce2; }
+
+.mx-calc-screen {
+  background: #ffffff;
+  border: 1px solid #b9bfc7;
+  border-radius: 0.15rem;
+  padding: 0.3rem 0.45rem;
+  margin-bottom: 0.35rem;
+  min-height: 2.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.mx-calc-memline {
+  font-size: 0.6rem;
+  color: #6b7280;
+  min-height: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.mx-calc-out {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  direction: ltr;
+}
+.mx-calc-out.is-error { color: #c62828; }
+
+.mx-calc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.22rem;
+}
+.mx-calc-key {
+  min-height: 1.85rem;
+  border: 1px solid #b9bfc7;
+  border-radius: 0.15rem;
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.1rem;
+  font-variant-numeric: tabular-nums;
+}
+.mx-calc-key:hover { background: #f3f6fb; border-color: #8ea6c8; }
+.mx-calc-key:active { background: #e3ebf8; }
+.mx-calc-key.mx-calc-mem,
+.mx-calc-key.mx-calc-clear {
+  background: #dfe3e8;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #374151;
+}
+.mx-calc-key.mx-calc-op {
+  background: #dce7f7;
+  color: #14396e;
+  font-weight: 700;
+}
+.mx-calc-key.mx-calc-op.pending {
+  background: #1a73e8;
+  border-color: #14549f;
+  color: #ffffff;
+}
+.mx-calc-key.mx-calc-eq {
+  background: #1a73e8;
+  border-color: #14549f;
+  color: #ffffff;
+  font-weight: 800;
+}
+.mx-calc-key.mx-calc-wide { grid-column: span 4; min-height: 2.1rem; }
+
+/* On a phone the calculator is a bottom sheet: a 17.5rem window would cover
+   half the question, and the exam window is draggable for exactly that
+   reason. */
+@media (max-width: 56.25rem) {
+  .mx-calc {
+    position: fixed;
+    right: 0.5rem;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    top: auto;
+    width: auto;
+    max-width: 22rem;
+    margin-left: auto;
+    z-index: 70;
+  }
+  .mx-calc-key { min-height: 2.4rem; font-size: 0.92rem; }
+  .mx-calc-key.mx-calc-mem,
+  .mx-calc-key.mx-calc-clear { font-size: 0.78rem; }
+  .mx-calc-out { font-size: 1.35rem; }
 }

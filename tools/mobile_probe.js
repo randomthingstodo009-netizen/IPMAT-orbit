@@ -157,6 +157,36 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok('the palette count updates', /1\/15/.test($('#mx-palette-toggle').textContent),
     $('#mx-palette-toggle').textContent);
 
+  // ---- 4b. the calculator is usable on a phone -------------------------
+  // The exam supplies a basic calculator in every section, and on a phone it
+  // docks to the bottom rather than floating as a fixed-width window over the
+  // question. These are the behaviour checks; the geometry is asserted by
+  // tools/mobile_layout_audit.py, which can evaluate the media queries.
+  const calcBtn = $('#mx-calc-toggle');
+  ok('calculator button is on the phone toolbar', !!calcBtn);
+  click(calcBtn);
+  await wait(30);
+  const calc = $('.mx-calc');
+  ok('the calculator opens on a phone', !!(calc && calc.classList.contains('is-open')));
+  const calcKeys = calc ? [...calc.querySelectorAll('.mx-calc-key')] : [];
+  ok('the calculator has the full exam key set', calcKeys.length === 29, String(calcKeys.length));
+  const tapCalc = (k) => {
+    const b = calcKeys.find((x) => x.dataset.key === k);
+    if (b) click(b);
+  };
+  ['7', '+', '8', '='].forEach(tapCalc);
+  ok('the calculator computes by tapping keys',
+    calc && calc.querySelector('.mx-calc-out').textContent === '15',
+    calc && calc.querySelector('.mx-calc-out').textContent);
+  tapCalc('AC');
+  ['2', '5', '0', '+', '1', '5', '%', '='].forEach(tapCalc);
+  ok('the percentage key works as the exam defines it',
+    calc && calc.querySelector('.mx-calc-out').textContent === '287.5',
+    calc && calc.querySelector('.mx-calc-out').textContent);
+  click($('.mx-calc-close'));
+  await wait(20);
+  ok('the calculator closes again', !$('.mx-calc').classList.contains('is-open'));
+
   // ---- 5. a pinned choice is remembered --------------------------------
   // storage.set() adds the "orbit." prefix itself, so seed the prefixed key.
   const w2 = newDom(412, 915, { 'orbit.viewmode': 'desktop' });
