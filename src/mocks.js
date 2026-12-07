@@ -1292,7 +1292,8 @@ window.initOrbitMocks = function (deps) {
           renderRunner(paper, main, side);
         };
         if (pat.locked) {
-          showSwitchWarning(s.label || s.short, doSwitch);
+          showSwitchWarning(s.label || s.short, doSwitch,
+            (paper.patternKey === 'rohtak' ? 'the official IPMAT Rohtak exam' : 'the official IPMAT Indore exam'));
         } else {
           doSwitch();
         }
@@ -1659,7 +1660,11 @@ window.initOrbitMocks = function (deps) {
       spentEl.textContent = 'Show Time Spent: ' + fmtTime(spent);
     }
   }
-  function showSwitchWarning(targetTitle, onConfirm) {
+  // The banner explains why a paper with a sectional lock is letting the
+  // student move anyway. It has to name the exam being sat: a Rohtak paper that
+  // quotes Indore's 40-minute blocks is telling its candidate about a rule that
+  // does not apply to them.
+  function showSwitchWarning(targetTitle, onConfirm, examName) {
     const overlay = h('div', 'mx-overlay');
     const box = h('div', 'mx-overlay-box');
     box.style.maxWidth = '30rem';
@@ -1681,7 +1686,8 @@ window.initOrbitMocks = function (deps) {
     head.append(icon, title);
 
     const banner = h('div', 'mx-unlock-banner');
-    banner.innerHTML = '<span class="mx-banner-icon">ℹ️</span> <span><strong>Section Switching Unlocked for Practice:</strong> In the official IPMAT Indore exam, section switching is locked to strict 40-minute sequential blocks. We have unlocked switching here so you can review, navigate, and test all sections freely.</span>';
+    const whom = examName || 'the official exam';
+    banner.innerHTML = '<span class="mx-banner-icon">ℹ️</span> <span><strong>Section Switching Unlocked for Practice:</strong> In ' + whom + ', section switching is locked to strict 40-minute sequential blocks. We have unlocked switching here so you can review, navigate, and test all sections freely.</span>';
 
     const p = h('p', '', `Do you want to switch to ${targetTitle}?`);
     p.style.fontSize = '0.9rem';

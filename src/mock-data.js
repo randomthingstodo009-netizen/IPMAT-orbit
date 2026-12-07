@@ -102,7 +102,7 @@ window.ORBIT_MOCK_DATA = {
       "correct": 4,
       "negative": 1,
       "negativeSA": 0,
-      "locked": true,
+      "locked": false,
       "sections": [
         {
           "key": "qa",
@@ -130,9 +130,9 @@ window.ORBIT_MOCK_DATA = {
         }
       ],
       "notes": [
-        "120 MCQs · 480 marks · 120 minutes. 40 questions and 40 minutes per section.",
-        "+4 correct, −1 wrong, 0 unattempted.",
-        "Dedicated mock for IIM Rohtak."
+        "120 MCQs · 480 marks · 120 minutes in one sitting.",
+        "+4 correct, −1 wrong in all three sections; 0 unattempted.",
+        "No sectional time limit: you may move between Quantitative Ability, Logical Reasoning and Verbal Ability whenever you like. The usual split is 40 minutes each, but it is not enforced."
       ],
       "routes": [
         "IIM Rohtak"
@@ -140,7 +140,8 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [
         "rohtak",
         "rohtak-faq"
-      ]
+      ],
+      "timeLimit": "One 120-minute window, no sectional lock. Move between sections at any point; 40 minutes each is the usual split, not a rule."
     },
     "jipmat": {
       "key": "jipmat",
