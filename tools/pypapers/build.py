@@ -25,11 +25,27 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = ROOT / "src" / "mock-data.js"
 PREFIX = "window.ORBIT_MOCK_DATA = "
 
-SECTIONS = [
+# IPMAT's two exams do not share a shape, so a paper states its own sections
+# and the default below is only Indore's. Rohtak runs three all-MCQ sections,
+# 40 questions and 40 minutes each, and a paper there has no short answers.
+INDORE_SECTIONS = [
     ("qa-sa", "QA (SA)", "Quantitative Ability — Short Answer", "sa", 15, 40),
     ("qa-mcq", "QA (MCQ)", "Quantitative Ability — MCQ", "mcq", 30, 40),
     ("varc", "VARC", "Verbal Ability & Reading Comprehension", "mixed", 45, 40),
 ]
+
+ROHTAK_SECTIONS = [
+    ("qa", "QA", "Quantitative Ability", "mcq", 40, 40),
+    ("lr", "LR", "Logical Reasoning", "mcq", 40, 40),
+    ("varc", "VARC", "Verbal Ability", "mcq", 40, 40),
+]
+
+SECTIONS = INDORE_SECTIONS
+
+
+def sections_for(spec):
+    """The section list a paper declares, or Indore's when it declares none."""
+    return spec.get("sections", SECTIONS)
 
 # Anything that would be rendered literally and read as markup by a student.
 BAD_MARKUP = re.compile(r"\^|_\{|\\\\[a-z]+\{")
@@ -85,7 +101,7 @@ def validate(paper_id, items, existing_ids, problems, spec):
     counts = {}
     for it in items:
         counts[it["section"]] = counts.get(it["section"], 0) + 1
-    for key, _s, _l, _q, want, _d in SECTIONS:
+    for key, _s, _l, _q, want, _d in sections_for(spec):
         want = spec.get("counts", {}).get(key, want)
         if counts.get(key, 0) != want:
             problems.append(f"{key}: {counts.get(key, 0)} items, expected {want}")
@@ -134,7 +150,7 @@ def build_record(spec, items):
     # questions in 90 minutes (45 + 45), where the later papers run 90 in 120.
     minutes = spec.get("durations", {})
     sections = []
-    for key, short, label, qtype, count, dur in SECTIONS:
+    for key, short, label, qtype, count, dur in sections_for(spec):
         ids = [i["id"] for i in items if i["section"] == key]
         count = spec.get("counts", {}).get(key, count)
         sections.append({
@@ -144,16 +160,16 @@ def build_record(spec, items):
     return {
         "id": spec["id"],
         "kind": "full",
-        "patternKey": "indore",
-        "exam": "IPMAT Indore — previous year",
+        "patternKey": spec.get("patternKey", "indore"),
+        "exam": spec.get("exam", "IPMAT Indore — previous year"),
         "title": spec["title"],
         "subtitle": spec["subtitle"],
         "durationMin": spec.get("durationMin", 120),
         "questionCount": sum(len(s["questionIds"]) for s in sections),
         "sections": sections,
         "notes": spec["notes"],
-        "routes": ["IIM Indore"],
-        "sourceIds": ["indore"],
+        "routes": spec.get("routes", ["IIM Indore"]),
+        "sourceIds": spec.get("sourceIds", ["indore"]),
         "difficulty": spec["difficulty"],
         "blueprint": spec.get("blueprint", {}),
     }
@@ -190,13 +206,20 @@ def main():
             existing_papers.discard(spec["id"])
 
         items = []
-        items += [to_item(r, "qa-sa", "sa") for r in mod.QA_SA]
-        items += [to_item(r, "qa-mcq", "mcq") for r in mod.QA_MCQ]
-        # A data-interpretation set follows the stand-alone MCQs and shares the
-        # same section; papers that have no set simply leave the list empty.
-        items += [to_item(r, "qa-mcq", "mcq") for r in getattr(mod, "QA_SET", [])]
-        items += [to_item(r, "varc", "mcq") for r in mod.VARC_MCQ]
-        items += [to_item(r, "varc", "pj") for r in mod.VARC_PJ]
+        if getattr(mod, "ITEMS", None):
+            # A paper that states its own sections supplies the items keyed by
+            # section, so nothing here assumes Indore's three.
+            for key, _short, _label, qtype, _count, _dur in sections_for(spec):
+                for raw in mod.ITEMS.get(key, []):
+                    items.append(to_item(raw, key, raw.get("qtype", qtype)))
+        else:
+            items += [to_item(r, "qa-sa", "sa") for r in mod.QA_SA]
+            items += [to_item(r, "qa-mcq", "mcq") for r in mod.QA_MCQ]
+            # A data-interpretation set follows the stand-alone MCQs and shares
+            # the same section; papers with no set leave the list empty.
+            items += [to_item(r, "qa-mcq", "mcq") for r in getattr(mod, "QA_SET", [])]
+            items += [to_item(r, "varc", "mcq") for r in mod.VARC_MCQ]
+            items += [to_item(r, "varc", "pj") for r in mod.VARC_PJ]
 
         before = len(problems)
         validate(spec["id"], items, existing_ids, problems, spec)
@@ -221,13 +244,37 @@ def main():
     # official paper. That is no longer true: the eight Indore papers are the
     # real thing. The sentence is rewritten here rather than by hand, so the
     # disclaimer a student reads always matches what the shelf holds.
-    payload["disclaimer"] = (
-        "IPMAT Indore previous year papers (2019 to 2026) are the actual papers, kept under "
-        "Previous Year Papers with their own sections, timings and marking. The other full papers "
-        "and the sectional papers are curated pattern practice written to each institute's "
-        "published blueprint, not official papers. Always confirm the latest notification before "
-        "exam day. The ten-question topic drills live under Practice."
-    )
+    # Built from what the shelf actually holds, so the sentence a student reads
+    # cannot drift from the papers beside it. IIM Rohtak stopped publishing its
+    # papers after 2020, which is why that set is two years and Indore's is eight.
+    py_years = {}
+    for p in payload["papers"]:
+        if "previous year" not in (p.get("exam") or ""):
+            continue
+        route = (p.get("routes") or ["?"])[0]
+        py_years.setdefault(route, []).append(p.get("title", ""))
+    indore = sorted(y for y in py_years.get("IIM Indore", []))
+    rohtak = sorted(y for y in py_years.get("IIM Rohtak", []))
+    parts = []
+    if indore:
+        parts.append(
+            "IPMAT Indore previous year papers (2019 to 2026) are the actual papers, kept "
+            "under Previous Year Papers with their own sections, timings and marking.")
+    if rohtak:
+        # Named from the papers actually on the shelf, so the sentence cannot
+        # promise a year that is not there.
+        years = ", ".join(sorted({t.rsplit(" ", 1)[-1] for t in rohtak}))
+        plural = "papers" if len(rohtak) > 1 else "paper"
+        parts.append(
+            f"The IPMAT Rohtak {plural} for {years} {'are' if len(rohtak) > 1 else 'is'} also "
+            "the actual thing; IIM Rohtak has not released its papers since 2020, so there are "
+            "no later Rohtak papers to offer and the newer Rohtak material here is pattern "
+            "practice, labelled as such.")
+    parts.append(
+        "The other full papers and the sectional papers are curated pattern practice written "
+        "to each institute's published blueprint, not official papers. Always confirm the "
+        "latest notification before exam day. The ten-question topic drills live under Practice.")
+    payload["disclaimer"] = " ".join(parts)
     payload["generated"] = "2026-11-07"
 
     out = PREFIX + json.dumps(payload, ensure_ascii=False, indent=2) + ";\n"
