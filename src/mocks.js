@@ -1411,19 +1411,26 @@ window.initOrbitMocks = function (deps) {
         draft.typed = v;
         input.value = v;
       };
+      // The exam prints Clear All and the backspace together on the top row
+      // and the digits in descending order below them, so the numbers a
+      // student reaches for most sit nearest the thumb.
       const keys = legacy
-        ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '/']
-        : ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clear', '0', 'back'];
+        ? ['clear', 'back', '7', '8', '9', '4', '5', '6', '1', '2', '3', '0', '.', '/']
+        : ['clear', 'back', '7', '8', '9', '4', '5', '6', '1', '2', '3', '0'];
       keys.forEach(k => {
-        const label = k === 'back' ? '⌫' : k === 'clear' ? 'C' : k;
-        const key = btn(label, 'mx-numpad-key' + (k === 'back' || k === 'clear' ? ' mx-numpad-fn' : ''), () => {
+        const label = k === 'back' ? '⌫' : k === 'clear' ? 'Clear All' : k;
+        const keyClass = 'mx-numpad-key'
+          + (k === 'back' || k === 'clear' ? ' mx-numpad-fn' : '')
+          + (k === 'clear' ? ' mx-numpad-clear' : '')
+          + (k === '0' && !legacy ? ' mx-numpad-zero' : '');
+        const key = btn(label, keyClass, () => {
           const cur = String(draft.typed ?? '');
           if (k === 'back') setValue(cur.slice(0, -1));
           else if (k === 'clear') setValue('');
           else if (cur.length < (pj ? pjLen : 12)) setValue(cur + k);
           input.focus();
         });
-        key.setAttribute('aria-label', k === 'back' ? 'Delete last digit' : k === 'clear' ? 'Clear' : k);
+        key.setAttribute('aria-label', k === 'back' ? 'Delete last digit' : k === 'clear' ? 'Clear all' : k);
         pad.append(key);
       });
       input.addEventListener('input', () => {
@@ -1473,12 +1480,18 @@ window.initOrbitMocks = function (deps) {
     const actions = h('div', 'mx-actions');
     const actLeft = h('div', 'mx-act-left');
     
-    // < Prev button
-    if (session.currentIndex > 0) {
-      actLeft.append(btn('‹ Prev', 'secondary-button', () => {
-        saveDraft(); session.currentIndex--; saveSession(); renderRunner(paper, main, side);
-      }));
+    // Previous is rendered on every question, disabled on the first. Hiding it
+    // used to make the two-column phone bar reflow, so the buttons moved under
+    // the student's thumb from one question to the next.
+    const prevBtn = btn('‹ Previous', 'secondary-button mx-btn-prev', () => {
+      saveDraft(); session.currentIndex--; saveSession(); renderRunner(paper, main, side);
+    });
+    if (session.currentIndex === 0) {
+      prevBtn.disabled = true;
+      prevBtn.setAttribute('aria-disabled', 'true');
+      prevBtn.title = 'This is the first question of the section';
     }
+    actLeft.append(prevBtn);
     actLeft.append(btn('Clear response', 'secondary-button', () => {
       draft = { choice: null, typed: '' };
       delete session.answers[item.id]; delete session.typed[item.id]; delete session.marked[item.id];

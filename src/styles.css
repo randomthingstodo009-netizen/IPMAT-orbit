@@ -5019,3 +5019,44 @@ dialog:has(> .tutor-panel) {
   .mx-calc-key.mx-calc-clear { font-size: 0.78rem; }
   .mx-calc-out { font-size: 1.35rem; }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Answer keypad and action bar, shaped like the centre's                     */
+/* -------------------------------------------------------------------------- */
+
+/* The exam puts Clear All and the backspace together on the top row, then the
+   digits in descending order. Clear All takes two of the three columns. */
+.mx-numpad {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.mx-numpad-key.mx-numpad-clear {
+  grid-column: span 2;
+  aspect-ratio: auto;
+  min-height: 2.9rem;
+  font-size: 0.95rem !important;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* The exam's zero fills its row rather than sitting in one column. */
+.mx-numpad-key.mx-numpad-zero {
+  grid-column: 1 / -1;
+}
+
+/* A disabled Previous still occupies its cell, so the bar never reflows, but
+   it must not look tappable. */
+.mx-btn-prev:disabled,
+.mx-btn-prev[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+  background: #f1f5f9 !important;
+  color: #94a3b8 !important;
+  border-color: #e2e8f0 !important;
+}
+
+.mx-btn-prev:disabled:hover,
+.mx-btn-prev[aria-disabled="true"]:hover {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}

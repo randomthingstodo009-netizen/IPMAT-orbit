@@ -147,6 +147,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok('number pad present on a phone', !!pad);
   const keys = $$('.mx-numpad-key');
   ok('pad has 12 tappable keys', keys.length === 12, String(keys.length));
+  ok('pad opens with Clear All, as the exam labels it',
+    keys[0].textContent === 'Clear All', keys[0].textContent);
   ['8', '7'].forEach((ch) => click(keys.find((k) => k.textContent === ch)));
   ok('pad enters the answer', $('#mx-sa-input').value === '87', $('#mx-sa-input').value);
   click(keys.find((k) => k.textContent === '⌫'));
