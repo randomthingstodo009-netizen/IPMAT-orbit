@@ -243,3 +243,60 @@ def check_stated_key(paper):
             bad.append(f"{q['id']}: explanation answers {options[hits[0]]!r}, "
                        f"key is {options[q['answer']]!r}")
     return bad
+
+
+# ---------------------------------------------------------------- shelf rules
+# Two rules about the practice shelf that a retirement can break without any
+# paper-level check noticing. Both were broken by a real retirement, so they
+# are checked here rather than left to review.
+
+DRILL_SIZE = 10
+
+
+def check_shelf(payload):
+    """Rules over the practice shelf as a whole.
+
+    A set may share questions with another set - the shelf has always done
+    that, because a drill and a topic set cover the same topic - but it may
+    never point at a question that is not in the bank, and a drill may never
+    advertise more questions, or more minutes, than it holds.
+    """
+    bad = []
+    bank = payload["bank"]
+    seen_ids = set()
+    for entry in payload["practice"]:
+        for group in entry.get("groups", []):
+            for item in group.get("items", []):
+                if item["id"] in seen_ids:
+                    bad.append(f"{item['id']}: appears twice on the shelf")
+                seen_ids.add(item["id"])
+                held = 0
+                for sec in item["sections"]:
+                    ids = sec.get("questionIds") or []
+                    held += len(ids)
+                    dangling = [q for q in ids if q not in bank]
+                    if dangling:
+                        bad.append(f"{item['id']}: {len(dangling)} question(s) not in the bank, "
+                                   f"first {dangling[0]}")
+                    if sec.get("count") != len(ids):
+                        bad.append(f"{item['id']}: section '{sec.get('key')}' says "
+                                   f"{sec.get('count')} questions, holds {len(ids)}")
+                if item.get("questionCount") != held:
+                    bad.append(f"{item['id']}: card says {item.get('questionCount')} questions, "
+                               f"holds {held}")
+                if item["id"].startswith("drill-") and held != DRILL_SIZE:
+                    bad.append(f"{item['id']}: drill holds {held} questions, a drill is "
+                               f"{DRILL_SIZE}")
+                if item["id"].startswith("drill-") and item.get("durationMin", 0) and held \
+                        and item["durationMin"] / held > 2.5:
+                    bad.append(f"{item['id']}: {item['durationMin']} minutes for {held} "
+                               f"questions budgets more than 2.5 minutes each")
+    return bad
+
+
+def check_shelf_or_exit(payload, path=None):
+    """Run the shelf rules and refuse to write the bank if any fails."""
+    problems = check_shelf(payload)
+    if problems:
+        raise SystemExit("\n".join(problems))
+    return write_bank(payload, path)
