@@ -34,6 +34,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from fl_indore import rebuild  # noqa: E402
+
 DATA_PATH = ROOT / "src" / "mock-data.js"
 PREFIX = "window.ORBIT_MOCK_DATA = "
 
@@ -105,6 +109,19 @@ def main(argv):
         payload["papers"].remove(old[pid])
     for qid in doomed:
         payload["bank"].pop(qid, None)
+
+    # Deleting a paper deletes its questions, and any practice set built from
+    # them is left pointing at nothing. That has happened once: three drills
+    # silently shrank to four, four and eight questions while still claiming
+    # fifteen minutes each. The shelf is checked here, before anything is
+    # written, so a retirement cannot ship that state again.
+    shelf = rebuild.check_shelf(payload)
+    if shelf:
+        print(f"{len(shelf)} practice-shelf problem(s) caused by this retirement:")
+        for problem in shelf[:20]:
+            print("  -", problem)
+        print("\nre-run tools/fl_indore/repair_practice_gaps.py, then retire again")
+        return 1
 
     out = PREFIX + json.dumps(payload, ensure_ascii=False, indent=2) + ";\n"
     print(f"papers {before_papers} -> {len(payload['papers'])}, "

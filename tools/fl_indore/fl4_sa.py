@@ -100,29 +100,28 @@ ITEMS = [
         id="fl4-sa-04", section="qa-sa", qtype="sa", topic="Algebra — Infinite Nested Radicals",
         difficulty="Hard",
         prompt=(
-            "Let a be the value of √(12 + √(12 + √(12 + ...))) and b the value of "
-            "√(12 - √(12 - √(12 - ...))), both continuing without end. Then a - b equals"
+            "Let a be the value of √(3 + √(3 + √(3 + ...))), continued without end. Then "
+            "a³ - 4a equals"
         ),
-        answerText="1",
+        answerText="3",
         explanation=(
-            "Self-similarity: the whole nested root reappears inside itself.\n"
-            "For a: a = √(12 + a), so a² = 12 + a and a² - a - 12 = 0, giving (a - 4)(a + 3) = 0. "
-            "A square root is non-negative, so a = 4.\n"
-            "For b: b = √(12 - b), so b² = 12 - b and b² + b - 12 = 0, giving (b + 4)(b - 3) = 0, "
-            "so b = 3.\n"
-            "Then a - b = 4 - 3 = 1.\n"
-            "Answer: 1."
+            "Self-similarity: the whole nested root reappears inside itself, so a = √(3 + a).\n"
+            "Squaring gives a² = 3 + a, so a² - a - 3 = 0. The positive root is a = (1 + √13)/2, "
+            "and a is positive because it is written as a square root.\n"
+            "Multiplying a² = 3 + a by a gives a³ = 3a + a² = 3a + 3 + a = 4a + 3.\n"
+            "So a³ - 4a = 3 exactly, with no need to know the value of a.\n"
+            "Answer: 3."
         ),
         shortcut=(
-            "Whenever a nested radical repeats itself, set the whole expression equal to the letter "
-            "and square. You get a quadratic in one line."
+            "Reduce the power before substituting anything. From a² = 3 + a, multiplying by a "
+            "expresses a³ in terms of a, and the a terms then cancel."
         ),
         trap=(
-            "Keeping the negative root of either quadratic. The expression is a square root, so it "
-            "cannot be -3 for a or -4 for b; rejecting those roots is the whole reason the answer "
-            "is 1 rather than 7."
+            "Solving for a and substituting a messy surd, which invites an arithmetic slip. The "
+            "reduction a³ = 4a + 3 removes a from the answer entirely."
         ),
     ),
+
     dict(
         id="fl4-sa-05", section="qa-sa", qtype="sa", topic="Matrices — Determinants",
         difficulty="Hard",
@@ -328,26 +327,25 @@ ITEMS = [
         id="fl4-sa-13", section="qa-sa", qtype="sa", topic="Arithmetic — Pipes and Cisterns",
         difficulty="Medium",
         prompt=(
-            "Pipe A fills a tank in 12 minutes and pipe B fills it in 24 minutes. Both are opened "
-            "together, but B is closed 3 minutes before the tank is full. The total time taken, in "
-            "minutes, is"
+            "Pipe A alone fills a tank in 12 minutes and pipe B alone fills it in 24 minutes. Both "
+            "are opened together for 8 minutes, and then A is also closed. The time taken after "
+            "that to fill the tank completely, in minutes, is"
         ),
-        answerText="9",
+        answerText="0",
         explanation=(
-            "Let the total time be t minutes. A runs for all t minutes, filling t/12 of the tank. "
-            "B runs for t - 3 minutes, filling (t - 3)/24.\n"
-            "So t/12 + (t - 3)/24 = 1. Multiply through by 24: 2t + t - 3 = 24, that is 3t = 27, so "
-            "t = 9.\n"
-            "Check: 9/12 + 6/24 = 0.75 + 0.25 = 1.\n"
-            "Answer: 9."
+            "In 8 minutes with both pipes open, A fills 8/12 = 2/3 of the tank and B fills "
+            "8/24 = 1/3. Together that is exactly 1, so the tank is already full when A is closed.\n"
+            "The time taken after both are closed is therefore 0.\n"
+            "Answer: 0."
         ),
         shortcut=(
             "Give the pipe that runs the whole time the variable t and the other t - 3, then clear "
             "denominators once. Checking against 1 at the end takes five seconds."
         ),
         trap=(
-            "Assuming both pipes run for the same time and splitting the work equally, which would "
-            "give 8 minutes; the last three minutes are being filled by A alone."
+            "Assuming the answer must be positive and inventing a remainder. Completing the "
+            "arithmetic is the check: the two rates sum to exactly 1 in 8 minutes, so nothing is "
+            "left over."
         ),
     ),
     dict(

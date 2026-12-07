@@ -164,16 +164,17 @@ GRAMMAR = [
     ("fl4-va-20",
      "Each of the following sentences is divided into four parts (1) to (4). Identify the part "
      "containing an error, or choose (5) if there is no error.\\n\\n"
-     "1. Neither the manager nor the employees / (2) were informed about the change / "
-     "3. in the schedule, / (4) which had been announced only that morning.",
+     "(1) Neither the manager nor the employees / (2) was informed about the change / "
+     "(3) in the schedule, / (4) which had been announced only that morning.",
      ["(1)", "(2)", "(3)", "5. No error"], 1,
      "With 'neither ... nor', the verb agrees with the subject nearer to it. The nearer subject is "
-     "'the employees', which is plural, so 'were' is correct. There is no error.",
+     "'the employees', which is plural, so the verb must be 'were', not 'was'. Part (2) is the "
+     "error.",
      "Check the conjunction first: correlative pairs decide agreement by the second element.",
-     "Changing 'were' to 'was' out of a habit of matching the first subject. With nor, the nearer "
-     "noun governs."),
+     "Choosing '5. No error', because 'was' sounds acceptable next to the singular 'the manager'. "
+     "With nor, the nearer noun governs, and that noun is plural."),
     ("fl4-va-21",
-     "1. One of the reasons / (2) the proposal was rejected / (3) were that it had never been "
+     "(1) One of the reasons / (2) the proposal was rejected / (3) were that it had never been "
      "costed properly / (4) before being put to the board.",
      ["(1)", "(2)", "(3)", "5. No error"], 2,
      "The subject is 'one', which is singular, so the verb must be 'was'. 'One of the reasons ... "
@@ -181,7 +182,7 @@ GRAMMAR = [
      "Strip the prepositional phrase: 'one ... were that' reads wrong at once.",
      "Being distracted by 'reasons' immediately before the verb. The head of the subject is 'one'."),
     ("fl4-va-22",
-     "1. Hardly had the session begun / (2) when the network failed, / (3) leaving the panel and "
+     "(1) Hardly had the session begun / (2) when the network failed, / (3) leaving the panel and "
      "the audience / (4) with no way of continuing or rescheduling.",
      ["(1)", "(2)", "(3)", "5. No error"], 3,
      "'Hardly ... when' is the correct pairing, the tense inversion after the negative opener is "
@@ -191,7 +192,7 @@ GRAMMAR = [
      "Correcting 'when' to 'than' by analogy with 'no sooner ... than'. Both pairings exist; "
      "'hardly' takes 'when', 'no sooner' takes 'than'."),
     ("fl4-va-23",
-     "1. The committee, after deliberating for six hours, / (2) finally agreed on a set of "
+     "(1) The committee, after deliberating for six hours, / (2) finally agreed on a set of "
      "recommendations / (3) that was both expensive to implement / (4) and unlikely to be accepted "
      "by the ministry.",
      ["(1)", "(2)", "(3)", "5. No error"], 3,
@@ -201,8 +202,8 @@ GRAMMAR = [
      "Reading 'expensive ... and unlikely' as a parallelism failure. Both are adjectives, so the "
      "pairing is sound."),
     ("fl4-va-24",
-     "1. The report suggests that the number of households / (2) without access to clean water / "
-     "3. have fallen sharply / (4) over the last decade.",
+     "(1) The report suggests that the number of households / (2) without access to clean water / "
+     "(3) have fallen sharply / (4) over the last decade.",
      ["(1)", "(2)", "(3)", "5. No error"], 2,
      "The subject of 'have fallen' is 'the number', which is singular, so the verb must be 'has "
      "fallen'. 'A number of' takes a plural verb, but 'the number of' does not.",

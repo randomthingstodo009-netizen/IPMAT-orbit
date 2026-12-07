@@ -13,6 +13,9 @@ import json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+
+# What a drill is sized to, as the shelf has always described it.
+DRILL_SIZE = 10
 DATA = ROOT / "src" / "mock-data.js"
 PREFIX = "window.ORBIT_MOCK_DATA = "
 
@@ -53,16 +56,16 @@ def main():
     bank = data["bank"]
 
     in_papers = set()
-    in_sets = set()
     for paper in data["papers"]:
         for sec in paper["sections"]:
             in_papers.update(sec["questionIds"])
-    for entry in data["practice"]:
-        for group in entry.get("groups", []):
-            for item in group.get("items", []):
-                for sec in item["sections"]:
-                    in_sets.update(sec.get("questionIds") or [])
-    spent = in_papers | in_sets
+
+    # A question may sit in more than one practice set: the shelf already
+    # recycled 30 questions between sets before this repair, and a drill and a
+    # topic set covering the same topic are meant to overlap. Only questions
+    # that a paper uses are off limits, since a drill must not leak a question
+    # a student will later meet in an exam-standard paper.
+    spent = set(in_papers)
 
     removed = 0
     for entry in data["practice"]:
@@ -120,6 +123,35 @@ def main():
     # heading with no cards under it.
     for entry in data["practice"]:
         entry["groups"] = [g for g in entry.get("groups", []) if g.get("items")]
+
+    # A drill is sized to ten questions and its card budgets time for ten, so a
+    # drill left short by a retirement is topped back up from its own topic.
+    topped = 0
+    for entry in data["practice"]:
+        for group in entry.get("groups", []):
+            for item in group.get("items", []):
+                if not item["id"].startswith("drill-"):
+                    continue
+                match = REPAIRS.get(item["id"])
+                sec = item["sections"][0]
+                ids = list(sec.get("questionIds") or [])
+                while item.get("questionCount", len(ids)) > len(ids) or len(ids) < DRILL_SIZE:
+                    pick = next((k for k in bank
+                                 if k not in spent and k not in ids
+                                 and match(bank[k].get("topic", ""))
+                                 and bank[k]["qtype"] == "mcq"), None)
+                    if pick is None:
+                        print(f"  !! {item['id']}: only {len(ids)} questions available, "
+                              f"a drill is {DRILL_SIZE}")
+                        break
+                    ids.append(pick)
+                    spent.add(pick)
+                    topped += 1
+                sec["questionIds"] = ids
+                sec["count"] = len(ids)
+                item["questionCount"] = len(ids)
+
+    print(f"topped up {topped} drill questions")
     print(f"withdrew {removed} sets, replaced {changed} references, dropped {len(dropped)}")
     if dry:
         return 0
