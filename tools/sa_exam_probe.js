@@ -143,9 +143,17 @@ setTimeout(() => {
     click($$('.mx-numpad-key').find(k => k.textContent === expected.slice(-1)));
     ok('retyped digit restored', input.value === expected, input.value);
 
-    // Clear.
-    click($$('.mx-numpad-key').find(k => k.textContent === 'C'));
+    // Clear. The exam labels this key "Clear All", and it sits on the top row
+    // beside the backspace rather than at the foot of the pad.
+    click($$('.mx-numpad-key').find(k => k.textContent === 'Clear All'));
     ok('clear empties the field', input.value === '', input.value);
+
+    // The pad is laid out the way the centre lays it out: Clear All and the
+    // backspace on the top row, the digits descending below them.
+    ok('the pad opens with Clear All and backspace',
+      keys[0] === 'Clear All' && keys[1] === '⌫', keys.slice(0, 2).join(' '));
+    ok('the digits run 7-8-9 down to 1-2-3 with 0 last',
+      keys.slice(2).join('') === '7894561230', keys.slice(2).join(''));
 
     // Letters must never get in.
     input.value = '12a3';

@@ -62,7 +62,8 @@ Do not build it as the hardest part of the paper.
 | Vocabulary & idiom | 7 | In context, near-miss sets (gregarious / garrulous / egregious) |
 | Error correction | 5 | (a)–(d) plus (e) No error; "no error" genuinely correct ~2 in 5 |
 | Paragraph completion | 4 | The sentence after the blank decides it |
-| Multi-blank | 6 | Two blanks linked by a colon or "far from X, Y" — check relation before fit |
+| Sentence completion | 6 | Prints as "Sentence completion", two or three blanks linked by a colon or "far from X, Y" — check the relation before the fit. The real 2019–2026 papers label every
+  blanked sentence this way; there is no "multi-blank" topic in the source papers. |
 | Conversation analysis | 6 | One exchange, six questions on concessions and assumptions |
 | Para jumbles | 5 | Typed as a 5-digit string; locate the sentence that must be last |
 

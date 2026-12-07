@@ -2,7 +2,7 @@
 
 Block structure copied from the 2026 paper: two passages of six questions,
 vocabulary and idiom seven, error correction five, paragraph completion four,
-multi-blank completion six, a conversation-analysis set of six on one shared
+sentence-completion six, a conversation-analysis set of six on one shared
 exchange, and five typed paragraph jumbles last.
 
 Passages are new arguments on topics the exam has not used: the economics of
@@ -17,20 +17,20 @@ P1 = (
     "so its total cost over twenty years is higher; the expensive kettle is bought once and "
     "forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays "
     "invisible. The reason is that replacement is an event and durability is an absence. Nobody "
-    "notices the kettle that did not break.\\n\\n"
+    "notices the kettle that did not break.\n\n"
     "The consequence is a systematic bias in how consumers and firms judge value. A product that "
     "fails dramatically and is replaced generates a story, a warranty claim, and a purchase "
     "decision. A product that simply keeps working generates nothing, and because nothing is what "
     "it generates, it is priced by comparison with products that fail. This penalises exactly the "
     "manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer "
     "units over the same period while bearing the higher cost of better materials, and the market "
-    "rewards the rival.\\n\\n"
+    "rewards the rival.\n\n"
     "The usual remedy proposed is regulation: mandate a minimum lifespan, or require that "
     "repairability be disclosed. Both have merit, and both miss something. A disclosure rule is "
     "only as good as the reader's ability to act on it, and a consumer standing in a shop, "
     "deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon "
     "against a price difference payable today. The informational fix assumes a decision-maker who "
-    "is already thinking in the timescale the problem lives in.\\n\\n"
+    "is already thinking in the timescale the problem lives in.\n\n"
     "There is a harder answer, and it is uncomfortable because it does not blame anyone in "
     "particular. The bias exists because replacement and durability are experienced on different "
     "clocks, and no amount of labelling changes which clock a person is standing in front of. What "
@@ -45,19 +45,19 @@ P2 = (
     "what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 "
     "per cent of the day, nor that 30 per cent of the region will be wet. It means that on days "
     "with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a "
-    "claim about a class of days, and the user is standing inside one member of the class.\\n\\n"
+    "claim about a class of days, and the user is standing inside one member of the class.\n\n"
     "This is not a failure of public understanding so much as a mismatch of grammars. The forecaster "
     "speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon "
     "and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user "
     "substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per "
     "cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly "
-    "right and the outcome simply fell in the other 70 per cent.\\n\\n"
+    "right and the outcome simply fell in the other 70 per cent.\n\n"
     "The same structure appears wherever experts communicate uncertainty to people who must act "
     "once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the "
     "patient is a sample of one and will either respond or not. A bank quoting a default "
     "probability is describing a portfolio; the borrower is a single loan. In each case, the "
     "expert's statement is true and the listener's experience is not a test of it, and in each case "
-    "the listener will treat it as one.\\n\\n"
+    "the listener will treat it as one.\n\n"
     "What follows is not that experts should stop quantifying. It is that the number is doing less "
     "work than its precision suggests. A probability is a compressed summary of a population, and "
     "the compression is invisible precisely where it matters most: at the level of the single case. "
@@ -69,8 +69,8 @@ P2 = (
 # ---- vocabulary items --------------------------------------------------
 VOCAB = [
     ("fl4-va-13", "Lucid",
-     "In the sentence: 'Her explanation of the ruling was lucid, and even the reporters who had "
-     "covered the case for years found they had misunderstood it.'",
+     "In the sentence 'Her explanation of the ruling was lucid, and even the reporters who had "
+     "covered the case for years found they had misunderstood it', the word lucid most nearly means",
      ["clear and easy to follow", "brief to the point of being dismissive",
       "legally accurate but emotionally cold", "openly partisan"],
      0,
@@ -81,10 +81,10 @@ VOCAB = [
      "see through.",
      "Confusing lucid with laconic, which means using very few words. Brevity is not clarity, and "
      "the sentence is praising comprehensibility, not economy.",
-     "Vocabulary"),
+     "Vocabulary in Context"),
     ("fl4-va-14", "Capricious",
-     "In the sentence: 'The committee's capricious rulings left even its own members unable to "
-     "predict what the following month would bring.'",
+     "In the sentence 'The committee's capricious rulings left even its own members unable to "
+     "predict what the following month would bring', the word capricious most nearly means",
      ["given to sudden changes without apparent reason", "excessively severe in punishment",
       "deliberately secretive about its methods", "consistent but slow to act"],
      0,
@@ -93,10 +93,11 @@ VOCAB = [
      "Think of the caprice of weather: arbitrary change, not severity.",
      "Choosing 'excessively severe', which is draconian. Capriciousness is about unpredictability, "
      "and a severe rule applied consistently is not capricious at all.",
-     "Vocabulary"),
+     "Vocabulary in Context"),
     ("fl4-va-15", "Enervate",
-     "In the sentence: 'The heat and the endless procedural delays enervated the whole team, so "
-     "that by the fourth week nobody could summon the energy to object.'",
+     "In the sentence 'The heat and the endless procedural delays enervated the whole team, so "
+     "that by the fourth week nobody could summon the energy to object', the word enervated most "
+     "nearly means",
      ["drained of energy", "irritated into open complaint", "filled with nervous anticipation",
       "united in common purpose"],
      0,
@@ -106,10 +107,11 @@ VOCAB = [
      "weaken.",
      "Reading it as energise with the en- prefix, which reverses the meaning entirely. The sentence "
      "is about exhaustion, not stimulation.",
-     "Vocabulary"),
+     "Vocabulary in Context"),
     ("fl4-va-16", "Pragmatic",
-     "In the sentence: 'Her approach to the negotiations was pragmatic: she gave up the demand for "
-     "a public apology in exchange for the clause that actually protected her clients.'",
+     "In the sentence 'Her approach to the negotiations was pragmatic: she gave up the demand for "
+     "a public apology in exchange for the clause that actually protected her clients', the word "
+     "pragmatic most nearly means",
      ["concerned with practical results rather than principle", "unwilling to compromise on any "
       "point", "guided by legal precedent", "motivated by personal ambition"],
      0,
@@ -118,10 +120,10 @@ VOCAB = [
      "A pragmatist asks what works; a dogmatist asks what is correct.",
      "Choosing 'unwilling to compromise', which is the exact opposite: the sentence describes "
      "someone who compromised precisely because it worked.",
-     "Vocabulary"),
+     "Vocabulary in Context"),
     ("fl4-va-17", "Idiom: 'to bite the bullet'",
-     "In the sentence: 'The board had delayed the factory closure for two years, but in the end it "
-     "bit the bullet and announced the decision.'",
+     "In the sentence 'The board had delayed the factory closure for two years, but in the end it "
+     "bit the bullet and announced the decision', the phrase bite the bullet most nearly means",
      ["to endure an unpleasant necessity that has been deferred", "to act rashly without planning",
       "to make a decision in anger", "to avoid a decision indefinitely"],
      0,
@@ -130,10 +132,10 @@ VOCAB = [
      "The idiom carries the sense of a cost already unavoidable; the delay is what preceded it.",
      "Reading it as a synonym for acting rashly. The board acted late, not hastily, and the idiom "
      "names the acceptance of a cost rather than the speed of the decision.",
-     "Vocabulary"),
+     "Idioms"),
     ("fl4-va-18", "Idiom: 'to pull strings'",
-     "In the sentence: 'It was not the strongest application that won, he said; someone had pulled "
-     "strings on the candidate's behalf.'",
+     "In the sentence 'It was not the strongest application that won, he said; someone had pulled "
+     "strings on the candidate's behalf', the phrase pull strings most nearly means",
      ["to use private influence to obtain an advantage", "to withdraw from an agreement at the "
       "last moment", "to work unusually hard on someone else's behalf", "to expose a hidden "
       "conflict of interest"],
@@ -143,10 +145,11 @@ VOCAB = [
      "Strings implies a puppeteer: someone is moving a decision from behind the scenes.",
      "Choosing 'to work unusually hard', which turns an act of influence into an act of effort. The "
      "idiom is about leverage, not labour.",
-     "Vocabulary"),
+     "Idioms"),
     ("fl4-va-19", "Word usage: economic or economical",
-     "Choose the option that uses the correct word in both blanks. 'The reform was justified on "
-     "____ grounds, but the cars it encouraged were not ____ to run.'",
+     "The reform was justified on ____ grounds, but the cars it encouraged were not ____ to "
+     "run: the policy makers were thinking about the national accounts, while the buyers were "
+     "thinking about their monthly outgoings.",
      ["economic; economical", "economical; economic", "economic; economic",
       "economical; economical"],
      0,
@@ -156,14 +159,14 @@ VOCAB = [
      "economy', you want economic.",
      "Filling both blanks with the same word. The two adjectives look interchangeable and are not: "
      "one describes a subject matter, the other a saving.",
-     "Vocabulary"),
+     "Word Usage"),
 ]
 
 # ---- error correction ---------------------------------------------------
 GRAMMAR = [
     ("fl4-va-20",
      "Each of the following sentences is divided into four parts (1) to (4). Identify the part "
-     "containing an error, or choose (5) if there is no error.\\n\\n"
+     "containing an error, or choose (5) if there is no error.\n\n"
      "(1) Neither the manager nor the employees / (2) was informed about the change / "
      "(3) in the schedule, / (4) which had been announced only that morning.",
      ["(1)", "(2)", "(3)", "5. No error"], 1,
@@ -297,7 +300,7 @@ MULTIBLANK = [
      "The colon is a definition marker: everything after it describes the two words before it.",
      "Choosing blunt and durable, which are internally consistent but contradict 'graceful' and "
      "'committed to nothing'.",
-     "Multi-Blank"),
+     "Vocabulary in Context"),
     ("fl4-va-30",
      "Far from being ____, the new evidence was so ____ that the original theory had to be "
      "abandoned within a year.",
@@ -308,41 +311,48 @@ MULTIBLANK = [
      "The 'far from X, so Y' frame forces the two words to oppose each other in force.",
      "Choosing contested and ambiguous, which are both weak and leave nothing to force the "
      "abandonment.",
-     "Multi-Blank"),
+     "Vocabulary in Context"),
     ("fl4-va-31",
      "Her memoir is ____ rather than ____: it records what happened without ever attempting to "
-     "explain why it mattered.",
-     [("descriptive", "interpretive"), ("candid", "evasive"), ("lyrical", "prosaic"),
-      ("exhaustive", "selective")], 0,
-     "'Records what happened without explaining why it mattered' is description without "
-     "interpretation, so the two words must name that contrast.",
-     "The 'rather than' frame plus the colon definition pins both words at once.",
-     "Choosing candid and evasive. Candour is about honesty, and the sentence is about the absence "
-     "of explanation, not the presence of truth.",
-     "Multi-Blank"),
+     "explain why it mattered, and the reader is left to supply the ____ judgements the book "
+     "itself refuses to make.",
+     [("descriptive", "interpretive", "evaluative"), ("candid", "evasive", "moral"),
+      ("lyrical", "prosaic", "historical"), ("faithful", "inventive", "aesthetic")], 0,
+     "'Rather than' sets the first two words in opposition, and the colon explains the contrast: "
+     "it records what happened and does not explain why it mattered. So descriptive, not "
+     "interpretive, and the judgements it refuses to make are the evaluative ones.\n"
+     "The book is neither evasive nor prosaic: it tells everything and explains nothing.",
+     "Split the pair: the first word is what the first clause says the book does, the second is "
+     "what the clause says it declines to do.",
+     "Choosing candid and evasive, which asks the book to be candid and evasive at once rather "
+     "than candid and unexplanatory.",
+     "Vocabulary in Context"),
     ("fl4-va-32",
      "The committee's report was ____ in tone and ____ in substance, a combination that satisfied "
      "nobody: it offended the ministry without proposing anything it could act on.",
      [("conciliatory", "vacuous"), ("hostile", "radical"), ("neutral", "detailed"),
       ("apologetic", "decisive")], 0,
-     "'Satisfied nobody' plus offending the ministry without proposing anything actionable: the "
-     "tone was soothing, the content empty.",
+     "'Satisfied nobody' plus offending the ministry while proposing nothing actionable: the tone "
+     "was soothing and the content empty.",
      "The colon after the two blanks supplies the test: the words must explain both halves of the "
      "complaint.",
-     "Choosing neutral and detailed, which describes a good report rather than the one the sentence "
-     "complains about.",
-     "Multi-Blank"),
+     "Choosing neutral and detailed, which describes a good report rather than the one the "
+     "sentence complains about.",
+     "Vocabulary in Context"),
     ("fl4-va-33",
      "What looks like ____ in a young writer is often only ____: the willingness to imitate is "
-     "frequently mistaken for the confidence to originate.",
-     [("originality", "mimicry"), ("talent", "industry"), ("ambition", "caution"),
-      ("discipline", "talent")], 0,
-     "The second half says imitation is mistaken for confidence to originate, so the first blank is "
-     "the appearance (originality) and the second is the reality (mimicry).",
-     "'What looks like X is often only Y' sets appearance against reality.",
-     "Choosing talent and industry, which is a real contrast but not the one the sentence's second "
-     "half describes.",
-     "Multi-Blank"),
+     "frequently mistaken for the ____ to originate.",
+     [("originality", "mimicry", "confidence"), ("talent", "industry", "desire"),
+      ("ambition", "caution", "courage"), ("discipline", "mimicry", "patience")], 0,
+     "The colon restates the contrast: imitating is mistaken for originating. So the quality on "
+     "show is taken to be originality, it is really mimicry, and what the imitator lacks is the "
+     "confidence to originate.\nTalent and industry are not opposites, and caution is not what "
+     "imitation is mistaken for.",
+     "Read the third blank as the quality the writer would need but does not have; that names "
+     "what the imitation is standing in for.",
+     "Choosing ambition, caution and courage, where caution is not a virtue that imitation could "
+     "plausibly be mistaken for.",
+     "Vocabulary in Context"),
     ("fl4-va-34",
      "The policy was ____ in design but ____ in execution, and the gap between the two is where "
      "most of its failures are to be found.",
@@ -352,22 +362,22 @@ MULTIBLANK = [
      "delivery was poor: elegant and clumsy.",
      "The final clause tells you which word must be positive and which negative.",
      "Choosing simple and efficient, which describes a success and leaves no gap for the failures.",
-     "Multi-Blank"),
+     "Vocabulary in Context"),
 ]
 
 # ---- conversation analysis ----------------------------------------------
 CONV = (
     "The following exchange is from a school committee meeting about whether to keep the annual "
-    "science fair.\\n\\n"
+    "science fair.\n\n"
     "RAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, "
-    "frankly, poor. Half of them were bought from a shop rather than built.\\n"
+    "frankly, poor. Half of them were bought from a shop rather than built.\n"
     "SUNITA: I agree about the bought projects, and I would go further. The problem is not the fair "
     "but the rule that lets students submit anything at all. Fix the rule and the spending becomes "
-    "defensible.\\n"
+    "defensible.\n"
     "RAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to "
-    "buy a good project is still there, the rule will only be honoured by the honest.\\n"
+    "buy a good project is still there, the rule will only be honoured by the honest.\n"
     "SUNITA: Then we change the incentive. Judge the project on the student's notebook and the "
-    "questions they can answer, not on the object they bring.\\n"
+    "questions they can answer, not on the object they bring.\n"
     "RAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh "
     "rupees of stalls and prizes, which is money the library has been asking for since 2019."
 )
@@ -543,7 +553,10 @@ def _mcq(qid, block, prompt, options, answer, explanation, shortcut, trap, topic
         id=qid, section="varc", qtype=qtype, topic=topic, difficulty="Hard" if block in (
             "Reading Comprehension", "Paragraph Completion") else "Medium",
         prompt=prompt, options=list(options), answer=answer,
-        explanation=explanation + "\nAnswer: " + str(options[answer]) + ".",
+        explanation=explanation + "\nAnswer: "
+        + str(options[answer]).rstrip().rstrip(".") + ".",
+        # The option text usually ends in its own full stop; appending another
+        # produced 22 "Answer: ... thing.." lines across the verbal section.
         shortcut=shortcut, trap=trap,
     )
     if passage:
@@ -723,7 +736,9 @@ def _build():
         items.append(_mcq(qid, topic, prompt, options, answer, expl, short, trap, topic))
 
     for (qid, prompt, pairs, answer, expl, short, trap, topic) in MULTIBLANK:
-        opts = [f"{a} ... {b}" for a, b in pairs]
+        # Two blanks print as a pair; the three-blank items of the 2026 kind
+        # print as a triple, joined the same way.
+        opts = [" ... ".join(pair) for pair in pairs]
         items.append(_mcq(qid, topic, prompt, opts, answer, expl, short, trap, topic))
 
     for (qid, prompt, options, answer, expl, short, trap, topic) in CONVQ:

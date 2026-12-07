@@ -271,6 +271,7 @@ def build():
         '/*__QA_FORMULAS__*/': 'src/qa-formulas.js',
         '/*__TEX__*/': 'src/tex.js',
         '/*__FORMULAS__*/': 'src/formulas.js',
+        '/*__CALCULATOR__*/': 'src/calculator.js',
         '/*__MOCKS__*/': 'src/mocks.js',
         '/*__DAILY_DATA__*/': 'src/daily-varc-data.js',
         '/*__DAILY__*/': 'src/daily-varc.js',

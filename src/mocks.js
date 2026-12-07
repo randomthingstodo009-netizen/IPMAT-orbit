@@ -22,6 +22,12 @@ window.initOrbitMocks = function (deps) {
   let tickHandle = null;
   let session = null;
   let draft = { choice: null, typed: '' };
+  // One calculator per sitting. The runner re-renders on every answer and on
+  // every navigation, so the instance is created once, kept, and moved into the
+  // new host element on each render — otherwise opening it would close itself
+  // the moment the student tapped Save & Next.
+  let calc = null;
+  let calcOpen = false;
   let reviewFilter = 'all';
 
   function h(tag, cls, text) { return element(tag, cls, text); }
@@ -459,6 +465,7 @@ window.initOrbitMocks = function (deps) {
 
   function renderCatalogue(format, streamFilter, blockFilter, subtopicFilter) {
     stopTick();
+    destroyCalculator();
     dialog.classList.remove('exam-mode');
     const curCat = (format === 'topic' || format === 'section') ? 'section' : (format || 'all');
     if (curCat === 'practice') {
@@ -481,20 +488,24 @@ window.initOrbitMocks = function (deps) {
         : curCat === 'previous' ? 'IPMAT previous year papers'
         : 'Full-length mock library',
       curCat === 'section' ? 'One section, one stream, one block — exactly like sitting a real exam section. Pick the section, then the block, then a paper.'
-        : curCat === 'previous' ? 'The actual IIM Indore papers, one per year from 2019 to 2026, each sitting as a full-length mock with the paper’s own sections, timings and marking.'
+        : curCat === 'previous' ? 'The actual papers, each sitting as a full-length mock with its own sections, timings and marking: IIM Indore 2019 to 2026, and IIM Rohtak 2019 and 2020, every year either institute has published. Nothing on this shelf is a pattern mock.'
         : 'Pattern mocks written to each exam’s published blueprint, plus the real IPMAT Indore papers under Previous Year. Fixed blueprints, multi-step questions, no random easy-template sampling.');
     body.replaceChildren();
 
     // Category Tabs: All Mocks, exam groups, then the sectional library
     const catBar = h('div', 'mx-cat-tabs');
-    const indoreCount = DATA.papers.filter(p => p.patternKey === 'indore').length;
-    const rohtakCount = DATA.papers.filter(p => p.patternKey === 'rohtak').length;
-    const jipmatCount = DATA.papers.filter(p => p.patternKey === 'jipmat').length;
-    const iimbCount = DATA.papers.filter(p => p.patternKey === 'iimb-ug').length;
-    const otherCount = DATA.papers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug').length;
+    // A real paper lives on the Previous Year shelf and nowhere else. The exam
+    // tabs below are the mock library, and an actual paper sitting among the
+    // pattern mocks is the one thing a student must not have to sort out.
+    const mockPapers = DATA.papers.filter(p => !isPreviousYear(p));
+    const indoreCount = mockPapers.filter(p => p.patternKey === 'indore').length;
+    const rohtakCount = mockPapers.filter(p => p.patternKey === 'rohtak').length;
+    const jipmatCount = mockPapers.filter(p => p.patternKey === 'jipmat').length;
+    const iimbCount = mockPapers.filter(p => p.patternKey === 'iimb-ug').length;
+    const otherCount = mockPapers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug').length;
     const previousCount = DATA.papers.filter(p => isPreviousYear(p)).length;
     const tabsDef = [
-      { id: 'all', label: 'All Mocks (' + DATA.papers.length + ')' },
+      { id: 'all', label: 'All Mocks (' + mockPapers.length + ')' },
       // The real papers: one per year, kept apart from the pattern mocks.
       { id: 'previous', label: 'Previous Year Papers (' + previousCount + ')' },
       // These are practice papers, not IIM-published mocks, so the tab says so.
@@ -690,14 +701,14 @@ window.initOrbitMocks = function (deps) {
       }
     } else {
       // Full length mocks catalogue
-      let items = DATA.papers;
+      let items = mockPapers;
       if (curCat === 'previous') items = DATA.papers.filter(p => isPreviousYear(p))
         .sort((a, b) => a.title.localeCompare(b.title));
-      else if (curCat === 'indore') items = DATA.papers.filter(p => p.patternKey === 'indore');
-      else if (curCat === 'rohtak') items = DATA.papers.filter(p => p.patternKey === 'rohtak');
-      else if (curCat === 'jipmat') items = DATA.papers.filter(p => p.patternKey === 'jipmat');
-      else if (curCat === 'iimb-ug') items = DATA.papers.filter(p => p.patternKey === 'iimb-ug');
-      else if (curCat === 'other') items = DATA.papers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug');
+      else if (curCat === 'indore') items = mockPapers.filter(p => p.patternKey === 'indore');
+      else if (curCat === 'rohtak') items = mockPapers.filter(p => p.patternKey === 'rohtak');
+      else if (curCat === 'jipmat') items = mockPapers.filter(p => p.patternKey === 'jipmat');
+      else if (curCat === 'iimb-ug') items = mockPapers.filter(p => p.patternKey === 'iimb-ug');
+      else if (curCat === 'other') items = mockPapers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug');
 
       items.forEach(paper => {
         const pat = patternFor(paper);
@@ -720,7 +731,14 @@ window.initOrbitMocks = function (deps) {
         card.append(meta);
         if (paper.routes) card.append(h('p', 'mx-routes', 'For: ' + paper.routes.join(' · ')));
         if (paper.note) card.append(h('p', 'mx-sub', paper.note));
-        const sectionLine = h('p', 'mx-sections', paper.sections.map(s => `${s.short} ${s.count} ${s.qtype === 'mixed' ? '(MCQ+SA)' : s.qtype === 'sa' ? '(SA)' : '(MCQ)'}${s.durationMin ? ' · ' + s.durationMin + 'm' : ''}`).join('  |  '));
+        // A locked paper gives each section its own clock, so the per-section
+        // minutes are the truth. An unlocked one gives the whole paper one
+        // window, and printing "· 40m" beside each section would read as the
+        // sectional lock Rohtak does not have. There the time lives in the
+        // card's meta row instead.
+        const lockedPaper = !!(DATA.patterns[paper.patternKey] || {}).locked;
+        const perSectionMin = (s) => (lockedPaper && s.durationMin ? ' · ' + s.durationMin + 'm' : '');
+        const sectionLine = h('p', 'mx-sections', paper.sections.map(s => `${s.short} ${s.count} ${s.qtype === 'mixed' ? '(MCQ+SA)' : s.qtype === 'sa' ? '(SA)' : '(MCQ)'}${perSectionMin(s)}`).join('  |  '));
         card.append(sectionLine);
         const actions = h('div', 'mx-row');
         const hasSaved = saved && saved.paperId === paper.id && !saved.finished;
@@ -1159,6 +1177,45 @@ window.initOrbitMocks = function (deps) {
   // Mobile palette sheet. On a phone the question owns the screen and the
   // palette is a dismissible sheet; on desktop these classes are inert because
   // the media query never hides the sidebar in the first place.
+  /* The on-screen calculator.
+   *
+   * IPMAT Indore supplies a basic calculator inside the exam, in both the MCQ
+   * and the short-answer sections. It evaluates left to right and has no
+   * scientific keys, so this one is deliberately not a scientific calculator:
+   * practising with a more capable tool than the exam provides is how students
+   * lose time on the day.
+   *
+   * The instance is created once and re-parented into the current host on each
+   * render; calcOpen remembers whether it was open, so navigating while it is
+   * open leaves it open, exactly as the real window behaves.
+   */
+  function ensureCalculator() {
+    const lib = window.ORBIT_CALC;
+    const host = $('.mx-calc-host', body);
+    if (!lib || !host) return null;
+    if (!calc) {
+      calc = lib.mount(null, {});
+      calc.panel.addEventListener('mx-calc-close', () => syncCalcToggle());
+    }
+    if (calc.panel.parentNode !== host) host.append(calc.panel);
+    if (calcOpen) calc.open(); else calc.close();
+    syncCalcToggle();
+    return calc;
+  }
+  function syncCalcToggle() {
+    const t = $('#mx-calc-toggle');
+    if (!t) return;
+    const on = !!(calc && calc.isOpen());
+    calcOpen = on;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  function destroyCalculator() {
+    if (calc) calc.destroy();
+    calc = null;
+    calcOpen = false;
+  }
+
   function toggleMobilePalette(open) {
     const shell = document.querySelector('.mx-exam');
     const toggle = document.getElementById('mx-palette-toggle');
@@ -1246,7 +1303,8 @@ window.initOrbitMocks = function (deps) {
           renderRunner(paper, main, side);
         };
         if (pat.locked) {
-          showSwitchWarning(s.label || s.short, doSwitch);
+          showSwitchWarning(s.label || s.short, doSwitch,
+            (paper.patternKey === 'rohtak' ? 'the official IPMAT Rohtak exam' : 'the official IPMAT Indore exam'));
         } else {
           doSwitch();
         }
@@ -1260,15 +1318,47 @@ window.initOrbitMocks = function (deps) {
     sheetBtn.id = 'mx-palette-toggle';
     sheetBtn.setAttribute('aria-controls', 'mx-exam-side');
     sheetBtn.setAttribute('aria-expanded', 'false');
+    // The exam provides a basic on-screen calculator in both the MCQ and the
+    // short-answer sections. It is a click-only window, as at the centre, and
+    // it is mounted once per question render and torn down with the runner.
+    // The word is in its own span so a narrow phone can drop it and keep the
+    // glyph; the accessible name stays "Calculator" through aria-label.
+    const calcBtn = btn('', 'mx-btn-calc', () => {
+      const c = ensureCalculator();
+      // ensureCalculator honours the remembered state, so toggle from it and
+      // then let syncCalcToggle publish the result to aria-expanded. Updating
+      // the attribute here as well is what keeps assistive technology honest
+      // when the window is opened by a tap rather than by the keyboard.
+      if (c) { c.toggle(); syncCalcToggle(); }
+    });
+    calcBtn.append(h('span', 'mx-btn-glyph', '🧮'), h('span', 'mx-btn-word', 'Calculator'));
+    calcBtn.setAttribute('aria-label', 'Calculator');
+    calcBtn.id = 'mx-calc-toggle';
+    calcBtn.setAttribute('aria-expanded', 'false');
+    calcBtn.title = 'Open the on-screen calculator (basic: + − × ÷, %, √, 1/x, memory)';
     const timers = h('div', 'mx-timers');
     const secTimer = h('span', 'mx-timer'); secTimer.id = 'mx-sec-timer';
     const totalTimer = h('span', 'mx-total-timer'); totalTimer.id = 'mx-total-timer';
-    timers.append(h('span', 'mx-timer-label', pat.locked ? 'Section time' : 'Time left'), secTimer, totalTimer);
+    timers.append(h('span', 'mx-timer-label', 'Time Left:'), secTimer, totalTimer);
     const exitBtn = btn('✕ Exit', 'mx-exam-exit-btn', () => confirmExit(paper));
     timers.append(exitBtn);
-    top.append(backBtn, tabs, sheetBtn, fsBtn, timers);
+    top.append(backBtn, tabs, sheetBtn, calcBtn, fsBtn, timers);
     main.append(top);
+    // The calculator lives beside the question, absolutely positioned, so it
+    // never pushes the paper around when it opens.
+    const calcHost = h('div', 'mx-calc-host');
+    main.append(calcHost);
     // question bar
+    // The reference interface carries a thin strip under the palette with a
+    // running "Show Time Spent" on the left and "Time Left" on the right. It is
+    // the clearest part of that screen and costs one row, so it is reproduced.
+    const strip = h('div', 'mx-status-strip');
+    const spentEl = h('span', 'mx-spent-timer');
+    spentEl.id = 'mx-spent-timer';
+    strip.append(spentEl);
+    strip.append(h('span', 'mx-strip-right',
+      paper.sections[session.currentSection].short + ' · Question ' +
+      (session.currentIndex + 1) + ' of ' + items.length));
     const bar = h('div', 'mx-question-bar');
     bar.append(h('strong', '', `Question ${session.currentIndex + 1} of ${items.length}`));
     const neg = (item.q.qtype === 'sa' || item.q.qtype === 'pj') ? pat.negativeSA : pat.negative;
@@ -1277,8 +1367,10 @@ window.initOrbitMocks = function (deps) {
     const marks = (item.q.qtype === 'sa' || item.q.qtype === 'pj')
       ? `+${fmtScore(pat.correct)} · no negative`
       : `+${fmtScore(pat.correct)} / −${fmtScore(neg)}`;
-    bar.append(h('span', '', `${(item.q.qtype === 'sa' || item.q.qtype === 'pj') ? 'Short answer' : 'MCQ'} · ${marks} · ${item.q.topic}`));
-    main.append(bar);
+    // "Short answer" is too wide for a phone's question bar, where it wrapped
+    // into the chip above and read as part of the question number.
+    bar.append(h('span', '', `${(item.q.qtype === 'sa' || item.q.qtype === 'pj') ? 'SA' : 'MCQ'} · ${marks} · ${item.q.topic}`));
+    main.append(strip, bar);
     // passage + question
     const area = h('div', 'mx-question-area' + (item.q.passage ? ' with-passage' : ''));
     if (item.q.passage) {
@@ -1337,19 +1429,26 @@ window.initOrbitMocks = function (deps) {
         draft.typed = v;
         input.value = v;
       };
+      // The exam prints Clear All and the backspace together on the top row
+      // and the digits in descending order below them, so the numbers a
+      // student reaches for most sit nearest the thumb.
       const keys = legacy
-        ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '/']
-        : ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clear', '0', 'back'];
+        ? ['clear', 'back', '7', '8', '9', '4', '5', '6', '1', '2', '3', '0', '.', '/']
+        : ['clear', 'back', '7', '8', '9', '4', '5', '6', '1', '2', '3', '0'];
       keys.forEach(k => {
-        const label = k === 'back' ? '⌫' : k === 'clear' ? 'C' : k;
-        const key = btn(label, 'mx-numpad-key' + (k === 'back' || k === 'clear' ? ' mx-numpad-fn' : ''), () => {
+        const label = k === 'back' ? '⌫' : k === 'clear' ? 'Clear All' : k;
+        const keyClass = 'mx-numpad-key'
+          + (k === 'back' || k === 'clear' ? ' mx-numpad-fn' : '')
+          + (k === 'clear' ? ' mx-numpad-clear' : '')
+          + (k === '0' && !legacy ? ' mx-numpad-zero' : '');
+        const key = btn(label, keyClass, () => {
           const cur = String(draft.typed ?? '');
           if (k === 'back') setValue(cur.slice(0, -1));
           else if (k === 'clear') setValue('');
           else if (cur.length < (pj ? pjLen : 12)) setValue(cur + k);
           input.focus();
         });
-        key.setAttribute('aria-label', k === 'back' ? 'Delete last digit' : k === 'clear' ? 'Clear' : k);
+        key.setAttribute('aria-label', k === 'back' ? 'Delete last digit' : k === 'clear' ? 'Clear all' : k);
         pad.append(key);
       });
       input.addEventListener('input', () => {
@@ -1394,17 +1493,57 @@ window.initOrbitMocks = function (deps) {
       qbox.append(field);
     }
     area.append(qbox);
+
+    // On a phone the passage and the question cannot share the screen, so each
+    // gets its own view and the student moves between them. The exam opens on
+    // the passage, because a comprehension question read before its text is a
+    // question read blind. On a laptop both are on screen and neither tab is
+    // rendered by the stylesheet.
+    if (item.q.passage) {
+      const setMobileView = (which) => {
+        area.classList.toggle('show-question', which === 'question');
+        area.classList.toggle('show-passage', which === 'passage');
+        $$('.mx-rw-tab', area).forEach((t) => {
+          t.classList.toggle('active', t.getAttribute('data-view') === which);
+          t.setAttribute('aria-selected', t.getAttribute('data-view') === which ? 'true' : 'false');
+        });
+      };
+      const tabsRow = h('div', 'mx-rw-tabs');
+      tabsRow.setAttribute('role', 'tablist');
+      const passTab = btn('Passage', 'mx-rw-tab active', () => setMobileView('passage'));
+      passTab.setAttribute('data-view', 'passage');
+      passTab.setAttribute('role', 'tab');
+      passTab.setAttribute('aria-selected', 'true');
+      const qTab = btn('Question', 'mx-rw-tab', () => setMobileView('question'));
+      qTab.setAttribute('data-view', 'question');
+      qTab.setAttribute('role', 'tab');
+      qTab.setAttribute('aria-selected', 'false');
+      tabsRow.append(passTab, qTab);
+      area.append(tabsRow);
+      area.classList.add('show-passage');
+      // Answering takes the student to the question, so a reader who picks an
+      // option never has to find the tab to move on.
+      $$('.mx-option input[type=radio]', area).forEach((radio) => {
+        radio.addEventListener('change', () => setMobileView('question'));
+      });
+    }
     main.append(area);
     // actions bar matching mock_real_look.jpg
     const actions = h('div', 'mx-actions');
     const actLeft = h('div', 'mx-act-left');
     
-    // < Prev button
-    if (session.currentIndex > 0) {
-      actLeft.append(btn('‹ Prev', 'secondary-button', () => {
-        saveDraft(); session.currentIndex--; saveSession(); renderRunner(paper, main, side);
-      }));
+    // Previous is rendered on every question, disabled on the first. Hiding it
+    // used to make the two-column phone bar reflow, so the buttons moved under
+    // the student's thumb from one question to the next.
+    const prevBtn = btn('‹ Previous', 'secondary-button mx-btn-prev', () => {
+      saveDraft(); session.currentIndex--; saveSession(); renderRunner(paper, main, side);
+    });
+    if (session.currentIndex === 0) {
+      prevBtn.disabled = true;
+      prevBtn.setAttribute('aria-disabled', 'true');
+      prevBtn.title = 'This is the first question of the section';
     }
+    actLeft.append(prevBtn);
     actLeft.append(btn('Clear response', 'secondary-button', () => {
       draft = { choice: null, typed: '' };
       delete session.answers[item.id]; delete session.typed[item.id]; delete session.marked[item.id];
@@ -1431,7 +1570,10 @@ window.initOrbitMocks = function (deps) {
     secLabel.innerHTML = `<span class="mx-sec-label">SECTIONS</span><span class="mx-sec-pill">${paper.sections[session.currentSection].short}</span>`;
     side.append(secLabel);
     const legend = h('div', 'mx-legend');
-    [['answered', 'Answered'], ['not-visited', 'Not visited'], ['visited', 'Not answered'], ['marked', 'Marked'], ['answered-marked', 'Answered & marked']].forEach(([cls, label]) => {
+    // Order matches the legend printed by the exam interface: the three plain
+    // states first, then the two marked states.
+    [['answered', 'Answered'], ['not-visited', 'Not Answered'], ['marked', 'Marked'],
+     ['answered-marked', 'Answered & Marked'], ['visited', 'Not Visited']].forEach(([cls, label]) => {
       const count = items.filter(it => statusOf(it) === cls).length;
       const row = h('div', 'mx-legend-row');
       row.append(h('span', 'mx-dot ' + cls, String(count)), h('span', '', label));
@@ -1454,6 +1596,7 @@ window.initOrbitMocks = function (deps) {
     side.append(instr);
     updateTimers(paper);
     updatePaletteCount();
+    ensureCalculator();
   }
   function saveDraft() {
     const item = currentItem();
@@ -1511,7 +1654,7 @@ window.initOrbitMocks = function (deps) {
     if (!session) return;
     const pat = patternFor(paper);
     const now = Date.now();
-    const secEl = $('#mx-sec-timer'), totalEl = $('#mx-total-timer');
+    const secEl = $('#mx-sec-timer'), totalEl = $('#mx-total-timer'), spentEl = $('#mx-spent-timer');
     const totalLeft = Math.max(0, (session.overallDeadline - now) / 1000);
     if (totalEl) totalEl.textContent = 'Total ' + fmtTime(totalLeft);
     if (secEl) {
@@ -1519,8 +1662,20 @@ window.initOrbitMocks = function (deps) {
       secEl.textContent = fmtTime(left);
       secEl.classList.toggle('urgent', left < 300);
     }
+    // The real interface carries a "Show Time Spent" readout beside the clock.
+    // It is off by default there and nobody finds it in time, so here it is
+    // always on and always counting: knowing that twelve minutes have gone on
+    // four questions is the single most useful number in the room.
+    if (spentEl) {
+      const spent = Math.max(0, (now - (session.startedAt || now)) / 1000);
+      spentEl.textContent = 'Show Time Spent: ' + fmtTime(spent);
+    }
   }
-  function showSwitchWarning(targetTitle, onConfirm) {
+  // The banner explains why a paper with a sectional lock is letting the
+  // student move anyway. It has to name the exam being sat: a Rohtak paper that
+  // quotes Indore's 40-minute blocks is telling its candidate about a rule that
+  // does not apply to them.
+  function showSwitchWarning(targetTitle, onConfirm, examName) {
     const overlay = h('div', 'mx-overlay');
     const box = h('div', 'mx-overlay-box');
     box.style.maxWidth = '30rem';
@@ -1542,7 +1697,8 @@ window.initOrbitMocks = function (deps) {
     head.append(icon, title);
 
     const banner = h('div', 'mx-unlock-banner');
-    banner.innerHTML = '<span class="mx-banner-icon">ℹ️</span> <span><strong>Section Switching Unlocked for Practice:</strong> In the official IPMAT Indore exam, section switching is locked to strict 40-minute sequential blocks. We have unlocked switching here so you can review, navigate, and test all sections freely.</span>';
+    const whom = examName || 'the official exam';
+    banner.innerHTML = '<span class="mx-banner-icon">ℹ️</span> <span><strong>Section Switching Unlocked for Practice:</strong> In ' + whom + ', section switching is locked to strict 40-minute sequential blocks. We have unlocked switching here so you can review, navigate, and test all sections freely.</span>';
 
     const p = h('p', '', `Do you want to switch to ${targetTitle}?`);
     p.style.fontSize = '0.9rem';
@@ -1668,6 +1824,7 @@ window.initOrbitMocks = function (deps) {
     dialog.scrollTop = 0;
     const db = $('#mock-dialog-body'); if (db) db.scrollTop = 0;
     stopTick();
+    destroyCalculator();
     dialog.classList.remove('exam-mode');
     dialog.classList.add('analysis-mode');
     setHeader((paper.practiceId ? 'PRACTICE / ANALYSIS' : 'MOCK / ANALYSIS'), paper.title, paper.practiceId

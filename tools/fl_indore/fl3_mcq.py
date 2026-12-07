@@ -671,7 +671,7 @@ ITEMS = [
             "1/r² = 1/p² - 1/q²",
             "1/r² = 1/q² - 1/p²",
             "1/r² = 1/p² + 1/q²",
-            "None of these",
+            "1/r² = 1/p² + 1/q² - pq",
         ],
         answer=2,
         explanation=(
@@ -1186,7 +1186,7 @@ ITEMS = [
         topic='Geometry — Triangles',
         difficulty='Hard',
         prompt='In triangle ABC, angle B is 90 degrees. The ratio of the lengths of AB, BC and the altitude from B to AC is p : q : r. Which relation holds?',
-        options=['1/r² = 1/p² + 1/q²', 'None of these', '1/r² = 1/q² - 1/p²', '1/r² = 1/p² - 1/q²'],
+        options=['1/r² = 1/p² + 1/q²', '1/r² = 1/p² - 1/q²', '1/r² = 1/q² - 1/p²', '1/r² = 1/p² + 1/q² - pq'],
         answer=0,
         explanation='Let AB = p, BC = q. By Pythagoras, AC = √(p² + q²).\nThe area of the triangle computed two ways gives (1/2) p q = (1/2) x AC x r, so r = pq/√(p² + q²).\nThen 1/r² = (p² + q²)/(p² q²) = 1/p² + 1/q².\nAnswer: 1/r² = 1/p² + 1/q².',
         shortcut='The altitude to the hypotenuse satisfies 1/(altitude)² = 1/(leg)² + 1/(leg)². Derive it once from the two area formulas and it is yours for good.',

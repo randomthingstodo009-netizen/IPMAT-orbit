@@ -102,7 +102,7 @@ window.ORBIT_MOCK_DATA = {
       "correct": 4,
       "negative": 1,
       "negativeSA": 0,
-      "locked": true,
+      "locked": false,
       "sections": [
         {
           "key": "qa",
@@ -130,9 +130,9 @@ window.ORBIT_MOCK_DATA = {
         }
       ],
       "notes": [
-        "120 MCQs · 480 marks · 120 minutes. 40 questions and 40 minutes per section.",
-        "+4 correct, −1 wrong, 0 unattempted.",
-        "Dedicated mock for IIM Rohtak."
+        "120 MCQs · 480 marks · 120 minutes in one sitting.",
+        "+4 correct, −1 wrong in all three sections; 0 unattempted.",
+        "No sectional time limit: you may move between Quantitative Ability, Logical Reasoning and Verbal Ability whenever you like. The usual split is 40 minutes each, but it is not enforced."
       ],
       "routes": [
         "IIM Rohtak"
@@ -140,7 +140,8 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [
         "rohtak",
         "rohtak-faq"
-      ]
+      ],
+      "timeLimit": "One 120-minute window, no sectional lock. Move between sections at any point; 40 minutes each is the usual split, not a rule."
     },
     "jipmat": {
       "key": "jipmat",
@@ -73270,9 +73271,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "In triangle ABC, angle B is 90 degrees. The ratio of the lengths of AB, BC and the altitude from B to AC is p : q : r. Which relation holds?",
       "options": [
         "1/r² = 1/p² + 1/q²",
-        "None of these",
+        "1/r² = 1/p² - 1/q²",
         "1/r² = 1/q² - 1/p²",
-        "1/r² = 1/p² - 1/q²"
+        "1/r² = 1/p² + 1/q² - pq"
       ],
       "answer": 0,
       "explanation": "Let AB = p, BC = q. By Pythagoras, AC = √(p² + q²).\nThe area of the triangle computed two ways gives (1/2) p q = (1/2) x AC x r, so r = pq/√(p² + q²).\nThen 1/r² = (p² + q²)/(p² q²) = 1/p² + 1/q².\nAnswer: 1/r² = 1/p² + 1/q².",
@@ -73626,7 +73627,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Vocabulary in Context",
       "difficulty": "Medium",
-      "prompt": "The committee's report was _____: it accused the firm of misconduct in a single sentence and then spent forty pages praising it.",
+      "prompt": "The committee's report was ____: it accused the firm of misconduct in a single sentence and then spent forty pages praising it.",
       "options": [
         "inconsequent",
         "inconspicuous",
@@ -73652,7 +73653,7 @@ window.ORBIT_MOCK_DATA = {
         "bit the bullet"
       ],
       "answer": 0,
-      "explanation": "'Threw in the towel' means to admit defeat and stop resisting, which fits a manager who stops defending the records and admits they were never kept.\n'Bit the bullet' means to endure something painful that must be faced; it fits the facing but not the admission of defeat. 'Buried the hatchet' means to end a quarrel. 'Let the cat out of the bag' means to reveal a secret accidentally, which does not fit an admission under direct questioning.\nAnswer: threw in the towel.",
+      "explanation": "Threw in the towel' means to admit defeat and stop resisting, which fits a manager who stops defending the records and admits they were never kept.\n'Bit the bullet' means to endure something painful that must be faced; it fits the facing but not the admission of defeat. 'Buried the hatchet' means to end a quarrel. 'Let the cat out of the bag' means to reveal a secret accidentally, which does not fit an admission under direct questioning.\nAnswer: threw in the towel.",
       "shortcut": "Match the idiom to the grammatical shape of the sentence: here the manager is surrendering, not revealing.",
       "trap": "Choosing 'let the cat out of the bag' because an admission sounds like a revelation; the admission was not accidental."
     },
@@ -73662,7 +73663,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Vocabulary in Context",
       "difficulty": "Hard",
-      "prompt": "The critic's review was so _____ that even the film's defenders quoted it, since it granted the director's skill while demolishing his judgment.",
+      "prompt": "The critic's review was so ____ that even the film's defenders quoted it, since it granted the director's skill while demolishing his judgment.",
       "options": [
         "sycophantic",
         "trenchant",
@@ -73706,7 +73707,7 @@ window.ORBIT_MOCK_DATA = {
         "sit on the fence"
       ],
       "answer": 2,
-      "explanation": "'Bury the hatchet' means to end a quarrel and make peace, which is what a joint project after years of argument requires.\nTo beat around the bush is to avoid the point. To cut corners is to economise improperly. To sit on the fence is to avoid taking sides. None of these fits ending a dispute in order to cooperate.\nAnswer: bury the hatchet.",
+      "explanation": "Bury the hatchet' means to end a quarrel and make peace, which is what a joint project after years of argument requires.\nTo beat around the bush is to avoid the point. To cut corners is to economise improperly. To sit on the fence is to avoid taking sides. None of these fits ending a dispute in order to cooperate.\nAnswer: bury the hatchet.",
       "shortcut": "The sentence gives both the state before (arguing for years) and the action after (sharing a budget); the idiom must bridge them.",
       "trap": "Choosing 'sit on the fence' because both departments must now agree, but the sentence describes reconciliation, not neutrality."
     },
@@ -73750,7 +73751,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl3-va-20",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Grammar — Error Correction",
+      "topic": "Error Correction",
       "difficulty": "Medium",
       "prompt": "Identify the part of the sentence that contains an error. If there is no error, choose 'No error'.\n(a) Neither the manager nor the clerks / (b) were aware that the file / (c) had been moved to another department / (d) the previous week. / (e) No error.",
       "options": [
@@ -73768,7 +73769,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl3-va-21",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Grammar — Error Correction",
+      "topic": "Error Correction",
       "difficulty": "Medium",
       "prompt": "Identify the part that contains an error. If there is none, choose 'No error'.\n(a) The report, along with the appendices, / (b) were submitted to the board / (c) before the deadline / (d) was announced. / (e) No error.",
       "options": [
@@ -73786,7 +73787,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl3-va-22",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Grammar — Error Correction",
+      "topic": "Error Correction",
       "difficulty": "Hard",
       "prompt": "Identify the part that contains an error. If there is none, choose 'No error'.\n(a) Hardly had the results been announced / (b) when the students started / (c) to debate loudly about / (d) what the pass mark ought to be. / (e) No error.",
       "options": [
@@ -73796,7 +73797,7 @@ window.ORBIT_MOCK_DATA = {
         "(a)"
       ],
       "answer": 2,
-      "explanation": "'Hardly had ... when ...' is the correct frame, with the auxiliary inverted before the subject: 'Hardly had the results been announced when ...'. That is exactly what the sentence does.\nThe infinitive 'to debate' follows 'started' correctly, and 'what the pass mark ought to be' is a well-formed clause.\nAnswer: (e) No error.",
+      "explanation": "Hardly had ... when ...' is the correct frame, with the auxiliary inverted before the subject: 'Hardly had the results been announced when ...'. That is exactly what the sentence does.\nThe infinitive 'to debate' follows 'started' correctly, and 'what the pass mark ought to be' is a well-formed clause.\nAnswer: (e) No error.",
       "shortcut": "Negative openers (hardly, scarcely, no sooner) require inversion — check that first; if it is correct, look for a genuine second error rather than inventing one.",
       "trap": "Marking (b) by expecting 'than' after 'hardly'; 'than' belongs to 'no sooner', while 'hardly' takes 'when'."
     },
@@ -73804,7 +73805,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl3-va-23",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Grammar — Error Correction",
+      "topic": "Error Correction",
       "difficulty": "Hard",
       "prompt": "Identify the part that contains an error. If there is none, choose 'No error'.\n(a) The committee has decided / (b) that the proposal should be reviewed / (c) by an independent body / (d) before it is being implemented. / (e) No error.",
       "options": [
@@ -73814,7 +73815,7 @@ window.ORBIT_MOCK_DATA = {
         "(d)"
       ],
       "answer": 3,
-      "explanation": "'Before' already places the implementation in the future relative to the review, so the present simple is required: 'before it is implemented'. The progressive 'is being implemented' describes something already in progress, which contradicts 'before'.\nThe collective noun 'committee' takes a singular verb in this formal register, so (a) is correct as written.\nAnswer: (d).",
+      "explanation": "Before' already places the implementation in the future relative to the review, so the present simple is required: 'before it is implemented'. The progressive 'is being implemented' describes something already in progress, which contradicts 'before'.\nThe collective noun 'committee' takes a singular verb in this formal register, so (a) is correct as written.\nAnswer: (d).",
       "shortcut": "Time conjunctions (before, after, when, until) take the present simple for future events, never the progressive.",
       "trap": "Marking (a) by treating 'committee' as plural, which is possible in British usage but not an error in formal writing."
     },
@@ -73822,7 +73823,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl3-va-24",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Grammar — Error Correction",
+      "topic": "Error Correction",
       "difficulty": "Medium",
       "prompt": "Identify the part that contains an error. If there is none, choose 'No error'.\n(a) One of the reasons / (b) for the delay in the project / (c) were the shortage of cement / (d) during the monsoon. / (e) No error.",
       "options": [
@@ -73833,7 +73834,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 2,
       "explanation": "The subject is 'One', which is singular. 'Of the reasons' modifies it without changing its number, so the verb must be 'was'.\nAnswer: (c) — 'were' should be 'was'.",
-      "shortcut": "'One of the ...' takes a singular verb. The plural noun after 'of' is never the subject.",
+      "shortcut": "One of the ...' takes a singular verb. The plural noun after 'of' is never the subject.",
       "trap": "Making the verb agree with 'reasons', which sits immediately before it."
     },
     "fl3-va-25": {
@@ -73842,7 +73843,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Medium",
-      "prompt": "Choose the sentence that best completes the paragraph.\n'For thirty years the town's water came from a single well, and for thirty years nobody questioned its quality. Then a new housing estate was built upstream, and the tests began. The results were unremarkable for two years. In the third year the nitrate reading crossed the permitted limit. ______ The council's response was to commission a second laboratory to repeat the test.",
+      "prompt": "For thirty years the town's water came from a single well, and for thirty years nobody questioned its quality. Then a new housing estate was built upstream, and the tests began. The results were unremarkable for two years. In the third year the nitrate reading crossed the permitted limit. ____ The council's response was to commission a second laboratory to repeat the test.",
       "options": [
         "Residents had long complained about the taste of the water in summer.",
         "The well was immediately closed and bottled water was supplied to every household.",
@@ -73860,7 +73861,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Hard",
-      "prompt": "Choose the sentence that best completes the paragraph.\n'Most of us believe that we read a news report and then form a view. The sequence feels obvious because that is the order in which the experience presents itself. ______ A reader who already believes the minister incompetent will find the paragraph about the delayed file decisive, and will skim the paragraph about the successful appeal.",
+      "prompt": "Most of us believe that we read a news report and then form a view. The sequence feels obvious because that is the order in which the experience presents itself. ____ A reader who already believes the minister incompetent will find the paragraph about the delayed file decisive, and will skim the paragraph about the successful appeal.",
       "options": [
         "The same is true of the way we listen to speeches and radio interviews.",
         "But attention is not distributed evenly across a page, and it is not distributed by the text.",
@@ -73878,7 +73879,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Hard",
-      "prompt": "Choose the sentence that best completes the paragraph.\n'The museum's new wing was designed to be invisible from the street: a low concrete shell that lets the older building keep its silhouette. Visitors enter through a door cut into the hillside and find themselves underground, in a gallery lit entirely by wells. ______ The architecture makes a claim about what a museum is for, and the claim is that it is not for being seen.'",
+      "prompt": "The museum's new wing was designed to be invisible from the street: a low concrete shell that lets the older building keep its silhouette. Visitors enter through a door cut into the hillside and find themselves underground, in a gallery lit entirely by wells. ____ The architecture makes a claim about what a museum is for, and the claim is that it is not for being seen.",
       "options": [
         "Many critics have praised the building's energy efficiency.",
         "The wing cost considerably more than originally budgeted.",
@@ -73896,7 +73897,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Medium",
-      "prompt": "Choose the sentence that best completes the paragraph.\n'The proposal to ban mobile phones in classrooms is popular with teachers and unpopular with students, which is a poor guide to whether it will work. The evidence from schools that have tried it is mixed and comes mostly from schools that wanted it to work. ______ What is missing is not enthusiasm but a comparison: a school that tried the ban and a school that did not, measured the same way over the same year.'",
+      "prompt": "The proposal to ban mobile phones in classrooms is popular with teachers and unpopular with students, which is a poor guide to whether it will work. The evidence from schools that have tried it is mixed and comes mostly from schools that wanted it to work. ____ What is missing is not enthusiasm but a comparison: a school that tried the ban and a school that did not, measured the same way over the same year.",
       "options": [
         "The enthusiasm, in other words, has run well ahead of the evidence.",
         "Some schools have found that a partial ban works better than a total one.",
@@ -73912,45 +73913,45 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl3-va-29",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Multi-Blank Completion",
+      "topic": "Vocabulary in Context",
       "difficulty": "Medium",
-      "prompt": "Choose the pair of words that best fills the two blanks.\n'The committee's report was ____ in tone but ____ in substance: it flattered everyone it mentioned and recommended nothing that would cost anything.'",
+      "prompt": "The committee's report was ____ in tone but ____ in substance: it flattered everyone it named, and the single recommendation it did make was ____ enough to be ignored.",
       "options": [
-        "generous ... burdensome",
-        "cautious ... radical",
-        "hostile ... substantial",
-        "conciliatory ... negligible"
+        "conciliatory ... negligible ... tentative",
+        "hostile ... substantial ... provisional",
+        "cautious ... radical ... binding",
+        "complimentary ... consequential ... urgent"
       ],
-      "answer": 3,
-      "explanation": "The colon explains the two adjectives: flattering everyone gives a conciliatory tone, and recommending nothing costly gives a negligible substance.\nThe other pairs contradict the evidence: 'hostile' clashes with flattery, 'radical' clashes with a report that costs nothing, and 'burdensome' is the opposite of costless.\nAnswer: conciliatory ... negligible.",
-      "shortcut": "Treat the colon as the answer key: both adjectives must be examples of what the colon describes.",
-      "trap": "Choosing 'generous ... burdensome' because generous fits flattery, then discovering burdensome contradicts 'nothing that would cost anything'."
+      "answer": 0,
+      "explanation": "The colon explains all three words. Flattering everyone gives a conciliatory tone; recommending nothing that costs anything gives negligible substance; and a recommendation that can be ignored is tentative.\n'Hostile' clashes with the flattery, 'radical' clashes with a report that recommends nothing costly, and 'binding' contradicts a report written to be ignored.\nAnswer: conciliatory ... negligible ... tentative.",
+      "shortcut": "Treat the colon as the key: every one of the three words must be an instance of what the colon says the report did.",
+      "trap": "Choosing 'cautious ... radical ... binding' because each word fits a report on its own, then finding that no report can be radical and binding while also recommending nothing that would cost anything."
     },
     "fl3-va-30": {
       "id": "fl3-va-30",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Multi-Blank Completion",
+      "topic": "Vocabulary in Context",
       "difficulty": "Hard",
-      "prompt": "Choose the pair of words that best fills the two blanks.\n'Far from being ____ by the criticism, the author seemed ____ by it: each attack gave her a fresh occasion to restate and sharpen her argument.'",
+      "prompt": "Far from being ____ by the criticism, the author seemed ____ by it: each attack gave her a fresh occasion to restate her argument, and the sharper the attack the more ____ her restatement became.",
       "options": [
-        "encouraged ... deflated",
-        "irritated ... silenced",
-        "deterred ... energised",
-        "deflated ... deterred"
+        "deterred ... energised ... precise",
+        "deflated ... discouraged ... vague",
+        "irritated ... silenced ... cautious",
+        "unmoved ... provoked ... heated"
       ],
-      "answer": 2,
-      "explanation": "'Far from being X, she seemed Y', and the clause after the colon says each attack helped her restate and sharpen her argument — so Y is energised and X is its opposite, deterred.\nThe second pair reverses the logic; the third would have her both irritated and silenced, which the colon contradicts; the fourth gives two words of similar meaning, which cannot be set against each other.\nAnswer: deterred ... energised.",
-      "shortcut": "In 'far from X, Y' the two words must oppose each other. Check the opposition first, then check the fit.",
-      "trap": "Choosing the pair that sounds earnest — 'deflated ... deterred' — without noticing that the two words mean the same thing."
+      "answer": 0,
+      "explanation": "'Far from being X, she seemed Y' demands opposites, so not deterred but energised. The rest of the sentence then describes a restatement that improves under attack, so the third word must be positive: precise.\nThe other options make all three words negative, which contradicts a restatement that grew sharper.\nAnswer: deterred ... energised ... precise.",
+      "shortcut": "In a 'far from X, Y' frame the first two words must oppose each other; the clause after the colon tells you which way each one points.",
+      "trap": "Choosing 'irritated ... silenced ... cautious', where 'silenced' contradicts the author finding a fresh occasion to restate her argument."
     },
     "fl3-va-31": {
       "id": "fl3-va-31",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Multi-Blank Completion",
+      "topic": "Vocabulary in Context",
       "difficulty": "Hard",
-      "prompt": "Choose the pair of words that best fills the two blanks.\n'The scheme was ____ in design and ____ in execution: the plan itself was elegant, but the people running it had neither the money nor the authority to carry it out.'",
+      "prompt": "The scheme was ____ in design and ____ in execution: the plan itself was elegant, but the people running it had neither the money nor the authority to carry it out.",
       "options": [
         "ambitious ... cautious",
         "modest ... extravagant",
@@ -73966,27 +73967,27 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl3-va-32",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Multi-Blank Completion",
+      "topic": "Vocabulary in Context",
       "difficulty": "Medium",
-      "prompt": "Choose the pair of words that best fills the two blanks.\n'The historian is ____ about her sources precisely because she is ____ about her conclusions: the more careful she is with the evidence, the more willing she is to state what it shows.'",
+      "prompt": "The historian is ____ about her sources precisely because she is ____ about her conclusions: the more of them she has checked, the more willing she is to state ____ what they do and do not show.",
       "options": [
-        "careless ... doubtful",
-        "fastidious ... confident",
-        "anxious ... hesitant",
-        "dismissive ... certain"
+        "fastidious ... confident ... plainly",
+        "careless ... doubtful ... hesitantly",
+        "anxious ... hesitant ... vaguely",
+        "meticulous ... overconfident ... loosely"
       ],
-      "answer": 1,
-      "explanation": "The clause after the colon says that care with evidence produces willingness to state conclusions. So the first blank means scrupulous (fastidious) and the second means confident.\n'Careless' contradicts 'precisely because'. 'Dismissive ... certain' pairs certainty with contempt for evidence, which is the opposite of the claim. 'Anxious ... hesitant' makes care produce hesitation, which reverses the colon.\nAnswer: fastidious ... confident.",
-      "shortcut": "The 'precisely because' construction tells you the two blanks are causally linked in the direction the colon states.",
-      "trap": "Choosing 'anxious ... hesitant' because both sound scholar-like, while reversing the causal claim."
+      "answer": 0,
+      "explanation": "'Precisely because' makes the two attitudes move together, and the clause after the colon says that checking more sources makes her more willing to speak. So the first word is careful, the second confident, and the third describes how plainly she states the position.\nThe other pairs have her careless while checking sources, or confident while hesitating.\nAnswer: fastidious ... confident ... plainly.",
+      "shortcut": "'Precisely because' is a causal link, not a contrast: the first two words must point the same way.",
+      "trap": "Chasing the familiar picture of the cautious scholar and choosing 'anxious ... hesitant ... vaguely', which contradicts 'the more willing she is to state'."
     },
     "fl3-va-33": {
       "id": "fl3-va-33",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Multi-Blank Completion",
+      "topic": "Vocabulary in Context",
       "difficulty": "Hard",
-      "prompt": "Choose the pair of words that best fills the two blanks.\n'The evidence was ____ rather than ____: it did not settle the question, but it narrowed the range of answers that could sensibly be given.'",
+      "prompt": "The evidence was ____ rather than ____: it did not settle the question, but it narrowed the range of answers that could sensibly be given.",
       "options": [
         "suggestive ... conclusive",
         "spurious ... reliable",
@@ -74002,9 +74003,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl3-va-34",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Multi-Blank Completion",
+      "topic": "Vocabulary in Context",
       "difficulty": "Medium",
-      "prompt": "Choose the pair of words that best fills the two blanks.\n'Her style is ____ to the point of ____: every subordinate clause is cut, and the reader is left to supply the connections.'",
+      "prompt": "Her style is ____ to the point of ____: every subordinate clause is cut, and the reader is left to supply the connections.",
       "options": [
         "ornate ... excess",
         "plain ... clarity",
@@ -74013,7 +74014,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 3,
       "explanation": "Cutting every subordinate clause produces a spare style, and taking it to an extreme is austerity. The second word must follow from the first to an extreme degree.\n'Ornate' contradicts the cutting. 'Plain ... clarity' does not describe an extreme at all. 'Terse ... verbosity' pairs a word with its own opposite.\nAnswer: spare ... austerity.",
-      "shortcut": "'To the point of X' requires X to be the same quality carried to excess, not a different quality.",
+      "shortcut": "To the point of X' requires X to be the same quality carried to excess, not a different quality.",
       "trap": "Choosing 'terse ... verbosity' by liking 'terse' and missing that the second word reverses it."
     },
     "fl3-va-35": {
@@ -74134,7 +74135,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl3-va-41",
       "section": "varc",
       "qtype": "pj",
-      "topic": "Para Jumble",
+      "topic": "Para Jumbles",
       "difficulty": "Hard",
       "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n1. The consequence is that the person who is best at the test is not always the person best at the job.\n2. A test measures whatever it is possible to measure in a room, at a fixed time, with a pencil.\n3. This is not a scandal; it is a property of every instrument.\n4. Most employers know this, and most use the test anyway, because the alternative is an interview.\n5. What is possible to measure in a room is a narrow slice of what the job requires.",
       "answerText": "25413",
@@ -74146,19 +74147,19 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl3-va-42",
       "section": "varc",
       "qtype": "pj",
-      "topic": "Para Jumble",
+      "topic": "Para Jumbles",
       "difficulty": "Hard",
       "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n1. A map that showed every street would be unusable at the scale of a country.\n2. Cartographers call this generalisation, and it is not a defect.\n3. Every map, of necessity, leaves things out.\n4. The skill lies in choosing what to leave out, and in saying so on the map itself.\n5. It is a condition of the map being read at all.",
       "answerText": "31254",
       "explanation": "Sentence 3 is the general claim that opens the paragraph. Sentence 1 gives the illustration of it, and sentence 2 names the practice the illustration has just shown.\nSentence 5 explains why 2 says it is not a defect — it is a condition of legibility. Sentence 4 then moves to the practical conclusion about skill and disclosure.\nThe order is 3, 1, 2, 5, 4.\nAnswer: 31254.",
-      "shortcut": "'It' in 5 and 'this' in 2 both need a preceding noun phrase: 2's 'generalisation' and the omission it describes must already be on the page.",
+      "shortcut": "It' in 5 and 'this' in 2 both need a preceding noun phrase: 2's 'generalisation' and the omission it describes must already be on the page.",
       "trap": "Putting 4 before 5, which strands the explanation of why generalisation is necessary."
     },
     "fl3-va-43": {
       "id": "fl3-va-43",
       "section": "varc",
       "qtype": "pj",
-      "topic": "Para Jumble",
+      "topic": "Para Jumbles",
       "difficulty": "Medium",
       "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n1. The library extended its hours and the complaints fell by half.\n2. Nobody had asked the students what they wanted.\n3. When they were finally asked, the answer was not longer hours but quieter ones.\n4. The improvement was real enough, and it was measured carefully.\n5. It was also, in a sense, an answer to a question nobody had put to the people it concerned.",
       "answerText": "14253",
@@ -74170,7 +74171,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl3-va-44",
       "section": "varc",
       "qtype": "pj",
-      "topic": "Para Jumble",
+      "topic": "Para Jumbles",
       "difficulty": "Medium",
       "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n1. A prediction that cannot fail is not a prediction.\n2. The theory was defended so flexibly that every observation confirmed it.\n3. This is why the most persuasive theories are sometimes the least useful.\n4. When a result went against it, an auxiliary assumption was adjusted until it did not.\n5. Persuasion and testability, it turns out, pull in opposite directions here.",
       "answerText": "24153",
@@ -74182,7 +74183,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl3-va-45",
       "section": "varc",
       "qtype": "pj",
-      "topic": "Para Jumble",
+      "topic": "Para Jumbles",
       "difficulty": "Hard",
       "prompt": "The five sentences below form a paragraph when arranged in the correct order. Type the order as a string of digits, for example 21435.\n1. Two colleagues disagree about a figure and spend an hour reconciling their spreadsheets.\n2. They discover that they were measuring different things, and the disagreement dissolves.\n3. Most disputes about numbers are not disputes about arithmetic.\n4. The hour was not wasted, but it was not spent on the problem either.\n5. It was spent discovering what the problem was.",
       "answerText": "31245",
@@ -74929,10 +74930,10 @@ window.ORBIT_MOCK_DATA = {
         "Products that last are penalised by markets because durability produces no visible event, and remedies that only improve information do not fix that."
       ],
       "answer": 3,
-      "explanation": "The passage builds from the invisibility of durability to a critique of disclosure rules and ends by preferring structural remedies. That is the whole arc, and only the fourth option carries both halves.\nAnswer: Products that last are penalised by markets because durability produces no visible event, and remedies that only improve information do not fix that..",
+      "explanation": "The passage builds from the invisibility of durability to a critique of disclosure rules and ends by preferring structural remedies. That is the whole arc, and only the fourth option carries both halves.\nAnswer: Products that last are penalised by markets because durability produces no visible event, and remedies that only improve information do not fix that.",
       "shortcut": "A central-argument question wants the whole passage, so prefer the option with the passage's structure in it, not one of its steps.",
       "trap": "Choosing the first option because it sounds like the passage's complaint. The passage blames an incentive structure, not a conspiracy, and it never accuses manufacturers of intent.",
-      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\\n\\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\\n\\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\\n\\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
+      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\n\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\n\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\n\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
     },
     "fl4-va-02": {
       "id": "fl4-va-02",
@@ -74948,10 +74949,10 @@ window.ORBIT_MOCK_DATA = {
         "explain why the bias survives without anyone intending it."
       ],
       "answer": 3,
-      "explanation": "The sentence is offered as the reason the arithmetic 'stays invisible' — the mechanism by which an unnoticed absence produces a systematic bias.\nAnswer: explain why the bias survives without anyone intending it..",
+      "explanation": "The sentence is offered as the reason the arithmetic 'stays invisible' — the mechanism by which an unnoticed absence produces a systematic bias.\nAnswer: explain why the bias survives without anyone intending it.",
       "shortcut": "Ask what the sentence is doing at that point in the paragraph: it answers the question just raised about invisibility.",
       "trap": "Choosing the second option because the previous sentence mentions a name for the arithmetic. The kettle sentence explains the invisibility, not the terminology.",
-      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\\n\\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\\n\\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\\n\\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
+      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\n\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\n\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\n\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
     },
     "fl4-va-03": {
       "id": "fl4-va-03",
@@ -74967,10 +74968,10 @@ window.ORBIT_MOCK_DATA = {
         "Repair shops in most cities are small businesses with limited capital."
       ],
       "answer": 0,
-      "explanation": "The claim is that information does not help because the shopper is not thinking on a ten-year horizon. Evidence that shoppers do act on long-horizon information attacks precisely that.\nAnswer: Consumers in shops routinely consult a repairability score and pay more for the higher one, even when the price difference is immediate and the benefit is years away..",
+      "explanation": "The claim is that information does not help because the shopper is not thinking on a ten-year horizon. Evidence that shoppers do act on long-horizon information attacks precisely that.\nAnswer: Consumers in shops routinely consult a repairability score and pay more for the higher one, even when the price difference is immediate and the benefit is years away.",
       "shortcut": "Locate the specific claim being attacked, then find the option that contradicts it rather than merely being about the same topic.",
       "trap": "Choosing the second option because it is about regulation. The passage already grants that regulation may have merit, so it does not weaken the disclosure argument.",
-      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\\n\\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\\n\\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\\n\\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
+      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\n\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\n\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\n\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
     },
     "fl4-va-04": {
       "id": "fl4-va-04",
@@ -74986,10 +74987,10 @@ window.ORBIT_MOCK_DATA = {
         "reduce the total cost of ownership for poor households."
       ],
       "answer": 2,
-      "explanation": "The final sentence names the common function: they 'put the long horizon inside the transaction'. Everything else in that sentence is elaboration of that point.\nAnswer: place the long-term consequence of a purchase inside the moment of choosing..",
+      "explanation": "The final sentence names the common function: they 'put the long horizon inside the transaction'. Everything else in that sentence is elaboration of that point.\nAnswer: place the long-term consequence of a purchase inside the moment of choosing.",
       "shortcut": "When three examples are listed together, the passage usually states the shared feature immediately afterwards.",
       "trap": "Choosing the fourth option because it is plausible economics. The passage is making a claim about where the horizon sits, not about who benefits.",
-      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\\n\\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\\n\\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\\n\\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
+      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\n\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\n\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\n\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
     },
     "fl4-va-05": {
       "id": "fl4-va-05",
@@ -75005,10 +75006,10 @@ window.ORBIT_MOCK_DATA = {
         "neutral, presenting both without evaluation."
       ],
       "answer": 1,
-      "explanation": "'Both have merit, and both miss something' is the whole attitude: credit plus a limit.\nAnswer: acknowledging their value while judging them unequal to the problem..",
+      "explanation": "'Both have merit, and both miss something' is the whole attitude: credit plus a limit.\nAnswer: acknowledging their value while judging them unequal to the problem.",
       "shortcut": "Attitude questions turn on concession words. 'Both have merit' prevents a dismissive reading.",
       "trap": "Choosing the first option by reading 'both miss something' as rejection. The sentence concedes merit first, and the order matters.",
-      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\\n\\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\\n\\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\\n\\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
+      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\n\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\n\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\n\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
     },
     "fl4-va-06": {
       "id": "fl4-va-06",
@@ -75024,10 +75025,10 @@ window.ORBIT_MOCK_DATA = {
         "A firm that builds unusually durable goods is likely to increase its market share over time."
       ],
       "answer": 3,
-      "explanation": "The passage argues the durable manufacturer sells fewer units while bearing higher costs and that the market rewards the rival. Gaining market share contradicts its claim.\nAnswer: A firm that builds unusually durable goods is likely to increase its market share over time..",
+      "explanation": "The passage argues the durable manufacturer sells fewer units while bearing higher costs and that the market rewards the rival. Gaining market share contradicts its claim.\nAnswer: A firm that builds unusually durable goods is likely to increase its market share over time.",
       "shortcut": "For an EXCEPT question, test each option for agreement with the passage; three will agree.",
       "trap": "Choosing the first option because it sounds critical of consumers. The passage says exactly this: products are priced by comparison with those that fail.",
-      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\\n\\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\\n\\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\\n\\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
+      "passage": "The cheapest object in a household is usually the one that lasts longest, and this is the opposite of what most people expect. A cheap kettle is bought more often than an expensive one, so its total cost over twenty years is higher; the expensive kettle is bought once and forgotten. Economists have a name for the arithmetic of this, but not for the reason it stays invisible. The reason is that replacement is an event and durability is an absence. Nobody notices the kettle that did not break.\n\nThe consequence is a systematic bias in how consumers and firms judge value. A product that fails dramatically and is replaced generates a story, a warranty claim, and a purchase decision. A product that simply keeps working generates nothing, and because nothing is what it generates, it is priced by comparison with products that fail. This penalises exactly the manufacturers who build well. If a firm's goods outlast its rivals', the firm sells fewer units over the same period while bearing the higher cost of better materials, and the market rewards the rival.\n\nThe usual remedy proposed is regulation: mandate a minimum lifespan, or require that repairability be disclosed. Both have merit, and both miss something. A disclosure rule is only as good as the reader's ability to act on it, and a consumer standing in a shop, deciding between two boxes on a shelf, is not in a position to weigh a ten-year horizon against a price difference payable today. The informational fix assumes a decision-maker who is already thinking in the timescale the problem lives in.\n\nThere is a harder answer, and it is uncomfortable because it does not blame anyone in particular. The bias exists because replacement and durability are experienced on different clocks, and no amount of labelling changes which clock a person is standing in front of. What changes behaviour is not better information about the future but a different location in the present. Repair shops, second-hand markets and lending libraries all do the same thing: they put the long horizon inside the transaction, so that the person choosing a kettle is also, immediately and visibly, the person who will have to live with it."
     },
     "fl4-va-07": {
       "id": "fl4-va-07",
@@ -75043,10 +75044,10 @@ window.ORBIT_MOCK_DATA = {
         "weather forecasters should stop issuing probabilities because the public cannot understand them."
       ],
       "answer": 0,
-      "explanation": "The passage repeatedly frames the problem as a mismatch of grammars between the class and the single case, and explicitly declines to blame public understanding.\nAnswer: probability statements describe classes while their users must act once, and the mismatch is what produces misunderstanding..",
+      "explanation": "The passage repeatedly frames the problem as a mismatch of grammars between the class and the single case, and explicitly declines to blame public understanding.\nAnswer: probability statements describe classes while their users must act once, and the mismatch is what produces misunderstanding.",
       "shortcut": "The correct main point usually appears in the passage as an explicit refusal of a simpler reading — here, 'not a failure of public understanding so much as a mismatch of grammars'.",
       "trap": "Choosing the third option because the passage describes errors. It goes out of its way to say the listener's reasoning is not the defect.",
-      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\\n\\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\\n\\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\\n\\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
+      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\n\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\n\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\n\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
     },
     "fl4-va-08": {
       "id": "fl4-va-08",
@@ -75062,10 +75063,10 @@ window.ORBIT_MOCK_DATA = {
         "suggest that umbrellas are a rational response to a 30 per cent chance."
       ],
       "answer": 2,
-      "explanation": "The example shows the forecast being exactly right while the user's experience suggests otherwise, which is the passage's point about invisible substitution.\nAnswer: show that a correct forecast can feel wrong to the person who acts on it..",
+      "explanation": "The example shows the forecast being exactly right while the user's experience suggests otherwise, which is the passage's point about invisible substitution.\nAnswer: show that a correct forecast can feel wrong to the person who acts on it.",
       "shortcut": "Ask what the example demonstrates that the preceding sentence asserted.",
       "trap": "Choosing the second option because the example is about rain. The difficulty of prediction is not at issue: the forecast was accurate.",
-      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\\n\\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\\n\\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\\n\\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
+      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\n\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\n\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\n\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
     },
     "fl4-va-09": {
       "id": "fl4-va-09",
@@ -75081,10 +75082,10 @@ window.ORBIT_MOCK_DATA = {
         "A probability is more useful when its audience is told what population it summarises."
       ],
       "answer": 3,
-      "explanation": "The final paragraph asks for the number to be accompanied by a statement of what it is a number about. The endorsement option restates that.\nAnswer: A probability is more useful when its audience is told what population it summarises..",
+      "explanation": "The final paragraph asks for the number to be accompanied by a statement of what it is a number about. The endorsement option restates that.\nAnswer: A probability is more useful when its audience is told what population it summarises.",
       "shortcut": "For endorsement questions, find the passage's own recommendation, usually in the last paragraph.",
       "trap": "Choosing the third option because it sounds reasonable. The passage explicitly denies that numeracy is the problem.",
-      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\\n\\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\\n\\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\\n\\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
+      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\n\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\n\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\n\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
     },
     "fl4-va-10": {
       "id": "fl4-va-10",
@@ -75100,10 +75101,10 @@ window.ORBIT_MOCK_DATA = {
         "the apparent exactness of a probability overstates how much it can tell a single decision-maker."
       ],
       "answer": 3,
-      "explanation": "The passage's point is about the compression of a population into a number that cannot speak to one case; precision overstates the work done at the level of the single case.\nAnswer: the apparent exactness of a probability overstates how much it can tell a single decision-maker..",
+      "explanation": "The passage's point is about the compression of a population into a number that cannot speak to one case; precision overstates the work done at the level of the single case.\nAnswer: the apparent exactness of a probability overstates how much it can tell a single decision-maker.",
       "shortcut": "Interpret the phrase in the sentence's own terms: precision against work done, not accuracy against error.",
       "trap": "Choosing the second option, which reads the sentence as a claim about accuracy. The passage insists the forecast 'was exactly right'.",
-      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\\n\\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\\n\\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\\n\\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
+      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\n\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\n\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\n\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
     },
     "fl4-va-11": {
       "id": "fl4-va-11",
@@ -75119,10 +75120,10 @@ window.ORBIT_MOCK_DATA = {
         "patients and borrowers are worse at statistics than commuters are."
       ],
       "answer": 0,
-      "explanation": "The paragraph opens by saying 'the same structure appears wherever experts communicate uncertainty', so the examples demonstrate generality.\nAnswer: the class-versus-single-case structure is not peculiar to weather forecasting..",
+      "explanation": "The paragraph opens by saying 'the same structure appears wherever experts communicate uncertainty', so the examples demonstrate generality.\nAnswer: the class-versus-single-case structure is not peculiar to weather forecasting.",
       "shortcut": "When two examples follow a generalisation, the function is almost always to establish that the point travels.",
       "trap": "Choosing the second option because the examples are weightier. Consequence is not the claim; generality is.",
-      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\\n\\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\\n\\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\\n\\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
+      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\n\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\n\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\n\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
     },
     "fl4-va-12": {
       "id": "fl4-va-12",
@@ -75138,18 +75139,18 @@ window.ORBIT_MOCK_DATA = {
         "It encourages experts to overstate their confidence."
       ],
       "answer": 0,
-      "explanation": "The criticism is that the compression is invisible precisely where it matters most, and the remedy proposed is to say what the number is about when it is delivered.\nAnswer: It hides, at the moment of delivery, the population that it summarises..",
+      "explanation": "The criticism is that the compression is invisible precisely where it matters most, and the remedy proposed is to say what the number is about when it is delivered.\nAnswer: It hides, at the moment of delivery, the population that it summarises.",
       "shortcut": "The principal criticism is usually the one the recommended remedy answers.",
       "trap": "Choosing the third option because applying a population figure to one case feels invalid. The author says the statement is true, not unsound.",
-      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\\n\\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\\n\\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\\n\\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
+      "passage": "Weather forecasts are stated in probabilities, and almost everyone who uses them misunderstands what the number refers to. 'A 30 per cent chance of rain' does not mean that it will rain on 30 per cent of the day, nor that 30 per cent of the region will be wet. It means that on days with these atmospheric conditions, it rained on roughly 30 per cent of them. The forecast is a claim about a class of days, and the user is standing inside one member of the class.\n\nThis is not a failure of public understanding so much as a mismatch of grammars. The forecaster speaks in frequencies over an ensemble; the commuter asks a question about a single afternoon and needs a yes or a no. Because the forecast cannot supply the yes or the no, the user substitutes one, and the substitution is invisible. A person who takes an umbrella on a 30 per cent day and stays dry may conclude that the forecast was wrong, when the forecast was exactly right and the outcome simply fell in the other 70 per cent.\n\nThe same structure appears wherever experts communicate uncertainty to people who must act once. A doctor saying that a treatment works in 60 per cent of cases is describing a class; the patient is a sample of one and will either respond or not. A bank quoting a default probability is describing a portfolio; the borrower is a single loan. In each case, the expert's statement is true and the listener's experience is not a test of it, and in each case the listener will treat it as one.\n\nWhat follows is not that experts should stop quantifying. It is that the number is doing less work than its precision suggests. A probability is a compressed summary of a population, and the compression is invisible precisely where it matters most: at the level of the single case. The honest response is not to abandon the number but to say what it is a number about, at the moment it is delivered, rather than in a footnote. A forecaster who says 'this is what happened on days like today' has given the commuter something the percentage alone cannot."
     },
     "fl4-va-13": {
       "id": "fl4-va-13",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Vocabulary",
+      "topic": "Vocabulary in Context",
       "difficulty": "Medium",
-      "prompt": "In the sentence: 'Her explanation of the ruling was lucid, and even the reporters who had covered the case for years found they had misunderstood it.'",
+      "prompt": "In the sentence 'Her explanation of the ruling was lucid, and even the reporters who had covered the case for years found they had misunderstood it', the word lucid most nearly means",
       "options": [
         "legally accurate but emotionally cold",
         "brief to the point of being dismissive",
@@ -75165,9 +75166,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl4-va-14",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Vocabulary",
+      "topic": "Vocabulary in Context",
       "difficulty": "Medium",
-      "prompt": "In the sentence: 'The committee's capricious rulings left even its own members unable to predict what the following month would bring.'",
+      "prompt": "In the sentence 'The committee's capricious rulings left even its own members unable to predict what the following month would bring', the word capricious most nearly means",
       "options": [
         "excessively severe in punishment",
         "given to sudden changes without apparent reason",
@@ -75183,9 +75184,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl4-va-15",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Vocabulary",
+      "topic": "Vocabulary in Context",
       "difficulty": "Medium",
-      "prompt": "In the sentence: 'The heat and the endless procedural delays enervated the whole team, so that by the fourth week nobody could summon the energy to object.'",
+      "prompt": "In the sentence 'The heat and the endless procedural delays enervated the whole team, so that by the fourth week nobody could summon the energy to object', the word enervated most nearly means",
       "options": [
         "united in common purpose",
         "filled with nervous anticipation",
@@ -75201,9 +75202,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl4-va-16",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Vocabulary",
+      "topic": "Vocabulary in Context",
       "difficulty": "Medium",
-      "prompt": "In the sentence: 'Her approach to the negotiations was pragmatic: she gave up the demand for a public apology in exchange for the clause that actually protected her clients.'",
+      "prompt": "In the sentence 'Her approach to the negotiations was pragmatic: she gave up the demand for a public apology in exchange for the clause that actually protected her clients', the word pragmatic most nearly means",
       "options": [
         "motivated by personal ambition",
         "guided by legal precedent",
@@ -75219,9 +75220,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl4-va-17",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Vocabulary",
+      "topic": "Idioms",
       "difficulty": "Medium",
-      "prompt": "In the sentence: 'The board had delayed the factory closure for two years, but in the end it bit the bullet and announced the decision.'",
+      "prompt": "In the sentence 'The board had delayed the factory closure for two years, but in the end it bit the bullet and announced the decision', the phrase bite the bullet most nearly means",
       "options": [
         "to act rashly without planning",
         "to make a decision in anger",
@@ -75237,9 +75238,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl4-va-18",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Vocabulary",
+      "topic": "Idioms",
       "difficulty": "Medium",
-      "prompt": "In the sentence: 'It was not the strongest application that won, he said; someone had pulled strings on the candidate's behalf.'",
+      "prompt": "In the sentence 'It was not the strongest application that won, he said; someone had pulled strings on the candidate's behalf', the phrase pull strings most nearly means",
       "options": [
         "to expose a hidden conflict of interest",
         "to withdraw from an agreement at the last moment",
@@ -75255,9 +75256,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl4-va-19",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Vocabulary",
+      "topic": "Word Usage",
       "difficulty": "Medium",
-      "prompt": "Choose the option that uses the correct word in both blanks. 'The reform was justified on ____ grounds, but the cars it encouraged were not ____ to run.'",
+      "prompt": "The reform was justified on ____ grounds, but the cars it encouraged were not ____ to run: the policy makers were thinking about the national accounts, while the buyers were thinking about their monthly outgoings.",
       "options": [
         "economic; economic",
         "economic; economical",
@@ -75275,7 +75276,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Medium",
-      "prompt": "Each of the following sentences is divided into four parts (1) to (4). Identify the part containing an error, or choose (5) if there is no error.\\n\\n(1) Neither the manager nor the employees / (2) was informed about the change / (3) in the schedule, / (4) which had been announced only that morning.",
+      "prompt": "Each of the following sentences is divided into four parts (1) to (4). Identify the part containing an error, or choose (5) if there is no error.\n\n(1) Neither the manager nor the employees / (2) was informed about the change / (3) in the schedule, / (4) which had been announced only that morning.",
       "options": [
         "(2)",
         "(3)",
@@ -75373,7 +75374,7 @@ window.ORBIT_MOCK_DATA = {
         "Curating a collection is a task that only specialists can perform."
       ],
       "answer": 1,
-      "explanation": "The passage's claim is that deferral is the mechanism: low cost means the discard decision is never made. The blank should complete that mechanism, not introduce a new claim.\nAnswer: The expense is small enough today that the question of what to keep never gets asked at all..",
+      "explanation": "The passage's claim is that deferral is the mechanism: low cost means the discard decision is never made. The blank should complete that mechanism, not introduce a new claim.\nAnswer: The expense is small enough today that the question of what to keep never gets asked at all.",
       "shortcut": "Look at the sentence just before the blank: it supplies the idea the blank must complete.",
       "trap": "Choosing the first option, which introduces a comparison to performance that the passage never makes. A plausible-sounding claim is not the same as the passage's next step."
     },
@@ -75391,7 +75392,7 @@ window.ORBIT_MOCK_DATA = {
         "Anonymous review has a long history in every academic field."
       ],
       "answer": 0,
-      "explanation": "The passage promises a stronger argument than fairness and then describes a change in how reviewers write. The blank must announce that shift of ground to quality.\nAnswer: The stronger argument is about the quality of the criticism itself..",
+      "explanation": "The passage promises a stronger argument than fairness and then describes a change in how reviewers write. The blank must announce that shift of ground to quality.\nAnswer: The stronger argument is about the quality of the criticism itself.",
       "shortcut": "The sentence after the blank describes writing and specificity, so the blank must be about the quality of criticism.",
       "trap": "Choosing the second option, which attacks fairness. The passage says fairness is sound, so it cannot be dismissed in the same breath."
     },
@@ -75409,7 +75410,7 @@ window.ORBIT_MOCK_DATA = {
         "Municipal budgets are usually set on a three-year cycle."
       ],
       "answer": 2,
-      "explanation": "The passage's arc is cost deferred from the planting decision to an unfunded future. The blank should name that deferral before the final sentence draws the lesson.\nAnswer: This is why the most expensive trees in a city are often the oldest ones..",
+      "explanation": "The passage's arc is cost deferred from the planting decision to an unfunded future. The blank should name that deferral before the final sentence draws the lesson.\nAnswer: This is why the most expensive trees in a city are often the oldest ones.",
       "shortcut": "The final sentence is a conclusion about timing, so the blank should be the diagnosis it concludes from.",
       "trap": "Choosing the second option because it is true of trees in general. Relevance is not the test; continuity of the argument is."
     },
@@ -75427,7 +75428,7 @@ window.ORBIT_MOCK_DATA = {
         "Neither claim is usually stated anywhere on the map itself."
       ],
       "answer": 3,
-      "explanation": "The passage says two claims are made, then concludes that apparent neutrality is itself a claim. The blank must note that the claims go unstated, which is what makes the pretence possible.\nAnswer: Neither claim is usually stated anywhere on the map itself..",
+      "explanation": "The passage says two claims are made, then concludes that apparent neutrality is itself a claim. The blank must note that the claims go unstated, which is what makes the pretence possible.\nAnswer: Neither claim is usually stated anywhere on the map itself.",
       "shortcut": "The word 'therefore' after the blank tells you the blank is the premise, not a conclusion.",
       "trap": "Choosing the last option, which is about users rather than about the map's silence. The subject of the paragraph is the map, not its audience."
     },
@@ -75435,7 +75436,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl4-va-29",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Multi-Blank",
+      "topic": "Vocabulary in Context",
       "difficulty": "Medium",
       "prompt": "The senator's speech was praised as ____, but its substance was ____: every sentence was graceful and none of them committed her to anything.",
       "options": [
@@ -75453,7 +75454,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl4-va-30",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Multi-Blank",
+      "topic": "Vocabulary in Context",
       "difficulty": "Medium",
       "prompt": "Far from being ____, the new evidence was so ____ that the original theory had to be abandoned within a year.",
       "options": [
@@ -75471,25 +75472,25 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl4-va-31",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Multi-Blank",
+      "topic": "Vocabulary in Context",
       "difficulty": "Medium",
-      "prompt": "Her memoir is ____ rather than ____: it records what happened without ever attempting to explain why it mattered.",
+      "prompt": "Her memoir is ____ rather than ____: it records what happened without ever attempting to explain why it mattered, and the reader is left to supply the ____ judgements the book itself refuses to make.",
       "options": [
-        "descriptive ... interpretive",
-        "lyrical ... prosaic",
-        "exhaustive ... selective",
-        "candid ... evasive"
+        "descriptive ... interpretive ... evaluative",
+        "lyrical ... prosaic ... historical",
+        "faithful ... inventive ... aesthetic",
+        "candid ... evasive ... moral"
       ],
       "answer": 0,
-      "explanation": "'Records what happened without explaining why it mattered' is description without interpretation, so the two words must name that contrast.\nAnswer: descriptive ... interpretive.",
-      "shortcut": "The 'rather than' frame plus the colon definition pins both words at once.",
-      "trap": "Choosing candid and evasive. Candour is about honesty, and the sentence is about the absence of explanation, not the presence of truth."
+      "explanation": "'Rather than' sets the first two words in opposition, and the colon explains the contrast: it records what happened and does not explain why it mattered. So descriptive, not interpretive, and the judgements it refuses to make are the evaluative ones.\nThe book is neither evasive nor prosaic: it tells everything and explains nothing.\nAnswer: descriptive ... interpretive ... evaluative.",
+      "shortcut": "Split the pair: the first word is what the first clause says the book does, the second is what the clause says it declines to do.",
+      "trap": "Choosing candid and evasive, which asks the book to be candid and evasive at once rather than candid and unexplanatory."
     },
     "fl4-va-32": {
       "id": "fl4-va-32",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Multi-Blank",
+      "topic": "Vocabulary in Context",
       "difficulty": "Medium",
       "prompt": "The committee's report was ____ in tone and ____ in substance, a combination that satisfied nobody: it offended the ministry without proposing anything it could act on.",
       "options": [
@@ -75499,7 +75500,7 @@ window.ORBIT_MOCK_DATA = {
         "neutral ... detailed"
       ],
       "answer": 1,
-      "explanation": "'Satisfied nobody' plus offending the ministry without proposing anything actionable: the tone was soothing, the content empty.\nAnswer: conciliatory ... vacuous.",
+      "explanation": "'Satisfied nobody' plus offending the ministry while proposing nothing actionable: the tone was soothing and the content empty.\nAnswer: conciliatory ... vacuous.",
       "shortcut": "The colon after the two blanks supplies the test: the words must explain both halves of the complaint.",
       "trap": "Choosing neutral and detailed, which describes a good report rather than the one the sentence complains about."
     },
@@ -75507,25 +75508,25 @@ window.ORBIT_MOCK_DATA = {
       "id": "fl4-va-33",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Multi-Blank",
+      "topic": "Vocabulary in Context",
       "difficulty": "Medium",
-      "prompt": "What looks like ____ in a young writer is often only ____: the willingness to imitate is frequently mistaken for the confidence to originate.",
+      "prompt": "What looks like ____ in a young writer is often only ____: the willingness to imitate is frequently mistaken for the ____ to originate.",
       "options": [
-        "discipline ... talent",
-        "talent ... industry",
-        "originality ... mimicry",
-        "ambition ... caution"
+        "discipline ... mimicry ... patience",
+        "talent ... industry ... desire",
+        "originality ... mimicry ... confidence",
+        "ambition ... caution ... courage"
       ],
       "answer": 2,
-      "explanation": "The second half says imitation is mistaken for confidence to originate, so the first blank is the appearance (originality) and the second is the reality (mimicry).\nAnswer: originality ... mimicry.",
-      "shortcut": "'What looks like X is often only Y' sets appearance against reality.",
-      "trap": "Choosing talent and industry, which is a real contrast but not the one the sentence's second half describes."
+      "explanation": "The colon restates the contrast: imitating is mistaken for originating. So the quality on show is taken to be originality, it is really mimicry, and what the imitator lacks is the confidence to originate.\nTalent and industry are not opposites, and caution is not what imitation is mistaken for.\nAnswer: originality ... mimicry ... confidence.",
+      "shortcut": "Read the third blank as the quality the writer would need but does not have; that names what the imitation is standing in for.",
+      "trap": "Choosing ambition, caution and courage, where caution is not a virtue that imitation could plausibly be mistaken for."
     },
     "fl4-va-34": {
       "id": "fl4-va-34",
       "section": "varc",
       "qtype": "mcq",
-      "topic": "Multi-Blank",
+      "topic": "Vocabulary in Context",
       "difficulty": "Medium",
       "prompt": "The policy was ____ in design but ____ in execution, and the gap between the two is where most of its failures are to be found.",
       "options": [
@@ -75553,10 +75554,10 @@ window.ORBIT_MOCK_DATA = {
         "That parents are the only cause of the problem."
       ],
       "answer": 2,
-      "explanation": "'That is a fair point' concedes Sunita's proposal about judging the notebook rather than the object. It is a concession about the rule's design, not about cancelling the fair.\nAnswer: That changing what is judged could reduce the incentive to buy a project..",
+      "explanation": "'That is a fair point' concedes Sunita's proposal about judging the notebook rather than the object. It is a concession about the rule's design, not about cancelling the fair.\nAnswer: That changing what is judged could reduce the incentive to buy a project.",
       "shortcut": "Locate the words of agreement: 'that is a fair point' is the only concession, and it points back to the previous speaker's proposal.",
       "trap": "Reading the concession as agreement with the whole argument. Ramesh concedes one point and immediately returns to the cost.",
-      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\\n\\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
+      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\n\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
     },
     "fl4-va-36": {
       "id": "fl4-va-36",
@@ -75572,10 +75573,10 @@ window.ORBIT_MOCK_DATA = {
         "the fair should be cancelled and the rule changed instead."
       ],
       "answer": 0,
-      "explanation": "If the rule is the problem and not the fair, then fixing the rule makes the spending defensible, which is exactly what she says in her second sentence.\nAnswer: the fair would be worth its cost if the submission rule were changed..",
+      "explanation": "If the rule is the problem and not the fair, then fixing the rule makes the spending defensible, which is exactly what she says in her second sentence.\nAnswer: the fair would be worth its cost if the submission rule were changed.",
       "shortcut": "Take the structure 'not A but B' seriously: it relocates the fault, which means A can stand once B is fixed.",
       "trap": "Assuming that opposing the diagnosis means opposing the fair. She explicitly defends the fair by attacking the rule instead.",
-      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\\n\\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
+      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\n\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
     },
     "fl4-va-37": {
       "id": "fl4-va-37",
@@ -75591,10 +75592,10 @@ window.ORBIT_MOCK_DATA = {
         "a concession that rules are usually unnecessary."
       ],
       "answer": 2,
-      "explanation": "He argues the rule would be honoured only by the honest, which is an argument that the proposed remedy would not work. That is a challenge to effectiveness, not to character.\nAnswer: a challenge to the effectiveness of Sunita's proposed rule..",
+      "explanation": "He argues the rule would be honoured only by the honest, which is an argument that the proposed remedy would not work. That is a challenge to effectiveness, not to character.\nAnswer: a challenge to the effectiveness of Sunita's proposed rule.",
       "shortcut": "Classify the move before reading the options: is it an objection about facts, about character, or about values?",
       "trap": "Choosing the first option because the objection is pointed. It questions whether a rule would work, not whether Sunita is trustworthy.",
-      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\\n\\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
+      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\n\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
     },
     "fl4-va-38": {
       "id": "fl4-va-38",
@@ -75610,10 +75611,10 @@ window.ORBIT_MOCK_DATA = {
         "That judging by questions is cheaper than judging by objects."
       ],
       "answer": 2,
-      "explanation": "Her proposal only defeats the bought-project problem if the evidence she names cannot be bought in the same way; otherwise the incentive survives, as Ramesh says it will.\nAnswer: That the work done by a student is harder to purchase than the finished object..",
+      "explanation": "Her proposal only defeats the bought-project problem if the evidence she names cannot be bought in the same way; otherwise the incentive survives, as Ramesh says it will.\nAnswer: That the work done by a student is harder to purchase than the finished object.",
       "shortcut": "Ask what must be true for the remedy to work at all.",
       "trap": "Choosing the cheaper option because Ramesh later mentions cost. The saving is not part of her argument at that point.",
-      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\\n\\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
+      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\n\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
     },
     "fl4-va-39": {
       "id": "fl4-va-39",
@@ -75629,10 +75630,10 @@ window.ORBIT_MOCK_DATA = {
         "repeat his original objection in stronger terms."
       ],
       "answer": 2,
-      "explanation": "He accepts the point and then raises the stall-and-prize expenditure as a separate cost that the judging fix does not touch. It is a new consideration, not a restatement.\nAnswer: introduce a consideration that none of the proposed fixes addresses..",
+      "explanation": "He accepts the point and then raises the stall-and-prize expenditure as a separate cost that the judging fix does not touch. It is a new consideration, not a restatement.\nAnswer: introduce a consideration that none of the proposed fixes addresses.",
       "shortcut": "Watch what a speaker does after conceding: the next clause usually opens new ground rather than returning to old.",
       "trap": "Choosing the fourth option because his first and last sentences both mention money. The earlier objection was about quality, the later one about an alternative use of the same sum.",
-      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\\n\\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
+      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\n\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
     },
     "fl4-va-40": {
       "id": "fl4-va-40",
@@ -75648,10 +75649,10 @@ window.ORBIT_MOCK_DATA = {
         "That judging should be based on what a student can explain."
       ],
       "answer": 0,
-      "explanation": "Sunita says 'I agree about the bought projects', so that fact is common ground. Cancellation, the library, and the judging method all divide them.\nAnswer: That some students submitted projects they did not build themselves..",
+      "explanation": "Sunita says 'I agree about the bought projects', so that fact is common ground. Cancellation, the library, and the judging method all divide them.\nAnswer: That some students submitted projects they did not build themselves.",
       "shortcut": "The shared premise is usually stated explicitly early, before the disagreement begins.",
       "trap": "Choosing the last option because Sunita proposes it. Ramesh calls it a fair point but does not adopt it as his position.",
-      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\\n\\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
+      "passage": "The following exchange is from a school committee meeting about whether to keep the annual science fair.\n\nRAMESH: We should cancel it. Last year we spent four lakh rupees and the projects were, frankly, poor. Half of them were bought from a shop rather than built.\nSUNITA: I agree about the bought projects, and I would go further. The problem is not the fair but the rule that lets students submit anything at all. Fix the rule and the spending becomes defensible.\nRAMESH: A rule will not stop a parent with money and a spare afternoon. If the incentive to buy a good project is still there, the rule will only be honoured by the honest.\nSUNITA: Then we change the incentive. Judge the project on the student's notebook and the questions they can answer, not on the object they bring.\nRAMESH: That is a fair point, and it does not cost anything. But it still leaves the four lakh rupees of stalls and prizes, which is money the library has been asking for since 2019."
     },
     "fl4-va-41": {
       "id": "fl4-va-41",
@@ -75712,6 +75713,3592 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Reading the sentences in the correct order, the digits are 31542.\nThe correction ('better told') must follow the popular account, and 'that agreement' needs the customs officer's consent before it. The evidence about ports closes the paragraph.\nAnswer: 31542.",
       "shortcut": "Two anchors: the pivot 'it is better told' and the demonstrative 'that agreement'. Both point backwards to a specific sentence.",
       "trap": "Separating the evidence from the claim it supports. The ports sentence must come after the agreement is named as the innovation."
+    },
+    "roh20-qa-01": {
+      "id": "roh20-qa-01",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Easy",
+      "prompt": "Present sum of money amounts to Rs 800 in two years and to Rs 920 in three years, then the present sum of money is",
+      "answer": 2,
+      "explanation": "The same principal earns 800 in 2 years and 920 in 3 years, so the interest added in the third year alone is 920 − 800 = 120.\nAt simple interest every year adds that same 120, so two years add 240. The principal is therefore 800 − 240 = 560.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": "The third year adds exactly the first year's interest.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "420",
+        "690",
+        "560",
+        "None of the options"
+      ]
+    },
+    "roh20-qa-02": {
+      "id": "roh20-qa-02",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Medium",
+      "prompt": "Bhavani invested an amount of Rs. 13900 divided in two different schemes, A and B at the simple interest rate of 14% per annum and 11% per annum respectively if the total amount of simple interest earned in two year be Rs. 3508, what was the amount invested in Scheme B?",
+      "answer": 0,
+      "explanation": "Two years at these rates means each rupee earns 28 paise in A and 22 paise in B.\nIf all 13900 went to B the interest would be 13900 × 0.22 = 3058. The actual interest is 3508, which is 450 more.\nEach rupee moved from B to A adds 0.06, so A holds 450 ÷ 0.06 = 7500 and B holds 13900 − 7500 = 6400.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": "All-at-11% first, then account for the gap.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "6400",
+        "6500",
+        "7200",
+        "7900"
+      ]
+    },
+    "roh20-qa-03": {
+      "id": "roh20-qa-03",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Indices",
+      "difficulty": "Easy",
+      "prompt": "What is the square root of 99999?",
+      "answer": 1,
+      "explanation": "316² = 99856 and 317² = 100489, so the root lies between 316 and 317.\nWriting 99999 = 316² + 143, the increment is 143 ÷ (2 × 316) = 0.2262, so the root is 316.2262.\nThe options differ only in the second decimal, and the key is 316.22: the paper cuts at two decimals rather than rounding, since rounding would give 316.23. Treat this as an approximation question.",
+      "tags": [
+        "Indices"
+      ],
+      "shortcut": "Find the nearest square below and correct once.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "316.23",
+        "316.22",
+        "316.21",
+        "316.2"
+      ]
+    },
+    "roh20-qa-04": {
+      "id": "roh20-qa-04",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Indices",
+      "difficulty": "Medium",
+      "prompt": "What is the cube root of 55555?",
+      "answer": 2,
+      "explanation": "38³ = 54872 and 39³ = 59319, so the root is between 38 and 39.\nWriting 55555 = 54872 + 683, the increment is 683 ÷ (3 × 38²) = 683 ÷ 4332 = 0.1577, so the root is 38.1577.\nCut at two decimals, as this paper does throughout, that is 38.15; rounding would give 38.16, which is the trap next to it.",
+      "tags": [
+        "Indices"
+      ],
+      "shortcut": "Bracket it between two cubes.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "38.17",
+        "38.16",
+        "38.15",
+        "38.14"
+      ]
+    },
+    "roh20-qa-05": {
+      "id": "roh20-qa-05",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Easy",
+      "prompt": "In a factory there are three types of machines b1, b2, and b3 which produces 20%, 15%, and 32% of the total products respectively. Further, machines b1, b2, and b3 which produces 3%, 7%, and 2% defective products respectively. Find the percentage of non-defective products?",
+      "answer": 3,
+      "explanation": "The three machines account for 20 + 15 + 32 = 67% of the output, so work in a batch of 100 products.\nDefectives: b1 gives 20 × 0.03 = 0.6, b2 gives 15 × 0.07 = 1.05 and b3 gives 32 × 0.02 = 0.64, a total of 2.29.\nGood products from these three total 67 − 2.29 = 64.71.\nThe paper cuts at the decimal rather than rounding, so this is 64%, not 65% — the same truncation that sets its two root questions.\n\nNote: the three percentages add to 67, not 100, so the question leaves 33% of the output unaccounted for. The options are consistent only with reading the answer as a share of the named machines' output, which is how the key is reached.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": "Only the defective share has to be added up.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "46%",
+        "30%",
+        "53%",
+        "64%"
+      ]
+    },
+    "roh20-qa-06": {
+      "id": "roh20-qa-06",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "difficulty": "Easy",
+      "prompt": "In a 1000 meter race Rishi beats Koustab by 50 meters. In the same race, by what time margin Koustab beat Pandey who runs at 4 meter per second?",
+      "answer": 1,
+      "explanation": "Rishi beating Koustab by 50 m fixes only the ratio of their speeds. Pandey's speed of 4 m/s says nothing about how fast either of the other two ran.\nWith two unknowns and one relation, the time margin cannot be found from what is given.\n\nNote: IIM Rohtak dropped this question because its data is insufficient. The key shown is the one the source records for it; treat the item as void when you score the paper yourself.",
+      "tags": [
+        "Time, Speed & Distance"
+      ],
+      "shortcut": "Nothing here fixes a speed, so nothing can be computed.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "100",
+        "50",
+        "75",
+        "60"
+      ]
+    },
+    "roh20-qa-07": {
+      "id": "roh20-qa-07",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "difficulty": "Easy",
+      "prompt": "Guru and Chela walk around a circular path of 115 km in circumference, they start together from the same point. If they walk at speed of 4 and 5 kmph respectively, also they walk in the same direction, when will they meet?",
+      "answer": 0,
+      "explanation": "Walking the same way, the faster gains 5 − 4 = 1 km/h on the slower.\nThey meet again when he has gained one full lap, 115 km, which takes 115 ÷ 1 = 115 hours.",
+      "tags": [
+        "Time, Speed & Distance"
+      ],
+      "shortcut": "Same direction means the relative speed is the difference.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "After 115 hours",
+        "After 125 hours",
+        "After 120 hours",
+        "After 210 hours"
+      ]
+    },
+    "roh20-qa-08": {
+      "id": "roh20-qa-08",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Medium",
+      "prompt": "Five racquets need to be placed in three boxes. Each box can hold all the five racquets. In how many ways can the racquets be placed in the boxes so that no box can be empty if all racquets are different but all boxes are identical?",
+      "answer": 1,
+      "explanation": "With identical boxes and no empty box, the five racquets split into three unlabelled groups whose sizes are either 3-1-1 or 2-2-1.\nSplit 3-1-1: choose the group of three, 5C3 = 10, the other two are forced, so 10 ways.\nSplit 2-2-1: choose the single racquet, 5 ways, then split the remaining four into two pairs, which is 3 ways. That gives 15.\nTogether 10 + 15 = 25.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Five distinct items into three identical boxes, none empty.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "24",
+        "25",
+        "27",
+        "26"
+      ]
+    },
+    "roh20-qa-09": {
+      "id": "roh20-qa-09",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Easy",
+      "prompt": "How many signposts can be made using 6 different coloured symbols when any number of them can be posted at a time?",
+      "answer": 3,
+      "explanation": "Read as a choice of colours, each of the six is either used or not, giving 2⁶ = 64 combinations, or 63 once the empty one is excluded.\n\nNote: no option is anywhere near 63, and no reading of 'any number of them' — 6⁶, or an ordered arrangement of up to six — lands on any of the four either. The key is reproduced as the source records it (1956); treat this item as void when scoring yourself.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Each colour is used or it is not; order is not asked for.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1988",
+        "1976",
+        "1966",
+        "1956"
+      ]
+    },
+    "roh20-qa-10": {
+      "id": "roh20-qa-10",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Medium",
+      "prompt": "There are 12 copies of Beetles CDs, 7 copies of Pink Floyd CDs, 3 different CDs of Michael Jackson, and 2 different CDs of Madonna. Find the number of ways in which one or more than one CD can be selected?",
+      "answer": 3,
+      "explanation": "From the 12 identical Beetles copies you may take 0 to 12, so 13 choices; from the 7 Pink Floyd copies, 8 choices.\nThe 3 Michael Jackson CDs are all different, so each is taken or not: 2³ = 8. Likewise 2² = 4 for Madonna.\nTotal including the empty selection: 13 × 8 × 8 × 4 = 3328. Taking away the empty one gives 3327.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Copies of one album are the same CD; different CDs are not.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3388",
+        "3376",
+        "3366",
+        "3327"
+      ]
+    },
+    "roh20-qa-11": {
+      "id": "roh20-qa-11",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Conceptual",
+      "prompt": "Please calculate in how many ways can a platoon of sixteen soldiers be chosen out of a total of twenty soldiers for a surgical strike?",
+      "answer": 0,
+      "explanation": "The platoon is an unordered choice, so this is 20C16, which equals 20C4.\n20C4 = (20 × 19 × 18 × 17) ÷ (4 × 3 × 2 × 1) = 116280 ÷ 24 = 4845.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Choosing 16 of 20 is choosing 4 to leave out.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4845",
+        "4800",
+        "4855",
+        "4955"
+      ]
+    },
+    "roh20-qa-12": {
+      "id": "roh20-qa-12",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Conceptual",
+      "prompt": "A box contains 2 white shirts, 3 black shirts, and 4 red shirts. In how many ways can 3 shirts be drawn from the box, if at least one black shirt is to be included in the draw?",
+      "answer": 2,
+      "explanation": "There are 9 shirts, so 9C3 = 84 ways to draw any three.\nExcluding black leaves 6 shirts, giving 6C3 = 20 ways with no black.\nAt least one black is 84 − 20 = 64.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "All ways, minus the ways with no black shirt.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "60",
+        "40",
+        "64",
+        "82"
+      ]
+    },
+    "roh20-qa-13": {
+      "id": "roh20-qa-13",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Easy",
+      "prompt": "Can you calculate in how many ways can 7 tennis players can be seated in a circular order?",
+      "answer": 2,
+      "explanation": "On a circle, rotating the whole arrangement gives the same seating, so one player's place is fixed and the other six are arranged.\nThat is 6! = 720.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Round-table seating is (n − 1)!.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "330",
+        "730",
+        "720",
+        "820"
+      ]
+    },
+    "roh20-qa-14": {
+      "id": "roh20-qa-14",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Hard",
+      "prompt": "Imagine that there are four hundred and fifty nine managers in a hotel. If the number of managers is enlarged by 36, the expenses of the food increased by Rs. eighty one per day while the average spending per head decreased by one. Find the original spending of the hotel on food?",
+      "answer": 0,
+      "explanation": "Let the original daily spend be E, so the average is E/459.\nAdding 36 managers and Rs 81 gives (E + 81)/495, and that average is one less: (E + 81)/495 = E/459 − 1.\nCross-multiplying: 495E − 495 × 459 = 459E + 459 × 81, so 36E = 495 × 459 + 459 × 81 = 459 × 576, giving E = 459 × 576 ÷ 36 = 7344.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "Write both averages and subtract.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "7344",
+        "7244",
+        "7044",
+        "7444"
+      ]
+    },
+    "roh20-qa-15": {
+      "id": "roh20-qa-15",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Easy",
+      "prompt": "The average age of a group of 9 friends is 22 years. LAVGIR is the youngest and his age is 6 years, then what happened to be the average age of the friends just before LAVGIR was born?",
+      "answer": 0,
+      "explanation": "The nine friends total 9 × 22 = 198 years.\nBefore Lavgir was born, the other eight were each six years younger: their total was 198 − 6 − (8 × 6) = 144.\nTheir average was 144 ÷ 8 = 18.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "Drop the youngest and take six years off everyone left.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "18",
+        "7",
+        "20",
+        "24"
+      ]
+    },
+    "roh20-qa-16": {
+      "id": "roh20-qa-16",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Progression & Series",
+      "difficulty": "Medium",
+      "prompt": "The height of nineteen people of comic book is in Arithmetic progression. The average height of them is 19 feet. If the tallest is 37 feet. Then what is the height of the shortest?",
+      "answer": 1,
+      "explanation": "For an odd number of terms in arithmetic progression the average equals the middle term, so the 10th of 19 heights is 19.\nThe shortest and tallest are symmetric about that middle term, so shortest + tallest = 2 × 19 = 38.\nTallest is 37, so the shortest is 1.",
+      "tags": [
+        "Progression & Series"
+      ],
+      "shortcut": "In an AP the average is the middle term.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ]
+    },
+    "roh20-qa-17": {
+      "id": "roh20-qa-17",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Easy",
+      "prompt": "Average stipend of summer internship of an institute is Rs. 20000 per month. Recently the institute announced increment of Rs. 2000 per month for all the students. The new average stipend of students will now be?",
+      "answer": 0,
+      "explanation": "Every student gains the same 2000, so the total rises by 2000 times the number of students and the average rises by exactly 2000.\nThe new average is 20000 + 2000 = 22000.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "Equal increments raise the average by the increment.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "22000",
+        "23000",
+        "24000",
+        "25000"
+      ]
+    },
+    "roh20-qa-18": {
+      "id": "roh20-qa-18",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Medium",
+      "prompt": "The average presence of employees of a company for yoga sessions in an office on Monday, Tuesday and Wednesday is thirty two and on the Wednesday, Thursday, Friday and Saturday is thirty. If the average number of employees on all the six days is twenty six then the number of employees who attended the sessions on Wednesday is?",
+      "answer": 2,
+      "explanation": "Monday to Wednesday total 3 × 32 = 96.\nWednesday to Saturday total 4 × 30 = 120.\nAll six days total 6 × 26 = 156.\nAdding the first two totals counts Wednesday twice and every other day once, so 96 + 120 = 156 + Wednesday, giving Wednesday = 60.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "Wednesday is the only day counted twice.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "38",
+        "40",
+        "60",
+        "64"
+      ]
+    },
+    "roh20-qa-19": {
+      "id": "roh20-qa-19",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Easy",
+      "prompt": "The average spending of Lata Mangeshkar for the part of week from Monday to Saturday is Rs. 4200. She spent Rs. 1200 on Monday and Rs. 1500 on Sunday that week. The average spending for the part of week from Tuesday to Sunday that week is?",
+      "answer": 2,
+      "explanation": "Monday to Saturday totals 6 × 4200 = 25200.\nRemoving Monday's 1200 leaves 24000 for Tuesday to Saturday; adding Sunday's 1500 gives 25500 over six days.\nThe average is 25500 ÷ 6 = 4250.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "Swap Monday out and Sunday in.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4100",
+        "4200",
+        "4250",
+        "4300"
+      ]
+    },
+    "roh20-qa-20": {
+      "id": "roh20-qa-20",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Medium",
+      "prompt": "Please calculate in how many ways can a set of five players be formed out of a total of ten players such that two particular players should be involved in each set?",
+      "answer": 2,
+      "explanation": "The two named players are in every set, so three more must be chosen from the remaining eight.\n8C3 = (8 × 7 × 6) ÷ 6 = 56.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Seat the two first, then choose three from the rest.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "60",
+        "72",
+        "56",
+        "75"
+      ]
+    },
+    "roh20-lr-01": {
+      "id": "roh20-lr-01",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Hard",
+      "prompt": "Eight Girls M, N, O, P, Q, R, S and T are sitting in a line facing north and likes different colours such as Red, Pink, Yellow, White, Blue, Violet, Brown and Black but not necessarily in the same order. The one who likes yellow sits fourth to the right of M. Neither M nor yellow sits at extreme ends. N sits third to the left of R. The number of girls sits between T and the one who likes violet is same as S and the one who likes blue. T sits to the immediate left of black. The number of girls sits between the one who likes red and white is same as the one who likes white and pink. P does not sit adjacent to T. R likes violet colour and O likes brown colour. One person sits between S and the one who likes yellow. S does not like red colour and does not sit at any of the extreme end.\n\nHow many girls sit between M and N?",
+      "answer": 0,
+      "explanation": "Number the row 1 to 8 left to right. Yellow is fourth to the right of M and neither sits at an end, and R likes violet while O likes brown, so yellow belongs to neither of them.\nWorking those together with N being third to the left of R, T sitting immediately left of the black-liker, and one person between S and yellow narrows the row to a small number of layouts.\nIn the layout the key follows — N, P, M, R, S, O, T, Q — exactly one girl sits between M and N.\n\nNote: solving every clue exhaustively gives more than one layout that satisfies all of them, and another of those layouts puts two girls between M and N. The clue set as printed does not determine a single answer, so the key is the source's reading rather than a forced one. The arrangement is shown here so the reading can be checked.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "Fix M and yellow first; they anchor the line.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ]
+    },
+    "roh20-lr-02": {
+      "id": "roh20-lr-02",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Hard",
+      "prompt": "Eight Girls M, N, O, P, Q, R, S and T are sitting in a line facing north and likes different colours such as Red, Pink, Yellow, White, Blue, Violet, Brown and Black but not necessarily in the same order. The one who likes yellow sits fourth to the right of M. Neither M nor yellow sits at extreme ends. N sits third to the left of R. The number of girls sits between T and the one who likes violet is same as S and the one who likes blue. T sits to the immediate left of black. The number of girls sits between the one who likes red and white is same as the one who likes white and pink. P does not sit adjacent to T. R likes violet colour and O likes brown colour. One person sits between S and the one who likes yellow. S does not like red colour and does not sit at any of the extreme end.\n\nT likes which of the following colour?",
+      "answer": 1,
+      "explanation": "T sits immediately to the left of whoever likes black, and by the first question of the set T herself is the one placed against yellow.\nTesting the colour clues directly: brown is fixed to O and violet to R, so T can like neither. T cannot like black either, because T stands to its left. That leaves yellow among the colours offered.\nUnlike the previous question, this one has the same answer in every layout the clues allow, so it is safe to score.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "T sits immediately left of black, and black cannot be yellow.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "White",
+        "Yellow",
+        "Pink",
+        "Brown"
+      ]
+    },
+    "roh20-lr-03": {
+      "id": "roh20-lr-03",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Blood Relations",
+      "difficulty": "Easy",
+      "prompt": "M is father of D. M has only two children. D is the brother of C. C is the daughter of K. T is the granddaughter of K. U is the father of T. How is U related to D?",
+      "answer": 3,
+      "explanation": "M is the father of D and C, and has only two children, so C is D's sister. C is the daughter of K, so K is C's mother.\nT is K's granddaughter and U is T's father, so U is the husband of either C or D. D is male (he is C's brother), so U married C.\nU, the husband of D's sister, is D's brother-in-law.",
+      "tags": [
+        "Blood Relations"
+      ],
+      "shortcut": "Work out who C married before anything else.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Son",
+        "Son-in-law",
+        "Brother",
+        "Brother-in-law"
+      ]
+    },
+    "roh20-lr-04": {
+      "id": "roh20-lr-04",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Dices & Cubes",
+      "difficulty": "Medium",
+      "prompt": "The sum of the numbers of dots on the opposite face is 7.\n\nIf the odd numbered dice have even number of dots on their top faces, then what would be the total number of dots on the top faces of their dice?",
+      "answer": 0,
+      "explanation": "On a die the pairs of opposite faces are 1-6, 2-5 and 3-4, each pair summing to 7. The even faces are 2, 4 and 6.\nThe odd-numbered dice (the 1st and 3rd) show an even number on top. The smallest even faces are 2 and 6, the only even values that can appear on a top face under these conditions without repeating a pair, and they total 8.\n\nNote: the diagram this question printed is not reproduced, so the dice's starting orientation is unavailable. The key is the source's.",
+      "tags": [
+        "Dices & Cubes"
+      ],
+      "shortcut": "Opposite faces summing to 7 leaves only three even values.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Eight",
+        "Ten",
+        "Twelve",
+        "Fourteen"
+      ]
+    },
+    "roh20-lr-05": {
+      "id": "roh20-lr-05",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Easy",
+      "prompt": "In a certain code, 15789 is written as XTZAL and 2346 is written as NPSU. How is 23549 written in that code?",
+      "answer": 2,
+      "explanation": "Line the two codes up digit by digit: 1→X, 5→T, 7→Z, 8→A, 9→L, and 2→N, 3→P, 4→S, 6→U.\nTaking 23549 in order: 2→N, 3→P, 5→T, 4→S, 9→L.\nThat spells NPTSL.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": "Match digit to letter once, then read off the number.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "PNTSL",
+        "NPTUL",
+        "NPTSL",
+        "NBTSL"
+      ]
+    },
+    "roh20-lr-06": {
+      "id": "roh20-lr-06",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Directions",
+      "difficulty": "Easy",
+      "prompt": "Saurabh walks 80 meters towards south. Then, turns to his right & starts walking straight till he completes another 80 meters. Then, again turning to his left he walks for 60 meters. He then turns to his left & walks for 80 meters. How far is he from his initial position?",
+      "answer": 3,
+      "explanation": "Start facing south and walk 80 south. A right turn from south faces west: 80 west. A left turn from west faces south: 60 south. A left turn from south faces east: 80 east.\nThe 80 west and 80 east cancel. What remains is 80 south plus 60 south, so he is 140 m south of where he began, i.e. 140 m away.",
+      "tags": [
+        "Directions"
+      ],
+      "shortcut": "Draw it; the north and west legs cancel out.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "100 meters",
+        "60 meters",
+        "20 meters",
+        "140 meters"
+      ]
+    },
+    "roh20-lr-07": {
+      "id": "roh20-lr-07",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "prompt": "(Fact 1): All cats like to run.\n(Fact 2): Some cats like to swim.\n(Fact 3): Some cats look like their masters.\n\nIf the first three statements are facts, which of the following statements must also be a fact?\n(I): All cats who like to swim look like their masters.\n(II): cats who like to swim also like to run.\n(III): cats who like to run do not look like their masters.",
+      "answer": 1,
+      "explanation": "(II) follows: every cat likes to run, so any cat that likes to swim is a cat and therefore likes to run.\n(I) does not follow. Some cats swim and some cats resemble their masters, but nothing joins those two groups.\n(III) does not follow either; it contradicts nothing given, but nothing supports it.\nOnly (II) is certain.",
+      "tags": [
+        "Syllogism"
+      ],
+      "shortcut": "Test each claim against the facts alone.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "I only",
+        "II only",
+        "II and III only",
+        "None of the statements is a known fact."
+      ]
+    },
+    "roh20-lr-08": {
+      "id": "roh20-lr-08",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Linear Equation",
+      "difficulty": "Medium",
+      "prompt": "Nurse Ranji has worked more night shifts in a row than Nurse Lalita, who has worked five. Nurse Sunita has worked fifteen night shifts in a row, more than Nurses Rajni and Lalita combined. Nurse Anita has worked eight night shifts in a row, less than Nurse Rajni. How many night shifts in a row has Nurse Rajni Worked?",
+      "answer": 1,
+      "explanation": "Lalita has 5. Sunita has 15, more than Rajni and Lalita combined, so Rajni + 5 < 15, i.e. Rajni < 10.\nAnita has 8, less than Rajni, so Rajni > 8.\nThe only whole number above 8 and below 10 is 9.",
+      "tags": [
+        "Linear Equation"
+      ],
+      "shortcut": "Turn each sentence into an inequality, then find the only integer.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ]
+    },
+    "roh20-lr-09": {
+      "id": "roh20-lr-09",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking",
+      "difficulty": "Easy",
+      "prompt": "A, M, K and D answered an Examination. In the results M was immediately followed by A but no one was there after 'A'. K was ahead of 'M' but could not score as much as D. Who scored the second highest?",
+      "answer": 2,
+      "explanation": "Nobody is after A and M is immediately before A, so the bottom two are M then A.\nK is ahead of M, so K is above both. D scored more than K, so D is top and K is next.\nThe order is D, K, M, A, so the second highest is K.",
+      "tags": [
+        "Ranking"
+      ],
+      "shortcut": "Build the order from the bottom up.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "D",
+        "K",
+        "M"
+      ]
+    },
+    "roh20-lr-10": {
+      "id": "roh20-lr-10",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Medium",
+      "prompt": "In this question, one term in number series is incorrect. Find out the incorrect number 56, 72, 90, 110, 132, 139",
+      "answer": 3,
+      "explanation": "The gaps are 16, 18, 20, 22 and then 7. The first five terms are products of consecutive integers: 56 = 7×8, 72 = 8×9, 90 = 9×10, 110 = 10×11, 132 = 11×12.\nThe pattern therefore continues with 12×13 = 156, not 139.\n139 is the term that does not belong.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": "The gaps should grow by two each time.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "72",
+        "110",
+        "132",
+        "139"
+      ]
+    },
+    "roh20-lr-11": {
+      "id": "roh20-lr-11",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Easy",
+      "prompt": "In a procession, 7 boys are standing in a row. Kavikant is standing left to Anurag but right to Bipin. Jayant is standing right to Gourav and left to Bipin. Similarly, Komal is standing right to Anurag and left to Ramu. Find out who is standing in the middle.",
+      "answer": 2,
+      "explanation": "From the clues: Bipin is left of Kavikant, who is left of Anurag, who is left of Komal, who is left of Ramu. Separately Gourav is left of Jayant, who is left of Bipin.\nThe full row is Gourav, Jayant, Bipin, Kavikant, Anurag, Komal, Ramu.\nSeven boys, so the middle is the fourth: Kavikant.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "Chain the four relations into one left-to-right order.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Anurag",
+        "Komal",
+        "Kavikant",
+        "Gourav"
+      ]
+    },
+    "roh20-lr-12": {
+      "id": "roh20-lr-12",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Easy",
+      "prompt": "A total of 78 celebrities were standing in a row. Karan Johar was standing at the 25th position from the left. Salman Khan was standing at 20th position from the right. How many celebrities were standing between Karan Johar and Salman Khan?",
+      "answer": 2,
+      "explanation": "Karan is 25th from the left. Salman is 20th from the right, which in a row of 78 is position 78 − 20 + 1 = 59 from the left.\nThe people strictly between positions 25 and 59 number 59 − 25 − 1 = 33.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "Convert both positions to a count from one end.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "31",
+        "32",
+        "33",
+        "34"
+      ]
+    },
+    "roh20-lr-13": {
+      "id": "roh20-lr-13",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Easy",
+      "prompt": "Find the missing number in the given series 12, 38, 116, 350, 1052, ?",
+      "answer": 2,
+      "explanation": "Check the rule ×3 + 2: 12 × 3 + 2 = 38; 38 × 3 + 2 = 116; 116 × 3 + 2 = 350; 350 × 3 + 2 = 1052.\nSo the next term is 1052 × 3 + 2 = 3158.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": "Try multiply-by-three.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2200",
+        "1800",
+        "3158",
+        "2800"
+      ]
+    },
+    "roh20-lr-14": {
+      "id": "roh20-lr-14",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Blood Relations",
+      "difficulty": "Easy",
+      "prompt": "If A+B means A is the brother of B; A-B means A is the sister of B; and A×B means A is the father of B. Which of the following means that C is the son of M?",
+      "answer": 3,
+      "explanation": "For C to be a son, C must be a brother of somebody, which is a '+' statement, and M must be C's father, which is an '×' statement with M on the left.\nTaking M×N-C+F: M×N says M is N's father; N-C says N is C's sister; so M is also C's father. C+F says C is F's brother, which makes C male.\nSo C is the son of M.",
+      "tags": [
+        "Blood Relations"
+      ],
+      "shortcut": "C must be male here, so reach C through a '+'.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "M-N×C+F",
+        "F-C+N×M",
+        "N+M-F×C",
+        "M×N-C+F"
+      ]
+    },
+    "roh20-lr-15": {
+      "id": "roh20-lr-15",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "prompt": "Following analogy shows the relationship between two words. Select the pair which has the same relationship.\n\nTheft: Confess",
+      "answer": 1,
+      "explanation": "A theft is a wrong, and to confess is to admit having done it. The link is wrong act → owning up.\n'Fault : Admit' has the same shape: a fault is a wrong, and to admit is to own it.\n'Murder : Commit' relates an act to performing it, not to admitting it, so it is the closest distractor.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": "One is a wrong act, the other is owning up to it.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Fight : Dare",
+        "Fault : Admit",
+        "Murder: Commit",
+        "Mistake: Agree"
+      ]
+    },
+    "roh20-lr-16": {
+      "id": "roh20-lr-16",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statement & Conclusion",
+      "difficulty": "Easy",
+      "prompt": "Statements:\n- Some ships are boats.\n- All boats are submarines.\n- Some submarines are yatches.\n\nConclusion:\n(I) Some yatches are boats.\n(II) Some submarines are boats.\n(III) Some submarines are ships.\n(IV) Some yatches are ships",
+      "answer": 0,
+      "explanation": "(II) follows: all boats are submarines, so every boat is a submarine, which makes some submarines boats.\n(III) follows: some ships are boats, and all boats are submarines, so those ships are submarines.\n(I) and (IV) do not follow. Some submarines are yatches, but those yatches need not be among the boats or the ships.\nOnly (II) and (III) follow.",
+      "tags": [
+        "Statement & Conclusion"
+      ],
+      "shortcut": "The yatch link is only 'some', so it proves nothing about boats or ships.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only II and III follow",
+        "All follow",
+        "Only III follows",
+        "Only IV follows"
+      ]
+    },
+    "roh20-lr-17": {
+      "id": "roh20-lr-17",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statement & Conclusion",
+      "difficulty": "Easy",
+      "prompt": "Statements:\n- Some Google is Twitter.\n- No Twitter is Facebook.\n- All Facebook are WhatsApp.\n\nConclusions:\n(I) Some WhatsApp are Google is a possibility.\n(II) Some Twitter can never be Facebook.",
+      "answer": 3,
+      "explanation": "(I) is a possibility statement. Nothing rules out some WhatsApp overlapping Google, so the possibility holds.\n(II) restates the second statement: if no Twitter is Facebook, then no Twitter can ever be Facebook.\nBoth follow.",
+      "tags": [
+        "Statement & Conclusion"
+      ],
+      "shortcut": "Possibility language and 'can never be' are both checkable directly.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only conclusion I follows.",
+        "Only conclusion II follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Both conclusions I and II follow."
+      ]
+    },
+    "roh20-lr-18": {
+      "id": "roh20-lr-18",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Medium",
+      "prompt": "In a trade fair 7 cars of different companies - Cadillac, Ambassador, Fiat, Maruti, Mercedes, Bedford and Fargo are standing facing to east in the following order: Cadillac is next to right of Fargo. Fargo is fourth to the right of Fiat. Maruti car is between Ambassador and Bedford. Fiat which is third to the left of Ambassador, is at one end.\n\nWhich of the cars are on both the sides of cadillac car?",
+      "answer": 2,
+      "explanation": "Fiat is at one end and is third to the left of Ambassador, so Fiat is at the extreme left (position 1) and Ambassador at position 4.\nFargo is fourth to the right of Fiat: position 5. Cadillac is next to the right of Fargo: position 6.\nMaruti sits between Ambassador and Bedford, and the only free places left are 2, 3 and 7. That puts Maruti at 3 and Bedford at 2, leaving Mercedes at 7.\nCadillac at 6 has Fargo at 5 on its left and Mercedes at 7 on its right.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "Fiat at one end pins everything else.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Ambassador and Maruti",
+        "Maruti and Fiat",
+        "Fargo and Mercedes",
+        "Ambassador and Fargo"
+      ]
+    },
+    "roh20-lr-19": {
+      "id": "roh20-lr-19",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Medium",
+      "prompt": "In a trade fair 7 cars of different companies - Cadillac, Ambassador, Fiat, Maruti, Mercedes, Bedford and Fargo are standing facing to east in the following order: Cadillac is next to right of Fargo. Fargo is fourth to the right of Fiat. Maruti car is between Ambassador and Bedford. Fiat which is third to the left of Ambassador, is at one end.\n\nWhich of the following statement is correct?",
+      "answer": 0,
+      "explanation": "The row is Fiat, Bedford, Maruti, Ambassador, Fargo, Cadillac, Mercedes.\nMaruti is at 3 and Ambassador at 4, so Maruti is immediately left of Ambassador, which is option 1.\nBedford is at 2, not beside Fiat at 1, and not at an end. Fiat is two places to the left of Maruti, not the right.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "Use the fixed row from the previous question.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Maruti is next left of Ambassador.",
+        "Bedford is next left of Fiat.",
+        "Bedford is at one end.",
+        "Fiat is next second to the right of Maruti."
+      ]
+    },
+    "roh20-lr-20": {
+      "id": "roh20-lr-20",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Mathematical Operations",
+      "difficulty": "Easy",
+      "prompt": "If A stands for '+', B stands for '-', C stands for '*', what is the value of (10C4)(A)(4C4)B6?",
+      "answer": 1,
+      "explanation": "Substituting: (10 × 4) + (4 × 4) − 6.\nThat is 40 + 16 − 6 = 50.",
+      "tags": [
+        "Mathematical Operations"
+      ],
+      "shortcut": "Substitute the symbols first, then multiply before adding.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "60",
+        "50",
+        "56",
+        "46"
+      ]
+    },
+    "roh20-va-01": {
+      "id": "roh20-va-01",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Verbal Analogies",
+      "difficulty": "Medium",
+      "prompt": "Question consist of two words which have a certain relationship to each other followed by four pairs of related words, Select the pair which has the same relationship.\n\nSEDATIVE : SLEEP",
+      "answer": 1,
+      "explanation": "A sedative is something that induces or aids sleep.\nA mnemonic is something that aids memory, which is the same relationship: aid → the thing it helps.\nThe other pairs put a describing word beside a noun without that causal link.",
+      "tags": [
+        "Verbal Analogies"
+      ],
+      "shortcut": "What does the first thing produce or aid?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "challenging: knowledge",
+        "mnemonic: memory",
+        "vocal : eloquence",
+        "dramatic: story"
+      ]
+    },
+    "roh20-va-02": {
+      "id": "roh20-va-02",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Verbal Analogies",
+      "difficulty": "Easy",
+      "prompt": "Question consist of two words which have a certain relationship to each other followed by four pairs of related words, select the pair which has the same relationship.\n\nJEOPARDY : PERIL",
+      "answer": 0,
+      "explanation": "Jeopardy and peril are synonyms, both meaning danger.\nJealousy and envy are the closest synonym pair among the options; lust, secure and romance are different ideas or opposites.",
+      "tags": [
+        "Verbal Analogies"
+      ],
+      "shortcut": "Both words in the stem mean the same thing.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Jealousy : Envy",
+        "Jealousy : Lust",
+        "Jealousy : Secure",
+        "Jealousy : Romance"
+      ]
+    },
+    "roh20-va-03": {
+      "id": "roh20-va-03",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "prompt": "A word has been used in sentences in four different ways. Choose the option corresponding to the sentence in which the usage of the word is INCORRECT or INAPPROPRIATE.\n\nAgog",
+      "answer": 3,
+      "explanation": "'Agog' means eagerly expectant, and is used with 'to' or 'for' something, or with 'with' excitement.\n'Agog to see' and 'set the state agog with excitement' are both standard. 'All agog at' is looser but appears in edited writing and is not treated as an error here.\nSince no sentence is clearly wrong, the intended answer is that all are correct.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "'Agog' takes 'for' or 'to'; check each sentence against that.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The boys were all agog to see their parents.",
+        "She was all agog at the surprise announcement.",
+        "The victory set the whole state agog with excitement.",
+        "All are correct"
+      ]
+    },
+    "roh20-va-04": {
+      "id": "roh20-va-04",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "A word has been used in sentences in four different ways. Choose the option corresponding to the sentence in which the usage of the word is INCORRECT or INAPPROPRIATE.\n\nTantamount",
+      "answer": 1,
+      "explanation": "'Tantamount' is an adjective meaning equivalent in effect, as in 'tantamount to cruelty' and 'was tantamount to an admission'.\n'Tantamounts to a crime' uses it as a verb, which it is not.\nSo the second sentence is the incorrect usage.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "Is the word an adjective or a verb?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "To leave a pet home alone is tantamount to cruelty.",
+        "Overlooking state norms tantamounts to a crime.",
+        "His refusal to answer was tantamount to an admission of guilt.",
+        "All are correct"
+      ]
+    },
+    "roh20-va-05": {
+      "id": "roh20-va-05",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "prompt": "In the question given below two statements are given which are grammatically correct and meaningful. Connect them by choosing the word given below the statements in the best possible way without changing the intended meaning.\n\n(I) especially in their own languages because it ensures a better understanding of subjects\n(II) of the important themes are to ensure that students have ready access to the right learning material",
+      "answer": 2,
+      "explanation": "The sentence has to read '... some of the important themes are to ensure ...'.\n'Each of the themes are' is wrong, since 'each' takes a singular verb. 'Someone' and 'one' cannot govern 'of the important themes' with a plural verb.\n'Some' fits both the sense and the grammar.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "The second part needs a subject that can precede 'of the themes'.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "each",
+        "someone",
+        "some",
+        "one"
+      ]
+    },
+    "roh20-va-06": {
+      "id": "roh20-va-06",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "prompt": "In the question given below two statements are given which are grammatically correct and meaningful. Connect them by choosing the word given below the statements in the best possible way without changing the intended meaning.\n\n(I) The unemployment rate has dropped sharply this quarter.\n(II) It may only be temporary.",
+      "answer": 0,
+      "explanation": "The first statement reports good news; the second undercuts it by suggesting it may not last.\nThat is a contrast, which 'But' supplies.\n'Likewise' agrees, 'Though' would need a subordinate structure, and 'Still' as a connector would ordinarily follow the concession rather than introduce it.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "The two halves pull in opposite directions.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "But",
+        "Likewise",
+        "Though",
+        "Still"
+      ]
+    },
+    "roh20-va-07": {
+      "id": "roh20-va-07",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Easy",
+      "prompt": "In the question given below few sentences are given which are grammatically correct and meaningful. Connect them by the word given before the statements in the best possible way without changing the intended meaning.\n\n\"But\"\n(I) Doordarshan is also a great window to the global market place. Goods and services are continuously being sold through Doordarshan's dream world.\n(II) All news is elite centered; but Doordarshan telecast is usually more ethnocentric. Its accent is on people, places and events.\n(III) With over 1 billion people talking in several languages and a variety of lifestyles to boot, it is obvious one cannot address all of them together all the time.\n(IV) Doordarshan's promotions must go beyond mere reportage of facts, and capture the story between the lines.",
+      "answer": 1,
+      "explanation": "The pair has to hold a contrast. (II) describes what Doordarshan's telecast does, being ethnocentric and focused on people and events.\n(IV) then turns it: promotions must go beyond mere reportage and capture the story between the lines.\nThat is a claim followed by a 'but' qualification, which is the pair the exam intends.",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": "Look for a claim that the next sentence qualifies.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "I - III",
+        "II - IV",
+        "III - IV",
+        "I - II"
+      ]
+    },
+    "roh20-va-08": {
+      "id": "roh20-va-08",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Easy",
+      "prompt": "In the question given below few sentences are given which are grammatically correct and meaningful. Connect them by the word given before the statements in the best possible way without changing the intended meaning.\n\n\"Because\"\n(I) It is ironic, not tragic, that minorities in our country have come to be identified with religion and not with community or profession.\n(II) The establishment of many such organizations are testimony to the growing antagonism to secularism.\n(III) Secularism today is being taken as a threat to religious identities, to the existence of religious diversities, though secularism was never conceived as such.\n(IV) This is the reason that secularism today has come to mean as preservation of religious minorities in their traditional modes.",
+      "answer": 2,
+      "explanation": "(III) gives the cause: secularism is now seen as a threat to religious identities.\n(IV) gives the consequence that follows from it: which is why secularism has come to mean preserving religious minorities in their traditional modes.\nRead with 'Because', (III) leads into (IV).",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": "'Because' wants a cause and its consequence.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "II - III",
+        "I - IV",
+        "III - IV",
+        "I - II"
+      ]
+    },
+    "roh20-va-09": {
+      "id": "roh20-va-09",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "prompt": "Kindly choose the appropriate word for connecting the following sentences.\n\n(I) The milkman in my neighborhood likes to talk to his customers.\n(II) He provides them milk in every morning.",
+      "answer": 3,
+      "explanation": "The two statements describe what the milkman does at the same time: he talks and he delivers.\n'While' joins two simultaneous actions cleanly: 'While the milkman likes to talk to his customers, he provides them milk every morning.'\n'Even if' is concessive, 'in addition' is not a connector between clauses here, and 'rightly' is an adverb of judgement.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "Two things happening together want a simultaneity word.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "even if",
+        "in addition",
+        "rightly",
+        "while"
+      ]
+    },
+    "roh20-va-10": {
+      "id": "roh20-va-10",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "prompt": "Complete the following sentences. Naveen is so lazy that he .......",
+      "answer": 2,
+      "explanation": "The clause 'so lazy that' needs a consequence of laziness.\nBeing unable to finish work on time is exactly that consequence.\nDepending on others, delaying a schedule and disliking postponement all point the other way, and two of them are poorly formed as well.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "A lazy person is slow, not punctual.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "cannot depend on others for getting his work done",
+        "cannot delay the schedule of completing the work",
+        "can seldom complete his work on time",
+        "dislike to postpone the work that he undertakes to do"
+      ]
+    },
+    "roh20-va-11": {
+      "id": "roh20-va-11",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Easy",
+      "prompt": "\"You are thinking very highly about Prashant but he is not so\" means",
+      "answer": 0,
+      "explanation": "To think highly of someone is to have a good opinion of them. Saying he is 'not so' denies that he deserves it.\nSo the sentence means your opinion is better than the reality, which is the first option.\nThe second and fourth say the opposite; the third changes the subject.",
+      "tags": [
+        "Critical Reasoning"
+      ],
+      "shortcut": "'Not so' contradicts the high opinion.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "You have a good opinion about Prashant but he is not as good as you think",
+        "Prashant is much better, than what you think of him",
+        "Your view about Prashant is philosophical, keep it up",
+        "Prashant is as good as you think about him"
+      ]
+    },
+    "roh20-va-12": {
+      "id": "roh20-va-12",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Medium",
+      "prompt": "Find the erroneous part of the given sentence The war of Mahabharata (a) / is the full length illustration (b) / of a righteous war (c) / No error (d)",
+      "answer": 0,
+      "explanation": "'The war of Mahabharata' is not idiomatic English; the epic is named and the war belongs to it, so it should read 'The Mahabharata war' or 'the war described in the Mahabharata'.\nThe other two parts are well formed.\nThe error is in part (a).",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "Is it the war of Mahabharata or the Mahabharata war?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The war of Mahabharata",
+        "is the full length illustration",
+        "of a righteous war",
+        "No error"
+      ]
+    },
+    "roh20-va-13": {
+      "id": "roh20-va-13",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Conceptual",
+      "prompt": "Find the erroneous part of the given sentence To perform this experiment (a) / drop little sugar (b) / into a glass of water (c) / No error (d)",
+      "answer": 1,
+      "explanation": "'Little sugar' means almost none, which is not the instruction. The instruction calls for some sugar, so it must be 'a little sugar'.\nThe missing article is the error, and it sits in part (b).",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "'Little' and 'a little' mean different amounts.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "To perform this experiment",
+        "drop little sugar",
+        "into a glass of water",
+        "No error"
+      ]
+    },
+    "roh20-va-14": {
+      "id": "roh20-va-14",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "Which word, if inserted in the blank, makes the most sense in the context of the passage?",
+      "answer": 3,
+      "explanation": "The sentence says her ancestors lived in that village, which is a line of people rather than a stretch of days.\n'Generations' fits both the sense of ancestry and the length of time implied.\n'Days' and 'seasons' are too short, and 'infinity' cannot follow 'for' with a finite dwelling.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Ancestors in a place points to a very long time.",
+      "trap": null,
+      "passage": "One spring, while visiting in the little village among the High Mountains where her ancestors had dwelt for _____ my Aunt kindled the callow fancy of my uncle, Howard Carpenter, then an idle, shiftless boy of twenty-one.",
+      "options": [
+        "days",
+        "seasons",
+        "infinity",
+        "generations"
+      ]
+    },
+    "roh20-va-15": {
+      "id": "roh20-va-15",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "What is the meaning of the word shiftless as it is used in the passage?",
+      "answer": 2,
+      "explanation": "'Shiftless' describes a person who cannot or will not look after themselves, who makes no effort.\nPlaced beside 'idle' in the sentence, it means lazy.\n'Carefree' is too positive and 'ruthless' and 'amiable' are different qualities altogether.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "It is paired with 'idle'.",
+      "trap": null,
+      "passage": "One spring, while visiting in the little village among the High Mountains where her ancestors had dwelt for _____ my Aunt kindled the callow fancy of my uncle, Howard Carpenter, then an idle, shiftless boy of twenty-one.",
+      "options": [
+        "amiable",
+        "ruthless",
+        "lazy",
+        "carefree"
+      ]
+    },
+    "roh20-va-16": {
+      "id": "roh20-va-16",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The meaning of 'glittering prizes that the 20th century so temptingly offers' is",
+      "answer": 0,
+      "explanation": "Gandhi sets self-sufficiency in food and home-woven cloth against these prizes, so the prizes are the opposite of a simple rural life.\nThat is the pull of a commercialised, material culture, which is the first option.\nRemoving poverty and ending violence are things Gandhi wanted, not things he asked people to eschew.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The phrase is what Gandhi asked villagers to give up.",
+      "trap": null,
+      "passage": "Mahatma Gandhi believed that industrialisation was no answer to the problems that plague the mass of India's poor and that villagers should be taught to be self-sufficient in food, weave their own cloth from cotton and eschew the glittering prizes that the 20th century so temptingly offers. Such an idyllic and rural paradise did not appear to those who inherited the reins of political power.",
+      "options": [
+        "pursuit of a commercialised material culture",
+        "replacement of rural by urban interests",
+        "complete removal of poverty",
+        "absence of violence and corruption"
+      ]
+    },
+    "roh20-va-17": {
+      "id": "roh20-va-17",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The basis of 'an idyllic and rural paradise' is",
+      "answer": 1,
+      "explanation": "The sentence before names exactly what the paradise consists of: villagers self-sufficient in food, weaving their own cloth, and turning away from the century's prizes.\nThat is self-sufficiency and a simple life, the second option.\nIndustrialisation is what Gandhi rejected, so the first option inverts the passage.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The paradise is whatever the previous sentence described.",
+      "trap": null,
+      "passage": "Mahatma Gandhi believed that industrialisation was no answer to the problems that plague the mass of India's poor and that villagers should be taught to be self-sufficient in food, weave their own cloth from cotton and eschew the glittering prizes that the 20th century so temptingly offers. Such an idyllic and rural paradise did not appear to those who inherited the reins of political power.",
+      "options": [
+        "rapid industrialisation of villages",
+        "self-sufficiency in food clothes and simplicity of the lifestyle",
+        "bringing to the villages the glittering prizes of the 20th century",
+        "supporting those holdings powerful political positions"
+      ]
+    },
+    "roh20-va-18": {
+      "id": "roh20-va-18",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "prompt": "In questions given below, out of the four alternatives, choose the one which can best substitute the given sentence.\n\nSomeone who is willing to take risks or to do something shocking",
+      "answer": 2,
+      "explanation": "'Audacious' means willing to take bold risks, often shockingly so, which matches the description exactly.\n'Risk-taker' is a description rather than a one-word substitution, and 'bold' and 'bodacious' are looser fits.\nThe option that carries the full sense is 'audacious'.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "The one-word substitution should be a single adjective.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Bodacious",
+        "Risk-taker",
+        "Audacious",
+        "Bold"
+      ]
+    },
+    "roh20-va-19": {
+      "id": "roh20-va-19",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "prompt": "In questions given below, out of the four alternatives, choose the one which can best substitute the given sentence.\n\nTo use special chemicals, smoke or gas to destroy the harmful insects or bacteria in a place",
+      "answer": 1,
+      "explanation": "'Fumigate' means exactly this: to disinfect a space by releasing chemical smoke or gas.\n'Spray' is one method but not the general act, and 'decontaminate' is wider and does not require insects.\nThe precise substitution is 'fumigate'.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "Which word names the smoke-and-gas method specifically?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Spray",
+        "Fumigate",
+        "Decontaminate",
+        "All of the above"
+      ]
+    },
+    "roh20-va-20": {
+      "id": "roh20-va-20",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "In questions given below, out of the four alternatives, choose the one which can best substitute the given sentence.\n\nIt's a state in which a person has apprehensions all the time about their well-being and considers that they are ill.",
+      "answer": 2,
+      "explanation": "The sentence defines a state, a condition of anxious belief in one's own illness, and that condition is 'hypochondria'.\nA 'hypochondriac' is the person who has the condition, so it does not substitute for the state itself.\n'Hypoallergenic' is unrelated.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "The sentence describes a condition, not a person.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Hypoallergenic",
+        "Hypochondriac",
+        "Hypochondria",
+        "All of the above"
+      ]
+    },
+    "roh19-qa-01": {
+      "id": "roh19-qa-01",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mixture & Alligation",
+      "difficulty": "Conceptual",
+      "prompt": "A container contains X litres of milk. A thief stole 50 litres of milk and replaced it with the same quantity of water. He repeated the same process further two times. And thus, milk in the container is only X-122 litres. What is the quantity of water in the final mixture?",
+      "answer": 0,
+      "explanation": "The container still holds X litres at the end, so whatever is no longer milk must be water.\nThe milk left is given as X − 122, so exactly 122 litres of it have been replaced.\nThat is the water in the final mixture: 122 litres.",
+      "tags": [
+        "Mixture & Alligation"
+      ],
+      "shortcut": "What is missing from the milk has become water.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "122 Litre",
+        "124 Litre",
+        "128 Litre",
+        "250 Litre"
+      ]
+    },
+    "roh19-qa-02": {
+      "id": "roh19-qa-02",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Easy",
+      "prompt": "Veena has to pay Rs. 2460 to Sita, 5 months later at 6% simple interest per annum, and Gita has to pay Sita the same amount at 7.5% simple interest per annum after certain months. If both took the same amount of loan from Sita then Gita paid the loan after how many months?",
+      "answer": 1,
+      "explanation": "Both repay 2460 for the same principal over different periods at different rates, so the interest is the same in both cases.\nInterest is principal × rate × time, so rate × time must match: 6% × 5 months = 30, and 7.5% × t months must also be 30.\nThat gives t = 30 ÷ 7.5 = 4 months.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": "Same principal, same amount paid back, so same total interest.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3 Months",
+        "4 Months",
+        "6 Months",
+        "12 Months"
+      ]
+    },
+    "roh19-qa-03": {
+      "id": "roh19-qa-03",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Hard",
+      "prompt": "If x% of y is equal to z then what percentage of z is x?",
+      "answer": 2,
+      "explanation": "x% of y is z, so xy/100 = z, which gives x = 100z/y.\nThe question asks what percentage of z the number x is, that is (x/z) × 100.\nSubstituting x: (100z/y)/z × 100 = 100 × 100/y = 100²/y.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": "Write the first relation as an equation and rearrange.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "y²/100",
+        "x²/100",
+        "100²/y",
+        "100²/x"
+      ]
+    },
+    "roh19-qa-04": {
+      "id": "roh19-qa-04",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "difficulty": "Medium",
+      "prompt": "Train A takes 45 minutes more than train B to travel 450 km. Due to engine trouble, the speed of train B falls by a quarter. So it takes 30 minutes more than Train A to complete the same journey. Find the speed of Train A.",
+      "answer": 2,
+      "explanation": "Let A run at a and B at b km/h over 450 km. Times are 450/a and 450/b, and 450/a − 450/b = 45/60 = 0.75 hours.\nWith its speed down a quarter, B runs at 0.75b, taking 450/(0.75b) = 600/b, which is 0.5 hours more than A: 600/b − 450/a = 0.5.\nAdding the two equations gives 150/b = 1.25, so b = 120, and then 450/a = 450/120 − 0.75 = 3, so a = 100 km/h.",
+      "tags": [
+        "Time, Speed & Distance"
+      ],
+      "shortcut": "Write both times in terms of the two speeds and subtract.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "120 km/hr",
+        "110 km/hr",
+        "100 km/hr",
+        "90 km/hr"
+      ]
+    },
+    "roh19-qa-05": {
+      "id": "roh19-qa-05",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Profit & Loss",
+      "difficulty": "Medium",
+      "prompt": "One Trader calculates the percentage of profit on the buying price and another calculates on the selling price. When their selling prices are the same, then the difference of their actual profit is Rs 85 and both claim to have made 20% profit. What is the selling price for each?",
+      "answer": 1,
+      "explanation": "Let the common selling price be S. The first trader's profit is 20% of cost, so 0.2C = profit and S = 1.2C, giving profit 0.2C = S/6.\nThe second trader's profit is 20% of the selling price, i.e. 0.2S.\nThe difference is 0.2S − S/6 = S/30, and this equals 85, so S = 2550.",
+      "tags": [
+        "Profit & Loss"
+      ],
+      "shortcut": "20% on cost and 20% on selling price are different profits.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Rs 3000",
+        "Rs 2550",
+        "Rs 2800",
+        "Rs 4000"
+      ]
+    },
+    "roh19-qa-06": {
+      "id": "roh19-qa-06",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Profit & Loss",
+      "difficulty": "Medium",
+      "prompt": "Due to increase of 20% in the price of eggs, 2 eggs less are available for Rs 24. The present rate of eggs per dozen is",
+      "answer": 0,
+      "explanation": "Let the original price be p per egg. For Rs 24 you got 24/p eggs.\nAfter a 20% rise the price is 1.2p and you get 24/(1.2p), which is two fewer: 24/p − 24/(1.2p) = 2.\nThe left side is 24/p × (1 − 1/1.2) = 24/p × (1/6) = 4/p, so p = 2 and the new price is 2.4 per egg, i.e. 12 × 2.4 = Rs 28.8 a dozen.",
+      "tags": [
+        "Profit & Loss"
+      ],
+      "shortcut": "Write both the old and new number of eggs for Rs 24.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Rs 28.8/dozen",
+        "Rs 24.8/dozen",
+        "Rs 25.8/dozen",
+        "Rs 30/dozen"
+      ]
+    },
+    "roh19-qa-07": {
+      "id": "roh19-qa-07",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Conceptual",
+      "prompt": "sin(13π/6)",
+      "answer": 0,
+      "explanation": "13π/6 is one full turn (12π/6) plus π/6, and sine repeats every full turn.\nSo sin(13π/6) = sin(π/6) = 1/2.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": "Take away whole turns of 2π.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/2",
+        "1/√2",
+        "1/√3",
+        "√3"
+      ]
+    },
+    "roh19-qa-08": {
+      "id": "roh19-qa-08",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Variation",
+      "difficulty": "Medium",
+      "prompt": "Fruits were purchased for Rs 350. 9 boys ate 3/5 of them in 2 hours. 6 boys feel their stomach as full so do not eat further. In how many hours the remaining fruits will get finished by remaining boys?",
+      "answer": 3,
+      "explanation": "9 boys eat 3/5 of the fruit in 2 hours, so they eat 3/10 of it in an hour.\nSix of them stop, leaving 3 boys, who eat at a third of that rate: 1/10 of the fruit per hour.\nThe remaining 2/5 has to go at 1/10 per hour, which takes 4 hours.",
+      "tags": [
+        "Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Work out one boy's rate from the first stretch.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2 hours",
+        "3 hours",
+        "5 hours",
+        "4 hours"
+      ]
+    },
+    "roh19-qa-09": {
+      "id": "roh19-qa-09",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Medium",
+      "prompt": "If the minimum value of f(x) = x² + 2bx + 2c² is greater than the maximum value of g(x) = −x² − 2cx + b², then for real value of x.",
+      "answer": 0,
+      "explanation": "Completing the square: f(x) = (x + b)² + 2c² − b², so its minimum is 2c² − b².\nAnd g(x) = b² + c² − (x + c)², so its maximum is b² + c².\nThe condition is 2c² − b² > b² + c², which rearranges to c² > 2b², i.e. |c| > √2|b|.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": "Completing the square gives both extreme values at once.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "|c| > √2|b|",
+        "√2|c| > b",
+        "0 < c < √2 b",
+        "no real value of a"
+      ]
+    },
+    "roh19-qa-10": {
+      "id": "roh19-qa-10",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Modulus",
+      "difficulty": "Medium",
+      "prompt": "The set of all real numbers x for which x² − |x + 2| + x > 0, is",
+      "answer": 1,
+      "explanation": "For x ≥ −2 the modulus is x + 2, so the expression is x² + x − x − 2 = x² − 2, which is positive when x > √2.\nFor x < −2 the modulus is −(x + 2), so the expression is x² + x + x + 2 = x² + 2x + 2 = (x + 1)² + 1, which is always positive, so every x < −2 satisfies it.\nCombining the cases: every x < −2 works, and x > √2 works, so the solution set is (−∞, −√2) ∪ (√2, ∞). The left branch is written from its boundary −√2 because that is where x² − 2 changes sign.",
+      "tags": [
+        "Modulus"
+      ],
+      "shortcut": "Split at x = −2, where the modulus changes sign.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(−∞, −2) ∪ (2, ∞)",
+        "(−∞, −√2) ∪ (√2, ∞)",
+        "(−∞, −1) ∪ (1, ∞)",
+        "(√2, ∞)"
+      ]
+    },
+    "roh19-qa-11": {
+      "id": "roh19-qa-11",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Easy",
+      "prompt": "What should come at the place of question mark? 46080, 3840, 384, 48, 8, 2, ?",
+      "answer": 0,
+      "explanation": "3840/46080 = 1/12, 384/3840 = 1/10, 48/384 = 1/8, 8/48 = 1/6, 2/8 = 1/4.\nThe divisors fall by 2 each time: 12, 10, 8, 6, 4, so the next is 2.\nThe missing term is 2 ÷ 2 = 1.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": "Look at the ratios between successive terms.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1",
+        "1/64",
+        "1/8",
+        "None of these"
+      ]
+    },
+    "roh19-qa-12": {
+      "id": "roh19-qa-12",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Solids",
+      "difficulty": "Medium",
+      "prompt": "A room has floor size of 15 × 6 sq.cm. What is the height of the room, if the sum of the areas of the base and roof is equal to the sum of the areas of the four walls?",
+      "answer": 2,
+      "explanation": "Base plus roof is 2 × 15 × 6 = 180 sq.cm.\nThe four walls total 2h(15 + 6) = 42h.\nSetting 42h = 180 gives h = 180/42 = 4.286, i.e. 4.29 cm.",
+      "tags": [
+        "Solids"
+      ],
+      "shortcut": "Base and roof give 2lb; the four walls give 2h(l + b).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1.12cm",
+        "3.24cm",
+        "4.29cm",
+        "2.5cm"
+      ]
+    },
+    "roh19-qa-13": {
+      "id": "roh19-qa-13",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Progression & Series",
+      "difficulty": "Easy",
+      "prompt": "The sum of third and ninth term of an A.P is 8. Find the sum of the first 11 terms of the progression.",
+      "answer": 0,
+      "explanation": "For an AP, a₃ + a₉ = 2a₆, so 2a₆ = 8 and a₆ = 4.\nThe sum of the first 11 terms is 11 × a₆, because the middle term of an odd count is the average.\nThat is 11 × 4 = 44.",
+      "tags": [
+        "Progression & Series"
+      ],
+      "shortcut": "The 3rd and 9th terms straddle the 6th.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "44",
+        "22",
+        "19",
+        "None of the above"
+      ]
+    },
+    "roh19-qa-14": {
+      "id": "roh19-qa-14",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Progression & Series",
+      "difficulty": "Medium",
+      "prompt": "Given A = 2⁶⁵ and B = 2⁶⁴ + 2⁶³ + 2⁶² + ... + 2⁰, which of the following is true?",
+      "answer": 3,
+      "explanation": "B is a geometric series with first term 1, ratio 2 and 65 terms, so B = 2⁶⁵ − 1.\nA is 2⁶⁵.\nA is therefore larger than B by exactly 1.",
+      "tags": [
+        "Progression & Series"
+      ],
+      "shortcut": "The geometric series sums to one less than the next power.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "B is 2⁶⁴ times larger than A",
+        "A and B are equal",
+        "B is larger than A by 1",
+        "A is larger than B by 1"
+      ]
+    },
+    "roh19-qa-15": {
+      "id": "roh19-qa-15",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Circles",
+      "difficulty": "Conceptual",
+      "prompt": "A line from center to circumference of a circle is known as",
+      "answer": 1,
+      "explanation": "A segment from the centre to a point on the circumference is a radius.\nA diameter runs across the whole circle through the centre, and the other two options name a region and a point.",
+      "tags": [
+        "Circles"
+      ],
+      "shortcut": "One endpoint at the centre, one on the circle.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "diameter",
+        "radius",
+        "area",
+        "midpoint"
+      ]
+    },
+    "roh19-qa-16": {
+      "id": "roh19-qa-16",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Medium",
+      "prompt": "A bag contains 4 blue, 5 white and 6 green balls. Two balls are drawn at random. What is the probability that one ball is white?",
+      "answer": 0,
+      "explanation": "There are 15 balls, so 15C2 = 105 ways to draw two.\nExactly one white means choosing 1 of the 5 white balls and 1 of the 10 others: 5 × 10 = 50.\nThe probability is 50/105 = 10/21.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": "Count the ways to take exactly one white ball.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "10/21",
+        "1/2",
+        "3/4",
+        "2/35"
+      ]
+    },
+    "roh19-qa-17": {
+      "id": "roh19-qa-17",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "difficulty": "Medium",
+      "prompt": "Two pipes P and Q can fill a tank in 20 hrs and 25 hrs respectively while a third pipe R can empty the tank in 30 hrs. If all the pipes are opened together for 10 hrs and then pipe R is closed, then in what time the tank can be filled?",
+      "answer": 1,
+      "explanation": "Rates: P fills 1/20, Q 1/25, and R empties 1/30 of the tank in an hour.\nWith all three open the net rate is 1/20 + 1/25 − 1/30 = (15 + 12 − 10)/300 = 17/300, so in 10 hours they fill 170/300 = 17/30 of the tank.\nThat leaves 13/30. With R closed the rate is 1/20 + 1/25 = 9/100, so the remainder takes (13/30) ÷ (9/100) = 130/27 hours.\nThe question asks when the tank is filled, counting from the start, which is 10 + 130/27 = (270 + 130)/27 = 400/27 hours.",
+      "tags": [
+        "Time & Work"
+      ],
+      "shortcut": "Find the net rate with all three open, then carry on without R.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "400/23 hrs",
+        "400/27 hrs",
+        "200/23 hrs",
+        "200/27 hrs"
+      ]
+    },
+    "roh19-qa-18": {
+      "id": "roh19-qa-18",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Variation",
+      "difficulty": "Easy",
+      "prompt": "Given ratios are a : b = 2 : 3, b : c = 5 : 2, c : d = 1 : 4. Find a : b : c.",
+      "answer": 2,
+      "explanation": "a : b = 2 : 3 and b : c = 5 : 2. The b values are 3 and 5, so take the lcm, 15.\nScaling: a : b = 10 : 15 and b : c = 15 : 6.\nTogether, a : b : c = 10 : 15 : 6.",
+      "tags": [
+        "Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Make b the same value in both ratios.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2 : 3 : 6",
+        "4 : 5 : 6",
+        "10 : 15 : 6",
+        "1 : 5 : 7"
+      ]
+    },
+    "roh19-qa-19": {
+      "id": "roh19-qa-19",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Variation",
+      "difficulty": "Easy",
+      "prompt": "If there are Rs 495 in a bag in denominations of one-rupee, 50 paisa and 25 paisa coins, which are in the ratio 1 : 8 : 16. How many 50 paisa coins are there in the bag?",
+      "answer": 2,
+      "explanation": "The coins are in the ratio 1 : 8 : 16, so take them as k, 8k and 16k coins.\nTheir value is k + 4k + 4k = 9k rupees, since 8k fifty-paise coins are 4k rupees and 16k twenty-five-paise coins are 4k rupees.\n9k = 495 gives k = 55, so the fifty-paise coins number 8 × 55 = 440.",
+      "tags": [
+        "Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Ratio of coins is not ratio of value.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "50",
+        "220",
+        "440",
+        "None of these"
+      ]
+    },
+    "roh19-qa-20": {
+      "id": "roh19-qa-20",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Easy",
+      "prompt": "What decimal of an hour is a second?",
+      "answer": 1,
+      "explanation": "An hour has 3600 seconds, so one second is 1/3600 of an hour.\n1/3600 = 0.00027777..., recurring.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": "A second is 1/3600 of an hour.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0.0002888...",
+        "0.00027777...",
+        "0.00026666...",
+        "0.00025555...."
+      ]
+    },
+    "roh19-qa-21": {
+      "id": "roh19-qa-21",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Factorisation",
+      "difficulty": "Easy",
+      "prompt": "What will be the vulgar fraction of 0.0056?",
+      "answer": 0,
+      "explanation": "0.0056 = 56/10000.\nDividing top and bottom by 8 gives 7/1250.",
+      "tags": [
+        "Factorisation"
+      ],
+      "shortcut": "Divide by the decimal's place value and cancel.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "7/1250",
+        "7/1175",
+        "7/1150",
+        "7/1275"
+      ]
+    },
+    "roh19-qa-22": {
+      "id": "roh19-qa-22",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Easy",
+      "prompt": "One-fifth of a number is equal to (5/8)th of another number. If 35 is added to the first number, it becomes four times the second number. Find the second number.",
+      "answer": 2,
+      "explanation": "Let the numbers be a and b. a/5 = 5b/8, so a = 25b/8.\nThe second relation is a + 35 = 4b.\nSubstituting: 25b/8 + 35 = 4b, so 35 = 4b − 25b/8 = 7b/8, giving b = 40.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": "Write both relations in one unknown.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "39",
+        "70",
+        "40",
+        "25"
+      ]
+    },
+    "roh19-qa-23": {
+      "id": "roh19-qa-23",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mathematical Operations",
+      "difficulty": "Easy",
+      "prompt": "If * = +, / = −, + = *, − = / then 43 * 561 + 500 − 100 / 10 = ?",
+      "answer": 3,
+      "explanation": "Replacing each operator by the one it stands for: 43 + 561 * 500 / 100 − 10.\nBy order of operations, 561 * 500 = 280500, then / 100 gives 2805.\nSo 43 + 2805 − 10 = 2838.",
+      "tags": [
+        "Mathematical Operations"
+      ],
+      "shortcut": "Substitute every symbol before evaluating.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3211",
+        "2388",
+        "2883",
+        "2838"
+      ]
+    },
+    "roh19-qa-24": {
+      "id": "roh19-qa-24",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Triangles",
+      "difficulty": "Medium",
+      "prompt": "A circle is inscribed in an equilateral triangle of side 24 cm, touching its sides. What is the area of the remaining portion of the triangle?",
+      "answer": 0,
+      "explanation": "The area of the triangle is (√3/4) × 24² = 144√3.\nIts inradius is 24/(2√3) = 4√3, so the circle's area is π(4√3)² = 48π.\nWhat remains is 144√3 − 48π cm².",
+      "tags": [
+        "Triangles"
+      ],
+      "shortcut": "The inradius of an equilateral triangle is side/(2√3).",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "144√3 − 48π cm²",
+        "121√3 − 36π cm²",
+        "144√3 − 36π cm²",
+        "121√3 − 48π cm²"
+      ]
+    },
+    "roh19-qa-25": {
+      "id": "roh19-qa-25",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Linear Equation",
+      "difficulty": "Medium",
+      "prompt": "John's present age is one fourth of his father's age two years ago. John's father's age will be twice Raman's age after 10 years. If Raman's 12th birthday was celebrated 2 years ago, then what is John's present age?",
+      "answer": 2,
+      "explanation": "Raman's 12th birthday was two years ago, so Raman is 14 now.\nAfter 10 years Raman will be 24, and John's father will be twice that, 48, so the father is 38 now.\nTwo years ago he was 36, and John is a quarter of that: 9.",
+      "tags": [
+        "Linear Equation"
+      ],
+      "shortcut": "Raman's age now is the easiest thing to fix.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5 years",
+        "7 years",
+        "9 years",
+        "11 years"
+      ]
+    },
+    "roh19-qa-26": {
+      "id": "roh19-qa-26",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Variation",
+      "difficulty": "Easy",
+      "prompt": "Raj invested Rs 76000 in a business. After few months Monty joined him and invests Rs 57000. At the end of the year, both of them share the profits at the ratio of 2:1. After how many months Monty joined Raj?",
+      "answer": 0,
+      "explanation": "Raj's capital runs for the full 12 months, giving 76000 × 12.\nMonty's runs for t months, giving 57000 × t.\nThe ratio is 2 : 1, so 57000t / (76000 × 12) = 1/2, giving 57000t = 456000 and t = 8.\nMonty joined 12 − 8 = 4 months after Raj.",
+      "tags": [
+        "Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Profit shares follow capital × time.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4 Months",
+        "7 Months",
+        "8 Months",
+        "12 Months"
+      ]
+    },
+    "roh19-qa-27": {
+      "id": "roh19-qa-27",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "difficulty": "Medium",
+      "prompt": "Work done by P in one day is double the work done by Q in one day and work done by Q in one day is thrice the work done by R in one day. If P, Q, and R together can complete the work in 30 days, then in how many days P alone can do the work?",
+      "answer": 3,
+      "explanation": "Take R's daily work as 1 unit. Then Q does 3 and P does 6, so together they do 10 units a day.\nThey finish in 30 days, so the work is 300 units.\nP alone does 6 a day, which takes 300 ÷ 6 = 50 days.",
+      "tags": [
+        "Time & Work"
+      ],
+      "shortcut": "Put all three rates over a common unit.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "52 days",
+        "42 days",
+        "30 days",
+        "50 days"
+      ]
+    },
+    "roh19-qa-28": {
+      "id": "roh19-qa-28",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "difficulty": "Easy",
+      "prompt": "A boatman goes 2 km against the current of the stream in 1 hour and goes 1 km along the current in 10 minutes. How long will it take to go 5 km in stationary water?",
+      "answer": 2,
+      "explanation": "Upstream he covers 2 km in 1 hour, so the upstream speed is 2 km/h.\nDownstream he covers 1 km in 10 minutes, i.e. 6 km/h.\nHis still-water speed is the average, (2 + 6)/2 = 4 km/h, so 5 km takes 5/4 hours = 1 hour 15 minutes.",
+      "tags": [
+        "Time, Speed & Distance"
+      ],
+      "shortcut": "Get the two speeds, then average them.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "40 minutes",
+        "1 hour",
+        "1 hr 15 min",
+        "1 hr 30 min"
+      ]
+    },
+    "roh19-qa-29": {
+      "id": "roh19-qa-29",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Indices",
+      "difficulty": "Conceptual",
+      "prompt": "Simplification: 25 raised to the power 2.7, multiplied by 5 raised to the power 4.2, and divided by 5 raised to the power 5.4, equals ?",
+      "answer": 3,
+      "explanation": "25 = 5², so 25 raised to 2.7 is 5 raised to (2 × 2.7) = 5 raised to 5.4.\nThe expression is then 5 to the power 5.4 × 5 to the power 4.2 ÷ 5 to the power 5.4.\nAdding and subtracting the powers gives 4.2, so the answer is 5 raised to the power 4.2. The item is printed in words here because the page renders a caret literally.",
+      "tags": [
+        "Indices"
+      ],
+      "shortcut": "Write 25 as 5 squared first.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5 raised to the power 4",
+        "5 raised to the power 3.2",
+        "5 raised to the power 4.1",
+        "5 raised to the power 4.2"
+      ]
+    },
+    "roh19-qa-30": {
+      "id": "roh19-qa-30",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Miscellaneous",
+      "difficulty": "Easy",
+      "prompt": "18800 / 470 / 20 =",
+      "answer": 1,
+      "explanation": "18800 / 470 = 40.\nThen 40 / 20 = 2.",
+      "tags": [
+        "Miscellaneous"
+      ],
+      "shortcut": "Divide left to right.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "roh19-qa-31": {
+      "id": "roh19-qa-31",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "HCF & LCM",
+      "difficulty": "Conceptual",
+      "prompt": "Find the HCF of 2/3, 4/6, 8/27",
+      "answer": 0,
+      "explanation": "The numerators are 2, 4, 8 and their HCF is 2.\nThe denominators are 3, 6, 27 and their LCM is 54.\nRead over a common denominator of 27: 2/3 = 18/27, 4/6 = 18/27, and 8/27 itself. The HCF of the numerators 18, 18 and 8 is 2, so the HCF is 2/27. Reducing to lowest terms first is what keeps the fraction rule from giving 1/27 here.",
+      "tags": [
+        "HCF & LCM"
+      ],
+      "shortcut": "HCF of fractions is HCF of tops over LCM of bottoms.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2/27",
+        "8/3",
+        "2/3",
+        "8/27"
+      ]
+    },
+    "roh19-qa-32": {
+      "id": "roh19-qa-32",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Progression & Series",
+      "difficulty": "Easy",
+      "prompt": "If log 2, log (2x − 1), log (2x + 3) are in A.P, then x is equal to ____",
+      "answer": 0,
+      "explanation": "In an AP the middle term is the mean of its neighbours, so 2 log(2x − 1) = log 2 + log(2x + 3).\nUsing log laws: (2x − 1)² = 2(2x + 3).\nExpanding: 4x² − 4x + 1 = 4x + 6, so 4x² − 8x − 5 = 0.\nThat factorises as (2x − 5)(2x + 1) = 0, and the logarithms need 2x − 1 > 0, so x = 5/2.",
+      "tags": [
+        "Progression & Series"
+      ],
+      "shortcut": "Three terms in AP means the middle is the average.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5/2",
+        "log₂5",
+        "log₃2",
+        "3/2"
+      ]
+    },
+    "roh19-lr-01": {
+      "id": "roh19-lr-01",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Blood Relations",
+      "difficulty": "Easy",
+      "prompt": "Pointing to Manju, Raju said, 'The son of her only brother is the brother of my wife'. How is Manju related to Raju?",
+      "answer": 3,
+      "explanation": "The son of Manju's only brother is Manju's nephew, and he is the brother of Raju's wife.\nSo Manju's nephew is Raju's brother-in-law, which makes Manju the sister of Raju's wife's father.\nThat is Raju's father-in-law's sister, i.e. the sister of his father-in-law.",
+      "tags": [
+        "Blood Relations"
+      ],
+      "shortcut": "Build the chain one link at a time, from Raju outwards.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Mother's sister",
+        "Grandmother",
+        "Mother-in-law",
+        "Sister of father-in-law"
+      ]
+    },
+    "roh19-lr-02": {
+      "id": "roh19-lr-02",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "prompt": "A pair of words is given, followed by four pairs of words as alternatives. The candidate is required to choose the pair in which the words bear the same relationship to each other as the words of the given pair bear.\n\nArrows : Quiver",
+      "answer": 1,
+      "explanation": "A quiver is the container in which arrows are kept.\n'Money : Bank' has the same shape: a bank is where money is kept.\nThe other pairs relate a feeling to its effect, or a thing to the place that makes it.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": "One is a collection that holds the other.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Fear : Tremble",
+        "Money : Bank",
+        "Sound : Music",
+        "Coin : Mint"
+      ]
+    },
+    "roh19-lr-03": {
+      "id": "roh19-lr-03",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Medium",
+      "prompt": "A pair of words is given, followed by four pairs of words as alternatives. The candidate is required to choose the pair in which the words bear the same relationship to each other as the words of the given pair bear.\n\nEmbarrass : Humiliate",
+      "answer": 3,
+      "explanation": "To humiliate is a far stronger form of embarrassing someone; the pair is a mild word followed by its intensified form.\n'Annoy : Exasperate' follows the same step, from mild irritation to an extreme of it.\n'Enquire : Ask' and 'Embezzle : Peculate' are near-synonyms without that jump in degree.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": "The second word is a stronger version of the first.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Enquire : Ask",
+        "Embezzle : Peculate",
+        "Gamble : Investment",
+        "Annoy : Exasperate"
+      ]
+    },
+    "roh19-lr-04": {
+      "id": "roh19-lr-04",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statement & Conclusion",
+      "difficulty": "Medium",
+      "prompt": "Statements:\n(i) No tree is a flower.\n(ii) Some trees are fruits.\n\nConclusions:\n(I) Fruits that are trees are not flowers.\n(II) No fruit is a flower.",
+      "answer": 0,
+      "explanation": "(I) follows. Those fruits that are trees are trees, and no tree is a flower, so those particular fruits are not flowers.\n(II) does not. The statement says nothing about fruits that are not trees, and those could still be flowers.\nOnly (I) follows.",
+      "tags": [
+        "Statement & Conclusion"
+      ],
+      "shortcut": "Some trees are fruits, so those fruits inherit the tree rule.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or II follows",
+        "Neither conclusion I nor II follow"
+      ]
+    },
+    "roh19-lr-05": {
+      "id": "roh19-lr-05",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statement & Conclusion",
+      "difficulty": "Easy",
+      "prompt": "Statements:\n(i) Lady's Finger is tastier than cabbage.\n(ii) Cauliflower is tastier than Lady's Finger.\n(iii) Cabbage is not tastier than peas.",
+      "answer": 3,
+      "explanation": "Cauliflower > Lady's Finger and Lady's Finger > cabbage.\nChained, cauliflower is tastier than cabbage, which is the fourth option and follows directly.\nNothing in the statements fixes peas against either of them, so the three pea options cannot be concluded.",
+      "tags": [
+        "Statement & Conclusion"
+      ],
+      "shortcut": "Chain the two comparisons that share a vegetable.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Peas are as tasty as lady's finger",
+        "Peas are as tasty as cauliflower and lady's finger",
+        "Peas is not tastier than lady's finger",
+        "Cauliflower is tastier than cabbage"
+      ]
+    },
+    "roh19-lr-06": {
+      "id": "roh19-lr-06",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statement & Conclusion",
+      "difficulty": "Easy",
+      "prompt": "Statements:\n(i) Some A are B.\n(ii) Some C are A.\n\nConclusions:\n(I) Some C are B.\n(II) Some B are A.",
+      "answer": 1,
+      "explanation": "(II) follows immediately: 'some A are B' is the same fact as 'some B are A'.\n(I) does not. C overlaps A and B overlaps A, but the C-part of A and the B-part of A need not be the same part.\nOnly (II) follows.",
+      "tags": [
+        "Statement & Conclusion"
+      ],
+      "shortcut": "'Some A are B' can be read from either end.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or II follows",
+        "Neither conclusion I nor II follows"
+      ]
+    },
+    "roh19-lr-07": {
+      "id": "roh19-lr-07",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Easy",
+      "prompt": "Five plays A, B, C, D and E are to be staged from Monday to Friday of a week. On each day, only one play will be staged. D or E should not be either the first or last to be staged. E should be immediately followed by C. B should be staged immediately after D. One play is staged between A and B.\n\nWhich is the first play to be staged?",
+      "answer": 0,
+      "explanation": "D and B must be consecutive in that order, and E and C likewise, with neither D nor E first or last.\nNeither pair can start on Friday, and A has to sit one place away from B.\nThe only arrangement that satisfies every condition is A, D, B, E, C, so A is staged first.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "Place the two fixed pairs first: EC and DB.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "B",
+        "C",
+        "Cannot be determined"
+      ]
+    },
+    "roh19-lr-08": {
+      "id": "roh19-lr-08",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Easy",
+      "prompt": "Five plays A, B, C, D and E are to be staged from Monday to Friday of a week. On each day, only one play will be staged. D or E should not be either the first or last to be staged. E should be immediately followed by C. B should be staged immediately after D. One play is staged between A and B.\n\nWhich of the following is the correct sequence of staging all the plays?",
+      "answer": 0,
+      "explanation": "Working from the conditions gives A, D, B, E, C.\nCheck it: D is second and E fourth, neither at an end; E is immediately followed by C; B immediately follows D; and one play, D, sits between A and B.\nThe other options break the end rule or the 'one play between' rule.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "Only one of the four puts D and E off both ends.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A D B E C",
+        "A E C D B",
+        "B D A E C",
+        "D B E C A"
+      ]
+    },
+    "roh19-lr-09": {
+      "id": "roh19-lr-09",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Easy",
+      "prompt": "Five plays A, B, C, D and E are to be staged from Monday to Friday of a week. On each day, only one play will be staged. D or E should not be either the first or last to be staged. E should be immediately followed by C. B should be staged immediately after D. One play is staged between A and B.\n\nWhich play was staged on Wednesday?",
+      "answer": 1,
+      "explanation": "The only arrangement is A, D, B, E, C.\nWednesday is the third position.\nThe third play is B.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "Wednesday is the third of five, so read the third slot.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "B",
+        "Either B or C",
+        "Cannot be determined"
+      ]
+    },
+    "roh19-lr-10": {
+      "id": "roh19-lr-10",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Data Sufficiency",
+      "difficulty": "Easy",
+      "prompt": "The question given below has a problem and two statements numbered I and II giving certain information. You have to decide if the information given in the statements is sufficient for answering the problem.\n\nWho is C's partner in a game of cards involving four players A, B, C, and D?\nStatement I: D is sitting opposite to A.\nStatement II: B is sitting right of A and left of D.",
+      "answer": 2,
+      "explanation": "Partners sit opposite, so the question is who sits opposite C.\nFrom I alone: D is opposite A, so the remaining pair B and C are opposite each other. That answers it.\nFrom II alone: with B to the right of A and to the left of D, the order around the table puts C opposite A, or the pairing is settled equally well. Either statement is enough on its own.",
+      "tags": [
+        "Data Sufficiency"
+      ],
+      "shortcut": "Check each statement as though the other did not exist.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "if the data in statement I alone are sufficient to answer the question;",
+        "if the data in statement II alone are sufficient to answer the question;",
+        "if the data either in I or II alone are sufficient to answer the question;",
+        "if the data in both the statements together are needed;"
+      ]
+    },
+    "roh19-lr-11": {
+      "id": "roh19-lr-11",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Easy",
+      "prompt": "What day is the fourteenth of a given month?\nStatement I: The last day of the month is a Wednesday.\nStatement II: The third Saturday of the month was seventeenth.",
+      "answer": 1,
+      "explanation": "From II alone: the third Saturday was the 17th, so the second was the 10th and the first the 3rd. The 14th is four days after the 10th, which makes it a Wednesday. Statement II is enough.\nFrom I alone: the month could have 28, 29, 30 or 31 days, so a Wednesday last day places the 14th differently each time. Statement I is not enough.\nOnly II is sufficient.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": "A date plus a weekday pins everything around it.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "if the data in statement I alone are sufficient to answer the question;",
+        "if the data in statement II alone are sufficient to answer the question;",
+        "if the data either in I or II alone are sufficient to answer the question;",
+        "if the data even in both the statements together are not sufficient to answer the question;"
+      ]
+    },
+    "roh19-lr-12": {
+      "id": "roh19-lr-12",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Easy",
+      "prompt": "In a certain code 'SEQUENCE' is coded as 'FDOFVRFT'. How is 'CHILDREN' coded in that code?",
+      "answer": 1,
+      "explanation": "Aligning S→F, E→D, Q→O, U→F, E→V, N→R, C→F, E→T shows each letter is moved on by a fixed step, and the step alternates direction along the word.\nApplying the same steps to CHILDREN gives C→O, H→F, I→S, L→E, D→M, R→J, E→I, N→D.\nThat spells OFSEMJID.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": "Compare letter positions one at a time.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "OFESJMID",
+        "OFSEMJID",
+        "OFSEJIMD",
+        "OFSEJMID"
+      ]
+    },
+    "roh19-lr-13": {
+      "id": "roh19-lr-13",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Easy",
+      "prompt": "In a code language, Elephant is told as Jackal, Jackal is told as Monkey, Monkey is told as Dog, Dog is told as Lion, Lion is told as Goat, Goat is told as Mouse, then who will be the king of jungle?",
+      "answer": 1,
+      "explanation": "The king of the jungle is the lion.\nIn this code language the lion is called Goat.\nSo the answer is Goat.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": "Find what 'lion' is called, not the lion itself.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Mouse",
+        "Goat",
+        "Lion",
+        "Jackal"
+      ]
+    },
+    "roh19-lr-14": {
+      "id": "roh19-lr-14",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statements & Assumptions",
+      "difficulty": "Easy",
+      "prompt": "In each question below is given a statement followed by two assumptions numbered I and II. You have to consider the statement and the following assumptions and decide which of the assumptions is implicit in the statement.\n\nStatement: It is desirable to put the child in school at the age of 5 or so.\nAssumptions:\nI. At that age the child reaches appropriate level of development and is ready to learn.\nII. The schools do not admit children after six years of age.",
+      "answer": 0,
+      "explanation": "Saying five is a good age to start school only makes sense if the child is ready to learn by then, which is assumption I.\nNothing in the statement says anything about a six-year cut-off, so II is not implicit.\nOnly I is implicit.",
+      "tags": [
+        "Statements & Assumptions"
+      ],
+      "shortcut": "Why would five be desirable in the first place?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only assumption I is implicit",
+        "Only assumption II is implicit",
+        "Either I or II is implicit",
+        "Neither I nor II is implicit"
+      ]
+    },
+    "roh19-lr-15": {
+      "id": "roh19-lr-15",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statements & Assumptions",
+      "difficulty": "Easy",
+      "prompt": "In each question below is given a statement followed by two assumptions numbered I and II. You have to consider the statement and the following assumptions and decide which of the assumptions is implicit in the statement.\n\nStatement: 'In order to bring punctuality in our office, we must provide conveyance allowance to our employees.' - In charge of a company tells Personnel Manager.\nAssumptions:\nI. Conveyance allowance will not help in bringing punctuality.\nII. Discipline and reward should always go hand in hand.",
+      "answer": 1,
+      "explanation": "The speaker proposes an allowance as a way to improve punctuality, so he assumes a reward can shape behaviour — assumption II.\nAssumption I contradicts the proposal outright, so it cannot be implicit.\nOnly II is implicit.",
+      "tags": [
+        "Statements & Assumptions"
+      ],
+      "shortcut": "The speaker must believe his own proposal will work.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only assumption I is implicit",
+        "Only assumption II is implicit",
+        "Either I or II is implicit",
+        "Neither I nor II is implicit"
+      ]
+    },
+    "roh19-lr-16": {
+      "id": "roh19-lr-16",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Directions",
+      "difficulty": "Easy",
+      "prompt": "A man walks 5 km toward south and then turns to the right. After walking 3 km he turns to the left and walks 5 km. Now in which direction is he from the starting place?",
+      "answer": 3,
+      "explanation": "South 5, then right from south is west 3, then left from west is south 5.\nHe has gone 10 km south and 3 km west of the start.\nThat places him to the south-west.",
+      "tags": [
+        "Directions"
+      ],
+      "shortcut": "Sketch the four legs; two of them cancel.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "West",
+        "South",
+        "North-East",
+        "South-West"
+      ]
+    },
+    "roh19-lr-17": {
+      "id": "roh19-lr-17",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Medium",
+      "prompt": "Find the missing number in the given series: 2, 7, 10, 22, 18, 37, 26, ?",
+      "answer": 0,
+      "explanation": "Take alternate terms. The odd places are 2, 10, 18, 26, rising by 8.\nThe even places are 7, 22, 37, rising by 15.\nThe next term is in an even place, so 37 + 15 = 52.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": "This is two series braided together.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "52",
+        "42",
+        "62",
+        "46"
+      ]
+    },
+    "roh19-lr-18": {
+      "id": "roh19-lr-18",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Easy",
+      "prompt": "Look at this series: 544, 509, 474, 439, ... What number should come next?",
+      "answer": 1,
+      "explanation": "544 − 509 = 35, and the same gap repeats: 509 − 474 = 35, 474 − 439 = 35.\nSo the next term is 439 − 35 = 404.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": "Take the gap between the first two terms.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "414",
+        "404",
+        "445",
+        "420"
+      ]
+    },
+    "roh19-lr-19": {
+      "id": "roh19-lr-19",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statement & Conclusion",
+      "difficulty": "Easy",
+      "prompt": "In each question below is given a statement followed by two conclusions numbered I and II. You have to assume everything in the statement to be true, then consider the two conclusions together and decide which of them logically follows beyond a reasonable doubt from the information given in the statement.\n\nStatements: In a one day cricket match, the total runs made by a team were 200. Out of these 160 runs were made by spinners.\nConclusions:\nI. 80% of the team consists of spinners.\nII. The opening batsmen were spinners.",
+      "answer": 3,
+      "explanation": "160 of 200 runs are 80% of the runs, not 80% of the players, so (I) confuses runs with people.\n(II) says nothing that the statement supports about the opening pair.\nNeither follows.",
+      "tags": [
+        "Statement & Conclusion"
+      ],
+      "shortcut": "Runs made by a group says nothing about who is in it.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either I or II follows",
+        "Neither I nor II follows"
+      ]
+    },
+    "roh19-lr-20": {
+      "id": "roh19-lr-20",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statement & Conclusion",
+      "difficulty": "Easy",
+      "prompt": "In each question below is given a statement followed by two conclusions numbered I and II. You have to assume everything in the statement to be true, then consider the two conclusions together and decide which of them logically follows beyond a reasonable doubt from the information given in the statement.\n\nStatement: The old order changed yielding place to new.\nConclusions:\nI. Change is the law of nature.\nII. Discard old ideas because they are old.",
+      "answer": 0,
+      "explanation": "(I) is a general statement of the same idea, that things change over time, which the statement supports.\n(II) recommends throwing ideas out merely for being old, which the statement never says.\nOnly (I) follows.",
+      "tags": [
+        "Statement & Conclusion"
+      ],
+      "shortcut": "One conclusion generalises the statement; the other adds advice.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either I or II follows",
+        "Neither I nor II follows"
+      ]
+    },
+    "roh19-lr-21": {
+      "id": "roh19-lr-21",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Input & Output",
+      "difficulty": "Easy",
+      "prompt": "Step I 95 13 67 84 76 18 38 78\nStep II 95 84 13 67 76 18 38 78\nStep III 95 84 78 13 67 76 18 38\nStep IV 95 84 78 76 13 67 18 38\nStep V 95 84 78 76 67 13 18 38\nStep VI 95 84 78 76 67 38 13 18\nStep VII 95 84 78 76 67 38 18 13\n\nWhich number comes in between 1st and 3rd number from left of 6th step of input?",
+      "answer": 0,
+      "explanation": "Step VI is 95 84 78 76 67 38 13 18.\nCounting from the left, the first number is 95 and the third is 78.\nThe number between them is 84.",
+      "tags": [
+        "Input & Output"
+      ],
+      "shortcut": "Read the named step, then count from the left.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "84",
+        "13",
+        "67",
+        "18"
+      ]
+    },
+    "roh19-lr-22": {
+      "id": "roh19-lr-22",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Input & Output",
+      "difficulty": "Easy",
+      "prompt": "Step I 95 13 67 84 76 18 38 78\nStep II 95 84 13 67 76 18 38 78\nStep III 95 84 78 13 67 76 18 38\nStep IV 95 84 78 76 13 67 18 38\nStep V 95 84 78 76 67 13 18 38\nStep VI 95 84 78 76 67 38 13 18\nStep VII 95 84 78 76 67 38 18 13\n\nWhich number comes after 18 in the 4th step?",
+      "answer": 2,
+      "explanation": "Step IV is 95 84 78 76 13 67 18 38.\n18 is the seventh number, so the one after it is the last.\nThat is 38.",
+      "tags": [
+        "Input & Output"
+      ],
+      "shortcut": "Find 18 in step IV and read the next entry.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "95",
+        "76",
+        "38",
+        "78"
+      ]
+    },
+    "roh19-lr-23": {
+      "id": "roh19-lr-23",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Input & Output",
+      "difficulty": "Easy",
+      "prompt": "Step I 95 13 67 84 76 18 38 78\nStep II 95 84 13 67 76 18 38 78\nStep III 95 84 78 13 67 76 18 38\nStep IV 95 84 78 76 13 67 18 38\nStep V 95 84 78 76 67 13 18 38\nStep VI 95 84 78 76 67 38 13 18\nStep VII 95 84 78 76 67 38 18 13\n\nWhich number comes in between 3rd and 5th number from left of 7th step of input?",
+      "answer": 3,
+      "explanation": "Step VII is 95 84 78 76 67 38 18 13.\nThe third from the left is 78 and the fifth is 67.\nThe number between them is 76.",
+      "tags": [
+        "Input & Output"
+      ],
+      "shortcut": "Step VII is in descending order, so count straight along it.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "84",
+        "13",
+        "67",
+        "76"
+      ]
+    },
+    "roh19-lr-24": {
+      "id": "roh19-lr-24",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Miscellaneous",
+      "difficulty": "Medium",
+      "prompt": "Tanya's grandfather was 8 times older to her 16 years ago. He would be 3 times of her age 8 years from now. What was ratio of ages of Tanya and her grandfather 8 years ago?",
+      "answer": 2,
+      "explanation": "Let Tanya be t and her grandfather g. Sixteen years ago g − 16 = 8(t − 16); eight years from now g + 8 = 3(t + 8).\nThe first gives g = 8t − 112, the second g = 3t + 16.\nSo 8t − 112 = 3t + 16, giving 5t = 128 and t = 25.6, hence g = 92.8.\nEight years ago they were 17.6 and 84.8, a ratio of 17.6 : 84.8 = 11 : 53.",
+      "tags": [
+        "Miscellaneous"
+      ],
+      "shortcut": "Set up both relations in Tanya's current age.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "11 : 50",
+        "11 : 51",
+        "11 : 53",
+        "11 : 54"
+      ]
+    },
+    "roh19-lr-25": {
+      "id": "roh19-lr-25",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Medium",
+      "prompt": "A clock is such that it loses 4 minutes each day. The clock is set right on February 25, 2008 at 2 p.m. How many minutes should be added to get the right time when the clock shows 9 am on 3rd March, 2008?",
+      "answer": 0,
+      "explanation": "From 2 p.m. on 25 February to 9 a.m. on 3 March the clock itself has run 167 hours.\nFor every 24 hours of true time the clock shows 23 hours 56 minutes, so clock time and true time are in the ratio 1436 : 1440.\nThe true time elapsed is 167 × 1440/1436 hours, and the gap to be added is the difference, which reduces to 9780/359 minutes.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": "Work out how much true time passes per clock minute.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "9780/359",
+        "9340/357",
+        "9120/329",
+        "8760/269"
+      ]
+    },
+    "roh19-lr-26": {
+      "id": "roh19-lr-26",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Inequalities",
+      "difficulty": "Easy",
+      "prompt": "Statements: M = V; R ≥ S; V < S; M > A; R ≤ U\n\nConclusions:\nI. U > S\nII. R = S\nIII. R > S",
+      "answer": 3,
+      "explanation": "From M = V and V < S came S > V = M, and R ≥ S with R ≤ U, so M = V < S ≤ R ≤ U.\nFor U > S nothing is fixed: R could equal S or exceed it, so I does not follow.\nR ≥ S means either R = S (II) or R > S (III), and only one of those can be settled — so either II or III is true.",
+      "tags": [
+        "Inequalities"
+      ],
+      "shortcut": "Chain M = V < S ≤ R ≤ U before judging anything.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only I is true",
+        "Only II is true",
+        "Only III is true",
+        "Either II or III is true"
+      ]
+    },
+    "roh19-lr-27": {
+      "id": "roh19-lr-27",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Inequalities",
+      "difficulty": "Easy",
+      "prompt": "Statements: A < P = C ≥ D; S > U ≤ B < A; C < Q > S ≥ V\n\nConclusions:\nI. U > V\nII. B < C\nIII. Q > D",
+      "answer": 3,
+      "explanation": "B < A and A < P = C, so B < C follows — conclusion II.\nC < Q and C ≥ D, so Q > C ≥ D, which gives Q > D — conclusion III.\nU and V are never linked with certainty, so I does not follow.\nII and III are true.",
+      "tags": [
+        "Inequalities"
+      ],
+      "shortcut": "Link the statements through the letters that repeat.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only I is true",
+        "Only II is true",
+        "Only I and III is true",
+        "Only II and III is true"
+      ]
+    },
+    "roh19-lr-28": {
+      "id": "roh19-lr-28",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Syllogism",
+      "difficulty": "Easy",
+      "prompt": "Fact 1: Most stuffed toys are stuffed with beans.\nFact 2: There are stuffed bears and stuffed tigers.\nFact 3: Some chairs are stuffed with beans.\n\nIf the first three statements are facts, which of the following statements must also be a fact?\nI: Only children's chairs are stuffed with beans.\nII: All stuffed tigers are stuffed with beans.\nIII: Stuffed monkeys are not stuffed with beans.",
+      "answer": 3,
+      "explanation": "I fails: the statement says some chairs are stuffed with beans, not that only children's chairs are.\nII fails: 'most stuffed toys' leaves some that are not, and nothing says tigers are among the majority.\nIII fails for the same reason, and monkeys are not mentioned at all.\nNone of the three is a known fact.",
+      "tags": [
+        "Syllogism"
+      ],
+      "shortcut": "'Most' never becomes 'all', and nothing links the groups named.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "I only",
+        "II only",
+        "II and III only",
+        "None of the statements is a known fact."
+      ]
+    },
+    "roh19-lr-29": {
+      "id": "roh19-lr-29",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking",
+      "difficulty": "Easy",
+      "prompt": "If Atul finds that he is twelfth from the right in a line of boys and fourth from the left, how many boys should be added to the line such that there are 28 boys in the line?",
+      "answer": 1,
+      "explanation": "The line currently holds 4 + 12 − 1 = 15 boys.\nTo reach 28 boys, 28 − 15 = 13 must be added.",
+      "tags": [
+        "Ranking"
+      ],
+      "shortcut": "Total = left rank + right rank − 1.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "12",
+        "13",
+        "14",
+        "20"
+      ]
+    },
+    "roh19-lr-30": {
+      "id": "roh19-lr-30",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Data Sufficiency",
+      "difficulty": "Conceptual",
+      "prompt": "Each question given below has a problem and three statements numbered I, II and III giving certain information. You have to decide if the information given in the statements is sufficient for answering the problem.\n\nFive persons — A, B, C, D, and E are sitting in a row. Who is sitting in the middle?\nI. B is between E and C\nII. B is to the right of E\nIII. D is between A and E.",
+      "answer": 3,
+      "explanation": "I says B sits between E and C, II fixes that E is to B's left, so together they give E, B, C in that order.\nIII adds that D sits between A and E, which places A and D on the far side of E.\nAll three are needed to pin the row as A, D, E, B, C, whose middle is E.",
+      "tags": [
+        "Data Sufficiency"
+      ],
+      "shortcut": "Each statement fixes a local order, so check if all are needed.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "I and II together.",
+        "II and III together.",
+        "I and III together.",
+        "I, II and III together."
+      ]
+    },
+    "roh19-lr-31": {
+      "id": "roh19-lr-31",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Medium",
+      "prompt": "In a certain code IMTITJU is written as TMIIUJT. How is TEMREMP written in that code?",
+      "answer": 1,
+      "explanation": "Reading IMTITJU into TMIIUJT, the positions are rearranged: the original 1st, 2nd, 3rd letters land in new slots in a fixed pattern.\nApplying the same rearrangement to TEMREMP gives METRPME.\nThe other options differ in exactly one letter from that pattern.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": "Follow each letter's index from input to output.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "METERPM",
+        "METRPME",
+        "ETRMMEP",
+        "MTERPME"
+      ]
+    },
+    "roh19-va-01": {
+      "id": "roh19-va-01",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "In the following question choose the word which is the exact OPPOSITE of the given word.\n\nABOMINATE:",
+      "answer": 1,
+      "explanation": "To abominate is to detest or hate intensely.\nIts opposite is to hold in high regard, which is to esteem.\nGratify, console and support are things one might do for a person, but none of them is the opposite of hating.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "What is the opposite of hating something?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "gratify",
+        "esteem",
+        "console",
+        "support"
+      ]
+    },
+    "roh19-va-02": {
+      "id": "roh19-va-02",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "prompt": "In the following question choose the word which is the exact OPPOSITE of the given word.\n\nABHOR",
+      "answer": 3,
+      "explanation": "To abhor is to regard with disgust and hatred.\nThe exact opposite is to greatly admire.\nInspire, credit and improve belong to different kinds of action altogether.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "Abhor is a strong dislike, so the opposite must be strong liking.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Inspire",
+        "Credit",
+        "Improve",
+        "Greatly Admire"
+      ]
+    },
+    "roh19-va-03": {
+      "id": "roh19-va-03",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "prompt": "In the following question choose the word which is the exact OPPOSITE of the given word.\n\nENORMOUS:",
+      "answer": 2,
+      "explanation": "Enormous means very large in size.\nIts opposite in size is tiny.\nSoft and weak describe other qualities, and average is a middle value rather than an opposite.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "Enormous is about size.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Soft",
+        "Average",
+        "Tiny",
+        "Weak"
+      ]
+    },
+    "roh19-va-04": {
+      "id": "roh19-va-04",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "In the following question choose the word which best expresses the meaning of the given word.\n\nIMPROMPTU:",
+      "answer": 0,
+      "explanation": "An impromptu speech is one delivered without preparation.\n'Offhand' carries that same sense of doing something without prior thought or practice.\nThe other three describe importance, reality or effect, none of which is what impromptu means.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "Think of a speech given without notes.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Offhand",
+        "Unimportant",
+        "Unreal",
+        "Effective"
+      ]
+    },
+    "roh19-va-05": {
+      "id": "roh19-va-05",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Hard",
+      "prompt": "In the following question choose the word which best expresses the meaning of the given word.\n\nWRETCHED:",
+      "answer": 0,
+      "explanation": "Wretched means in a very unhappy or unfortunate state, often with the sense of being miserable and destitute.\nAmong the options, 'poor' is closest to that condition of misery.\nFoolish, insane and strained describe mental states or effort instead.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "It describes a condition, not a mind.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Poor",
+        "Foolish",
+        "Insane",
+        "Strained"
+      ]
+    },
+    "roh19-va-06": {
+      "id": "roh19-va-06",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "prompt": "In the following question choose the word which best expresses the meaning of the given word.\n\nERRONEOUS:",
+      "answer": 3,
+      "explanation": "Erroneous means wrong or based on a mistake.\nIts direct synonym is incorrect.\nDigressive means wandering off the point, and the other two describe confusion or opacity.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "An error is a mistake.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Digressive",
+        "Confused",
+        "Impenetrable",
+        "Incorrect"
+      ]
+    },
+    "roh19-va-07": {
+      "id": "roh19-va-07",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "In his dream Harold found the loathsome creatures",
+      "answer": 2,
+      "explanation": "The passage says he found himself 'in a land where small slug-like animals with slimy tentacles lived on people's bodies'.\nThat land is not his own; the dream carries him somewhere else.\nSo the creatures were in a different land.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Locate the creatures where Harold first meets them.",
+      "trap": null,
+      "passage": "Harold, a professional man who had worked in an office for many years, had a fearful dream. In it, he found himself in a land where small slug-like animals with slimy tentacles lived on people's bodies. The people tolerated the loathsome creatures because after many years they grew into elephants which then became the nation's system of transport, carrying everyone wherever he wanted to go. Harold suddenly realised that he himself was covered with these things, and he woke up screaming. In a vivid sequence of pictures this dream dramatised for Harold what he had never been able to put into words: he saw himself as letting society feed on his body in his early years so that it would carry him when he retired. He later threw off the \"security bug\" and took up freelance work.",
+      "options": [
+        "in his village",
+        "in his own house",
+        "in a different land",
+        "in his office"
+      ]
+    },
+    "roh19-va-08": {
+      "id": "roh19-va-08",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "Which one of the following phrases best helps to bring out the precise meaning of 'loathsome creatures'?",
+      "answer": 2,
+      "explanation": "'Loathsome' means repulsive, and the passage builds that feeling through what the creatures look like.\nThey are described as slug-like, with slimy tentacles.\n'Security bug' is a pun used later about Harold's own attitude, not a description of the creatures.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Pick the two words that describe the creatures themselves.",
+      "trap": null,
+      "passage": "Harold, a professional man who had worked in an office for many years, had a fearful dream. In it, he found himself in a land where small slug-like animals with slimy tentacles lived on people's bodies. The people tolerated the loathsome creatures because after many years they grew into elephants which then became the nation's system of transport, carrying everyone wherever he wanted to go. Harold suddenly realised that he himself was covered with these things, and he woke up screaming. In a vivid sequence of pictures this dream dramatised for Harold what he had never been able to put into words: he saw himself as letting society feed on his body in his early years so that it would carry him when he retired. He later threw off the \"security bug\" and took up freelance work.",
+      "options": [
+        "Security bug and slimy tentacles",
+        "Fearful dream and slug-like animals",
+        "Slimy tentacles and slug-like animals",
+        "Slug-like animals and security bug"
+      ]
+    },
+    "roh19-va-09": {
+      "id": "roh19-va-09",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The statement that 'he later threw off the security bug' means that",
+      "answer": 0,
+      "explanation": "The dream shows Harold letting society feed on him early so that it would carry him later, which is the trade for security.\nThrowing off that 'bug' means letting go of that bargain.\nHe overcame the need for security, which is why he took up freelance work.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The phrase is figurative; follow the dream's meaning.",
+      "trap": null,
+      "passage": "Harold, a professional man who had worked in an office for many years, had a fearful dream. In it, he found himself in a land where small slug-like animals with slimy tentacles lived on people's bodies. The people tolerated the loathsome creatures because after many years they grew into elephants which then became the nation's system of transport, carrying everyone wherever he wanted to go. Harold suddenly realised that he himself was covered with these things, and he woke up screaming. In a vivid sequence of pictures this dream dramatised for Harold what he had never been able to put into words: he saw himself as letting society feed on his body in his early years so that it would carry him when he retired. He later threw off the \"security bug\" and took up freelance work.",
+      "options": [
+        "Harold succeeded in overcoming the need for security",
+        "Harold stopped giving much importance to dreams",
+        "Harold started tolerating social victimisation",
+        "Harold killed all the bugs troubled him"
+      ]
+    },
+    "roh19-va-10": {
+      "id": "roh19-va-10",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "Harold's dream was fearful because",
+      "answer": 3,
+      "explanation": "What wakes him screaming is realising that he himself is covered with the slug-like creatures that live on people's bodies.\nThe horror is the creatures on human bodies, which is the fourth option.\nThe elephants are the transport in the dream, not the fear.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "What actually made him scream in the dream?",
+      "trap": null,
+      "passage": "Harold, a professional man who had worked in an office for many years, had a fearful dream. In it, he found himself in a land where small slug-like animals with slimy tentacles lived on people's bodies. The people tolerated the loathsome creatures because after many years they grew into elephants which then became the nation's system of transport, carrying everyone wherever he wanted to go. Harold suddenly realised that he himself was covered with these things, and he woke up screaming. In a vivid sequence of pictures this dream dramatised for Harold what he had never been able to put into words: he saw himself as letting society feed on his body in his early years so that it would carry him when he retired. He later threw off the \"security bug\" and took up freelance work.",
+      "options": [
+        "it brought him face to face with reality",
+        "it was full of vivid pictures of snakes",
+        "he saw huge elephant in it",
+        "in it he saw slimy creatures feeding on people's bodies"
+      ]
+    },
+    "roh19-va-11": {
+      "id": "roh19-va-11",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Easy",
+      "prompt": "An incomplete statement (Stem) followed by fillers is given. Pick out the best one which can complete the incomplete stem correctly and meaningfully.\n\nHis appearance is unsmiling but ......",
+      "answer": 0,
+      "explanation": "The stem says his face is unsmiling, and 'but' turns to something that contradicts that impression.\nA warm heart beneath a stern face is exactly that contrast.\nThe other options either repeat the sternness or describe its effect on other people.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "'But' promises a contrast, not a repetition.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "his heart is full of compassion for others",
+        "he looks very serious on most occasions",
+        "people are afraid of him",
+        "he is uncompromising on matters of task performance"
+      ]
+    },
+    "roh19-va-12": {
+      "id": "roh19-va-12",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Easy",
+      "prompt": "An incomplete statement (Stem) followed by fillers is given. Pick out the best one which can complete the incomplete stem correctly and meaningfully.\n\nIn order to help the company attain its goal of enhancing profit, all the employees ......",
+      "answer": 3,
+      "explanation": "Enhancing profit is served by extra work that costs the company nothing.\nOffering additional services in lieu of nothing does exactly that.\nThe first two ask for benefits, and the third adds a wage bill.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Enhancing profit means more output at no extra cost.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "urged the management to grant paid leave",
+        "appealed the management to implement new welfare schemes",
+        "voluntarily offered to work overtime with lucrative compensation",
+        "voluntarily offered to render additional services in lieu of nothing"
+      ]
+    },
+    "roh19-va-13": {
+      "id": "roh19-va-13",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Hard",
+      "prompt": "An incomplete statement (Stem) followed by fillers is given. Pick out the best one which can complete the incomplete stem correctly and meaningfully.\n\nThe manners and .......... of the nouveau riche is a recurrent ......... in the literature.",
+      "answer": 3,
+      "explanation": "The pair must read naturally as 'the manners and ___ of the nouveau riche' and then as 'a recurrent ___ in the literature'.\n'Morals' pairs with manners, and a recurrent subject in literature is a theme.\n'Story' is not a recurring element in that sense, and 'style' repeats what manners already covers.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The second blank needs a word for a recurring subject.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "style, motif",
+        "morals, story",
+        "wealth, theme",
+        "morals, theme"
+      ]
+    },
+    "roh19-va-14": {
+      "id": "roh19-va-14",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Medium",
+      "prompt": "The first and sixth sentence are given in the beginning. The middle four sentences in each have been removed and jumbled up. These are labelled as P, Q, R and S. Find out the proper order for the four sentences.\n\nS1: The future beckons to us.\nP: In fact we have hard work ahead.\nQ: Where do we go and what shall be our endeavour?\nR: We shall also have to fight and end poverty, ignorance and disease.\nS: It will be to bring freedom and opportunity to the common man.\nS6: There is no resting for any one of us till we redeem our pledge in full.",
+      "answer": 2,
+      "explanation": "S1 says the future calls, and Q asks where we go and what we shall attempt, which is the obvious follow-up.\nS then answers that question: it will be to bring freedom to the common man. R adds the second part of that task, ending poverty and disease.\nP turns to the consequence, that hard work lies ahead, which leads into S6.\nThe order is Q, S, R, P.",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": "S1 makes a statement, so the natural next sentence is a question.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "PSRQ",
+        "QPSR",
+        "QSRP",
+        "SRPQ"
+      ]
+    },
+    "roh19-va-15": {
+      "id": "roh19-va-15",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Easy",
+      "prompt": "The first and sixth sentence are given in the beginning. The middle four sentences in each have been removed and jumbled up. These are labelled as P, Q, R and S. Find out the proper order for the four sentences.\n\nS1: I had halted on the road.\nP: As soon as I saw the elephant I knew I should not shoot him.\nQ: It is a serious matter to shoot a working elephant.\nR: I knew that his 'must' was already passing off.\nS: The elephant was standing 8 yards from the road.\nS6: I decided to watch him for a while and then go home.",
+      "answer": 0,
+      "explanation": "After halting on the road the narrator first says where the elephant is, so S comes first.\nSeeing it at that distance leads to P, the decision not to shoot, and then Q gives the reason: shooting a working elephant is serious.\nR adds that its dangerous phase was passing, which sets up S6.\nThe order is S, P, Q, R.",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": "Describe where the elephant is before reacting to it.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "SPQR",
+        "PQSR",
+        "RQPS",
+        "SRPQ"
+      ]
+    },
+    "roh19-va-16": {
+      "id": "roh19-va-16",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Easy",
+      "prompt": "The first and sixth sentence are given in the beginning. The middle four sentences in each have been removed and jumbled up. These are labelled as P, Q, R and S. Find out the proper order for the four sentences.\n\nS1: A noise started above their heads.\nP: But people did not take it seriously.\nQ: That was to show everyone that there was something wrong.\nR: It was a dangerous thing to do.\nS: For, within minutes the ship began to sink.\nS6: Nearly 200 lives were lost.",
+      "answer": 1,
+      "explanation": "Q explains the purpose of the noise, so it follows S1 directly.\nP then says people ignored it, and R judges the ignoring as dangerous.\nS gives the consequence, the sinking, and S6 counts the cost.\nThe order is Q, P, R, S.",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": "'That was to show' needs something already described.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "QRPS",
+        "QPRS",
+        "RPQS",
+        "RQSP"
+      ]
+    },
+    "roh19-va-17": {
+      "id": "roh19-va-17",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Verbal Analogies",
+      "difficulty": "Conceptual",
+      "prompt": "Question consist of two words which have a certain relationship to each other followed by four pairs of related words, select the pair which has the same relationship.\n\nTEN : DECIMAL",
+      "answer": 2,
+      "explanation": "Decimal is the base-ten system, so the pair is a number and the system built on it.\nBinary is the base-two system, matching 'two' the same way.\nSeptet, quartet and quince name groups of that size, not number systems.",
+      "tags": [
+        "Verbal Analogies"
+      ],
+      "shortcut": "One is a number, the other names its counting system.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "seven : septet",
+        "four : quartet",
+        "two : binary",
+        "five : quince"
+      ]
+    },
+    "roh19-va-18": {
+      "id": "roh19-va-18",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Verbal Analogies",
+      "difficulty": "Conceptual",
+      "prompt": "Question consist of two words which have a certain relationship to each other followed by four pairs of related words, select the pair which has the same relationship.\n\nPAW : CAT then HOOF : ?",
+      "answer": 1,
+      "explanation": "A paw is the kind of foot a cat has.\nA hoof is the kind of foot a horse has.\nLions and lambs have paws or soft feet, and an elephant has neither hooves nor paws.",
+      "tags": [
+        "Verbal Analogies"
+      ],
+      "shortcut": "Which of these animals actually has hooves?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Lion",
+        "Horse",
+        "Lamb",
+        "Elephant"
+      ]
+    },
+    "roh19-va-19": {
+      "id": "roh19-va-19",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrasal Verbs",
+      "difficulty": "Easy",
+      "prompt": "To make clean breast of",
+      "answer": 2,
+      "explanation": "To make a clean breast of something is to tell the whole truth about it.\nThat is to confess without holding anything back.",
+      "tags": [
+        "Idioms & Phrasal Verbs"
+      ],
+      "shortcut": "'Breast' here means the seat of secrets.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "To gain prominence",
+        "To praise oneself",
+        "To confess without reserve",
+        "To destroy before it blooms"
+      ]
+    },
+    "roh19-va-20": {
+      "id": "roh19-va-20",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrasal Verbs",
+      "difficulty": "Easy",
+      "prompt": "To have an axe to grind",
+      "answer": 0,
+      "explanation": "Someone with an axe to grind is acting from a personal motive rather than an impartial one.\nThat is a private end to serve, the first option.\nThe others describe disinterest or double-dealing, which are different ideas.",
+      "tags": [
+        "Idioms & Phrasal Verbs"
+      ],
+      "shortcut": "The phrase is about motive.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A private end to serve",
+        "To fail to arouse interest",
+        "To have no result",
+        "To work for both sides"
+      ]
+    },
+    "roh19-va-21": {
+      "id": "roh19-va-21",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Conceptual",
+      "prompt": "Read the sentence to find out whether there is any grammatical error in it. The error, if any, will be in one part of the sentence. That part is the answer. If there is no error, the answer is 'no error'. (Ignore the errors of punctuation, if any.)\n\nWhen I were a newspaper journalist, I always relied on the news editor and the subs to put things right.",
+      "answer": 0,
+      "explanation": "'I' takes 'was', not 'were', so 'When I were a newspaper journalist' is wrong.\nThe other two parts are correctly formed.\nThe error is in the first part.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "Check subject and verb agreement in the first clause.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "When I were a newspaper journalist",
+        "I always relied on the news editor and",
+        "the subs to put things right.",
+        "no errors"
+      ]
+    },
+    "roh19-va-22": {
+      "id": "roh19-va-22",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "prompt": "Read the sentence to find out whether there is any grammatical error in it. The error, if any, will be in one part of the sentence. That part is the answer. If there is no error, the answer is 'no error'. Ignore the errors of punctuation, if any.\n\nI could count on one hand the things I know about my friend.",
+      "answer": 3,
+      "explanation": "The sentence is grammatical: 'count on one hand' is a set phrase and the clause 'the things I know about my friend' is well formed.\nNothing in it breaks agreement, tense or word order.\nThe answer is 'no errors'.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "Read the whole sentence once, plainly.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "I could count on one",
+        "hand the things",
+        "I know about my friend.",
+        "no errors"
+      ]
+    },
+    "roh19-va-23": {
+      "id": "roh19-va-23",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Easy",
+      "prompt": "The average family income in the metros has increased today as compared to earlier, as in most families these days husbands and wives both are working.\n\nWhich of the following inferences cannot be drawn from the above statement?",
+      "answer": 0,
+      "explanation": "The statement says both spouses working is now more common and that family income has risen, which supports the second, third and fourth options.\nNothing at all is said about how much each spouse earns relative to the other.\nThat inference cannot be drawn, so it is the answer.",
+      "tags": [
+        "Critical Reasoning"
+      ],
+      "shortcut": "Three options restate the premise; one adds a comparison.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Wives earn more than their husbands today.",
+        "It was less prevalent for the spouse to work earlier than today.",
+        "The family income level was lower a few years ago.",
+        "More husbands and wives are working today as compared to last few years."
+      ]
+    },
+    "roh19-va-24": {
+      "id": "roh19-va-24",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Easy",
+      "prompt": "Should powerful nations attack relatively weaker nations which pose probable danger to world peace?\n\nArguments:\n1. Yes. War is justified for the noble purpose of peacekeeping.\n2. No. War/violence should never be resorted to.",
+      "answer": 0,
+      "explanation": "Argument 1 speaks directly to the question, offering a reason a stronger nation might act.\nArgument 2 rules out war in every circumstance, which is an absolute position rather than a reason about this situation, and a sweeping 'never' is not a strong argument.\nOnly argument 1 is the strong one, so the first option.",
+      "tags": [
+        "Critical Reasoning"
+      ],
+      "shortcut": "Which argument actually addresses the question asked?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "If only 1 is implicit",
+        "If only 2 is implicit",
+        "If either argument 1 or 2 is implicit",
+        "If neither argument 1 nor 2 is implicit"
+      ]
+    },
+    "roh19-va-25": {
+      "id": "roh19-va-25",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Spelling",
+      "difficulty": "Easy",
+      "prompt": "_______ is the most important city of a country.",
+      "answer": 2,
+      "explanation": "'Capital' means the city that is the seat of government.\n'Capitol' is a building, specifically the one where a legislature meets, and is chiefly American usage.\nSo the sentence needs 'Capital'.",
+      "tags": [
+        "Spelling"
+      ],
+      "shortcut": "Which spelling names a city, not a building?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Capitol",
+        "Capetol",
+        "Capital",
+        "Capitalisation"
+      ]
+    },
+    "roh19-va-26": {
+      "id": "roh19-va-26",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Spelling",
+      "difficulty": "Easy",
+      "prompt": "Answer the following homonym.\n\nWhich of these expresses distance?",
+      "answer": 0,
+      "explanation": "'Farther' is used for physical distance, as in walking farther down the road.\n'Further' is for figurative extent, and 'father' is a parent.\n'Ferther' is not a word.",
+      "tags": [
+        "Spelling"
+      ],
+      "shortcut": "One of the pair is about physical distance.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Farther",
+        "Father",
+        "Further",
+        "Ferther"
+      ]
+    },
+    "roh19-va-27": {
+      "id": "roh19-va-27",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Hard",
+      "prompt": "A part of the sentence is underlined. Below are given alternatives to the italicised part which may improve the sentence. Choose the correct alternative. In case no improvement is needed, option 'D' is the answer.\n\nThere is no more room for you in this compartment.",
+      "answer": 3,
+      "explanation": "'No more room' is idiomatic English meaning no further space.\nEach alternative is either no better or changes the register awkwardly.\nThe sentence needs no improvement.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "Is anything actually wrong with the sentence?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "there is no more seat",
+        "there is no more space",
+        "there is no more accommodation",
+        "No improvement"
+      ]
+    },
+    "roh19-va-28": {
+      "id": "roh19-va-28",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Conceptual",
+      "prompt": "A part of the sentence is italicised and underlined. Below are given alternatives to the italicised part which may improve the sentence. Choose the correct alternative. In case no improvement is needed, option 'D' is the answer.\n\nIf he would have tried, he would have succeeded.",
+      "answer": 2,
+      "explanation": "This is a third conditional, about an unreal past, so the if-clause takes the past perfect.\nThat makes it 'If he had tried, he would have succeeded'.\n'Would have tried' is the common error here.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "A third conditional takes 'had' in the if-clause.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "is tried",
+        "was tried",
+        "had tried",
+        "No improvement"
+      ]
+    },
+    "roh19-va-29": {
+      "id": "roh19-va-29",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "In the following question, a word has been used in sentences in THREE different ways. Choose the option corresponding to the sentence in which the usage of the word is CORRECT or APPROPRIATE.\n\nCONFLATE\n(I) I was able to conflate the two processes into one, blending it down into a solid formula.\n(II) The bag is divided into conflate compartments.\n(III) The dogs started to snarl at each other so I had to conflate them.",
+      "answer": 0,
+      "explanation": "To conflate is to combine two things into a single whole, so (I), which merges two processes into one, uses it correctly.\n(II) means divided, which is the opposite of merging.\n(III) describes separating fighting dogs, again the opposite.\nOnly (I) is correct.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "Conflate means to merge two things into one.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only (I)",
+        "Only (II)",
+        "Only (III)",
+        "Both (I) and (II)"
+      ]
+    },
+    "roh19-va-30": {
+      "id": "roh19-va-30",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "prompt": "In the following question, a word has been used in sentences in THREE different ways. Choose the option corresponding to the sentence in which the usage of the word is CORRECT or APPROPRIATE.\n\nRARE\n(I) The coin was a rare edition and was not found in many collections around the world.\n(II) Diagnosed with a rare form of bone cancer, the patient's doctors knew little about his unique condition.\n(III) Standing in the rare of the long line, the family could barely see the entrance to the theatre.",
+      "answer": 3,
+      "explanation": "(I) uses rare for an uncommon coin, which is correct.\n(II) uses rare for an uncommon medical condition, also correct.\n(III) means the back of a queue, which is 'rear', not 'rare'.\nBoth (I) and (II) are correct.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "'Rare' describes scarcity; one sentence wants a different word.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only (I)",
+        "Only (II)",
+        "Only (III)",
+        "Both (I) and (II)"
+      ]
+    },
+    "roh19-va-31": {
+      "id": "roh19-va-31",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "prompt": "Based on information in the passage, it can be inferred that all of the following statements are true except",
+      "answer": 2,
+      "explanation": "The passage lists several concrete things the NFL has done: revised safety regulations, sideline assessments, stricter penalties and the whistle on a lost helmet.\nSaying officials have done little is contradicted by that list.\nThe other three statements are supported by the passage, so the third is the exception.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Find the option the passage directly contradicts.",
+      "trap": null,
+      "passage": "Concussions are brain injuries that occur when a person receives a blow to the head, face, or neck. Although most people who suffer a concussion experience initial bouts of dizziness, nausea, and drowsiness, these symptoms often disappear after a few days. The long-term effects of concussions, however, are less understood and far more severe.\n\nRecent studies suggest that people who suffer multiple concussions are at significant risk for developing chronic traumatic encephalopathy (CTE), a degenerative brain disorder that causes a variety of dangerous mental and emotional problems to arise weeks, months, or even years after the initial injury. These psychological problems can include depression, anxiety, memory loss, inability to concentrate, and aggression. In extreme cases, people suffering from CTE have even committed suicide or homicide. The majority of people who develop these issues are athletes who participate in popular high-impact sports, especially football. Improvements in diagnostic technology have provided substantial evidence to link severe and often fatal psychological disorders to the head injuries that players receive while on the field.\n\nRecent autopsies performed on the brains of football players who have committed suicide have shown advanced cases of CTE in every single victim. In response to the growing understanding of this danger, the National Football League (NFL) has revised its safety regulations. Players who have suffered a head injury on the field must undergo a concussion sideline assessment series of mental and physical fitness tests before being allowed back in the game. NFL officials also began enforcing stricter penalty calls for helmet-to-helmet contact, leading with the head, and hitting a defenseless player. It is hoped that these new regulations, coupled with advances in helmet design, will reduce the number of concussions, and thus curb further cases of CTE. Efforts by the NFL and other professional sports leagues are certainly laudable; we should commend every attempt to protect the mental and physical health of players. However, new regulations at the professional level cannot protect amateur players, especially young people.\n\nFatal cases of CTE have been reported in victims as young as 21. Proper tackling form using the arms and shoulders to aim for a player's midsection should be taught at an early age. Youth, high school, and college leagues should also adopt safety rules even more stringent than those of the NFL. Furthermore, young athletes should be educated about the serious dangers of head injuries at an early age. Perhaps the most important factor in reducing the number of traumatic brain injuries, however, lies not with the players, the coaches, or the administrators, but with the media and fans.\n\nSports media producers have become accustomed to showcasing the most aggressive tackles and the most intense plays. NFL broadcasts often replay especially violent collisions while the commentators marvel at the players' physical prowess. Some sports highlights television programs even feature weekly countdowns of the hardest hits. When the media exalts such dangerous behavior, professionals are rewarded for injuring each other on the field, and amateurs become more likely to try to imitate their favorite NFL athletes. Announcers, commentators, television producers, and sportswriters should engage in a collective effort to cease glorifying brutal plays. In turn, fans should stop expecting their favorite players to put their lives on the line for the purposes of entertainment. Players must not be encouraged to trade their careers, their health, their happiness, and even their lives for the sake of a game.",
+      "options": [
+        "Tackling is not always dangerous; however, players who use improper tackling form may injure others",
+        "Scientists have established a definitive link between players who die untimely deaths and the onset of CTE",
+        "NFL officials have done little to address the problem of CTE",
+        "Athletes who are praised for exceptionally brutal hits are likely to continue engaging in such dangerous behavior"
+      ]
+    },
+    "roh19-va-32": {
+      "id": "roh19-va-32",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "prompt": "According to the passage, which of the following factors contribute(s) to the incidence of CTE in amateur players?\nI. inconsistent application of safety regulations for all levels\nII. lack of education about the dangers of head injuries\nIII. amateur players' desire to emulate professionals",
+      "answer": 2,
+      "explanation": "The passage says new regulations at the professional level cannot protect amateurs, which is the uneven application of standards — factor I.\nIt also says young athletes should be educated about the dangers — implying that lack of education is a cause — factor II.\nNothing in the passage ties players imitating professionals to the incidence of CTE, so III is not one of the factors given.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Check each factor against a sentence of the passage.",
+      "trap": null,
+      "passage": "Concussions are brain injuries that occur when a person receives a blow to the head, face, or neck. Although most people who suffer a concussion experience initial bouts of dizziness, nausea, and drowsiness, these symptoms often disappear after a few days. The long-term effects of concussions, however, are less understood and far more severe.\n\nRecent studies suggest that people who suffer multiple concussions are at significant risk for developing chronic traumatic encephalopathy (CTE), a degenerative brain disorder that causes a variety of dangerous mental and emotional problems to arise weeks, months, or even years after the initial injury. These psychological problems can include depression, anxiety, memory loss, inability to concentrate, and aggression. In extreme cases, people suffering from CTE have even committed suicide or homicide. The majority of people who develop these issues are athletes who participate in popular high-impact sports, especially football. Improvements in diagnostic technology have provided substantial evidence to link severe and often fatal psychological disorders to the head injuries that players receive while on the field.\n\nRecent autopsies performed on the brains of football players who have committed suicide have shown advanced cases of CTE in every single victim. In response to the growing understanding of this danger, the National Football League (NFL) has revised its safety regulations. Players who have suffered a head injury on the field must undergo a concussion sideline assessment series of mental and physical fitness tests before being allowed back in the game. NFL officials also began enforcing stricter penalty calls for helmet-to-helmet contact, leading with the head, and hitting a defenseless player. It is hoped that these new regulations, coupled with advances in helmet design, will reduce the number of concussions, and thus curb further cases of CTE. Efforts by the NFL and other professional sports leagues are certainly laudable; we should commend every attempt to protect the mental and physical health of players. However, new regulations at the professional level cannot protect amateur players, especially young people.\n\nFatal cases of CTE have been reported in victims as young as 21. Proper tackling form using the arms and shoulders to aim for a player's midsection should be taught at an early age. Youth, high school, and college leagues should also adopt safety rules even more stringent than those of the NFL. Furthermore, young athletes should be educated about the serious dangers of head injuries at an early age. Perhaps the most important factor in reducing the number of traumatic brain injuries, however, lies not with the players, the coaches, or the administrators, but with the media and fans.\n\nSports media producers have become accustomed to showcasing the most aggressive tackles and the most intense plays. NFL broadcasts often replay especially violent collisions while the commentators marvel at the players' physical prowess. Some sports highlights television programs even feature weekly countdowns of the hardest hits. When the media exalts such dangerous behavior, professionals are rewarded for injuring each other on the field, and amateurs become more likely to try to imitate their favorite NFL athletes. Announcers, commentators, television producers, and sportswriters should engage in a collective effort to cease glorifying brutal plays. In turn, fans should stop expecting their favorite players to put their lives on the line for the purposes of entertainment. Players must not be encouraged to trade their careers, their health, their happiness, and even their lives for the sake of a game.",
+      "options": [
+        "I only",
+        "II only",
+        "I and II only",
+        "II and III only"
+      ]
+    },
+    "roh19-va-33": {
+      "id": "roh19-va-33",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "prompt": "As used in paragraph 3, which is the best synonym for 'laudable'?",
+      "answer": 0,
+      "explanation": "'Efforts ... are certainly laudable; we should commend every attempt' — the passage itself glosses the word by saying such efforts should be commended.\nSomething that deserves commendation is praiseworthy.\nThe other options describe effect, memory or boldness.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The next clause explains the word.",
+      "trap": null,
+      "passage": "Concussions are brain injuries that occur when a person receives a blow to the head, face, or neck. Although most people who suffer a concussion experience initial bouts of dizziness, nausea, and drowsiness, these symptoms often disappear after a few days. The long-term effects of concussions, however, are less understood and far more severe.\n\nRecent studies suggest that people who suffer multiple concussions are at significant risk for developing chronic traumatic encephalopathy (CTE), a degenerative brain disorder that causes a variety of dangerous mental and emotional problems to arise weeks, months, or even years after the initial injury. These psychological problems can include depression, anxiety, memory loss, inability to concentrate, and aggression. In extreme cases, people suffering from CTE have even committed suicide or homicide. The majority of people who develop these issues are athletes who participate in popular high-impact sports, especially football. Improvements in diagnostic technology have provided substantial evidence to link severe and often fatal psychological disorders to the head injuries that players receive while on the field.\n\nRecent autopsies performed on the brains of football players who have committed suicide have shown advanced cases of CTE in every single victim. In response to the growing understanding of this danger, the National Football League (NFL) has revised its safety regulations. Players who have suffered a head injury on the field must undergo a concussion sideline assessment series of mental and physical fitness tests before being allowed back in the game. NFL officials also began enforcing stricter penalty calls for helmet-to-helmet contact, leading with the head, and hitting a defenseless player. It is hoped that these new regulations, coupled with advances in helmet design, will reduce the number of concussions, and thus curb further cases of CTE. Efforts by the NFL and other professional sports leagues are certainly laudable; we should commend every attempt to protect the mental and physical health of players. However, new regulations at the professional level cannot protect amateur players, especially young people.\n\nFatal cases of CTE have been reported in victims as young as 21. Proper tackling form using the arms and shoulders to aim for a player's midsection should be taught at an early age. Youth, high school, and college leagues should also adopt safety rules even more stringent than those of the NFL. Furthermore, young athletes should be educated about the serious dangers of head injuries at an early age. Perhaps the most important factor in reducing the number of traumatic brain injuries, however, lies not with the players, the coaches, or the administrators, but with the media and fans.\n\nSports media producers have become accustomed to showcasing the most aggressive tackles and the most intense plays. NFL broadcasts often replay especially violent collisions while the commentators marvel at the players' physical prowess. Some sports highlights television programs even feature weekly countdowns of the hardest hits. When the media exalts such dangerous behavior, professionals are rewarded for injuring each other on the field, and amateurs become more likely to try to imitate their favorite NFL athletes. Announcers, commentators, television producers, and sportswriters should engage in a collective effort to cease glorifying brutal plays. In turn, fans should stop expecting their favorite players to put their lives on the line for the purposes of entertainment. Players must not be encouraged to trade their careers, their health, their happiness, and even their lives for the sake of a game.",
+      "options": [
+        "Praiseworthy",
+        "Ineffectual",
+        "Memorable",
+        "Audacious"
+      ]
+    },
+    "roh19-va-34": {
+      "id": "roh19-va-34",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "prompt": "The author's tone in the final paragraph can best be described as",
+      "answer": 3,
+      "explanation": "The final paragraph repeatedly directs: announcers and producers 'should' stop glorifying brutal plays, fans 'should' stop expecting it, players 'must not' be encouraged.\nThat repeated pressure to act is an insistent tone.\nThe author is not regretful, resigned or confused.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Count the 'should' and 'must' in the last paragraph.",
+      "trap": null,
+      "passage": "Concussions are brain injuries that occur when a person receives a blow to the head, face, or neck. Although most people who suffer a concussion experience initial bouts of dizziness, nausea, and drowsiness, these symptoms often disappear after a few days. The long-term effects of concussions, however, are less understood and far more severe.\n\nRecent studies suggest that people who suffer multiple concussions are at significant risk for developing chronic traumatic encephalopathy (CTE), a degenerative brain disorder that causes a variety of dangerous mental and emotional problems to arise weeks, months, or even years after the initial injury. These psychological problems can include depression, anxiety, memory loss, inability to concentrate, and aggression. In extreme cases, people suffering from CTE have even committed suicide or homicide. The majority of people who develop these issues are athletes who participate in popular high-impact sports, especially football. Improvements in diagnostic technology have provided substantial evidence to link severe and often fatal psychological disorders to the head injuries that players receive while on the field.\n\nRecent autopsies performed on the brains of football players who have committed suicide have shown advanced cases of CTE in every single victim. In response to the growing understanding of this danger, the National Football League (NFL) has revised its safety regulations. Players who have suffered a head injury on the field must undergo a concussion sideline assessment series of mental and physical fitness tests before being allowed back in the game. NFL officials also began enforcing stricter penalty calls for helmet-to-helmet contact, leading with the head, and hitting a defenseless player. It is hoped that these new regulations, coupled with advances in helmet design, will reduce the number of concussions, and thus curb further cases of CTE. Efforts by the NFL and other professional sports leagues are certainly laudable; we should commend every attempt to protect the mental and physical health of players. However, new regulations at the professional level cannot protect amateur players, especially young people.\n\nFatal cases of CTE have been reported in victims as young as 21. Proper tackling form using the arms and shoulders to aim for a player's midsection should be taught at an early age. Youth, high school, and college leagues should also adopt safety rules even more stringent than those of the NFL. Furthermore, young athletes should be educated about the serious dangers of head injuries at an early age. Perhaps the most important factor in reducing the number of traumatic brain injuries, however, lies not with the players, the coaches, or the administrators, but with the media and fans.\n\nSports media producers have become accustomed to showcasing the most aggressive tackles and the most intense plays. NFL broadcasts often replay especially violent collisions while the commentators marvel at the players' physical prowess. Some sports highlights television programs even feature weekly countdowns of the hardest hits. When the media exalts such dangerous behavior, professionals are rewarded for injuring each other on the field, and amateurs become more likely to try to imitate their favorite NFL athletes. Announcers, commentators, television producers, and sportswriters should engage in a collective effort to cease glorifying brutal plays. In turn, fans should stop expecting their favorite players to put their lives on the line for the purposes of entertainment. Players must not be encouraged to trade their careers, their health, their happiness, and even their lives for the sake of a game.",
+      "options": [
+        "remorseful",
+        "hopeless",
+        "perplexed",
+        "insistent"
+      ]
+    },
+    "roh19-va-35": {
+      "id": "roh19-va-35",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "prompt": "As used in the final paragraph, which is the best antonym for 'exalts'?",
+      "answer": 0,
+      "explanation": "To exalt is to praise highly or glorify.\nIts antonym lowers or softens rather than raises; 'mitigates' means makes less severe, which opposes the sense of magnifying.\n'Venerates' is a synonym, not an antonym.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Exalts means lifts up in praise.",
+      "trap": null,
+      "passage": "Concussions are brain injuries that occur when a person receives a blow to the head, face, or neck. Although most people who suffer a concussion experience initial bouts of dizziness, nausea, and drowsiness, these symptoms often disappear after a few days. The long-term effects of concussions, however, are less understood and far more severe.\n\nRecent studies suggest that people who suffer multiple concussions are at significant risk for developing chronic traumatic encephalopathy (CTE), a degenerative brain disorder that causes a variety of dangerous mental and emotional problems to arise weeks, months, or even years after the initial injury. These psychological problems can include depression, anxiety, memory loss, inability to concentrate, and aggression. In extreme cases, people suffering from CTE have even committed suicide or homicide. The majority of people who develop these issues are athletes who participate in popular high-impact sports, especially football. Improvements in diagnostic technology have provided substantial evidence to link severe and often fatal psychological disorders to the head injuries that players receive while on the field.\n\nRecent autopsies performed on the brains of football players who have committed suicide have shown advanced cases of CTE in every single victim. In response to the growing understanding of this danger, the National Football League (NFL) has revised its safety regulations. Players who have suffered a head injury on the field must undergo a concussion sideline assessment series of mental and physical fitness tests before being allowed back in the game. NFL officials also began enforcing stricter penalty calls for helmet-to-helmet contact, leading with the head, and hitting a defenseless player. It is hoped that these new regulations, coupled with advances in helmet design, will reduce the number of concussions, and thus curb further cases of CTE. Efforts by the NFL and other professional sports leagues are certainly laudable; we should commend every attempt to protect the mental and physical health of players. However, new regulations at the professional level cannot protect amateur players, especially young people.\n\nFatal cases of CTE have been reported in victims as young as 21. Proper tackling form using the arms and shoulders to aim for a player's midsection should be taught at an early age. Youth, high school, and college leagues should also adopt safety rules even more stringent than those of the NFL. Furthermore, young athletes should be educated about the serious dangers of head injuries at an early age. Perhaps the most important factor in reducing the number of traumatic brain injuries, however, lies not with the players, the coaches, or the administrators, but with the media and fans.\n\nSports media producers have become accustomed to showcasing the most aggressive tackles and the most intense plays. NFL broadcasts often replay especially violent collisions while the commentators marvel at the players' physical prowess. Some sports highlights television programs even feature weekly countdowns of the hardest hits. When the media exalts such dangerous behavior, professionals are rewarded for injuring each other on the field, and amateurs become more likely to try to imitate their favorite NFL athletes. Announcers, commentators, television producers, and sportswriters should engage in a collective effort to cease glorifying brutal plays. In turn, fans should stop expecting their favorite players to put their lives on the line for the purposes of entertainment. Players must not be encouraged to trade their careers, their health, their happiness, and even their lives for the sake of a game.",
+      "options": [
+        "Mitigates",
+        "Venerates",
+        "Mollifies",
+        "Expedites"
+      ]
+    },
+    "roh19-va-36": {
+      "id": "roh19-va-36",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "prompt": "In describing the sports media, the author emphasizes its",
+      "answer": 0,
+      "explanation": "The passage says the most important factor lies with the media and fans, and calls on producers to stop glorifying brutal plays.\nWhat the author stresses is that they carry a duty to change, which is their responsibility.\nEntertainment value is mentioned only as what they chase.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "What does the author ask the media to do?",
+      "trap": null,
+      "passage": "Concussions are brain injuries that occur when a person receives a blow to the head, face, or neck. Although most people who suffer a concussion experience initial bouts of dizziness, nausea, and drowsiness, these symptoms often disappear after a few days. The long-term effects of concussions, however, are less understood and far more severe.\n\nRecent studies suggest that people who suffer multiple concussions are at significant risk for developing chronic traumatic encephalopathy (CTE), a degenerative brain disorder that causes a variety of dangerous mental and emotional problems to arise weeks, months, or even years after the initial injury. These psychological problems can include depression, anxiety, memory loss, inability to concentrate, and aggression. In extreme cases, people suffering from CTE have even committed suicide or homicide. The majority of people who develop these issues are athletes who participate in popular high-impact sports, especially football. Improvements in diagnostic technology have provided substantial evidence to link severe and often fatal psychological disorders to the head injuries that players receive while on the field.\n\nRecent autopsies performed on the brains of football players who have committed suicide have shown advanced cases of CTE in every single victim. In response to the growing understanding of this danger, the National Football League (NFL) has revised its safety regulations. Players who have suffered a head injury on the field must undergo a concussion sideline assessment series of mental and physical fitness tests before being allowed back in the game. NFL officials also began enforcing stricter penalty calls for helmet-to-helmet contact, leading with the head, and hitting a defenseless player. It is hoped that these new regulations, coupled with advances in helmet design, will reduce the number of concussions, and thus curb further cases of CTE. Efforts by the NFL and other professional sports leagues are certainly laudable; we should commend every attempt to protect the mental and physical health of players. However, new regulations at the professional level cannot protect amateur players, especially young people.\n\nFatal cases of CTE have been reported in victims as young as 21. Proper tackling form using the arms and shoulders to aim for a player's midsection should be taught at an early age. Youth, high school, and college leagues should also adopt safety rules even more stringent than those of the NFL. Furthermore, young athletes should be educated about the serious dangers of head injuries at an early age. Perhaps the most important factor in reducing the number of traumatic brain injuries, however, lies not with the players, the coaches, or the administrators, but with the media and fans.\n\nSports media producers have become accustomed to showcasing the most aggressive tackles and the most intense plays. NFL broadcasts often replay especially violent collisions while the commentators marvel at the players' physical prowess. Some sports highlights television programs even feature weekly countdowns of the hardest hits. When the media exalts such dangerous behavior, professionals are rewarded for injuring each other on the field, and amateurs become more likely to try to imitate their favorite NFL athletes. Announcers, commentators, television producers, and sportswriters should engage in a collective effort to cease glorifying brutal plays. In turn, fans should stop expecting their favorite players to put their lives on the line for the purposes of entertainment. Players must not be encouraged to trade their careers, their health, their happiness, and even their lives for the sake of a game.",
+      "options": [
+        "responsibility",
+        "entertainment value",
+        "senselessness",
+        "danger"
+      ]
+    },
+    "roh19-va-37": {
+      "id": "roh19-va-37",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "prompt": "In the final paragraph, the author mentions sports highlights television programs as an example of how\nI. the media glorifies violence\nII. amateurs learn to mimic professional athletes\nIII. professional athletes gain approval",
+      "answer": 2,
+      "explanation": "The countdowns of hardest hits are offered as evidence that the media showcases and so glorifies violence — I.\nThe very next sentence says when the media exalts this behaviour, amateurs become more likely to imitate their favourite athletes — II.\nBoth I and II are the point of the example.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Ask what that example is used to prove in the sentence.",
+      "trap": null,
+      "passage": "Concussions are brain injuries that occur when a person receives a blow to the head, face, or neck. Although most people who suffer a concussion experience initial bouts of dizziness, nausea, and drowsiness, these symptoms often disappear after a few days. The long-term effects of concussions, however, are less understood and far more severe.\n\nRecent studies suggest that people who suffer multiple concussions are at significant risk for developing chronic traumatic encephalopathy (CTE), a degenerative brain disorder that causes a variety of dangerous mental and emotional problems to arise weeks, months, or even years after the initial injury. These psychological problems can include depression, anxiety, memory loss, inability to concentrate, and aggression. In extreme cases, people suffering from CTE have even committed suicide or homicide. The majority of people who develop these issues are athletes who participate in popular high-impact sports, especially football. Improvements in diagnostic technology have provided substantial evidence to link severe and often fatal psychological disorders to the head injuries that players receive while on the field.\n\nRecent autopsies performed on the brains of football players who have committed suicide have shown advanced cases of CTE in every single victim. In response to the growing understanding of this danger, the National Football League (NFL) has revised its safety regulations. Players who have suffered a head injury on the field must undergo a concussion sideline assessment series of mental and physical fitness tests before being allowed back in the game. NFL officials also began enforcing stricter penalty calls for helmet-to-helmet contact, leading with the head, and hitting a defenseless player. It is hoped that these new regulations, coupled with advances in helmet design, will reduce the number of concussions, and thus curb further cases of CTE. Efforts by the NFL and other professional sports leagues are certainly laudable; we should commend every attempt to protect the mental and physical health of players. However, new regulations at the professional level cannot protect amateur players, especially young people.\n\nFatal cases of CTE have been reported in victims as young as 21. Proper tackling form using the arms and shoulders to aim for a player's midsection should be taught at an early age. Youth, high school, and college leagues should also adopt safety rules even more stringent than those of the NFL. Furthermore, young athletes should be educated about the serious dangers of head injuries at an early age. Perhaps the most important factor in reducing the number of traumatic brain injuries, however, lies not with the players, the coaches, or the administrators, but with the media and fans.\n\nSports media producers have become accustomed to showcasing the most aggressive tackles and the most intense plays. NFL broadcasts often replay especially violent collisions while the commentators marvel at the players' physical prowess. Some sports highlights television programs even feature weekly countdowns of the hardest hits. When the media exalts such dangerous behavior, professionals are rewarded for injuring each other on the field, and amateurs become more likely to try to imitate their favorite NFL athletes. Announcers, commentators, television producers, and sportswriters should engage in a collective effort to cease glorifying brutal plays. In turn, fans should stop expecting their favorite players to put their lives on the line for the purposes of entertainment. Players must not be encouraged to trade their careers, their health, their happiness, and even their lives for the sake of a game.",
+      "options": [
+        "I only",
+        "II only",
+        "I and II only",
+        "II and III only"
+      ]
+    },
+    "roh19-va-38": {
+      "id": "roh19-va-38",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "What is the meaning of the word overthrown in the context of this passage?",
+      "answer": 1,
+      "explanation": "The sentence lists towns alongside forests uprooted and coasts devastated, so the sense is physical destruction.\n'Overthrown' here means thrown down, i.e. devastated.\nThe other three options are about surrendering, which needs people, not buildings.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "What has happened to the towns in a storm?",
+      "trap": null,
+      "passage": "The ravages of the storm were terrible in America, Europe, and Asia. Towns were overthrown, forests uprooted, coasts devastated by the mountains of water which were precipitated on them, vessels cast on the shore, whole districts leveled by waterspouts, several thousand people crushed on land or drowned at sea; such were the traces of its _____, left by this devastating tempest.",
+      "options": [
+        "surrendered",
+        "devastated",
+        "capitulated",
+        "Yielded"
+      ]
+    },
+    "roh19-va-39": {
+      "id": "roh19-va-39",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "What is the meaning of the word leveled as it is used in the passage?",
+      "answer": 0,
+      "explanation": "To level a building is to demolish it to the ground. 'Districts leveled by waterspouts' means they were flattened.\nThat is 'razed'.\n'Raised' is the opposite, and 'marked' and 'spread' lose the destruction.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Districts leveled by waterspouts means what?",
+      "trap": null,
+      "passage": "The ravages of the storm were terrible in America, Europe, and Asia. Towns were overthrown, forests uprooted, coasts devastated by the mountains of water which were precipitated on them, vessels cast on the shore, whole districts leveled by waterspouts, several thousand people crushed on land or drowned at sea; such were the traces of its _____, left by this devastating tempest.",
+      "options": [
+        "razed",
+        "marked",
+        "spread",
+        "raised"
+      ]
+    },
+    "roh19-va-40": {
+      "id": "roh19-va-40",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "Which word, if inserted in the blank, makes the most sense in the context of the passage?",
+      "answer": 1,
+      "explanation": "The blank refers back to the storm and forward to 'this devastating tempest'.\nWhat such a storm leaves behind is the trace of its rage, so 'fury' fits.\n'Velocity' is measurable but not what the list of ruin describes, and reward and benevolence are the wrong direction entirely.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The passage ends by calling it a devastating tempest.",
+      "trap": null,
+      "passage": "The ravages of the storm were terrible in America, Europe, and Asia. Towns were overthrown, forests uprooted, coasts devastated by the mountains of water which were precipitated on them, vessels cast on the shore, whole districts leveled by waterspouts, several thousand people crushed on land or drowned at sea; such were the traces of its _____, left by this devastating tempest.",
+      "options": [
+        "velocity",
+        "fury",
+        "reward",
+        "benevolence"
+      ]
     }
   },
   "papers": [
@@ -78755,7 +82342,7 @@ window.ORBIT_MOCK_DATA = {
         "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
         "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC. The sections are locked in that order.",
         "Difficulty: of the 25 standalone quant MCQs, 12 are hard, 10 medium and 3 easy; 14 of the 15 short answers are hard. Hardness comes from a rule that must be discovered — a cycle length, a Vandermonde, a reduction to one variable — not from larger arithmetic.",
-        "Verbal Ability follows the 2026 block structure: reading comprehension 12, vocabulary and idiom 7, error correction 5, paragraph completion 4, multi-blank completion 6, conversation analysis 6, and five typed paragraph jumbles last.",
+        "Verbal Ability follows the 2026 block structure: reading comprehension 12, vocabulary and idiom 7, error correction 5, paragraph completion 4, sentence completion 6, conversation analysis 6, and five typed paragraph jumbles last.",
         "Every key was computed by a script before the question was written; the arithmetic is repeated in each explanation so you can check it without trusting me."
       ],
       "routes": [
@@ -78905,7 +82492,7 @@ window.ORBIT_MOCK_DATA = {
         "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
         "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC. The sections are locked in that order.",
         "Difficulty: 12 of the 25 standalone quant MCQs are hard, 11 medium and 2 easy; 12 of the 15 short answers are hard or multi-step. Hardness comes from a rule that must be discovered — a valuation formula, a Vandermonde, a self-similar radical, an even-power factor that cannot change sign.",
-        "Verbal Ability follows the 2026 block structure exactly: reading comprehension 12, vocabulary and idiom 7, error correction 5, paragraph completion 4, multi-blank completion 6, conversation analysis 6, and five typed paragraph jumbles last.",
+        "Verbal Ability follows the 2026 block structure exactly: reading comprehension 12, vocabulary and idiom 7, error correction 5, paragraph completion 4, sentence completion 6, conversation analysis 6, and five typed paragraph jumbles last.",
         "Every key was computed independently by tools/fl4_keys.py before the prose was written, and the working is repeated in each explanation so you can check it without trusting me.",
         "Six keys disagreed with the first draft of this paper and were corrected: the arrangement count, the diagonal count, two caselet figures and a percentage direction."
       ],
@@ -78917,7 +82504,293 @@ window.ORBIT_MOCK_DATA = {
       "blueprint": {
         "qa-sa": "15 short answers, 12 of them hard. Divisor counting by prime shape with an upper bound, an odd-sum count over thirty integers, the period of 3 modulo 100, a pair of self-similar radicals, a Vandermonde determinant read off a cubic's coefficients, a conditional probability reduced to lowest terms, and an even-power factor that only controls where the expression vanishes.",
         "qa-mcq": "30 MCQs: 25 standalone across modern maths, algebra, geometry, number system and arithmetic — 12 hard, 11 medium, 2 easy — then a four-branch admissions table in the real position as the last five questions, asking for a pooled ratio, a weighted mean, a gap in percentage points, a ratio and a rescaled rate.",
-        "varc": "Two passages of six questions each (the economics of repair; the language of probability), then vocabulary and idiom in context 7, error correction 5 including two genuine 'no error' items, paragraph completion 4, multi-blank completion 6, a conversation-analysis set of 6 on one school-committee exchange, and five typed paragraph jumbles. All prose is new to this paper."
+        "varc": "Two passages of six questions each (the economics of repair; the language of probability), then vocabulary and idiom in context 7, error correction 5 including two genuine 'no error' items, paragraph completion 4, sentence completion 6, a conversation-analysis set of 6 on one school-committee exchange, and five typed paragraph jumbles. All prose is new to this paper."
+      }
+    },
+    {
+      "id": "rohtak-py-2020",
+      "kind": "full",
+      "patternKey": "rohtak",
+      "exam": "IPMAT Rohtak — previous year",
+      "title": "IPMAT Rohtak 2020",
+      "subtitle": "Previous year paper · 60 questions · 120 minutes",
+      "durationMin": 120,
+      "questionCount": 60,
+      "sections": [
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Ability",
+          "qtype": "mcq",
+          "count": 20,
+          "questionIds": [
+            "roh20-qa-01",
+            "roh20-qa-02",
+            "roh20-qa-03",
+            "roh20-qa-04",
+            "roh20-qa-05",
+            "roh20-qa-06",
+            "roh20-qa-07",
+            "roh20-qa-08",
+            "roh20-qa-09",
+            "roh20-qa-10",
+            "roh20-qa-11",
+            "roh20-qa-12",
+            "roh20-qa-13",
+            "roh20-qa-14",
+            "roh20-qa-15",
+            "roh20-qa-16",
+            "roh20-qa-17",
+            "roh20-qa-18",
+            "roh20-qa-19",
+            "roh20-qa-20"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 20,
+          "questionIds": [
+            "roh20-lr-01",
+            "roh20-lr-02",
+            "roh20-lr-03",
+            "roh20-lr-04",
+            "roh20-lr-05",
+            "roh20-lr-06",
+            "roh20-lr-07",
+            "roh20-lr-08",
+            "roh20-lr-09",
+            "roh20-lr-10",
+            "roh20-lr-11",
+            "roh20-lr-12",
+            "roh20-lr-13",
+            "roh20-lr-14",
+            "roh20-lr-15",
+            "roh20-lr-16",
+            "roh20-lr-17",
+            "roh20-lr-18",
+            "roh20-lr-19",
+            "roh20-lr-20"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability",
+          "qtype": "mcq",
+          "count": 20,
+          "questionIds": [
+            "roh20-va-01",
+            "roh20-va-02",
+            "roh20-va-03",
+            "roh20-va-04",
+            "roh20-va-05",
+            "roh20-va-06",
+            "roh20-va-07",
+            "roh20-va-08",
+            "roh20-va-09",
+            "roh20-va-10",
+            "roh20-va-11",
+            "roh20-va-12",
+            "roh20-va-13",
+            "roh20-va-14",
+            "roh20-va-15",
+            "roh20-va-16",
+            "roh20-va-17",
+            "roh20-va-18",
+            "roh20-va-19",
+            "roh20-va-20"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "The paper as it was set in 2020: 60 questions in 120 minutes, 20 each in Quantitative Ability, Logical Reasoning and Verbal Ability.",
+        "This is the older Rohtak shape. The current paper is 40/40/40 and takes 120 minutes with no sectional lock, so use this for question style rather than for timing practice.",
+        "+4 correct, −1 wrong on every section; no question carried partial marks.",
+        "IIM Rohtak has not released its papers since 2020. The Rohtak pattern mocks elsewhere in the library are practice, and are labelled as such."
+      ],
+      "routes": [
+        "IIM Rohtak"
+      ],
+      "sourceIds": [
+        "rohtak",
+        "rohtak-faq"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {
+        "qa": "Arithmetic (SI/CI, percentages, averages, speed, time & work), permutations, progressions and number properties.",
+        "lr": "One eight-person arrangement, blood relations, coding, syllogisms, ranking, series and directions.",
+        "varc": "Analogies, vocabulary in context, sentence connection, error spotting, comprehension and one-word substitution."
+      }
+    },
+    {
+      "id": "rohtak-py-2019",
+      "kind": "full",
+      "patternKey": "rohtak",
+      "exam": "IPMAT Rohtak — previous year",
+      "title": "IPMAT Rohtak 2019 (partial)",
+      "subtitle": "Previous year paper · 103 of 115 questions · 120 minutes",
+      "durationMin": 120,
+      "questionCount": 103,
+      "sections": [
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Ability",
+          "qtype": "mcq",
+          "count": 32,
+          "questionIds": [
+            "roh19-qa-01",
+            "roh19-qa-02",
+            "roh19-qa-03",
+            "roh19-qa-04",
+            "roh19-qa-05",
+            "roh19-qa-06",
+            "roh19-qa-07",
+            "roh19-qa-08",
+            "roh19-qa-09",
+            "roh19-qa-10",
+            "roh19-qa-11",
+            "roh19-qa-12",
+            "roh19-qa-13",
+            "roh19-qa-14",
+            "roh19-qa-15",
+            "roh19-qa-16",
+            "roh19-qa-17",
+            "roh19-qa-18",
+            "roh19-qa-19",
+            "roh19-qa-20",
+            "roh19-qa-21",
+            "roh19-qa-22",
+            "roh19-qa-23",
+            "roh19-qa-24",
+            "roh19-qa-25",
+            "roh19-qa-26",
+            "roh19-qa-27",
+            "roh19-qa-28",
+            "roh19-qa-29",
+            "roh19-qa-30",
+            "roh19-qa-31",
+            "roh19-qa-32"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 31,
+          "questionIds": [
+            "roh19-lr-01",
+            "roh19-lr-02",
+            "roh19-lr-03",
+            "roh19-lr-04",
+            "roh19-lr-05",
+            "roh19-lr-06",
+            "roh19-lr-07",
+            "roh19-lr-08",
+            "roh19-lr-09",
+            "roh19-lr-10",
+            "roh19-lr-11",
+            "roh19-lr-12",
+            "roh19-lr-13",
+            "roh19-lr-14",
+            "roh19-lr-15",
+            "roh19-lr-16",
+            "roh19-lr-17",
+            "roh19-lr-18",
+            "roh19-lr-19",
+            "roh19-lr-20",
+            "roh19-lr-21",
+            "roh19-lr-22",
+            "roh19-lr-23",
+            "roh19-lr-24",
+            "roh19-lr-25",
+            "roh19-lr-26",
+            "roh19-lr-27",
+            "roh19-lr-28",
+            "roh19-lr-29",
+            "roh19-lr-30",
+            "roh19-lr-31"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability",
+          "qtype": "mcq",
+          "count": 40,
+          "questionIds": [
+            "roh19-va-01",
+            "roh19-va-02",
+            "roh19-va-03",
+            "roh19-va-04",
+            "roh19-va-05",
+            "roh19-va-06",
+            "roh19-va-07",
+            "roh19-va-08",
+            "roh19-va-09",
+            "roh19-va-10",
+            "roh19-va-11",
+            "roh19-va-12",
+            "roh19-va-13",
+            "roh19-va-14",
+            "roh19-va-15",
+            "roh19-va-16",
+            "roh19-va-17",
+            "roh19-va-18",
+            "roh19-va-19",
+            "roh19-va-20",
+            "roh19-va-21",
+            "roh19-va-22",
+            "roh19-va-23",
+            "roh19-va-24",
+            "roh19-va-25",
+            "roh19-va-26",
+            "roh19-va-27",
+            "roh19-va-28",
+            "roh19-va-29",
+            "roh19-va-30",
+            "roh19-va-31",
+            "roh19-va-32",
+            "roh19-va-33",
+            "roh19-va-34",
+            "roh19-va-35",
+            "roh19-va-36",
+            "roh19-va-37",
+            "roh19-va-38",
+            "roh19-va-39",
+            "roh19-va-40"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "PARTIAL PAPER. 103 of the questions are here; 12 are not, because they cannot be printed without a figure or with a broken stem. Nothing has been invented to fill the gap.",
+        "Left out: QA-01 to QA-05 (a shared boat-and-stream table), QA-08 and QA-09 (a circle diagram), QA-32 (the source truncates its stem), LR-01 (paper folding), LR-08 (mirror image), LR-21 (Venn diagrams) and LR-31, whose statement III contradicts itself as printed.",
+        "Quantitative Ability 32 questions, Logical Reasoning 31, Verbal Ability 40. The source carries 35 Logical Reasoning questions where the paper set 40, so that section is short by five regardless of figures.",
+        "+4 correct, −1 wrong on every section. No sectional lock: 120 minutes for the whole paper.",
+        "IIM Rohtak has not released its papers since 2020."
+      ],
+      "routes": [
+        "IIM Rohtak"
+      ],
+      "sourceIds": [
+        "rohtak",
+        "rohtak-faq"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {
+        "qa": "Arithmetic, algebra, geometry, number system and modern maths.",
+        "lr": "Syllogisms, arrangements, coding, series, input-output, inequalities and data sufficiency.",
+        "varc": "Vocabulary, analogies, idioms, grammar, para-jumbles, sentence completion and three comprehension passages."
       }
     }
   ],
@@ -79283,7 +83156,7 @@ window.ORBIT_MOCK_DATA = {
       "dataVersion": 2
     }
   ],
-  "disclaimer": "IPMAT Indore previous year papers (2019 to 2026) are the actual papers, kept under Previous Year Papers with their own sections, timings and marking. The other full papers and the sectional papers are curated pattern practice written to each institute's published blueprint, not official papers. Always confirm the latest notification before exam day. The ten-question topic drills live under Practice.",
+  "disclaimer": "IPMAT Indore previous year papers (2019 to 2026) are the actual papers, kept under Previous Year Papers with their own sections, timings and marking. The IPMAT Rohtak papers for 2019 and 2020 are also the actual thing; IIM Rohtak has not released its papers since 2020, so there are no later Rohtak papers to offer and the newer Rohtak material here is pattern practice, labelled as such. The other full papers and the sectional papers are curated pattern practice written to each institute's published blueprint, not official papers. Always confirm the latest notification before exam day. The ten-question topic drills live under Practice.",
   "practice": [
     {
       "id": "practice-QA",

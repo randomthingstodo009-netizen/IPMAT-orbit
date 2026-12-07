@@ -20,6 +20,7 @@ from pathlib import Path
 CSS_PATH = Path(__file__).resolve().parents[1] / "src" / "styles.css"
 
 PHONE = 412      # the screenshot's width, a very common Android viewport
+SMALL_PHONE = 360  # the narrowest viewport still in common use
 LAPTOP = 1440
 
 
@@ -141,15 +142,21 @@ def specificity(selector):
     return (ids, classes, elements)
 
 
-def compound_matches(compound, classes, tag=None, element_id=None):
+def compound_matches(compound, classes, tag=None, element_id=None, attrs=None):
     """Does one compound selector (e.g. `div.mock-dialog.exam-mode`) match?
 
     An id in the selector only matches an element with that exact id, so
-    `#mock-dialog-title` never applies to the palette button.
+    `#mock-dialog-title` never applies to the palette button. The same goes for
+    attribute selectors: a bare `[hidden]` applies only to an element that
+    actually carries the attribute, which is what stopped the global
+    `[hidden]{display:none}` rule from being read as hiding every element.
     """
     ids = re.findall(r"#([\w-]+)", compound)
     if ids and (element_id is None or ids[0] != element_id):
         return False
+    for attr in re.findall(r"\[([\w-]+)\]", compound):
+        if not attrs or attr not in attrs:
+            return False
     tag_match = re.match(r"^([a-z][a-z0-9]*)", compound)
     if tag_match and tag is not None and tag_match.group(1) != tag:
         return False
@@ -157,7 +164,7 @@ def compound_matches(compound, classes, tag=None, element_id=None):
     return all(c in classes for c in needed)
 
 
-def selector_matches(selector, element_classes, element_tag, ancestors=(), element_id=None):
+def selector_matches(selector, element_classes, element_tag, ancestors=(), element_id=None, attrs=None):
     """Does `selector` apply to the element, given its ancestors?
 
     Every compound in the selector must match, in order: the last compound
@@ -168,7 +175,7 @@ def selector_matches(selector, element_classes, element_tag, ancestors=(), eleme
     parts = selector.split()
     if not parts:
         return False
-    if not compound_matches(parts[-1], element_classes, element_tag, element_id):
+    if not compound_matches(parts[-1], element_classes, element_tag, element_id, attrs):
         return False
     # Match the remaining compounds against the ancestor chain, in order.
     remaining = list(ancestors)
@@ -185,12 +192,12 @@ def selector_matches(selector, element_classes, element_tag, ancestors=(), eleme
     return True
 
 
-def winner(rules, element_classes, element_tag, prop, ancestors=()):
+def winner(rules, element_classes, element_tag, prop, ancestors=(), attrs=None):
     best = None
     for spec, important, order, selector, p, value in rules:
         if p != prop:
             continue
-        if not selector_matches(selector, element_classes, element_tag, ancestors):
+        if not selector_matches(selector, element_classes, element_tag, ancestors, attrs=attrs):
             continue
         key = (1 if important else 0, spec, order)
         if best is None or key > best[0]:
@@ -367,6 +374,114 @@ def main():
         clipped = winner(rules_w, {"fx-tex"}, "span", "overflow", FX_ANCESTORS)
         if clipped is not None and clipped[1] == "hidden":
             problems.append(f"[{width}px] a formula box clips its own content ({clipped[2]})")
+
+    # ---- the exam toolbar and the calculator ---------------------------- #
+    # The reference interface has two things this audit can check without a
+    # browser: the tools must fit the bar at both widths, and the calculator
+    # must be a window on a laptop but a bottom sheet on a phone (a 17.5rem
+    # window covers half a 412px screen).
+    print("\nExam toolbar and calculator")
+    CALC = {"mx-calc"}
+    CALC_KEY = {"mx-calc-key"}
+
+    for label, classes, tag, prop, want, rules_w, width in (
+        ("calculator is hidden until opened", CALC, "div", "display", "none", rules, PHONE),
+        ("calculator opens as a sheet on a phone", CALC, "div", "position", "fixed", rules, PHONE),
+        ("calculator is a window on a laptop", CALC, "div", "position", "absolute", rules_l, LAPTOP),
+        ("calculator is hidden until opened (laptop)", CALC, "div", "display", "none", rules_l, LAPTOP),
+    ):
+        got = winner(rules_w, classes, tag, prop, ANCESTORS)
+        if got is None or got[1].strip() != want:
+            problems.append(f"[{width}px] {label}: {prop} = {got[1] if got else None!r}, "
+                            f"expected {want!r}")
+        else:
+            print(f"  [{width}px] {label}: {prop} = {got[1]}")
+
+    # A calculator key must be big enough to hit with a thumb on a phone.
+    got = winner(rules, CALC_KEY, "button", "min-height", ANCESTORS)
+    if got is None:
+        problems.append(f"[{PHONE}px] calculator keys have no minimum height")
+    else:
+        value = got[1].replace("rem", "")
+        try:
+            if float(value) < 2.25:
+                problems.append(f"[{PHONE}px] a calculator key is only {got[1]} tall; "
+                                f"a thumb target needs 2.25rem")
+            else:
+                print(f"  [{PHONE}px] calculator key tap target: {got[1]}")
+        except ValueError:
+            problems.append(f"[{PHONE}px] cannot read calculator key height {got[1]!r}")
+
+    # The calculator button must be visible at both widths: it is a required
+    # tool in the real exam, in every section. A `display:none` that comes from
+    # the element's own selector hides it; the global `[hidden]` rule is about
+    # other elements and must not be read as hiding this one.
+    for width, rules_w in ((PHONE, rules), (LAPTOP, rules_l)):
+        got = winner(rules_w, {"mx-btn-calc"}, "button", "display", ANCESTORS)
+        own = got is not None and "mx-btn-calc" in got[2]
+        if own and got[1] == "none":
+            problems.append(f"[{width}px] the calculator button is hidden by {got[2]}")
+        else:
+            print(f"  [{width}px] calculator button is available")
+
+    # Reading comprehension on a phone: one view at a time, not two columns
+    # squeezed onto a screen that cannot hold them.
+    w = winner(rules, {"mx-question-area", "with-passage"}, "div",
+               "grid-template-columns", ANCESTORS)
+    if w is not None and "fr" in w[1] and "1.2fr" in w[1].replace(" ", ""):
+        problems.append(
+            f"[{PHONE}px] the passage and the question are still laid out in two "
+            f"columns ({w[1]} from {w[2]}); on a phone neither is readable")
+    else:
+        print(f"  [{PHONE}px] passage and question share one column")
+    disp = winner(rules, {"mx-question-box"}, "section", "display",
+                  ANCESTORS + [{"mx-question-area", "with-passage", "show-passage"}])
+    if disp is not None and disp[1] != "none":
+        problems.append(
+            f"[{PHONE}px] the question is visible while the passage tab is open")
+    else:
+        print(f"  [{PHONE}px] only one of passage and question is shown at a time")
+    tabdisp = winner(rules, {"mx-rw-tabs"}, "div", "display", ANCESTORS)
+    if tabdisp is None or tabdisp[1] == "none":
+        problems.append(f"[{PHONE}px] there is no Passage/Question switch")
+    else:
+        print(f"  [{PHONE}px] the Passage/Question switch is shown")
+
+    # On the laptop both are on screen, so the switch must stay out of the way.
+    tabdisp_l = winner(rules_l, {"mx-rw-tabs"}, "div", "display", ANCESTORS)
+    if tabdisp_l is None or tabdisp_l[1] != "none":
+        problems.append("[1440px] the Passage/Question switch is rendered on a "
+                        "laptop, where both are already on screen")
+    else:
+        print("  [1440px] no Passage/Question switch, both are on screen")
+    wl = winner(rules_l, {"mx-question-area", "with-passage"}, "div",
+                "grid-template-columns", ANCESTORS)
+    if wl is None or "fr" not in wl[1]:
+        problems.append("[1440px] the passage and the question are no longer side by side")
+    else:
+        print(f"  [1440px] passage and question stay side by side: {wl[1]}")
+
+    # A 360px phone is the narrowest viewport still in common use, and it is
+    # where a five-column toolbar runs out of room. The controls have to stay
+    # in their grid rows rather than being pushed onto an unexpected third one.
+    print("\nSmall phone (360px)")
+    rules_s = parse_rules(CSS_PATH.read_text(), SMALL_PHONE)
+    for name, classes, tag, prop, want in (
+        ("toolbar stays a two-row grid", {"mx-exam-top"}, "div",
+         "grid-template-areas", None),
+        ("calculator docks to the bottom", {"mx-calc"}, "div", "position", "fixed"),
+        ("calculator button is still shown", {"mx-btn-calc"}, "button", "display", None),
+    ):
+        got = winner(rules_s, classes, tag, prop, ANCESTORS)
+        if got is None:
+            problems.append(f"[{SMALL_PHONE}px] {name}: no rule sets {prop}")
+        elif want is not None and got[1] != want:
+            problems.append(f"[{SMALL_PHONE}px] {name}: {prop} = {got[1]!r} ({got[2]}), expected {want}")
+        else:
+            print(f"  [{SMALL_PHONE}px] {name}: {prop} = {got[1]}")
+    areas = winner(rules_s, {"mx-exam-top"}, "div", "grid-template-areas", ANCESTORS)
+    if areas is not None and areas[1].count('"') > 4:
+        problems.append(f"[{SMALL_PHONE}px] the toolbar has more than two rows")
 
     problems += problems_l
     print()
