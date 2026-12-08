@@ -162,8 +162,20 @@ async function openPaper(d, w, match) {
     const body = q('#mock-dialog-body');
     const tabs = all('.mx-cat-tab');
     const tabTexts = tabs.map((t) => t.textContent.trim());
+    // The count is derived from the data, not pinned: adding a pattern mock
+    // must not require editing a probe.
+    const d = globalThis.document;
+    const allPapers = (() => {
+      const src = require('fs').readFileSync('src/mock-data.js', 'utf8');
+      const json = JSON.parse(src.slice(src.indexOf('{'), src.lastIndexOf('}') + 1)
+        .replace(/^[^{]*/, '').replace(/;\s*$/, ''));
+      return json.papers;
+    })();
+    const realTitles = allPapers.filter((p) => /20\d{2}/.test(p.title)
+                                            && !/Pattern — Exam Mock/.test(p.title));
+    const expected = allPapers.length - realTitles.length;
     ok('the Mock inventory excludes real papers',
-      /^All Mocks \(12\)$/.test(tabTexts[0]), tabTexts[0]);
+      tabTexts[0] === `All Mocks (${expected})`, tabTexts[0]);
     for (const name of ['IPMAT Indore pattern', 'IPMAT Rohtak', 'JIPMAT', 'IIM Bangalore UG', 'Other IIMs']) {
       const tab = tabs.find((t) => t.textContent.includes(name));
       tab.dispatchEvent(new w4.MouseEvent('click', { bubbles: true }));

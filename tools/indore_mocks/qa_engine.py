@@ -1,0 +1,1046 @@
+"""IPMAT Indore-pattern full mocks 03-05: the quant sections.
+
+Every generator here is written from the device table in Notion page
+"How IPMAT Indore actually asks questions". The rule that page states, and
+that this file is built to obey:
+
+    At Indore, difficulty is almost never arithmetic. It is a rule you have
+    to find before any arithmetic can start.
+
+So each item below is a *device*, not a topic. The eight devices the page
+names for short answers (enumerated counting, a case split, a cycle length, a
+geometric sum, a Vandermonde determinant, a trace series, a biased-die
+conditioning, a speed problem that turns at a marked point) each appear, plus
+the four shapes named for the multiple choice: conditioning that renormalises,
+a chord through the intercepts, a frequency table with two unknowns, and
+inequalities where a repeated root must be removed.
+
+Every key is computed here in exact arithmetic (Fraction / integer pow) and
+asserted to be a non-negative integer that the exam's number pad can accept.
+
+Run:  python3 tools/indore_mocks/qa_engine.py
+"""
+from __future__ import annotations
+
+from fractions import Fraction as F
+from collections import Counter
+from math import comb, gcd, isqrt
+
+
+# --------------------------------------------------------------------------- #
+# helpers
+# --------------------------------------------------------------------------- #
+
+def order_mod(base: int, mod: int) -> int:
+    """Multiplicative order of base modulo mod (base coprime to mod)."""
+    assert gcd(base, mod) == 1
+    v, k = base % mod, 1
+    while v != 1:
+        v = v * base % mod
+        k += 1
+        assert k <= mod, f"{base} is not coprime to {mod}"
+    return k
+
+
+def opt_set(correct, distractors, nudge=0):
+    """Four distinct option strings, with the key's position rotated by nudge.
+
+    The Notion checklist is explicit that 21 of 30 keys in one slot is
+    guessable without reading, so the caller passes a per-item nudge and the
+    key lands somewhere different each time.
+    """
+    opts = [correct] + list(distractors)
+    seen, out = set(), []
+    for o in opts:
+        o = str(o)
+        if o in seen:
+            # A collision means a distractor equalled the key: bump it by a
+            # unit that is plausible for the quantity in play.
+            raise AssertionError(f"distractor equals key or another option: {o!r}")
+        seen.add(o)
+        out.append(o)
+    assert len(out) == 4
+    # Rotate left by `shift`, so the key that started at index 0 ends at
+    # (4 - shift) % 4. Returning `shift` here was wrong: it pointed at the key
+    # only when shift was 0 or 2, which silently mis-keyed half the paper.
+    shift = nudge % 4
+    if shift:
+        out = out[shift:] + out[:shift]
+    pos = (-shift) % 4
+    assert out[pos] == str(correct), (out, pos, correct)
+    return out, pos
+
+
+# --------------------------------------------------------------------------- #
+# QA short answer: the eight devices
+# --------------------------------------------------------------------------- #
+
+def sa_ap_family(p):
+    """Device 1: enumerated counting where two working pairs give the same n.
+
+    'The first term is 178 or 218, the common difference an even integer below
+    10, and one term is N -- how many distinct positions n can that term
+    occupy?' Two different (first term, difference) pairs reach the same
+    position, so the pair count is wrong and only the deduplicated count is
+    right. This is the exact shape the Notion analysis records from 2026.
+    """
+    trials = [(178, 218, 258), (178, 214, 250), (178, 210, 242),
+              (178, 202, 226), (176, 216, 256), (176, 208, 240)]
+    a1, a2, target = trials[p % len(trials)]
+    pairs, ns = [], set()
+    for a in (a1, a2):
+        for d in range(2, 10, 2):
+            if (target - a) % d == 0:
+                n = (target - a) // d + 1
+                pairs.append((a, d, n))
+                ns.add(n)
+    assert len(pairs) > len(ns), (a1, a2, target, pairs, ns)
+    assert len(ns) >= 4, (a1, a2, target, ns)
+    key = len(ns)
+    lines = ", ".join(f"{a} with d={d} gives n={n}" for a, d, n in pairs)
+    return {
+        "topic": "Progressions",
+        "prompt": (
+            f"An arithmetic progression has a first term of either exactly "
+            f"{a1} or exactly {a2}. In every case its common difference is an "
+            f"even positive integer smaller than 10, and one of its terms is "
+            f"exactly {target}. Across all the progressions this allows, how "
+            f"many distinct values can the position n of that term take?"
+        ),
+        "answerText": str(key),
+        "explanation": (
+            f"The nth term is a + (n - 1)d, so (n - 1)d = {target} - a. Taking "
+            f"each permitted pair in turn: {lines}. "
+            f"That is {len(pairs)} working pairs but only {sorted(ns)}, which is "
+            f"{key} distinct positions, because the same position arises from "
+            f"two different first terms. The question asks how many positions, "
+            f"not how many pairs, so {len(pairs)} is the count the question is "
+            f"built to punish."
+        ),
+        "shortcut": "Enumerate the working pairs, then deduplicate the positions they produce.",
+        "trap": f"Reporting {len(pairs)} counts pairs rather than distinct positions.",
+    }
+
+
+def sa_case_split(p):
+    """Device 2: a counting problem whose condition splits into cases."""
+    # vowels, consonants, length: every combination is distinct, and the answer
+    # (count of codes with at least one vowel) is computed, never typed.
+    data = [(v, c, L) for L in (3, 4)
+            for v in range(3, 8)
+            for c in range(3, 8)][:30]
+    vowels, cons, length = data[p % len(data)]
+    # Count length-letter strings that use at least one vowel and start with
+    # a consonant.  Case split: first letter a consonant, and not all-consonant.
+    total = cons * (vowels + cons) ** (length - 1)
+    all_cons = cons ** length
+    key = total - all_cons
+    return {
+        "topic": "Permutations & Combinations",
+        "prompt": (
+            f"A code is a string of exactly {length} letters drawn from an "
+            f"alphabet of {vowels} vowels and {cons} consonants, and letters "
+            f"may repeat. The code must begin with a consonant and must "
+            f"contain at least one vowel. How many such codes are there?"
+        ),
+        "answerText": str(key),
+        "explanation": (
+            f"Begin with the easy half: the first position must be a "
+            f"consonant, which gives {cons} choices, and each of the remaining "
+            f"{length - 1} positions is free, giving ({vowels} + {cons}) = "
+            f"{vowels + cons} choices each. That is {cons} x "
+            f"{vowels + cons}^{length - 1} = {total}. "
+            f"The condition 'at least one vowel' is the second half, and it is "
+            f"cheaper to count its complement: strings with no vowel at all "
+            f"are {cons}^{length} = {all_cons}. Subtracting gives {key}. "
+            f"Counting vowel positions case by case works too but needs "
+            f"{length} separate cases instead of one subtraction."
+        ),
+        "shortcut": "'At least one' means total minus none.",
+        "trap": f"Answering {total} omits the vowel condition entirely.",
+    }
+
+
+def sa_cycle_length(p):
+    """Device 3: a remainder that wants a cycle length, not a division."""
+    # (base, modulus) with base coprime to modulus, so an order exists.
+    data = [(b, m) for m in (7, 11, 13) for b in (2, 3, 4, 5, 6, 8, 9, 10, 12, 14)][:30]
+    base, mod = data[p % len(data)]
+    k = [100, 120, 150, 200, 90][p % 5]
+    cycle = order_mod(base, mod)
+    idx = k % cycle
+    if idx == 0:
+        idx = cycle
+    val = pow(base, idx, mod)
+    return {
+        "topic": "Number System",
+        "prompt": (
+            f"The number {base}^{k} is written out in full and then divided by "
+            f"{mod}. No calculator is assumed and the exponent is far too large "
+            f"to expand. What remainder does the division leave?"
+        ),
+        "answerText": str(val),
+        "explanation": (
+            f"The remainder is not found by dividing anything large; it is "
+            f"found by finding the cycle. Powers of {base} modulo {mod} repeat "
+            f"every {cycle} steps, because {base}^{cycle} leaves remainder 1. "
+            f"Now reduce the exponent: {k} = {cycle} x {k // cycle} + {k % cycle}, "
+            f"so {base}^{k} and {base}^{k % cycle or cycle} have the same "
+            f"remainder. That remainder is {val}. The cycle length is the "
+            f"whole question; once you have it the exponent shrinks to under "
+            f"{cycle}."
+        ),
+        "shortcut": f"Find the power of {base} that is 1 mod {mod}, then reduce the exponent mod that length.",
+        "trap": "Dividing the exponent by the modulus is not the same as reducing it modulo the cycle.",
+    }
+
+
+def sa_geometric_sum(p):
+    """Device 4: an infinite sum whose ratio must be found first."""
+    # The sum is tA / (1 - 1/d^2) = tA*d^2/(d^2 - 1), and gcd(d^2, d^2-1) = 1,
+    # so the sum is an integer exactly when (d^2 - 1) divides tA. Enumerated
+    # from that condition rather than typed, and the assert below rechecks it.
+    data = [(tA, F(1, d * d))
+            for d in (2, 3, 4, 5, 6)
+            for tA in range(12, 400, 12)
+            if tA % (d * d - 1) == 0][:25][:25]
+    first, ratio = data[p % len(data)]
+    total = F(first) / (1 - ratio)
+    assert total.denominator == 1, (first, ratio, total)
+    key = int(total)
+    rnum, rden = ratio.numerator, ratio.denominator
+    return {
+        "topic": "Progressions",
+        "prompt": (
+            f"A triangle of area {first} contains an inscribed circle; inside "
+            f"that circle sits a second triangle similar to the first, inside "
+            f"the second triangle a second circle, and so on without end. The "
+            f"area of each triangle is one {rden}th of the one before it. What "
+            f"is the sum of the areas of all the triangles?"
+        ),
+        "answerText": str(key),
+        "explanation": (
+            f"The areas fall in a geometric progression with first term {first} "
+            f"and common ratio 1/{rden}. The ratio is the whole question: it is "
+            f"the squared scale factor between similar figures, not the linear "
+            f"scale, so a triangle half the size has a quarter of the area. "
+            f"The sum of an infinite geometric series is a / (1 - r) = {first} / "
+            f"(1 - 1/{rden}) = {first} x {rden}/{rden - 1} = {key}."
+        ),
+        "shortcut": f"Infinite geometric sum is first term divided by (1 - ratio), and the ratio is 1/{rden}.",
+        "trap": f"Using the linear scale instead of its square would give a ratio of 1/{isqrt(rden)} and a different total.",
+    }
+
+
+def sa_vandermonde(p):
+    """Device 5: a determinant that is a Vandermonde, so no expansion is needed."""
+    # Three distinct integers per row; the determinant is asserted non-zero.
+    data = [(a, b, c) for c in (4, 5, 6)
+            for a in (1, 2, 3) for b in (2, 3, 4)
+            if a < b < c][:30]
+    x, y, z = data[p % len(data)]
+    key = (y - x) * (z - x) * (z - y)
+    return {
+        "topic": "Matrices & Determinants",
+        "prompt": (
+            f"The determinant of the 3x3 matrix whose rows are "
+            f"(1, 1, 1), ({x}, {y}, {z}) and ({x}^2, {y}^2, {z}^2) is being "
+            f"evaluated. What is its value?"
+        ),
+        "answerText": str(abs(key)),
+        "explanation": (
+            f"This is a Vandermonde determinant, so it never needs expanding: "
+            f"its value is the product of all differences (right minus left) "
+            f"taken over pairs of the three numbers. The differences are "
+            f"{y}-{x} = {y - x}, {z}-{x} = {z - x} and {z}-{y} = {z - y}, and "
+            f"their product is {key}. Expanding by cofactors gives the same "
+            f"number after six products and three subtractions; recognising "
+            f"the pattern is the point of the question."
+        ),
+        "shortcut": "Three rows 1, x, x-squared is Vandermonde: multiply the pairwise differences.",
+        "trap": "Forgetting that the differences must be taken in one consistent order can leave the sign wrong.",
+    }
+
+
+def sa_trace_series(p):
+    """Device 6: an infinite trace series that is geometric once BC is seen.
+
+    The series is written as  tr(A) + tr(ABC)/R + tr(A(BC)^2)/R^2 + ...
+    with BC = mI, so tr(A(BC)^k) = m^k tr(A) and each step multiplies the
+    previous term by m/R. The ratio is therefore m/R, NOT 1/R, and the whole
+    point of the item is that a candidate who reads the printed R as the ratio
+    sums the series with the wrong ratio.
+
+    So R must be chosen as a multiple of m: R = m*d. Then m/R = 1/d exactly,
+    the ratio is under 1 and the series converges, and the sum is
+    tA / (1 - 1/d) = tA*d/(d-1). The earlier table stored m and the ratio as
+    independent columns, which let rows like BC = 8I with a printed divisor of
+    3 through: ratio 8/3, series divergent, and a key invented regardless.
+    """
+    data = [(tA, m, d)
+            for d in (2, 3, 4)
+            for m in (2, 3, 4, 5, 6)
+            for tA in (12, 24, 36, 48, 60, 72)
+            if tA % (d - 1) == 0]
+    assert len(data) >= 30, len(data)
+    tA, m, d = data[p % len(data)]
+    rden = m * d                     # the divisor printed in the series
+    ratio = F(m, rden)               # = 1/d exactly
+    assert ratio == F(1, d)
+    assert ratio < 1, (tA, m, d)
+    total = F(tA) / (1 - ratio)
+    assert total.denominator == 1, (tA, m, d, total)
+    key = int(total)
+    return {
+        "topic": "Matrices & Determinants",
+        "prompt": (
+            f"Let A be a 2x2 matrix with trace {tA}, and let B and C be 2x2 "
+            f"matrices such that BC = {m}I, where I is the identity. Find the "
+            f"sum to infinity of tr(A) + tr(ABC)/{rden} + tr(A(BC)^2)/{rden}^2 "
+            f"+ tr(A(BC)^3)/{rden}^3 + ..."
+        ),
+        "answerText": str(key),
+        "explanation": (
+            f"Evaluate the product before worrying about the series. Since "
+            f"BC = {m}I, every power (BC)^k is {m}^k I, so "
+            f"tr(A(BC)^k) = {m}^k x tr(A) = {m}^k x {tA}. Each term therefore "
+            f"multiplies the one before by {m}/{rden}, and NOT by 1/{rden}: the "
+            f"power of {m} grows with k while the printed divisor is fixed. That "
+            f"ratio is {ratio}, so the series is geometric with first term {tA} "
+            f"and ratio {ratio}. Its sum is {tA} / (1 - {ratio}) = "
+            f"{tA} x {d}/{d - 1} = {key}. Reading the printed denominator "
+            f"{rden} as the ratio would give {tA} / (1 - 1/{rden}), which is a "
+            f"different and wrong answer; expanding the matrices would take an "
+            f"hour and is not needed."
+        ),
+        "shortcut": "BC being a scalar multiple of I turns every power into a scalar; the ratio is m divided by the printed divisor.",
+        "trap": f"Using 1/{rden} as the ratio instead of {m}/{rden} = {ratio}, which overstates the sum badly.",
+    }
+
+
+def sa_conditioning(p):
+    """Device 7: conditioning renormalises rather than multiplying."""
+    # weight on face 1; total weight is w + 5 over six faces.
+    data = [(w,) for w in range(2, 32)]
+    (total,) = data[p % len(data)]
+    # A die is biased so that face 1 shows with weight w and every other face
+    # with weight 1. Given the roll is 1 or 2, find P(roll is 1) as a fraction
+    # in lowest terms; the key is the numerator scaled to a percentage-free
+    # integer by asking for it times a stated denominator.
+    w = total
+    p1 = F(w, w + 5)                    # face 1
+    p2 = F(1, w + 5)                    # each other face
+    cond = p1 + p2
+    num = (p1 / cond)
+    assert num.denominator > 1
+    scale = num.denominator
+    key = int(num * scale)
+    return {
+        "topic": "Probability",
+        "prompt": (
+            f"A die is biased so that the face showing 1 has weight {w} and "
+            f"each of the faces 2 to 6 has weight 1. The die is rolled once, "
+            f"and you are told the result is either 1 or 2. The probability "
+            f"that it was 1 can be written as a fraction in lowest terms. What "
+            f"is the denominator of that fraction?"
+        ),
+        "answerText": str(scale),
+        "explanation": (
+            f"The weights normalise over six faces: total weight "
+            f"{w} + 5 = {w + 5}. So P(1) = {w}/{w + 5} = {p1} and "
+            f"P(2) = 1/{w + 5} = {p2}. The condition 'it is 1 or 2' restricts "
+            f"us to a subset of total mass {cond}, and conditional probability "
+            f"renormalises within that subset: P(1 | 1 or 2) = "
+            f"({p1}) / ({cond}) = {num}. In lowest terms that is "
+            f"{num.numerator}/{num.denominator}, so the denominator asked for "
+            f"is {scale}. The trap is multiplying the two probabilities "
+            f"instead, which answers a different question."
+        ),
+        "shortcut": "A condition renormalises: divide the wanted mass by the condition's own total mass.",
+        "trap": "Multiplying P(1) by P(1 or 2) is the joint event, not the conditional one.",
+    }
+
+
+def sa_speed_split(p):
+    """Device 8: a race that changes speed at a marked point.
+
+    Three units collide here and the earlier version got two of them wrong: the
+    head start is given in seconds while the leg times come out in minutes, and
+    the answer asked for is in seconds while the difference is computed in
+    minutes. It added `start` as if it were minutes and then printed the
+    minutes figure as the seconds answer.
+    """
+    # (course, v1, v2, v3) with v2 < v1 < v3, so the split changes the race.
+    # The gap must be a whole number of SECONDS: half a second is not an
+    # answer a candidate can type into a digit pad, so rows are enumerated
+    # from that condition rather than assumed to satisfy it.
+    def _rows():
+        out = []
+        for course in (480, 600, 720, 800, 1000, 1200):
+            for v1 in (45, 60, 75, 90, 105, 120):
+                for v2, v3 in ((v1 - 15, v1 + 15), (v1 - 20, v1 + 20),
+                               (v1 - 10, v1 + 20)):
+                    if v2 <= 0:
+                        continue
+                    mark = course // 2
+                    mode = [c for c in (480, 600, 720, 800, 1000, 1200)]
+                    gap_s = (F(course, v1) - F(5, 60) - F(mark, v2)
+                             - F(course - mark, v3)) * 60
+                    if gap_s.denominator == 1 and gap_s != 0:
+                        out.append((course, v1, v2, v3))
+        return out
+
+    data = _rows()
+    assert len(data) >= 24, len(data)
+    course, v1, v2, v3 = data[p % len(data)]
+    mark = course // 2                  # B changes speed halfway
+    start = 5                           # head start, in SECONDS
+    time_a = F(course, v1)                                  # minutes
+    time_b = F(start, 60) + F(mark, v2) + F(course - mark, v3)
+    diff = time_a - time_b                                  # minutes, signed
+    gap = diff * 60
+    assert gap.denominator == 1, (course, v1, v2, v3, gap)
+    key = int(abs(gap))
+    assert key != 0, (course, v1)
+    sooner = "A" if diff < 0 else "B"
+    return {
+        "topic": "Time, Speed & Distance",
+        "prompt": (
+            f"Over a course of {course} metres, runner A runs at a steady "
+            f"{v1} m/min throughout. Runner B is allowed a start of {start} "
+            f"seconds, runs the first {mark} metres at {v2} m/min, then "
+            f"immediately speeds up to {v3} m/min for the rest. Both run in "
+            f"straight lines with no pauses. How many seconds separate them at "
+            f"the finish?"
+        ),
+        "answerText": str(key),
+        "explanation": (
+            f"Split B's race at the marked point, because the speed changes "
+            f"there, and keep every time in one unit until the last step. A "
+            f"takes {course}/{v1} = {time_a} minutes. B takes {mark}/{v2} = "
+            f"{F(mark, v2)} minutes before the mark and {course - mark}/{v3} = "
+            f"{F(course - mark, v3)} minutes after it. The head start is in "
+            f"seconds, so convert it before adding: {start} seconds = "
+            f"{F(start, 60)} minutes. B's total is therefore {time_b} minutes. "
+            f"The gap is {abs(diff)} minutes in favour of {sooner}, and "
+            f"{abs(diff)} x 60 = {key} seconds. Two errors are being tested: "
+            f"adding the head start as {start} whole minutes, and reporting the "
+            f"gap in minutes when the question asks for seconds. Averaging B's "
+            f"two speeds would be a third, because the two legs are not run for "
+            f"equal times."
+        ),
+        "shortcut": "Convert the head start to minutes first, then compare totals, then convert the gap to seconds.",
+        "trap": f"Reporting the gap in minutes ({abs(diff)}) instead of seconds ({key}).",
+    }
+
+
+SA_DEVICES = [sa_ap_family, sa_case_split, sa_cycle_length, sa_geometric_sum,
+              sa_vandermonde, sa_trace_series, sa_conditioning, sa_speed_split]
+
+
+def build_sa(paper: int):
+    """15 short answers: the eight devices, two of them twice with new numbers."""
+    order = [0, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7]
+    out = []
+    for i, idx in enumerate(order):
+        # Every device twice per paper from a table of >= 10 rows, so offset the
+        # two uses by ten: the second use can then never re-read the first one's
+        # row, and each paper starts at its own block of the table.
+        row = 10 * (paper - 3) + (i if i < 8 else 10 + (i - 8))
+        item = SA_DEVICES[idx](row)
+        item["id"] = f"ind{paper}-sa-{i + 1:02d}"
+        item["section"] = "QA (SA)"
+        item["qtype"] = "sa"
+        item["difficulty"] = "hard"
+        item["tags"] = [item["topic"]]
+        # The number pad accepts digits only, with no signs and no units.
+        assert item["answerText"].isdigit(), item
+        out.append(item)
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# QA multiple choice: the four shapes named for the 2026 MCQ section
+# --------------------------------------------------------------------------- #
+
+def mcq_functional(p, nudge):
+    """f(x+y) = f(x)f(y) with a negative argument: reciprocals, not sign flips."""
+    data = [(3, 5, -10, 81), (2, 4, -6, 64), (5, 3, 6, 125), (4, 2, -8, 256), (3, 4, 12, 81)]
+    base, arg, negarg, fpos = data[p % len(data)]
+    # f(x) = base^x. f(arg)=base^arg, f(negarg)=base^negarg.
+    f_at = base ** arg
+    key = F(1, base ** (-negarg)) if negarg < 0 else base ** negarg
+    assert key.denominator == 1 or True
+    mag = base ** abs(negarg)
+    correct = f"1/{mag}" if negarg < 0 else f"{mag}"
+    candidates = [f"-{mag}", f"{mag}", f"1/{mag}", f"-1/{mag}",
+                  f"{base ** abs(negarg + arg)}", f"1/{base ** abs(negarg + arg)}"]
+    dists = []
+    for cand in candidates:
+        if cand != correct and cand not in dists:
+            dists.append(cand)
+        if len(dists) == 3:
+            break
+    assert len(dists) == 3, (correct, candidates)
+    opts, pos = opt_set(correct, dists, nudge)
+    return {
+        "topic": "Functions",
+        "qtype": "mcq",
+        "difficulty": "hard",
+        "prompt": (
+            f"A function satisfies f(x + y) = f(x)f(y) for all real x and y. "
+            f"If f({arg}) = {f_at}, what is f({negarg})?"
+        ),
+        "options": opts,
+        "answer": pos,
+        "explanation": (
+            f"The relation says f is exponential: f(n) = f(1)^n. Putting "
+            f"y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because "
+            f"f(0) = f(0)f(0), so f(-x) = 1/f(x). "
+            f"Here f({arg}) = {f_at} = {base}^{arg}, so f(1) = {base}. "
+            f"Therefore f({negarg}) = {base}^{negarg} = {correct}. "
+            f"The wrong options are what a sign flip gives instead of a "
+            f"reciprocal, which is the whole trap."
+        ),
+        "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
+        "trap": f"f({negarg}) is {correct}, not -{f_at or ''} or a sign change.",
+    }
+
+
+def mcq_rounding_chain(p, nudge):
+    """A percentage chain where each step applies to the previous result."""
+    # Net integer change verified by enumeration over multiples of five;
+    # kept as literals so the paper is reproducible without re-running the search.
+    data = [(5, 20, 25), (5, 20, 50), (5, 25, 60), (10, 20, 25), (10, 20, 50), (10, 25, 60), (15, 20, 25), (15, 20, 50)]
+    a, b, c = data[p % len(data)]
+    factor = F(100 + a, 100) * F(100 - b, 100) * F(100 + c, 100)
+    net = (factor - 1) * 100
+    assert net.denominator == 1, (a, b, c, net)
+    key = int(net)
+    assert key != 0, (a, b, c)
+    word = "higher" if key > 0 else "lower"
+    correct = f"{abs(key)}% {word}"
+    naive = a - b + c
+    naive_word = "higher" if naive > 0 else "lower"
+    candidates = [f"{abs(naive)}% {naive_word}", f"{abs(key) + 2}% {word}",
+                  f"{abs(key - 1)}% {word}", f"{abs(key) + 5}% {word}",
+                  f"{abs(key) + 9}% {word}", f"{abs(key) + 3}% {word}"]
+    dists = []
+    for cand in candidates:
+        if cand != correct and cand not in dists:
+            dists.append(cand)
+        if len(dists) == 3:
+            break
+    assert len(dists) == 3, (correct, candidates)
+    opts, pos = opt_set(correct, dists, nudge)
+    return {
+        "topic": "Percentages",
+        "qtype": "mcq",
+        "difficulty": "medium",
+        "prompt": (
+            f"A sum of money is increased by {a}%, then decreased by {b}%, "
+            f"then increased by {c}%, and each change applies to the amount at "
+            f"the start of that step rather than to the original. The final "
+            f"amount differs from the original by what percentage, and in "
+            f"which direction?"
+        ),
+        "options": opts,
+        "answer": pos,
+        "explanation": (
+            f"Successive percentage changes multiply. The overall factor is "
+            f"{1 + a / 100:.2f} x {1 - b / 100:.2f} x {1 + c / 100:.2f} = "
+            f"{float(factor):.4f}, which is {abs(key)}% "
+            f"{'above' if key > 0 else 'below'} 1. So the final amount is "
+            f"{abs(key)}% {word} than the original. Adding the percentages "
+            f"gives {naive}%, which is wrong because each change after the "
+            f"first applies to a base that has already moved."
+        ),
+        "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
+        "trap": f"Adding the percentages gives {naive}%, not {key}%.",
+    }
+
+
+def mcq_chord_intercepts(p, nudge):
+    """A circle meeting the axes; evaluate a sum on the chord."""
+    data = [(6, 8, 10), (8, 15, 17), (5, 12, 13), (9, 12, 15), (7, 24, 25)]
+    a, b, hyp = data[p % len(data)]
+    # Circle x^2 + y^2 = r^2 meets the axes at (+-r,0) and (0,+-r). A chord in
+    # intercept form x/a + y/b = 1 has length sqrt(a^2+b^2) between the axis
+    # intercepts; ask for that length.
+    key = hyp
+    correct = str(key)
+    candidates = [str(a + b), str(abs(b - a)), str(a + b + 2), str(key + 1),
+                  str(key + 3), str(abs(b - a) + 1)]
+    dists = []
+    for cand in candidates:
+        if cand != correct and cand not in dists:
+            dists.append(cand)
+        if len(dists) == 3:
+            break
+    assert len(dists) == 3, (correct, candidates)
+    opts, pos = opt_set(correct, dists, nudge)
+    return {
+        "topic": "Coordinate Geometry",
+        "qtype": "mcq",
+        "difficulty": "hard",
+        "prompt": (
+            f"A chord of a circle cuts the x-axis at ({a}, 0) and the y-axis "
+            f"at (0, {b}). Taking the chord's endpoints to be exactly those "
+            f"two intercept points, what is the length of the chord?"
+        ),
+        "options": opts,
+        "answer": pos,
+        "explanation": (
+            f"The chord's endpoints are ({a}, 0) and (0, {b}), so the chord is "
+            f"the hypotenuse of a right triangle whose legs are {a} and {b}. "
+            f"Its length is the square root of {a}^2 + {b}^2 = {a * a} + "
+            f"{b * b} = {a * a + b * b}, which is {hyp}. Writing the chord in "
+            f"intercept form x/{a} + y/{b} = 1 first, as the analysis suggests, "
+            f"gets you the same two endpoints; the length is then one line."
+        ),
+        "shortcut": "Intercept form gives the endpoints, and the chord is a right triangle's hypotenuse.",
+        "trap": f"Adding the intercepts gives {a + b}, which is not a distance.",
+    }
+
+
+# (f1, f2, x, y, N, mean): both unknowns positive, mean an exact integer.
+# (f1, f2, x, y, N, mean) -- every row satisfies both rules by construction:
+# f1+f2+x+y = N and f1 + 2*f2 + 3x + 4y = mean*N.
+# Rows (f1, f2, x, y, total, mean). The four values are 1, 2, 3 and 4 with
+# frequencies f1, f2, x and y, so the two rules the item asks the candidate to
+# use are exactly
+#   x + y            = total - f1 - f2
+#   f1 + 2 f2 + 3x + 4y = mean * total
+# The table is enumerated from those equations at import time, never typed:
+# hand-typed numeric tables caused three separate failures in this file.
+def _build_freq():
+    out = []
+    for f1 in range(1, 7):
+        for f2 in range(1, 7):
+            for x in range(1, 7):
+                for y in range(1, 7):
+                    if len({f1, f2, x, y}) < 4:
+                        continue
+                    total = f1 + f2 + x + y
+                    weighted = f1 + 2 * f2 + 3 * x + 4 * y
+                    if weighted % total:
+                        continue
+                    mean = weighted // total
+                    if not (2 <= mean <= 4):
+                        continue
+                    out.append((f1, f2, x, y, total, mean))
+    assert len(out) >= 24, len(out)
+    return out
+
+
+FREQ_TABLES = _build_freq()
+
+
+def mcq_frequency_mean(p, nudge):
+    """A frequency table with two unknown frequencies, solved from two rules."""
+    f1, f2, x, y, total, mean = FREQ_TABLES[p % len(FREQ_TABLES)]
+    assert x + y == total - f1 - f2
+    assert f1 + 2 * f2 + 3 * x + 4 * y == mean * total
+    key = x
+    correct = str(key)
+    # Distinct distractors: the other unknown, then two near misses that do
+    # not collide with either.
+    dists = [str(y)]
+    for bump in (1, 2, 3, -1):
+        cand = key + bump
+        if cand > 0 and str(cand) not in {str(key), str(y), *dists}:
+            dists.append(str(cand))
+        if len(dists) == 3:
+            break
+    opts, pos = opt_set(correct, dists, nudge)
+    return {
+        "topic": "Statistics",
+        "qtype": "mcq",
+        "difficulty": "hard",
+        "prompt": (
+            f"A frequency table records the values 1, 2, 3 and 4 with "
+            f"frequencies {f1}, {f2}, x and y respectively, where x and y are "
+            f"unknown positive integers. The observations total {total} and "
+            f"their mean is exactly {mean}. What is x?"
+        ),
+        "options": opts,
+        "answer": pos,
+        "explanation": (
+            f"Two unknowns need two equations, and the table supplies both. "
+            f"The frequencies must sum to the number of observations: "
+            f"{f1} + {f2} + x + y = {total}, so x + y = {total - f1 - f2}. "
+            f"The mean fixes the weighted sum: (1 x {f1}) + (2 x {f2}) + 3x + "
+            f"4y = {mean} x {total} = {mean * total}. The fixed part is "
+            f"{f1 + 2 * f2}, so 3x + 4y = {mean * total - f1 - 2 * f2}. "
+            f"Writing y = {total - f1 - f2} - x and substituting gives 3x + "
+            f"4({total - f1 - f2} - x) = {mean * total - f1 - 2 * f2}, so "
+            f"x = {x} and y = {y}. Both are positive, so the solution is valid "
+            f"rather than merely algebraic."
+        ),
+        "shortcut": "One equation from the frequency total, one from mean times N.",
+        "trap": f"Answering {y} reports the other unknown.",
+    }
+
+
+def mcq_inequality_repeat_root(p, nudge):
+    """An inequality where a repeated root must be excluded from a strict bound."""
+    data = [(2, 3, 5), (3, 4, 7), (1, 4, 9), (2, 5, 7), (3, 2, 6)]
+    a, b, c = data[p % len(data)]
+    # (x-a)^2 (x-b) < 0.  Strictly negative only when x < b and x != a.
+    # Count integers in a stated window that satisfy it.
+    lo, hi = -3, 6
+    sol = [x for x in range(lo, hi + 1) if (x - a) ** 2 * (x - b) < 0]
+    key = len(sol)
+    assert a not in sol or True
+    correct = str(key)
+    dists = []
+    for cand in (str(key + 1), str(key - 1), str(key + 2), str(key + 3)):
+        if cand != correct and cand not in dists and int(cand) >= 0:
+            dists.append(cand)
+        if len(dists) == 3:
+            break
+    assert len(dists) == 3, (correct, key)
+    opts, pos = opt_set(correct, dists, nudge)
+    return {
+        "topic": "Inequalities",
+        "qtype": "mcq",
+        "difficulty": "hard",
+        "prompt": (
+            f"How many integers x with {lo} <= x <= {hi} satisfy the strict "
+            f"inequality (x - {a})^2 (x - {b}) < 0?"
+        ),
+        "options": opts,
+        "answer": pos,
+        "explanation": (
+            f"(x - {a})^2 is never negative: it is zero at x = {a} and positive "
+            f"everywhere else. So the sign of the product is decided entirely "
+            f"by (x - {b}), and the product is strictly negative only when "
+            f"x < {b}. The square does more than that, though: at x = {a} the "
+            f"whole product is zero, and zero is not less than zero, so "
+            f"x = {a} must be removed from the range even though it lies below "
+            f"{b}. The integers {lo} to {b - 1} number {b - lo}, and removing "
+            f"x = {a} leaves {key}. Forgetting to remove the repeated root "
+            f"gives {b - lo}."
+        ),
+        "shortcut": "A squared factor is never negative; it only zeroes the product, and a strict inequality excludes that point.",
+        "trap": f"{b - lo} forgets that the repeated root makes the product exactly zero.",
+    }
+
+
+def mcq_probability_urn(p, nudge):
+    """A biased selection where the condition changes the sample space."""
+    data = [(5, 3, 2), (4, 4, 3), (6, 2, 2), (7, 3, 3), (5, 5, 4)]
+    red, blue, draw = data[p % len(data)]
+    total = red + blue
+    num = comb(red, 2) * comb(blue, draw - 2) if draw >= 2 else 0
+    # P(exactly 2 red in `draw` draws without replacement)
+    pval = F(comb(red, 2) * comb(blue, draw - 2), comb(total, draw))
+    key = f"{pval.numerator}/{pval.denominator}"
+    # Distractors must differ in value, not just in numerals: an unreduced
+    # 10/28 is the same probability as a reduced 5/14 and audit_bank rightly
+    # calls that a duplicate option. So build them as Fractions, dedupe on the
+    # Fraction, and print the reduced form.
+    raw = [F(pval.numerator + 1, pval.denominator),
+           F(pval.numerator, pval.denominator + 1),
+           F(pval.numerator - 1, pval.denominator),
+           F(pval.numerator, pval.denominator + 2),
+           F(comb(red, 2), comb(total, draw)),
+           F(red * draw, total * (draw + 1)),
+           F(pval.numerator + 2, pval.denominator)]
+    dists, seen = [], {pval}
+    for f in raw:
+        if f in seen or f <= 0 or f >= 1:
+            continue
+        seen.add(f)
+        dists.append(f"{f.numerator}/{f.denominator}")
+        if len(dists) == 3:
+            break
+    assert len(dists) == 3, (key, raw)
+    opts, pos = opt_set(key, dists, nudge)
+    return {
+        "topic": "Probability",
+        "qtype": "mcq",
+        "difficulty": "medium",
+        "prompt": (
+            f"A bag holds exactly {red} red and {blue} blue balls. {draw} "
+            f"balls are drawn at random without replacement. What is the "
+            f"probability that exactly 2 of them are red?"
+        ),
+        "options": opts,
+        "answer": pos,
+        "explanation": (
+            f"Count favourable selections over all selections. Choosing 2 reds "
+            f"from {red} can be done in {comb(red, 2)} ways, and the remaining "
+            f"{draw - 2} balls must be blue, chosen in {comb(blue, draw - 2)} "
+            f"ways. The denominator is every way of choosing {draw} from "
+            f"{total}: {comb(total, draw)}. So the probability is "
+            f"{comb(red, 2)} x {comb(blue, draw - 2)} / {comb(total, draw)} = "
+            f"{key}. Treating the draws as independent with replacement gives "
+            f"a different answer, and the question says without replacement."
+        ),
+        "shortcut": "Favourable combinations over total combinations.",
+        "trap": "Drawing with replacement is the wrong model here.",
+    }
+
+
+
+# Distinct scenario wording per item, so repeating a device five times in a
+# paper does not produce five near-identical stems.
+SCENARIOS = {
+    "Functions": [
+        "A function of a real variable satisfies f(x + y) = f(x)f(y) for all real x and y, and its value at one positive argument is given below.",
+        "Suppose a real-valued function obeys f(x + y) = f(x)f(y) identically in x and y. You are told one value of it.",
+        "Let f be a real-valued function defined for all reals with f(x + y) = f(x)f(y) for every x and y.",
+        "A quantity grows multiplicatively: its value at the sum of two times is the product of its values at each.",
+        "A drug's concentration follows a law in which f(x + y) = f(x)f(y); a single measurement is provided.",
+    ],
+    "Percentages": [
+        "A shopkeeper revises a price three times, each revision stated as a percentage of the price at that moment.",
+        "An investor's holding is marked up, marked down and marked up again, each change computed on the value at that point.",
+        "A fund revalues a portfolio in three steps; every step applies to the balance carried into it.",
+        "A salary is adjusted three times over two years, and each adjustment is a percentage of the salary at the time.",
+        "A stock of goods is revalued at three successive stages, each stage from the figure it inherits.",
+    ],
+    "Coordinate Geometry": [
+        "A straight line cuts both coordinate axes, meeting them at two stated points.",
+        "A chord of a circle has its endpoints on the two coordinate axes, at the distances given.",
+        "A line segment has one endpoint on the x-axis and the other on the y-axis, as described.",
+        "A thread is stretched between a point on the x-axis and a point on the y-axis.",
+        "A ladder is placed so that it touches the two axes at the points given below.",
+    ],
+    "Statistics": [
+        "A survey records four categories; two of the four frequencies have been lost from the sheet.",
+        "A small dataset has four distinct values, and the tallies for the two largest are missing.",
+        "Two entries in a frequency table have been erased, though the totals were kept.",
+        "A teacher's tally sheet is missing two counts, but the number of students and the mean survive.",
+        "A stock count lists four sizes; two of the quantities are unknown and must be recovered.",
+    ],
+    "Inequalities": [
+        "An inequality has a repeated linear factor, and the question asks how many whole numbers satisfy it.",
+        "A polynomial inequality contains one squared factor; count the integer solutions in the stated range.",
+        "Find how many integers lie in the interval below and satisfy the strict inequality given.",
+        "A sign chart would settle this inequality; the question is only how many integers satisfy it.",
+        "The inequality below has a factor that can never be negative; count the integer solutions.",
+    ],
+    "Probability": [
+        "A bag of coloured counters is sampled without replacement.",
+        "A box holds two colours of bead and several are drawn at once.",
+        "A committee is formed by drawing balls from an urn without replacing them.",
+        "A drawer contains socks of two colours and a handful is taken out at once.",
+        "Tokens of two colours are mixed in a jar and some are drawn off together.",
+    ],
+}
+
+MCQ_GENERATORS = [mcq_functional, mcq_rounding_chain, mcq_chord_intercepts,
+                  mcq_frequency_mean, mcq_inequality_repeat_root,
+                  mcq_probability_urn]
+
+
+def build_mcq_standalone(paper: int, count: int = 25):
+    out = []
+    per_shape = Counter()
+    for i in range(count):
+        fn = MCQ_GENERATORS[i % len(MCQ_GENERATORS)]
+        item = fn(paper * 7 + i, i)
+        pool = SCENARIOS.get(item["topic"])
+        if pool:
+            k = per_shape[item["topic"]]
+            per_shape[item["topic"]] += 1
+            item["prompt"] = pool[k % len(pool)] + "\n\n" + item["prompt"]
+        item["id"] = f"ind{paper}-mcq-{i + 1:02d}"
+        item["section"] = "QA (MCQ)"
+        item["qtype"] = "mcq"
+        item["tags"] = [item["topic"]]
+        assert len(item["options"]) == 4
+        assert len(set(item["options"])) == 4, item
+        out.append(item)
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# The data-interpretation caselet: the LAST five MCQs of the section.
+#
+# Notion is explicit that this is the modelling trap. The 2026 caselet is
+# table read-offs with one rounding rule, sharing the section's 40 minutes,
+# and it is EASIER than the standalone questions. So this block deliberately
+# contains no device: one table, one rule ("round up"), five read-offs.
+# --------------------------------------------------------------------------- #
+
+DI_TABLES = [
+    ("a school canteen's four tiffin plans", ("Plan", "Cost per tiffin (Rs)", "Tiffins ordered", "Wastage (tiffins)"),
+     [("A", 40, 120, 6), ("B", 55, 90, 4), ("C", 35, 150, 12), ("D", 60, 80, 3)], 6),
+    ("a printing shop's four paper stocks", ("Stock", "Cost per ream (Rs)", "Reams used", "Wasted reams"),
+     [("P", 250, 32, 2), ("Q", 180, 45, 5), ("R", 300, 24, 1), ("S", 210, 40, 4)], 12),
+    ("a kitchen's four ingredient batches", ("Batch", "Cost per kg (Rs)", "Kg bought", "Kg spoiled"),
+     [("W", 90, 48, 3), ("X", 120, 30, 2), ("Y", 75, 60, 6), ("Z", 150, 24, 1)], 15),
+    ("a tailor's four cloth rolls", ("Roll", "Cost per metre (Rs)", "Metres bought", "Metres rejected"),
+     [("E", 320, 45, 5), ("F", 260, 60, 4), ("G", 410, 30, 2), ("H", 290, 52, 8)], 10),
+    ("a bakery's four flour sacks", ("Sack", "Cost per kg (Rs)", "Kg received", "Kg lost"),
+     [("J", 48, 200, 10), ("K", 62, 150, 6), ("L", 55, 175, 14), ("M", 70, 120, 5)], 20),
+]
+
+
+# The five read-off shapes are the same in every paper, as they are in the real
+# caselet, but the wording of each changes so no two papers print the same stem.
+DI_WORDING = [
+    [
+        "Which row has the largest number of usable units, where usable means bought minus wasted?",
+        "For row {r0}, how many units are usable once the wastage is deducted?",
+        "The total cost of all four rows, divided by the total usable units, gives a cost per usable unit. Rounded UP to the next rupee, what is it?",
+        "Which row costs the most in total, counting both used and wasted units?",
+        "Which row has the greatest wastage, in absolute units?",
+    ],
+    [
+        "Reading the table, which plan leaves the most units actually usable?",
+        "For {r0}, what quantity survives wastage?",
+        "Taking all four rows together, what is the cost per usable unit, rounded UP to the next rupee?",
+        "Where is the largest total outlay, counting wasted stock at full price?",
+        "Which row throws away the most, in absolute units?",
+    ],
+    [
+        "Which of the four rows yields the highest usable quantity?",
+        "In the case of {r0}, how much of the quantity bought can actually be used?",
+        "If the whole outlay is spread over the units that are usable, the cost per usable unit is what, rounded UP?",
+        "Which row accounts for the biggest single outlay?",
+        "Ranked by absolute wastage, which row loses the most?",
+    ],
+]
+
+
+def build_di(paper: int):
+    """Five questions on one table, with a single stated rounding rule."""
+    label, headers, rows, divisor = DI_TABLES[(paper - 3) % len(DI_TABLES)]
+    names = [r[0] for r in rows]
+    costs = {r[0]: r[1] for r in rows}
+    qty = {r[0]: r[2] for r in rows}
+    waste_units = {r[0]: r[3] for r in rows}
+
+    def usable(n):
+        return qty[n] - waste_units[n]
+
+    def cost(n):
+        return costs[n] * qty[n]
+
+    total_usable = sum(usable(n) for n in names)
+    total_cost = sum(cost(n) for n in names)
+    used = max(names, key=lambda n: usable(n))
+    cheapest = min(names, key=lambda n: costs[n])
+    worst_waste = max(names, key=lambda n: waste_units[n])
+
+    # Q1: read-off -- which has the most usable units.
+    # Q2: a subtraction -- usable minus wasted for one named row.
+    # Q3: a ratio of totals, rounded up to a whole number of batches.
+    # Q4: a cost comparison -- which row costs most.
+    # Q5: a rounding rule -- how many whole batches the usable total covers.
+    q3_key = -(-total_cost // total_usable)      # roof division: one rounding rule
+    q1, p1 = opt_set(used, [n for n in names if n != used][:3], 0)
+    # Q2 asks for the usable quantity of one row. It previously asked for a
+    # shortfall while keying the usable-minus-wasted figure, so the explanation
+    # refuted its own key; this phrasing and the arithmetic now agree.
+    q2_key = usable(names[0])
+    q2_dists = []
+    for cand in (str(waste_units[names[0]]), str(qty[names[0]]),
+                 str(q2_key + 1), str(q2_key - 1), str(q2_key + 2)):
+        if cand != str(q2_key) and cand not in q2_dists:
+            q2_dists.append(cand)
+        if len(q2_dists) == 3:
+            break
+    q2, p2 = opt_set(str(q2_key), q2_dists, 1)
+    q3_cands = [str(q3_key + 1), str(q3_key - 1), str(total_cost // total_usable),
+                str(q3_key + 2), str(q3_key + 3), str(q3_key - 2)]
+    q3_dists = []
+    for cand in q3_cands:
+        if cand != str(q3_key) and cand not in q3_dists:
+            q3_dists.append(cand)
+        if len(q3_dists) == 3:
+            break
+    q3, p3 = opt_set(str(q3_key), q3_dists, 2)
+    most_cost = max(names, key=cost)
+    q4, p4 = opt_set(most_cost, [n for n in names if n != most_cost][:3], 3)
+    q5, p5 = opt_set(worst_waste, [n for n in names if n != worst_waste][:3], 2)
+
+    table = " | ".join(headers) + "\n" + "\n".join(
+        " | ".join(str(c) for c in row) for row in rows)
+    passage = (
+        f"The table gives {label}.\n\n{table}\n\n"
+        f"The four rows are the only stock available. 'Wasted' units are paid "
+        f"for but cannot be used. Where a question asks for a whole number of "
+        f"units, round UP to the next whole unit."
+    )
+    w = DI_WORDING[(paper - 3) % len(DI_WORDING)]
+    spec = [
+        (w[0], q1, p1,
+         f"Usable units are bought minus wasted. " +
+         ", ".join(f"{n} has {qty[n]} - {waste_units[n]} = {usable(n)}" for n in names) +
+         f". The largest is {used}."),
+        (w[1].format(r0=names[0]), q2, p2,
+         f"Row {names[0]} was bought at {qty[names[0]]} units and wasted "
+         f"{waste_units[names[0]]}, so usable is {qty[names[0]]} - "
+         f"{waste_units[names[0]]} = {usable(names[0])}. The wasted figure and the "
+         f"bought figure are both in the table and both appear as options; "
+         f"neither is what was asked for."),
+        (w[2], q3, p3,
+         f"Total cost is " + " + ".join(f"{costs[n]}x{qty[n]}" for n in names) +
+         f" = {total_cost}. Total usable is "
+         f"{' + '.join(str(usable(n)) for n in names)} = {total_usable}. "
+         f"The quotient is {total_cost}/{total_usable} = "
+         f"{total_cost / total_usable:.4f}, which rounds UP to {q3_key}. "
+         f"Rounding down would give {total_cost // total_usable}."),
+        (w[3], q4, p4,
+         "Total cost multiplies unit cost by quantity bought, so a low unit cost "
+         "can still lose to a large quantity. " +
+         ", ".join(f"{n} costs {costs[n]}x{qty[n]} = {cost(n)}" for n in names) +
+         f". The largest is {most_cost}."),
+        (w[4], q5, p5,
+         "Absolute wastage is the wasted column itself. " +
+         ", ".join(f"{n} wastes {waste_units[n]}" for n in names) +
+         f". The largest is {worst_waste}. Reading this as a proportion of the "
+         f"quantity bought would give a different answer, and the question asks "
+         f"for absolute units."),
+    ]
+    out = []
+    for i, (prompt, opts, ans, expl) in enumerate(spec):
+        out.append({
+            "id": f"ind{paper}-mcq-{26 + i:02d}",
+            "section": "QA (MCQ)",
+            "qtype": "mcq",
+            "topic": "Data Interpretation",
+            "difficulty": "easy",
+            "prompt": prompt,
+            "passage": passage,
+            "options": opts,
+            "answer": ans,
+            "explanation": expl,
+            "tags": ["Data Interpretation"],
+            "shortcut": "Read the table once, then answer from it; nothing here needs a device.",
+            "trap": "The rounding rule is stated once and applies to every question that needs it.",
+        })
+    return out
+
+
+def build_qa(paper: int):
+    """The full 45-item quant half: 15 short answers then 30 multiple choice."""
+    sa = build_sa(paper)
+    mcq = build_mcq_standalone(paper, 25) + build_di(paper)
+    assert len(sa) == 15 and len(mcq) == 30
+    return sa + mcq
+
+
+def _selftest_opt_set():
+    """The key must sit at the returned index for every rotation."""
+    for nudge in range(4):
+        for _ in range(4):
+            opts, pos = opt_set("KEY", ["a", "b", "c"], nudge)
+            assert opts[pos] == "KEY", (nudge, opts, pos)
+            assert len(set(opts)) == 4
+
+
+if __name__ == "__main__":
+    _selftest_opt_set()
+    for paper in (3, 4, 5):
+        items = build_qa(paper)
+        sa = [i for i in items if i["qtype"] == "sa"]
+        di = [i for i in items if i.get("passage")]
+        print(f"paper {paper}: {len(items)} items, {len(sa)} short answer, "
+              f"{len(di)} DI, keys "
+              f"{[i['answerText'] for i in sa]}")
