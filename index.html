@@ -86279,11 +86279,11 @@ window.ORBIT_CONFIG = {
     },
     "ind3-sa-06": {
       "topic": "Matrices & Determinants",
-      "prompt": "Let A be a 2x2 matrix with trace 24, and let B and C be 2x2 matrices such that BC = 8I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/3 + tr(A(BC)^2)/3^2 + tr(A(BC)^3)/3^3 + ...",
-      "answerText": "36",
-      "explanation": "Evaluate the product before worrying about the series. Since BC = 8I, every power (BC)^k is (8)^k I, so tr(A(BC)^k) = (8)^k tr(A) = (8)^k x 24. The series is therefore geometric with first term 24 and common ratio 8/3 = 1/3. Its sum is 24 / (1 - 1/3) = 36. The only thing that could make this question long is expanding matrices, and the point is that you never have to.",
-      "shortcut": "BC being a scalar multiple of I turns every power into a scalar, so the series collapses to geometric.",
-      "trap": "Forgetting to divide the scalar m by the denominator that was already in the series.",
+      "prompt": "Let A be a 2x2 matrix with trace 72, and let B and C be 2x2 matrices such that BC = 2I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/4 + tr(A(BC)^2)/4^2 + tr(A(BC)^3)/4^3 + ...",
+      "answerText": "144",
+      "explanation": "Evaluate the product before worrying about the series. Since BC = 2I, every power (BC)^k is 2^k I, so tr(A(BC)^k) = 2^k x tr(A) = 2^k x 72. Each term therefore multiplies the one before by 2/4, and NOT by 1/4: the power of 2 grows with k while the printed divisor is fixed. That ratio is 1/2, so the series is geometric with first term 72 and ratio 1/2. Its sum is 72 / (1 - 1/2) = 72 x 2/1 = 144. Reading the printed denominator 4 as the ratio would give 72 / (1 - 1/4), which is a different and wrong answer; expanding the matrices would take an hour and is not needed.",
+      "shortcut": "BC being a scalar multiple of I turns every power into a scalar; the ratio is m divided by the printed divisor.",
+      "trap": "Using 1/4 as the ratio instead of 2/4 = 1/2, which overstates the sum badly.",
       "id": "ind3-sa-06",
       "qtype": "sa",
       "difficulty": "hard",
@@ -86309,11 +86309,11 @@ window.ORBIT_CONFIG = {
     },
     "ind3-sa-08": {
       "topic": "Time, Speed & Distance",
-      "prompt": "Over a course of 600 metres, runner A runs at a steady 60 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 300 metres at 45 m/min, then immediately speeds up to 75 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
-      "answerText": "5",
-      "explanation": "Split B's race at the marked point, because the speed changes there. A takes 600/60 = 10 minutes. B takes 300/45 = 20/3 minutes before the mark and 300/75 = 4 minutes after it, and the start is 5 seconds = 1/12 minutes, so B's total is 47/3 minutes. The difference is -17/3 minutes, which is 5 seconds. Treating B's two speeds as a single average speed is the usual error, and it gives a different answer: the two halves are not run for equal times.",
-      "shortcut": "Split the journey at the point where the speed changes, then compare totals.",
-      "trap": "Averaging the two speeds is wrong unless the two legs take equal time, and here they do not.",
+      "prompt": "Over a course of 600 metres, runner A runs at a steady 60 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 300 metres at 40 m/min, then immediately speeds up to 80 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
+      "answerText": "80",
+      "explanation": "Split B's race at the marked point, because the speed changes there, and keep every time in one unit until the last step. A takes 600/60 = 10 minutes. B takes 300/40 = 15/2 minutes before the mark and 300/80 = 15/4 minutes after it. The head start is in seconds, so convert it before adding: 5 seconds = 1/12 minutes. B's total is therefore 34/3 minutes. The gap is 4/3 minutes in favour of A, and 4/3 x 60 = 80 seconds. Two errors are being tested: adding the head start as 5 whole minutes, and reporting the gap in minutes when the question asks for seconds. Averaging B's two speeds would be a third, because the two legs are not run for equal times.",
+      "shortcut": "Convert the head start to minutes first, then compare totals, then convert the gap to seconds.",
+      "trap": "Reporting the gap in minutes (4/3) instead of seconds (80).",
       "id": "ind3-sa-08",
       "qtype": "sa",
       "difficulty": "hard",
@@ -86384,11 +86384,11 @@ window.ORBIT_CONFIG = {
     },
     "ind3-sa-13": {
       "topic": "Matrices & Determinants",
-      "prompt": "Let A be a 2x2 matrix with trace 12, and let B and C be 2x2 matrices such that BC = 4I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/3 + tr(A(BC)^2)/3^2 + tr(A(BC)^3)/3^3 + ...",
-      "answerText": "18",
-      "explanation": "Evaluate the product before worrying about the series. Since BC = 4I, every power (BC)^k is (4)^k I, so tr(A(BC)^k) = (4)^k tr(A) = (4)^k x 12. The series is therefore geometric with first term 12 and common ratio 4/3 = 1/3. Its sum is 12 / (1 - 1/3) = 18. The only thing that could make this question long is expanding matrices, and the point is that you never have to.",
-      "shortcut": "BC being a scalar multiple of I turns every power into a scalar, so the series collapses to geometric.",
-      "trap": "Forgetting to divide the scalar m by the denominator that was already in the series.",
+      "prompt": "Let A be a 2x2 matrix with trace 36, and let B and C be 2x2 matrices such that BC = 4I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/8 + tr(A(BC)^2)/8^2 + tr(A(BC)^3)/8^3 + ...",
+      "answerText": "72",
+      "explanation": "Evaluate the product before worrying about the series. Since BC = 4I, every power (BC)^k is 4^k I, so tr(A(BC)^k) = 4^k x tr(A) = 4^k x 36. Each term therefore multiplies the one before by 4/8, and NOT by 1/8: the power of 4 grows with k while the printed divisor is fixed. That ratio is 1/2, so the series is geometric with first term 36 and ratio 1/2. Its sum is 36 / (1 - 1/2) = 36 x 2/1 = 72. Reading the printed denominator 8 as the ratio would give 36 / (1 - 1/8), which is a different and wrong answer; expanding the matrices would take an hour and is not needed.",
+      "shortcut": "BC being a scalar multiple of I turns every power into a scalar; the ratio is m divided by the printed divisor.",
+      "trap": "Using 1/8 as the ratio instead of 4/8 = 1/2, which overstates the sum badly.",
       "id": "ind3-sa-13",
       "qtype": "sa",
       "difficulty": "hard",
@@ -86414,11 +86414,11 @@ window.ORBIT_CONFIG = {
     },
     "ind3-sa-15": {
       "topic": "Time, Speed & Distance",
-      "prompt": "Over a course of 720 metres, runner A runs at a steady 105 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 360 metres at 90 m/min, then immediately speeds up to 120 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
-      "answerText": "5",
-      "explanation": "Split B's race at the marked point, because the speed changes there. A takes 720/105 = 48/7 minutes. B takes 360/90 = 4 minutes before the mark and 360/120 = 3 minutes after it, and the start is 5 seconds = 1/12 minutes, so B's total is 12 minutes. The difference is -36/7 minutes, which is 5 seconds. Treating B's two speeds as a single average speed is the usual error, and it gives a different answer: the two halves are not run for equal times.",
-      "shortcut": "Split the journey at the point where the speed changes, then compare totals.",
-      "trap": "Averaging the two speeds is wrong unless the two legs take equal time, and here they do not.",
+      "prompt": "Over a course of 800 metres, runner A runs at a steady 60 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 400 metres at 50 m/min, then immediately speeds up to 80 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
+      "answerText": "15",
+      "explanation": "Split B's race at the marked point, because the speed changes there, and keep every time in one unit until the last step. A takes 800/60 = 40/3 minutes. B takes 400/50 = 8 minutes before the mark and 400/80 = 5 minutes after it. The head start is in seconds, so convert it before adding: 5 seconds = 1/12 minutes. B's total is therefore 157/12 minutes. The gap is 1/4 minutes in favour of B, and 1/4 x 60 = 15 seconds. Two errors are being tested: adding the head start as 5 whole minutes, and reporting the gap in minutes when the question asks for seconds. Averaging B's two speeds would be a third, because the two legs are not run for equal times.",
+      "shortcut": "Convert the head start to minutes first, then compare totals, then convert the gap to seconds.",
+      "trap": "Reporting the gap in minutes (1/4) instead of seconds (15).",
       "id": "ind3-sa-15",
       "qtype": "sa",
       "difficulty": "hard",
@@ -87076,7 +87076,7 @@ window.ORBIT_CONFIG = {
         "explain why photographs of civic squares are misleading evidence."
       ],
       "answer": 1,
-      "explanation": "The passage does two things in sequence: it describes the move from public buildings to private towers, then names what is lost, which is a public forum for objecting. Option A is contradicted directly - the author calls private building not inherently worse and praises speculator-built streets. C overstates: the author explicitly refuses to romanticise the committee room. D is a detail from the last paragraph, not the purpose.",
+      "explanation": "The passage does two things in sequence: it describes the move from public buildings to private towers, then names what is lost, which is a public forum for objecting. “Prove that private developers build better cities ...” is contradicted directly - the author calls private building not inherently worse and praises speculator-built streets. “Argue that the town hall was more accountable than ...” overstates: the author explicitly refuses to romanticise the committee room. “Explain why photographs of civic squares are ...” is a detail from the last paragraph, not the purpose.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -87098,7 +87098,7 @@ window.ORBIT_CONFIG = {
         "planning offices have grown larger than they were before."
       ],
       "answer": 2,
-      "explanation": "The sentence immediately after the phrase supplies the reason: the state 'rearranged itself into a partner, offering land, tax relief and expedited permission'. Option A is not claimed anywhere. B is a stronger and different assertion than the passage makes. D concerns agency size, which the passage never mentions.",
+      "explanation": "The sentence immediately after the phrase supplies the reason: the state 'rearranged itself into a partner, offering land, tax relief and expedited permission'. “The state still owns most of the buildings concerned” is not claimed anywhere. “Private developers refuse to build without public ...” is a stronger and different assertion than the passage makes. “Planning offices have grown larger than they were ...” concerns agency size, which the passage never mentions.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -87120,7 +87120,7 @@ window.ORBIT_CONFIG = {
         "Private plazas in some cities are legally required to remain open to anyone at all times."
       ],
       "answer": 3,
-      "explanation": "The author's central claim is that the shift removes a forum and produces public space whose invitation to be present is conditional. D attacks that directly: an unconditional legal right of access would mean the space is not privately revocable in the way described. A weakens it only if consultations are shown to matter, and consultations are the very forum the author says has thinned rather than vanished. B supports a concession the author already makes. C is irrelevant to accountability.",
+      "explanation": "The author's central claim is that the shift removes a forum and produces public space whose invitation to be present is conditional. “Private plazas in some cities are legally required ...” attacks that directly: an unconditional legal right of access would mean the space is not privately revocable in the way described. “Some cities with privately built skylines hold ...” weakens it only if consultations are shown to matter, and consultations are the very forum the author says has thinned rather than vanished. “The civic buildings of the last century required ...” supports a concession the author already makes. “Several recent towers were designed by architects ...” is irrelevant to accountability.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -87142,7 +87142,7 @@ window.ORBIT_CONFIG = {
         "show that developers are indifferent to comfort."
       ],
       "answer": 0,
-      "explanation": "The benches appear in a list of features of 'public space that is technically private', and the sentence after the list generalises: this is what happens when shared surfaces are delivered as amenities rather than obligations. The bench is an example of that general claim. B imports a policy concern the passage does not raise. C and D are about design preference; the passage is about a right of access.",
+      "explanation": "The benches appear in a list of features of 'public space that is technically private', and the sentence after the list generalises: this is what happens when shared surfaces are delivered as amenities rather than obligations. The bench is an example of that general claim. B imports a policy concern the passage does not raise. C and “show that developers are indifferent to comfort” are about design preference; the passage is about a right of access.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -87164,7 +87164,7 @@ window.ORBIT_CONFIG = {
         "nostalgic"
       ],
       "answer": 1,
-      "explanation": "The author lists the committee room's defects, including that its accountability 'answered to property owners long before it answered to tenants', which rules out nostalgia, and then says 'I do not want to romanticise'. But the author also values what it preserved, a contested forum. That combination is criticism without dismissal. B is too strong: the passage retains the forum as a good. D is plainly wrong.",
+      "explanation": "The author lists the committee room's defects, including that its accountability 'answered to property owners long before it answered to tenants', which rules out nostalgia, and then says 'I do not want to romanticise'. But the author also values what it preserved, a contested forum. That combination is criticism without dismissal. “Contemptuous” is too strong: the passage retains the forum as a good. “Indifferent” is plainly wrong.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -87186,7 +87186,7 @@ window.ORBIT_CONFIG = {
         "a city's image being made chiefly by private investment."
       ],
       "answer": 2,
-      "explanation": "The author never claims consultation has been eliminated; the complaint is that the forum has thinned and the answer arrives 'with no minutes attached'. A, B and D are all stated in the passage. In an EXCEPT question, three options must be findable and one must be an overstatement, and C's 'all' is the overstatement.",
+      "explanation": "The author never claims consultation has been eliminated; the complaint is that the forum has thinned and the answer arrives 'with no minutes attached'. A, B and “a city's image being made chiefly by private ...” are all stated in the passage. In an EXCEPT question, three options must be findable and one must be an overstatement, and C's 'all' is the overstatement.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -87208,7 +87208,7 @@ window.ORBIT_CONFIG = {
         "the claim that automation frees workers for better tasks fails because being automatable and being valuable are different properties."
       ],
       "answer": 3,
-      "explanation": "The passage's central move is explicitly reasoning: the prediction assumes the tasks that survive are valuable, and 'nothing makes them move together'. That is option B almost verbatim. A is a claim the author makes in passing but it is not the argument. C is false and the passage says the clerk 'became a clerk doing a narrower job'. D is an example the author uses, not the thesis.",
+      "explanation": "The passage's central move is explicitly reasoning: the prediction assumes the tasks that survive are valuable, and 'nothing makes them move together'. That is option B almost verbatim. “Automation will not eliminate work” is a claim the author makes in passing but it is not the argument. “Machines have never actually replaced human workers” is false and the passage says the clerk 'became a clerk doing a narrower job'. “Care work should be better paid” is an example the author uses, not the thesis.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -87230,7 +87230,7 @@ window.ORBIT_CONFIG = {
         "machines in 1910 were less capable than expected."
       ],
       "answer": 0,
-      "explanation": "The clerk 'did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost'. That is a change in bargaining position, which is exactly option A. B is not stated. C refers to a later observation about what statistics count, not to the clerk. D is not claimed.",
+      "explanation": "The clerk 'did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost'. That is a change in bargaining position, which is exactly option A. “Clerical work was poorly paid before automation” is not stated. C refers to a later observation about what statistics count, not to the clerk. “Machines in 1910 were less capable than expected” is not claimed.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -87252,7 +87252,7 @@ window.ORBIT_CONFIG = {
         "suggest that care work should be automated."
       ],
       "answer": 1,
-      "explanation": "The sentence opens with 'There is a second difficulty the prediction tends to skip', so it is a further objection, not a concession and not a proof of the first point. The difficulty is that the surviving tasks are not the well-paid ones. A overstates an example into a causal law. C inverts it. D contradicts the passage's point that care work resists automation.",
+      "explanation": "The sentence opens with 'There is a second difficulty the prediction tends to skip', so it is a further objection, not a concession and not a proof of the first point. The difficulty is that the surviving tasks are not the well-paid ones. “Prove that automation causes lower wages” overstates an example into a causal law. “Concede that the prediction is partly correct” inverts it. “Suggest that care work should be automated” contradicts the passage's point that care work resists automation.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -87274,7 +87274,7 @@ window.ORBIT_CONFIG = {
         "Aggregate employment statistics are the best measure of technological change."
       ],
       "answer": 2,
-      "explanation": "The final paragraph says a society can 'automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which', and that this is decided 'in institutions'. A is the position the author is arguing against. C is criticised for counting people rather than leverage. D is contradicted in the first sentence.",
+      "explanation": "The final paragraph says a society can 'automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which', and that this is decided 'in institutions'. “The effects of automation are determined by ...” is the position the author is arguing against. “Aggregate employment statistics are the best ...” is criticised for counting people rather than leverage. “Predictions about automation have been consistently ...” is contradicted in the first sentence.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -87296,7 +87296,7 @@ window.ORBIT_CONFIG = {
         "analytical and mildly sceptical"
       ],
       "answer": 3,
-      "explanation": "The author dissects the structure of a recurring prediction, grants that things do change, and refuses the alarmist reading ('it would be a mistake to read this as a defence of the status quo'). The register is reasoned, with a persistent scepticism about the prediction's confidence. A and D are moods the passage explicitly declines. C is the opposite of the passage's stance.",
+      "explanation": "The author dissects the structure of a recurring prediction, grants that things do change, and refuses the alarmist reading ('it would be a mistake to read this as a defence of the status quo'). The register is reasoned, with a persistent scepticism about the prediction's confidence. A and “resigned” are moods the passage explicitly declines. “Celebratory” is the opposite of the passage's stance.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -87318,7 +87318,7 @@ window.ORBIT_CONFIG = {
         "impossible under current technology."
       ],
       "answer": 0,
-      "explanation": "The closing paragraph states the two outcomes as genuinely different possibilities and locates the difference in institutions. So the author treats the distributing option as possible and distinct. A contradicts 'a society can'. C is the determinism the author rejects. D imports a distinction the passage does not use to judge outcomes.",
+      "explanation": "The closing paragraph states the two outcomes as genuinely different possibilities and locates the difference in institutions. So the author treats the distributing option as possible and distinct. “Impossible under current technology” contradicts 'a society can'. “Irrelevant, because the technology decides the ...” is the determinism the author rejects. D imports a distinction the passage does not use to judge outcomes.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -87478,20 +87478,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) Neither the principal nor the teachers (b) was informed about (c) the change in the examination schedule (d) which surprised the parents",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Neither of the two wardens have\n(b) signed the register\n(c) since the inspection,\n(d) according to the office.\n(e) No error.",
       "options": [
-        "(b) was informed about",
-        "(c) the change in the examination schedule,",
-        "(d) which surprised the parents. (e) No error",
-        "(a) Neither the principal nor the teachers"
+        "(a)",
+        "(e) No error",
+        "(b)",
+        "(c)"
       ],
       "answer": 0,
-      "explanation": "With 'neither ... nor', the verb agrees with the subject nearer to it. The nearer subject is the plural 'teachers', so the verb must be 'were'. Part (b) carries the error. The remaining parts are correct, so 'No error' does not apply.",
+      "explanation": "'Neither of' is singular and takes a singular verb, so 'has signed' is required. Part (a) carries the error. The plural noun after 'of' is what misleads: the head word governs the verb, not the noun inside the prepositional phrase. 'No error' does not apply, because (a) is faulty.",
       "tags": [
         "Error Correction"
       ],
-      "shortcut": "Find the subject closest to the verb in a neither/nor construction.",
-      "trap": "Agreeing with the first subject is the usual slip and it feels correct.",
+      "shortcut": "'Neither of', 'either of' and 'each of' are all singular.",
+      "trap": "The plural 'wardens' sits between the subject and its verb.",
       "section": "VARC"
     },
     "ind3-varc-21": {
@@ -87499,20 +87499,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) The report, along with its appendices (b) were submitted (c) to the registrar (d) before the deadline",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) The committee completed\n(b) its review in March,\n(c) and the findings was published\n(d) the following week.\n(e) No error.",
       "options": [
-        "(a) The report, along with its appendices,",
-        "(b) were submitted",
-        "(c) to the registrar",
-        "(d) before the deadline. (e) No error"
+        "(b)",
+        "(c)",
+        "(e) No error",
+        "(a)"
       ],
       "answer": 1,
-      "explanation": "'Along with its appendices' is a parenthetical phrase, not part of the subject. The subject is the singular 'report', so the verb must be 'was submitted'. Part (b) carries the error. This is the proximity trap: the plural 'appendices' sits next to the verb and pulls it into the plural.",
+      "explanation": "'Findings' is plural, so the verb must be 'were published'. Part (c) carries the error. Note that the singular 'its review' earlier in the sentence is correct, which is why a reader scanning for agreement can pass over the fault on a first reading.",
       "tags": [
         "Error Correction"
       ],
-      "shortcut": "Cross out the phrase between commas and read the sentence without it.",
-      "trap": "The plural noun nearest the verb is not the subject.",
+      "shortcut": "Agreement can be wrong late in a sentence as well as early.",
+      "trap": "The first clause is correct, which makes the whole sentence feel correct.",
       "section": "VARC"
     },
     "ind3-varc-22": {
@@ -87520,20 +87520,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) Having studied the ledger for three hours (b) the discrepancy was finally noticed (c) by the auditor (d) in the third column",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Each of the applicants\n(b) was interviewed\n(c) by two panellists,\n(d) each of which take forty minutes.\n(e) No error.",
       "options": [
-        "(d) in the third column. (e) No error",
-        "(a) Having studied the ledger for three hours,",
-        "(b) the discrepancy was finally noticed",
-        "(c) by the auditor"
+        "(a)",
+        "(b)",
+        "(d)",
+        "(e) No error"
       ],
       "answer": 2,
-      "explanation": "The opening participial phrase describes whoever studied the ledger, so the subject of the main clause must be that person. As written, the subject is 'the discrepancy', which cannot study a ledger. Part (b) contains the dangling modifier and is the error.",
+      "explanation": "'Each of which' is singular, so the relative clause needs 'takes'. Part (d) carries the error. The rest of the sentence is sound: 'each of the applicants' is correctly followed by the singular 'was interviewed'.",
       "tags": [
         "Error Correction"
       ],
-      "shortcut": "Read the opening phrase, then ask who performed it; that noun must be the subject that follows.",
-      "trap": "The sentence reads smoothly, so the fault is easy to miss without checking the subject.",
+      "shortcut": "'Each' is singular wherever it appears, including inside a relative clause.",
+      "trap": "'Panellists' is plural and sits just before the faulty clause.",
       "section": "VARC"
     },
     "ind3-varc-23": {
@@ -87541,20 +87541,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) The number of applications (b) have risen sharply (c) since the fee was waived (d) according to the registrar",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) The supervisor, together with the two technicians,\n(b) was asked to review the figures\n(c) before the audit,\n(d) which began on Monday.\n(e) No error.",
       "options": [
-        "(c) since the fee was waived,",
-        "(d) according to the registrar. (e) No error",
-        "(a) The number of applications",
-        "(b) have risen sharply"
+        "(a)",
+        "(b)",
+        "(c)",
+        "(e) No error"
       ],
       "answer": 3,
-      "explanation": "'The number of' takes a singular verb, because the subject is the number, not the applications. So 'has risen' is required and part (b) is the error. Compare 'a number of applications have risen', where the subject is plural - the two constructions differ and the exam tests the difference.",
+      "explanation": "This sentence contains no error. 'Together with' is a parenthetical addition rather than a conjunction, so the subject remains the singular 'supervisor' and 'was asked' is correct. Parts (c) and (d) are a sound time expression and a sound relative clause. A candidate applying the 'X and Y take a plural verb' rule without noticing the commas will mark (b) and be wrong.",
       "tags": [
         "Error Correction"
       ],
-      "shortcut": "'The number of' is singular; 'a number of' is plural.",
-      "trap": "Both constructions look identical after the word 'number'.",
+      "shortcut": "On a 'No error' item, read every part before assuming one is faulty.",
+      "trap": "(b) looks plural because two other people are named, but they are parenthetical.",
       "section": "VARC"
     },
     "ind3-varc-24": {
@@ -87562,20 +87562,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) Each of the candidates (b) were asked to submit (c) a separate declaration (d) before the interview",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) The data collected over three seasons\n(b) suggests that the trend\n(c) has reversed since the new policy,\n(d) according to the authors.\n(e) No error.",
       "options": [
-        "(b) were asked to submit",
-        "(c) a separate declaration",
-        "(d) before the interview. (e) No error",
-        "(a) Each of the candidates"
+        "(e) No error",
+        "(a)",
+        "(b)",
+        "(c)"
       ],
       "answer": 0,
-      "explanation": "'Each of' is singular and takes a singular verb, so 'was asked' is required; part (b) carries the error. The plural noun immediately after 'of' is what misleads, and it is the same proximity trap that recurs across these items.",
+      "explanation": "This sentence contains no error. 'Data' is plural in form but is standardly treated as a singular mass noun in this construction, so 'suggests' agrees with it; 'the trend has reversed' is correctly formed. A candidate trained to hunt for 'data are' will mark (b) and be wrong.",
       "tags": [
         "Error Correction"
       ],
-      "shortcut": "'Each of', 'either of' and 'neither of' are singular.",
-      "trap": "The plural 'candidates' sits directly before the verb.",
+      "shortcut": "The rule that 'data' takes a plural verb is a preference, not a law of grammar.",
+      "trap": "(b) is exactly where a well-drilled candidate expects the fault to be.",
       "section": "VARC"
     },
     "ind3-varc-25": {
@@ -87612,7 +87612,7 @@ window.ORBIT_CONFIG = {
         "Accounting standards have changed considerably since the 1970s."
       ],
       "answer": 2,
-      "explanation": "The sentence after the blank explains why the proxy fails: the same size can arise from two different causes. The blank must announce that the proxy is unreliable. A is too strong - 'always regarded with suspicion' contradicts 'have long treated'. C and D do not connect to the explanation that follows.",
+      "explanation": "The sentence after the blank explains why the proxy fails: the same size can arise from two different causes. The blank must announce that the proxy is unreliable. “That inference has always been regarded with ...” is too strong - 'always regarded with suspicion' contradicts 'have long treated'. C and “Most large firms are in fact younger than their ...” do not connect to the explanation that follows.",
       "tags": [
         "Paragraph Completion"
       ],
@@ -87633,7 +87633,7 @@ window.ORBIT_CONFIG = {
         "This makes the catalogue a record of belief as much as of fact."
       ],
       "answer": 3,
-      "explanation": "The sentence after the blank shows that two different labels attach to physically identical objects, and the label determines everything. So the blank must say that the catalogue records attribution rather than physical fact. B is a policy recommendation the paragraph does not support. C and D are unrelated.",
+      "explanation": "The sentence after the blank shows that two different labels attach to physically identical objects, and the label determines everything. So the blank must say that the catalogue records attribution rather than physical fact. “The museum should therefore return the objects” is a policy recommendation the paragraph does not support. C and “The collection is unusually small for a museum of ...” are unrelated.",
       "tags": [
         "Paragraph Completion"
       ],
@@ -87654,7 +87654,7 @@ window.ORBIT_CONFIG = {
         "That advice has proved difficult to follow for most of them."
       ],
       "answer": 0,
-      "explanation": "The sentence after the blank reports evidence that contradicts the advice, so the blank must point out that the advice was never grounded in evidence. A explains difficulty rather than questioning the advice. C endorses the advice and cannot be followed by contradicting evidence. D is unrelated.",
+      "explanation": "The sentence after the blank reports evidence that contradicts the advice, so the blank must point out that the advice was never grounded in evidence. “That advice has proved difficult to follow for most ...” explains difficulty rather than questioning the advice. “Writing every day is genuinely useful for beginners” endorses the advice and cannot be followed by contradicting evidence. “Many writers now publish without any editing at all” is unrelated.",
       "tags": [
         "Paragraph Completion"
       ],
@@ -87675,7 +87675,7 @@ window.ORBIT_CONFIG = {
         "generous ... grudging"
       ],
       "answer": 1,
-      "explanation": "The colon explains both blanks at once: mechanical plotting, extraordinary sentences. So the first blank must be negative and the second positive, in that order. A reverses the order. C makes the reviewer uncertain in both, which contradicts the confident contrast in the explanation. D has both blanks pointing the same way.",
+      "explanation": "The colon explains both blanks at once: mechanical plotting, extraordinary sentences. So the first blank must be negative and the second positive, in that order. “Enthusiastic ... dismissive” reverses the order. “Uncertain ... uncertain” makes the reviewer uncertain in both, which contradicts the confident contrast in the explanation. “Generous ... grudging” has both blanks pointing the same way.",
       "tags": [
         "Sentence Completion"
       ],
@@ -87696,7 +87696,7 @@ window.ORBIT_CONFIG = {
         "hasty ... considered"
       ],
       "answer": 2,
-      "explanation": "'Far from being X' means the second half proves the opposite of X. Three agencies each thinking the reform was written for them indicates a conciliatory text, so the blank that it is set against is contentious. A's 'bland' does not follow from three agencies claiming authorship. C turns on speed, which the sentence does not mention. D's pair is not the relation the sentence sets up.",
+      "explanation": "'Far from being X' means the second half proves the opposite of X. Three agencies each thinking the reform was written for them indicates a conciliatory text, so the blank that it is set against is contentious. A's 'bland' does not follow from three agencies claiming authorship. “Hasty ... considered” turns on speed, which the sentence does not mention. D's pair is not the relation the sentence sets up.",
       "tags": [
         "Sentence Completion"
       ],
@@ -87717,7 +87717,7 @@ window.ORBIT_CONFIG = {
         "conclusive ... exhaustive"
       ],
       "answer": 3,
-      "explanation": "The clause after the colon separates what the findings had from what they lacked: every available document (so decisive on the evidence) but few documents in total (so not complete). That makes the first blank conclusive and the second exhaustive, in that order. B swaps them, and swapping makes the sentence incoherent with the explanation.",
+      "explanation": "The clause after the colon separates what the findings had from what they lacked: every available document (so decisive on the evidence) but few documents in total (so not complete). That makes the first blank conclusive and the second exhaustive, in that order. “Exhaustive ... conclusive” swaps them, and swapping makes the sentence incoherent with the explanation.",
       "tags": [
         "Sentence Completion"
       ],
@@ -87738,7 +87738,7 @@ window.ORBIT_CONFIG = {
         "detailed ... vivid"
       ],
       "answer": 0,
-      "explanation": "'Rather than' makes the blanks opposites, and the clause after the colon defines them: recording what was seen is description, and speculating about meaning is interpretation. So descriptive comes first. C and D are not opposites, so neither can fill an 'X rather than Y' frame coherently.",
+      "explanation": "'Rather than' makes the blanks opposites, and the clause after the colon defines them: recording what was seen is description, and speculating about meaning is interpretation. So descriptive comes first. C and “detailed ... vivid” are not opposites, so neither can fill an 'X rather than Y' frame coherently.",
       "tags": [
         "Sentence Completion"
       ],
@@ -87759,7 +87759,7 @@ window.ORBIT_CONFIG = {
         "modest ... terse"
       ],
       "answer": 1,
-      "explanation": "The colon maps the blanks onto the two clauses: covering the whole field in forty minutes is vast in scope, and clipped, curt sentences are terse in delivery. A has the directions reversed. C makes both expansive, which contradicts the clipped delivery. D's 'modest' contradicts covering the whole field.",
+      "explanation": "The colon maps the blanks onto the two clauses: covering the whole field in forty minutes is vast in scope, and clipped, curt sentences are terse in delivery. “Narrow ... expansive” has the directions reversed. “Vast ... expansive” makes both expansive, which contradicts the clipped delivery. D's 'modest' contradicts covering the whole field.",
       "tags": [
         "Sentence Completion"
       ],
@@ -87780,7 +87780,7 @@ window.ORBIT_CONFIG = {
         "irrelevant ... damaging"
       ],
       "answer": 2,
-      "explanation": "'Rather than' demands opposites, and the clause after the colon rules out decisiveness ('did not overturn') while confirming a weakening effect. So the evidence is suggestive rather than decisive. A reverses it. C's 'irrelevant' is contradicted by the second clause. D pairs two words that are not opposites.",
+      "explanation": "'Rather than' demands opposites, and the clause after the colon rules out decisiveness ('did not overturn') while confirming a weakening effect. So the evidence is suggestive rather than decisive. “Decisive ... suggestive” reverses it. C's 'irrelevant' is contradicted by the second clause. “Conclusive ... contested” pairs two words that are not opposites.",
       "tags": [
         "Sentence Completion"
       ],
@@ -87824,7 +87824,7 @@ window.ORBIT_CONFIG = {
         "parents would prefer a later start if it were free."
       ],
       "answer": 0,
-      "explanation": "Obi's move is that the affected parents are 'exactly the ones the breakfast provision is for', and that extending it has not been costed. For that to answer Reid's objection, extending it must be feasible. Reid then tests exactly this by demanding it be costed into the motion. B and C are never relied on. D is a preference claim nobody makes.",
+      "explanation": "Obi's move is that the affected parents are 'exactly the ones the breakfast provision is for', and that extending it has not been costed. For that to answer Reid's objection, extending it must be feasible. Reid then tests exactly this by demanding it be costed into the motion. B and “the sleep research applies to all age groups equally” are never relied on. “Parents would prefer a later start if it were free” is a preference claim nobody makes.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -87846,7 +87846,7 @@ window.ORBIT_CONFIG = {
         "accepts the transport cost as the decisive factor."
       ],
       "answer": 1,
-      "explanation": "Her last turn opens 'Then my objection narrows to this' and offers conditional support: she would support the change if the provision were costed in the same motion. That is a shift from the substance of the change to the procedure by which it is decided. A overstates the shift. C is false - Obi is not persuaded. D never happens.",
+      "explanation": "Her last turn opens 'Then my objection narrows to this' and offers conditional support: she would support the change if the provision were costed in the same motion. That is a shift from the substance of the change to the procedure by which it is decided. “Abandons her objection entirely” overstates the shift. “Persuades Mr Obi that the change is unworkable” is false - Obi is not persuaded. D never happens.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -87868,7 +87868,7 @@ window.ORBIT_CONFIG = {
         "The sleep research is disputed by some researchers."
       ],
       "answer": 2,
-      "explanation": "Reid's objection is that the families who would gain least are the early starters. If those families already use the breakfast provision, a later start plus the existing provision serves them, and her claim that the change helps only the flexible is undermined. B attacks the research she does not rely on. C is her opponent's concern. D addresses only some parents.",
+      "explanation": "Reid's objection is that the families who would gain least are the early starters. If those families already use the breakfast provision, a later start plus the existing provision serves them, and her claim that the change helps only the flexible is undermined. “The sleep research is disputed by some researchers” attacks the research she does not rely on. “The transport cost is higher than four per cent” is her opponent's concern. D addresses only some parents.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -87890,7 +87890,7 @@ window.ORBIT_CONFIG = {
         "restate the question so that the decision turns on the amendment."
       ],
       "answer": 3,
-      "explanation": "The Chair does not take a side; the remark reframes what is being voted on, from the start time to whether the warming provision is included. That is procedural restatement, which is option B. A and C make the Chair take positions the text does not support. D names something the final remark does not mention.",
+      "explanation": "The Chair does not take a side; the remark reframes what is being voted on, from the start time to whether the warming provision is included. That is procedural restatement, which is option B. A and C make the Chair take positions the text does not support. “Summarise the transport costs” names something the final remark does not mention.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -87912,7 +87912,7 @@ window.ORBIT_CONFIG = {
         "question the accuracy of the transport figures."
       ],
       "answer": 0,
-      "explanation": "The phrase concedes that her problem is 'a real problem', and only then does Obi argue that the alternative is worse. Concession followed by rebuttal is the structure, which is option A. B and D attack evidence he does not dispute. C is the opposite of what follows.",
+      "explanation": "The phrase concedes that her problem is 'a real problem', and only then does Obi argue that the alternative is worse. Concession followed by rebuttal is the structure, which is option A. B and D attack evidence he does not dispute. “Signal that he intends to withdraw the proposal” is the opposite of what follows.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -87956,13 +87956,13 @@ window.ORBIT_CONFIG = {
       "topic": "Para-jumbles",
       "difficulty": "medium",
       "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. Insurance was priced accordingly, and the mills paid it without argument.\n2. Fire was the ordinary risk of the textile trade, and everybody in it knew the figure.\n3. The consequence was a floor plan that looks strange to a modern reader.\n4. Each building was divided into compartments separated by thick brick walls.\n5. Nobody expected to save the mill; the design was there to stop one fire becoming two.",
-      "answerText": "21453",
-      "explanation": "Sentence 2 states the risk and opens the paragraph. Sentence 1 follows directly: insurance priced against 'the figure' just mentioned, and the mills paying it. Sentence 4 then describes the design, and 'Each building' needs a preceding claim about how buildings were built - which 3 supplies. So the order of 3 and 4 is 3 then 4, because 3 announces a consequence and 4 explains it. Sentence 5 closes by explaining the purpose of that design, and 'Nobody expected to save the mill' refers back to the compartments separating fires. Order: 2 1 4 3 5 is not possible because 3 must precede the description it announces.",
+      "answerText": "21435",
+      "explanation": "Sentence 2 states the risk and opens the paragraph. Sentence 1 follows directly: insurance priced against 'the figure' just mentioned, and the mills paying it. Sentence 4 then describes how that risk was answered - each building compartmented by brick walls. Sentence 3 gives the consequence of that design, and 'The consequence' needs 4 in front of it. Sentence 5 closes by naming the purpose, and 'the design' refers back to the compartments. Order: 2 1 4 3 5. Putting 4 after 3 is the trap, because 3 reads like an announcement until you notice that 'The consequence' has nothing to be a consequence of.",
       "tags": [
         "Para-jumbles"
       ],
-      "shortcut": "A sentence that announces a consequence must come before the sentence that details it, not after.",
-      "trap": "Sentence 3 looks like a summary and tempts you to place it last.",
+      "shortcut": "A sentence beginning 'The consequence' needs the thing it is a consequence of directly before it.",
+      "trap": "Sentence 3 reads like an announcement and tempts you to put it before the description it depends on.",
       "section": "VARC"
     },
     "ind3-varc-44": {
@@ -88072,11 +88072,11 @@ window.ORBIT_CONFIG = {
     },
     "ind4-sa-06": {
       "topic": "Matrices & Determinants",
-      "prompt": "Let A be a 2x2 matrix with trace 30, and let B and C be 2x2 matrices such that BC = 10I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/3 + tr(A(BC)^2)/3^2 + tr(A(BC)^3)/3^3 + ...",
-      "answerText": "45",
-      "explanation": "Evaluate the product before worrying about the series. Since BC = 10I, every power (BC)^k is (10)^k I, so tr(A(BC)^k) = (10)^k tr(A) = (10)^k x 30. The series is therefore geometric with first term 30 and common ratio 10/3 = 1/3. Its sum is 30 / (1 - 1/3) = 45. The only thing that could make this question long is expanding matrices, and the point is that you never have to.",
-      "shortcut": "BC being a scalar multiple of I turns every power into a scalar, so the series collapses to geometric.",
-      "trap": "Forgetting to divide the scalar m by the denominator that was already in the series.",
+      "prompt": "Let A be a 2x2 matrix with trace 48, and let B and C be 2x2 matrices such that BC = 4I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/8 + tr(A(BC)^2)/8^2 + tr(A(BC)^3)/8^3 + ...",
+      "answerText": "96",
+      "explanation": "Evaluate the product before worrying about the series. Since BC = 4I, every power (BC)^k is 4^k I, so tr(A(BC)^k) = 4^k x tr(A) = 4^k x 48. Each term therefore multiplies the one before by 4/8, and NOT by 1/8: the power of 4 grows with k while the printed divisor is fixed. That ratio is 1/2, so the series is geometric with first term 48 and ratio 1/2. Its sum is 48 / (1 - 1/2) = 48 x 2/1 = 96. Reading the printed denominator 8 as the ratio would give 48 / (1 - 1/8), which is a different and wrong answer; expanding the matrices would take an hour and is not needed.",
+      "shortcut": "BC being a scalar multiple of I turns every power into a scalar; the ratio is m divided by the printed divisor.",
+      "trap": "Using 1/8 as the ratio instead of 4/8 = 1/2, which overstates the sum badly.",
       "id": "ind4-sa-06",
       "qtype": "sa",
       "difficulty": "hard",
@@ -88102,11 +88102,11 @@ window.ORBIT_CONFIG = {
     },
     "ind4-sa-08": {
       "topic": "Time, Speed & Distance",
-      "prompt": "Over a course of 720 metres, runner A runs at a steady 120 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 360 metres at 105 m/min, then immediately speeds up to 135 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
-      "answerText": "5",
-      "explanation": "Split B's race at the marked point, because the speed changes there. A takes 720/120 = 6 minutes. B takes 360/105 = 24/7 minutes before the mark and 360/135 = 8/3 minutes after it, and the start is 5 seconds = 1/12 minutes, so B's total is 233/21 minutes. The difference is -107/21 minutes, which is 5 seconds. Treating B's two speeds as a single average speed is the usual error, and it gives a different answer: the two halves are not run for equal times.",
-      "shortcut": "Split the journey at the point where the speed changes, then compare totals.",
-      "trap": "Averaging the two speeds is wrong unless the two legs take equal time, and here they do not.",
+      "prompt": "Over a course of 1000 metres, runner A runs at a steady 60 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 500 metres at 40 m/min, then immediately speeds up to 80 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
+      "answerText": "130",
+      "explanation": "Split B's race at the marked point, because the speed changes there, and keep every time in one unit until the last step. A takes 1000/60 = 50/3 minutes. B takes 500/40 = 25/2 minutes before the mark and 500/80 = 25/4 minutes after it. The head start is in seconds, so convert it before adding: 5 seconds = 1/12 minutes. B's total is therefore 113/6 minutes. The gap is 13/6 minutes in favour of A, and 13/6 x 60 = 130 seconds. Two errors are being tested: adding the head start as 5 whole minutes, and reporting the gap in minutes when the question asks for seconds. Averaging B's two speeds would be a third, because the two legs are not run for equal times.",
+      "shortcut": "Convert the head start to minutes first, then compare totals, then convert the gap to seconds.",
+      "trap": "Reporting the gap in minutes (13/6) instead of seconds (130).",
       "id": "ind4-sa-08",
       "qtype": "sa",
       "difficulty": "hard",
@@ -88177,11 +88177,11 @@ window.ORBIT_CONFIG = {
     },
     "ind4-sa-13": {
       "topic": "Matrices & Determinants",
-      "prompt": "Let A be a 2x2 matrix with trace 6, and let B and C be 2x2 matrices such that BC = 3I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/2 + tr(A(BC)^2)/2^2 + tr(A(BC)^3)/2^3 + ...",
-      "answerText": "12",
-      "explanation": "Evaluate the product before worrying about the series. Since BC = 3I, every power (BC)^k is (3)^k I, so tr(A(BC)^k) = (3)^k tr(A) = (3)^k x 6. The series is therefore geometric with first term 6 and common ratio 3/2 = 1/2. Its sum is 6 / (1 - 1/2) = 12. The only thing that could make this question long is expanding matrices, and the point is that you never have to.",
-      "shortcut": "BC being a scalar multiple of I turns every power into a scalar, so the series collapses to geometric.",
-      "trap": "Forgetting to divide the scalar m by the denominator that was already in the series.",
+      "prompt": "Let A be a 2x2 matrix with trace 12, and let B and C be 2x2 matrices such that BC = 6I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/12 + tr(A(BC)^2)/12^2 + tr(A(BC)^3)/12^3 + ...",
+      "answerText": "24",
+      "explanation": "Evaluate the product before worrying about the series. Since BC = 6I, every power (BC)^k is 6^k I, so tr(A(BC)^k) = 6^k x tr(A) = 6^k x 12. Each term therefore multiplies the one before by 6/12, and NOT by 1/12: the power of 6 grows with k while the printed divisor is fixed. That ratio is 1/2, so the series is geometric with first term 12 and ratio 1/2. Its sum is 12 / (1 - 1/2) = 12 x 2/1 = 24. Reading the printed denominator 12 as the ratio would give 12 / (1 - 1/12), which is a different and wrong answer; expanding the matrices would take an hour and is not needed.",
+      "shortcut": "BC being a scalar multiple of I turns every power into a scalar; the ratio is m divided by the printed divisor.",
+      "trap": "Using 1/12 as the ratio instead of 6/12 = 1/2, which overstates the sum badly.",
       "id": "ind4-sa-13",
       "qtype": "sa",
       "difficulty": "hard",
@@ -88207,11 +88207,11 @@ window.ORBIT_CONFIG = {
     },
     "ind4-sa-15": {
       "topic": "Time, Speed & Distance",
-      "prompt": "Over a course of 1000 metres, runner A runs at a steady 75 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 500 metres at 60 m/min, then immediately speeds up to 90 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
-      "answerText": "5",
-      "explanation": "Split B's race at the marked point, because the speed changes there. A takes 1000/75 = 40/3 minutes. B takes 500/60 = 25/3 minutes before the mark and 500/90 = 50/9 minutes after it, and the start is 5 seconds = 1/12 minutes, so B's total is 170/9 minutes. The difference is -50/9 minutes, which is 5 seconds. Treating B's two speeds as a single average speed is the usual error, and it gives a different answer: the two halves are not run for equal times.",
-      "shortcut": "Split the journey at the point where the speed changes, then compare totals.",
-      "trap": "Averaging the two speeds is wrong unless the two legs take equal time, and here they do not.",
+      "prompt": "Over a course of 480 metres, runner A runs at a steady 60 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 240 metres at 40 m/min, then immediately speeds up to 80 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
+      "answerText": "65",
+      "explanation": "Split B's race at the marked point, because the speed changes there, and keep every time in one unit until the last step. A takes 480/60 = 8 minutes. B takes 240/40 = 6 minutes before the mark and 240/80 = 3 minutes after it. The head start is in seconds, so convert it before adding: 5 seconds = 1/12 minutes. B's total is therefore 109/12 minutes. The gap is 13/12 minutes in favour of A, and 13/12 x 60 = 65 seconds. Two errors are being tested: adding the head start as 5 whole minutes, and reporting the gap in minutes when the question asks for seconds. Averaging B's two speeds would be a third, because the two legs are not run for equal times.",
+      "shortcut": "Convert the head start to minutes first, then compare totals, then convert the gap to seconds.",
+      "trap": "Reporting the gap in minutes (13/12) instead of seconds (65).",
       "id": "ind4-sa-15",
       "qtype": "sa",
       "difficulty": "hard",
@@ -88869,7 +88869,7 @@ window.ORBIT_CONFIG = {
         "failed to achieve the purposes their founders intended."
       ],
       "answer": 2,
-      "explanation": "The passage's own formulation is that the library 'was intended, from the beginning, to be used by people who were not in the room when it was debated'. That is option B. A is the hypocrisy reading the author considers and moves past. C is contradicted: the author says turning to another purpose 'is not a failure of the design'. D is a concession, not the claim.",
+      "explanation": "The passage's own formulation is that the library 'was intended, from the beginning, to be used by people who were not in the room when it was debated'. That is option B. “Were founded for reasons their founders did not ...” is the hypocrisy reading the author considers and moves past. “Failed to achieve the purposes their founders ...” is contradicted: the author says turning to another purpose 'is not a failure of the design'. “Were primarily instruments of social control” is a concession, not the claim.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -88891,7 +88891,7 @@ window.ORBIT_CONFIG = {
         "partly justified but an inadequate explanation."
       ],
       "answer": 3,
-      "explanation": "The author concedes 'there is something in that' and that the speeches are 'heavy with the improvement of other people', then says hypocrisy is 'a poor explanation of an institution that outlived its founders' intentions'. That is partial acceptance with a rejection of its explanatory power. A and C overstate in opposite directions. D is the author's conclusion about measurement, not about the charge itself.",
+      "explanation": "The author concedes 'there is something in that' and that the speeches are 'heavy with the improvement of other people', then says hypocrisy is 'a poor explanation of an institution that outlived its founders' intentions'. That is partial acceptance with a rejection of its explanatory power. A and C overstate in opposite directions. “Irrelevant to the question of the libraries' value” is the author's conclusion about measurement, not about the charge itself.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -88913,7 +88913,7 @@ window.ORBIT_CONFIG = {
         "prove that the founders' practical motives were insincere."
       ],
       "answer": 0,
-      "explanation": "The records are introduced as evidence that the library served 'exactly the readers the founders had in mind and did not know', which supports the claim that the design anticipated absent users. A misreads the point: the author does not deny the motives were practical. C and D are not claimed.",
+      "explanation": "The records are introduced as evidence that the library served 'exactly the readers the founders had in mind and did not know', which supports the claim that the design anticipated absent users. “Prove that the founders' practical motives were ...” misreads the point: the author does not deny the motives were practical. C and “argue that reading was more widespread than is ...” are not claimed.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -88935,7 +88935,7 @@ window.ORBIT_CONFIG = {
         "Some libraries were used to exclude as well as to include."
       ],
       "answer": 1,
-      "explanation": "The final paragraph calls judging institutions by their funders' intentions 'a category error'. B, C and D are all positions the author states or grants: B is the main argument, C is conceded in the third paragraph, and D is recommended in the last sentence.",
+      "explanation": "The final paragraph calls judging institutions by their funders' intentions 'a category error'. B, C and “Counting users is a legitimate way to assess a ...” are all positions the author states or grants: “Institutions are often turned to purposes their ...” is the main argument, “Some libraries were used to exclude as well as to ...” is conceded in the third paragraph, and “Counting users is a legitimate way to assess a ...” is recommended in the last sentence.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -88957,7 +88957,7 @@ window.ORBIT_CONFIG = {
         "indifference"
       ],
       "answer": 2,
-      "explanation": "The author credits the founders with buying a good they could not consume, which is respect, while also noting that they vetted the catalogues and spoke of improving others, which qualifies it. A and B ignore one half. D is wrong: the author's argument depends on taking their motives seriously.",
+      "explanation": "The author credits the founders with buying a good they could not consume, which is respect, while also noting that they vetted the catalogues and spoke of improving others, which qualifies it. A and B ignore one half. “Indifference” is wrong: the author's argument depends on taking their motives seriously.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -89001,7 +89001,7 @@ window.ORBIT_CONFIG = {
         "show that expertise has no value."
       ],
       "answer": 0,
-      "explanation": "The passage repeatedly narrows the claim: the studies show 'something narrower and more useful' and 'a particular way of asking experts for answers produces answers worth very little'. A is a stronger charge than the author makes. B is the inference the author says is wrong. D is never mentioned.",
+      "explanation": "The passage repeatedly narrows the claim: the studies show 'something narrower and more useful' and 'a particular way of asking experts for answers produces answers worth very little'. “Are methodologically fraudulent” is a stronger charge than the author makes. “Show that expertise has no value” is the inference the author says is wrong. “Have been replicated too few times to be trusted” is never mentioned.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -89023,7 +89023,7 @@ window.ORBIT_CONFIG = {
         "long-range predictions are impossible in medicine."
       ],
       "answer": 1,
-      "explanation": "The doctor 'is good because she knows which test to order and what the result would rule out', and the point is that removing the test discards most of what her expertise is. That is option B. A and D are not claimed. C inverts the example, which is about the test being part of the expertise.",
+      "explanation": "The doctor 'is good because she knows which test to order and what the result would rule out', and the point is that removing the test discards most of what her expertise is. That is option B. A and “long-range predictions are impossible in medicine” are not claimed. “Medical tests are more reliable than clinical ...” inverts the example, which is about the test being part of the expertise.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -89045,7 +89045,7 @@ window.ORBIT_CONFIG = {
         "measure accuracy more precisely than confidence."
       ],
       "answer": 2,
-      "explanation": "The passage states that the rule 'rewards confidence and punishes hedging' and so 'selects for the forecasters who are willing to commit', while willingness to commit is negatively correlated with calibration. A is the reverse. C and D are not claimed.",
+      "explanation": "The passage states that the rule 'rewards confidence and punishes hedging' and so 'selects for the forecasters who are willing to commit', while willingness to commit is negatively correlated with calibration. “Reward forecasters who hedge their answers” is the reverse. C and “favour experts over non-experts” are not claimed.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -89067,7 +89067,7 @@ window.ORBIT_CONFIG = {
         "distrusting experts is a stance rather than a conclusion drawn from the studies."
       ],
       "answer": 3,
-      "explanation": "The author separates a general attitude of distrust from the specific, limited result the studies actually establish. B states that separation. A is too strong: the author shares some suspicion. C is not claimed - the studies stand. D is not the author's recommendation.",
+      "explanation": "The author separates a general attitude of distrust from the specific, limited result the studies actually establish. “Distrusting experts is a stance rather than a ...” states that separation. “All suspicion of experts is irrational” is too strong: the author shares some suspicion. “The studies have been properly refuted” is not claimed - the studies stand. “Experts should be trusted more than they are” is not the author's recommendation.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -89089,7 +89089,7 @@ window.ORBIT_CONFIG = {
         "withdraw the earlier criticism of the studies."
       ],
       "answer": 0,
-      "explanation": "The concession appears immediately before 'None of this rescues the confident expert, and it should not', so its function is to mark the limit of the author's defence. A is wrong: the author's criticism is of the reception, not of the studies' findings, which he accepts. C is a different point made earlier. D is a conclusion the author explicitly does not draw.",
+      "explanation": "The concession appears immediately before 'None of this rescues the confident expert, and it should not', so its function is to mark the limit of the author's defence. “Withdraw the earlier criticism of the studies” is wrong: the author's criticism is of the reception, not of the studies' findings, which he accepts. “Suggest the studies measured the wrong forecasters” is a different point made earlier. “Support the view that experts should not be ...” is a conclusion the author explicitly does not draw.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -89111,7 +89111,7 @@ window.ORBIT_CONFIG = {
         "The studies are wrong and should be disregarded."
       ],
       "answer": 1,
-      "explanation": "The author accepts that the studies show something real and useful, and insists only that it is narrower than the popular reading. That is option C. A contradicts 'the effect is large' and 'the studies are right'. B is a stronger claim than the passage makes. D is the practice the passage is criticising.",
+      "explanation": "The author accepts that the studies show something real and useful, and insists only that it is narrower than the popular reading. That is option C. “The studies are wrong and should be disregarded” contradicts 'the effect is large' and 'the studies are right'. “Forecasting is impossible beyond short horizons” is a stronger claim than the passage makes. “Expertise should be measured by outcomes alone” is the practice the passage is criticising.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -89271,19 +89271,19 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) The list of candidates (b) were published (c) on the noticeboard (d) on Monday morning",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) A list of the candidates\n(b) were published on the noticeboard\n(c) on Monday morning, and the shortlist\n(d) was issued the same day.\n(e) No error.",
       "options": [
-        "(a) The list of candidates",
-        "(b) were published",
-        "(c) on the noticeboard",
-        "(d) on Monday morning. (e) No error"
+        "(c)",
+        "(a)",
+        "(e) No error",
+        "(b)"
       ],
       "answer": 1,
-      "explanation": "The subject is 'the list', which is singular, and 'of candidates' is a prepositional phrase modifying it. The verb must be 'was published'. Part (b) carries the error. This is the same proximity trap as 'the number of': the plural noun nearest the verb is not the subject.",
+      "explanation": "'A list' is the subject and it is singular; 'of the candidates' is a prepositional phrase modifying it. The verb must be 'was published', so part (a) is the error. The singular 'w' in (d) is correct; only the first clause is wrong.",
       "tags": [
         "Error Correction"
       ],
-      "shortcut": "Delete the prepositional phrase and read the sentence without it.",
+      "shortcut": "Delete the prepositional phrase and read the subject against its verb.",
       "trap": "The plural 'candidates' sits immediately before the verb.",
       "section": "VARC"
     },
@@ -89292,20 +89292,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) Either the supervisor or the technicians (b) is responsible (c) for the calibration records (d) at the end of each shift",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Either the supervisor or the technicians\n(b) are responsible for the records\n(c) at the end of each shift,\n(d) according to the new protocol.\n(e) No error.",
       "options": [
-        "(d) at the end of each shift. (e) No error",
-        "(a) Either the supervisor or the technicians",
-        "(b) is responsible",
-        "(c) for the calibration records"
+        "(b)",
+        "(c)",
+        "(e) No error",
+        "(a)"
       ],
       "answer": 2,
-      "explanation": "With 'either ... or', the verb agrees with the nearer subject, which is the plural 'technicians'. So 'are responsible' is required and part (b) is the error. The construction is the mirror of 'neither ... nor' but the rule is identical.",
+      "explanation": "This sentence contains no error. With 'either ... or', the verb agrees with the nearer subject, which is the plural 'technicians', so 'are responsible' is correct. A candidate who instinctively agrees with the first, singular subject will mark (b) and be wrong. The remaining parts are sound.",
       "tags": [
         "Error Correction"
       ],
       "shortcut": "Either/or takes the verb form of the subject nearest the verb.",
-      "trap": "Agreeing with the first, singular subject feels tidier.",
+      "trap": "Agreeing with the first subject feels tidier and is the common error.",
       "section": "VARC"
     },
     "ind4-varc-22": {
@@ -89313,20 +89313,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) Written in haste at the end of a long session (b) the errors were obvious (c) to the editor (d) within a few minutes",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Written in haste at the end of a long session,\n(b) the letter contained several errors\n(c) that were obvious to the editor,\n(d) who returned it within the hour.\n(e) No error.",
       "options": [
-        "(c) to the editor",
-        "(d) within a few minutes. (e) No error",
-        "(a) Written in haste at the end of a long session,",
-        "(b) the errors were obvious"
+        "(a)",
+        "(b)",
+        "(c)",
+        "(e) No error"
       ],
       "answer": 3,
-      "explanation": "The opening participial phrase describes whoever wrote in haste, so the subject of the main clause must be that person. As written, 'the errors' were written in haste, which is nonsense. Part (b) is where the dangling modifier lands.",
+      "explanation": "This sentence contains no error. The opening participial phrase describes whoever wrote in haste, and the subject of the main clause is 'the letter', which was indeed written - the modifier is attached correctly. 'That were obvious' agrees with the plural 'errors'. A reader who has been taught to hunt for dangling modifiers will mark (b) and be wrong.",
       "tags": [
         "Error Correction"
       ],
-      "shortcut": "Ask who performed the opening phrase; that noun must be the main subject.",
-      "trap": "The sentence reads fluently, so the fault does not announce itself.",
+      "shortcut": "Check that the opening phrase's doer is the main subject before condemning it.",
+      "trap": "(b) looks like a dangling modifier and is the first thing a trained eye suspects.",
       "section": "VARC"
     },
     "ind4-varc-23": {
@@ -89334,20 +89334,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) A number of objections (b) was raised (c) at the consultation (d) by local residents",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) A number of objections\n(b) was raised at the consultation\n(c) by local residents,\n(d) and two were upheld.\n(e) No error.",
       "options": [
-        "(b) was raised",
-        "(c) at the consultation",
-        "(d) by local residents. (e) No error",
-        "(a) A number of objections"
+        "(b)",
+        "(e) No error",
+        "(a)",
+        "(c)"
       ],
       "answer": 0,
-      "explanation": "'A number of' takes a plural verb, because the subject is the objections rather than the number. So 'were raised' is required and part (b) is the error. Contrast 'the number of objections was small', where the subject is the number itself.",
+      "explanation": "'A number of' takes a plural verb, because the subject is the objections rather than the number. So 'were raised' is required and part (b) is the error. Contrast 'the number of objections was small', where the subject is the number itself and the singular is right.",
       "tags": [
         "Error Correction"
       ],
       "shortcut": "'A number of' is plural; 'the number of' is singular.",
-      "trap": "The two constructions differ only in the article.",
+      "trap": "The two constructions differ only in the article, and both occur in this paper.",
       "section": "VARC"
     },
     "ind4-varc-24": {
@@ -89355,19 +89355,19 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) Neither of the two proposals (b) address (c) the concerns raised (d) by the residents",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Neither of the two proposals\n(b) address the concerns\n(c) raised by the residents,\n(d) though both were reconsidered.\n(e) No error.",
       "options": [
-        "(a) Neither of the two proposals",
-        "(b) address",
-        "(c) the concerns raised",
-        "(d) by the residents. (e) No error"
+        "(c)",
+        "(b)",
+        "(e) No error",
+        "(a)"
       ],
       "answer": 1,
-      "explanation": "'Neither of' is singular and takes a singular verb, so 'addresses' is required. Part (b) carries the error. The plural noun after 'of' is again what misleads, and the agreement rule follows the head word, not the object of the preposition.",
+      "explanation": "'Neither of' is singular and takes a singular verb, so 'addresses' is required. Part (b) carries the error. The plural noun after 'of' is again what misleads: agreement follows the head word, not the object of the preposition. (d)'s plural 'both' is correct because it refers to the two proposals, not to 'neither'.",
       "tags": [
         "Error Correction"
       ],
-      "shortcut": "'Neither of', 'either of' and 'each of' are singular.",
+      "shortcut": "'Neither of', 'either of' and 'each of' are all singular.",
       "trap": "The plural 'proposals' sits between the subject and the verb.",
       "section": "VARC"
     },
@@ -89384,7 +89384,7 @@ window.ORBIT_CONFIG = {
         "Teachers are therefore paid less than they should be."
       ],
       "answer": 2,
-      "explanation": "The sentence after the blank explains that surviving topics are the ones nobody objects to, which is the mechanism behind a claim about the result. The blank must state that result. B, C and D are unrelated to the explanation that follows.",
+      "explanation": "The sentence after the blank explains that surviving topics are the ones nobody objects to, which is the mechanism behind a claim about the result. The blank must state that result. B, C and “Parents are usually excluded from the process” are unrelated to the explanation that follows.",
       "tags": [
         "Paragraph Completion"
       ],
@@ -89405,7 +89405,7 @@ window.ORBIT_CONFIG = {
         "That assumption is now known to be backwards for large firms."
       ],
       "answer": 3,
-      "explanation": "The sentence after the blank describes the curve turning upward beyond a certain size, which contradicts steady decline. The blank must mark that contrast. B, C and D do not connect to a claim about the shape of the cost curve.",
+      "explanation": "The sentence after the blank describes the curve turning upward beyond a certain size, which contradicts steady decline. The blank must mark that contrast. B, C and “Small firms are more innovative than large ones” do not connect to a claim about the shape of the cost curve.",
       "tags": [
         "Paragraph Completion"
       ],
@@ -89426,7 +89426,7 @@ window.ORBIT_CONFIG = {
         "Object labels have become shorter since the 1970s."
       ],
       "answer": 0,
-      "explanation": "The sentence after the blank gives a concrete instance of curators' and visitors' questions diverging, so the blank must announce that this divergence is visible in the labels. B is a staffing recommendation the paragraph does not support. C and D are not what the follow-on illustrates.",
+      "explanation": "The sentence after the blank gives a concrete instance of curators' and visitors' questions diverging, so the blank must announce that this divergence is visible in the labels. “Museums should therefore employ fewer curators” is a staffing recommendation the paragraph does not support. C and “Object labels have become shorter since the 1970s” are not what the follow-on illustrates.",
       "tags": [
         "Paragraph Completion"
       ],
@@ -89447,7 +89447,7 @@ window.ORBIT_CONFIG = {
         "Publishers prefer writers with unusual biographies."
       ],
       "answer": 1,
-      "explanation": "The follow-on gives two cases in which experience and convincing writing come apart, which shows the rule does not predict anything. The blank must therefore say the rule is uninformative. A endorses the rule, which the evidence then contradicts. C and D are not claimed.",
+      "explanation": "The follow-on gives two cases in which experience and convincing writing come apart, which shows the rule does not predict anything. The blank must therefore say the rule is uninformative. “It is nevertheless the most useful rule for ...” endorses the rule, which the evidence then contradicts. C and “Publishers prefer writers with unusual biographies” are not claimed.",
       "tags": [
         "Paragraph Completion"
       ],
@@ -89468,7 +89468,7 @@ window.ORBIT_CONFIG = {
         "enlarged ... revised"
       ],
       "answer": 2,
-      "explanation": "The clause after the colon separates what the edition did - correcting errors - from what it did not do, which was grow. So the first blank is revised and the second enlarged. A reverses the order. C is the same pair the wrong way round. D's 'abridged' means shortened, which is not the same as unchanged in length.",
+      "explanation": "The clause after the colon separates what the edition did - correcting errors - from what it did not do, which was grow. So the first blank is revised and the second enlarged. “Expanded ... corrected” reverses the order. “Enlarged ... revised” is the same pair the wrong way round. D's 'abridged' means shortened, which is not the same as unchanged in length.",
       "tags": [
         "Sentence Completion"
       ],
@@ -89489,7 +89489,7 @@ window.ORBIT_CONFIG = {
         "modest ... conciliatory"
       ],
       "answer": 3,
-      "explanation": "'Far from being X' means the second half proves the opposite of X. Opposition claiming credit indicates a conciliatory package, so the blank it is set against is modest. A pairs radical with modest but then calls the reforms modest in the second blank too, collapsing the contrast. C and D do not produce the relation the sentence needs.",
+      "explanation": "'Far from being X' means the second half proves the opposite of X. Opposition claiming credit indicates a conciliatory package, so the blank it is set against is modest. “Radical ... modest” pairs radical with modest but then calls the reforms modest in the second blank too, collapsing the contrast. C and “hasty ... deliberate” do not produce the relation the sentence needs.",
       "tags": [
         "Sentence Completion"
       ],
@@ -89510,7 +89510,7 @@ window.ORBIT_CONFIG = {
         "careful ... accurate"
       ],
       "answer": 0,
-      "explanation": "The clause after the colon gives coverage of every district, which is what makes a sample representative, and eleven households per district, which is what makes it small. So the first blank is representative and the second large. B swaps them. C and D do not follow from the explanation.",
+      "explanation": "The clause after the colon gives coverage of every district, which is what makes a sample representative, and eleven households per district, which is what makes it small. So the first blank is representative and the second large. “Large ... representative” swaps them. C and “careful ... accurate” do not follow from the explanation.",
       "tags": [
         "Sentence Completion"
       ],
@@ -89531,7 +89531,7 @@ window.ORBIT_CONFIG = {
         "vivid ... accurate"
       ],
       "answer": 1,
-      "explanation": "'Rather than' demands opposites, and the colon defines them: recording what happened is report, and telling the reader what to feel is interpretation. So reported comes first. C is not a pair of opposites, so it cannot fill the frame. D is a pair of opposites but neither matches the definition given.",
+      "explanation": "'Rather than' demands opposites, and the colon defines them: recording what happened is report, and telling the reader what to feel is interpretation. So reported comes first. “Vivid ... accurate” is not a pair of opposites, so it cannot fill the frame. “Candid ... guarded” is a pair of opposites but neither matches the definition given.",
       "tags": [
         "Sentence Completion"
       ],
@@ -89552,7 +89552,7 @@ window.ORBIT_CONFIG = {
         "vast ... flawless"
       ],
       "answer": 2,
-      "explanation": "The colon maps the blanks onto the two clauses: spanning a kilometre is vast in ambition, and finishing late and over budget is flawed in execution. A reverses the first blank. C gets the ambition right and then contradicts the delay. D's 'narrow' contradicts the kilometre span.",
+      "explanation": "The colon maps the blanks onto the two clauses: spanning a kilometre is vast in ambition, and finishing late and over budget is flawed in execution. “Modest ... flawless” reverses the first blank. “Vast ... flawless” gets the ambition right and then contradicts the delay. D's 'narrow' contradicts the kilometre span.",
       "tags": [
         "Sentence Completion"
       ],
@@ -89573,7 +89573,7 @@ window.ORBIT_CONFIG = {
         "methodological ... substantive"
       ],
       "answer": 3,
-      "explanation": "'Rather than' demands opposites, and the clause after the colon rules out a denial of the finding while asserting a problem with the method. That makes the objection methodological rather than substantive. B reverses it. C and D are not opposites of the kind the sentence defines.",
+      "explanation": "'Rather than' demands opposites, and the clause after the colon rules out a denial of the finding while asserting a problem with the method. That makes the objection methodological rather than substantive. “Substantive ... methodological” reverses it. C and “minor ... serious” are not opposites of the kind the sentence defines.",
       "tags": [
         "Sentence Completion"
       ],
@@ -89595,7 +89595,7 @@ window.ORBIT_CONFIG = {
         "the traffic figures are fabricated."
       ],
       "answer": 0,
-      "explanation": "Hayes's final substantive turn states the objection precisely: 'only one side of the ledger has been modelled'. A is stronger than her position - she questions the method, and the applicant concedes the modelling is optimistic. C is never raised. D is the officer's point, not hers.",
+      "explanation": "Hayes's final substantive turn states the objection precisely: 'only one side of the ledger has been modelled'. “The traffic figures are fabricated” is stronger than her position - she questions the method, and the applicant concedes the modelling is optimistic. “The store is too large for the site” is never raised. “The applicant has missed the determination deadline” is the officer's point, not hers.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -89617,7 +89617,7 @@ window.ORBIT_CONFIG = {
         "accepts that the count was taken in the school holidays."
       ],
       "answer": 1,
-      "explanation": "He concedes 'the modelling of the junction is optimistic' and then offers the reduction in centre-bound trips. That is a concession followed by an offset. A and C do not happen. D is exactly what he denies in his first sentence.",
+      "explanation": "He concedes 'the modelling of the junction is optimistic' and then offers the reduction in centre-bound trips. That is a concession followed by an offset. A and “agrees that the store should be smaller” do not happen. “Accepts that the count was taken in the school ...” is exactly what he denies in his first sentence.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -89639,7 +89639,7 @@ window.ORBIT_CONFIG = {
         "agree with Councillor Hayes's reasoning."
       ],
       "answer": 2,
-      "explanation": "The officer reports the application's contents, then notes that the extra modelling would add six weeks against a thirteen-week limit. That is a procedural fact, offered without a view on the merits. A and C would commit the officer to a side. D is Hayes's concern, not the officer's.",
+      "explanation": "The officer reports the application's contents, then notes that the extra modelling would add six weeks against a thirteen-week limit. That is a procedural fact, offered without a view on the merits. A and “agree with Councillor Hayes's reasoning” would commit the officer to a side. “Correct the applicant's traffic figures” is Hayes's concern, not the officer's.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -89661,7 +89661,7 @@ window.ORBIT_CONFIG = {
         "Similar stores elsewhere have reduced town-centre footfall by more than a third."
       ],
       "answer": 3,
-      "explanation": "Hayes wants to weigh a certain cost against an uncertain benefit. Evidence that the claimed benefit does not materialise - and that the cost to the centre is larger - supports treating only the cost as established. B is irrelevant to traffic. C is the applicant's claim and concedes nothing to her. D helps the officer's procedural route, not her substantive point.",
+      "explanation": "Hayes wants to weigh a certain cost against an uncertain benefit. Evidence that the claimed benefit does not materialise - and that the cost to the centre is larger - supports treating only the cost as established. “The applicant has completed other developments on ...” is irrelevant to traffic. “The traffic count was taken over six weeks in term ...” is the applicant's claim and concedes nothing to her. D helps the officer's procedural route, not her substantive point.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -89683,7 +89683,7 @@ window.ORBIT_CONFIG = {
         "concede that her objection is minor."
       ],
       "answer": 0,
-      "explanation": "The phrase precedes a request for the basis of the figures, and it exists to separate a demand for evidence from an attempt to delay. That is option B. A understates it - she presses the point through the meeting. C is the opposite of what she does. D would be an accusation, and she makes none.",
+      "explanation": "The phrase precedes a request for the basis of the figures, and it exists to separate a demand for evidence from an attempt to delay. That is option B. A understates it - she presses the point through the meeting. “Withdraw the request for the traffic data” is the opposite of what she does. “Suggest the officer has misled the meeting” would be an accusation, and she makes none.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -89705,7 +89705,7 @@ window.ORBIT_CONFIG = {
         "whether traffic counts are ever reliable."
       ],
       "answer": 1,
-      "explanation": "Neither party argues the store should not be built as such; the argument is about whether the reduction in trips must be modelled before the trade can be weighed. That is a dispute about the standard of evidence. C is settled by the officer's reference to the determination period. D is far broader than either speaker claims.",
+      "explanation": "Neither party argues the store should not be built as such; the argument is about whether the reduction in trips must be modelled before the trade can be weighed. That is a dispute about the standard of evidence. “Who is entitled to decide the application” is settled by the officer's reference to the determination period. “Whether traffic counts are ever reliable” is far broader than either speaker claims.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -89865,11 +89865,11 @@ window.ORBIT_CONFIG = {
     },
     "ind5-sa-06": {
       "topic": "Matrices & Determinants",
-      "prompt": "Let A be a 2x2 matrix with trace 8, and let B and C be 2x2 matrices such that BC = 4I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/2 + tr(A(BC)^2)/2^2 + tr(A(BC)^3)/2^3 + ...",
-      "answerText": "16",
-      "explanation": "Evaluate the product before worrying about the series. Since BC = 4I, every power (BC)^k is (4)^k I, so tr(A(BC)^k) = (4)^k tr(A) = (4)^k x 8. The series is therefore geometric with first term 8 and common ratio 4/2 = 1/2. Its sum is 8 / (1 - 1/2) = 16. The only thing that could make this question long is expanding matrices, and the point is that you never have to.",
-      "shortcut": "BC being a scalar multiple of I turns every power into a scalar, so the series collapses to geometric.",
-      "trap": "Forgetting to divide the scalar m by the denominator that was already in the series.",
+      "prompt": "Let A be a 2x2 matrix with trace 24, and let B and C be 2x2 matrices such that BC = 6I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/12 + tr(A(BC)^2)/12^2 + tr(A(BC)^3)/12^3 + ...",
+      "answerText": "48",
+      "explanation": "Evaluate the product before worrying about the series. Since BC = 6I, every power (BC)^k is 6^k I, so tr(A(BC)^k) = 6^k x tr(A) = 6^k x 24. Each term therefore multiplies the one before by 6/12, and NOT by 1/12: the power of 6 grows with k while the printed divisor is fixed. That ratio is 1/2, so the series is geometric with first term 24 and ratio 1/2. Its sum is 24 / (1 - 1/2) = 24 x 2/1 = 48. Reading the printed denominator 12 as the ratio would give 24 / (1 - 1/12), which is a different and wrong answer; expanding the matrices would take an hour and is not needed.",
+      "shortcut": "BC being a scalar multiple of I turns every power into a scalar; the ratio is m divided by the printed divisor.",
+      "trap": "Using 1/12 as the ratio instead of 6/12 = 1/2, which overstates the sum badly.",
       "id": "ind5-sa-06",
       "qtype": "sa",
       "difficulty": "hard",
@@ -89895,11 +89895,11 @@ window.ORBIT_CONFIG = {
     },
     "ind5-sa-08": {
       "topic": "Time, Speed & Distance",
-      "prompt": "Over a course of 1000 metres, runner A runs at a steady 90 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 500 metres at 75 m/min, then immediately speeds up to 105 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
-      "answerText": "5",
-      "explanation": "Split B's race at the marked point, because the speed changes there. A takes 1000/90 = 100/9 minutes. B takes 500/75 = 20/3 minutes before the mark and 500/105 = 100/21 minutes after it, and the start is 5 seconds = 1/12 minutes, so B's total is 115/7 minutes. The difference is -335/63 minutes, which is 5 seconds. Treating B's two speeds as a single average speed is the usual error, and it gives a different answer: the two halves are not run for equal times.",
-      "shortcut": "Split the journey at the point where the speed changes, then compare totals.",
-      "trap": "Averaging the two speeds is wrong unless the two legs take equal time, and here they do not.",
+      "prompt": "Over a course of 480 metres, runner A runs at a steady 60 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 240 metres at 50 m/min, then immediately speeds up to 80 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
+      "answerText": "7",
+      "explanation": "Split B's race at the marked point, because the speed changes there, and keep every time in one unit until the last step. A takes 480/60 = 8 minutes. B takes 240/50 = 24/5 minutes before the mark and 240/80 = 3 minutes after it. The head start is in seconds, so convert it before adding: 5 seconds = 1/12 minutes. B's total is therefore 473/60 minutes. The gap is 7/60 minutes in favour of B, and 7/60 x 60 = 7 seconds. Two errors are being tested: adding the head start as 5 whole minutes, and reporting the gap in minutes when the question asks for seconds. Averaging B's two speeds would be a third, because the two legs are not run for equal times.",
+      "shortcut": "Convert the head start to minutes first, then compare totals, then convert the gap to seconds.",
+      "trap": "Reporting the gap in minutes (7/60) instead of seconds (7).",
       "id": "ind5-sa-08",
       "qtype": "sa",
       "difficulty": "hard",
@@ -89970,11 +89970,11 @@ window.ORBIT_CONFIG = {
     },
     "ind5-sa-13": {
       "topic": "Matrices & Determinants",
-      "prompt": "Let A be a 2x2 matrix with trace 10, and let B and C be 2x2 matrices such that BC = 5I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/2 + tr(A(BC)^2)/2^2 + tr(A(BC)^3)/2^3 + ...",
-      "answerText": "20",
-      "explanation": "Evaluate the product before worrying about the series. Since BC = 5I, every power (BC)^k is (5)^k I, so tr(A(BC)^k) = (5)^k tr(A) = (5)^k x 10. The series is therefore geometric with first term 10 and common ratio 5/2 = 1/2. Its sum is 10 / (1 - 1/2) = 20. The only thing that could make this question long is expanding matrices, and the point is that you never have to.",
-      "shortcut": "BC being a scalar multiple of I turns every power into a scalar, so the series collapses to geometric.",
-      "trap": "Forgetting to divide the scalar m by the denominator that was already in the series.",
+      "prompt": "Let A be a 2x2 matrix with trace 60, and let B and C be 2x2 matrices such that BC = 2I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/6 + tr(A(BC)^2)/6^2 + tr(A(BC)^3)/6^3 + ...",
+      "answerText": "90",
+      "explanation": "Evaluate the product before worrying about the series. Since BC = 2I, every power (BC)^k is 2^k I, so tr(A(BC)^k) = 2^k x tr(A) = 2^k x 60. Each term therefore multiplies the one before by 2/6, and NOT by 1/6: the power of 2 grows with k while the printed divisor is fixed. That ratio is 1/3, so the series is geometric with first term 60 and ratio 1/3. Its sum is 60 / (1 - 1/3) = 60 x 3/2 = 90. Reading the printed denominator 6 as the ratio would give 60 / (1 - 1/6), which is a different and wrong answer; expanding the matrices would take an hour and is not needed.",
+      "shortcut": "BC being a scalar multiple of I turns every power into a scalar; the ratio is m divided by the printed divisor.",
+      "trap": "Using 1/6 as the ratio instead of 2/6 = 1/3, which overstates the sum badly.",
       "id": "ind5-sa-13",
       "qtype": "sa",
       "difficulty": "hard",
@@ -90000,11 +90000,11 @@ window.ORBIT_CONFIG = {
     },
     "ind5-sa-15": {
       "topic": "Time, Speed & Distance",
-      "prompt": "Over a course of 600 metres, runner A runs at a steady 45 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 300 metres at 30 m/min, then immediately speeds up to 60 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
-      "answerText": "6",
-      "explanation": "Split B's race at the marked point, because the speed changes there. A takes 600/45 = 40/3 minutes. B takes 300/30 = 10 minutes before the mark and 300/60 = 5 minutes after it, and the start is 5 seconds = 1/12 minutes, so B's total is 20 minutes. The difference is -20/3 minutes, which is 6 seconds. Treating B's two speeds as a single average speed is the usual error, and it gives a different answer: the two halves are not run for equal times.",
-      "shortcut": "Split the journey at the point where the speed changes, then compare totals.",
-      "trap": "Averaging the two speeds is wrong unless the two legs take equal time, and here they do not.",
+      "prompt": "Over a course of 720 metres, runner A runs at a steady 60 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 360 metres at 40 m/min, then immediately speeds up to 80 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
+      "answerText": "95",
+      "explanation": "Split B's race at the marked point, because the speed changes there, and keep every time in one unit until the last step. A takes 720/60 = 12 minutes. B takes 360/40 = 9 minutes before the mark and 360/80 = 9/2 minutes after it. The head start is in seconds, so convert it before adding: 5 seconds = 1/12 minutes. B's total is therefore 163/12 minutes. The gap is 19/12 minutes in favour of A, and 19/12 x 60 = 95 seconds. Two errors are being tested: adding the head start as 5 whole minutes, and reporting the gap in minutes when the question asks for seconds. Averaging B's two speeds would be a third, because the two legs are not run for equal times.",
+      "shortcut": "Convert the head start to minutes first, then compare totals, then convert the gap to seconds.",
+      "trap": "Reporting the gap in minutes (19/12) instead of seconds (95).",
       "id": "ind5-sa-15",
       "qtype": "sa",
       "difficulty": "hard",
@@ -90662,7 +90662,7 @@ window.ORBIT_CONFIG = {
         "record the route of the surveyor rather than the shape of the coast."
       ],
       "answer": 3,
-      "explanation": "The passage's own formulation is that what survives 'is not a picture of the coast but a record of the route somebody took along it'. That is option A. B distorts 'could not see it from above', which is about the absence of aerial view. C and D are not claimed; the author says the errors are informative, not that the maps are accurate.",
+      "explanation": "The passage's own formulation is that what survives 'is not a picture of the coast but a record of the route somebody took along it'. That is option A. B distorts 'could not see it from above', which is about the absence of aerial view. C and “were produced without any instruments at all” are not claimed; the author says the errors are informative, not that the maps are accurate.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -90684,7 +90684,7 @@ window.ORBIT_CONFIG = {
         "is caused by faulty instruments."
       ],
       "answer": 0,
-      "explanation": "The passage says the two quantities differ 'wherever the coast bends' and 'the discrepancy grows with every headland'. That is option B. A is explicitly rejected later, where the author says the history is not a history of instruments. C contradicts 'grows with every headland'. D is never mentioned.",
+      "explanation": "The passage says the two quantities differ 'wherever the coast bends' and 'the discrepancy grows with every headland'. That is option B. “Is caused by faulty instruments” is explicitly rejected later, where the author says the history is not a history of instruments. “Is constant along any one coastline” contradicts 'grows with every headland'. “Was eliminated by the invention of the theodolite” is never mentioned.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -90728,7 +90728,7 @@ window.ORBIT_CONFIG = {
         "prevents the maps from being used at all."
       ],
       "answer": 2,
-      "explanation": "The passage says this reading 'turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source'. Option B restates that. A is close but incomplete: the author's objection is to what the misreading does to the document, not only to the estimate of knowledge. C is too strong. D names a factor from paragraph two but not the stated reason.",
+      "explanation": "The passage says this reading 'turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source'. “Converts a record of priorities into a charge of ...” restates that. “Underestimates how much early map-makers knew” is close but incomplete: the author's objection is to what the misreading does to the document, not only to the estimate of knowledge. “Prevents the maps from being used at all” is too strong. “Ignores the role of the paying patron” names a factor from paragraph two but not the stated reason.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -90750,7 +90750,7 @@ window.ORBIT_CONFIG = {
         "comparisons are meaningful only between maps answering the same question."
       ],
       "answer": 3,
-      "explanation": "The paragraph says an old map can be compared with a modern one only after you know what each was for, and that the chart becomes legible beside another harbour chart 'because now the questions match'. Option B states the condition. A is stronger than the passage: comparison is possible, just conditional. C and D are not claimed.",
+      "explanation": "The paragraph says an old map can be compared with a modern one only after you know what each was for, and that the chart becomes legible beside another harbour chart 'because now the questions match'. “Comparisons are meaningful only between maps ...” states the condition. “Old maps should not be compared with modern ones” is stronger than the passage: comparison is possible, just conditional. C and “harbour charts are the most reliable early maps” are not claimed.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -90772,7 +90772,7 @@ window.ORBIT_CONFIG = {
         "Early map-makers made errors mainly from carelessness."
       ],
       "answer": 0,
-      "explanation": "The passage says the choice of what to omit 'is made by whoever is paying', so omissions record the purpose. Option A follows. B is contradicted: such a map 'would be useless at the scale of the page'. C is contradicted by the argument that relevance governs. D is the misreading the passage attacks.",
+      "explanation": "The passage says the choice of what to omit 'is made by whoever is paying', so omissions record the purpose. “A map's omissions reveal what its maker was asked ...” follows. “A map containing every feature would be the most ...” is contradicted: such a map 'would be useless at the scale of the page'. “Accuracy is the only measure of a map's worth” is contradicted by the argument that relevance governs. “Early map-makers made errors mainly from ...” is the misreading the passage attacks.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -90794,7 +90794,7 @@ window.ORBIT_CONFIG = {
         "translators should standardise terminology across documents."
       ],
       "answer": 1,
-      "explanation": "The passage says 'correctness here is relative to a use' and that the same word comes out differently in a statute and a scholarly edition 'and this is not inconsistency'. Option B. A overstates: the passage says the options are lossy, not that translation is impossible. C and D are both rejected in the last two paragraphs.",
+      "explanation": "The passage says 'correctness here is relative to a use' and that the same word comes out differently in a statute and a scholarly edition 'and this is not inconsistency'. Option B. “It is impossible between legal systems with ...” overstates: the passage says the options are lossy, not that translation is impossible. C and “translators should standardise terminology across ...” are both rejected in the last two paragraphs.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -90816,7 +90816,7 @@ window.ORBIT_CONFIG = {
         "arranged in order of increasing accuracy."
       ],
       "answer": 2,
-      "explanation": "The passage says 'they are all lossy in different directions'. A contradicts 'all lossy'. C is wrong because the passage refuses to rank them, choosing instead by purpose. D is wrong because the statute is one of two uses discussed.",
+      "explanation": "The passage says 'they are all lossy in different directions'. “Equally acceptable” contradicts 'all lossy'. “Arranged in order of increasing accuracy” is wrong because the passage refuses to rank them, choosing instead by purpose. “Available only for statutes” is wrong because the statute is one of two uses discussed.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -90838,7 +90838,7 @@ window.ORBIT_CONFIG = {
         "carries the target system's assumptions into the source."
       ],
       "answer": 3,
-      "explanation": "The passage says a near-neighbour term 'imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source'. Option B. C and D are not claimed. A is not mentioned at all.",
+      "explanation": "The passage says a near-neighbour term 'imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source'. Option B. C and “is always longer than the original” are not claimed. “Is difficult to pronounce” is not mentioned at all.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -90860,7 +90860,7 @@ window.ORBIT_CONFIG = {
         "it is less accurate than a calque."
       ],
       "answer": 0,
-      "explanation": "The gloss 'is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing'. Option B. A inverts the passage, which calls the gloss accurate. C is not claimed; the passage says the court needs an operable term. D is the underlying problem, not the reason the gloss fails in a contract.",
+      "explanation": "The gloss 'is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing'. Option B. “It is less accurate than a calque” inverts the passage, which calls the gloss accurate. “Courts refuse to read glosses” is not claimed; the passage says the court needs an operable term. “The source language has no equivalent institution” is the underlying problem, not the reason the gloss fails in a contract.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -90882,7 +90882,7 @@ window.ORBIT_CONFIG = {
         "has misunderstood the source institution."
       ],
       "answer": 1,
-      "explanation": "'Quiet' is doing the work: the substitution looks like ordinary translation, so the rewriting of the source's assumptions is not flagged. Option B. A says the opposite of quiet. C overstates, since the translator may be choosing usability rather than deceiving. D is a possibility the passage does not assert.",
+      "explanation": "'Quiet' is doing the work: the substitution looks like ordinary translation, so the rewriting of the source's assumptions is not flagged. Option B. “Is aware of altering the text and says so” says the opposite of quiet. “Deliberately misrepresents the original” overstates, since the translator may be choosing usability rather than deceiving. “Has misunderstood the source institution” is a possibility the passage does not assert.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -90904,7 +90904,7 @@ window.ORBIT_CONFIG = {
         "avoid translating institutional terms altogether."
       ],
       "answer": 2,
-      "explanation": "The closing sentence asks 'that the translator say which use was served, so that the reader knows what has been traded away'. Option B. A contradicts the argument for choosing per document. C is not proposed. D is the demand the passage calls uncomfortable and impossible.",
+      "explanation": "The closing sentence asks 'that the translator say which use was served, so that the reader knows what has been traded away'. Option B. “Choose the same option in every document” contradicts the argument for choosing per document. “Avoid translating institutional terms altogether” is not proposed. “Produce a single authoritative version” is the demand the passage calls uncomfortable and impossible.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -91064,20 +91064,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) Each of the four candidates (b) have submitted (c) a written statement (d) before the deadline",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) The number of applications received this year\n(b) have already exceeded the total\n(c) for the previous three years combined,\n(d) according to the registrar.\n(e) No error.",
       "options": [
-        "(d) before the deadline. (e) No error",
-        "(a) Each of the four candidates",
-        "(b) have submitted",
-        "(c) a written statement"
+        "(a)",
+        "(c)",
+        "(b)",
+        "(e) No error"
       ],
       "answer": 2,
-      "explanation": "'Each of' is singular, so the verb must be 'has submitted'. Part (b) is the error. The plural noun after 'of' is what misleads, exactly as in 'neither of' and 'a number of'.",
+      "explanation": "'The number of' takes a singular verb, because the subject is the number, not the applications. So 'has already exceeded' is required and part (b) is the error. Contrast 'a number of applications have exceeded', where the subject is the applications and the plural is right.",
       "tags": [
         "Error Correction"
       ],
-      "shortcut": "'Each of', 'either of' and 'neither of' take singular verbs.",
-      "trap": "The plural 'candidates' sits between the subject and the verb.",
+      "shortcut": "'The number of' is singular; 'a number of' is plural.",
+      "trap": "The two constructions differ only in the definite article, and both occur here.",
       "section": "VARC"
     },
     "ind5-varc-21": {
@@ -91085,20 +91085,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) Having finished the survey (b) the results were (c) circulated (d) to all departments",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Neither the warden nor the resident tutors\n(b) was willing to accept\n(c) responsibility for the missing files,\n(d) which had not been seen since June.\n(e) No error.",
       "options": [
-        "(c) circulated",
-        "(d) to all departments. (e) No error",
-        "(a) Having finished the survey,",
-        "(b) the results were"
+        "(e) No error",
+        "(a)",
+        "(c)",
+        "(b)"
       ],
       "answer": 3,
-      "explanation": "The opening participial phrase describes whoever finished the survey, so the main clause needs a human subject. As written, 'the results' finished the survey. Part (b) is where the dangling construction lands.",
+      "explanation": "With 'neither ... nor', the verb agrees with the subject nearer to it. That subject is the plural 'resident tutors', so 'were willing' is required and part (b) carries the error. The relative clause in (d) is correctly plural, since 'files' is plural.",
       "tags": [
         "Error Correction"
       ],
-      "shortcut": "The subject of the main clause must be the doer of the opening phrase.",
-      "trap": "The sentence reads smoothly, so nothing announces the fault.",
+      "shortcut": "Neither/nor: the nearer subject decides the verb.",
+      "trap": "Agreeing with the first, singular subject is the natural reading.",
       "section": "VARC"
     },
     "ind5-varc-22": {
@@ -91106,20 +91106,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) The supervisor, together with the two technicians (b) were asked (c) to review the figures (d) before the audit",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Returning to the question of cost,\n(b) the committee's decision was announced\n(c) to the whole school\n(d) at the end of term.\n(e) No error.",
       "options": [
-        "(b) were asked",
-        "(c) to review the figures",
-        "(d) before the audit. (e) No error",
-        "(a) The supervisor, together with the two technicians,"
+        "(e) No error",
+        "(a)",
+        "(b)",
+        "(c)"
       ],
       "answer": 0,
-      "explanation": "'Together with' is a parenthetical addition, not a conjunction, so the subject remains the singular 'supervisor' and the verb must be 'was asked'. Part (b) carries the error. Contrast 'the supervisor and the two technicians were asked', where the subject is genuinely compound.",
+      "explanation": "This sentence contains no error. 'Returning to the question of cost' is an absolute construction - a fixed participial phrase that stands outside the main clause and needs no doer in the sentence, rather like 'speaking of which'. The main clause is complete and grammatical. A candidate applying the dangling-modifier test mechanically will mark (b) and be wrong.",
       "tags": [
         "Error Correction"
       ],
-      "shortcut": "'Together with', 'as well as' and 'along with' do not make a subject plural.",
-      "trap": "The phrase names two more people, which makes the plural verb feel natural.",
+      "shortcut": "Some participial phrases are absolutes and hang on nothing by design.",
+      "trap": "(b) is the exact shape of a dangling modifier, and here it is not one.",
       "section": "VARC"
     },
     "ind5-varc-23": {
@@ -91127,20 +91127,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) The data (b) suggests (c) that the trend (d) has reversed",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) The two sets of figures\n(b) do not agree,\n(c) and the auditors have asked\n(d) for the underlying records.\n(e) No error.",
       "options": [
-        "(c) that the trend",
-        "(d) has reversed. (e) No error",
-        "(a) The data",
-        "(b) suggests"
+        "(c)",
+        "(e) No error",
+        "(a)",
+        "(b)"
       ],
       "answer": 1,
-      "explanation": "This sentence contains no error. 'Data' is a plural in form but is standardly treated as a singular mass noun in this construction, so 'suggests' agrees with it; 'the trend has reversed' is correctly formed. Part (e) is right, and a candidate trained to hunt for 'data are' will mark (b) and be wrong.",
+      "explanation": "This sentence contains no error. 'The two sets' is a plural subject and 'do not agree' is correctly plural; the phrase 'of figures' does not change the head noun. The compound sentence in (c) and (d) is sound. The temptation is to read 'sets of figures' as a singular measure and expect 'does not agree', which is the error this item is built to catch.",
       "tags": [
         "Error Correction"
       ],
-      "shortcut": "On a 'No error' item, check every part before assuming one is faulty.",
-      "trap": "The rule that 'data' is plural is real in formal writing but not compulsory here, and the sentence is otherwise clean.",
+      "shortcut": "Find the head noun of the subject; phrases after 'of' do not change it.",
+      "trap": "A singular verb feels natural because the sentence is about agreement.",
       "section": "VARC"
     },
     "ind5-varc-24": {
@@ -91148,20 +91148,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "medium",
-      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) The manager insisted (b) that the report is (c) submitted (d) by Friday evening",
+      "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) The head of the department, together with the three lecturers,\n(b) have agreed to supervise\n(c) the new intake,\n(d) subject to the timetable.\n(e) No error.",
       "options": [
-        "(d) by Friday evening. (e) No error",
-        "(a) The manager insisted",
-        "(b) that the report is",
-        "(c) submitted"
+        "(a)",
+        "(c)",
+        "(b)",
+        "(e) No error"
       ],
       "answer": 2,
-      "explanation": "After 'insisted that', the mandative subjunctive requires the base form, so 'be submitted' is required rather than 'is submitted'. Part (b) carries the error. The same construction governs 'demanded that', 'requested that' and 'proposed that'.",
+      "explanation": "'Together with' is a parenthetical addition, not a conjunction, so the subject remains the singular 'head' and the verb must be 'has agreed'. Part (b) carries the error. Contrast 'the head and the three lecturers have agreed', where the subject is genuinely compound.",
       "tags": [
         "Error Correction"
       ],
-      "shortcut": "Verbs of demand and insistence take 'that' plus the base form.",
-      "trap": "The present tense 'is' sounds correct in reported speech, where backshift is usual.",
+      "shortcut": "'Together with', 'as well as' and 'along with' do not pluralise a subject.",
+      "trap": "Three more people are named immediately before the verb.",
       "section": "VARC"
     },
     "ind5-varc-25": {
@@ -91177,7 +91177,7 @@ window.ORBIT_CONFIG = {
         "The relief is temporary."
       ],
       "answer": 3,
-      "explanation": "The follow-on describes the traffic returning within a few years, which makes the relief temporary. A contradicts it. C introduces maintenance costs, which the follow-on does not discuss. D concerns opposition, which is a different question.",
+      "explanation": "The follow-on describes the traffic returning within a few years, which makes the relief temporary. “That expectation is generally borne out” contradicts it. “Bypasses are expensive to maintain” introduces maintenance costs, which the follow-on does not discuss. “Residents usually oppose the scheme” concerns opposition, which is a different question.",
       "tags": [
         "Paragraph Completion"
       ],
@@ -91198,7 +91198,7 @@ window.ORBIT_CONFIG = {
         "It remains the single best use of a parent's time."
       ],
       "answer": 0,
-      "explanation": "The follow-on reports a small effect that vanishes once a confounding factor is removed, which shows the evidence is weak relative to the advice's confidence. A contradicts it. C and D are not supported by anything in the paragraph.",
+      "explanation": "The follow-on reports a small effect that vanishes once a confounding factor is removed, which shows the evidence is weak relative to the advice's confidence. “It remains the single best use of a parent's time” contradicts it. C and “Children prefer screens to books” are not supported by anything in the paragraph.",
       "tags": [
         "Paragraph Completion"
       ],
@@ -91219,7 +91219,7 @@ window.ORBIT_CONFIG = {
         "Neither structure can be changed."
       ],
       "answer": 1,
-      "explanation": "The follow-on shows the corridor conversation doing the deciding while the committee ratifies, which establishes the informal structure as the one that matters. B is a different claim about currency. C is too strong and unsupported. D concerns frequency, which the follow-on does not address.",
+      "explanation": "The follow-on shows the corridor conversation doing the deciding while the committee ratifies, which establishes the informal structure as the one that matters. “The chart is usually out of date” is a different claim about currency. “Neither structure can be changed” is too strong and unsupported. “Committees rarely meet often enough” concerns frequency, which the follow-on does not address.",
       "tags": [
         "Paragraph Completion"
       ],
@@ -91240,7 +91240,7 @@ window.ORBIT_CONFIG = {
         "Most reviewers are unpaid."
       ],
       "answer": 2,
-      "explanation": "The blank follows a sentence establishing that review removes good work as well as bad, indiscriminately, so a tax on everyone who submits extends the metaphor accurately. B is true of the system but unconnected to the argument. C overstates the conclusion - the last sentence still calls it useful. D concerns editorial practice, not the filter comparison.",
+      "explanation": "The blank follows a sentence establishing that review removes good work as well as bad, indiscriminately, so a tax on everyone who submits extends the metaphor accurately. “Most reviewers are unpaid” is true of the system but unconnected to the argument. “It should therefore be abolished” overstates the conclusion - the last sentence still calls it useful. “Editors sometimes override reviewers” concerns editorial practice, not the filter comparison.",
       "tags": [
         "Paragraph Completion"
       ],
@@ -91261,7 +91261,7 @@ window.ORBIT_CONFIG = {
         "complementary ... contradictory"
       ],
       "answer": 3,
-      "explanation": "'Rather than' demands opposites, and the colon explains that each account occupied a position the other could not, which is what makes accounts complementary rather than contradictory. B reverses them. C is a pair of opposites that the colon does not describe. D is neither a clear opposition nor supported.",
+      "explanation": "'Rather than' demands opposites, and the colon explains that each account occupied a position the other could not, which is what makes accounts complementary rather than contradictory. “Contradictory ... complementary” reverses them. “Hostile ... neutral” is a pair of opposites that the colon does not describe. “Detailed ... vague” is neither a clear opposition nor supported.",
       "tags": [
         "Sentence Completion"
       ],
@@ -91282,7 +91282,7 @@ window.ORBIT_CONFIG = {
         "vague ... precise"
       ],
       "answer": 0,
-      "explanation": "The colon maps the blanks onto the two clauses: agreement that it should exist is soundness in principle, and the absence of anybody to run it is unworkability in practice. B reverses them. C and D do not match the two clauses.",
+      "explanation": "The colon maps the blanks onto the two clauses: agreement that it should exist is soundness in principle, and the absence of anybody to run it is unworkability in practice. “Unworkable ... sound” reverses them. C and “vague ... precise” do not match the two clauses.",
       "tags": [
         "Sentence Completion"
       ],
@@ -91303,7 +91303,7 @@ window.ORBIT_CONFIG = {
         "brief ... detailed"
       ],
       "answer": 1,
-      "explanation": "'Far from being X' means the second half shows the opposite of X, and an author thanking a reviewer indicates a generous review. So the blank it is set against is hostile. B puts the same relation backwards. C and D are oppositions that do not produce gratitude.",
+      "explanation": "'Far from being X' means the second half shows the opposite of X, and an author thanking a reviewer indicates a generous review. So the blank it is set against is hostile. “Generous ... hostile” puts the same relation backwards. C and “accurate ... careless” are oppositions that do not produce gratitude.",
       "tags": [
         "Sentence Completion"
       ],
@@ -91324,7 +91324,7 @@ window.ORBIT_CONFIG = {
         "accessible ... complete"
       ],
       "answer": 2,
-      "explanation": "The colon gives the two facts: everything is held, and almost nothing is catalogued. Holding everything is completeness, and the absence of a catalogue is inaccessibility. B reverses them. C and D do not correspond to the two clauses.",
+      "explanation": "The colon gives the two facts: everything is held, and almost nothing is catalogued. Holding everything is completeness, and the absence of a catalogue is inaccessibility. “Accessible ... complete” reverses them. C and “organised ... indexed” do not correspond to the two clauses.",
       "tags": [
         "Sentence Completion"
       ],
@@ -91345,7 +91345,7 @@ window.ORBIT_CONFIG = {
         "defensible ... universal"
       ],
       "answer": 3,
-      "explanation": "The colon says the evidence supports the conclusion only for a limited period, which makes it defensible within that limit and not universal. B reverses them. C is not supported by the explanation. D is a different pair and does not match 'only for the years she had studied'.",
+      "explanation": "The colon says the evidence supports the conclusion only for a limited period, which makes it defensible within that limit and not universal. “Universal ... defensible” reverses them. “Novel ... interesting” is not supported by the explanation. “Certain ... probable” is a different pair and does not match 'only for the years she had studied'.",
       "tags": [
         "Sentence Completion"
       ],
@@ -91366,7 +91366,7 @@ window.ORBIT_CONFIG = {
         "technical ... trivial"
       ],
       "answer": 0,
-      "explanation": "'Rather than' demands opposites. The colon says the finding was not disputed but was shown not to apply, which attacks relevance rather than the evidence. So relevance-based comes first. B reverses them. C and D do not fit the definition given.",
+      "explanation": "'Rather than' demands opposites. The colon says the finding was not disputed but was shown not to apply, which attacks relevance rather than the evidence. So relevance-based comes first. “Evidentiary ... relevance-based” reverses them. C and “technical ... trivial” do not fit the definition given.",
       "tags": [
         "Sentence Completion"
       ],
@@ -91388,7 +91388,7 @@ window.ORBIT_CONFIG = {
         "the council has no legal power to raise the deck."
       ],
       "answer": 1,
-      "explanation": "The resident converts the cost into a per-crossing figure and names an alternative use, which is an argument about proportionality and opportunity cost. A is not claimed - the bridge floods, it does not fail. C overstates: she asks how many use it, and the engineer's count is the answer she works from. D is never raised.",
+      "explanation": "The resident converts the cost into a per-crossing figure and names an alternative use, which is an argument about proportionality and opportunity cost. “The bridge is structurally unsafe” is not claimed - the bridge floods, it does not fail. “The engineer's count is fabricated” overstates: she asks how many use it, and the engineer's count is the answer she works from. “The council has no legal power to raise the deck” is never raised.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -91410,7 +91410,7 @@ window.ORBIT_CONFIG = {
         "prove that the bridge is unnecessary."
       ],
       "answer": 2,
-      "explanation": "The total of four hundred thousand sounds large or small depending on temperament; the per-crossing figure converts it into a rate that can be judged. That is option B. A is wrong: she uses the engineer's own count. C is stronger than her position, which concerns where the money should go. D inverts her purpose.",
+      "explanation": "The total of four hundred thousand sounds large or small depending on temperament; the per-crossing figure converts it into a rate that can be judged. That is option B. “Show that the engineer's figures are wrong” is wrong: she uses the engineer's own count. “Prove that the bridge is unnecessary” is stronger than her position, which concerns where the money should go. “Support the engineer's proposal” inverts her purpose.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -91432,7 +91432,7 @@ window.ORBIT_CONFIG = {
         "explain that the objection does not bear on the decision because the budgets are separate."
       ],
       "answer": 3,
-      "explanation": "The councillor says the school crossing 'is a separate budget' and that this is 'the objection that always comes up and it never changes the answer', which is a procedural point. Option C. A is wrong: the arithmetic is untouched. B is not offered. D is not proposed - the councillor forecloses the comparison rather than negotiating it.",
+      "explanation": "The councillor says the school crossing 'is a separate budget' and that this is 'the objection that always comes up and it never changes the answer', which is a procedural point. Option C. “Reject the resident's arithmetic” is wrong: the arithmetic is untouched. “Agree with the resident's priority” is not offered. “Propose a compromise on the funding” is not proposed - the councillor forecloses the comparison rather than negotiating it.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -91454,7 +91454,7 @@ window.ORBIT_CONFIG = {
         "The deck can be raised for a third of the quoted cost."
       ],
       "answer": 0,
-      "explanation": "Her argument is that the money would do more good at the school crossing, so evidence of actual danger there supports the comparison. A weakens her, since seasonal use makes the per-crossing cost worse. B concerns the bridge's cost, not the comparison. D establishes a duty, which cuts against deferring the work.",
+      "explanation": "Her argument is that the money would do more good at the school crossing, so evidence of actual danger there supports the comparison. “The bridge is used mainly by tourists in summer” weakens her, since seasonal use makes the per-crossing cost worse. “The deck can be raised for a third of the quoted ...” concerns the bridge's cost, not the comparison. D establishes a duty, which cuts against deferring the work.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -91476,7 +91476,7 @@ window.ORBIT_CONFIG = {
         "a claim that the engineer has misled the meeting."
       ],
       "answer": 1,
-      "explanation": "The councillor says the separate budget 'never changes the answer'; the resident replies 'Then it should', and the final line gives the reason: the money is ultimately the same. That is a rejection of the procedural settlement. A is the opposite. C introduces private funding, which nobody mentions. D is an accusation not made.",
+      "explanation": "The councillor says the separate budget 'never changes the answer'; the resident replies 'Then it should', and the final line gives the reason: the money is ultimately the same. That is a rejection of the procedural settlement. “An acceptance of the councillor's procedural point” is the opposite. “A suggestion that the bridge should be privately ...” introduces private funding, which nobody mentions. “A claim that the engineer has misled the meeting” is an accusation not made.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -91498,7 +91498,7 @@ window.ORBIT_CONFIG = {
         "the accuracy of the crossing count."
       ],
       "answer": 2,
-      "explanation": "The councillor treats the budget split as settling the matter and the resident treats it as irrelevant to what should be funded first, so the dispute is about whether procedure answers a question about priorities. A is the engineer's subject. C is settled early, since the resident works from the count. D is not in dispute.",
+      "explanation": "The councillor treats the budget split as settling the matter and the resident treats it as irrelevant to what should be funded first, so the dispute is about whether procedure answers a question about priorities. “The condition of the footbridge” is the engineer's subject. “The accuracy of the crossing count” is settled early, since the resident works from the count. “Who is responsible for the school crossing” is not in dispute.",
       "tags": [
         "Conversation Analysis"
       ],

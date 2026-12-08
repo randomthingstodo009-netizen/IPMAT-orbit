@@ -263,14 +263,34 @@ def sa_vandermonde(p):
 
 
 def sa_trace_series(p):
-    """Device 6: an infinite trace series that is geometric once BC is seen."""
-    data = [(6, 3, F(1, 2)), (8, 4, F(1, 2)), (10, 5, F(1, 2)), (12, 6, F(1, 2)),
-            (18, 6, F(1, 3)), (24, 8, F(1, 3)), (12, 4, F(1, 3)), (30, 10, F(1, 3))]
-    tA, m, ratio = data[p % len(data)]
+    """Device 6: an infinite trace series that is geometric once BC is seen.
+
+    The series is written as  tr(A) + tr(ABC)/R + tr(A(BC)^2)/R^2 + ...
+    with BC = mI, so tr(A(BC)^k) = m^k tr(A) and each step multiplies the
+    previous term by m/R. The ratio is therefore m/R, NOT 1/R, and the whole
+    point of the item is that a candidate who reads the printed R as the ratio
+    sums the series with the wrong ratio.
+
+    So R must be chosen as a multiple of m: R = m*d. Then m/R = 1/d exactly,
+    the ratio is under 1 and the series converges, and the sum is
+    tA / (1 - 1/d) = tA*d/(d-1). The earlier table stored m and the ratio as
+    independent columns, which let rows like BC = 8I with a printed divisor of
+    3 through: ratio 8/3, series divergent, and a key invented regardless.
+    """
+    data = [(tA, m, d)
+            for d in (2, 3, 4)
+            for m in (2, 3, 4, 5, 6)
+            for tA in (12, 24, 36, 48, 60, 72)
+            if tA % (d - 1) == 0]
+    assert len(data) >= 30, len(data)
+    tA, m, d = data[p % len(data)]
+    rden = m * d                     # the divisor printed in the series
+    ratio = F(m, rden)               # = 1/d exactly
+    assert ratio == F(1, d)
+    assert ratio < 1, (tA, m, d)
     total = F(tA) / (1 - ratio)
-    assert total.denominator == 1, (tA, m, ratio, total)
+    assert total.denominator == 1, (tA, m, d, total)
     key = int(total)
-    rnum, rden = ratio.numerator, ratio.denominator
     return {
         "topic": "Matrices & Determinants",
         "prompt": (
@@ -282,16 +302,19 @@ def sa_trace_series(p):
         "answerText": str(key),
         "explanation": (
             f"Evaluate the product before worrying about the series. Since "
-            f"BC = {m}I, every power (BC)^k is ({m})^k I, so "
-            f"tr(A(BC)^k) = ({m})^k tr(A) = ({m})^k x {tA}. The series is "
-            f"therefore geometric with first term {tA} and common ratio "
-            f"{m}/{rden} = {ratio.numerator}/{ratio.denominator}. Its sum is "
-            f"{tA} / (1 - {ratio.numerator}/{ratio.denominator}) = {key}. The "
-            f"only thing that could make this question long is expanding "
-            f"matrices, and the point is that you never have to."
+            f"BC = {m}I, every power (BC)^k is {m}^k I, so "
+            f"tr(A(BC)^k) = {m}^k x tr(A) = {m}^k x {tA}. Each term therefore "
+            f"multiplies the one before by {m}/{rden}, and NOT by 1/{rden}: the "
+            f"power of {m} grows with k while the printed divisor is fixed. That "
+            f"ratio is {ratio}, so the series is geometric with first term {tA} "
+            f"and ratio {ratio}. Its sum is {tA} / (1 - {ratio}) = "
+            f"{tA} x {d}/{d - 1} = {key}. Reading the printed denominator "
+            f"{rden} as the ratio would give {tA} / (1 - 1/{rden}), which is a "
+            f"different and wrong answer; expanding the matrices would take an "
+            f"hour and is not needed."
         ),
-        "shortcut": "BC being a scalar multiple of I turns every power into a scalar, so the series collapses to geometric.",
-        "trap": "Forgetting to divide the scalar m by the denominator that was already in the series.",
+        "shortcut": "BC being a scalar multiple of I turns every power into a scalar; the ratio is m divided by the printed divisor.",
+        "trap": f"Using 1/{rden} as the ratio instead of {m}/{rden} = {ratio}, which overstates the sum badly.",
     }
 
 
@@ -339,23 +362,51 @@ def sa_conditioning(p):
 
 
 def sa_speed_split(p):
-    """Device 8: a race that changes speed at a marked point."""
-    # (mark, v1, v2, v3): v2 < v1 < v3 so the split actually changes the race.
-    data = [(m, v1, v1 - 15, v1 + 15) for m in (240, 300, 360, 400, 500)
-            for v1 in (45, 60, 75, 90, 105, 120)][:30]
-    mark, v1, v2, v3 = data[p % len(data)]
-    # Runner A covers everything at v1. Runner B gives a start of t seconds,
-    # covers the first `mark` metres at v2, then speeds up to v3.
-    start = 5
-    time_a = F(2 * mark, v1)            # total distance 2*mark at v1
-    time_b = F(start) + F(mark, v2) + F(mark, v3)
-    diff = time_a - time_b
-    assert diff != 0
-    key = int(abs(diff))
+    """Device 8: a race that changes speed at a marked point.
+
+    Three units collide here and the earlier version got two of them wrong: the
+    head start is given in seconds while the leg times come out in minutes, and
+    the answer asked for is in seconds while the difference is computed in
+    minutes. It added `start` as if it were minutes and then printed the
+    minutes figure as the seconds answer.
+    """
+    # (course, v1, v2, v3) with v2 < v1 < v3, so the split changes the race.
+    # The gap must be a whole number of SECONDS: half a second is not an
+    # answer a candidate can type into a digit pad, so rows are enumerated
+    # from that condition rather than assumed to satisfy it.
+    def _rows():
+        out = []
+        for course in (480, 600, 720, 800, 1000, 1200):
+            for v1 in (45, 60, 75, 90, 105, 120):
+                for v2, v3 in ((v1 - 15, v1 + 15), (v1 - 20, v1 + 20),
+                               (v1 - 10, v1 + 20)):
+                    if v2 <= 0:
+                        continue
+                    mark = course // 2
+                    mode = [c for c in (480, 600, 720, 800, 1000, 1200)]
+                    gap_s = (F(course, v1) - F(5, 60) - F(mark, v2)
+                             - F(course - mark, v3)) * 60
+                    if gap_s.denominator == 1 and gap_s != 0:
+                        out.append((course, v1, v2, v3))
+        return out
+
+    data = _rows()
+    assert len(data) >= 24, len(data)
+    course, v1, v2, v3 = data[p % len(data)]
+    mark = course // 2                  # B changes speed halfway
+    start = 5                           # head start, in SECONDS
+    time_a = F(course, v1)                                  # minutes
+    time_b = F(start, 60) + F(mark, v2) + F(course - mark, v3)
+    diff = time_a - time_b                                  # minutes, signed
+    gap = diff * 60
+    assert gap.denominator == 1, (course, v1, v2, v3, gap)
+    key = int(abs(gap))
+    assert key != 0, (course, v1)
+    sooner = "A" if diff < 0 else "B"
     return {
         "topic": "Time, Speed & Distance",
         "prompt": (
-            f"Over a course of {2 * mark} metres, runner A runs at a steady "
+            f"Over a course of {course} metres, runner A runs at a steady "
             f"{v1} m/min throughout. Runner B is allowed a start of {start} "
             f"seconds, runs the first {mark} metres at {v2} m/min, then "
             f"immediately speeds up to {v3} m/min for the rest. Both run in "
@@ -365,17 +416,21 @@ def sa_speed_split(p):
         "answerText": str(key),
         "explanation": (
             f"Split B's race at the marked point, because the speed changes "
-            f"there. A takes {2 * mark}/{v1} = {time_a} minutes. B takes "
-            f"{mark}/{v2} = {F(mark, v2)} minutes before the mark and "
-            f"{mark}/{v3} = {F(mark, v3)} minutes after it, and the start is "
-            f"{start} seconds = {F(start, 60)} minutes, so B's total is "
-            f"{time_b} minutes. The difference is {diff} minutes, which is "
-            f"{key} seconds. Treating B's two speeds as a single average speed "
-            f"is the usual error, and it gives a different answer: the two "
-            f"halves are not run for equal times."
+            f"there, and keep every time in one unit until the last step. A "
+            f"takes {course}/{v1} = {time_a} minutes. B takes {mark}/{v2} = "
+            f"{F(mark, v2)} minutes before the mark and {course - mark}/{v3} = "
+            f"{F(course - mark, v3)} minutes after it. The head start is in "
+            f"seconds, so convert it before adding: {start} seconds = "
+            f"{F(start, 60)} minutes. B's total is therefore {time_b} minutes. "
+            f"The gap is {abs(diff)} minutes in favour of {sooner}, and "
+            f"{abs(diff)} x 60 = {key} seconds. Two errors are being tested: "
+            f"adding the head start as {start} whole minutes, and reporting the "
+            f"gap in minutes when the question asks for seconds. Averaging B's "
+            f"two speeds would be a third, because the two legs are not run for "
+            f"equal times."
         ),
-        "shortcut": "Split the journey at the point where the speed changes, then compare totals.",
-        "trap": "Averaging the two speeds is wrong unless the two legs take equal time, and here they do not.",
+        "shortcut": "Convert the head start to minutes first, then compare totals, then convert the gap to seconds.",
+        "trap": f"Reporting the gap in minutes ({abs(diff)}) instead of seconds ({key}).",
     }
 
 

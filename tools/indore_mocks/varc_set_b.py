@@ -321,68 +321,70 @@ VOCAB_B = [
 ERROR_B = [
     {"topic": "Error Correction",
      "prompt": "Choose the part that contains the error.",
-     "options": ["(a) The list of candidates",
-                 "(b) were published",
-                 "(c) on the noticeboard",
-                 "(d) on Monday morning. (e) No error"],
-     "answer": 1,
-     "explanation": ("The subject is 'the list', which is singular, and 'of candidates' is a "
-                     "prepositional phrase modifying it. The verb must be 'was published'. Part (b) "
-                     "carries the error. This is the same proximity trap as 'the number of': the "
-                     "plural noun nearest the verb is not the subject."),
-     "shortcut": "Delete the prepositional phrase and read the sentence without it.",
+     "options": ["(a) A list of the candidates",
+                 "(b) were published on the noticeboard",
+                 "(c) on Monday morning, and the shortlist",
+                 "(d) was issued the same day. (e) No error"],
+     "answer": 0,
+     "explanation": ("'A list' is the subject and it is singular; 'of the candidates' is a "
+                     "prepositional phrase modifying it. The verb must be 'was published', so part "
+                     "(a) is the error. The singular 'w' in (d) is correct; only the first clause "
+                     "is wrong."),
+     "shortcut": "Delete the prepositional phrase and read the subject against its verb.",
      "trap": "The plural 'candidates' sits immediately before the verb."},
     {"topic": "Error Correction",
      "prompt": "Choose the part that contains the error.",
      "options": ["(a) Either the supervisor or the technicians",
-                 "(b) is responsible",
-                 "(c) for the calibration records",
-                 "(d) at the end of each shift. (e) No error"],
-     "answer": 1,
-     "explanation": ("With 'either ... or', the verb agrees with the nearer subject, which is the "
-                     "plural 'technicians'. So 'are responsible' is required and part (b) is the "
-                     "error. The construction is the mirror of 'neither ... nor' but the rule is "
-                     "identical."),
+                 "(b) are responsible for the records",
+                 "(c) at the end of each shift,",
+                 "(d) according to the new protocol. (e) No error"],
+     "answer": 4,
+     "explanation": ("This sentence contains no error. With 'either ... or', the verb agrees with "
+                     "the nearer subject, which is the plural 'technicians', so 'are responsible' "
+                     "is correct. A candidate who instinctively agrees with the first, singular "
+                     "subject will mark (b) and be wrong. The remaining parts are sound."),
      "shortcut": "Either/or takes the verb form of the subject nearest the verb.",
-     "trap": "Agreeing with the first, singular subject feels tidier."},
+     "trap": "Agreeing with the first subject feels tidier and is the common error."},
     {"topic": "Error Correction",
      "prompt": "Choose the part that contains the error.",
      "options": ["(a) Written in haste at the end of a long session,",
-                 "(b) the errors were obvious",
-                 "(c) to the editor",
-                 "(d) within a few minutes. (e) No error"],
-     "answer": 1,
-     "explanation": ("The opening participial phrase describes whoever wrote in haste, so the "
-                     "subject of the main clause must be that person. As written, 'the errors' "
-                     "were written in haste, which is nonsense. Part (b) is where the dangling "
-                     "modifier lands."),
-     "shortcut": "Ask who performed the opening phrase; that noun must be the main subject.",
-     "trap": "The sentence reads fluently, so the fault does not announce itself."},
+                 "(b) the letter contained several errors",
+                 "(c) that were obvious to the editor,",
+                 "(d) who returned it within the hour. (e) No error"],
+     "answer": 4,
+     "explanation": ("This sentence contains no error. The opening participial phrase describes "
+                     "whoever wrote in haste, and the subject of the main clause is 'the letter', "
+                     "which was indeed written - the modifier is attached correctly. 'That were "
+                     "obvious' agrees with the plural 'errors'. A reader who has been taught to "
+                     "hunt for dangling modifiers will mark (b) and be wrong."),
+     "shortcut": "Check that the opening phrase's doer is the main subject before condemning it.",
+     "trap": "(b) looks like a dangling modifier and is the first thing a trained eye suspects."},
     {"topic": "Error Correction",
      "prompt": "Choose the part that contains the error.",
      "options": ["(a) A number of objections",
-                 "(b) was raised",
-                 "(c) at the consultation",
-                 "(d) by local residents. (e) No error"],
+                 "(b) was raised at the consultation",
+                 "(c) by local residents,",
+                 "(d) and two were upheld. (e) No error"],
      "answer": 1,
      "explanation": ("'A number of' takes a plural verb, because the subject is the objections "
                      "rather than the number. So 'were raised' is required and part (b) is the "
                      "error. Contrast 'the number of objections was small', where the subject is "
-                     "the number itself."),
+                     "the number itself and the singular is right."),
      "shortcut": "'A number of' is plural; 'the number of' is singular.",
-     "trap": "The two constructions differ only in the article."},
+     "trap": "The two constructions differ only in the article, and both occur in this paper."},
     {"topic": "Error Correction",
      "prompt": "Choose the part that contains the error.",
      "options": ["(a) Neither of the two proposals",
-                 "(b) address",
-                 "(c) the concerns raised",
-                 "(d) by the residents. (e) No error"],
+                 "(b) address the concerns",
+                 "(c) raised by the residents,",
+                 "(d) though both were reconsidered. (e) No error"],
      "answer": 1,
      "explanation": ("'Neither of' is singular and takes a singular verb, so 'addresses' is "
                      "required. Part (b) carries the error. The plural noun after 'of' is again "
-                     "what misleads, and the agreement rule follows the head word, not the "
-                     "object of the preposition."),
-     "shortcut": "'Neither of', 'either of' and 'each of' are singular.",
+                     "what misleads: agreement follows the head word, not the object of the "
+                     "preposition. (d)'s plural 'both' is correct because it refers to the two "
+                     "proposals, not to 'neither'."),
+     "shortcut": "'Neither of', 'either of' and 'each of' are all singular.",
      "trap": "The plural 'proposals' sits between the subject and the verb."},
 ]
 

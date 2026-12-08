@@ -313,68 +313,71 @@ VOCAB_C = [
 ERROR_C = [
     {"topic": "Error Correction",
      "prompt": "Choose the part that contains the error.",
-     "options": ["(a) Each of the four candidates",
-                 "(b) have submitted",
-                 "(c) a written statement",
-                 "(d) before the deadline. (e) No error"],
+     "options": ["(a) The number of applications received this year",
+                 "(b) have already exceeded the total",
+                 "(c) for the previous three years combined,",
+                 "(d) according to the registrar. (e) No error"],
      "answer": 1,
-     "explanation": ("'Each of' is singular, so the verb must be 'has submitted'. Part (b) is the "
-                     "error. The plural noun after 'of' is what misleads, exactly as in 'neither "
-                     "of' and 'a number of'."),
-     "shortcut": "'Each of', 'either of' and 'neither of' take singular verbs.",
-     "trap": "The plural 'candidates' sits between the subject and the verb."},
+     "explanation": ("'The number of' takes a singular verb, because the subject is the number, "
+                     "not the applications. So 'has already exceeded' is required and part (b) is "
+                     "the error. Contrast 'a number of applications have exceeded', where the "
+                     "subject is the applications and the plural is right."),
+     "shortcut": "'The number of' is singular; 'a number of' is plural.",
+     "trap": "The two constructions differ only in the definite article, and both occur here."},
     {"topic": "Error Correction",
      "prompt": "Choose the part that contains the error.",
-     "options": ["(a) Having finished the survey,",
-                 "(b) the results were",
-                 "(c) circulated",
-                 "(d) to all departments. (e) No error"],
+     "options": ["(a) Neither the warden nor the resident tutors",
+                 "(b) was willing to accept",
+                 "(c) responsibility for the missing files,",
+                 "(d) which had not been seen since June. (e) No error"],
      "answer": 1,
-     "explanation": ("The opening participial phrase describes whoever finished the survey, so "
-                     "the main clause needs a human subject. As written, 'the results' finished "
-                     "the survey. Part (b) is where the dangling construction lands."),
-     "shortcut": "The subject of the main clause must be the doer of the opening phrase.",
-     "trap": "The sentence reads smoothly, so nothing announces the fault."},
+     "explanation": ("With 'neither ... nor', the verb agrees with the subject nearer to it. That "
+                     "subject is the plural 'resident tutors', so 'were willing' is required and "
+                     "part (b) carries the error. The relative clause in (d) is correctly plural, "
+                     "since 'files' is plural."),
+     "shortcut": "Neither/nor: the nearer subject decides the verb.",
+     "trap": "Agreeing with the first, singular subject is the natural reading."},
     {"topic": "Error Correction",
      "prompt": "Choose the part that contains the error.",
-     "options": ["(a) The supervisor, together with the two technicians,",
-                 "(b) were asked",
-                 "(c) to review the figures",
-                 "(d) before the audit. (e) No error"],
+     "options": ["(a) Returning to the question of cost,",
+                 "(b) the committee's decision was announced",
+                 "(c) to the whole school",
+                 "(d) at the end of term. (e) No error"],
+     "answer": 4,
+     "explanation": ("This sentence contains no error. 'Returning to the question of cost' is an "
+                     "absolute construction - a fixed participial phrase that stands outside the "
+                     "main clause and needs no doer in the sentence, rather like 'speaking of "
+                     "which'. The main clause is complete and grammatical. A candidate applying "
+                     "the dangling-modifier test mechanically will mark (b) and be wrong."),
+     "shortcut": "Some participial phrases are absolutes and hang on nothing by design.",
+     "trap": "(b) is the exact shape of a dangling modifier, and here it is not one."},
+    {"topic": "Error Correction",
+     "prompt": "Choose the part that contains the error.",
+     "options": ["(a) The two sets of figures",
+                 "(b) do not agree,",
+                 "(c) and the auditors have asked",
+                 "(d) for the underlying records. (e) No error"],
+     "answer": 4,
+     "explanation": ("This sentence contains no error. 'The two sets' is a plural subject and 'do "
+                     "not agree' is correctly plural; the phrase 'of figures' does not change the "
+                     "head noun. The compound sentence in (c) and (d) is sound. The temptation is "
+                     "to read 'sets of figures' as a singular measure and expect 'does not agree', "
+                     "which is the error this item is built to catch."),
+     "shortcut": "Find the head noun of the subject; phrases after 'of' do not change it.",
+     "trap": "A singular verb feels natural because the sentence is about agreement."},
+    {"topic": "Error Correction",
+     "prompt": "Choose the part that contains the error.",
+     "options": ["(a) The head of the department, together with the three lecturers,",
+                 "(b) have agreed to supervise",
+                 "(c) the new intake,",
+                 "(d) subject to the timetable. (e) No error"],
      "answer": 1,
      "explanation": ("'Together with' is a parenthetical addition, not a conjunction, so the "
-                     "subject remains the singular 'supervisor' and the verb must be 'was asked'. "
-                     "Part (b) carries the error. Contrast 'the supervisor and the two "
-                     "technicians were asked', where the subject is genuinely compound."),
-     "shortcut": "'Together with', 'as well as' and 'along with' do not make a subject plural.",
-     "trap": "The phrase names two more people, which makes the plural verb feel natural."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) The data",
-                 "(b) suggests",
-                 "(c) that the trend",
-                 "(d) has reversed. (e) No error"],
-     "answer": 3,
-     "explanation": ("This sentence contains no error. 'Data' is a plural in form but is "
-                     "standardly treated as a singular mass noun in this construction, so "
-                     "'suggests' agrees with it; 'the trend has reversed' is correctly formed. "
-                     "Part (e) is right, and a candidate trained to hunt for 'data are' will "
-                     "mark (b) and be wrong."),
-     "shortcut": "On a 'No error' item, check every part before assuming one is faulty.",
-     "trap": "The rule that 'data' is plural is real in formal writing but not compulsory here, and the sentence is otherwise clean."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) The manager insisted",
-                 "(b) that the report is",
-                 "(c) submitted",
-                 "(d) by Friday evening. (e) No error"],
-     "answer": 1,
-     "explanation": ("After 'insisted that', the mandative subjunctive requires the base form, "
-                     "so 'be submitted' is required rather than 'is submitted'. Part (b) carries "
-                     "the error. The same construction governs 'demanded that', 'requested "
-                     "that' and 'proposed that'."),
-     "shortcut": "Verbs of demand and insistence take 'that' plus the base form.",
-     "trap": "The present tense 'is' sounds correct in reported speech, where backshift is usual."},
+                     "subject remains the singular 'head' and the verb must be 'has agreed'. Part "
+                     "(b) carries the error. Contrast 'the head and the three lecturers have "
+                     "agreed', where the subject is genuinely compound."),
+     "shortcut": "'Together with', 'as well as' and 'along with' do not pluralise a subject.",
+     "trap": "Three more people are named immediately before the verb."},
 ]
 
 COMPLETION_C = [

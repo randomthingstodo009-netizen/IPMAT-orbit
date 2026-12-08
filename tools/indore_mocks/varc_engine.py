@@ -21,6 +21,7 @@ same, and that is the point.
 from __future__ import annotations
 
 import hashlib
+import re
 
 # --------------------------------------------------------------------------- #
 # Two passages of six questions each. Non-fiction argument, thesis plus a
@@ -533,108 +534,74 @@ VOCAB = [
 # --------------------------------------------------------------------------- #
 
 ERROR_ITEMS = [
-    {
-        "topic": "Error Correction",
-        "prompt": "Choose the part that contains the error.",
-        "options": [
-            "(a) Neither the principal nor the teachers",
-            "(b) was informed about",
-            "(c) the change in the examination schedule,",
-            "(d) which surprised the parents. (e) No error",
-        ],
-        "answer": 1,
-        "explanation": (
-            "With 'neither ... nor', the verb agrees with the subject nearer to "
-            "it. The nearer subject is the plural 'teachers', so the verb must be "
-            "'were'. Part (b) carries the error. The remaining parts are "
-            "correct, so 'No error' does not apply."
-        ),
-        "shortcut": "Find the subject closest to the verb in a neither/nor construction.",
-        "trap": "Agreeing with the first subject is the usual slip and it feels correct.",
-    },
-    {
-        "topic": "Error Correction",
-        "prompt": "Choose the part that contains the error.",
-        "options": [
-            "(a) The report, along with its appendices,",
-            "(b) were submitted",
-            "(c) to the registrar",
-            "(d) before the deadline. (e) No error",
-        ],
-        "answer": 1,
-        "explanation": (
-            "'Along with its appendices' is a parenthetical phrase, not part of "
-            "the subject. The subject is the singular 'report', so the verb must "
-            "be 'was submitted'. Part (b) carries the error. This is the "
-            "proximity trap: the plural 'appendices' sits next to the verb and "
-            "pulls it into the plural."
-        ),
-        "shortcut": "Cross out the phrase between commas and read the sentence without it.",
-        "trap": "The plural noun nearest the verb is not the subject.",
-    },
-    {
-        "topic": "Error Correction",
-        "prompt": "Choose the part that contains the error.",
-        "options": [
-            "(a) Having studied the ledger for three hours,",
-            "(b) the discrepancy was finally noticed",
-            "(c) by the auditor",
-            "(d) in the third column. (e) No error",
-        ],
-        "answer": 1,
-        "explanation": (
-            "The opening participial phrase describes whoever studied the "
-            "ledger, so the subject of the main clause must be that person. As "
-            "written, the subject is 'the discrepancy', which cannot study a "
-            "ledger. Part (b) contains the dangling modifier and is the error."
-        ),
-        "shortcut": "Read the opening phrase, then ask who performed it; that noun must be the subject that follows.",
-        "trap": "The sentence reads smoothly, so the fault is easy to miss without checking the subject.",
-    },
-    {
-        "topic": "Error Correction",
-        "prompt": "Choose the part that contains the error.",
-        "options": [
-            "(a) The number of applications",
-            "(b) have risen sharply",
-            "(c) since the fee was waived,",
-            "(d) according to the registrar. (e) No error",
-        ],
-        "answer": 1,
-        "explanation": (
-            "'The number of' takes a singular verb, because the subject is the "
-            "number, not the applications. So 'has risen' is required and part "
-            "(b) is the error. Compare 'a number of applications have risen', "
-            "where the subject is plural - the two constructions differ and the "
-            "exam tests the difference."
-        ),
-        "shortcut": "'The number of' is singular; 'a number of' is plural.",
-        "trap": "Both constructions look identical after the word 'number'.",
-    },
-    {
-        "topic": "Error Correction",
-        "prompt": "Choose the part that contains the error.",
-        "options": [
-            "(a) Each of the candidates",
-            "(b) were asked to submit",
-            "(c) a separate declaration",
-            "(d) before the interview. (e) No error",
-        ],
-        "answer": 1,
-        "explanation": (
-            "'Each of' is singular and takes a singular verb, so 'was asked' is "
-            "required; part (b) carries the error. The plural noun immediately "
-            "after 'of' is what misleads, and it is the same proximity trap that "
-            "recurs across these items."
-        ),
-        "shortcut": "'Each of', 'either of' and 'neither of' are singular.",
-        "trap": "The plural 'candidates' sits directly before the verb.",
-    },
+    {"topic": "Error Correction",
+     "prompt": "Choose the part that contains the error.",
+     "options": ["(a) Neither of the two wardens have",
+                 "(b) signed the register",
+                 "(c) since the inspection,",
+                 "(d) according to the office. (e) No error"],
+     "answer": 0,
+     "explanation": ("'Neither of' is singular and takes a singular verb, so 'has signed' is "
+                     "required. Part (a) carries the error. The plural noun after 'of' is what "
+                     "misleads: the head word governs the verb, not the noun inside the "
+                     "prepositional phrase. 'No error' does not apply, because (a) is faulty."),
+     "shortcut": "'Neither of', 'either of' and 'each of' are all singular.",
+     "trap": "The plural 'wardens' sits between the subject and its verb."},
+    {"topic": "Error Correction",
+     "prompt": "Choose the part that contains the error.",
+     "options": ["(a) The committee completed",
+                 "(b) its review in March,",
+                 "(c) and the findings was published",
+                 "(d) the following week. (e) No error"],
+     "answer": 2,
+     "explanation": ("'Findings' is plural, so the verb must be 'were published'. Part (c) carries "
+                     "the error. Note that the singular 'its review' earlier in the sentence is "
+                     "correct, which is why a reader scanning for agreement can pass over the "
+                     "fault on a first reading."),
+     "shortcut": "Agreement can be wrong late in a sentence as well as early.",
+     "trap": "The first clause is correct, which makes the whole sentence feel correct."},
+    {"topic": "Error Correction",
+     "prompt": "Choose the part that contains the error.",
+     "options": ["(a) Each of the applicants",
+                 "(b) was interviewed",
+                 "(c) by two panellists,",
+                 "(d) each of which take forty minutes. (e) No error"],
+     "answer": 3,
+     "explanation": ("'Each of which' is singular, so the relative clause needs 'takes'. Part (d) "
+                     "carries the error. The rest of the sentence is sound: 'each of the "
+                     "applicants' is correctly followed by the singular 'was interviewed'."),
+     "shortcut": "'Each' is singular wherever it appears, including inside a relative clause.",
+     "trap": "'Panellists' is plural and sits just before the faulty clause."},
+    {"topic": "Error Correction",
+     "prompt": "Choose the part that contains the error.",
+     "options": ["(a) The supervisor, together with the two technicians,",
+                 "(b) was asked to review the figures",
+                 "(c) before the audit,",
+                 "(d) which began on Monday. (e) No error"],
+     "answer": 4,
+     "explanation": ("This sentence contains no error. 'Together with' is a parenthetical "
+                     "addition rather than a conjunction, so the subject remains the singular "
+                     "'supervisor' and 'was asked' is correct. Parts (c) and (d) are a sound "
+                     "time expression and a sound relative clause. A candidate applying the "
+                     "'X and Y take a plural verb' rule without noticing the commas will mark "
+                     "(b) and be wrong."),
+     "shortcut": "On a 'No error' item, read every part before assuming one is faulty.",
+     "trap": "(b) looks plural because two other people are named, but they are parenthetical."},
+    {"topic": "Error Correction",
+     "prompt": "Choose the part that contains the error.",
+     "options": ["(a) The data collected over three seasons",
+                 "(b) suggests that the trend",
+                 "(c) has reversed since the new policy,",
+                 "(d) according to the authors. (e) No error"],
+     "answer": 4,
+     "explanation": ("This sentence contains no error. 'Data' is plural in form but is standardly "
+                     "treated as a singular mass noun in this construction, so 'suggests' agrees "
+                     "with it; 'the trend has reversed' is correctly formed. A candidate trained "
+                     "to hunt for 'data are' will mark (b) and be wrong."),
+     "shortcut": "The rule that 'data' takes a plural verb is a preference, not a law of grammar.",
+     "trap": "(b) is exactly where a well-drilled candidate expects the fault to be."},
 ]
 
-# --------------------------------------------------------------------------- #
-# Paragraph completion: one blank, and the sentence after the blank decides.
-# --------------------------------------------------------------------------- #
 
 COMPLETION_ITEMS = [
     {
@@ -1134,21 +1101,21 @@ JUMBLES = [
             "5. Nobody expected to save the mill; the design was there to stop "
             "one fire becoming two."
         ),
-        "answerText": "21453",
+        "answerText": "21435",
         "explanation": (
             "Sentence 2 states the risk and opens the paragraph. Sentence 1 "
             "follows directly: insurance priced against 'the figure' just "
-            "mentioned, and the mills paying it. Sentence 4 then describes the "
-            "design, and 'Each building' needs a preceding claim about how "
-            "buildings were built - which 3 supplies. So the order of 3 and 4 is "
-            "3 then 4, because 3 announces a consequence and 4 explains it. "
-            "Sentence 5 closes by explaining the purpose of that design, and "
-            "'Nobody expected to save the mill' refers back to the compartments "
-            "separating fires. Order: 2 1 4 3 5 is not possible because 3 must "
-            "precede the description it announces."
+            "mentioned, and the mills paying it. Sentence 4 then describes "
+            "how that risk was answered - each building compartmented by "
+            "brick walls. Sentence 3 gives the consequence of that design, "
+            "and 'The consequence' needs 4 in front of it. Sentence 5 "
+            "closes by naming the purpose, and 'the design' refers back to "
+            "the compartments. Order: 2 1 4 3 5. Putting 4 after 3 is the "
+            "trap, because 3 reads like an announcement until you notice "
+            "that 'The consequence' has nothing to be a consequence of."
         ),
-        "shortcut": "A sentence that announces a consequence must come before the sentence that details it, not after.",
-        "trap": "Sentence 3 looks like a summary and tempts you to place it last.",
+        "shortcut": "A sentence beginning 'The consequence' needs the thing it is a consequence of directly before it.",
+        "trap": "Sentence 3 reads like an announcement and tempts you to put it before the description it depends on.",
     },
     {
         "topic": "Para-jumbles",
@@ -1265,16 +1232,38 @@ def build_varc(paper: int) -> list[dict]:
     for spec in vocab:
         add("vocab", spec, 0)
     for spec in errors:
-        # The prompt is the whole numbered sentence, which is what the paper
-        # prints; a bare "choose the part with the error" repeats across items
-        # and is also what the duplicate gate objects to.
+        # Error correction, in this app's house style (see fl3-va-xx): the
+        # numbered sentence belongs in the PROMPT and the four options are the
+        # part labels. Storing the sentence fragments as options produced two
+        # defects that no gate caught:
+        #   - opt_set rotates options, so the parts reached the candidate out
+        #     of (a)(b)(c)(d) order, scrambled across the radio buttons;
+        #   - ' (e) No error' was glued to whichever part came last, so there
+        #     were only four options and 'No error' could never be chosen.
         spec = dict(spec)
+        raw = [str(o) for o in spec["options"]]
+        cleaned = [re.sub(r"\s*\(e\)\s*No error\.?\s*$", "", piece).strip()
+                   for piece in raw]
+        body = [re.sub(r"^\([a-e]\)\s*", "", piece).strip()
+                for piece in cleaned if piece]
+        assert len(body) == 4, (raw, body)
+        labels = ["(a)", "(b)", "(c)", "(d)", "(e) No error"]
+        sentence = "\n".join(f"{labels[i]} {body[i]}" for i in range(4))
         spec["prompt"] = (
-            "The sentence below is divided into parts. Choose the part that "
-            "contains the error.\n\n"
-            + " ".join(o.replace(" (e) No error", "").rstrip(".,")
-                       for o in spec["options"][:4])
+            "Choose the part of the sentence that contains the error. If there "
+            "is no error, choose 'No error'.\n\n" + sentence + "\n(e) No error."
         )
+        # Four options, as every item in this bank has. 'No error' must always
+        # be selectable -- the prompt instructs the candidate to choose it --
+        # so it takes one of the four slots on every item, not only on the two
+        # where it is the key. The other three slots are part labels.
+        key_label = labels[spec["answer"]]
+        parts = [o for o in ("(a)", "(b)", "(c)", "(d)") if o != key_label]
+        if key_label == "(e) No error":
+            spec["options"] = [key_label] + parts[:3]
+        else:
+            spec["options"] = [key_label, "(e) No error"] + parts[:2]
+        spec["answer"] = 0
         add("error", spec, 0)
     for spec in completion:
         add("completion", spec, 0)

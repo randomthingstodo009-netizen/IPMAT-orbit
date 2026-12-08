@@ -122,9 +122,86 @@ def balance_positions(items, seed: int):
     return items
 
 
+# Explanations in the verbal sets refer to wrong options by letter: "B is too
+# strong", "D attacks that directly". That is fine while the option order is
+# the order the author wrote, and broken the moment balance_positions rotates
+# the list. Substituting the letter's option text is the only fix that cannot
+# drift, because it does not depend on position at all.
+# Explanations in the verbal sets refer to wrong options by letter: "B is too
+# strong", "D attacks that directly", "(e) No error is right". That is fine
+# while the option order is the order the author wrote, and broken the moment
+# balance_positions rotates the list, so those references are rewritten to
+# name the option text instead. The rules the rewrite must respect, all of
+# them learned by breaking this file:
+#   - never cut mid-word ("citie ..." cannot be matched to "cities");
+#   - a part label like "(a)" is NOT a letter reference, so exclude anything
+#     inside parentheses;
+#   - only rewrite a capital letter that is genuinely naming an option, i.e.
+#     a bare A-D between a sentence start and a lowercase predicate;
+#   - repair the sentence afterwards, because removing "B " at the start of a
+#     clause leaves the following word lowercase.
+_OPTION_REF = re.compile(
+    r"(?<![A-Za-z(\-])([A-D])(?![A-Za-z)])"
+    r"(?=\s+(?:is|are|does|do|explains|endorses|concerns|introduces|reverses|"
+    r"contradicts|cannot|overstates|reads|sounds|would|names|follows|"
+    r"describes|makes|has|swaps|repeats|restates|borrows|offers|turns|inverts|"
+    r"contains|gets|uses|misreads|ignores|adds|leans|argues|asserts|pairs|"
+    r"matches|attacks|attaches|strengthens|weakens|concerns|carries|presents|"
+    r"keeps|gives|states|fits|rests|treats|comes|says|puts|takes|supports))"
+)
+
+
+def _short_ref(text: str) -> str:
+    """A recognisable fragment of an option, for quoting inside an explanation."""
+    t = " ".join(str(text).split()).rstrip(".")
+    if len(t) <= 52:
+        return t
+    cut = t[:52]
+    if " " in cut:
+        cut = cut[: cut.rindex(" ")]
+    for sep in (", ", " - ", "; "):
+        if sep in cut and cut.rindex(sep) > 20:
+            cut = cut[: cut.rindex(sep)]
+    return cut.rstrip(" .,-") + " ..."
+
+
+def name_options_instead_of_letters(items):
+    """Rewrite "B is too strong" as "\u201c<option B text>\u201d is too strong"."""
+    changed = 0
+    for it in items:
+        opts = it.get("options") or []
+        expl = it.get("explanation") or ""
+        if len(opts) != 4 or not _OPTION_REF.search(expl):
+            continue
+        out, last = [], 0
+        for m in _OPTION_REF.finditer(expl):
+            idx = "ABCD".index(m.group(1))
+            out.append(expl[last:m.start()])
+            out.append("\u201c" + _short_ref(opts[idx]) + "\u201d")
+            last = m.end()
+        out.append(expl[last:])
+        text = "".join(out)
+        # "Option “X” follows" reads as though the word "option" were part of
+        # the option. Drop the label: the quote already marks it as one.
+        text = text.replace("Option \u201c", "\u201c")
+        # Removing a mid-sentence capital leaves the next word lowercase, and
+        # removing a sentence-initial one leaves its verb lowercase. Repair
+        # both: capital after ". " , and capital straight after a quote that
+        # itself opened a sentence.
+        text = re.sub(r"(?<=[.!?] )\u201c([a-z])",
+                      lambda m: "\u201c" + m.group(1).upper(), text)
+        text = re.sub(r"(?<=[.!?] )(\u201c[^\u201d]+\u201d) (?=[a-z])",
+                      lambda m: m.group(1) + " ", text)
+        it["explanation"] = text
+        changed += 1
+    return changed
+
+
 def build_items(paper: int):
     qa = qa_engine.build_qa(paper)
     varc = varc_engine.build_varc(paper)
+    # Do this BEFORE anything rotates the options.
+    name_options_instead_of_letters(varc)
     items = qa + varc
     for it in items:
         # qa_engine sets its own section labels; varc_engine's are already right.
