@@ -74,8 +74,10 @@ def build(paper: int):
     ext1 = 360 // n1
     int1 = 180 - ext1
     b.mcq(
-        f"The interior angles of a convex polygon add up to {180 * (n1 - 2)} degrees. If the polygon is "
-        f"regular, what is the size of each exterior angle?",
+        f"A landscaper is laying a terrace whose plan is a regular polygon, and the drawing office has "
+        f"recorded only that its interior angles add up to {180 * (n1 - 2)} degrees. The paving order "
+        f"needs the turn at each corner, so each exterior angle must be worked out from that sum. What is "
+        f"the size of each exterior angle?",
         ext1,
         pick(ext1, int1, n1, 180 * (n1 - 2) // n1, 360, 180),
         "The angle sum gives the number of sides; only then can 360 be shared between the exterior angles.",
@@ -91,8 +93,9 @@ def build(paper: int):
     x2 = (180 - a2) // 2
     b2 = 180 - x2
     b.mcq(
-        f"ABCD is a cyclic quadrilateral. Angle A is {a2} degrees, angle C is 2x degrees and angle D is x "
-        f"degrees. What is angle B?",
+        f"A surveyor plots four boundary stones A, B, C and D that all lie on one circle, and the field "
+        f"book gives angle A = {a2} degrees, angle C = 2x degrees and angle D = x degrees. The closing "
+        f"angle B is missing and has to be computed before the plot can be certified. What is angle B?",
         b2,
         pick(b2, x2, 2 * x2, 360 - b2, a2, 180 - a2),
         "Opposite angles of a cyclic quadrilateral are supplementary, and angle B sits opposite angle D.",
@@ -110,8 +113,9 @@ def build(paper: int):
     inr3 = Fraction(area3, s3)
     assert inr3.denominator == 1
     b.mcq(
-        f"A triangle has sides {tri3[0]} cm, {tri3[1]} cm and {tri3[2]} cm. What is the radius of its "
-        f"incircle?",
+        f"A metal badge has to be stamped from a triangular blank of sides {tri3[0]} cm, {tri3[1]} cm and "
+        f"{tri3[2]} cm, with a circular boss inside it touching all three edges. The die maker needs the "
+        f"boss's radius before grinding the tool. What is the radius of the incircle?",
         int(inr3),
         pick(int(inr3), 2 * int(inr3), Fraction(int(inr3), 2), tri3[2], tri3[0], sum(tri3)),
         "Heron's formula gives the area, and the inradius is the area over the semi-perimeter.",
@@ -128,9 +132,10 @@ def build(paper: int):
     hyp4 = _sq(x4 * x4 + leg4 * leg4)
     assert isinstance(hyp4, int)
     b.mcq(
-        f"Two chords of a circle intersect inside it. One is cut into {ch4[0]} cm and {ch4[1]} cm, the other "
-        f"into {ch4[2]} cm and x cm. The value of x is one leg of a right triangle whose other leg is "
-        f"{leg4} cm. How long is that triangle's hypotenuse?",
+        f"Two bracing struts cross inside a circular frame: one is cut into {ch4[0]} cm and {ch4[1]} cm, "
+        f"the other into {ch4[2]} cm and x cm. The fitter is told that x is the base of a right triangle "
+        f"of height {leg4} cm, and must cut the last strut to that triangle's longest side. How long "
+        f"is the hypotenuse?",
         hyp4,
         pick(hyp4, x4 + leg4, leg4 - x4, x4, ch4[1], 2 * hyp4),
         "The intersecting-chords theorem gives x; the hypotenuse then comes from Pythagoras.",
@@ -146,8 +151,9 @@ def build(paper: int):
     r5 = _sq(half5 * half5 + d5 * d5)
     assert isinstance(r5, int)
     b.mcq(
-        f"A chord of length {2 * half5} cm is {d5} cm from the centre of its circle. How far is the chord "
-        f"from the nearer arc?",
+        f"A circular duct carries a flat baffle of length {2 * half5} cm fixed {d5} cm in from the "
+        f"centre, and the service sheet must say how much clear space is left between the baffle and the "
+        f"nearest wall of the duct. How far is the chord from the nearer arc?",
         r5 - d5,
         pick(r5 - d5, r5, d5, r5 + d5, half5, 2 * r5),
         "Half the chord and its distance from the centre form a right triangle whose hypotenuse is the radius.",
@@ -163,7 +169,9 @@ def build(paper: int):
     len6 = 2 * int((tan6[0] * tan6[1]) ** 0.5)
     assert len6 * len6 == 4 * tan6[0] * tan6[1]
     b.mcq(
-        f"Two circles of radii {tan6[0]} cm and {tan6[1]} cm touch externally. How long is a direct common "
+        f"Two cylindrical rollers of radii {tan6[0]} cm and {tan6[1]} cm are set touching one another, "
+        f"and a straight steel strip is to lie along the common tangent between them. The fabricator "
+        f"needs the strip's length from that touching arrangement alone. How long is a direct common "
         f"tangent?",
         len6,
         pick(len6, tan6[0] + tan6[1], tan6[1] - tan6[0], len6 // 2, len6 * 2, tan6[1]),
@@ -183,8 +191,9 @@ def build(paper: int):
     dist7 = _sq(px7 * px7 + py7 * py7)
     assert isinstance(dist7, int)
     b.mcq(
-        f"The point P divides the segment from A{pts7[0]} to B{pts7[1]} in the ratio 1 : 3 from A. How far is "
-        f"P from the origin?",
+        f"A survey grid marks a cable run from A{pts7[0]} to B{pts7[1]}, and a junction box P is to sit on "
+        f"it one quarter of the way from A. The draughtsman must give the box's distance from the origin "
+        f"of the grid, which takes the section formula and then a distance. How far is P from the origin?",
         dist7,
         pick(dist7, px7 + py7, px7 * py7, px7, py7, 2 * dist7),
         "The section formula gives P, and the distance formula then gives OP.",
@@ -202,7 +211,9 @@ def build(paper: int):
     area8 = Fraction(xi8 * c8, 2)
     assert area8.denominator == 1
     b.mcq(
-        f"A line with slope {m8} passes through {p8}. Find the area of the triangle it cuts off from the "
+        f"A cut line in a sheet-metal layout has slope {m8} and passes through the point {p8}, and it "
+        f"meets both axes of the drawing. The scrap between the line and the two axes is priced by area, "
+        f"so that triangle has to be measured. Find the area of the triangle it cuts off from the "
         f"coordinate axes.",
         int(area8),
         pick(int(area8), xi8 * c8, xi8 + c8, xi8, c8, 2 * int(area8)),
@@ -221,8 +232,9 @@ def build(paper: int):
     area9 = PI * r9 * r9
     assert area9.denominator == 1
     b.mcq(
-        f"The circle x^2 + y^2 - {2 * g9}x - {2 * f9}y - {abs(cc9)} = 0 encloses a disc. Using pi = 22/7, "
-        f"find the area of that disc.",
+        f"A boundary fence follows the circle x^2 + y^2 - {2 * g9}x - {2 * f9}y - {abs(cc9)} = 0, and the "
+        f"land inside it has to be priced at a rate per square metre, but the deed records only the "
+        f"equation of the boundary. Using pi = 22/7, find the area of that disc.",
         int(area9),
         pick(int(area9), int(PI * r9), int(2 * PI * r9), r9 * r9, int(PI * (g9 * g9 + f9 * f9)),
              int(area9 / 2)),
@@ -241,8 +253,9 @@ def build(paper: int):
     area10 = PI * (ro10 * ro10 - ri10 * ri10)
     assert area10.denominator == 1
     b.mcq(
-        f"A circular track has an outer edge of {c10[0]} m and an inner edge of {c10[1]} m, both measured as "
-        f"circumferences. Using pi = 22/7, find the area of the track.",
+        f"A contractor measures a circular running track by walking its edges, and records {c10[0]} m "
+        f"outside and {c10[1]} m inside as circumferences rather than radii. The resurfacing quote is by "
+        f"area, so both radii have to be recovered first. Using pi = 22/7, find the area of the track.",
         int(area10),
         pick(int(area10), int(PI * (ro10 * ro10 + ri10 * ri10)), int(PI * ro10 * ro10),
              int(PI * (ro10 - ri10) ** 2), c10[0] - c10[1], 2 * int(area10)),
@@ -258,8 +271,9 @@ def build(paper: int):
     r11, arc11 = [(21, 33), (28, 44)][o]
     per11 = arc11 + 2 * r11
     b.mcq(
-        f"A sector of a circle of radius {r11} cm has arc length {arc11} cm. Find the perimeter of the "
-        f"sector.",
+        f"A fanlight is cut as a sector of a circle of radius {r11} cm, with glass along the arc measuring "
+        f"{arc11} cm. The glazier prices the job by the length of lead needed to edge the whole shape, so "
+        f"the straight sides have to be added to the curve. Find the perimeter of the sector.",
         per11,
         pick(per11, 2 * arc11, arc11 + r11, arc11, 2 * r11, 2 * per11),
         "A sector's boundary is its arc plus the two radii that close the shape.",
@@ -276,8 +290,9 @@ def build(paper: int):
     csa12 = PI * r12 * slant12
     assert csa12.denominator == 1
     b.mcq(
-        f"A cone has base radius {r12} cm and vertical height {h12} cm. Using pi = 22/7, find its curved "
-        f"surface area.",
+        f"A conical tent is quoted to a scout group by its base radius {r12} cm and its vertical height "
+        f"{h12} cm. The canvas is ordered by the curved surface only, but that needs the slant first, "
+        f"which the quote does not give. Using pi = 22/7, find its curved surface area.",
         int(csa12),
         pick(int(csa12), int(csa12 + PI * r12 * r12), int(PI * r12 * r12), r12 * slant12,
              int(PI * r12 * (slant12 + r12)), int(csa12 * 2)),
@@ -294,8 +309,9 @@ def build(paper: int):
     h13 = 4 * rs13
     v13 = Fraction(4, 3) * PI * rs13 ** 3
     b.mcq(
-        f"A solid sphere of radius {rs13} cm is melted and recast into a cone whose base radius is also "
-        f"{rs13} cm. Using pi = 22/7, find the height of the cone.",
+        f"A foundry melts down a solid ball of radius {rs13} cm and casts it into a cone of the same base "
+        f"radius, losing nothing in the process. The pattern maker needs the cone's height, and the "
+        f"volumes have to be equated to get it. Using pi = 22/7, find the height of the cone.",
         h13,
         pick(h13, Fraction(h13, 3), Fraction(h13, 2), Fraction(4 * rs13, 3), 2 * h13, rs13),
         "Volume is conserved, and both solids carry the same pi r squared, so only the four thirds and the "
@@ -316,8 +332,10 @@ def build(paper: int):
     diag14 = _sq(sum(d * d for d in dims14))
     assert isinstance(diag14, int)
     b.mcq(
-        f"The dimensions of a cuboid are in the ratio {ratio14[0]} : {ratio14[1]} : {ratio14[2]} and its "
-        f"volume is {vol14} cm^3. Find the length of its space diagonal.",
+        f"A shipping crate is built in the proportions {ratio14[0]} : {ratio14[1]} : {ratio14[2]} and holds "
+        f"{vol14} cm^3. The carrier charges by the longest rod that will fit inside, so the space diagonal "
+        f"has to be found, and the proportions alone do not give it. Find the length of the space "
+        f"diagonal.",
         diag14,
         pick(diag14, sum(dims14), max(dims14), diag14 // 2, dims14[0] + dims14[1], 2 * diag14),
         "The volume fixes the scale factor; the space diagonal is the root of the sum of the squared sides.",
@@ -333,9 +351,10 @@ def build(paper: int):
     near15 = d15 // 3
     closer15 = d15 - near15
     b.mcq(
-        f"From a point {d15} m from the foot of a tower on level ground, the angle of elevation of the top is "
-        f"30 degrees. How much nearer to the tower must one walk, on the same level, for the elevation to "
-        f"become 60 degrees?",
+        f"A camera operator stands {d15} m from the foot of a tower on level ground and finds the top at "
+        f"an elevation of 30 degrees, which is too low for the shot. Walking straight in at the same "
+        f"level, the operator needs the top at 60 degrees, and must know exactly how far to move. How much "
+        f"nearer to the tower must one walk?",
         closer15,
         pick(closer15, near15, d15, 2 * near15, d15 + near15, d15 // 2),
         "At 30 degrees the distance is h sqrt 3; at 60 degrees it is h/sqrt 3, exactly a third of it.",
@@ -353,9 +372,9 @@ def build(paper: int):
     assert isinstance(foot_hi, int) and isinstance(foot_lo, int)
     moved16 = abs(foot_lo - foot_hi)
     b.mcq(
-        f"A ladder {lad16} m long reaches a window {hi16} m above the ground. Its foot is then pulled along "
-        f"the ground until the top reaches a lower window {lo16} m above the ground. How far does the foot "
-        f"move?",
+        f"A window cleaner's ladder is {lad16} m long and first reaches a window {hi16} m up. The cleaner "
+        f"then drags its foot along the ground so the top comes down to a lower window {lo16} m up, and "
+        f"has to report how far the foot shifted. How far does the foot move?",
         moved16,
         pick(moved16, foot_lo, foot_hi, foot_lo + foot_hi, hi16 - lo16, lad16 - lo16),
         "Two right triangles sharing the ladder as hypotenuse: solve each for the foot, then subtract.",
@@ -371,8 +390,10 @@ def build(paper: int):
     unit17 = diff17 // gap17
     small17 = unit17 * per17[0] ** 2
     b.mcq(
-        f"Two similar triangles have perimeters in the ratio {per17[0]} : {per17[1]}, and their areas differ "
-        f"by {diff17} cm². What is the area of the smaller triangle?",
+        f"A photocopier enlarges a triangular logo so that the perimeters run in the ratio "
+        f"{per17[0]} : {per17[1]}, and the print shop measures the two printed areas as differing by "
+        f"{diff17} cm². The ink cost is quoted on the smaller one, so its area is needed. What is the area "
+        f"of the smaller triangle?",
         small17,
         pick(small17, small17 + diff17, diff17, unit17 * per17[1] ** 2, small17 // 2, small17 + unit17),
         "Perimeters follow the length ratio, areas its square; the difference fixes the size of one part.",
@@ -389,8 +410,9 @@ def build(paper: int):
     bound18 = s18[0] + s18[1]
     largest18 = (bound18 - 1) // 2
     b.mcq(
-        f"Two sides of a triangle measure {s18[0]} cm and {s18[1]} cm. Its third side is 2x cm, where x is a "
-        f"whole number. What is the largest value x can take?",
+        f"A triangular bracket has two sides cut to {s18[0]} cm and {s18[1]} cm, and the third is to be an "
+        f"even length 2x cm with x a whole number. The designer wants the biggest such bracket that will "
+        f"still close on all three sides. What is the largest value x can take?",
         largest18,
         pick(largest18, largest18 + 1, bound18, bound18 - s18[1], largest18 - 1, 2 * largest18),
         "The third side is strictly less than the sum of the other two, and it is twice x, so the bound is "
@@ -408,7 +430,9 @@ def build(paper: int):
     assert isinstance(other_half19, int)
     area19 = diag19 * other_half19
     b.mcq(
-        f"A rhombus has perimeter {peri19} cm and one diagonal of length {diag19} cm. Find its area.",
+        f"A kite-shaped paving slab has perimeter {peri19} cm, and one of its diagonals measures "
+        f"{diag19} cm. The order goes in by area, and the other diagonal has to come from the side and a "
+        f"right triangle first. Find its area.",
         area19,
         pick(area19, 2 * area19, diag19 * side19, area19 // 2, side19 * side19, diag19 * (diag19 // 2)),
         "The perimeter gives the side, half the known diagonal with Pythagoras gives half the other, and the "
@@ -432,8 +456,9 @@ def build(paper: int):
     diag20 = _sq(long20 * long20 + short20 * short20)
     assert isinstance(diag20, int)
     b.mcq(
-        f"A rectangle has perimeter {per20[0]} cm and one side {short20} cm. Its four corners lie on a "
-        f"circle. How long is the chord of that circle which the {short20} cm side subtends?",
+        f"A rectangular notice board has perimeter {per20[0]} cm and one side {short20} cm, and its four "
+        f"corners are fixed on a circular frame. The frame maker must cut the chord that the board's "
+        f"{short20} cm side subtends at the centre. How long is that chord?",
         short20,
         pick(short20, long20, diag20, semi20 + 1, per20[0], short20 * 2),
         "A rectangle's diagonals are diameters, so the rectangle's own sides are chords; the one asked for "
@@ -453,8 +478,9 @@ def build(paper: int):
     n1b = 360 // (180 - int1b)
     diag1b = n1b * (n1b - 3) // 2
     b.sa(
-        f"Each interior angle of a regular polygon measures {int1b} degrees. Give the number of its "
-        f"diagonals.",
+        f"A garden gazebo is built on a regular polygonal base whose interior angles each measure "
+        f"{int1b} degrees. The joiner has to brace every pair of non-adjacent corners, so the number of "
+        f"braces is needed, and that means finding the side count first. Give the number of diagonals.",
         f"{diag1b}",
         "The exterior angle is 180 minus the interior angle and gives the number of sides; the diagonals then "
         "come from n(n - 3)/2.",
@@ -469,8 +495,9 @@ def build(paper: int):
     inside2 = (L2 - 2 * w2) * (B2 - 2 * w2)
     path2 = L2 * B2 - inside2
     b.sa(
-        f"A path {w2} cm wide runs inside the edge of a rectangular lawn of {L2} cm by {B2} cm. Give the area "
-        f"of the path.",
+        f"A paving border {w2} cm wide runs just inside the edge of a rectangular lawn measuring {L2} cm "
+        f"by {B2} cm. The contractor quotes for the border alone, so the lawn left in the middle has to be "
+        f"taken off first. Give the area of the path.",
         f"{path2}",
         "The lawn left inside the path shrinks by twice the width in each direction, and the path is the "
         "difference of the two rectangles.",
@@ -483,8 +510,10 @@ def build(paper: int):
     alt3, seg3 = [(12, 9), (20, 16)][o]
     other3 = alt3 * alt3 // seg3
     b.sa(
-        f"In a right triangle the altitude to the hypotenuse is {alt3} cm and cuts the hypotenuse into "
-        f"segments, one of which is {seg3} cm. Give the hypotenuse.",
+        f"A roof truss is built as a right triangle, with the altitude to the long member measuring "
+        f"{alt3} cm and dividing it into two parts, one of them {seg3} cm. The carpenter must order the "
+        f"long member whole, so the other part has to be found as a geometric mean. Give the "
+        f"hypotenuse.",
         f"{seg3 + other3}",
         "The altitude is the geometric mean of the two segments, so the missing segment is the square of the "
         "altitude over the known one.",
@@ -497,8 +526,9 @@ def build(paper: int):
     # ---- 4. cone and cylinder of equal volume ---------------------------- #
     h4 = [24, 36][o]
     b.sa(
-        f"A cone and a cylinder stand on equal bases and hold equal volumes. If the cone is {h4} cm tall, "
-        f"give the height of the cylinder.",
+        f"A conical hopper and a cylindrical tank stand on the same base and hold the same amount of "
+        f"grain. The hopper is {h4} cm tall, and the tank has to be made to match it exactly. Give the "
+        f"height of the cylinder.",
         f"{h4 // 3}",
         "A cone is a third of the cylinder on the same base, so equal volumes need the cylinder to be a third "
         "as tall.",
@@ -510,8 +540,9 @@ def build(paper: int):
     # ---- 5. intercepts of a line -> area with the axes ------------------- #
     ia5, ib5 = [(3, 4), (5, 12)][o]
     b.sa(
-        f"The line {ia5}x + {ib5}y = {ia5 * ib5} cuts the axes at A and B. Give the area of triangle OAB, "
-        f"where O is the origin.",
+        f"A triangular sail is bounded by the line {ia5}x + {ib5}y = {ia5 * ib5} and the two axes of the "
+        f"drawing, which meet at A and B with O the origin. The sailmaker prices by area, so the triangle "
+        f"has to be measured. Give the area of triangle OAB.",
         f"{ib5 * ia5 // 2}",
         "Each intercept is the constant over one coefficient, and the area is half the product of the two "
         "intercepts.",
@@ -524,7 +555,9 @@ def build(paper: int):
     r6, area6 = [(21, 231), (28, 308)][o]
     arc6 = 2 * area6 // r6
     b.sa(
-        f"A sector of a circle of radius {r6} cm has area {area6} cm². Give the length of its arc.",
+        f"A curved seat is built as a sector of a circle of radius {r6} cm and covers {area6} cm² of "
+        f"floor. The fabricator needs the curved front edge measured before bending the rail, so the arc "
+        f"has to be recovered from the area. Give the length of its arc.",
         f"{arc6}",
         "A sector's area is half the radius times its arc, so the arc is twice the area over the radius.",
         f"2 x {area6}/{r6} = {arc6} cm.",
@@ -535,8 +568,9 @@ def build(paper: int):
     # ---- 7. two legs walked -> distance from the start ------------------- #
     n7, e7 = [(9, 12), (12, 16)][o]
     b.sa(
-        f"A man walks {n7} km due north and then {e7} km due east. Give his distance, in km, from the point "
-        f"he started.",
+        f"A hiker leaves the trailhead and goes {n7} km due north, then turns and goes {e7} km due east. "
+        f"The rescue log records the crow-flight distance back to the trailhead, not the distance walked. "
+        f"Give that distance, in km.",
         f"{_sq(n7 * n7 + e7 * e7)}",
         "The two legs are perpendicular, so the distance from the start is the hypotenuse.",
         f"sqrt({n7}^2 + {e7}^2) = {_sq(n7 * n7 + e7 * e7)} km.",
@@ -548,8 +582,9 @@ def build(paper: int):
     s8 = [6, 8][o]
     a8 = 2 * s8 * s8
     b.sa(
-        f"A regular octagon has side {s8} cm. Its area is of the form a + b times the square root of 2. Give "
-        f"a + b.",
+        f"A stop sign is a regular octagon of side {s8} cm, and the sign maker's price list is written in "
+        f"the form a + b times the square root of 2. The quote cannot be entered until that sum of the "
+        f"coefficients is known. Give a + b.",
         f"{2 * a8}",
         "An octagon is a square of side 2a with four corner triangles of area a squared over two cut away, "
         "which leaves 2a squared times one plus root two.",
@@ -562,7 +597,9 @@ def build(paper: int):
     dd9 = [(16, 12), (10, 24)][o]
     half9 = _sq((dd9[0] // 2) ** 2 + (dd9[1] // 2) ** 2)
     b.sa(
-        f"A rectangle has sides {dd9[0]} cm and {dd9[1]} cm. Give the distance from a corner to the centre.",
+        f"A rectangular table has sides {dd9[0]} cm and {dd9[1]} cm, and the centre is drilled for a "
+        f"parasol, with a stay running from one corner to that hole. The fitter needs the stay's length, "
+        f"which is half a diagonal. Give the distance from a corner to the centre.",
         f"{half9}",
         "The centre bisects the diagonal, so the distance wanted is half the diagonal, which is the "
         "hypotenuse of the two half-sides.",
@@ -575,7 +612,9 @@ def build(paper: int):
     # ---- 10. cube from its diagonal -> volume ---------------------------- #
     side10 = [12, 6][o]
     b.sa(
-        f"The space diagonal of a cube is {side10} times the square root of 3 cm. Give its volume.",
+        f"A cubical storage box is bought by the longest rod it can hold, quoted as {side10} times the "
+        f"square root of 3 cm. The freight charge is by volume, so the side has to be recovered from that "
+        f"diagonal first. Give its volume.",
         f"{side10 ** 3}",
         "A cube's space diagonal is side times root three, so the side is the coefficient; the volume is its "
         "cube.",

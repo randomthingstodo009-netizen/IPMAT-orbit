@@ -3404,6 +3404,229 @@ def _(m):
 def _(m):
     return "its sides need not all be equal"
 
+# ---- geometry master mock, rewritten as the jobs they model ---------------- #
+# The master paper joins two steps per question, and each stem now says which
+# two. These rules read the joins; every one still returns the same key the
+# authoring code computes.
+@rule(r"terrace whose plan is a regular polygon, and the drawing office has recorded only that its interior angles add up to (\d+) degrees")
+def _(m):
+    total = int(m.group(1))
+    n = total // 180 + 2
+    return 360 // n if 360 % n == 0 else Fraction(360, n)
+
+
+@rule(r"four boundary stones A, B, C and D that all lie on one circle, and the field book gives angle A = (\d+) degrees, angle C = 2x degrees and angle D = x degrees")
+def _(m):
+    a = int(m.group(1))
+    if (180 - a) % 2:
+        return None
+    x = (180 - a) // 2
+    return 180 - x
+
+
+@rule(r"metal badge has to be stamped from a triangular blank of sides (\d+) cm, (\d+) cm and (\d+) cm")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    s = Fraction(a + b_ + c, 2)
+    area = _m2_root(s * (s - a) * (s - b_) * (s - c))
+    return area / s
+
+
+@rule(r"Two bracing struts cross inside a circular frame: one is cut into (\d+) cm and (\d+) cm, the other into (\d+) cm and x cm")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    leg = int(re.search(r"of height (\d+) cm", m.string).group(1))
+    x = Fraction(a * b_, c)
+    return _m2_root(x * x + leg * leg)
+
+
+@rule(r"circular duct carries a flat baffle of length (\d+) cm fixed (\d+) cm in from the centre")
+def _(m):
+    full, d = map(int, m.groups())
+    half = Fraction(full, 2)
+    r = _m2_root(half * half + d * d)
+    return r - d
+
+
+@rule(r"Two cylindrical rollers of radii (\d+) cm and (\d+) cm are set touching one another")
+def _(m):
+    r1, r2 = map(int, m.groups())
+    return 2 * _m2_root(r1 * r2)
+
+
+@rule(r"A survey grid marks a cable run from A\((-?\d+), (-?\d+)\) to B\((-?\d+), (-?\d+)\), and a junction box P is to sit on it one quarter of the way from A")
+def _(m):
+    x1, y1, x2, y2 = map(int, m.groups())
+    # P divides AB in the ratio 1:3 from A
+    px = Fraction(x2 + 3 * x1, 4)
+    py = Fraction(y2 + 3 * y1, 4)
+    return _m2_root(px * px + py * py)
+
+
+@rule(r"cut line in a sheet-metal layout has slope (-?\d+) and passes through the point \((-?\d+), (-?\d+)\)")
+def _(m):
+    slope, px, py = map(int, m.groups())
+    c = py - slope * px
+    if slope == 0 or c == 0:
+        return None
+    xi = Fraction(-c, slope)
+    return abs(xi * c) / 2
+
+
+@rule(r"boundary fence follows the circle x\^2 \+ y\^2 - (\d+)x - (\d+)y - (\d+) = 0")
+def _(m):
+    bx, by, cc = map(int, m.groups())
+    g, f = Fraction(bx, 2), Fraction(by, 2)
+    r2 = g * g + f * f + cc
+    r = _m2_root(r2)
+    if r is None:
+        return None
+    return Fraction(22, 7) * r * r
+
+
+@rule(r"contractor measures a circular running track by walking its edges, and records (\d+) m outside and (\d+) m inside")
+def _(m):
+    co, ci = map(int, m.groups())
+    ro = Fraction(co * 7, 44)
+    ri = Fraction(ci * 7, 44)
+    return Fraction(22, 7) * (ro * ro - ri * ri)
+
+
+@rule(r"A fanlight is cut as a sector of a circle of radius (\d+) cm, with glass along the arc measuring (\d+) cm")
+def _(m):
+    r, arc = map(int, m.groups())
+    return arc + 2 * r
+
+
+@rule(r"A conical tent is quoted to a scout group by its base radius (\d+) cm and its vertical height (\d+) cm")
+def _(m):
+    r, h = map(int, m.groups())
+    slant = _m2_root(r * r + h * h)
+    return Fraction(22, 7) * r * slant
+
+
+@rule(r"foundry melts down a solid ball of radius (\d+) cm and casts it into a cone of the same base radius")
+def _(m):
+    return 4 * int(m.group(1))
+
+
+@rule(r"A shipping crate is built in the proportions (\d+) : (\d+) : (\d+) and holds (\d+) cm\^3")
+def _(m):
+    a, b_, c, vol = map(int, m.groups())
+    unit = Fraction(vol, a * b_ * c)
+    k = round(unit ** (1 / 3))
+    if k ** 3 != vol // (a * b_ * c):
+        return None
+    dims = [a * k, b_ * k, c * k]
+    return _m2_root(sum(d * d for d in dims))
+
+
+@rule(r"A camera operator stands (\d+) m from the foot of a tower on level ground and finds the top at an elevation of 30 degrees")
+def _(m):
+    d = int(m.group(1))
+    return d - d // 3
+
+
+@rule(r"A window cleaner's ladder is (\d+) m long and first reaches a window (\d+) m up\. The cleaner then drags its foot along the ground so the top comes down to a lower window (\d+) m up")
+def _(m):
+    lad, hi, lo = map(int, m.groups())
+    return abs(_m2_root(lad * lad - lo * lo) - _m2_root(lad * lad - hi * hi))
+
+
+@rule(r"A photocopier enlarges a triangular logo so that the perimeters run in the ratio (\d+) : (\d+), and the print shop measures the two printed areas as differing by (\d+) cm")
+def _(m):
+    p1, p2, diff = map(int, m.groups())
+    gap = p2 * p2 - p1 * p1
+    if gap == 0 or diff % gap:
+        return None
+    return diff // gap * p1 * p1
+
+
+@rule(r"A triangular bracket has two sides cut to (\d+) cm and (\d+) cm, and the third is to be an even length 2x cm")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return (a + b_ - 1) // 2
+
+
+@rule(r"A kite-shaped paving slab has perimeter (\d+) cm, and one of its diagonals measures (\d+) cm")
+def _(m):
+    peri, diag = map(int, m.groups())
+    side = Fraction(peri, 4)
+    half = Fraction(diag, 2)
+    other_half = _m2_root(side * side - half * half)
+    return diag * other_half
+
+
+@rule(r"A rectangular notice board has perimeter (\d+) cm and one side (\d+) cm, and its four corners are fixed on a circular frame")
+def _(m):
+    peri, side = map(int, m.groups())
+    semi = peri // 2
+    return side
+
+
+@rule(r"A garden gazebo is built on a regular polygonal base whose interior angles each measure (\d+) degrees")
+def _(m):
+    interior = int(m.group(1))
+    ext = 180 - interior
+    if ext == 0 or 360 % ext:
+        return None
+    n = 360 // ext
+    return n * (n - 3) // 2
+
+
+@rule(r"A paving border (\d+) cm wide runs just inside the edge of a rectangular lawn measuring (\d+) cm by (\d+) cm")
+def _(m):
+    w, L, B = map(int, m.groups())
+    return L * B - (L - 2 * w) * (B - 2 * w)
+
+
+@rule(r"A roof truss is built as a right triangle, with the altitude to the long member measuring (\d+) cm and dividing it into two parts, one of them (\d+) cm")
+def _(m):
+    alt, seg = map(int, m.groups())
+    return seg + alt * alt // seg
+
+
+@rule(r"A conical hopper and a cylindrical tank stand on the same base and hold the same amount of grain\. The hopper is (\d+) cm tall")
+def _(m):
+    return int(m.group(1)) // 3
+
+
+@rule(r"A triangular sail is bounded by the line (\d+)x \+ (\d+)y = (\d+) and the two axes of the drawing")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return Fraction(c, a) * Fraction(c, b_) / 2
+
+
+@rule(r"A curved seat is built as a sector of a circle of radius (\d+) cm and covers (\d+) cm")
+def _(m):
+    r, area = map(int, m.groups())
+    return Fraction(2 * area, r)
+
+
+@rule(r"A hiker leaves the trailhead and goes (\d+) km due north, then turns and goes (\d+) km due east")
+def _(m):
+    n, e = map(int, m.groups())
+    return _m2_root(n * n + e * e)
+
+
+@rule(r"A stop sign is a regular octagon of side (\d+) cm")
+def _(m):
+    a = int(m.group(1))
+    return 2 * (2 * a * a)
+
+
+@rule(r"A rectangular table has sides (\d+) cm and (\d+) cm, and the centre is drilled for a parasol")
+def _(m):
+    x, y = map(int, m.groups())
+    return _m2_root(Fraction(x, 2) ** 2 + Fraction(y, 2) ** 2)
+
+
+@rule(r"A cubical storage box is bought by the longest rod it can hold, quoted as (\d+) times the square root of 3 cm")
+def _(m):
+    side = int(m.group(1))
+    return side ** 3
+
+
 # ---- algebra master mock, rewritten as exam-level situations --------------- #
 @rule(r"day-tallies satisfy 4x \+ 9y = (\d+) and 3x \+ 7y = (\d+)")
 def _(m):
