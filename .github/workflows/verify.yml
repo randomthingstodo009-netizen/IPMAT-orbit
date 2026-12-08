@@ -85,6 +85,15 @@ jobs:
       - name: The mocks match the published paper
         run: python3 tools/exam_standard.py
 
+      # exam_standard covers the three Indore mocks and rohtak_standard the
+      # three Rohtak ones. The remaining seven - JIPMAT, IIM-B UG, IIM-K BMS and
+      # DBE - were held to nothing, and passed every gate because no gate looked
+      # at them. This one does, and it is what found the jipmat-02 caselets
+      # living in the prompt instead of `passage`, an under-determined puzzle,
+      # and nineteen RC questions carrying their own passage.
+      - name: The other seven mocks match their own paper
+        run: python3 tools/paper_standard.py
+
       # CI runs the workflow YAML but never parsed the shell inside it, so a
       # deploy-only syntax error could pass every check here and fail on main,
       # where the deploy actually runs. This parses every run: block.
