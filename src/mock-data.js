@@ -34146,1203 +34146,903 @@ window.ORBIT_MOCK_DATA = {
     },
     "geo-coord-m1-q01": {
       "id": "geo-coord-m1-q01",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the midpoint of A(2, 4) and B(8, 10); report the sum of its coordinates.",
+      "qtype": "mcq",
+      "prompt": "Find the distance between A(3, 4) and B(9, 12).",
       "options": [
-        "14",
-        "12",
         "10",
-        "24"
+        "20",
+        "50",
+        "14"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Midpoint coordinates are the averages of corresponding coordinates.\nStep-by-Step Solution: Midpoint=(5k,7k); coordinate sum=12k.\nShortcut: Average x and y separately.\nExam Trap: Using differences instead of averages.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: The distance formula is the Pythagorean theorem applied to the differences in the coordinates.\nStep-by-Step Solution: The differences are 6 and 8, so the distance is sqrt(100) = 10.\nShortcut: The differences form the legs; the distance is the hypotenuse.\nExam Trap: Adding the coordinate differences is a taxicab distance, always longer than the true one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q02": {
       "id": "geo-coord-m1-q02",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the slope of a line perpendicular to 4x+3y=12.",
+      "qtype": "mcq",
+      "prompt": "The point P divides the segment from A(1, 2) to B(16, 17) in the ratio 2 : 3 from A. Find the sum of P's coordinates.",
       "options": [
-        "0.75",
-        "2.75",
-        "-1.25",
-        "1.5"
+        "18",
+        "15",
+        "7",
+        "3"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Perpendicular slopes are negative reciprocals.\nStep-by-Step Solution: Given slope=−4/3; perpendicular slope=3/4.\nShortcut: Take the negative reciprocal.\nExam Trap: Dropping the negative sign twice.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The section formula weights each endpoint by the part of the ratio opposite to it.\nStep-by-Step Solution: P = ((2x16 + 3x1)/5, (2x17 + 3x2)/5) = (7, 8), and the sum is 15.\nShortcut: Weights cross over: the ratio part nearer B multiplies A's coordinates.\nExam Trap: Using the midpoint gives the point only when the ratio is 1 : 1.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q03": {
       "id": "geo-coord-m1-q03",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between parallel lines 3x−4y+15=0 and 3x−4y−10=0.",
+      "qtype": "mcq",
+      "prompt": "Find the midpoint of A(2, 4) and B(8, 10); report the product of its coordinates.",
       "options": [
-        "7 units",
-        "3 units",
-        "10 units",
-        "5 units"
+        "9",
+        "35",
+        "12",
+        "8"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Parallel-line distance is the absolute constant-term difference divided by the normal length.\nStep-by-Step Solution: Distance=|15k−(−10k)|/√(3²+(-4)²)=25k/5=5k.\nShortcut: Divide the constant gap by 5.\nExam Trap: Using the coefficient difference without normalizing.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The midpoint averages each coordinate separately.\nStep-by-Step Solution: The midpoint is (5, 7), whose product is 35.\nShortcut: Average x with x and y with y; never mix them.\nExam Trap: Summing instead of averaging doubles both coordinates.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q04": {
       "id": "geo-coord-m1-q04",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A line has slope 3 and passes through (1, 2). Find its y-intercept.",
+      "qtype": "mcq",
+      "prompt": "Find the slope of a line perpendicular to 4x + 3y = 12.",
       "options": [
-        "1",
-        "-3",
-        "-1",
-        "-2"
+        "4/3",
+        "-0.75",
+        "-4/3",
+        "0.75"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Use y=mx+c and substitute the known point.\nStep-by-Step Solution: 2k=3(k)+c, so c=−k.\nShortcut: c=y−mx.\nExam Trap: Using the x-intercept formula.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Perpendicular slopes multiply to -1, so the answer is the negative reciprocal.\nStep-by-Step Solution: The given line has slope -4/3, so the perpendicular has slope 4/3.\nShortcut: Flip and change sign, in that order.\nExam Trap: Keeping the sign gives the slope of a line parallel to the original.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q05": {
       "id": "geo-coord-m1-q05",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced · Hardening pass",
-      "prompt": "The lines y=2x+3 and y=−x+12 meet at P. Find OP², where O is the origin.",
+      "qtype": "mcq",
+      "prompt": "Find the distance between the parallel lines 3x + 4y = 15 and 3x + 4y = 10.",
       "options": [
-        "93 square units",
-        "90 square units",
-        "88 square units",
-        "180 square units"
+        "7",
+        "1",
+        "5",
+        "5/7"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Solve the line intersection, then use the squared-distance formula.\nStep-by-Step Solution: 2x+3k=−x+12k gives x=3k; y=9k. Thus OP²=(3k)²+(9k)²=90k².\nShortcut: Find P=(3k,9k), then sum the coordinate squares.\nExam Trap: The correct squared distance is 90k², not its square root.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Bring both lines to the same form, then divide the difference of the constants by the root of the squared coefficients.\nStep-by-Step Solution: |15 - 10| / sqrt(3^2 + 4^2) = 1.\nShortcut: The coefficients must match before subtracting the constants; here they already do.\nExam Trap: Using the sum of the coefficients as the denominator is a different line entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q06": {
       "id": "geo-coord-m1-q06",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has equation x²+y²−6x−8y+9=0. Find its radius.",
+      "qtype": "mcq",
+      "prompt": "A line has slope 3 and passes through (1, 2). Find its y-intercept.",
       "options": [
-        "4 units",
-        "6 units",
-        "2 units",
-        "8 units"
+        "2",
+        "3",
+        "-1",
+        "5"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Complete squares to read the centre and radius.\nStep-by-Step Solution: (x−3k)²+(y−4k)²=16k², so radius=4k.\nShortcut: r²=(3k)²+(4k)²−9k²=16k².\nExam Trap: Using the centre’s distance from the origin as the radius.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Substitute the point into y = mx + c and solve for c.\nStep-by-Step Solution: 2 = 3(1) + c, so c = -1.\nShortcut: Subtract the product; do not add it.\nExam Trap: Adding gives the reflection of the intercept in the point.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q07": {
       "id": "geo-coord-m1-q07",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the area of the triangle with vertices (0,0), (6,0), and (2,4).",
+      "qtype": "mcq",
+      "prompt": "Find the slope of the line through (1, 2) and (3, 8).",
       "options": [
-        "14 square units",
-        "10 square units",
-        "24 square units",
-        "12 square units"
+        "1/3",
+        "6",
+        "3",
+        "2"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Use one horizontal side as base and the third vertex’s y-coordinate as height.\nStep-by-Step Solution: Base=6k, height=4k; area=½·6k·4k=12k².\nShortcut: Half base times perpendicular height.\nExam Trap: Using the slanted side as altitude.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Slope is the change in y over the change in x, taken in the same order.\nStep-by-Step Solution: (8 - 2)/(3 - 1) = 3.\nShortcut: Always subtract in the same direction for both coordinates.\nExam Trap: Inverting the ratio gives the reciprocal slope, which is a different line.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q08": {
       "id": "geo-coord-m1-q08",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between A(1, 2) and B(7, 10).",
+      "qtype": "mcq",
+      "prompt": "The lines y = 2x +3 and y = 12 - 1x meet at P. Find OP^2, where O is the origin.",
       "options": [
-        "12 units",
-        "8 units",
-        "10 units",
-        "20 units"
+        "12",
+        "144",
+        "90",
+        "27"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Distance formula follows from the Pythagorean theorem.\nStep-by-Step Solution: Δx=6k, Δy=8k; distance=√(36k²+64k²)=10k.\nShortcut: Use the 6-8-10 triangle.\nExam Trap: Adding coordinate differences without squaring.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Find the intersection first, then apply the distance formula from the origin.\nStep-by-Step Solution: Equating gives x = 3 and y = 9, so OP^2 = 90.\nShortcut: OP^2 is the sum of the squares, not the square of the sum.\nExam Trap: Squaring the sum of the coordinates adds a cross term that is not there.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q09": {
       "id": "geo-coord-m1-q09",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the x-coordinate of the intersection of y=2x+3 and y=−1x+12.",
+      "qtype": "mcq",
+      "prompt": "A circle passes through (0, 0), (6, 0) and (0, 8). Find the length of its diameter.",
       "options": [
-        "5",
-        "3",
-        "1",
-        "6"
+        "20",
+        "10",
+        "48",
+        "14"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Set the two line expressions equal.\nStep-by-Step Solution: 2kx+3k=−kx+12k; 3kx=9k, x=3.\nShortcut: Equate y-values and divide by 3k.\nExam Trap: Equating slopes instead of line values.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The origin and the two axis points form a right triangle, so the hypotenuse is the diameter.\nStep-by-Step Solution: The hypotenuse of the right triangle with legs 6 and 8 is 10, which is the diameter of the circle through all three points.\nShortcut: Thales: the right angle at the origin puts the hypotenuse on the circle as a diameter.\nExam Trap: The radius is half of this, and the answer asks for the diameter.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q10": {
       "id": "geo-coord-m1-q10",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the perpendicular distance from (0,5) to the line 3x+4y−10=0.",
+      "qtype": "mcq",
+      "prompt": "Find the sum of the coordinates of the centre of x^2 + y^2 - 8x - 12y + 27 = 0.",
       "options": [
-        "2 units",
-        "4 units",
-        "0 units",
-        "7 units"
+        "27",
+        "5",
+        "20",
+        "10"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Point-to-line distance is |Ax₀+By₀+C|/√(A²+B²).\nStep-by-Step Solution: Distance=|20k−10k|/5=2k.\nShortcut: Denominator is √(3²+4²)=5.\nExam Trap: Forgetting the absolute value or the normal length.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The centre is at (g, f) where the equation is x^2 + y^2 - 2gx - 2fy + c = 0.\nStep-by-Step Solution: The centre is (4, 6), whose coordinates sum to 10.\nShortcut: The coefficients in the equation are twice the centre's coordinates.\nExam Trap: Halving the already-halved values gives a quarter of the true centre.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q11": {
       "id": "geo-coord-m1-q11",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the midpoint of A(4, 8) and B(16, 20); report the sum of its coordinates.",
+      "qtype": "mcq",
+      "prompt": "Find the area of the triangle with vertices (0, 0), (18, 0) and (6, 12).",
       "options": [
-        "24",
-        "26",
-        "22",
-        "48"
+        "108",
+        "30",
+        "216",
+        "54"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Midpoint coordinates are the averages of corresponding coordinates.\nStep-by-Step Solution: Midpoint=(5k,7k); coordinate sum=12k.\nShortcut: Average x and y separately.\nExam Trap: Using differences instead of averages.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The shoelace formula gives twice the area as a determinant, so halve it at the end.\nStep-by-Step Solution: The determinant is 216, so the area is 108.\nShortcut: With one vertex at the origin the formula reduces to half the cross product.\nExam Trap: Forgetting the half doubles the area.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q12": {
       "id": "geo-coord-m1-q12",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the slope of a line perpendicular to 4x+3y=24.",
+      "qtype": "mcq",
+      "prompt": "Find the length of the perpendicular from (0, 0) to the line 3x + 4y = 20.",
       "options": [
-        "2.75",
-        "-1.25",
-        "1.5",
-        "0.75"
+        "20",
+        "7",
+        "4",
+        "20/7"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Perpendicular slopes are negative reciprocals.\nStep-by-Step Solution: Given slope=−4/3; perpendicular slope=3/4.\nShortcut: Take the negative reciprocal.\nExam Trap: Dropping the negative sign twice.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The distance is the value of the line at the point, over the root of the squared coefficients.\nStep-by-Step Solution: |3x0 + 4x0 - 20| / sqrt(3^2 + 4^2) = 4.\nShortcut: Substitute the point into the left side, then divide by the normal length.\nExam Trap: Reporting the numerator alone measures the line's value at the point, not the distance.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q13": {
       "id": "geo-coord-m1-q13",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between parallel lines 3x−4y+30=0 and 3x−4y−20=0.",
+      "qtype": "mcq",
+      "prompt": "Find the reflection of (2, 5) in the x-axis; report the sum of the image's coordinates.",
       "options": [
-        "12 units",
-        "8 units",
-        "10 units",
-        "20 units"
+        "3",
+        "-7",
+        "-3",
+        "7"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Parallel-line distance is the absolute constant-term difference divided by the normal length.\nStep-by-Step Solution: Distance=|15k−(−10k)|/√(3²+(-4)²)=25k/5=5k.\nShortcut: Divide the constant gap by 5.\nExam Trap: Using the coefficient difference without normalizing.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Reflecting in the x-axis keeps x and negates y.\nStep-by-Step Solution: The image is (2, -5), whose coordinates sum to -3.\nShortcut: The axis reflected in is the one that stays unchanged.\nExam Trap: Negating both coordinates reflects in the origin instead.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q14": {
       "id": "geo-coord-m1-q14",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A line has slope 3 and passes through (2, 4). Find its y-intercept.",
+      "qtype": "mcq",
+      "prompt": "Find the y-intercept of the line through (1, 3) parallel to y = 2x + 5.",
       "options": [
-        "0",
-        "-2",
-        "-4",
+        "5",
+        "1",
+        "-1",
         "3"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Use y=mx+c and substitute the known point.\nStep-by-Step Solution: 2k=3(k)+c, so c=−k.\nShortcut: c=y−mx.\nExam Trap: Using the x-intercept formula.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: A parallel line has the same slope; only the intercept changes.\nStep-by-Step Solution: 3 = 2(1) + c, so c = 1.\nShortcut: Substitute the point into y = mx + c with the known slope.\nExam Trap: Keeping the original intercept draws a line through a different point.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q15": {
       "id": "geo-coord-m1-q15",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has vertices O(0,0), A(12,0), and B(0,16). Find the y-coordinate of its orthocentre.",
+      "qtype": "mcq",
+      "prompt": "Find the slope of the line through (4, 1) perpendicular to y = 2x.",
       "options": [
-        "0",
-        "2",
         "-2",
-        "5"
+        "2",
+        "0.5",
+        "-0.5"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: In a right triangle the orthocentre is the vertex at the right angle.\nStep-by-Step Solution: OA is horizontal and OB vertical, so angle O is 90°. Orthocentre=O; y-coordinate=0.\nShortcut: The right-angle vertex is the orthocentre.\nExam Trap: Confusing the orthocentre with the centroid.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: Perpendicular slopes multiply to -1.\nStep-by-Step Solution: The required slope is the negative reciprocal of 2, i.e. -1/2.\nShortcut: Change the sign as well as inverting.\nExam Trap: Keeping the sign gives a parallel line, not a perpendicular one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q16": {
       "id": "geo-coord-m1-q16",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has equation x²+y²−12x−16y+36=0. Find its radius.",
+      "qtype": "mcq",
+      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (0, 0), (6, 3) and (9, 12).",
       "options": [
-        "10 units",
-        "6 units",
-        "16 units",
-        "8 units"
+        "20",
+        "30",
+        "10",
+        "15"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Complete squares to read the centre and radius.\nStep-by-Step Solution: (x−3k)²+(y−4k)²=16k², so radius=4k.\nShortcut: r²=(3k)²+(4k)²−9k²=16k².\nExam Trap: Using the centre’s distance from the origin as the radius.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The centroid is the average of the three vertices, coordinate by coordinate.\nStep-by-Step Solution: The centroid is (5, 5), and the sum is 10.\nShortcut: Divide by three, not by two.\nExam Trap: Dividing by two gives the answer a triangle's midpoint would have.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q17": {
       "id": "geo-coord-m1-q17",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the area of the triangle with vertices (0,0), (12,0), and (4,8).",
+      "qtype": "mcq",
+      "prompt": "What is the distance of the point (9, -12) from the x-axis?",
       "options": [
-        "50 square units",
-        "46 square units",
-        "48 square units",
-        "96 square units"
+        "3",
+        "9",
+        "12",
+        "-3"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Use one horizontal side as base and the third vertex’s y-coordinate as height.\nStep-by-Step Solution: Base=6k, height=4k; area=½·6k·4k=12k².\nShortcut: Half base times perpendicular height.\nExam Trap: Using the slanted side as altitude.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The distance to the x-axis is the absolute value of the y-coordinate.\nStep-by-Step Solution: The y-coordinate is -12, so the distance is 12.\nShortcut: The x-coordinate gives the distance to the y-axis.\nExam Trap: The distance to the origin needs both coordinates.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q18": {
       "id": "geo-coord-m1-q18",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between A(2, 4) and B(14, 20).",
+      "qtype": "mcq",
+      "prompt": "The equation of the line through (4, -3) parallel to the x-axis is",
       "options": [
-        "22 units",
-        "20 units",
-        "18 units",
-        "40 units"
+        "x = 4",
+        "x = -3",
+        "y = -3",
+        "y = 4"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Distance formula follows from the Pythagorean theorem.\nStep-by-Step Solution: Δx=6k, Δy=8k; distance=√(36k²+64k²)=10k.\nShortcut: Use the 6-8-10 triangle.\nExam Trap: Adding coordinate differences without squaring.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: A line parallel to the x-axis has a constant y, equal to the point's y-coordinate.\nStep-by-Step Solution: Every point on the line shares the same y-value, which is -3.\nShortcut: Horizontal lines fix y; vertical lines fix x.\nExam Trap: x = 4 is the vertical line through the same point, perpendicular to the x-axis.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q19": {
       "id": "geo-coord-m1-q19",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the x-coordinate of the intersection of y=4x+6 and y=−2x+24.",
+      "qtype": "mcq",
+      "prompt": "The vertices of a right triangle are (0, 0), (3, 0) and (0, 4). Find the distance from the midpoint of the hypotenuse to the right-angle vertex.",
       "options": [
-        "3",
         "5",
-        "1",
-        "6"
+        "7",
+        "2.5",
+        "3"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Set the two line expressions equal.\nStep-by-Step Solution: 2kx+3k=−kx+12k; 3kx=9k, x=3.\nShortcut: Equate y-values and divide by 3k.\nExam Trap: Equating slopes instead of line values.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The midpoint of the hypotenuse is equidistant from all three vertices of a right triangle.\nStep-by-Step Solution: The hypotenuse is 5 cm long, so the distance is half of it: 2.5.\nShortcut: Half the hypotenuse is the radius of the circumcircle.\nExam Trap: The full hypotenuse is the diameter, twice what is asked.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q20": {
       "id": "geo-coord-m1-q20",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the perpendicular distance from (0,10) to the line 3x+4y−20=0.",
+      "qtype": "mcq",
+      "prompt": "What is the slope of the line through (5, 2) and (5, 8)?",
       "options": [
-        "6 units",
-        "2 units",
-        "8 units",
-        "4 units"
+        "undefined",
+        "1",
+        "-1",
+        "0"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Point-to-line distance is |Ax₀+By₀+C|/√(A²+B²).\nStep-by-Step Solution: Distance=|20k−10k|/5=2k.\nShortcut: Denominator is √(3²+4²)=5.\nExam Trap: Forgetting the absolute value or the normal length.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: The x-coordinates are equal, so the line is vertical and its slope is undefined.\nStep-by-Step Solution: The run is 5 - 5 = 0, and division by zero has no value - the slope is undefined, not zero.\nShortcut: A vertical line has undefined slope; a horizontal one has slope zero.\nExam Trap: Zero would be a horizontal line, where the y-coordinates match instead.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q21": {
       "id": "geo-coord-m1-q21",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the midpoint of A(6, 12) and B(24, 30); report the sum of its coordinates.",
+      "qtype": "mcq",
+      "prompt": "Find the slope of the perpendicular bisector of the segment joining (1, 2) and (7, 10).",
       "options": [
-        "38",
-        "34",
-        "72",
-        "36"
+        "0.75",
+        "-0.75",
+        "-4/3",
+        "4/3"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Midpoint coordinates are the averages of corresponding coordinates.\nStep-by-Step Solution: Midpoint=(5k,7k); coordinate sum=12k.\nShortcut: Average x and y separately.\nExam Trap: Using differences instead of averages.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The perpendicular bisector runs at right angles to the segment, through its midpoint.\nStep-by-Step Solution: The segment's slope is 4/3, so the perpendicular slope is -0.75.\nShortcut: Take the negative reciprocal of the segment's slope.\nExam Trap: Keeping the sign gives the slope of a line parallel to the segment.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q22": {
       "id": "geo-coord-m1-q22",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the slope of a line perpendicular to 4x+3y=36.",
+      "qtype": "mcq",
+      "prompt": "A circle has centre (6, 8) and passes through the origin. Find its radius.",
       "options": [
-        "2.75",
-        "-1.25",
-        "0.75",
-        "1.5"
+        "7",
+        "10",
+        "14",
+        "20"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Perpendicular slopes are negative reciprocals.\nStep-by-Step Solution: Given slope=−4/3; perpendicular slope=3/4.\nShortcut: Take the negative reciprocal.\nExam Trap: Dropping the negative sign twice.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The radius is the distance from the centre to any point on the circle, here the origin.\nStep-by-Step Solution: sqrt(6^2 + 8^2) = 10.\nShortcut: The distance formula with one point at the origin is just the root of the sum of squares.\nExam Trap: Adding the coordinates is a different, longer quantity.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q23": {
       "id": "geo-coord-m1-q23",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between parallel lines 3x−4y+45=0 and 3x−4y−30=0.",
+      "qtype": "mcq",
+      "prompt": "For what value of c is the line y = x + c tangent to the circle x^2 + y^2 = 25?",
       "options": [
-        "17 units",
-        "15 units",
-        "13 units",
-        "30 units"
+        "10",
+        "7.0711",
+        "3.5355",
+        "5"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Parallel-line distance is the absolute constant-term difference divided by the normal length.\nStep-by-Step Solution: Distance=|15k−(−10k)|/√(3²+(-4)²)=25k/5=5k.\nShortcut: Divide the constant gap by 5.\nExam Trap: Using the coefficient difference without normalizing.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Tangency means the perpendicular distance from the centre to the line equals the radius.\nStep-by-Step Solution: The distance from the origin to y = x + c is |c|/sqrt 2, which equals 5 when c = 5 sqrt 2.\nShortcut: Set the distance equal to the radius, then solve.\nExam Trap: Twice the radius is the diameter, which is a different distance entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q24": {
       "id": "geo-coord-m1-q24",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A line has slope 3 and passes through (3, 6). Find its y-intercept.",
+      "qtype": "mcq",
+      "prompt": "In which quadrant does the point (3, -5) lie?",
       "options": [
-        "-3",
-        "-1",
-        "-5",
-        "-6"
+        "II",
+        "III",
+        "I",
+        "IV"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Use y=mx+c and substitute the known point.\nStep-by-Step Solution: 2k=3(k)+c, so c=−k.\nShortcut: c=y−mx.\nExam Trap: Using the x-intercept formula.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The signs of the two coordinates identify the quadrant.\nStep-by-Step Solution: x = 3 and y = -5, so the point lies in quadrant IV.\nShortcut: Quadrant I is all positive, II has x negative, III both negative, IV has y negative.\nExam Trap: Reading the quadrant numbers as if they ran anticlockwise from anywhere but the top right is the usual slip.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q25": {
       "id": "geo-coord-m1-q25",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has vertices O(0,0), A(18,0), and B(0,24). Find the y-coordinate of its orthocentre.",
+      "qtype": "mcq",
+      "prompt": "The lines y = 2x + 3 and y = -1/2x - 5 are",
       "options": [
-        "2",
-        "-2",
-        "5",
-        "0"
+        "perpendicular",
+        "parallel",
+        "neither parallel nor perpendicular",
+        "the same line"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: In a right triangle the orthocentre is the vertex at the right angle.\nStep-by-Step Solution: OA is horizontal and OB vertical, so angle O is 90°. Orthocentre=O; y-coordinate=0.\nShortcut: The right-angle vertex is the orthocentre.\nExam Trap: Confusing the orthocentre with the centroid.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Equal slopes mean parallel; slopes multiplying to -1 mean perpendicular.\nStep-by-Step Solution: The slopes are 2 and -1/2, whose product is -1.\nShortcut: Multiply the slopes: -1 means perpendicular, 1 means parallel when the intercepts differ.\nExam Trap: Same intercepts would make them the same line, which is not the case here.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q26": {
       "id": "geo-coord-m1-q26",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has equation x²+y²−18x−24y+81=0. Find its radius.",
-      "answerText": "12",
-      "explanation": "Key Concept: Complete squares to read the centre and radius.\nStep-by-Step Solution: (x−3k)²+(y−4k)²=16k², so radius=4k.\nShortcut: r²=(3k)²+(4k)²−9k²=16k².\nExam Trap: Using the centre’s distance from the origin as the radius.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "Find the distance between (2, 1) and (8, 9).",
+      "answerText": "10",
+      "explanation": "Key Concept: Distance formula from the coordinate differences.\nStep-by-Step Solution: sqrt(6^2 + 8^2) = 10.\nShortcut: The differences are the legs of a right triangle.\nExam Trap: Adding the differences gives a longer taxicab distance.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q27": {
       "id": "geo-coord-m1-q27",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the area of the triangle with vertices (0,0), (18,0), and (6,12).",
-      "answerText": "108",
-      "explanation": "Key Concept: Use one horizontal side as base and the third vertex’s y-coordinate as height.\nStep-by-Step Solution: Base=6k, height=4k; area=½·6k·4k=12k².\nShortcut: Half base times perpendicular height.\nExam Trap: Using the slanted side as altitude.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "Find the slope of the line joining (1, 2) and (3, 8).",
+      "answerText": "3",
+      "explanation": "Key Concept: Change in y over change in x, taken in the same order.\nStep-by-Step Solution: (8 - 2)/(3 - 1) = 3.\nShortcut: Subtract in the same direction for both.\nExam Trap: Inverting the ratio gives the reciprocal slope.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q28": {
       "id": "geo-coord-m1-q28",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between A(3, 6) and B(21, 30).",
-      "answerText": "30",
-      "explanation": "Key Concept: Distance formula follows from the Pythagorean theorem.\nStep-by-Step Solution: Δx=6k, Δy=8k; distance=√(36k²+64k²)=10k.\nShortcut: Use the 6-8-10 triangle.\nExam Trap: Adding coordinate differences without squaring.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A line has slope 3 and passes through (1, 2). Give its y-intercept.",
+      "answerText": "-1",
+      "explanation": "Key Concept: Substitute into y = mx + c and solve for c.\nStep-by-Step Solution: c = 2 - 3(1) = -1.\nShortcut: One multiplication and one subtraction.\nExam Trap: Adding instead of subtracting gives a different line.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q29": {
       "id": "geo-coord-m1-q29",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the x-coordinate of the intersection of y=6x+9 and y=−3x+36.",
-      "answerText": "3",
-      "explanation": "Key Concept: Set the two line expressions equal.\nStep-by-Step Solution: 2kx+3k=−kx+12k; 3kx=9k, x=3.\nShortcut: Equate y-values and divide by 3k.\nExam Trap: Equating slopes instead of line values.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "The circle x^2 + y^2 - 8x - 12y + 27 = 0 has radius r. Give r^2.",
+      "answerText": "25",
+      "explanation": "Key Concept: After completing both squares, the right-hand side is the square of the radius.\nStep-by-Step Solution: r^2 = 4^2 + 6^2 - 27 = 25.\nShortcut: No square root needed, because the question asks for the square.\nExam Trap: Using the constant as r^2 ignores that the centre is not at the origin.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m1-q30": {
       "id": "geo-coord-m1-q30",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the perpendicular distance from (0,15) to the line 3x+4y−30=0.",
-      "answerText": "6",
-      "explanation": "Key Concept: Point-to-line distance is |Ax₀+By₀+C|/√(A²+B²).\nStep-by-Step Solution: Distance=|20k−10k|/5=2k.\nShortcut: Denominator is √(3²+4²)=5.\nExam Trap: Forgetting the absolute value or the normal length.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "What is the distance of the point (9, -12) from the origin?",
+      "answerText": "15",
+      "explanation": "Key Concept: The distance from the origin is the root of the sum of the squared coordinates.\nStep-by-Step Solution: sqrt(9^2 + -12^2) = 15.\nShortcut: Both coordinates contribute, whatever their signs.\nExam Trap: Using one coordinate gives the distance to an axis, not to the origin.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q01": {
       "id": "geo-coord-m2-q01",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "AB is a diameter of a circle with A(−3, 4) and B(5, 10). Find the radius.",
+      "qtype": "mcq",
+      "prompt": "Find the distance between A(1, 1) and B(8, 25).",
       "options": [
-        "2.50",
-        "10",
-        "20",
-        "5"
+        "50",
+        "31",
+        "312.5",
+        "25"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The radius is half the diameter, and the diameter is the distance between the two end points.\nStep-by-Step Solution: AB = √((5 + 3)² + (10 − 4)²) = √(64 + 36) = √100 = 10, so the radius is 5.\nShortcut: Compute the diameter once, then halve it; do not halve the coordinates.\nExam Trap: Reporting AB = 10, which is the diameter rather than the radius.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The distance formula is the Pythagorean theorem applied to the differences in the coordinates.\nStep-by-Step Solution: The differences are 7 and 24, so the distance is sqrt(625) = 25.\nShortcut: The differences form the legs; the distance is the hypotenuse.\nExam Trap: Adding the coordinate differences is a taxicab distance, always longer than the true one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q02": {
       "id": "geo-coord-m2-q02",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the length of the perpendicular from the origin to the line 3x + 4y = 20.",
+      "qtype": "mcq",
+      "prompt": "The point P divides the segment from A(2, 4) to B(17, 34) in the ratio 1 : 2 from A. Find the sum of P's coordinates.",
       "options": [
-        "4",
-        "20",
-        "5",
-        "2.50"
+        "26",
+        "21",
+        "28.5",
+        "6"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The distance from a point (x₁, y₁) to ax + by + c = 0 is |ax₁ + by₁ + c| / √(a² + b²).\nStep-by-Step Solution: Rewrite the line as 3x + 4y − 20 = 0. At the origin the numerator is |−20| = 20 and √(9 + 16) = 5, so the distance is 20/5 = 4.\nShortcut: At the origin the numerator is just |c|.\nExam Trap: Forgetting to divide by √(a² + b²) and answering 20.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The section formula weights each endpoint by the part of the ratio opposite to it.\nStep-by-Step Solution: P = ((1x17 + 2x2)/3, (1x34 + 2x4)/3) = (7, 14), and the sum is 21.\nShortcut: Weights cross over: the ratio part nearer B multiplies A's coordinates.\nExam Trap: Using the midpoint gives the point only when the ratio is 1 : 1.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q03": {
       "id": "geo-coord-m2-q03",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has equation x²+y²−18x−24y+81=0. Find its radius.",
+      "qtype": "mcq",
+      "prompt": "Find the midpoint of A(6, 3) and B(18, 21); report the product of its coordinates.",
       "options": [
-        "14 units",
-        "12 units",
-        "10 units",
-        "24 units"
+        "144",
+        "54",
+        "24",
+        "18"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Complete squares to read the centre and radius.\nStep-by-Step Solution: (x−3k)²+(y−4k)²=16k², so radius=4k.\nShortcut: r²=(3k)²+(4k)²−9k²=16k².\nExam Trap: Using the centre’s distance from the origin as the radius.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: The midpoint averages each coordinate separately.\nStep-by-Step Solution: The midpoint is (12, 12), whose product is 144.\nShortcut: Average x with x and y with y; never mix them.\nExam Trap: Summing instead of averaging doubles both coordinates.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q04": {
       "id": "geo-coord-m2-q04",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the area of the triangle with vertices (0,0), (18,0), and (6,12).",
+      "qtype": "mcq",
+      "prompt": "Find the slope of a line perpendicular to 5x + 12y = 12.",
       "options": [
-        "108 square units",
-        "110 square units",
-        "106 square units",
-        "216 square units"
+        "-2.4",
+        "5/12",
+        "2.4",
+        "-5/12"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Use one horizontal side as base and the third vertex’s y-coordinate as height.\nStep-by-Step Solution: Base=6k, height=4k; area=½·6k·4k=12k².\nShortcut: Half base times perpendicular height.\nExam Trap: Using the slanted side as altitude.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Perpendicular slopes multiply to -1, so the answer is the negative reciprocal.\nStep-by-Step Solution: The given line has slope -5/12, so the perpendicular has slope 5/12.\nShortcut: Flip and change sign, in that order.\nExam Trap: Keeping the sign gives the slope of a line parallel to the original.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q05": {
       "id": "geo-coord-m2-q05",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced · Hardening pass",
-      "prompt": "The lines y=2x+6 and y=−x+24 meet at P. Find OP², where O is the origin.",
+      "qtype": "mcq",
+      "prompt": "Find the distance between the parallel lines 5x + 12y = 39 and 5x + 12y = 26.",
       "options": [
-        "363 square units",
-        "360 square units",
-        "358 square units",
-        "720 square units"
+        "13/17",
+        "1",
+        "13",
+        "17"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Solve the line intersection, then use the squared-distance formula.\nStep-by-Step Solution: 2x+3k=−x+12k gives x=3k; y=9k. Thus OP²=(3k)²+(9k)²=90k².\nShortcut: Find P=(3k,9k), then sum the coordinate squares.\nExam Trap: The correct squared distance is 90k², not its square root.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Bring both lines to the same form, then divide the difference of the constants by the root of the squared coefficients.\nStep-by-Step Solution: |39 - 26| / sqrt(5^2 + 12^2) = 1.\nShortcut: The coefficients must match before subtracting the constants; here they already do.\nExam Trap: Using the sum of the coefficients as the denominator is a different line entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q06": {
       "id": "geo-coord-m2-q06",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the x-coordinate of the intersection of y=6x+9 and y=−3x+36.",
+      "qtype": "mcq",
+      "prompt": "A line has slope -2 and passes through (3, 5). Find its y-intercept.",
       "options": [
-        "5",
-        "1",
-        "3",
-        "6"
+        "-1",
+        "11",
+        "-6",
+        "5"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Set the two line expressions equal.\nStep-by-Step Solution: 2kx+3k=−kx+12k; 3kx=9k, x=3.\nShortcut: Equate y-values and divide by 3k.\nExam Trap: Equating slopes instead of line values.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Substitute the point into y = mx + c and solve for c.\nStep-by-Step Solution: 5 = -2(3) + c, so c = 11.\nShortcut: Subtract the product; do not add it.\nExam Trap: Adding gives the reflection of the intercept in the point.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q07": {
       "id": "geo-coord-m2-q07",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the perpendicular distance from (0,15) to the line 3x+4y−30=0.",
+      "qtype": "mcq",
+      "prompt": "Find the slope of the line through (2, 1) and (5, 13).",
       "options": [
-        "8 units",
-        "6 units",
-        "4 units",
-        "12 units"
+        "3",
+        "4",
+        "12",
+        "0.25"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Point-to-line distance is |Ax₀+By₀+C|/√(A²+B²).\nStep-by-Step Solution: Distance=|20k−10k|/5=2k.\nShortcut: Denominator is √(3²+4²)=5.\nExam Trap: Forgetting the absolute value or the normal length.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Slope is the change in y over the change in x, taken in the same order.\nStep-by-Step Solution: (13 - 1)/(5 - 2) = 4.\nShortcut: Always subtract in the same direction for both coordinates.\nExam Trap: Inverting the ratio gives the reciprocal slope, which is a different line.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q08": {
       "id": "geo-coord-m2-q08",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The line 2x + 3y = 12 meets the x-axis at A and the y-axis at B. Find the area of triangle OAB, where O is the origin.",
+      "qtype": "mcq",
+      "prompt": "The lines y = 3x +4 and y = 19 - 2x meet at P. Find OP^2, where O is the origin.",
       "options": [
-        "24",
-        "6",
-        "12",
-        "36"
+        "16",
+        "256",
+        "178",
+        "39"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The intercepts give the two legs of a right triangle at the origin, so area = ½ × x-intercept × y-intercept.\nStep-by-Step Solution: On the x-axis y = 0, so 2x = 12 and A = (6, 0). On the y-axis x = 0, so 3y = 12 and B = (0, 4). The triangle has legs 6 and 4, so its area is ½ × 6 × 4 = 12.\nShortcut: Intercepts are c/a and c/b without rearranging; here 12/2 and 12/3.\nExam Trap: Multiplying the intercepts without the factor of ½.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Find the intersection first, then apply the distance formula from the origin.\nStep-by-Step Solution: Equating gives x = 3 and y = 13, so OP^2 = 178.\nShortcut: OP^2 is the sum of the squares, not the square of the sum.\nExam Trap: Squaring the sum of the coordinates adds a cross term that is not there.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q09": {
       "id": "geo-coord-m2-q09",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "For what value of k are the lines kx − 3y = 6 and 4x + 6y = 9 perpendicular?",
+      "qtype": "mcq",
+      "prompt": "A circle passes through (0, 0), (10, 0) and (0, 24). Find the length of its diameter.",
       "options": [
-        "-4.50",
-        "9/2",
-        "6",
-        "3"
+        "240",
+        "52",
+        "26",
+        "34"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Two lines are perpendicular when the product of their slopes is −1.\nStep-by-Step Solution: The first line has slope k/3 and the second −4/6 = −2/3. Perpendicularity needs (k/3)(−2/3) = −1, so −2k/9 = −1 and k = 9/2.\nShortcut: Rearrange each line to y = mx + c before comparing slopes.\nExam Trap: Forgetting the minus sign and getting k = −9/2.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The origin and the two axis points form a right triangle, so the hypotenuse is the diameter.\nStep-by-Step Solution: The hypotenuse of the right triangle with legs 10 and 24 is 26, which is the diameter of the circle through all three points.\nShortcut: Thales: the right angle at the origin puts the hypotenuse on the circle as a diameter.\nExam Trap: The radius is half of this, and the answer asks for the diameter.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q10": {
       "id": "geo-coord-m2-q10",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A point P moves so that its distance from the point (3, 0) equals its distance from the y-axis. Which curve does P trace out?",
+      "qtype": "mcq",
+      "prompt": "Find the sum of the coordinates of the centre of x^2 + y^2 - 14x - 18y + 66 = 0.",
       "options": [
-        "y² = 6x − 9",
-        "y² = 6x + 9",
-        "x² = 6y − 9",
-        "y² = 3x − 9"
+        "8",
+        "16",
+        "32",
+        "66"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Equidistance from a point and a line is the definition of a parabola; square both distances and compare.\nStep-by-Step Solution: Let P be (x, y). Its distance from (3, 0) is √((x − 3)² + y²) and its distance from the y-axis is |x|. Squaring: (x − 3)² + y² = x², so x² − 6x + 9 + y² = x² and y² = 6x − 9.\nShortcut: The focus is (3, 0) and the directrix is x = 0, so the vertex is at (1.5, 0).\nExam Trap: Squaring and then forgetting that the cross term −6x must be kept.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The centre is at (g, f) where the equation is x^2 + y^2 - 2gx - 2fy + c = 0.\nStep-by-Step Solution: The centre is (7, 9), whose coordinates sum to 16.\nShortcut: The coefficients in the equation are twice the centre's coordinates.\nExam Trap: Halving the already-halved values gives a quarter of the true centre.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q11": {
       "id": "geo-coord-m2-q11",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A line has slope 3 and passes through (4, 8). Find its y-intercept.",
+      "qtype": "mcq",
+      "prompt": "Find the area of the triangle with vertices (0, 0), (20, 0) and (8, 15).",
       "options": [
-        "-2",
-        "-6",
-        "-4",
-        "-8"
+        "75",
+        "35",
+        "300",
+        "150"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Use y=mx+c and substitute the known point.\nStep-by-Step Solution: 2k=3(k)+c, so c=−k.\nShortcut: c=y−mx.\nExam Trap: Using the x-intercept formula.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The shoelace formula gives twice the area as a determinant, so halve it at the end.\nStep-by-Step Solution: The determinant is 300, so the area is 150.\nShortcut: With one vertex at the origin the formula reduces to half the cross product.\nExam Trap: Forgetting the half doubles the area.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q12": {
       "id": "geo-coord-m2-q12",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has vertices O(0,0), A(24,0), and B(0,32). Find the y-coordinate of its orthocentre.",
+      "qtype": "mcq",
+      "prompt": "Find the length of the perpendicular from (1, 1) to the line 5x + 12y = 39.",
       "options": [
-        "2",
-        "0",
-        "-2",
-        "5"
+        "39/17",
+        "22/13",
+        "17",
+        "22"
       ],
       "answer": 1,
-      "explanation": "Key Concept: In a right triangle the orthocentre is the vertex at the right angle.\nStep-by-Step Solution: OA is horizontal and OB vertical, so angle O is 90°. Orthocentre=O; y-coordinate=0.\nShortcut: The right-angle vertex is the orthocentre.\nExam Trap: Confusing the orthocentre with the centroid.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The distance is the value of the line at the point, over the root of the squared coefficients.\nStep-by-Step Solution: |5x1 + 12x1 - 39| / sqrt(5^2 + 12^2) = 22/13.\nShortcut: Substitute the point into the left side, then divide by the normal length.\nExam Trap: Reporting the numerator alone measures the line's value at the point, not the distance.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q13": {
       "id": "geo-coord-m2-q13",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has equation x²+y²−24x−32y+144=0. Find its radius.",
+      "qtype": "mcq",
+      "prompt": "Find the reflection of (3, 7) in the x-axis; report the sum of the image's coordinates.",
       "options": [
-        "16 units",
-        "18 units",
-        "14 units",
-        "32 units"
+        "4",
+        "-10",
+        "-4",
+        "10"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Complete squares to read the centre and radius.\nStep-by-Step Solution: (x−3k)²+(y−4k)²=16k², so radius=4k.\nShortcut: r²=(3k)²+(4k)²−9k²=16k².\nExam Trap: Using the centre’s distance from the origin as the radius.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Reflecting in the x-axis keeps x and negates y.\nStep-by-Step Solution: The image is (3, -7), whose coordinates sum to -4.\nShortcut: The axis reflected in is the one that stays unchanged.\nExam Trap: Negating both coordinates reflects in the origin instead.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q14": {
       "id": "geo-coord-m2-q14",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the area of the triangle with vertices (0,0), (24,0), and (8,16).",
+      "qtype": "mcq",
+      "prompt": "Find the y-intercept of the line through (2, 1) parallel to y = 3x + 4.",
       "options": [
-        "194 square units",
-        "190 square units",
-        "384 square units",
-        "192 square units"
+        "4",
+        "-5",
+        "7",
+        "5"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Use one horizontal side as base and the third vertex’s y-coordinate as height.\nStep-by-Step Solution: Base=6k, height=4k; area=½·6k·4k=12k².\nShortcut: Half base times perpendicular height.\nExam Trap: Using the slanted side as altitude.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: A parallel line has the same slope; only the intercept changes.\nStep-by-Step Solution: 1 = 3(2) + c, so c = -5.\nShortcut: Substitute the point into y = mx + c with the known slope.\nExam Trap: Keeping the original intercept draws a line through a different point.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q15": {
       "id": "geo-coord-m2-q15",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between A(4, 8) and B(28, 40).",
+      "qtype": "mcq",
+      "prompt": "Find the slope of the line through (10, 3) perpendicular to y = 5x.",
       "options": [
-        "42 units",
-        "38 units",
-        "40 units",
-        "80 units"
+        "5",
+        "-5",
+        "-0.2",
+        "0.2"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Distance formula follows from the Pythagorean theorem.\nStep-by-Step Solution: Δx=6k, Δy=8k; distance=√(36k²+64k²)=10k.\nShortcut: Use the 6-8-10 triangle.\nExam Trap: Adding coordinate differences without squaring.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Perpendicular slopes multiply to -1.\nStep-by-Step Solution: The required slope is the negative reciprocal of 5, i.e. -1/5.\nShortcut: Change the sign as well as inverting.\nExam Trap: Keeping the sign gives a parallel line, not a perpendicular one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q16": {
       "id": "geo-coord-m2-q16",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the x-coordinate of the intersection of y=8x+12 and y=−4x+48.",
+      "qtype": "mcq",
+      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (2, 4), (5, 10) and (11, 7).",
       "options": [
-        "5",
-        "3",
-        "1",
-        "6"
+        "39",
+        "27",
+        "13",
+        "19.5"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Set the two line expressions equal.\nStep-by-Step Solution: 2kx+3k=−kx+12k; 3kx=9k, x=3.\nShortcut: Equate y-values and divide by 3k.\nExam Trap: Equating slopes instead of line values.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The centroid is the average of the three vertices, coordinate by coordinate.\nStep-by-Step Solution: The centroid is (6, 7), and the sum is 13.\nShortcut: Divide by three, not by two.\nExam Trap: Dividing by two gives the answer a triangle's midpoint would have.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q17": {
       "id": "geo-coord-m2-q17",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the perpendicular distance from (0,20) to the line 3x+4y−40=0.",
+      "qtype": "mcq",
+      "prompt": "What is the distance of the point (-8, 15) from the x-axis?",
       "options": [
-        "8 units",
-        "10 units",
-        "6 units",
-        "16 units"
+        "7",
+        "30",
+        "8",
+        "15"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Point-to-line distance is |Ax₀+By₀+C|/√(A²+B²).\nStep-by-Step Solution: Distance=|20k−10k|/5=2k.\nShortcut: Denominator is √(3²+4²)=5.\nExam Trap: Forgetting the absolute value or the normal length.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The distance to the x-axis is the absolute value of the y-coordinate.\nStep-by-Step Solution: The y-coordinate is 15, so the distance is 15.\nShortcut: The x-coordinate gives the distance to the y-axis.\nExam Trap: The distance to the origin needs both coordinates.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q18": {
       "id": "geo-coord-m2-q18",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the midpoint of A(8, 16) and B(32, 40); report the sum of its coordinates.",
+      "qtype": "mcq",
+      "prompt": "The equation of the line through (4, -3) perpendicular to the x-axis is",
       "options": [
-        "50",
-        "46",
-        "96",
-        "48"
+        "y = -3",
+        "x = -3",
+        "y = 4",
+        "x = 4"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Midpoint coordinates are the averages of corresponding coordinates.\nStep-by-Step Solution: Midpoint=(5k,7k); coordinate sum=12k.\nShortcut: Average x and y separately.\nExam Trap: Using differences instead of averages.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: A line perpendicular to the x-axis is vertical, so every point on it shares the same x.\nStep-by-Step Solution: The x-coordinate is 4 at every point, so the equation is x = 4.\nShortcut: Vertical lines fix x, horizontal ones fix y.\nExam Trap: y = -3 is the line through the same point parallel to the x-axis.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q19": {
       "id": "geo-coord-m2-q19",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the slope of a line perpendicular to 4x+3y=48.",
+      "qtype": "mcq",
+      "prompt": "The vertices of a right triangle are (0, 0), (5, 0) and (0, 12). Find the distance from the midpoint of the hypotenuse to the right-angle vertex.",
       "options": [
-        "2.75",
-        "-1.25",
-        "0.75",
-        "1.5"
+        "5",
+        "17",
+        "13",
+        "6.5"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Perpendicular slopes are negative reciprocals.\nStep-by-Step Solution: Given slope=−4/3; perpendicular slope=3/4.\nShortcut: Take the negative reciprocal.\nExam Trap: Dropping the negative sign twice.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The midpoint of the hypotenuse is equidistant from all three vertices of a right triangle.\nStep-by-Step Solution: The hypotenuse is 13 cm long, so the distance is half of it: 6.5.\nShortcut: Half the hypotenuse is the radius of the circumcircle.\nExam Trap: The full hypotenuse is the diameter, twice what is asked.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q20": {
       "id": "geo-coord-m2-q20",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between parallel lines 3x−4y+60=0 and 3x−4y−40=0.",
+      "qtype": "mcq",
+      "prompt": "What is the slope of the line through (7, 3) and (7, 9)?",
       "options": [
-        "22 units",
-        "20 units",
-        "18 units",
-        "40 units"
+        "1",
+        "undefined",
+        "0",
+        "-1"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Parallel-line distance is the absolute constant-term difference divided by the normal length.\nStep-by-Step Solution: Distance=|15k−(−10k)|/√(3²+(-4)²)=25k/5=5k.\nShortcut: Divide the constant gap by 5.\nExam Trap: Using the coefficient difference without normalizing.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The x-coordinates are equal, so the line is vertical and its slope is undefined.\nStep-by-Step Solution: The run is 7 - 7 = 0, and division by zero has no value - the slope is undefined, not zero.\nShortcut: A vertical line has undefined slope; a horizontal one has slope zero.\nExam Trap: Zero would be a horizontal line, where the y-coordinates match instead.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q21": {
       "id": "geo-coord-m2-q21",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A line has slope 3 and passes through (5, 10). Find its y-intercept.",
+      "qtype": "mcq",
+      "prompt": "Find the slope of the perpendicular bisector of the segment joining (3, 4) and (11, 8).",
       "options": [
-        "-3",
-        "-5",
-        "-7",
-        "-10"
+        "0.5",
+        "-2",
+        "-0.5",
+        "2"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Use y=mx+c and substitute the known point.\nStep-by-Step Solution: 2k=3(k)+c, so c=−k.\nShortcut: c=y−mx.\nExam Trap: Using the x-intercept formula.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The perpendicular bisector runs at right angles to the segment, through its midpoint.\nStep-by-Step Solution: The segment's slope is 1/2, so the perpendicular slope is -2.\nShortcut: Take the negative reciprocal of the segment's slope.\nExam Trap: Keeping the sign gives the slope of a line parallel to the segment.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q22": {
       "id": "geo-coord-m2-q22",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has vertices O(0,0), A(30,0), and B(0,40). Find the y-coordinate of its orthocentre.",
+      "qtype": "mcq",
+      "prompt": "A circle has centre (9, 12) and passes through the origin. Find its radius.",
       "options": [
-        "0",
-        "2",
-        "-2",
-        "5"
+        "15",
+        "30",
+        "21",
+        "10.5"
       ],
       "answer": 0,
-      "explanation": "Key Concept: In a right triangle the orthocentre is the vertex at the right angle.\nStep-by-Step Solution: OA is horizontal and OB vertical, so angle O is 90°. Orthocentre=O; y-coordinate=0.\nShortcut: The right-angle vertex is the orthocentre.\nExam Trap: Confusing the orthocentre with the centroid.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The radius is the distance from the centre to any point on the circle, here the origin.\nStep-by-Step Solution: sqrt(9^2 + 12^2) = 15.\nShortcut: The distance formula with one point at the origin is just the root of the sum of squares.\nExam Trap: Adding the coordinates is a different, longer quantity.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q23": {
       "id": "geo-coord-m2-q23",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has equation x²+y²−30x−40y+225=0. Find its radius.",
+      "qtype": "mcq",
+      "prompt": "For what value of c is the line y = x + c tangent to the circle x^2 + y^2 = 100?",
       "options": [
-        "22 units",
-        "18 units",
-        "40 units",
-        "20 units"
+        "14.1421",
+        "20",
+        "7.0711",
+        "10"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Complete squares to read the centre and radius.\nStep-by-Step Solution: (x−3k)²+(y−4k)²=16k², so radius=4k.\nShortcut: r²=(3k)²+(4k)²−9k²=16k².\nExam Trap: Using the centre’s distance from the origin as the radius.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Tangency means the perpendicular distance from the centre to the line equals the radius.\nStep-by-Step Solution: The distance from the origin to y = x + c is |c|/sqrt 2, which equals 10 when c = 10 sqrt 2.\nShortcut: Set the distance equal to the radius, then solve.\nExam Trap: Twice the radius is the diameter, which is a different distance entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q24": {
       "id": "geo-coord-m2-q24",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the area of the triangle with vertices (0,0), (30,0), and (10,20).",
+      "qtype": "mcq",
+      "prompt": "In which quadrant does the point (-7, 4) lie?",
       "options": [
-        "302 square units",
-        "298 square units",
-        "300 square units",
-        "600 square units"
+        "I",
+        "III",
+        "IV",
+        "II"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Use one horizontal side as base and the third vertex’s y-coordinate as height.\nStep-by-Step Solution: Base=6k, height=4k; area=½·6k·4k=12k².\nShortcut: Half base times perpendicular height.\nExam Trap: Using the slanted side as altitude.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The signs of the two coordinates identify the quadrant.\nStep-by-Step Solution: x = -7 and y = 4, so the point lies in quadrant II.\nShortcut: Quadrant I is all positive, II has x negative, III both negative, IV has y negative.\nExam Trap: Reading the quadrant numbers as if they ran anticlockwise from anywhere but the top right is the usual slip.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q25": {
       "id": "geo-coord-m2-q25",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between A(5, 10) and B(35, 50).",
+      "qtype": "mcq",
+      "prompt": "The lines y = 3x + 3 and y = 2x - 5 are",
       "options": [
-        "52 units",
-        "50 units",
-        "48 units",
-        "100 units"
+        "perpendicular",
+        "parallel",
+        "the same line",
+        "neither parallel nor perpendicular"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Distance formula follows from the Pythagorean theorem.\nStep-by-Step Solution: Δx=6k, Δy=8k; distance=√(36k²+64k²)=10k.\nShortcut: Use the 6-8-10 triangle.\nExam Trap: Adding coordinate differences without squaring.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: Equal slopes mean parallel; slopes multiplying to -1 mean perpendicular.\nStep-by-Step Solution: The slopes are 3 and 2, whose product is 6.\nShortcut: Multiply the slopes: -1 means perpendicular, 1 means parallel when the intercepts differ.\nExam Trap: Same intercepts would make them the same line, which is not the case here.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q26": {
       "id": "geo-coord-m2-q26",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the x-coordinate of the intersection of y=10x+15 and y=−5x+60.",
-      "answerText": "3",
-      "explanation": "Key Concept: Set the two line expressions equal.\nStep-by-Step Solution: 2kx+3k=−kx+12k; 3kx=9k, x=3.\nShortcut: Equate y-values and divide by 3k.\nExam Trap: Equating slopes instead of line values.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "Find the distance between (4, 3) and (9, 15).",
+      "answerText": "13",
+      "explanation": "Key Concept: Distance formula from the coordinate differences.\nStep-by-Step Solution: sqrt(5^2 + 12^2) = 13.\nShortcut: The differences are the legs of a right triangle.\nExam Trap: Adding the differences gives a longer taxicab distance.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q27": {
       "id": "geo-coord-m2-q27",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the perpendicular distance from (0,25) to the line 3x+4y−50=0.",
-      "answerText": "10",
-      "explanation": "Key Concept: Point-to-line distance is |Ax₀+By₀+C|/√(A²+B²).\nStep-by-Step Solution: Distance=|20k−10k|/5=2k.\nShortcut: Denominator is √(3²+4²)=5.\nExam Trap: Forgetting the absolute value or the normal length.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "Find the slope of the line joining (2, 1) and (5, 13).",
+      "answerText": "4",
+      "explanation": "Key Concept: Change in y over change in x, taken in the same order.\nStep-by-Step Solution: (13 - 1)/(5 - 2) = 4.\nShortcut: Subtract in the same direction for both.\nExam Trap: Inverting the ratio gives the reciprocal slope.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q28": {
       "id": "geo-coord-m2-q28",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the midpoint of A(10, 20) and B(40, 50); report the sum of its coordinates.",
-      "answerText": "60",
-      "explanation": "Key Concept: Midpoint coordinates are the averages of corresponding coordinates.\nStep-by-Step Solution: Midpoint=(5k,7k); coordinate sum=12k.\nShortcut: Average x and y separately.\nExam Trap: Using differences instead of averages.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A line has slope -2 and passes through (3, 5). Give its y-intercept.",
+      "answerText": "11",
+      "explanation": "Key Concept: Substitute into y = mx + c and solve for c.\nStep-by-Step Solution: c = 5 - -2(3) = 11.\nShortcut: One multiplication and one subtraction.\nExam Trap: Adding instead of subtracting gives a different line.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q29": {
       "id": "geo-coord-m2-q29",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the slope of a line perpendicular to 4x+3y=60.",
-      "answerText": "0.75",
-      "explanation": "Key Concept: Perpendicular slopes are negative reciprocals.\nStep-by-Step Solution: Given slope=−4/3; perpendicular slope=3/4.\nShortcut: Take the negative reciprocal.\nExam Trap: Dropping the negative sign twice.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "The circle x^2 + y^2 - 14x - 18y + 66 = 0 has radius r. Give r^2.",
+      "answerText": "64",
+      "explanation": "Key Concept: After completing both squares, the right-hand side is the square of the radius.\nStep-by-Step Solution: r^2 = 7^2 + 9^2 - 66 = 64.\nShortcut: No square root needed, because the question asks for the square.\nExam Trap: Using the constant as r^2 ignores that the centre is not at the origin.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-coord-m2-q30": {
       "id": "geo-coord-m2-q30",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Coordinate Geometry",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the distance between parallel lines 3x−4y+75=0 and 3x−4y−50=0.",
-      "answerText": "25",
-      "explanation": "Key Concept: Parallel-line distance is the absolute constant-term difference divided by the normal length.\nStep-by-Step Solution: Distance=|15k−(−10k)|/√(3²+(-4)²)=25k/5=5k.\nShortcut: Divide the constant gap by 5.\nExam Trap: Using the coefficient difference without normalizing.",
-      "tags": [
-        "Geometry",
-        "Geometry — Coordinate Geometry",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "What is the distance of the point (-8, 15) from the origin?",
+      "answerText": "17",
+      "explanation": "Key Concept: The distance from the origin is the root of the sum of the squared coordinates.\nStep-by-Step Solution: sqrt(-8^2 + 15^2) = 17.\nShortcut: Both coordinates contribute, whatever their signs.\nExam Trap: Using one coordinate gives the distance to an axis, not to the origin.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-m2-m1-q01": {
       "id": "geo-m2-m1-q01",
@@ -89315,31 +89015,31 @@ window.ORBIT_MOCK_DATA = {
                     "geo-coord-m1-q03",
                     "geo-coord-m1-q04",
                     "geo-coord-m1-q05",
+                    "geo-coord-m1-q26",
                     "geo-coord-m1-q06",
                     "geo-coord-m1-q07",
                     "geo-coord-m1-q08",
                     "geo-coord-m1-q09",
+                    "geo-coord-m1-q27",
                     "geo-coord-m1-q10",
                     "geo-coord-m1-q11",
                     "geo-coord-m1-q12",
                     "geo-coord-m1-q13",
+                    "geo-coord-m1-q28",
                     "geo-coord-m1-q14",
                     "geo-coord-m1-q15",
                     "geo-coord-m1-q16",
                     "geo-coord-m1-q17",
+                    "geo-coord-m1-q29",
                     "geo-coord-m1-q18",
                     "geo-coord-m1-q19",
                     "geo-coord-m1-q20",
                     "geo-coord-m1-q21",
+                    "geo-coord-m1-q30",
                     "geo-coord-m1-q22",
                     "geo-coord-m1-q23",
                     "geo-coord-m1-q24",
-                    "geo-coord-m1-q25",
-                    "geo-coord-m1-q26",
-                    "geo-coord-m1-q27",
-                    "geo-coord-m1-q28",
-                    "geo-coord-m1-q29",
-                    "geo-coord-m1-q30"
+                    "geo-coord-m1-q25"
                   ]
                 }
               ],
@@ -89374,31 +89074,31 @@ window.ORBIT_MOCK_DATA = {
                     "geo-coord-m2-q03",
                     "geo-coord-m2-q04",
                     "geo-coord-m2-q05",
+                    "geo-coord-m2-q26",
                     "geo-coord-m2-q06",
                     "geo-coord-m2-q07",
                     "geo-coord-m2-q08",
                     "geo-coord-m2-q09",
+                    "geo-coord-m2-q27",
                     "geo-coord-m2-q10",
                     "geo-coord-m2-q11",
                     "geo-coord-m2-q12",
                     "geo-coord-m2-q13",
+                    "geo-coord-m2-q28",
                     "geo-coord-m2-q14",
                     "geo-coord-m2-q15",
                     "geo-coord-m2-q16",
                     "geo-coord-m2-q17",
+                    "geo-coord-m2-q29",
                     "geo-coord-m2-q18",
                     "geo-coord-m2-q19",
                     "geo-coord-m2-q20",
                     "geo-coord-m2-q21",
+                    "geo-coord-m2-q30",
                     "geo-coord-m2-q22",
                     "geo-coord-m2-q23",
                     "geo-coord-m2-q24",
-                    "geo-coord-m2-q25",
-                    "geo-coord-m2-q26",
-                    "geo-coord-m2-q27",
-                    "geo-coord-m2-q28",
-                    "geo-coord-m2-q29",
-                    "geo-coord-m2-q30"
+                    "geo-coord-m2-q25"
                   ]
                 }
               ],

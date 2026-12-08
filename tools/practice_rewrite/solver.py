@@ -2204,7 +2204,7 @@ def _(m):
     return v ** 0.5
 
 
-@rule(r"The circle x\^2 \+ y\^2 - (\d+)x - (\d+)y \+ (\d+) = 0 has radius")
+@rule(r"The circle x\^2 \+ y\^2 - (\d+)x - (\d+)y \+ (\d+) = 0 has radius$")
 def _(m):
     b1, b2, c = map(int, m.groups())
     g, f = Fraction(b1, 2), Fraction(b2, 2)
@@ -2497,6 +2497,247 @@ def _(m):
 @rule(r"Every rectangle is not a square because")
 def _(m):
     return "its sides need not all be equal"
+
+# ---- geometry: coordinate geometry ----------------------------------------- #
+def _dist(x1, y1, x2, y2):
+    v = (x2 - x1) ** 2 + (y2 - y1) ** 2
+    r = v ** 0.5
+    return int(r) if abs(r - round(r)) < 1e-9 else round(r, 4)
+
+
+@rule(r"Find the distance between A\((-?\d+), (-?\d+)\) and B\((-?\d+), (-?\d+)\)\.")
+def _(m):
+    x1, y1, x2, y2 = map(int, m.groups())
+    return _dist(x1, y1, x2, y2)
+
+
+@rule(r"Find the distance between \((-?\d+), (-?\d+)\) and \((-?\d+), (-?\d+)\)\.")
+def _(m):
+    x1, y1, x2, y2 = map(int, m.groups())
+    return _dist(x1, y1, x2, y2)
+
+
+@rule(r"The point P divides the segment from A\((-?\d+), (-?\d+)\) to B\((-?\d+), (-?\d+)\) in the "
+      r"ratio (\d+) : (\d+) from A\. Find the sum of P's coordinates\.")
+def _(m):
+    ax, ay, bx, by, m1, n1 = map(int, m.groups())
+    px = Fraction(m1 * bx + n1 * ax, m1 + n1)
+    py = Fraction(m1 * by + n1 * ay, m1 + n1)
+    return px + py
+
+
+@rule(r"Find the midpoint of A\((-?\d+), (-?\d+)\) and B\((-?\d+), (-?\d+)\); report the product of "
+      r"its coordinates\.")
+def _(m):
+    x1, y1, x2, y2 = map(int, m.groups())
+    mx = Fraction(x1 + x2, 2)
+    my = Fraction(y1 + y2, 2)
+    return mx * my
+
+
+@rule(r"Find the slope of a line perpendicular to (\d+)x \+ (\d+)y = \d+\.")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return Fraction(a, b_)
+
+
+@rule(r"Find the distance between the parallel lines (\d+)x \+ (\d+)y = (\d+) and (\d+)x \+ (\d+)y = (\d+)\.")
+def _(m):
+    a1, b1, c1, a2, b2, c2 = map(int, m.groups())
+    if (a1, b1) != (a2, b2):
+        return None
+    return Fraction(abs(c1 - c2), int((a1 * a1 + b1 * b1) ** 0.5))
+
+
+@rule(r"A line has slope (-?\d+) and passes through \((-?\d+), (-?\d+)\)\. (?:Find|Give) its y-intercept\.")
+def _(m):
+    s, x, y = map(int, m.groups())
+    return y - s * x
+
+
+@rule(r"Find the slope of the line through \((-?\d+), (-?\d+)\) and \((-?\d+), (-?\d+)\)\.")
+def _(m):
+    x1, y1, x2, y2 = map(int, m.groups())
+    if x1 == x2:
+        return None
+    return Fraction(y2 - y1, x2 - x1)
+
+
+@rule(r"Find the slope of the line joining \((-?\d+), (-?\d+)\) and \((-?\d+), (-?\d+)\)\.")
+def _(m):
+    x1, y1, x2, y2 = map(int, m.groups())
+    if x1 == x2:
+        return None
+    return Fraction(y2 - y1, x2 - x1)
+
+
+@rule(r"The lines y = (-?\d+)x ([-+]\d+) and y = (-?\d+) - (\d+)x meet at P\. Find OP\^2, where O is the "
+      r"origin\.")
+def _(m):
+    s1, c1, c2, s2 = map(int, m.groups())
+    if s1 + s2 == 0:
+        return None
+    x = Fraction(c2 - c1, s1 + s2)
+    y = s1 * x + c1
+    return x * x + y * y
+
+
+@rule(r"The circle x\^2 \+ y\^2 - (\d+)x - (\d+)y \+ (\d+) = 0 has radius$")
+def _(m):
+    b1, b2, c = map(int, m.groups())
+    v = Fraction(b1, 2) ** 2 + Fraction(b2, 2) ** 2 - c
+    if v <= 0:
+        return None
+    r = float(v) ** 0.5
+    return int(r) if abs(r - round(r)) < 1e-9 else round(r, 4)
+
+
+@rule(r"The circle x\^2 \+ y\^2 - (\d+)x - (\d+)y \+ (\d+) = 0 has radius r\. Give r\^2\.")
+def _(m):
+    b1, b2, c = map(int, m.groups())
+    return Fraction(b1, 2) ** 2 + Fraction(b2, 2) ** 2 - c
+
+
+@rule(r"Find the sum of the coordinates of the centre of x\^2 \+ y\^2 - (\d+)x - (\d+)y \+ (\d+) = 0\.")
+def _(m):
+    b1, b2, _c = map(int, m.groups())
+    return Fraction(b1, 2) + Fraction(b2, 2)
+
+
+@rule(r"Find the area of the triangle with vertices \((\d+), (\d+)\), \((\d+), (\d+)\) and \((\d+), (\d+)\)\.")
+def _(m):
+    x1, y1, x2, y2, x3, y3 = map(int, m.groups())
+    twice = abs(x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2))
+    return Fraction(twice, 2)
+
+
+@rule(r"Find the length of the perpendicular from \((-?\d+), (-?\d+)\) to the line (\d+)x \+ (\d+)y = (\d+)\.")
+def _(m):
+    x, y, a, b_, c = map(int, m.groups())
+    return Fraction(abs(a * x + b_ * y - c), int((a * a + b_ * b_) ** 0.5))
+
+
+@rule(r"Find the reflection of \((-?\d+), (-?\d+)\) in the x-axis; report the sum of the image's "
+      r"coordinates\.")
+def _(m):
+    x, y = map(int, m.groups())
+    return x - y
+
+
+@rule(r"Find the y-intercept of the line through \((-?\d+), (-?\d+)\) parallel to y = (-?\d+)x \+ (-?\d+)\.")
+def _(m):
+    x, y, s, _c = map(int, m.groups())
+    return y - s * x
+
+
+@rule(r"Find the slope of the line through \((-?\d+), (-?\d+)\) perpendicular to y = (-?\d+)x\.")
+def _(m):
+    _x, _y, s = map(int, m.groups())
+    return Fraction(-1, s)
+
+
+@rule(r"Find the sum of the coordinates of the centroid of the triangle with vertices \((-?\d+), (-?\d+)\), "
+      r"\((-?\d+), (-?\d+)\) and \((-?\d+), (-?\d+)\)\.")
+def _(m):
+    vals = list(map(int, m.groups()))
+    return Fraction(sum(vals), 3)
+
+
+@rule(r"What is the distance of the point \((-?\d+), (-?\d+)\) from the x-axis\?")
+def _(m):
+    _x, y = map(int, m.groups())
+    return abs(y)
+
+
+@rule(r"What is the distance of the point \((-?\d+), (-?\d+)\) from the origin\?")
+def _(m):
+    x, y = map(int, m.groups())
+    return _dist(0, 0, x, y)
+
+
+@rule(r"The equation of the line through \((\d+), (-?\d+)\) parallel to the x-axis is")
+def _(m):
+    _x, y = map(int, m.groups())
+    return "y = %d" % y
+
+
+@rule(r"The equation of the line through \((\d+), (-?\d+)\) perpendicular to the x-axis is")
+def _(m):
+    x, _y = map(int, m.groups())
+    return "x = %d" % x
+
+
+@rule(r"The vertices of a right triangle are \(0, 0\), \((\d+), (\d+)\) and \((\d+), (\d+)\)\. Find the distance "
+      r"from the midpoint of the hypotenuse to the right-angle vertex\.")
+def _(m):
+    a1, b1, a2, b2 = map(int, m.groups())
+    # The two non-origin vertices are the ends of the legs, so the hypotenuse
+    # joins them; the midpoint is half the distance between them.
+    hyp = ((a1 - a2) ** 2 + (b1 - b2) ** 2) ** 0.5
+    return Fraction(int(hyp), 2) if abs(hyp - round(hyp)) < 1e-9 else round(hyp / 2, 4)
+
+
+@rule(r"What is the slope of the line through \((\d+), (\d+)\) and \((\d+), (\d+)\)\?")
+def _(m):
+    x1, y1, x2, y2 = map(int, m.groups())
+    if x1 == x2:
+        return "undefined"
+    return Fraction(y2 - y1, x2 - x1)
+
+
+@rule(r"Find the slope of the perpendicular bisector of the segment joining \((-?\d+), (-?\d+)\) and "
+      r"\((-?\d+), (-?\d+)\)\.")
+def _(m):
+    x1, y1, x2, y2 = map(int, m.groups())
+    if y1 == y2:
+        return "undefined"
+    return -Fraction(x2 - x1, y2 - y1)
+
+
+@rule(r"A circle has centre \((-?\d+), (-?\d+)\) and passes through the origin\. Find its radius\.")
+def _(m):
+    x, y = map(int, m.groups())
+    return _dist(0, 0, x, y)
+
+
+@rule(r"For what value of c is the line y = x \+ c tangent to the circle x\^2 \+ y\^2 = (\d+)\?")
+def _(m):
+    n = int(m.group(1))
+    r = n ** 0.5
+    if abs(r - round(r)) > 1e-9:
+        return None
+    return round(round(r) * 2 ** 0.5, 4)
+
+
+@rule(r"In which quadrant does the point \((-?\d+), (-?\d+)\) lie\?")
+def _(m):
+    x, y = map(int, m.groups())
+    if x > 0 and y > 0:
+        return "I"
+    if x < 0 and y > 0:
+        return "II"
+    if x < 0 and y < 0:
+        return "III"
+    if x > 0 and y < 0:
+        return "IV"
+    return None
+
+
+@rule(r"The lines y = (-?\d+(?:/\d+)?)x \+ (-?\d+) and y = (-?\d+(?:/\d+)?)x - (-?\d+) are")
+def _(m):
+    s1, _c1, s2, _c2 = m.groups()
+    m1, m2 = Fraction(s1), Fraction(s2)
+    if m1 == m2:
+        return "parallel"
+    if m1 * m2 == -1:
+        return "perpendicular"
+    return "neither parallel nor perpendicular"
+
+@rule(r"A circle passes through \(0, 0\), \((\d+), 0\) and \(0, (\d+)\)\. Find the length of its diameter\.")
+def _(m):
+    a, b_ = map(int, m.groups())
+    v = (a * a + b_ * b_) ** 0.5
+    return int(v) if abs(v - round(v)) < 1e-9 else round(v, 4)
 
 
 def normalise(prompt: str) -> str:
