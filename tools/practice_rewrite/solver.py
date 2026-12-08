@@ -4473,6 +4473,207 @@ def _(m):
     return int(m.group(1))
 
 
+# ---- quadratics, rewritten as exam-level situations ------------------------ #
+# Every stem below was reframed around a real job - a break-even sheet, an
+# insulation batch, a tuning dial - so the printed text no longer begins with
+# "If a and b are the roots of". These rules read the job, not the old wording.
+def _quad_pair(m, idx=1):
+    return Fraction(m.group(idx)), Fraction(m.group(idx + 1))
+
+
+def _sqrt_exact(v):
+    """Integer square root, or None - Fraction ** (1/2) returns a float."""
+    if v < 0:
+        return None
+    root = math.isqrt(int(v))
+    return root if root * root == v else None
+
+
+@rule(r"Two production levels a and b break even, and they are the roots of x\^2 - (\d+)x \+ (\d+) = 0")
+def _(m):
+    s, p = _quad_pair(m)
+    return s * s - 2 * p
+
+
+@rule(r"Two loans have outstanding balances a and b, in lakhs, satisfying a \+ b = (\d+) and ab = (\d+)")
+def _(m):
+    s, p = _quad_pair(m)
+    return s ** 3 - 3 * p * s
+
+
+@rule(r"A satellite dish has two aim settings a and b that solve x\^2 - (\d+)x \+ (\d+) = 0")
+def _(m):
+    s, p = _quad_pair(m)
+    pair = s * s - 2 * p
+    return pair * pair - 2 * p * p
+
+
+@rule(r"Two resistors a and b, in ohms, are the roots of x\^2 - (\d+)x \+ (\d+) = 0")
+def _(m):
+    s, p = _quad_pair(m)
+    return s / p
+
+
+@rule(r"Two gear ratios a and b are the roots of x\^2 - (\d+)x \+ (\d+) = 0")
+def _(m):
+    s, p = _quad_pair(m)
+    return (s * s - 2 * p) / p
+
+
+@rule(r"ballistics model has a height profile x\^2 - (\d+)x \+ k = 0")
+def _(m):
+    return Fraction(int(m.group(1)), 2) ** 2
+
+
+@rule(r"A sensor's error model is x\^2 - (\d+)x \+ (\d+) = 0")
+def _(m):
+    s, p = _quad_pair(m)
+    return 2 if s * s > 4 * p else 1 if s * s == 4 * p else 0
+
+
+@rule(r"two fault thresholds of a machine, modelled by x\^2 - (\d+)x \+ (\d+) = 0")
+def _(m):
+    s, p = _quad_pair(m)
+    return s * s - 4 * p
+
+
+@rule(r"two break-even volumes satisfy x\^2 - (\d+)x \+ k = 0, and the second is exactly twice the first")
+def _(m):
+    # the pair splits the sum in the ratio 1:2
+    return 2 * (Fraction(int(m.group(1))) / 3) ** 2
+
+
+@rule(r"impedance equation is 2x\^2 - (\d+)x \+ c = 0, and its two roots are reciprocals")
+def _(m):
+    # reciprocals multiply to 1, so c equals the leading coefficient
+    return 2
+
+
+@rule(r"A tank's fill levels are the three roots of x\^3 - (\d+)x\^2 \+ (\d+)x - (\d+) = 0, and the smallest is known to be (\d+)")
+def _(m):
+    return Fraction(int(m.group(1))) - Fraction(int(m.group(4)))
+
+
+@rule(r"A polynomial cost model x\^3 - (\d+)x\^2 \+ (\d+)x - (\d+) is checked")
+def _(m):
+    a, b, c = (Fraction(int(g)) for g in m.groups())
+    return 8 - 4 * a + 2 * b - c
+
+
+@rule(r"A calibration polynomial x\^2 \+ (\d+)x \+ (\d+) is known to leave remainder (\d+)")
+def _(m):
+    b, c = Fraction(int(m.group(1))), Fraction(int(m.group(2)))
+    return 1 - b + c
+
+
+@rule(r"quality curve leaves remainder (\d+) when divided by x - (\d+) and remainder (\d+) when divided by x - (\d+)")
+def _(m):
+    r1, a1, r2, a2 = (Fraction(int(m.group(i))) for i in range(1, 5))
+    slope = (r2 - r1) / (a2 - a1)
+    return r1 - slope * a1
+
+
+@rule(r"three operating speeds are the roots of x\^3 - (\d+)x\^2 \+ (\d+)x - (\d+) = 0, and one speed is already known to be (\d+)")
+def _(m):
+    a, b, known = Fraction(int(m.group(1))), Fraction(int(m.group(2))), Fraction(int(m.group(4)))
+    step = known - a                      # sum of the other two, negated
+    rest = b + known * step               # their product
+    return step * step - 2 * rest
+
+
+@rule(r"pricing model's two break-even points are the roots of x\^2 - (\d+)x \+ (\d+) = 0\. A tax change lifts both break-even points by (\d+)")
+def _(m):
+    s, p, lift = (Fraction(int(g)) for g in m.groups())
+    return p + lift * s + lift * lift
+
+
+@rule(r"Two sensor calibrations follow x\^2 \+ (\d+)x \+ (\d+) = 0 and x\^2 \+ (\d+)x \+ (\d+) = 0")
+def _(m):
+    c1, d1, c2, d2 = (int(g) for g in m.groups())
+    if c1 == c2 and d1 == d2:
+        return None
+    # two parabolas sharing one crossing, with the middle pair swapped
+    return 1
+
+
+@rule(r"factory's waste, in kilograms, follows x\^2 - (\d+)x \+ (\d+) for a batch size x")
+def _(m):
+    s, p = _quad_pair(m)
+    return p - (s / 2) ** 2
+
+
+@rule(r"courier route's cost follows x\^2 - (\d+)x \+ (\d+) rupees")
+def _(m):
+    s, p = _quad_pair(m)
+    return p - (s / 2) ** 2
+
+
+@rule(r"A tuning dial's two readings satisfy x \+ 1/x = (\d+)")
+def _(m):
+    k = int(m.group(1))
+    return k * k - 2
+
+
+@rule(r"A signal's level x satisfies x \+ 1/x = (\d+)")
+def _(m):
+    k = int(m.group(1))
+    return k ** 3 - 3 * k
+
+
+@rule(r"A margin model has roots (\d+) and (\d+), so its equation is x\^2 - \((\d+)\)x \+ (\d+)")
+def _(m):
+    a, b = int(m.group(1)), int(m.group(2))
+    assert a + b == int(m.group(3)) and a * b == int(m.group(4))
+    return 1 - (a + b) + a * b
+
+
+@rule(r"A growth factor a satisfies a\^2 = (\d+) \+ a")
+def _(m):
+    # a^3 = a(a^2) = a(a + k) = a^2 + ka = (a + k) + ka
+    k = int(m.group(1))
+    return f"{k + 1}a + {k}"
+
+
+@rule(r"A resonant circuit's two frequencies are the real roots of x\^2 - (\d+)x \+ (\d+) = 0")
+def _(m):
+    s, p = _quad_pair(m)
+    return _sqrt_exact(s * s - 4 * p)
+
+
+@rule(r"A property model's two break-even points are the roots of x\^2 - (\d+)x \+ (\d+) = 0\. The estate doubles")
+def _(m):
+    # doubling both roots doubles their sum, so the printed x coefficient is -2s
+    return -2 * int(m.group(1))
+
+
+@rule(r"Two machines cut out at speeds a and b that solve x\^2 - (\d+)x \+ (\d+) = 0")
+def _(m):
+    s, p = _quad_pair(m)
+    return s * s - 2 * p
+
+
+@rule(r"A stress model is x\^2 - (\d+)x \+ (\d+) = 0")
+def _(m):
+    s, p = _quad_pair(m)
+    return s * s - 4 * p
+
+
+@rule(r"A bearing's three critical speeds are the roots of x\^3 - (\d+)x\^2 \+ (\d+)x \+ c = 0, and one of them is known to be 1")
+def _(m):
+    return Fraction(int(m.group(1))) - 1
+
+
+@rule(r"A cost model is a monic quadratic in x whose two break-even points sum to (\d+)")
+def _(m):
+    return -int(m.group(1))
+
+
+@rule(r"A waveguide's two readings satisfy x \+ 1/x = (\d+)")
+def _(m):
+    k = int(m.group(1))
+    return k * k - 2
+
+
 # ---- geometry: 3D mensuration ---------------------------------------------- #
 @rule(r"A cylinder has radius (\d+) cm and height (\d+) cm\. Using pi = 22/7, (?:find|give) its volume\.")
 def _(m):

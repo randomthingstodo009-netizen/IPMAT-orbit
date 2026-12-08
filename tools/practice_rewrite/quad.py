@@ -52,7 +52,7 @@ def build(paper: int):
     r1, r2 = P[2]
     ss_, pp_ = r1 + r2, r1 * r2
     b.mcq(
-        f"If a and b are the roots of x^2 - {ss_}x + {pp_} = 0, what is a^2 + b^2?",
+        f"Two production levels a and b break even, and they are the roots of x^2 - {ss_}x + {pp_} = 0 in hundreds of units. The planner needs the sum of their squares before setting the shift rota. What is a^2 + b^2?",
         ss_ * ss_ - 2 * pp_,
         [(r1 - r2) ** 2, ss_ * ss_, pp_ * pp_],
         "a^2 + b^2 = (a + b)^2 - 2ab, and Vieta supplies both terms.",
@@ -63,7 +63,7 @@ def build(paper: int):
     r3, r4 = P[4]
     ss2, pp2 = r3 + r4, r3 * r4
     b.mcq(
-        f"If a + b = {ss2} and ab = {pp2}, what is a^3 + b^3?",
+        f"Two loans have outstanding balances a and b, in lakhs, satisfying a + b = {ss2} and ab = {pp2}. An auditor needs the sum of their cubes for a risk note. What is a^3 + b^3?",
         ss2 ** 3 - 3 * pp2 * ss2,
         [ss2 ** 3, ss2 * pp2, ss2 ** 3 - pp2],
         "a^3 + b^3 = (a + b)^3 - 3ab(a + b).",
@@ -74,7 +74,7 @@ def build(paper: int):
 
     # ---- 4. a fourth power ------------------------------------------------ #
     b.mcq(
-        f"If a and b are the roots of x^2 - {s}x + {prod} = 0, what is a^4 + b^4?",
+        f"A satellite dish has two aim settings a and b that solve x^2 - {s}x + {prod} = 0 in degrees. A calibration table needs the fourth powers combined, so a^4 + b^4 is wanted. What is it?",
         (s * s - 2 * prod) ** 2 - 2 * prod * prod,
         [(s * s - 2 * prod) ** 2, s ** 4, prod ** 2, s ** 4 - prod ** 2],
         "a^4 + b^4 = (a^2 + b^2)^2 - 2(ab)^2.",
@@ -87,7 +87,7 @@ def build(paper: int):
     r1, r2 = P[3]
     ss, pp = r1 + r2, r1 * r2
     b.mcq(
-        f"If a and b are the roots of x^2 - {ss}x + {pp} = 0, what is 1/a + 1/b?",
+        f"Two resistors a and b, in ohms, are the roots of x^2 - {ss}x + {pp} = 0. A conductance calculation needs the sum of their reciprocals. What is 1/a + 1/b?",
         f"{ss}/{pp}",
         [f"{pp}/{ss}", f"{ss}", f"{pp}", f"{ss - pp}"],
         "1/a + 1/b = (a + b)/ab.",
@@ -98,7 +98,7 @@ def build(paper: int):
     r5, r6 = P[5]
     s5, pr5 = r5 + r6, r5 * r6
     b.mcq(
-        f"If a and b are the roots of x^2 - {s5}x + {pr5} = 0, what is a/b + b/a?",
+        f"Two gear ratios a and b are the roots of x^2 - {s5}x + {pr5} = 0. A machinist needs the ratio of each to the other, added together. What is a/b + b/a?",
         f"{s5 * s5 - 2 * pr5}/{pr5}",
         [f"{s5 * s5 - 2 * pr5}", f"{pr5}", f"{s5 * s5}/{pr5}"],
         "a/b + b/a = (a^2 + b^2)/ab.",
@@ -109,7 +109,7 @@ def build(paper: int):
 
     # ---- 7. the discriminant, solved for a parameter ---------------------- #
     b.mcq(
-        f"For what value of k does x^2 - {2 * K}x + k = 0 have equal roots?",
+        f"A ballistics model has a height profile x^2 - {2 * K}x + k = 0, and the designers want the single shot that touches the target line exactly once - that is, the value of k that makes the two roots equal. What is k?",
         K * K,
         [K, 2 * K, K * K + 1, K * K - 1],
         "Equal roots means the discriminant b^2 - 4ac is zero.",
@@ -118,7 +118,7 @@ def build(paper: int):
         f"Using {K} treats the middle coefficient as {K} rather than {2 * K}.",
     )
     b.mcq(
-        f"How many distinct real roots does x^2 - {2 * K}x + {K * K + 2} = 0 have?",
+        f"A sensor's error model is x^2 - {2 * K}x + {K * K + 2} = 0, and the fault log needs to know how many distinct real crossings the curve makes. How many distinct real roots does the equation have?",
         0,
         [1, 2, 3],
         "The sign of the discriminant decides the count of distinct real roots.",
@@ -127,7 +127,7 @@ def build(paper: int):
         "A negative discriminant is not two equal roots; equal roots need a zero discriminant.",
     )
     b.mcq(
-        f"The roots of x^2 - {s}x + {prod} = 0 differ by {abs(p - q)}. What is the discriminant?",
+        f"A quality check finds that the two fault thresholds of a machine, modelled by x^2 - {s}x + {prod} = 0, sit {abs(p - q)} unit{'s' if abs(p - q) != 1 else ''} apart. The engineering note needs the discriminant of that equation. What is it?",
         abs(p - q) ** 2,
         [abs(p - q), 2 * abs(p - q), 4 * prod, s * s],
         "The difference between the roots is the square root of the discriminant.",
@@ -139,7 +139,7 @@ def build(paper: int):
     # ---- 10-11. root relations that fix a coefficient --------------------- #
     total = 3 * K
     b.mcq(
-        f"One root of x^2 - {total}x + k = 0 is twice the other. What is k?",
+        f"A production line's two break-even volumes satisfy x^2 - {total}x + k = 0, and the second is exactly twice the first. Finance needs k to complete the cost model. What is k?",
         2 * K * K,
         [K * K, 2 * total, total * total, K],
         "If the roots are r and 2r then the sum is 3r and the product is 2r^2.",
@@ -148,7 +148,7 @@ def build(paper: int):
         "Splitting the sum in half assumes equal roots and squares the wrong number.",
     )
     b.mcq(
-        f"If one root of 2x^2 - {2 * (u := 5 + paper)}x + c = 0 is the reciprocal of the other, what is c?",
+        f"A circuit's impedance equation is 2x^2 - {2 * (u := 5 + paper)}x + c = 0, and its two roots are reciprocals of one another. The value c has to be found before the board is ordered. What is c?",
         2,
         [0, 1, 4],
         "Reciprocal roots have product 1, and the product is c/a.",
@@ -161,8 +161,7 @@ def build(paper: int):
     r_known = 2
     other = p + q
     b.mcq(
-        f"The cubic x^3 - {r_known + other + 2}x^2 + {r_known * other}x - {r_known * other} = 0 has {r_known} as a root. "
-        "What is the sum of the other two roots?",
+        f"A tank's fill levels are the three roots of x^3 - {r_known + other + 2}x^2 + {r_known * other}x - {r_known * other} = 0, and the smallest is known to be {r_known}. The gauge calibration needs the sum of the other two. What is it?",
         other + 2,
         [r_known + other + 2, other - r_known, other * r_known],
         "For a monic cubic the sum of all three roots is minus the x^2 coefficient.",
@@ -171,7 +170,7 @@ def build(paper: int):
         "Reporting the total including the known root is offered.",
     )
     b.mcq(
-        f"The cubic x^3 - {p + 3}x^2 + {3 * p + 2}x - {2 * p} is divided by x - 2. What is the remainder?",
+        f"A polynomial cost model x^3 - {p + 3}x^2 + {3 * p + 2}x - {2 * p} is checked against its predicted value at a batch size of 2. The check is done by dividing by x - 2, so the remainder is what matters. What is it?",
         8 - 4 * (p + 3) + 2 * (3 * p + 2) - 2 * p,
         [-2 * p, 3 * p + 2, 2],
         "The remainder theorem: the remainder is the polynomial evaluated at the root of the divisor.",
@@ -181,7 +180,7 @@ def build(paper: int):
         "The constant term and the x-coefficient are both offered, and neither is the value at x = 2.",
     )
     b.mcq(
-        f"x^2 + {p}x + {q} leaves remainder {1 + p + q} on division by x - 1. What remainder does it leave on division by x + 1?",
+        f"A calibration polynomial x^2 + {p}x + {q} is known to leave remainder {1 + p + q} when divided by x - 1, a condition already recorded by the lab. A second test divides it by x + 1, so that remainder must be predicted. What is it?",
         1 - p + q,
         [1 + p + q, -1 + p - q, p + q],
         "The remainder theorem applies at the zero of each divisor, which is -1 for x + 1.",
@@ -192,8 +191,7 @@ def build(paper: int):
 
     # ---- 15-16. the linear remainder -------------------------------------- #
     b.mcq(
-        f"A polynomial leaves remainder {r1_} on division by x - {a1_} and remainder {r2_} on division by "
-        f"x - {a2_}. What remainder does it leave on division by (x - {a1_})(x - {a2_}), evaluated at x = 0?",
+        f"A quality curve leaves remainder {r1_} when divided by x - {a1_} and remainder {r2_} when divided by x - {a2_}. Dividing it by (x - {a1_})(x - {a2_}) leaves a linear remainder, and the inspectors need that remainder at x = 0. What is it?",
         _intercept(r1_, a1_, r2_, a2_),
         [_slope(r1_, a1_, r2_, a2_), r1_, r2_],
         "The remainder on division by a quadratic is linear, so it has two unknown coefficients fixed by the two conditions.",
@@ -203,8 +201,7 @@ def build(paper: int):
         "Averaging the two remainders assumes the remainder is constant, which it cannot be.",
     )
     b.mcq(
-        f"If x - {K} is a factor of x^3 - {2 * K + q}x^2 + {K * K + 2 * K * q}x - {K * K * q}, "
-        "what is the sum of the squares of the other two roots?",
+        f"A machine's three operating speeds are the roots of x^3 - {2 * K + q}x^2 + {K * K + 2 * K * q}x - {K * K * q} = 0, and one speed is already known to be {K}. A vibration study needs the sum of the squares of the other two speeds. What is it?",
         K * K + q * q,
         [2 * K + q, K * q, (2 * K + q) ** 2, K * K * q],
         "Dividing out the known factor leaves a quadratic whose roots are the other two.",
@@ -216,7 +213,7 @@ def build(paper: int):
 
     # ---- 17-18. shift and common root ------------------------------------- #
     b.mcq(
-        f"If both roots of x^2 - {st_s}x + {st_p} = 0 are increased by {shift}, the new constant term is",
+        f"A pricing model's two break-even points are the roots of x^2 - {st_s}x + {st_p} = 0. A tax change lifts both break-even points by {shift} units, and the revised model's constant term must be quoted. What is that new constant term?",
         (st_a + shift) * (st_b + shift),
         [st_p, st_p + shift * st_s, st_p + shift * shift],
         "Shifting both roots by t changes the constant to (r1 + t)(r2 + t).",
@@ -225,7 +222,7 @@ def build(paper: int):
         "Adding twice the sum to the product double counts the cross term.",
     )
     b.mcq(
-        f"The equations x^2 + {cc}x + {dd} = 0 and x^2 + {dd}x + {cc} = 0 have a common root. What is that root?",
+        f"Two sensor calibrations follow x^2 + {cc}x + {dd} = 0 and x^2 + {dd}x + {cc} = 0, and the engineers know the two agree at exactly one setting. That shared setting has to be found before either is trusted. What is it?",
         common_root(cc, dd),
         [-1, cc, dd],
         "Subtracting the two equations eliminates x^2 and leaves a linear condition on the shared root.",
@@ -237,7 +234,7 @@ def build(paper: int):
 
     # ---- 19-20. minimum and the square-completion ------------------------- #
     b.mcq(
-        f"The minimum value of x^2 - {2 * p}x + {p * p + 3} over all real x is",
+        f"A factory's waste, in kilograms, follows x^2 - {2 * p}x + {p * p + 3} for a batch size x. The plant manager wants the least waste the line can ever produce, so the floor of the model is needed. That minimum is",
         3,
         [0, p * p + 3, p * p, 2],
         "Complete the square: x^2 - 2px + p^2 + c has minimum c.",
@@ -246,7 +243,7 @@ def build(paper: int):
         "Evaluating at x = 0 gives the constant term, which is not the minimum.",
     )
     b.mcq(
-        f"What is the least value of x^2 - {2 * K}x + {K * K + 6}?",
+        f"A courier route's cost follows x^2 - {2 * K}x + {K * K + 6} rupees for a load x. The dispatcher needs the lowest possible cost before quoting a fixed price. What is that least value?",
         6,
         [0, K * K + 6, K, 2 * K],
         "The vertex form fixes the minimum without calculus.",
@@ -257,7 +254,7 @@ def build(paper: int):
 
     # ---- 21-22. the x + 1/x recurrences ----------------------------------- #
     b.mcq(
-        f"If x + 1/x = {m + 1}, what is x^2 + 1/x^2?",
+        f"A tuning dial's two readings satisfy x + 1/x = {m + 1}, a relation the workshop uses as a check. The calibration sheet needs the sum of the squares of the two readings. What is x^2 + 1/x^2?",
         (m + 1) * (m + 1) - 2,
         [(m + 1) * (m + 1), (m + 1) * 2, (m + 1) * (m + 1) - 1],
         "(x + 1/x)^2 = x^2 + 2 + 1/x^2.",
@@ -266,7 +263,7 @@ def build(paper: int):
         "Adding two instead of subtracting flips the sign of the cross term.",
     )
     b.mcq(
-        f"If x + 1/x = {p + 2}, what is x^3 + 1/x^3?",
+        f"A signal's level x satisfies x + 1/x = {p + 2}, and the amplifier's distortion figure is quoted through the cubes. The lab needs x^3 + 1/x^3. What is it?",
         (p + 2) ** 3 - 3 * (p + 2),
         [(p + 2) ** 3, (p + 2) ** 3 + 3 * (p + 2), (p + 2) * 3],
         "(x + 1/x)^3 = x^3 + 3(x + 1/x) + 1/x^3.",
@@ -277,7 +274,7 @@ def build(paper: int):
 
     # ---- 23-26. harder shapes --------------------------------------------- #
     b.mcq(
-        f"A quadratic has roots {p} and {q}. What is the value of x^2 - ({p + q})x + {p * q} at x = 1?",
+        f"A margin model has roots {p} and {q}, so its equation is x^2 - ({p + q})x + {p * q}. An accountant wants the margin at a volume of 1 unit. What is the value of that expression at x = 1?",
         (1 - p) * (1 - q),
         [p * q, p + q, -(p * q), 0],
         "A quadratic with roots r1 and r2 equals (x - r1)(x - r2).",
@@ -286,7 +283,7 @@ def build(paper: int):
         "Zero is offered because the roots make the expression zero, but 1 is not a root.",
     )
     b.mcq(
-        f"If a^2 = {p * p} + a, then a^3 equals",
+        f"A growth factor a satisfies a^2 = {p * p} + a. The projection needs a^3, and the analyst is told not to solve for a. Reduced to a linear expression in a, a^3 equals",
         f"{p * p + 1}a + {p * p}",
         [f"{p * p}a + {p * p}", f"a + {p * p}", f"{p * p + 1}a + {p * p + 1}"],
         "Reduce higher powers using the given relation rather than solving for a.",
@@ -295,7 +292,7 @@ def build(paper: int):
         "Substituting only once leaves a^2 in the answer.",
     )
     b.mcq(
-        f"x^2 - {sp}x + {sp * sp // 4 - gap * gap} = 0 has two real roots. How far apart are they?",
+        f"A resonant circuit's two frequencies are the real roots of x^2 - {sp}x + {sp * sp // 4 - gap * gap} = 0. The technician must quote the spacing between them for the service sheet. How far apart are the two roots?",
         2 * gap,
         [gap, gap * gap, sp],
         "The constant is a difference of squares, so both roots are immediate.",
@@ -305,7 +302,7 @@ def build(paper: int):
         "The gap itself is offered, which is half the distance.",
     )
     b.mcq(
-        f"If the roots of x^2 - {db_s}x + {db_p} = 0 are doubled, the new x coefficient is",
+        f"A property model's two break-even points are the roots of x^2 - {db_s}x + {db_p} = 0. The estate doubles every area, which doubles both roots, and the revised equation has to be filed. The new coefficient of x is",
         -2 * db_s,
         [-db_s, db_s, -db_p],
         "Doubling every root doubles their sum, so the coefficient doubles with its sign.",
@@ -316,7 +313,7 @@ def build(paper: int):
 
     # ---- 27-30. short answers --------------------------------------------- #
     b.sa(
-        f"If a and b are the roots of x^2 - {sa_a + sa_b}x + {sa_a * sa_b} = 0, find a^2 + b^2.",
+        f"Two machines cut out at speeds a and b that solve x^2 - {sa_a + sa_b}x + {sa_a * sa_b} = 0. The maintenance log needs the sum of their squares. Find a^2 + b^2.",
         (sa_a + sa_b) ** 2 - 2 * sa_a * sa_b,
         "a^2 + b^2 = (a + b)^2 - 2ab.",
         f"{(sa_a + sa_b) ** 2} - {2 * sa_a * sa_b} = {(sa_a + sa_b) ** 2 - 2 * sa_a * sa_b}.",
@@ -324,7 +321,7 @@ def build(paper: int):
         "Dropping the factor of two on the product.",
     )
     b.sa(
-        f"Find the discriminant of x^2 - {2 * K}x + {K * K - 4} = 0.",
+        f"A stress model is x^2 - {2 * K}x + {K * K - 4} = 0, and the lab records the discriminant to decide whether the two stress values are real and distinct. Find that discriminant.",
         16,
         "The discriminant is b^2 - 4ac.",
         f"{4 * K * K} - {4 * (K * K - 4)} = 16.",
@@ -332,7 +329,7 @@ def build(paper: int):
         "Sign errors inside the bracket change the answer by 32.",
     )
     b.sa(
-        f"The cubic x^3 - {p + q + 1}x^2 + {p * q + p}x + c has 1 as a root. What is the sum of the other two roots?",
+        f"A bearing's three critical speeds are the roots of x^3 - {p + q + 1}x^2 + {p * q + p}x + c = 0, and one of them is known to be 1. The vibration report needs the sum of the other two. What is it?",
         p + q,
         "For a monic cubic the sum of all roots is minus the x^2 coefficient.",
         f"All three sum to {p + q + 1}; removing the root 1 leaves {p + q}.",
@@ -340,8 +337,7 @@ def build(paper: int):
         "Reporting the total including the known root.",
     )
     b.sa(
-        f"The roots of a monic quadratic in x sum to {s}. "
-        "What is the coefficient of x in that quadratic?",
+        f"A cost model is a monic quadratic in x whose two break-even points sum to {s}. The finance sheet must record the coefficient of x in that model. What is it?",
         -s,
         "For a monic quadratic, the coefficient of x is minus the sum of the roots and the constant is the product.",
         f"The monic form is x^2 - {s}x + {prod}, so the coefficient of x is -{s}.",
@@ -349,7 +345,7 @@ def build(paper: int):
         "Entering the sum without the sign change.",
     )
     b.sa(
-        f"If x + 1/x = {p + 1}, find x^2 + 1/x^2.",
+        f"A waveguide's two readings satisfy x + 1/x = {p + 1}. The engineer's worksheet needs the sum of their squares. Find x^2 + 1/x^2.",
         (p + 1) ** 2 - 2,
         "(x + 1/x)^2 = x^2 + 2 + 1/x^2.",
         f"{(p + 1) ** 2} - 2 = {(p + 1) ** 2 - 2}.",

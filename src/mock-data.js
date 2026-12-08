@@ -26948,7 +26948,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q01",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If a and b are the roots of x^2 - 8x + 7 = 0, what is a^2 + b^2?",
+      "prompt": "Two production levels a and b break even, and they are the roots of x^2 - 8x + 7 = 0 in hundreds of units. The planner needs the sum of their squares before setting the shift rota. What is a^2 + b^2?",
       "options": [
         "36",
         "50",
@@ -26964,7 +26964,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q02",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If a + b = 12 and ab = 27, what is a^3 + b^3?",
+      "prompt": "Two loans have outstanding balances a and b, in lakhs, satisfying a + b = 12 and ab = 27. An auditor needs the sum of their cubes for a risk note. What is a^3 + b^3?",
       "options": [
         "324",
         "1728",
@@ -26980,7 +26980,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q03",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If a and b are the roots of x^2 - 7x + 12 = 0, what is a^4 + b^4?",
+      "prompt": "A satellite dish has two aim settings a and b that solve x^2 - 7x + 12 = 0 in degrees. A calibration table needs the fourth powers combined, so a^4 + b^4 is wanted. What is it?",
       "options": [
         "625",
         "337",
@@ -26996,7 +26996,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q04",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If a and b are the roots of x^2 - 10x + 24 = 0, what is 1/a + 1/b?",
+      "prompt": "Two resistors a and b, in ohms, are the roots of x^2 - 10x + 24 = 0. A conductance calculation needs the sum of their reciprocals. What is 1/a + 1/b?",
       "options": [
         "24/10",
         "10/24",
@@ -27012,7 +27012,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q05",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If a and b are the roots of x^2 - 10x + 16 = 0, what is a/b + b/a?",
+      "prompt": "Two gear ratios a and b are the roots of x^2 - 10x + 16 = 0. A machinist needs the ratio of each to the other, added together. What is a/b + b/a?",
       "options": [
         "16",
         "68",
@@ -27028,7 +27028,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q06",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "For what value of k does x^2 - 8x + k = 0 have equal roots?",
+      "prompt": "A ballistics model has a height profile x^2 - 8x + k = 0, and the designers want the single shot that touches the target line exactly once - that is, the value of k that makes the two roots equal. What is k?",
       "options": [
         "8",
         "4",
@@ -27044,7 +27044,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q07",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "How many distinct real roots does x^2 - 8x + 18 = 0 have?",
+      "prompt": "A sensor's error model is x^2 - 8x + 18 = 0, and the fault log needs to know how many distinct real crossings the curve makes. How many distinct real roots does the equation have?",
       "options": [
         "0",
         "1",
@@ -27060,7 +27060,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q08",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "The roots of x^2 - 7x + 12 = 0 differ by 1. What is the discriminant?",
+      "prompt": "A quality check finds that the two fault thresholds of a machine, modelled by x^2 - 7x + 12 = 0, sit 1 unit apart. The engineering note needs the discriminant of that equation. What is it?",
       "options": [
         "49",
         "2",
@@ -27076,7 +27076,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q09",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "One root of x^2 - 12x + k = 0 is twice the other. What is k?",
+      "prompt": "A production line's two break-even volumes satisfy x^2 - 12x + k = 0, and the second is exactly twice the first. Finance needs k to complete the cost model. What is k?",
       "options": [
         "24",
         "16",
@@ -27092,7 +27092,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q10",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If one root of 2x^2 - 12x + c = 0 is the reciprocal of the other, what is c?",
+      "prompt": "A circuit's impedance equation is 2x^2 - 12x + c = 0, and its two roots are reciprocals of one another. The value c has to be found before the board is ordered. What is c?",
       "options": [
         "2",
         "0",
@@ -27108,7 +27108,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q11",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "The cubic x^3 - 11x^2 + 14x - 14 = 0 has 2 as a root. What is the sum of the other two roots?",
+      "prompt": "A tank's fill levels are the three roots of x^3 - 11x^2 + 14x - 14 = 0, and the smallest is known to be 2. The gauge calibration needs the sum of the other two. What is it?",
       "options": [
         "9",
         "11",
@@ -27124,7 +27124,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q12",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "The cubic x^3 - 6x^2 + 11x - 6 is divided by x - 2. What is the remainder?",
+      "prompt": "A polynomial cost model x^3 - 6x^2 + 11x - 6 is checked against its predicted value at a batch size of 2. The check is done by dividing by x - 2, so the remainder is what matters. What is it?",
       "options": [
         "2",
         "-6",
@@ -27140,7 +27140,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q13",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "x^2 + 3x + 4 leaves remainder 8 on division by x - 1. What remainder does it leave on division by x + 1?",
+      "prompt": "A calibration polynomial x^2 + 3x + 4 is known to leave remainder 8 when divided by x - 1, a condition already recorded by the lab. A second test divides it by x + 1, so that remainder must be predicted. What is it?",
       "options": [
         "7",
         "8",
@@ -27156,7 +27156,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q14",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "A polynomial leaves remainder 3 on division by x - 1 and remainder 7 on division by x - 3. What remainder does it leave on division by (x - 1)(x - 3), evaluated at x = 0?",
+      "prompt": "A quality curve leaves remainder 3 when divided by x - 1 and remainder 7 when divided by x - 3. Dividing it by (x - 1)(x - 3) leaves a linear remainder, and the inspectors need that remainder at x = 0. What is it?",
       "options": [
         "1",
         "2",
@@ -27172,7 +27172,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q15",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If x - 4 is a factor of x^3 - 12x^2 + 48x - 64, what is the sum of the squares of the other two roots?",
+      "prompt": "A machine's three operating speeds are the roots of x^3 - 12x^2 + 48x - 64 = 0, and one speed is already known to be 4. A vibration study needs the sum of the squares of the other two speeds. What is it?",
       "options": [
         "16",
         "12",
@@ -27188,7 +27188,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q16",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If both roots of x^2 - 7x + 10 = 0 are increased by 3, the new constant term is",
+      "prompt": "A pricing model's two break-even points are the roots of x^2 - 7x + 10 = 0. A tax change lifts both break-even points by 3 units, and the revised model's constant term must be quoted. What is that new constant term?",
       "options": [
         "40",
         "10",
@@ -27204,7 +27204,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q17",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "The equations x^2 + 3x + 7 = 0 and x^2 + 7x + 3 = 0 have a common root. What is that root?",
+      "prompt": "Two sensor calibrations follow x^2 + 3x + 7 = 0 and x^2 + 7x + 3 = 0, and the engineers know the two agree at exactly one setting. That shared setting has to be found before either is trusted. What is it?",
       "options": [
         "7",
         "-1",
@@ -27220,7 +27220,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q18",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "The minimum value of x^2 - 6x + 12 over all real x is",
+      "prompt": "A factory's waste, in kilograms, follows x^2 - 6x + 12 for a batch size x. The plant manager wants the least waste the line can ever produce, so the floor of the model is needed. That minimum is",
       "options": [
         "0",
         "3",
@@ -27236,7 +27236,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q19",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "What is the least value of x^2 - 8x + 22?",
+      "prompt": "A courier route's cost follows x^2 - 8x + 22 rupees for a load x. The dispatcher needs the lowest possible cost before quoting a fixed price. What is that least value?",
       "options": [
         "6",
         "0",
@@ -27252,7 +27252,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q20",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If x + 1/x = 9, what is x^2 + 1/x^2?",
+      "prompt": "A tuning dial's two readings satisfy x + 1/x = 9, a relation the workshop uses as a check. The calibration sheet needs the sum of the squares of the two readings. What is x^2 + 1/x^2?",
       "options": [
         "18",
         "81",
@@ -27268,7 +27268,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q21",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If x + 1/x = 5, what is x^3 + 1/x^3?",
+      "prompt": "A signal's level x satisfies x + 1/x = 5, and the amplifier's distortion figure is quoted through the cubes. The lab needs x^3 + 1/x^3. What is it?",
       "options": [
         "15",
         "125",
@@ -27284,7 +27284,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q22",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "A quadratic has roots 3 and 4. What is the value of x^2 - (7)x + 12 at x = 1?",
+      "prompt": "A margin model has roots 3 and 4, so its equation is x^2 - (7)x + 12. An accountant wants the margin at a volume of 1 unit. What is the value of that expression at x = 1?",
       "options": [
         "6",
         "12",
@@ -27300,7 +27300,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q23",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If a^2 = 9 + a, then a^3 equals",
+      "prompt": "A growth factor a satisfies a^2 = 9 + a. The projection needs a^3, and the analyst is told not to solve for a. Reduced to a linear expression in a, a^3 equals",
       "options": [
         "10a + 10",
         "9a + 9",
@@ -27316,7 +27316,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q24",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "x^2 - 12x + 20 = 0 has two real roots. How far apart are they?",
+      "prompt": "A resonant circuit's two frequencies are the real roots of x^2 - 12x + 20 = 0. The technician must quote the spacing between them for the service sheet. How far apart are the two roots?",
       "options": [
         "16",
         "4",
@@ -27332,7 +27332,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q25",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If the roots of x^2 - 10x + 24 = 0 are doubled, the new x coefficient is",
+      "prompt": "A property model's two break-even points are the roots of x^2 - 10x + 24 = 0. The estate doubles every area, which doubles both roots, and the revised equation has to be filed. The new coefficient of x is",
       "options": [
         "-20",
         "-10",
@@ -27348,7 +27348,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q26",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "If a and b are the roots of x^2 - 11x + 18 = 0, find a^2 + b^2.",
+      "prompt": "Two machines cut out at speeds a and b that solve x^2 - 11x + 18 = 0. The maintenance log needs the sum of their squares. Find a^2 + b^2.",
       "answerText": "85",
       "explanation": "Key Concept: a^2 + b^2 = (a + b)^2 - 2ab.\nStep-by-Step Solution: 121 - 36 = 85.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Dropping the factor of two on the product.",
       "section": "QA",
@@ -27358,7 +27358,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q27",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "Find the discriminant of x^2 - 8x + 12 = 0.",
+      "prompt": "A stress model is x^2 - 8x + 12 = 0, and the lab records the discriminant to decide whether the two stress values are real and distinct. Find that discriminant.",
       "answerText": "16",
       "explanation": "Key Concept: The discriminant is b^2 - 4ac.\nStep-by-Step Solution: 64 - 48 = 16.\nShortcut: Middle coefficient squared, minus four times the constant.\nExam Trap: Sign errors inside the bracket change the answer by 32.",
       "section": "QA",
@@ -27368,7 +27368,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q28",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "The cubic x^3 - 8x^2 + 15x + c has 1 as a root. What is the sum of the other two roots?",
+      "prompt": "A bearing's three critical speeds are the roots of x^3 - 8x^2 + 15x + c = 0, and one of them is known to be 1. The vibration report needs the sum of the other two. What is it?",
       "answerText": "7",
       "explanation": "Key Concept: For a monic cubic the sum of all roots is minus the x^2 coefficient.\nStep-by-Step Solution: All three sum to 8; removing the root 1 leaves 7.\nShortcut: Read the total from the coefficient, then subtract what is known.\nExam Trap: Reporting the total including the known root.",
       "section": "QA",
@@ -27378,7 +27378,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q29",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "The roots of a monic quadratic in x sum to 7. What is the coefficient of x in that quadratic?",
+      "prompt": "A cost model is a monic quadratic in x whose two break-even points sum to 7. The finance sheet must record the coefficient of x in that model. What is it?",
       "answerText": "-7",
       "explanation": "Key Concept: For a monic quadratic, the coefficient of x is minus the sum of the roots and the constant is the product.\nStep-by-Step Solution: The monic form is x^2 - 7x + 12, so the coefficient of x is -7.\nShortcut: The coefficient is the sum with its sign changed.\nExam Trap: Entering the sum without the sign change.",
       "section": "QA",
@@ -27388,7 +27388,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q30",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "If x + 1/x = 4, find x^2 + 1/x^2.",
+      "prompt": "A waveguide's two readings satisfy x + 1/x = 4. The engineer's worksheet needs the sum of their squares. Find x^2 + 1/x^2.",
       "answerText": "14",
       "explanation": "Key Concept: (x + 1/x)^2 = x^2 + 2 + 1/x^2.\nStep-by-Step Solution: 16 - 2 = 14.\nShortcut: Square and subtract two.\nExam Trap: Squaring alone leaves an answer larger by exactly two.",
       "section": "QA",
@@ -27398,7 +27398,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q01",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If a and b are the roots of x^2 - 10x + 21 = 0, what is a^2 + b^2?",
+      "prompt": "Two production levels a and b break even, and they are the roots of x^2 - 10x + 21 = 0 in hundreds of units. The planner needs the sum of their squares before setting the shift rota. What is a^2 + b^2?",
       "options": [
         "100",
         "16",
@@ -27414,7 +27414,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q02",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If a + b = 12 and ab = 32, what is a^3 + b^3?",
+      "prompt": "Two loans have outstanding balances a and b, in lakhs, satisfying a + b = 12 and ab = 32. An auditor needs the sum of their cubes for a risk note. What is a^3 + b^3?",
       "options": [
         "576",
         "1728",
@@ -27430,7 +27430,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q03",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If a and b are the roots of x^2 - 10x + 16 = 0, what is a^4 + b^4?",
+      "prompt": "A satellite dish has two aim settings a and b that solve x^2 - 10x + 16 = 0 in degrees. A calibration table needs the fourth powers combined, so a^4 + b^4 is wanted. What is it?",
       "options": [
         "10000",
         "4624",
@@ -27446,7 +27446,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q04",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If a and b are the roots of x^2 - 10x + 9 = 0, what is 1/a + 1/b?",
+      "prompt": "Two resistors a and b, in ohms, are the roots of x^2 - 10x + 9 = 0. A conductance calculation needs the sum of their reciprocals. What is 1/a + 1/b?",
       "options": [
         "10",
         "9/10",
@@ -27462,7 +27462,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q05",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If a and b are the roots of x^2 - 14x + 45 = 0, what is a/b + b/a?",
+      "prompt": "Two gear ratios a and b are the roots of x^2 - 14x + 45 = 0. A machinist needs the ratio of each to the other, added together. What is a/b + b/a?",
       "options": [
         "106",
         "106/45",
@@ -27478,7 +27478,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q06",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "For what value of k does x^2 - 10x + k = 0 have equal roots?",
+      "prompt": "A ballistics model has a height profile x^2 - 10x + k = 0, and the designers want the single shot that touches the target line exactly once - that is, the value of k that makes the two roots equal. What is k?",
       "options": [
         "5",
         "25",
@@ -27494,7 +27494,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q07",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "How many distinct real roots does x^2 - 10x + 27 = 0 have?",
+      "prompt": "A sensor's error model is x^2 - 10x + 27 = 0, and the fault log needs to know how many distinct real crossings the curve makes. How many distinct real roots does the equation have?",
       "options": [
         "3",
         "1",
@@ -27510,7 +27510,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q08",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "The roots of x^2 - 10x + 16 = 0 differ by 6. What is the discriminant?",
+      "prompt": "A quality check finds that the two fault thresholds of a machine, modelled by x^2 - 10x + 16 = 0, sit 6 units apart. The engineering note needs the discriminant of that equation. What is it?",
       "options": [
         "6",
         "36",
@@ -27526,7 +27526,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q09",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "One root of x^2 - 15x + k = 0 is twice the other. What is k?",
+      "prompt": "A production line's two break-even volumes satisfy x^2 - 15x + k = 0, and the second is exactly twice the first. Finance needs k to complete the cost model. What is k?",
       "options": [
         "225",
         "25",
@@ -27542,7 +27542,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q10",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If one root of 2x^2 - 14x + c = 0 is the reciprocal of the other, what is c?",
+      "prompt": "A circuit's impedance equation is 2x^2 - 14x + c = 0, and its two roots are reciprocals of one another. The value c has to be found before the board is ordered. What is c?",
       "options": [
         "4",
         "0",
@@ -27558,7 +27558,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q11",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "The cubic x^3 - 14x^2 + 20x - 20 = 0 has 2 as a root. What is the sum of the other two roots?",
+      "prompt": "A tank's fill levels are the three roots of x^3 - 14x^2 + 20x - 20 = 0, and the smallest is known to be 2. The gauge calibration needs the sum of the other two. What is it?",
       "options": [
         "12",
         "14",
@@ -27574,7 +27574,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q12",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "The cubic x^3 - 5x^2 + 8x - 4 is divided by x - 2. What is the remainder?",
+      "prompt": "A polynomial cost model x^3 - 5x^2 + 8x - 4 is checked against its predicted value at a batch size of 2. The check is done by dividing by x - 2, so the remainder is what matters. What is it?",
       "options": [
         "8",
         "-4",
@@ -27590,7 +27590,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q13",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "x^2 + 2x + 8 leaves remainder 11 on division by x - 1. What remainder does it leave on division by x + 1?",
+      "prompt": "A calibration polynomial x^2 + 2x + 8 is known to leave remainder 11 when divided by x - 1, a condition already recorded by the lab. A second test divides it by x + 1, so that remainder must be predicted. What is it?",
       "options": [
         "11",
         "7",
@@ -27606,7 +27606,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q14",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "A polynomial leaves remainder 5 on division by x - 1 and remainder 11 on division by x - 4. What remainder does it leave on division by (x - 1)(x - 4), evaluated at x = 0?",
+      "prompt": "A quality curve leaves remainder 5 when divided by x - 1 and remainder 11 when divided by x - 4. Dividing it by (x - 1)(x - 4) leaves a linear remainder, and the inspectors need that remainder at x = 0. What is it?",
       "options": [
         "11",
         "2",
@@ -27622,7 +27622,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q15",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If x - 5 is a factor of x^3 - 18x^2 + 105x - 200, what is the sum of the squares of the other two roots?",
+      "prompt": "A machine's three operating speeds are the roots of x^3 - 18x^2 + 105x - 200 = 0, and one speed is already known to be 5. A vibration study needs the sum of the squares of the other two speeds. What is it?",
       "options": [
         "40",
         "18",
@@ -27638,7 +27638,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q16",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If both roots of x^2 - 11x + 30 = 0 are increased by 4, the new constant term is",
+      "prompt": "A pricing model's two break-even points are the roots of x^2 - 11x + 30 = 0. A tax change lifts both break-even points by 4 units, and the revised model's constant term must be quoted. What is that new constant term?",
       "options": [
         "30",
         "90",
@@ -27654,7 +27654,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q17",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "The equations x^2 + 4x + 9 = 0 and x^2 + 9x + 4 = 0 have a common root. What is that root?",
+      "prompt": "Two sensor calibrations follow x^2 + 4x + 9 = 0 and x^2 + 9x + 4 = 0, and the engineers know the two agree at exactly one setting. That shared setting has to be found before either is trusted. What is it?",
       "options": [
         "-1",
         "1",
@@ -27670,7 +27670,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q18",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "The minimum value of x^2 - 4x + 7 over all real x is",
+      "prompt": "A factory's waste, in kilograms, follows x^2 - 4x + 7 for a batch size x. The plant manager wants the least waste the line can ever produce, so the floor of the model is needed. That minimum is",
       "options": [
         "4",
         "0",
@@ -27686,7 +27686,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q19",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "What is the least value of x^2 - 10x + 31?",
+      "prompt": "A courier route's cost follows x^2 - 10x + 31 rupees for a load x. The dispatcher needs the lowest possible cost before quoting a fixed price. What is that least value?",
       "options": [
         "6",
         "0",
@@ -27702,7 +27702,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q20",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If x + 1/x = 10, what is x^2 + 1/x^2?",
+      "prompt": "A tuning dial's two readings satisfy x + 1/x = 10, a relation the workshop uses as a check. The calibration sheet needs the sum of the squares of the two readings. What is x^2 + 1/x^2?",
       "options": [
         "98",
         "100",
@@ -27718,7 +27718,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q21",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If x + 1/x = 4, what is x^3 + 1/x^3?",
+      "prompt": "A signal's level x satisfies x + 1/x = 4, and the amplifier's distortion figure is quoted through the cubes. The lab needs x^3 + 1/x^3. What is it?",
       "options": [
         "12",
         "64",
@@ -27734,7 +27734,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q22",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "A quadratic has roots 2 and 8. What is the value of x^2 - (10)x + 16 at x = 1?",
+      "prompt": "A margin model has roots 2 and 8, so its equation is x^2 - (10)x + 16. An accountant wants the margin at a volume of 1 unit. What is the value of that expression at x = 1?",
       "options": [
         "10",
         "16",
@@ -27750,7 +27750,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q23",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If a^2 = 4 + a, then a^3 equals",
+      "prompt": "A growth factor a satisfies a^2 = 4 + a. The projection needs a^3, and the analyst is told not to solve for a. Reduced to a linear expression in a, a^3 equals",
       "options": [
         "5a + 4",
         "4a + 4",
@@ -27766,7 +27766,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q24",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "x^2 - 14x + 24 = 0 has two real roots. How far apart are they?",
+      "prompt": "A resonant circuit's two frequencies are the real roots of x^2 - 14x + 24 = 0. The technician must quote the spacing between them for the service sheet. How far apart are the two roots?",
       "options": [
         "10",
         "5",
@@ -27782,7 +27782,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q25",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "If the roots of x^2 - 10x + 9 = 0 are doubled, the new x coefficient is",
+      "prompt": "A property model's two break-even points are the roots of x^2 - 10x + 9 = 0. The estate doubles every area, which doubles both roots, and the revised equation has to be filed. The new coefficient of x is",
       "options": [
         "-20",
         "-10",
@@ -27798,7 +27798,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q26",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "If a and b are the roots of x^2 - 9x + 14 = 0, find a^2 + b^2.",
+      "prompt": "Two machines cut out at speeds a and b that solve x^2 - 9x + 14 = 0. The maintenance log needs the sum of their squares. Find a^2 + b^2.",
       "answerText": "53",
       "explanation": "Key Concept: a^2 + b^2 = (a + b)^2 - 2ab.\nStep-by-Step Solution: 81 - 28 = 53.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Dropping the factor of two on the product.",
       "section": "QA",
@@ -27808,7 +27808,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q27",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "Find the discriminant of x^2 - 10x + 21 = 0.",
+      "prompt": "A stress model is x^2 - 10x + 21 = 0, and the lab records the discriminant to decide whether the two stress values are real and distinct. Find that discriminant.",
       "answerText": "16",
       "explanation": "Key Concept: The discriminant is b^2 - 4ac.\nStep-by-Step Solution: 100 - 84 = 16.\nShortcut: Middle coefficient squared, minus four times the constant.\nExam Trap: Sign errors inside the bracket change the answer by 32.",
       "section": "QA",
@@ -27818,7 +27818,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q28",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "The cubic x^3 - 11x^2 + 18x + c has 1 as a root. What is the sum of the other two roots?",
+      "prompt": "A bearing's three critical speeds are the roots of x^3 - 11x^2 + 18x + c = 0, and one of them is known to be 1. The vibration report needs the sum of the other two. What is it?",
       "answerText": "10",
       "explanation": "Key Concept: For a monic cubic the sum of all roots is minus the x^2 coefficient.\nStep-by-Step Solution: All three sum to 11; removing the root 1 leaves 10.\nShortcut: Read the total from the coefficient, then subtract what is known.\nExam Trap: Reporting the total including the known root.",
       "section": "QA",
@@ -27828,7 +27828,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q29",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "The roots of a monic quadratic in x sum to 10. What is the coefficient of x in that quadratic?",
+      "prompt": "A cost model is a monic quadratic in x whose two break-even points sum to 10. The finance sheet must record the coefficient of x in that model. What is it?",
       "answerText": "-10",
       "explanation": "Key Concept: For a monic quadratic, the coefficient of x is minus the sum of the roots and the constant is the product.\nStep-by-Step Solution: The monic form is x^2 - 10x + 16, so the coefficient of x is -10.\nShortcut: The coefficient is the sum with its sign changed.\nExam Trap: Entering the sum without the sign change.",
       "section": "QA",
@@ -27838,7 +27838,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q30",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "If x + 1/x = 3, find x^2 + 1/x^2.",
+      "prompt": "A waveguide's two readings satisfy x + 1/x = 3. The engineer's worksheet needs the sum of their squares. Find x^2 + 1/x^2.",
       "answerText": "7",
       "explanation": "Key Concept: (x + 1/x)^2 = x^2 + 2 + 1/x^2.\nStep-by-Step Solution: 9 - 2 = 7.\nShortcut: Square and subtract two.\nExam Trap: Squaring alone leaves an answer larger by exactly two.",
       "section": "QA",
