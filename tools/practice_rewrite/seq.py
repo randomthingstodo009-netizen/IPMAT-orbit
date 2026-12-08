@@ -30,8 +30,10 @@ def build(paper: int):
 
     # ---- 1-2. nth term of an AP ------------------------------------------ #
     b.mcq(
-        f"The first term of an arithmetic progression is {a0} and the common difference is {d0}. "
-        f"What is the {n0}th term?",
+        f"A workshop's output grows by a fixed step each day: the first day it makes {a0} hundred "
+        f"units and every day after adds {d0} hundred more. The production log needs the figure for "
+        f"day {n0}, in hundreds, so the supervisor can plan the despatch. What is the {n0}th term "
+        f"of that progression?",
         a0 + (n0 - 1) * d0,
         pick(a0 + (n0 - 1) * d0, a0 + n0 * d0, a0 * d0, a0 + d0),
         "The nth term of an AP is the first term plus (n - 1) differences.",
@@ -40,8 +42,10 @@ def build(paper: int):
         f"Using {n0} differences gives {a0 + n0 * d0}, which is the (n+1)th term.",
     )
     b.mcq(
-        f"An arithmetic progression has {n0}th term {a0 + (n0 - 1) * d0} and common difference {d0}. "
-        "What is its first term?",
+        f"A maintenance schedule ends with the {n0}th service at {a0 + (n0 - 1) * d0} hundred "
+        f"kilometres, and the fleet adds {d0} hundred kilometres between services. The planner needs "
+        f"the distance at which the first service was due, which is the first term of that "
+        f"progression. What is it?",
         a0,
         pick(a0, a0 + d0, a0 - d0, a0 + (n0 - 1) * d0, a0 - 2 * d0),
         "Work backwards from the nth term, subtracting n - 1 differences.",
@@ -53,8 +57,10 @@ def build(paper: int):
     # ---- 3. sum of an AP -------------------------------------------------- #
     S = Fraction(n0 * (2 * a0 + (n0 - 1) * d0), 2)
     b.mcq(
-        f"What is the sum of the first {n0} terms of the arithmetic progression starting {a0}, {a0 + d0}, "
-        f"{a0 + 2 * d0}?",
+        f"A savings scheme pays {a0} hundred rupees in the first month, and the payout rises by "
+        f"{d0} hundred rupees every month, so the first three months are {a0}, {a0 + d0} and "
+        f"{a0 + 2 * d0}. The bank needs the total paid over the first {n0} months, in hundreds. What "
+        f"is the sum of those {n0} terms?",
         S,
         pick(S, a0 + (n0 - 1) * d0, n0 * a0, S + n0, S - d0 * n0),
         "The sum of an AP is the number of terms times the average of the first and last.",
@@ -66,7 +72,9 @@ def build(paper: int):
     # ---- 4. number of terms ---------------------------------------------- #
     last = a0 + (n0 - 1) * d0
     b.mcq(
-        f"How many terms are in the arithmetic progression {a0}, {a0 + d0}, ..., {last}?",
+        f"A conveyor's slots are numbered {a0}, {a0 + d0}, and so on up to {last}, with every slot a "
+        f"fixed {d0} apart from the one before. The storekeeper must count the slots before ordering "
+        f"labels. How many terms are in the progression {a0}, {a0 + d0}, ..., {last}?",
         n0,
         pick(n0, n0 + 1, n0 - 1, last // d0, n0 + 2),
         "The number of terms is one more than the number of differences.",
@@ -77,7 +85,9 @@ def build(paper: int):
 
     # ---- 5-6. a GP's term and its sum ------------------------------------ #
     b.mcq(
-        f"A geometric progression has first term {g0} and common ratio {r0}. What is its 5th term?",
+        f"A culture starts with {g0} hundred cells, and the count multiplies by {r0} every hour, so "
+        f"the hourly counts form a geometric progression. The lab report needs the count after four "
+        f"multiplications, which is the 5th term. What is it, in hundreds?",
         g0 * r0 ** 4,
         pick(g0 * r0 ** 4, g0 * r0 ** 5, g0 * r0, g0 + 4 * r0),
         "The nth term of a GP is the first term times r to the power n - 1.",
@@ -87,7 +97,10 @@ def build(paper: int):
     )
     gsum = Fraction(g0 * (r0 ** 4 - 1), r0 - 1)
     b.mcq(
-        f"What is the sum of the first 4 terms of the geometric progression with first term {g0} and ratio {r0}?",
+        f"A deposit of {g0} hundred rupees goes into a scheme that multiplies the balance by "
+        f"{r0} at the end of each year. The depositor wants the total credited over the first 4 "
+        f"years, before the interest is compounded away. What is the sum of the first 4 terms of "
+        f"that progression?",
         gsum,
         pick(gsum, g0 * r0 ** 4, gsum + g0, g0 * 4, gsum - g0, g0 * r0 ** 3),
         "The sum of a GP is the first term times (r^n - 1)/(r - 1).",
@@ -99,7 +112,9 @@ def build(paper: int):
     # ---- 7. infinite GP --------------------------------------------------- #
     inf = 4 + paper
     b.mcq(
-        f"An infinite geometric series has first term {inf} and ratio 1/3. What is its sum?",
+        f"A ball is dropped from {inf} hundred centimetres and each bounce carries it one third of "
+        f"the height before, so the bounce heights form a geometric series with ratio 1/3. The "
+        f"physicist needs the total of that infinite series to size the mat. What is its sum?",
         Fraction(inf, 1 - Fraction(1, 3)),
         pick(Fraction(inf, 1 - Fraction(1, 3)), inf, inf * 3, Fraction(inf, 3)),
         "An infinite GP converges when the ratio is below one in modulus, and its sum is a/(1 - r).",
@@ -110,8 +125,10 @@ def build(paper: int):
 
     # ---- 8. convergence condition ---------------------------------------- #
     b.mcq(
-        f"For what values of r does the infinite series 1 + {'r' if paper == 1 else '2r'} + "
-        f"{'r^2' if paper == 1 else '4r^2'} + ... have a finite sum?",
+        f"A signal's successive echoes are 1, {'r' if paper == 1 else '2r'}, "
+        f"{'r^2' if paper == 1 else '4r^2'}, and so on without end. The engineer must know for which "
+        f"values of r the total echo energy stays finite, that is, for what values of r the series "
+        f"1 + {'r' if paper == 1 else '2r'} + {'r^2' if paper == 1 else '4r^2'} + ... converges?",
         "-1 / 2 < r < 1 / 2" if paper == 2 else "-1 < r < 1",
         ["r > 0", "r < 1", "0 < r < 1"] if paper == 1
         else ["-1 < r < 1", "r < 1 / 2", "r > 0"],
@@ -125,7 +142,9 @@ def build(paper: int):
 
     # ---- 9-10. the special sums ------------------------------------------ #
     b.mcq(
-        f"What is the sum of the first {n0} squares?",
+        f"A tiler lays square panels whose sides are 1, 2, 3 and so on up to {n0} units, using one "
+        f"panel of each size. The order sheet needs the total number of unit squares across all the "
+        f"panels, which is the sum of the first {n0} squares. What is it?",
         n0 * (n0 + 1) * (2 * n0 + 1) // 6,
         pick(n0 * (n0 + 1) * (2 * n0 + 1) // 6,
              n0 * (n0 + 1) // 2,
@@ -137,7 +156,9 @@ def build(paper: int):
         f"The triangular number {n0 * (n0 + 1) // 2} is the sum of the first n integers, not of their squares.",
     )
     b.mcq(
-        f"What is the sum of the first {n0} cubes?",
+        f"A foundry casts cubes of side 1, 2, 3 and so on up to {n0} units, one of each size, and "
+        f"the whole batch is melted down. The weighbridge needs the total volume, which is the sum "
+        f"of the first {n0} cubes. What is it?",
         (n0 * (n0 + 1) // 2) ** 2,
         pick((n0 * (n0 + 1) // 2) ** 2, n0 * (n0 + 1) * (2 * n0 + 1) // 6, n0 ** 3, n0 * (n0 + 1) // 2),
         "The sum of the first n cubes is the square of the sum of the first n integers.",
@@ -149,8 +170,10 @@ def build(paper: int):
     # ---- 11. common difference from two terms ---------------------------- #
     ta, tb = 5, 13 + paper
     b.mcq(
-        f"The 3rd term of an AP is {a0 + 2 * d0} and the {tb}th term is {a0 + (tb - 1) * d0}. "
-        "What is the common difference?",
+        f"A taxi meter reads {a0 + 2 * d0} hundred rupees at the 3rd kilometre and "
+        f"{a0 + (tb - 1) * d0} hundred rupees at the {tb}th, with a fixed fare step per kilometre. "
+        f"The inspector needs that step to check the meter for the fare board. What is the common "
+        f"difference?",
         Fraction((a0 + (tb - 1) * d0) - (a0 + 2 * d0), tb - 3),
         pick(Fraction((a0 + (tb - 1) * d0) - (a0 + 2 * d0), tb - 3),
              (a0 + (tb - 1) * d0) - (a0 + 2 * d0),
@@ -164,7 +187,9 @@ def build(paper: int):
 
     # ---- 12. three terms in AP ------------------------------------------- #
     b.mcq(
-        f"Three numbers are in arithmetic progression and their sum is {3 * (a0 + d0)}. What is the middle number?",
+        f"A shop's three weekly takings are in arithmetic progression with first and last week "
+        f"symmetric about the middle one, and together they come to {3 * (a0 + d0)} hundred rupees. "
+        f"The auditor only needs the middle week to predict the fourth. What is that middle number?",
         a0 + d0,
         pick(a0 + d0, a0 + 2 * d0, 3 * (a0 + d0), a0),
         "Symmetric notation for three terms in AP makes the middle one a third of the sum.",
@@ -176,8 +201,9 @@ def build(paper: int):
     # ---- 13. AM and GM ---------------------------------------------------- #
     p_, q_ = (4, 16) if paper == 1 else (9, 25)
     b.mcq(
-        f"Two positive numbers have arithmetic mean {(p_ + q_) // 2} and geometric mean "
-        f"{int(p_ ** 0.5) * int(q_ ** 0.5)}. What is the difference between them?",
+        f"Two positive readings from a gauge have arithmetic mean {(p_ + q_) // 2} and geometric "
+        f"mean {int(p_ ** 0.5) * int(q_ ** 0.5)}. The calibration note needs how far apart the two "
+        f"readings sit, so the spread can be quoted. What is the difference between them?",
         q_ - p_,
         pick(q_ - p_, (p_ + q_) // 2, q_ + p_, int(p_ ** 0.5) * int(q_ ** 0.5)),
         "The sum comes from the arithmetic mean and the product from the geometric mean, and the "
@@ -190,7 +216,9 @@ def build(paper: int):
 
     # ---- 14. multiply the progressions ----------------------------------- #
     b.mcq(
-        f"In an AP, the 4th term is {a0 + 3 * d0} and the 9th term is {a0 + 8 * d0}. What is the 13th term?",
+        f"A relay team's stage times form an arithmetic progression: the 4th stage takes "
+        f"{a0 + 3 * d0} minutes and the 9th takes {a0 + 8 * d0}. The coach has to predict the 13th "
+        f"stage to set the split chart. What is the 13th term?",
         a0 + 12 * d0,
         pick(a0 + 12 * d0, a0 + 13 * d0, a0 + 9 * d0, a0 + 3 * d0 + a0 + 8 * d0),
         "Each step past a known term adds one common difference.",
@@ -202,7 +230,9 @@ def build(paper: int):
     # ---- 15. sum of the first n natural numbers -------------------------- #
     tot = n0 * (n0 + 1) // 2
     b.mcq(
-        f"What is the sum of all integers from 1 to {n0}?",
+        f"A caretaker numbers the seats in a small hall from 1 to {n0} and then sticks a label on "
+        f"each. The stationer needs the total of those numbers to work out the label stock. What is "
+        f"the sum of all integers from 1 to {n0}?",
         tot,
         pick(tot, n0 + 1, n0 * n0, tot - n0),
         "The sum of the first n integers is n(n+1)/2.",
@@ -213,8 +243,9 @@ def build(paper: int):
 
     # ---- 16. sum of a finite GP ------------------------------------------ #
     b.mcq(
-        f"In a geometric progression every term after the first is {r0} times the one before, and the first "
-        f"term is {g0}. What is the third term?",
+        f"A rumour spreads so that every hour the number of people who know it is {r0} times the "
+        f"number an hour earlier, starting from {g0} hundred people. The press office needs the "
+        f"count after two hours, which is the third term of that progression. What is it?",
         g0 * r0 ** 2,
         pick(g0 * r0 ** 2, g0 * r0, g0 + 2 * r0, g0 * r0 ** 3),
         "Two multiplications by the ratio take the first term to the third.",
@@ -225,8 +256,9 @@ def build(paper: int):
 
     # ---- 17. an AP inside a word problem --------------------------------- #
     b.mcq(
-        f"A theatre has {a0} seats in the first row and each row after that has {d0} more than the one "
-        f"before. How many seats are in the {n0}th row?",
+        f"A theatre is built with {a0} seats in the front row, and each row behind it has {d0} more "
+        f"seats than the row in front. The ticketing desk needs the seat count of the {n0}th row "
+        f"before it can price that block. How many seats are in it?",
         a0 + (n0 - 1) * d0,
         pick(a0 + (n0 - 1) * d0, a0 + n0 * d0, a0 * n0, n0 * d0),
         "A constant increase per row is an arithmetic progression with the first row as its first term.",
@@ -237,8 +269,9 @@ def build(paper: int):
 
     # ---- 18. total over all rows ----------------------------------------- #
     b.mcq(
-        f"Continuing that theatre: with {a0} seats in the first row and {d0} more in each row after, how "
-        f"many seats are in the first {n0} rows in total?",
+        f"Continuing that theatre: with {a0} seats in the front row and {d0} more in every row "
+        f"behind, the fire officer must certify the capacity of the first {n0} rows. How many seats "
+        f"are in those rows altogether?",
         S,
         pick(S, a0 + (n0 - 1) * d0, a0 * n0, S - a0),
         "The total of a fixed number of arithmetic rows is the count times the average of the first and last.",
@@ -249,8 +282,9 @@ def build(paper: int):
 
     # ---- 19. ratio from two GP terms ------------------------------------- #
     b.mcq(
-        f"Two consecutive terms of a geometric progression are {g0 * r0 ** 2} and {g0 * r0 ** 3}. "
-        "What is the ratio?",
+        f"A chemical reaction multiplies its product by the same factor every hour, and two "
+        f"consecutive readings of the yield are {g0 * r0 ** 2} and {g0 * r0 ** 3} grams. The technician has to state the hourly "
+        f"multiplier for the batch record. What is the common ratio of that progression?",
         r0,
         pick(r0, g0 * r0, Fraction(g0 * r0 ** 3, g0 * r0 ** 2) + 1, r0 ** 2),
         "In a GP any term divided by the one before it is the common ratio.",
@@ -261,7 +295,9 @@ def build(paper: int):
 
     # ---- 20. a sequence given by a rule ---------------------------------- #
     b.mcq(
-        f"A sequence is defined by t(1) = {a0} and t(n + 1) = t(n) + {d0} for n >= 1. What is t({n0})?",
+        f"A machine is set to {a0} hundred units in its first shift and its output is stepped up by "
+        f"{d0} hundred units every shift, so t(1) = {a0} and t(n + 1) = t(n) + {d0} for n >= 1. The "
+        f"works order needs the output of shift {n0}. What is t({n0})?",
         a0 + (n0 - 1) * d0,
         pick(a0 + (n0 - 1) * d0, a0 + n0 * d0, a0 * d0 ** (n0 - 1), a0 + d0),
         "A constant increment per step is exactly the definition of an AP.",
@@ -272,7 +308,9 @@ def build(paper: int):
 
     # ---- 21. geometric recurrence ---------------------------------------- #
     b.mcq(
-        f"A sequence is defined by t(1) = {g0} and t(n + 1) = {r0} t(n) for n >= 1. What is t(4)?",
+        f"A strain of bacteria is counted at {g0} hundred cells in the first hour and multiplies by "
+        f"{r0} every hour, so t(1) = {g0} and t(n + 1) = {r0} t(n) for n >= 1. The lab sheet needs "
+        f"the count at hour 4. What is t(4)?",
         g0 * r0 ** 3,
         pick(g0 * r0 ** 3, g0 * r0 ** 4, g0 + 3 * r0, g0 * r0),
         "A constant multiplier per step is a geometric progression.",
@@ -283,8 +321,9 @@ def build(paper: int):
 
     # ---- 22. sum of an AP given its ends -------------------------------- #
     b.mcq(
-        f"An arithmetic progression has first term {a0} and last term {a0 + (n0 - 1) * d0}, with {n0} terms. "
-        "What is the sum of all its terms?",
+        f"A stockroom's racks hold {a0} boxes in the first and {a0 + (n0 - 1) * d0} in the last, "
+        f"with the counts stepping evenly across the {n0} racks in between. The audit needs the total "
+        f"box count of those racks. What is the sum of all the terms?",
         S,
         pick(S, (a0 + a0 + (n0 - 1) * d0) * n0, n0 * (a0 + (n0 - 1) * d0), S - n0),
         "With the ends and the count known, the sum is count times the average of the ends.",
@@ -295,7 +334,9 @@ def build(paper: int):
 
     # ---- 23. which progression -------------------------------------------- #
     b.mcq(
-        f"The numbers {a0}, {a0 + d0}, {a0 + 3 * d0} form",
+        f"Three quarterly sales figures for a shop are {a0}, {a0 + d0} and {a0 + 3 * d0} hundred "
+        f"units. Before forecasting the fourth quarter, the analyst must classify how those three "
+        f"figures move, so the right model is fitted. The numbers {a0}, {a0 + d0}, {a0 + 3 * d0} form",
         "neither an AP nor a GP",
         ["an AP", "a GP", "both an AP and a GP"],
         "An AP needs equal differences; a GP needs equal ratios. Neither holds here.",
@@ -311,8 +352,10 @@ def build(paper: int):
     n_frac = 10 if paper == 1 else 12
     sum_frac = Fraction(n_frac * (2 * a_frac + (n_frac - 1) * dd), 2)
     b.mcq(
-        f"What is the sum of the first {n_frac} terms of the progression {a_frac}, "
-        f"{a_frac + dd}, {a_frac + 2 * dd}, ...?",
+        f"A machine's hourly waste starts at {a_frac} hundred grams and climbs by half a hundred "
+        f"gram an hour, giving the readings {a_frac}, {a_frac + dd}, {a_frac + 2 * dd}, and so on. The "
+        f"plant manager needs the total waste over the first {n_frac} hours. What is the sum of "
+        f"those terms?",
         sum_frac,
         pick(sum_frac, sum_frac + n_frac, a_frac * n_frac, sum_frac - n_frac),
         "The AP sum formula handles fractional differences without change.",
@@ -326,7 +369,9 @@ def build(paper: int):
     mult = 7
     upper = mult * n0
     b.mcq(
-        f"How many multiples of {mult} are there from {mult} to {upper} inclusive?",
+        f"A printer is set to stamp only the page numbers that are multiples of {mult}, and the run "
+        f"goes from page {mult} to page {upper} inclusive. The operator must know how many stamps "
+        f"the toner will have to make. How many multiples of {mult} are there in that range?",
         n0,
         pick(n0, n0 + 1, n0 - 1, mult, n0 + 3),
         "The multiples form an AP with difference equal to the multiplier; count how many fit.",
@@ -339,8 +384,10 @@ def build(paper: int):
     # short answers
     # ------------------------------------------------------------------ #
     b.sa(
-        f"The {n0 + 2}th term of an arithmetic progression is {a0 + (n0 + 1) * d0} and its "
-        f"{n0 - 1}th term is {a0 + (n0 - 2) * d0}. What is its common difference?",
+        f"A courier's route times form an arithmetic progression: the leg numbered {n0 + 2} takes "
+        f"{a0 + (n0 + 1) * d0} minutes and the leg numbered {n0 - 1} takes {a0 + (n0 - 2) * d0}. The "
+        f"dispatcher needs the per-leg step to rebuild the whole schedule. What is its common "
+        f"difference?",
         Fraction((a0 + (n0 + 1) * d0) - (a0 + (n0 - 2) * d0), 3),
         "Between two terms the value difference is the number of steps times the common difference.",
         f"({a0 + (n0 + 1) * d0} - {a0 + (n0 - 2) * d0})/3 = {Fraction((a0 + (n0 + 1) * d0) - (a0 + (n0 - 2) * d0), 3)}.",
@@ -348,7 +395,9 @@ def build(paper: int):
         "Using the value difference directly ignores that three steps separate the terms.",
     )
     b.sa(
-        f"A geometric progression has first term {g0} and ratio {r0}. What is the sum of its first "
+        f"A farmer plants {g0} hundred saplings in the first year and raises the planting by a "
+        f"factor of {r0} every year after, so the yearly totals form a geometric progression. The "
+        f"grant claim needs the total planted over the first {n0} years. What is the sum of those "
         f"{n0} terms?",
         Fraction(g0 * (r0 ** n0 - 1), r0 - 1),
         "The sum of a finite GP is the first term times (r^n - 1)/(r - 1).",
@@ -357,7 +406,9 @@ def build(paper: int):
         "Using r^(n-1) instead of r^n gives the sum of the first n - 1 terms.",
     )
     b.sa(
-        f"What is the sum of the first {n0} odd numbers?",
+        f"A theatre numbers its odd rows 1, 3, 5 and so on, and each odd row carries that many seats, "
+        f"up to the first {n0} odd numbers. The booking desk needs the seat total of those rows. What "
+        f"is the sum of the first {n0} odd numbers?",
         n0 * n0,
         "The sum of the first n odd numbers is n squared.",
         f"{n0}^2 = {n0 * n0}.",
@@ -365,7 +416,9 @@ def build(paper: int):
         f"The sum of the first {n0} even numbers would be {n0 * (n0 + 1)} instead.",
     )
     b.sa(
-        f"An infinite geometric series has first term {inf} and sum {2 * inf}. What is its common ratio?",
+        f"A pendulum's swings shorten geometrically, and the total distance it travels before "
+        f"stopping is {2 * inf} centimetres from a first swing of {inf} centimetres. The physics "
+        f"teacher has to quote the ratio between successive swings. What is the common ratio?",
         Fraction(1, 2),
         "The infinite sum is a/(1 - r), so the ratio follows from the sum and the first term.",
         f"{inf}/(1 - r) = {2 * inf} gives 1 - r = 1/2, so r = 1/2.",
@@ -373,8 +426,11 @@ def build(paper: int):
         "A ratio of 2 would make the series diverge.",
     )
     b.sa(
-        f"How many terms of the arithmetic progression {a0}, {a0 + d0}, {a0 + 2 * d0}, ... are needed "
-        f"before the sum first exceeds {S}?",
+        f"A welder's output starts at {a0} hundred joints in the first week and rises by {d0} "
+        f"hundred a week, so successive weeks give {a0}, {a0 + d0}, {a0 + 2 * d0}, and so on. The "
+        f"supervisor has been set a target of {S} hundred joints and must report the first week by "
+        f"which the running total clears it. How many terms are needed before the sum first exceeds "
+        f"{S}?",
         n0 + 1,
         "Solve the sum formula as an inequality in n, then take the first integer that clears it.",
         f"The sum of the first {n0} terms is exactly {S}, so {n0} terms only reach the target; the first "

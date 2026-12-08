@@ -1380,6 +1380,223 @@ def _(m):
     return "-1 / %d < r < 1 / %d" % (ratio, ratio)
 
 
+# ---- sequences, rewritten as the jobs they model --------------------------- #
+# Same twenty-eight skills as before, but each stem now sets them in a
+# situation - a workshop, a meter, a theatre - so the rules read the closing
+# question rather than the old bare "What is the (n)th term?".
+@rule(r"first day it makes (\d+) hundred units and every day after adds (\d+) hundred more")
+def _(m):
+    a, d = map(int, m.groups())
+    n = int(re.search(r"day (\d+), in hundreds", m.string).group(1))
+    return a + (n - 1) * d
+
+
+@rule(r"ends with the (\d+)th service at (\d+) hundred kilometres, and the fleet adds (\d+) hundred")
+def _(m):
+    n, t, d = map(int, m.groups())
+    return t - (n - 1) * d
+
+
+@rule(r"A savings scheme pays (\d+) hundred rupees in the first month, and the payout rises by (\d+) hundred rupees every month")
+def _(m):
+    a, d = map(int, m.groups())
+    n = int(re.search(r"over the first (\d+) months", m.string).group(1))
+    return Fraction(n * (2 * a + (n - 1) * d), 2)
+
+
+@rule(r"A conveyor's slots are numbered (\d+), (\d+), and so on up to (\d+)")
+def _(m):
+    a, b_, last = map(int, m.groups())
+    d = b_ - a
+    return (last - a) // d + 1 if d and (last - a) % d == 0 else None
+
+
+@rule(r"A culture starts with (\d+) hundred cells, and the count multiplies by (\d+) every hour")
+def _(m):
+    g, r = map(int, m.groups())
+    return g * r ** 4
+
+
+@rule(r"goes into a scheme that multiplies the balance by (\d+) at the end of each year")
+def _(m):
+    r = int(m.group(1))
+    g = int(re.search(r"A deposit of (\d+) hundred rupees", m.string).group(1))
+    return Fraction(g * (r ** 4 - 1), r - 1)
+
+
+@rule(r"A ball is dropped from (\d+) hundred centimetres and each bounce carries it one third")
+def _(m):
+    g = int(m.group(1))
+    return Fraction(g, 1 - Fraction(1, 3))
+
+
+@rule(r"A signal's successive echoes are 1, (?:2)?r, (?:4)?r\^2")
+def _(m):
+    # the series is 1 + k r + (k r)^2 + ..., so convergence needs |k r| < 1
+    k = 2 if "1, 2r" in m.string else 1
+    if k == 1:
+        return "-1 < r < 1"
+    return "-1 / 2 < r < 1 / 2"
+
+
+@rule(r"A tiler lays square panels whose sides are 1, 2, 3 and so on up to (\d+) units")
+def _(m):
+    n = int(m.group(1))
+    return n * (n + 1) * (2 * n + 1) // 6
+
+
+@rule(r"A foundry casts cubes of side 1, 2, 3 and so on up to (\d+) units")
+def _(m):
+    n = int(m.group(1))
+    return (n * (n + 1) // 2) ** 2
+
+
+@rule(r"A taxi meter reads (\d+) hundred rupees at the (\d+)rd kilometre and (\d+) hundred rupees at the (\d+)th")
+def _(m):
+    v1, n1, v2, n2 = map(int, m.groups())
+    return Fraction(v2 - v1, n2 - n1)
+
+
+@rule(r"A shop's three weekly takings are in arithmetic progression")
+def _(m):
+    total = int(re.search(r"come to (\d+) hundred rupees", m.string).group(1))
+    return Fraction(total, 3)
+
+
+@rule(r"Two positive readings from a gauge have arithmetic mean (\d+) and geometric mean (\d+)")
+def _(m):
+    am, gm = map(int, m.groups())
+    diff2 = (2 * am) ** 2 - 4 * gm * gm
+    if diff2 < 0:
+        return None
+    r = math.isqrt(diff2)
+    return r if r * r == diff2 else None
+
+
+@rule(r"A relay team's stage times form an arithmetic progression: the (\d+)th stage takes (-?\d+) minutes and the (\d+)th takes (-?\d+)")
+def _(m):
+    n1, t1, n2, t2 = map(int, m.groups())
+    if n2 == n1:
+        return None
+    d = Fraction(t2 - t1, n2 - n1)
+    return t1 + (13 - n1) * d
+
+
+@rule(r"A caretaker numbers the seats in a small hall from 1 to (\d+)")
+def _(m):
+    n = int(m.group(1))
+    return n * (n + 1) // 2
+
+
+@rule(r"A rumour spreads so that every hour the number of people who know it is (\d+) times")
+def _(m):
+    r = int(m.group(1))
+    g = int(re.search(r"starting from (\d+) hundred people", m.string).group(1))
+    return g * r * r
+
+
+@rule(r"A theatre is built with (\d+) seats in the front row, and each row behind it has (\d+) more seats")
+def _(m):
+    a, d = map(int, m.groups())
+    n = int(re.search(r"the (\d+)th row", m.string).group(1))
+    return a + (n - 1) * d
+
+
+@rule(r"Continuing that theatre: with (\d+) seats in the front row and (\d+) more in every row behind")
+def _(m):
+    a, d = map(int, m.groups())
+    n = int(re.search(r"first (\d+) rows", m.string).group(1))
+    return Fraction(n * (2 * a + (n - 1) * d), 2)
+
+
+@rule(r"A chemical reaction multiplies its product by the same factor every hour, and two consecutive readings of the yield are (\d+) and (\d+)")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return None if a == 0 else Fraction(b_, a)
+
+
+@rule(r"A machine is set to (\d+) hundred units in its first shift and its output is stepped up by (\d+) hundred units every shift")
+def _(m):
+    a, d = map(int, m.groups())
+    n = int(re.search(r"output of shift (\d+)", m.string).group(1))
+    return a + (n - 1) * d
+
+
+@rule(r"A strain of bacteria is counted at (\d+) hundred cells in the first hour and multiplies by (\d+) every hour")
+def _(m):
+    g, r = map(int, m.groups())
+    return g * r ** 3
+
+
+@rule(r"A stockroom's racks hold (\d+) boxes in the first and (\d+) in the last, with the counts stepping evenly across the (\d+) racks")
+def _(m):
+    a, last, n = map(int, m.groups())
+    return Fraction(n * (a + last), 2)
+
+
+@rule(r"Three quarterly sales figures for a shop are (\d+), (\d+) and (\d+) hundred units")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    ap = (b_ - a) == (c - b_)
+    gp = a and b_ * b_ == a * c
+    if ap and gp:
+        return "both an AP and a GP"
+    if ap:
+        return "an AP"
+    if gp:
+        return "a GP"
+    return "neither an AP nor a GP"
+
+
+@rule(r"A machine's hourly waste starts at (\d+) hundred grams and climbs by half a hundred gram an hour")
+def _(m):
+    a = int(m.group(1))
+    n = int(re.search(r"over the first (\d+) hours", m.string).group(1))
+    d = Fraction(1, 2)
+    return Fraction(n * (2 * a + (n - 1) * d), 2)
+
+
+@rule(r"A printer is set to stamp only the page numbers that are multiples of (\d+), and the run goes from page (\d+) to page (\d+)")
+def _(m):
+    k, lo, hi = map(int, m.groups())
+    return len([v for v in range(lo, hi + 1) if v % k == 0])
+
+
+@rule(r"A courier's route times form an arithmetic progression: the leg numbered (\d+) takes (-?\d+) minutes and the leg numbered (\d+) takes (-?\d+)")
+def _(m):
+    n1, t1, n2, t2 = map(int, m.groups())
+    return Fraction(t1 - t2, n1 - n2)
+
+
+@rule(r"A farmer plants (\d+) hundred saplings in the first year and raises the planting by a factor of (\d+) every year")
+def _(m):
+    g, r = map(int, m.groups())
+    n = int(re.search(r"first (\d+) years", m.string).group(1))
+    return Fraction(g * (r ** n - 1), r - 1)
+
+
+@rule(r"A theatre numbers its odd rows 1, 3, 5 and so on")
+def _(m):
+    n = int(re.search(r"first (\d+) odd numbers", m.string).group(1))
+    return n * n
+
+
+@rule(r"A pendulum's swings shorten geometrically, and the total distance it travels before stopping is (\d+) centimetres from a first swing of (\d+)")
+def _(m):
+    total, first = map(int, m.groups())
+    return 1 - Fraction(first, total)
+
+
+@rule(r"A welder's output starts at (\d+) hundred joints in the first week and rises by (\d+) hundred a week")
+def _(m):
+    a, d = map(int, m.groups())
+    target = int(re.search(r"target of (\d+) hundred joints", m.string).group(1))
+    for n in range(1, 1000):
+        if Fraction(n * (2 * a + (n - 1) * d), 2) > target:
+            return n
+    return None
+
+
 # ---- functions ------------------------------------------------------------- #
 @rule(r"If f\(x\) = (\d+)x \+ (\d+) and g\(x\) = x\^2, what is f\(g\((\d+)\)\)\?")
 def _(m):

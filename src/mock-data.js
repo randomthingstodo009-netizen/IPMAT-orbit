@@ -29648,7 +29648,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q01",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "The first term of an arithmetic progression is 3 and the common difference is 4. What is the 8th term?",
+      "prompt": "A workshop's output grows by a fixed step each day: the first day it makes 3 hundred units and every day after adds 4 hundred more. The production log needs the figure for day 8, in hundreds, so the supervisor can plan the despatch. What is the 8th term of that progression?",
       "options": [
         "12",
         "35",
@@ -29664,7 +29664,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q02",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "An arithmetic progression has 8th term 31 and common difference 4. What is its first term?",
+      "prompt": "A maintenance schedule ends with the 8th service at 31 hundred kilometres, and the fleet adds 4 hundred kilometres between services. The planner needs the distance at which the first service was due, which is the first term of that progression. What is it?",
       "options": [
         "31",
         "7",
@@ -29680,7 +29680,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q03",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "What is the sum of the first 8 terms of the arithmetic progression starting 3, 7, 11?",
+      "prompt": "A savings scheme pays 3 hundred rupees in the first month, and the payout rises by 4 hundred rupees every month, so the first three months are 3, 7 and 11. The bank needs the total paid over the first 8 months, in hundreds. What is the sum of those 8 terms?",
       "options": [
         "136",
         "31",
@@ -29696,7 +29696,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q04",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "How many terms are in the arithmetic progression 3, 7, ..., 31?",
+      "prompt": "A conveyor's slots are numbered 3, 7, and so on up to 31, with every slot a fixed 4 apart from the one before. The storekeeper must count the slots before ordering labels. How many terms are in the progression 3, 7, ..., 31?",
       "options": [
         "7",
         "9",
@@ -29712,7 +29712,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q05",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "A geometric progression has first term 2 and common ratio 3. What is its 5th term?",
+      "prompt": "A culture starts with 2 hundred cells, and the count multiplies by 3 every hour, so the hourly counts form a geometric progression. The lab report needs the count after four multiplications, which is the 5th term. What is it, in hundreds?",
       "options": [
         "162",
         "486",
@@ -29728,7 +29728,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q06",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "What is the sum of the first 4 terms of the geometric progression with first term 2 and ratio 3?",
+      "prompt": "A deposit of 2 hundred rupees goes into a scheme that multiplies the balance by 3 at the end of each year. The depositor wants the total credited over the first 4 years, before the interest is compounded away. What is the sum of the first 4 terms of that progression?",
       "options": [
         "8",
         "162",
@@ -29744,7 +29744,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q07",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "An infinite geometric series has first term 5 and ratio 1/3. What is its sum?",
+      "prompt": "A ball is dropped from 5 hundred centimetres and each bounce carries it one third of the height before, so the bounce heights form a geometric series with ratio 1/3. The physicist needs the total of that infinite series to size the mat. What is its sum?",
       "options": [
         "15",
         "5",
@@ -29760,7 +29760,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q08",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "For what values of r does the infinite series 1 + r + r^2 + ... have a finite sum?",
+      "prompt": "A signal's successive echoes are 1, r, r^2, and so on without end. The engineer must know for which values of r the total echo energy stays finite, that is, for what values of r the series 1 + r + r^2 + ... converges?",
       "options": [
         "r > 0",
         "-1 < r < 1",
@@ -29776,7 +29776,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q09",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "What is the sum of the first 8 squares?",
+      "prompt": "A tiler lays square panels whose sides are 1, 2, 3 and so on up to 8 units, using one panel of each size. The order sheet needs the total number of unit squares across all the panels, which is the sum of the first 8 squares. What is it?",
       "options": [
         "36",
         "204",
@@ -29792,7 +29792,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q10",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "What is the sum of the first 8 cubes?",
+      "prompt": "A foundry casts cubes of side 1, 2, 3 and so on up to 8 units, one of each size, and the whole batch is melted down. The weighbridge needs the total volume, which is the sum of the first 8 cubes. What is it?",
       "options": [
         "204",
         "1296",
@@ -29808,7 +29808,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q11",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "The 3rd term of an AP is 11 and the 14th term is 55. What is the common difference?",
+      "prompt": "A taxi meter reads 11 hundred rupees at the 3rd kilometre and 55 hundred rupees at the 14th, with a fixed fare step per kilometre. The inspector needs that step to check the meter for the fare board. What is the common difference?",
       "options": [
         "11",
         "44",
@@ -29824,7 +29824,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q12",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "Three numbers are in arithmetic progression and their sum is 21. What is the middle number?",
+      "prompt": "A shop's three weekly takings are in arithmetic progression with first and last week symmetric about the middle one, and together they come to 21 hundred rupees. The auditor only needs the middle week to predict the fourth. What is that middle number?",
       "options": [
         "7",
         "11",
@@ -29840,7 +29840,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q13",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "Two positive numbers have arithmetic mean 10 and geometric mean 8. What is the difference between them?",
+      "prompt": "Two positive readings from a gauge have arithmetic mean 10 and geometric mean 8. The calibration note needs how far apart the two readings sit, so the spread can be quoted. What is the difference between them?",
       "options": [
         "8",
         "10",
@@ -29856,7 +29856,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q14",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "In an AP, the 4th term is 15 and the 9th term is 35. What is the 13th term?",
+      "prompt": "A relay team's stage times form an arithmetic progression: the 4th stage takes 15 minutes and the 9th takes 35. The coach has to predict the 13th stage to set the split chart. What is the 13th term?",
       "options": [
         "51",
         "55",
@@ -29872,7 +29872,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q15",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "What is the sum of all integers from 1 to 8?",
+      "prompt": "A caretaker numbers the seats in a small hall from 1 to 8 and then sticks a label on each. The stationer needs the total of those numbers to work out the label stock. What is the sum of all integers from 1 to 8?",
       "options": [
         "28",
         "9",
@@ -29888,7 +29888,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q16",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "In a geometric progression every term after the first is 3 times the one before, and the first term is 2. What is the third term?",
+      "prompt": "A rumour spreads so that every hour the number of people who know it is 3 times the number an hour earlier, starting from 2 hundred people. The press office needs the count after two hours, which is the third term of that progression. What is it?",
       "options": [
         "18",
         "6",
@@ -29904,7 +29904,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q17",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "A theatre has 3 seats in the first row and each row after that has 4 more than the one before. How many seats are in the 8th row?",
+      "prompt": "A theatre is built with 3 seats in the front row, and each row behind it has 4 more seats than the row in front. The ticketing desk needs the seat count of the 8th row before it can price that block. How many seats are in it?",
       "options": [
         "32",
         "35",
@@ -29920,7 +29920,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q18",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "Continuing that theatre: with 3 seats in the first row and 4 more in each row after, how many seats are in the first 8 rows in total?",
+      "prompt": "Continuing that theatre: with 3 seats in the front row and 4 more in every row behind, the fire officer must certify the capacity of the first 8 rows. How many seats are in those rows altogether?",
       "options": [
         "136",
         "31",
@@ -29936,7 +29936,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q19",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "Two consecutive terms of a geometric progression are 18 and 54. What is the ratio?",
+      "prompt": "A chemical reaction multiplies its product by the same factor every hour, and two consecutive readings of the yield are 18 and 54 grams. The technician has to state the hourly multiplier for the batch record. What is the common ratio of that progression?",
       "options": [
         "9",
         "6",
@@ -29952,7 +29952,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q20",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "A sequence is defined by t(1) = 3 and t(n + 1) = t(n) + 4 for n >= 1. What is t(8)?",
+      "prompt": "A machine is set to 3 hundred units in its first shift and its output is stepped up by 4 hundred units every shift, so t(1) = 3 and t(n + 1) = t(n) + 4 for n >= 1. The works order needs the output of shift 8. What is t(8)?",
       "options": [
         "31",
         "35",
@@ -29968,7 +29968,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q21",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "A sequence is defined by t(1) = 2 and t(n + 1) = 3 t(n) for n >= 1. What is t(4)?",
+      "prompt": "A strain of bacteria is counted at 2 hundred cells in the first hour and multiplies by 3 every hour, so t(1) = 2 and t(n + 1) = 3 t(n) for n >= 1. The lab sheet needs the count at hour 4. What is t(4)?",
       "options": [
         "6",
         "162",
@@ -29984,7 +29984,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q22",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "An arithmetic progression has first term 3 and last term 31, with 8 terms. What is the sum of all its terms?",
+      "prompt": "A stockroom's racks hold 3 boxes in the first and 31 in the last, with the counts stepping evenly across the 8 racks in between. The audit needs the total box count of those racks. What is the sum of all the terms?",
       "options": [
         "248",
         "272",
@@ -30000,7 +30000,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q23",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "The numbers 3, 7, 15 form",
+      "prompt": "Three quarterly sales figures for a shop are 3, 7 and 15 hundred units. Before forecasting the fourth quarter, the analyst must classify how those three figures move, so the right model is fitted. The numbers 3, 7, 15 form",
       "options": [
         "both an AP and a GP",
         "an AP",
@@ -30016,7 +30016,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q24",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "What is the sum of the first 10 terms of the progression 2, 5/2, 3, ...?",
+      "prompt": "A machine's hourly waste starts at 2 hundred grams and climbs by half a hundred gram an hour, giving the readings 2, 5/2, 3, and so on. The plant manager needs the total waste over the first 10 hours. What is the sum of those terms?",
       "options": [
         "32.5",
         "52.5",
@@ -30032,7 +30032,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q25",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "How many multiples of 7 are there from 7 to 56 inclusive?",
+      "prompt": "A printer is set to stamp only the page numbers that are multiples of 7, and the run goes from page 7 to page 56 inclusive. The operator must know how many stamps the toner will have to make. How many multiples of 7 are there in that range?",
       "options": [
         "9",
         "8",
@@ -30048,7 +30048,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q26",
       "topic": "Algebra — Sequences & Series",
       "qtype": "sa",
-      "prompt": "The 10th term of an arithmetic progression is 39 and its 7th term is 27. What is its common difference?",
+      "prompt": "A courier's route times form an arithmetic progression: the leg numbered 10 takes 39 minutes and the leg numbered 7 takes 27. The dispatcher needs the per-leg step to rebuild the whole schedule. What is its common difference?",
       "answerText": "4",
       "explanation": "Key Concept: Between two terms the value difference is the number of steps times the common difference.\nStep-by-Step Solution: (39 - 27)/3 = 4.\nShortcut: Subtract the term numbers to get the number of steps, then divide.\nExam Trap: Using the value difference directly ignores that three steps separate the terms.",
       "section": "QA",
@@ -30058,7 +30058,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q27",
       "topic": "Algebra — Sequences & Series",
       "qtype": "sa",
-      "prompt": "A geometric progression has first term 2 and ratio 3. What is the sum of its first 8 terms?",
+      "prompt": "A farmer plants 2 hundred saplings in the first year and raises the planting by a factor of 3 every year after, so the yearly totals form a geometric progression. The grant claim needs the total planted over the first 8 years. What is the sum of those 8 terms?",
       "answerText": "6560",
       "explanation": "Key Concept: The sum of a finite GP is the first term times (r^n - 1)/(r - 1).\nStep-by-Step Solution: 2 x (6561 - 1)/(3 - 1) = 6560.\nShortcut: Use the formula rather than adding the terms one at a time.\nExam Trap: Using r^(n-1) instead of r^n gives the sum of the first n - 1 terms.",
       "section": "QA",
@@ -30068,7 +30068,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q28",
       "topic": "Algebra — Sequences & Series",
       "qtype": "sa",
-      "prompt": "What is the sum of the first 8 odd numbers?",
+      "prompt": "A theatre numbers its odd rows 1, 3, 5 and so on, and each odd row carries that many seats, up to the first 8 odd numbers. The booking desk needs the seat total of those rows. What is the sum of the first 8 odd numbers?",
       "answerText": "64",
       "explanation": "Key Concept: The sum of the first n odd numbers is n squared.\nStep-by-Step Solution: 8^2 = 64.\nShortcut: Count the odd numbers, not their values: the answer is the square of the count.\nExam Trap: The sum of the first 8 even numbers would be 72 instead.",
       "section": "QA",
@@ -30078,7 +30078,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q29",
       "topic": "Algebra — Sequences & Series",
       "qtype": "sa",
-      "prompt": "An infinite geometric series has first term 5 and sum 10. What is its common ratio?",
+      "prompt": "A pendulum's swings shorten geometrically, and the total distance it travels before stopping is 10 centimetres from a first swing of 5 centimetres. The physics teacher has to quote the ratio between successive swings. What is the common ratio?",
       "answerText": "0.5",
       "explanation": "Key Concept: The infinite sum is a/(1 - r), so the ratio follows from the sum and the first term.\nStep-by-Step Solution: 5/(1 - r) = 10 gives 1 - r = 1/2, so r = 1/2.\nShortcut: Rearrange a/(1 - r) for r rather than guessing.\nExam Trap: A ratio of 2 would make the series diverge.",
       "section": "QA",
@@ -30088,7 +30088,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m1-q30",
       "topic": "Algebra — Sequences & Series",
       "qtype": "sa",
-      "prompt": "How many terms of the arithmetic progression 3, 7, 11, ... are needed before the sum first exceeds 136?",
+      "prompt": "A welder's output starts at 3 hundred joints in the first week and rises by 4 hundred a week, so successive weeks give 3, 7, 11, and so on. The supervisor has been set a target of 136 hundred joints and must report the first week by which the running total clears it. How many terms are needed before the sum first exceeds 136?",
       "answerText": "9",
       "explanation": "Key Concept: Solve the sum formula as an inequality in n, then take the first integer that clears it.\nStep-by-Step Solution: The sum of the first 8 terms is exactly 136, so 8 terms only reach the target; the first count whose sum is strictly above it is 9.\nShortcut: Compute the sum for successive n rather than inverting the quadratic by hand.\nExam Trap: Stopping at the n whose sum equals the target leaves the inequality unsatisfied.",
       "section": "QA",
@@ -30098,7 +30098,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q01",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "The first term of an arithmetic progression is 5 and the common difference is 6. What is the 9th term?",
+      "prompt": "A workshop's output grows by a fixed step each day: the first day it makes 5 hundred units and every day after adds 6 hundred more. The production log needs the figure for day 9, in hundreds, so the supervisor can plan the despatch. What is the 9th term of that progression?",
       "options": [
         "53",
         "59",
@@ -30114,7 +30114,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q02",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "An arithmetic progression has 9th term 53 and common difference 6. What is its first term?",
+      "prompt": "A maintenance schedule ends with the 9th service at 53 hundred kilometres, and the fleet adds 6 hundred kilometres between services. The planner needs the distance at which the first service was due, which is the first term of that progression. What is it?",
       "options": [
         "5",
         "11",
@@ -30130,7 +30130,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q03",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "What is the sum of the first 9 terms of the arithmetic progression starting 5, 11, 17?",
+      "prompt": "A savings scheme pays 5 hundred rupees in the first month, and the payout rises by 6 hundred rupees every month, so the first three months are 5, 11 and 17. The bank needs the total paid over the first 9 months, in hundreds. What is the sum of those 9 terms?",
       "options": [
         "270",
         "53",
@@ -30146,7 +30146,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q04",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "How many terms are in the arithmetic progression 5, 11, ..., 53?",
+      "prompt": "A conveyor's slots are numbered 5, 11, and so on up to 53, with every slot a fixed 6 apart from the one before. The storekeeper must count the slots before ordering labels. How many terms are in the progression 5, 11, ..., 53?",
       "options": [
         "11",
         "10",
@@ -30162,7 +30162,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q05",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "A geometric progression has first term 3 and common ratio 2. What is its 5th term?",
+      "prompt": "A culture starts with 3 hundred cells, and the count multiplies by 2 every hour, so the hourly counts form a geometric progression. The lab report needs the count after four multiplications, which is the 5th term. What is it, in hundreds?",
       "options": [
         "11",
         "96",
@@ -30178,7 +30178,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q06",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "What is the sum of the first 4 terms of the geometric progression with first term 3 and ratio 2?",
+      "prompt": "A deposit of 3 hundred rupees goes into a scheme that multiplies the balance by 2 at the end of each year. The depositor wants the total credited over the first 4 years, before the interest is compounded away. What is the sum of the first 4 terms of that progression?",
       "options": [
         "45",
         "48",
@@ -30194,7 +30194,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q07",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "An infinite geometric series has first term 6 and ratio 1/3. What is its sum?",
+      "prompt": "A ball is dropped from 6 hundred centimetres and each bounce carries it one third of the height before, so the bounce heights form a geometric series with ratio 1/3. The physicist needs the total of that infinite series to size the mat. What is its sum?",
       "options": [
         "6",
         "9",
@@ -30210,7 +30210,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q08",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "For what values of r does the infinite series 1 + 2r + 4r^2 + ... have a finite sum?",
+      "prompt": "A signal's successive echoes are 1, 2r, 4r^2, and so on without end. The engineer must know for which values of r the total echo energy stays finite, that is, for what values of r the series 1 + 2r + 4r^2 + ... converges?",
       "options": [
         "r < 1 / 2",
         "-1 < r < 1",
@@ -30226,7 +30226,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q09",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "What is the sum of the first 9 squares?",
+      "prompt": "A tiler lays square panels whose sides are 1, 2, 3 and so on up to 9 units, using one panel of each size. The order sheet needs the total number of unit squares across all the panels, which is the sum of the first 9 squares. What is it?",
       "options": [
         "81",
         "45",
@@ -30242,7 +30242,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q10",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "What is the sum of the first 9 cubes?",
+      "prompt": "A foundry casts cubes of side 1, 2, 3 and so on up to 9 units, one of each size, and the whole batch is melted down. The weighbridge needs the total volume, which is the sum of the first 9 cubes. What is it?",
       "options": [
         "2025",
         "285",
@@ -30258,7 +30258,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q11",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "The 3rd term of an AP is 17 and the 15th term is 89. What is the common difference?",
+      "prompt": "A taxi meter reads 17 hundred rupees at the 3rd kilometre and 89 hundred rupees at the 15th, with a fixed fare step per kilometre. The inspector needs that step to check the meter for the fare board. What is the common difference?",
       "options": [
         "72",
         "6",
@@ -30274,7 +30274,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q12",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "Three numbers are in arithmetic progression and their sum is 33. What is the middle number?",
+      "prompt": "A shop's three weekly takings are in arithmetic progression with first and last week symmetric about the middle one, and together they come to 33 hundred rupees. The auditor only needs the middle week to predict the fourth. What is that middle number?",
       "options": [
         "17",
         "11",
@@ -30290,7 +30290,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q13",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "Two positive numbers have arithmetic mean 17 and geometric mean 15. What is the difference between them?",
+      "prompt": "Two positive readings from a gauge have arithmetic mean 17 and geometric mean 15. The calibration note needs how far apart the two readings sit, so the spread can be quoted. What is the difference between them?",
       "options": [
         "17",
         "16",
@@ -30306,7 +30306,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q14",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "In an AP, the 4th term is 23 and the 9th term is 53. What is the 13th term?",
+      "prompt": "A relay team's stage times form an arithmetic progression: the 4th stage takes 23 minutes and the 9th takes 53. The coach has to predict the 13th stage to set the split chart. What is the 13th term?",
       "options": [
         "76",
         "83",
@@ -30322,7 +30322,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q15",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "What is the sum of all integers from 1 to 9?",
+      "prompt": "A caretaker numbers the seats in a small hall from 1 to 9 and then sticks a label on each. The stationer needs the total of those numbers to work out the label stock. What is the sum of all integers from 1 to 9?",
       "options": [
         "10",
         "45",
@@ -30338,7 +30338,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q16",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "In a geometric progression every term after the first is 2 times the one before, and the first term is 3. What is the third term?",
+      "prompt": "A rumour spreads so that every hour the number of people who know it is 2 times the number an hour earlier, starting from 3 hundred people. The press office needs the count after two hours, which is the third term of that progression. What is it?",
       "options": [
         "12",
         "6",
@@ -30354,7 +30354,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q17",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "A theatre has 5 seats in the first row and each row after that has 6 more than the one before. How many seats are in the 9th row?",
+      "prompt": "A theatre is built with 5 seats in the front row, and each row behind it has 6 more seats than the row in front. The ticketing desk needs the seat count of the 9th row before it can price that block. How many seats are in it?",
       "options": [
         "53",
         "59",
@@ -30370,7 +30370,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q18",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "Continuing that theatre: with 5 seats in the first row and 6 more in each row after, how many seats are in the first 9 rows in total?",
+      "prompt": "Continuing that theatre: with 5 seats in the front row and 6 more in every row behind, the fire officer must certify the capacity of the first 9 rows. How many seats are in those rows altogether?",
       "options": [
         "45",
         "53",
@@ -30386,7 +30386,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q19",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "Two consecutive terms of a geometric progression are 12 and 24. What is the ratio?",
+      "prompt": "A chemical reaction multiplies its product by the same factor every hour, and two consecutive readings of the yield are 12 and 24 grams. The technician has to state the hourly multiplier for the batch record. What is the common ratio of that progression?",
       "options": [
         "2",
         "6",
@@ -30402,7 +30402,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q20",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "A sequence is defined by t(1) = 5 and t(n + 1) = t(n) + 6 for n >= 1. What is t(9)?",
+      "prompt": "A machine is set to 5 hundred units in its first shift and its output is stepped up by 6 hundred units every shift, so t(1) = 5 and t(n + 1) = t(n) + 6 for n >= 1. The works order needs the output of shift 9. What is t(9)?",
       "options": [
         "8398080",
         "59",
@@ -30418,7 +30418,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q21",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "A sequence is defined by t(1) = 3 and t(n + 1) = 2 t(n) for n >= 1. What is t(4)?",
+      "prompt": "A strain of bacteria is counted at 3 hundred cells in the first hour and multiplies by 2 every hour, so t(1) = 3 and t(n + 1) = 2 t(n) for n >= 1. The lab sheet needs the count at hour 4. What is t(4)?",
       "options": [
         "9",
         "48",
@@ -30434,7 +30434,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q22",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "An arithmetic progression has first term 5 and last term 53, with 9 terms. What is the sum of all its terms?",
+      "prompt": "A stockroom's racks hold 5 boxes in the first and 53 in the last, with the counts stepping evenly across the 9 racks in between. The audit needs the total box count of those racks. What is the sum of all the terms?",
       "options": [
         "477",
         "522",
@@ -30450,7 +30450,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q23",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "The numbers 5, 11, 23 form",
+      "prompt": "Three quarterly sales figures for a shop are 5, 11 and 23 hundred units. Before forecasting the fourth quarter, the analyst must classify how those three figures move, so the right model is fitted. The numbers 5, 11, 23 form",
       "options": [
         "an AP",
         "neither an AP nor a GP",
@@ -30466,7 +30466,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q24",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "What is the sum of the first 12 terms of the progression 3, 7/2, 4, ...?",
+      "prompt": "A machine's hourly waste starts at 3 hundred grams and climbs by half a hundred gram an hour, giving the readings 3, 7/2, 4, and so on. The plant manager needs the total waste over the first 12 hours. What is the sum of those terms?",
       "options": [
         "57",
         "81",
@@ -30482,7 +30482,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q25",
       "topic": "Algebra — Sequences & Series",
       "qtype": "mcq",
-      "prompt": "How many multiples of 7 are there from 7 to 63 inclusive?",
+      "prompt": "A printer is set to stamp only the page numbers that are multiples of 7, and the run goes from page 7 to page 63 inclusive. The operator must know how many stamps the toner will have to make. How many multiples of 7 are there in that range?",
       "options": [
         "7",
         "10",
@@ -30498,7 +30498,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q26",
       "topic": "Algebra — Sequences & Series",
       "qtype": "sa",
-      "prompt": "The 11th term of an arithmetic progression is 65 and its 8th term is 47. What is its common difference?",
+      "prompt": "A courier's route times form an arithmetic progression: the leg numbered 11 takes 65 minutes and the leg numbered 8 takes 47. The dispatcher needs the per-leg step to rebuild the whole schedule. What is its common difference?",
       "answerText": "6",
       "explanation": "Key Concept: Between two terms the value difference is the number of steps times the common difference.\nStep-by-Step Solution: (65 - 47)/3 = 6.\nShortcut: Subtract the term numbers to get the number of steps, then divide.\nExam Trap: Using the value difference directly ignores that three steps separate the terms.",
       "section": "QA",
@@ -30508,7 +30508,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q27",
       "topic": "Algebra — Sequences & Series",
       "qtype": "sa",
-      "prompt": "A geometric progression has first term 3 and ratio 2. What is the sum of its first 9 terms?",
+      "prompt": "A farmer plants 3 hundred saplings in the first year and raises the planting by a factor of 2 every year after, so the yearly totals form a geometric progression. The grant claim needs the total planted over the first 9 years. What is the sum of those 9 terms?",
       "answerText": "1533",
       "explanation": "Key Concept: The sum of a finite GP is the first term times (r^n - 1)/(r - 1).\nStep-by-Step Solution: 3 x (512 - 1)/(2 - 1) = 1533.\nShortcut: Use the formula rather than adding the terms one at a time.\nExam Trap: Using r^(n-1) instead of r^n gives the sum of the first n - 1 terms.",
       "section": "QA",
@@ -30518,7 +30518,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q28",
       "topic": "Algebra — Sequences & Series",
       "qtype": "sa",
-      "prompt": "What is the sum of the first 9 odd numbers?",
+      "prompt": "A theatre numbers its odd rows 1, 3, 5 and so on, and each odd row carries that many seats, up to the first 9 odd numbers. The booking desk needs the seat total of those rows. What is the sum of the first 9 odd numbers?",
       "answerText": "81",
       "explanation": "Key Concept: The sum of the first n odd numbers is n squared.\nStep-by-Step Solution: 9^2 = 81.\nShortcut: Count the odd numbers, not their values: the answer is the square of the count.\nExam Trap: The sum of the first 9 even numbers would be 90 instead.",
       "section": "QA",
@@ -30528,7 +30528,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q29",
       "topic": "Algebra — Sequences & Series",
       "qtype": "sa",
-      "prompt": "An infinite geometric series has first term 6 and sum 12. What is its common ratio?",
+      "prompt": "A pendulum's swings shorten geometrically, and the total distance it travels before stopping is 12 centimetres from a first swing of 6 centimetres. The physics teacher has to quote the ratio between successive swings. What is the common ratio?",
       "answerText": "0.5",
       "explanation": "Key Concept: The infinite sum is a/(1 - r), so the ratio follows from the sum and the first term.\nStep-by-Step Solution: 6/(1 - r) = 12 gives 1 - r = 1/2, so r = 1/2.\nShortcut: Rearrange a/(1 - r) for r rather than guessing.\nExam Trap: A ratio of 2 would make the series diverge.",
       "section": "QA",
@@ -30538,7 +30538,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-seq-m2-q30",
       "topic": "Algebra — Sequences & Series",
       "qtype": "sa",
-      "prompt": "How many terms of the arithmetic progression 5, 11, 17, ... are needed before the sum first exceeds 261?",
+      "prompt": "A welder's output starts at 5 hundred joints in the first week and rises by 6 hundred a week, so successive weeks give 5, 11, 17, and so on. The supervisor has been set a target of 261 hundred joints and must report the first week by which the running total clears it. How many terms are needed before the sum first exceeds 261?",
       "answerText": "10",
       "explanation": "Key Concept: Solve the sum formula as an inequality in n, then take the first integer that clears it.\nStep-by-Step Solution: The sum of the first 9 terms is exactly 261, so 9 terms only reach the target; the first count whose sum is strictly above it is 10.\nShortcut: Compute the sum for successive n rather than inverting the quadratic by hand.\nExam Trap: Stopping at the n whose sum equals the target leaves the inequality unsatisfied.",
       "section": "QA",
