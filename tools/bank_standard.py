@@ -180,6 +180,101 @@ def print_key(item):
     return None
 
 
+
+# --------------------------------------------------------------------------- #
+# The verbal and reasoning half. Length works differently here: an RC passage
+# carries six questions and its length is set by the exam it imitates, not by a
+# single bank-wide figure. IPMAT Indore's own passages run 304-555 words;
+# IPMAT Rohtak's 2020 passage runs 37-65, and Rohtak asks short extracts on
+# purpose. Measuring all 116 authored passages against one number would condemn
+# every mock of a shorter exam, so each mock is measured against its own exam's
+# previous-year passages.
+# --------------------------------------------------------------------------- #
+
+# This bank holds previous-year RC passages for two exams only: IPMAT Indore and
+# IPMAT Rohtak. The mocks for the other exams (JIPMAT, IIM Bangalore DBE, IIM
+# Kozhikode) are therefore measured against the IPMAT Indore paper, which is the
+# exam their aspirants sit most closely alongside and the only long-passage
+# paper in the bank. That is a deliberate approximation and is named as one.
+EXAM_OF_SHELF = (
+    ("rohtak|roh", "IPMAT Rohtak"),
+    ("indore|ind", "IPMAT Indore"),
+    ("jipmat|jip|dbe|iimb|kozhikode", "IPMAT Indore"),
+)
+
+EXAMS_WITH_OWN_RC = ("IPMAT Indore", "IPMAT Rohtak")
+
+# Below this share of its own exam's passage median, an authored passage is too
+# thin to carry six questions at that exam's level.
+PASSAGE_FLOOR_SHARE = 0.55
+
+
+def exam_of(name):
+    low = (name or "").lower()
+    for pattern, exam in EXAM_OF_SHELF:
+        if re.search(pattern, low):
+            return exam
+    return None
+
+
+def verbal_audit(data=None):
+    """Each authored passage against its own exam's previous-year passages."""
+    data = data or load()
+    bank = data["bank"]
+    real = {q["id"] for q in sg.real_questions(data)}
+
+    baseline = defaultdict(dict)          # exam -> passage head -> words
+    for q in sg.real_questions(data):
+        if (q.get("subject") or "") != "Reading Comprehension":
+            continue
+        passage = q.get("passage") or ""
+        if passage:
+            baseline[exam_of(q.get("paper"))][passage] = len(passage.split())
+
+    shelf = {}
+    for coll in ("papers", "topics"):
+        for paper in data.get(coll) or []:
+            # Both the id and the display name, because the exam family is
+            # sometimes only in the name ("IPMAT Indore Pattern - Exam Mock 05").
+            name = " ".join(str(paper.get(k) or "")
+                            for k in ("id", "name", "title", "exam", "patternKey", "subtitle"))
+            for sec in paper.get("sections", []):
+                for qid in sec.get("questionIds", []):
+                    shelf[qid] = name
+    for stream in data.get("practice") or []:
+        for group in stream.get("groups", []):
+            for rec in group.get("items", []):
+                for sec in rec.get("sections", []):
+                    for qid in sec.get("questionIds", []):
+                        shelf.setdefault(qid, rec.get("id"))
+
+    seen = set()
+    rows = []
+    unmeasured = []
+    for qid, item in bank.items():
+        if qid in real or (item.get("topic") or "") != "Reading Comprehension":
+            continue
+        passage = item.get("passage") or ""
+        if not passage or passage in seen:
+            continue
+        seen.add(passage)
+        exam = exam_of(shelf.get(qid))
+        if exam not in baseline or not baseline[exam]:
+            # A topic-shelf passage belongs to no previous-year paper, so there is
+            # no exam to measure it against. These are reported, not silently
+            # dropped: their standard is checked by the VARC set gates instead.
+            unmeasured.append({"id": qid, "words": len(passage.split()),
+                               "shelf": shelf.get(qid)})
+            continue
+        exam_median = statistics.median(baseline[exam].values())
+        words = len(passage.split())
+        rows.append({
+            "id": qid, "exam": exam, "words": words,
+            "exam_median": exam_median,
+            "floor": exam_median * PASSAGE_FLOOR_SHARE,
+        })
+    return rows, unmeasured
+
 def audit(data=None):
     data = data or load()
     bank = data["bank"]
@@ -254,6 +349,22 @@ def main():
         for item in sorted(short, key=lambda i: (i["subject"], i["words"])):
             print(f"  [{item['words']:2d}w / floor {item['floor']:4.1f}] {item['id']:18s} "
                   f"{item['subject'][:18]:18s} {item['prompt'][:80]}")
+
+    passages, unmeasured = verbal_audit()
+    thin = [r for r in passages if r["words"] < r["floor"]]
+    by_exam = defaultdict(list)
+    for r in passages:
+        by_exam[r["exam"]].append(r)
+    print(f"\nRC passages, each measured against its own exam: {len(passages)}")
+    for exam, rows in sorted(by_exam.items()):
+        done = statistics.median([r["words"] for r in rows])
+        print(f"    {exam:16s} {len(rows):3d} passages  authored median {done:5.0f}  "
+              f"exam median {rows[0]['exam_median']:5.0f}  below floor {sum(1 for r in rows if r['words'] < r['floor'])}")
+    if thin:
+        print("    thin passages:", [r["id"] for r in thin])
+    if unmeasured:
+        print(f"    passages with no previous-year paper to measure against: "
+              f"{[u['id'] + ' (' + str(u['words']) + 'w)' for u in unmeasured]}")
 
     if args.assert_max is not None:
         if len(short) > args.assert_max:
