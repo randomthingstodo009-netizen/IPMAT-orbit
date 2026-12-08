@@ -1093,17 +1093,17 @@ def _(m):
     return exp
 
 
-@rule(r"Two students compare log base (\d+) of (\d+) with log base (\d+) of (\d+)\. Since (\d+) is a "
-      r"power of (\d+), the second reading is exactly a fixed fraction of the first\. What is that "
-      r"fraction, in lowest terms\?")
+@rule(r"Two students report the same quantity on different scales: one writes log base (\d+) of (\d+), "
+      r"the other writes log base (\d+) of (\d+)\. Their teacher wants the gap between the two readings\.")
 def _(m):
-    a, n1, b, n2, b2, a2 = map(int, m.groups())
-    if n1 != n2 or b != b2 or a != a2 or a == b:
+    a, n1, b, n2 = map(int, m.groups())
+    if n1 != n2 or a == b:
         return None
-    r = round(math.log(b, a))
-    if a ** r != b:
+    hi = round(math.log(n1, a))
+    lo = round(math.log(n2, b))
+    if a ** hi != n1 or b ** lo != n2:
         return None
-    return f"1/{r}"
+    return hi - lo
 
 
 # ---- the same paper's short answers ---------------------------------------- #
@@ -2816,6 +2816,265 @@ def _(m):
     v = (a * a + b_ * b_) ** 0.5
     return int(v) if abs(v - round(v)) < 1e-9 else round(v, 4)
 
+# ---- coordinate geometry, rewritten as exam-level situations --------------- #
+def _coord_dist(x1, y1, x2, y2):
+    v = (x2 - x1) ** 2 + (y2 - y1) ** 2
+    r = v ** 0.5
+    return int(r) if abs(r - round(r)) < 1e-9 else round(r, 4)
+
+
+@rule(r"A surveyor is marking out a rectangular plot on a site plan and records two opposite corners at "
+      r"\((-?\d+), (-?\d+)\) and \((-?\d+), (-?\d+)\)")
+def _(m):
+    x1, y1, x2, y2 = map(int, m.groups())
+    return _coord_dist(x1, y1, x2, y2)
+
+
+@rule(r"A fibre-optic cable runs from the junction at A\((-?\d+), (-?\d+)\) to the cabinet at "
+      r"B\((-?\d+), (-?\d+)\)\. A\s+technician taps into it at the point P, splitting the run in the "
+      r"ratio (\d+) : (\d+)")
+def _(m):
+    ax, ay, bx, by, m1, n1 = map(int, m.groups())
+    sx = Fraction(m1 * bx + n1 * ax, m1 + n1)
+    sy = Fraction(m1 * by + n1 * ay, m1 + n1)
+    return sx + sy
+
+
+@rule(r"Two support brackets are bolted to a wall grid at \((-?\d+), (-?\d+)\) and \((-?\d+), (-?\d+)\)")
+def _(m):
+    x1, y1, x2, y2 = map(int, m.groups())
+    return Fraction((x1 + x2) * (y1 + y2), 4)
+
+
+@rule(r"A drainage channel must leave a footpath at right angles\. The footpath's edge follows "
+      r"(-?\d+)x \+ (-?\d+)y = \d+")
+def _(m):
+    a, b_ = map(int, m.groups())
+    if b_ == 0:
+        return None
+    return Fraction(a, b_)
+
+
+@rule(r"Two straight service roads on a development plan follow (-?\d+)x \+ (-?\d+)y = (-?\d+) and "
+      r"(-?\d+)x \+ (-?\d+)y = (-?\d+)")
+def _(m):
+    a, b_, c1, a2, b2, c2 = map(int, m.groups())
+    if a != a2 or b_ != b2:
+        return None
+    den = (a * a + b_ * b_) ** 0.5
+    return Fraction(abs(c1 - c2), int(round(den))) if abs(den - round(den)) < 1e-9 else round(abs(c1 - c2) / den, 4)
+
+
+@rule(r"A taxi meter's fare is a straight-line function of the distance covered\. On a test run the graph "
+      r"has slope (-?\d+) and passes through the point \((-?\d+), (-?\d+)\)")
+def _(m):
+    s, x, y = map(int, m.groups())
+    return y - s * x
+
+
+@rule(r"A survey map shows a straight cycle track running through the points \((-?\d+), (-?\d+)\) and "
+      r"\((-?\d+), (-?\d+)\)")
+def _(m):
+    x1, y1, x2, y2 = map(int, m.groups())
+    if x2 == x1:
+        return None
+    return Fraction(y2 - y1, x2 - x1)
+
+
+@rule(r"Two searchlight beams sweep across a night sky along the lines y = (-?\d+)x ([+-]\d+) and "
+      r"y = (-?\d+) - (\d+)x")
+def _(m):
+    s1, c1, c2, s2 = map(int, m.groups())
+    if s1 + s2 == 0:
+        return None
+    x = Fraction(c2 - c1, s1 + s2)
+    y = s1 * x + c1
+    return x * x + y * y
+
+
+@rule(r"A round table top is to be cut so that its rim passes through the origin of a workshop grid and "
+      r"through the two points \((\d+), 0\) and \(0, (\d+)\)")
+def _(m):
+    a, b_ = map(int, m.groups())
+    v = (a * a + b_ * b_) ** 0.5
+    return int(v) if abs(v - round(v)) < 1e-9 else round(v, 4)
+
+
+@rule(r"A fountain's rim follows the circle x\^2 \+ y\^2 ([+-]) (\d+)x ([+-]) (\d+)y ([+-]) (\d+) = 0 on "
+      r"a park")
+def _(m):
+    s1, g, s2, f, _s3, _c = m.groups()
+    # the printed coefficients are twice the centre's coordinates
+    g = int(g) * (1 if s1 == "+" else -1)
+    f = int(f) * (1 if s2 == "+" else -1)
+    return Fraction(-g, 2) + Fraction(-f, 2)
+
+
+@rule(r"A triangular garden has its three corners marked on a plan at \((-?\d+), (-?\d+)\), "
+      r"\((-?\d+), (-?\d+)\) and \((-?\d+), (-?\d+)\)")
+def _(m):
+    x1, y1, x2, y2, x3, y3 = map(int, m.groups())
+    return Fraction(abs(x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2)), 2)
+
+
+@rule(r"A straight highway runs along (\d+)x \+ (\d+)y = (\d+) on a land survey.*?stands at "
+      r"\((-?\d+), (-?\d+)\)")
+def _(m):
+    a, b_, c, x, y = map(int, m.groups())
+    num = abs(a * x + b_ * y - c)
+    den = (a * a + b_ * b_) ** 0.5
+    return Fraction(num, int(round(den))) if abs(den - round(den)) < 1e-9 else round(num / den, 4)
+
+
+@rule(r"A dancer stands at the point \((-?\d+), (-?\d+)\) on a mirrored rehearsal floor")
+def _(m):
+    x, y = map(int, m.groups())
+    return x - y
+
+
+@rule(r"A power cable is to be laid from the point \((-?\d+), (-?\d+)\) so that it runs parallel to an "
+      r"existing line y = (-?\d+)x \+ (-?\d+)")
+def _(m):
+    x, y, s, _c = map(int, m.groups())
+    return y - s * x
+
+
+@rule(r"A side path branches off from the point \((-?\d+), (-?\d+)\) at right angles to a main drive "
+      r"whose line is y = (-?\d+)x")
+def _(m):
+    _x, _y, s = map(int, m.groups())
+    if s == 0:
+        return None
+    return Fraction(-1, s)
+
+
+@rule(r"Three posts at \((-?\d+), (-?\d+)\), \((-?\d+), (-?\d+)\) and \((-?\d+), (-?\d+)\) hold up a "
+      r"triangular canopy")
+def _(m):
+    x1, y1, x2, y2, x3, y3 = map(int, m.groups())
+    return Fraction(x1 + x2 + x3 + y1 + y2 + y3, 3)
+
+
+@rule(r"A drone hovers at the point \((-?\d+), (-?\d+)\) on a survey grid")
+def _(m):
+    return abs(int(m.group(2)))
+
+
+@rule(r"A conveyor belt passes through the point \((-?\d+), (-?\d+)\) on a packing hall grid and runs "
+      r"exactly parallel to the x-axis")
+def _(m):
+    return f"y = {int(m.group(2))}"
+
+
+@rule(r"A lift shaft runs through the point \((-?\d+), (-?\d+)\) on a building grid and stands exactly "
+      r"perpendicular to the x-axis")
+def _(m):
+    return f"x = {int(m.group(1))}"
+
+
+@rule(r"A triangular sail has corners at the origin, \((\d+), (\d+)\) and \((\d+), (\d+)\), with the "
+      r"right angle at the origin")
+def _(m):
+    a, b_, c, d = map(int, m.groups())
+    hyp = ((a - c) ** 2 + (b_ - d) ** 2) ** 0.5
+    return Fraction(int(round(hyp)) if abs(hyp - round(hyp)) < 1e-9 else hyp, 2)
+
+
+@rule(r"Two guide rails of a lifting frame pass through the points \((\d+), (-?\d+)\) and \((\d+), (-?\d+)\) "
+      r"on a workshop grid")
+def _(m):
+    x1, _y1, x2, _y2 = map(int, m.groups())
+    return "undefined" if x1 == x2 else 0
+
+
+@rule(r"Two towns sit at \((-?\d+), (-?\d+)\) and \((-?\d+), (-?\d+)\) on a regional map")
+def _(m):
+    x1, y1, x2, y2 = map(int, m.groups())
+    if y2 == y1:
+        return None
+    return Fraction(-(x2 - x1), y2 - y1)
+
+
+@rule(r"A circular pond has its centre at \((-?\d+), (-?\d+)\) on a garden plan")
+def _(m):
+    a, b_ = map(int, m.groups())
+    v = (a * a + b_ * b_) ** 0.5
+    return int(v) if abs(v - round(v)) < 1e-9 else round(v, 4)
+
+
+@rule(r"A laser beam travels along the line 4x \+ 3y = c across a workshop floor.*?rim is x\^2 \+ y\^2 = (\d+)")
+def _(m):
+    v = int(m.group(1)) ** 0.5
+    if abs(v - round(v)) > 1e-9:
+        return None
+    return 5 * int(round(v))
+
+
+@rule(r"A courier's delivery point sits at \((-?\d+), (-?\d+)\) on a city grid")
+def _(m):
+    x, y = map(int, m.groups())
+    if x > 0 and y > 0:
+        return "I"
+    if x < 0 and y > 0:
+        return "II"
+    if x < 0 and y < 0:
+        return "III"
+    return "IV"
+
+
+@rule(r"Two rails in a machine frame follow the lines y = (-?\d+(?:/\d+)?)x \+ 3 and "
+      r"y = (-?\d+(?:/\d+)?)x - 5")
+def _(m):
+    m1, m2 = Fraction(m.group(1)), Fraction(m.group(2))
+    if m1 == m2:
+        return "parallel"
+    if m1 * m2 == -1:
+        return "perpendicular"
+    return "neither parallel nor perpendicular"
+
+
+# ---- the same paper's short answers ---------------------------------------- #
+@rule(r"A survey drone lifts from the origin of a grid and flies in a straight line to the point "
+      r"\((-?\d+), (-?\d+)\)")
+def _(m):
+    a, b_ = map(int, m.groups())
+    v = (a * a + b_ * b_) ** 0.5
+    return int(v) if abs(v - round(v)) < 1e-9 else round(v, 4)
+
+
+@rule(r"A straight pipeline passes through the point \((-?\d+), (-?\d+)\) on a site plan and has slope "
+      r"(-?\d+)\.")
+def _(m):
+    x, y, s = map(int, m.groups())
+    if s == 0:
+        return None
+    return Fraction(x) - Fraction(y, s)
+
+
+@rule(r"A cable must be laid from a mast at \((-?\d+), (-?\d+)\) to the nearest point on a straight road "
+      r"whose line is (\d+)x \+ (\d+)y = (\d+)")
+def _(m):
+    x0, y0, a, b_, c = map(int, m.groups())
+    t = Fraction(c - a * x0 - b_ * y0, a * a + b_ * b_)
+    return (x0 + t * a) + (y0 + t * b_)
+
+
+@rule(r"A rope is stretched between the two points where the line (\d+)x \+ (\d+)y = (\d+) cuts the "
+      r"coordinate axes")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    v = (Fraction(c, a) ** 2 + Fraction(c, b_) ** 2)
+    r = float(v) ** 0.5
+    return int(round(r)) if abs(r - round(r)) < 1e-9 else round(r, 4)
+
+
+@rule(r"A circular ring's outline follows x\^2 \+ y\^2 - (\d+)x - (\d+)y ([+-]) (\d+) = 0 on a workshop "
+      r"drawing")
+def _(m):
+    g, f, sg, c = m.groups()
+    c = int(c) * (1 if sg == "+" else -1)
+    return Fraction(int(g), 2) ** 2 + Fraction(int(f), 2) ** 2 - c
+
 # ---- geometry: 2D mensuration ---------------------------------------------- #
 _P22_7 = Fraction(22, 7)
 
@@ -3907,7 +4166,8 @@ def resolve(prompt: str):
 # The lookbehind for a digit is not decoration: without it "parallelogram" loses
 # its final "m" to the unit pattern and no string answer ever matches its key.
 _UNIT = re.compile(r"(?<=\d)\s*(square\s+units?|cubic\s+units?|cm2|cm|m2|m|km|mm|kg|g|litre|litres|"
-                   r"liter|liters|ml|%|km/h|m/s|cm3|m3|cm\^3|cm\^2|degrees?|units?|\u00b0)\s*$", re.I)
+                   r"liter|liters|ml|%|km/h|m/s|cm3|m3|cm\^3|cm\^2|m\^3|m\^2|km\^2|"
+                   r"degrees?|units?|\u00b0)\s*$", re.I)
 # The Superscript two is handled separately so the pattern above stays readable.
 _UNIT2 = re.compile(r"(?<=\d)\s*(cm|m|sq\.? ?cm|sq\.? ?m)[\u00b2\u00b3]\s*$", re.I)
 

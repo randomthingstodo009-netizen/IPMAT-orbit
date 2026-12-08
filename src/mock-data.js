@@ -29084,15 +29084,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-log-m1-q22",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "Two students compare log base 2 of 17 with log base 4 of 17. Since 4 is a power of 2, the second reading is exactly a fixed fraction of the first. What is that fraction, in lowest terms?",
+      "prompt": "Two students report the same quantity on different scales: one writes log base 2 of 64, the other writes log base 4 of 64. Their teacher wants the gap between the two readings. What is the difference between them?",
       "options": [
-        "2",
-        "1/2",
-        "2/4",
-        "4/2"
+        "6",
+        "3",
+        "9",
+        "2"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Change of base: log base b of n is log base a of n divided by log base a of b, so the fraction is one over that log.\nStep-by-Step Solution: 4 = 2^2, so log base 2 of 4 is 2 and the second reading is one 2th of the first.\nShortcut: Express the larger base as a power of the smaller; the exponent is the divisor.\nExam Trap: 2 is the reciprocal of the fraction asked for.",
+      "explanation": "Key Concept: Change of base: the larger base gives the smaller logarithm, and the ratio between the readings is the logarithm of the larger base in the smaller one.\nStep-by-Step Solution: log base 2 of 64 = 6 and log base 4 of 64 = 3, so the gap is 3.\nShortcut: Both readings are exponents; compare the exponents, not the numbers.\nExam Trap: 6 is the first reading alone, not the gap between the two.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -29534,15 +29534,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-log-m2-q22",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "Two students compare log base 3 of 29 with log base 9 of 29. Since 9 is a power of 3, the second reading is exactly a fixed fraction of the first. What is that fraction, in lowest terms?",
+      "prompt": "Two students report the same quantity on different scales: one writes log base 3 of 81, the other writes log base 9 of 81. Their teacher wants the gap between the two readings. What is the difference between them?",
       "options": [
+        "4",
         "2",
-        "1/2",
-        "1/6",
-        "3/9"
+        "6",
+        "20"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Change of base: log base b of n is log base a of n divided by log base a of b, so the fraction is one over that log.\nStep-by-Step Solution: 9 = 3^2, so log base 3 of 9 is 2 and the second reading is one 2th of the first.\nShortcut: Express the larger base as a power of the smaller; the exponent is the divisor.\nExam Trap: 2 is the reciprocal of the fraction asked for.",
+      "explanation": "Key Concept: Change of base: the larger base gives the smaller logarithm, and the ratio between the readings is the logarithm of the larger base in the smaller one.\nStep-by-Step Solution: log base 3 of 81 = 4 and log base 9 of 81 = 2, so the gap is 2.\nShortcut: Both readings are exponents; compare the exponents, not the numbers.\nExam Trap: 4 is the first reading alone, not the gap between the two.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34148,12 +34148,12 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q01",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the distance between A(3, 4) and B(9, 12).",
+      "prompt": "A surveyor is marking out a rectangular plot on a site plan and records two opposite corners at (3, 4) and (9, 12) in metres. A fence post is needed at each corner, and a straight service trench must join these two. How long will that trench be?",
       "options": [
-        "20",
-        "14",
-        "50",
-        "10"
+        "20m",
+        "14m",
+        "50m",
+        "10m"
       ],
       "answer": 3,
       "explanation": "Key Concept: The distance formula is the Pythagorean theorem applied to the differences in the coordinates.\nStep-by-Step Solution: The differences are 6 and 8, so the distance is sqrt(100) = 10.\nShortcut: The differences form the legs; the distance is the hypotenuse.\nExam Trap: Adding the coordinate differences is a taxicab distance, always longer than the true one.",
@@ -34164,7 +34164,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q02",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "The point P divides the segment from A(1, 2) to B(16, 17) in the ratio 2 : 3 from A. Find the sum of P's coordinates.",
+      "prompt": "A fibre-optic cable runs from the junction at A(1, 2) to the cabinet at B(16, 17). A technician taps into it at the point P, splitting the run in the ratio 2 : 3 measured from A. What is the sum of the coordinates of P on the plan?",
       "options": [
         "15",
         "18",
@@ -34172,7 +34172,7 @@ window.ORBIT_MOCK_DATA = {
         "7"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The section formula weights each endpoint by the part of the ratio opposite to it.\nStep-by-Step Solution: P = ((2x16 + 3x1)/5, (2x17 + 3x2)/5) = (7, 8), and the sum is 15.\nShortcut: Weights cross over: the ratio part nearer B multiplies A's coordinates.\nExam Trap: Using the midpoint gives the point only when the ratio is 1 : 1.",
+      "explanation": "Key Concept: The section formula weights each endpoint by the part of the ratio opposite to it.\nStep-by-Step Solution: P = ((2)(16) + (3)(1))/5 = 7 and ((2)(17) + (3)(2))/5 = 8, so the sum is 15.\nShortcut: Weights cross over: the ratio part nearer B multiplies A's coordinates.\nExam Trap: Using the midpoint gives the point only when the ratio is 1 : 1.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34180,7 +34180,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q03",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the midpoint of A(2, 4) and B(8, 10); report the product of its coordinates.",
+      "prompt": "Two support brackets are bolted to a wall grid at (2, 4) and (8, 10). A crossbar hangs from the midpoint of the two brackets, and the fitter must order it by position. What is the product of the coordinates of that midpoint?",
       "options": [
         "9",
         "12",
@@ -34196,7 +34196,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q04",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the slope of a line perpendicular to 4x + 3y = 12.",
+      "prompt": "A drainage channel must leave a footpath at right angles. The footpath's edge follows 4x + 3y = 12 on the engineer's plan. What slope should the channel be given on that same plan?",
       "options": [
         "-0.75",
         "-4/3",
@@ -34204,7 +34204,7 @@ window.ORBIT_MOCK_DATA = {
         "0.75"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Perpendicular slopes multiply to -1, so the answer is the negative reciprocal.\nStep-by-Step Solution: The given line has slope -4/3, so the perpendicular has slope 4/3.\nShortcut: Flip and change sign, in that order.\nExam Trap: Keeping the sign gives the slope of a line parallel to the original.",
+      "explanation": "Key Concept: Perpendicular slopes multiply to -1, so the answer is the negative reciprocal.\nStep-by-Step Solution: The footpath has slope -4/3, so a line at right angles has slope 4/3.\nShortcut: Flip and change sign, in that order.\nExam Trap: Keeping the sign gives the slope of a line parallel to the footpath.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34212,7 +34212,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q05",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the distance between the parallel lines 3x + 4y = 15 and 3x + 4y = 10.",
+      "prompt": "Two straight service roads on a development plan follow 3x + 4y = 15 and 3x + 4y = 10. The planner must state the constant width of the corridor between them, so that nothing is built inside it. What is that width?",
       "options": [
         "5",
         "1",
@@ -34220,7 +34220,7 @@ window.ORBIT_MOCK_DATA = {
         "5/7"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Bring both lines to the same form, then divide the difference of the constants by the root of the squared coefficients.\nStep-by-Step Solution: |15 - 10| / sqrt(3^2 + 4^2) = 1.\nShortcut: The coefficients must match before subtracting the constants; here they already do.\nExam Trap: Using the sum of the coefficients as the denominator is a different line entirely.",
+      "explanation": "Key Concept: Bring both lines to the same form, then divide the difference of the constants by the root of the squared coefficients.\nStep-by-Step Solution: The two lines already share their coefficients, so the width is |15 - 10| / sqrt(3^2 + 4^2) = 1.\nShortcut: The coefficients must match before subtracting the constants; here they already do.\nExam Trap: Using the sum of the coefficients as the denominator is a different line entirely.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34228,7 +34228,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q06",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "A line has slope 3 and passes through (1, 2). Find its y-intercept.",
+      "prompt": "A taxi meter's fare is a straight-line function of the distance covered. On a test run the graph has slope 3 and passes through the point (1, 2). The vertical intercept is the fixed charge the meter starts at. What is that fixed charge?",
       "options": [
         "5",
         "-1",
@@ -34236,7 +34236,7 @@ window.ORBIT_MOCK_DATA = {
         "3"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Substitute the point into y = mx + c and solve for c.\nStep-by-Step Solution: 2 = 3(1) + c, so c = -1.\nShortcut: Subtract the product; do not add it.\nExam Trap: Adding gives the reflection of the intercept in the point.",
+      "explanation": "Key Concept: Substitute the point into y = mx + c and solve for c.\nStep-by-Step Solution: 2 = (3)(1) + c, so c = -1.\nShortcut: Subtract the product; do not add it.\nExam Trap: Adding gives the reflection of the intercept in the point.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34244,7 +34244,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q07",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the slope of the line through (1, 2) and (3, 8).",
+      "prompt": "A survey map shows a straight cycle track running through the points (1, 2) and (3, 8). An engineer has to quote the track's gradient in the council report. What is the slope of the line through those two points?",
       "options": [
         "6",
         "1/3",
@@ -34260,7 +34260,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q08",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "The lines y = 2x +3 and y = 12 - 1x meet at P. Find OP^2, where O is the origin.",
+      "prompt": "Two searchlight beams sweep across a night sky along the lines y = 2x +3 and y = 12 - 1x. The beams cross at the point P, and a camera at the origin O must be focused on that crossing. What is OP^2?",
       "options": [
         "12",
         "90",
@@ -34276,15 +34276,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q09",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "A circle passes through (0, 0), (6, 0) and (0, 8). Find the length of its diameter.",
+      "prompt": "A round table top is to be cut so that its rim passes through the origin of a workshop grid and through the two points (6, 0) and (0, 8) in centimetres. The carpenter needs the rim's diameter. What is the length of that diameter?",
       "options": [
-        "20",
-        "14",
-        "48",
-        "10"
+        "20cm",
+        "14cm",
+        "48cm",
+        "10cm"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The origin and the two axis points form a right triangle, so the hypotenuse is the diameter.\nStep-by-Step Solution: The hypotenuse of the right triangle with legs 6 and 8 is 10, which is the diameter of the circle through all three points.\nShortcut: Thales: the right angle at the origin puts the hypotenuse on the circle as a diameter.\nExam Trap: The radius is half of this, and the answer asks for the diameter.",
+      "explanation": "Key Concept: The origin and the two axis points form a right triangle, so the hypotenuse is the diameter.\nStep-by-Step Solution: The hypotenuse of the right triangle with legs 6 and 8 is 10, which is the diameter of the circle through all three points.\nShortcut: Thales: the right angle at the origin puts the hypotenuse on the circle as a diameter.\nExam Trap: The radius is half of this, and the question asks for the diameter.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34292,7 +34292,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q10",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the sum of the coordinates of the centre of x^2 + y^2 - 8x - 12y + 27 = 0.",
+      "prompt": "A fountain's rim follows the circle x^2 + y^2 - 8x - 12y + 27 = 0 on a park plan drawn in metres. A lawn is to be laid symmetrically about the fountain, so the landscaper needs its centre. What is the sum of the coordinates of that centre?",
       "options": [
         "27",
         "5",
@@ -34308,12 +34308,12 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q11",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the area of the triangle with vertices (0, 0), (18, 0) and (6, 12).",
+      "prompt": "A triangular garden has its three corners marked on a plan at (0, 0), (18, 0) and (6, 12), with the grid in metres. Grass seed is ordered per square metre, so the landscaper must state the exact area. What is the area of the garden?",
       "options": [
-        "108",
-        "216",
-        "30",
-        "54"
+        "108m^2",
+        "216m^2",
+        "30m^2",
+        "54m^2"
       ],
       "answer": 0,
       "explanation": "Key Concept: The shoelace formula gives twice the area as a determinant, so halve it at the end.\nStep-by-Step Solution: The determinant is 216, so the area is 108.\nShortcut: With one vertex at the origin the formula reduces to half the cross product.\nExam Trap: Forgetting the half doubles the area.",
@@ -34324,7 +34324,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q12",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the length of the perpendicular from (0, 0) to the line 3x + 4y = 20.",
+      "prompt": "A straight highway runs along 3x + 4y = 20 on a land survey, with the axes in kilometres. A lamp post stands at (0, 0) and a rule forbids building within a fixed distance of the road. What is the perpendicular distance from the lamp post to the highway?",
       "options": [
         "7",
         "20",
@@ -34332,7 +34332,7 @@ window.ORBIT_MOCK_DATA = {
         "20/7"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The distance is the value of the line at the point, over the root of the squared coefficients.\nStep-by-Step Solution: |3x0 + 4x0 - 20| / sqrt(3^2 + 4^2) = 4.\nShortcut: Substitute the point into the left side, then divide by the normal length.\nExam Trap: Reporting the numerator alone measures the line's value at the point, not the distance.",
+      "explanation": "Key Concept: The distance is the value of the line at the point, over the root of the squared coefficients.\nStep-by-Step Solution: |3(0) + 4(0) - 20| / sqrt(3^2 + 4^2) = 4.\nShortcut: Substitute the point into the left side, then divide by the normal length.\nExam Trap: Reporting the numerator alone measures the line's value at the point, not the distance.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34340,7 +34340,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q13",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the reflection of (2, 5) in the x-axis; report the sum of the image's coordinates.",
+      "prompt": "A dancer stands at the point (2, 5) on a mirrored rehearsal floor laid out on a coordinate grid. The lighting engineer marks where the reflection in the x-axis will appear. What is the sum of the coordinates of that reflected point?",
       "options": [
         "-7",
         "7",
@@ -34356,7 +34356,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q14",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the y-intercept of the line through (1, 3) parallel to y = 2x + 5.",
+      "prompt": "A power cable is to be laid from the point (1, 3) so that it runs parallel to an existing line y = 2x + 5. The crew needs to know where the new cable will cross the y-axis. What is that y-intercept?",
       "options": [
         "5",
         "1",
@@ -34364,7 +34364,7 @@ window.ORBIT_MOCK_DATA = {
         "3"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A parallel line has the same slope; only the intercept changes.\nStep-by-Step Solution: 3 = 2(1) + c, so c = 1.\nShortcut: Substitute the point into y = mx + c with the known slope.\nExam Trap: Keeping the original intercept draws a line through a different point.",
+      "explanation": "Key Concept: A parallel line has the same slope; only the intercept changes.\nStep-by-Step Solution: 3 = (2)(1) + c, so c = 1.\nShortcut: Substitute the point into y = mx + c with the known slope.\nExam Trap: Keeping the original intercept puts the cable through a different point.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34372,7 +34372,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q15",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the slope of the line through (4, 1) perpendicular to y = 2x.",
+      "prompt": "A side path branches off from the point (4, 1) at right angles to a main drive whose line is y = 2x. A groundsman has to set the side path's gradient on his instruments. What slope should he set?",
       "options": [
         "0.5",
         "-0.5",
@@ -34380,7 +34380,7 @@ window.ORBIT_MOCK_DATA = {
         "2"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Perpendicular slopes multiply to -1.\nStep-by-Step Solution: The required slope is the negative reciprocal of 2, i.e. -1/2.\nShortcut: Change the sign as well as inverting.\nExam Trap: Keeping the sign gives a parallel line, not a perpendicular one.",
+      "explanation": "Key Concept: Perpendicular slopes multiply to -1.\nStep-by-Step Solution: The required slope is the negative reciprocal of 2, i.e. -1/2.\nShortcut: Change the sign as well as inverting.\nExam Trap: Keeping the sign gives a parallel path, not a perpendicular one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34388,7 +34388,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q16",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (0, 0), (6, 3) and (9, 12).",
+      "prompt": "Three posts at (0, 0), (6, 3) and (9, 12) hold up a triangular canopy, which is balanced at the centroid of the three posts. The rigger must fix the cable at that point. What is the sum of the centroid's coordinates?",
       "options": [
         "15",
         "10",
@@ -34404,12 +34404,12 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q17",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "What is the distance of the point (9, -12) from the x-axis?",
+      "prompt": "A drone hovers at the point (9, -12) on a survey grid measured in metres. A boundary wall runs exactly along the x-axis and the drone must keep a quoted clearance. What is the drone's distance from that wall?",
       "options": [
-        "9",
-        "12",
-        "3",
-        "-3"
+        "9m",
+        "12m",
+        "3m",
+        "-3m"
       ],
       "answer": 1,
       "explanation": "Key Concept: The distance to the x-axis is the absolute value of the y-coordinate.\nStep-by-Step Solution: The y-coordinate is -12, so the distance is 12.\nShortcut: The x-coordinate gives the distance to the y-axis.\nExam Trap: The distance to the origin needs both coordinates.",
@@ -34420,7 +34420,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q18",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "The equation of the line through (4, -3) parallel to the x-axis is",
+      "prompt": "A conveyor belt passes through the point (4, -3) on a packing hall grid and runs exactly parallel to the x-axis. The maintenance sheet must state its line. Which equation describes the belt?",
       "options": [
         "y = -3",
         "x = 4",
@@ -34428,7 +34428,7 @@ window.ORBIT_MOCK_DATA = {
         "x = -3"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A line parallel to the x-axis has a constant y, equal to the point's y-coordinate.\nStep-by-Step Solution: Every point on the line shares the same y-value, which is -3.\nShortcut: Horizontal lines fix y; vertical lines fix x.\nExam Trap: x = 4 is the vertical line through the same point, perpendicular to the x-axis.",
+      "explanation": "Key Concept: A line parallel to the x-axis has a constant y, equal to the point's y-coordinate.\nStep-by-Step Solution: Every point on the belt shares the same y-value, which is -3, so the line is y = -3.\nShortcut: Horizontal lines fix y; vertical lines fix x.\nExam Trap: x = 4 is the vertical line through the same point, at right angles to the belt.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34436,7 +34436,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q19",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "The vertices of a right triangle are (0, 0), (3, 0) and (0, 4). Find the distance from the midpoint of the hypotenuse to the right-angle vertex.",
+      "prompt": "A triangular sail has corners at the origin, (3, 0) and (0, 4), with the right angle at the origin. A reinforcing thread runs from the corner at the origin to the midpoint of the opposite edge. How long is that thread?",
       "options": [
         "7",
         "5",
@@ -34444,7 +34444,7 @@ window.ORBIT_MOCK_DATA = {
         "2.5"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The midpoint of the hypotenuse is equidistant from all three vertices of a right triangle.\nStep-by-Step Solution: The hypotenuse is 5 cm long, so the distance is half of it: 2.5.\nShortcut: Half the hypotenuse is the radius of the circumcircle.\nExam Trap: The full hypotenuse is the diameter, twice what is asked.",
+      "explanation": "Key Concept: The midpoint of the hypotenuse is equidistant from all three vertices of a right triangle.\nStep-by-Step Solution: The opposite edge is 5 long, so the thread is half of it: 2.5.\nShortcut: Half the hypotenuse is the radius of the circumcircle.\nExam Trap: The full hypotenuse is the diameter, twice what is asked.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34452,7 +34452,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q20",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "What is the slope of the line through (5, 2) and (5, 8)?",
+      "prompt": "Two guide rails of a lifting frame pass through the points (5, 2) and (5, 8) on a workshop grid. An apprentice has to record the slope of the line through them on the inspection sheet. What is that slope?",
       "options": [
         "0",
         "undefined",
@@ -34468,7 +34468,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q21",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the slope of the perpendicular bisector of the segment joining (1, 2) and (7, 10).",
+      "prompt": "Two towns sit at (1, 2) and (7, 10) on a regional map, and a new road is to be the perpendicular bisector of the segment joining them, so that both towns stay equally far from it. What slope must the new road be given?",
       "options": [
         "-0.75",
         "4/3",
@@ -34476,7 +34476,7 @@ window.ORBIT_MOCK_DATA = {
         "0.75"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The perpendicular bisector runs at right angles to the segment, through its midpoint.\nStep-by-Step Solution: The segment's slope is 4/3, so the perpendicular slope is -0.75.\nShortcut: Take the negative reciprocal of the segment's slope.\nExam Trap: Keeping the sign gives the slope of a line parallel to the segment.",
+      "explanation": "Key Concept: The perpendicular bisector runs at right angles to the segment, through its midpoint.\nStep-by-Step Solution: The segment's slope is 4/3, so the road's slope is -0.75.\nShortcut: Take the negative reciprocal of the segment's slope.\nExam Trap: Keeping the sign gives the slope of a road parallel to the segment.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34484,12 +34484,12 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q22",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "A circle has centre (6, 8) and passes through the origin. Find its radius.",
+      "prompt": "A circular pond has its centre at (6, 8) on a garden plan, and its rim passes exactly through the origin where the path begins. A rope is to run from the centre to the rim. What length must the rope be?",
       "options": [
-        "20",
-        "14",
-        "7",
-        "10"
+        "20m",
+        "14m",
+        "7m",
+        "10m"
       ],
       "answer": 3,
       "explanation": "Key Concept: The radius is the distance from the centre to any point on the circle, here the origin.\nStep-by-Step Solution: sqrt(6^2 + 8^2) = 10.\nShortcut: The distance formula with one point at the origin is just the root of the sum of squares.\nExam Trap: Adding the coordinates is a different, longer quantity.",
@@ -34500,15 +34500,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q23",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "For what value of c is the line y = x + c tangent to the circle x^2 + y^2 = 25?",
+      "prompt": "A laser beam travels along the line 4x + 3y = c across a workshop floor. It must just graze a circular mirror whose rim is x^2 + y^2 = 25. The engineer needs the positive value of c that puts the beam exactly on the rim. What is that value?",
       "options": [
-        "7.0711",
-        "10",
+        "25",
         "5",
-        "3.5355"
+        "10",
+        "20"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Tangency means the perpendicular distance from the centre to the line equals the radius.\nStep-by-Step Solution: The distance from the origin to y = x + c is |c|/sqrt 2, which equals 5 when c = 5 sqrt 2.\nShortcut: Set the distance equal to the radius, then solve.\nExam Trap: Twice the radius is the diameter, which is a different distance entirely.",
+      "explanation": "Key Concept: Tangency means the perpendicular distance from the centre to the line equals the radius.\nStep-by-Step Solution: The radius is 5 and the distance from the origin to 4x + 3y = c is |c|/sqrt(16 + 9) = |c|/5, so |c| = 5 times 5 = 25.\nShortcut: Divide the constant by the normal's length to read the distance off.\nExam Trap: 5 is the radius, which the constant equals only if the normal were already a unit vector.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34516,15 +34516,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q24",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "In which quadrant does the point (3, -5) lie?",
+      "prompt": "A courier's delivery point sits at (3, -5) on a city grid divided into the four usual quadrants. The dispatch note has to record which quadrant the drop is in. Which quadrant is it?",
       "options": [
         "IV",
         "I",
-        "III",
-        "II"
+        "II",
+        "III"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The signs of the two coordinates identify the quadrant.\nStep-by-Step Solution: x = 3 and y = -5, so the point lies in quadrant IV.\nShortcut: Quadrant I is all positive, II has x negative, III both negative, IV has y negative.\nExam Trap: Reading the quadrant numbers as if they ran anticlockwise from anywhere but the top right is the usual slip.",
+      "explanation": "Key Concept: The signs of the two coordinates identify the quadrant.\nStep-by-Step Solution: x = 3 and y = -5, so the point lies in quadrant IV.\nShortcut: Quadrant I is all positive, II has x negative, III both negative, IV has y negative.\nExam Trap: The quadrants run anticlockwise starting from the top right, which is the usual slip.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34532,7 +34532,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q25",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "The lines y = 2x + 3 and y = -1/2x - 5 are",
+      "prompt": "Two rails in a machine frame follow the lines y = 2x + 3 and y = -1/2x - 5. Before the frame is bolted down, the fitter must record the relation between them. The two rails are",
       "options": [
         "neither parallel nor perpendicular",
         "parallel",
@@ -34540,7 +34540,7 @@ window.ORBIT_MOCK_DATA = {
         "perpendicular"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Equal slopes mean parallel; slopes multiplying to -1 mean perpendicular.\nStep-by-Step Solution: The slopes are 2 and -1/2, whose product is -1.\nShortcut: Multiply the slopes: -1 means perpendicular, 1 means parallel when the intercepts differ.\nExam Trap: Same intercepts would make them the same line, which is not the case here.",
+      "explanation": "Key Concept: Equal slopes mean parallel; slopes multiplying to -1 mean perpendicular.\nStep-by-Step Solution: The slopes are 2 and -1/2, whose product is -1.\nShortcut: Multiply the slopes: -1 means perpendicular, equal slopes mean parallel.\nExam Trap: Same intercepts would make them the same line, which is not the case here.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34548,9 +34548,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q26",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "sa",
-      "prompt": "Find the distance between (2, 1) and (8, 9).",
-      "answerText": "10",
-      "explanation": "Key Concept: Distance formula from the coordinate differences.\nStep-by-Step Solution: sqrt(6^2 + 8^2) = 10.\nShortcut: The differences are the legs of a right triangle.\nExam Trap: Adding the differences gives a longer taxicab distance.",
+      "prompt": "A survey drone lifts from the origin of a grid and flies in a straight line to the point (7, 24) measured in metres. The flight log records the distance covered. What is that distance, in metres?",
+      "answerText": "25",
+      "explanation": "Key Concept: The distance from the origin is the root of the sum of the squared coordinates.\nStep-by-Step Solution: sqrt(7^2 + 24^2) = 25.\nShortcut: Recognising a Pythagorean triple saves the square root.\nExam Trap: Using one coordinate gives the distance to an axis, not to the origin.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34558,9 +34558,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q27",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "sa",
-      "prompt": "Find the slope of the line joining (1, 2) and (3, 8).",
-      "answerText": "3",
-      "explanation": "Key Concept: Change in y over change in x, taken in the same order.\nStep-by-Step Solution: (8 - 2)/(3 - 1) = 3.\nShortcut: Subtract in the same direction for both.\nExam Trap: Inverting the ratio gives the reciprocal slope.",
+      "prompt": "A straight pipeline passes through the point (5, 3) on a site plan and has slope 2. The crew must know where it will cross the x-axis so that the trench can be marked. At what value of x does the pipeline cross the x-axis?",
+      "answerText": "3.5",
+      "explanation": "Key Concept: Put y = 0 in y - y0 = s(x - x0) and solve for x.\nStep-by-Step Solution: 0 - 3 = 2(x - 5) gives x = 5 - 3/2 = 7/2.\nShortcut: Set y = 0 immediately; the intercept form does the rest.\nExam Trap: Setting x = 0 instead finds the y-intercept, which is a different point.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34568,9 +34568,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q28",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "sa",
-      "prompt": "A line has slope 3 and passes through (1, 2). Give its y-intercept.",
-      "answerText": "-1",
-      "explanation": "Key Concept: Substitute into y = mx + c and solve for c.\nStep-by-Step Solution: c = 2 - 3(1) = -1.\nShortcut: One multiplication and one subtraction.\nExam Trap: Adding instead of subtracting gives a different line.",
+      "prompt": "A cable must be laid from a mast at (1, 1) to the nearest point on a straight road whose line is 3x + 4y = 32. The junction has to be ordered by coordinate. Give the sum of the coordinates of that nearest point on the road.",
+      "answerText": "9",
+      "explanation": "Key Concept: The nearest point is the foot of the perpendicular; move from the mast along the line's normal.\nStep-by-Step Solution: The offset is (32 - 3(1) - 4(1))/(3^2 + 4^2) = 1, so the foot is (1 + 1*3, 1 + 1*4) and the coordinates sum to 9.\nShortcut: The normal divided by its own squared length steps straight to the foot.\nExam Trap: Finding the midpoint of some segment instead of the perpendicular foot gives a point off the road.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34578,9 +34578,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q29",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "sa",
-      "prompt": "The circle x^2 + y^2 - 8x - 12y + 27 = 0 has radius r. Give r^2.",
-      "answerText": "25",
-      "explanation": "Key Concept: After completing both squares, the right-hand side is the square of the radius.\nStep-by-Step Solution: r^2 = 4^2 + 6^2 - 27 = 25.\nShortcut: No square root needed, because the question asks for the square.\nExam Trap: Using the constant as r^2 ignores that the centre is not at the origin.",
+      "prompt": "A rope is stretched between the two points where the line 3x + 4y = 12 cuts the coordinate axes. Riggers need the rope's length before they cut it. How long is the rope?",
+      "answerText": "5",
+      "explanation": "Key Concept: Find both intercepts, then apply the distance formula between them.\nStep-by-Step Solution: The intercepts are (4, 0) and (0, 3), and the distance between them is 5.0.\nShortcut: The intercepts of x/a + y/b = 1 are (a, 0) and (0, b); the segment is the hypotenuse.\nExam Trap: Adding the intercepts instead of using Pythagoras gives a value that is too long.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34588,9 +34588,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m1-q30",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "sa",
-      "prompt": "What is the distance of the point (9, -12) from the origin?",
-      "answerText": "15",
-      "explanation": "Key Concept: The distance from the origin is the root of the sum of the squared coordinates.\nStep-by-Step Solution: sqrt(9^2 + -12^2) = 15.\nShortcut: Both coordinates contribute, whatever their signs.\nExam Trap: Using one coordinate gives the distance to an axis, not to the origin.",
+      "prompt": "A circular ring's outline follows x^2 + y^2 - 6x - 8y - 39 = 0 on a workshop drawing. The machinist needs the square of the ring's radius. Give r^2.",
+      "answerText": "64",
+      "explanation": "Key Concept: Complete both squares; the constant left on the right is r^2.\nStep-by-Step Solution: r^2 = 3^2 + 4^2 - (-39) = 64.\nShortcut: No square root is needed, because the question asks for the square.\nExam Trap: Reading the constant term as r^2 ignores that the centre is not at the origin.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34598,12 +34598,12 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q01",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the distance between A(1, 1) and B(8, 25).",
+      "prompt": "A surveyor is marking out a rectangular plot on a site plan and records two opposite corners at (1, 1) and (8, 25) in metres. A fence post is needed at each corner, and a straight service trench must join these two. How long will that trench be?",
       "options": [
-        "312.5",
-        "31",
-        "25",
-        "50"
+        "312.5m",
+        "31m",
+        "25m",
+        "50m"
       ],
       "answer": 2,
       "explanation": "Key Concept: The distance formula is the Pythagorean theorem applied to the differences in the coordinates.\nStep-by-Step Solution: The differences are 7 and 24, so the distance is sqrt(625) = 25.\nShortcut: The differences form the legs; the distance is the hypotenuse.\nExam Trap: Adding the coordinate differences is a taxicab distance, always longer than the true one.",
@@ -34614,7 +34614,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q02",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "The point P divides the segment from A(2, 4) to B(17, 34) in the ratio 1 : 2 from A. Find the sum of P's coordinates.",
+      "prompt": "A fibre-optic cable runs from the junction at A(2, 4) to the cabinet at B(17, 34). A technician taps into it at the point P, splitting the run in the ratio 1 : 2 measured from A. What is the sum of the coordinates of P on the plan?",
       "options": [
         "26",
         "28.5",
@@ -34622,7 +34622,7 @@ window.ORBIT_MOCK_DATA = {
         "21"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The section formula weights each endpoint by the part of the ratio opposite to it.\nStep-by-Step Solution: P = ((1x17 + 2x2)/3, (1x34 + 2x4)/3) = (7, 14), and the sum is 21.\nShortcut: Weights cross over: the ratio part nearer B multiplies A's coordinates.\nExam Trap: Using the midpoint gives the point only when the ratio is 1 : 1.",
+      "explanation": "Key Concept: The section formula weights each endpoint by the part of the ratio opposite to it.\nStep-by-Step Solution: P = ((1)(17) + (2)(2))/3 = 7 and ((1)(34) + (2)(4))/3 = 14, so the sum is 21.\nShortcut: Weights cross over: the ratio part nearer B multiplies A's coordinates.\nExam Trap: Using the midpoint gives the point only when the ratio is 1 : 1.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34630,7 +34630,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q03",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the midpoint of A(6, 3) and B(18, 21); report the product of its coordinates.",
+      "prompt": "Two support brackets are bolted to a wall grid at (6, 3) and (18, 21). A crossbar hangs from the midpoint of the two brackets, and the fitter must order it by position. What is the product of the coordinates of that midpoint?",
       "options": [
         "18",
         "24",
@@ -34646,7 +34646,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q04",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the slope of a line perpendicular to 5x + 12y = 12.",
+      "prompt": "A drainage channel must leave a footpath at right angles. The footpath's edge follows 5x + 12y = 12 on the engineer's plan. What slope should the channel be given on that same plan?",
       "options": [
         "5/12",
         "-5/12",
@@ -34654,7 +34654,7 @@ window.ORBIT_MOCK_DATA = {
         "2.4"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Perpendicular slopes multiply to -1, so the answer is the negative reciprocal.\nStep-by-Step Solution: The given line has slope -5/12, so the perpendicular has slope 5/12.\nShortcut: Flip and change sign, in that order.\nExam Trap: Keeping the sign gives the slope of a line parallel to the original.",
+      "explanation": "Key Concept: Perpendicular slopes multiply to -1, so the answer is the negative reciprocal.\nStep-by-Step Solution: The footpath has slope -5/12, so a line at right angles has slope 5/12.\nShortcut: Flip and change sign, in that order.\nExam Trap: Keeping the sign gives the slope of a line parallel to the footpath.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34662,15 +34662,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q05",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the distance between the parallel lines 5x + 12y = 39 and 5x + 12y = 26.",
+      "prompt": "Two straight service roads on a development plan follow 5x + 12y = 39 and 5x + 12y = 0. The planner must state the constant width of the corridor between them, so that nothing is built inside it. What is that width?",
       "options": [
-        "13/17",
-        "13",
+        "39/17",
+        "39",
         "17",
-        "1"
+        "3"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Bring both lines to the same form, then divide the difference of the constants by the root of the squared coefficients.\nStep-by-Step Solution: |39 - 26| / sqrt(5^2 + 12^2) = 1.\nShortcut: The coefficients must match before subtracting the constants; here they already do.\nExam Trap: Using the sum of the coefficients as the denominator is a different line entirely.",
+      "explanation": "Key Concept: Bring both lines to the same form, then divide the difference of the constants by the root of the squared coefficients.\nStep-by-Step Solution: The two lines already share their coefficients, so the width is |39 - 0| / sqrt(5^2 + 12^2) = 3.\nShortcut: The coefficients must match before subtracting the constants; here they already do.\nExam Trap: Using the sum of the coefficients as the denominator is a different line entirely.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34678,7 +34678,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q06",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "A line has slope -2 and passes through (3, 5). Find its y-intercept.",
+      "prompt": "A taxi meter's fare is a straight-line function of the distance covered. On a test run the graph has slope -2 and passes through the point (3, 5). The vertical intercept is the fixed charge the meter starts at. What is that fixed charge?",
       "options": [
         "-6",
         "-1",
@@ -34686,7 +34686,7 @@ window.ORBIT_MOCK_DATA = {
         "11"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Substitute the point into y = mx + c and solve for c.\nStep-by-Step Solution: 5 = -2(3) + c, so c = 11.\nShortcut: Subtract the product; do not add it.\nExam Trap: Adding gives the reflection of the intercept in the point.",
+      "explanation": "Key Concept: Substitute the point into y = mx + c and solve for c.\nStep-by-Step Solution: 5 = (-2)(3) + c, so c = 11.\nShortcut: Subtract the product; do not add it.\nExam Trap: Adding gives the reflection of the intercept in the point.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34694,7 +34694,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q07",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the slope of the line through (2, 1) and (5, 13).",
+      "prompt": "A survey map shows a straight cycle track running through the points (2, 1) and (5, 13). An engineer has to quote the track's gradient in the council report. What is the slope of the line through those two points?",
       "options": [
         "4",
         "0.25",
@@ -34710,7 +34710,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q08",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "The lines y = 3x +4 and y = 19 - 2x meet at P. Find OP^2, where O is the origin.",
+      "prompt": "Two searchlight beams sweep across a night sky along the lines y = 3x +4 and y = 19 - 2x. The beams cross at the point P, and a camera at the origin O must be focused on that crossing. What is OP^2?",
       "options": [
         "178",
         "16",
@@ -34726,15 +34726,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q09",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "A circle passes through (0, 0), (10, 0) and (0, 24). Find the length of its diameter.",
+      "prompt": "A round table top is to be cut so that its rim passes through the origin of a workshop grid and through the two points (10, 0) and (0, 24) in centimetres. The carpenter needs the rim's diameter. What is the length of that diameter?",
       "options": [
-        "52",
-        "34",
-        "240",
-        "26"
+        "52cm",
+        "34cm",
+        "240cm",
+        "26cm"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The origin and the two axis points form a right triangle, so the hypotenuse is the diameter.\nStep-by-Step Solution: The hypotenuse of the right triangle with legs 10 and 24 is 26, which is the diameter of the circle through all three points.\nShortcut: Thales: the right angle at the origin puts the hypotenuse on the circle as a diameter.\nExam Trap: The radius is half of this, and the answer asks for the diameter.",
+      "explanation": "Key Concept: The origin and the two axis points form a right triangle, so the hypotenuse is the diameter.\nStep-by-Step Solution: The hypotenuse of the right triangle with legs 10 and 24 is 26, which is the diameter of the circle through all three points.\nShortcut: Thales: the right angle at the origin puts the hypotenuse on the circle as a diameter.\nExam Trap: The radius is half of this, and the question asks for the diameter.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34742,7 +34742,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q10",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the sum of the coordinates of the centre of x^2 + y^2 - 14x - 18y + 66 = 0.",
+      "prompt": "A fountain's rim follows the circle x^2 + y^2 - 14x - 18y + 66 = 0 on a park plan drawn in metres. A lawn is to be laid symmetrically about the fountain, so the landscaper needs its centre. What is the sum of the coordinates of that centre?",
       "options": [
         "32",
         "8",
@@ -34758,12 +34758,12 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q11",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the area of the triangle with vertices (0, 0), (20, 0) and (8, 15).",
+      "prompt": "A triangular garden has its three corners marked on a plan at (0, 0), (20, 0) and (8, 15), with the grid in metres. Grass seed is ordered per square metre, so the landscaper must state the exact area. What is the area of the garden?",
       "options": [
-        "75",
-        "300",
-        "35",
-        "150"
+        "75m^2",
+        "300m^2",
+        "35m^2",
+        "150m^2"
       ],
       "answer": 3,
       "explanation": "Key Concept: The shoelace formula gives twice the area as a determinant, so halve it at the end.\nStep-by-Step Solution: The determinant is 300, so the area is 150.\nShortcut: With one vertex at the origin the formula reduces to half the cross product.\nExam Trap: Forgetting the half doubles the area.",
@@ -34774,15 +34774,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q12",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the length of the perpendicular from (1, 1) to the line 5x + 12y = 39.",
+      "prompt": "A straight highway runs along 5x + 12y = 39 on a land survey, with the axes in kilometres. A lamp post stands at (-2, 3) and a rule forbids building within a fixed distance of the road. What is the perpendicular distance from the lamp post to the highway?",
       "options": [
-        "22/13",
-        "22",
+        "1",
+        "13",
         "17",
         "39/17"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The distance is the value of the line at the point, over the root of the squared coefficients.\nStep-by-Step Solution: |5x1 + 12x1 - 39| / sqrt(5^2 + 12^2) = 22/13.\nShortcut: Substitute the point into the left side, then divide by the normal length.\nExam Trap: Reporting the numerator alone measures the line's value at the point, not the distance.",
+      "explanation": "Key Concept: The distance is the value of the line at the point, over the root of the squared coefficients.\nStep-by-Step Solution: |5(-2) + 12(3) - 39| / sqrt(5^2 + 12^2) = 1.\nShortcut: Substitute the point into the left side, then divide by the normal length.\nExam Trap: Reporting the numerator alone measures the line's value at the point, not the distance.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34790,7 +34790,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q13",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the reflection of (3, 7) in the x-axis; report the sum of the image's coordinates.",
+      "prompt": "A dancer stands at the point (3, 7) on a mirrored rehearsal floor laid out on a coordinate grid. The lighting engineer marks where the reflection in the x-axis will appear. What is the sum of the coordinates of that reflected point?",
       "options": [
         "-10",
         "10",
@@ -34806,7 +34806,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q14",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the y-intercept of the line through (2, 1) parallel to y = 3x + 4.",
+      "prompt": "A power cable is to be laid from the point (2, 1) so that it runs parallel to an existing line y = 3x + 4. The crew needs to know where the new cable will cross the y-axis. What is that y-intercept?",
       "options": [
         "-5",
         "7",
@@ -34814,7 +34814,7 @@ window.ORBIT_MOCK_DATA = {
         "5"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A parallel line has the same slope; only the intercept changes.\nStep-by-Step Solution: 1 = 3(2) + c, so c = -5.\nShortcut: Substitute the point into y = mx + c with the known slope.\nExam Trap: Keeping the original intercept draws a line through a different point.",
+      "explanation": "Key Concept: A parallel line has the same slope; only the intercept changes.\nStep-by-Step Solution: 1 = (3)(2) + c, so c = -5.\nShortcut: Substitute the point into y = mx + c with the known slope.\nExam Trap: Keeping the original intercept puts the cable through a different point.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34822,7 +34822,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q15",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the slope of the line through (10, 3) perpendicular to y = 5x.",
+      "prompt": "A side path branches off from the point (10, 3) at right angles to a main drive whose line is y = 5x. A groundsman has to set the side path's gradient on his instruments. What slope should he set?",
       "options": [
         "0.2",
         "-0.2",
@@ -34830,7 +34830,7 @@ window.ORBIT_MOCK_DATA = {
         "5"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Perpendicular slopes multiply to -1.\nStep-by-Step Solution: The required slope is the negative reciprocal of 5, i.e. -1/5.\nShortcut: Change the sign as well as inverting.\nExam Trap: Keeping the sign gives a parallel line, not a perpendicular one.",
+      "explanation": "Key Concept: Perpendicular slopes multiply to -1.\nStep-by-Step Solution: The required slope is the negative reciprocal of 5, i.e. -1/5.\nShortcut: Change the sign as well as inverting.\nExam Trap: Keeping the sign gives a parallel path, not a perpendicular one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34838,7 +34838,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q16",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (2, 4), (5, 10) and (11, 7).",
+      "prompt": "Three posts at (2, 4), (5, 10) and (11, 7) hold up a triangular canopy, which is balanced at the centroid of the three posts. The rigger must fix the cable at that point. What is the sum of the centroid's coordinates?",
       "options": [
         "19.5",
         "13",
@@ -34854,12 +34854,12 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q17",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "What is the distance of the point (-8, 15) from the x-axis?",
+      "prompt": "A drone hovers at the point (-8, 15) on a survey grid measured in metres. A boundary wall runs exactly along the x-axis and the drone must keep a quoted clearance. What is the drone's distance from that wall?",
       "options": [
-        "8",
-        "15",
-        "7",
-        "30"
+        "8m",
+        "15m",
+        "7m",
+        "30m"
       ],
       "answer": 1,
       "explanation": "Key Concept: The distance to the x-axis is the absolute value of the y-coordinate.\nStep-by-Step Solution: The y-coordinate is 15, so the distance is 15.\nShortcut: The x-coordinate gives the distance to the y-axis.\nExam Trap: The distance to the origin needs both coordinates.",
@@ -34870,15 +34870,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q18",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "The equation of the line through (4, -3) perpendicular to the x-axis is",
+      "prompt": "A lift shaft runs through the point (-2, 5) on a building grid and stands exactly perpendicular to the x-axis. The drawing must state its line. Which equation describes the shaft?",
       "options": [
-        "x = 4",
-        "y = -3",
-        "y = 4",
-        "x = -3"
+        "x = -2",
+        "y = 5",
+        "x = 5",
+        "y = -2"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A line perpendicular to the x-axis is vertical, so every point on it shares the same x.\nStep-by-Step Solution: The x-coordinate is 4 at every point, so the equation is x = 4.\nShortcut: Vertical lines fix x, horizontal ones fix y.\nExam Trap: y = -3 is the line through the same point parallel to the x-axis.",
+      "explanation": "Key Concept: A line perpendicular to the x-axis is vertical, so every point on it shares the same x.\nStep-by-Step Solution: The x-coordinate is -2 at every point, so the line is x = -2.\nShortcut: Vertical lines fix x, horizontal ones fix y.\nExam Trap: y = 5 is the line through the same point parallel to the x-axis.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34886,7 +34886,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q19",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "The vertices of a right triangle are (0, 0), (5, 0) and (0, 12). Find the distance from the midpoint of the hypotenuse to the right-angle vertex.",
+      "prompt": "A triangular sail has corners at the origin, (5, 0) and (0, 12), with the right angle at the origin. A reinforcing thread runs from the corner at the origin to the midpoint of the opposite edge. How long is that thread?",
       "options": [
         "5",
         "13",
@@ -34894,7 +34894,7 @@ window.ORBIT_MOCK_DATA = {
         "17"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The midpoint of the hypotenuse is equidistant from all three vertices of a right triangle.\nStep-by-Step Solution: The hypotenuse is 13 cm long, so the distance is half of it: 6.5.\nShortcut: Half the hypotenuse is the radius of the circumcircle.\nExam Trap: The full hypotenuse is the diameter, twice what is asked.",
+      "explanation": "Key Concept: The midpoint of the hypotenuse is equidistant from all three vertices of a right triangle.\nStep-by-Step Solution: The opposite edge is 13 long, so the thread is half of it: 6.5.\nShortcut: Half the hypotenuse is the radius of the circumcircle.\nExam Trap: The full hypotenuse is the diameter, twice what is asked.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34902,7 +34902,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q20",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "What is the slope of the line through (7, 3) and (7, 9)?",
+      "prompt": "Two guide rails of a lifting frame pass through the points (7, 3) and (7, 9) on a workshop grid. An apprentice has to record the slope of the line through them on the inspection sheet. What is that slope?",
       "options": [
         "0",
         "undefined",
@@ -34918,7 +34918,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q21",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "Find the slope of the perpendicular bisector of the segment joining (3, 4) and (11, 8).",
+      "prompt": "Two towns sit at (3, 4) and (11, 8) on a regional map, and a new road is to be the perpendicular bisector of the segment joining them, so that both towns stay equally far from it. What slope must the new road be given?",
       "options": [
         "2",
         "0.5",
@@ -34926,7 +34926,7 @@ window.ORBIT_MOCK_DATA = {
         "-2"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The perpendicular bisector runs at right angles to the segment, through its midpoint.\nStep-by-Step Solution: The segment's slope is 1/2, so the perpendicular slope is -2.\nShortcut: Take the negative reciprocal of the segment's slope.\nExam Trap: Keeping the sign gives the slope of a line parallel to the segment.",
+      "explanation": "Key Concept: The perpendicular bisector runs at right angles to the segment, through its midpoint.\nStep-by-Step Solution: The segment's slope is 1/2, so the road's slope is -2.\nShortcut: Take the negative reciprocal of the segment's slope.\nExam Trap: Keeping the sign gives the slope of a road parallel to the segment.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34934,12 +34934,12 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q22",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "A circle has centre (9, 12) and passes through the origin. Find its radius.",
+      "prompt": "A circular pond has its centre at (9, 12) on a garden plan, and its rim passes exactly through the origin where the path begins. A rope is to run from the centre to the rim. What length must the rope be?",
       "options": [
-        "30",
-        "21",
-        "10.5",
-        "15"
+        "30m",
+        "21m",
+        "10.5m",
+        "15m"
       ],
       "answer": 3,
       "explanation": "Key Concept: The radius is the distance from the centre to any point on the circle, here the origin.\nStep-by-Step Solution: sqrt(9^2 + 12^2) = 15.\nShortcut: The distance formula with one point at the origin is just the root of the sum of squares.\nExam Trap: Adding the coordinates is a different, longer quantity.",
@@ -34950,15 +34950,15 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q23",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "For what value of c is the line y = x + c tangent to the circle x^2 + y^2 = 100?",
+      "prompt": "A laser beam travels along the line 4x + 3y = c across a workshop floor. It must just graze a circular mirror whose rim is x^2 + y^2 = 100. The engineer needs the positive value of c that puts the beam exactly on the rim. What is that value?",
       "options": [
-        "7.0711",
         "20",
         "10",
-        "14.1421"
+        "100",
+        "50"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Tangency means the perpendicular distance from the centre to the line equals the radius.\nStep-by-Step Solution: The distance from the origin to y = x + c is |c|/sqrt 2, which equals 10 when c = 10 sqrt 2.\nShortcut: Set the distance equal to the radius, then solve.\nExam Trap: Twice the radius is the diameter, which is a different distance entirely.",
+      "explanation": "Key Concept: Tangency means the perpendicular distance from the centre to the line equals the radius.\nStep-by-Step Solution: The radius is 10 and the distance from the origin to 4x + 3y = c is |c|/sqrt(16 + 9) = |c|/5, so |c| = 5 times 10 = 50.\nShortcut: Divide the constant by the normal's length to read the distance off.\nExam Trap: 10 is the radius, which the constant equals only if the normal were already a unit vector.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34966,7 +34966,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q24",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "In which quadrant does the point (-7, 4) lie?",
+      "prompt": "A courier's delivery point sits at (-7, 4) on a city grid divided into the four usual quadrants. The dispatch note has to record which quadrant the drop is in. Which quadrant is it?",
       "options": [
         "I",
         "II",
@@ -34974,7 +34974,7 @@ window.ORBIT_MOCK_DATA = {
         "IV"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The signs of the two coordinates identify the quadrant.\nStep-by-Step Solution: x = -7 and y = 4, so the point lies in quadrant II.\nShortcut: Quadrant I is all positive, II has x negative, III both negative, IV has y negative.\nExam Trap: Reading the quadrant numbers as if they ran anticlockwise from anywhere but the top right is the usual slip.",
+      "explanation": "Key Concept: The signs of the two coordinates identify the quadrant.\nStep-by-Step Solution: x = -7 and y = 4, so the point lies in quadrant II.\nShortcut: Quadrant I is all positive, II has x negative, III both negative, IV has y negative.\nExam Trap: The quadrants run anticlockwise starting from the top right, which is the usual slip.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34982,7 +34982,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q25",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "The lines y = 3x + 3 and y = 2x - 5 are",
+      "prompt": "Two rails in a machine frame follow the lines y = 3x + 3 and y = 2x - 5. Before the frame is bolted down, the fitter must record the relation between them. The two rails are",
       "options": [
         "neither parallel nor perpendicular",
         "parallel",
@@ -34990,7 +34990,7 @@ window.ORBIT_MOCK_DATA = {
         "the same line"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Equal slopes mean parallel; slopes multiplying to -1 mean perpendicular.\nStep-by-Step Solution: The slopes are 3 and 2, whose product is 6.\nShortcut: Multiply the slopes: -1 means perpendicular, 1 means parallel when the intercepts differ.\nExam Trap: Same intercepts would make them the same line, which is not the case here.",
+      "explanation": "Key Concept: Equal slopes mean parallel; slopes multiplying to -1 mean perpendicular.\nStep-by-Step Solution: The slopes are 3 and 2, whose product is 6.\nShortcut: Multiply the slopes: -1 means perpendicular, equal slopes mean parallel.\nExam Trap: Same intercepts would make them the same line, which is not the case here.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34998,9 +34998,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q26",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "sa",
-      "prompt": "Find the distance between (4, 3) and (9, 15).",
-      "answerText": "13",
-      "explanation": "Key Concept: Distance formula from the coordinate differences.\nStep-by-Step Solution: sqrt(5^2 + 12^2) = 13.\nShortcut: The differences are the legs of a right triangle.\nExam Trap: Adding the differences gives a longer taxicab distance.",
+      "prompt": "A survey drone lifts from the origin of a grid and flies in a straight line to the point (20, 21) measured in metres. The flight log records the distance covered. What is that distance, in metres?",
+      "answerText": "29",
+      "explanation": "Key Concept: The distance from the origin is the root of the sum of the squared coordinates.\nStep-by-Step Solution: sqrt(20^2 + 21^2) = 29.\nShortcut: Recognising a Pythagorean triple saves the square root.\nExam Trap: Using one coordinate gives the distance to an axis, not to the origin.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35008,9 +35008,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q27",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "sa",
-      "prompt": "Find the slope of the line joining (2, 1) and (5, 13).",
-      "answerText": "4",
-      "explanation": "Key Concept: Change in y over change in x, taken in the same order.\nStep-by-Step Solution: (13 - 1)/(5 - 2) = 4.\nShortcut: Subtract in the same direction for both.\nExam Trap: Inverting the ratio gives the reciprocal slope.",
+      "prompt": "A straight pipeline passes through the point (9, -3) on a site plan and has slope 4. The crew must know where it will cross the x-axis so that the trench can be marked. At what value of x does the pipeline cross the x-axis?",
+      "answerText": "9.75",
+      "explanation": "Key Concept: Put y = 0 in y - y0 = s(x - x0) and solve for x.\nStep-by-Step Solution: 0 - -3 = 4(x - 9) gives x = 9 - -3/4 = 39/4.\nShortcut: Set y = 0 immediately; the intercept form does the rest.\nExam Trap: Setting x = 0 instead finds the y-intercept, which is a different point.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35018,9 +35018,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q28",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "sa",
-      "prompt": "A line has slope -2 and passes through (3, 5). Give its y-intercept.",
-      "answerText": "11",
-      "explanation": "Key Concept: Substitute into y = mx + c and solve for c.\nStep-by-Step Solution: c = 5 - -2(3) = 11.\nShortcut: One multiplication and one subtraction.\nExam Trap: Adding instead of subtracting gives a different line.",
+      "prompt": "A cable must be laid from a mast at (2, 3) to the nearest point on a straight road whose line is 1x + 2y = 12. The junction has to be ordered by coordinate. Give the sum of the coordinates of that nearest point on the road.",
+      "answerText": "7.4",
+      "explanation": "Key Concept: The nearest point is the foot of the perpendicular; move from the mast along the line's normal.\nStep-by-Step Solution: The offset is (12 - 1(2) - 2(3))/(1^2 + 2^2) = 4/5, so the foot is (2 + 4/5*1, 3 + 4/5*2) and the coordinates sum to 37/5.\nShortcut: The normal divided by its own squared length steps straight to the foot.\nExam Trap: Finding the midpoint of some segment instead of the perpendicular foot gives a point off the road.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35028,9 +35028,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q29",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "sa",
-      "prompt": "The circle x^2 + y^2 - 14x - 18y + 66 = 0 has radius r. Give r^2.",
-      "answerText": "64",
-      "explanation": "Key Concept: After completing both squares, the right-hand side is the square of the radius.\nStep-by-Step Solution: r^2 = 7^2 + 9^2 - 66 = 64.\nShortcut: No square root needed, because the question asks for the square.\nExam Trap: Using the constant as r^2 ignores that the centre is not at the origin.",
+      "prompt": "A rope is stretched between the two points where the line 5x + 12y = 60 cuts the coordinate axes. Riggers need the rope's length before they cut it. How long is the rope?",
+      "answerText": "13",
+      "explanation": "Key Concept: Find both intercepts, then apply the distance formula between them.\nStep-by-Step Solution: The intercepts are (12, 0) and (0, 5), and the distance between them is 13.0.\nShortcut: The intercepts of x/a + y/b = 1 are (a, 0) and (0, b); the segment is the hypotenuse.\nExam Trap: Adding the intercepts instead of using Pythagoras gives a value that is too long.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35038,9 +35038,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-coord-m2-q30",
       "topic": "Geometry — Coordinate Geometry",
       "qtype": "sa",
-      "prompt": "What is the distance of the point (-8, 15) from the origin?",
-      "answerText": "17",
-      "explanation": "Key Concept: The distance from the origin is the root of the sum of the squared coordinates.\nStep-by-Step Solution: sqrt(-8^2 + 15^2) = 17.\nShortcut: Both coordinates contribute, whatever their signs.\nExam Trap: Using one coordinate gives the distance to an axis, not to the origin.",
+      "prompt": "A circular ring's outline follows x^2 + y^2 - 4x - 6y - 12 = 0 on a workshop drawing. The machinist needs the square of the ring's radius. Give r^2.",
+      "answerText": "25",
+      "explanation": "Key Concept: Complete both squares; the constant left on the right is r^2.\nStep-by-Step Solution: r^2 = 2^2 + 3^2 - (-12) = 25.\nShortcut: No square root is needed, because the question asks for the square.\nExam Trap: Reading the constant term as r^2 ignores that the centre is not at the origin.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },

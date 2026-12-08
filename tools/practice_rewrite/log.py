@@ -389,22 +389,24 @@ def build(paper: int):
         f"{g21 * 3} multiplies the factor by the number of periods rather than exponentiating.",
     )
 
-    # ---- 22. comparing two logarithms ------------------------------------ #
-    a22, b22, n22 = [(2, 4, 17), (3, 9, 29)][o]
+    # ---- 22. difference between two readings ------------------------------ #
+    # n is a power of the larger base, so both readings are whole numbers and
+    # their difference is a clean integer - no fraction that can reduce onto the key.
+    a22, b22, n22 = [(2, 4, 64), (3, 9, 81)][o]
+    r_hi = int(round(math.log(n22, a22)))
+    r_lo = int(round(math.log(n22, b22)))
     b.mcq(
-        f"Two students compare log base {a22} of {n22} with log base {b22} of {n22}. Since {b22} is a "
-        f"power of {a22}, the second reading is exactly a fixed fraction of the first. What is that "
-        f"fraction, in lowest terms?",
-        f"1/{int(round(math.log(b22, a22)))}",
-        pick(f"1/{int(round(math.log(b22, a22)))}", f"{int(round(math.log(b22, a22)))}",
-             f"1/{b22 - a22}", f"{a22}/{b22}", f"1/{a22}", f"{b22}/{a22}"),
-        "Change of base: log base b of n is log base a of n divided by log base a of b, so the fraction is "
-        "one over that log.",
-        f"{b22} = {a22}^{int(round(math.log(b22, a22)))}, so log base {a22} of {b22} is "
-        f"{int(round(math.log(b22, a22)))} and the second reading is one {int(round(math.log(b22, a22)))}th "
-        f"of the first.",
-        "Express the larger base as a power of the smaller; the exponent is the divisor.",
-        f"{int(round(math.log(b22, a22)))} is the reciprocal of the fraction asked for.",
+        f"Two students report the same quantity on different scales: one writes log base {a22} of {n22}, "
+        f"the other writes log base {b22} of {n22}. Their teacher wants the gap between the two readings. "
+        f"What is the difference between them?",
+        r_hi - r_lo,
+        pick(r_hi - r_lo, r_hi, r_hi + r_lo, int(round(math.log(b22, a22))), n22 // r_hi, r_lo),
+        "Change of base: the larger base gives the smaller logarithm, and the ratio between the readings is "
+        "the logarithm of the larger base in the smaller one.",
+        f"log base {a22} of {n22} = {r_hi} and log base {b22} of {n22} = {r_lo}, so the gap is "
+        f"{r_hi - r_lo}.",
+        "Both readings are exponents; compare the exponents, not the numbers.",
+        f"{r_hi} is the first reading alone, not the gap between the two.",
     )
 
     # ---- 23. the same value from two bases ------------------------------- #
