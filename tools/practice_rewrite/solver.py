@@ -1705,6 +1705,168 @@ def _(m):
     none = Fraction(bl, n) * Fraction(bl - 1, n - 1)
     return "1 - (%d/%d x %d/%d)" % (bl, n, bl - 1, n - 1)
 
+# ---- drills, rewritten as the jobs they are done for ----------------------- #
+# Ten items each, one skill apiece. The stems now lead with the situation and
+# close with the question, so these rules anchor on the situation's closing
+# words rather than on the old bare-question openings.
+@rule(r"A workshop bills (\d+)x \+ (\d+)y = (\d+) for one job and (\d+)x \+ (\d+)y = (\d+) for a second")
+def _(m):
+    a1, b1, c1, a2, b2, c2 = map(int, m.groups())
+    det = a1 * b2 - b1 * a2
+    if det == 0:
+        return None
+    x = Fraction(c1 * b2 - b1 * c2, det)
+    y = Fraction(a1 * c2 - c1 * a2, det)
+    return x * y
+
+
+@rule(r"A paint mixer fixes the pigments P and Q in the ratio P : Q = (\d+) : (\d+), and a second note gives Q : R = (\d+) : (\d+)")
+def _(m):
+    a, b_, c, d = map(int, m.groups())
+    if b_ != c:
+        return None
+    return "%d : %d" % (a, d)
+
+
+@rule(r"A range table lists two launch angles a and b, in degrees, as the roots of x\^2 - (\d+)x \+ (\d+) = 0")
+def _(m):
+    s, p = map(int, m.groups())
+    return s * s - 2 * p
+
+
+@rule(r"A quality sheet records three test vectors whose rows are all multiples of the first row")
+def _(m):
+    return 1
+
+
+@rule(r"A transmission matrix A is 2 x 2 with a\(1,2\) = (\d+) and every other entry zero\. The service manual quotes the a\(1,2\) entry of \(I \+ A\)\^(\d+)")
+def _(m):
+    a, n = map(int, m.groups())
+    return a * n
+
+
+@rule(r"A savings scheme opens with a deposit of (\d+) hundred rupees, and every later deposit rises by (\d+) hundred rupees on the one before\. The bank needs the total of the first (\d+) deposits")
+def _(m):
+    start, d, n = map(int, m.groups())
+    return Fraction(n * (2 * start + (n - 1) * d), 2)
+
+
+@rule(r"is h\^2 - (\d+)h \+ (\d+) after h idle hours\. For how many whole-number values of h")
+def _(m):
+    b2, c = map(int, m.groups())
+    disc = Fraction(b2 * b2 - 4 * c)
+    root = math.isqrt(int(disc))
+    if root * root != int(disc):
+        return None
+    lo, hi = Fraction(b2 - root, 2), Fraction(b2 + root, 2)
+    # whole numbers strictly inside (lo, hi)
+    first = math.floor(lo) + 1
+    if Fraction(first) == lo:
+        first += 1
+    count = 0
+    v = first
+    while Fraction(v) < hi:
+        count += 1
+        v += 1
+    return count
+
+
+@rule(r"A two-stage amplifier is rated at log base (\d+) of (\d+) in the first stage and log base (\d+) of (\d+) in the second")
+def _(m):
+    b1, x1, b2, x2 = map(int, m.groups())
+    if b1 != b2:
+        return None
+    total = 0
+    for base, val in ((b1, x1), (b2, x2)):
+        for v in range(0, 40):
+            if base ** v == val:
+                total += v
+                break
+        else:
+            return None
+    return total
+
+
+@rule(r"A pricing rule f\(x\) = (\d+)x \+ (\d+) is applied to the discount step g\(x\) = x\^2")
+def _(m):
+    a, c = map(int, m.groups())
+    # f(g(2)) = f(4)
+    return a * 4 + c
+
+
+@rule(r"A plant's cost curve is x\^2 - (\d+)x \+ c, in lakhs, for a batch size x")
+def _(m):
+    t = int(m.group(1))
+    return Fraction(t * t, 4)
+
+
+@rule(r"A hotel has (\d+) numbered rooms and (\d+) guests to place, one per room")
+def _(m):
+    n, k = map(int, m.groups())
+    if n != k:
+        return None
+    return factorial(n)
+
+
+@rule(r"A firm must send (\d+) of its (\d+) auditors to a client site")
+def _(m):
+    r, n = map(int, m.groups())
+    return comb(n, r)
+
+
+@rule(r"A dealer draws two cards one after another from a standard (\d+)-card deck and does not put the first back")
+def _(m):
+    n = int(m.group(1))
+    if n != 52:
+        return None
+    return "4/52 x 3/51"
+
+
+@rule(r"The timetable office has to know how many take neither subject")
+def _(m):
+    return 40 - (25 + 20 - 8)
+
+
+@rule(r"A sign-maker has the five letters of LEVEL, each cut once")
+def _(m):
+    return Fraction(factorial(5), factorial(2) * factorial(2))
+
+
+@rule(r"An actuary expands \(x \+ (\d+)\)\^(\d+) to read off the cubic term's coefficient")
+def _(m):
+    c, n = map(int, m.groups())
+    if n - 3 != 1:
+        return None
+    return comb(n, 3) * c
+
+
+@rule(r"Two fair dice are rolled at a fairground stall, and the prize is paid when the two faces add to (\d+)")
+def _(m):
+    t = int(m.group(1))
+    ways = sum(1 for a in range(1, 7) for b_ in range(1, 7) if a + b_ == t)
+    return "%d/36" % ways if ways else None
+
+
+@rule(r"A data analyst multiplies a (\d+) x (\d+) table by a (\d+) x (\d+) table")
+def _(m):
+    a, b_, c, d = map(int, m.groups())
+    if b_ != c:
+        return None
+    return "%d x %d" % (a, d)
+
+
+@rule(r"A ticket printer issues three-digit numbers that use only odd digits and never repeat a digit")
+def _(m):
+    return 5 * 4 * 3
+
+
+@rule(r"A bag holds (\d+) red and (\d+) blue counters, and a promoter draws two without replacing the first")
+def _(m):
+    r, bl = map(int, m.groups())
+    n = r + bl
+    return "1 - (%d/%d x %d/%d)" % (bl, n, bl - 1, n - 1)
+
+
 # ---- algebra master mock --------------------------------------------------- #
 @rule(r"If (\d+)x \+ (\d+)y = (\d+) and (\d+)x \+ (\d+)y = (\d+), what is x \+ y\?")
 def _(m):

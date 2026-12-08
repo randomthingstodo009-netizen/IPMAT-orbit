@@ -39,9 +39,10 @@ def build_algebra():
     # builder's record() - which wants five short answers in thirty - is not
     # used here. These are ten multiple-choice items.
     #
-    # A dozen drill sets in this bank are ten one-line recalls ("the value of 5! is"). This is
-    # not that. Ten questions across the four areas the full papers examine, most of them
-    # answerable in under a minute and none of them a lookup.
+    # Ten different skills, one item each, and every stem states the job the
+    # number is for. A drill is allowed to be short; it is not allowed to be a
+    # lookup, so each stem still fixes a situation, gives the data and asks for
+    # a derived quantity - the same shape as the paper, in fewer words.
     a1, b1, c1, a2, b2, c2 = 4, 7, 47, 3, 5, 34
     det = a1 * b2 - b1 * a2
     x = Fraction(c1 * b2 - b1 * c2, det)
@@ -49,7 +50,9 @@ def build_algebra():
 
     # ---- 1. linear system ------------------------------------------------ #
     b.mcq(
-        f"The pair (x, y) satisfies {a1}x + {b1}y = {c1} and {a2}x + {b2}y = {c2}. What is xy?",
+        f"A workshop bills {a1}x + {b1}y = {c1} for one job and {a2}x + {b2}y = {c2} for a second, "
+        f"where x is the charge per hour and y the charge per part, both in hundreds of rupees. "
+        f"The owner needs the product xy for a variance note. What is xy?",
         x * y,
         pick(x * y, x + y, Fraction(x, y), x - y),
         "Solve the system once, then answer whatever the question asks - here the product.",
@@ -62,7 +65,9 @@ def build_algebra():
     p, q = 5, 7
     r = 4
     b.mcq(
-        f"If P : Q = {p} : {q} and Q : R = {q} : {r}, what is P : R?",
+        f"A paint mixer fixes the pigments P and Q in the ratio P : Q = {p} : {q}, and a second "
+        f"note gives Q : R = {q} : {r} for the third pigment. The batch sheet needs the direct "
+        f"ratio P : R so the recipe can be scaled. What is P : R?",
         f"{p} : {r}",
         [f"{p} : {q}", f"{q} : {r}", f"{p * q} : {r * q}"],
         "Chain the ratios through the shared middle term; Q already matches in both.",
@@ -74,7 +79,9 @@ def build_algebra():
     # ---- 3. quadratic roots ---------------------------------------------- #
     s_, p_ = 11, 24
     b.mcq(
-        f"If a and b are the roots of x^2 - {s_}x + {p_} = 0, what is a^2 + b^2?",
+        f"A range table lists two launch angles a and b, in degrees, as the roots of "
+        f"x^2 - {s_}x + {p_} = 0. The officer needs the sum of their squares to complete the "
+        f"firing note. What is a^2 + b^2?",
         s_ * s_ - 2 * p_,
         pick(s_ * s_ - 2 * p_, s_ * s_, (s_ - 8) ** 2, 2 * p_),
         "a^2 + b^2 = (a + b)^2 - 2ab, and Vieta supplies both.",
@@ -85,7 +92,9 @@ def build_algebra():
 
     # ---- 4. matrix rank -------------------------------------------------- #
     b.mcq(
-        "Find the rank of the 3 x 3 matrix whose rows are all multiples of the first row (1, 2, 3).",
+        "A quality sheet records three test vectors whose rows are all multiples of the first row "
+        "(1, 2, 3). Only independent rows carry information, so the analyst has to state the rank "
+        "of that 3 x 3 matrix. What is the rank?",
         1,
         pick(1, 2, 3, 0),
         "The rank is the number of linearly independent rows.",
@@ -97,8 +106,9 @@ def build_algebra():
     # ---- 5. matrix power ------------------------------------------------- #
     n_pow = 14
     b.mcq(
-        f"Let A be the 2 x 2 matrix with a(1,2) = 3 and all other entries zero. What is the a(1,2) "
-        f"entry of (I + A)^{n_pow}?",
+        f"A transmission matrix A is 2 x 2 with a(1,2) = 3 and every other entry zero. The service "
+        f"manual quotes the a(1,2) entry of (I + A)^{n_pow}, so the technician has to work it out "
+        f"before signing the sheet. What is that entry?",
         3 * n_pow,
         pick(3 * n_pow, 3 ** n_pow, n_pow, 2 * n_pow),
         "A nilpotent matrix squares to zero, so the binomial expansion stops after the linear term.",
@@ -113,8 +123,9 @@ def build_algebra():
     start = 4
     last = start + (n_ap - 1) * d_ap
     b.mcq(
-        f"An arithmetic progression starts at {start} and increases by {d_ap}. What is the sum of its "
-        f"first {n_ap} terms?",
+        f"A savings scheme opens with a deposit of {start} hundred rupees, and every later deposit "
+        f"rises by {d_ap} hundred rupees on the one before. The bank needs the total of the first "
+        f"{n_ap} deposits, in hundreds. What is that total?",
         Fraction(n_ap * (start + last), 2),
         pick(Fraction(n_ap * (start + last), 2), last, start * n_ap, n_ap * d_ap),
         "Sum is the count times the average of the first and last terms.",
@@ -129,10 +140,10 @@ def build_algebra():
     # as the inequalities set, at the register the paper uses.
     k_ = 6
     b.mcq(
-        f"A courier firm pays each rider a fixed {2 * k_} hundred rupees a month and then loses 4 hundred "
-        f"rupees for every hour a rider is idle. If the rider's monthly take is negative for h idle "
-        f"hours, modelled as h^2 - {2 * k_}h + {k_ * k_ - 4}, for how many whole-number idle hours is the "
-        f"take negative?",
+        f"A courier firm pays each rider a fixed {2 * k_} hundred rupees a month and then loses 4 "
+        f"hundred rupees for every hour a rider stands idle. The rider's monthly take, in hundreds, "
+        f"is h^2 - {2 * k_}h + {k_ * k_ - 4} after h idle hours. For how many whole-number values of "
+        f"h is that take negative?",
         3,
         pick(3, 4, 5, 2),
         "The take is a monic quadratic, so it is negative strictly between its two roots.",
@@ -144,7 +155,9 @@ def build_algebra():
 
     # ---- 8. logarithm ---------------------------------------------------- #
     b.mcq(
-        f"What is log base 2 of 8 plus log base 2 of 4?",
+        "A two-stage amplifier is rated at log base 2 of 8 in the first stage and log base 2 of 4 in "
+        "the second, both against the same base. The chain's combined gain is the sum of the two "
+        "logarithms. What is log base 2 of 8 plus log base 2 of 4?",
         5,
         pick(5, 32, 12, 6),
         "Same base, so the logarithms add by multiplying the arguments.",
@@ -155,7 +168,8 @@ def build_algebra():
 
     # ---- 9. functions ---------------------------------------------------- #
     b.mcq(
-        "If f(x) = 2x + 1 and g(x) = x^2, what is f(g(2))?",
+        "A pricing rule f(x) = 2x + 1 is applied to the discount step g(x) = x^2, so the clerk works "
+        "out f of g of 2 for every order over the monthly quota. What is f(g(2))?",
         9,
         pick(9, 25, 5, 4),
         "Composition is right to left: g acts first.",
@@ -166,7 +180,9 @@ def build_algebra():
 
     # ---- 10. discriminant condition -------------------------------------- #
     b.mcq(
-        "For what value of c does x^2 - 6x + c = 0 have exactly one real root?",
+        "A plant's cost curve is x^2 - 6x + c, in lakhs, for a batch size x. The works manager wants "
+        "the one value of c at which the curve just touches the axis, leaving a repeated root. "
+        "What is c?",
         9,
         pick(9, 6, 3, 36),
         "Exactly one real root means the discriminant is zero.",
@@ -183,7 +199,9 @@ def build_modern():
 
     # ---- 1. permutations ------------------------------------------------ #
     b.mcq(
-        "In how many ways can 5 people be seated in 5 numbered chairs?",
+        "A hotel has 5 numbered rooms and 5 guests to place, one per room. The receptionist needs "
+        "the number of distinct ways the guests can be assigned to rooms before printing the "
+        "allocation sheet. In how many ways can 5 people be seated in 5 numbered chairs?",
         factorial(5),
         pick(factorial(5), 5 * 5, comb(5, 2), factorial(4)),
         "Distinct people in distinct chairs is a permutation: n! for n people.",
@@ -194,7 +212,9 @@ def build_modern():
 
     # ---- 2. combinations ------------------------------------------------ #
     b.mcq(
-        "A committee of 3 is chosen from 7 people. In how many ways can it be chosen?",
+        "A firm must send 3 of its 7 auditors to a client site, and which three are chosen matters "
+        "but the order they are listed in does not. The staffing log needs the number of possible "
+        "teams. A committee of 3 is chosen from 7 people; in how many ways can it be chosen?",
         comb(7, 3),
         pick(comb(7, 3), 7 * 6 * 5, comb(7, 2), factorial(3)),
         "A committee has no internal order, so this is a combination.",
@@ -205,8 +225,10 @@ def build_modern():
 
     # ---- 3. probability, without replacement ---------------------------- #
     b.mcq(
-        "Two cards are drawn one after another from a standard 52-card deck without replacement. "
-        "What is the probability that both are aces?",
+        "A dealer draws two cards one after another from a standard 52-card deck and does not put "
+        "the first back. The buyer wants the chance that both cards are aces before agreeing a "
+        "price. Two cards are drawn one after another from a standard 52-card deck without "
+        "replacement; what is the probability that both are aces?",
         "4/52 x 3/51",
         ["4/52 x 4/51", "4/52 x 1/51", "4/52 x 4/52"],
         "The second draw happens with one ace and one card already gone.",
@@ -217,8 +239,9 @@ def build_modern():
 
     # ---- 4. inclusion-exclusion ----------------------------------------- #
     b.mcq(
-        "In a class of 40 students, 25 study mathematics, 20 study physics and 8 study both. "
-        "How many study neither?",
+        "In a class of 40 students, 25 take mathematics, 20 take physics and 8 take both. The "
+        "timetable office has to know how many take neither subject before it can open a third "
+        "section. How many take neither?",
         40 - (25 + 20 - 8),
         pick(40 - (25 + 20 - 8), 25 + 20 - 8, 5, 2),
         "Inclusion-exclusion counts the overlap twice, so subtract it once.",
@@ -229,7 +252,9 @@ def build_modern():
 
     # ---- 5. arrangements with repetition -------------------------------- #
     b.mcq(
-        "How many distinct arrangements are there of the letters in the word LEVEL?",
+        "A sign-maker has the five letters of LEVEL, each cut once, and must try every distinct "
+        "ordering of them to pick a design. Two of the letters repeat, so some orderings look the "
+        "same. How many distinct arrangements are there of the letters in the word LEVEL?",
         Fraction(factorial(5), factorial(2) * factorial(2)),
         pick(Fraction(factorial(5), factorial(2) * factorial(2)), factorial(5), 5 * 4 * 3, factorial(3)),
         "Dividing by the factorial of each repeat count removes the arrangements that look identical.",
@@ -240,7 +265,9 @@ def build_modern():
 
     # ---- 6. binomial term ----------------------------------------------- #
     b.mcq(
-        "In the expansion of (x + 2)^4, what is the coefficient of x^3?",
+        "An actuary expands (x + 2)^4 to read off the cubic term's coefficient for a risk model. "
+        "The x^3 term arises when the 2 is taken from exactly one bracket. In the expansion of "
+        "(x + 2)^4, what is the coefficient of x^3?",
         4 * 2,
         pick(4 * 2, 4, 2 ** 4, 6),
         "The coefficient of x^3 comes from choosing the constant once from four brackets.",
@@ -251,7 +278,9 @@ def build_modern():
 
     # ---- 7. independent events ------------------------------------------ #
     b.mcq(
-        "Two fair dice are rolled. What is the probability that the total is 7?",
+        "Two fair dice are rolled at a fairground stall, and the prize is paid when the two faces "
+        "add to 7. The stallholder must price the game, so the chance of a win is needed first. "
+        "Two fair dice are rolled; what is the probability that the total is 7?",
         "6/36",
         ["7/36", "1/12", "6/12"],
         "Independent rolls: count the favourable pairs out of all 36.",
@@ -262,7 +291,9 @@ def build_modern():
 
     # ---- 8. matrix multiplication --------------------------------------- #
     b.mcq(
-        "If A is 2 x 3 and B is 3 x 4, what is the order of the matrix AB?",
+        "A data analyst multiplies a 2 x 3 table by a 3 x 4 table to build a summary. Before doing "
+        "the arithmetic, the spreadsheet has to be told what shape the result will take. If A is "
+        "2 x 3 and B is 3 x 4, what is the order of the matrix AB?",
         "2 x 4",
         ["3 x 3", "2 x 3", "3 x 4"],
         "The product is defined when the inner dimensions agree, and its order is outer by outer.",
@@ -273,7 +304,9 @@ def build_modern():
 
     # ---- 9. counting with a restriction ---------------------------------- #
     b.mcq(
-        "How many three-digit numbers have all digits odd and no digit repeated?",
+        "A ticket printer issues three-digit numbers that use only odd digits and never repeat a "
+        "digit. The operator must know how many tickets the run will contain before setting the "
+        "roll. How many three-digit numbers have all digits odd and no digit repeated?",
         5 * 4 * 3,
         pick(5 * 4 * 3, 5 * 5 * 5, 5 * 4, 9 * 8 * 7),
         "Five odd digits, and each place needs one that has not been used.",
@@ -284,8 +317,10 @@ def build_modern():
 
     # ---- 10. probability of a complement --------------------------------- #
     b.mcq(
-        "A bag has 3 red and 5 blue balls. Two are drawn without replacement. What is the probability "
-        "that at least one is red?",
+        "A bag holds 3 red and 5 blue counters, and a promoter draws two without replacing the "
+        "first. The prize is paid if at least one counter is red, so the odds have to be set from "
+        "that chance. A bag has 3 red and 5 blue balls; two are drawn without replacement. What "
+        "is the probability that at least one is red?",
         "1 - (5/8 x 4/7)",
         ["3/8 x 2/7", "3/8 + 3/8", "5/8 x 4/7"],
         "'At least one' is usually fastest as one minus 'none'.",

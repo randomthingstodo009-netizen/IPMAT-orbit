@@ -80384,7 +80384,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-drill-q01",
       "topic": "Algebra & Functions",
       "qtype": "mcq",
-      "prompt": "The pair (x, y) satisfies 4x + 7y = 47 and 3x + 5y = 34. What is xy?",
+      "prompt": "A workshop bills 4x + 7y = 47 for one job and 3x + 5y = 34 for a second, where x is the charge per hour and y the charge per part, both in hundreds of rupees. The owner needs the product xy for a variance note. What is xy?",
       "options": [
         "8",
         "15",
@@ -80400,7 +80400,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-drill-q02",
       "topic": "Algebra & Functions",
       "qtype": "mcq",
-      "prompt": "If P : Q = 5 : 7 and Q : R = 7 : 4, what is P : R?",
+      "prompt": "A paint mixer fixes the pigments P and Q in the ratio P : Q = 5 : 7, and a second note gives Q : R = 7 : 4 for the third pigment. The batch sheet needs the direct ratio P : R so the recipe can be scaled. What is P : R?",
       "options": [
         "7 : 4",
         "5 : 7",
@@ -80416,7 +80416,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-drill-q03",
       "topic": "Algebra & Functions",
       "qtype": "mcq",
-      "prompt": "If a and b are the roots of x^2 - 11x + 24 = 0, what is a^2 + b^2?",
+      "prompt": "A range table lists two launch angles a and b, in degrees, as the roots of x^2 - 11x + 24 = 0. The officer needs the sum of their squares to complete the firing note. What is a^2 + b^2?",
       "options": [
         "48",
         "121",
@@ -80432,7 +80432,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-drill-q04",
       "topic": "Algebra & Functions",
       "qtype": "mcq",
-      "prompt": "Find the rank of the 3 x 3 matrix whose rows are all multiples of the first row (1, 2, 3).",
+      "prompt": "A quality sheet records three test vectors whose rows are all multiples of the first row (1, 2, 3). Only independent rows carry information, so the analyst has to state the rank of that 3 x 3 matrix. What is the rank?",
       "options": [
         "1",
         "2",
@@ -80448,7 +80448,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-drill-q05",
       "topic": "Algebra & Functions",
       "qtype": "mcq",
-      "prompt": "Let A be the 2 x 2 matrix with a(1,2) = 3 and all other entries zero. What is the a(1,2) entry of (I + A)^14?",
+      "prompt": "A transmission matrix A is 2 x 2 with a(1,2) = 3 and every other entry zero. The service manual quotes the a(1,2) entry of (I + A)^14, so the technician has to work it out before signing the sheet. What is that entry?",
       "options": [
         "14",
         "4782969",
@@ -80464,7 +80464,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-drill-q06",
       "topic": "Algebra & Functions",
       "qtype": "mcq",
-      "prompt": "An arithmetic progression starts at 4 and increases by 5. What is the sum of its first 12 terms?",
+      "prompt": "A savings scheme opens with a deposit of 4 hundred rupees, and every later deposit rises by 5 hundred rupees on the one before. The bank needs the total of the first 12 deposits, in hundreds. What is that total?",
       "options": [
         "378",
         "59",
@@ -80480,7 +80480,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-drill-q07",
       "topic": "Algebra & Functions",
       "qtype": "mcq",
-      "prompt": "A courier firm pays each rider a fixed 12 hundred rupees a month and then loses 4 hundred rupees for every hour a rider is idle. If the rider's monthly take is negative for h idle hours, modelled as h^2 - 12h + 32, for how many whole-number idle hours is the take negative?",
+      "prompt": "A courier firm pays each rider a fixed 12 hundred rupees a month and then loses 4 hundred rupees for every hour a rider stands idle. The rider's monthly take, in hundreds, is h^2 - 12h + 32 after h idle hours. For how many whole-number values of h is that take negative?",
       "options": [
         "5",
         "4",
@@ -80496,7 +80496,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-drill-q08",
       "topic": "Algebra & Functions",
       "qtype": "mcq",
-      "prompt": "What is log base 2 of 8 plus log base 2 of 4?",
+      "prompt": "A two-stage amplifier is rated at log base 2 of 8 in the first stage and log base 2 of 4 in the second, both against the same base. The chain's combined gain is the sum of the two logarithms. What is log base 2 of 8 plus log base 2 of 4?",
       "options": [
         "32",
         "5",
@@ -80512,7 +80512,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-drill-q09",
       "topic": "Algebra & Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 2x + 1 and g(x) = x^2, what is f(g(2))?",
+      "prompt": "A pricing rule f(x) = 2x + 1 is applied to the discount step g(x) = x^2, so the clerk works out f of g of 2 for every order over the monthly quota. What is f(g(2))?",
       "options": [
         "4",
         "25",
@@ -80528,7 +80528,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-drill-q10",
       "topic": "Algebra & Functions",
       "qtype": "mcq",
-      "prompt": "For what value of c does x^2 - 6x + c = 0 have exactly one real root?",
+      "prompt": "A plant's cost curve is x^2 - 6x + c, in lakhs, for a batch size x. The works manager wants the one value of c at which the curve just touches the axis, leaving a repeated root. What is c?",
       "options": [
         "9",
         "6",
@@ -80544,7 +80544,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "mdr-drill-q01",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "In how many ways can 5 people be seated in 5 numbered chairs?",
+      "prompt": "A hotel has 5 numbered rooms and 5 guests to place, one per room. The receptionist needs the number of distinct ways the guests can be assigned to rooms before printing the allocation sheet. In how many ways can 5 people be seated in 5 numbered chairs?",
       "options": [
         "120",
         "25",
@@ -80560,7 +80560,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "mdr-drill-q02",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "A committee of 3 is chosen from 7 people. In how many ways can it be chosen?",
+      "prompt": "A firm must send 3 of its 7 auditors to a client site, and which three are chosen matters but the order they are listed in does not. The staffing log needs the number of possible teams. A committee of 3 is chosen from 7 people; in how many ways can it be chosen?",
       "options": [
         "35",
         "210",
@@ -80576,7 +80576,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "mdr-drill-q03",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "Two cards are drawn one after another from a standard 52-card deck without replacement. What is the probability that both are aces?",
+      "prompt": "A dealer draws two cards one after another from a standard 52-card deck and does not put the first back. The buyer wants the chance that both cards are aces before agreeing a price. Two cards are drawn one after another from a standard 52-card deck without replacement; what is the probability that both are aces?",
       "options": [
         "4/52 x 4/51",
         "4/52 x 3/51",
@@ -80592,7 +80592,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "mdr-drill-q04",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "In a class of 40 students, 25 study mathematics, 20 study physics and 8 study both. How many study neither?",
+      "prompt": "In a class of 40 students, 25 take mathematics, 20 take physics and 8 take both. The timetable office has to know how many take neither subject before it can open a third section. How many take neither?",
       "options": [
         "37",
         "3",
@@ -80608,7 +80608,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "mdr-drill-q05",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "How many distinct arrangements are there of the letters in the word LEVEL?",
+      "prompt": "A sign-maker has the five letters of LEVEL, each cut once, and must try every distinct ordering of them to pick a design. Two of the letters repeat, so some orderings look the same. How many distinct arrangements are there of the letters in the word LEVEL?",
       "options": [
         "60",
         "120",
@@ -80624,7 +80624,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "mdr-drill-q06",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "In the expansion of (x + 2)^4, what is the coefficient of x^3?",
+      "prompt": "An actuary expands (x + 2)^4 to read off the cubic term's coefficient for a risk model. The x^3 term arises when the 2 is taken from exactly one bracket. In the expansion of (x + 2)^4, what is the coefficient of x^3?",
       "options": [
         "16",
         "4",
@@ -80640,7 +80640,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "mdr-drill-q07",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "Two fair dice are rolled. What is the probability that the total is 7?",
+      "prompt": "Two fair dice are rolled at a fairground stall, and the prize is paid when the two faces add to 7. The stallholder must price the game, so the chance of a win is needed first. Two fair dice are rolled; what is the probability that the total is 7?",
       "options": [
         "6/12",
         "7/36",
@@ -80656,7 +80656,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "mdr-drill-q08",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "If A is 2 x 3 and B is 3 x 4, what is the order of the matrix AB?",
+      "prompt": "A data analyst multiplies a 2 x 3 table by a 3 x 4 table to build a summary. Before doing the arithmetic, the spreadsheet has to be told what shape the result will take. If A is 2 x 3 and B is 3 x 4, what is the order of the matrix AB?",
       "options": [
         "3 x 4",
         "3 x 3",
@@ -80672,7 +80672,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "mdr-drill-q09",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "How many three-digit numbers have all digits odd and no digit repeated?",
+      "prompt": "A ticket printer issues three-digit numbers that use only odd digits and never repeat a digit. The operator must know how many tickets the run will contain before setting the roll. How many three-digit numbers have all digits odd and no digit repeated?",
       "options": [
         "125",
         "60",
@@ -80688,7 +80688,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "mdr-drill-q10",
       "topic": "Modern Maths",
       "qtype": "mcq",
-      "prompt": "A bag has 3 red and 5 blue balls. Two are drawn without replacement. What is the probability that at least one is red?",
+      "prompt": "A bag holds 3 red and 5 blue counters, and a promoter draws two without replacing the first. The prize is paid if at least one counter is red, so the odds have to be set from that chance. A bag has 3 red and 5 blue balls; two are drawn without replacement. What is the probability that at least one is red?",
       "options": [
         "3/8 + 3/8",
         "3/8 x 2/7",
