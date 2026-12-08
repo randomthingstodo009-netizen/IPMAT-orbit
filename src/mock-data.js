@@ -36846,1203 +36846,903 @@ window.ORBIT_MOCK_DATA = {
     },
     "geo-trig-m1-q01": {
       "id": "geo-trig-m1-q01",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point 30 m from a tower, the angle of elevation to its top is 30°. Find the coefficient of √3 in the tower height (in metres).",
+      "qtype": "mcq",
+      "prompt": "From a point 30 m from the foot of a tower on level ground, the angle of elevation of the top is 45 degrees. Find the height of the tower.",
       "options": [
-        "12 m",
-        "10 m",
-        "8 m",
-        "20 m"
+        "15 m",
+        "51.9615 m",
+        "30 m",
+        "60 m"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Use tan30°=1/√3.\nStep-by-Step Solution: h/(30k)=1/√3, so h=10k√3 m.\nShortcut: Multiply the horizontal distance by tan30°.\nExam Trap: The numerical coefficient is 10k; retain √3 in the unit expression.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: At 45 degrees the opposite and adjacent sides are equal.\nStep-by-Step Solution: tan 45 = 1, so the height equals the distance: 30 m.\nShortcut: The 45-degree case is the one where no multiplication is needed.\nExam Trap: Multiplying by the square root of three belongs to the 60-degree angle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q02": {
       "id": "geo-trig-m1-q02",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 13 m ladder reaches a point 12 m high on a wall. Find the distance of its foot from the wall.",
+      "qtype": "mcq",
+      "prompt": "From a point 30 m from the foot of a tower on level ground, the angle of elevation of the top is 30 degrees. The height is k times the square root of 3. Find k.",
       "options": [
-        "5 m",
-        "7 m",
-        "3 m",
-        "10 m"
+        "30",
+        "10",
+        "90",
+        "15"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Apply Pythagoras to the ladder, wall height and ground distance.\nStep-by-Step Solution: x=√[(13k)²−(12k)²]=5k.\nShortcut: Use the 5-12-13 triple.\nExam Trap: Subtracting lengths rather than squared lengths.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: tan 30 is one over the square root of three, so the height is the distance over that root.\nStep-by-Step Solution: h = 30 x tan 30 = 30/sqrt 3 = 10 sqrt 3, so k = 10.\nShortcut: Divide by three and keep the square root outside.\nExam Trap: Multiplying by the root instead gives the height at 60 degrees.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q03": {
       "id": "geo-trig-m1-q03",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point on level ground, the angle of elevation to a tower is 60°. The point is 10 m from the base. Find the coefficient of √3 in the tower height (in metres).",
+      "qtype": "mcq",
+      "prompt": "From a point on level ground, the angle of elevation to the top of a tower is 60 degrees. The point is 10 m from the foot of the tower. Find the height of the tower.",
       "options": [
-        "12 m",
-        "8 m",
-        "20 m",
-        "10 m"
+        "10 m",
+        "5.7735 m",
+        "17.3205 m",
+        "20 m"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Use tan60°=height/horizontal distance.\nStep-by-Step Solution: h=10k·√3=10k√3 m.\nShortcut: Multiply by tan60°.\nExam Trap: Using tan30°.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: tan 60 is the square root of three, so the height is the distance times that root.\nStep-by-Step Solution: h = 10 sqrt 3, which is about 17.32 m.\nShortcut: At 60 degrees the tower is taller than the distance, unlike at 30.\nExam Trap: The distance itself is the height only at 45 degrees.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q04": {
       "id": "geo-trig-m1-q04",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has hypotenuse 13 cm and one leg 5 cm. Find sin θ, where θ is opposite the 5k leg.",
+      "qtype": "mcq",
+      "prompt": "A ladder 13 m long reaches a point 12 m high on a wall. Find the distance of its foot from the wall.",
       "options": [
-        "2.3846",
-        "-1.6154",
-        "0.3846",
-        "0.7692"
+        "12 m",
+        "5 m",
+        "25 m",
+        "1 m"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Sine is opposite over hypotenuse.\nStep-by-Step Solution: sinθ=5k/13k=5/13.\nShortcut: Cancel the common scale.\nExam Trap: Using adjacent over hypotenuse.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The ladder, the wall and the ground form a right triangle with the ladder as hypotenuse.\nStep-by-Step Solution: sqrt(13^2 - 12^2) = 5 m.\nShortcut: Subtract this time; the ladder is the hypotenuse, not a leg.\nExam Trap: Adding the two known lengths exceeds the ladder's own length.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q05": {
       "id": "geo-trig-m1-q05",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced · Hardening pass",
-      "prompt": "Two points on the same level line are 20 m apart from a tower. The nearer point sees the top at 45° and the farther at 30°. Find the coefficient of (√3+1) in the tower height.",
+      "qtype": "mcq",
+      "prompt": "A ladder 10 m long leans against a wall with its foot 6 m from the wall. How high up the wall does it reach?",
       "options": [
-        "13 m",
-        "10 m",
         "8 m",
-        "20 m"
+        "16 m",
+        "4 m",
+        "6 m"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Express both horizontal distances using the common tower height.\nStep-by-Step Solution: Near distance=h; far distance=h+20k. Since tan30°=h/(h+20k)=1/√3, h=10k(√3+1). Coefficient=10k.\nShortcut: Solve the single equation from the farther observation.\nExam Trap: The given separation is not the farther point’s distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Use Pythagoras with the ladder as the hypotenuse.\nStep-by-Step Solution: sqrt(10^2 - 6^2) = 8 m.\nShortcut: Recognise the 3-4-5 triple and skip the arithmetic.\nExam Trap: The ladder is the longest side, so subtracting is right and adding is not.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q06": {
       "id": "geo-trig-m1-q06",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An observer sees the top of a tower at 30°. After moving 20 m toward it, the angle is 45°. The height is a multiple of (√3+1); find that coefficient in metres.",
+      "qtype": "mcq",
+      "prompt": "A vertical tower casts a shadow 12 m long when the sun's elevation is 45 degrees. Find the height of the tower.",
       "options": [
-        "10 m",
-        "12 m",
-        "8 m",
-        "20 m"
+        "6 m",
+        "24 m",
+        "20.7846 m",
+        "12 m"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Use the two tangent ratios to express the common height.\nStep-by-Step Solution: Let nearer distance be x. Then h=x and h=(x+20k)/√3, so x√3=x+20k and h=10k(√3+1). The requested coefficient is 10k.\nShortcut: Solve for the nearer distance using tan45°=1.\nExam Trap: The stated 20k is the movement distance, not the original tower distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The shadow and the tower are the two legs of a right triangle with a 45-degree elevation.\nStep-by-Step Solution: At 45 degrees the height equals the shadow: 12 m.\nShortcut: Equal shadow and height is exactly what a 45-degree sun means.\nExam Trap: Doubling the shadow would be right only for an angle whose tangent is a half.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q07": {
       "id": "geo-trig-m1-q07",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 10 m ladder leans against a wall with its foot 6 m from the wall. How high up the wall does it reach?",
+      "qtype": "mcq",
+      "prompt": "A pole casts a shadow 12 m long when the sun's elevation is 30 degrees. The height of the pole is k times the square root of 3. Find k.",
       "options": [
-        "10 m",
-        "6 m",
-        "16 m",
-        "8 m"
+        "12",
+        "4",
+        "36",
+        "6"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: The wall, ground and ladder form a right triangle.\nStep-by-Step Solution: Height=√[(10k)²−(6k)²]=8k.\nShortcut: Use the 6-8-10 triangle.\nExam Trap: Adding the ladder length and ground distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The height is the shadow times tan 30, which is one over the square root of three.\nStep-by-Step Solution: h = 12/sqrt 3 = 4 sqrt 3.\nShortcut: At 30 degrees the shadow is longer than the pole, so the coefficient is smaller than the shadow.\nExam Trap: Using the full shadow length as the coefficient omits the division by three.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q08": {
       "id": "geo-trig-m1-q08",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A vertical tower casts a 12 m shadow when the sun’s elevation is 45°. Find the tower height.",
+      "qtype": "mcq",
+      "prompt": "Two points on the same level line from a tower are 20 m apart. The nearer point sees the top at 45 degrees and the further at 30 degrees. The height of the tower is k(1 + sqrt 3). Find k.",
       "options": [
-        "14 m",
-        "10 m",
-        "12 m",
-        "24 m"
+        "20",
+        "10",
+        "20/3",
+        "40"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: tan θ=height/shadow.\nStep-by-Step Solution: At 45°, tan=1, so height=12k m.\nShortcut: At 45°, height equals shadow length.\nExam Trap: Using sine instead of tangent.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Each distance is the height divided by that angle's tangent, and the two differ by the gap.\nStep-by-Step Solution: The further distance is h sqrt 3 and the nearer is h, so h(sqrt 3 - 1) = 20. Dividing by (sqrt 3 - 1) and rationalising gives h = 20(sqrt 3 + 1)/2 = 10(1 + sqrt 3).\nShortcut: Multiply above and below by sqrt 3, then by (sqrt 3 + 1), and the pairs collapse.\nExam Trap: The gap is not the height; the two distances differ by the gap, not the height.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q09": {
       "id": "geo-trig-m1-q09",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 9 cm and 12 cm. Find the tangent of the angle opposite the 9k leg.",
-      "options": [
-        "2.75",
-        "0.75",
-        "-1.25",
-        "1.5"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: Tangent is opposite over adjacent.\nStep-by-Step Solution: tanθ=9k/12k=3/4.\nShortcut: Reduce the leg ratio.\nExam Trap: Using hypotenuse as the adjacent side.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-trig-m1-q10": {
-      "id": "geo-trig-m1-q10",
-      "section": "QA",
       "qtype": "mcq",
-      "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A pole casts a 12 m shadow when the sun’s elevation is 30°. Find the coefficient of √3 in its height (in metres).",
+      "prompt": "An observer sees the top of a tower at 30 degrees. After moving 20 m toward it, the angle is 45 degrees. Find the height of the tower.",
       "options": [
-        "4 m",
-        "6 m",
-        "2 m",
-        "8 m"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: tan30°=height/shadow.\nStep-by-Step Solution: h=12k/√3=4k√3 m.\nShortcut: Rationalize 12k/√3.\nExam Trap: Multiplying by √3 instead of dividing by it.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-trig-m1-q11": {
-      "id": "geo-trig-m1-q11",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point 60 m from a tower, the angle of elevation to its top is 30°. Find the coefficient of √3 in the tower height (in metres).",
-      "options": [
-        "20 m",
-        "22 m",
-        "18 m",
-        "40 m"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: Use tan30°=1/√3.\nStep-by-Step Solution: h/(30k)=1/√3, so h=10k√3 m.\nShortcut: Multiply the horizontal distance by tan30°.\nExam Trap: The numerical coefficient is 10k; retain √3 in the unit expression.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-trig-m1-q12": {
-      "id": "geo-trig-m1-q12",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 26 m ladder reaches a point 24 m high on a wall. Find the distance of its foot from the wall.",
-      "options": [
-        "12 m",
-        "8 m",
+        "27.3205 m",
+        "34.641 m",
         "20 m",
         "10 m"
       ],
+      "answer": 0,
+      "explanation": "Key Concept: Both positions give an equation in the height; subtract to eliminate the unknown distance.\nStep-by-Step Solution: With h the height and x the nearer distance, h = x and h = (x + 20)/sqrt 3, so x sqrt 3 = x + 20 and x = 20/(sqrt 3 - 1) = 20(sqrt 3 + 1)/2 ~ 27.32 m.\nShortcut: The nearer angle is the larger, so the nearer distance equals the height.\nExam Trap: The gap between the two positions is not the height.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "geo-trig-m1-q10": {
+      "id": "geo-trig-m1-q10",
+      "topic": "Geometry — Trigonometry & Heights",
+      "qtype": "mcq",
+      "prompt": "A lighthouse keeper 2 m tall stands at the top of a lighthouse 58 m above the water and sights a boat at an angle of depression of 30 degrees. The horizontal distance to the boat is k times the square root of 3. Find k.",
+      "options": [
+        "58",
+        "56",
+        "2",
+        "60"
+      ],
       "answer": 3,
-      "explanation": "Key Concept: Apply Pythagoras to the ladder, wall height and ground distance.\nStep-by-Step Solution: x=√[(13k)²−(12k)²]=5k.\nShortcut: Use the 5-12-13 triple.\nExam Trap: Subtracting lengths rather than squared lengths.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The angle of depression from the eye equals the angle of elevation from the boat, and the opposite side is the eye's height above the water.\nStep-by-Step Solution: The eye is 58 + 2 = 60 m above the water, so the distance is 60 sqrt 3 and k = 60.\nShortcut: Add the keeper's height to the lighthouse before using the tangent.\nExam Trap: Using the tower alone gives 58, which misses the two metres the eye adds.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "geo-trig-m1-q11": {
+      "id": "geo-trig-m1-q11",
+      "topic": "Geometry — Trigonometry & Heights",
+      "qtype": "mcq",
+      "prompt": "What is the exact value of tan 45 degrees?",
+      "options": [
+        "0",
+        "1",
+        "the square root of 3",
+        "1/2"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: The tangent of 45 degrees is one, because the two legs are equal.\nStep-by-Step Solution: tan 45 = opposite/adjacent, and at 45 degrees those sides are equal.\nShortcut: Sine and cosine are bounded by one, and the tangent is not.\nExam Trap: A value larger than one for sine or cosine is impossible.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "geo-trig-m1-q12": {
+      "id": "geo-trig-m1-q12",
+      "topic": "Geometry — Trigonometry & Heights",
+      "qtype": "mcq",
+      "prompt": "What is the exact value of sin 60 degrees?",
+      "options": [
+        "1/2",
+        "1",
+        "the square root of 3 over 2",
+        "1 over the square root of 2"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: In a 30-60-90 triangle the side opposite 60 degrees is the root of three times the shorter leg.\nStep-by-Step Solution: The sides are 1 : sqrt 3 : 2, so sin 60 is the root of three over two.\nShortcut: Sine and cosine are bounded by one, and the tangent is not.\nExam Trap: A value larger than one for sine or cosine is impossible.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q13": {
       "id": "geo-trig-m1-q13",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point on level ground, the angle of elevation to a tower is 60°. The point is 20 m from the base. Find the coefficient of √3 in the tower height (in metres).",
+      "qtype": "mcq",
+      "prompt": "What is the exact value of cos 30 degrees?",
       "options": [
-        "22 m",
-        "18 m",
-        "20 m",
-        "40 m"
+        "1 over the square root of 2",
+        "0",
+        "the square root of 3 over 2",
+        "1/2"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Use tan60°=height/horizontal distance.\nStep-by-Step Solution: h=10k·√3=10k√3 m.\nShortcut: Multiply by tan60°.\nExam Trap: Using tan30°.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The side adjacent to 30 degrees is the longer leg of the same triangle.\nStep-by-Step Solution: cos 30 = sqrt 3 over 2, about 0.866.\nShortcut: Sine and cosine are bounded by one, and the tangent is not.\nExam Trap: A value larger than one for sine or cosine is impossible.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q14": {
       "id": "geo-trig-m1-q14",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has hypotenuse 26 cm and one leg 10 cm. Find sin θ, where θ is opposite the 5k leg.",
+      "qtype": "mcq",
+      "prompt": "If sin x = 3/5 for an acute angle x, what is tan x?",
       "options": [
-        "2.3846",
-        "0.3846",
-        "-1.6154",
-        "0.7692"
+        "3/4",
+        "4/5",
+        "5/3",
+        "4/3"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Sine is opposite over hypotenuse.\nStep-by-Step Solution: sinθ=5k/13k=5/13.\nShortcut: Cancel the common scale.\nExam Trap: Using adjacent over hypotenuse.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Build a 3-4-5 triangle: the opposite side is 3, so the adjacent side is 4.\nStep-by-Step Solution: The adjacent side is sqrt(25 - 9) = 4, so tan x = 3/4.\nShortcut: Cosine is 4/5 and tangent is sine over cosine, which is 3/4.\nExam Trap: 4/3 is the cotangent, the reciprocal of the tangent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q15": {
       "id": "geo-trig-m1-q15",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two points on the same side of a tower are 20 m apart. Their elevation angles are 45° and 30°, the closer point having 45°. Find the coefficient of (√3+1) in the tower height (in metres).",
+      "qtype": "mcq",
+      "prompt": "What is the value of sin 35 degrees minus cos 55 degrees?",
       "options": [
-        "10 m",
-        "12 m",
-        "8 m",
-        "20 m"
+        "35",
+        "0",
+        "90",
+        "1"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Let the closer distance equal the tower height, then use the farther observation.\nStep-by-Step Solution: Let h be the height. Near distance=h; far distance=h+10k. h/(h+10k)=1/√3. Solving gives h=5k(√3+1); the requested coefficient is 5k.\nShortcut: Use tan45=1 and tan30=1/√3.\nExam Trap: The 10k is the difference in horizontal distances, not the far distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Sine and cosine of complementary angles are equal.\nStep-by-Step Solution: 35 and 55 add to 90, so sin 35 = cos 55 and the difference is zero.\nShortcut: Complementary angles add to 90, not 180.\nExam Trap: The question asks for the difference, so the two equal terms cancel.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q16": {
       "id": "geo-trig-m1-q16",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An observer sees the top of a tower at 30°. After moving 40 m toward it, the angle is 45°. The height is a multiple of (√3+1); find that coefficient in metres.",
+      "qtype": "mcq",
+      "prompt": "For any acute angle x, sin^2 x + cos^2 x equals",
       "options": [
-        "22 m",
-        "18 m",
-        "40 m",
-        "20 m"
+        "1",
+        "0",
+        "2",
+        "90"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Use the two tangent ratios to express the common height.\nStep-by-Step Solution: Let nearer distance be x. Then h=x and h=(x+20k)/√3, so x√3=x+20k and h=10k(√3+1). The requested coefficient is 10k.\nShortcut: Solve for the nearer distance using tan45°=1.\nExam Trap: The stated 20k is the movement distance, not the original tower distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: This is the Pythagorean identity, true for every angle.\nStep-by-Step Solution: It follows from Pythagoras applied to a triangle with hypotenuse one.\nShortcut: The identity is a constant, independent of the angle.\nExam Trap: Squaring and adding does not give twice a single value.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q17": {
       "id": "geo-trig-m1-q17",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 20 m ladder leans against a wall with its foot 12 m from the wall. How high up the wall does it reach?",
+      "qtype": "mcq",
+      "prompt": "An observer sees the top of a tower at 60 degrees. After walking 20 m directly away from it, the angle is 45 degrees. The height of the tower is k(3 + sqrt 3). Find k.",
       "options": [
-        "18 m",
-        "14 m",
-        "16 m",
-        "32 m"
+        "10",
+        "40",
+        "20",
+        "20/3"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: The wall, ground and ladder form a right triangle.\nStep-by-Step Solution: Height=√[(10k)²−(6k)²]=8k.\nShortcut: Use the 6-8-10 triangle.\nExam Trap: Adding the ladder length and ground distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: The two distances are the height over each tangent, and the further exceeds the nearer by the walk.\nStep-by-Step Solution: The nearer distance is h/sqrt 3 and the further is h, so h(1 - 1/sqrt 3) = 20. Rationalising gives h = 20(3 + sqrt 3)/2, about 47.32 m.\nShortcut: Rationalise (3 + sqrt 3) over two, which leaves the requested coefficient.\nExam Trap: The walk itself is shorter than the tower at these angles.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q18": {
       "id": "geo-trig-m1-q18",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A vertical tower casts a 24 m shadow when the sun’s elevation is 45°. Find the tower height.",
+      "qtype": "mcq",
+      "prompt": "A man walks 3 km north and then 4 km east. What is his bearing from the starting point, measured as an angle east of north?",
       "options": [
-        "26 m",
-        "24 m",
-        "22 m",
-        "48 m"
+        "about 53 degrees",
+        "about 45 degrees",
+        "about 60 degrees",
+        "about 37 degrees"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: tan θ=height/shadow.\nStep-by-Step Solution: At 45°, tan=1, so height=12k m.\nShortcut: At 45°, height equals shadow length.\nExam Trap: Using sine instead of tangent.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Bearing east of north is the angle whose tangent is east over north.\nStep-by-Step Solution: tan of the angle is 4/3, giving about 53 degrees.\nShortcut: East over north, in that order.\nExam Trap: 37 degrees is the angle measured from the east instead.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q19": {
       "id": "geo-trig-m1-q19",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 18 cm and 24 cm. Find the tangent of the angle opposite the 9k leg.",
+      "qtype": "mcq",
+      "prompt": "A right triangle has both legs 3 cm. What is the tangent of either acute angle?",
       "options": [
-        "0.75",
-        "2.75",
-        "-1.25",
-        "1.5"
+        "1",
+        "3",
+        "0.5",
+        "2"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Tangent is opposite over adjacent.\nStep-by-Step Solution: tanθ=9k/12k=3/4.\nShortcut: Reduce the leg ratio.\nExam Trap: Using hypotenuse as the adjacent side.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Equal legs make the opposite and adjacent sides equal, so the tangent is one.\nStep-by-Step Solution: tan = opposite/adjacent = 1, and both acute angles are 45 degrees.\nShortcut: Equal legs are the signature of 45-degree angles.\nExam Trap: One leg alone is a length, not a ratio.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q20": {
       "id": "geo-trig-m1-q20",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A pole casts a 24 m shadow when the sun’s elevation is 30°. Find the coefficient of √3 in its height (in metres).",
+      "qtype": "mcq",
+      "prompt": "A right triangle has hypotenuse 13 cm and one leg 5 cm. Find the sine of the angle opposite that leg, as a fraction.",
       "options": [
-        "10 m",
-        "6 m",
-        "16 m",
-        "8 m"
+        "0.625",
+        "2.6",
+        "8/13",
+        "5/13"
       ],
       "answer": 3,
-      "explanation": "Key Concept: tan30°=height/shadow.\nStep-by-Step Solution: h=12k/√3=4k√3 m.\nShortcut: Rationalize 12k/√3.\nExam Trap: Multiplying by √3 instead of dividing by it.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Sine is opposite over hypotenuse; the third side is not needed.\nStep-by-Step Solution: sin = 5/13.\nShortcut: Sine needs only two sides, and they are both given.\nExam Trap: Using the difference as the adjacent side is wrong; it must come from Pythagoras.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q21": {
       "id": "geo-trig-m1-q21",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point 90 m from a tower, the angle of elevation to its top is 30°. Find the coefficient of √3 in the tower height (in metres).",
+      "qtype": "mcq",
+      "prompt": "Two points on the same side of a tower are 10 m apart. Their angles of elevation are 60 and 30 degrees. Find the height of the tower, as a multiple of the square root of 3.",
       "options": [
-        "32 m",
-        "28 m",
-        "60 m",
-        "30 m"
+        "5",
+        "20",
+        "10/3",
+        "10"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Use tan30°=1/√3.\nStep-by-Step Solution: h/(30k)=1/√3, so h=10k√3 m.\nShortcut: Multiply the horizontal distance by tan30°.\nExam Trap: The numerical coefficient is 10k; retain √3 in the unit expression.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Write each distance as h divided by its tangent and subtract the two.\nStep-by-Step Solution: The nearer distance is h/sqrt 3 and the further is h sqrt 3, so h(sqrt 3 - 1/sqrt 3) = 10. The bracket is 2/sqrt 3, giving h = 10 sqrt 3/2 = 5 sqrt 3, about 8.66 m.\nShortcut: The 30-degree distance is three times the 60-degree distance.\nExam Trap: The gap between the observers is not the height of the tower.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q22": {
       "id": "geo-trig-m1-q22",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 39 m ladder reaches a point 36 m high on a wall. Find the distance of its foot from the wall.",
+      "qtype": "mcq",
+      "prompt": "A right triangle has legs 5 cm and 12 cm. Find the tangent of the angle opposite the 12 cm leg, as a fraction.",
       "options": [
-        "17 m",
-        "13 m",
-        "15 m",
-        "30 m"
+        "2.4",
+        "12",
+        "12/17",
+        "5/12"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Apply Pythagoras to the ladder, wall height and ground distance.\nStep-by-Step Solution: x=√[(13k)²−(12k)²]=5k.\nShortcut: Use the 5-12-13 triple.\nExam Trap: Subtracting lengths rather than squared lengths.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Tangent is opposite over adjacent, and both sides are given.\nStep-by-Step Solution: tan = 12/5.\nShortcut: The leg named in the question is the opposite side, so it goes on top.\nExam Trap: The flipped fraction is the tangent of the other acute angle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q23": {
       "id": "geo-trig-m1-q23",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point on level ground, the angle of elevation to a tower is 60°. The point is 30 m from the base. Find the coefficient of √3 in the tower height (in metres).",
+      "qtype": "mcq",
+      "prompt": "A vertical post stands on level ground. From a point 9 m away the elevation of its top is 30 degrees. Find the height, as a multiple of the square root of 3.",
       "options": [
-        "32 m",
-        "30 m",
-        "28 m",
-        "60 m"
+        "3 m",
+        "27 m",
+        "1 m",
+        "9 m"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Use tan60°=height/horizontal distance.\nStep-by-Step Solution: h=10k·√3=10k√3 m.\nShortcut: Multiply by tan60°.\nExam Trap: Using tan30°.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: The height is the distance times tan 30, which is the distance divided by the root of three.\nStep-by-Step Solution: h = 9/sqrt 3 = 3 sqrt 3, so the multiplier is 3.\nShortcut: One over the root of three is the multiplier at 30 degrees.\nExam Trap: Multiplying by the root instead makes the post three times as tall as it is.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q24": {
       "id": "geo-trig-m1-q24",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has hypotenuse 39 cm and one leg 15 cm. Find sin θ, where θ is opposite the 5k leg.",
+      "qtype": "mcq",
+      "prompt": "For an acute angle x, tan x times cot x equals",
       "options": [
-        "0.3846",
-        "2.3846",
-        "-1.6154",
-        "0.7692"
+        "sin^2 x",
+        "2",
+        "1",
+        "0"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Sine is opposite over hypotenuse.\nStep-by-Step Solution: sinθ=5k/13k=5/13.\nShortcut: Cancel the common scale.\nExam Trap: Using adjacent over hypotenuse.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Tangent and cotangent are reciprocals, so their product is one.\nStep-by-Step Solution: cot x is 1/tan x, so the product is one for every angle where both are defined.\nShortcut: Reciprocals multiply to one, whatever the angle.\nExam Trap: The product is not zero: tan x is zero only at whole multiples of 180 degrees.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q25": {
       "id": "geo-trig-m1-q25",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two points on the same side of a tower are 30 m apart. Their elevation angles are 45° and 30°, the closer point having 45°. Find the coefficient of (√3+1) in the tower height (in metres).",
+      "qtype": "mcq",
+      "prompt": "From a point 7 m from a wall, the angle of elevation to the top of the wall is 60 degrees. The height of the wall is k times the square root of 3. Find k.",
       "options": [
-        "17 m",
-        "13 m",
-        "30 m",
-        "15 m"
+        "7/3 m",
+        "14 m",
+        "21 m",
+        "7 m"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Let the closer distance equal the tower height, then use the farther observation.\nStep-by-Step Solution: Let h be the height. Near distance=h; far distance=h+10k. h/(h+10k)=1/√3. Solving gives h=5k(√3+1); the requested coefficient is 5k.\nShortcut: Use tan45=1 and tan30=1/√3.\nExam Trap: The 10k is the difference in horizontal distances, not the far distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: At 60 degrees the height is the distance times the square root of three, so the distance is the multiplier.\nStep-by-Step Solution: h = 7 sqrt 3, so k = 7.\nShortcut: The 60-degree multiplier is the root itself.\nExam Trap: The 30-degree multiplier is the reciprocal of that root.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q26": {
       "id": "geo-trig-m1-q26",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An observer sees the top of a tower at 30°. After moving 60 m toward it, the angle is 45°. The height is a multiple of (√3+1); find that coefficient in metres.",
+      "qtype": "sa",
+      "prompt": "From a point 30 m from the foot of a tower on level ground, the angle of elevation of the top is 45 degrees. Give the height of the tower, in metres.",
       "answerText": "30",
-      "explanation": "Key Concept: Use the two tangent ratios to express the common height.\nStep-by-Step Solution: Let nearer distance be x. Then h=x and h=(x+20k)/√3, so x√3=x+20k and h=10k(√3+1). The requested coefficient is 10k.\nShortcut: Solve for the nearer distance using tan45°=1.\nExam Trap: The stated 20k is the movement distance, not the original tower distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: At 45 degrees height and distance are equal.\nStep-by-Step Solution: h = 30 x tan 45 = 30 m.\nShortcut: No multiplication needed at 45 degrees.\nExam Trap: Doubling the distance would need an angle whose tangent is two.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q27": {
       "id": "geo-trig-m1-q27",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 30 m ladder leans against a wall with its foot 18 m from the wall. How high up the wall does it reach?",
-      "answerText": "24",
-      "explanation": "Key Concept: The wall, ground and ladder form a right triangle.\nStep-by-Step Solution: Height=√[(10k)²−(6k)²]=8k.\nShortcut: Use the 6-8-10 triangle.\nExam Trap: Adding the ladder length and ground distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A ladder 13 m long reaches a point 12 m high on a wall. Give the distance of its foot from the wall, in metres.",
+      "answerText": "5",
+      "explanation": "Key Concept: The ladder is the hypotenuse of the right triangle.\nStep-by-Step Solution: sqrt(13^2 - 12^2) = 5 m.\nShortcut: Recognise the triple rather than computing.\nExam Trap: Adding the given lengths exceeds the ladder itself.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q28": {
       "id": "geo-trig-m1-q28",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A vertical tower casts a 36 m shadow when the sun’s elevation is 45°. Find the tower height.",
-      "answerText": "36",
-      "explanation": "Key Concept: tan θ=height/shadow.\nStep-by-Step Solution: At 45°, tan=1, so height=12k m.\nShortcut: At 45°, height equals shadow length.\nExam Trap: Using sine instead of tangent.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A lighthouse keeper 2 m tall stands at the top of a lighthouse 58 m above the water and sights a boat at an angle of depression of 30 degrees. Give the horizontal distance to the boat, as a multiple of the square root of 3.",
+      "answerText": "60",
+      "explanation": "Key Concept: The eye is at the combined height, and the depression equals the boat's elevation.\nStep-by-Step Solution: distance = (58 + 2) x sqrt 3, so the multiplier is 60.\nShortcut: Add the keeper's height to the lighthouse before multiplying.\nExam Trap: Using the lighthouse alone omits the two metres.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q29": {
       "id": "geo-trig-m1-q29",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 27 cm and 36 cm. Find the tangent of the angle opposite the 9k leg.",
-      "answerText": "0.75",
-      "explanation": "Key Concept: Tangent is opposite over adjacent.\nStep-by-Step Solution: tanθ=9k/12k=3/4.\nShortcut: Reduce the leg ratio.\nExam Trap: Using hypotenuse as the adjacent side.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "For an acute angle x with sin x = 3/5, give cos x in the form a/b.",
+      "answerText": "4/5",
+      "explanation": "Key Concept: Use sin squared plus cos squared equals one, with a positive root.\nStep-by-Step Solution: cos^2 = 1 - 9/25 = 16/25, so cos x = 4/5.\nShortcut: The 3-4-5 triangle settles this without any algebra.\nExam Trap: Taking the negative root is wrong for an acute angle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m1-q30": {
       "id": "geo-trig-m1-q30",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A pole casts a 36 m shadow when the sun’s elevation is 30°. Find the coefficient of √3 in its height (in metres).",
-      "answerText": "12",
-      "explanation": "Key Concept: tan30°=height/shadow.\nStep-by-Step Solution: h=12k/√3=4k√3 m.\nShortcut: Rationalize 12k/√3.\nExam Trap: Multiplying by √3 instead of dividing by it.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A tower stands on level ground and its top is seen at an angle of elevation of 60 degrees from a point 10 m away. Give the horizontal distance, in metres, from which the same top is seen at 30 degrees.",
+      "answerText": "30",
+      "explanation": "Key Concept: The 30-degree distance is three times the 60-degree distance, because tan 30 is a third of tan 60.\nStep-by-Step Solution: The height is 10 sqrt 3, and at 30 degrees the distance is that height times sqrt 3: 30 m.\nShortcut: At 30 degrees the distance is the height times the root of three.\nExam Trap: Using the same distance for both angles ignores that the tangent changes.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q01": {
       "id": "geo-trig-m2-q01",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point 60 m from the foot of a tower on level ground, the angle of elevation of the top is 30°. Find the height of the tower divided by √3, in metres.",
+      "qtype": "mcq",
+      "prompt": "From a point 45 m from the foot of a tower on level ground, the angle of elevation of the top is 45 degrees. Find the height of the tower.",
       "options": [
-        "10",
-        "60",
-        "30",
-        "20"
+        "45 m",
+        "22.5 m",
+        "90 m",
+        "77.9423 m"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: tan(elevation) = height / horizontal distance.\nStep-by-Step Solution: tan 30° = 1/√3 = h/60, so h = 60/√3 = 20√3 m. Dividing by √3 leaves 20.\nShortcut: For 30° write the height as distance/√3; for 45° as the distance; for 60° as distance×√3.\nExam Trap: Taking tan 30° as 1/2, which gives 30 m.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: At 45 degrees the opposite and adjacent sides are equal.\nStep-by-Step Solution: tan 45 = 1, so the height equals the distance: 45 m.\nShortcut: The 45-degree case is the one where no multiplication is needed.\nExam Trap: Multiplying by the square root of three belongs to the 60-degree angle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q02": {
       "id": "geo-trig-m2-q02",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "For an acute angle θ with tan θ = 3/4, find sin θ + cos θ.",
+      "qtype": "mcq",
+      "prompt": "From a point 45 m from the foot of a tower on level ground, the angle of elevation of the top is 30 degrees. The height is k times the square root of 3. Find k.",
       "options": [
-        "7/5",
-        "5/7",
-        "1",
-        "12/25"
+        "22.5",
+        "135",
+        "45",
+        "15"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: tan θ = opposite/adjacent gives a 3–4–5 right triangle, from which both ratios can be read off.\nStep-by-Step Solution: With opposite 3 and adjacent 4 the hypotenuse is 5, so sin θ = 3/5 and cos θ = 4/5. Their sum is 7/5.\nShortcut: A 3–4–5 triple writes both sin and cos as over 5.\nExam Trap: Adding the numerator and denominator of tan instead of using the hypotenuse.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: tan 30 is one over the square root of three, so the height is the distance over that root.\nStep-by-Step Solution: h = 45 x tan 30 = 45/sqrt 3 = 15 sqrt 3, so k = 15.\nShortcut: Divide by three and keep the square root outside.\nExam Trap: Multiplying by the root instead gives the height at 60 degrees.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q03": {
       "id": "geo-trig-m2-q03",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An observer sees the top of a tower at 30°. After moving 60 m toward it, the angle is 45°. The height is a multiple of (√3+1); find that coefficient in metres.",
+      "qtype": "mcq",
+      "prompt": "From a point on level ground, the angle of elevation to the top of a tower is 60 degrees. The point is 20 m from the foot of the tower. Find the height of the tower.",
       "options": [
-        "32 m",
-        "30 m",
-        "28 m",
-        "60 m"
+        "34.641 m",
+        "11.547 m",
+        "20 m",
+        "40 m"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Use the two tangent ratios to express the common height.\nStep-by-Step Solution: Let nearer distance be x. Then h=x and h=(x+20k)/√3, so x√3=x+20k and h=10k(√3+1). The requested coefficient is 10k.\nShortcut: Solve for the nearer distance using tan45°=1.\nExam Trap: The stated 20k is the movement distance, not the original tower distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: tan 60 is the square root of three, so the height is the distance times that root.\nStep-by-Step Solution: h = 20 sqrt 3, which is about 34.64 m.\nShortcut: At 60 degrees the tower is taller than the distance, unlike at 30.\nExam Trap: The distance itself is the height only at 45 degrees.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q04": {
       "id": "geo-trig-m2-q04",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 30 m ladder leans against a wall with its foot 18 m from the wall. How high up the wall does it reach?",
+      "qtype": "mcq",
+      "prompt": "A ladder 17 m long reaches a point 15 m high on a wall. Find the distance of its foot from the wall.",
       "options": [
-        "24 m",
-        "26 m",
-        "22 m",
-        "48 m"
+        "32 m",
+        "8 m",
+        "2 m",
+        "15 m"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The wall, ground and ladder form a right triangle.\nStep-by-Step Solution: Height=√[(10k)²−(6k)²]=8k.\nShortcut: Use the 6-8-10 triangle.\nExam Trap: Adding the ladder length and ground distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The ladder, the wall and the ground form a right triangle with the ladder as hypotenuse.\nStep-by-Step Solution: sqrt(17^2 - 15^2) = 8 m.\nShortcut: Subtract this time; the ladder is the hypotenuse, not a leg.\nExam Trap: Adding the two known lengths exceeds the ladder's own length.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q05": {
       "id": "geo-trig-m2-q05",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced · Hardening pass",
-      "prompt": "Two points on the same level line are 40 m apart from a tower. The nearer point sees the top at 45° and the farther at 30°. Find the coefficient of (√3+1) in the tower height.",
+      "qtype": "mcq",
+      "prompt": "A ladder 15 m long leans against a wall with its foot 9 m from the wall. How high up the wall does it reach?",
       "options": [
-        "23 m",
-        "20 m",
-        "18 m",
-        "40 m"
+        "24 m",
+        "12 m",
+        "6 m",
+        "9 m"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Express both horizontal distances using the common tower height.\nStep-by-Step Solution: Near distance=h; far distance=h+20k. Since tan30°=h/(h+20k)=1/√3, h=10k(√3+1). Coefficient=10k.\nShortcut: Solve the single equation from the farther observation.\nExam Trap: The given separation is not the farther point’s distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Use Pythagoras with the ladder as the hypotenuse.\nStep-by-Step Solution: sqrt(15^2 - 9^2) = 12 m.\nShortcut: Recognise the 3-4-5 triple and skip the arithmetic.\nExam Trap: The ladder is the longest side, so subtracting is right and adding is not.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q06": {
       "id": "geo-trig-m2-q06",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 27 cm and 36 cm. Find the tangent of the angle opposite the 9k leg.",
+      "qtype": "mcq",
+      "prompt": "A vertical tower casts a shadow 20 m long when the sun's elevation is 45 degrees. Find the height of the tower.",
       "options": [
-        "2.75",
-        "-1.25",
-        "0.75",
-        "1.5"
+        "20 m",
+        "10 m",
+        "40 m",
+        "34.641 m"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Tangent is opposite over adjacent.\nStep-by-Step Solution: tanθ=9k/12k=3/4.\nShortcut: Reduce the leg ratio.\nExam Trap: Using hypotenuse as the adjacent side.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: The shadow and the tower are the two legs of a right triangle with a 45-degree elevation.\nStep-by-Step Solution: At 45 degrees the height equals the shadow: 20 m.\nShortcut: Equal shadow and height is exactly what a 45-degree sun means.\nExam Trap: Doubling the shadow would be right only for an angle whose tangent is a half.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q07": {
       "id": "geo-trig-m2-q07",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A pole casts a 36 m shadow when the sun’s elevation is 30°. Find the coefficient of √3 in its height (in metres).",
+      "qtype": "mcq",
+      "prompt": "A pole casts a shadow 24 m long when the sun's elevation is 30 degrees. The height of the pole is k times the square root of 3. Find k.",
       "options": [
-        "14 m",
-        "12 m",
-        "10 m",
-        "24 m"
+        "12",
+        "72",
+        "8",
+        "24"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: tan30°=height/shadow.\nStep-by-Step Solution: h=12k/√3=4k√3 m.\nShortcut: Rationalize 12k/√3.\nExam Trap: Multiplying by √3 instead of dividing by it.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The height is the shadow times tan 30, which is one over the square root of three.\nStep-by-Step Solution: h = 24/sqrt 3 = 8 sqrt 3.\nShortcut: At 30 degrees the shadow is longer than the pole, so the coefficient is smaller than the shadow.\nExam Trap: Using the full shadow length as the coefficient omits the division by three.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q08": {
       "id": "geo-trig-m2-q08",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A man 1.8 m tall stands 24 m from a tower. The angle of elevation of the top of the tower from his eyes is 45°. Find the height of the tower, in metres.",
+      "qtype": "mcq",
+      "prompt": "Two points on the same level line from a tower are 48 m apart. The nearer point sees the top at 45 degrees and the further at 30 degrees. The height of the tower is k(1 + sqrt 3). Find k.",
       "options": [
+        "96",
+        "48",
         "24",
-        "25.80",
-        "25.50",
-        "22.20"
+        "16"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: The triangle is measured from eye level, so the eye height must be added back at the end.\nStep-by-Step Solution: tan 45° = 1, so the part of the tower above eye level equals the distance, 24 m. Adding the observer's height gives 24 + 1.8 = 25.8 m.\nShortcut: tan 45° = 1: the height above eye level equals the ground distance exactly.\nExam Trap: Forgetting to add the observer's height and answering 24 m.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Each distance is the height divided by that angle's tangent, and the two differ by the gap.\nStep-by-Step Solution: The further distance is h sqrt 3 and the nearer is h, so h(sqrt 3 - 1) = 48. Dividing by (sqrt 3 - 1) and rationalising gives h = 48(sqrt 3 + 1)/2 = 24(1 + sqrt 3).\nShortcut: Multiply above and below by sqrt 3, then by (sqrt 3 + 1), and the pairs collapse.\nExam Trap: The gap is not the height; the two distances differ by the gap, not the height.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q09": {
       "id": "geo-trig-m2-q09",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A tower is 30 m high and carries a flagstaff on top. From a point on the ground the elevations of the top of the tower and the top of the flagstaff are 45° and 60°. Find the length of the flagstaff.",
+      "qtype": "mcq",
+      "prompt": "An observer sees the top of a tower at 30 degrees. After moving 40 m toward it, the angle is 45 degrees. Find the height of the tower.",
       "options": [
-        "30(√3 − 1) m",
-        "30√3 m",
-        "30(√3 + 1) m",
-        "30 m"
+        "54.641 m",
+        "69.282 m",
+        "40 m",
+        "20 m"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Use one triangle for the tower and a second, taller one for the tower plus flagstaff, sharing the same horizontal distance.\nStep-by-Step Solution: At 45° the horizontal distance equals the tower height, so d = 30 m. At 60° the total height is d·√3 = 30√3 m. The flagstaff is the difference: 30√3 − 30 = 30(√3 − 1) m, about 22 m.\nShortcut: Same distance, two angles: write both heights over d and subtract.\nExam Trap: Answering 30√3, which is the whole height rather than the flagstaff alone.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Both positions give an equation in the height; subtract to eliminate the unknown distance.\nStep-by-Step Solution: With h the height and x the nearer distance, h = x and h = (x + 40)/sqrt 3, so x sqrt 3 = x + 40 and x = 40/(sqrt 3 - 1) = 40(sqrt 3 + 1)/2 ~ 54.64 m.\nShortcut: The nearer angle is the larger, so the nearer distance equals the height.\nExam Trap: The gap between the two positions is not the height.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q10": {
       "id": "geo-trig-m2-q10",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Simplify sin²25° + sin²65°.",
+      "qtype": "mcq",
+      "prompt": "A lighthouse keeper 2 m tall stands at the top of a lighthouse 78 m above the water and sights a boat at an angle of depression of 30 degrees. The horizontal distance to the boat is k times the square root of 3. Find k.",
       "options": [
+        "76",
+        "80",
         "2",
+        "78"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: The angle of depression from the eye equals the angle of elevation from the boat, and the opposite side is the eye's height above the water.\nStep-by-Step Solution: The eye is 78 + 2 = 80 m above the water, so the distance is 80 sqrt 3 and k = 80.\nShortcut: Add the keeper's height to the lighthouse before using the tangent.\nExam Trap: Using the tower alone gives 78, which misses the two metres the eye adds.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "geo-trig-m2-q11": {
+      "id": "geo-trig-m2-q11",
+      "topic": "Geometry — Trigonometry & Heights",
+      "qtype": "mcq",
+      "prompt": "What is the exact value of tan 30 degrees?",
+      "options": [
+        "1",
+        "1 over the square root of 3",
+        "the square root of 3",
+        "1/2"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: The tangent of 30 degrees is the reciprocal of the tangent of 60.\nStep-by-Step Solution: tan 30 = 1/sqrt 3, since the opposite side is the shorter leg.\nShortcut: Sine and cosine are bounded by one, and the tangent is not.\nExam Trap: A value larger than one for sine or cosine is impossible.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "geo-trig-m2-q12": {
+      "id": "geo-trig-m2-q12",
+      "topic": "Geometry — Trigonometry & Heights",
+      "qtype": "mcq",
+      "prompt": "What is the exact value of sin 45 degrees?",
+      "options": [
+        "1 over the square root of 2",
+        "1/2",
+        "the square root of 3 over 2",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: A 45-45-90 triangle has two equal legs, so sine and cosine coincide.\nStep-by-Step Solution: Both are 1/sqrt 2, about 0.707.\nShortcut: Sine and cosine are bounded by one, and the tangent is not.\nExam Trap: A value larger than one for sine or cosine is impossible.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "geo-trig-m2-q13": {
+      "id": "geo-trig-m2-q13",
+      "topic": "Geometry — Trigonometry & Heights",
+      "qtype": "mcq",
+      "prompt": "What is the exact value of cos 0 degrees?",
+      "options": [
+        "the square root of 3 over 2",
         "0",
         "1",
         "1/2"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Angles that add to 90° are complementary, and sin θ = cos(90° − θ).\nStep-by-Step Solution: Since 65° = 90° − 25°, sin 65° = cos 25°. The expression becomes sin²25° + cos²25°, which is 1 by the Pythagorean identity.\nShortcut: Whenever two angles in a sum add to 90°, convert one of them.\nExam Trap: Trying to evaluate sin 25° numerically and losing precision, or assuming the squares cancel.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-trig-m2-q11": {
-      "id": "geo-trig-m2-q11",
+      "explanation": "Key Concept: At zero degrees the adjacent side has collapsed onto the hypotenuse.\nStep-by-Step Solution: cos 0 = 1, the largest value the cosine takes.\nShortcut: Sine and cosine are bounded by one, and the tangent is not.\nExam Trap: A value larger than one for sine or cosine is impossible.",
       "section": "QA",
-      "qtype": "mcq",
-      "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has hypotenuse 52 cm and one leg 20 cm. Find sin θ, where θ is opposite the 5k leg.",
-      "options": [
-        "2.3846",
-        "-1.6154",
-        "0.3846",
-        "0.7692"
-      ],
-      "answer": 2,
-      "explanation": "Key Concept: Sine is opposite over hypotenuse.\nStep-by-Step Solution: sinθ=5k/13k=5/13.\nShortcut: Cancel the common scale.\nExam Trap: Using adjacent over hypotenuse.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-trig-m2-q12": {
-      "id": "geo-trig-m2-q12",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two points on the same side of a tower are 40 m apart. Their elevation angles are 45° and 30°, the closer point having 45°. Find the coefficient of (√3+1) in the tower height (in metres).",
-      "options": [
-        "22 m",
-        "20 m",
-        "18 m",
-        "40 m"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: Let the closer distance equal the tower height, then use the farther observation.\nStep-by-Step Solution: Let h be the height. Near distance=h; far distance=h+10k. h/(h+10k)=1/√3. Solving gives h=5k(√3+1); the requested coefficient is 5k.\nShortcut: Use tan45=1 and tan30=1/√3.\nExam Trap: The 10k is the difference in horizontal distances, not the far distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-trig-m2-q13": {
-      "id": "geo-trig-m2-q13",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An observer sees the top of a tower at 30°. After moving 80 m toward it, the angle is 45°. The height is a multiple of (√3+1); find that coefficient in metres.",
-      "options": [
-        "40 m",
-        "42 m",
-        "38 m",
-        "80 m"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: Use the two tangent ratios to express the common height.\nStep-by-Step Solution: Let nearer distance be x. Then h=x and h=(x+20k)/√3, so x√3=x+20k and h=10k(√3+1). The requested coefficient is 10k.\nShortcut: Solve for the nearer distance using tan45°=1.\nExam Trap: The stated 20k is the movement distance, not the original tower distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q14": {
       "id": "geo-trig-m2-q14",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 40 m ladder leans against a wall with its foot 24 m from the wall. How high up the wall does it reach?",
+      "qtype": "mcq",
+      "prompt": "If cos x = 5/13 for an acute angle x, what is tan x?",
       "options": [
-        "34 m",
-        "30 m",
-        "64 m",
-        "32 m"
+        "5/12",
+        "12/5",
+        "13/5",
+        "12/13"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: The wall, ground and ladder form a right triangle.\nStep-by-Step Solution: Height=√[(10k)²−(6k)²]=8k.\nShortcut: Use the 6-8-10 triangle.\nExam Trap: Adding the ladder length and ground distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Build a 5-12-13 triangle: the adjacent side is 5, so the opposite side is 12.\nStep-by-Step Solution: The opposite side is sqrt(169 - 25) = 12, so tan x = 12/5.\nShortcut: Tan is opposite over adjacent, and here the opposite side is the longer one.\nExam Trap: 5/12 is the cotangent, with the ratio upside down.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q15": {
       "id": "geo-trig-m2-q15",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A vertical tower casts a 48 m shadow when the sun’s elevation is 45°. Find the tower height.",
+      "qtype": "mcq",
+      "prompt": "What is the value of sin 25 degrees minus cos 65 degrees?",
       "options": [
-        "50 m",
-        "46 m",
-        "48 m",
-        "96 m"
+        "90",
+        "25",
+        "0",
+        "1"
       ],
       "answer": 2,
-      "explanation": "Key Concept: tan θ=height/shadow.\nStep-by-Step Solution: At 45°, tan=1, so height=12k m.\nShortcut: At 45°, height equals shadow length.\nExam Trap: Using sine instead of tangent.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Sine and cosine of complementary angles are equal.\nStep-by-Step Solution: 25 and 65 add to 90, so sin 25 = cos 65 and the difference is zero.\nShortcut: Complementary angles add to 90, not 180.\nExam Trap: The question asks for the difference, so the two equal terms cancel.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q16": {
       "id": "geo-trig-m2-q16",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 36 cm and 48 cm. Find the tangent of the angle opposite the 9k leg.",
+      "qtype": "mcq",
+      "prompt": "For any acute angle x, 1 - cos^2 x equals",
       "options": [
-        "2.75",
-        "0.75",
-        "-1.25",
-        "1.5"
+        "1",
+        "sin^2 x",
+        "cos^2 x",
+        "sin x"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Tangent is opposite over adjacent.\nStep-by-Step Solution: tanθ=9k/12k=3/4.\nShortcut: Reduce the leg ratio.\nExam Trap: Using hypotenuse as the adjacent side.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Rearranged, sin squared plus cos squared equals one.\nStep-by-Step Solution: 1 - cos^2 x is the same statement solved for sin^2 x.\nShortcut: The complement of cosine squared is sine squared, not sine.\nExam Trap: Subtracting a square leaves a square, never a first power.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q17": {
       "id": "geo-trig-m2-q17",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A pole casts a 48 m shadow when the sun’s elevation is 30°. Find the coefficient of √3 in its height (in metres).",
+      "qtype": "mcq",
+      "prompt": "An observer sees the top of a tower at 60 degrees. After walking 30 m directly away from it, the angle is 45 degrees. The height of the tower is k(3 + sqrt 3). Find k.",
       "options": [
-        "16 m",
-        "18 m",
-        "14 m",
-        "32 m"
+        "30",
+        "10",
+        "60",
+        "15"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: tan30°=height/shadow.\nStep-by-Step Solution: h=12k/√3=4k√3 m.\nShortcut: Rationalize 12k/√3.\nExam Trap: Multiplying by √3 instead of dividing by it.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The two distances are the height over each tangent, and the further exceeds the nearer by the walk.\nStep-by-Step Solution: The nearer distance is h/sqrt 3 and the further is h, so h(1 - 1/sqrt 3) = 30. Rationalising gives h = 30(3 + sqrt 3)/2, about 70.98 m.\nShortcut: Rationalise (3 + sqrt 3) over two, which leaves the requested coefficient.\nExam Trap: The walk itself is shorter than the tower at these angles.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q18": {
       "id": "geo-trig-m2-q18",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point 120 m from a tower, the angle of elevation to its top is 30°. Find the coefficient of √3 in the tower height (in metres).",
+      "qtype": "mcq",
+      "prompt": "A man walks 4 km north and then 3 km east. What is his bearing from the starting point, measured as an angle east of north?",
       "options": [
-        "42 m",
-        "38 m",
-        "80 m",
-        "40 m"
+        "about 45 degrees",
+        "about 60 degrees",
+        "about 37 degrees",
+        "about 53 degrees"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Use tan30°=1/√3.\nStep-by-Step Solution: h/(30k)=1/√3, so h=10k√3 m.\nShortcut: Multiply the horizontal distance by tan30°.\nExam Trap: The numerical coefficient is 10k; retain √3 in the unit expression.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Bearing east of north is the angle whose tangent is east over north.\nStep-by-Step Solution: tan of the angle is 3/4, giving about 37 degrees.\nShortcut: East over north, in that order.\nExam Trap: 53 degrees is the angle measured from the east instead.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q19": {
       "id": "geo-trig-m2-q19",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 52 m ladder reaches a point 48 m high on a wall. Find the distance of its foot from the wall.",
+      "qtype": "mcq",
+      "prompt": "A right triangle has a hypotenuse twice one of its legs. What is the angle between them?",
       "options": [
-        "22 m",
-        "18 m",
-        "20 m",
-        "40 m"
+        "90 degrees",
+        "45 degrees",
+        "30 degrees",
+        "60 degrees"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Apply Pythagoras to the ladder, wall height and ground distance.\nStep-by-Step Solution: x=√[(13k)²−(12k)²]=5k.\nShortcut: Use the 5-12-13 triple.\nExam Trap: Subtracting lengths rather than squared lengths.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The cosine of the angle is the adjacent leg over the hypotenuse, which here is one half.\nStep-by-Step Solution: cos = 1/2, so the angle is 60 degrees.\nShortcut: Cosine of one half is 60, not 30 - the 30-degree angle is opposite the short leg.\nExam Trap: 45 degrees would need the two legs to be equal, which is a different triangle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q20": {
       "id": "geo-trig-m2-q20",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point on level ground, the angle of elevation to a tower is 60°. The point is 40 m from the base. Find the coefficient of √3 in the tower height (in metres).",
+      "qtype": "mcq",
+      "prompt": "A right triangle has hypotenuse 25 cm and one leg 7 cm. Find the sine of the angle opposite that leg, as a fraction.",
       "options": [
-        "42 m",
-        "40 m",
-        "38 m",
-        "80 m"
+        "25/7",
+        "0.72",
+        "0.28",
+        "7/18"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Use tan60°=height/horizontal distance.\nStep-by-Step Solution: h=10k·√3=10k√3 m.\nShortcut: Multiply by tan60°.\nExam Trap: Using tan30°.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Sine is opposite over hypotenuse; the third side is not needed.\nStep-by-Step Solution: sin = 7/25.\nShortcut: Sine needs only two sides, and they are both given.\nExam Trap: Using the difference as the adjacent side is wrong; it must come from Pythagoras.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q21": {
       "id": "geo-trig-m2-q21",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has hypotenuse 65 cm and one leg 25 cm. Find sin θ, where θ is opposite the 5k leg.",
+      "qtype": "mcq",
+      "prompt": "Two points on the same side of a tower are 20 m apart. Their angles of elevation are 60 and 30 degrees. Find the height of the tower, as a multiple of the square root of 3.",
       "options": [
-        "2.3846",
-        "0.3846",
-        "-1.6154",
-        "0.7692"
+        "10",
+        "40",
+        "20/3",
+        "20"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Sine is opposite over hypotenuse.\nStep-by-Step Solution: sinθ=5k/13k=5/13.\nShortcut: Cancel the common scale.\nExam Trap: Using adjacent over hypotenuse.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Write each distance as h divided by its tangent and subtract the two.\nStep-by-Step Solution: The nearer distance is h/sqrt 3 and the further is h sqrt 3, so h(sqrt 3 - 1/sqrt 3) = 20. The bracket is 2/sqrt 3, giving h = 20 sqrt 3/2 = 10 sqrt 3, about 17.32 m.\nShortcut: The 30-degree distance is three times the 60-degree distance.\nExam Trap: The gap between the observers is not the height of the tower.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q22": {
       "id": "geo-trig-m2-q22",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two points on the same side of a tower are 50 m apart. Their elevation angles are 45° and 30°, the closer point having 45°. Find the coefficient of (√3+1) in the tower height (in metres).",
+      "qtype": "mcq",
+      "prompt": "A right triangle has legs 9 cm and 40 cm. Find the tangent of the angle opposite the 40 cm leg, as a fraction.",
       "options": [
-        "25 m",
-        "27 m",
-        "23 m",
-        "50 m"
+        "40/49",
+        "0.225",
+        "40/9",
+        "40"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Let the closer distance equal the tower height, then use the farther observation.\nStep-by-Step Solution: Let h be the height. Near distance=h; far distance=h+10k. h/(h+10k)=1/√3. Solving gives h=5k(√3+1); the requested coefficient is 5k.\nShortcut: Use tan45=1 and tan30=1/√3.\nExam Trap: The 10k is the difference in horizontal distances, not the far distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Tangent is opposite over adjacent, and both sides are given.\nStep-by-Step Solution: tan = 40/9.\nShortcut: The leg named in the question is the opposite side, so it goes on top.\nExam Trap: The flipped fraction is the tangent of the other acute angle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q23": {
       "id": "geo-trig-m2-q23",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An observer sees the top of a tower at 30°. After moving 100 m toward it, the angle is 45°. The height is a multiple of (√3+1); find that coefficient in metres.",
+      "qtype": "mcq",
+      "prompt": "A vertical post stands on level ground. From a point 27 m away the elevation of its top is 30 degrees. Find the height, as a multiple of the square root of 3.",
       "options": [
-        "52 m",
-        "48 m",
-        "100 m",
-        "50 m"
+        "81 m",
+        "3 m",
+        "9 m",
+        "27 m"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Use the two tangent ratios to express the common height.\nStep-by-Step Solution: Let nearer distance be x. Then h=x and h=(x+20k)/√3, so x√3=x+20k and h=10k(√3+1). The requested coefficient is 10k.\nShortcut: Solve for the nearer distance using tan45°=1.\nExam Trap: The stated 20k is the movement distance, not the original tower distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The height is the distance times tan 30, which is the distance divided by the root of three.\nStep-by-Step Solution: h = 27/sqrt 3 = 9 sqrt 3, so the multiplier is 9.\nShortcut: One over the root of three is the multiplier at 30 degrees.\nExam Trap: Multiplying by the root instead makes the post three times as tall as it is.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q24": {
       "id": "geo-trig-m2-q24",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 50 m ladder leans against a wall with its foot 30 m from the wall. How high up the wall does it reach?",
+      "qtype": "mcq",
+      "prompt": "For an acute angle x, sin x divided by cos x equals",
       "options": [
-        "42 m",
-        "38 m",
-        "40 m",
-        "80 m"
+        "cos x",
+        "tan x",
+        "cot x",
+        "1"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: The wall, ground and ladder form a right triangle.\nStep-by-Step Solution: Height=√[(10k)²−(6k)²]=8k.\nShortcut: Use the 6-8-10 triangle.\nExam Trap: Adding the ladder length and ground distance.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: That quotient is the definition of the tangent.\nStep-by-Step Solution: Sine is opposite over hypotenuse and cosine is adjacent over hypotenuse, so the quotient is opposite over adjacent.\nShortcut: The hypotenuse cancels, leaving tangent.\nExam Trap: The reciprocal of that quotient is the cotangent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q25": {
       "id": "geo-trig-m2-q25",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A vertical tower casts a 60 m shadow when the sun’s elevation is 45°. Find the tower height.",
+      "qtype": "mcq",
+      "prompt": "From a point 21 m from a wall, the angle of elevation to the top of the wall is 60 degrees. The height of the wall is k times the square root of 3. Find k.",
       "options": [
-        "62 m",
-        "60 m",
-        "58 m",
-        "120 m"
+        "21 m",
+        "7 m",
+        "63 m",
+        "42 m"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: tan θ=height/shadow.\nStep-by-Step Solution: At 45°, tan=1, so height=12k m.\nShortcut: At 45°, height equals shadow length.\nExam Trap: Using sine instead of tangent.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: At 60 degrees the height is the distance times the square root of three, so the distance is the multiplier.\nStep-by-Step Solution: h = 21 sqrt 3, so k = 21.\nShortcut: The 60-degree multiplier is the root itself.\nExam Trap: The 30-degree multiplier is the reciprocal of that root.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q26": {
       "id": "geo-trig-m2-q26",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 45 cm and 60 cm. Find the tangent of the angle opposite the 9k leg.",
-      "answerText": "0.75",
-      "explanation": "Key Concept: Tangent is opposite over adjacent.\nStep-by-Step Solution: tanθ=9k/12k=3/4.\nShortcut: Reduce the leg ratio.\nExam Trap: Using hypotenuse as the adjacent side.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "From a point 45 m from the foot of a tower on level ground, the angle of elevation of the top is 45 degrees. Give the height of the tower, in metres.",
+      "answerText": "45",
+      "explanation": "Key Concept: At 45 degrees height and distance are equal.\nStep-by-Step Solution: h = 45 x tan 45 = 45 m.\nShortcut: No multiplication needed at 45 degrees.\nExam Trap: Doubling the distance would need an angle whose tangent is two.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q27": {
       "id": "geo-trig-m2-q27",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A pole casts a 60 m shadow when the sun’s elevation is 30°. Find the coefficient of √3 in its height (in metres).",
-      "answerText": "20",
-      "explanation": "Key Concept: tan30°=height/shadow.\nStep-by-Step Solution: h=12k/√3=4k√3 m.\nShortcut: Rationalize 12k/√3.\nExam Trap: Multiplying by √3 instead of dividing by it.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A ladder 17 m long reaches a point 15 m high on a wall. Give the distance of its foot from the wall, in metres.",
+      "answerText": "8",
+      "explanation": "Key Concept: The ladder is the hypotenuse of the right triangle.\nStep-by-Step Solution: sqrt(17^2 - 15^2) = 8 m.\nShortcut: Recognise the triple rather than computing.\nExam Trap: Adding the given lengths exceeds the ladder itself.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q28": {
       "id": "geo-trig-m2-q28",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point 150 m from a tower, the angle of elevation to its top is 30°. Find the coefficient of √3 in the tower height (in metres).",
-      "answerText": "50",
-      "explanation": "Key Concept: Use tan30°=1/√3.\nStep-by-Step Solution: h/(30k)=1/√3, so h=10k√3 m.\nShortcut: Multiply the horizontal distance by tan30°.\nExam Trap: The numerical coefficient is 10k; retain √3 in the unit expression.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A lighthouse keeper 2 m tall stands at the top of a lighthouse 78 m above the water and sights a boat at an angle of depression of 30 degrees. Give the horizontal distance to the boat, as a multiple of the square root of 3.",
+      "answerText": "80",
+      "explanation": "Key Concept: The eye is at the combined height, and the depression equals the boat's elevation.\nStep-by-Step Solution: distance = (78 + 2) x sqrt 3, so the multiplier is 80.\nShortcut: Add the keeper's height to the lighthouse before multiplying.\nExam Trap: Using the lighthouse alone omits the two metres.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q29": {
       "id": "geo-trig-m2-q29",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 65 m ladder reaches a point 60 m high on a wall. Find the distance of its foot from the wall.",
-      "answerText": "25",
-      "explanation": "Key Concept: Apply Pythagoras to the ladder, wall height and ground distance.\nStep-by-Step Solution: x=√[(13k)²−(12k)²]=5k.\nShortcut: Use the 5-12-13 triple.\nExam Trap: Subtracting lengths rather than squared lengths.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "For an acute angle x with cos x = 5/13, give sin x in the form a/b.",
+      "answerText": "12/13",
+      "explanation": "Key Concept: Use sin squared plus cos squared equals one, with a positive root.\nStep-by-Step Solution: sin^2 = 1 - 25/169 = 144/169, so sin x = 12/13.\nShortcut: The 5-12-13 triangle settles this without any algebra.\nExam Trap: Taking the negative root is wrong for an acute angle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-trig-m2-q30": {
       "id": "geo-trig-m2-q30",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Trigonometry & Heights",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From a point on level ground, the angle of elevation to a tower is 60°. The point is 50 m from the base. Find the coefficient of √3 in the tower height (in metres).",
-      "answerText": "50",
-      "explanation": "Key Concept: Use tan60°=height/horizontal distance.\nStep-by-Step Solution: h=10k·√3=10k√3 m.\nShortcut: Multiply by tan60°.\nExam Trap: Using tan30°.",
-      "tags": [
-        "Geometry",
-        "Geometry — Trigonometry & Heights",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A tower stands on level ground and its top is seen at an angle of elevation of 60 degrees from a point 20 m away. Give the horizontal distance, in metres, from which the same top is seen at 30 degrees.",
+      "answerText": "60",
+      "explanation": "Key Concept: The 30-degree distance is three times the 60-degree distance, because tan 30 is a third of tan 60.\nStep-by-Step Solution: The height is 20 sqrt 3, and at 30 degrees the distance is that height times sqrt 3: 60 m.\nShortcut: At 30 degrees the distance is the height times the root of three.\nExam Trap: Using the same distance for both angles ignores that the tangent changes.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-master1-q01": {
       "id": "geo-master1-q01",
@@ -88769,31 +88469,31 @@ window.ORBIT_MOCK_DATA = {
                     "geo-trig-m1-q03",
                     "geo-trig-m1-q04",
                     "geo-trig-m1-q05",
+                    "geo-trig-m1-q26",
                     "geo-trig-m1-q06",
                     "geo-trig-m1-q07",
                     "geo-trig-m1-q08",
                     "geo-trig-m1-q09",
+                    "geo-trig-m1-q27",
                     "geo-trig-m1-q10",
                     "geo-trig-m1-q11",
                     "geo-trig-m1-q12",
                     "geo-trig-m1-q13",
+                    "geo-trig-m1-q28",
                     "geo-trig-m1-q14",
                     "geo-trig-m1-q15",
                     "geo-trig-m1-q16",
                     "geo-trig-m1-q17",
+                    "geo-trig-m1-q29",
                     "geo-trig-m1-q18",
                     "geo-trig-m1-q19",
                     "geo-trig-m1-q20",
                     "geo-trig-m1-q21",
+                    "geo-trig-m1-q30",
                     "geo-trig-m1-q22",
                     "geo-trig-m1-q23",
                     "geo-trig-m1-q24",
-                    "geo-trig-m1-q25",
-                    "geo-trig-m1-q26",
-                    "geo-trig-m1-q27",
-                    "geo-trig-m1-q28",
-                    "geo-trig-m1-q29",
-                    "geo-trig-m1-q30"
+                    "geo-trig-m1-q25"
                   ]
                 }
               ],
@@ -88828,31 +88528,31 @@ window.ORBIT_MOCK_DATA = {
                     "geo-trig-m2-q03",
                     "geo-trig-m2-q04",
                     "geo-trig-m2-q05",
+                    "geo-trig-m2-q26",
                     "geo-trig-m2-q06",
                     "geo-trig-m2-q07",
                     "geo-trig-m2-q08",
                     "geo-trig-m2-q09",
+                    "geo-trig-m2-q27",
                     "geo-trig-m2-q10",
                     "geo-trig-m2-q11",
                     "geo-trig-m2-q12",
                     "geo-trig-m2-q13",
+                    "geo-trig-m2-q28",
                     "geo-trig-m2-q14",
                     "geo-trig-m2-q15",
                     "geo-trig-m2-q16",
                     "geo-trig-m2-q17",
+                    "geo-trig-m2-q29",
                     "geo-trig-m2-q18",
                     "geo-trig-m2-q19",
                     "geo-trig-m2-q20",
                     "geo-trig-m2-q21",
+                    "geo-trig-m2-q30",
                     "geo-trig-m2-q22",
                     "geo-trig-m2-q23",
                     "geo-trig-m2-q24",
-                    "geo-trig-m2-q25",
-                    "geo-trig-m2-q26",
-                    "geo-trig-m2-q27",
-                    "geo-trig-m2-q28",
-                    "geo-trig-m2-q29",
-                    "geo-trig-m2-q30"
+                    "geo-trig-m2-q25"
                   ]
                 }
               ],

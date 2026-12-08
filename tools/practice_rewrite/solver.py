@@ -3168,6 +3168,258 @@ def _(m):
     s = int(m.group(1))
     return 6 * s * s
 
+# ---- geometry: trigonometry and heights ------------------------------------ #
+_SQ3 = 3 ** 0.5
+
+
+@rule(r"From a point (\d+) m from the foot of a tower on level ground, the angle of elevation of the top is "
+      r"45 degrees\. (?:Find|Give) the height of the tower(?:, in (?:metres|m))?\.")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"From a point (\d+) m from the foot of a tower on level ground, the angle of elevation of the top is "
+      r"30 degrees\. The height is k times the square root of 3\. Find k\.")
+def _(m):
+    return Fraction(int(m.group(1)), 3)
+
+
+@rule(r"From a point (\d+) m from the foot of a tower on level ground, the angle of elevation of the top is "
+      r"30 degrees\. Find the height of the tower\.")
+def _(m):
+    return int(m.group(1)) * _SQ3 / 3
+
+
+@rule(r"From a point on level ground, the angle of elevation to the top of a tower is 60 degrees\. The point "
+      r"is (\d+) m from the foot of the tower\. Find the height of the tower\.")
+def _(m):
+    return int(m.group(1)) * _SQ3
+
+
+@rule(r"A ladder (\d+) m long reaches a point (\d+) m high on a wall\. (?:Find|Give) the distance of its "
+      r"foot from the wall(?:, in (?:metres|m))?\.")
+def _(m):
+    lad, top = map(int, m.groups())
+    v = lad * lad - top * top
+    if v < 0:
+        return None
+    r = v ** 0.5
+    return int(r) if abs(r - round(r)) < 1e-9 else round(r, 4)
+
+
+@rule(r"A ladder (\d+) m long leans against a wall with its foot (\d+) m from the wall\. How high up the "
+      r"wall does it reach\?")
+def _(m):
+    lad, foot = map(int, m.groups())
+    v = lad * lad - foot * foot
+    if v < 0:
+        return None
+    r = v ** 0.5
+    return int(r) if abs(r - round(r)) < 1e-9 else round(r, 4)
+
+
+@rule(r"A vertical tower casts a shadow (\d+) m long when the sun's elevation is 45 degrees\. Find the height "
+      r"of the tower\.")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"A pole casts a shadow (\d+) m long when the sun's elevation is 30 degrees\. The height of the pole is "
+      r"k times the square root of 3\. Find k\.")
+def _(m):
+    return Fraction(int(m.group(1)), 3)
+
+
+@rule(r"Two points on the same level line from a tower are (\d+) m apart\. The nearer point sees the top at "
+      r"45 degrees and the further at 30 degrees\. The height of the tower is k\(1 \+ sqrt 3\)\. Find k\.")
+def _(m):
+    return Fraction(int(m.group(1)), 2)
+
+
+@rule(r"An observer sees the top of a tower at 30 degrees\. After moving (\d+) m toward it, the angle is 45 "
+      r"degrees\. Find the height of the tower\.")
+def _(m):
+    g = int(m.group(1))
+    return round(g * (_SQ3 + 1) / 2, 4)
+
+
+@rule(r"An observer sees the top of a tower at 60 degrees\. After walking (\d+) m directly away from it, the "
+      r"angle is 45 degrees\. The height of the tower is k\(3 \+ sqrt 3\)\. Find k\.")
+def _(m):
+    return Fraction(int(m.group(1)), 2)
+
+
+@rule(r"A lighthouse keeper 2 m tall stands at the top of a lighthouse (\d+) m above the water and sights a "
+      r"boat at an angle of depression of 30 degrees\. (?:The horizontal distance to the boat is k times the "
+      r"square root of 3\. Find k|Give the horizontal distance to the boat, as a multiple of the square root "
+      r"of 3)\.?")
+def _(m):
+    return int(m.group(1)) + 2
+
+
+@rule(r"Two points on the same side of a tower are (\d+) m apart\. Their angles of elevation are 60 and 30 "
+      r"degrees\. Find the height of the tower, as a multiple of the square root of 3\.")
+def _(m):
+    return Fraction(int(m.group(1)), 2)
+
+
+@rule(r"A tower stands on level ground and its top is seen at an angle of elevation of 60 degrees from a "
+      r"point (\d+) m away\. Give the horizontal distance, in metres, from which the same top is seen at 30 "
+      r"degrees\.")
+def _(m):
+    return 3 * int(m.group(1))
+
+
+@rule(r"From a point (\d+) m from a wall, the angle of elevation to the top of the wall is 60 degrees\. The "
+      r"height of the wall is k times the square root of 3\. Find k\.")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"A vertical post stands on level ground\. From a point (\d+) m away the elevation of its top is 30 "
+      r"degrees\. Find the height, as a multiple of the square root of 3\.")
+def _(m):
+    return Fraction(int(m.group(1)), 3)
+
+
+@rule(r"A tower is known to be ([\d.]+) m tall\. From how far away is the angle of elevation of its top 30 "
+      r"degrees\? Give the distance as a multiple of the square root of 3\.")
+def _(m):
+    h = float(m.group(1))
+    return round(h * _SQ3, 4)
+
+
+# ---- exact values ---------------------------------------------------------- #
+@rule(r"What is the exact value of tan 45 degrees\?")
+def _(m):
+    return 1
+
+
+@rule(r"What is the exact value of tan 30 degrees\?")
+def _(m):
+    return "1 over the square root of 3"
+
+
+@rule(r"What is the exact value of sin 60 degrees\?")
+def _(m):
+    return "the square root of 3 over 2"
+
+
+@rule(r"What is the exact value of sin 45 degrees\?")
+def _(m):
+    return "1 over the square root of 2"
+
+
+@rule(r"What is the exact value of cos 30 degrees\?")
+def _(m):
+    return "the square root of 3 over 2"
+
+
+@rule(r"What is the exact value of cos 0 degrees\?")
+def _(m):
+    return 1
+
+
+@rule(r"What is the value of sin (\d+) degrees minus cos (\d+) degrees\?")
+def _(m):
+    a, b_ = map(int, m.groups())
+    if a + b_ != 90:
+        return None
+    return 0
+
+
+@rule(r"If sin x = 3/5 for an acute angle x, what is tan x\?")
+def _(m):
+    return Fraction(3, 4)
+
+
+@rule(r"If cos x = 5/13 for an acute angle x, what is tan x\?")
+def _(m):
+    return Fraction(12, 5)
+
+
+@rule(r"A man walks (\d+) km north and then (\d+) km east\. What is his bearing from the starting point, "
+      r"measured as an angle east of north\?")
+def _(m):
+    import math
+    nb, eb = map(int, m.groups())
+    return "about %d degrees" % round(math.degrees(math.atan(eb / nb)))
+
+
+@rule(r"A right triangle has both legs (\d+) cm\. What is the tangent of either acute angle\?")
+def _(m):
+    return 1
+
+
+@rule(r"A right triangle has a hypotenuse twice one of its legs\. What is the angle between them\?")
+def _(m):
+    return "60 degrees"
+
+
+@rule(r"A right triangle has one leg (\d+) cm and hypotenuse (\d+) cm\. Find the cosine of the angle "
+      r"between them, as a fraction\.")
+def _(m):
+    leg, hyp = map(int, m.groups())
+    return Fraction(leg, hyp)
+
+
+@rule(r"A right triangle has hypotenuse (\d+) cm and one leg (\d+) cm\. Find the sine of the angle opposite "
+      r"that leg, as a fraction\.")
+def _(m):
+    hyp, leg = map(int, m.groups())
+    return Fraction(leg, hyp)
+
+
+@rule(r"A right triangle has legs (\d+) cm and (\d+) cm\. Find the tangent of the angle opposite the (\d+) "
+      r"cm leg, as a fraction\.")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    if c not in (a, b_):
+        return None
+    return Fraction(c, b_ if c == a else a)
+
+
+@rule(r"For any acute angle x, sin\^2 x \+ cos\^2 x equals")
+def _(m):
+    return 1
+
+
+@rule(r"For any acute angle x, 1 - cos\^2 x equals")
+def _(m):
+    return "sin^2 x"
+
+
+@rule(r"For an acute angle x, tan x times cot x equals")
+def _(m):
+    return 1
+
+
+@rule(r"For an acute angle x, sin x divided by cos x equals")
+def _(m):
+    return "tan x"
+
+
+@rule(r"Given that sin (\d+) degrees equals (.*), find cos \1 degrees\.")
+def _(m):
+    a = int(m.group(1))
+    if a == 30:
+        return "the square root of 3 over 2"
+    if a == 60:
+        return "1/2"
+    if a == 45:
+        return "1 over the square root of 2"
+    return None
+
+
+@rule(r"For an acute angle x with sin x = 3/5, give cos x in the form a/b\.")
+def _(m):
+    return "4/5"
+
+
+@rule(r"For an acute angle x with cos x = 5/13, give sin x in the form a/b\.")
+def _(m):
+    return "12/13"
+
 
 def normalise(prompt: str) -> str:
     """Spell out small numbers written as words, so one rule covers both styles."""
@@ -3215,7 +3467,10 @@ def matches(printed: str, true_value) -> bool:
     if true_value is None:
         return False
     if isinstance(true_value, str):
-        return printed.strip().lower() == true_value.lower()
+        # Both sides go through the same stripper: an option printed as
+        # "about 53 degrees" and a derived "about 53 degrees" must compare
+        # equal even though the unit pattern only binds to the printed text.
+        return printed.strip().lower() == strip_unit(true_value).lower()
     try:
         return abs(Fraction(printed) - Fraction(true_value)) < Fraction(1, 1000)
     except (ValueError, ZeroDivisionError):
