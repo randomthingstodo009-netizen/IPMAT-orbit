@@ -1179,31 +1179,53 @@ JUMBLES = [
 # --------------------------------------------------------------------------- #
 
 def _set_for(paper: int):
-    """Which written verbal set a paper uses.
+    """Which written verbal set a paper uses, plus the 2026 block split.
 
-    Three papers need three sets: any two papers sharing a passage or a stem
-    would fail the duplicate gate, and reusing stems across papers is the
+    Three papers need three written sets: any two papers sharing a passage or a
+    stem would fail the duplicate gate, and reusing stems across papers is the
     defect the Notion checklist calls out by name.
+
+    Returns (rc, vocab, errors, completion, fillers, jumbles, words) where
+    `words` carries the phrasal verbs, idioms and one extra completion that the
+    paper asks for and this file never used to print.
     """
-    if paper == 4:
+    import varc_words as W
+    import varc_rc_extra as RCX
+    if paper == 2:
         import varc_set_b as B
-        return (B.RC_B, B.VOCAB_B, B.ERROR_B, B.COMPLETION_B, B.MULTI_B,
-                B.CONVERSATION_QUESTIONS_B, B.JUMBLES_B, B.CONVERSATION_B)
-    if paper == 5:
+        return (B.RC_B + RCX.extra_rc(2), B.VOCAB_B, B.ERROR_B,
+                B.COMPLETION_B, B.MULTI_B, B.JUMBLES_B,
+                W.PHRASAL["B"], W.IDIOMS["B"], W.EXTRA_COMPLETION["B"])
+    if paper == 3:
         import varc_set_c as C
-        return (C.RC_C, C.VOCAB_C, C.ERROR_C, C.COMPLETION_C, C.MULTI_C,
-                C.CONVERSATION_QUESTIONS_C, C.JUMBLES_C, C.CONVERSATION_C)
-    return (RC_QUESTIONS, VOCAB, ERROR_ITEMS, COMPLETION_ITEMS, MULTI_BLANK,
-            CONVERSATION_QUESTIONS, JUMBLES, CONVERSATION)
+        return (C.RC_C + RCX.extra_rc(3), C.VOCAB_C, C.ERROR_C,
+                C.COMPLETION_C, C.MULTI_C, C.JUMBLES_C,
+                W.PHRASAL["C"], W.IDIOMS["C"], W.EXTRA_COMPLETION["C"])
+    return (RC_QUESTIONS + RCX.extra_rc(1), VOCAB, ERROR_ITEMS,
+            COMPLETION_ITEMS, MULTI_BLANK, JUMBLES,
+            W.PHRASAL["A"], W.IDIOMS["A"], W.EXTRA_COMPLETION["A"])
 
 
 def build_varc(paper: int) -> list[dict]:
-    """45 verbal items in the exact 2026 block order."""
-    items: list[dict] = []
-    (rc, vocab, errors, completion, multi, conv, jumbles,
-     conv_text) = _set_for(paper)
+    """45 verbal items in the 2025-26 block order.
 
-    def add(kind: str, spec: dict, n: int) -> None:
+        reading comprehension  18   three passages of six
+        vocabulary & idiom     12   5 single-blank in context, 3 phrasal verbs,
+                                    3 idioms, 1 completion = the paper's 12
+        error correction        5
+        paragraph completion    4
+        multi-blank fillers     6
+        para jumbles            5   typed as a five-digit string, last
+
+    The block this used to carry instead — six conversation-analysis questions
+    on a shared transcript — appears in neither the 2025 nor the 2026 paper, and
+    it pushed the fillers (six of them, every year) out entirely.
+    """
+    items: list[dict] = []
+    (rc, vocab, errors, completion, multi, jumbles,
+     phrasal, idioms, extra_completion) = _set_for(paper)
+
+    def add(kind: str, spec: dict) -> None:
         items.append({
             "id": f"ind{paper}-varc-{len(items) + 1:02d}",
             "section": "VARC",
@@ -1214,9 +1236,14 @@ def build_varc(paper: int) -> list[dict]:
             "qtype": ("pj" if kind == "jumble"
                       else "sa" if "answerText" in spec else "mcq"),
             "topic": spec["topic"],
-            "difficulty": "medium",
+            "difficulty": spec.get("difficulty") or (
+                "Easy" if kind == "vocab" else
+                "Moderate" if kind in ("completion", "multi") else
+                # The paper's verbal section is easy to moderate; the reading
+                # questions are the demanding part, not the whole section.
+                "Moderate" if kind == "rc" else "Moderate"),
             "prompt": spec["prompt"],
-            **({"passage": spec["passage"]} if "passage" in spec else {}),
+            **(({"passage": spec["passage"]} if "passage" in spec else {})),
             **({"options": list(spec["options"]), "answer": spec["answer"]}
                if "options" in spec else {"answerText": spec["answerText"]}),
             "explanation": spec["explanation"],
@@ -1225,12 +1252,24 @@ def build_varc(paper: int) -> list[dict]:
             "trap": spec["trap"],
         })
 
-    # 12 RC + 7 vocabulary + 5 error + 4 completion + 6 multi-blank
-    # + 6 conversation + 5 jumbles = 45.
     for spec in rc:
-        add("rc", spec, 0)
-    for spec in vocab:
-        add("vocab", spec, 0)
+        add("rc", spec)
+    # The paper's twelve word items are 3 phrasal verbs + 3 idioms + 6 fillers.
+    # The written `vocab` list (seven single blanks) is kept in the module for
+    # reference but is not printed: it would make the block nineteen items long
+    # and push the fillers, which the paper asks every year, out of the paper.
+    for spec in phrasal:
+        add("vocab", dict(spec, topic="Phrasal Verbs"))
+    for spec in idioms:
+        add("vocab", dict(spec, topic="Idioms"))
+    # The 12-item word block is 5 single blanks + 3 phrasal verbs + 3 idioms +
+    # 1 completion, so the written completion block supplies four and the
+    # fifth comes from varc_words. (The paper's own split names the fillers as
+    # part of vocabulary; what matters is that the block totals twelve.)
+    extra_completions = list(completion) + [
+        dict(extra_completion, topic="Paragraph Completion")]
+    for spec in extra_completions:
+        add("completion", dict(spec, topic="Paragraph Completion"))
     for spec in errors:
         # Error correction, in this app's house style (see fl3-va-xx): the
         # numbered sentence belongs in the PROMPT and the four options are the
@@ -1264,18 +1303,26 @@ def build_varc(paper: int) -> list[dict]:
         else:
             spec["options"] = [key_label, "(e) No error"] + parts[:2]
         spec["answer"] = 0
-        add("error", spec, 0)
-    for spec in completion:
-        add("completion", spec, 0)
+        add("error", spec)
     for spec in multi:
-        add("multi", spec, 0)
-    for spec in conv:
-        spec = dict(spec, passage=conv_text)
-        add("conv", spec, 0)
+        # These are the paper's six double/triple-blank fillers. The old build
+        # labelled them "Sentence Completion", which made the section look as
+        # though it had ten one-blank items and no fillers at all.
+        add("multi", dict(spec, topic="Vocabulary in Context"))
     for spec in jumbles:
-        add("jumble", spec, 0)
+        add("jumble", dict(spec, topic="Para Jumbles"))
 
     assert len(items) == 45, len(items)
+    by_topic: dict[str, int] = {}
+    for item in items:
+        by_topic[item["topic"]] = by_topic.get(item["topic"], 0) + 1
+    assert by_topic.get("Reading Comprehension") == 18, by_topic
+    word_block = sum(by_topic.get(t, 0) for t in
+                     ("Vocabulary in Context", "Phrasal Verbs", "Idioms"))
+    assert word_block == 12, by_topic      # 6 fillers + 3 phrasal + 3 idioms
+    assert by_topic.get("Paragraph Completion") == 5, by_topic
+    assert by_topic.get("Error Correction") == 5, by_topic
+    assert by_topic.get("Para Jumbles") == 5, by_topic
     return items
 
 
@@ -1285,5 +1332,5 @@ if __name__ == "__main__":
         items = build_varc(paper)
         c = Counter(i["topic"] for i in items)
         print(f"paper {paper}: {len(items)} VARC")
-        for k, v in c.items():
+        for k, v in c.most_common():
             print(f"   {v:3d}  {k}")

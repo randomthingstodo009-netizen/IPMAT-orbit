@@ -439,24 +439,69 @@ SA_DEVICES = [sa_ap_family, sa_case_split, sa_cycle_length, sa_geometric_sum,
 
 
 def build_sa(paper: int):
-    """15 short answers: the eight devices, two of them twice with new numbers."""
-    order = [0, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7]
-    out = []
-    for i, idx in enumerate(order):
-        # Every device twice per paper from a table of >= 10 rows, so offset the
-        # two uses by ten: the second use can then never re-read the first one's
-        # row, and each paper starts at its own block of the table.
-        row = 10 * (paper - 3) + (i if i < 8 else 10 + (i - 8))
+    """15 short answers in the composition the paper actually uses.
+
+    Published analyses of 2025 and 2026 give the same shape: arithmetic
+    carries the section (five of fifteen), algebra next (four), then one
+    geometry, one number system, four miscellaneous, and a three-question
+    data-arrangement set. The section is the *easiest* of the three in the real
+    paper, so the difficulty labels here are earned per item rather than
+    declared "hard" for the section.
+
+    The eight 2026 "device" items still appear — two of them — because the paper
+    does ask a couple of rule-before-arithmetic questions and those are the ones
+    a candidate remembers. They are not the whole section.
+
+    Order is the paper's: the seven standalone short answers and the
+    arrangement set are interleaved so the set is not simply appended.
+    """
+    import sa_shapes as S
+    # Every generator indexes its row table by the number it is handed, so the
+    # offsets have to differ per paper in a way no row count divides. The
+    # previous form (3 * (paper - 3)) made paper 3 and paper 4 the same paper:
+    # both landed on row 2 of every table, which is how 67 prompts came to be
+    # printed twice across the set.
+    base = 1 + 3 * (paper - 1)
+
+    def dev(idx, row):
         item = SA_DEVICES[idx](row)
-        item["id"] = f"ind{paper}-sa-{i + 1:02d}"
+        item["qtype"] = "sa"
+        item["difficulty"] = "Hard"
+        item["tags"] = [item["topic"]]
+        assert item["answerText"].isdigit(), item
+        return item
+
+    items = [
+        S.sa_percentage(base + 1),          # arithmetic
+        S.sa_linear(base + 1),              # algebra
+        dev(2, 13 * paper + 5),             # number theory: a cycle length
+        S.sa_geometry(base + 1),            # geometry
+        S.sa_ratio(base + 2),               # arithmetic
+        S.sa_log(base + 1),                 # algebra
+        S.sa_counting(base + 2),            # miscellaneous
+    ]
+    arrangement = S.sa_arrangement(paper - 1)
+    items += arrangement
+    items += [
+        S.sa_speed(base + 3),               # arithmetic
+        S.sa_quadratic(base + 2),           # algebra
+        S.sa_matrices(base + 3),            # miscellaneous
+        dev(5, 17 * paper + 3),             # a conditioned probability
+        S.sa_average(base + 3),             # arithmetic
+    ]
+    # 7 + 3 (the shared arrangement) + 5 = 15: arithmetic 5, algebra 4,
+    # geometry 1, number system 1, miscellaneous 4.
+    assert len(items) == 15, len(items)
+    topics = Counter(item["topic"].split(" — ")[0] for item in items)
+    assert topics["Arithmetic"] >= 4, topics
+    assert sum(1 for i in items if i["difficulty"] == "Hard") <= 4, topics
+    for i, item in enumerate(items, 1):
+        item["id"] = f"ind{paper}-sa-{i:02d}"
         item["section"] = "QA (SA)"
         item["qtype"] = "sa"
-        item["difficulty"] = "hard"
-        item["tags"] = [item["topic"]]
-        # The number pad accepts digits only, with no signs and no units.
-        assert item["answerText"].isdigit(), item
-        out.append(item)
-    return out
+        item.setdefault("tags", [item["topic"]])
+        assert str(item["answerText"]).isdigit(), item
+    return items
 
 
 # --------------------------------------------------------------------------- #
@@ -511,7 +556,9 @@ def mcq_rounding_chain(p, nudge):
     """A percentage chain where each step applies to the previous result."""
     # Net integer change verified by enumeration over multiples of five;
     # kept as literals so the paper is reproducible without re-running the search.
-    data = [(5, 20, 25), (5, 20, 50), (5, 25, 60), (10, 20, 25), (10, 20, 50), (10, 25, 60), (15, 20, 25), (15, 20, 50)]
+    data = [(5, 20, 25), (5, 20, 50), (5, 25, 60), (10, 20, 25), (10, 20, 50),
+            (10, 25, 60), (15, 20, 25), (15, 20, 50), (25, 20, 25),
+            (20, 10, 25), (25, 10, 20), (10, 40, 50), (20, 20, 25)]
     a, b, c = data[p % len(data)]
     factor = F(100 + a, 100) * F(100 - b, 100) * F(100 + c, 100)
     net = (factor - 1) * 100
@@ -836,24 +883,76 @@ MCQ_GENERATORS = [mcq_functional, mcq_rounding_chain, mcq_chord_intercepts,
                   mcq_probability_urn]
 
 
+# The 2026 MCQ section's composition, from the published analysis: algebra and
+# higher maths carry it, arithmetic is a fifth of it, geometry appears twice, and
+# a five-question caselet sits at the end. The old builder cycled six shapes over
+# 25 slots, which produced eight percentage chains, seventeen hard items and no
+# progression, P&C or Venn at all.
+MCQ_PLAN = [
+    # algebra 5
+    ("ap_sum", 1), ("gp_ratio", 1), ("log_value", 1), ("functional", 1),
+    ("inequality", 1),
+    # higher maths 7 (P&C, probability, Venn)
+    ("pnc", 2), ("prob_two", 1), ("urn", 1), ("venn", 1), ("frequency", 1),
+    # number system 2
+    ("unit_digit", 1), ("remainder", 1),
+    # geometry 3
+    ("coord", 1), ("tangent", 1), ("chord", 1),
+    # arithmetic 4
+    ("rounding", 2), ("si", 1), ("mixture", 1),
+    # mixed fill to 25, keeping algebra inside the published band
+    ("log_value", 1), ("ap_sum", 1), ("pnc", 1), ("coord", 1),
+    ("rounding", 1),
+]
+assert sum(n for _, n in MCQ_PLAN) == 25, sum(n for _, n in MCQ_PLAN)
+
+MCQ_BUILDERS = {
+    "functional": None, "rounding": None, "chord": None, "frequency": None,
+    "inequality": None, "urn": None,
+}
+
+
 def build_mcq_standalone(paper: int, count: int = 25):
+    """25 standalone MCQs in the 2026 paper's proportions, not in a cycle."""
+    import qa_mcq_extra as X
     out = []
     per_shape = Counter()
-    for i in range(count):
-        fn = MCQ_GENERATORS[i % len(MCQ_GENERATORS)]
-        item = fn(paper * 7 + i, i)
+    plan = []
+    for name, n in MCQ_PLAN:
+        plan.extend([name] * n)
+    plan = plan[:count]
+    while len(plan) < count:                 # defensive; the plan is 25 long
+        plan.append("rounding")
+
+    fn_by_name = {
+        "unit_digit": X.mcq_unit_digit, "remainder": X.mcq_remainder,
+        "ap_sum": X.mcq_ap_sum, "gp_ratio": X.mcq_gp_ratio,
+        "log_value": X.mcq_log_value, "pnc": X.mcq_pnc_line,
+        "prob_two": X.mcq_prob_two, "venn": X.mcq_venn,
+        "coord": X.mcq_coord_area, "tangent": X.mcq_circle_tangent,
+        "si": X.mcq_complex_si, "mixture": X.mcq_mixture,
+        "functional": mcq_functional, "rounding": mcq_rounding_chain,
+        "chord": mcq_chord_intercepts, "frequency": mcq_frequency_mean,
+        "inequality": mcq_inequality_repeat_root, "urn": mcq_probability_urn,
+    }
+    for i, name in enumerate(plan):
+        fn = fn_by_name[name]
+        seed = paper * 11 + i * 3
+        item = fn(seed, i)
         pool = SCENARIOS.get(item["topic"])
         if pool:
-            k = per_shape[item["topic"]]
-            per_shape[item["topic"]] += 1
-            item["prompt"] = pool[k % len(pool)] + "\n\n" + item["prompt"]
+            k = per_shape[(paper, item["topic"])]
+            per_shape[(paper, item["topic"])] += 1
+            item["prompt"] = pool[(k + paper) % len(pool)] + "\n\n" + item["prompt"]
         item["id"] = f"ind{paper}-mcq-{i + 1:02d}"
         item["section"] = "QA (MCQ)"
         item["qtype"] = "mcq"
         item["tags"] = [item["topic"]]
         assert len(item["options"]) == 4
-        assert len(set(item["options"])) == 4, item
+        assert len(set(item["options"])) == 4, (name, item["options"])
         out.append(item)
+    hard = sum(1 for it in out if str(it.get("difficulty", "")).lower() == "hard")
+    assert hard <= 14, f"{hard} hard of {count}"
     return out
 
 

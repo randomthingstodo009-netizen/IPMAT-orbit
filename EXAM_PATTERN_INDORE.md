@@ -72,23 +72,38 @@ Do not build it as the hardest part of the paper.
 - [ ] Every SA key is digits-only and small enough to type.
 - [ ] Every key computed by script first (four keys in Paper 03 were wrong on first draft).
 - [ ] Answer positions balanced across A/B/C/D.
-- [ ] At least half the standalone MCQs and most SAs are hard, each naming the rule it tests.
+- [ ] Difficulty is graded the way the paper grades it: Easy to Moderate in the short
+      answers (the real section is the easiest of the three), harder in the MCQs. An
+      all-hard short-answer section rehearses a paper nobody sits.
+- [ ] The block split matches the published one: 18 reading (three passages of six),
+      12 word items (6 fillers, 3 phrasal verbs, 3 idioms), 5 error correction,
+      5 completion, 5 jumbles; a three-question arrangement set inside the short
+      answers; a five-question caselet at the end of the MCQs.
+- [ ] No prompt appears twice anywhere in the bank, including between two mocks.
+- [ ] `python3 tools/exam_standard.py` passes: every mock checked against the published
+      paper, not against our own opinion.
 - [ ] No two options are the same number after reduction (10/32 ≡ 5/16).
 - [ ] "Exam standard" only if the paper survives this page item by item.
 
 ## 6. Where each paper stands
 
-- **Exam Mock 02 (`indore-exam-04`)** — the second paper built to this standard. Same
-  block split, six keys corrected against an independent script before shipping.
-- **Exam Mock 01 (`indore-exam-03`)** — the first paper built from this analysis.
+- **Exam Mock 03, 04 and 05 (`indore-exam-05/06/07`)** — the three shipped papers. All
+  built by `tools/indore_mocks/build_papers.py` from `qa_engine.py`, `varc_engine.py`,
+  `sa_shapes.py`, `qa_mcq_extra.py`, `varc_words.py` and `varc_rc_extra.py`, and all
+  passing `tools/exam_standard.py`.
+- **Withdrawn: Exam Mock 01 and 02 (`indore-exam-03/04`)** — they were built from the
+  hand-written modules under `tools/fl_indore/`. Their verbal section was the same 45
+  items as Mock 03 and Mock 04 (three complete verbal sets exist, and five papers need
+  five), and every one of their other 45 items appeared in no other paper. Rather than
+  ship two mocks whose verbal half a candidate has already sat, both are retired, and
+  their items are gone from the bank with them.
 - **Withdrawn: Starters 01–02 (`indore-exam-01/02`)** — single-step items, below the real
-  paper. Nothing was salvageable at exam level, so both papers are gone from the library,
-  along with their printable copies.
+  paper. Nothing was salvageable at exam level.
 - **Withdrawn: Foundation 01–04 (`indore-01` … `indore-mixed-01`)** — original generation,
   written before the real papers were read item by item; ran sections in a different
-  order, carried no data-interpretation caselet and no typed jumbles. Removed rather than
-  reworked.
+  order, carried no data-interpretation caselet and no typed jumbles.
 
-The two exam mocks are the whole of the Indore pattern shelf. A paper is added back only
-by passing the house rules in `tools/fl_indore/rebuild.py`, which are the measured shape
-of the real papers rather than a matter of taste.
+The three exam mocks are the whole of the Indore pattern shelf, and the shelf is
+generated rather than hand-assembled: change a builder, run the builder, run the gate.
+A fourth mock needs a fourth written verbal set of 45 items, not another copy of one of
+these three.

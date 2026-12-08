@@ -225,7 +225,7 @@ def page_mock_tests(mocks, by_section, by_type):
         f'<td>{esc(", ".join(s["label"] for s in p["sections"]))}</td></tr>'
         for p in mocks['papers']
     )
-    sample = render_question(mocks, 'ind-mcq-01', 'Sample from IPMAT Indore Mock 01')
+    sample = render_question(mocks, 'ind-mcq-01', 'Sample from an IPMAT Indore pattern mock')
     body = f"""
 <h1>Free IPMAT mock tests with timers, marking and solutions</h1>
 <p class="lede">{len(mocks['papers'])} full-length papers for IIM Indore, IPMAT Rohtak, JIPMAT, IIM Bangalore and IIM Kozhikode &mdash; {pattern_n} written against each institute&rsquo;s published pattern and {pyp_n} the real published papers &mdash; {total_q:,} curated questions in all.</p>
@@ -240,13 +240,14 @@ def page_mock_tests(mocks, by_section, by_type):
 <table><thead><tr><th>Year</th><th>Questions</th><th>Duration</th><th>Sections</th></tr></thead><tbody>{previous_rows}</tbody></table>
 <p class="note">The previous year papers are the real papers. The other full mocks on this page are curated pattern practice written to each institute&rsquo;s published blueprint, not official papers. The Indore pattern mocks are held to the standard of the real papers, measured section by section &mdash; anything that could not meet it has been withdrawn rather than left on the shelf. Always confirm the latest notification before exam day.</p>
 <h2>What a paper actually contains</h2>
-<p>From 2021 on, an IPMAT Indore paper here is 90 questions in 120 minutes across three locked 40-minute sections: 15 numeric short answers, then 30 quantitative MCQs ending in a data-interpretation caselet, then 45 verbal-ability items (two passages of six, vocabulary, correction, paragraph completion, multi-blank, a conversation set, and five typed jumbles). The short-answer section is answered on an on-screen number pad &mdash; no options, no negative marking &mdash; exactly like the real thing.</p>
+<p>From 2021 on, an IPMAT Indore paper here is 90 questions in 120 minutes across three locked 40-minute sections: 15 numeric short answers (including a three-question arrangement set), then 30 quantitative MCQs ending in a data-interpretation caselet, then 45 verbal-ability items (three passages of six, twelve word items, five error-correction, five completion, five typed jumbles). The short-answer section is answered on an on-screen number pad &mdash; no options, no negative marking &mdash; exactly like the real thing, and it is graded Easy to Moderate, because in the real paper it is the easiest of the three sections.</p>
 <p>The earlier papers keep their own counts, shown in the table above: 2019 was 100 questions in 120 minutes, and 2020 and 2021 were 60 questions in 90 minutes. Those are the real papers, so they run here at their real length rather than being padded to the current shape.</p>
 <h2>Printable papers</h2>
-<p>The two Indore pattern mocks are also available as documents, for printing or for marking on paper. Each comes with a key that gives the answer to every question and a worked solution. Both are built to the shape and difficulty of the 2019&ndash;2026 papers, section by section.</p>
+<p>The Indore pattern mocks are also available as documents, for printing or for marking on paper. Each comes with a key that gives the answer to every question and a worked solution, and each is checked against the published paper by <code>tools/exam_standard.py</code> before it ships.</p>
 <ul>
-<li><a href="../../papers/ipmat-indore-exam-04-question-paper.html"><strong>Exam Mock 02</strong> &mdash; question paper</a> &middot; <a href="../../papers/ipmat-indore-exam-04-answer-key.html">answer key</a></li>
-<li><a href="../../papers/ipmat-indore-exam-03-question-paper.html"><strong>Exam Mock 01</strong> &mdash; question paper</a> &middot; <a href="../../papers/ipmat-indore-exam-03-answer-key.html">answer key</a></li>
+<li><a href="../../papers/ipmat-indore-exam-07-question-paper.html"><strong>Exam Mock 05</strong> &mdash; question paper</a> &middot; <a href="../../papers/ipmat-indore-exam-07-answer-key.html">answer key</a></li>
+<li><a href="../../papers/ipmat-indore-exam-06-question-paper.html"><strong>Exam Mock 04</strong> &mdash; question paper</a> &middot; <a href="../../papers/ipmat-indore-exam-06-answer-key.html">answer key</a></li>
+<li><a href="../../papers/ipmat-indore-exam-05-question-paper.html"><strong>Exam Mock 03</strong> &mdash; question paper</a> &middot; <a href="../../papers/ipmat-indore-exam-05-answer-key.html">answer key</a></li>
 </ul>
 {sample}
 <h2>How to use them</h2>

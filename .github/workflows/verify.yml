@@ -68,11 +68,22 @@ jobs:
       # level_gate holds the 31 practice sets to their area's bar; this holds
       # every question in the bank to its own subject's bar. The ceiling is the
       # number that remain after the pass described in tools/raise_standard.py:
-      # 111 number-system items the paper itself asks bare, 78 compact but
+      # 109 number-system items the paper itself asks bare (the real papers
+      # print them as five-to-fifteen-word drills, so their own median of 19.5
+      # words is the yardstick, not a prose standard), 72 compact but
       # situational arithmetic items, and a handful of others. A later edit that
       # adds a thin question raises this number and fails here.
       - name: Every bank question meets its own subject's paper standard
-        run: python3 tools/bank_standard.py --assert-max 202
+        run: python3 tools/bank_standard.py --assert-max 195
+
+      # The mocks are the one place a candidate rehearses the real paper, so
+      # their shape is checked against the published one rather than against
+      # our own opinion: three passages of six, twelve word items, a
+      # short-answer section graded Easy to Moderate, a three-question
+      # arrangement set. This failed on every mock before the pass that added
+      # tools/exam_standard.py.
+      - name: The mocks match the published paper
+        run: python3 tools/exam_standard.py
 
       # CI runs the workflow YAML but never parsed the shell inside it, so a
       # deploy-only syntax error could pass every check here and fail on main,
