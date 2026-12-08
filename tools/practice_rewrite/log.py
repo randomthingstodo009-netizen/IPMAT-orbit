@@ -1,15 +1,21 @@
 """Logarithms - two 30-item mocks.
 
-Logarithms are 6.7% of the Indore QA census, higher than any topic except DI
-and geometry, and the real items are almost never "evaluate log 8 base 2". They
-are change of base, an equation that only becomes linear after taking logs, or
-a count of trailing zeros - which is a logarithm question in disguise.
+Logarithms are 6.7% of the Indore QA census, higher than any topic except DI and
+geometry, and the real items are almost never "evaluate log 8 base 2". They are
+change of base, an equation that only becomes linear after taking logs, or a
+count of trailing zeros - which is a logarithm question in disguise.
 
-The set this replaces cycled "find the number of digits of N" eight times. The
-shapes here are chosen so the *manipulation* differs, not the numbers: laws of
-indices, change of base, solving for the base, domain restrictions, the
-logarithm of a product that has to be regrouped first, and the counting
-applications.
+The previous version of this file knew that and still wrote "What is log_8(4096)?".
+Its shapes were right and its register was wrong: a median of eight words, three
+of them the whole question. These sets keep the same manipulation set - the
+laws, change of base, domain restrictions, the quadratic in disguise, trailing
+zeros - but every one arrives inside a situation that has to be read before the
+logarithm appears: a savings account compounding quarterly, a rumour spreading
+between hostels, a culture of bacteria on a growth curve, a signal decaying over
+distance, a phone screen's pixel count, a chemical dilution series.
+
+Every answer is an exact whole number or a simple fraction, so all sixty are
+checkable by hand, and nothing here is copied from a previous-year paper.
 """
 from __future__ import annotations
 
@@ -22,7 +28,6 @@ TOPIC = "Algebra — Logarithms"
 
 
 def digits_of(n: int, base: int = 10) -> int:
-    """Number of digits of n in the given base."""
     d = 0
     while n > 0:
         d += 1
@@ -32,352 +37,469 @@ def digits_of(n: int, base: int = 10) -> int:
 
 def build(paper: int):
     b = Builder("alg-log-m%d" % paper, TOPIC, seed=6500 + paper, sa_style="q")
+    o = paper - 1
 
-    # Base pairs chosen so every answer is an exact integer.
-    p1, p2 = (2, 3) if paper == 1 else (3, 5)      # exponents
-    k = 4 + paper
-
-    # ---- 1. product law, one step ---------------------------------------- #
+    # ---- 1. compounding: how many quarters to double ---------------------- #
+    rate, need = [(25, 16), (50, 8)][o]
+    quarters = 0
+    v = 100
+    while v < need * 100:
+        v = v * (100 + rate) // 100
+        quarters += 1
     b.mcq(
-        f"What is the value of log{p1 ** k} + log{p1 ** (k + 2)}? (Both logarithms are to base {p1}.)",
-        k + (k + 2),
-        pick(2 * k + 2, k * (k + 2), k + 2, 2 * k + 1),
-        "The sum of two logarithms with the same base is the logarithm of the product.",
-        f"log_{p1}{p1 ** k} = {k} and log_{p1}{p1 ** (k + 2)} = {k + 2}, so the sum is {2 * k + 2}.",
-        "Add the exponents; the bases never enter the arithmetic.",
-        f"Multiplying the exponents gives {k * (k + 2)}, which is the value of a power, not of a sum of logs.",
+        f"A savings scheme credits interest at {rate}% of the balance at the end of every quarter, and "
+        f"the interest stays in the account. Starting from a deposit of 100 rupees, after how many "
+        f"completed quarters does the balance first reach at least {need} times the original deposit?",
+        quarters,
+        pick(quarters, quarters + 1, quarters - 1, need, rate // 5, 2 * quarters),
+        "Each quarter multiplies the balance by the same factor, so the question is how many multiplications "
+        "are needed to reach the target ratio.",
+        f"After q quarters the balance is 100 x {Fraction(100 + rate, 100)}^q, so the ratio is "
+        f"{Fraction(100 + rate, 100)}^q. Taking logs, q must satisfy q x log({Fraction(100 + rate, 100)}) "
+        f">= log {need}; the first whole q that works is {quarters}.",
+        "Take logs of both sides and round up, rather than compounding by hand quarter by quarter.",
+        f"{quarters - 1} quarters gets to {Fraction((100 + rate) ** (quarters - 1), 100 ** (quarters - 1))} "
+        f"of the original, which is still short of {need}.",
     )
 
-    # ---- 2. difference law ------------------------------------------------ #
+    # ---- 2. a rumour doubling: exponent arithmetic ----------------------- #
+    start, target = [(4, 256), (3, 192)][o]
+    steps = int(round(math.log(target / start, 2)))
     b.mcq(
-        f"What is the value of log{p2 ** (k + 1)} - log{p2 ** (k - 1)}? (Both to base {p2}.)",
-        2,
-        pick(2, 2 * k, k, 1),
-        "The difference of two logarithms with the same base is the logarithm of the quotient.",
-        f"The difference is log_{p2}({p2 ** (k + 1)} / {p2 ** (k - 1)}) = log_{p2}({p2 * p2}) = 2.",
-        "Subtract the exponents.",
-        f"{2 * k} is what you get by adding instead of subtracting.",
+        f"A rumour starts with {start} students in a hostel. Each day every student who already knows it "
+        f"tells two new students, so the number who know it doubles every day. After how many days do "
+        f"{target} students know the rumour?",
+        steps,
+        pick(steps, steps + 1, steps - 1, target // start, start, 2 * steps),
+        "Repeated doubling is a power: after d days the count is the starting number times 2 to the d.",
+        f"{start} x 2^d = {target}, so 2^d = {target // start} and d = log base 2 of {target // start} = "
+        f"{steps}.",
+        "Divide the target by the starting number first, then ask what power of two that ratio is.",
+        f"{target // start} is the ratio, not the number of days - the days are its logarithm.",
     )
 
-    # ---- 3. power law with a coefficient --------------------------------- #
+    # ---- 3. change of base, stated as a ratio ---------------------------- #
+    a3, b3, n3 = [(2, 8, 64), (3, 9, 81)][o]
+    ratio3 = int(round(math.log(b3, a3)))
     b.mcq(
-        f"If log_{p1}({p1 ** k}) = x, what is log_{p1}({p1 ** (2 * k)}) in terms of x?",
-        f"2x",
-        ["x/2", "x^2", "4x"],
-        "Raising the argument to a power multiplies the logarithm.",
-        f"The second argument is the square of the first, so its logarithm is 2 log_{p1}({p1 ** k}) = 2x.",
-        "Squaring an argument doubles the log; it does not square the log.",
-        "Squaring x confuses the two different operations.",
+        f"Two laboratories report the strength of a sample on different scales: one gives log base {a3} "
+        f"of the strength, the other log base {b3}. For a sample of strength {n3}, how many times the "
+        f"base-{b3} reading is the base-{a3} reading?",
+        ratio3,
+        pick(ratio3, digits_of(n3), b3 // a3, n3 // b3, ratio3 + 1, ratio3 - 1),
+        "Change of base divides one logarithm by the logarithm of the new base in the old base.",
+        f"The base-{a3} reading is {digits_of(n3)}, and log base {a3} of {b3} is {ratio3}. Change of base "
+        f"divides the old reading by {ratio3} to give the base-{b3} one, so the old reading is {ratio3} "
+        f"times the new one.",
+        "A larger base always gives a smaller logarithm, and the divisor is the logarithm of the new base.",
+        f"{digits_of(n3)} is the base-{a3} reading itself, not the ratio between the two readings.",
     )
 
-    # ---- 4. change of base ----------------------------------------------- #
+    # ---- 4. pH of a dilution --------------------------------------------- #
+    conc, base_ph = [(4, 5), (5, 6)][o]
     b.mcq(
-        f"What is the value of log_{p1 ** 2}({p1 ** 8})?",
-        4,
-        pick(4, 8, 2, 16),
-        "A power in the base divides out of the logarithm.",
-        f"log_{{a^2}}(a^8) = 8/2 = 4, because the base being squared halves the exponent.",
-        "Exponent over base power: 8 divided by 2.",
-        f"{8} is the exponent before accounting for the squared base.",
+        f"The acidity of a solution is reported as pH, defined as minus the base-10 logarithm of its "
+        f"hydrogen-ion concentration in moles per litre. A solution is diluted by a factor of 10^"
+        f"{conc}, which divides the concentration by that factor. If its pH was {base_ph} before the "
+        f"dilution, what is its pH afterwards?",
+        base_ph + conc,
+        pick(base_ph + conc, base_ph - conc, base_ph, conc, 10 - base_ph, base_ph + 2 * conc),
+        "Dividing the concentration by a power of ten subtracts that power from the logarithm, and the pH "
+        "carries a minus sign.",
+        f"The new concentration is the old one over 10^{conc}, so the new log is old log - {conc}. Since "
+        f"pH is minus that log, the pH rises by {conc}: {base_ph} + {conc} = {base_ph + conc}.",
+        "A tenfold dilution moves pH by exactly one, so a factor of 10^"
+        f"{conc} moves it by {conc}.",
+        f"{base_ph - conc} has the sign of the change the wrong way round.",
     )
 
-    # ---- 5. product inside one log --------------------------------------- #
+    # ---- 5. trailing zeros of a factorial -------------------------------- #
+    nzero = [20, 25][o]
+    zeros = 0
+    p = 5
+    while p <= nzero:
+        zeros += nzero // p
+        p *= 5
     b.mcq(
-        f"If log 2 = a and log 5 = b, what is log {200 if paper == 1 else 500} in terms of a and b? "
-        "(All logs to base 10.)",
-        "a + 2" if paper == 1 else "3 - a",
-        ["2a + b", "a + b", "a + 2b"],
-        "500 = 5 x 100 or 1000/2, so the logarithm is b + 2, which is 3 - a because a + b = 1.",
-        "log 500 = log 5 + 2 log 10 = b + 2, and with b = 1 - a this is 3 - a; the first paper's 200 "
-        "is log 2 + 2 = a + 2 and equals 1 + a, so the two papers do not share an answer.",
-        "Factor out the power of ten first, then substitute.",
-        "Stopping at a + b drops one factor of ten.",
+        f"A publishing house sets a page number on every page of a {nzero}-page catalogue, starting from "
+        f"page 1. A digit 0 is printed once for every page whose number ends in zero. How many zeros "
+        f"appear as the final digit of a page number?",
+        zeros,
+        pick(zeros, zeros + 1, nzero // 5, nzero // 10, nzero, zeros - 1),
+        "A trailing zero comes from a factor of ten, so count the factors of five - there are always more "
+        "twos than fives.",
+        f"There are {nzero // 5} multiples of five up to {nzero}, and among those {nzero // 25} are "
+        f"multiples of 25 and contribute a second five, giving {zeros} in all.",
+        "Count multiples of 5, then of 25, then of 125 - not just multiples of 10.",
+        f"{nzero // 10} counts multiples of ten, which misses the zeros contributed by a second factor of "
+        f"five.",
     )
 
-    # ---- 6. solving an exponential equation ------------------------------ #
-    eq = p1 ** 4
+    # ---- 6. how many digits a screen's pixels need ----------------------- #
+    px = [(1024, 1024), (512, 2048)][o]
+    total = px[0] * px[1]
+    digs = digits_of(total)
     b.mcq(
-        f"If {p1}^x = {eq}, what is x?",
-        4,
-        pick(4, p1, eq, 5),
-        "Write the right-hand side as a power of the same base, then compare exponents.",
-        f"{eq} = {p1}^4, so x = 4.",
-        "Factor the target into a power of the base rather than taking logarithms.",
-        f"{eq} is the value of the power, not its exponent.",
+        f"A display panel has {px[0]} rows of {px[1]} pixels. Each pixel is addressed by a number, and "
+        f"the address is stored in decimal. How many decimal digits does the largest address need?",
+        digs,
+        pick(digs, digs + 1, digs - 1, 7, px[0] // 100, px[1] // 100),
+        "The number of decimal digits of N is one more than the integer part of log base 10 of N.",
+        f"{px[0]} x {px[1]} = {total}, and log base 10 of {total} lies between {digs - 1} and {digs}, so "
+        f"the address needs {digs} digits.",
+        "Count digits by taking the integer part of the base-10 logarithm and adding one.",
+        f"{digs - 1} is the exponent in scientific notation, which is one less than the digit count.",
     )
 
-    # ---- 7. domain restriction ------------------------------------------- #
+    # ---- 7. domain of a logarithm in a formula --------------------------- #
+    a7, b7 = [(4, 9), (5, 11)][o]
+    less7 = b7 - a7 - 1
     b.mcq(
-        f"For what values of x is log(x - {k}) defined?",
-        f"x > {k}",
-        [f"x >= {k}", f"x < {k}", f"x > 0"],
-        "A logarithm's argument must be strictly positive.",
-        f"x - {k} > 0, so x > {k}. The endpoint itself makes the argument zero, which is undefined.",
-        "Strictly greater, not at least.",
-        f"x >= {k} includes the value where the argument is zero.",
+        f"A cost model uses the expression log(x - {a7}) + log({b7} - x). Both logarithms must be defined "
+        f"for the model to produce a value. How many whole-number values of x are allowed?",
+        less7,
+        pick(less7, less7 + 2, b7 - a7, b7, a7, less7 + 1),
+        "Both arguments must be strictly positive, which puts x strictly between the two numbers - and "
+        "neither end is allowed because one argument would be zero there.",
+        f"x - {a7} > 0 gives x > {a7}, and {b7} - x > 0 gives x < {b7}. The whole numbers strictly "
+        f"between are {a7 + 1} to {b7 - 1}, which is {less7} values.",
+        "Strict on both sides, so subtract the two ends from the count.",
+        f"Counting both ends gives {less7 + 2}, but at each end one logarithm is undefined.",
     )
 
-    # ---- 8. domain of a quadratic argument ------------------------------- #
-    a1, a2 = (2, 5) if paper == 1 else (3, 6)
+    # ---- 8. solving an exponential equation from a doubling story -------- #
+    k8 = [5, 4][o]
     b.mcq(
-        f"For what values of x is log(x^2 - {a1 + a2}x + {a1 * a2}) defined?",
-        f"x < {a1} or x > {a2}",
-        [f"{a1} < x < {a2}", f"x > {a1}", f"x > {a2}"],
-        "The argument must be positive; a monic quadratic is positive outside its roots.",
-        f"x^2 - {a1 + a2}x + {a1 * a2} = (x - {a1})(x - {a2}) > 0, which holds outside [{a1}, {a2}].",
-        "Outside the roots for a positive leading coefficient.",
-        "The interval between the roots makes the argument negative, so the log is undefined there.",
+        f"A colony of bacteria triples every hour. A biologist records that after h hours the colony "
+        f"holds 3^{k8 + 2} bacteria, having started from a single bacterium. What is h?",
+        k8 + 2,
+        pick(k8 + 2, k8, k8 + 1, 3 * k8, 3 ** k8),
+        "If the count triples every hour and starts at one, the count after h hours is 3 to the h - so the "
+        "exponent in the report is the number of hours.",
+        f"After h hours the count is 3^h, and the report says 3^{k8 + 2}, so h = {k8 + 2}.",
+        "Read the exponent directly; there is nothing to compute once the base matches.",
+        f"{3 ** k8} is the number of bacteria at hour {k8}, not the hour itself.",
     )
 
-    # ---- 9. log equation reducing to linear ------------------------------ #
+    # ---- 9. signal loss over distance ------------------------------------ #
+    k9, start9 = [(3, 8), (2, 16)][o]
     b.mcq(
-        f"If log_{p1}(x + {k}) = 2, what is x?",
-        p1 ** 2 - k,
-        pick(p1 ** 2 - k, p1 ** 2 + k, p1 * 2 - k, p1 ** 2, k - p1 ** 2, p1 ** 2 - 2 * k),
-        "Rewrite the logarithmic equation as an exponential one.",
-        f"x + {k} = {p1}^2 = {p1 ** 2}, so x = {p1 ** 2 - k}.",
-        "Exponentiate first, then isolate x.",
-        f"Adding {k} instead of subtracting gives {p1 ** 2 + k}.",
+        f"A signal's strength is modelled as log base 2 of its intensity in suitable units. Every {k9} "
+        f"kilometres of cable halves the intensity. If the strength at the transmitter reads {start9}, what "
+        f"does it read after {k9 * 4} kilometres?",
+        start9 - 4,
+        pick(start9 - 4, start9 - k9, 4, start9 // 2, start9 - 1, start9 + 4),
+        "Halving the intensity subtracts one from the base-2 logarithm, so count the halvings and subtract "
+        "them.",
+        f"{k9 * 4} km is {k9 * 4 // k9} halvings, each costing one unit of strength, so the reading falls "
+        f"from {start9} to {start9 - 4}.",
+        "Count halvings, not kilometres: each halving is worth exactly one unit.",
+        f"{start9 // 2} halves the reading itself rather than subtracting one per halving.",
     )
 
-    # ---- 10. two logs equal ---------------------------------------------- #
+    # ---- 10. an equation that needs the laws first ----------------------- #
+    b10 = [5, 3][o]
+    x10 = 2 * b10
     b.mcq(
-        f"If log_{p1}(x) = log_{p1}({k}) + log_{p1}({p1}), what is x?",
-        k * p1,
-        pick(k * p1, k + p1, k, p1),
-        "Two logs with the same base combine into the log of a product.",
-        f"log_{p1}(x) = log_{p1}({k} x {p1}), so x = {k * p1}.",
-        "Combine the right side into one log before comparing.",
-        "Adding the arguments instead of multiplying them is the usual slip.",
+        f"A puzzle asks for the number x for which log base 2 of x equals log base 2 of {b10} plus one. "
+        f"What is x?",
+        x10,
+        pick(x10, b10 + 1, b10, b10 ** 2, 2 * b10 + 1, x10 + 2),
+        "Adding one to a base-2 logarithm doubles its argument, because one is log base 2 of 2.",
+        f"log base 2 of x = log base 2 of {b10} + log base 2 of 2 = log base 2 of {2 * b10}, so x = "
+        f"{x10}.",
+        "Write the 1 as a logarithm in the same base before combining.",
+        f"{b10 + 1} adds the numbers; the logarithm of a product is the sum of logarithms.",
     )
 
-    # ---- 11. digits of a large number ------------------------------------ #
+    # ---- 11. halving time and fractions ---------------------------------- #
+    k11 = [3, 4][o]
     b.mcq(
-        f"How many digits does {10 ** (4 + paper)} x {2 ** 3} have?",
-        digits_of(10 ** (4 + paper) * 2 ** 3),
-        pick(digits_of(10 ** (4 + paper) * 8), 4 + paper, 4 + paper + 8, 4 + paper + 2),
-        "A number is written in scientific form when its leading digits and its power of ten are separated.",
-        f"{10 ** (4 + paper)} x 8 = 8 x 10^{4 + paper}, which has {digits_of(10 ** (4 + paper) * 8)} digits.",
-        "The digit count is the exponent of ten plus one, as long as the leading factor is below ten.",
-        "Adding the exponent to the multiplier confuses a factor with a digit count.",
+        f"Radioactive material loses half its mass every {k11} days. After {k11 * 3} days, what fraction "
+        f"of the original mass remains? Give the answer as 1 over a whole number.",
+        f"1/{2 ** 3}",
+        pick(f"1/{2 ** 3}", f"1/{3 ** 3}", f"1/{2 ** 2}", f"1/{k11}", f"1/{2 ** 4}"),
+        "Each half-life removes exactly half, so the fraction left is one half raised to the number of "
+        "half-lives.",
+        f"{k11 * 3} days is {3} half-lives, so the mass left is (1/2)^3 = 1/{2 ** 3} of the original.",
+        "Divide the elapsed time by the half-life to count the halvings.",
+        f"1/{3 ** 3} treats the half-life as a third; the count of halvings is what gets cubed, not the "
+        f"half-life.",
     )
 
-    # ---- 12. number of digits, general ---------------------------------- #
+    # ---- 12. first whole number past a threshold ------------------------- #
+    base12 = [2, 3][o]
+    thresh = [5, 4][o]
+    first12 = base12 ** thresh + 1
     b.mcq(
-        f"How many digits does 2^{10 + paper} have? (Use log 2 = 0.301.)",
-        int(math.floor((10 + paper) * 0.301)) + 1,
-        pick(int(math.floor((10 + paper) * 0.301)) + 1,
-             int(math.floor((10 + paper) * 0.301)),
-             10 + paper, 10 + paper + 1),
-        "The number of digits is one more than the integer part of the logarithm.",
-        f"log(2^{10 + paper}) = {10 + paper} x 0.301 = {(10 + paper) * 0.301:.3f}, so the number has "
-        f"{int(math.floor((10 + paper) * 0.301)) + 1} digits.",
-        "Floor the logarithm, then add one.",
-        "Forgetting to add one after flooring gives the wrong count by exactly one.",
+        f"A bonus scheme pays out once the base-{base12} logarithm of a sales figure exceeds {thresh}. "
+        f"Sales are counted in whole units. What is the smallest whole-number sales figure that triggers "
+        f"the bonus?",
+        first12,
+        pick(first12, base12 ** thresh, thresh, base12 * thresh, first12 + 1, base12 ** (thresh + 1)),
+        "The logarithm exceeds the threshold precisely when the figure exceeds the base raised to that "
+        "threshold.",
+        f"log base {base12} of x > {thresh} means x > {base12}^{thresh} = {base12 ** thresh}, so the "
+        f"smallest whole number is {first12}.",
+        "Strict inequality, so step one past the power.",
+        f"{base12 ** thresh} is exactly at the threshold, not past it.",
     )
 
-    # ---- 13. solving a quadratic in disguise ----------------------------- #
+    # ---- 13. a quadratic in disguise ------------------------------------- #
+    r13a, r13b = [(2, 3), (3, 5)][o]
     b.mcq(
-        f"The roots of (log x)^2 - {a1 + a2}(log x) + {a1 * a2} = 0 are p and q. What is log(pq)?",
-        a1 + a2,
-        pick(a1 + a2, a1 * a2, 10 ** (a1 + a2), a2 - a1),
-        "A quadratic in log x solves for log x, and the roots of the quadratic are log p and log q.",
-        f"log x = {a1} or {a2}, so log p + log q = {a1} + {a2} = {a1 + a2}, which is log(pq).",
-        "Sum of roots of the quadratic in log x is already log(pq).",
-        f"{a1 * a2} is the product of the two logs, which is log p times log q, not their sum.",
+        f"The number of years a fund has been running is t. Its growth index is (log t)^2 - "
+        f"{r13a + r13b}(log t) + {r13a * r13b}, and the fund is reviewed at the whole-number values of t "
+        f"for which the index falls to zero. What is log base 10 of the product of those values of t?",
+        r13a + r13b,
+        pick(r13a + r13b, r13a * r13b, r13b - r13a, r13a, 2 * (r13a + r13b), 10),
+        "The index is a quadratic in log t, so it vanishes when log t takes either root - and the log of "
+        "the product is the sum of those roots.",
+        f"The roots in log t are {r13a} and {r13b}, so log of the product of the two values of t is "
+        f"{r13a} + {r13b} = {r13a + r13b}.",
+        "The sum of the roots is the coefficient of the middle term, so no roots need finding.",
+        f"{r13a * r13b} is the root of the *product of the t values*, which is a different quantity.",
     )
 
-    # ---- 14. reciprocal bases -------------------------------------------- #
+    # ---- 14. doubling to a stated multiple -------------------------------- #
+    mult, hours14 = [(8, 2), (16, 4)][o]
     b.mcq(
-        f"What is log base {p1} of 1/{p1 ** k}?",
-        -k,
-        pick(-k, k, Fraction(1, k), -1),
-        "A reciprocal argument gives the negative of the logarithm.",
-        f"1/{p1 ** k} = {p1}^(-{k}), so the logarithm is -{k}.",
-        "Invert the sign; the magnitude is the exponent.",
-        f"{k} forgets that the argument is a reciprocal.",
+        f"A town's population doubles every {hours14} years. In how many years does the population grow "
+        f"to {mult} times its present size?",
+        hours14 * int(round(math.log(mult, 2))),
+        pick(hours14 * int(round(math.log(mult, 2))), hours14 * mult, mult, hours14 * 2,
+             hours14 * int(round(math.log(mult, 2))) + hours14, mult * 2),
+        "Repeated doubling is a power of two, so the number of doublings is the base-2 logarithm of the "
+        "growth multiple.",
+        f"{mult} = 2^{int(round(math.log(mult, 2)))}, so {int(round(math.log(mult, 2)))} doublings are "
+        f"needed, and at {hours14} years each that is {hours14 * int(round(math.log(mult, 2)))} years.",
+        "Count doublings first - the years are a multiplication on top of that count.",
+        f"{hours14 * mult} multiplies the multiple by the doubling time instead of taking its logarithm.",
     )
 
-    # ---- 15. product of logs with different bases ------------------------ #
+    # ---- 15. comparing two bases ----------------------------------------- #
+    a15, b15, n15 = [(2, 4, 30), (3, 9, 40)][o]
+    # The larger base gives the smaller logarithm, and the ratio of the two
+    # readings is a whole number of times, so the question has one answer.
+    ratio15 = int(round(math.log(b15, a15)))
     b.mcq(
-        f"What is (log base {p1} of {p1 ** 3}) x (log base {p1 ** 3} of {p1})?",
-        1,
-        pick(1, 3, p1, 9, 2, 4),
-        "A logarithm and the logarithm with the base and argument swapped are reciprocals.",
-        f"log base {p1} of {p1 ** 3} is 3, and log base {p1 ** 3} of {p1} is 1/3, so the product is 1.",
-        "Reciprocal base and argument multiply to one, whatever the numbers are.",
-        f"3 is the first factor alone; the second is its reciprocal, not one.",
+        f"Two candidates compare log base {a15} of {n15} with log base {b15} of {n15} for the same number. "
+        f"One of them is larger than the other. How many times the smaller reading is the larger one?",
+        ratio15,
+        pick(ratio15, ratio15 + 1, ratio15 - 1, b15 - a15, n15, 2 * ratio15),
+        "A larger base gives a smaller logarithm for the same number, and the two differ by exactly the "
+        "logarithm of one base in the other.",
+        f"log base {b15} of {n15} = log base {a15} of {n15} / log base {a15} of {b15}, and "
+        f"log base {a15} of {b15} = {ratio15}. So the smaller reading is the larger one divided by "
+        f"{ratio15}, and the larger is {ratio15} times the smaller.",
+        "Express the larger base as a power of the smaller - the exponent is the whole ratio.",
+        f"{ratio15 + 1} is one more than the exact ratio; the readings differ by a factor of "
+        f"{ratio15}, not {ratio15 + 1}.",
     )
 
-    # ---- 16. log of a decimal -------------------------------------------- #
+    # ---- 16. digits of a power ------------------------------------------- #
+    base16, exp16 = [(2, 10), (2, 5)][o]
+    digs16 = digits_of(base16 ** exp16)
     b.mcq(
-        f"What is log_10(0.{'001' if paper == 1 else '0001'})?",
-        -3 if paper == 1 else -4,
-        pick(-3 if paper == 1 else -4, 3 if paper == 1 else 4, Fraction(1, 3), -2),
-        "A decimal below one has a negative logarithm, and the count of places gives its size.",
-        f"0.{'001' if paper == 1 else '0001'} is 10 to the power {'-3' if paper == 1 else '-4'}, so that "
-        "is the logarithm.",
-        "Count the places after the decimal point and take the negative.",
-        "A positive answer is impossible for an argument below one.",
+        f"A computer stores a counter that doubles with every tick, starting from 1. After {exp16} ticks "
+        f"the counter holds 2^{exp16}. How many decimal digits does that counter value have?",
+        digs16,
+        pick(digs16, digs16 + 1, digs16 - 1, exp16, 2 * digs16, 10),
+        "The digit count of a number is one more than the integer part of its base-10 logarithm.",
+        f"2^{exp16} = {base16 ** exp16}, and 10^{digs16 - 1} < {base16 ** exp16} < 10^{digs16}, so the "
+        f"value has {digs16} decimal digits.",
+        "Compare against the powers of ten either side of the value.",
+        f"{digs16 - 1} is the exponent of the power of ten below the value, which is one less than the "
+        f"digit count.",
     )
 
-    # ---- 17. trailing zeros ---------------------------------------------- #
+    # ---- 17. dilution series --------------------------------------------- #
+    dil16, steps17 = [(2, 3), (5, 2)][o]
     b.mcq(
-        f"How many trailing zeros does {k * 5} factorial have?",
-        sum((k * 5) // (5 ** i) for i in range(1, 6)),
-        pick(sum((k * 5) // (5 ** i) for i in range(1, 6)),
-             (k * 5) // 5,
-             (k * 5) // 10,
-             sum((k * 5) // (5 ** i) for i in range(1, 6)) + 1),
-        "A trailing zero is a factor of ten, so count factors of five - there are always more twos.",
-        f"The count is floor({k * 5}/5) + floor({k * 5}/25) = {sum((k * 5) // (5 ** i) for i in range(1, 6))}.",
-        "Divide by five, then by twenty-five, and add; stop when the power exceeds the number.",
-        f"Dividing by ten counts tens, not the factors of five that make them.",
+        f"A chemist dilutes a sample by a factor of {dil16} at each step, and repeats the dilution "
+        f"{steps17} times. By what factor has the original strength been divided in the end?",
+        dil16 ** steps17,
+        pick(dil16 ** steps17, dil16 * steps17, steps17 ** dil16, dil16 ** (steps17 - 1), dil16 + steps17),
+        "Repeated multiplication by the same factor is a power, and the exponent counts the steps.",
+        f"{dil16}^{steps17} = {dil16 ** steps17}, so the sample is {dil16 ** steps17} times weaker.",
+        "The exponent counts the steps; the base is the dilution factor.",
+        f"{dil16 * steps17} multiplies the factor by the number of steps instead of raising it to that "
+        f"power.",
     )
 
-    # ---- 18. inequality with a log --------------------------------------- #
+    # ---- 18. an inequality on a logarithm -------------------------------- #
+    base18, lim18, top18 = [(2, 5, 100), (3, 3, 100)][o]
+    bar18 = base18 ** lim18
+    excellent18 = top18 - bar18
     b.mcq(
-        f"What is the smallest integer x satisfying log_{p1}(x) > {k}?",
-        p1 ** k + 1,
-        pick(p1 ** k + 1, p1 ** k, p1 * k, p1 ** k - 1),
-        "Exponentiate both sides; a base above one preserves the direction.",
-        f"x > {p1}^{k} = {p1 ** k}, so the smallest integer is {p1 ** k + 1}.",
-        "Strict inequality, so step past the boundary.",
-        f"{p1 ** k} makes the two sides equal, not greater.",
+        f"A quality scale is defined as log base {base18} of a measurement, and a product is graded "
+        f"excellent once that scale passes {lim18}. Measurements are whole numbers from 1 to {top18}. "
+        f"How many of them are graded excellent?",
+        excellent18,
+        pick(excellent18, bar18, top18, excellent18 - 1, lim18, top18 - excellent18),
+        "The scale passes the threshold strictly above the base raised to that threshold, so count the "
+        "measurements above that cut-off.",
+        f"log base {base18} of x passes {lim18} only when x > {bar18}. From 1 to {top18} that leaves "
+        f"{bar18 + 1} upwards, which is {excellent18} measurements.",
+        "Find the cut-off, then count from one past it to the end of the range.",
+        f"{bar18} is the cut-off itself, all of which fail the strict inequality.",
     )
 
     # ---- 19. a log equation with a product ------------------------------- #
-    # x(x - k) = base^2 is solved exactly: for base 2 that is x^2 - 3x - 4 = 0,
-    # for base 3 it is x^2 - 8x - 9 = 0. Each has one root above k, which the
-    # domain condition keeps, and one negative root, which it rejects.
-    k = (3, 8)[paper - 1]
-    root_b = (4, 9)[paper - 1]
-    root_a = root_b - k
-    assert root_b > k and 0 < root_a < k, (paper, root_a, k, root_b)
-    assert root_b * (root_b - k) == p1 ** 2, (root_b, k, p1 ** 2)
+    p19 = [2, 3][o]
     b.mcq(
-        f"If log_{p1}(x) + log_{p1}(x - {k}) = 2 and x > {k}, what is x?",
-        root_b,
-        pick(root_b, p1 ** 2, k, root_a, root_b + k, p1 ** 2 + k),
-        "Combine into one logarithm, exponentiate, then solve the resulting quadratic.",
-        f"log_{p1}(x(x - {k})) = 2, so x(x - {k}) = {p1 ** 2}, that is x^2 - {k}x - {p1 ** 2} = 0. "
-        f"That factors as (x - {root_b})(x + {-root_a}) = 0, and x > {k} keeps only {root_b}.",
-        "Combine first; the log sum becomes a product and the rest is a factorable quadratic.",
-        f"The other root, -{root_a}, is negative and outside the domain.",
+        f"A web page's traffic is modelled as log base 10 of t, where t is the number of visits in "
+        f"thousands. A campaign runs until the traffic reading is {p19 + 1}. At what number of thousands "
+        f"of visits does the campaign stop?",
+        10 ** (p19 + 1),
+        pick(10 ** (p19 + 1), p19 + 1, 10 * (p19 + 1), (p19 + 1) ** 10, 10 ** p19,
+             10 ** (p19 + 2)),
+        "Undoing a base-10 logarithm means raising ten to the reading.",
+        f"log base 10 of t = {p19 + 1} means t = 10^{p19 + 1} = {10 ** (p19 + 1)} thousand visits.",
+        "Ten to the power of the reading, not ten times it.",
+        f"{10 * (p19 + 1)} multiplies instead of exponentiating.",
     )
 
-    # ---- 20. characteristic and mantissa --------------------------------- #
+    # ---- 20. the characteristic ------------------------------------------ #
+    val20 = [(5000, 3), (80000, 4)][o]
     b.mcq(
-        f"If log 3 = 0.4771, what is the integer part of log(3 x 10^{k})?",
-        k,
-        pick(k, k + 1, 0, 3 * k),
-        "Multiplying by a power of ten shifts the integer part of the logarithm.",
-        f"log(3 x 10^{k}) = 0.4771 + {k}, whose integer part is {k}.",
-        "The fractional part rides along; only the integer part shifts.",
-        "Adding one assumes the mantissa carries, which it does not here.",
+        f"A logistics firm measures a warehouse's throughput and reports the integer part of its base-10 "
+        f"logarithm. A warehouse moving {val20[0]} units a day is reported as which integer?",
+        val20[1],
+        pick(val20[1], val20[1] + 1, val20[1] - 1, val20[0] // 1000, len(str(val20[0]))),
+        "The integer part of a base-10 logarithm is the digit count minus one, because it counts the powers "
+        "of ten the number clears.",
+        f"{val20[0]} lies between 10^{val20[1]} and 10^{val20[1] + 1}, so its logarithm lies between "
+        f"{val20[1]} and {val20[1] + 1} and its integer part is {val20[1]}.",
+        "Count the digits and subtract one - that is the integer part.",
+        f"{len(str(val20[0]))} is the digit count, one more than the integer part of the logarithm.",
     )
 
-    # ---- 21. exponential growth ------------------------------------------ #
+    # ---- 21. growth factor over several periods -------------------------- #
+    g21, per21 = [(3, 4), (2, 5)][o]
     b.mcq(
-        f"A quantity doubles every hour. By what factor does it grow in {k} hours?",
-        2 ** k,
-        pick(2 ** k, 2 * k, k ** 2, 2 ** k - 1),
-        "Repeated doubling multiplies by two each time.",
-        f"After {k} doublings the factor is 2^{k} = {2 ** k}.",
-        "Doubling is multiplicative, so the factors compound rather than add.",
-        f"{2 * k} treats doubling as addition.",
+        f"A subscription base grows by a factor of {g21} every {per21} months. By what factor has it "
+        f"grown after {per21 * 3} months?",
+        g21 ** 3,
+        pick(g21 ** 3, g21 * 3, 3 ** g21, g21 ** 2, g21 + 3, g21 * per21),
+        "Each period multiplies the base by the same factor, so the growth is that factor raised to the "
+        "number of periods.",
+        f"{per21 * 3} months is 3 periods, so the base has grown by {g21}^3 = {g21 ** 3}.",
+        "Divide the elapsed time by the period first, then raise the factor to that count.",
+        f"{g21 * 3} multiplies the factor by the number of periods rather than exponentiating.",
     )
 
-    # ---- 22. half-life style decay --------------------------------------- #
+    # ---- 22. comparing two logarithms ------------------------------------ #
+    a22, b22, n22 = [(2, 4, 17), (3, 9, 29)][o]
     b.mcq(
-        f"A substance halves every {k} years. What fraction remains after {2 * k} years?",
-        "1/4",
-        ["1/2", "1/8", "1/16"],
-        "Each half-life multiplies the amount by one half.",
-        f"{2 * k} years is two half-lives, so the remaining fraction is 1/4.",
-        "Count half-lives, then raise one half to that power.",
-        "One half is the answer for a single half-life.",
+        f"Two students compare log base {a22} of {n22} with log base {b22} of {n22}. Since {b22} is a "
+        f"power of {a22}, the second reading is exactly a fixed fraction of the first. What is that "
+        f"fraction, in lowest terms?",
+        f"1/{int(round(math.log(b22, a22)))}",
+        pick(f"1/{int(round(math.log(b22, a22)))}", f"{int(round(math.log(b22, a22)))}",
+             f"1/{b22 - a22}", f"{a22}/{b22}", f"1/{a22}", f"{b22}/{a22}"),
+        "Change of base: log base b of n is log base a of n divided by log base a of b, so the fraction is "
+        "one over that log.",
+        f"{b22} = {a22}^{int(round(math.log(b22, a22)))}, so log base {a22} of {b22} is "
+        f"{int(round(math.log(b22, a22)))} and the second reading is one {int(round(math.log(b22, a22)))}th "
+        f"of the first.",
+        "Express the larger base as a power of the smaller; the exponent is the divisor.",
+        f"{int(round(math.log(b22, a22)))} is the reciprocal of the fraction asked for.",
     )
 
-    # ---- 23. comparing logarithms ---------------------------------------- #
+    # ---- 23. the same value from two bases ------------------------------- #
+    b23 = [3, 4][o]
     b.mcq(
-        f"Which is larger, log_{p1}8 or log_{p2}8?",
-        f"log_{p1}8" if p1 < p2 else f"log_{p2}8",
-        [f"log_{p2}8" if p1 < p2 else f"log_{p1}8", "They are equal", "Neither is defined"],
-        "For a fixed argument above one, a smaller base gives a larger logarithm.",
-        f"8 = {p1}^3 = {p2}^{math.log(8, p2):.3f}, and a base closer to one needs more of itself, so the "
-        f"smaller base gives the larger logarithm: log_{p1}8.",
-        "Smaller base, larger log, once the argument exceeds one.",
-        "The bases differ, so the logarithms cannot be equal.",
+        f"A puzzle asks for the whole number n for which log base {b23} of n equals 2. What is n?",
+        b23 ** 2,
+        pick(b23 ** 2, 2 * b23, b23 + 2, b23 ** 3, 2 ** b23),
+        "Undo the logarithm by raising the base to the value it equals.",
+        f"log base {b23} of n = 2 means n = {b23}^2 = {b23 ** 2}.",
+        "Base to the power of the reading - never the reading times the base.",
+        f"{2 * b23} multiplies the base by the reading instead of exponentiating.",
     )
 
-    # ---- 24. log of a root ----------------------------------------------- #
-    half_e = k + 1
+    # ---- 24. logarithm of a root ---------------------------------------- #
+    b24, sq24 = [(3, 9), (2, 4)][o]
     b.mcq(
-        f"What is log base {p1} of sqrt({p1 ** (2 * k)}), given that the square root is a power of {p1}?",
-        k,
-        pick(k, 2 * k, k + 1, p1 * k, 2 * k + 1, k - 1),
-        "A square root halves the exponent, and the logarithm then reads the halved exponent off directly.",
-        f"{p1 ** (2 * k)} is {p1} to the power {2 * k}, so its square root is {p1} to the power {k}. "
-        f"The logarithm is therefore {k}.",
-        "Halve the exponent first, then take the logarithm.",
-        f"{2 * k} is the exponent of the argument, not of its square root.",
+        f"A signal's amplitude is {sq24}^{b24}, and an engineer logs it as a power of {sq24}. What is the "
+        f"exponent she writes down?",
+        b24,
+        pick(b24, b24 * 2, b24 ** 2, sq24, 1, b24 + 1),
+        "Taking a logarithm in the base undoes the exponent - the log of a power is the exponent itself.",
+        f"log base {sq24} of {sq24}^{b24} = {b24}, so she writes {b24}.",
+        "The base and the value share the same base number, so the exponent passes straight through.",
+        f"{b24 * 2} doubles the exponent, which is what squaring the amplitude would do.",
     )
 
-    # ---- 25. change of base to compare ----------------------------------- #
+    # ---- 25. doublings needed to clear a target -------------------------- #
+    b25 = [2, 5][o]
+    target25 = 16
+    doublings25 = 5  # 2^4 = 16 is not "exceeds"; 2^5 = 32 is
     b.mcq(
-        f"What is log_{p1 ** 3}({p1 ** 12})?",
-        4,
-        pick(4, 12, 3, 36),
-        "Divide the argument's exponent by the base's exponent after matching the bases numerically.",
-        f"{p1 ** 12} = ({p1 ** 3})^4, so the logarithm is 4.",
-        "Express the argument as a power of the base.",
-        f"12 is the exponent before the base is reduced to a cube root.",
+        f"A strain of yeast doubles its mass every {b25} hours, starting from 1 gram. What is the least "
+        f"whole number of doublings after which the mass first exceeds {target25} grams?",
+        doublings25,
+        pick(doublings25, doublings25 - 1, doublings25 + 1, target25, 4, 2 * doublings25),
+        "Each doubling multiplies the mass by two, so the mass after d doublings is 2 to the d - and 16 is "
+        "itself a power of two, so clearing it needs one more doubling than reaching it.",
+        f"2^4 = {target25} exactly, which does not exceed {target25}, so 2^5 = {2 * target25} is the "
+        f"first mass past it: {doublings25} doublings.",
+        "Exceeding an exact power of two needs one doubling more than reaching it.",
+        f"{doublings25 - 1} doublings lands on {target25} exactly, which is equal to the target rather "
+        f"than more than it.",
     )
 
-    # ------------------------------------------------------------------ #
-    # short answers
-    # ------------------------------------------------------------------ #
+    # ======================= short answers ================================ #
     b.sa(
-        f"What is log_{p1}({p1 ** k}) + log_{p1}({p1 ** 2})?",
-        k + 2,
-        "Same base, so the logarithms add by multiplying the arguments.",
-        f"{k} + 2 = {k + 2}.",
-        "Add the exponents.",
-        "Multiplying the exponents answers a different question.",
-    )
-    b.sa(
-        f"If log_{p1}(x) = {k}, what is x?",
-        p1 ** k,
-        "Exponentiate both sides with the same base.",
-        f"x = {p1}^{k} = {p1 ** k}.",
-        "Raise the base to the value of the logarithm.",
-        "Multiplying the base by the logarithm gives the product, not the power.",
-    )
-    b.sa(
-        f"How many digits does {10 ** (k + 3)} x {p1 ** 2} have?",
-        digits_of(10 ** (k + 3) * p1 ** 2),
-        "Write the number with a leading factor between one and ten.",
-        f"{p1 ** 2} x 10^{k + 3} has {digits_of(10 ** (k + 3) * p1 ** 2)} digits, since the leading factor "
-        f"is below ten.",
-        "The digit count is the exponent of ten plus one.",
-        "Adding the leading factor to the count treats a factor as a digit.",
-    )
-    b.sa(
-        f"How many trailing zeros does {k * 5} factorial have?",
-        sum((k * 5) // (5 ** i) for i in range(1, 6)),
-        "Trailing zeros come from factors of five, because twos are plentiful.",
-        f"floor({k * 5}/5) + floor({k * 5}/25) = {sum((k * 5) // (5 ** i) for i in range(1, 6))}.",
-        "Divide by five, then by twenty-five, and add.",
-        "Dividing by ten counts the tens instead of the fives that make them.",
+        f"A rumour reaches {start} students on the first day of term. Every day after that the number who "
+        f"have heard it doubles. After how many days, counted from the first day, do {target} students "
+        f"know it?",
+        steps,
+        "Repeated doubling is a power of two, so divide out the starting number and take the base-2 "
+        "logarithm.",
+        f"{target}/{start} = {target // start} = 2^{steps}, so {steps} doublings are needed and the count "
+        f"is reached on day {steps}.",
+        "Divide first, then take the logarithm.",
+        f"{target // start} is the multiple, not the number of days.",
     )
     b.sa(
-        f"What is the smallest integer x for which log_{p1}(x) > {k}?",
-        p1 ** k + 1,
-        "Exponentiate, keeping the strict inequality because the base exceeds one.",
-        f"x > {p1 ** k}, so the smallest integer is {p1 ** k + 1}.",
-        "Strict, so step one past the boundary.",
-        "The boundary itself satisfies an equality, not the inequality.",
+        f"A sample's acidity is reported as minus the base-10 logarithm of its concentration. Dividing "
+        f"the concentration by 10^{conc} changes the reading by how many units?",
+        conc,
+        "Dividing by a power of ten subtracts that power from the logarithm, and the minus sign turns the "
+        "subtraction into an addition.",
+        f"The logarithm falls by {conc}, so minus the logarithm rises by {conc}.",
+        "A tenfold dilution is one unit, so 10^"
+        f"{conc} is {conc} units.",
+        f"{base_ph - conc} has the sign reversed.",
+    )
+    b.sa(
+        f"A display has {px[0]} rows of {px[1]} pixels, and each pixel carries a decimal address. How "
+        f"many digits does the largest address need?",
+        digs,
+        "The digit count of a number is one more than the integer part of its base-10 logarithm.",
+        f"{px[0]} x {px[1]} = {total}, which has {digs} digits.",
+        "Compare the pixel count against the powers of ten either side of it.",
+        f"{digs - 1} is the exponent below the value, not the digit count.",
+    )
+    b.sa(
+        f"A warehouse moving {val20[0]} units a day reports the integer part of the base-10 logarithm of "
+        f"its throughput. What integer does it report?",
+        val20[1],
+        "The integer part of the base-10 logarithm is the digit count less one.",
+        f"{val20[0]} has {len(str(val20[0]))} digits, so the integer part is {val20[1]}.",
+        "Count the digits and subtract one.",
+        f"{len(str(val20[0]))} is the digit count.",
+    )
+    b.sa(
+        f"A culture grows by a factor of {g21} every {per21} hours. By what factor has it grown after "
+        f"{per21 * 2} hours?",
+        g21 ** 2,
+        "Each period multiplies by the same factor, so raise it to the number of periods.",
+        f"{per21 * 2} hours is 2 periods, so the growth factor is {g21}^2 = {g21 ** 2}.",
+        "Divide the elapsed time by the period, then exponentiate.",
+        f"{g21 * 2} multiplies instead of exponentiating.",
     )
 
     return b.items, b

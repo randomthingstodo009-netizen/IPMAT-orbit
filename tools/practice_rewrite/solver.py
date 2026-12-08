@@ -32,6 +32,7 @@ rendering the papers use.
 from __future__ import annotations
 
 import itertools
+import math
 import re
 from math import comb, factorial
 from fractions import Fraction
@@ -761,6 +762,63 @@ def _(m):
     lo, hi, S, P = map(int, m.groups())
     return len([x for x in range(lo, hi + 1) if x * x - S * x + P > 0])
 
+# ---- legacy logarithm forms still used by the master papers ----------------- #
+@rule(r"What is log_(\d+)\((\d+)\)\?")
+def _(m):
+    base, n = map(int, m.groups())
+    if base <= 1 or n <= 0:
+        return None
+    for e in range(0, 40):
+        if base ** e == n:
+            return e
+    return None
+
+
+@rule(r"What is the value of log_(\d+)\((\d+)\) \+ log_(\d+)\((\d+)\)\?")
+def _(m):
+    b1, x1, b2, x2 = map(int, m.groups())
+    if b1 != b2:
+        return None
+    v1 = v2 = None
+    for e in range(0, 40):
+        if b1 ** e == x1:
+            v1 = e
+        if b2 ** e == x2:
+            v2 = e
+    if v1 is None or v2 is None:
+        return None
+    return v1 + v2
+
+
+@rule(r"What is the value of log_(\d+)\((\d+)\) - log_(\d+)\((\d+)\)\?")
+def _(m):
+    b1, x1, b2, x2 = map(int, m.groups())
+    if b1 != b2 or x1 <= x2:
+        return None
+    v1 = v2 = None
+    for e in range(0, 40):
+        if b1 ** e == x1:
+            v1 = e
+        if b2 ** e == x2:
+            v2 = e
+    if v1 is None or v2 is None:
+        return None
+    return v1 - v2
+
+
+@rule(r"If log_(\d+)\(x\) = (\d+), what is x\?")
+def _(m):
+    base, v = map(int, m.groups())
+    return base ** v
+
+
+@rule(r"If log_(\d+)\(y\) = (\d+) and log_(\d+)\(z\) = (\d+), what is log_(\d+)\(y z\)\?")
+def _(m):
+    b1, e1, b2, e2, b3 = map(int, m.groups())
+    if not (b1 == b2 == b3):
+        return None
+    return e1 + e2
+
 
 # ---- the same paper's short answers ---------------------------------------- #
 @rule(r"A trader's daily profit in hundreds of rupees is modelled as x\^2 - (\d+)x \+ (\d+), where x is "
@@ -805,358 +863,291 @@ def _(m):
     lim = int(m.group(1))
     return max(n for n in range(0, 800) if n * (n + 1) <= lim)
 
-# ---- logarithms ------------------------------------------------------------ #
-import math as _math
-
-
-@rule(r"What is log_(\d+)\((\d+)\) \+ log_\1\((\d+)\)\?")
+# ---- logarithms, rewritten as exam-level situations ------------------------ #
+@rule(r"A savings scheme credits interest at (\d+)% of the balance at the end of every quarter, and the "
+      r"interest stays in the account\. Starting from a deposit of (\d+) rupees, after how many completed "
+      r"quarters does the balance first reach at least (\d+) times the original deposit\?")
 def _(m):
-    base, a, b_ = map(int, m.groups())
-    return _log_of(base, a) + _log_of(base, b_)
-
-
-@rule(r"If log_(\d+)\((\d+)\) = x, what is log_\1\((\d+)\) in terms of x\?")
-def _(m):
-    base, a, b_ = map(int, m.groups())
-    la, lb = _log_of(base, a), _log_of(base, b_)
-    if la is None or lb is None or b_ != a * a:
+    rate, dep, need = map(int, m.groups())
+    if rate <= 0 or need <= 0:
         return None
-    # The argument is the square of the first one, so the log doubles; the
-    # options are symbolic, which is why the answer is returned in x.
-    return "2x"
-
-
-@rule(r"If log_(\d+)\(x\) = (\d+), what is x\?")
-def _(m):
-    base, v = map(int, m.groups())
-    return base ** v
-
-
-@rule(r"How many digits does (\d+) x (\d+) have\?")
-def _(m):
-    import math
-    n = int(m.group(1)) * int(m.group(2))
-    return len(str(n))
-
-
-@rule(r"How many trailing zeros does (\d+) factorial have\?")
-def _(m):
-    n = int(m.group(1))
-    total, p = 0, 5
-    while p <= n:
-        total += n // p
-        p *= 5
-    return total
-
-
-@rule(r"What is the smallest integer x for which log_(\d+)\(x\) > (\d+)\?")
-def _(m):
-    base, v = map(int, m.groups())
-    return base ** v + 1
-
-
-def _log_of(base, n):
-    """Exact integer log, or None if n is not a power of base."""
-    k, p = 0, 1
-    while p < n:
-        p *= base
+    v = dep
+    k = 0
+    while v < need * dep and k < 500:
+        v = v * (100 + rate) // 100
         k += 1
-    return k if p == n else None
-
-
-@rule(r"What is the value of log(\d+)\^(\d+)\?")
-def _(m):
-    return None
-
-
-@rule(r"What is the value of log(\d+) \+ log(\d+)\? \(Both logarithms are to base (\d+)\.\)")
-def _(m):
-    a, b_, base = map(int, m.groups())
-    la, lb = _log_of(base, a), _log_of(base, b_)
-    return None if la is None or lb is None else la + lb
-
-
-@rule(r"What is the value of log(\d+) - log(\d+)\? \(Both to base (\d+)\.\)")
-def _(m):
-    a, b_, base = map(int, m.groups())
-    la, lb = _log_of(base, a), _log_of(base, b_)
-    return None if la is None or lb is None else la - lb
-
-
-@rule(r"What is the value of log_(\d+)\^(\d+)\?")
-def _(m):
-    return None
-
-
-@rule(r"What is the value of log_(\d+)\^(\d+)\((\d+)\^(\d+)\)\?")
-def _(m):
-    b1, p1_, b2, p2_ = map(int, m.groups())
-    return Fraction(p2_, p1_) if b1 == b2 else None
-
-
-@rule(r"What is the value of log_(\d+)\((\d+)\^(\d+)\)\?")
-def _(m):
-    base, nb, p = map(int, m.groups())
-    if base != nb:
-        return None
-    return p
-
-
-@rule(r"If (\d+)\^x = (\d+), what is x\?")
-def _(m):
-    base, target = map(int, m.groups())
-    k, p = 0, 1
-    while p < target:
-        p *= base
-        k += 1
-    return k if p == target else None
-
-
-@rule(r"If log_(\d+)\(x \+ (\d+)\) = (\d+), what is x\?")
-def _(m):
-    base, k, v = map(int, m.groups())
-    return base ** v - k
-
-
-@rule(r"If log_(\d+)\(x\) = log_(\d+)\((\d+)\) \+ log_(\d+)\((\d+)\), what is x\?")
-def _(m):
-    b1, b2, k, b3, p = map(int, m.groups())
-    if not (b1 == b2 == b3):
-        return None
-    return k * p
-
-
-@rule(r"How many digits does (\d+) x (\d+) have\? \(.*\)")
-def _(m):
-    return len(str(int(m.group(1)) * int(m.group(2))))
-
-
-@rule(r"How many digits does 2\^(\d+) have\? \(Use log 2 = 0\.301\.\)")
-def _(m):
-    import math
-    e = int(m.group(1))
-    return int(math.floor(e * 0.301)) + 1
-
-
-@rule(r"The roots of \(log x\)\^2 - (\d+)\(log x\) \+ (\d+) = 0 are p and q\. What is log\(pq\)\?")
-def _(m):
-    s, p = map(int, m.groups())
-    return s
-
-
-@rule(r"What is log_(\d+)\(1/(\d+)\^(\d+)\)\?")
-def _(m):
-    base, nb, p = map(int, m.groups())
-    return -p if base == nb else None
-
-
-@rule(r"What is log_(\d+)8 x log_2(\d+)\? \(Use log_\d+8 = 3 log_\d+2\.\)")
-def _(m):
-    base, other = map(int, m.groups())
-    return None if other != base else 3
-
-
-@rule(r"What is the integer part of log\((\d+) x 10\^(\d+)\)\? \(Given log \d+ = [\d.]+, the integer part of log \d+ is 0\.\)")
-def _(m):
-    k = int(m.group(2))
     return k
 
 
-@rule(r"A quantity doubles every hour\. By what factor does it grow in (\d+) hours\?")
+@rule(r"A rumour starts with (\d+) students in a hostel\. Each day every student who already knows it "
+      r"tells two new students, so the number who know it doubles every day\. After how many days do "
+      r"(\d+) students know the rumour\?")
 def _(m):
-    return 2 ** int(m.group(1))
-
-
-@rule(r"A substance halves every (\d+) years\. What fraction remains after (\d+) years\?")
-def _(m):
-    half, total = map(int, m.groups())
-    if half <= 0 or total % half:
+    start, target = map(int, m.groups())
+    if start <= 0 or target <= 0 or target % start:
         return None
-    return "1/%d" % (2 ** (total // half))
+    ratio = target // start
+    d = 0
+    while 2 ** d < ratio:
+        d += 1
+    return d if 2 ** d == ratio else None
 
 
-@rule(r"Which is larger, log_(\d+)8 or log_(\d+)8\?")
+@rule(r"Two laboratories report the strength of a sample on different scales: one gives log base (\d+) "
+      r"of the strength, the other log base (\d+)\. For a sample of strength (\d+), how many times the "
+      r"base-(\d+) reading is the base-(\d+) reading\?")
 def _(m):
-    a, b_ = map(int, m.groups())
-    return "log_%d8" % (min(a, b_))
-
-
-@rule(r"What is log_(\d+)\(sqrt\((\d+)\^(\d+)\)\)\?")
-def _(m):
-    base, nb, p = map(int, m.groups())
-    return Fraction(int(p), 2) if base == nb else None
-
-
-@rule(r"What is log_(\d+)\^(\d+)\((\d+)\^(\d+)\)\?$")
-def _(m):
-    b1, p1_, b2, p2_ = map(int, m.groups())
-    return Fraction(p2_, p1_) if b1 == b2 else None
-
-@rule(r"What is the value of log(\d+) \+ log(\d+)\? \(Both logarithms are to base (\d+)\.\)")
-def _(m):
-    a, b_, base = map(int, m.groups())
-    la, lb = _log_of(base, a), _log_of(base, b_)
-    return None if la is None or lb is None else la + lb
-
-
-@rule(r"What is the value of log(\d+) - log(\d+)\? \(Both to base (\d+)\.\)")
-def _(m):
-    a, b_, base = map(int, m.groups())
-    la, lb = _log_of(base, a), _log_of(base, b_)
-    return None if la is None or lb is None else la - lb
-
-
-@rule(r"What is the value of log_(\d+)\((\d+)\)\?")
-def _(m):
-    base, n = map(int, m.groups())
-    return _log_of(base, n)
-
-@rule(r"For what values of x is log\(x - (\d+)\) defined\?")
-def _(m):
-    return "x > %s" % m.group(1)
-
-
-@rule(r"For what values of x is log\(x\^2 - (\d+)x \+ (\d+)\) defined\?")
-def _(m):
-    s, p = map(int, m.groups())
-    disc = s * s - 4 * p
-    if disc < 0:
+    a, b, n, b2, a2 = map(int, m.groups())
+    if a == b or b2 != b or a2 != a:
         return None
-    r = int(disc ** 0.5)
-    if r * r != disc:
+    r = round(math.log(b, a))
+    if a ** r != b:
         return None
-    lo, hi = (s - r) // 2, (s + r) // 2
-    return "x < %d or x > %d" % (lo, hi)
+    return r
 
 
-@rule(r"A substance halves every (\d+) years\. What fraction remains after (\d+) years\?")
+@rule(r"The acidity of a solution is reported as pH, defined as minus the base-10 logarithm of its "
+      r"hydrogen-ion concentration in moles per litre\. A solution is diluted by a factor of 10\^(\d+), "
+      r"which divides the concentration by that factor\. If its pH was (\d+) before the dilution, what is "
+      r"its pH afterwards\?")
 def _(m):
-    half, total = map(int, m.groups())
-    if half <= 0 or total % half:
+    factor, ph = map(int, m.groups())
+    return ph + factor
+
+
+@rule(r"A publishing house sets a page number on every page of a (\d+)-page catalogue, starting from "
+      r"page 1\. A digit 0 is printed once for every page whose number ends in zero\. How many zeros "
+      r"appear as the final digit of a page number\?")
+def _(m):
+    N = int(m.group(1))
+    zeros, p = 0, 5
+    while p <= N:
+        zeros += N // p
+        p *= 5
+    return zeros
+
+
+@rule(r"A display panel has (\d+) rows of (\d+) pixels\. Each pixel is addressed by a number, and the "
+      r"address is stored in decimal\. How many decimal digits does the largest address need\?")
+def _(m):
+    r, c = map(int, m.groups())
+    return len(str(r * c))
+
+
+@rule(r"A cost model uses the expression log\(x - (\d+)\) \+ log\((\d+) - x\)\. Both logarithms must be "
+      r"defined for the model to produce a value\. How many whole-number values of x are allowed\?")
+def _(m):
+    a, b = map(int, m.groups())
+    return len([x for x in range(-2000, 2000) if x - a > 0 and b - x > 0])
+
+
+@rule(r"A colony of bacteria triples every hour\. A biologist records that after h hours the colony "
+      r"holds 3\^(\d+) bacteria, having started from a single bacterium\. What is h\?")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"A signal's strength is modelled as log base 2 of its intensity in suitable units\. Every (\d+) "
+      r"kilometres of cable halves the intensity\. If the strength at the transmitter reads (\d+), what "
+      r"does it read after (\d+) kilometres\?")
+def _(m):
+    per, start, dist = map(int, m.groups())
+    if per <= 0 or dist % per:
         return None
-    n = total // half
-    return "1/%d" % (2 ** n)
+    return start - dist // per
 
 
-@rule(r"Which is larger, log_(\d+)8 or log_(\d+)8\?")
+@rule(r"A puzzle asks for the number x for which log base 2 of x equals log base 2 of (\d+) plus one\. "
+      r"What is x\?")
 def _(m):
-    a, b_ = map(int, m.groups())
-    return "log_%d8" % (a if a < b_ else b_)
+    return 2 * int(m.group(1))
 
 
-@rule(r"What is the integer part of log\((\d+) x 10\^(\d+)\)\? \(Given log \d+ = [\d.]+, the integer part of log \d+ is 0\.\)")
+@rule(r"Radioactive material loses half its mass every (\d+) days\. After (\d+) days, what fraction of "
+      r"the original mass remains\? Give the answer as 1 over a whole number\.")
 def _(m):
-    return int(m.group(2))
+    half, elapsed = map(int, m.groups())
+    if half <= 0 or elapsed % half:
+        return None
+    return f"1/{2 ** (elapsed // half)}"
 
 
-@rule(r"If (\d+)\^x = (\d+), what is x\?")
+@rule(r"A bonus scheme pays out once the base-(\d+) logarithm of a sales figure exceeds (\d+)\. Sales "
+      r"are counted in whole units\. What is the smallest whole-number sales figure that triggers the "
+      r"bonus\?")
 def _(m):
-    base, target = map(int, m.groups())
-    k, p = 0, 1
-    while p < target:
-        p *= base
+    base, thresh = map(int, m.groups())
+    if base <= 1:
+        return None
+    return base ** thresh + 1
+
+
+@rule(r"The number of years a fund has been running is t\. Its growth index is \(log t\)\^2 - "
+      r"(\d+)\(log t\) \+ (\d+), and the fund is reviewed at the whole-number values of t for which the "
+      r"index falls to zero\. What is log base 10 of the product of those values of t\?")
+def _(m):
+    ssum, prod = map(int, m.groups())
+    # the roots in log t are r1, r2 with r1 + r2 = ssum and r1 r2 = prod, and
+    # log of the product of the two t values is exactly that sum
+    disc = ssum * ssum - 4 * prod
+    root = int(round(disc ** 0.5))
+    if root * root != disc:
+        return None
+    return ssum
+
+
+@rule(r"A town's population doubles every (\d+) years\. In how many years does the population grow to "
+      r"(\d+) times its present size\?")
+def _(m):
+    per, mult = map(int, m.groups())
+    if mult <= 0:
+        return None
+    k = 0
+    while 2 ** k < mult:
         k += 1
-    return k if p == target else None
+    return per * k if 2 ** k == mult else None
 
-@rule(r"What is log base (\d+) of 1/(\d+)\^(\d+)\?")
+
+@rule(r"Two candidates compare log base (\d+) of (\d+) with log base (\d+) of (\d+) for the same number\. "
+      r"One of them is larger than the other\. How many times the smaller reading is the larger one\?")
 def _(m):
-    base, nb, p = map(int, m.groups())
-    return -int(p) if base == nb else None
-
-
-@rule(r"What is log_(\d+)\(sqrt\((\d+)\^(\d+)\)\)\?")
-def _(m):
-    base, nb, p = map(int, m.groups())
-    if base != nb:
+    a, n1, b, n2 = map(int, m.groups())
+    if n1 != n2 or a == b:
         return None
-    return Fraction(int(p), 2)
+    r = round(math.log(b, a))
+    return r if a ** r == b else None
 
 
-@rule(r"What is log_(\d+)\((\d+)\)\?")
+@rule(r"A computer stores a counter that doubles with every tick, starting from 1\. After (\d+) ticks the "
+      r"counter holds 2\^(\d+)\. How many decimal digits does that counter value have\?")
 def _(m):
-    base, n = map(int, m.groups())
-    return _log_of(base, n)
-
-@rule(r"What is log base (\d+) of 1/(\d+)\?")
-def _(m):
-    base, denom = map(int, m.groups())
-    l = _log_of(base, denom)
-    return None if l is None else -l
-
-@rule(r"What is log_10\((0\.\d+)\)\?")
-def _(m):
-    import math
-    v = float(m.group(1))
-    l = math.log10(v)
-    return int(round(l)) if abs(l - round(l)) < 1e-9 else Fraction(str(v)).numerator and None
-
-@rule(r"What is the smallest integer x satisfying log_(\d+)\(x\) > (\d+)\?")
-def _(m):
-    base, v = map(int, m.groups())
-    return base ** v + 1
-
-
-@rule(r"If log_(\d+)\(x\) \+ log_\1\(x - (\d+)\) = (\d+) and x > (\d+), what is x\?")
-def _(m):
-    base, k, v, cond = map(int, m.groups())
-    target = base ** v
-    hits = [x for x in range(-10000, 10000) if x * (x - k) == target and x > cond and x > 0]
-    return hits[0] if len(hits) == 1 else None
-
-
-@rule(r"If log (\d+) = ([\d.]+), what is the integer part of log\((\d+) x 10\^(\d+)\)\?")
-def _(m):
-    lv, base, k = m.group(1), m.group(3), m.group(4)
-    import math
-    return math.floor(math.log10(int(base)) + int(k) + 0.0) if False else int(k)
-
-@rule(r"What is log base (\d+) of sqrt\((\d+)\), given that the square root is a power of \d+\?")
-def _(m):
-    base, arg = map(int, m.groups())
-    root = int(arg ** 0.5)
-    if root * root != arg:
+    ticks, exp = map(int, m.groups())
+    if ticks != exp:
         return None
-    return _log_of(base, root)
-
-def _log_rational(base, n):
-    """log of n to the given base, as a Fraction, when it is a small rational.
-
-    _log_of only answers with whole numbers, which is right for "what is
-    log_4(256)" and wrong for a reciprocal base, where the answer is 1/3.
-    """
-    for den in (1, 2, 3, 4, 6):
-        for num in range(-24, 25):
-            if num == 0:
-                continue
-            e = Fraction(num, den)
-            val = Fraction(base) ** e
-            if val == n:
-                return e
-    return None
+    return len(str(2 ** exp))
 
 
-@rule(r"What is \(log base (\d+) of (\d+)\) x \(log base (\d+) of (\d+)\)\?")
+@rule(r"A chemist dilutes a sample by a factor of (\d+) at each step, and repeats the dilution (\d+) "
+      r"times\. By what factor has the original strength been divided in the end\?")
 def _(m):
-    b1, a1_, b2, a2_ = map(int, m.groups())
-    l1, l2 = _log_rational(b1, a1_), _log_rational(b2, a2_)
-    return None if l1 is None or l2 is None else l1 * l2
+    d, steps = map(int, m.groups())
+    return d ** steps
 
-@rule(r"If log (\d+) = a and log (\d+) = b, what is log (\d+) in terms of a and b\? \(All logs to base 10\.\)")
+
+@rule(r"A quality scale is defined as log base (\d+) of a measurement, and a product is graded excellent "
+      r"once that scale passes (\d+)\. Measurements are whole numbers from 1 to (\d+)\. How many of them "
+      r"are graded excellent\?")
 def _(m):
-    two, five, target = map(int, m.groups())
-    if two != 2 or five != 5:
+    base, lim, top = map(int, m.groups())
+    bar = base ** lim
+    return len([x for x in range(1, top + 1) if x > bar])
+
+
+@rule(r"A web page's traffic is modelled as log base 10 of t, where t is the number of visits in "
+      r"thousands\. A campaign runs until the traffic reading is (\d+)\. At what number of thousands of "
+      r"visits does the campaign stop\?")
+def _(m):
+    return 10 ** int(m.group(1))
+
+
+@rule(r"A logistics firm measures a warehouse's throughput and reports the integer part of its base-10 "
+      r"logarithm\. A warehouse moving (\d+) units a day is reported as which integer\?")
+def _(m):
+    v = int(m.group(1))
+    if v <= 0:
         return None
-    if target == 200:
-        return "a + 2"
-    if target == 500:
-        return "3 - a"
-    return None
+    return len(str(v)) - 1
 
 
-@rule(r"What is log_10\(0\.(0*1)\)\?")
+@rule(r"A subscription base grows by a factor of (\d+) every (\d+) months\. By what factor has it grown "
+      r"after (\d+) months\?")
 def _(m):
-    places = len(m.group(1))
-    return -places
+    g, per, elapsed = map(int, m.groups())
+    if per <= 0 or elapsed % per:
+        return None
+    return g ** (elapsed // per)
+
+
+@rule(r"A strain of yeast doubles its mass every (\d+) hours, starting from 1 gram\. What is the least "
+      r"whole number of doublings after which the mass first exceeds (\d+) grams\?")
+def _(m):
+    per, target = map(int, m.groups())
+    d = 0
+    while 2 ** d <= target:
+        d += 1
+    return d
+
+
+@rule(r"A puzzle asks for the whole number n for which log base (\d+) of n equals (\d+)\. What is n\?")
+def _(m):
+    base, val = map(int, m.groups())
+    return base ** val
+
+
+@rule(r"A signal's amplitude is (\d+)\^(\d+), and an engineer logs it as a power of (\d+)\. What is the "
+      r"exponent she writes down\?")
+def _(m):
+    base, exp, base2 = map(int, m.groups())
+    if base != base2:
+        return None
+    return exp
+
+
+@rule(r"Two students compare log base (\d+) of (\d+) with log base (\d+) of (\d+)\. Since (\d+) is a "
+      r"power of (\d+), the second reading is exactly a fixed fraction of the first\. What is that "
+      r"fraction, in lowest terms\?")
+def _(m):
+    a, n1, b, n2, b2, a2 = map(int, m.groups())
+    if n1 != n2 or b != b2 or a != a2 or a == b:
+        return None
+    r = round(math.log(b, a))
+    if a ** r != b:
+        return None
+    return f"1/{r}"
+
+
+# ---- the same paper's short answers ---------------------------------------- #
+@rule(r"A rumour reaches (\d+) students on the first day of term\. Every day after that the number who "
+      r"have heard it doubles\. After how many days, counted from the first day, do (\d+) students know "
+      r"it\?")
+def _(m):
+    start, target = map(int, m.groups())
+    if start <= 0 or target % start:
+        return None
+    ratio = target // start
+    d = 0
+    while 2 ** d < ratio:
+        d += 1
+    return d if 2 ** d == ratio else None
+
+
+@rule(r"A sample's acidity is reported as minus the base-10 logarithm of its concentration\. Dividing the "
+      r"concentration by 10\^(\d+) changes the reading by how many units\?")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"A display has (\d+) rows of (\d+) pixels, and each pixel carries a decimal address\. How many "
+      r"digits does the largest address need\?")
+def _(m):
+    r, c = map(int, m.groups())
+    return len(str(r * c))
+
+
+@rule(r"A warehouse moving (\d+) units a day reports the integer part of the base-10 logarithm of its "
+      r"throughput\. What integer does it report\?")
+def _(m):
+    v = int(m.group(1))
+    return len(str(v)) - 1 if v > 0 else None
+
+
+@rule(r"A culture grows by a factor of (\d+) every (\d+) hours\. By what factor has it grown after "
+      r"(\d+) hours\?")
+def _(m):
+    g, per, elapsed = map(int, m.groups())
+    if per <= 0 or elapsed % per:
+        return None
+    return g ** (elapsed // per)
 
 # ---- sequences ------------------------------------------------------------- #
 def _ap_params(prompt):

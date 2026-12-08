@@ -35702,15 +35702,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q01",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is the value of log32 + log128? (Both logarithms are to base 2.)",
+      "prompt": "A savings scheme credits interest at 25% of the balance at the end of every quarter, and the interest stays in the account. Starting from a deposit of 100 rupees, after how many completed quarters does the balance first reach at least 16 times the original deposit?",
       "options": [
-        "7",
-        "35",
         "12",
-        "11"
+        "14",
+        "13",
+        "16"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The sum of two logarithms with the same base is the logarithm of the product.\nStep-by-Step Solution: log_232 = 5 and log_2128 = 7, so the sum is 12.\nShortcut: Add the exponents; the bases never enter the arithmetic.\nExam Trap: Multiplying the exponents gives 35, which is the value of a power, not of a sum of logs.",
+      "explanation": "Key Concept: Each quarter multiplies the balance by the same factor, so the question is how many multiplications are needed to reach the target ratio.\nStep-by-Step Solution: After q quarters the balance is 100 x 5/4^q, so the ratio is 5/4^q. Taking logs, q must satisfy q x log(5/4) >= log 16; the first whole q that works is 13.\nShortcut: Take logs of both sides and round up, rather than compounding by hand quarter by quarter.\nExam Trap: 12 quarters gets to 244140625/16777216 of the original, which is still short of 16.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35718,15 +35718,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q02",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is the value of log729 - log81? (Both to base 3.)",
+      "prompt": "A rumour starts with 4 students in a hostel. Each day every student who already knows it tells two new students, so the number who know it doubles every day. After how many days do 256 students know the rumour?",
       "options": [
-        "10",
-        "2",
+        "7",
+        "6",
         "5",
-        "1"
+        "64"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The difference of two logarithms with the same base is the logarithm of the quotient.\nStep-by-Step Solution: The difference is log_3(729 / 81) = log_3(9) = 2.\nShortcut: Subtract the exponents.\nExam Trap: 10 is what you get by adding instead of subtracting.",
+      "explanation": "Key Concept: Repeated doubling is a power: after d days the count is the starting number times 2 to the d.\nStep-by-Step Solution: 4 x 2^d = 256, so 2^d = 64 and d = log base 2 of 64 = 6.\nShortcut: Divide the target by the starting number first, then ask what power of two that ratio is.\nExam Trap: 64 is the ratio, not the number of days - the days are its logarithm.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35734,15 +35734,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q03",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If log_2(32) = x, what is log_2(1024) in terms of x?",
+      "prompt": "Two laboratories report the strength of a sample on different scales: one gives log base 2 of the strength, the other log base 8. For a sample of strength 64, how many times the base-8 reading is the base-2 reading?",
       "options": [
-        "2x",
-        "x/2",
-        "x^2",
-        "4x"
+        "3",
+        "2",
+        "4",
+        "8"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Raising the argument to a power multiplies the logarithm.\nStep-by-Step Solution: The second argument is the square of the first, so its logarithm is 2 log_2(32) = 2x.\nShortcut: Squaring an argument doubles the log; it does not square the log.\nExam Trap: Squaring x confuses the two different operations.",
+      "explanation": "Key Concept: Change of base divides one logarithm by the logarithm of the new base in the old base.\nStep-by-Step Solution: The base-2 reading is 2, and log base 2 of 8 is 3. Change of base divides the old reading by 3 to give the base-8 one, so the old reading is 3 times the new one.\nShortcut: A larger base always gives a smaller logarithm, and the divisor is the logarithm of the new base.\nExam Trap: 2 is the base-2 reading itself, not the ratio between the two readings.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35750,15 +35750,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q04",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is the value of log_4(256)?",
+      "prompt": "The acidity of a solution is reported as pH, defined as minus the base-10 logarithm of its hydrogen-ion concentration in moles per litre. A solution is diluted by a factor of 10^4, which divides the concentration by that factor. If its pH was 5 before the dilution, what is its pH afterwards?",
       "options": [
-        "16",
-        "8",
-        "2",
-        "4"
+        "4",
+        "1",
+        "5",
+        "9"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A power in the base divides out of the logarithm.\nStep-by-Step Solution: log_{a^2}(a^8) = 8/2 = 4, because the base being squared halves the exponent.\nShortcut: Exponent over base power: 8 divided by 2.\nExam Trap: 8 is the exponent before accounting for the squared base.",
+      "explanation": "Key Concept: Dividing the concentration by a power of ten subtracts that power from the logarithm, and the pH carries a minus sign.\nStep-by-Step Solution: The new concentration is the old one over 10^4, so the new log is old log - 4. Since pH is minus that log, the pH rises by 4: 5 + 4 = 9.\nShortcut: A tenfold dilution moves pH by exactly one, so a factor of 10^4 moves it by 4.\nExam Trap: 1 has the sign of the change the wrong way round.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35766,15 +35766,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q05",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If log 2 = a and log 5 = b, what is log 200 in terms of a and b? (All logs to base 10.)",
+      "prompt": "A publishing house sets a page number on every page of a 20-page catalogue, starting from page 1. A digit 0 is printed once for every page whose number ends in zero. How many zeros appear as the final digit of a page number?",
       "options": [
-        "a + 2b",
-        "2a + b",
-        "a + b",
-        "a + 2"
+        "20",
+        "5",
+        "2",
+        "4"
       ],
       "answer": 3,
-      "explanation": "Key Concept: 500 = 5 x 100 or 1000/2, so the logarithm is b + 2, which is 3 - a because a + b = 1.\nStep-by-Step Solution: log 500 = log 5 + 2 log 10 = b + 2, and with b = 1 - a this is 3 - a; the first paper's 200 is log 2 + 2 = a + 2 and equals 1 + a, so the two papers do not share an answer.\nShortcut: Factor out the power of ten first, then substitute.\nExam Trap: Stopping at a + b drops one factor of ten.",
+      "explanation": "Key Concept: A trailing zero comes from a factor of ten, so count the factors of five - there are always more twos than fives.\nStep-by-Step Solution: There are 4 multiples of five up to 20, and among those 0 are multiples of 25 and contribute a second five, giving 4 in all.\nShortcut: Count multiples of 5, then of 25, then of 125 - not just multiples of 10.\nExam Trap: 2 counts multiples of ten, which misses the zeros contributed by a second factor of five.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35782,15 +35782,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q06",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If 2^x = 16, what is x?",
+      "prompt": "A display panel has 1024 rows of 1024 pixels. Each pixel is addressed by a number, and the address is stored in decimal. How many decimal digits does the largest address need?",
       "options": [
-        "4",
-        "2",
-        "16",
-        "5"
+        "7",
+        "8",
+        "6",
+        "10"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Write the right-hand side as a power of the same base, then compare exponents.\nStep-by-Step Solution: 16 = 2^4, so x = 4.\nShortcut: Factor the target into a power of the base rather than taking logarithms.\nExam Trap: 16 is the value of the power, not its exponent.",
+      "explanation": "Key Concept: The number of decimal digits of N is one more than the integer part of log base 10 of N.\nStep-by-Step Solution: 1024 x 1024 = 1048576, and log base 10 of 1048576 lies between 6 and 7, so the address needs 7 digits.\nShortcut: Count digits by taking the integer part of the base-10 logarithm and adding one.\nExam Trap: 6 is the exponent in scientific notation, which is one less than the digit count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35798,15 +35798,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q07",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "For what values of x is log(x - 5) defined?",
+      "prompt": "A cost model uses the expression log(x - 4) + log(9 - x). Both logarithms must be defined for the model to produce a value. How many whole-number values of x are allowed?",
       "options": [
-        "x >= 5",
-        "x > 5",
-        "x < 5",
-        "x > 0"
+        "6",
+        "4",
+        "5",
+        "9"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A logarithm's argument must be strictly positive.\nStep-by-Step Solution: x - 5 > 0, so x > 5. The endpoint itself makes the argument zero, which is undefined.\nShortcut: Strictly greater, not at least.\nExam Trap: x >= 5 includes the value where the argument is zero.",
+      "explanation": "Key Concept: Both arguments must be strictly positive, which puts x strictly between the two numbers - and neither end is allowed because one argument would be zero there.\nStep-by-Step Solution: x - 4 > 0 gives x > 4, and 9 - x > 0 gives x < 9. The whole numbers strictly between are 5 to 8, which is 4 values.\nShortcut: Strict on both sides, so subtract the two ends from the count.\nExam Trap: Counting both ends gives 6, but at each end one logarithm is undefined.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35814,15 +35814,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q08",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "For what values of x is log(x^2 - 7x + 10) defined?",
+      "prompt": "A colony of bacteria triples every hour. A biologist records that after h hours the colony holds 3^7 bacteria, having started from a single bacterium. What is h?",
       "options": [
-        "2 < x < 5",
-        "x < 2 or x > 5",
-        "x > 2",
-        "x > 5"
+        "5",
+        "7",
+        "6",
+        "15"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The argument must be positive; a monic quadratic is positive outside its roots.\nStep-by-Step Solution: x^2 - 7x + 10 = (x - 2)(x - 5) > 0, which holds outside [2, 5].\nShortcut: Outside the roots for a positive leading coefficient.\nExam Trap: The interval between the roots makes the argument negative, so the log is undefined there.",
+      "explanation": "Key Concept: If the count triples every hour and starts at one, the count after h hours is 3 to the h - so the exponent in the report is the number of hours.\nStep-by-Step Solution: After h hours the count is 3^h, and the report says 3^7, so h = 7.\nShortcut: Read the exponent directly; there is nothing to compute once the base matches.\nExam Trap: 243 is the number of bacteria at hour 5, not the hour itself.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35830,15 +35830,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q09",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If log_2(x + 5) = 2, what is x?",
+      "prompt": "A signal's strength is modelled as log base 2 of its intensity in suitable units. Every 3 kilometres of cable halves the intensity. If the strength at the transmitter reads 8, what does it read after 12 kilometres?",
       "options": [
+        "7",
+        "5",
         "4",
-        "9",
-        "-1",
-        "1"
+        "12"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Rewrite the logarithmic equation as an exponential one.\nStep-by-Step Solution: x + 5 = 2^2 = 4, so x = -1.\nShortcut: Exponentiate first, then isolate x.\nExam Trap: Adding 5 instead of subtracting gives 9.",
+      "explanation": "Key Concept: Halving the intensity subtracts one from the base-2 logarithm, so count the halvings and subtract them.\nStep-by-Step Solution: 12 km is 4 halvings, each costing one unit of strength, so the reading falls from 8 to 4.\nShortcut: Count halvings, not kilometres: each halving is worth exactly one unit.\nExam Trap: 4 halves the reading itself rather than subtracting one per halving.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35846,15 +35846,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q10",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If log_2(x) = log_2(5) + log_2(2), what is x?",
+      "prompt": "A puzzle asks for the number x for which log base 2 of x equals log base 2 of 5 plus one. What is x?",
       "options": [
-        "2",
-        "7",
+        "25",
+        "6",
         "5",
         "10"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Two logs with the same base combine into the log of a product.\nStep-by-Step Solution: log_2(x) = log_2(5 x 2), so x = 10.\nShortcut: Combine the right side into one log before comparing.\nExam Trap: Adding the arguments instead of multiplying them is the usual slip.",
+      "explanation": "Key Concept: Adding one to a base-2 logarithm doubles its argument, because one is log base 2 of 2.\nStep-by-Step Solution: log base 2 of x = log base 2 of 5 + log base 2 of 2 = log base 2 of 10, so x = 10.\nShortcut: Write the 1 as a logarithm in the same base before combining.\nExam Trap: 6 adds the numbers; the logarithm of a product is the sum of logarithms.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35862,15 +35862,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q11",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "How many digits does 100000 x 8 have?",
+      "prompt": "Radioactive material loses half its mass every 3 days. After 9 days, what fraction of the original mass remains? Give the answer as 1 over a whole number.",
       "options": [
-        "7",
-        "5",
-        "13",
-        "6"
+        "1/3",
+        "1/27",
+        "1/4",
+        "1/8"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A number is written in scientific form when its leading digits and its power of ten are separated.\nStep-by-Step Solution: 100000 x 8 = 8 x 10^5, which has 6 digits.\nShortcut: The digit count is the exponent of ten plus one, as long as the leading factor is below ten.\nExam Trap: Adding the exponent to the multiplier confuses a factor with a digit count.",
+      "explanation": "Key Concept: Each half-life removes exactly half, so the fraction left is one half raised to the number of half-lives.\nStep-by-Step Solution: 9 days is 3 half-lives, so the mass left is (1/2)^3 = 1/8 of the original.\nShortcut: Divide the elapsed time by the half-life to count the halvings.\nExam Trap: 1/27 treats the half-life as a third; the count of halvings is what gets cubed, not the half-life.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35878,15 +35878,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q12",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "How many digits does 2^11 have? (Use log 2 = 0.301.)",
+      "prompt": "A bonus scheme pays out once the base-2 logarithm of a sales figure exceeds 5. Sales are counted in whole units. What is the smallest whole-number sales figure that triggers the bonus?",
       "options": [
-        "11",
-        "3",
-        "4",
-        "12"
+        "5",
+        "32",
+        "33",
+        "10"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The number of digits is one more than the integer part of the logarithm.\nStep-by-Step Solution: log(2^11) = 11 x 0.301 = 3.311, so the number has 4 digits.\nShortcut: Floor the logarithm, then add one.\nExam Trap: Forgetting to add one after flooring gives the wrong count by exactly one.",
+      "explanation": "Key Concept: The logarithm exceeds the threshold precisely when the figure exceeds the base raised to that threshold.\nStep-by-Step Solution: log base 2 of x > 5 means x > 2^5 = 32, so the smallest whole number is 33.\nShortcut: Strict inequality, so step one past the power.\nExam Trap: 32 is exactly at the threshold, not past it.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35894,15 +35894,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q13",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "The roots of (log x)^2 - 7(log x) + 10 = 0 are p and q. What is log(pq)?",
+      "prompt": "The number of years a fund has been running is t. Its growth index is (log t)^2 - 5(log t) + 6, and the fund is reviewed at the whole-number values of t for which the index falls to zero. What is log base 10 of the product of those values of t?",
       "options": [
-        "3",
-        "10",
-        "10000000",
-        "7"
+        "2",
+        "6",
+        "1",
+        "5"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A quadratic in log x solves for log x, and the roots of the quadratic are log p and log q.\nStep-by-Step Solution: log x = 2 or 5, so log p + log q = 2 + 5 = 7, which is log(pq).\nShortcut: Sum of roots of the quadratic in log x is already log(pq).\nExam Trap: 10 is the product of the two logs, which is log p times log q, not their sum.",
+      "explanation": "Key Concept: The index is a quadratic in log t, so it vanishes when log t takes either root - and the log of the product is the sum of those roots.\nStep-by-Step Solution: The roots in log t are 2 and 3, so log of the product of the two values of t is 2 + 3 = 5.\nShortcut: The sum of the roots is the coefficient of the middle term, so no roots need finding.\nExam Trap: 6 is the root of the *product of the t values*, which is a different quantity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35910,15 +35910,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q14",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is log base 2 of 1/32?",
+      "prompt": "A town's population doubles every 2 years. In how many years does the population grow to 8 times its present size?",
       "options": [
-        "-5",
-        "5",
-        "0.2",
-        "-1"
+        "6",
+        "16",
+        "8",
+        "4"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A reciprocal argument gives the negative of the logarithm.\nStep-by-Step Solution: 1/32 = 2^(-5), so the logarithm is -5.\nShortcut: Invert the sign; the magnitude is the exponent.\nExam Trap: 5 forgets that the argument is a reciprocal.",
+      "explanation": "Key Concept: Repeated doubling is a power of two, so the number of doublings is the base-2 logarithm of the growth multiple.\nStep-by-Step Solution: 8 = 2^3, so 3 doublings are needed, and at 2 years each that is 6 years.\nShortcut: Count doublings first - the years are a multiplication on top of that count.\nExam Trap: 16 multiplies the multiple by the doubling time instead of taking its logarithm.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35926,15 +35926,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q15",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is (log base 2 of 8) x (log base 8 of 2)?",
+      "prompt": "Two candidates compare log base 2 of 30 with log base 4 of 30 for the same number. One of them is larger than the other. How many times the smaller reading is the larger one?",
       "options": [
-        "1",
-        "3",
         "2",
-        "9"
+        "3",
+        "1",
+        "30"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A logarithm and the logarithm with the base and argument swapped are reciprocals.\nStep-by-Step Solution: log base 2 of 8 is 3, and log base 8 of 2 is 1/3, so the product is 1.\nShortcut: Reciprocal base and argument multiply to one, whatever the numbers are.\nExam Trap: 3 is the first factor alone; the second is its reciprocal, not one.",
+      "explanation": "Key Concept: A larger base gives a smaller logarithm for the same number, and the two differ by exactly the logarithm of one base in the other.\nStep-by-Step Solution: log base 4 of 30 = log base 2 of 30 / log base 2 of 4, and log base 2 of 4 = 2. So the smaller reading is the larger one divided by 2, and the larger is 2 times the smaller.\nShortcut: Express the larger base as a power of the smaller - the exponent is the whole ratio.\nExam Trap: 3 is one more than the exact ratio; the readings differ by a factor of 2, not 3.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35942,15 +35942,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q16",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is log_10(0.001)?",
+      "prompt": "A computer stores a counter that doubles with every tick, starting from 1. After 10 ticks the counter holds 2^10. How many decimal digits does that counter value have?",
       "options": [
+        "5",
+        "4",
         "3",
-        "-3",
-        "1/3",
-        "-2"
+        "10"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A decimal below one has a negative logarithm, and the count of places gives its size.\nStep-by-Step Solution: 0.001 is 10 to the power -3, so that is the logarithm.\nShortcut: Count the places after the decimal point and take the negative.\nExam Trap: A positive answer is impossible for an argument below one.",
+      "explanation": "Key Concept: The digit count of a number is one more than the integer part of its base-10 logarithm.\nStep-by-Step Solution: 2^10 = 1024, and 10^3 < 1024 < 10^4, so the value has 4 decimal digits.\nShortcut: Compare against the powers of ten either side of the value.\nExam Trap: 3 is the exponent of the power of ten below the value, which is one less than the digit count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35958,15 +35958,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q17",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "How many trailing zeros does 25 factorial have?",
+      "prompt": "A chemist dilutes a sample by a factor of 2 at each step, and repeats the dilution 3 times. By what factor has the original strength been divided in the end?",
       "options": [
-        "7",
-        "5",
-        "2",
-        "6"
+        "4",
+        "6",
+        "9",
+        "8"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A trailing zero is a factor of ten, so count factors of five - there are always more twos.\nStep-by-Step Solution: The count is floor(25/5) + floor(25/25) = 6.\nShortcut: Divide by five, then by twenty-five, and add; stop when the power exceeds the number.\nExam Trap: Dividing by ten counts tens, not the factors of five that make them.",
+      "explanation": "Key Concept: Repeated multiplication by the same factor is a power, and the exponent counts the steps.\nStep-by-Step Solution: 2^3 = 8, so the sample is 8 times weaker.\nShortcut: The exponent counts the steps; the base is the dilution factor.\nExam Trap: 6 multiplies the factor by the number of steps instead of raising it to that power.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35974,15 +35974,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q18",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is the smallest integer x satisfying log_2(x) > 5?",
+      "prompt": "A quality scale is defined as log base 2 of a measurement, and a product is graded excellent once that scale passes 5. Measurements are whole numbers from 1 to 100. How many of them are graded excellent?",
       "options": [
         "32",
-        "33",
-        "10",
-        "31"
+        "68",
+        "100",
+        "67"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Exponentiate both sides; a base above one preserves the direction.\nStep-by-Step Solution: x > 2^5 = 32, so the smallest integer is 33.\nShortcut: Strict inequality, so step past the boundary.\nExam Trap: 32 makes the two sides equal, not greater.",
+      "explanation": "Key Concept: The scale passes the threshold strictly above the base raised to that threshold, so count the measurements above that cut-off.\nStep-by-Step Solution: log base 2 of x passes 5 only when x > 32. From 1 to 100 that leaves 33 upwards, which is 68 measurements.\nShortcut: Find the cut-off, then count from one past it to the end of the range.\nExam Trap: 32 is the cut-off itself, all of which fail the strict inequality.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35990,15 +35990,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q19",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If log_2(x) + log_2(x - 3) = 2 and x > 3, what is x?",
+      "prompt": "A web page's traffic is modelled as log base 10 of t, where t is the number of visits in thousands. A campaign runs until the traffic reading is 3. At what number of thousands of visits does the campaign stop?",
       "options": [
-        "4",
+        "1000",
         "3",
-        "1",
-        "7"
+        "30",
+        "59049"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Combine into one logarithm, exponentiate, then solve the resulting quadratic.\nStep-by-Step Solution: log_2(x(x - 3)) = 2, so x(x - 3) = 4, that is x^2 - 3x - 4 = 0. That factors as (x - 4)(x + -1) = 0, and x > 3 keeps only 4.\nShortcut: Combine first; the log sum becomes a product and the rest is a factorable quadratic.\nExam Trap: The other root, -1, is negative and outside the domain.",
+      "explanation": "Key Concept: Undoing a base-10 logarithm means raising ten to the reading.\nStep-by-Step Solution: log base 10 of t = 3 means t = 10^3 = 1000 thousand visits.\nShortcut: Ten to the power of the reading, not ten times it.\nExam Trap: 30 multiplies instead of exponentiating.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36006,15 +36006,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q20",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If log 3 = 0.4771, what is the integer part of log(3 x 10^3)?",
+      "prompt": "A logistics firm measures a warehouse's throughput and reports the integer part of its base-10 logarithm. A warehouse moving 5000 units a day is reported as which integer?",
       "options": [
-        "9",
+        "5",
         "4",
-        "0",
+        "2",
         "3"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Multiplying by a power of ten shifts the integer part of the logarithm.\nStep-by-Step Solution: log(3 x 10^3) = 0.4771 + 3, whose integer part is 3.\nShortcut: The fractional part rides along; only the integer part shifts.\nExam Trap: Adding one assumes the mantissa carries, which it does not here.",
+      "explanation": "Key Concept: The integer part of a base-10 logarithm is the digit count minus one, because it counts the powers of ten the number clears.\nStep-by-Step Solution: 5000 lies between 10^3 and 10^4, so its logarithm lies between 3 and 4 and its integer part is 3.\nShortcut: Count the digits and subtract one - that is the integer part.\nExam Trap: 4 is the digit count, one more than the integer part of the logarithm.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36022,15 +36022,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q21",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "A quantity doubles every hour. By what factor does it grow in 3 hours?",
+      "prompt": "A subscription base grows by a factor of 3 every 4 months. By what factor has it grown after 12 months?",
       "options": [
-        "9",
         "6",
-        "8",
-        "7"
+        "9",
+        "27",
+        "12"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Repeated doubling multiplies by two each time.\nStep-by-Step Solution: After 3 doublings the factor is 2^3 = 8.\nShortcut: Doubling is multiplicative, so the factors compound rather than add.\nExam Trap: 6 treats doubling as addition.",
+      "explanation": "Key Concept: Each period multiplies the base by the same factor, so the growth is that factor raised to the number of periods.\nStep-by-Step Solution: 12 months is 3 periods, so the base has grown by 3^3 = 27.\nShortcut: Divide the elapsed time by the period first, then raise the factor to that count.\nExam Trap: 9 multiplies the factor by the number of periods rather than exponentiating.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36038,15 +36038,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q22",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "A substance halves every 3 years. What fraction remains after 6 years?",
+      "prompt": "Two students compare log base 2 of 17 with log base 4 of 17. Since 4 is a power of 2, the second reading is exactly a fixed fraction of the first. What is that fraction, in lowest terms?",
       "options": [
+        "2",
         "1/2",
-        "1/4",
-        "1/8",
-        "1/16"
+        "2/4",
+        "4/2"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Each half-life multiplies the amount by one half.\nStep-by-Step Solution: 6 years is two half-lives, so the remaining fraction is 1/4.\nShortcut: Count half-lives, then raise one half to that power.\nExam Trap: One half is the answer for a single half-life.",
+      "explanation": "Key Concept: Change of base: log base b of n is log base a of n divided by log base a of b, so the fraction is one over that log.\nStep-by-Step Solution: 4 = 2^2, so log base 2 of 4 is 2 and the second reading is one 2th of the first.\nShortcut: Express the larger base as a power of the smaller; the exponent is the divisor.\nExam Trap: 2 is the reciprocal of the fraction asked for.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36054,15 +36054,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q23",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "Which is larger, log_28 or log_38?",
+      "prompt": "A puzzle asks for the whole number n for which log base 3 of n equals 2. What is n?",
       "options": [
-        "log_28",
-        "log_38",
-        "They are equal",
-        "Neither is defined"
+        "9",
+        "6",
+        "5",
+        "27"
       ],
       "answer": 0,
-      "explanation": "Key Concept: For a fixed argument above one, a smaller base gives a larger logarithm.\nStep-by-Step Solution: 8 = 2^3 = 3^1.893, and a base closer to one needs more of itself, so the smaller base gives the larger logarithm: log_28.\nShortcut: Smaller base, larger log, once the argument exceeds one.\nExam Trap: The bases differ, so the logarithms cannot be equal.",
+      "explanation": "Key Concept: Undo the logarithm by raising the base to the value it equals.\nStep-by-Step Solution: log base 3 of n = 2 means n = 3^2 = 9.\nShortcut: Base to the power of the reading - never the reading times the base.\nExam Trap: 6 multiplies the base by the reading instead of exponentiating.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36070,15 +36070,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q24",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is log base 2 of sqrt(64), given that the square root is a power of 2?",
+      "prompt": "A signal's amplitude is 9^3, and an engineer logs it as a power of 9. What is the exponent she writes down?",
       "options": [
-        "4",
+        "9",
         "6",
         "3",
-        "7"
+        "1"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A square root halves the exponent, and the logarithm then reads the halved exponent off directly.\nStep-by-Step Solution: 64 is 2 to the power 6, so its square root is 2 to the power 3. The logarithm is therefore 3.\nShortcut: Halve the exponent first, then take the logarithm.\nExam Trap: 6 is the exponent of the argument, not of its square root.",
+      "explanation": "Key Concept: Taking a logarithm in the base undoes the exponent - the log of a power is the exponent itself.\nStep-by-Step Solution: log base 9 of 9^3 = 3, so she writes 3.\nShortcut: The base and the value share the same base number, so the exponent passes straight through.\nExam Trap: 6 doubles the exponent, which is what squaring the amplitude would do.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36086,15 +36086,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q25",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is log_8(4096)?",
+      "prompt": "A strain of yeast doubles its mass every 2 hours, starting from 1 gram. What is the least whole number of doublings after which the mass first exceeds 16 grams?",
       "options": [
-        "12",
         "4",
-        "3",
-        "36"
+        "5",
+        "6",
+        "16"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Divide the argument's exponent by the base's exponent after matching the bases numerically.\nStep-by-Step Solution: 4096 = (8)^4, so the logarithm is 4.\nShortcut: Express the argument as a power of the base.\nExam Trap: 12 is the exponent before the base is reduced to a cube root.",
+      "explanation": "Key Concept: Each doubling multiplies the mass by two, so the mass after d doublings is 2 to the d - and 16 is itself a power of two, so clearing it needs one more doubling than reaching it.\nStep-by-Step Solution: 2^4 = 16 exactly, which does not exceed 16, so 2^5 = 32 is the first mass past it: 5 doublings.\nShortcut: Exceeding an exact power of two needs one doubling more than reaching it.\nExam Trap: 4 doublings lands on 16 exactly, which is equal to the target rather than more than it.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36102,9 +36102,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q26",
       "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "prompt": "What is log_2(8) + log_2(4)?",
-      "answerText": "5",
-      "explanation": "Key Concept: Same base, so the logarithms add by multiplying the arguments.\nStep-by-Step Solution: 3 + 2 = 5.\nShortcut: Add the exponents.\nExam Trap: Multiplying the exponents answers a different question.",
+      "prompt": "A rumour reaches 4 students on the first day of term. Every day after that the number who have heard it doubles. After how many days, counted from the first day, do 256 students know it?",
+      "answerText": "6",
+      "explanation": "Key Concept: Repeated doubling is a power of two, so divide out the starting number and take the base-2 logarithm.\nStep-by-Step Solution: 256/4 = 64 = 2^6, so 6 doublings are needed and the count is reached on day 6.\nShortcut: Divide first, then take the logarithm.\nExam Trap: 64 is the multiple, not the number of days.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36112,9 +36112,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q27",
       "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "prompt": "If log_2(x) = 3, what is x?",
-      "answerText": "8",
-      "explanation": "Key Concept: Exponentiate both sides with the same base.\nStep-by-Step Solution: x = 2^3 = 8.\nShortcut: Raise the base to the value of the logarithm.\nExam Trap: Multiplying the base by the logarithm gives the product, not the power.",
+      "prompt": "A sample's acidity is reported as minus the base-10 logarithm of its concentration. Dividing the concentration by 10^4 changes the reading by how many units?",
+      "answerText": "4",
+      "explanation": "Key Concept: Dividing by a power of ten subtracts that power from the logarithm, and the minus sign turns the subtraction into an addition.\nStep-by-Step Solution: The logarithm falls by 4, so minus the logarithm rises by 4.\nShortcut: A tenfold dilution is one unit, so 10^4 is 4 units.\nExam Trap: 1 has the sign reversed.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36122,9 +36122,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q28",
       "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "prompt": "How many digits does 1000000 x 4 have?",
+      "prompt": "A display has 1024 rows of 1024 pixels, and each pixel carries a decimal address. How many digits does the largest address need?",
       "answerText": "7",
-      "explanation": "Key Concept: Write the number with a leading factor between one and ten.\nStep-by-Step Solution: 4 x 10^6 has 7 digits, since the leading factor is below ten.\nShortcut: The digit count is the exponent of ten plus one.\nExam Trap: Adding the leading factor to the count treats a factor as a digit.",
+      "explanation": "Key Concept: The digit count of a number is one more than the integer part of its base-10 logarithm.\nStep-by-Step Solution: 1024 x 1024 = 1048576, which has 7 digits.\nShortcut: Compare the pixel count against the powers of ten either side of it.\nExam Trap: 6 is the exponent below the value, not the digit count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36132,9 +36132,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q29",
       "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "prompt": "How many trailing zeros does 15 factorial have?",
+      "prompt": "A warehouse moving 5000 units a day reports the integer part of the base-10 logarithm of its throughput. What integer does it report?",
       "answerText": "3",
-      "explanation": "Key Concept: Trailing zeros come from factors of five, because twos are plentiful.\nStep-by-Step Solution: floor(15/5) + floor(15/25) = 3.\nShortcut: Divide by five, then by twenty-five, and add.\nExam Trap: Dividing by ten counts the tens instead of the fives that make them.",
+      "explanation": "Key Concept: The integer part of the base-10 logarithm is the digit count less one.\nStep-by-Step Solution: 5000 has 4 digits, so the integer part is 3.\nShortcut: Count the digits and subtract one.\nExam Trap: 4 is the digit count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36142,9 +36142,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m1-q30",
       "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "prompt": "What is the smallest integer x for which log_2(x) > 3?",
+      "prompt": "A culture grows by a factor of 3 every 4 hours. By what factor has it grown after 8 hours?",
       "answerText": "9",
-      "explanation": "Key Concept: Exponentiate, keeping the strict inequality because the base exceeds one.\nStep-by-Step Solution: x > 8, so the smallest integer is 9.\nShortcut: Strict, so step one past the boundary.\nExam Trap: The boundary itself satisfies an equality, not the inequality.",
+      "explanation": "Key Concept: Each period multiplies by the same factor, so raise it to the number of periods.\nStep-by-Step Solution: 8 hours is 2 periods, so the growth factor is 3^2 = 9.\nShortcut: Divide the elapsed time by the period, then exponentiate.\nExam Trap: 6 multiplies instead of exponentiating.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36152,15 +36152,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q01",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is the value of log729 + log6561? (Both logarithms are to base 3.)",
+      "prompt": "A savings scheme credits interest at 50% of the balance at the end of every quarter, and the interest stays in the account. Starting from a deposit of 100 rupees, after how many completed quarters does the balance first reach at least 8 times the original deposit?",
       "options": [
-        "14",
-        "48",
-        "8",
-        "13"
+        "6",
+        "7",
+        "5",
+        "8"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The sum of two logarithms with the same base is the logarithm of the product.\nStep-by-Step Solution: log_3729 = 6 and log_36561 = 8, so the sum is 14.\nShortcut: Add the exponents; the bases never enter the arithmetic.\nExam Trap: Multiplying the exponents gives 48, which is the value of a power, not of a sum of logs.",
+      "explanation": "Key Concept: Each quarter multiplies the balance by the same factor, so the question is how many multiplications are needed to reach the target ratio.\nStep-by-Step Solution: After q quarters the balance is 100 x 3/2^q, so the ratio is 3/2^q. Taking logs, q must satisfy q x log(3/2) >= log 8; the first whole q that works is 6.\nShortcut: Take logs of both sides and round up, rather than compounding by hand quarter by quarter.\nExam Trap: 5 quarters gets to 243/32 of the original, which is still short of 8.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36168,15 +36168,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q02",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is the value of log78125 - log3125? (Both to base 5.)",
+      "prompt": "A rumour starts with 3 students in a hostel. Each day every student who already knows it tells two new students, so the number who know it doubles every day. After how many days do 192 students know the rumour?",
       "options": [
-        "12",
-        "2",
+        "7",
         "6",
-        "1"
+        "5",
+        "64"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The difference of two logarithms with the same base is the logarithm of the quotient.\nStep-by-Step Solution: The difference is log_5(78125 / 3125) = log_5(25) = 2.\nShortcut: Subtract the exponents.\nExam Trap: 12 is what you get by adding instead of subtracting.",
+      "explanation": "Key Concept: Repeated doubling is a power: after d days the count is the starting number times 2 to the d.\nStep-by-Step Solution: 3 x 2^d = 192, so 2^d = 64 and d = log base 2 of 64 = 6.\nShortcut: Divide the target by the starting number first, then ask what power of two that ratio is.\nExam Trap: 64 is the ratio, not the number of days - the days are its logarithm.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36184,15 +36184,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q03",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If log_3(729) = x, what is log_3(531441) in terms of x?",
+      "prompt": "Two laboratories report the strength of a sample on different scales: one gives log base 3 of the strength, the other log base 9. For a sample of strength 81, how many times the base-9 reading is the base-3 reading?",
       "options": [
-        "2x",
-        "x/2",
-        "x^2",
-        "4x"
+        "2",
+        "3",
+        "9",
+        "1"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Raising the argument to a power multiplies the logarithm.\nStep-by-Step Solution: The second argument is the square of the first, so its logarithm is 2 log_3(729) = 2x.\nShortcut: Squaring an argument doubles the log; it does not square the log.\nExam Trap: Squaring x confuses the two different operations.",
+      "explanation": "Key Concept: Change of base divides one logarithm by the logarithm of the new base in the old base.\nStep-by-Step Solution: The base-3 reading is 2, and log base 3 of 9 is 2. Change of base divides the old reading by 2 to give the base-9 one, so the old reading is 2 times the new one.\nShortcut: A larger base always gives a smaller logarithm, and the divisor is the logarithm of the new base.\nExam Trap: 2 is the base-3 reading itself, not the ratio between the two readings.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36200,15 +36200,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q04",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is the value of log_9(6561)?",
+      "prompt": "The acidity of a solution is reported as pH, defined as minus the base-10 logarithm of its hydrogen-ion concentration in moles per litre. A solution is diluted by a factor of 10^5, which divides the concentration by that factor. If its pH was 6 before the dilution, what is its pH afterwards?",
       "options": [
-        "2",
-        "8",
-        "4",
-        "16"
+        "6",
+        "1",
+        "11",
+        "5"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A power in the base divides out of the logarithm.\nStep-by-Step Solution: log_{a^2}(a^8) = 8/2 = 4, because the base being squared halves the exponent.\nShortcut: Exponent over base power: 8 divided by 2.\nExam Trap: 8 is the exponent before accounting for the squared base.",
+      "explanation": "Key Concept: Dividing the concentration by a power of ten subtracts that power from the logarithm, and the pH carries a minus sign.\nStep-by-Step Solution: The new concentration is the old one over 10^5, so the new log is old log - 5. Since pH is minus that log, the pH rises by 5: 6 + 5 = 11.\nShortcut: A tenfold dilution moves pH by exactly one, so a factor of 10^5 moves it by 5.\nExam Trap: 1 has the sign of the change the wrong way round.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36216,15 +36216,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q05",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If log 2 = a and log 5 = b, what is log 500 in terms of a and b? (All logs to base 10.)",
+      "prompt": "A publishing house sets a page number on every page of a 25-page catalogue, starting from page 1. A digit 0 is printed once for every page whose number ends in zero. How many zeros appear as the final digit of a page number?",
       "options": [
-        "a + 2b",
-        "2a + b",
-        "a + b",
-        "3 - a"
+        "2",
+        "7",
+        "5",
+        "6"
       ],
       "answer": 3,
-      "explanation": "Key Concept: 500 = 5 x 100 or 1000/2, so the logarithm is b + 2, which is 3 - a because a + b = 1.\nStep-by-Step Solution: log 500 = log 5 + 2 log 10 = b + 2, and with b = 1 - a this is 3 - a; the first paper's 200 is log 2 + 2 = a + 2 and equals 1 + a, so the two papers do not share an answer.\nShortcut: Factor out the power of ten first, then substitute.\nExam Trap: Stopping at a + b drops one factor of ten.",
+      "explanation": "Key Concept: A trailing zero comes from a factor of ten, so count the factors of five - there are always more twos than fives.\nStep-by-Step Solution: There are 5 multiples of five up to 25, and among those 1 are multiples of 25 and contribute a second five, giving 6 in all.\nShortcut: Count multiples of 5, then of 25, then of 125 - not just multiples of 10.\nExam Trap: 2 counts multiples of ten, which misses the zeros contributed by a second factor of five.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36232,15 +36232,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q06",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If 3^x = 81, what is x?",
+      "prompt": "A display panel has 512 rows of 2048 pixels. Each pixel is addressed by a number, and the address is stored in decimal. How many decimal digits does the largest address need?",
       "options": [
-        "81",
-        "3",
-        "4",
+        "6",
+        "8",
+        "7",
         "5"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Write the right-hand side as a power of the same base, then compare exponents.\nStep-by-Step Solution: 81 = 3^4, so x = 4.\nShortcut: Factor the target into a power of the base rather than taking logarithms.\nExam Trap: 81 is the value of the power, not its exponent.",
+      "explanation": "Key Concept: The number of decimal digits of N is one more than the integer part of log base 10 of N.\nStep-by-Step Solution: 512 x 2048 = 1048576, and log base 10 of 1048576 lies between 6 and 7, so the address needs 7 digits.\nShortcut: Count digits by taking the integer part of the base-10 logarithm and adding one.\nExam Trap: 6 is the exponent in scientific notation, which is one less than the digit count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36248,15 +36248,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q07",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "For what values of x is log(x - 6) defined?",
+      "prompt": "A cost model uses the expression log(x - 5) + log(11 - x). Both logarithms must be defined for the model to produce a value. How many whole-number values of x are allowed?",
       "options": [
-        "x >= 6",
-        "x > 6",
-        "x < 6",
-        "x > 0"
+        "7",
+        "5",
+        "6",
+        "11"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A logarithm's argument must be strictly positive.\nStep-by-Step Solution: x - 6 > 0, so x > 6. The endpoint itself makes the argument zero, which is undefined.\nShortcut: Strictly greater, not at least.\nExam Trap: x >= 6 includes the value where the argument is zero.",
+      "explanation": "Key Concept: Both arguments must be strictly positive, which puts x strictly between the two numbers - and neither end is allowed because one argument would be zero there.\nStep-by-Step Solution: x - 5 > 0 gives x > 5, and 11 - x > 0 gives x < 11. The whole numbers strictly between are 6 to 10, which is 5 values.\nShortcut: Strict on both sides, so subtract the two ends from the count.\nExam Trap: Counting both ends gives 7, but at each end one logarithm is undefined.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36264,15 +36264,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q08",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "For what values of x is log(x^2 - 9x + 18) defined?",
+      "prompt": "A colony of bacteria triples every hour. A biologist records that after h hours the colony holds 3^6 bacteria, having started from a single bacterium. What is h?",
       "options": [
-        "x > 6",
-        "3 < x < 6",
-        "x > 3",
-        "x < 3 or x > 6"
+        "12",
+        "4",
+        "5",
+        "6"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The argument must be positive; a monic quadratic is positive outside its roots.\nStep-by-Step Solution: x^2 - 9x + 18 = (x - 3)(x - 6) > 0, which holds outside [3, 6].\nShortcut: Outside the roots for a positive leading coefficient.\nExam Trap: The interval between the roots makes the argument negative, so the log is undefined there.",
+      "explanation": "Key Concept: If the count triples every hour and starts at one, the count after h hours is 3 to the h - so the exponent in the report is the number of hours.\nStep-by-Step Solution: After h hours the count is 3^h, and the report says 3^6, so h = 6.\nShortcut: Read the exponent directly; there is nothing to compute once the base matches.\nExam Trap: 81 is the number of bacteria at hour 4, not the hour itself.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36280,15 +36280,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q09",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If log_3(x + 6) = 2, what is x?",
+      "prompt": "A signal's strength is modelled as log base 2 of its intensity in suitable units. Every 2 kilometres of cable halves the intensity. If the strength at the transmitter reads 16, what does it read after 8 kilometres?",
       "options": [
-        "0",
-        "15",
-        "3",
-        "9"
+        "4",
+        "14",
+        "12",
+        "8"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Rewrite the logarithmic equation as an exponential one.\nStep-by-Step Solution: x + 6 = 3^2 = 9, so x = 3.\nShortcut: Exponentiate first, then isolate x.\nExam Trap: Adding 6 instead of subtracting gives 15.",
+      "explanation": "Key Concept: Halving the intensity subtracts one from the base-2 logarithm, so count the halvings and subtract them.\nStep-by-Step Solution: 8 km is 4 halvings, each costing one unit of strength, so the reading falls from 16 to 12.\nShortcut: Count halvings, not kilometres: each halving is worth exactly one unit.\nExam Trap: 8 halves the reading itself rather than subtracting one per halving.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36296,15 +36296,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q10",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If log_3(x) = log_3(6) + log_3(3), what is x?",
+      "prompt": "A puzzle asks for the number x for which log base 2 of x equals log base 2 of 3 plus one. What is x?",
       "options": [
-        "3",
         "9",
-        "6",
-        "18"
+        "4",
+        "3",
+        "6"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Two logs with the same base combine into the log of a product.\nStep-by-Step Solution: log_3(x) = log_3(6 x 3), so x = 18.\nShortcut: Combine the right side into one log before comparing.\nExam Trap: Adding the arguments instead of multiplying them is the usual slip.",
+      "explanation": "Key Concept: Adding one to a base-2 logarithm doubles its argument, because one is log base 2 of 2.\nStep-by-Step Solution: log base 2 of x = log base 2 of 3 + log base 2 of 2 = log base 2 of 6, so x = 6.\nShortcut: Write the 1 as a logarithm in the same base before combining.\nExam Trap: 4 adds the numbers; the logarithm of a product is the sum of logarithms.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36312,15 +36312,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q11",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "How many digits does 1000000 x 8 have?",
+      "prompt": "Radioactive material loses half its mass every 4 days. After 12 days, what fraction of the original mass remains? Give the answer as 1 over a whole number.",
       "options": [
-        "6",
-        "7",
-        "14",
-        "8"
+        "1/27",
+        "1/8",
+        "1/4",
+        "1/16"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A number is written in scientific form when its leading digits and its power of ten are separated.\nStep-by-Step Solution: 1000000 x 8 = 8 x 10^6, which has 7 digits.\nShortcut: The digit count is the exponent of ten plus one, as long as the leading factor is below ten.\nExam Trap: Adding the exponent to the multiplier confuses a factor with a digit count.",
+      "explanation": "Key Concept: Each half-life removes exactly half, so the fraction left is one half raised to the number of half-lives.\nStep-by-Step Solution: 12 days is 3 half-lives, so the mass left is (1/2)^3 = 1/8 of the original.\nShortcut: Divide the elapsed time by the half-life to count the halvings.\nExam Trap: 1/27 treats the half-life as a third; the count of halvings is what gets cubed, not the half-life.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36328,15 +36328,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q12",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "How many digits does 2^12 have? (Use log 2 = 0.301.)",
+      "prompt": "A bonus scheme pays out once the base-3 logarithm of a sales figure exceeds 4. Sales are counted in whole units. What is the smallest whole-number sales figure that triggers the bonus?",
       "options": [
+        "82",
+        "81",
         "4",
-        "3",
-        "12",
-        "13"
+        "12"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The number of digits is one more than the integer part of the logarithm.\nStep-by-Step Solution: log(2^12) = 12 x 0.301 = 3.612, so the number has 4 digits.\nShortcut: Floor the logarithm, then add one.\nExam Trap: Forgetting to add one after flooring gives the wrong count by exactly one.",
+      "explanation": "Key Concept: The logarithm exceeds the threshold precisely when the figure exceeds the base raised to that threshold.\nStep-by-Step Solution: log base 3 of x > 4 means x > 3^4 = 81, so the smallest whole number is 82.\nShortcut: Strict inequality, so step one past the power.\nExam Trap: 81 is exactly at the threshold, not past it.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36344,15 +36344,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q13",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "The roots of (log x)^2 - 9(log x) + 18 = 0 are p and q. What is log(pq)?",
+      "prompt": "The number of years a fund has been running is t. Its growth index is (log t)^2 - 8(log t) + 15, and the fund is reviewed at the whole-number values of t for which the index falls to zero. What is log base 10 of the product of those values of t?",
       "options": [
-        "9",
-        "18",
-        "1000000000",
+        "8",
+        "15",
+        "2",
         "3"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A quadratic in log x solves for log x, and the roots of the quadratic are log p and log q.\nStep-by-Step Solution: log x = 3 or 6, so log p + log q = 3 + 6 = 9, which is log(pq).\nShortcut: Sum of roots of the quadratic in log x is already log(pq).\nExam Trap: 18 is the product of the two logs, which is log p times log q, not their sum.",
+      "explanation": "Key Concept: The index is a quadratic in log t, so it vanishes when log t takes either root - and the log of the product is the sum of those roots.\nStep-by-Step Solution: The roots in log t are 3 and 5, so log of the product of the two values of t is 3 + 5 = 8.\nShortcut: The sum of the roots is the coefficient of the middle term, so no roots need finding.\nExam Trap: 15 is the root of the *product of the t values*, which is a different quantity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36360,15 +36360,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q14",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is log base 3 of 1/729?",
+      "prompt": "A town's population doubles every 4 years. In how many years does the population grow to 16 times its present size?",
       "options": [
-        "6",
-        "-6",
-        "1/6",
-        "-1"
+        "64",
+        "16",
+        "8",
+        "20"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A reciprocal argument gives the negative of the logarithm.\nStep-by-Step Solution: 1/729 = 3^(-6), so the logarithm is -6.\nShortcut: Invert the sign; the magnitude is the exponent.\nExam Trap: 6 forgets that the argument is a reciprocal.",
+      "explanation": "Key Concept: Repeated doubling is a power of two, so the number of doublings is the base-2 logarithm of the growth multiple.\nStep-by-Step Solution: 16 = 2^4, so 4 doublings are needed, and at 4 years each that is 16 years.\nShortcut: Count doublings first - the years are a multiplication on top of that count.\nExam Trap: 64 multiplies the multiple by the doubling time instead of taking its logarithm.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36376,15 +36376,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q15",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is (log base 3 of 27) x (log base 27 of 3)?",
+      "prompt": "Two candidates compare log base 3 of 40 with log base 9 of 40 for the same number. One of them is larger than the other. How many times the smaller reading is the larger one?",
       "options": [
-        "9",
-        "3",
         "1",
-        "2"
+        "3",
+        "2",
+        "6"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A logarithm and the logarithm with the base and argument swapped are reciprocals.\nStep-by-Step Solution: log base 3 of 27 is 3, and log base 27 of 3 is 1/3, so the product is 1.\nShortcut: Reciprocal base and argument multiply to one, whatever the numbers are.\nExam Trap: 3 is the first factor alone; the second is its reciprocal, not one.",
+      "explanation": "Key Concept: A larger base gives a smaller logarithm for the same number, and the two differ by exactly the logarithm of one base in the other.\nStep-by-Step Solution: log base 9 of 40 = log base 3 of 40 / log base 3 of 9, and log base 3 of 9 = 2. So the smaller reading is the larger one divided by 2, and the larger is 2 times the smaller.\nShortcut: Express the larger base as a power of the smaller - the exponent is the whole ratio.\nExam Trap: 3 is one more than the exact ratio; the readings differ by a factor of 2, not 3.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36392,15 +36392,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q16",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is log_10(0.0001)?",
+      "prompt": "A computer stores a counter that doubles with every tick, starting from 1. After 5 ticks the counter holds 2^5. How many decimal digits does that counter value have?",
       "options": [
-        "4",
-        "-4",
-        "1/3",
-        "-2"
+        "3",
+        "2",
+        "1",
+        "5"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A decimal below one has a negative logarithm, and the count of places gives its size.\nStep-by-Step Solution: 0.0001 is 10 to the power -4, so that is the logarithm.\nShortcut: Count the places after the decimal point and take the negative.\nExam Trap: A positive answer is impossible for an argument below one.",
+      "explanation": "Key Concept: The digit count of a number is one more than the integer part of its base-10 logarithm.\nStep-by-Step Solution: 2^5 = 32, and 10^1 < 32 < 10^2, so the value has 2 decimal digits.\nShortcut: Compare against the powers of ten either side of the value.\nExam Trap: 1 is the exponent of the power of ten below the value, which is one less than the digit count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36408,15 +36408,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q17",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "How many trailing zeros does 30 factorial have?",
+      "prompt": "A chemist dilutes a sample by a factor of 5 at each step, and repeats the dilution 2 times. By what factor has the original strength been divided in the end?",
       "options": [
-        "7",
-        "6",
-        "3",
-        "8"
+        "25",
+        "10",
+        "32",
+        "5"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A trailing zero is a factor of ten, so count factors of five - there are always more twos.\nStep-by-Step Solution: The count is floor(30/5) + floor(30/25) = 7.\nShortcut: Divide by five, then by twenty-five, and add; stop when the power exceeds the number.\nExam Trap: Dividing by ten counts tens, not the factors of five that make them.",
+      "explanation": "Key Concept: Repeated multiplication by the same factor is a power, and the exponent counts the steps.\nStep-by-Step Solution: 5^2 = 25, so the sample is 25 times weaker.\nShortcut: The exponent counts the steps; the base is the dilution factor.\nExam Trap: 10 multiplies the factor by the number of steps instead of raising it to that power.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36424,15 +36424,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q18",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is the smallest integer x satisfying log_3(x) > 6?",
+      "prompt": "A quality scale is defined as log base 3 of a measurement, and a product is graded excellent once that scale passes 3. Measurements are whole numbers from 1 to 100. How many of them are graded excellent?",
       "options": [
-        "18",
-        "729",
-        "730",
-        "728"
+        "100",
+        "27",
+        "73",
+        "72"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Exponentiate both sides; a base above one preserves the direction.\nStep-by-Step Solution: x > 3^6 = 729, so the smallest integer is 730.\nShortcut: Strict inequality, so step past the boundary.\nExam Trap: 729 makes the two sides equal, not greater.",
+      "explanation": "Key Concept: The scale passes the threshold strictly above the base raised to that threshold, so count the measurements above that cut-off.\nStep-by-Step Solution: log base 3 of x passes 3 only when x > 27. From 1 to 100 that leaves 28 upwards, which is 73 measurements.\nShortcut: Find the cut-off, then count from one past it to the end of the range.\nExam Trap: 27 is the cut-off itself, all of which fail the strict inequality.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36440,15 +36440,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q19",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If log_3(x) + log_3(x - 8) = 2 and x > 8, what is x?",
+      "prompt": "A web page's traffic is modelled as log base 10 of t, where t is the number of visits in thousands. A campaign runs until the traffic reading is 4. At what number of thousands of visits does the campaign stop?",
       "options": [
-        "1",
-        "8",
-        "9",
-        "17"
+        "40",
+        "4",
+        "10000",
+        "1048576"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Combine into one logarithm, exponentiate, then solve the resulting quadratic.\nStep-by-Step Solution: log_3(x(x - 8)) = 2, so x(x - 8) = 9, that is x^2 - 8x - 9 = 0. That factors as (x - 9)(x + -1) = 0, and x > 8 keeps only 9.\nShortcut: Combine first; the log sum becomes a product and the rest is a factorable quadratic.\nExam Trap: The other root, -1, is negative and outside the domain.",
+      "explanation": "Key Concept: Undoing a base-10 logarithm means raising ten to the reading.\nStep-by-Step Solution: log base 10 of t = 4 means t = 10^4 = 10000 thousand visits.\nShortcut: Ten to the power of the reading, not ten times it.\nExam Trap: 40 multiplies instead of exponentiating.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36456,15 +36456,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q20",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "If log 3 = 0.4771, what is the integer part of log(3 x 10^8)?",
+      "prompt": "A logistics firm measures a warehouse's throughput and reports the integer part of its base-10 logarithm. A warehouse moving 80000 units a day is reported as which integer?",
       "options": [
-        "24",
-        "9",
-        "0",
-        "8"
+        "80",
+        "5",
+        "3",
+        "4"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Multiplying by a power of ten shifts the integer part of the logarithm.\nStep-by-Step Solution: log(3 x 10^8) = 0.4771 + 8, whose integer part is 8.\nShortcut: The fractional part rides along; only the integer part shifts.\nExam Trap: Adding one assumes the mantissa carries, which it does not here.",
+      "explanation": "Key Concept: The integer part of a base-10 logarithm is the digit count minus one, because it counts the powers of ten the number clears.\nStep-by-Step Solution: 80000 lies between 10^4 and 10^5, so its logarithm lies between 4 and 5 and its integer part is 4.\nShortcut: Count the digits and subtract one - that is the integer part.\nExam Trap: 5 is the digit count, one more than the integer part of the logarithm.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36472,15 +36472,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q21",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "A quantity doubles every hour. By what factor does it grow in 8 hours?",
+      "prompt": "A subscription base grows by a factor of 2 every 5 months. By what factor has it grown after 15 months?",
       "options": [
-        "255",
-        "16",
-        "64",
-        "256"
+        "4",
+        "6",
+        "9",
+        "8"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Repeated doubling multiplies by two each time.\nStep-by-Step Solution: After 8 doublings the factor is 2^8 = 256.\nShortcut: Doubling is multiplicative, so the factors compound rather than add.\nExam Trap: 16 treats doubling as addition.",
+      "explanation": "Key Concept: Each period multiplies the base by the same factor, so the growth is that factor raised to the number of periods.\nStep-by-Step Solution: 15 months is 3 periods, so the base has grown by 2^3 = 8.\nShortcut: Divide the elapsed time by the period first, then raise the factor to that count.\nExam Trap: 6 multiplies the factor by the number of periods rather than exponentiating.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36488,15 +36488,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q22",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "A substance halves every 8 years. What fraction remains after 16 years?",
+      "prompt": "Two students compare log base 3 of 29 with log base 9 of 29. Since 9 is a power of 3, the second reading is exactly a fixed fraction of the first. What is that fraction, in lowest terms?",
       "options": [
+        "2",
         "1/2",
-        "1/4",
-        "1/8",
-        "1/16"
+        "1/6",
+        "3/9"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Each half-life multiplies the amount by one half.\nStep-by-Step Solution: 16 years is two half-lives, so the remaining fraction is 1/4.\nShortcut: Count half-lives, then raise one half to that power.\nExam Trap: One half is the answer for a single half-life.",
+      "explanation": "Key Concept: Change of base: log base b of n is log base a of n divided by log base a of b, so the fraction is one over that log.\nStep-by-Step Solution: 9 = 3^2, so log base 3 of 9 is 2 and the second reading is one 2th of the first.\nShortcut: Express the larger base as a power of the smaller; the exponent is the divisor.\nExam Trap: 2 is the reciprocal of the fraction asked for.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36504,15 +36504,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q23",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "Which is larger, log_38 or log_58?",
+      "prompt": "A puzzle asks for the whole number n for which log base 4 of n equals 2. What is n?",
       "options": [
-        "log_38",
-        "log_58",
-        "They are equal",
-        "Neither is defined"
+        "16",
+        "8",
+        "6",
+        "64"
       ],
       "answer": 0,
-      "explanation": "Key Concept: For a fixed argument above one, a smaller base gives a larger logarithm.\nStep-by-Step Solution: 8 = 3^3 = 5^1.292, and a base closer to one needs more of itself, so the smaller base gives the larger logarithm: log_38.\nShortcut: Smaller base, larger log, once the argument exceeds one.\nExam Trap: The bases differ, so the logarithms cannot be equal.",
+      "explanation": "Key Concept: Undo the logarithm by raising the base to the value it equals.\nStep-by-Step Solution: log base 4 of n = 2 means n = 4^2 = 16.\nShortcut: Base to the power of the reading - never the reading times the base.\nExam Trap: 8 multiplies the base by the reading instead of exponentiating.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36520,15 +36520,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q24",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is log base 3 of sqrt(43046721), given that the square root is a power of 3?",
+      "prompt": "A signal's amplitude is 4^2, and an engineer logs it as a power of 4. What is the exponent she writes down?",
       "options": [
-        "9",
-        "16",
-        "8",
-        "24"
+        "1",
+        "4",
+        "2",
+        "3"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A square root halves the exponent, and the logarithm then reads the halved exponent off directly.\nStep-by-Step Solution: 43046721 is 3 to the power 16, so its square root is 3 to the power 8. The logarithm is therefore 8.\nShortcut: Halve the exponent first, then take the logarithm.\nExam Trap: 16 is the exponent of the argument, not of its square root.",
+      "explanation": "Key Concept: Taking a logarithm in the base undoes the exponent - the log of a power is the exponent itself.\nStep-by-Step Solution: log base 4 of 4^2 = 2, so she writes 2.\nShortcut: The base and the value share the same base number, so the exponent passes straight through.\nExam Trap: 4 doubles the exponent, which is what squaring the amplitude would do.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36536,15 +36536,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q25",
       "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "prompt": "What is log_27(531441)?",
+      "prompt": "A strain of yeast doubles its mass every 5 hours, starting from 1 gram. What is the least whole number of doublings after which the mass first exceeds 16 grams?",
       "options": [
-        "3",
-        "12",
+        "6",
         "4",
-        "36"
+        "5",
+        "16"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Divide the argument's exponent by the base's exponent after matching the bases numerically.\nStep-by-Step Solution: 531441 = (27)^4, so the logarithm is 4.\nShortcut: Express the argument as a power of the base.\nExam Trap: 12 is the exponent before the base is reduced to a cube root.",
+      "explanation": "Key Concept: Each doubling multiplies the mass by two, so the mass after d doublings is 2 to the d - and 16 is itself a power of two, so clearing it needs one more doubling than reaching it.\nStep-by-Step Solution: 2^4 = 16 exactly, which does not exceed 16, so 2^5 = 32 is the first mass past it: 5 doublings.\nShortcut: Exceeding an exact power of two needs one doubling more than reaching it.\nExam Trap: 4 doublings lands on 16 exactly, which is equal to the target rather than more than it.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36552,9 +36552,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q26",
       "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "prompt": "What is log_3(6561) + log_3(9)?",
-      "answerText": "10",
-      "explanation": "Key Concept: Same base, so the logarithms add by multiplying the arguments.\nStep-by-Step Solution: 8 + 2 = 10.\nShortcut: Add the exponents.\nExam Trap: Multiplying the exponents answers a different question.",
+      "prompt": "A rumour reaches 3 students on the first day of term. Every day after that the number who have heard it doubles. After how many days, counted from the first day, do 192 students know it?",
+      "answerText": "6",
+      "explanation": "Key Concept: Repeated doubling is a power of two, so divide out the starting number and take the base-2 logarithm.\nStep-by-Step Solution: 192/3 = 64 = 2^6, so 6 doublings are needed and the count is reached on day 6.\nShortcut: Divide first, then take the logarithm.\nExam Trap: 64 is the multiple, not the number of days.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36562,9 +36562,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q27",
       "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "prompt": "If log_3(x) = 8, what is x?",
-      "answerText": "6561",
-      "explanation": "Key Concept: Exponentiate both sides with the same base.\nStep-by-Step Solution: x = 3^8 = 6561.\nShortcut: Raise the base to the value of the logarithm.\nExam Trap: Multiplying the base by the logarithm gives the product, not the power.",
+      "prompt": "A sample's acidity is reported as minus the base-10 logarithm of its concentration. Dividing the concentration by 10^5 changes the reading by how many units?",
+      "answerText": "5",
+      "explanation": "Key Concept: Dividing by a power of ten subtracts that power from the logarithm, and the minus sign turns the subtraction into an addition.\nStep-by-Step Solution: The logarithm falls by 5, so minus the logarithm rises by 5.\nShortcut: A tenfold dilution is one unit, so 10^5 is 5 units.\nExam Trap: 1 has the sign reversed.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36572,9 +36572,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q28",
       "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "prompt": "How many digits does 100000000000 x 9 have?",
-      "answerText": "12",
-      "explanation": "Key Concept: Write the number with a leading factor between one and ten.\nStep-by-Step Solution: 9 x 10^11 has 12 digits, since the leading factor is below ten.\nShortcut: The digit count is the exponent of ten plus one.\nExam Trap: Adding the leading factor to the count treats a factor as a digit.",
+      "prompt": "A display has 512 rows of 2048 pixels, and each pixel carries a decimal address. How many digits does the largest address need?",
+      "answerText": "7",
+      "explanation": "Key Concept: The digit count of a number is one more than the integer part of its base-10 logarithm.\nStep-by-Step Solution: 512 x 2048 = 1048576, which has 7 digits.\nShortcut: Compare the pixel count against the powers of ten either side of it.\nExam Trap: 6 is the exponent below the value, not the digit count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36582,9 +36582,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q29",
       "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "prompt": "How many trailing zeros does 40 factorial have?",
-      "answerText": "9",
-      "explanation": "Key Concept: Trailing zeros come from factors of five, because twos are plentiful.\nStep-by-Step Solution: floor(40/5) + floor(40/25) = 9.\nShortcut: Divide by five, then by twenty-five, and add.\nExam Trap: Dividing by ten counts the tens instead of the fives that make them.",
+      "prompt": "A warehouse moving 80000 units a day reports the integer part of the base-10 logarithm of its throughput. What integer does it report?",
+      "answerText": "4",
+      "explanation": "Key Concept: The integer part of the base-10 logarithm is the digit count less one.\nStep-by-Step Solution: 80000 has 5 digits, so the integer part is 4.\nShortcut: Count the digits and subtract one.\nExam Trap: 5 is the digit count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -36592,9 +36592,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-log-m2-q30",
       "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "prompt": "What is the smallest integer x for which log_3(x) > 8?",
-      "answerText": "6562",
-      "explanation": "Key Concept: Exponentiate, keeping the strict inequality because the base exceeds one.\nStep-by-Step Solution: x > 6561, so the smallest integer is 6562.\nShortcut: Strict, so step one past the boundary.\nExam Trap: The boundary itself satisfies an equality, not the inequality.",
+      "prompt": "A culture grows by a factor of 2 every 5 hours. By what factor has it grown after 10 hours?",
+      "answerText": "4",
+      "explanation": "Key Concept: Each period multiplies by the same factor, so raise it to the number of periods.\nStep-by-Step Solution: 10 hours is 2 periods, so the growth factor is 2^2 = 4.\nShortcut: Divide the elapsed time by the period, then exponentiate.\nExam Trap: 4 multiplies instead of exponentiating.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
