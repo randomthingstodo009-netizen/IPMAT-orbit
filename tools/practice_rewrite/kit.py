@@ -174,6 +174,9 @@ class Builder:
         self.sa_style = sa_style
         self.topic = topic
         self.rng = random.Random(seed)
+        # How many keys have been placed in each of the four slots so far; see
+        # _options for why the placement is counted rather than shuffled.
+        self.key_slots = [0, 0, 0, 0]
         self.items: list[dict] = []
         self._mcq = 0
         self._sa = 0
@@ -253,9 +256,22 @@ class Builder:
             )
         opts = opts[:4]
         # A key in slot 0 for every question is guessable, and every other set
-        # in the bank rotates.
-        self.rng.shuffle(opts)
-        return [o + unit for o in opts], opts.index(want)
+        # in the bank rotates - but a plain shuffle is not enough. The shuffle
+        # runs off one seeded stream for the whole paper, so a bad seed can land
+        # a third of a paper's answers on the same option; the 2D mensuration
+        # set shipped with fourteen of its twenty-five keys in slot 2, which a
+        # candidate could have exploited without knowing any geometry. Choosing
+        # the slot from a running count keeps the placement random while keeping
+        # the totals near a quarter each, without making the position periodic.
+        slots = self.key_slots
+        # 6.25 is a quarter of a 25-question paper: an unused slot is attractive,
+        # an over-used one is not, and the floor keeps an over-full slot from
+        # becoming impossible.
+        weights = [max(1.0, 6.25 - slots[i]) for i in range(4)]
+        target = self.rng.choices(range(4), weights=weights)[0]
+        opts[0], opts[target] = opts[target], opts[0]
+        slots[target] += 1
+        return [o + unit for o in opts], target
 
     # -- public API ------------------------------------------------------- #
     def mcq(self, prompt, answer, wrongs, concept, steps, shortcut, trap,

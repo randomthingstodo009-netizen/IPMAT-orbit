@@ -26050,9 +26050,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The pair (x, y) satisfies 3x + 5y = 31 and 2x + 3y = 19. What is x + y?",
       "options": [
+        "31",
         "-3",
         "10",
-        "31",
         "7"
       ],
       "answer": 3,
@@ -26067,9 +26067,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The pair (x, y) satisfies 4x + 5y = 31 and 2x + 4y = 20. What is x + y?",
       "options": [
         "7",
-        "31",
+        "1",
         "12",
-        "1"
+        "31"
       ],
       "answer": 0,
       "explanation": "Key Concept: The sum of the variables sits between the two equations; adding them is enough when the coefficients are close.\nStep-by-Step Solution: Eliminating gives x = 4 and y = 3, so x + y = 7.\nShortcut: With a determinant of 6 the two variables come out as whole numbers, so solve and add.\nExam Trap: Stopping at x and entering that value instead of the sum.",
@@ -26082,12 +26082,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If 5x + 2y = 38 and 2x + 5y = 32, what is x - y?",
       "options": [
-        "-2",
         "24",
-        "2",
-        "10"
+        "-2",
+        "10",
+        "2"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Subtracting the two equations gives (a - b)(x - y) directly, so neither variable needs to be found.\nStep-by-Step Solution: Subtracting: (5 - 2)(x - y) = 6, so x - y = 2.\nShortcut: In this symmetric shape subtract the equations rather than solving them.\nExam Trap: Reversing the subtraction gives the negative, which is offered.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26098,12 +26098,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If 5x + 2y = 51 and 2x + 5y = 33, what is x - y?",
       "options": [
-        "27",
         "6",
+        "-6",
         "12",
-        "-6"
+        "27"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Subtracting the two equations gives (a - b)(x - y) directly, so neither variable needs to be found.\nStep-by-Step Solution: Subtracting: (5 - 2)(x - y) = 18, so x - y = 6.\nShortcut: In this symmetric shape subtract the equations rather than solving them.\nExam Trap: Reversing the subtraction gives the negative, which is offered.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26114,12 +26114,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two positive numbers have sum 7 and the sum of their squares is 29. What is their product?",
       "options": [
+        "22",
         "20",
         "21",
-        "10",
-        "22"
+        "10"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: (x + y)^2 = x^2 + 2xy + y^2, so the cross term is recoverable from the other two.\nStep-by-Step Solution: 2xy = 7^2 - 29 = 20, so xy = 10.\nShortcut: Square the sum, subtract the sum of squares, then halve.\nExam Trap: 49 - 29 = 20 is 2xy, not xy: the halving is the step that gets dropped.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26146,12 +26146,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two numbers have difference 2 and product 15. What is the sum of their squares?",
       "options": [
-        "30",
-        "34",
+        "4",
         "19",
-        "4"
+        "34",
+        "30"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: x^2 + y^2 = (x - y)^2 + 2xy.\nStep-by-Step Solution: x^2 + y^2 = 2^2 + 2(15) = 34.\nShortcut: Use the difference form and add the cross term; the numbers themselves are not needed.\nExam Trap: Using 4 alone treats the cross term as zero.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26162,12 +26162,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what value of k does the system 2x + 5y = 12 and 6x + ky = 30 have no solution?",
       "options": [
-        "5/3",
-        "6",
         "5",
-        "15"
+        "15",
+        "6",
+        "5/3"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: No solution means the lines are parallel and distinct: the coefficients are proportional, the constants are not.\nStep-by-Step Solution: Proportionality needs 2/6 = 5/k, so k = 15. Then the constants are in ratio 12:30, which is not 2:6, so the lines are parallel and never meet.\nShortcut: Match the coefficient ratio first, then check the constants do not carry the same ratio.\nExam Trap: k = 5 copies the y-coefficient instead of scaling it, which leaves a single intersection.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26178,12 +26178,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what value of k do the equations 5x + 7y = 17 and 15x + ky = 51 have infinitely many solutions?",
       "options": [
-        "15",
         "21",
         "7",
+        "15",
         "12"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Infinitely many solutions means the second equation is a multiple of the first, constants included.\nStep-by-Step Solution: 15/5 = 3 and 51/17 = 3 already agree, so k must carry the same ratio: k = 7 x 3 = 21.\nShortcut: Divide the constant column first; if those ratios agree the coefficient ratio is forced.\nExam Trap: k = 7 leaves exactly one solution, which is the more familiar question.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26194,12 +26194,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many positive-integer ordered pairs (x, y) satisfy 7x + 11y = 242?",
       "options": [
-        "2",
+        "3",
         "4",
-        "5",
-        "3"
+        "2",
+        "5"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: One variable steps by the other's coefficient, so the count is the number of steps that keep both positive.\nStep-by-Step Solution: Modulo 11 the equation gives x = 33 mod 11. The pairs are (33, 1), (22, 8), (11, 15), so there are 3.\nShortcut: Find one solution by inspection, then step x by 11 and y down by 7 until a value reaches zero.\nExam Trap: Counting the pair whose second coordinate is 0 as positive adds exactly one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26211,11 +26211,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "How many positive-integer ordered pairs (x, y) satisfy 5x + 12y = 300?",
       "options": [
         "3",
-        "4",
         "5",
+        "4",
         "6"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: One variable steps by the other's coefficient, so the count is the number of steps that keep both positive.\nStep-by-Step Solution: Modulo 12 the equation gives x = 48 mod 12. The pairs are (48, 5), (36, 10), (24, 15), (12, 20), so there are 4.\nShortcut: Find one solution by inspection, then step x by 12 and y down by 5 until a value reaches zero.\nExam Trap: Counting the pair whose second coordinate is 0 as positive adds exactly one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26226,12 +26226,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If x + y + z = 12, x + 2y + 3z = 26 and 2x - y + z = 7, what is x^2 + y^2 + z^2?",
       "options": [
-        "50",
         "144",
+        "50",
         "25",
         "36"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Three equations in three unknowns: eliminate one variable at a time, there is no shortcut that skips it.\nStep-by-Step Solution: The solution is x = 3, y = 4, z = 5, so the sum of squares is 9 + 16 + 25 = 50.\nShortcut: Combine the first two equations to kill z, which is the only variable with coefficient 3.\nExam Trap: Squaring the sum of the variables gives a much larger number than summing their squares.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26242,12 +26242,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The system x + y + z = 12, x - y = -1 and y - z = -1 has a solution. What is z?",
       "options": [
-        "6",
         "3",
+        "5",
         "4",
-        "5"
+        "6"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Substitute the two difference relations into the sum; the variable left over is the one with no equation of its own.\nStep-by-Step Solution: x = z + -2 and y = z + -1, so (z + -2) + (z + -1) + z = 12, giving z = 5.\nShortcut: Express both other variables in terms of the target before substituting.\nExam Trap: x comes out of the substitution first and is offered because it arrives first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26258,12 +26258,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "3 years ago a father was 4 times as old as his son. In 5 years he will be 2 times as old. What is the father's present age?",
       "options": [
-        "19",
+        "16",
         "7",
         "24",
-        "16"
+        "19"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Each time clause is its own equation; the pair is solved afterwards.\nStep-by-Step Solution: f - 3 = 4(s - 3) and f + 5 = 2(s + 5). Eliminating f gives s = 7 and f = 19.\nShortcut: Subtract the two equations to remove f before expanding anything.\nExam Trap: The son's age falls out first and is offered because it is the number just computed.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26275,11 +26275,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A chemist mixes a 20% solution with a 50% solution to obtain 60 litres of a 30% solution. How many litres of the 50% solution are used?",
       "options": [
         "40",
-        "10",
+        "20",
         "30",
-        "20"
+        "10"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Two equations: the volumes add to the total, and the solute adds to the stated strength.\nStep-by-Step Solution: 20a + 50b = 1800 with a + b = 60 gives (30)b = 600, so b = 20.\nShortcut: The split is 10 parts of the 20% to 20 parts of the 50% - here 10:20.\nExam Trap: The volume of the weaker solution is offered, and it is the complement rather than the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26290,12 +26290,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sum of 6000 is split between two schemes paying 8% and 12% simple interest. The total annual interest is 560. How much is invested at 12%?",
       "options": [
-        "2000",
+        "3000",
         "4000",
-        "4666",
-        "3000"
+        "2000",
+        "4666"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: The two amounts add to the principal and their interest adds to the stated total.\nStep-by-Step Solution: 8a + 12b = 56000 with a + b = 6000 gives (12 - 8)b = 56000 - 48000, so b = 2000.\nShortcut: Interest at 8% on the whole sum is the floor; each unit moved to 12% adds 4 units of that floor.\nExam Trap: The amount at the lower rate is offered, and it is the complement rather than the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26306,12 +26306,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A boat covers 60 km downstream and 20 km upstream in 4 hours, and 30 km downstream and 50 km upstream in 6 hours. What is its speed in still water, in km/h?",
       "options": [
-        "40",
         "30",
         "20",
-        "10"
+        "10",
+        "40"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Substitute u = 1/D and v = 1/U to turn the distance equations into linear ones in the reciprocals.\nStep-by-Step Solution: 60u + 20v = 4 and 30u + 50v = 6. So D = 30 and U = 10, and still-water speed is (D + U)/2 = 20.\nShortcut: The current cancels in the average of the two speeds over ground.\nExam Trap: Downstream speed is boat plus current and is offered because it is the larger, easier number.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26323,11 +26323,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The line 3x + 4y = 12 cuts the axes at A and B. What is the area of triangle OAB, O being the origin?",
       "options": [
         "14",
+        "12",
         "7",
-        "6",
-        "12"
+        "6"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: The intercepts are where the other variable is zero, so the triangle is right-angled at O.\nStep-by-Step Solution: The intercepts are 4 and 3, so the area is half their product, 6.\nShortcut: For Ax + By = C the area against the axes is C^2/(2AB).\nExam Trap: Dropping the half gives a rectangle rather than a triangle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26338,10 +26338,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The line 4x + 5y = 20 meets the axes at A and B. Find the sum of the x-intercept and the y-intercept.",
       "options": [
-        "4",
         "5",
+        "20",
         "9",
-        "20"
+        "4"
       ],
       "answer": 2,
       "explanation": "Key Concept: Each intercept is found by setting the other variable to zero.\nStep-by-Step Solution: The intercepts are 5 and 4, whose sum is 9.\nShortcut: The intercept form x/p + y/q = 1 names both intercepts at once.\nExam Trap: Multiplying the intercepts answers the area question instead.",
@@ -26354,12 +26354,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The lines 3x + 3y = 209 and 6x + 6y = 421 are drawn. How many points of intersection do the two lines have in the plane?",
       "options": [
-        "0",
         "3",
+        "1",
         "2",
-        "1"
+        "0"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Two lines meet exactly once unless their coefficients are proportional; then they are parallel or identical.\nStep-by-Step Solution: The coefficient ratios agree (6/3 = 6/3 = 2) but the constants give 421/209, which is not 2. The lines are therefore parallel and distinct: no intersection.\nShortcut: Compare the constant ratio last; equal coefficients alone prove nothing.\nExam Trap: Proportional coefficients with a mismatched constant is the no-solution case, not the infinite one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26370,9 +26370,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The line through (1, 2) and (3, 8) meets the line through (0, 2) and (4, 10) at (a, b). What is a + b?",
       "options": [
-        "3",
         "5",
         "-5",
+        "3",
         "11"
       ],
       "answer": 3,
@@ -26386,12 +26386,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The system kx + 3y = 5 and 2x + (k + 1)y = 8 fails to have a unique solution for two values of k. What is their sum?",
       "options": [
+        "-1",
         "1",
-        "-6",
         "6",
-        "-1"
+        "-6"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Uniqueness fails exactly when the determinant vanishes; that gives a quadratic in k.\nStep-by-Step Solution: The determinant is k(k + 1) - 6 = 0, that is k^2 + 1k - 6 = 0. The sum of its roots is -1.\nShortcut: The sum of the roots is minus the coefficient of k; the constant never needs factoring.\nExam Trap: Reporting 6 gives the product of the roots, not their sum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26402,12 +26402,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A shop sells pens at 5 each and notebooks at 20 each. A customer buys 12 items and pays 165. How many notebooks did the customer buy?",
       "options": [
-        "5",
         "7",
+        "5",
         "8",
         "6"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Two unknowns, one count equation and one money equation.\nStep-by-Step Solution: p + n = 12 and 5p + 20n = 165 give (20 - 5)n = 165 - 60, so n = 7.\nShortcut: Subtract the cheap price from every item, then divide the excess by the price gap.\nExam Trap: The number of pens is offered, and it is the complement rather than the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26418,12 +26418,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The sum of two numbers is 15 and the sum of their reciprocals is 3/10. What is their product?",
       "options": [
+        "50",
         "15",
-        "1.5",
         "4.5",
-        "50"
+        "1.5"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: 1/a + 1/b = (a + b)/ab, so the product is the sum divided by the reciprocal sum.\nStep-by-Step Solution: (15)/ab = 3/10, so ab = 15 x 10/3 = 50.\nShortcut: Rearrange before substituting; this is one step.\nExam Trap: Multiplying instead of dividing by the reciprocal sum is the usual slip.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26434,8 +26434,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two pipes fill a tank in 12 and 20 minutes. A drain empties it in 30 minutes. If both pipes and the drain are open, how long does the tank take to fill?",
       "options": [
-        "7.5",
         "30",
+        "7.5",
         "12",
         "10"
       ],
@@ -26500,12 +26500,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The pair (x, y) satisfies 3x + 5y = 44 and 2x + 3y = 27. What is x + y?",
       "options": [
-        "-4",
         "44",
-        "10",
-        "21"
+        "-4",
+        "21",
+        "10"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: The sum of the variables sits between the two equations; adding them is enough when the coefficients are close.\nStep-by-Step Solution: Eliminating gives x = 3 and y = 7, so x + y = 10.\nShortcut: With a determinant of -1 the two variables come out as whole numbers, so solve and add.\nExam Trap: Stopping at x and entering that value instead of the sum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26516,12 +26516,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The pair (x, y) satisfies 4x + 5y = 50 and 2x + 4y = 34. What is x + y?",
       "options": [
-        "30",
-        "50",
         "11",
-        "-1"
+        "-1",
+        "30",
+        "50"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The sum of the variables sits between the two equations; adding them is enough when the coefficients are close.\nStep-by-Step Solution: Eliminating gives x = 5 and y = 6, so x + y = 11.\nShortcut: With a determinant of 6 the two variables come out as whole numbers, so solve and add.\nExam Trap: Stopping at x and entering that value instead of the sum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26532,12 +26532,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If 7x + 3y = 44 and 3x + 7y = 36, what is x - y?",
       "options": [
-        "-2",
         "8",
-        "15",
-        "2"
+        "-2",
+        "2",
+        "15"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: Subtracting the two equations gives (a - b)(x - y) directly, so neither variable needs to be found.\nStep-by-Step Solution: Subtracting: (7 - 3)(x - y) = 8, so x - y = 2.\nShortcut: In this symmetric shape subtract the equations rather than solving them.\nExam Trap: Reversing the subtraction gives the negative, which is offered.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26548,12 +26548,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If 7x + 3y = 68 and 3x + 7y = 52, what is x - y?",
       "options": [
-        "12",
-        "32",
         "4",
-        "-4"
+        "-4",
+        "12",
+        "32"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Subtracting the two equations gives (a - b)(x - y) directly, so neither variable needs to be found.\nStep-by-Step Solution: Subtracting: (7 - 3)(x - y) = 16, so x - y = 4.\nShortcut: In this symmetric shape subtract the equations rather than solving them.\nExam Trap: Reversing the subtraction gives the negative, which is offered.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26564,8 +26564,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two positive numbers have sum 8 and the sum of their squares is 50. What is their product?",
       "options": [
-        "14",
         "15",
+        "14",
         "7",
         "42"
       ],
@@ -26582,8 +26582,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "73",
         "82",
-        "18",
-        "64"
+        "64",
+        "18"
       ],
       "answer": 1,
       "explanation": "Key Concept: x^2 + y^2 = (x - y)^2 + 2xy.\nStep-by-Step Solution: x^2 + y^2 = 8^2 + 2(9) = 82.\nShortcut: Use the difference form and add the cross term; the numbers themselves are not needed.\nExam Trap: Using 64 alone treats the cross term as zero.",
@@ -26596,12 +26596,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two numbers have difference 3 and product 10. What is the sum of their squares?",
       "options": [
+        "29",
         "19",
         "9",
-        "20",
-        "29"
+        "20"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: x^2 + y^2 = (x - y)^2 + 2xy.\nStep-by-Step Solution: x^2 + y^2 = 3^2 + 2(10) = 29.\nShortcut: Use the difference form and add the cross term; the numbers themselves are not needed.\nExam Trap: Using 9 alone treats the cross term as zero.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26612,12 +26612,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what value of k does the system 2x + 6y = 14 and 8x + ky = 40 have no solution?",
       "options": [
-        "24",
         "1.5",
         "6",
-        "8"
+        "8",
+        "24"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: No solution means the lines are parallel and distinct: the coefficients are proportional, the constants are not.\nStep-by-Step Solution: Proportionality needs 2/8 = 6/k, so k = 24. Then the constants are in ratio 14:40, which is not 2:8, so the lines are parallel and never meet.\nShortcut: Match the coefficient ratio first, then check the constants do not carry the same ratio.\nExam Trap: k = 6 copies the y-coefficient instead of scaling it, which leaves a single intersection.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26628,12 +26628,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what value of k do the equations 3x + 5y = 11 and 9x + ky = 33 have infinitely many solutions?",
       "options": [
-        "9",
+        "8",
         "5",
-        "15",
-        "8"
+        "9",
+        "15"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Infinitely many solutions means the second equation is a multiple of the first, constants included.\nStep-by-Step Solution: 9/3 = 3 and 33/11 = 3 already agree, so k must carry the same ratio: k = 5 x 3 = 15.\nShortcut: Divide the constant column first; if those ratios agree the coefficient ratio is forced.\nExam Trap: k = 5 leaves exactly one solution, which is the more familiar question.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26644,12 +26644,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many positive-integer ordered pairs (x, y) satisfy 4x + 9y = 218?",
       "options": [
-        "6",
         "5",
         "7",
+        "6",
         "8"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: One variable steps by the other's coefficient, so the count is the number of steps that keep both positive.\nStep-by-Step Solution: Modulo 9 the equation gives x = 50 mod 9. The pairs are (50, 2), (41, 6), (32, 10), (23, 14), (14, 18), (5, 22), so there are 6.\nShortcut: Find one solution by inspection, then step x by 9 and y down by 4 until a value reaches zero.\nExam Trap: Counting the pair whose second coordinate is 0 as positive adds exactly one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26660,12 +26660,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many positive-integer ordered pairs (x, y) satisfy 6x + 11y = 200?",
       "options": [
+        "3",
         "4",
-        "5",
         "2",
-        "3"
+        "5"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: One variable steps by the other's coefficient, so the count is the number of steps that keep both positive.\nStep-by-Step Solution: Modulo 11 the equation gives x = 26 mod 11. The pairs are (26, 4), (15, 10), (4, 16), so there are 3.\nShortcut: Find one solution by inspection, then step x by 11 and y down by 6 until a value reaches zero.\nExam Trap: Counting the pair whose second coordinate is 0 as positive adds exactly one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26676,12 +26676,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If x + y + z = 15, x + 2y + 3z = 35 and 2x - y + z = 5, what is x^2 + y^2 + z^2?",
       "options": [
-        "225",
-        "89",
         "45",
-        "40"
+        "225",
+        "40",
+        "89"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Three equations in three unknowns: eliminate one variable at a time, there is no shortcut that skips it.\nStep-by-Step Solution: The solution is x = 2, y = 6, z = 7, so the sum of squares is 4 + 36 + 49 = 89.\nShortcut: Combine the first two equations to kill z, which is the only variable with coefficient 3.\nExam Trap: Squaring the sum of the variables gives a much larger number than summing their squares.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26692,12 +26692,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The system x + y + z = 15, x - y = -4 and y - z = -1 has a solution. What is z?",
       "options": [
-        "6",
         "8",
-        "7",
-        "2"
+        "2",
+        "6",
+        "7"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Substitute the two difference relations into the sum; the variable left over is the one with no equation of its own.\nStep-by-Step Solution: x = z + -5 and y = z + -1, so (z + -5) + (z + -1) + z = 15, giving z = 7.\nShortcut: Express both other variables in terms of the target before substituting.\nExam Trap: x comes out of the substitution first and is offered because it arrives first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26709,11 +26709,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "5 years ago a father was 3 times as old as his son. In 10 years he will be 2 times as old. What is the father's present age?",
       "options": [
         "20",
-        "45",
         "50",
-        "60"
+        "60",
+        "45"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Each time clause is its own equation; the pair is solved afterwards.\nStep-by-Step Solution: f - 5 = 3(s - 5) and f + 10 = 2(s + 10). Eliminating f gives s = 20 and f = 50.\nShortcut: Subtract the two equations to remove f before expanding anything.\nExam Trap: The son's age falls out first and is offered because it is the number just computed.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26726,8 +26726,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "24",
         "36",
-        "10",
-        "30"
+        "30",
+        "10"
       ],
       "answer": 0,
       "explanation": "Key Concept: Two equations: the volumes add to the total, and the solute adds to the stated strength.\nStep-by-Step Solution: 20a + 45b = 1800 with a + b = 60 gives (25)b = 600, so b = 24.\nShortcut: The split is 10 parts of the 20% to 15 parts of the 45% - here 10:15.\nExam Trap: The volume of the weaker solution is offered, and it is the complement rather than the answer.",
@@ -26740,12 +26740,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sum of 9000 is split between two schemes paying 6% and 10% simple interest. The total annual interest is 700. How much is invested at 10%?",
       "options": [
-        "4000",
-        "7000",
+        "4500",
         "5000",
-        "4500"
+        "4000",
+        "7000"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: The two amounts add to the principal and their interest adds to the stated total.\nStep-by-Step Solution: 6a + 10b = 70000 with a + b = 9000 gives (10 - 6)b = 70000 - 54000, so b = 4000.\nShortcut: Interest at 6% on the whole sum is the floor; each unit moved to 10% adds 4 units of that floor.\nExam Trap: The amount at the lower rate is offered, and it is the complement rather than the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26756,12 +26756,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A boat covers 48 km downstream and 16 km upstream in 4 hours, and 40 km downstream and 25 km upstream in 5 hours. What is its speed in still water, in km/h?",
       "options": [
-        "17.5",
-        "35",
+        "7",
         "28",
-        "7"
+        "17.5",
+        "35"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Substitute u = 1/D and v = 1/U to turn the distance equations into linear ones in the reciprocals.\nStep-by-Step Solution: 48u + 16v = 4 and 40u + 25v = 5. So D = 28 and U = 7, and still-water speed is (D + U)/2 = 17.5.\nShortcut: The current cancels in the average of the two speeds over ground.\nExam Trap: Downstream speed is boat plus current and is offered because it is the larger, easier number.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26772,12 +26772,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The line 6x + 8y = 48 cuts the axes at A and B. What is the area of triangle OAB, O being the origin?",
       "options": [
-        "14",
-        "24",
+        "28",
         "48",
-        "28"
+        "14",
+        "24"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The intercepts are where the other variable is zero, so the triangle is right-angled at O.\nStep-by-Step Solution: The intercepts are 8 and 6, so the area is half their product, 24.\nShortcut: For Ax + By = C the area against the axes is C^2/(2AB).\nExam Trap: Dropping the half gives a rectangle rather than a triangle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26788,12 +26788,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The line 5x + 10y = 50 meets the axes at A and B. Find the sum of the x-intercept and the y-intercept.",
       "options": [
-        "5",
-        "10",
         "15",
-        "50"
+        "50",
+        "10",
+        "5"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Each intercept is found by setting the other variable to zero.\nStep-by-Step Solution: The intercepts are 10 and 5, whose sum is 15.\nShortcut: The intercept form x/p + y/q = 1 names both intercepts at once.\nExam Trap: Multiplying the intercepts answers the area question instead.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26804,12 +26804,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The lines 4x + 3y = 218 and 8x + 6y = 439 are drawn. How many points of intersection do the two lines have in the plane?",
       "options": [
-        "2",
-        "3",
+        "0",
         "1",
-        "0"
+        "2",
+        "3"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Two lines meet exactly once unless their coefficients are proportional; then they are parallel or identical.\nStep-by-Step Solution: The coefficient ratios agree (8/4 = 6/3 = 2) but the constants give 439/218, which is not 2. The lines are therefore parallel and distinct: no intersection.\nShortcut: Compare the constant ratio last; equal coefficients alone prove nothing.\nExam Trap: Proportional coefficients with a mismatched constant is the no-solution case, not the infinite one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26821,11 +26821,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The line through (2, 3) and (4, 11) meets the line through (0, 1) and (3, 10) at (a, b). What is a + b?",
       "options": [
         "7",
-        "25",
         "-13",
-        "6"
+        "6",
+        "25"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Two points fix a line; two lines fix their intersection.\nStep-by-Step Solution: The first line is y = 4x + -5 and the second is y = 3x + 1. Solving gives (6, 19), so a + b = 25.\nShortcut: Equate the two slope-intercept forms; there is no need to build the general equations.\nExam Trap: The two slopes sum to something coincidental and small, which is offered.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26837,11 +26837,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The system kx + 3y = 5 and 2x + (k + 2)y = 8 fails to have a unique solution for two values of k. What is their sum?",
       "options": [
         "2",
-        "6",
         "-2",
+        "6",
         "-6"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Uniqueness fails exactly when the determinant vanishes; that gives a quadratic in k.\nStep-by-Step Solution: The determinant is k(k + 2) - 6 = 0, that is k^2 + 2k - 6 = 0. The sum of its roots is -2.\nShortcut: The sum of the roots is minus the coefficient of k; the constant never needs factoring.\nExam Trap: Reporting 6 gives the product of the roots, not their sum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26852,10 +26852,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A shop sells pens at 8 each and notebooks at 25 each. A customer buys 13 items and pays 206. How many notebooks did the customer buy?",
       "options": [
-        "5",
+        "7",
         "6",
         "8",
-        "7"
+        "5"
       ],
       "answer": 1,
       "explanation": "Key Concept: Two unknowns, one count equation and one money equation.\nStep-by-Step Solution: p + n = 13 and 8p + 25n = 206 give (25 - 8)n = 206 - 104, so n = 6.\nShortcut: Subtract the cheap price from every item, then divide the excess by the price gap.\nExam Trap: The number of pens is offered, and it is the complement rather than the answer.",
@@ -26868,12 +26868,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The sum of two numbers is 12 and the sum of their reciprocals is 3/8. What is their product?",
       "options": [
-        "1.5",
         "4.5",
         "12",
-        "32"
+        "32",
+        "1.5"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: 1/a + 1/b = (a + b)/ab, so the product is the sum divided by the reciprocal sum.\nStep-by-Step Solution: (12)/ab = 3/8, so ab = 12 x 8/3 = 32.\nShortcut: Rearrange before substituting; this is one step.\nExam Trap: Multiplying instead of dividing by the reciprocal sum is the usual slip.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26886,8 +26886,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "7.2",
         "9",
-        "36",
-        "12"
+        "12",
+        "36"
       ],
       "answer": 1,
       "explanation": "Key Concept: Rates add: each pipe contributes its own fraction of the tank per minute, and the drain subtracts.\nStep-by-Step Solution: Per minute the tank gains 1/12 + 1/18 - 1/36 = 0.111, so it fills in 9 minutes.\nShortcut: Work in fractions of a tank per minute, never in minutes per tank.\nExam Trap: Ignoring the drain gives the two-pipe answer, which is offered.",
@@ -26966,12 +26966,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If a + b = 12 and ab = 27, what is a^3 + b^3?",
       "options": [
-        "756",
-        "1701",
+        "324",
         "1728",
-        "324"
+        "756",
+        "1701"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: a^3 + b^3 = (a + b)^3 - 3ab(a + b).\nStep-by-Step Solution: a^3 + b^3 = 1728 - 3(27)(12) = 756.\nShortcut: Cube the sum and subtract three times the product times the sum.\nExam Trap: Cubing the sum alone overcounts by exactly 3ab(a + b).",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -26982,10 +26982,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If a and b are the roots of x^2 - 7x + 12 = 0, what is a^4 + b^4?",
       "options": [
-        "144",
+        "625",
         "337",
         "2401",
-        "625"
+        "144"
       ],
       "answer": 1,
       "explanation": "Key Concept: a^4 + b^4 = (a^2 + b^2)^2 - 2(ab)^2.\nStep-by-Step Solution: a^2 + b^2 = 25, so a^4 + b^4 = 625 - 2(12)^2 = 337.\nShortcut: Square the a^2 + b^2 answer, then subtract twice the product squared.\nExam Trap: Stopping at the square of a^2 + b^2 overcounts by 2a^2b^2 = 288.",
@@ -26998,12 +26998,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If a and b are the roots of x^2 - 10x + 24 = 0, what is 1/a + 1/b?",
       "options": [
-        "10",
-        "24",
         "24/10",
-        "10/24"
+        "10/24",
+        "10",
+        "24"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: 1/a + 1/b = (a + b)/ab.\nStep-by-Step Solution: (a + b)/ab = 10/24.\nShortcut: Combine the fractions first; neither root is needed.\nExam Trap: Inverting the fraction gives ab/(a + b), a different quantity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27014,10 +27014,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If a and b are the roots of x^2 - 10x + 16 = 0, what is a/b + b/a?",
       "options": [
-        "100/16",
         "16",
+        "68",
         "68/16",
-        "68"
+        "100/16"
       ],
       "answer": 2,
       "explanation": "Key Concept: a/b + b/a = (a^2 + b^2)/ab.\nStep-by-Step Solution: (a^2 + b^2)/ab = (100 - 32)/16 = 68/16.\nShortcut: Reduce to the sum and the product before substituting anything.\nExam Trap: The numerator alone is offered; dividing by ab is the step that gets dropped.",
@@ -27030,12 +27030,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what value of k does x^2 - 8x + k = 0 have equal roots?",
       "options": [
-        "4",
         "8",
-        "17",
-        "16"
+        "4",
+        "16",
+        "17"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: Equal roots means the discriminant b^2 - 4ac is zero.\nStep-by-Step Solution: (8)^2 - 4k = 0 gives 4k = 64, so k = 16.\nShortcut: Halve the middle coefficient and square it.\nExam Trap: Using 4 treats the middle coefficient as 4 rather than 8.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27046,12 +27046,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many distinct real roots does x^2 - 8x + 18 = 0 have?",
       "options": [
-        "2",
-        "1",
         "0",
+        "1",
+        "2",
         "3"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The sign of the discriminant decides the count of distinct real roots.\nStep-by-Step Solution: b^2 - 4ac = 64 - 4(18) = -8, negative, so there are no real roots.\nShortcut: Compare 16 with the constant: a constant above the square of half the middle coefficient means complex roots.\nExam Trap: A negative discriminant is not two equal roots; equal roots need a zero discriminant.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27062,12 +27062,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The roots of x^2 - 7x + 12 = 0 differ by 1. What is the discriminant?",
       "options": [
-        "48",
-        "1",
         "49",
-        "2"
+        "2",
+        "48",
+        "1"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The difference between the roots is the square root of the discriminant.\nStep-by-Step Solution: The discriminant is 1^2 = 1. Checking: 7^2 - 4(12) = 1.\nShortcut: Square the stated difference; no root needs finding.\nExam Trap: Reporting the difference itself misses the definition.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27078,8 +27078,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "One root of x^2 - 12x + k = 0 is twice the other. What is k?",
       "options": [
-        "16",
         "24",
+        "16",
         "32",
         "144"
       ],
@@ -27094,12 +27094,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If one root of 2x^2 - 12x + c = 0 is the reciprocal of the other, what is c?",
       "options": [
+        "2",
         "0",
         "1",
-        "4",
-        "2"
+        "4"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Reciprocal roots have product 1, and the product is c/a.\nStep-by-Step Solution: c/a = 1 with a = 2 gives c = 2.\nShortcut: Reciprocal roots mean product 1; read c straight off.\nExam Trap: Setting c = 1 fixes the product at 1/2 instead of 1.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27110,12 +27110,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The cubic x^3 - 11x^2 + 14x - 14 = 0 has 2 as a root. What is the sum of the other two roots?",
       "options": [
-        "11",
         "9",
-        "14",
-        "5"
+        "11",
+        "5",
+        "14"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: For a monic cubic the sum of all three roots is minus the x^2 coefficient.\nStep-by-Step Solution: All three sum to 11; removing the known root 2 leaves 9.\nShortcut: Read the total from the coefficient and subtract what is known.\nExam Trap: Reporting the total including the known root is offered.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27126,9 +27126,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The cubic x^3 - 6x^2 + 11x - 6 is divided by x - 2. What is the remainder?",
       "options": [
+        "2",
         "-6",
         "11",
-        "2",
         "0"
       ],
       "answer": 3,
@@ -27142,12 +27142,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "x^2 + 3x + 4 leaves remainder 8 on division by x - 1. What remainder does it leave on division by x + 1?",
       "options": [
-        "8",
-        "2",
         "7",
-        "-2"
+        "8",
+        "-2",
+        "2"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The remainder theorem applies at the zero of each divisor, which is -1 for x + 1.\nStep-by-Step Solution: Substituting x = -1 gives 1 - 3 + 4 = 2.\nShortcut: Only the sign of the linear term changes.\nExam Trap: Reusing x = 1 gives the first remainder, which is offered.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27158,12 +27158,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A polynomial leaves remainder 3 on division by x - 1 and remainder 7 on division by x - 3. What remainder does it leave on division by (x - 1)(x - 3), evaluated at x = 0?",
       "options": [
-        "2",
         "1",
-        "7",
-        "3"
+        "2",
+        "3",
+        "7"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The remainder on division by a quadratic is linear, so it has two unknown coefficients fixed by the two conditions.\nStep-by-Step Solution: Write the remainder as mx + c. Then m(1) + c = 3 and m(3) + c = 7, so m = 2 and c = 1, which is the value at x = 0.\nShortcut: Subtract the two conditions to get the slope directly.\nExam Trap: Averaging the two remainders assumes the remainder is constant, which it cannot be.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27191,9 +27191,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If both roots of x^2 - 7x + 10 = 0 are increased by 3, the new constant term is",
       "options": [
         "40",
-        "19",
         "10",
-        "31"
+        "31",
+        "19"
       ],
       "answer": 0,
       "explanation": "Key Concept: Shifting both roots by t changes the constant to (r1 + t)(r2 + t).\nStep-by-Step Solution: The new roots are 5 and 8, whose product is 40.\nShortcut: Multiply the shifted roots; rebuilding the equation is unnecessary.\nExam Trap: Adding twice the sum to the product double counts the cross term.",
@@ -27206,12 +27206,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The equations x^2 + 3x + 7 = 0 and x^2 + 7x + 3 = 0 have a common root. What is that root?",
       "options": [
-        "1",
-        "3",
         "7",
-        "-1"
+        "-1",
+        "3",
+        "1"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Subtracting the two equations eliminates x^2 and leaves a linear condition on the shared root.\nStep-by-Step Solution: Subtracting gives (3 - 7)(x - 1) = 0, so the shared root is 1. Substituting confirms it satisfies both.\nShortcut: Subtract the equations; the shared root is where the difference vanishes.\nExam Trap: Zero is offered because the difference of the coefficients looks like an intercept.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27222,12 +27222,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The minimum value of x^2 - 6x + 12 over all real x is",
       "options": [
-        "9",
-        "12",
+        "0",
         "3",
-        "0"
+        "12",
+        "9"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Complete the square: x^2 - 2px + p^2 + c has minimum c.\nStep-by-Step Solution: x^2 - 6x + 12 = (x - 3)^2 + 3, whose minimum is 3.\nShortcut: The minimum of a monic quadratic is the constant left after completing the square.\nExam Trap: Evaluating at x = 0 gives the constant term, which is not the minimum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27238,12 +27238,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the least value of x^2 - 8x + 22?",
       "options": [
-        "4",
-        "22",
+        "6",
         "0",
-        "6"
+        "22",
+        "4"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The vertex form fixes the minimum without calculus.\nStep-by-Step Solution: (x - 4)^2 + 6 has minimum 6.\nShortcut: Complete the square and read the constant.\nExam Trap: The constant term of the original expression is larger than the minimum by the square of the shift.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27254,12 +27254,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If x + 1/x = 9, what is x^2 + 1/x^2?",
       "options": [
-        "81",
         "18",
-        "80",
-        "79"
+        "81",
+        "79",
+        "80"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: (x + 1/x)^2 = x^2 + 2 + 1/x^2.\nStep-by-Step Solution: x^2 + 1/x^2 = 9^2 - 2 = 79.\nShortcut: Square and subtract two; x never needs solving.\nExam Trap: Adding two instead of subtracting flips the sign of the cross term.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27272,10 +27272,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "15",
         "125",
-        "110",
-        "140"
+        "140",
+        "110"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: (x + 1/x)^3 = x^3 + 3(x + 1/x) + 1/x^3.\nStep-by-Step Solution: x^3 + 1/x^3 = 5^3 - 3(5) = 110.\nShortcut: Cube and subtract three times the original expression.\nExam Trap: Cubing alone counts the cross terms the correction removes.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27286,12 +27286,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A quadratic has roots 3 and 4. What is the value of x^2 - (7)x + 12 at x = 1?",
       "options": [
-        "7",
         "6",
         "12",
+        "7",
         "-12"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: A quadratic with roots r1 and r2 equals (x - r1)(x - r2).\nStep-by-Step Solution: At x = 1 the value is (1 - 3)(1 - 4) = 6.\nShortcut: Use the factorised form; expanding is slower and easier to get wrong.\nExam Trap: Zero is offered because the roots make the expression zero, but 1 is not a root.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27302,12 +27302,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If a^2 = 9 + a, then a^3 equals",
       "options": [
-        "10a + 9",
-        "a + 9",
+        "10a + 10",
         "9a + 9",
-        "10a + 10"
+        "a + 9",
+        "10a + 9"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Reduce higher powers using the given relation rather than solving for a.\nStep-by-Step Solution: a^3 = a(a^2) = a(9 + a) = 9a + a^2 = 9a + 9 + a = 10a + 9.\nShortcut: Multiply by a once, then substitute the relation a second time.\nExam Trap: Substituting only once leaves a^2 in the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27334,12 +27334,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If the roots of x^2 - 10x + 24 = 0 are doubled, the new x coefficient is",
       "options": [
-        "-24",
+        "-20",
         "-10",
         "10",
-        "-20"
+        "-24"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Doubling every root doubles their sum, so the coefficient doubles with its sign.\nStep-by-Step Solution: The new roots are 8 and 12, summing to 20, so the coefficient is -20.\nShortcut: Scale the sum, then apply the sign.\nExam Trap: Keeping the original coefficient ignores the scaling.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27400,12 +27400,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If a and b are the roots of x^2 - 10x + 21 = 0, what is a^2 + b^2?",
       "options": [
-        "58",
         "100",
-        "441",
-        "16"
+        "16",
+        "58",
+        "441"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: a^2 + b^2 = (a + b)^2 - 2ab, and Vieta supplies both terms.\nStep-by-Step Solution: a + b = 10 and ab = 21, so a^2 + b^2 = 100 - 42 = 58.\nShortcut: Never find the roots: the sum and the product are the whole problem.\nExam Trap: (a - b)^2 = 16 is the other symmetric pair, and it differs from a^2 + b^2 by 2ab.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27417,9 +27417,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If a + b = 12 and ab = 32, what is a^3 + b^3?",
       "options": [
         "576",
-        "1696",
         "1728",
-        "384"
+        "384",
+        "1696"
       ],
       "answer": 0,
       "explanation": "Key Concept: a^3 + b^3 = (a + b)^3 - 3ab(a + b).\nStep-by-Step Solution: a^3 + b^3 = 1728 - 3(32)(12) = 576.\nShortcut: Cube the sum and subtract three times the product times the sum.\nExam Trap: Cubing the sum alone overcounts by exactly 3ab(a + b).",
@@ -27432,12 +27432,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If a and b are the roots of x^2 - 10x + 16 = 0, what is a^4 + b^4?",
       "options": [
-        "4112",
-        "256",
+        "10000",
         "4624",
-        "10000"
+        "4112",
+        "256"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: a^4 + b^4 = (a^2 + b^2)^2 - 2(ab)^2.\nStep-by-Step Solution: a^2 + b^2 = 68, so a^4 + b^4 = 4624 - 2(16)^2 = 4112.\nShortcut: Square the a^2 + b^2 answer, then subtract twice the product squared.\nExam Trap: Stopping at the square of a^2 + b^2 overcounts by 2a^2b^2 = 512.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27448,12 +27448,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If a and b are the roots of x^2 - 10x + 9 = 0, what is 1/a + 1/b?",
       "options": [
-        "9",
-        "9/10",
         "10",
-        "10/9"
+        "9/10",
+        "10/9",
+        "9"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: 1/a + 1/b = (a + b)/ab.\nStep-by-Step Solution: (a + b)/ab = 10/9.\nShortcut: Combine the fractions first; neither root is needed.\nExam Trap: Inverting the fraction gives ab/(a + b), a different quantity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27465,11 +27465,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If a and b are the roots of x^2 - 14x + 45 = 0, what is a/b + b/a?",
       "options": [
         "106",
-        "45",
         "106/45",
+        "45",
         "196/45"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: a/b + b/a = (a^2 + b^2)/ab.\nStep-by-Step Solution: (a^2 + b^2)/ab = (196 - 90)/45 = 106/45.\nShortcut: Reduce to the sum and the product before substituting anything.\nExam Trap: The numerator alone is offered; dividing by ab is the step that gets dropped.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27480,10 +27480,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what value of k does x^2 - 10x + k = 0 have equal roots?",
       "options": [
-        "10",
+        "5",
         "25",
-        "26",
-        "5"
+        "10",
+        "26"
       ],
       "answer": 1,
       "explanation": "Key Concept: Equal roots means the discriminant b^2 - 4ac is zero.\nStep-by-Step Solution: (10)^2 - 4k = 0 gives 4k = 100, so k = 25.\nShortcut: Halve the middle coefficient and square it.\nExam Trap: Using 5 treats the middle coefficient as 5 rather than 10.",
@@ -27497,11 +27497,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "How many distinct real roots does x^2 - 10x + 27 = 0 have?",
       "options": [
         "3",
-        "0",
+        "1",
         "2",
-        "1"
+        "0"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The sign of the discriminant decides the count of distinct real roots.\nStep-by-Step Solution: b^2 - 4ac = 100 - 4(27) = -8, negative, so there are no real roots.\nShortcut: Compare 25 with the constant: a constant above the square of half the middle coefficient means complex roots.\nExam Trap: A negative discriminant is not two equal roots; equal roots need a zero discriminant.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27512,12 +27512,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The roots of x^2 - 10x + 16 = 0 differ by 6. What is the discriminant?",
       "options": [
-        "36",
         "6",
-        "64",
-        "12"
+        "36",
+        "12",
+        "64"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The difference between the roots is the square root of the discriminant.\nStep-by-Step Solution: The discriminant is 6^2 = 36. Checking: 10^2 - 4(16) = 36.\nShortcut: Square the stated difference; no root needs finding.\nExam Trap: Reporting the difference itself misses the definition.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27529,8 +27529,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "One root of x^2 - 15x + k = 0 is twice the other. What is k?",
       "options": [
         "225",
-        "30",
         "25",
+        "30",
         "50"
       ],
       "answer": 3,
@@ -27544,12 +27544,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If one root of 2x^2 - 14x + c = 0 is the reciprocal of the other, what is c?",
       "options": [
-        "2",
-        "1",
         "4",
-        "0"
+        "0",
+        "1",
+        "2"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Reciprocal roots have product 1, and the product is c/a.\nStep-by-Step Solution: c/a = 1 with a = 2 gives c = 2.\nShortcut: Reciprocal roots mean product 1; read c straight off.\nExam Trap: Setting c = 1 fixes the product at 1/2 instead of 1.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27562,8 +27562,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "12",
         "14",
-        "20",
-        "8"
+        "8",
+        "20"
       ],
       "answer": 0,
       "explanation": "Key Concept: For a monic cubic the sum of all three roots is minus the x^2 coefficient.\nStep-by-Step Solution: All three sum to 14; removing the known root 2 leaves 12.\nShortcut: Read the total from the coefficient and subtract what is known.\nExam Trap: Reporting the total including the known root is offered.",
@@ -27576,12 +27576,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The cubic x^3 - 5x^2 + 8x - 4 is divided by x - 2. What is the remainder?",
       "options": [
-        "0",
-        "-4",
         "8",
+        "-4",
+        "0",
         "2"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: The remainder theorem: the remainder is the polynomial evaluated at the root of the divisor.\nStep-by-Step Solution: At x = 2 the value is 8 - 20 + 16 - 4 = 0.\nShortcut: Substitute the zero of the divisor instead of doing long division.\nExam Trap: The constant term and the x-coefficient are both offered, and neither is the value at x = 2.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27592,12 +27592,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "x^2 + 2x + 8 leaves remainder 11 on division by x - 1. What remainder does it leave on division by x + 1?",
       "options": [
-        "10",
-        "-7",
         "11",
-        "7"
+        "7",
+        "-7",
+        "10"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: The remainder theorem applies at the zero of each divisor, which is -1 for x + 1.\nStep-by-Step Solution: Substituting x = -1 gives 1 - 2 + 8 = 7.\nShortcut: Only the sign of the linear term changes.\nExam Trap: Reusing x = 1 gives the first remainder, which is offered.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27608,12 +27608,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A polynomial leaves remainder 5 on division by x - 1 and remainder 11 on division by x - 4. What remainder does it leave on division by (x - 1)(x - 4), evaluated at x = 0?",
       "options": [
+        "11",
         "2",
-        "3",
         "5",
-        "11"
+        "3"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The remainder on division by a quadratic is linear, so it has two unknown coefficients fixed by the two conditions.\nStep-by-Step Solution: Write the remainder as mx + c. Then m(1) + c = 5 and m(4) + c = 11, so m = 2 and c = 3, which is the value at x = 0.\nShortcut: Subtract the two conditions to get the slope directly.\nExam Trap: Averaging the two remainders assumes the remainder is constant, which it cannot be.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27624,12 +27624,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If x - 5 is a factor of x^3 - 18x^2 + 105x - 200, what is the sum of the squares of the other two roots?",
       "options": [
+        "40",
         "18",
         "89",
-        "324",
-        "40"
+        "324"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Dividing out the known factor leaves a quadratic whose roots are the other two.\nStep-by-Step Solution: The quotient is x^2 - (5 + 8)x + 40, whose roots are 5 and 8. Their squares sum to 25 + 64 = 89.\nShortcut: Divide the constant by the known factor to get the product of the other two, then use the sum.\nExam Trap: Squaring the sum of the other two roots gives a much larger number, and it is offered.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27641,11 +27641,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If both roots of x^2 - 11x + 30 = 0 are increased by 4, the new constant term is",
       "options": [
         "30",
-        "46",
+        "90",
         "74",
-        "90"
+        "46"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Shifting both roots by t changes the constant to (r1 + t)(r2 + t).\nStep-by-Step Solution: The new roots are 9 and 10, whose product is 90.\nShortcut: Multiply the shifted roots; rebuilding the equation is unnecessary.\nExam Trap: Adding twice the sum to the product double counts the cross term.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27658,8 +27658,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "-1",
         "1",
-        "9",
-        "4"
+        "4",
+        "9"
       ],
       "answer": 1,
       "explanation": "Key Concept: Subtracting the two equations eliminates x^2 and leaves a linear condition on the shared root.\nStep-by-Step Solution: Subtracting gives (4 - 9)(x - 1) = 0, so the shared root is 1. Substituting confirms it satisfies both.\nShortcut: Subtract the equations; the shared root is where the difference vanishes.\nExam Trap: Zero is offered because the difference of the coefficients looks like an intercept.",
@@ -27672,12 +27672,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The minimum value of x^2 - 4x + 7 over all real x is",
       "options": [
-        "7",
         "4",
-        "3",
-        "0"
+        "0",
+        "7",
+        "3"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Complete the square: x^2 - 2px + p^2 + c has minimum c.\nStep-by-Step Solution: x^2 - 4x + 7 = (x - 2)^2 + 3, whose minimum is 3.\nShortcut: The minimum of a monic quadratic is the constant left after completing the square.\nExam Trap: Evaluating at x = 0 gives the constant term, which is not the minimum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27688,12 +27688,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the least value of x^2 - 10x + 31?",
       "options": [
+        "6",
         "0",
         "31",
-        "5",
-        "6"
+        "5"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The vertex form fixes the minimum without calculus.\nStep-by-Step Solution: (x - 5)^2 + 6 has minimum 6.\nShortcut: Complete the square and read the constant.\nExam Trap: The constant term of the original expression is larger than the minimum by the square of the shift.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27704,12 +27704,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If x + 1/x = 10, what is x^2 + 1/x^2?",
       "options": [
+        "98",
         "100",
         "20",
-        "98",
         "99"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: (x + 1/x)^2 = x^2 + 2 + 1/x^2.\nStep-by-Step Solution: x^2 + 1/x^2 = 10^2 - 2 = 98.\nShortcut: Square and subtract two; x never needs solving.\nExam Trap: Adding two instead of subtracting flips the sign of the cross term.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27720,12 +27720,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If x + 1/x = 4, what is x^3 + 1/x^3?",
       "options": [
-        "76",
-        "52",
+        "12",
         "64",
-        "12"
+        "76",
+        "52"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: (x + 1/x)^3 = x^3 + 3(x + 1/x) + 1/x^3.\nStep-by-Step Solution: x^3 + 1/x^3 = 4^3 - 3(4) = 52.\nShortcut: Cube and subtract three times the original expression.\nExam Trap: Cubing alone counts the cross terms the correction removes.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27736,12 +27736,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A quadratic has roots 2 and 8. What is the value of x^2 - (10)x + 16 at x = 1?",
       "options": [
-        "16",
-        "-16",
         "10",
-        "7"
+        "16",
+        "7",
+        "-16"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: A quadratic with roots r1 and r2 equals (x - r1)(x - r2).\nStep-by-Step Solution: At x = 1 the value is (1 - 2)(1 - 8) = 7.\nShortcut: Use the factorised form; expanding is slower and easier to get wrong.\nExam Trap: Zero is offered because the roots make the expression zero, but 1 is not a root.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27784,12 +27784,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If the roots of x^2 - 10x + 9 = 0 are doubled, the new x coefficient is",
       "options": [
-        "10",
-        "-9",
+        "-20",
         "-10",
-        "-20"
+        "10",
+        "-9"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Doubling every root doubles their sum, so the coefficient doubles with its sign.\nStep-by-Step Solution: The new roots are 2 and 18, summing to 20, so the coefficient is -20.\nShortcut: Scale the sum, then apply the sign.\nExam Trap: Keeping the original coefficient ignores the scaling.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27851,11 +27851,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "How many integers satisfy x^2 - 8x + 12 < 0?",
       "options": [
         "2",
-        "8",
         "5",
-        "3"
+        "3",
+        "8"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: A monic quadratic is negative strictly between its roots.\nStep-by-Step Solution: The roots are 2 and 6, so the inequality holds for 2 < x < 6. The integers there are 3, 4, 5, so there are 3.\nShortcut: Factor, then count only what lies strictly inside - the roots make the expression zero, not negative.\nExam Trap: Counting the endpoints gives 5, which is the answer to the non-strict version.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27866,12 +27866,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many positive integers satisfy x^2 - 6x + 5 <= 0?",
       "options": [
-        "4",
-        "6",
         "5",
-        "1"
+        "4",
+        "1",
+        "6"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: A non-strict inequality includes both roots; the word positive then trims the interval.\nStep-by-Step Solution: x lies in [1, 5], and the positive integers in that range number 5.\nShortcut: Non-strict keeps the roots; positive drops anything at or below zero.\nExam Trap: Counting the whole closed interval gives 5, which ignores the word positive.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27883,11 +27883,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "How many positive integers satisfy 3x - 7 < 25?",
       "options": [
         "22",
-        "10",
         "11",
-        "25"
+        "25",
+        "10"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Rearrange to a bound on x, then count the positive integers below it.\nStep-by-Step Solution: 3x < 32, so x < 32/3. The positive integers are 1 to 10, giving 10.\nShortcut: Divide by the coefficient and keep the strict inequality.\nExam Trap: Including the value at the boundary adds exactly one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27898,12 +27898,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy |x - 3| < 5?",
       "options": [
-        "10",
-        "5",
+        "9",
         "11",
-        "9"
+        "10",
+        "5"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The modulus strips to the open interval between the two boundary points.\nStep-by-Step Solution: The inequality means -2 < x < 8, which holds for 9 integers.\nShortcut: The span is twice the right-hand side, but both ends are excluded.\nExam Trap: Using the closed interval gives 11, larger by the two ends.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27915,11 +27915,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "How many integers satisfy |2x - 5| <= 9?",
       "options": [
         "11",
-        "18",
         "10",
+        "18",
         "9"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: A modulus inequality with a coefficient still reduces to one closed interval.\nStep-by-Step Solution: -9 <= 2x - 5 <= 9, so -2 <= x <= 7. That holds 10 integers.\nShortcut: Solve the double inequality; splitting the modulus into two cases is slower.\nExam Trap: Reporting 9 treats the right-hand side as the count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27930,12 +27930,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy x^2 <= 49?",
       "options": [
+        "15",
         "14",
         "13",
-        "15",
         "7"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: A square is bounded by the modulus of its root.\nStep-by-Step Solution: |x| <= 7, so x runs from -7 to 7 and there are 15 integers.\nShortcut: A non-strict square bound includes both ends and zero.\nExam Trap: Counting the nonzero values only gives 14.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27946,12 +27946,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the largest integer satisfying 4x + 13 < 37?",
       "options": [
-        "5",
         "12",
         "6",
-        "4"
+        "4",
+        "5"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Solve for the boundary, then step below it because the inequality is strict.\nStep-by-Step Solution: 4x < 24, so x < 6. The largest integer below that is 5.\nShortcut: A strict inequality excludes its boundary, so subtract one.\nExam Trap: The boundary itself is offered; it makes the two sides equal, not less than.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27962,12 +27962,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy (x - 1)/(x - 5) < 0?",
       "options": [
-        "4",
         "3",
         "5",
+        "4",
         "1"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: A ratio is negative exactly between the points where its sign changes, and the pole is never included.\nStep-by-Step Solution: The sign changes at 1 and 5, so the ratio is negative on (1, 5), which holds 3 integers.\nShortcut: Find the sign-change points and take the interval between them.\nExam Trap: The pole at x = 5 is excluded, so a closed count is wrong.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27978,12 +27978,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the smallest value of |x - 2| + |x - 8| over all real x?",
       "options": [
-        "10",
-        "6",
         "12",
-        "0"
+        "0",
+        "10",
+        "6"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: A sum of two distances is least anywhere between the two points, where it equals the gap.\nStep-by-Step Solution: For any x in [2, 8] the sum is 8 - 2 = 6, and outside that range it grows.\nShortcut: The minimum is the gap between the two points, nothing smaller.\nExam Trap: Zero is possible only if the two points coincide.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -27994,12 +27994,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers x satisfy |x - 2| + |x - 8| = 6?",
       "options": [
-        "5",
-        "7",
         "6",
-        "2"
+        "2",
+        "7",
+        "5"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: The sum equals the gap exactly on the closed interval between the points.\nStep-by-Step Solution: Equality holds for every x in [2, 8], which contains 7 integers.\nShortcut: Both endpoints count, so add one to the gap.\nExam Trap: Two is the count of endpoints only, which is the answer to a different question.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28010,12 +28010,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy both x > 1 and x < 8?",
       "options": [
+        "6",
         "8",
         "7",
-        "1",
-        "6"
+        "1"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Two open conditions intersect into one open interval.\nStep-by-Step Solution: The interval is (1, 8), giving 6 integers.\nShortcut: Open at both ends, so subtract one from the span.\nExam Trap: A closed count gives 8, which includes both ends.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28026,9 +28026,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers v satisfy 4 < 7v - 30 < 64?",
       "options": [
+        "64",
         "10",
         "30",
-        "64",
         "9"
       ],
       "answer": 3,
@@ -28042,12 +28042,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Over the integers from -20 to 20, for how many values is (x - 1)(x - 3)(x - 6) > 0?",
       "options": [
+        "5",
         "17",
         "15",
-        "41",
-        "5"
+        "41"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: A product of linear factors is positive where an even number of them are negative.\nStep-by-Step Solution: The factors change sign at 1, 3 and 6. Testing one point in each region, the product is positive on (1, 3) and on (6, infinity). Within -20 to 20 that gives 15 values.\nShortcut: Read the sign pattern off the roots; expanding the cubic loses it.\nExam Trap: 41 is every integer in the range, which ignores the sign entirely.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28058,12 +28058,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many positive integers satisfy (x - 2)(x - 9) < 0?",
       "options": [
-        "8",
-        "2",
         "7",
-        "6"
+        "8",
+        "6",
+        "2"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: The product is negative between the roots; the word positive trims the interval further.\nStep-by-Step Solution: The product is negative on (2, 9), and the positive integers in there number 6.\nShortcut: Count inside the interval first, then apply the positivity condition.\nExam Trap: Ignoring the word positive gives 6, which includes the smaller root's side.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28074,12 +28074,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the smallest integer k for which x^2 - 14x + k > 0 for every real x?",
       "options": [
-        "14",
-        "7",
         "50",
-        "49"
+        "49",
+        "7",
+        "14"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: A monic quadratic is positive for all x exactly when its discriminant is negative.\nStep-by-Step Solution: The discriminant is 196 - 4k and must be below zero, so k > 49. The smallest integer above that is 50.\nShortcut: Set the discriminant strictly negative, then round up.\nExam Trap: Taking k = 49 gives a zero discriminant, a repeated root and a value of zero.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28091,11 +28091,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the smallest integer k for which x^2 - 14x + k >= 0 for every real x?",
       "options": [
         "48",
-        "14",
         "49",
-        "7"
+        "7",
+        "14"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: A monic quadratic is never negative exactly when its discriminant is at most zero.\nStep-by-Step Solution: 196 - 4k <= 0 gives k >= 49, so the smallest such integer is 49.\nShortcut: Read the direction: at most zero, so the boundary is included.\nExam Trap: Subtracting one excludes the value where the quadratic touches zero, which is still non-negative.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28107,11 +28107,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The inequality x^2 - 8x + 12 <= 0 holds for which integers. Over exactly those, what is the largest value of x^2 - 4x?",
       "options": [
         "-4",
-        "36",
         "12",
+        "36",
         "0"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Over a closed interval a quadratic's extreme is at the vertex if it lies inside, otherwise at an endpoint.\nStep-by-Step Solution: The condition holds for x in [2, 6]. The vertex of x^2 - 4x is at x = 2, and the endpoints give -4 and 12, so the largest value is 12.\nShortcut: Compare the two endpoints against the vertex value; take the largest.\nExam Trap: Evaluating only at the upper root can miss a lower endpoint further from the vertex.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28122,12 +28122,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the smallest integer satisfying 3x - 5 >= 40?",
       "options": [
-        "35",
-        "16",
         "45",
-        "15"
+        "15",
+        "16",
+        "35"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: A 'smallest integer at least' question is a ceiling of the boundary.\nStep-by-Step Solution: x >= 15, so the smallest integer is 15.\nShortcut: Ceiling, not floor: rounding down gives a value that fails the inequality.\nExam Trap: Rounding down gives 15, which sits below the boundary.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28138,10 +28138,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If 3 <= x <= 7, what is the largest possible value of x^2 - 2x?",
       "options": [
+        "49",
         "3",
-        "43",
         "35",
-        "49"
+        "43"
       ],
       "answer": 2,
       "explanation": "Key Concept: For a convex quadratic the maximum over an interval is at an endpoint, and it is the one further from the vertex.\nStep-by-Step Solution: The vertex is at x = 1, so x^2 - 2x increases across [3, 7]. The largest value is therefore at x = 7, giving 35.\nShortcut: A convex function peaks at an endpoint; pick the endpoint further from the vertex.\nExam Trap: Using x = 6 assumes the vertex sits inside the interval, which it does not.",
@@ -28154,12 +28154,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy x^2 < 36?",
       "options": [
+        "36",
         "13",
-        "11",
         "12",
-        "36"
+        "11"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: A strict square bound gives an open modulus interval.\nStep-by-Step Solution: |x| < 6, so x runs from -5 to 5, giving 11 integers.\nShortcut: Strict, so both ends are out and zero is in.\nExam Trap: Counting both ends gives 13, which is the non-strict answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28170,10 +28170,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy (x - 2)(x - 6) <= 0?",
       "options": [
-        "2",
-        "5",
         "3",
-        "4"
+        "5",
+        "4",
+        "2"
       ],
       "answer": 1,
       "explanation": "Key Concept: A product of two linear factors is negative strictly between its roots and zero at them.\nStep-by-Step Solution: The product is at most zero on [2, 6], which holds 5 integers.\nShortcut: Non-strict keeps both roots.\nExam Trap: The open count gives 3, which drops the two roots.",
@@ -28187,9 +28187,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the smallest positive integer satisfying |x - 3| > 5?",
       "options": [
         "-2",
-        "-3",
+        "8",
         "9",
-        "8"
+        "-3"
       ],
       "answer": 2,
       "explanation": "Key Concept: A strict modulus inequality is the complement of a closed band, so the first integer outside it is one past the edge.\nStep-by-Step Solution: |x - 3| > 5 means x < -2 or x > 8. Restricting to positive x leaves x > 8, so the smallest positive integer is 9.\nShortcut: Step one past the band edge, because the inequality is strict.\nExam Trap: The edge itself, 8, gives |x - 3| = 5, which is not a strict inequality.",
@@ -28202,12 +28202,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For how many integers k with 0 <= k <= 15 does x^2 + kx + 25 = 0 have real roots?",
       "options": [
+        "16",
         "5",
         "6",
-        "25",
-        "16"
+        "25"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Real roots need k^2 >= 4 times the constant, so k itself is bounded below in magnitude.\nStep-by-Step Solution: k^2 >= 100, so k >= 10. Within 0 to 15 that is 6 values.\nShortcut: Take the square root of the discriminant condition, do not solve for x.\nExam Trap: Using a strict inequality drops the value where the discriminant is exactly zero, which still gives real roots.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28218,12 +28218,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the largest integer satisfying |x - 3| < 5?",
       "options": [
-        "9",
+        "7",
         "8",
         "-2",
-        "7"
+        "9"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: A strict modulus band excludes both edges, so the largest inside is one below the upper edge.\nStep-by-Step Solution: The band is -2 < x < 8, so the largest integer inside is 7.\nShortcut: Strict, so subtract one from the upper edge.\nExam Trap: The edge 8 sits on the boundary and fails the strict inequality.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28234,12 +28234,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Over the integers from -10 to 10, for how many values is x^2 - 8x + 12 > 0?",
       "options": [
-        "16",
+        "3",
         "18",
         "21",
-        "3"
+        "16"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Outside the roots a monic quadratic is positive; inside it is negative.\nStep-by-Step Solution: The quadratic is positive except on [2, 6], where it is at most zero. Within -10 to 10 that leaves 16 values.\nShortcut: Count the excluded block and subtract it from 21.\nExam Trap: The roots themselves give zero, so they are excluded by a strict inequality but not by a non-strict one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28300,12 +28300,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy x^2 - 13x + 36 < 0?",
       "options": [
-        "13",
         "6",
         "4",
-        "3"
+        "3",
+        "13"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: A monic quadratic is negative strictly between its roots.\nStep-by-Step Solution: The roots are 4 and 9, so the inequality holds for 4 < x < 9. The integers there are 5, 6, 7, 8, so there are 4.\nShortcut: Factor, then count only what lies strictly inside - the roots make the expression zero, not negative.\nExam Trap: Counting the endpoints gives 6, which is the answer to the non-strict version.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28316,12 +28316,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many positive integers satisfy x^2 - 13x + 30 <= 0?",
       "options": [
-        "3",
-        "10",
         "8",
-        "9"
+        "10",
+        "9",
+        "3"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: A non-strict inequality includes both roots; the word positive then trims the interval.\nStep-by-Step Solution: x lies in [3, 10], and the positive integers in that range number 8.\nShortcut: Non-strict keeps the roots; positive drops anything at or below zero.\nExam Trap: Counting the whole closed interval gives 8, which ignores the word positive.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28332,12 +28332,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many positive integers satisfy 4x - 9 < 30?",
       "options": [
-        "30",
-        "26",
         "10",
-        "9"
+        "9",
+        "30",
+        "26"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Rearrange to a bound on x, then count the positive integers below it.\nStep-by-Step Solution: 4x < 39, so x < 39/4. The positive integers are 1 to 9, giving 9.\nShortcut: Divide by the coefficient and keep the strict inequality.\nExam Trap: Including the value at the boundary adds exactly one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28348,12 +28348,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy |x - 4| < 6?",
       "options": [
-        "11",
+        "6",
         "13",
         "12",
-        "6"
+        "11"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The modulus strips to the open interval between the two boundary points.\nStep-by-Step Solution: The inequality means -2 < x < 10, which holds for 11 integers.\nShortcut: The span is twice the right-hand side, but both ends are excluded.\nExam Trap: Using the closed interval gives 13, larger by the two ends.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28364,12 +28364,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy |2x - 11| <= 8?",
       "options": [
+        "9",
         "8",
         "16",
-        "9",
         "10"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: A modulus inequality with a coefficient still reduces to one closed interval.\nStep-by-Step Solution: -8 <= 2x - 11 <= 8, so 3/2 <= x <= 19/2. That holds 8 integers.\nShortcut: Solve the double inequality; splitting the modulus into two cases is slower.\nExam Trap: Reporting 8 treats the right-hand side as the count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28380,12 +28380,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy x^2 <= 64?",
       "options": [
-        "15",
-        "8",
         "17",
-        "16"
+        "16",
+        "15",
+        "8"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: A square is bounded by the modulus of its root.\nStep-by-Step Solution: |x| <= 8, so x runs from -8 to 8 and there are 17 integers.\nShortcut: A non-strict square bound includes both ends and zero.\nExam Trap: Counting the nonzero values only gives 16.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28396,10 +28396,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the largest integer satisfying 5x + 17 < 47?",
       "options": [
-        "12",
+        "4",
         "6",
         "5",
-        "4"
+        "12"
       ],
       "answer": 2,
       "explanation": "Key Concept: Solve for the boundary, then step below it because the inequality is strict.\nStep-by-Step Solution: 5x < 30, so x < 6. The largest integer below that is 5.\nShortcut: A strict inequality excludes its boundary, so subtract one.\nExam Trap: The boundary itself is offered; it makes the two sides equal, not less than.",
@@ -28412,12 +28412,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy (x - 2)/(x - 7) < 0?",
       "options": [
-        "2",
-        "6",
         "4",
-        "5"
+        "6",
+        "5",
+        "2"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: A ratio is negative exactly between the points where its sign changes, and the pole is never included.\nStep-by-Step Solution: The sign changes at 2 and 7, so the ratio is negative on (2, 7), which holds 4 integers.\nShortcut: Find the sign-change points and take the interval between them.\nExam Trap: The pole at x = 7 is excluded, so a closed count is wrong.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28428,12 +28428,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the smallest value of |x - 3| + |x - 9| over all real x?",
       "options": [
-        "6",
-        "0",
         "12",
+        "0",
+        "6",
         "3"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: A sum of two distances is least anywhere between the two points, where it equals the gap.\nStep-by-Step Solution: For any x in [3, 9] the sum is 9 - 3 = 6, and outside that range it grows.\nShortcut: The minimum is the gap between the two points, nothing smaller.\nExam Trap: Zero is possible only if the two points coincide.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28444,12 +28444,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers x satisfy |x - 3| + |x - 9| = 6?",
       "options": [
+        "5",
         "2",
-        "7",
         "6",
-        "5"
+        "7"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The sum equals the gap exactly on the closed interval between the points.\nStep-by-Step Solution: Equality holds for every x in [3, 9], which contains 7 integers.\nShortcut: Both endpoints count, so add one to the gap.\nExam Trap: Two is the count of endpoints only, which is the answer to a different question.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28460,12 +28460,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy both x > 3 and x < 11?",
       "options": [
-        "7",
         "9",
-        "3",
-        "8"
+        "7",
+        "8",
+        "3"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Two open conditions intersect into one open interval.\nStep-by-Step Solution: The interval is (3, 11), giving 7 integers.\nShortcut: Open at both ends, so subtract one from the span.\nExam Trap: A closed count gives 9, which includes both ends.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28476,12 +28476,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers v satisfy 5 < 8v - 40 < 85?",
       "options": [
-        "40",
-        "85",
         "11",
-        "10"
+        "10",
+        "40",
+        "85"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: A double inequality is two inequalities at once; solve both and intersect.\nStep-by-Step Solution: 45 < 8v < 125, so 45/8 < v < 125/8. The integers there are 10 in number.\nShortcut: Add the same constant to all three parts, then divide by the coefficient.\nExam Trap: Solving only the upper inequality doubles the count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28492,12 +28492,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Over the integers from -20 to 20, for how many values is (x - 2)(x - 5)(x - 8) > 0?",
       "options": [
-        "16",
         "41",
-        "14",
-        "6"
+        "16",
+        "6",
+        "14"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: A product of linear factors is positive where an even number of them are negative.\nStep-by-Step Solution: The factors change sign at 2, 5 and 8. Testing one point in each region, the product is positive on (2, 5) and on (8, infinity). Within -20 to 20 that gives 14 values.\nShortcut: Read the sign pattern off the roots; expanding the cubic loses it.\nExam Trap: 41 is every integer in the range, which ignores the sign entirely.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28508,12 +28508,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many positive integers satisfy (x - 3)(x - 8) < 0?",
       "options": [
-        "3",
-        "5",
         "4",
-        "6"
+        "6",
+        "5",
+        "3"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The product is negative between the roots; the word positive trims the interval further.\nStep-by-Step Solution: The product is negative on (3, 8), and the positive integers in there number 4.\nShortcut: Count inside the interval first, then apply the positivity condition.\nExam Trap: Ignoring the word positive gives 4, which includes the smaller root's side.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28526,10 +28526,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "16",
         "64",
-        "65",
-        "8"
+        "8",
+        "65"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: A monic quadratic is positive for all x exactly when its discriminant is negative.\nStep-by-Step Solution: The discriminant is 256 - 4k and must be below zero, so k > 64. The smallest integer above that is 65.\nShortcut: Set the discriminant strictly negative, then round up.\nExam Trap: Taking k = 64 gives a zero discriminant, a repeated root and a value of zero.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28540,10 +28540,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the smallest integer k for which x^2 - 16x + k >= 0 for every real x?",
       "options": [
+        "8",
         "63",
-        "16",
         "64",
-        "8"
+        "16"
       ],
       "answer": 2,
       "explanation": "Key Concept: A monic quadratic is never negative exactly when its discriminant is at most zero.\nStep-by-Step Solution: 256 - 4k <= 0 gives k >= 64, so the smallest such integer is 64.\nShortcut: Read the direction: at most zero, so the boundary is included.\nExam Trap: Subtracting one excludes the value where the quadratic touches zero, which is still non-negative.",
@@ -28572,10 +28572,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the smallest integer satisfying 4x - 7 >= 50?",
       "options": [
-        "16",
+        "57",
         "14",
         "15",
-        "57"
+        "16"
       ],
       "answer": 2,
       "explanation": "Key Concept: A 'smallest integer at least' question is a ceiling of the boundary.\nStep-by-Step Solution: x >= 57/4, so the smallest integer is 15.\nShortcut: Ceiling, not floor: rounding down gives a value that fails the inequality.\nExam Trap: Rounding down gives 14, which sits below the boundary.",
@@ -28588,12 +28588,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If 4 <= x <= 9, what is the largest possible value of x^2 - 2x?",
       "options": [
-        "63",
-        "8",
         "81",
+        "8",
+        "63",
         "73"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: For a convex quadratic the maximum over an interval is at an endpoint, and it is the one further from the vertex.\nStep-by-Step Solution: The vertex is at x = 1, so x^2 - 2x increases across [4, 9]. The largest value is therefore at x = 9, giving 63.\nShortcut: A convex function peaks at an endpoint; pick the endpoint further from the vertex.\nExam Trap: Using x = 8 assumes the vertex sits inside the interval, which it does not.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28604,12 +28604,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy x^2 < 81?",
       "options": [
+        "81",
         "19",
         "18",
-        "17",
-        "81"
+        "17"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: A strict square bound gives an open modulus interval.\nStep-by-Step Solution: |x| < 9, so x runs from -8 to 8, giving 17 integers.\nShortcut: Strict, so both ends are out and zero is in.\nExam Trap: Counting both ends gives 19, which is the non-strict answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28621,11 +28621,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "How many integers satisfy (x - 4)(x - 9) <= 0?",
       "options": [
         "4",
+        "6",
         "5",
-        "10",
-        "6"
+        "10"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: A product of two linear factors is negative strictly between its roots and zero at them.\nStep-by-Step Solution: The product is at most zero on [4, 9], which holds 6 integers.\nShortcut: Non-strict keeps both roots.\nExam Trap: The open count gives 4, which drops the two roots.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28636,12 +28636,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the smallest positive integer satisfying |x - 4| > 6?",
       "options": [
-        "11",
-        "10",
         "-3",
-        "-2"
+        "10",
+        "-2",
+        "11"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: A strict modulus inequality is the complement of a closed band, so the first integer outside it is one past the edge.\nStep-by-Step Solution: |x - 4| > 6 means x < -2 or x > 10. Restricting to positive x leaves x > 10, so the smallest positive integer is 11.\nShortcut: Step one past the band edge, because the inequality is strict.\nExam Trap: The edge itself, 10, gives |x - 4| = 6, which is not a strict inequality.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28653,11 +28653,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "For how many integers k with 0 <= k <= 18 does x^2 + kx + 36 = 0 have real roots?",
       "options": [
         "6",
+        "7",
         "19",
-        "36",
-        "7"
+        "36"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Real roots need k^2 >= 4 times the constant, so k itself is bounded below in magnitude.\nStep-by-Step Solution: k^2 >= 144, so k >= 12. Within 0 to 18 that is 7 values.\nShortcut: Take the square root of the discriminant condition, do not solve for x.\nExam Trap: Using a strict inequality drops the value where the discriminant is exactly zero, which still gives real roots.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28669,8 +28669,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the largest integer satisfying |x - 4| < 6?",
       "options": [
         "9",
-        "-2",
         "10",
+        "-2",
         "11"
       ],
       "answer": 0,
@@ -28685,11 +28685,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Over the integers from -10 to 10, for how many values is x^2 - 13x + 36 > 0?",
       "options": [
         "4",
-        "15",
+        "17",
         "21",
-        "17"
+        "15"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Outside the roots a monic quadratic is positive; inside it is negative.\nStep-by-Step Solution: The quadratic is positive except on [4, 9], where it is at most zero. Within -10 to 10 that leaves 15 values.\nShortcut: Count the excluded block and subtract it from 21.\nExam Trap: The roots themselves give zero, so they are excluded by a strict inequality but not by a non-strict one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28750,10 +28750,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the value of log32 + log128? (Both logarithms are to base 2.)",
       "options": [
-        "11",
+        "7",
         "35",
         "12",
-        "7"
+        "11"
       ],
       "answer": 2,
       "explanation": "Key Concept: The sum of two logarithms with the same base is the logarithm of the product.\nStep-by-Step Solution: log_232 = 5 and log_2128 = 7, so the sum is 12.\nShortcut: Add the exponents; the bases never enter the arithmetic.\nExam Trap: Multiplying the exponents gives 35, which is the value of a power, not of a sum of logs.",
@@ -28766,12 +28766,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the value of log729 - log81? (Both to base 3.)",
       "options": [
-        "5",
-        "1",
+        "10",
         "2",
-        "10"
+        "5",
+        "1"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The difference of two logarithms with the same base is the logarithm of the quotient.\nStep-by-Step Solution: The difference is log_3(729 / 81) = log_3(9) = 2.\nShortcut: Subtract the exponents.\nExam Trap: 10 is what you get by adding instead of subtracting.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28782,12 +28782,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If log_2(32) = x, what is log_2(1024) in terms of x?",
       "options": [
-        "x^2",
-        "x/2",
         "2x",
+        "x/2",
+        "x^2",
         "4x"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Raising the argument to a power multiplies the logarithm.\nStep-by-Step Solution: The second argument is the square of the first, so its logarithm is 2 log_2(32) = 2x.\nShortcut: Squaring an argument doubles the log; it does not square the log.\nExam Trap: Squaring x confuses the two different operations.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28798,12 +28798,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the value of log_4(256)?",
       "options": [
-        "4",
         "16",
+        "8",
         "2",
-        "8"
+        "4"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: A power in the base divides out of the logarithm.\nStep-by-Step Solution: log_{a^2}(a^8) = 8/2 = 4, because the base being squared halves the exponent.\nShortcut: Exponent over base power: 8 divided by 2.\nExam Trap: 8 is the exponent before accounting for the squared base.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28814,12 +28814,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If log 2 = a and log 5 = b, what is log 200 in terms of a and b? (All logs to base 10.)",
       "options": [
-        "a + b",
-        "a + 2",
+        "a + 2b",
         "2a + b",
-        "a + 2b"
+        "a + b",
+        "a + 2"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: 500 = 5 x 100 or 1000/2, so the logarithm is b + 2, which is 3 - a because a + b = 1.\nStep-by-Step Solution: log 500 = log 5 + 2 log 10 = b + 2, and with b = 1 - a this is 3 - a; the first paper's 200 is log 2 + 2 = a + 2 and equals 1 + a, so the two papers do not share an answer.\nShortcut: Factor out the power of ten first, then substitute.\nExam Trap: Stopping at a + b drops one factor of ten.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28830,12 +28830,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If 2^x = 16, what is x?",
       "options": [
-        "5",
-        "16",
         "4",
-        "2"
+        "2",
+        "16",
+        "5"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Write the right-hand side as a power of the same base, then compare exponents.\nStep-by-Step Solution: 16 = 2^4, so x = 4.\nShortcut: Factor the target into a power of the base rather than taking logarithms.\nExam Trap: 16 is the value of the power, not its exponent.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28848,8 +28848,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "x >= 5",
         "x > 5",
-        "x > 0",
-        "x < 5"
+        "x < 5",
+        "x > 0"
       ],
       "answer": 1,
       "explanation": "Key Concept: A logarithm's argument must be strictly positive.\nStep-by-Step Solution: x - 5 > 0, so x > 5. The endpoint itself makes the argument zero, which is undefined.\nShortcut: Strictly greater, not at least.\nExam Trap: x >= 5 includes the value where the argument is zero.",
@@ -28864,8 +28864,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "2 < x < 5",
         "x < 2 or x > 5",
-        "x > 5",
-        "x > 2"
+        "x > 2",
+        "x > 5"
       ],
       "answer": 1,
       "explanation": "Key Concept: The argument must be positive; a monic quadratic is positive outside its roots.\nStep-by-Step Solution: x^2 - 7x + 10 = (x - 2)(x - 5) > 0, which holds outside [2, 5].\nShortcut: Outside the roots for a positive leading coefficient.\nExam Trap: The interval between the roots makes the argument negative, so the log is undefined there.",
@@ -28878,12 +28878,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If log_2(x + 5) = 2, what is x?",
       "options": [
+        "4",
         "9",
         "-1",
-        "4",
         "1"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Rewrite the logarithmic equation as an exponential one.\nStep-by-Step Solution: x + 5 = 2^2 = 4, so x = -1.\nShortcut: Exponentiate first, then isolate x.\nExam Trap: Adding 5 instead of subtracting gives 9.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28895,11 +28895,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If log_2(x) = log_2(5) + log_2(2), what is x?",
       "options": [
         "2",
-        "10",
         "7",
-        "5"
+        "5",
+        "10"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Two logs with the same base combine into the log of a product.\nStep-by-Step Solution: log_2(x) = log_2(5 x 2), so x = 10.\nShortcut: Combine the right side into one log before comparing.\nExam Trap: Adding the arguments instead of multiplying them is the usual slip.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28910,9 +28910,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many digits does 100000 x 8 have?",
       "options": [
+        "7",
         "5",
         "13",
-        "7",
         "6"
       ],
       "answer": 3,
@@ -28926,12 +28926,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many digits does 2^11 have? (Use log 2 = 0.301.)",
       "options": [
-        "4",
         "11",
-        "12",
-        "3"
+        "3",
+        "4",
+        "12"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: The number of digits is one more than the integer part of the logarithm.\nStep-by-Step Solution: log(2^11) = 11 x 0.301 = 3.311, so the number has 4 digits.\nShortcut: Floor the logarithm, then add one.\nExam Trap: Forgetting to add one after flooring gives the wrong count by exactly one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28942,9 +28942,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The roots of (log x)^2 - 7(log x) + 10 = 0 are p and q. What is log(pq)?",
       "options": [
-        "10000000",
-        "10",
         "3",
+        "10",
+        "10000000",
         "7"
       ],
       "answer": 3,
@@ -28958,12 +28958,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is log base 2 of 1/32?",
       "options": [
-        "0.2",
         "-5",
         "5",
+        "0.2",
         "-1"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: A reciprocal argument gives the negative of the logarithm.\nStep-by-Step Solution: 1/32 = 2^(-5), so the logarithm is -5.\nShortcut: Invert the sign; the magnitude is the exponent.\nExam Trap: 5 forgets that the argument is a reciprocal.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28974,12 +28974,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is (log base 2 of 8) x (log base 8 of 2)?",
       "options": [
+        "1",
         "3",
         "2",
-        "9",
-        "1"
+        "9"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: A logarithm and the logarithm with the base and argument swapped are reciprocals.\nStep-by-Step Solution: log base 2 of 8 is 3, and log base 8 of 2 is 1/3, so the product is 1.\nShortcut: Reciprocal base and argument multiply to one, whatever the numbers are.\nExam Trap: 3 is the first factor alone; the second is its reciprocal, not one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -28990,12 +28990,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is log_10(0.001)?",
       "options": [
-        "1/3",
         "3",
         "-3",
+        "1/3",
         "-2"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: A decimal below one has a negative logarithm, and the count of places gives its size.\nStep-by-Step Solution: 0.001 is 10 to the power -3, so that is the logarithm.\nShortcut: Count the places after the decimal point and take the negative.\nExam Trap: A positive answer is impossible for an argument below one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29022,12 +29022,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the smallest integer x satisfying log_2(x) > 5?",
       "options": [
-        "10",
-        "31",
         "32",
-        "33"
+        "33",
+        "10",
+        "31"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Exponentiate both sides; a base above one preserves the direction.\nStep-by-Step Solution: x > 2^5 = 32, so the smallest integer is 33.\nShortcut: Strict inequality, so step past the boundary.\nExam Trap: 32 makes the two sides equal, not greater.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29038,12 +29038,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If log_2(x) + log_2(x - 3) = 2 and x > 3, what is x?",
       "options": [
+        "4",
         "3",
         "1",
-        "4",
         "7"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Combine into one logarithm, exponentiate, then solve the resulting quadratic.\nStep-by-Step Solution: log_2(x(x - 3)) = 2, so x(x - 3) = 4, that is x^2 - 3x - 4 = 0. That factors as (x - 4)(x + -1) = 0, and x > 3 keeps only 4.\nShortcut: Combine first; the log sum becomes a product and the rest is a factorable quadratic.\nExam Trap: The other root, -1, is negative and outside the domain.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29055,8 +29055,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If log 3 = 0.4771, what is the integer part of log(3 x 10^3)?",
       "options": [
         "9",
-        "0",
         "4",
+        "0",
         "3"
       ],
       "answer": 3,
@@ -29070,12 +29070,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A quantity doubles every hour. By what factor does it grow in 3 hours?",
       "options": [
+        "9",
         "6",
         "8",
-        "7",
-        "9"
+        "7"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Repeated doubling multiplies by two each time.\nStep-by-Step Solution: After 3 doublings the factor is 2^3 = 8.\nShortcut: Doubling is multiplicative, so the factors compound rather than add.\nExam Trap: 6 treats doubling as addition.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29088,8 +29088,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "1/2",
         "1/4",
-        "1/16",
-        "1/8"
+        "1/8",
+        "1/16"
       ],
       "answer": 1,
       "explanation": "Key Concept: Each half-life multiplies the amount by one half.\nStep-by-Step Solution: 6 years is two half-lives, so the remaining fraction is 1/4.\nShortcut: Count half-lives, then raise one half to that power.\nExam Trap: One half is the answer for a single half-life.",
@@ -29104,8 +29104,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "log_28",
         "log_38",
-        "Neither is defined",
-        "They are equal"
+        "They are equal",
+        "Neither is defined"
       ],
       "answer": 0,
       "explanation": "Key Concept: For a fixed argument above one, a smaller base gives a larger logarithm.\nStep-by-Step Solution: 8 = 2^3 = 3^1.893, and a base closer to one needs more of itself, so the smaller base gives the larger logarithm: log_28.\nShortcut: Smaller base, larger log, once the argument exceeds one.\nExam Trap: The bases differ, so the logarithms cannot be equal.",
@@ -29118,12 +29118,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is log base 2 of sqrt(64), given that the square root is a power of 2?",
       "options": [
-        "7",
         "4",
         "6",
-        "3"
+        "3",
+        "7"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: A square root halves the exponent, and the logarithm then reads the halved exponent off directly.\nStep-by-Step Solution: 64 is 2 to the power 6, so its square root is 2 to the power 3. The logarithm is therefore 3.\nShortcut: Halve the exponent first, then take the logarithm.\nExam Trap: 6 is the exponent of the argument, not of its square root.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29134,12 +29134,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is log_8(4096)?",
       "options": [
+        "12",
         "4",
         "3",
-        "12",
         "36"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Divide the argument's exponent by the base's exponent after matching the bases numerically.\nStep-by-Step Solution: 4096 = (8)^4, so the logarithm is 4.\nShortcut: Express the argument as a power of the base.\nExam Trap: 12 is the exponent before the base is reduced to a cube root.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29200,12 +29200,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the value of log729 + log6561? (Both logarithms are to base 3.)",
       "options": [
-        "8",
-        "13",
         "14",
-        "48"
+        "48",
+        "8",
+        "13"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The sum of two logarithms with the same base is the logarithm of the product.\nStep-by-Step Solution: log_3729 = 6 and log_36561 = 8, so the sum is 14.\nShortcut: Add the exponents; the bases never enter the arithmetic.\nExam Trap: Multiplying the exponents gives 48, which is the value of a power, not of a sum of logs.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29216,12 +29216,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the value of log78125 - log3125? (Both to base 5.)",
       "options": [
-        "1",
         "12",
         "2",
-        "6"
+        "6",
+        "1"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The difference of two logarithms with the same base is the logarithm of the quotient.\nStep-by-Step Solution: The difference is log_5(78125 / 3125) = log_5(25) = 2.\nShortcut: Subtract the exponents.\nExam Trap: 12 is what you get by adding instead of subtracting.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29232,12 +29232,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If log_3(729) = x, what is log_3(531441) in terms of x?",
       "options": [
-        "4x",
-        "x^2",
+        "2x",
         "x/2",
-        "2x"
+        "x^2",
+        "4x"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Raising the argument to a power multiplies the logarithm.\nStep-by-Step Solution: The second argument is the square of the first, so its logarithm is 2 log_3(729) = 2x.\nShortcut: Squaring an argument doubles the log; it does not square the log.\nExam Trap: Squaring x confuses the two different operations.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29248,10 +29248,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the value of log_9(6561)?",
       "options": [
-        "16",
+        "2",
         "8",
         "4",
-        "2"
+        "16"
       ],
       "answer": 2,
       "explanation": "Key Concept: A power in the base divides out of the logarithm.\nStep-by-Step Solution: log_{a^2}(a^8) = 8/2 = 4, because the base being squared halves the exponent.\nShortcut: Exponent over base power: 8 divided by 2.\nExam Trap: 8 is the exponent before accounting for the squared base.",
@@ -29264,12 +29264,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If log 2 = a and log 5 = b, what is log 500 in terms of a and b? (All logs to base 10.)",
       "options": [
-        "a + b",
+        "a + 2b",
         "2a + b",
-        "3 - a",
-        "a + 2b"
+        "a + b",
+        "3 - a"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: 500 = 5 x 100 or 1000/2, so the logarithm is b + 2, which is 3 - a because a + b = 1.\nStep-by-Step Solution: log 500 = log 5 + 2 log 10 = b + 2, and with b = 1 - a this is 3 - a; the first paper's 200 is log 2 + 2 = a + 2 and equals 1 + a, so the two papers do not share an answer.\nShortcut: Factor out the power of ten first, then substitute.\nExam Trap: Stopping at a + b drops one factor of ten.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29280,12 +29280,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If 3^x = 81, what is x?",
       "options": [
-        "4",
         "81",
         "3",
+        "4",
         "5"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Write the right-hand side as a power of the same base, then compare exponents.\nStep-by-Step Solution: 81 = 3^4, so x = 4.\nShortcut: Factor the target into a power of the base rather than taking logarithms.\nExam Trap: 81 is the value of the power, not its exponent.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29296,12 +29296,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what values of x is log(x - 6) defined?",
       "options": [
-        "x > 0",
         "x >= 6",
+        "x > 6",
         "x < 6",
-        "x > 6"
+        "x > 0"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: A logarithm's argument must be strictly positive.\nStep-by-Step Solution: x - 6 > 0, so x > 6. The endpoint itself makes the argument zero, which is undefined.\nShortcut: Strictly greater, not at least.\nExam Trap: x >= 6 includes the value where the argument is zero.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29312,9 +29312,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what values of x is log(x^2 - 9x + 18) defined?",
       "options": [
-        "x > 3",
-        "3 < x < 6",
         "x > 6",
+        "3 < x < 6",
+        "x > 3",
         "x < 3 or x > 6"
       ],
       "answer": 3,
@@ -29328,12 +29328,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If log_3(x + 6) = 2, what is x?",
       "options": [
-        "9",
         "0",
         "15",
-        "3"
+        "3",
+        "9"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: Rewrite the logarithmic equation as an exponential one.\nStep-by-Step Solution: x + 6 = 3^2 = 9, so x = 3.\nShortcut: Exponentiate first, then isolate x.\nExam Trap: Adding 6 instead of subtracting gives 15.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29344,12 +29344,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If log_3(x) = log_3(6) + log_3(3), what is x?",
       "options": [
-        "18",
         "3",
+        "9",
         "6",
-        "9"
+        "18"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Two logs with the same base combine into the log of a product.\nStep-by-Step Solution: log_3(x) = log_3(6 x 3), so x = 18.\nShortcut: Combine the right side into one log before comparing.\nExam Trap: Adding the arguments instead of multiplying them is the usual slip.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29360,12 +29360,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many digits does 1000000 x 8 have?",
       "options": [
-        "8",
-        "14",
         "6",
-        "7"
+        "7",
+        "14",
+        "8"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: A number is written in scientific form when its leading digits and its power of ten are separated.\nStep-by-Step Solution: 1000000 x 8 = 8 x 10^6, which has 7 digits.\nShortcut: The digit count is the exponent of ten plus one, as long as the leading factor is below ten.\nExam Trap: Adding the exponent to the multiplier confuses a factor with a digit count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29376,12 +29376,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many digits does 2^12 have? (Use log 2 = 0.301.)",
       "options": [
+        "4",
         "3",
         "12",
-        "13",
-        "4"
+        "13"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The number of digits is one more than the integer part of the logarithm.\nStep-by-Step Solution: log(2^12) = 12 x 0.301 = 3.612, so the number has 4 digits.\nShortcut: Floor the logarithm, then add one.\nExam Trap: Forgetting to add one after flooring gives the wrong count by exactly one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29392,12 +29392,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The roots of (log x)^2 - 9(log x) + 18 = 0 are p and q. What is log(pq)?",
       "options": [
-        "3",
-        "1000000000",
         "9",
-        "18"
+        "18",
+        "1000000000",
+        "3"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: A quadratic in log x solves for log x, and the roots of the quadratic are log p and log q.\nStep-by-Step Solution: log x = 3 or 6, so log p + log q = 3 + 6 = 9, which is log(pq).\nShortcut: Sum of roots of the quadratic in log x is already log(pq).\nExam Trap: 18 is the product of the two logs, which is log p times log q, not their sum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29424,12 +29424,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is (log base 3 of 27) x (log base 27 of 3)?",
       "options": [
-        "1",
+        "9",
         "3",
-        "2",
-        "9"
+        "1",
+        "2"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: A logarithm and the logarithm with the base and argument swapped are reciprocals.\nStep-by-Step Solution: log base 3 of 27 is 3, and log base 27 of 3 is 1/3, so the product is 1.\nShortcut: Reciprocal base and argument multiply to one, whatever the numbers are.\nExam Trap: 3 is the first factor alone; the second is its reciprocal, not one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29440,12 +29440,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is log_10(0.0001)?",
       "options": [
+        "4",
         "-4",
-        "-2",
         "1/3",
-        "4"
+        "-2"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: A decimal below one has a negative logarithm, and the count of places gives its size.\nStep-by-Step Solution: 0.0001 is 10 to the power -4, so that is the logarithm.\nShortcut: Count the places after the decimal point and take the negative.\nExam Trap: A positive answer is impossible for an argument below one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29456,12 +29456,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many trailing zeros does 30 factorial have?",
       "options": [
-        "8",
         "7",
+        "6",
         "3",
-        "6"
+        "8"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: A trailing zero is a factor of ten, so count factors of five - there are always more twos.\nStep-by-Step Solution: The count is floor(30/5) + floor(30/25) = 7.\nShortcut: Divide by five, then by twenty-five, and add; stop when the power exceeds the number.\nExam Trap: Dividing by ten counts tens, not the factors of five that make them.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29472,12 +29472,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the smallest integer x satisfying log_3(x) > 6?",
       "options": [
-        "728",
-        "730",
+        "18",
         "729",
-        "18"
+        "730",
+        "728"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Exponentiate both sides; a base above one preserves the direction.\nStep-by-Step Solution: x > 3^6 = 729, so the smallest integer is 730.\nShortcut: Strict inequality, so step past the boundary.\nExam Trap: 729 makes the two sides equal, not greater.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29488,12 +29488,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If log_3(x) + log_3(x - 8) = 2 and x > 8, what is x?",
       "options": [
-        "9",
-        "17",
         "1",
-        "8"
+        "8",
+        "9",
+        "17"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Combine into one logarithm, exponentiate, then solve the resulting quadratic.\nStep-by-Step Solution: log_3(x(x - 8)) = 2, so x(x - 8) = 9, that is x^2 - 8x - 9 = 0. That factors as (x - 9)(x + -1) = 0, and x > 8 keeps only 9.\nShortcut: Combine first; the log sum becomes a product and the rest is a factorable quadratic.\nExam Trap: The other root, -1, is negative and outside the domain.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29505,11 +29505,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If log 3 = 0.4771, what is the integer part of log(3 x 10^8)?",
       "options": [
         "24",
+        "9",
         "0",
-        "8",
-        "9"
+        "8"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Multiplying by a power of ten shifts the integer part of the logarithm.\nStep-by-Step Solution: log(3 x 10^8) = 0.4771 + 8, whose integer part is 8.\nShortcut: The fractional part rides along; only the integer part shifts.\nExam Trap: Adding one assumes the mantissa carries, which it does not here.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29521,11 +29521,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A quantity doubles every hour. By what factor does it grow in 8 hours?",
       "options": [
         "255",
-        "256",
+        "16",
         "64",
-        "16"
+        "256"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Repeated doubling multiplies by two each time.\nStep-by-Step Solution: After 8 doublings the factor is 2^8 = 256.\nShortcut: Doubling is multiplicative, so the factors compound rather than add.\nExam Trap: 16 treats doubling as addition.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29538,8 +29538,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "1/2",
         "1/4",
-        "1/16",
-        "1/8"
+        "1/8",
+        "1/16"
       ],
       "answer": 1,
       "explanation": "Key Concept: Each half-life multiplies the amount by one half.\nStep-by-Step Solution: 16 years is two half-lives, so the remaining fraction is 1/4.\nShortcut: Count half-lives, then raise one half to that power.\nExam Trap: One half is the answer for a single half-life.",
@@ -29553,9 +29553,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Which is larger, log_38 or log_58?",
       "options": [
         "log_38",
-        "Neither is defined",
         "log_58",
-        "They are equal"
+        "They are equal",
+        "Neither is defined"
       ],
       "answer": 0,
       "explanation": "Key Concept: For a fixed argument above one, a smaller base gives a larger logarithm.\nStep-by-Step Solution: 8 = 3^3 = 5^1.292, and a base closer to one needs more of itself, so the smaller base gives the larger logarithm: log_38.\nShortcut: Smaller base, larger log, once the argument exceeds one.\nExam Trap: The bases differ, so the logarithms cannot be equal.",
@@ -29569,11 +29569,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is log base 3 of sqrt(43046721), given that the square root is a power of 3?",
       "options": [
         "9",
-        "24",
         "16",
-        "8"
+        "8",
+        "24"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: A square root halves the exponent, and the logarithm then reads the halved exponent off directly.\nStep-by-Step Solution: 43046721 is 3 to the power 16, so its square root is 3 to the power 8. The logarithm is therefore 8.\nShortcut: Halve the exponent first, then take the logarithm.\nExam Trap: 16 is the exponent of the argument, not of its square root.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29584,8 +29584,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is log_27(531441)?",
       "options": [
-        "12",
         "3",
+        "12",
         "4",
         "36"
       ],
@@ -29651,9 +29651,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The first term of an arithmetic progression is 3 and the common difference is 4. What is the 8th term?",
       "options": [
         "12",
-        "7",
+        "35",
         "31",
-        "35"
+        "7"
       ],
       "answer": 2,
       "explanation": "Key Concept: The nth term of an AP is the first term plus (n - 1) differences.\nStep-by-Step Solution: 3 + (8 - 1) x 4 = 3 + 28 = 31.\nShortcut: Count the differences, not the terms: from the first to the nth there are n - 1 of them.\nExam Trap: Using 8 differences gives 35, which is the (n+1)th term.",
@@ -29666,12 +29666,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An arithmetic progression has 8th term 31 and common difference 4. What is its first term?",
       "options": [
-        "3",
         "31",
+        "7",
         "-1",
-        "7"
+        "3"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Work backwards from the nth term, subtracting n - 1 differences.\nStep-by-Step Solution: 31 - 28 = 3.\nShortcut: Subtract (n - 1) differences from the nth term.\nExam Trap: Adding a difference lands one step past the first term.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29682,12 +29682,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the sum of the first 8 terms of the arithmetic progression starting 3, 7, 11?",
       "options": [
-        "144",
-        "24",
+        "136",
         "31",
-        "136"
+        "24",
+        "144"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The sum of an AP is the number of terms times the average of the first and last.\nStep-by-Step Solution: The last term is 31, so the sum is 8 x (3 + 31)/2 = 136.\nShortcut: Average the ends and multiply by the count; there is no need for the formula with 2a.\nExam Trap: Multiplying the first term by the count gives 24, which is the sum only when the difference is zero.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29698,12 +29698,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many terms are in the arithmetic progression 3, 7, ..., 31?",
       "options": [
+        "7",
         "9",
         "8",
-        "10",
-        "7"
+        "10"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: The number of terms is one more than the number of differences.\nStep-by-Step Solution: (31 - 3)/4 = 7 differences, so there are 8 terms.\nShortcut: Differences plus one.\nExam Trap: Using 9 counts the steps rather than the terms.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29714,12 +29714,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A geometric progression has first term 2 and common ratio 3. What is its 5th term?",
       "options": [
-        "6",
         "162",
         "486",
+        "6",
         "14"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The nth term of a GP is the first term times r to the power n - 1.\nStep-by-Step Solution: 2 x 3^4 = 2 x 81 = 162.\nShortcut: The exponent is one less than the term number.\nExam Trap: 486 uses the fifth power, which is the sixth term.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29731,11 +29731,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the sum of the first 4 terms of the geometric progression with first term 2 and ratio 3?",
       "options": [
         "8",
-        "80",
         "162",
-        "82"
+        "82",
+        "80"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The sum of a GP is the first term times (r^n - 1)/(r - 1).\nStep-by-Step Solution: 2 x (81 - 1)/(3 - 1) = 2 x 40 = 80.\nShortcut: Write out the four terms and add when the count is small.\nExam Trap: 8 is the sum only when the ratio is one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29746,12 +29746,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An infinite geometric series has first term 5 and ratio 1/3. What is its sum?",
       "options": [
-        "5/3",
-        "5",
         "15",
-        "7.5"
+        "5",
+        "7.5",
+        "5/3"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: An infinite GP converges when the ratio is below one in modulus, and its sum is a/(1 - r).\nStep-by-Step Solution: 5/(1 - 1/3) = 5/(2/3) = 15/2.\nShortcut: Divide by one minus the ratio; the series is finite even though it has infinitely many terms.\nExam Trap: 15 multiplies instead of dividing by (1 - r).",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29762,12 +29762,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what values of r does the infinite series 1 + r + r^2 + ... have a finite sum?",
       "options": [
+        "r > 0",
         "-1 < r < 1",
-        "0 < r < 1",
         "r < 1",
-        "r > 0"
+        "0 < r < 1"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: An infinite geometric series converges exactly when the modulus of the ratio is below one.\nStep-by-Step Solution: The ratio here is r, so the condition is -1 < r < 1; outside that the terms do not shrink to zero.\nShortcut: The condition applies to the actual ratio of the series, not to the symbol r.\nExam Trap: Restricting to positive r loses the negative ratios between -1 and 0, which also converge.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29779,11 +29779,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the sum of the first 8 squares?",
       "options": [
         "36",
-        "408",
+        "204",
         "64",
-        "204"
+        "408"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: The sum of the first n squares is n(n+1)(2n+1)/6.\nStep-by-Step Solution: 8 x 9 x 17 / 6 = 204.\nShortcut: Divide by six, not by three.\nExam Trap: The triangular number 36 is the sum of the first n integers, not of their squares.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29795,11 +29795,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the sum of the first 8 cubes?",
       "options": [
         "204",
-        "36",
         "1296",
-        "512"
+        "512",
+        "36"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The sum of the first n cubes is the square of the sum of the first n integers.\nStep-by-Step Solution: (36)^2 = 1296.\nShortcut: Square the triangular number directly.\nExam Trap: 512 is the last cube alone, not the sum of all of them.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29810,12 +29810,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The 3rd term of an AP is 11 and the 14th term is 55. What is the common difference?",
       "options": [
-        "4",
-        "44",
         "11",
+        "44",
+        "4",
         "11/3"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Between two terms the difference in values is the number of steps times the common difference.\nStep-by-Step Solution: (55 - 11) / (14 - 3) = 4.\nShortcut: Subtract the term numbers to get the number of steps, then divide.\nExam Trap: The raw value difference ignores the number of steps between the terms.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29826,12 +29826,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Three numbers are in arithmetic progression and their sum is 21. What is the middle number?",
       "options": [
+        "7",
         "11",
         "21",
-        "7",
         "3"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Symmetric notation for three terms in AP makes the middle one a third of the sum.\nStep-by-Step Solution: Writing them as a - d, a, a + d gives 3a = 21, so the middle is 7.\nShortcut: The middle term of three is always the average.\nExam Trap: 21 is the whole sum, not one of the three.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29860,8 +29860,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "51",
         "55",
-        "50",
-        "39"
+        "39",
+        "50"
       ],
       "answer": 0,
       "explanation": "Key Concept: Each step past a known term adds one common difference.\nStep-by-Step Solution: The 13th term is the 9th plus 4 differences: 35 + 16 = 51.\nShortcut: Count the steps between the two term numbers and add that many differences.\nExam Trap: Adding the two known terms mixes positions 4 and 9 into a meaningless sum.",
@@ -29875,11 +29875,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the sum of all integers from 1 to 8?",
       "options": [
         "28",
-        "36",
+        "9",
         "64",
-        "9"
+        "36"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The sum of the first n integers is n(n+1)/2.\nStep-by-Step Solution: 8 x 9 / 2 = 36.\nShortcut: Average the ends and multiply by the count.\nExam Trap: 64 is larger by exactly -28 for this n.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29890,12 +29890,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In a geometric progression every term after the first is 3 times the one before, and the first term is 2. What is the third term?",
       "options": [
+        "18",
         "6",
-        "54",
         "8",
-        "18"
+        "54"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Two multiplications by the ratio take the first term to the third.\nStep-by-Step Solution: 2 x 3 x 3 = 18.\nShortcut: Count the multiplications: the third term has two of them.\nExam Trap: 6 is the second term; 54 is the fourth.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29907,8 +29907,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A theatre has 3 seats in the first row and each row after that has 4 more than the one before. How many seats are in the 8th row?",
       "options": [
         "32",
-        "24",
         "35",
+        "24",
         "31"
       ],
       "answer": 3,
@@ -29922,12 +29922,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Continuing that theatre: with 3 seats in the first row and 4 more in each row after, how many seats are in the first 8 rows in total?",
       "options": [
-        "133",
-        "24",
+        "136",
         "31",
-        "136"
+        "24",
+        "133"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The total of a fixed number of arithmetic rows is the count times the average of the first and last.\nStep-by-Step Solution: 8 x (3 + 31)/2 = 136.\nShortcut: Average the first and last row, then multiply by the number of rows.\nExam Trap: 24 assumes every row has as few seats as the first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29938,12 +29938,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two consecutive terms of a geometric progression are 18 and 54. What is the ratio?",
       "options": [
-        "3",
-        "4",
         "9",
-        "6"
+        "6",
+        "4",
+        "3"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: In a GP any term divided by the one before it is the common ratio.\nStep-by-Step Solution: 54 / 18 = 3.\nShortcut: Divide the later by the earlier, whatever the terms are.\nExam Trap: Subtracting instead of dividing treats it as an AP.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29954,12 +29954,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sequence is defined by t(1) = 3 and t(n + 1) = t(n) + 4 for n >= 1. What is t(8)?",
       "options": [
-        "49152",
-        "7",
         "31",
-        "35"
+        "35",
+        "49152",
+        "7"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: A constant increment per step is exactly the definition of an AP.\nStep-by-Step Solution: t(8) = 3 + 7 x 4 = 31.\nShortcut: Recognise the recurrence as arithmetic and apply the nth-term form.\nExam Trap: Multiplying the difference each time would be geometric growth, not this.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29970,12 +29970,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sequence is defined by t(1) = 2 and t(n + 1) = 3 t(n) for n >= 1. What is t(4)?",
       "options": [
+        "6",
         "162",
-        "54",
         "11",
-        "6"
+        "54"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: A constant multiplier per step is a geometric progression.\nStep-by-Step Solution: t(4) = 2 x 3^3 = 54.\nShortcut: Three multiplications from the first term to the fourth.\nExam Trap: 11 treats the recurrence as additive.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -29987,9 +29987,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "An arithmetic progression has first term 3 and last term 31, with 8 terms. What is the sum of all its terms?",
       "options": [
         "248",
-        "128",
+        "272",
         "136",
-        "272"
+        "128"
       ],
       "answer": 2,
       "explanation": "Key Concept: With the ends and the count known, the sum is count times the average of the ends.\nStep-by-Step Solution: 8 x (3 + 31)/2 = 136.\nShortcut: Average and multiply; the difference is not needed.\nExam Trap: Forgetting the half gives twice the sum.",
@@ -30002,12 +30002,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The numbers 3, 7, 15 form",
       "options": [
-        "a GP",
+        "both an AP and a GP",
         "an AP",
-        "neither an AP nor a GP",
-        "both an AP and a GP"
+        "a GP",
+        "neither an AP nor a GP"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: An AP needs equal differences; a GP needs equal ratios. Neither holds here.\nStep-by-Step Solution: The differences are 4 and 8, which differ; the ratios are 7/3 and 15/7, which also differ.\nShortcut: Check the differences first, then the ratios, rather than assuming.\nExam Trap: The first two terms being in AP does not make three terms an AP.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30019,11 +30019,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the sum of the first 10 terms of the progression 2, 5/2, 3, ...?",
       "options": [
         "32.5",
-        "42.5",
+        "52.5",
         "20",
-        "52.5"
+        "42.5"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The AP sum formula handles fractional differences without change.\nStep-by-Step Solution: The last term is 13/2, so the sum is 10 x (2 + 13/2)/2 = 85/2.\nShortcut: Average the ends and multiply by the count; fractions do not change the method.\nExam Trap: Multiplying the first term by the count gives 20, which ignores the growth.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30034,12 +30034,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many multiples of 7 are there from 7 to 56 inclusive?",
       "options": [
+        "9",
         "8",
-        "11",
         "7",
-        "9"
+        "11"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The multiples form an AP with difference equal to the multiplier; count how many fit.\nStep-by-Step Solution: 56/7 = 8, and the division counts them because they start at 7.\nShortcut: Divide the upper bound by the multiplier and add one if zero is included - here it is not.\nExam Trap: 7 is the step size, not the count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30100,12 +30100,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The first term of an arithmetic progression is 5 and the common difference is 6. What is the 9th term?",
       "options": [
-        "11",
         "53",
+        "59",
         "30",
-        "59"
+        "11"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The nth term of an AP is the first term plus (n - 1) differences.\nStep-by-Step Solution: 5 + (9 - 1) x 6 = 5 + 48 = 53.\nShortcut: Count the differences, not the terms: from the first to the nth there are n - 1 of them.\nExam Trap: Using 9 differences gives 59, which is the (n+1)th term.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30116,12 +30116,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An arithmetic progression has 9th term 53 and common difference 6. What is its first term?",
       "options": [
-        "11",
-        "53",
         "5",
-        "-1"
+        "11",
+        "-1",
+        "53"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Work backwards from the nth term, subtracting n - 1 differences.\nStep-by-Step Solution: 53 - 48 = 5.\nShortcut: Subtract (n - 1) differences from the nth term.\nExam Trap: Adding a difference lands one step past the first term.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30132,12 +30132,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the sum of the first 9 terms of the arithmetic progression starting 5, 11, 17?",
       "options": [
-        "261",
         "270",
+        "53",
         "45",
-        "53"
+        "261"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The sum of an AP is the number of terms times the average of the first and last.\nStep-by-Step Solution: The last term is 53, so the sum is 9 x (5 + 53)/2 = 261.\nShortcut: Average the ends and multiply by the count; there is no need for the formula with 2a.\nExam Trap: Multiplying the first term by the count gives 45, which is the sum only when the difference is zero.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30148,12 +30148,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many terms are in the arithmetic progression 5, 11, ..., 53?",
       "options": [
-        "8",
         "11",
-        "9",
-        "10"
+        "10",
+        "8",
+        "9"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: The number of terms is one more than the number of differences.\nStep-by-Step Solution: (53 - 5)/6 = 8 differences, so there are 9 terms.\nShortcut: Differences plus one.\nExam Trap: Using 10 counts the steps rather than the terms.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30165,11 +30165,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A geometric progression has first term 3 and common ratio 2. What is its 5th term?",
       "options": [
         "11",
+        "96",
         "6",
-        "48",
-        "96"
+        "48"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: The nth term of a GP is the first term times r to the power n - 1.\nStep-by-Step Solution: 3 x 2^4 = 3 x 16 = 48.\nShortcut: The exponent is one less than the term number.\nExam Trap: 96 uses the fifth power, which is the sixth term.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30180,12 +30180,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the sum of the first 4 terms of the geometric progression with first term 3 and ratio 2?",
       "options": [
-        "48",
         "45",
-        "42",
-        "12"
+        "48",
+        "12",
+        "42"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The sum of a GP is the first term times (r^n - 1)/(r - 1).\nStep-by-Step Solution: 3 x (16 - 1)/(2 - 1) = 3 x 15 = 45.\nShortcut: Write out the four terms and add when the count is small.\nExam Trap: 12 is the sum only when the ratio is one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30196,10 +30196,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An infinite geometric series has first term 6 and ratio 1/3. What is its sum?",
       "options": [
-        "2",
+        "6",
         "9",
         "18",
-        "6"
+        "2"
       ],
       "answer": 1,
       "explanation": "Key Concept: An infinite GP converges when the ratio is below one in modulus, and its sum is a/(1 - r).\nStep-by-Step Solution: 6/(1 - 1/3) = 6/(2/3) = 9.\nShortcut: Divide by one minus the ratio; the series is finite even though it has infinitely many terms.\nExam Trap: 18 multiplies instead of dividing by (1 - r).",
@@ -30212,12 +30212,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what values of r does the infinite series 1 + 2r + 4r^2 + ... have a finite sum?",
       "options": [
-        "-1 / 2 < r < 1 / 2",
-        "r > 0",
         "r < 1 / 2",
-        "-1 < r < 1"
+        "-1 < r < 1",
+        "-1 / 2 < r < 1 / 2",
+        "r > 0"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: An infinite geometric series converges exactly when the modulus of the ratio is below one.\nStep-by-Step Solution: The ratio here is 2r, so the condition is -1 < 2r < 1, that is -1/2 < r < 1/2; outside that the terms do not shrink to zero.\nShortcut: The condition applies to the actual ratio of the series, not to the symbol r.\nExam Trap: Restricting to positive r loses the negative ratios between -1 and 0, which also converge.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30228,10 +30228,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the sum of the first 9 squares?",
       "options": [
+        "81",
         "45",
-        "570",
         "285",
-        "81"
+        "570"
       ],
       "answer": 2,
       "explanation": "Key Concept: The sum of the first n squares is n(n+1)(2n+1)/6.\nStep-by-Step Solution: 9 x 10 x 19 / 6 = 285.\nShortcut: Divide by six, not by three.\nExam Trap: The triangular number 45 is the sum of the first n integers, not of their squares.",
@@ -30244,12 +30244,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the sum of the first 9 cubes?",
       "options": [
-        "45",
-        "729",
+        "2025",
         "285",
-        "2025"
+        "729",
+        "45"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The sum of the first n cubes is the square of the sum of the first n integers.\nStep-by-Step Solution: (45)^2 = 2025.\nShortcut: Square the triangular number directly.\nExam Trap: 729 is the last cube alone, not the sum of all of them.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30260,12 +30260,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The 3rd term of an AP is 17 and the 15th term is 89. What is the common difference?",
       "options": [
-        "6",
         "72",
-        "72/13",
-        "12"
+        "6",
+        "12",
+        "72/13"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Between two terms the difference in values is the number of steps times the common difference.\nStep-by-Step Solution: (89 - 17) / (15 - 3) = 6.\nShortcut: Subtract the term numbers to get the number of steps, then divide.\nExam Trap: The raw value difference ignores the number of steps between the terms.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30276,12 +30276,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Three numbers are in arithmetic progression and their sum is 33. What is the middle number?",
       "options": [
-        "5",
         "17",
         "11",
-        "33"
+        "33",
+        "5"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Symmetric notation for three terms in AP makes the middle one a third of the sum.\nStep-by-Step Solution: Writing them as a - d, a, a + d gives 3a = 33, so the middle is 11.\nShortcut: The middle term of three is always the average.\nExam Trap: 33 is the whole sum, not one of the three.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30292,12 +30292,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two positive numbers have arithmetic mean 17 and geometric mean 15. What is the difference between them?",
       "options": [
+        "17",
         "16",
         "34",
-        "15",
-        "17"
+        "15"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The sum comes from the arithmetic mean and the product from the geometric mean, and the difference follows from (a - b)^2 = (a + b)^2 - 4ab.\nStep-by-Step Solution: The sum is 34 and the product 225, so (a - b)^2 = 1156 - 900 = 256 and the difference is 16.\nShortcut: Recover the sum and the product first; the difference is one subtraction away.\nExam Trap: The arithmetic mean is the average of the two numbers, not their gap.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30308,12 +30308,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In an AP, the 4th term is 23 and the 9th term is 53. What is the 13th term?",
       "options": [
-        "83",
-        "77",
         "76",
-        "59"
+        "83",
+        "59",
+        "77"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Each step past a known term adds one common difference.\nStep-by-Step Solution: The 13th term is the 9th plus 4 differences: 53 + 24 = 77.\nShortcut: Count the steps between the two term numbers and add that many differences.\nExam Trap: Adding the two known terms mixes positions 4 and 9 into a meaningless sum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30324,12 +30324,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the sum of all integers from 1 to 9?",
       "options": [
-        "45",
         "10",
+        "45",
         "81",
         "36"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The sum of the first n integers is n(n+1)/2.\nStep-by-Step Solution: 9 x 10 / 2 = 45.\nShortcut: Average the ends and multiply by the count.\nExam Trap: 81 is larger by exactly -36 for this n.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30340,12 +30340,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In a geometric progression every term after the first is 2 times the one before, and the first term is 3. What is the third term?",
       "options": [
-        "7",
         "12",
-        "24",
-        "6"
+        "6",
+        "7",
+        "24"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Two multiplications by the ratio take the first term to the third.\nStep-by-Step Solution: 3 x 2 x 2 = 12.\nShortcut: Count the multiplications: the third term has two of them.\nExam Trap: 6 is the second term; 24 is the fourth.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30356,12 +30356,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A theatre has 5 seats in the first row and each row after that has 6 more than the one before. How many seats are in the 9th row?",
       "options": [
-        "59",
-        "54",
         "53",
-        "45"
+        "59",
+        "45",
+        "54"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: A constant increase per row is an arithmetic progression with the first row as its first term.\nStep-by-Step Solution: 5 + 8 x 6 = 53.\nShortcut: The first row already has the base value, so there are n - 1 increases.\nExam Trap: 54 counts only the increases.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30372,12 +30372,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Continuing that theatre: with 5 seats in the first row and 6 more in each row after, how many seats are in the first 9 rows in total?",
       "options": [
-        "261",
         "45",
         "53",
+        "261",
         "256"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: The total of a fixed number of arithmetic rows is the count times the average of the first and last.\nStep-by-Step Solution: 9 x (5 + 53)/2 = 261.\nShortcut: Average the first and last row, then multiply by the number of rows.\nExam Trap: 45 assumes every row has as few seats as the first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30388,12 +30388,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two consecutive terms of a geometric progression are 12 and 24. What is the ratio?",
       "options": [
+        "2",
         "6",
         "3",
-        "2",
         "4"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: In a GP any term divided by the one before it is the common ratio.\nStep-by-Step Solution: 24 / 12 = 2.\nShortcut: Divide the later by the earlier, whatever the terms are.\nExam Trap: Subtracting instead of dividing treats it as an AP.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30404,12 +30404,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sequence is defined by t(1) = 5 and t(n + 1) = t(n) + 6 for n >= 1. What is t(9)?",
       "options": [
-        "53",
+        "8398080",
         "59",
-        "11",
-        "8398080"
+        "53",
+        "11"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: A constant increment per step is exactly the definition of an AP.\nStep-by-Step Solution: t(9) = 5 + 8 x 6 = 53.\nShortcut: Recognise the recurrence as arithmetic and apply the nth-term form.\nExam Trap: Multiplying the difference each time would be geometric growth, not this.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30438,10 +30438,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "477",
         "522",
-        "252",
-        "261"
+        "261",
+        "252"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: With the ends and the count known, the sum is count times the average of the ends.\nStep-by-Step Solution: 9 x (5 + 53)/2 = 261.\nShortcut: Average and multiply; the difference is not needed.\nExam Trap: Forgetting the half gives twice the sum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30452,9 +30452,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The numbers 5, 11, 23 form",
       "options": [
-        "a GP",
-        "neither an AP nor a GP",
         "an AP",
+        "neither an AP nor a GP",
+        "a GP",
         "both an AP and a GP"
       ],
       "answer": 1,
@@ -30468,9 +30468,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the sum of the first 12 terms of the progression 3, 7/2, 4, ...?",
       "options": [
-        "36",
-        "81",
         "57",
+        "81",
+        "36",
         "69"
       ],
       "answer": 3,
@@ -30485,11 +30485,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "How many multiples of 7 are there from 7 to 63 inclusive?",
       "options": [
         "7",
-        "9",
+        "10",
         "8",
-        "10"
+        "9"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The multiples form an AP with difference equal to the multiplier; count how many fit.\nStep-by-Step Solution: 63/7 = 9, and the division counts them because they start at 7.\nShortcut: Divide the upper bound by the multiplier and add one if zero is included - here it is not.\nExam Trap: 7 is the step size, not the count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30550,12 +30550,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = 2x + 3 and g(x) = x^2, what is f(g(3))?",
       "options": [
-        "12",
         "81",
         "21",
-        "9"
+        "9",
+        "12"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: f(g(3)) means g first, then f applied to the result.\nStep-by-Step Solution: g(3) = 9, then f(9) = 2 x 9 + 3 = 21.\nShortcut: Right-to-left: the inner function acts first.\nExam Trap: 81 is g(f(3)), which is a different composition.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30567,11 +30567,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If f(x) = 2x + 3 and g(x) = x^2, what is g(f(3))?",
       "options": [
         "21",
-        "9",
         "81",
+        "9",
         "24"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: g(f(3)) applies f first, then squares the result.\nStep-by-Step Solution: f(3) = 9, then g of that is 81.\nShortcut: Left function outermost: f acts first here.\nExam Trap: 21 is the reverse composition f(g(3)).",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30584,10 +30584,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "8",
         "13",
-        "10",
-        "5"
+        "5",
+        "10"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: The inverse undoes the function: subtract the constant, then divide by the coefficient.\nStep-by-Step Solution: Solving y = 2x + 3 for x gives x = (y - 3)/2; at y = 13, x = 5.\nShortcut: Undo the operations in reverse order.\nExam Trap: 13 is the input, not the output - the inverse question swaps them.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30598,12 +30598,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = x^2 for x >= 0, what is f inverse of 9?",
       "options": [
+        "3",
         "9",
         "4",
-        "3",
         "-3"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: A square has two roots, but the stated domain keeps the non-negative one.\nStep-by-Step Solution: f inverse of 9 is the non-negative number whose square is 9, which is 3.\nShortcut: Restating the domain is what makes the inverse a function.\nExam Trap: The negative root is the other solution of the equation, excluded by the domain.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30614,12 +30614,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = 2x + 3, what is f(f(1))?",
       "options": [
-        "8",
         "13",
+        "5",
         "25",
-        "5"
+        "8"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Nest the function: evaluate the inner one, then feed it back in.\nStep-by-Step Solution: f(1) = 5, then f(5) = 2 x 5 + 3 = 13.\nShortcut: One evaluation, then another; do not square the outer formula.\nExam Trap: 5 is f(1), not f(f(1)).",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30630,12 +30630,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = x^3 + 4 x, then f is",
       "options": [
-        "neither even nor odd",
         "both even and odd",
-        "odd",
-        "even"
+        "even",
+        "neither even nor odd",
+        "odd"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: An odd function satisfies f(-x) = -f(x); an even one satisfies f(-x) = f(x).\nStep-by-Step Solution: f(-x) = -x^3 - 3x = -f(x), so the function is odd.\nShortcut: Only odd powers with no constant term give an odd function.\nExam Trap: A function with no even powers is not automatically even - check f(-x) directly.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30646,12 +30646,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = x^4 - 2x^2 + 9, then f(-x) - f(x) equals",
       "options": [
-        "0",
         "2",
         "14",
+        "0",
         "9"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Only even powers appear, so the function takes the same value at x and -x.\nStep-by-Step Solution: f(-x) = f(x) for every x, so the difference is zero.\nShortcut: Even powers are insensitive to the sign of the input.\nExam Trap: A nonzero answer would mean an odd power is present, and there is none.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30662,12 +30662,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the domain of f(x) = sqrt(x - 5)?",
       "options": [
-        "x <= 5",
         "x > 5",
-        "all real x",
-        "x >= 5"
+        "x >= 5",
+        "x <= 5",
+        "all real x"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: A square root needs a non-negative argument, and zero is allowed.\nStep-by-Step Solution: x - 5 >= 0, so x >= 5.\nShortcut: Non-negative, not positive: zero has a square root.\nExam Trap: x > 5 excludes the endpoint, where the root is exactly zero.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30678,9 +30678,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the domain of f(x) = 1/(x - 9)?",
       "options": [
-        "x > 9",
         "x >= 9",
         "all real x",
+        "x > 9",
         "all real x except 9"
       ],
       "answer": 3,
@@ -30695,11 +30695,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the range of f(x) = x^2 - 4x + 7?",
       "options": [
         "y > 3",
-        "y >= 3",
+        "y >= 7",
         "all real y",
-        "y >= 7"
+        "y >= 3"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Completing the square shows the smallest value directly.\nStep-by-Step Solution: f(x) = (x - 2)^2 + 3, whose smallest value is 3, so the range is y >= 3.\nShortcut: Complete the square; the vertex value is the floor.\nExam Trap: The constant term of the original expression is not the minimum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30710,12 +30710,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what value of k is f(x) = 2x + k a one-to-one function from the reals to the reals?",
       "options": [
-        "every real k",
-        "no value of k",
         "only k > 0",
-        "only k = 0"
+        "only k = 0",
+        "no value of k",
+        "every real k"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: A linear function with a nonzero slope is one-to-one for every constant term.\nStep-by-Step Solution: The slope is 2, which is nonzero, so the line never repeats a value whatever k is.\nShortcut: One-to-one is about the slope, not the intercept.\nExam Trap: Setting k = 0 restricts the case for no reason.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30726,12 +30726,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = 2x + 3 and g(x) = x - 3, what is f(g(x))?",
       "options": [
-        "2x - 3",
+        "2x - 6 + 3",
         "2x + 3",
-        "2x - 6 - 3",
-        "2x - 6 + 3"
+        "2x - 3",
+        "2x - 6 - 3"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Substitute the whole expression for g(x) into f, then simplify.\nStep-by-Step Solution: f(g(x)) = 2(x - 3) + 3 = 2x - 6 + 3.\nShortcut: Substitute first and simplify afterwards; the two constants do not cancel unless the numbers say so.\nExam Trap: 2x + 3 forgets to distribute the coefficient over the inner subtraction.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30742,12 +30742,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = x^2 and g(x) = 2x + 3, what is f(g(x))?",
       "options": [
-        "(2x + 3)^2",
         "4x^2 + 9",
-        "2x + 3",
-        "2x^2 + 3"
+        "2x^2 + 3",
+        "(2x + 3)^2",
+        "2x + 3"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Composing squares the entire inner expression.\nStep-by-Step Solution: f(g(x)) = (2x + 3)^2, which expands to 4x^2 + 12x + 9.\nShortcut: Keep the bracket; the coefficient is inside the square.\nExam Trap: 4x^2 + 9 drops the cross term, which is not zero here.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30760,8 +30760,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "1",
         "9",
-        "6",
-        "5"
+        "5",
+        "6"
       ],
       "answer": 0,
       "explanation": "Key Concept: Each value is fed to the branch whose condition it satisfies.\nStep-by-Step Solution: f(-2) = 2 x (-2) = -4, using the first branch; f(2) = 2 + 3 = 5, using the second. The sum is 1.\nShortcut: Check the condition before choosing the branch.\nExam Trap: Using the first branch for both values ignores the definition at x = 2.",
@@ -30774,12 +30774,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = 4 - x, what is f(f(x))?",
       "options": [
-        "x",
-        "3 - x",
+        "3 + x",
         "0",
-        "3 + x"
+        "3 - x",
+        "x"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: A function of this form is its own inverse, so composing it with itself returns the input.\nStep-by-Step Solution: f(f(x)) = 3 - (3 - x) = x.\nShortcut: Substitute and simplify; the constants cancel.\nExam Trap: Stopping at the inner value leaves the composition unfinished.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30791,11 +30791,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If f(x) = x^2 - 2x, what is f(x + 1) - f(x)?",
       "options": [
         "2x + 1",
-        "1",
         "2x - 2",
-        "2x + 1 - 2"
+        "2x + 1 - 2",
+        "1"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: Expand f(x + 1) and subtract; the x^2 terms cancel.\nStep-by-Step Solution: f(x + 1) = (x + 1)^2 - 2(x + 1) = x^2 + 2x + 1 - 2x - 2, and subtracting f(x) leaves 2x + 1 - 2.\nShortcut: The difference of a quadratic at consecutive points is linear.\nExam Trap: Dropping the constant of the expansion loses the 1.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30807,11 +30807,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If f(x + 3) = x^2, what is f(0)?",
       "options": [
         "0",
-        "6",
         "9",
-        "3"
+        "3",
+        "6"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Set the argument equal to the value asked for, then solve for x.\nStep-by-Step Solution: f(0) needs x + 3 = 0, so x = -3 and f(0) = (-3)^2 = 9.\nShortcut: Solve for the inner input; do not substitute zero into x.\nExam Trap: Substituting x = 0 gives f(3), not f(0).",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30822,12 +30822,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If [x] denotes the greatest integer not exceeding x, what is [7/2] + [-3/2]?",
       "options": [
-        "2",
         "1",
-        "-6",
-        "0"
+        "2",
+        "0",
+        "-6"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The greatest integer function rounds towards negative infinity, not towards zero.\nStep-by-Step Solution: [7/2] = 3 and [-3/2] = -2, so the sum is 1.\nShortcut: Round down in both directions; negative inputs go further from zero.\nExam Trap: Truncating towards zero instead of down gives 2.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30839,9 +30839,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If f(x) = (x - 3)/2, what is f inverse of 3?",
       "options": [
         "9",
+        "3",
         "0",
-        "1.5",
-        "3"
+        "1.5"
       ],
       "answer": 0,
       "explanation": "Key Concept: Inverting multiplies by the coefficient and adds the constant, in that order.\nStep-by-Step Solution: Solving y = (x - 3)/2 gives x = 2y + 3; at y = 3 that is 6 + 3 = 9.\nShortcut: Undo the division, then undo the subtraction.\nExam Trap: Returning 3 assumes f fixes that input, which it does not.",
@@ -30855,11 +30855,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the range of f(x) = |x - 2|?",
       "options": [
         "y > 0",
-        "all real y",
         "y >= 0",
+        "all real y",
         "y >= 2"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: A modulus is never negative, and it reaches zero at its centre.\nStep-by-Step Solution: The smallest value is 0 at x = 2, and every larger value is attained.\nShortcut: Absolute value has a floor at zero, not at the shift.\nExam Trap: y >= 2 confuses the centre of the modulus with its minimum value.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30871,9 +30871,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If f(x) = 2x and g(x) = x + 3, what is f(g(x)) - g(f(x))?",
       "options": [
         "3",
+        "0",
         "9",
-        "6",
-        "0"
+        "6"
       ],
       "answer": 0,
       "explanation": "Key Concept: Composition order matters unless the functions commute, and these do not.\nStep-by-Step Solution: f(g(x)) = 2(x + 3) = 2x + 6, and g(f(x)) = 2x + 3, so the difference is 3.\nShortcut: Expand both compositions and subtract.\nExam Trap: Zero would mean the two functions commute, which is exactly what this tests.",
@@ -30886,10 +30886,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(n) = n + 2 for every integer n, and f(f(n)) = 13, what is n?",
       "options": [
-        "7",
         "2",
+        "13",
         "9",
-        "13"
+        "7"
       ],
       "answer": 2,
       "explanation": "Key Concept: Composing the function with itself applies the shift twice.\nStep-by-Step Solution: f(f(n)) = n + 4, so n = 13 - 4 = 9.\nShortcut: Add the shift once per composition.\nExam Trap: Subtracting a single shift instead of two is the error that gives the wrong n.",
@@ -30902,10 +30902,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = x^3 + 1 x^2, then f(x) + f(-x) equals",
       "options": [
-        "2x^3 + 2x^2",
+        "0",
         "2x^3",
         "2x^2",
-        "0"
+        "2x^3 + 2x^2"
       ],
       "answer": 2,
       "explanation": "Key Concept: Adding f(-x) cancels the odd powers and doubles the even ones.\nStep-by-Step Solution: f(-x) = -x^3 + 1x^2, so the sum is 2x^2.\nShortcut: The symmetric sum isolates the even part of the function.\nExam Trap: The odd terms cancel, so a nonzero odd power in the answer is impossible.",
@@ -30918,12 +30918,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = sqrt(x) and g(x) = 9 - x, for what values of x is f(g(x)) defined?",
       "options": [
-        "x >= 0",
-        "all real x",
         "x <= 9",
-        "x >= 9"
+        "x >= 9",
+        "all real x",
+        "x >= 0"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The inner function's output has to satisfy the outer function's domain.\nStep-by-Step Solution: g(x) = 9 - x must be non-negative, so x <= 9.\nShortcut: Impose the outer domain on the inner output, not on x directly.\nExam Trap: The condition x >= 0 belongs to f alone and ignores what g produces.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30934,8 +30934,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many values of x satisfy x^2 - 4x + 4 = 9?",
       "options": [
-        "1",
         "0",
+        "1",
         "2",
         "4"
       ],
@@ -31000,12 +31000,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = 3x + 4 and g(x) = x^2, what is f(g(3))?",
       "options": [
-        "13",
-        "27",
         "31",
-        "169"
+        "169",
+        "13",
+        "27"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: f(g(3)) means g first, then f applied to the result.\nStep-by-Step Solution: g(3) = 9, then f(9) = 3 x 9 + 4 = 31.\nShortcut: Right-to-left: the inner function acts first.\nExam Trap: 169 is g(f(3)), which is a different composition.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31016,12 +31016,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = 3x + 4 and g(x) = x^2, what is g(f(3))?",
       "options": [
-        "39",
         "31",
+        "169",
         "13",
-        "169"
+        "39"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: g(f(3)) applies f first, then squares the result.\nStep-by-Step Solution: f(3) = 13, then g of that is 169.\nShortcut: Left function outermost: f acts first here.\nExam Trap: 31 is the reverse composition f(g(3)).",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31032,12 +31032,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = 3x + 4, what is f inverse of 19?",
       "options": [
-        "15",
-        "19",
         "5",
-        "9"
+        "19",
+        "9",
+        "15"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The inverse undoes the function: subtract the constant, then divide by the coefficient.\nStep-by-Step Solution: Solving y = 3x + 4 for x gives x = (y - 4)/3; at y = 19, x = 5.\nShortcut: Undo the operations in reverse order.\nExam Trap: 19 is the input, not the output - the inverse question swaps them.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31048,12 +31048,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = x^2 for x >= 0, what is f inverse of 16?",
       "options": [
-        "-4",
-        "4",
         "8",
-        "16"
+        "16",
+        "4",
+        "-4"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: A square has two roots, but the stated domain keeps the non-negative one.\nStep-by-Step Solution: f inverse of 16 is the non-negative number whose square is 16, which is 4.\nShortcut: Restating the domain is what makes the inverse a function.\nExam Trap: The negative root is the other solution of the equation, excluded by the domain.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31064,10 +31064,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = 3x + 4, what is f(f(1))?",
       "options": [
-        "11",
-        "25",
         "7",
-        "49"
+        "25",
+        "49",
+        "11"
       ],
       "answer": 1,
       "explanation": "Key Concept: Nest the function: evaluate the inner one, then feed it back in.\nStep-by-Step Solution: f(1) = 7, then f(7) = 3 x 7 + 4 = 25.\nShortcut: One evaluation, then another; do not square the outer formula.\nExam Trap: 7 is f(1), not f(f(1)).",
@@ -31080,12 +31080,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = x^3 + 5 x, then f is",
       "options": [
-        "both even and odd",
-        "even",
         "neither even nor odd",
-        "odd"
+        "even",
+        "odd",
+        "both even and odd"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: An odd function satisfies f(-x) = -f(x); an even one satisfies f(-x) = f(x).\nStep-by-Step Solution: f(-x) = -x^3 - 3x = -f(x), so the function is odd.\nShortcut: Only odd powers with no constant term give an odd function.\nExam Trap: A function with no even powers is not automatically even - check f(-x) directly.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31096,10 +31096,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = x^4 - 4x^2 + 16, then f(-x) - f(x) equals",
       "options": [
-        "16",
+        "24",
         "0",
         "4",
-        "24"
+        "16"
       ],
       "answer": 1,
       "explanation": "Key Concept: Only even powers appear, so the function takes the same value at x and -x.\nStep-by-Step Solution: f(-x) = f(x) for every x, so the difference is zero.\nShortcut: Even powers are insensitive to the sign of the input.\nExam Trap: A nonzero answer would mean an odd power is present, and there is none.",
@@ -31112,12 +31112,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the domain of f(x) = sqrt(x - 7)?",
       "options": [
-        "x <= 7",
-        "x >= 7",
         "all real x",
-        "x > 7"
+        "x > 7",
+        "x <= 7",
+        "x >= 7"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: A square root needs a non-negative argument, and zero is allowed.\nStep-by-Step Solution: x - 7 >= 0, so x >= 7.\nShortcut: Non-negative, not positive: zero has a square root.\nExam Trap: x > 7 excludes the endpoint, where the root is exactly zero.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31128,12 +31128,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the domain of f(x) = 1/(x - 16)?",
       "options": [
-        "x >= 16",
         "x > 16",
         "all real x",
-        "all real x except 16"
+        "all real x except 16",
+        "x >= 16"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: A denominator cannot be zero, so the single excluded value is the one that makes it so.\nStep-by-Step Solution: x - 16 is zero at x = 16, so that one point is excluded and nothing else.\nShortcut: A reciprocal excludes a point, not an interval.\nExam Trap: x > 16 discards half the line, which the function happily accepts.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31144,9 +31144,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the range of f(x) = x^2 - 6x + 13?",
       "options": [
-        "all real y",
-        "y >= 4",
         "y >= 13",
+        "y >= 4",
+        "all real y",
         "y > 4"
       ],
       "answer": 1,
@@ -31160,9 +31160,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what value of k is f(x) = 3x + k a one-to-one function from the reals to the reals?",
       "options": [
-        "no value of k",
-        "only k = 0",
         "only k > 0",
+        "only k = 0",
+        "no value of k",
         "every real k"
       ],
       "answer": 3,
@@ -31177,8 +31177,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If f(x) = 3x + 4 and g(x) = x - 4, what is f(g(x))?",
       "options": [
         "3x - 12 + 4",
-        "3x - 4",
         "3x + 4",
+        "3x - 4",
         "3x - 12 - 4"
       ],
       "answer": 0,
@@ -31192,10 +31192,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = x^2 and g(x) = 3x + 4, what is f(g(x))?",
       "options": [
-        "3x + 4",
         "9x^2 + 16",
+        "3x^2 + 4",
         "(3x + 4)^2",
-        "3x^2 + 4"
+        "3x + 4"
       ],
       "answer": 2,
       "explanation": "Key Concept: Composing squares the entire inner expression.\nStep-by-Step Solution: f(g(x)) = (3x + 4)^2, which expands to 9x^2 + 24x + 16.\nShortcut: Keep the bracket; the coefficient is inside the square.\nExam Trap: 9x^2 + 16 drops the cross term, which is not zero here.",
@@ -31208,12 +31208,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A function is defined by f(x) = 3x for x < 0 and f(x) = x + 4 for x >= 0. What is f(-2) + f(2)?",
       "options": [
-        "0",
-        "8",
+        "6",
         "12",
-        "6"
+        "0",
+        "8"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Each value is fed to the branch whose condition it satisfies.\nStep-by-Step Solution: f(-2) = 3 x (-2) = -6, using the first branch; f(2) = 2 + 4 = 6, using the second. The sum is 0.\nShortcut: Check the condition before choosing the branch.\nExam Trap: Using the first branch for both values ignores the definition at x = 2.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31224,12 +31224,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = 5 - x, what is f(f(x))?",
       "options": [
+        "3 + x",
         "0",
-        "x",
         "3 - x",
-        "3 + x"
+        "x"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: A function of this form is its own inverse, so composing it with itself returns the input.\nStep-by-Step Solution: f(f(x)) = 3 - (3 - x) = x.\nShortcut: Substitute and simplify; the constants cancel.\nExam Trap: Stopping at the inner value leaves the composition unfinished.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31240,12 +31240,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = x^2 - 4x, what is f(x + 1) - f(x)?",
       "options": [
-        "1",
         "2x + 1 - 4",
+        "2x - 4",
         "2x + 1",
-        "2x - 4"
+        "1"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Expand f(x + 1) and subtract; the x^2 terms cancel.\nStep-by-Step Solution: f(x + 1) = (x + 1)^2 - 4(x + 1) = x^2 + 2x + 1 - 4x - 4, and subtracting f(x) leaves 2x + 1 - 4.\nShortcut: The difference of a quadratic at consecutive points is linear.\nExam Trap: Dropping the constant of the expansion loses the 1.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31256,12 +31256,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x + 4) = x^2, what is f(0)?",
       "options": [
-        "4",
-        "16",
+        "8",
         "0",
-        "8"
+        "4",
+        "16"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Set the argument equal to the value asked for, then solve for x.\nStep-by-Step Solution: f(0) needs x + 4 = 0, so x = -4 and f(0) = (-4)^2 = 16.\nShortcut: Solve for the inner input; do not substitute zero into x.\nExam Trap: Substituting x = 0 gives f(4), not f(0).",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31272,12 +31272,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If [x] denotes the greatest integer not exceeding x, what is [9/2] + [-5/2]?",
       "options": [
-        "1",
         "-12",
+        "2",
         "0",
-        "2"
+        "1"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The greatest integer function rounds towards negative infinity, not towards zero.\nStep-by-Step Solution: [9/2] = 4 and [-5/2] = -3, so the sum is 1.\nShortcut: Round down in both directions; negative inputs go further from zero.\nExam Trap: Truncating towards zero instead of down gives 2.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31288,12 +31288,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = (x - 4)/3, what is f inverse of 4?",
       "options": [
-        "16",
-        "0",
+        "4/3",
         "4",
-        "4/3"
+        "0",
+        "16"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Inverting multiplies by the coefficient and adds the constant, in that order.\nStep-by-Step Solution: Solving y = (x - 4)/3 gives x = 3y + 4; at y = 4 that is 12 + 4 = 16.\nShortcut: Undo the division, then undo the subtraction.\nExam Trap: Returning 4 assumes f fixes that input, which it does not.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31304,12 +31304,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the range of f(x) = |x - 3|?",
       "options": [
-        "y >= 0",
         "y > 0",
+        "y >= 0",
         "all real y",
         "y >= 3"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: A modulus is never negative, and it reaches zero at its centre.\nStep-by-Step Solution: The smallest value is 0 at x = 3, and every larger value is attained.\nShortcut: Absolute value has a floor at zero, not at the shift.\nExam Trap: y >= 3 confuses the centre of the modulus with its minimum value.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31320,12 +31320,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = 3x and g(x) = x + 4, what is f(g(x)) - g(f(x))?",
       "options": [
-        "4",
         "16",
         "0",
-        "8"
+        "8",
+        "4"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: Composition order matters unless the functions commute, and these do not.\nStep-by-Step Solution: f(g(x)) = 3(x + 4) = 3x + 12, and g(f(x)) = 3x + 4, so the difference is 8.\nShortcut: Expand both compositions and subtract.\nExam Trap: Zero would mean the two functions commute, which is exactly what this tests.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31336,10 +31336,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(n) = n + 4 for every integer n, and f(f(n)) = 19, what is n?",
       "options": [
-        "7",
-        "11",
         "19",
-        "4"
+        "11",
+        "4",
+        "7"
       ],
       "answer": 1,
       "explanation": "Key Concept: Composing the function with itself applies the shift twice.\nStep-by-Step Solution: f(f(n)) = n + 8, so n = 19 - 8 = 11.\nShortcut: Add the shift once per composition.\nExam Trap: Subtracting a single shift instead of two is the error that gives the wrong n.",
@@ -31354,8 +31354,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "2x^3",
         "4x^2",
-        "2x^3 + 4x^2",
-        "0"
+        "0",
+        "2x^3 + 4x^2"
       ],
       "answer": 1,
       "explanation": "Key Concept: Adding f(-x) cancels the odd powers and doubles the even ones.\nStep-by-Step Solution: f(-x) = -x^3 + 2x^2, so the sum is 4x^2.\nShortcut: The symmetric sum isolates the even part of the function.\nExam Trap: The odd terms cancel, so a nonzero odd power in the answer is impossible.",
@@ -31368,12 +31368,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = sqrt(x) and g(x) = 16 - x, for what values of x is f(g(x)) defined?",
       "options": [
-        "all real x",
         "x <= 16",
-        "x >= 0",
-        "x >= 16"
+        "x >= 16",
+        "all real x",
+        "x >= 0"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The inner function's output has to satisfy the outer function's domain.\nStep-by-Step Solution: g(x) = 16 - x must be non-negative, so x <= 16.\nShortcut: Impose the outer domain on the inner output, not on x directly.\nExam Trap: The condition x >= 0 belongs to f alone and ignores what g produces.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31384,12 +31384,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many values of x satisfy x^2 - 6x + 9 = 16?",
       "options": [
-        "0",
         "4",
-        "2",
-        "1"
+        "1",
+        "0",
+        "2"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: A quadratic equation has two roots unless the two sides are tangent.\nStep-by-Step Solution: (x - 3)^2 = 16 gives x = 3 + 4 and x = 3 - 4: two distinct solutions.\nShortcut: Write both sides as squares and take both signs.\nExam Trap: One solution would need the right-hand side to be zero.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31450,12 +31450,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A triangle has sides 13, 14 and 15 cm. Find its area.",
       "options": [
-        "82 cm²",
+        "84 cm²",
         "168 cm²",
         "86 cm²",
-        "84 cm²"
+        "82 cm²"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Heron's formula: area is the square root of s(s-a)(s-b)(s-c), with s the semi-perimeter.\nStep-by-Step Solution: s = 21, and s(s-a)(s-b)(s-c) = 7056, so the area is 84.\nShortcut: Look for an integer square before expanding: the product is a perfect square here.\nExam Trap: Taking s as the full perimeter doubles the area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31468,8 +31468,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "8 cm",
         "4 cm",
-        "2 cm",
-        "10.5 cm"
+        "10.5 cm",
+        "2 cm"
       ],
       "answer": 1,
       "explanation": "Key Concept: The inradius is area divided by the semi-perimeter, not by the perimeter.\nStep-by-Step Solution: The area is 84 and s = 21, so r = 84/21 = 4.\nShortcut: Once the area is known the inradius is one division away.\nExam Trap: Dividing by the full perimeter halves the answer.",
@@ -31482,12 +31482,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A triangle has sides 13, 14 and 15 cm. Find the radius of its circumcircle.",
       "options": [
+        "4.0625 cm",
         "16.25 cm",
         "8.125 cm",
-        "14 cm",
-        "4.0625 cm"
+        "14 cm"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: R = abc/(4K), where K is the area.\nStep-by-Step Solution: The area is 84, so R = 2730/336 = 65/8.\nShortcut: The circumradius is usually the largest of the three radii.\nExam Trap: Using 2K instead of 4K doubles the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31498,12 +31498,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Find the altitude.",
       "options": [
-        "2.7692 cm",
         "13 cm",
         "6 cm",
-        "6.5 cm"
+        "6.5 cm",
+        "2.7692 cm"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The altitude is the geometric mean of the two segments it creates.\nStep-by-Step Solution: h = sqrt(9 x 4) = 6.0.\nShortcut: Geometric mean, not arithmetic mean - that is the whole point of this configuration.\nExam Trap: Averaging the segments gives the arithmetic mean, which is larger than the altitude.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31514,12 +31514,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Find the longer leg.",
       "options": [
-        "4 cm",
-        "7.2111 cm",
         "13 cm",
-        "10.8167 cm"
+        "10.8167 cm",
+        "7.2111 cm",
+        "4 cm"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Each leg is the geometric mean of the whole hypotenuse and the segment adjacent to it.\nStep-by-Step Solution: The hypotenuse is 13, so the longer leg is sqrt(13 x 4) = 7.211.\nShortcut: The leg adjacent to the longer segment is the longer leg.\nExam Trap: Using the shorter segment gives the shorter leg instead.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31530,10 +31530,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An isosceles triangle has equal sides 5 cm and base 6 cm. Find the median to the base.",
       "options": [
-        "6 cm",
+        "5 cm",
         "3 cm",
         "4 cm",
-        "5 cm"
+        "6 cm"
       ],
       "answer": 2,
       "explanation": "Key Concept: The median to the base of an isosceles triangle is also the altitude, so Pythagoras applies.\nStep-by-Step Solution: It bisects the base into 3 cm, so the median is sqrt(5^2 - 3^2) = 4.\nShortcut: Halve the base first, then take the square root.\nExam Trap: Using the whole base in Pythagoras is the standard error here.",
@@ -31546,12 +31546,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An isosceles triangle has equal sides 17 cm and base 16 cm. Find the area.",
       "options": [
-        "240 cm²",
-        "120 cm²",
         "112.5 cm²",
-        "136 cm²"
+        "240 cm²",
+        "136 cm²",
+        "120 cm²"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Get the height from Pythagoras, then use half base times height.\nStep-by-Step Solution: The height is 15, so the area is 8 x 15 = 120.\nShortcut: The height of an isosceles triangle is the median to its base.\nExam Trap: Forgetting the half doubles the area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31562,10 +31562,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In triangle ABC, AD bisects angle A. AB : AC = 2 : 3 and BC = 25 cm. Find BD.",
       "options": [
-        "25 cm",
+        "15 cm",
         "10 cm",
         "12.5 cm",
-        "15 cm"
+        "25 cm"
       ],
       "answer": 1,
       "explanation": "Key Concept: The angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: BD : DC = 2 : 3, so BD is 2/5 of 25 = 10.\nShortcut: The segment nearer the shorter side is the shorter one.\nExam Trap: Swapping the ratio gives DC rather than BD.",
@@ -31578,12 +31578,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two similar triangles have corresponding sides in the ratio 2 : 3. The smaller has area 16 cm². Find the larger area.",
       "options": [
-        "36 cm²",
-        "72 cm²",
         "17 cm²",
-        "24 cm²"
+        "24 cm²",
+        "36 cm²",
+        "72 cm²"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Areas of similar figures are in the ratio of the squares of corresponding lengths.\nStep-by-Step Solution: The area ratio is 2^2 : 3^2, so the larger area is 16 x 9/4 = 36.\nShortcut: Square the side ratio before applying it to the area.\nExam Trap: Using the unsquared ratio gives the perimeter's answer, not the area's.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31594,12 +31594,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two similar triangles have areas in the ratio 4 : 9. Find the ratio of their perimeters.",
       "options": [
-        "3 : 2",
+        "2 : 3",
         "4 : 9",
-        "5 : 3",
-        "2 : 3"
+        "3 : 2",
+        "5 : 3"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Perimeters, like all lengths, are in the ratio whose squares give the area ratio.\nStep-by-Step Solution: The square roots of 4 and 9 give 2 : 3.\nShortcut: Take the square root of an area ratio to get back to lengths.\nExam Trap: Reporting the area ratio unchanged is the most common mistake in this family.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31610,12 +31610,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A right triangle has legs 3 cm and 4 cm. Find the hypotenuse.",
       "options": [
+        "6 cm",
         "7 cm",
-        "5 cm",
         "25 cm",
-        "6 cm"
+        "5 cm"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The hypotenuse is the square root of the sum of the squares of the legs.\nStep-by-Step Solution: 3^2 + 4^2 = 25, so the hypotenuse is 5.0.\nShortcut: Recognise the Pythagorean triple rather than computing.\nExam Trap: Adding the legs gives the perimeter of two sides, not the third.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31626,12 +31626,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A right triangle has hypotenuse 25 cm and one leg 7 cm. Find the other leg.",
       "options": [
-        "18 cm",
-        "25.9615 cm",
+        "24 cm",
         "32 cm",
-        "24 cm"
+        "18 cm",
+        "25.9615 cm"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Rearranged Pythagoras: the other leg is the square root of the difference of the squares.\nStep-by-Step Solution: 25^2 - 7^2 = 576, so the leg is 24.0.\nShortcut: Subtract this time, which is why the hypotenuse is needed rather than a leg.\nExam Trap: Adding instead of subtracting gives a value larger than the hypotenuse.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31643,9 +31643,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A triangle of area 120 cm² is cut by a cevian into two triangles whose bases on the same line are in the ratio 2 : 3. Find the area of the smaller part.",
       "options": [
         "48 cm²",
-        "360 cm²",
+        "72 cm²",
         "60 cm²",
-        "72 cm²"
+        "360 cm²"
       ],
       "answer": 0,
       "explanation": "Key Concept: Triangles on the same base line with a shared apex have areas in the ratio of their bases.\nStep-by-Step Solution: The smaller part is 2/5 of 120 = 48.\nShortcut: The heights are equal, so only the bases matter.\nExam Trap: Reporting the larger part is the usual slip when the question says smaller.",
@@ -31658,12 +31658,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two sides of a triangle measure 4 cm and 7 cm. What is the largest whole number of centimetres the third side can have?",
       "options": [
-        "10 cm",
-        "11 cm",
         "12 cm",
-        "3 cm"
+        "11 cm",
+        "3 cm",
+        "10 cm"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The third side must be less than the sum of the other two, and the bound is strict.\nStep-by-Step Solution: The third side is under 11 cm, so the largest whole number is 10.\nShortcut: Take the sum, then come down by one because equality collapses the triangle.\nExam Trap: A third side equal to the sum puts all three vertices on one line.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31674,12 +31674,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A triangle has sides 9, 12 and 15 cm. What kind of triangle is it?",
       "options": [
-        "acute-angled",
         "equilateral",
-        "right-angled",
-        "obtuse-angled"
+        "acute-angled",
+        "obtuse-angled",
+        "right-angled"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Compare the square of the longest side with the sum of the other two squares.\nStep-by-Step Solution: 15^2 = 225 equals 81 + 144, so the angle opposite the longest side is exactly 90 degrees.\nShortcut: Scale factors do not change the shape, so test the smallest version.\nExam Trap: Equality means right-angled; only a strict excess would make it obtuse.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31691,11 +31691,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "In a triangle, a median of length 18 cm is drawn. The centroid divides it in the ratio 2 : 1. What is the distance from the centroid to the vertex?",
       "options": [
         "18 cm",
-        "12 cm",
         "6 cm",
-        "9 cm"
+        "9 cm",
+        "12 cm"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The centroid is twice as far from the vertex as from the midpoint of the opposite side.\nStep-by-Step Solution: The longer part is two thirds of 18 = 12 cm.\nShortcut: Two thirds toward the vertex, one third toward the side.\nExam Trap: Taking one third gives the distance to the side, not to the vertex.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31706,8 +31706,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In an obtuse triangle, the point where the altitudes meet lies",
       "options": [
-        "inside the triangle",
         "on the longest side",
+        "inside the triangle",
         "outside the triangle",
         "at the midpoint of the longest side"
       ],
@@ -31722,12 +31722,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If the three pairs of corresponding sides of two triangles are in the same ratio, the triangles are",
       "options": [
-        "similar but not necessarily congruent",
-        "equal in area",
+        "both equilateral",
         "congruent",
-        "both equilateral"
+        "equal in area",
+        "similar but not necessarily congruent"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Proportional sides are the SSS similarity condition; congruence would need a scale of exactly 1.\nStep-by-Step Solution: The same ratio gives equal corresponding angles, which is similarity. Size is not fixed without the ratio.\nShortcut: Similarity preserves shape, not size.\nExam Trap: Congruence is the special case where the ratio is exactly 1, which is not stated.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31738,12 +31738,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An equilateral triangle has side 6 cm. Find its area in the form k times the square root of 3, and report k.",
       "options": [
-        "36",
-        "3",
+        "18",
         "9",
-        "18"
+        "36",
+        "3"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The area of an equilateral triangle is (sqrt 3 / 4) times the square of the side.\nStep-by-Step Solution: The area is (36/4) sqrt 3, so k = 9.\nShortcut: The height of an equilateral triangle is (sqrt 3 / 2) times the side.\nExam Trap: Using half base times side omits the sqrt 3 entirely.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31754,12 +31754,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In a 30-60-90 triangle the side opposite the 30 degree angle is 5 cm. Find the hypotenuse.",
       "options": [
-        "5.7735 cm",
-        "5 cm",
+        "10 cm",
         "8.6603 cm",
-        "10 cm"
+        "5 cm",
+        "5.7735 cm"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The sides of a 30-60-90 triangle are in the ratio 1 : sqrt 3 : 2.\nStep-by-Step Solution: The hypotenuse is twice the shortest side, so 10 cm.\nShortcut: The hypotenuse is always the side opposite the right angle, and it is the longest.\nExam Trap: multiplying by sqrt 3 gives the middle side, opposite the 60 degree angle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31771,11 +31771,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A triangle has two medians of equal length. The triangle must be",
       "options": [
         "equilateral",
-        "obtuse-angled",
+        "isosceles",
         "right-angled",
-        "isosceles"
+        "obtuse-angled"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Equal medians force equal corresponding sides, and equal sides make the triangle isosceles.\nStep-by-Step Solution: The median to a side grows as that side grows, so equal medians mean equal sides.\nShortcut: Two equal medians give two equal sides - not all three.\nExam Trap: Equilateral needs all three medians equal, which is stronger than what is given.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31786,12 +31786,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An isosceles triangle has base 10 cm and equal sides 13 cm. Find its height.",
       "options": [
-        "5 cm",
-        "13 cm",
         "12 cm",
-        "16.9706 cm"
+        "16.9706 cm",
+        "5 cm",
+        "13 cm"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The height bisects the base; apply Pythagoras to the half-base.\nStep-by-Step Solution: h = sqrt(13^2 - 5^2).\nShortcut: Halve the base before squaring, then subtract.\nExam Trap: Using the full base gives a height shorter than expected, sometimes imaginary.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31802,12 +31802,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "One exterior angle of a triangle measures 40 degrees. What is the sum of the two interior angles remote from it?",
       "options": [
-        "80°",
-        "140°",
         "50°",
-        "40°"
+        "140°",
+        "40°",
+        "80°"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: An exterior angle equals the sum of the two interior angles remote from it.\nStep-by-Step Solution: The two remote interior angles add to 40 degrees by the exterior angle theorem.\nShortcut: This is the theorem, not a calculation.\nExam Trap: Subtracting from 180 gives the adjacent interior angle, which is a different angle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31818,12 +31818,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A triangle of area 90 cm² is cut by a cevian into two triangles whose bases on the same line are in the ratio 1 : 5. Find the area of the larger part.",
       "options": [
-        "75 cm²",
-        "450 cm²",
         "15 cm²",
-        "45 cm²"
+        "75 cm²",
+        "45 cm²",
+        "450 cm²"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Same height, so the areas follow the bases - and the parts must add back to the whole.\nStep-by-Step Solution: The larger part is 5/6 of 90 = 75.\nShortcut: Subtract the smaller part from the total if the fraction is awkward.\nExam Trap: Giving the smaller part answers the opposite of what was asked.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31834,8 +31834,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A median is drawn in a triangle of area 96 cm². What is the area of each part?",
       "options": [
-        "96 cm²",
         "32 cm²",
+        "96 cm²",
         "48 cm²",
         "24 cm²"
       ],
@@ -31902,10 +31902,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "86 cm²",
         "168 cm²",
-        "82 cm²",
-        "84 cm²"
+        "84 cm²",
+        "82 cm²"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: Heron's formula: area is the square root of s(s-a)(s-b)(s-c), with s the semi-perimeter.\nStep-by-Step Solution: s = 24, and s(s-a)(s-b)(s-c) = 7056, so the area is 84.\nShortcut: Look for an integer square before expanding: the product is a perfect square here.\nExam Trap: Taking s as the full perimeter doubles the area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31917,11 +31917,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A triangle has sides 10, 17 and 21 cm. Find its inradius.",
       "options": [
         "7 cm",
-        "12 cm",
         "3.5 cm",
+        "12 cm",
         "1.75 cm"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The inradius is area divided by the semi-perimeter, not by the perimeter.\nStep-by-Step Solution: The area is 84 and s = 24, so r = 84/24 = 7/2.\nShortcut: Once the area is known the inradius is one division away.\nExam Trap: Dividing by the full perimeter halves the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31934,10 +31934,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "16 cm",
         "21.25 cm",
-        "10.625 cm",
-        "5.3125 cm"
+        "5.3125 cm",
+        "10.625 cm"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: R = abc/(4K), where K is the area.\nStep-by-Step Solution: The area is 84, so R = 3570/336 = 85/8.\nShortcut: The circumradius is usually the largest of the three radii.\nExam Trap: Using 2K instead of 4K doubles the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31948,12 +31948,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 16 cm and 9 cm. Find the altitude.",
       "options": [
-        "12 cm",
-        "5.76 cm",
+        "12.5 cm",
         "25 cm",
-        "12.5 cm"
+        "12 cm",
+        "5.76 cm"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: The altitude is the geometric mean of the two segments it creates.\nStep-by-Step Solution: h = sqrt(16 x 9) = 12.0.\nShortcut: Geometric mean, not arithmetic mean - that is the whole point of this configuration.\nExam Trap: Averaging the segments gives the arithmetic mean, which is larger than the altitude.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31964,12 +31964,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 16 cm and 9 cm. Find the longer leg.",
       "options": [
-        "15 cm",
-        "9 cm",
+        "25 cm",
         "20 cm",
-        "25 cm"
+        "15 cm",
+        "9 cm"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Each leg is the geometric mean of the whole hypotenuse and the segment adjacent to it.\nStep-by-Step Solution: The hypotenuse is 25, so the longer leg is sqrt(25 x 9) = 15.000.\nShortcut: The leg adjacent to the longer segment is the longer leg.\nExam Trap: Using the shorter segment gives the shorter leg instead.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31980,12 +31980,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An isosceles triangle has equal sides 13 cm and base 10 cm. Find the median to the base.",
       "options": [
+        "12 cm",
         "5 cm",
         "13 cm",
-        "12 cm",
         "10 cm"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The median to the base of an isosceles triangle is also the altitude, so Pythagoras applies.\nStep-by-Step Solution: It bisects the base into 5 cm, so the median is sqrt(13^2 - 5^2) = 12.\nShortcut: Halve the base first, then take the square root.\nExam Trap: Using the whole base in Pythagoras is the standard error here.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -31997,11 +31997,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "An isosceles triangle has equal sides 25 cm and base 14 cm. Find the area.",
       "options": [
         "288 cm²",
-        "168 cm²",
         "336 cm²",
-        "175 cm²"
+        "175 cm²",
+        "168 cm²"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Get the height from Pythagoras, then use half base times height.\nStep-by-Step Solution: The height is 24, so the area is 7 x 24 = 168.\nShortcut: The height of an isosceles triangle is the median to its base.\nExam Trap: Forgetting the half doubles the area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32012,12 +32012,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In triangle ABC, AD bisects angle A. AB : AC = 3 : 5 and BC = 40 cm. Find BD.",
       "options": [
-        "15 cm",
-        "20 cm",
         "40 cm",
-        "25 cm"
+        "25 cm",
+        "20 cm",
+        "15 cm"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: BD : DC = 3 : 5, so BD is 3/8 of 40 = 15.\nShortcut: The segment nearer the shorter side is the shorter one.\nExam Trap: Swapping the ratio gives DC rather than BD.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32029,9 +32029,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Two similar triangles have corresponding sides in the ratio 3 : 4. The smaller has area 27 cm². Find the larger area.",
       "options": [
         "48 cm²",
-        "144 cm²",
         "36 cm²",
-        "28 cm²"
+        "28 cm²",
+        "144 cm²"
       ],
       "answer": 0,
       "explanation": "Key Concept: Areas of similar figures are in the ratio of the squares of corresponding lengths.\nStep-by-Step Solution: The area ratio is 3^2 : 4^2, so the larger area is 27 x 16/9 = 48.\nShortcut: Square the side ratio before applying it to the area.\nExam Trap: Using the unsquared ratio gives the perimeter's answer, not the area's.",
@@ -32044,12 +32044,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two similar triangles have areas in the ratio 9 : 16. Find the ratio of their perimeters.",
       "options": [
-        "7 : 4",
         "3 : 4",
         "9 : 16",
-        "4 : 3"
+        "4 : 3",
+        "7 : 4"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Perimeters, like all lengths, are in the ratio whose squares give the area ratio.\nStep-by-Step Solution: The square roots of 9 and 16 give 3 : 4.\nShortcut: Take the square root of an area ratio to get back to lengths.\nExam Trap: Reporting the area ratio unchanged is the most common mistake in this family.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32060,12 +32060,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A right triangle has legs 5 cm and 12 cm. Find the hypotenuse.",
       "options": [
-        "169 cm",
         "17 cm",
         "13 cm",
+        "169 cm",
         "14 cm"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The hypotenuse is the square root of the sum of the squares of the legs.\nStep-by-Step Solution: 5^2 + 12^2 = 169, so the hypotenuse is 13.0.\nShortcut: Recognise the Pythagorean triple rather than computing.\nExam Trap: Adding the legs gives the perimeter of two sides, not the third.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32093,11 +32093,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A triangle of area 150 cm² is cut by a cevian into two triangles whose bases on the same line are in the ratio 3 : 7. Find the area of the smaller part.",
       "options": [
         "105 cm²",
-        "75 cm²",
         "45 cm²",
+        "75 cm²",
         "1050 cm²"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Triangles on the same base line with a shared apex have areas in the ratio of their bases.\nStep-by-Step Solution: The smaller part is 3/10 of 150 = 45.\nShortcut: The heights are equal, so only the bases matter.\nExam Trap: Reporting the larger part is the usual slip when the question says smaller.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32108,9 +32108,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two sides of a triangle measure 5 cm and 9 cm. What is the largest whole number of centimetres the third side can have?",
       "options": [
-        "4 cm",
-        "14 cm",
         "15 cm",
+        "14 cm",
+        "4 cm",
         "13 cm"
       ],
       "answer": 3,
@@ -32124,9 +32124,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A triangle has sides 15, 20 and 25 cm. What kind of triangle is it?",
       "options": [
-        "obtuse-angled",
-        "right-angled",
         "acute-angled",
+        "right-angled",
+        "obtuse-angled",
         "equilateral"
       ],
       "answer": 1,
@@ -32140,12 +32140,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In a triangle, a median of length 27 cm is drawn. The centroid divides it in the ratio 2 : 1. What is the distance from the centroid to the vertex?",
       "options": [
-        "18 cm",
         "9 cm",
-        "27 cm",
-        "13.5 cm"
+        "18 cm",
+        "13.5 cm",
+        "27 cm"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The centroid is twice as far from the vertex as from the midpoint of the opposite side.\nStep-by-Step Solution: The longer part is two thirds of 27 = 18 cm.\nShortcut: Two thirds toward the vertex, one third toward the side.\nExam Trap: Taking one third gives the distance to the side, not to the vertex.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32156,12 +32156,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In a right-angled triangle, where do the three altitudes meet?",
       "options": [
-        "at the midpoint of the hypotenuse",
         "inside the triangle",
+        "at the vertex with the right angle",
         "outside the triangle",
-        "at the vertex with the right angle"
+        "at the midpoint of the hypotenuse"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: In a right triangle the two legs are altitudes, so they meet at the right angle.\nStep-by-Step Solution: Both legs are perpendicular to the side they meet, so the right-angle vertex is on all three altitudes.\nShortcut: The orthocentre sits on the right angle; the circumcentre is the midpoint of the hypotenuse.\nExam Trap: The midpoint of the hypotenuse is the circumcentre, a different centre of the same triangle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32173,9 +32173,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Two similar triangles have equal areas. What follows?",
       "options": [
         "they are congruent",
+        "they are equilateral",
         "their perimeters are in the ratio 1 : 2",
-        "nothing follows",
-        "they are equilateral"
+        "nothing follows"
       ],
       "answer": 0,
       "explanation": "Key Concept: The area ratio is the square of the length ratio, so equal areas force a length ratio of 1.\nStep-by-Step Solution: If the area ratio is 1 then the squared side ratio is 1, so every pair of corresponding sides is equal.\nShortcut: Equal areas plus equal shape is the same as equal size.\nExam Trap: A ratio of 1 : 2 for the perimeters would give an area ratio of 1 : 4, not 1 : 1.",
@@ -32188,12 +32188,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An equilateral triangle has side 10 cm. Find its area in the form k times the square root of 3, and report k.",
       "options": [
-        "50",
         "5",
-        "25",
-        "100"
+        "50",
+        "100",
+        "25"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: The area of an equilateral triangle is (sqrt 3 / 4) times the square of the side.\nStep-by-Step Solution: The area is (100/4) sqrt 3, so k = 25.\nShortcut: The height of an equilateral triangle is (sqrt 3 / 2) times the side.\nExam Trap: Using half base times side omits the sqrt 3 entirely.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32204,12 +32204,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In a 30-60-90 triangle the side opposite the 30 degree angle is 8 cm. Find the hypotenuse.",
       "options": [
-        "8 cm",
-        "9.2376 cm",
+        "13.8564 cm",
         "16 cm",
-        "13.8564 cm"
+        "8 cm",
+        "9.2376 cm"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The sides of a 30-60-90 triangle are in the ratio 1 : sqrt 3 : 2.\nStep-by-Step Solution: The hypotenuse is twice the shortest side, so 16 cm.\nShortcut: The hypotenuse is always the side opposite the right angle, and it is the longest.\nExam Trap: multiplying by sqrt 3 gives the middle side, opposite the 60 degree angle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32220,12 +32220,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Three medians of a triangle are equal in length. The triangle is",
       "options": [
-        "right-angled",
-        "obtuse-angled",
         "equilateral",
-        "isosceles but not equilateral"
+        "isosceles but not equilateral",
+        "right-angled",
+        "obtuse-angled"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Equal medians correspond to equal sides, and three equal sides are the definition of equilateral.\nStep-by-Step Solution: Each median is determined by the side it bisects, so three equal medians mean three equal sides.\nShortcut: Three equal is the strongest of the three conditions available here.\nExam Trap: Two equal medians would give only isosceles, but all three are given.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32236,12 +32236,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An isosceles triangle has base 16 cm and equal sides 17 cm. Find its height.",
       "options": [
-        "17 cm",
-        "21.2132 cm",
         "8 cm",
-        "15 cm"
+        "21.2132 cm",
+        "15 cm",
+        "17 cm"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: The height bisects the base; apply Pythagoras to the half-base.\nStep-by-Step Solution: h = sqrt(17^2 - 8^2).\nShortcut: Halve the base before squaring, then subtract.\nExam Trap: Using the full base gives a height shorter than expected, sometimes imaginary.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32252,12 +32252,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "One exterior angle of a triangle measures 55 degrees. What is the sum of the two interior angles remote from it?",
       "options": [
-        "55°",
         "125°",
+        "55°",
         "35°",
         "110°"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: An exterior angle equals the sum of the two interior angles remote from it.\nStep-by-Step Solution: The two remote interior angles add to 55 degrees by the exterior angle theorem.\nShortcut: This is the theorem, not a calculation.\nExam Trap: Subtracting from 180 gives the adjacent interior angle, which is a different angle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32268,10 +32268,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A triangle of area 144 cm² is cut by a cevian into two triangles whose bases on the same line are in the ratio 2 : 7. Find the area of the larger part.",
       "options": [
-        "1008 cm²",
         "72 cm²",
+        "32 cm²",
         "112 cm²",
-        "32 cm²"
+        "1008 cm²"
       ],
       "answer": 2,
       "explanation": "Key Concept: Same height, so the areas follow the bases - and the parts must add back to the whole.\nStep-by-Step Solution: The larger part is 7/9 of 144 = 112.\nShortcut: Subtract the smaller part from the total if the fraction is awkward.\nExam Trap: Giving the smaller part answers the opposite of what was asked.",
@@ -32284,10 +32284,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A median is drawn in a triangle of area 132 cm². What is the area of each part?",
       "options": [
-        "33 cm²",
         "44 cm²",
+        "132 cm²",
         "66 cm²",
-        "132 cm²"
+        "33 cm²"
       ],
       "answer": 2,
       "explanation": "Key Concept: A median splits a triangle into two equal areas, whatever the shape.\nStep-by-Step Solution: Each part is half of 132, i.e. 66 cm².\nShortcut: Equal bases and a shared height force equal areas.\nExam Trap: The median does not split the area in the ratio of the sides it touches.",
@@ -32367,8 +32367,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "From an external point P, a secant meets a circle at A and B with PA = 8 cm and PB = 18 cm. Find the length of the tangent from P.",
       "options": [
         "12 cm",
-        "13 cm",
         "10 cm",
+        "13 cm",
         "26 cm"
       ],
       "answer": 0,
@@ -32382,10 +32382,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circle has radius 13 cm. A chord is 5 cm from the centre. Find the chord's length.",
       "options": [
-        "13 cm",
+        "12 cm",
         "24 cm",
         "18 cm",
-        "12 cm"
+        "13 cm"
       ],
       "answer": 1,
       "explanation": "Key Concept: The perpendicular from the centre bisects the chord, giving a right triangle.\nStep-by-Step Solution: Half the chord is sqrt(13^2 - 5^2) = 12, so the chord is 24.\nShortcut: Double the half-chord at the end.\nExam Trap: Reporting the half-chord answers half the question.",
@@ -32398,12 +32398,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A chord of length 126 cm is drawn in a circle of radius 65 cm. How far is the chord from the centre?",
       "options": [
-        "63 cm",
-        "90.5207 cm",
+        "2 cm",
         "16 cm",
-        "2 cm"
+        "90.5207 cm",
+        "63 cm"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Half the chord with the radius forms a right triangle whose third side is the distance.\nStep-by-Step Solution: sqrt(65^2 - 63^2) = 16 cm.\nShortcut: Halve the chord before squaring.\nExam Trap: Adding the squares instead of subtracting gives a distance larger than the radius.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32414,12 +32414,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two chords intersect inside a circle. One chord is split into 4 cm and 9 cm; the other into 6 cm and a second part. Find the second part.",
       "options": [
-        "7 cm",
-        "216 cm",
+        "6 cm",
         "8/3 cm",
-        "6 cm"
+        "7 cm",
+        "216 cm"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: For two chords meeting inside a circle, the products of the parts are equal.\nStep-by-Step Solution: 4 x 9 = 6 x x, so x = 6 cm.\nShortcut: Multiply across each chord, then divide by the known part.\nExam Trap: Multiplying all three known numbers leaves a quantity with no meaning.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32431,11 +32431,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Two circles have radii 13 cm and 5 cm and their centres are 17 cm apart. Find the length of a direct common tangent.",
       "options": [
         "17 cm",
-        "15 cm",
         "18 cm",
-        "9 cm"
+        "9 cm",
+        "15 cm"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The direct common tangent, the radii difference and the centre distance form a right triangle.\nStep-by-Step Solution: sqrt(17^2 - 8^2) = 15 cm.\nShortcut: Direct tangents use the difference of the radii; transverse tangents use the sum.\nExam Trap: Using the sum gives the transverse tangent, which is shorter and only exists when the circles are apart.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32446,9 +32446,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two circles have radii 10 cm and 2 cm and their centres are 15 cm apart. Find the length of a transverse common tangent.",
       "options": [
-        "12 cm",
         "3 cm",
         "12.6886 cm",
+        "12 cm",
         "9 cm"
       ],
       "answer": 3,
@@ -32462,10 +32462,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sector of a circle has radius 14 cm and central angle 90 degrees. Using pi = 22/7, find its area.",
       "options": [
-        "308 cm²",
+        "616 cm²",
         "154 cm²",
         "98 cm²",
-        "616 cm²"
+        "308 cm²"
       ],
       "answer": 1,
       "explanation": "Key Concept: A sector is the same fraction of the circle as its angle is of 360 degrees.\nStep-by-Step Solution: (90/360) x 22/7 x 14^2 = 154.\nShortcut: Cancel 22/7 against the square of the radius first, which is why the radii are multiples of 7.\nExam Trap: Using the full circle's area forgets the fraction.",
@@ -32479,11 +32479,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A circle of radius 28 cm has an arc subtending 45 degrees at the centre. Using pi = 22/7, find the arc length.",
       "options": [
         "88 cm",
-        "22 cm",
         "176 cm",
-        "308 cm"
+        "308 cm",
+        "22 cm"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: An arc is the same fraction of the circumference as its angle is of 360 degrees.\nStep-by-Step Solution: (45/360) x 2 x 22/7 x 28 = 22 cm.\nShortcut: The circumference you scale is 2 pi r, not pi r squared.\nExam Trap: Scaling the area instead of the circumference is the standard slip here.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32494,12 +32494,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A chord subtends a right angle at the centre of a circle of radius 7 cm. Using pi = 22/7, find the area of the minor segment.",
       "options": [
-        "14 cm²",
+        "63 cm²",
         "38.5 cm²",
         "24.5 cm²",
-        "63 cm²"
+        "14 cm²"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: A segment is the sector minus the isosceles triangle formed by the two radii and the chord.\nStep-by-Step Solution: The sector is 38.5 and the triangle is 49/2, so the segment is 14.\nShortcut: Subtract; the triangle is always inside the sector.\nExam Trap: The sector area alone is the answer to a different question.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32510,12 +32510,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "ABCD is a cyclic quadrilateral with angle A = 75 degrees and angle C = (2x + 10) degrees. Find x.",
       "options": [
-        "47.5°",
         "137.5°",
-        "95°",
-        "52.5°"
+        "52.5°",
+        "47.5°",
+        "95°"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral sum to 180 degrees.\nStep-by-Step Solution: 75 + 2x + 10 = 180, so 2x = 95 and x = 95/2.\nShortcut: The two angles are supplementary, not equal.\nExam Trap: Using 360 instead of 180 is right for the whole quadrilateral, not for one pair.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32527,9 +32527,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "AB is a diameter of a circle and C lies on the circle with angle ABC = 35 degrees. Find angle BAC.",
       "options": [
         "55°",
-        "125°",
         "145°",
-        "35°"
+        "35°",
+        "125°"
       ],
       "answer": 0,
       "explanation": "Key Concept: An angle in a semicircle is a right angle, so triangle ABC is right-angled at C.\nStep-by-Step Solution: Angle ACB = 90, so angle BAC = 180 - 90 - 35 = 55 degrees.\nShortcut: Find the right angle first, then use the angle sum of the triangle.\nExam Trap: Subtracting from 180 alone ignores the right angle at C.",
@@ -32542,10 +32542,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An arc of a circle subtends 44 degrees at the circumference. What angle does it subtend at the centre?",
       "options": [
-        "44°",
+        "22°",
         "88°",
         "136°",
-        "22°"
+        "44°"
       ],
       "answer": 1,
       "explanation": "Key Concept: The angle at the centre is twice the angle at the circumference standing on the same arc.\nStep-by-Step Solution: 2 x 44 = 88 degrees.\nShortcut: Centre is double the circumference, never the other way round.\nExam Trap: Halving gives the circumference angle from the centre one, which is the reverse question.",
@@ -32574,12 +32574,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two tangents from an external point P touch a circle at A and B, with PA = 8 cm. A third tangent touches the circle at C and meets PA at X and PB at Y. Find the perimeter of triangle PXY.",
       "options": [
-        "8 cm",
         "12 cm",
-        "16 cm",
-        "32 cm"
+        "8 cm",
+        "32 cm",
+        "16 cm"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: From each external vertex the two tangents are equal, so the three pairs cancel into twice PA.\nStep-by-Step Solution: XA = XC and YB = YC, so the perimeter is PX + XC + CY + YP = PA + PB = 16 cm.\nShortcut: Every tangent length appears twice in the perimeter.\nExam Trap: The perimeter is twice the tangent from P, whatever the third tangent does.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32590,12 +32590,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circle is inscribed in a triangle with sides 13 cm, 14 cm and 15 cm. Find its radius.",
       "options": [
-        "2 cm",
         "4 cm",
-        "6 cm",
-        "8 cm"
+        "8 cm",
+        "2 cm",
+        "6 cm"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The inradius is the area divided by the semi-perimeter.\nStep-by-Step Solution: The area is 84 and s = 21, so r = 4 cm.\nShortcut: Heron's formula first, then one division.\nExam Trap: Dividing by the full perimeter rather than the semi-perimeter halves the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32622,12 +32622,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circle in the first quadrant touches both coordinate axes and its centre lies on 2x + y = 24. Find its radius.",
       "options": [
+        "8 units",
         "12 units",
-        "6 units",
         "24 units",
-        "8 units"
+        "6 units"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Touching both axes puts the centre at (r, r), so substitute and solve.\nStep-by-Step Solution: 2r + r = 24, so r = 8.\nShortcut: The two coordinates of the centre are equal, which is the whole trick.\nExam Trap: Dividing by 2 ignores one of the two terms.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32638,12 +32638,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the length of the tangent from the point (13, 0) to the circle with centre (0, 0) and radius 5.",
       "options": [
+        "5",
         "13.9284",
         "12",
-        "3.75",
-        "5"
+        "3.75"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: The tangent, the radius to the point of contact and the line to the centre form a right triangle.\nStep-by-Step Solution: The distance to the centre is 13, so the tangent is sqrt(13^2 - 5^2) = 12.\nShortcut: Use Pythagoras with the radius as the leg, not the hypotenuse.\nExam Trap: Adding the radius square gives a right triangle that does not exist.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32654,10 +32654,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The circle x^2 + y^2 - 6x - 8y + 21 = 0 has radius",
       "options": [
-        "3.5",
+        "-14",
         "2",
-        "21",
-        "-14"
+        "3.5",
+        "21"
       ],
       "answer": 1,
       "explanation": "Key Concept: Complete both squares; the right-hand side after completion is the square of the radius.\nStep-by-Step Solution: (x - 3)^2 + (y - 4)^2 = 4, so the radius is 2.\nShortcut: Halve the coefficients of x and y to read the centre.\nExam Trap: Using the constant term as the radius ignores the centre offset.",
@@ -32670,12 +32670,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A chord of a circle subtends a right angle at the centre. If the radius is 14 cm, find the length of the chord.",
       "options": [
-        "19.799 cm",
         "14 cm",
-        "9.8995 cm",
-        "28 cm"
+        "19.799 cm",
+        "28 cm",
+        "9.8995 cm"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: A right angle at the centre makes the two radii perpendicular, so the chord is the hypotenuse.\nStep-by-Step Solution: The chord is sqrt(14^2 + 14^2) = 14 sqrt 2, about 19.799 cm.\nShortcut: The chord of a right angle at the centre is the radius times the square root of two.\nExam Trap: The radius itself is the side of the right triangle, not its hypotenuse.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32686,10 +32686,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A ring is bounded by two concentric circles of radii 14 cm and 7 cm. Using pi = 22/7, find the area of the ring.",
       "options": [
-        "616 cm²",
+        "770 cm²",
         "462 cm²",
-        "154 cm²",
-        "770 cm²"
+        "616 cm²",
+        "154 cm²"
       ],
       "answer": 1,
       "explanation": "Key Concept: Subtract the inner area from the outer, which factors as pi times the difference of squares.\nStep-by-Step Solution: 22/7 x (14^2 - 7^2) = 462 cm².\nShortcut: Factor the difference of squares rather than computing both areas.\nExam Trap: Adding the squares gives the area the two circles would have side by side.",
@@ -32702,10 +32702,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two circles of radii 25 cm and 17 cm intersect, and their centres are 28 cm apart. Find the length of their common chord.",
       "options": [
-        "60 cm",
-        "30 cm",
         "15 cm",
-        "14 cm"
+        "30 cm",
+        "14 cm",
+        "60 cm"
       ],
       "answer": 1,
       "explanation": "Key Concept: Drop a perpendicular to the common chord and use two right triangles sharing a leg.\nStep-by-Step Solution: The common chord is bisected by the line of centres, and Pythagoras on each half gives 30 cm.\nShortcut: The chord is twice the half-chord, so double at the very end.\nExam Trap: Reporting the half-chord answers half the question.",
@@ -32718,10 +32718,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two circles have radii 4 cm and 10 cm and their centres are 8 cm apart. How many common tangents do they have?",
       "options": [
-        "1",
+        "3",
         "4",
         "2",
-        "3"
+        "1"
       ],
       "answer": 2,
       "explanation": "Key Concept: Count from where the centre distance falls relative to the sum and the difference of the radii.\nStep-by-Step Solution: The centres are 8 apart, between |4 - 10| = 6 and 14, so the circles overlap and only the two direct tangents exist.\nShortcut: Overlapping circles: the two direct tangents survive, the transverse pair does not.\nExam Trap: Four tangents need the circles to be completely clear of each other.",
@@ -32734,12 +32734,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "P is inside a circle and two chords through P have parts 3 cm and 4 cm on one chord and 6 cm on the other. Find the missing part.",
       "options": [
-        "13 cm",
-        "2 cm",
         "1 cm",
-        "4.5 cm"
+        "4.5 cm",
+        "2 cm",
+        "13 cm"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: The intersecting chords theorem holds for a point inside the circle too.\nStep-by-Step Solution: 3 x 4 = 6 x x, so x = 2 cm.\nShortcut: The products match even when the point is inside, so the same division works.\nExam Trap: Adding the two parts is the chord length, not the missing piece.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32800,12 +32800,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "From an external point P, a tangent PT is 20 cm and a secant meets the circle at A and B, with PA = 10 cm. Find PB.",
       "options": [
-        "80 cm",
-        "10 cm",
         "40 cm",
-        "30 cm"
+        "30 cm",
+        "10 cm",
+        "80 cm"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The tangent squared equals the external segment times the whole secant.\nStep-by-Step Solution: 20^2 = 10 x PB, so PB = 40.\nShortcut: Solve for the whole secant, not for the internal part AB.\nExam Trap: Reporting the external segment answers PA, which is already given.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32816,12 +32816,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "From an external point P, a secant meets a circle at A and B with PA = 9 cm and PB = 25 cm. Find the length of the tangent from P.",
       "options": [
-        "15 cm",
+        "34 cm",
         "16 cm",
         "17 cm",
-        "34 cm"
+        "15 cm"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The tangent is the geometric mean of the external segment and the whole secant.\nStep-by-Step Solution: PT^2 = 9 x 25 = 225, so PT = 15.\nShortcut: Square root last; do not average the two lengths.\nExam Trap: The difference of the segments is the internal part AB, not the tangent.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32832,12 +32832,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circle has radius 25 cm. A chord is 7 cm from the centre. Find the chord's length.",
       "options": [
-        "48 cm",
         "24 cm",
-        "25 cm",
-        "32 cm"
+        "48 cm",
+        "32 cm",
+        "25 cm"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The perpendicular from the centre bisects the chord, giving a right triangle.\nStep-by-Step Solution: Half the chord is sqrt(25^2 - 7^2) = 24, so the chord is 48.\nShortcut: Double the half-chord at the end.\nExam Trap: Reporting the half-chord answers half the question.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32849,8 +32849,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A chord of length 136 cm is drawn in a circle of radius 85 cm. How far is the chord from the centre?",
       "options": [
         "68 cm",
-        "108.8531 cm",
         "17 cm",
+        "108.8531 cm",
         "51 cm"
       ],
       "answer": 3,
@@ -32866,10 +32866,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "17 cm",
         "20/3 cm",
-        "2940 cm",
-        "15 cm"
+        "15 cm",
+        "2940 cm"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: For two chords meeting inside a circle, the products of the parts are equal.\nStep-by-Step Solution: 10 x 21 = 14 x x, so x = 15 cm.\nShortcut: Multiply across each chord, then divide by the known part.\nExam Trap: Multiplying all three known numbers leaves a quantity with no meaning.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32880,12 +32880,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two circles have radii 25 cm and 7 cm and their centres are 30 cm apart. Find the length of a direct common tangent.",
       "options": [
-        "32 cm",
-        "24 cm",
+        "12 cm",
         "27 cm",
-        "12 cm"
+        "24 cm",
+        "32 cm"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: The direct common tangent, the radii difference and the centre distance form a right triangle.\nStep-by-Step Solution: sqrt(30^2 - 18^2) = 24 cm.\nShortcut: Direct tangents use the difference of the radii; transverse tangents use the sum.\nExam Trap: Using the sum gives the transverse tangent, which is shorter and only exists when the circles are apart.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32896,12 +32896,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two circles have radii 18 cm and 6 cm and their centres are 30 cm apart. Find the length of a transverse common tangent.",
       "options": [
+        "6 cm",
         "27.4955 cm",
         "24 cm",
-        "18 cm",
-        "6 cm"
+        "18 cm"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: For the transverse tangent the radii add, and the right triangle has that sum as one leg.\nStep-by-Step Solution: sqrt(30^2 - 24^2) = 18 cm.\nShortcut: Sum for transverse, difference for direct - the usual way to lose the mark.\nExam Trap: Using the difference gives the direct tangent, which is longer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32912,12 +32912,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sector of a circle has radius 21 cm and central angle 120 degrees. Using pi = 22/7, find its area.",
       "options": [
-        "462 cm²",
-        "220.5 cm²",
         "924 cm²",
-        "1386 cm²"
+        "1386 cm²",
+        "220.5 cm²",
+        "462 cm²"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: A sector is the same fraction of the circle as its angle is of 360 degrees.\nStep-by-Step Solution: (120/360) x 22/7 x 21^2 = 462.\nShortcut: Cancel 22/7 against the square of the radius first, which is why the radii are multiples of 7.\nExam Trap: Using the full circle's area forgets the fraction.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32928,9 +32928,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circle of radius 35 cm has an arc subtending 72 degrees at the centre. Using pi = 22/7, find the arc length.",
       "options": [
-        "770 cm",
-        "220 cm",
         "110 cm",
+        "220 cm",
+        "770 cm",
         "44 cm"
       ],
       "answer": 3,
@@ -32944,10 +32944,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A chord subtends a right angle at the centre of a circle of radius 14 cm. Using pi = 22/7, find the area of the minor segment.",
       "options": [
-        "98 cm²",
+        "154 cm²",
         "56 cm²",
-        "252 cm²",
-        "154 cm²"
+        "98 cm²",
+        "252 cm²"
       ],
       "answer": 1,
       "explanation": "Key Concept: A segment is the sector minus the isosceles triangle formed by the two radii and the chord.\nStep-by-Step Solution: The sector is 154 and the triangle is 98, so the segment is 56.\nShortcut: Subtract; the triangle is always inside the sector.\nExam Trap: The sector area alone is the answer to a different question.",
@@ -32960,12 +32960,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "ABCD is a cyclic quadrilateral with angle A = 95 degrees and angle C = (2x + 10) degrees. Find x.",
       "options": [
-        "42.5°",
-        "75°",
         "127.5°",
-        "37.5°"
+        "42.5°",
+        "37.5°",
+        "75°"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral sum to 180 degrees.\nStep-by-Step Solution: 95 + 2x + 10 = 180, so 2x = 75 and x = 75/2.\nShortcut: The two angles are supplementary, not equal.\nExam Trap: Using 360 instead of 180 is right for the whole quadrilateral, not for one pair.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32976,12 +32976,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "AB is a diameter of a circle and C lies on the circle with angle ABC = 52 degrees. Find angle BAC.",
       "options": [
-        "142°",
         "38°",
         "128°",
-        "52°"
+        "52°",
+        "142°"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: An angle in a semicircle is a right angle, so triangle ABC is right-angled at C.\nStep-by-Step Solution: Angle ACB = 90, so angle BAC = 180 - 90 - 52 = 38 degrees.\nShortcut: Find the right angle first, then use the angle sum of the triangle.\nExam Trap: Subtracting from 180 alone ignores the right angle at C.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -32992,9 +32992,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An arc of a circle subtends 68 degrees at the circumference. What angle does it subtend at the centre?",
       "options": [
-        "112°",
-        "34°",
         "68°",
+        "34°",
+        "112°",
         "136°"
       ],
       "answer": 3,
@@ -33008,12 +33008,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A tangent touches a circle at A, and a chord AB makes 41 degrees with the tangent. What is the angle the chord subtends in the alternate segment?",
       "options": [
+        "41°",
         "139°",
         "49°",
-        "82°",
-        "41°"
+        "82°"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The angle between a tangent and a chord equals the angle in the alternate segment.\nStep-by-Step Solution: By the alternate segment theorem the angle is 41 degrees.\nShortcut: This is an equality, not a supplement.\nExam Trap: Subtracting from 180 gives 139, which is the interior angle on the tangent line.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33025,9 +33025,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Two tangents from an external point P touch a circle at A and B, with PA = 12 cm. A third tangent touches the circle at C and meets PA at X and PB at Y. Find the perimeter of triangle PXY.",
       "options": [
         "24 cm",
-        "18 cm",
         "12 cm",
-        "48 cm"
+        "48 cm",
+        "18 cm"
       ],
       "answer": 0,
       "explanation": "Key Concept: From each external vertex the two tangents are equal, so the three pairs cancel into twice PA.\nStep-by-Step Solution: XA = XC and YB = YC, so the perimeter is PX + XC + CY + YP = PA + PB = 24 cm.\nShortcut: Every tangent length appears twice in the perimeter.\nExam Trap: The perimeter is twice the tangent from P, whatever the third tangent does.",
@@ -33040,10 +33040,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circle is inscribed in a triangle with sides 10 cm, 17 cm and 21 cm. Find its radius.",
       "options": [
+        "2 cm",
         "7 cm",
-        "6 cm",
         "3.5 cm",
-        "2 cm"
+        "6 cm"
       ],
       "answer": 2,
       "explanation": "Key Concept: The inradius is the area divided by the semi-perimeter.\nStep-by-Step Solution: The area is 84 and s = 24, so r = 3.5 cm.\nShortcut: Heron's formula first, then one division.\nExam Trap: Dividing by the full perimeter rather than the semi-perimeter halves the answer.",
@@ -33056,10 +33056,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A right triangle has legs 7 cm and 24 cm. Find the radius of its circumcircle.",
       "options": [
-        "6.72 cm",
-        "12.5 cm",
         "25 cm",
-        "15.5 cm"
+        "12.5 cm",
+        "15.5 cm",
+        "6.72 cm"
       ],
       "answer": 1,
       "explanation": "Key Concept: The circumcircle of a right triangle has the hypotenuse as a diameter.\nStep-by-Step Solution: The hypotenuse is 25, so the radius is 12.5 cm.\nShortcut: Half the hypotenuse, not half the sum of the legs.\nExam Trap: The full hypotenuse is the diameter, twice the radius.",
@@ -33072,12 +33072,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circle in the first quadrant touches both coordinate axes and its centre lies on 2x + y = 36. Find its radius.",
       "options": [
-        "12 units",
         "36 units",
-        "9 units",
-        "18 units"
+        "18 units",
+        "12 units",
+        "9 units"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Touching both axes puts the centre at (r, r), so substitute and solve.\nStep-by-Step Solution: 2r + r = 36, so r = 12.\nShortcut: The two coordinates of the centre are equal, which is the whole trick.\nExam Trap: Dividing by 2 ignores one of the two terms.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33088,12 +33088,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the length of the tangent from the point (25, 0) to the circle with centre (0, 0) and radius 7.",
       "options": [
-        "7",
-        "5.25",
         "25.9615",
-        "24"
+        "24",
+        "7",
+        "5.25"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: The tangent, the radius to the point of contact and the line to the centre form a right triangle.\nStep-by-Step Solution: The distance to the centre is 25, so the tangent is sqrt(25^2 - 7^2) = 24.\nShortcut: Use Pythagoras with the radius as the leg, not the hypotenuse.\nExam Trap: Adding the radius square gives a right triangle that does not exist.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33105,11 +33105,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The circle x^2 + y^2 - 10x - 24y + 160 = 0 has radius",
       "options": [
         "-143",
-        "8.5",
         "3",
+        "8.5",
         "160"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Complete both squares; the right-hand side after completion is the square of the radius.\nStep-by-Step Solution: (x - 5)^2 + (y - 12)^2 = 9, so the radius is 3.\nShortcut: Halve the coefficients of x and y to read the centre.\nExam Trap: Using the constant term as the radius ignores the centre offset.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33120,12 +33120,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A chord of a circle subtends a right angle at the centre. If the radius is 20 cm, find the length of the chord.",
       "options": [
+        "28.2843 cm",
         "20 cm",
         "40 cm",
-        "14.1421 cm",
-        "28.2843 cm"
+        "14.1421 cm"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: A right angle at the centre makes the two radii perpendicular, so the chord is the hypotenuse.\nStep-by-Step Solution: The chord is sqrt(20^2 + 20^2) = 20 sqrt 2, about 28.284 cm.\nShortcut: The chord of a right angle at the centre is the radius times the square root of two.\nExam Trap: The radius itself is the side of the right triangle, not its hypotenuse.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33136,12 +33136,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A ring is bounded by two concentric circles of radii 21 cm and 14 cm. Using pi = 22/7, find the area of the ring.",
       "options": [
-        "1386 cm²",
         "770 cm²",
         "2002 cm²",
+        "1386 cm²",
         "154 cm²"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Subtract the inner area from the outer, which factors as pi times the difference of squares.\nStep-by-Step Solution: 22/7 x (21^2 - 14^2) = 770 cm².\nShortcut: Factor the difference of squares rather than computing both areas.\nExam Trap: Adding the squares gives the area the two circles would have side by side.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33154,10 +33154,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "32 cm",
         "8 cm",
-        "16 cm",
-        "6 cm"
+        "6 cm",
+        "16 cm"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Drop a perpendicular to the common chord and use two right triangles sharing a leg.\nStep-by-Step Solution: The common chord is bisected by the line of centres, and Pythagoras on each half gives 16 cm.\nShortcut: The chord is twice the half-chord, so double at the very end.\nExam Trap: Reporting the half-chord answers half the question.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33168,12 +33168,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two circles have radii 9 cm and 4 cm and their centres are 10 cm apart. How many common tangents do they have?",
       "options": [
-        "1",
-        "4",
         "3",
-        "2"
+        "4",
+        "2",
+        "1"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: Count from where the centre distance falls relative to the sum and the difference of the radii.\nStep-by-Step Solution: The centres are 10 apart, between |9 - 4| = 5 and 13, so the circles overlap and only the two direct tangents exist.\nShortcut: Overlapping circles: the two direct tangents survive, the transverse pair does not.\nExam Trap: Four tangents need the circles to be completely clear of each other.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33184,12 +33184,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "P is inside a circle and two chords through P have parts 5 cm and 6 cm on one chord and 9 cm on the other. Find the missing part.",
       "options": [
-        "2 cm",
-        "10/3 cm",
+        "20 cm",
         "7.5 cm",
-        "20 cm"
+        "2 cm",
+        "10/3 cm"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The intersecting chords theorem holds for a point inside the circle too.\nStep-by-Step Solution: 5 x 6 = 9 x x, so x = 10/3 cm.\nShortcut: The products match even when the point is inside, so the same division works.\nExam Trap: Adding the two parts is the chord length, not the missing piece.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33250,12 +33250,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A trapezoid has parallel sides 8 cm and 14 cm and height 5 cm. Find its area.",
       "options": [
-        "55 cm²",
-        "40 cm²",
         "110 cm²",
-        "56 cm²"
+        "55 cm²",
+        "56 cm²",
+        "40 cm²"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The area of a trapezoid is the average of the parallel sides times the height.\nStep-by-Step Solution: (8 + 14)/2 x 5 = 55 cm².\nShortcut: Average the parallel sides first, then multiply.\nExam Trap: Using the product of the parallel sides ignores the height.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33266,12 +33266,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The parallel sides of a trapezoid are 33 cm and 57 cm and its area is 1350 cm². Find its height.",
       "options": [
+        "15 cm",
         "30 cm",
         "7.5 cm",
-        "450/11 cm",
-        "15 cm"
+        "450/11 cm"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Rearrange the area formula; the height is twice the area over the sum of the parallel sides.\nStep-by-Step Solution: 2 x 1350 / (33 + 57) = 30 cm.\nShortcut: Doubling the area comes from undoing the half in the formula.\nExam Trap: Forgetting the factor of two gives a height that is half the true one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33282,12 +33282,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A parallelogram has base 12 cm and perpendicular height 7 cm. Find its area.",
       "options": [
-        "84 cm²",
-        "19 cm²",
         "38 cm²",
-        "42 cm²"
+        "42 cm²",
+        "19 cm²",
+        "84 cm²"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: A parallelogram is a rectangle sheared sideways, so base times height still applies.\nStep-by-Step Solution: 12 x 7 = 84 cm².\nShortcut: Use the perpendicular height, never the slant side.\nExam Trap: Halving the product gives a triangle's area, not a parallelogram's.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33298,12 +33298,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rhombus has diagonals 6 cm and 8 cm. Find its area.",
       "options": [
-        "28 cm²",
         "48 cm²",
+        "24 cm²",
         "7 cm²",
-        "24 cm²"
+        "28 cm²"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: The area of a rhombus is half the product of its diagonals.\nStep-by-Step Solution: 6 x 8 / 2 = 24 cm².\nShortcut: The diagonals already account for the halving, so do not halve again.\nExam Trap: Multiplying them outright doubles the area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33314,12 +33314,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rhombus has side 13 cm and one diagonal 10 cm. Find its area.",
       "options": [
-        "240 cm²",
         "288 cm²",
-        "120 cm²",
-        "65 cm²"
+        "65 cm²",
+        "240 cm²",
+        "120 cm²"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: The diagonals of a rhombus bisect each other at right angles, so half of each forms a right triangle.\nStep-by-Step Solution: Half the other diagonal is sqrt(13^2 - 5^2) = 12, so the area is 10 x 24 / 2 = 120 cm².\nShortcut: Find the second diagonal first, then use the diagonal formula.\nExam Trap: Using the side as if it were the other diagonal ignores the right angle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33330,10 +33330,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A kite has perpendicular diagonals of length 10 cm and 12 cm. Find its area.",
       "options": [
-        "11 cm²",
         "22 cm²",
+        "120 cm²",
         "60 cm²",
-        "120 cm²"
+        "11 cm²"
       ],
       "answer": 2,
       "explanation": "Key Concept: Perpendicular diagonals always give an area of half their product.\nStep-by-Step Solution: 10 x 12 / 2 = 60 cm².\nShortcut: Same formula as the rhombus, because the same diagonal argument applies.\nExam Trap: Adding the diagonals gives a perimeter-like quantity, not an area.",
@@ -33346,12 +33346,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rectangle has diagonal 39 cm and one side 15 cm. Find its perimeter.",
       "options": [
-        "54 cm",
-        "102 cm",
         "78 cm",
-        "51 cm"
+        "51 cm",
+        "54 cm",
+        "102 cm"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Get the other side from Pythagoras, then add the four sides.\nStep-by-Step Solution: The other side is 36 cm, so the perimeter is 2(15 + 36) = 102 cm.\nShortcut: The diagonal is a side of the right triangle, never a side of the rectangle.\nExam Trap: Reporting half the perimeter misses that a rectangle has four sides.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33378,12 +33378,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Each interior angle of a regular polygon measures 156 degrees. How many sides does it have?",
       "options": [
-        "15",
-        "1/15",
+        "30/13",
         "24",
-        "30/13"
+        "15",
+        "1/15"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: The exterior angle is 180 minus the interior angle, and the exterior angles sum to 360.\nStep-by-Step Solution: The exterior angle is 24 degrees, so there are 360/24 = 15 sides.\nShortcut: Work with the exterior angle; the interior formula needs a quadratic otherwise.\nExam Trap: Dividing 360 by the interior angle uses the exterior-angle rule on the wrong angle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33394,12 +33394,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The interior angles of a polygon add up to 2340 degrees. How many sides does it have?",
       "options": [
-        "8.5",
-        "17",
         "15",
-        "13"
+        "13",
+        "8.5",
+        "17"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The angle sum of an n-gon is (n - 2) times 180 degrees.\nStep-by-Step Solution: (n - 2) x 180 = 2340, so n - 2 = 13 and n = 15.\nShortcut: Divide by 180 first, then add the two.\nExam Trap: Forgetting to add two gives the number of triangles the polygon splits into.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33410,9 +33410,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the sum of the exterior angles of a convex polygon with 7 sides?",
       "options": [
+        "360/7°",
         "1260°",
         "900°",
-        "360/7°",
         "360°"
       ],
       "answer": 3,
@@ -33426,12 +33426,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Which quadrilateral has diagonals that are equal and bisect each other but are not perpendicular?",
       "options": [
-        "rhombus",
-        "square",
         "rectangle",
+        "square",
+        "rhombus",
         "kite"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Equal diagonals that bisect each other give a rectangle; perpendicularity is the extra condition for a square.\nStep-by-Step Solution: A square satisfies all three, so the question must be asking for the quadrilateral where perpendicularity fails.\nShortcut: Rectangle: equal and bisecting. Rhombus: bisecting and perpendicular. Square: all three.\nExam Trap: A kite's diagonals are perpendicular, and only one of them is bisected.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33442,12 +33442,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The midpoints of the sides of any quadrilateral are joined in order. The figure formed is always",
       "options": [
+        "a rectangle",
         "a parallelogram",
         "a rhombus",
-        "a square",
-        "a rectangle"
+        "a square"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Each midpoint segment is parallel to a diagonal, and the two segments for one diagonal are half of it.\nStep-by-Step Solution: Both pairs of opposite midpoint segments are parallel to the same diagonal, so both pairs are parallel.\nShortcut: Parallel, not necessarily right-angled or equal - that needs extra conditions on the original.\nExam Trap: A rectangle or square would need the original quadrilateral's diagonals to be equal or perpendicular.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33458,12 +33458,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A square has diagonal 10 cm. Find its area.",
       "options": [
+        "50 cm²",
         "100 cm²",
         "25 cm²",
-        "40 cm²",
-        "50 cm²"
+        "40 cm²"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: For a square, the area is half the square of the diagonal.\nStep-by-Step Solution: 10^2 / 2 = 50 cm².\nShortcut: The diagonal of a square is its side times the square root of two, so squaring and halving is faster.\nExam Trap: Squaring the diagonal gives twice the area, and a quarter of it gives half.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33474,12 +33474,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the sum of the interior angles of a polygon with 8 sides?",
       "options": [
-        "1080°",
-        "2160°",
+        "135°",
         "1440°",
-        "135°"
+        "2160°",
+        "1080°"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: An n-gon splits into n - 2 triangles from one vertex, and each triangle carries 180 degrees.\nStep-by-Step Solution: (8 - 2) x 180 = 1080 degrees.\nShortcut: Count the triangles, not the sides.\nExam Trap: Using the side count directly overcounts by two triangles.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33490,10 +33490,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is each interior angle of a regular polygon with 9 sides?",
       "options": [
-        "150°",
-        "140°",
         "40°",
-        "180°"
+        "140°",
+        "180°",
+        "150°"
       ],
       "answer": 1,
       "explanation": "Key Concept: Divide the angle sum by the number of sides, or subtract the exterior angle from 180.\nStep-by-Step Solution: 1260/9 = 140 degrees.\nShortcut: The exterior angle is 360/n, and the interior is its supplement.\nExam Trap: Dividing 360 by the side count gives the exterior angle, not the interior one.",
@@ -33506,12 +33506,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The diagonals of a rhombus are",
       "options": [
+        "neither equal nor bisecting",
         "equal and bisect each other",
         "equal and perpendicular",
-        "perpendicular and bisect each other",
-        "neither equal nor bisecting"
+        "perpendicular and bisect each other"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: A rhombus has four equal sides, which forces its diagonals to meet at right angles and bisect each other.\nStep-by-Step Solution: The two diagonals are the perpendicular bisectors of one another, so each cuts the other in half at 90 degrees.\nShortcut: Perpendicular yes; equal no, unless the rhombus happens to be a square.\nExam Trap: Equality of diagonals is the rectangle's property, not the rhombus's.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33524,8 +33524,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "11 cm",
         "6 cm",
-        "3 cm",
-        "22 cm"
+        "22 cm",
+        "3 cm"
       ],
       "answer": 0,
       "explanation": "Key Concept: The midsegment of a trapezoid is the average of the parallel sides and parallel to both.\nStep-by-Step Solution: (8 + 14)/2 = 11 cm.\nShortcut: It is the arithmetic mean of the two parallel sides, which is also why the area formula works.\nExam Trap: The difference of the parallel sides is a length along the base, not the midsegment.",
@@ -33539,11 +33539,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The midpoints of the sides of a square of side 10 cm are joined to form a smaller square. Find its area.",
       "options": [
         "25 cm²",
-        "200 cm²",
         "100 cm²",
-        "50 cm²"
+        "50 cm²",
+        "200 cm²"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: The inner square's side is half the original's diagonal, and its area is half the original's.\nStep-by-Step Solution: The original area is 100 and the inner square is half of it: 50 cm².\nShortcut: Each corner triangle removes a quarter of the original, so half goes in total.\nExam Trap: A quarter of the area would remove three quarters of the square, not one half.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33554,12 +33554,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "ABCD is a cyclic quadrilateral with angle A = 110 degrees. Find angle C.",
       "options": [
-        "55°",
-        "250°",
+        "70°",
         "110°",
-        "70°"
+        "250°",
+        "55°"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Angle C = 180 - 110 = 70 degrees.\nShortcut: Supplementary, not equal and not complementary.\nExam Trap: Using 360 would be right for the four angles together, not for one pair.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33570,12 +33570,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In a parallelogram, the diagonals",
       "options": [
-        "are perpendicular",
+        "bisect each other",
         "are equal",
-        "are equal and perpendicular",
-        "bisect each other"
+        "are perpendicular",
+        "are equal and perpendicular"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Bisecting each other is the diagonal property that defines a parallelogram among quadrilaterals.\nStep-by-Step Solution: The two diagonals cut each other into equal halves at their meeting point.\nShortcut: Equality and perpendicularity need extra conditions - a rectangle and a rhombus respectively.\nExam Trap: A square is the only quadrilateral with all three, so it cannot be what is being described.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33586,12 +33586,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find each exterior angle of a regular polygon with 10 sides.",
       "options": [
-        "36°",
         "144°",
+        "36°",
         "18°",
         "72°"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The exterior angles of any convex polygon sum to 360, so each of n equal ones is 360/n.\nStep-by-Step Solution: 360/10 = 36 degrees.\nShortcut: The exterior angle is the small one outside the polygon, not the interior angle.\nExam Trap: Dividing 180 by the side count is a common slip; the sum to divide is 360.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33602,12 +33602,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Every square is a rectangle because",
       "options": [
-        "its diagonals bisect the angles",
         "it has four right angles",
         "its diagonals are perpendicular",
-        "all its sides are equal"
+        "all its sides are equal",
+        "its diagonals bisect the angles"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: A rectangle is defined by four right angles; equal sides are an extra condition a square adds.\nStep-by-Step Solution: Four right angles is exactly the rectangle definition, and a square satisfies it.\nShortcut: Equal sides is the condition that separates a square from a general rectangle.\nExam Trap: Perpendicular diagonals belong to the rhombus, not to the rectangle as such.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33618,12 +33618,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An isosceles trapezoid has base angles of 70 degrees. What is each of its other two angles?",
       "options": [
-        "90°",
-        "110°",
         "140°",
-        "70°"
+        "70°",
+        "110°",
+        "90°"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: The angles on each leg of an isosceles trapezoid are supplementary, being co-interior between parallels.\nStep-by-Step Solution: Each pair on a leg sums to 180, so the other two angles are 180 - 70 = 110 degrees.\nShortcut: Base angles come in equal pairs, and the two pairs are supplementary to each other.\nExam Trap: The base angle itself would make all four angles equal, which a trapezoid's cannot be.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33636,8 +33636,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "54",
         "18",
-        "9",
-        "108"
+        "108",
+        "9"
       ],
       "answer": 0,
       "explanation": "Key Concept: A regular hexagon is six equilateral triangles of side equal to the hexagon's side.\nStep-by-Step Solution: Six times (36/4) sqrt 3 = (108/2) sqrt 3, so k = 54.\nShortcut: Six equilateral triangles, each of area (sqrt 3 / 4) times the square of the side.\nExam Trap: One triangle's area answers a sixth of the hexagon.",
@@ -33701,11 +33701,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A trapezoid has parallel sides 12 cm and 20 cm and height 9 cm. Find its area.",
       "options": [
         "108 cm²",
-        "144 cm²",
+        "288 cm²",
         "120 cm²",
-        "288 cm²"
+        "144 cm²"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The area of a trapezoid is the average of the parallel sides times the height.\nStep-by-Step Solution: (12 + 20)/2 x 9 = 144 cm².\nShortcut: Average the parallel sides first, then multiply.\nExam Trap: Using the product of the parallel sides ignores the height.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33716,12 +33716,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The parallel sides of a trapezoid are 20 cm and 44 cm and its area is 960 cm². Find its height.",
       "options": [
-        "7.5 cm",
+        "30 cm",
         "15 cm",
-        "48 cm",
-        "30 cm"
+        "7.5 cm",
+        "48 cm"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Rearrange the area formula; the height is twice the area over the sum of the parallel sides.\nStep-by-Step Solution: 2 x 960 / (20 + 44) = 30 cm.\nShortcut: Doubling the area comes from undoing the half in the formula.\nExam Trap: Forgetting the factor of two gives a height that is half the true one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33733,11 +33733,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A parallelogram has base 18 cm and perpendicular height 11 cm. Find its area.",
       "options": [
         "99 cm²",
+        "198 cm²",
         "29 cm²",
-        "58 cm²",
-        "198 cm²"
+        "58 cm²"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: A parallelogram is a rectangle sheared sideways, so base times height still applies.\nStep-by-Step Solution: 18 x 11 = 198 cm².\nShortcut: Use the perpendicular height, never the slant side.\nExam Trap: Halving the product gives a triangle's area, not a parallelogram's.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33749,8 +33749,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A rhombus has diagonals 10 cm and 24 cm. Find its area.",
       "options": [
         "120 cm²",
-        "17 cm²",
         "240 cm²",
+        "17 cm²",
         "68 cm²"
       ],
       "answer": 0,
@@ -33764,10 +33764,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rhombus has side 25 cm and one diagonal 30 cm. Find its area.",
       "options": [
-        "800 cm²",
-        "600 cm²",
         "375 cm²",
-        "1200 cm²"
+        "600 cm²",
+        "1200 cm²",
+        "800 cm²"
       ],
       "answer": 1,
       "explanation": "Key Concept: The diagonals of a rhombus bisect each other at right angles, so half of each forms a right triangle.\nStep-by-Step Solution: Half the other diagonal is sqrt(25^2 - 15^2) = 20, so the area is 30 x 40 / 2 = 600 cm².\nShortcut: Find the second diagonal first, then use the diagonal formula.\nExam Trap: Using the side as if it were the other diagonal ignores the right angle.",
@@ -33780,12 +33780,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A kite has perpendicular diagonals of length 16 cm and 30 cm. Find its area.",
       "options": [
-        "46 cm²",
         "480 cm²",
-        "23 cm²",
-        "240 cm²"
+        "240 cm²",
+        "46 cm²",
+        "23 cm²"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Perpendicular diagonals always give an area of half their product.\nStep-by-Step Solution: 16 x 30 / 2 = 240 cm².\nShortcut: Same formula as the rhombus, because the same diagonal argument applies.\nExam Trap: Adding the diagonals gives a perimeter-like quantity, not an area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33796,12 +33796,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rectangle has diagonal 25 cm and one side 7 cm. Find its perimeter.",
       "options": [
-        "62 cm",
         "50 cm",
+        "31 cm",
         "32 cm",
-        "31 cm"
+        "62 cm"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Get the other side from Pythagoras, then add the four sides.\nStep-by-Step Solution: The other side is 24 cm, so the perimeter is 2(7 + 24) = 62 cm.\nShortcut: The diagonal is a side of the right triangle, never a side of the rectangle.\nExam Trap: Reporting half the perimeter misses that a rectangle has four sides.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33812,12 +33812,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many diagonals does a convex polygon with 12 sides have?",
       "options": [
-        "54",
         "12",
         "108",
-        "66"
+        "66",
+        "54"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Each vertex joins to every other except itself and its two neighbours, and each diagonal is counted twice.\nStep-by-Step Solution: 12 x (12 - 3) / 2 = 54.\nShortcut: Subtract three from the side count, multiply, then halve.\nExam Trap: Forgetting to halve counts every diagonal from both ends.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33828,12 +33828,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Each interior angle of a regular polygon measures 150 degrees. How many sides does it have?",
       "options": [
-        "12",
         "2.4",
         "30",
+        "12",
         "1/12"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: The exterior angle is 180 minus the interior angle, and the exterior angles sum to 360.\nStep-by-Step Solution: The exterior angle is 30 degrees, so there are 360/30 = 12 sides.\nShortcut: Work with the exterior angle; the interior formula needs a quadratic otherwise.\nExam Trap: Dividing 360 by the interior angle uses the exterior-angle rule on the wrong angle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33844,12 +33844,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The interior angles of a polygon add up to 1800 degrees. How many sides does it have?",
       "options": [
+        "10",
         "12",
         "7",
-        "10",
         "14"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The angle sum of an n-gon is (n - 2) times 180 degrees.\nStep-by-Step Solution: (n - 2) x 180 = 1800, so n - 2 = 10 and n = 12.\nShortcut: Divide by 180 first, then add the two.\nExam Trap: Forgetting to add two gives the number of triangles the polygon splits into.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33862,8 +33862,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "13",
         "15",
-        "30",
-        "14"
+        "14",
+        "30"
       ],
       "answer": 0,
       "explanation": "Key Concept: The interior angles of an n-gon total (n - 2) times 180 degrees.\nStep-by-Step Solution: (15 - 2) x 180 = 2340 degrees, which is 13 times 180.\nShortcut: The quotient asked for is the number of triangles the polygon splits into.\nExam Trap: Dividing the side count itself by 180 is a units error, not a count.",
@@ -33876,12 +33876,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A parallelogram whose diagonals are equal in length must be a",
       "options": [
-        "rectangle",
-        "kite",
         "trapezoid",
-        "rhombus"
+        "rhombus",
+        "kite",
+        "rectangle"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Equal diagonals separate a rectangle from the general parallelogram.\nStep-by-Step Solution: Bisecting diagonals give a parallelogram; adding equality forces the corners to be right angles.\nShortcut: Equal diagonals mean rectangle; perpendicular diagonals mean rhombus.\nExam Trap: A kite is not a parallelogram at all, since only one diagonal is bisected.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33893,9 +33893,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A square of side 12 cm has its side midpoints joined in order. What is the perimeter of the smaller square formed?",
       "options": [
         "48 cm",
-        "24 cm",
+        "67.8823 cm",
         "33.9411 cm",
-        "67.8823 cm"
+        "24 cm"
       ],
       "answer": 2,
       "explanation": "Key Concept: Each side of the inner square joins two midpoints, so it is half the diagonal of the outer square.\nStep-by-Step Solution: The outer diagonal is 16.9706 cm. Each inner side is half of it, and the perimeter is 33.94112549695428 cm.\nShortcut: The inner square's side is half the outer diagonal, not half the outer side.\nExam Trap: Half the outer side is shorter than the true inner side.",
@@ -33908,12 +33908,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A square has diagonal 16 cm. Find its area.",
       "options": [
-        "128 cm²",
         "64 cm²",
-        "512 cm²",
-        "256 cm²"
+        "256 cm²",
+        "128 cm²",
+        "512 cm²"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: For a square, the area is half the square of the diagonal.\nStep-by-Step Solution: 16^2 / 2 = 128 cm².\nShortcut: The diagonal of a square is its side times the square root of two, so squaring and halving is faster.\nExam Trap: Squaring the diagonal gives twice the area, and a quarter of it gives half.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33924,12 +33924,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the sum of the interior angles of a polygon with 11 sides?",
       "options": [
-        "1620/11°",
         "3240°",
         "1980°",
-        "1620°"
+        "1620°",
+        "1620/11°"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: An n-gon splits into n - 2 triangles from one vertex, and each triangle carries 180 degrees.\nStep-by-Step Solution: (11 - 2) x 180 = 1620 degrees.\nShortcut: Count the triangles, not the sides.\nExam Trap: Using the side count directly overcounts by two triangles.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33940,12 +33940,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is each interior angle of a regular polygon with 12 sides?",
       "options": [
-        "180°",
+        "150°",
         "30°",
-        "160°",
-        "150°"
+        "180°",
+        "160°"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Divide the angle sum by the number of sides, or subtract the exterior angle from 180.\nStep-by-Step Solution: 1800/12 = 150 degrees.\nShortcut: The exterior angle is 360/n, and the interior is its supplement.\nExam Trap: Dividing 360 by the side count gives the exterior angle, not the interior one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33956,10 +33956,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In a rhombus, the diagonals divide the figure into",
       "options": [
+        "two congruent isosceles triangles",
         "four congruent equilateral triangles",
-        "four congruent squares",
         "four congruent right triangles",
-        "two congruent isosceles triangles"
+        "four congruent squares"
       ],
       "answer": 2,
       "explanation": "Key Concept: The diagonals bisect each other at right angles, and all four sides are equal.\nStep-by-Step Solution: Each quarter has half of each diagonal as its legs and one side of the rhombus as its hypotenuse.\nShortcut: The triangles are right-angled; equilateral would force the rhombus into a different shape.\nExam Trap: Joining the midpoints of a square gives a square, but the rhombus's quarters are triangles.",
@@ -33972,12 +33972,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A trapezoid has parallel sides 15 cm and 25 cm. Find the length of the segment joining the midpoints of the non-parallel sides.",
       "options": [
+        "40 cm",
         "10 cm",
         "20 cm",
-        "5 cm",
-        "40 cm"
+        "5 cm"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: The midsegment of a trapezoid is the average of the parallel sides and parallel to both.\nStep-by-Step Solution: (15 + 25)/2 = 20 cm.\nShortcut: It is the arithmetic mean of the two parallel sides, which is also why the area formula works.\nExam Trap: The difference of the parallel sides is a length along the base, not the midsegment.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -33988,12 +33988,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The midpoints of the sides of a square of side 14 cm are joined to form a smaller square. Find its area.",
       "options": [
-        "392 cm²",
-        "196 cm²",
         "49 cm²",
-        "98 cm²"
+        "196 cm²",
+        "98 cm²",
+        "392 cm²"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: The inner square's side is half the original's diagonal, and its area is half the original's.\nStep-by-Step Solution: The original area is 196 and the inner square is half of it: 98 cm².\nShortcut: Each corner triangle removes a quarter of the original, so half goes in total.\nExam Trap: A quarter of the area would remove three quarters of the square, not one half.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34005,11 +34005,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "ABCD is a cyclic quadrilateral with angle A = 125 degrees. Find angle C.",
       "options": [
         "125°",
-        "62.5°",
+        "55°",
         "235°",
-        "55°"
+        "62.5°"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: Angle C = 180 - 125 = 55 degrees.\nShortcut: Supplementary, not equal and not complementary.\nExam Trap: Using 360 would be right for the four angles together, not for one pair.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34020,12 +34020,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The diagonals of a parallelogram divide it into",
       "options": [
-        "four triangles of equal area",
-        "four congruent triangles",
         "two congruent triangles only",
+        "four congruent triangles",
+        "four triangles of equal area",
         "four similar but unequal triangles"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Each diagonal halves the parallelogram, and the two diagonals cross at their midpoints.\nStep-by-Step Solution: The four triangles have equal bases (half of each diagonal) and share the same height, so their areas match.\nShortcut: Equal area, not congruent: the four triangles have different shapes unless the figure is a rhombus.\nExam Trap: Both diagonals cut it, so more than two triangles result.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34052,12 +34052,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Every rectangle is not a square because",
       "options": [
-        "its diagonals need not be equal",
+        "its opposite sides need not be parallel",
         "its angles need not be right angles",
-        "its sides need not all be equal",
-        "its opposite sides need not be parallel"
+        "its diagonals need not be equal",
+        "its sides need not all be equal"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: A square adds equal sides to the rectangle's four right angles.\nStep-by-Step Solution: A rectangle can be long and thin, with four right angles but two different side lengths.\nShortcut: The three rejections describe properties every rectangle does have.\nExam Trap: A rectangle's opposite sides are parallel by definition, so that condition never fails.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34068,12 +34068,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An isosceles trapezoid has base angles of 65 degrees. What is each of its other two angles?",
       "options": [
-        "90°",
-        "130°",
         "65°",
-        "115°"
+        "115°",
+        "130°",
+        "90°"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: The angles on each leg of an isosceles trapezoid are supplementary, being co-interior between parallels.\nStep-by-Step Solution: Each pair on a leg sums to 180, so the other two angles are 180 - 65 = 115 degrees.\nShortcut: Base angles come in equal pairs, and the two pairs are supplementary to each other.\nExam Trap: The base angle itself would make all four angles equal, which a trapezoid's cannot be.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34084,12 +34084,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A regular hexagon has side 10 cm. Its area is k times the square root of 3. Report k.",
       "options": [
+        "50",
         "150",
         "300",
-        "50",
         "15"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: A regular hexagon is six equilateral triangles of side equal to the hexagon's side.\nStep-by-Step Solution: Six times (100/4) sqrt 3 = (300/2) sqrt 3, so k = 150.\nShortcut: Six equilateral triangles, each of area (sqrt 3 / 4) times the square of the side.\nExam Trap: One triangle's area answers a sixth of the hexagon.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34150,12 +34150,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the distance between A(3, 4) and B(9, 12).",
       "options": [
-        "10",
         "20",
+        "14",
         "50",
-        "14"
+        "10"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The distance formula is the Pythagorean theorem applied to the differences in the coordinates.\nStep-by-Step Solution: The differences are 6 and 8, so the distance is sqrt(100) = 10.\nShortcut: The differences form the legs; the distance is the hypotenuse.\nExam Trap: Adding the coordinate differences is a taxicab distance, always longer than the true one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34166,12 +34166,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The point P divides the segment from A(1, 2) to B(16, 17) in the ratio 2 : 3 from A. Find the sum of P's coordinates.",
       "options": [
-        "18",
         "15",
-        "7",
-        "3"
+        "18",
+        "3",
+        "7"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The section formula weights each endpoint by the part of the ratio opposite to it.\nStep-by-Step Solution: P = ((2x16 + 3x1)/5, (2x17 + 3x2)/5) = (7, 8), and the sum is 15.\nShortcut: Weights cross over: the ratio part nearer B multiplies A's coordinates.\nExam Trap: Using the midpoint gives the point only when the ratio is 1 : 1.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34183,11 +34183,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Find the midpoint of A(2, 4) and B(8, 10); report the product of its coordinates.",
       "options": [
         "9",
-        "35",
         "12",
-        "8"
+        "8",
+        "35"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The midpoint averages each coordinate separately.\nStep-by-Step Solution: The midpoint is (5, 7), whose product is 35.\nShortcut: Average x with x and y with y; never mix them.\nExam Trap: Summing instead of averaging doubles both coordinates.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34198,12 +34198,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the slope of a line perpendicular to 4x + 3y = 12.",
       "options": [
-        "4/3",
         "-0.75",
         "-4/3",
+        "4/3",
         "0.75"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Perpendicular slopes multiply to -1, so the answer is the negative reciprocal.\nStep-by-Step Solution: The given line has slope -4/3, so the perpendicular has slope 4/3.\nShortcut: Flip and change sign, in that order.\nExam Trap: Keeping the sign gives the slope of a line parallel to the original.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34214,9 +34214,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the distance between the parallel lines 3x + 4y = 15 and 3x + 4y = 10.",
       "options": [
-        "7",
-        "1",
         "5",
+        "1",
+        "7",
         "5/7"
       ],
       "answer": 1,
@@ -34230,12 +34230,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A line has slope 3 and passes through (1, 2). Find its y-intercept.",
       "options": [
-        "2",
-        "3",
+        "5",
         "-1",
-        "5"
+        "2",
+        "3"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Substitute the point into y = mx + c and solve for c.\nStep-by-Step Solution: 2 = 3(1) + c, so c = -1.\nShortcut: Subtract the product; do not add it.\nExam Trap: Adding gives the reflection of the intercept in the point.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34246,8 +34246,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the slope of the line through (1, 2) and (3, 8).",
       "options": [
-        "1/3",
         "6",
+        "1/3",
         "3",
         "2"
       ],
@@ -34263,11 +34263,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The lines y = 2x +3 and y = 12 - 1x meet at P. Find OP^2, where O is the origin.",
       "options": [
         "12",
-        "144",
         "90",
+        "144",
         "27"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Find the intersection first, then apply the distance formula from the origin.\nStep-by-Step Solution: Equating gives x = 3 and y = 9, so OP^2 = 90.\nShortcut: OP^2 is the sum of the squares, not the square of the sum.\nExam Trap: Squaring the sum of the coordinates adds a cross term that is not there.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34279,11 +34279,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A circle passes through (0, 0), (6, 0) and (0, 8). Find the length of its diameter.",
       "options": [
         "20",
-        "10",
+        "14",
         "48",
-        "14"
+        "10"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The origin and the two axis points form a right triangle, so the hypotenuse is the diameter.\nStep-by-Step Solution: The hypotenuse of the right triangle with legs 6 and 8 is 10, which is the diameter of the circle through all three points.\nShortcut: Thales: the right angle at the origin puts the hypotenuse on the circle as a diameter.\nExam Trap: The radius is half of this, and the answer asks for the diameter.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34311,8 +34311,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Find the area of the triangle with vertices (0, 0), (18, 0) and (6, 12).",
       "options": [
         "108",
-        "30",
         "216",
+        "30",
         "54"
       ],
       "answer": 0,
@@ -34326,8 +34326,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the length of the perpendicular from (0, 0) to the line 3x + 4y = 20.",
       "options": [
-        "20",
         "7",
+        "20",
         "4",
         "20/7"
       ],
@@ -34342,10 +34342,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the reflection of (2, 5) in the x-axis; report the sum of the image's coordinates.",
       "options": [
-        "3",
         "-7",
+        "7",
         "-3",
-        "7"
+        "3"
       ],
       "answer": 2,
       "explanation": "Key Concept: Reflecting in the x-axis keeps x and negates y.\nStep-by-Step Solution: The image is (2, -5), whose coordinates sum to -3.\nShortcut: The axis reflected in is the one that stays unchanged.\nExam Trap: Negating both coordinates reflects in the origin instead.",
@@ -34374,12 +34374,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the slope of the line through (4, 1) perpendicular to y = 2x.",
       "options": [
-        "-2",
-        "2",
         "0.5",
-        "-0.5"
+        "-0.5",
+        "-2",
+        "2"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Perpendicular slopes multiply to -1.\nStep-by-Step Solution: The required slope is the negative reciprocal of 2, i.e. -1/2.\nShortcut: Change the sign as well as inverting.\nExam Trap: Keeping the sign gives a parallel line, not a perpendicular one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34390,12 +34390,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (0, 0), (6, 3) and (9, 12).",
       "options": [
-        "20",
-        "30",
+        "15",
         "10",
-        "15"
+        "30",
+        "20"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The centroid is the average of the three vertices, coordinate by coordinate.\nStep-by-Step Solution: The centroid is (5, 5), and the sum is 10.\nShortcut: Divide by three, not by two.\nExam Trap: Dividing by two gives the answer a triangle's midpoint would have.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34406,12 +34406,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the distance of the point (9, -12) from the x-axis?",
       "options": [
-        "3",
         "9",
         "12",
+        "3",
         "-3"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The distance to the x-axis is the absolute value of the y-coordinate.\nStep-by-Step Solution: The y-coordinate is -12, so the distance is 12.\nShortcut: The x-coordinate gives the distance to the y-axis.\nExam Trap: The distance to the origin needs both coordinates.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34422,12 +34422,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The equation of the line through (4, -3) parallel to the x-axis is",
       "options": [
-        "x = 4",
-        "x = -3",
         "y = -3",
-        "y = 4"
+        "x = 4",
+        "y = 4",
+        "x = -3"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: A line parallel to the x-axis has a constant y, equal to the point's y-coordinate.\nStep-by-Step Solution: Every point on the line shares the same y-value, which is -3.\nShortcut: Horizontal lines fix y; vertical lines fix x.\nExam Trap: x = 4 is the vertical line through the same point, perpendicular to the x-axis.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34438,12 +34438,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The vertices of a right triangle are (0, 0), (3, 0) and (0, 4). Find the distance from the midpoint of the hypotenuse to the right-angle vertex.",
       "options": [
-        "5",
         "7",
-        "2.5",
-        "3"
+        "5",
+        "3",
+        "2.5"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: The midpoint of the hypotenuse is equidistant from all three vertices of a right triangle.\nStep-by-Step Solution: The hypotenuse is 5 cm long, so the distance is half of it: 2.5.\nShortcut: Half the hypotenuse is the radius of the circumcircle.\nExam Trap: The full hypotenuse is the diameter, twice what is asked.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34454,12 +34454,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the slope of the line through (5, 2) and (5, 8)?",
       "options": [
+        "0",
         "undefined",
         "1",
-        "-1",
-        "0"
+        "-1"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The x-coordinates are equal, so the line is vertical and its slope is undefined.\nStep-by-Step Solution: The run is 5 - 5 = 0, and division by zero has no value - the slope is undefined, not zero.\nShortcut: A vertical line has undefined slope; a horizontal one has slope zero.\nExam Trap: Zero would be a horizontal line, where the y-coordinates match instead.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34470,12 +34470,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the slope of the perpendicular bisector of the segment joining (1, 2) and (7, 10).",
       "options": [
-        "0.75",
         "-0.75",
+        "4/3",
         "-4/3",
-        "4/3"
+        "0.75"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The perpendicular bisector runs at right angles to the segment, through its midpoint.\nStep-by-Step Solution: The segment's slope is 4/3, so the perpendicular slope is -0.75.\nShortcut: Take the negative reciprocal of the segment's slope.\nExam Trap: Keeping the sign gives the slope of a line parallel to the segment.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34486,12 +34486,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circle has centre (6, 8) and passes through the origin. Find its radius.",
       "options": [
-        "7",
-        "10",
+        "20",
         "14",
-        "20"
+        "7",
+        "10"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The radius is the distance from the centre to any point on the circle, here the origin.\nStep-by-Step Solution: sqrt(6^2 + 8^2) = 10.\nShortcut: The distance formula with one point at the origin is just the root of the sum of squares.\nExam Trap: Adding the coordinates is a different, longer quantity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34502,12 +34502,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what value of c is the line y = x + c tangent to the circle x^2 + y^2 = 25?",
       "options": [
-        "10",
         "7.0711",
-        "3.5355",
-        "5"
+        "10",
+        "5",
+        "3.5355"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Tangency means the perpendicular distance from the centre to the line equals the radius.\nStep-by-Step Solution: The distance from the origin to y = x + c is |c|/sqrt 2, which equals 5 when c = 5 sqrt 2.\nShortcut: Set the distance equal to the radius, then solve.\nExam Trap: Twice the radius is the diameter, which is a different distance entirely.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34518,12 +34518,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In which quadrant does the point (3, -5) lie?",
       "options": [
-        "II",
-        "III",
+        "IV",
         "I",
-        "IV"
+        "III",
+        "II"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The signs of the two coordinates identify the quadrant.\nStep-by-Step Solution: x = 3 and y = -5, so the point lies in quadrant IV.\nShortcut: Quadrant I is all positive, II has x negative, III both negative, IV has y negative.\nExam Trap: Reading the quadrant numbers as if they ran anticlockwise from anywhere but the top right is the usual slip.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34534,12 +34534,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The lines y = 2x + 3 and y = -1/2x - 5 are",
       "options": [
-        "perpendicular",
-        "parallel",
         "neither parallel nor perpendicular",
-        "the same line"
+        "parallel",
+        "the same line",
+        "perpendicular"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Equal slopes mean parallel; slopes multiplying to -1 mean perpendicular.\nStep-by-Step Solution: The slopes are 2 and -1/2, whose product is -1.\nShortcut: Multiply the slopes: -1 means perpendicular, 1 means parallel when the intercepts differ.\nExam Trap: Same intercepts would make them the same line, which is not the case here.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34600,12 +34600,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the distance between A(1, 1) and B(8, 25).",
       "options": [
-        "50",
-        "31",
         "312.5",
-        "25"
+        "31",
+        "25",
+        "50"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: The distance formula is the Pythagorean theorem applied to the differences in the coordinates.\nStep-by-Step Solution: The differences are 7 and 24, so the distance is sqrt(625) = 25.\nShortcut: The differences form the legs; the distance is the hypotenuse.\nExam Trap: Adding the coordinate differences is a taxicab distance, always longer than the true one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34617,11 +34617,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The point P divides the segment from A(2, 4) to B(17, 34) in the ratio 1 : 2 from A. Find the sum of P's coordinates.",
       "options": [
         "26",
-        "21",
         "28.5",
-        "6"
+        "6",
+        "21"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The section formula weights each endpoint by the part of the ratio opposite to it.\nStep-by-Step Solution: P = ((1x17 + 2x2)/3, (1x34 + 2x4)/3) = (7, 14), and the sum is 21.\nShortcut: Weights cross over: the ratio part nearer B multiplies A's coordinates.\nExam Trap: Using the midpoint gives the point only when the ratio is 1 : 1.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34632,12 +34632,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the midpoint of A(6, 3) and B(18, 21); report the product of its coordinates.",
       "options": [
-        "144",
-        "54",
+        "18",
         "24",
-        "18"
+        "144",
+        "54"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: The midpoint averages each coordinate separately.\nStep-by-Step Solution: The midpoint is (12, 12), whose product is 144.\nShortcut: Average x with x and y with y; never mix them.\nExam Trap: Summing instead of averaging doubles both coordinates.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34648,12 +34648,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the slope of a line perpendicular to 5x + 12y = 12.",
       "options": [
-        "-2.4",
         "5/12",
-        "2.4",
-        "-5/12"
+        "-5/12",
+        "-2.4",
+        "2.4"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Perpendicular slopes multiply to -1, so the answer is the negative reciprocal.\nStep-by-Step Solution: The given line has slope -5/12, so the perpendicular has slope 5/12.\nShortcut: Flip and change sign, in that order.\nExam Trap: Keeping the sign gives the slope of a line parallel to the original.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34665,11 +34665,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Find the distance between the parallel lines 5x + 12y = 39 and 5x + 12y = 26.",
       "options": [
         "13/17",
-        "1",
         "13",
-        "17"
+        "17",
+        "1"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Bring both lines to the same form, then divide the difference of the constants by the root of the squared coefficients.\nStep-by-Step Solution: |39 - 26| / sqrt(5^2 + 12^2) = 1.\nShortcut: The coefficients must match before subtracting the constants; here they already do.\nExam Trap: Using the sum of the coefficients as the denominator is a different line entirely.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34680,12 +34680,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A line has slope -2 and passes through (3, 5). Find its y-intercept.",
       "options": [
-        "-1",
-        "11",
         "-6",
-        "5"
+        "-1",
+        "5",
+        "11"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Substitute the point into y = mx + c and solve for c.\nStep-by-Step Solution: 5 = -2(3) + c, so c = 11.\nShortcut: Subtract the product; do not add it.\nExam Trap: Adding gives the reflection of the intercept in the point.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34696,12 +34696,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the slope of the line through (2, 1) and (5, 13).",
       "options": [
-        "3",
         "4",
+        "0.25",
         "12",
-        "0.25"
+        "3"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Slope is the change in y over the change in x, taken in the same order.\nStep-by-Step Solution: (13 - 1)/(5 - 2) = 4.\nShortcut: Always subtract in the same direction for both coordinates.\nExam Trap: Inverting the ratio gives the reciprocal slope, which is a different line.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34712,12 +34712,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The lines y = 3x +4 and y = 19 - 2x meet at P. Find OP^2, where O is the origin.",
       "options": [
+        "178",
         "16",
         "256",
-        "178",
         "39"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Find the intersection first, then apply the distance formula from the origin.\nStep-by-Step Solution: Equating gives x = 3 and y = 13, so OP^2 = 178.\nShortcut: OP^2 is the sum of the squares, not the square of the sum.\nExam Trap: Squaring the sum of the coordinates adds a cross term that is not there.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34728,12 +34728,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circle passes through (0, 0), (10, 0) and (0, 24). Find the length of its diameter.",
       "options": [
-        "240",
         "52",
-        "26",
-        "34"
+        "34",
+        "240",
+        "26"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: The origin and the two axis points form a right triangle, so the hypotenuse is the diameter.\nStep-by-Step Solution: The hypotenuse of the right triangle with legs 10 and 24 is 26, which is the diameter of the circle through all three points.\nShortcut: Thales: the right angle at the origin puts the hypotenuse on the circle as a diameter.\nExam Trap: The radius is half of this, and the answer asks for the diameter.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34744,12 +34744,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the sum of the coordinates of the centre of x^2 + y^2 - 14x - 18y + 66 = 0.",
       "options": [
+        "32",
         "8",
         "16",
-        "32",
         "66"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: The centre is at (g, f) where the equation is x^2 + y^2 - 2gx - 2fy + c = 0.\nStep-by-Step Solution: The centre is (7, 9), whose coordinates sum to 16.\nShortcut: The coefficients in the equation are twice the centre's coordinates.\nExam Trap: Halving the already-halved values gives a quarter of the true centre.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34761,8 +34761,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Find the area of the triangle with vertices (0, 0), (20, 0) and (8, 15).",
       "options": [
         "75",
-        "35",
         "300",
+        "35",
         "150"
       ],
       "answer": 3,
@@ -34776,12 +34776,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the length of the perpendicular from (1, 1) to the line 5x + 12y = 39.",
       "options": [
-        "39/17",
         "22/13",
+        "22",
         "17",
-        "22"
+        "39/17"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The distance is the value of the line at the point, over the root of the squared coefficients.\nStep-by-Step Solution: |5x1 + 12x1 - 39| / sqrt(5^2 + 12^2) = 22/13.\nShortcut: Substitute the point into the left side, then divide by the normal length.\nExam Trap: Reporting the numerator alone measures the line's value at the point, not the distance.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34792,10 +34792,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the reflection of (3, 7) in the x-axis; report the sum of the image's coordinates.",
       "options": [
-        "4",
         "-10",
+        "10",
         "-4",
-        "10"
+        "4"
       ],
       "answer": 2,
       "explanation": "Key Concept: Reflecting in the x-axis keeps x and negates y.\nStep-by-Step Solution: The image is (3, -7), whose coordinates sum to -4.\nShortcut: The axis reflected in is the one that stays unchanged.\nExam Trap: Negating both coordinates reflects in the origin instead.",
@@ -34808,12 +34808,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the y-intercept of the line through (2, 1) parallel to y = 3x + 4.",
       "options": [
-        "4",
         "-5",
         "7",
+        "4",
         "5"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: A parallel line has the same slope; only the intercept changes.\nStep-by-Step Solution: 1 = 3(2) + c, so c = -5.\nShortcut: Substitute the point into y = mx + c with the known slope.\nExam Trap: Keeping the original intercept draws a line through a different point.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34824,12 +34824,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the slope of the line through (10, 3) perpendicular to y = 5x.",
       "options": [
-        "5",
-        "-5",
+        "0.2",
         "-0.2",
-        "0.2"
+        "-5",
+        "5"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Perpendicular slopes multiply to -1.\nStep-by-Step Solution: The required slope is the negative reciprocal of 5, i.e. -1/5.\nShortcut: Change the sign as well as inverting.\nExam Trap: Keeping the sign gives a parallel line, not a perpendicular one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34840,12 +34840,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the sum of the coordinates of the centroid of the triangle with vertices (2, 4), (5, 10) and (11, 7).",
       "options": [
-        "39",
-        "27",
+        "19.5",
         "13",
-        "19.5"
+        "39",
+        "27"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The centroid is the average of the three vertices, coordinate by coordinate.\nStep-by-Step Solution: The centroid is (6, 7), and the sum is 13.\nShortcut: Divide by three, not by two.\nExam Trap: Dividing by two gives the answer a triangle's midpoint would have.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34856,12 +34856,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the distance of the point (-8, 15) from the x-axis?",
       "options": [
-        "7",
-        "30",
         "8",
-        "15"
+        "15",
+        "7",
+        "30"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: The distance to the x-axis is the absolute value of the y-coordinate.\nStep-by-Step Solution: The y-coordinate is 15, so the distance is 15.\nShortcut: The x-coordinate gives the distance to the y-axis.\nExam Trap: The distance to the origin needs both coordinates.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34872,12 +34872,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The equation of the line through (4, -3) perpendicular to the x-axis is",
       "options": [
+        "x = 4",
         "y = -3",
-        "x = -3",
         "y = 4",
-        "x = 4"
+        "x = -3"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: A line perpendicular to the x-axis is vertical, so every point on it shares the same x.\nStep-by-Step Solution: The x-coordinate is 4 at every point, so the equation is x = 4.\nShortcut: Vertical lines fix x, horizontal ones fix y.\nExam Trap: y = -3 is the line through the same point parallel to the x-axis.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34889,11 +34889,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The vertices of a right triangle are (0, 0), (5, 0) and (0, 12). Find the distance from the midpoint of the hypotenuse to the right-angle vertex.",
       "options": [
         "5",
-        "17",
         "13",
-        "6.5"
+        "6.5",
+        "17"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: The midpoint of the hypotenuse is equidistant from all three vertices of a right triangle.\nStep-by-Step Solution: The hypotenuse is 13 cm long, so the distance is half of it: 6.5.\nShortcut: Half the hypotenuse is the radius of the circumcircle.\nExam Trap: The full hypotenuse is the diameter, twice what is asked.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34904,9 +34904,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the slope of the line through (7, 3) and (7, 9)?",
       "options": [
-        "1",
-        "undefined",
         "0",
+        "undefined",
+        "1",
         "-1"
       ],
       "answer": 1,
@@ -34920,12 +34920,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the slope of the perpendicular bisector of the segment joining (3, 4) and (11, 8).",
       "options": [
+        "2",
         "0.5",
-        "-2",
         "-0.5",
-        "2"
+        "-2"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The perpendicular bisector runs at right angles to the segment, through its midpoint.\nStep-by-Step Solution: The segment's slope is 1/2, so the perpendicular slope is -2.\nShortcut: Take the negative reciprocal of the segment's slope.\nExam Trap: Keeping the sign gives the slope of a line parallel to the segment.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34936,12 +34936,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circle has centre (9, 12) and passes through the origin. Find its radius.",
       "options": [
-        "15",
         "30",
         "21",
-        "10.5"
+        "10.5",
+        "15"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The radius is the distance from the centre to any point on the circle, here the origin.\nStep-by-Step Solution: sqrt(9^2 + 12^2) = 15.\nShortcut: The distance formula with one point at the origin is just the root of the sum of squares.\nExam Trap: Adding the coordinates is a different, longer quantity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34952,12 +34952,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what value of c is the line y = x + c tangent to the circle x^2 + y^2 = 100?",
       "options": [
-        "14.1421",
-        "20",
         "7.0711",
-        "10"
+        "20",
+        "10",
+        "14.1421"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Tangency means the perpendicular distance from the centre to the line equals the radius.\nStep-by-Step Solution: The distance from the origin to y = x + c is |c|/sqrt 2, which equals 10 when c = 10 sqrt 2.\nShortcut: Set the distance equal to the radius, then solve.\nExam Trap: Twice the radius is the diameter, which is a different distance entirely.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34969,11 +34969,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "In which quadrant does the point (-7, 4) lie?",
       "options": [
         "I",
+        "II",
         "III",
-        "IV",
-        "II"
+        "IV"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: The signs of the two coordinates identify the quadrant.\nStep-by-Step Solution: x = -7 and y = 4, so the point lies in quadrant II.\nShortcut: Quadrant I is all positive, II has x negative, III both negative, IV has y negative.\nExam Trap: Reading the quadrant numbers as if they ran anticlockwise from anywhere but the top right is the usual slip.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -34984,12 +34984,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The lines y = 3x + 3 and y = 2x - 5 are",
       "options": [
-        "perpendicular",
+        "neither parallel nor perpendicular",
         "parallel",
-        "the same line",
-        "neither parallel nor perpendicular"
+        "perpendicular",
+        "the same line"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Equal slopes mean parallel; slopes multiplying to -1 mean perpendicular.\nStep-by-Step Solution: The slopes are 3 and 2, whose product is 6.\nShortcut: Multiply the slopes: -1 means perpendicular, 1 means parallel when the intercepts differ.\nExam Trap: Same intercepts would make them the same line, which is not the case here.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35050,12 +35050,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A triangle has base 18 cm and the corresponding altitude 11 cm. Find its area.",
       "options": [
-        "99 cm²",
         "18 cm²",
+        "198 cm²",
         "29 cm²",
-        "198 cm²"
+        "99 cm²"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Area of a triangle is half the base times the height drawn to it.\nStep-by-Step Solution: 18 x 11 / 2 = 99 cm².\nShortcut: Use the altitude that meets the named base, not another one.\nExam Trap: Omitting the half makes it a parallelogram's area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35068,10 +35068,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "49 cm²",
         "44 cm²",
-        "154 cm²",
-        "22 cm²"
+        "22 cm²",
+        "154 cm²"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Area is pi times the square of the radius.\nStep-by-Step Solution: 22/7 x 7^2 = 154 cm².\nShortcut: With a radius that is a multiple of 7 the 22/7 cancels exactly.\nExam Trap: Using 2 pi r gives the circumference, which is a length.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35083,9 +35083,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Find the circumference of a circle of radius 21 cm, using pi = 22/7.",
       "options": [
         "66 cm",
-        "264 cm",
+        "1386 cm",
         "132 cm",
-        "1386 cm"
+        "264 cm"
       ],
       "answer": 2,
       "explanation": "Key Concept: Circumference is 2 pi r.\nStep-by-Step Solution: 2 x 22/7 x 21 = 132 cm.\nShortcut: Cancel the 7 in the radius against the 7 in 22/7 first.\nExam Trap: pi r squared is the area, not the distance round.",
@@ -35098,12 +35098,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A semicircle has radius 7 cm. Using pi = 22/7, find its perimeter including the diameter.",
       "options": [
+        "22 cm",
         "36 cm",
         "44 cm",
-        "22 cm",
         "29 cm"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The boundary is half a circumference plus the diameter.\nStep-by-Step Solution: 22/7 x 7 = 22 for the arc, plus 14 for the diameter: 36 cm.\nShortcut: Half the circumference is pi r, not pi r squared.\nExam Trap: Forgetting the diameter leaves the arc alone, which is not the perimeter.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35114,12 +35114,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A quarter circle has radius 14 cm. Using pi = 22/7, find its perimeter.",
       "options": [
-        "36 cm",
-        "72 cm",
         "50 cm",
-        "22 cm"
+        "22 cm",
+        "72 cm",
+        "36 cm"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: A quarter circle's boundary is a quarter of the circumference plus the two radii.\nStep-by-Step Solution: 22/7 x 14 / 2 = 22 for the arc, plus 28 for the two radii: 50 cm.\nShortcut: A quarter of 2 pi r is pi r over two.\nExam Trap: Counting one radius instead of two leaves the arc plus a single side.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35130,12 +35130,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sector of radius 14 cm has central angle 90 degrees. Using pi = 22/7, find its area.",
       "options": [
-        "98 cm²",
         "616 cm²",
         "154 cm²",
-        "22 cm²"
+        "22 cm²",
+        "98 cm²"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The area scales with the angle, being that fraction of the full circle.\nStep-by-Step Solution: (90/360) x 22/7 x 14^2 = 154 cm².\nShortcut: Write the angle over 360 first; the fraction often simplifies.\nExam Trap: Using the angle over 180 doubles the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35147,11 +35147,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "An annulus has outer radius 14 cm and inner radius 7 cm. Using pi = 22/7, find its area.",
       "options": [
         "154 cm²",
-        "462 cm²",
+        "770 cm²",
         "616 cm²",
-        "770 cm²"
+        "462 cm²"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Subtract the inner circle's area from the outer's.\nStep-by-Step Solution: 22/7 x (14^2 - 7^2) = 462 cm².\nShortcut: Factor the difference of squares before multiplying by pi.\nExam Trap: Adding the squares would double-count the inner region.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35162,12 +35162,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circular track has inner radius 42 m and outer radius 56 m. Using pi = 22/7, find the area of the track.",
       "options": [
-        "88 m²",
-        "15400 m²",
         "4312 m²",
-        "9856 m²"
+        "15400 m²",
+        "9856 m²",
+        "88 m²"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The track is an annulus: outer area minus inner area.\nStep-by-Step Solution: 22/7 x (56^2 - 42^2) = 4312 m².\nShortcut: The width of the track alone does not give the area; the radii do.\nExam Trap: 2 pi times the width is a length, not an area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35178,8 +35178,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rectangular lawn measures 20 m by 12 m. A uniform path 2 m wide runs around it. Find the area of the path.",
       "options": [
-        "128 m²",
         "68 m²",
+        "128 m²",
         "144 m²",
         "240 m²"
       ],
@@ -35194,12 +35194,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rectangular garden 30 m by 20 m has a uniform flower bed 4 m wide running inside its edge. Find the area of the flower bed.",
       "options": [
-        "264 m²",
-        "400 m²",
         "336 m²",
-        "600 m²"
+        "600 m²",
+        "400 m²",
+        "264 m²"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Subtract the inner rectangle, which is smaller by twice the width in each direction.\nStep-by-Step Solution: 30 x 20 - (22) x (12) = 336 m².\nShortcut: Inner dimensions shrink by twice the width, not by the width.\nExam Trap: Using the full area ignores that the middle is not planted.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35211,8 +35211,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A circle is inscribed in a square of side 14 cm. Using pi = 22/7, find the total area of the four corners outside the circle.",
       "options": [
         "49 cm²",
-        "154 cm²",
         "-420 cm²",
+        "154 cm²",
         "42 cm²"
       ],
       "answer": 3,
@@ -35226,12 +35226,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A square is inscribed in a circle of radius 7 cm. Find the area of the square.",
       "options": [
-        "98 cm²",
         "49 cm²",
         "196 cm²",
+        "98 cm²",
         "24.5 cm²"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: The circle's diameter is the square's diagonal, so the square's area is half the square of the diagonal.\nStep-by-Step Solution: The diagonal is 14, so the area is 14^2 / 2 = 98 cm².\nShortcut: Area from the diagonal is half the square of it, which here is 2 r squared.\nExam Trap: Using the radius as the side gives a quarter of the true area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35242,12 +35242,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The length of a rectangle increases by 20% and its breadth decreases by 10%. What is the percentage change in its area?",
       "options": [
-        "10%",
-        "0%",
         "30%",
-        "8%"
+        "10%",
+        "8%",
+        "0%"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: Multiply the two scale factors; the percentage change is the product minus one.\nStep-by-Step Solution: 6/5 x 9/10 = 1.08, so the area increases by 8%.\nShortcut: The two percentages do not simply subtract, because they act on different dimensions.\nExam Trap: Subtracting the percentages ignores the product of the changes.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35258,12 +35258,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A square and a circle have equal perimeters. If the side of the square is 11 cm, find the radius of the circle, to two decimal places.",
       "options": [
+        "3.5 cm",
         "7 cm",
         "11 cm",
-        "3.5 cm",
         "5.5 cm"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Set the two perimeter formulas equal and solve for the radius.\nStep-by-Step Solution: The perimeter is 44 cm, so r = 44/(2 x 22/7) = 7 cm.\nShortcut: Cancel 2 pi against the perimeter before dividing.\nExam Trap: Using the side rather than the perimeter leaves the radius four times too small.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35275,9 +35275,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A floor 12 m by 10 m is tiled with square tiles of side 2 m. How many tiles are needed?",
       "options": [
         "120",
-        "11",
+        "60",
         "30",
-        "60"
+        "11"
       ],
       "answer": 2,
       "explanation": "Key Concept: Divide the floor's area by one tile's area.\nStep-by-Step Solution: 120 / 4 = 30 tiles.\nShortcut: Both the floor and the tile are measured in square units.\nExam Trap: Dividing by the side rather than the square of the side counts a row, not a floor.",
@@ -35290,8 +35290,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A wall measures 15 m by 10 m. Painting costs 25 per square metre. Find the total cost.",
       "options": [
-        "1250",
         "150",
+        "1250",
         "3750",
         "625"
       ],
@@ -35306,12 +35306,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A wheel of radius 35 cm covers 1100 m in a given time. Using pi = 22/7, how many complete revolutions does it make?",
       "options": [
-        "5",
-        "5000",
         "500",
-        "1000"
+        "1000",
+        "5",
+        "5000"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: One revolution covers the circumference, so divide the distance by it.\nStep-by-Step Solution: The circumference is 220 cm, and 1100 m is 110000 cm, so there are 500 revolutions.\nShortcut: Convert metres to centimetres before dividing.\nExam Trap: Using pi r instead of 2 pi r counts half-revolutions.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35322,12 +35322,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A wire is bent into a circle of radius 7 cm, then straightened and bent into a square. Using pi = 22/7, find the side of the square.",
       "options": [
-        "22 cm",
-        "7 cm",
         "11 cm",
-        "5.5 cm"
+        "22 cm",
+        "5.5 cm",
+        "7 cm"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The wire keeps its length, so the circle's circumference becomes the square's perimeter.\nStep-by-Step Solution: Circumference = 2 x 22/7 x 7 = 44 cm, so each side is 11 cm.\nShortcut: Equate the two perimeters, not the two areas.\nExam Trap: Dividing the circumference by 2 gives half a square.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35339,9 +35339,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A rectangular field measures 40 m by 30 m. Find the length of its diagonal.",
       "options": [
         "35 m",
-        "1200 m",
+        "70 m",
         "50 m",
-        "70 m"
+        "1200 m"
       ],
       "answer": 2,
       "explanation": "Key Concept: The diagonal of a rectangle is the hypotenuse of a right triangle on its sides.\nStep-by-Step Solution: sqrt(40^2 + 30^2) = 50.0 m.\nShortcut: The sides are 3-4-5 in disguise, so the diagonal needs no square root.\nExam Trap: Adding the sides gives the semi-perimeter, not the diagonal.",
@@ -35355,9 +35355,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Two concentric squares have sides 10 cm and 6 cm. Find the area between them.",
       "options": [
         "64 cm²",
-        "50 cm²",
+        "100 cm²",
         "16 cm²",
-        "100 cm²"
+        "50 cm²"
       ],
       "answer": 0,
       "explanation": "Key Concept: Subtract the inner square's area from the outer's.\nStep-by-Step Solution: 10^2 - 6^2 = 64 cm².\nShortcut: Factor the difference of squares if the numbers are large.\nExam Trap: The perimeter difference is a length, not an area.",
@@ -35371,11 +35371,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A rectangle 20 cm by 14 cm has a square of side 4 cm cut from each corner. Find the remaining area.",
       "options": [
         "264 cm²",
-        "248 cm²",
+        "216 cm²",
         "280 cm²",
-        "216 cm²"
+        "248 cm²"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Four corners are removed, each a square of the given side.\nStep-by-Step Solution: 280 - 4 x 16 = 216 cm².\nShortcut: Count four corners, not one.\nExam Trap: Removing one square instead of four leaves a much larger area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35386,12 +35386,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rectangle has area 216 cm² and one side 18 cm. Find its perimeter.",
       "options": [
-        "30 cm",
         "72 cm",
-        "60 cm",
-        "12 cm"
+        "30 cm",
+        "12 cm",
+        "60 cm"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Get the other side by division, then add all four sides.\nStep-by-Step Solution: The other side is 12 cm, so the perimeter is 2(18 + 12) = 60 cm.\nShortcut: Division gives the missing side; do not stop there.\nExam Trap: Reporting the sum of two sides is half the perimeter.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35402,12 +35402,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A field is a trapezium with parallel sides 30 m and 50 m and the distance between them 20 m. Find its area.",
       "options": [
-        "1600 m²",
-        "750 m²",
         "600 m²",
-        "800 m²"
+        "1600 m²",
+        "800 m²",
+        "750 m²"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: A trapezium's area is the average of the parallel sides times the distance between them.\nStep-by-Step Solution: (30 + 50)/2 x 20 = 800 m².\nShortcut: Average the parallel sides first.\nExam Trap: Using one parallel side only makes it a parallelogram.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35418,12 +35418,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A square has side 14 cm. A quarter circle of radius 14 cm is drawn inside it with one corner as centre. Using pi = 22/7, find the area of the region outside the quarter circle.",
       "options": [
-        "98 cm²",
-        "154 cm²",
         "42 cm²",
-        "-420 cm²"
+        "-420 cm²",
+        "154 cm²",
+        "98 cm²"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The quarter circle has the full side as its radius, since its centre is a corner of the square.\nStep-by-Step Solution: 14^2 - 22/7 x 14^2 / 4 = 42 cm².\nShortcut: A quarter circle centred on a corner reaches the two opposite corners.\nExam Trap: Using half the side as the radius shrinks the quarter circle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35434,12 +35434,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circle's radius is multiplied by 2. By what factor does its area grow?",
       "options": [
-        "3",
-        "8",
         "2",
-        "4"
+        "4",
+        "8",
+        "3"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Area scales with the square of a linear dimension.\nStep-by-Step Solution: The radius grows by 2, so the area grows by 2^2 = 4.\nShortcut: Lengths scale linearly, areas quadratically, volumes cubically.\nExam Trap: Multiplying by the factor itself treats area as a length.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35500,12 +35500,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A triangle has base 24 cm and the corresponding altitude 17 cm. Find its area.",
       "options": [
-        "41 cm²",
-        "204 cm²",
         "24 cm²",
-        "408 cm²"
+        "408 cm²",
+        "41 cm²",
+        "204 cm²"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Area of a triangle is half the base times the height drawn to it.\nStep-by-Step Solution: 24 x 17 / 2 = 204 cm².\nShortcut: Use the altitude that meets the named base, not another one.\nExam Trap: Omitting the half makes it a parallelogram's area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35516,12 +35516,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the area of a circle of radius 14 cm, using pi = 22/7.",
       "options": [
-        "196 cm²",
-        "44 cm²",
+        "616 cm²",
         "88 cm²",
-        "616 cm²"
+        "44 cm²",
+        "196 cm²"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Area is pi times the square of the radius.\nStep-by-Step Solution: 22/7 x 14^2 = 616 cm².\nShortcut: With a radius that is a multiple of 7 the 22/7 cancels exactly.\nExam Trap: Using 2 pi r gives the circumference, which is a length.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35532,12 +35532,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the circumference of a circle of radius 35 cm, using pi = 22/7.",
       "options": [
-        "220 cm",
         "3850 cm",
-        "440 cm",
-        "110 cm"
+        "220 cm",
+        "110 cm",
+        "440 cm"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Circumference is 2 pi r.\nStep-by-Step Solution: 2 x 22/7 x 35 = 220 cm.\nShortcut: Cancel the 7 in the radius against the 7 in 22/7 first.\nExam Trap: pi r squared is the area, not the distance round.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35548,12 +35548,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A semicircle has radius 14 cm. Using pi = 22/7, find its perimeter including the diameter.",
       "options": [
+        "72 cm",
         "44 cm",
         "88 cm",
-        "58 cm",
-        "72 cm"
+        "58 cm"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The boundary is half a circumference plus the diameter.\nStep-by-Step Solution: 22/7 x 14 = 44 for the arc, plus 28 for the diameter: 72 cm.\nShortcut: Half the circumference is pi r, not pi r squared.\nExam Trap: Forgetting the diameter leaves the arc alone, which is not the perimeter.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35564,12 +35564,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A quarter circle has radius 28 cm. Using pi = 22/7, find its perimeter.",
       "options": [
-        "72 cm",
         "44 cm",
         "100 cm",
-        "144 cm"
+        "144 cm",
+        "72 cm"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: A quarter circle's boundary is a quarter of the circumference plus the two radii.\nStep-by-Step Solution: 22/7 x 28 / 2 = 44 for the arc, plus 56 for the two radii: 100 cm.\nShortcut: A quarter of 2 pi r is pi r over two.\nExam Trap: Counting one radius instead of two leaves the arc plus a single side.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35580,12 +35580,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sector of radius 21 cm has central angle 120 degrees. Using pi = 22/7, find its area.",
       "options": [
-        "462 cm²",
+        "220.5 cm²",
         "1386 cm²",
         "44 cm²",
-        "220.5 cm²"
+        "462 cm²"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The area scales with the angle, being that fraction of the full circle.\nStep-by-Step Solution: (120/360) x 22/7 x 21^2 = 462 cm².\nShortcut: Write the angle over 360 first; the fraction often simplifies.\nExam Trap: Using the angle over 180 doubles the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35596,9 +35596,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An annulus has outer radius 21 cm and inner radius 14 cm. Using pi = 22/7, find its area.",
       "options": [
-        "1386 cm²",
-        "2002 cm²",
         "154 cm²",
+        "2002 cm²",
+        "1386 cm²",
         "770 cm²"
       ],
       "answer": 3,
@@ -35628,12 +35628,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rectangular lawn measures 24 m by 15 m. A uniform path 3 m wide runs around it. Find the area of the path.",
       "options": [
-        "360 m²",
         "270 m²",
+        "234 m²",
         "126 m²",
-        "234 m²"
+        "360 m²"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The outer rectangle includes the path on all four sides, so each dimension grows by twice the width.\nStep-by-Step Solution: (24 + 6) x (15 + 6) - 24 x 15 = 270 m².\nShortcut: Add the width twice - once on each side - before multiplying.\nExam Trap: Adding the width only once misses the corners.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35645,11 +35645,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A rectangular garden 36 m by 24 m has a uniform flower bed 5 m wide running inside its edge. Find the area of the flower bed.",
       "options": [
         "600 m²",
-        "500 m²",
         "864 m²",
+        "500 m²",
         "364 m²"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Subtract the inner rectangle, which is smaller by twice the width in each direction.\nStep-by-Step Solution: 36 x 24 - (26) x (14) = 500 m².\nShortcut: Inner dimensions shrink by twice the width, not by the width.\nExam Trap: Using the full area ignores that the middle is not planted.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35660,12 +35660,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circle is inscribed in a square of side 28 cm. Using pi = 22/7, find the total area of the four corners outside the circle.",
       "options": [
+        "616 cm²",
         "-1680 cm²",
         "168 cm²",
-        "196 cm²",
-        "616 cm²"
+        "196 cm²"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: The inscribed circle has the square's side as its diameter, so its radius is half the side.\nStep-by-Step Solution: 28^2 - 22/7 x 14^2 = 168 cm².\nShortcut: The radius is half the side, not the side.\nExam Trap: Using the side as the radius makes the circle larger than the square.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35677,11 +35677,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A square is inscribed in a circle of radius 14 cm. Find the area of the square.",
       "options": [
         "98 cm²",
-        "392 cm²",
         "784 cm²",
-        "196 cm²"
+        "196 cm²",
+        "392 cm²"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The circle's diameter is the square's diagonal, so the square's area is half the square of the diagonal.\nStep-by-Step Solution: The diagonal is 28, so the area is 28^2 / 2 = 392 cm².\nShortcut: Area from the diagonal is half the square of it, which here is 2 r squared.\nExam Trap: Using the radius as the side gives a quarter of the true area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35693,11 +35693,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The length of a rectangle increases by 25% and its breadth decreases by 20%. What is the percentage change in its area?",
       "options": [
         "45%",
-        "0%",
         "5%",
+        "0%",
         "55%"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Multiply the two scale factors; the percentage change is the product minus one.\nStep-by-Step Solution: 5/4 x 4/5 = 1, so the area decreases by 0%.\nShortcut: The two percentages do not simply subtract, because they act on different dimensions.\nExam Trap: Subtracting the percentages ignores the product of the changes.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35708,12 +35708,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A square and a circle have equal perimeters. If the side of the square is 22 cm, find the radius of the circle, to two decimal places.",
       "options": [
-        "22 cm",
         "14 cm",
-        "11 cm",
-        "7 cm"
+        "7 cm",
+        "22 cm",
+        "11 cm"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Set the two perimeter formulas equal and solve for the radius.\nStep-by-Step Solution: The perimeter is 88 cm, so r = 88/(2 x 22/7) = 14 cm.\nShortcut: Cancel 2 pi against the perimeter before dividing.\nExam Trap: Using the side rather than the perimeter leaves the radius four times too small.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35724,12 +35724,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A floor 18 m by 16 m is tiled with square tiles of side 2 m. How many tiles are needed?",
       "options": [
-        "72",
-        "144",
         "288",
+        "144",
+        "72",
         "17"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Divide the floor's area by one tile's area.\nStep-by-Step Solution: 288 / 4 = 72 tiles.\nShortcut: Both the floor and the tile are measured in square units.\nExam Trap: Dividing by the side rather than the square of the side counts a row, not a floor.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35740,12 +35740,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A wall measures 20 m by 12 m. Painting costs 30 per square metre. Find the total cost.",
       "options": [
-        "960",
-        "240",
+        "1920",
         "7200",
-        "1920"
+        "240",
+        "960"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The cost is the area in square metres times the rate.\nStep-by-Step Solution: 20 x 12 = 240 m², at 30 each that is 7200.\nShortcut: Area first, then multiply by the rate.\nExam Trap: Using the perimeter charges for the edges of the wall instead of its surface.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35772,12 +35772,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A wire is bent into a circle of radius 14 cm, then straightened and bent into a square. Using pi = 22/7, find the side of the square.",
       "options": [
-        "11 cm",
-        "14 cm",
         "44 cm",
-        "22 cm"
+        "22 cm",
+        "11 cm",
+        "14 cm"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: The wire keeps its length, so the circle's circumference becomes the square's perimeter.\nStep-by-Step Solution: Circumference = 2 x 22/7 x 14 = 88 cm, so each side is 22 cm.\nShortcut: Equate the two perimeters, not the two areas.\nExam Trap: Dividing the circumference by 2 gives half a square.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35804,12 +35804,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two concentric squares have sides 16 cm and 10 cm. Find the area between them.",
       "options": [
-        "156 cm²",
+        "24 cm²",
         "256 cm²",
-        "128 cm²",
-        "24 cm²"
+        "156 cm²",
+        "128 cm²"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Subtract the inner square's area from the outer's.\nStep-by-Step Solution: 16^2 - 10^2 = 156 cm².\nShortcut: Factor the difference of squares if the numbers are large.\nExam Trap: The perimeter difference is a length, not an area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35820,12 +35820,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rectangle 30 cm by 20 cm has a square of side 5 cm cut from each corner. Find the remaining area.",
       "options": [
-        "550 cm²",
         "500 cm²",
+        "575 cm²",
         "600 cm²",
-        "575 cm²"
+        "550 cm²"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Four corners are removed, each a square of the given side.\nStep-by-Step Solution: 600 - 4 x 25 = 500 cm².\nShortcut: Count four corners, not one.\nExam Trap: Removing one square instead of four leaves a much larger area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35836,12 +35836,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rectangle has area 384 cm² and one side 24 cm. Find its perimeter.",
       "options": [
+        "96 cm",
         "40 cm",
-        "80 cm",
         "16 cm",
-        "96 cm"
+        "80 cm"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Get the other side by division, then add all four sides.\nStep-by-Step Solution: The other side is 16 cm, so the perimeter is 2(24 + 16) = 80 cm.\nShortcut: Division gives the missing side; do not stop there.\nExam Trap: Reporting the sum of two sides is half the perimeter.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35852,12 +35852,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A field is a trapezium with parallel sides 24 m and 40 m and the distance between them 30 m. Find its area.",
       "options": [
-        "480 m²",
-        "960 m²",
+        "720 m²",
         "1920 m²",
-        "720 m²"
+        "960 m²",
+        "480 m²"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: A trapezium's area is the average of the parallel sides times the distance between them.\nStep-by-Step Solution: (24 + 40)/2 x 30 = 960 m².\nShortcut: Average the parallel sides first.\nExam Trap: Using one parallel side only makes it a parallelogram.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35868,10 +35868,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A square has side 28 cm. A quarter circle of radius 28 cm is drawn inside it with one corner as centre. Using pi = 22/7, find the area of the region outside the quarter circle.",
       "options": [
-        "392 cm²",
+        "-1680 cm²",
         "168 cm²",
         "616 cm²",
-        "-1680 cm²"
+        "392 cm²"
       ],
       "answer": 1,
       "explanation": "Key Concept: The quarter circle has the full side as its radius, since its centre is a corner of the square.\nStep-by-Step Solution: 28^2 - 22/7 x 28^2 / 4 = 168 cm².\nShortcut: A quarter circle centred on a corner reaches the two opposite corners.\nExam Trap: Using half the side as the radius shrinks the quarter circle.",
@@ -35884,12 +35884,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circle's radius is multiplied by 3. By what factor does its area grow?",
       "options": [
-        "6",
-        "27",
+        "3",
         "9",
-        "3"
+        "6",
+        "27"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Area scales with the square of a linear dimension.\nStep-by-Step Solution: The radius grows by 3, so the area grows by 3^2 = 9.\nShortcut: Lengths scale linearly, areas quadratically, volumes cubically.\nExam Trap: Multiplying by the factor itself treats area as a length.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35950,10 +35950,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cylinder has radius 7 cm and height 10 cm. Using pi = 22/7, find its volume.",
       "options": [
-        "490/3 cm³",
+        "220 cm³",
         "440 cm³",
         "1540 cm³",
-        "220 cm³"
+        "490/3 cm³"
       ],
       "answer": 2,
       "explanation": "Key Concept: Volume of a cylinder is the base area times the height.\nStep-by-Step Solution: 22/7 x 7^2 x 10 = 1540 cm³.\nShortcut: pi r squared is the base; multiply it by the height.\nExam Trap: 2 pi r h is the curved surface area, which is a different quantity.",
@@ -35966,12 +35966,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cone has radius 7 cm and height 12 cm. Using pi = 22/7, find its volume.",
       "options": [
+        "1232 cm³",
         "1848 cm³",
-        "616 cm³",
         "154 cm³",
-        "1232 cm³"
+        "616 cm³"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: A cone is a third of the cylinder with the same base and height.\nStep-by-Step Solution: 22/7 x 7^2 x 12 / 3 = 616 cm³.\nShortcut: There is exactly one factor of three, whatever the shape of the base.\nExam Trap: Omitting the third gives the cylinder's volume, three times too large.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -35982,10 +35982,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cone has base radius 7 cm and height 24 cm. Find its slant height.",
       "options": [
+        "15.5 cm",
         "31 cm",
-        "168 cm",
         "25 cm",
-        "15.5 cm"
+        "168 cm"
       ],
       "answer": 2,
       "explanation": "Key Concept: The radius, the height and the slant height form a right triangle with the slant as hypotenuse.\nStep-by-Step Solution: sqrt(7^2 + 24^2) = 25.0 cm.\nShortcut: The slant is longer than both the radius and the height.\nExam Trap: Adding the radius and the height overstates the slant; they are legs, not parts of the same line.",
@@ -35998,12 +35998,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cone has base radius 7 cm and slant height 25 cm. Using pi = 22/7, find its curved surface area.",
       "options": [
-        "1100 cm²",
         "550 cm²",
+        "154 cm²",
         "704 cm²",
-        "154 cm²"
+        "1100 cm²"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The curved surface of a cone is pi times the radius times the slant height.\nStep-by-Step Solution: 22/7 x 7 x 25 = 550 cm².\nShortcut: The slant height is what enters this formula, not the vertical height.\nExam Trap: pi r squared is the base, which is the flat part rather than the curved one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36014,12 +36014,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sphere has radius 7 cm. Using pi = 22/7, find its surface area.",
       "options": [
-        "308 cm²",
         "616/3 cm²",
         "154 cm²",
-        "616 cm²"
+        "616 cm²",
+        "308 cm²"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: A sphere's surface area is four circles of its own radius.\nStep-by-Step Solution: 4 x 22/7 x 7^2 = 616 cm².\nShortcut: Four is the factor, not two, because the surface wraps both hemispheres.\nExam Trap: pi r squared is one great circle, a quarter of the sphere's surface.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36030,10 +36030,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sphere has radius 7 cm. Using pi = 22/7, find its volume.",
       "options": [
-        "1078 cm³",
         "1078/3 cm³",
+        "616 cm³",
         "4312/3 cm³",
-        "616 cm³"
+        "1078 cm³"
       ],
       "answer": 2,
       "explanation": "Key Concept: Sphere volume is four thirds of pi times the cube of the radius.\nStep-by-Step Solution: 4/3 x 22/7 x 7^3 = 4312/3 cm³.\nShortcut: The 4/3 combines the quarter from the cone with the four of the surface formula.\nExam Trap: Using the surface formula gives an area, not a volume.",
@@ -36046,12 +36046,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sphere of radius 7 cm is placed inside the cylinder that just contains it. Find the ratio of the sphere's volume to the cylinder's.",
       "options": [
-        "2/3",
         "0.5",
+        "2/3",
         "0.75",
         "1/3"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The containing cylinder has radius r and height 2r, so its volume is 2 pi r cubed.\nStep-by-Step Solution: Sphere = 4/3 pi r^3 and cylinder = 2 pi r^3, so the ratio is 4/3 divided by 2, which is 2/3.\nShortcut: This ratio holds for every radius, which is why no number is needed.\nExam Trap: One half would be the ratio for the two hemispheres alone, without the cylinder wall.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36063,11 +36063,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If the radius of a sphere is doubled, its volume increases by a factor of",
       "options": [
         "4",
+        "8",
         "2",
-        "6",
-        "8"
+        "6"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Volume depends on the cube of the radius, so the factor is the cube of the linear one.\nStep-by-Step Solution: 2 cubed is 8.\nShortcut: Lengths scale linearly, areas quadratically, volumes cubically.\nExam Trap: A factor of 4 is what the surface area does, not the volume.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36078,12 +36078,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A metal sphere of radius 6 cm is melted into smaller spheres of radius 2 cm. How many smaller spheres are produced?",
       "options": [
-        "9",
         "27",
+        "9",
         "3",
         "216"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Volume is conserved, and the 4/3 pi cancels from both sides.\nStep-by-Step Solution: The volume ratio is the cube of the radius ratio: (6/2)^3 = 27.\nShortcut: The 4/3 pi cancels, so only the cubes matter.\nExam Trap: Squaring the ratio is the surface-area answer, and it loses most of the metal.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36094,12 +36094,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cube has side 4 cm. If the side is tripled, by what factor does the volume increase?",
       "options": [
-        "27",
         "6",
         "9",
-        "3"
+        "3",
+        "27"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Volume of a cube is the cube of its side, so tripling the side multiplies the volume by 27.\nStep-by-Step Solution: 3^3 = 27, whatever the original side was.\nShortcut: The factor is independent of the starting side.\nExam Trap: Nine is the factor for the surface area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36111,11 +36111,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A frustum has height 12 cm and end radii 3 cm and 6 cm. Using pi = 22/7, find its volume.",
       "options": [
         "3960/7 cm³",
-        "7128/7 cm³",
+        "792 cm³",
         "3168/7 cm³",
-        "792 cm³"
+        "7128/7 cm³"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: A frustum's volume uses R squared plus R r plus r squared, over three.\nStep-by-Step Solution: 22/7 x 12 x (6^2 + 6x3 + 3^2)/3 = 792 cm³.\nShortcut: The middle term is a product, not a sum of squares.\nExam Trap: Dropping the middle term loses the taper between the two ends.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36127,9 +36127,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A solid is dropped into a cylinder of radius 7 cm and the water level rises by 4 cm. Using pi = 22/7, find the volume of the solid.",
       "options": [
         "616 cm³",
+        "176 cm³",
         "616/3 cm³",
-        "88 cm³",
-        "176 cm³"
+        "88 cm³"
       ],
       "answer": 0,
       "explanation": "Key Concept: The solid's volume is the volume of the water it pushes aside.\nStep-by-Step Solution: 22/7 x 7^2 x 4 = 616 cm³.\nShortcut: The rise is an addition to the cylinder's height, so use the cylinder formula.\nExam Trap: The curved area is not a volume and cannot be the answer.",
@@ -36144,10 +36144,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "18 cm",
         "6 cm",
-        "12 cm",
-        "9 cm"
+        "9 cm",
+        "12 cm"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Maximising the inscribed cylinder gives a height of two thirds of the cone's.\nStep-by-Step Solution: 2/3 x 18 = 12 cm.\nShortcut: The result is a fixed fraction, so no calculus is needed in the exam.\nExam Trap: Half the cone's height looks symmetrical but is not the maximum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36159,9 +36159,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A cuboid measures 8 cm by 5 cm by 3 cm. Find its total surface area.",
       "options": [
         "158 cm²",
+        "79 cm²",
         "120 cm²",
-        "64 cm²",
-        "79 cm²"
+        "64 cm²"
       ],
       "answer": 0,
       "explanation": "Key Concept: Six faces in three equal pairs, so double the sum of the three distinct face areas.\nStep-by-Step Solution: 2(8x5 + 5x3 + 8x3) = 158 cm².\nShortcut: Three distinct faces, each appearing twice.\nExam Trap: The sum of three faces is half the total surface area.",
@@ -36174,12 +36174,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cube of side 12 cm is cut into smaller cubes of side 3 cm. How many smaller cubes result?",
       "options": [
-        "64",
         "4",
         "16",
+        "64",
         "1728"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Each small cube is a cube of the scale factor in volume.\nStep-by-Step Solution: (12/3)^3 = 64.\nShortcut: The number of cubes along an edge is cubed.\nExam Trap: Squaring the ratio counts the cubes on one face, not in the block.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36191,11 +36191,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A closed cylinder has radius 7 cm and height 10 cm. Using pi = 22/7, find its total surface area.",
       "options": [
         "440 cm²",
-        "308 cm²",
         "748 cm²",
-        "374 cm²"
+        "374 cm²",
+        "308 cm²"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Total surface is the curved wall plus the two circular ends.\nStep-by-Step Solution: 2 x 22/7 x 7 x (7 + 10) = 748 cm².\nShortcut: The curved wall is 2 pi r h and each end is pi r squared.\nExam Trap: The curved wall alone leaves the lid and the base unpainted.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36206,12 +36206,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cuboid measures 3 cm by 4 cm by 12 cm. Find the length of its space diagonal.",
       "options": [
-        "5 cm",
         "19 cm",
+        "13 cm",
         "19/3 cm",
-        "13 cm"
+        "5 cm"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: The space diagonal is the root of the sum of the squares of the three edges.\nStep-by-Step Solution: sqrt(3^2 + 4^2 + 12^2) = 13.0 cm.\nShortcut: Apply Pythagoras twice: once on the base, once up the height.\nExam Trap: Using two edges gives a face diagonal, which lies flat on one side.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36222,12 +36222,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A hemisphere has radius 7 cm. Using pi = 22/7, find its volume.",
       "options": [
-        "462 cm³",
-        "1078/3 cm³",
+        "2156/3 cm³",
         "4312/3 cm³",
-        "2156/3 cm³"
+        "1078/3 cm³",
+        "462 cm³"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: A hemisphere is half a sphere, so halve the sphere's volume.\nStep-by-Step Solution: 2/3 x 22/7 x 7^3 = 2156/3 cm³.\nShortcut: Halving 4/3 leaves 2/3.\nExam Trap: Using 4/3 gives the whole sphere's volume.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36238,12 +36238,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A hollow pipe has outer radius 7 cm, inner radius 5 cm and length 21 cm. Using pi = 22/7, find the volume of the metal in it.",
       "options": [
-        "1584 cm³",
         "3234 cm³",
         "4884 cm³",
-        "264 cm³"
+        "264 cm³",
+        "1584 cm³"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The metal is the outer cylinder minus the inner one.\nStep-by-Step Solution: 22/7 x 21 x (7^2 - 5^2) = 1584 cm³.\nShortcut: Factor the difference of squares rather than computing two volumes.\nExam Trap: Squaring the difference of the radii loses the cross term.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36254,12 +36254,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cone of radius 7 cm and height 24 cm is melted and recast into spheres of radius 7 cm. Using pi = 22/7, how many whole spheres can be made?",
       "options": [
-        "3",
-        "0",
+        "8",
         "1",
-        "8"
+        "3",
+        "0"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Volume is conserved, so divide the cone's volume by one sphere's.\nStep-by-Step Solution: The cone holds 1232 cm³ and each sphere 4312/3 cm³, so 0 whole spheres fit.\nShortcut: The answer is a whole number, so round down, not to the nearest.\nExam Trap: The height divided by the radius is a length ratio, not a count of spheres.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36270,12 +36270,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two similar solids have volumes in the ratio 27 : 64. What is the ratio of their surface areas?",
       "options": [
+        "9 : 16",
         "3 : 4",
         "27 : 64",
-        "81 : 256",
-        "9 : 16"
+        "81 : 256"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The volume ratio is the cube of the linear ratio, and the surface ratio is its square.\nStep-by-Step Solution: Cube roots give 3 : 4 for the lengths, and 3 squared to 4 squared is 9 : 16.\nShortcut: Take the cube root first, then square it.\nExam Trap: 3 : 4 is the ratio of the lengths, not of the surfaces.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36287,11 +36287,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A cuboidal tank with a base of 6 m by 5 m holds 45000 litres of water. Find the depth of the water.",
       "options": [
         "1500 m",
-        "1.5 m",
         "15 m",
+        "1.5 m",
         "30 m"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Litres convert to cubic metres by dividing by 1000; the depth is the volume over the base area.\nStep-by-Step Solution: 45000 litres is 45 m³, and 45/(6 x 5) = 1.5 m.\nShortcut: Convert the litres first, then divide by the base area.\nExam Trap: Treating litres as cubic metres gives a depth ten times too small.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36302,12 +36302,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cuboidal tank measures 4 m by 3 m by 2 m. How many litres does it hold when full?",
       "options": [
-        "2400",
         "24",
-        "28",
-        "24000"
+        "24000",
+        "2400",
+        "28"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: One cubic metre is 1000 litres.\nStep-by-Step Solution: 4 x 3 x 2 = 24 m³, which is 24000 litres.\nShortcut: Convert at the very end, once the cubic metres are known.\nExam Trap: Reporting the volume in cubic metres leaves the conversion undone.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36318,12 +36318,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cone and a cylinder have the same radius and the same height. The ratio of the cone's volume to the cylinder's is",
       "options": [
-        "1/3",
-        "0.5",
         "1/6",
-        "2/3"
+        "2/3",
+        "0.5",
+        "1/3"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The cone is one third of the cylinder with the same base and height.\nStep-by-Step Solution: Both volumes carry pi r squared h, and only the cone has the factor of a third.\nShortcut: This ratio is independent of the numbers.\nExam Trap: Two thirds would be the fraction of the cylinder left empty.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36334,12 +36334,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cube has side 5 cm. Find its total surface area.",
       "options": [
+        "125 cm²",
         "25 cm²",
         "150 cm²",
-        "100 cm²",
-        "125 cm²"
+        "100 cm²"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: A cube has six identical square faces.\nStep-by-Step Solution: 6 x 5^2 = 150 cm².\nShortcut: Count the faces: six, not four and not one.\nExam Trap: Four faces is an open box without a lid and a base.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36400,12 +36400,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cylinder has radius 14 cm and height 5 cm. Using pi = 22/7, find its volume.",
       "options": [
-        "3080 cm³",
         "220 cm³",
-        "980/3 cm³",
-        "440 cm³"
+        "440 cm³",
+        "3080 cm³",
+        "980/3 cm³"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Volume of a cylinder is the base area times the height.\nStep-by-Step Solution: 22/7 x 14^2 x 5 = 3080 cm³.\nShortcut: pi r squared is the base; multiply it by the height.\nExam Trap: 2 pi r h is the curved surface area, which is a different quantity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36416,12 +36416,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cone has radius 21 cm and height 8 cm. Using pi = 22/7, find its volume.",
       "options": [
-        "1386 cm³",
-        "7392 cm³",
+        "11088 cm³",
         "3696 cm³",
-        "11088 cm³"
+        "1386 cm³",
+        "7392 cm³"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: A cone is a third of the cylinder with the same base and height.\nStep-by-Step Solution: 22/7 x 21^2 x 8 / 3 = 3696 cm³.\nShortcut: There is exactly one factor of three, whatever the shape of the base.\nExam Trap: Omitting the third gives the cylinder's volume, three times too large.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36432,12 +36432,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cone has base radius 9 cm and height 12 cm. Find its slant height.",
       "options": [
-        "15 cm",
         "21 cm",
-        "108 cm",
-        "10.5 cm"
+        "15 cm",
+        "10.5 cm",
+        "108 cm"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The radius, the height and the slant height form a right triangle with the slant as hypotenuse.\nStep-by-Step Solution: sqrt(9^2 + 12^2) = 15.0 cm.\nShortcut: The slant is longer than both the radius and the height.\nExam Trap: Adding the radius and the height overstates the slant; they are legs, not parts of the same line.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36448,12 +36448,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cone has base radius 9 cm and slant height 15 cm. Using pi = 22/7, find its curved surface area.",
       "options": [
-        "4752/7 cm²",
         "5940/7 cm²",
-        "2970/7 cm²",
-        "1782/7 cm²"
+        "1782/7 cm²",
+        "4752/7 cm²",
+        "2970/7 cm²"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: The curved surface of a cone is pi times the radius times the slant height.\nStep-by-Step Solution: 22/7 x 9 x 15 = 2970/7 cm².\nShortcut: The slant height is what enters this formula, not the vertical height.\nExam Trap: pi r squared is the base, which is the flat part rather than the curved one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36464,10 +36464,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sphere has radius 14 cm. Using pi = 22/7, find its surface area.",
       "options": [
+        "2464/3 cm²",
         "616 cm²",
-        "1232 cm²",
         "2464 cm²",
-        "2464/3 cm²"
+        "1232 cm²"
       ],
       "answer": 2,
       "explanation": "Key Concept: A sphere's surface area is four circles of its own radius.\nStep-by-Step Solution: 4 x 22/7 x 14^2 = 2464 cm².\nShortcut: Four is the factor, not two, because the surface wraps both hemispheres.\nExam Trap: pi r squared is one great circle, a quarter of the sphere's surface.",
@@ -36480,12 +36480,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sphere has radius 21 cm. Using pi = 22/7, find its volume.",
       "options": [
+        "38808 cm³",
         "5544 cm³",
-        "29106 cm³",
         "9702 cm³",
-        "38808 cm³"
+        "29106 cm³"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Sphere volume is four thirds of pi times the cube of the radius.\nStep-by-Step Solution: 4/3 x 22/7 x 21^3 = 38808 cm³.\nShortcut: The 4/3 combines the quarter from the cone with the four of the surface formula.\nExam Trap: Using the surface formula gives an area, not a volume.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36498,10 +36498,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "0.75",
         "0.5",
-        "1/3",
-        "2/3"
+        "2/3",
+        "1/3"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: The containing cylinder has radius r and height 2r, so its volume is 2 pi r cubed.\nStep-by-Step Solution: Sphere = 4/3 pi r^3 and cylinder = 2 pi r^3, so the ratio is 4/3 divided by 2, which is 2/3.\nShortcut: This ratio holds for every radius, which is why no number is needed.\nExam Trap: One half would be the ratio for the two hemispheres alone, without the cylinder wall.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36512,12 +36512,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If the radius of a sphere is trebled, its surface area increases by a factor of",
       "options": [
-        "9",
-        "27",
+        "6",
         "3",
-        "6"
+        "27",
+        "9"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Surface area depends on the square of the radius.\nStep-by-Step Solution: 3 squared is 9.\nShortcut: Area scales quadratically, volume cubically.\nExam Trap: 27 is what the volume does at the same scale factor.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36528,10 +36528,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A metal sphere of radius 12 cm is melted into smaller spheres of radius 4 cm. How many smaller spheres are produced?",
       "options": [
-        "3",
+        "9",
         "27",
-        "1728",
-        "9"
+        "3",
+        "1728"
       ],
       "answer": 1,
       "explanation": "Key Concept: Volume is conserved, and the 4/3 pi cancels from both sides.\nStep-by-Step Solution: The volume ratio is the cube of the radius ratio: (12/4)^3 = 27.\nShortcut: The 4/3 pi cancels, so only the cubes matter.\nExam Trap: Squaring the ratio is the surface-area answer, and it loses most of the metal.",
@@ -36544,12 +36544,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cube has side 9 cm. If the side is tripled, by what factor does the volume increase?",
       "options": [
+        "27",
         "9",
         "3",
-        "27",
         "6"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Volume of a cube is the cube of its side, so tripling the side multiplies the volume by 27.\nStep-by-Step Solution: 3^3 = 27, whatever the original side was.\nShortcut: The factor is independent of the starting side.\nExam Trap: Nine is the factor for the surface area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36560,10 +36560,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A frustum has height 9 cm and end radii 4 cm and 16 cm. Using pi = 22/7, find its volume.",
       "options": [
-        "26400/7 cm³",
+        "17952/7 cm³",
         "3168 cm³",
         "16896/7 cm³",
-        "17952/7 cm³"
+        "26400/7 cm³"
       ],
       "answer": 1,
       "explanation": "Key Concept: A frustum's volume uses R squared plus R r plus r squared, over three.\nStep-by-Step Solution: 22/7 x 9 x (16^2 + 16x4 + 4^2)/3 = 3168 cm³.\nShortcut: The middle term is a product, not a sum of squares.\nExam Trap: Dropping the middle term loses the taper between the two ends.",
@@ -36577,8 +36577,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A solid is dropped into a cylinder of radius 14 cm and the water level rises by 9 cm. Using pi = 22/7, find the volume of the solid.",
       "options": [
         "396 cm³",
-        "1848 cm³",
         "792 cm³",
+        "1848 cm³",
         "5544 cm³"
       ],
       "answer": 3,
@@ -36592,12 +36592,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cylinder of maximum volume is inscribed in a cone of height 27 cm. What is the cylinder's height?",
       "options": [
-        "27 cm",
+        "18 cm",
         "9 cm",
         "13.5 cm",
-        "18 cm"
+        "27 cm"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Maximising the inscribed cylinder gives a height of two thirds of the cone's.\nStep-by-Step Solution: 2/3 x 27 = 18 cm.\nShortcut: The result is a fixed fraction, so no calculus is needed in the exam.\nExam Trap: Half the cone's height looks symmetrical but is not the maximum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36608,12 +36608,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cuboid measures 12 cm by 5 cm by 4 cm. Find its total surface area.",
       "options": [
-        "128 cm²",
         "256 cm²",
+        "128 cm²",
         "240 cm²",
         "84 cm²"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Six faces in three equal pairs, so double the sum of the three distinct face areas.\nStep-by-Step Solution: 2(12x5 + 5x4 + 12x4) = 256 cm².\nShortcut: Three distinct faces, each appearing twice.\nExam Trap: The sum of three faces is half the total surface area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36624,12 +36624,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cube of side 18 cm is cut into smaller cubes of side 6 cm. How many smaller cubes result?",
       "options": [
-        "27",
         "3",
         "9",
+        "27",
         "5832"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Each small cube is a cube of the scale factor in volume.\nStep-by-Step Solution: (18/6)^3 = 27.\nShortcut: The number of cubes along an edge is cubed.\nExam Trap: Squaring the ratio counts the cubes on one face, not in the block.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36642,10 +36642,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "1232 cm²",
         "1320 cm²",
-        "2552 cm²",
-        "1276 cm²"
+        "1276 cm²",
+        "2552 cm²"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Total surface is the curved wall plus the two circular ends.\nStep-by-Step Solution: 2 x 22/7 x 14 x (14 + 15) = 2552 cm².\nShortcut: The curved wall is 2 pi r h and each end is pi r squared.\nExam Trap: The curved wall alone leaves the lid and the base unpainted.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36657,11 +36657,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A cuboid measures 6 cm by 8 cm by 24 cm. Find the length of its space diagonal.",
       "options": [
         "38/3 cm",
-        "10 cm",
         "38 cm",
-        "26 cm"
+        "26 cm",
+        "10 cm"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: The space diagonal is the root of the sum of the squares of the three edges.\nStep-by-Step Solution: sqrt(6^2 + 8^2 + 24^2) = 26.0 cm.\nShortcut: Apply Pythagoras twice: once on the base, once up the height.\nExam Trap: Using two edges gives a face diagonal, which lies flat on one side.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36672,12 +36672,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A hemisphere has radius 21 cm. Using pi = 22/7, find its volume.",
       "options": [
+        "38808 cm³",
         "19404 cm³",
         "9702 cm³",
-        "4158 cm³",
-        "38808 cm³"
+        "4158 cm³"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: A hemisphere is half a sphere, so halve the sphere's volume.\nStep-by-Step Solution: 2/3 x 22/7 x 21^3 = 19404 cm³.\nShortcut: Halving 4/3 leaves 2/3.\nExam Trap: Using 4/3 gives the whole sphere's volume.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36706,8 +36706,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "2",
         "1",
-        "7",
-        "4"
+        "4",
+        "7"
       ],
       "answer": 1,
       "explanation": "Key Concept: Volume is conserved, so divide the cone's volume by one sphere's.\nStep-by-Step Solution: The cone holds 2464 cm³ and each sphere 4312/3 cm³, so 1 whole spheres fit.\nShortcut: The answer is a whole number, so round down, not to the nearest.\nExam Trap: The height divided by the radius is a length ratio, not a count of spheres.",
@@ -36720,10 +36720,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two similar solids have surface areas in the ratio 25 : 49. What is the ratio of their volumes?",
       "options": [
+        "25 : 49",
         "5 : 7",
-        "15 : 21",
         "125 : 343",
-        "25 : 49"
+        "15 : 21"
       ],
       "answer": 2,
       "explanation": "Key Concept: Lengths are the square roots of areas, and volumes are the cubes of lengths.\nStep-by-Step Solution: Square roots give 5 : 7, and cubing gives 125 : 343.\nShortcut: Square root once for the lengths, then cube for the volumes.\nExam Trap: 5 : 7 is the ratio of the lengths, not the volumes.",
@@ -36736,12 +36736,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cuboidal tank with a base of 8 m by 5 m holds 80000 litres of water. Find the depth of the water.",
       "options": [
-        "20 m",
         "2000 m",
-        "40 m",
-        "2 m"
+        "20 m",
+        "2 m",
+        "40 m"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: Litres convert to cubic metres by dividing by 1000; the depth is the volume over the base area.\nStep-by-Step Solution: 80000 litres is 80 m³, and 80/(8 x 5) = 2 m.\nShortcut: Convert the litres first, then divide by the base area.\nExam Trap: Treating litres as cubic metres gives a depth ten times too small.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36752,12 +36752,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cuboidal tank measures 6 m by 5 m by 3 m. How many litres does it hold when full?",
       "options": [
-        "9000",
         "90",
         "90000",
+        "9000",
         "66"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: One cubic metre is 1000 litres.\nStep-by-Step Solution: 6 x 5 x 3 = 90 m³, which is 90000 litres.\nShortcut: Convert at the very end, once the cubic metres are known.\nExam Trap: Reporting the volume in cubic metres leaves the conversion undone.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36768,12 +36768,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cone and a hemisphere have the same radius, and the cone's height equals that radius. The ratio of the cone's volume to the hemisphere's is",
       "options": [
-        "2/3",
-        "0.5",
         "1/6",
-        "1/3"
+        "1/3",
+        "2/3",
+        "0.5"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Write both volumes in terms of the radius and cancel.\nStep-by-Step Solution: Cone = (1/3) pi r^3 and hemisphere = (2/3) pi r^3, so the cone is exactly half the hemisphere.\nShortcut: Both carry pi r cubed; only the coefficients differ.\nExam Trap: A third would compare the cone with a full sphere of the same radius.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36784,12 +36784,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cube has side 7 cm. Find its total surface area.",
       "options": [
-        "196 cm²",
+        "294 cm²",
         "49 cm²",
         "343 cm²",
-        "294 cm²"
+        "196 cm²"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: A cube has six identical square faces.\nStep-by-Step Solution: 6 x 7^2 = 294 cm².\nShortcut: Count the faces: six, not four and not one.\nExam Trap: Four faces is an open box without a lid and a base.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36850,12 +36850,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "From a point 30 m from the foot of a tower on level ground, the angle of elevation of the top is 45 degrees. Find the height of the tower.",
       "options": [
-        "15 m",
         "51.9615 m",
-        "30 m",
-        "60 m"
+        "60 m",
+        "15 m",
+        "30 m"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: At 45 degrees the opposite and adjacent sides are equal.\nStep-by-Step Solution: tan 45 = 1, so the height equals the distance: 30 m.\nShortcut: The 45-degree case is the one where no multiplication is needed.\nExam Trap: Multiplying by the square root of three belongs to the 60-degree angle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36866,12 +36866,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "From a point 30 m from the foot of a tower on level ground, the angle of elevation of the top is 30 degrees. The height is k times the square root of 3. Find k.",
       "options": [
-        "30",
         "10",
-        "90",
-        "15"
+        "30",
+        "15",
+        "90"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: tan 30 is one over the square root of three, so the height is the distance over that root.\nStep-by-Step Solution: h = 30 x tan 30 = 30/sqrt 3 = 10 sqrt 3, so k = 10.\nShortcut: Divide by three and keep the square root outside.\nExam Trap: Multiplying by the root instead gives the height at 60 degrees.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36883,11 +36883,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "From a point on level ground, the angle of elevation to the top of a tower is 60 degrees. The point is 10 m from the foot of the tower. Find the height of the tower.",
       "options": [
         "10 m",
-        "5.7735 m",
         "17.3205 m",
+        "5.7735 m",
         "20 m"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: tan 60 is the square root of three, so the height is the distance times that root.\nStep-by-Step Solution: h = 10 sqrt 3, which is about 17.32 m.\nShortcut: At 60 degrees the tower is taller than the distance, unlike at 30.\nExam Trap: The distance itself is the height only at 45 degrees.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36898,12 +36898,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A ladder 13 m long reaches a point 12 m high on a wall. Find the distance of its foot from the wall.",
       "options": [
-        "12 m",
-        "5 m",
+        "1 m",
         "25 m",
-        "1 m"
+        "12 m",
+        "5 m"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The ladder, the wall and the ground form a right triangle with the ladder as hypotenuse.\nStep-by-Step Solution: sqrt(13^2 - 12^2) = 5 m.\nShortcut: Subtract this time; the ladder is the hypotenuse, not a leg.\nExam Trap: Adding the two known lengths exceeds the ladder's own length.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36914,12 +36914,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A ladder 10 m long leans against a wall with its foot 6 m from the wall. How high up the wall does it reach?",
       "options": [
-        "8 m",
+        "6 m",
         "16 m",
-        "4 m",
-        "6 m"
+        "8 m",
+        "4 m"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Use Pythagoras with the ladder as the hypotenuse.\nStep-by-Step Solution: sqrt(10^2 - 6^2) = 8 m.\nShortcut: Recognise the 3-4-5 triple and skip the arithmetic.\nExam Trap: The ladder is the longest side, so subtracting is right and adding is not.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36932,10 +36932,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "6 m",
         "24 m",
-        "20.7846 m",
-        "12 m"
+        "12 m",
+        "20.7846 m"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: The shadow and the tower are the two legs of a right triangle with a 45-degree elevation.\nStep-by-Step Solution: At 45 degrees the height equals the shadow: 12 m.\nShortcut: Equal shadow and height is exactly what a 45-degree sun means.\nExam Trap: Doubling the shadow would be right only for an angle whose tangent is a half.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36946,12 +36946,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A pole casts a shadow 12 m long when the sun's elevation is 30 degrees. The height of the pole is k times the square root of 3. Find k.",
       "options": [
-        "12",
-        "4",
         "36",
-        "6"
+        "6",
+        "12",
+        "4"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The height is the shadow times tan 30, which is one over the square root of three.\nStep-by-Step Solution: h = 12/sqrt 3 = 4 sqrt 3.\nShortcut: At 30 degrees the shadow is longer than the pole, so the coefficient is smaller than the shadow.\nExam Trap: Using the full shadow length as the coefficient omits the division by three.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36962,12 +36962,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two points on the same level line from a tower are 20 m apart. The nearer point sees the top at 45 degrees and the further at 30 degrees. The height of the tower is k(1 + sqrt 3). Find k.",
       "options": [
-        "20",
         "10",
+        "20",
         "20/3",
         "40"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: Each distance is the height divided by that angle's tangent, and the two differ by the gap.\nStep-by-Step Solution: The further distance is h sqrt 3 and the nearer is h, so h(sqrt 3 - 1) = 20. Dividing by (sqrt 3 - 1) and rationalising gives h = 20(sqrt 3 + 1)/2 = 10(1 + sqrt 3).\nShortcut: Multiply above and below by sqrt 3, then by (sqrt 3 + 1), and the pairs collapse.\nExam Trap: The gap is not the height; the two distances differ by the gap, not the height.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -36980,8 +36980,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "27.3205 m",
         "34.641 m",
-        "20 m",
-        "10 m"
+        "10 m",
+        "20 m"
       ],
       "answer": 0,
       "explanation": "Key Concept: Both positions give an equation in the height; subtract to eliminate the unknown distance.\nStep-by-Step Solution: With h the height and x the nearer distance, h = x and h = (x + 20)/sqrt 3, so x sqrt 3 = x + 20 and x = 20/(sqrt 3 - 1) = 20(sqrt 3 + 1)/2 ~ 27.32 m.\nShortcut: The nearer angle is the larger, so the nearer distance equals the height.\nExam Trap: The gap between the two positions is not the height.",
@@ -36994,9 +36994,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A lighthouse keeper 2 m tall stands at the top of a lighthouse 58 m above the water and sights a boat at an angle of depression of 30 degrees. The horizontal distance to the boat is k times the square root of 3. Find k.",
       "options": [
+        "2",
         "58",
         "56",
-        "2",
         "60"
       ],
       "answer": 3,
@@ -37010,9 +37010,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the exact value of tan 45 degrees?",
       "options": [
-        "0",
-        "1",
         "the square root of 3",
+        "1",
+        "0",
         "1/2"
       ],
       "answer": 1,
@@ -37026,12 +37026,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the exact value of sin 60 degrees?",
       "options": [
-        "1/2",
         "1",
-        "the square root of 3 over 2",
-        "1 over the square root of 2"
+        "1/2",
+        "1 over the square root of 2",
+        "the square root of 3 over 2"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: In a 30-60-90 triangle the side opposite 60 degrees is the root of three times the shorter leg.\nStep-by-Step Solution: The sides are 1 : sqrt 3 : 2, so sin 60 is the root of three over two.\nShortcut: Sine and cosine are bounded by one, and the tangent is not.\nExam Trap: A value larger than one for sine or cosine is impossible.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37042,12 +37042,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the exact value of cos 30 degrees?",
       "options": [
-        "1 over the square root of 2",
-        "0",
+        "1/2",
         "the square root of 3 over 2",
-        "1/2"
+        "1 over the square root of 2",
+        "0"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The side adjacent to 30 degrees is the longer leg of the same triangle.\nStep-by-Step Solution: cos 30 = sqrt 3 over 2, about 0.866.\nShortcut: Sine and cosine are bounded by one, and the tangent is not.\nExam Trap: A value larger than one for sine or cosine is impossible.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37058,12 +37058,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If sin x = 3/5 for an acute angle x, what is tan x?",
       "options": [
-        "3/4",
+        "4/3",
         "4/5",
-        "5/3",
-        "4/3"
+        "3/4",
+        "5/3"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Build a 3-4-5 triangle: the opposite side is 3, so the adjacent side is 4.\nStep-by-Step Solution: The adjacent side is sqrt(25 - 9) = 4, so tan x = 3/4.\nShortcut: Cosine is 4/5 and tangent is sine over cosine, which is 3/4.\nExam Trap: 4/3 is the cotangent, the reciprocal of the tangent.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37074,12 +37074,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the value of sin 35 degrees minus cos 55 degrees?",
       "options": [
-        "35",
-        "0",
         "90",
-        "1"
+        "1",
+        "0",
+        "35"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Sine and cosine of complementary angles are equal.\nStep-by-Step Solution: 35 and 55 add to 90, so sin 35 = cos 55 and the difference is zero.\nShortcut: Complementary angles add to 90, not 180.\nExam Trap: The question asks for the difference, so the two equal terms cancel.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37090,12 +37090,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For any acute angle x, sin^2 x + cos^2 x equals",
       "options": [
-        "1",
+        "90",
         "0",
         "2",
-        "90"
+        "1"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: This is the Pythagorean identity, true for every angle.\nStep-by-Step Solution: It follows from Pythagoras applied to a triangle with hypotenuse one.\nShortcut: The identity is a constant, independent of the angle.\nExam Trap: Squaring and adding does not give twice a single value.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37106,12 +37106,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An observer sees the top of a tower at 60 degrees. After walking 20 m directly away from it, the angle is 45 degrees. The height of the tower is k(3 + sqrt 3). Find k.",
       "options": [
-        "10",
-        "40",
+        "20/3",
         "20",
-        "20/3"
+        "10",
+        "40"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: The two distances are the height over each tangent, and the further exceeds the nearer by the walk.\nStep-by-Step Solution: The nearer distance is h/sqrt 3 and the further is h, so h(1 - 1/sqrt 3) = 20. Rationalising gives h = 20(3 + sqrt 3)/2, about 47.32 m.\nShortcut: Rationalise (3 + sqrt 3) over two, which leaves the requested coefficient.\nExam Trap: The walk itself is shorter than the tower at these angles.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37122,12 +37122,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A man walks 3 km north and then 4 km east. What is his bearing from the starting point, measured as an angle east of north?",
       "options": [
-        "about 53 degrees",
-        "about 45 degrees",
         "about 60 degrees",
-        "about 37 degrees"
+        "about 37 degrees",
+        "about 45 degrees",
+        "about 53 degrees"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Bearing east of north is the angle whose tangent is east over north.\nStep-by-Step Solution: tan of the angle is 4/3, giving about 53 degrees.\nShortcut: East over north, in that order.\nExam Trap: 37 degrees is the angle measured from the east instead.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37138,12 +37138,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A right triangle has both legs 3 cm. What is the tangent of either acute angle?",
       "options": [
-        "1",
-        "3",
         "0.5",
-        "2"
+        "2",
+        "1",
+        "3"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Equal legs make the opposite and adjacent sides equal, so the tangent is one.\nStep-by-Step Solution: tan = opposite/adjacent = 1, and both acute angles are 45 degrees.\nShortcut: Equal legs are the signature of 45-degree angles.\nExam Trap: One leg alone is a length, not a ratio.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37154,9 +37154,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A right triangle has hypotenuse 13 cm and one leg 5 cm. Find the sine of the angle opposite that leg, as a fraction.",
       "options": [
-        "0.625",
         "2.6",
         "8/13",
+        "0.625",
         "5/13"
       ],
       "answer": 3,
@@ -37170,12 +37170,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two points on the same side of a tower are 10 m apart. Their angles of elevation are 60 and 30 degrees. Find the height of the tower, as a multiple of the square root of 3.",
       "options": [
+        "10",
         "5",
-        "20",
         "10/3",
-        "10"
+        "20"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Write each distance as h divided by its tangent and subtract the two.\nStep-by-Step Solution: The nearer distance is h/sqrt 3 and the further is h sqrt 3, so h(sqrt 3 - 1/sqrt 3) = 10. The bracket is 2/sqrt 3, giving h = 10 sqrt 3/2 = 5 sqrt 3, about 8.66 m.\nShortcut: The 30-degree distance is three times the 60-degree distance.\nExam Trap: The gap between the observers is not the height of the tower.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37187,9 +37187,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A right triangle has legs 5 cm and 12 cm. Find the tangent of the angle opposite the 12 cm leg, as a fraction.",
       "options": [
         "2.4",
-        "12",
+        "5/12",
         "12/17",
-        "5/12"
+        "12"
       ],
       "answer": 0,
       "explanation": "Key Concept: Tangent is opposite over adjacent, and both sides are given.\nStep-by-Step Solution: tan = 12/5.\nShortcut: The leg named in the question is the opposite side, so it goes on top.\nExam Trap: The flipped fraction is the tangent of the other acute angle.",
@@ -37203,9 +37203,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A vertical post stands on level ground. From a point 9 m away the elevation of its top is 30 degrees. Find the height, as a multiple of the square root of 3.",
       "options": [
         "3 m",
+        "9 m",
         "27 m",
-        "1 m",
-        "9 m"
+        "1 m"
       ],
       "answer": 0,
       "explanation": "Key Concept: The height is the distance times tan 30, which is the distance divided by the root of three.\nStep-by-Step Solution: h = 9/sqrt 3 = 3 sqrt 3, so the multiplier is 3.\nShortcut: One over the root of three is the multiplier at 30 degrees.\nExam Trap: Multiplying by the root instead makes the post three times as tall as it is.",
@@ -37218,12 +37218,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For an acute angle x, tan x times cot x equals",
       "options": [
-        "sin^2 x",
-        "2",
+        "0",
         "1",
-        "0"
+        "2",
+        "sin^2 x"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Tangent and cotangent are reciprocals, so their product is one.\nStep-by-Step Solution: cot x is 1/tan x, so the product is one for every angle where both are defined.\nShortcut: Reciprocals multiply to one, whatever the angle.\nExam Trap: The product is not zero: tan x is zero only at whole multiples of 180 degrees.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37234,8 +37234,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "From a point 7 m from a wall, the angle of elevation to the top of the wall is 60 degrees. The height of the wall is k times the square root of 3. Find k.",
       "options": [
-        "7/3 m",
         "14 m",
+        "7/3 m",
         "21 m",
         "7 m"
       ],
@@ -37300,12 +37300,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "From a point 45 m from the foot of a tower on level ground, the angle of elevation of the top is 45 degrees. Find the height of the tower.",
       "options": [
-        "45 m",
-        "22.5 m",
+        "77.9423 m",
         "90 m",
-        "77.9423 m"
+        "22.5 m",
+        "45 m"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: At 45 degrees the opposite and adjacent sides are equal.\nStep-by-Step Solution: tan 45 = 1, so the height equals the distance: 45 m.\nShortcut: The 45-degree case is the one where no multiplication is needed.\nExam Trap: Multiplying by the square root of three belongs to the 60-degree angle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37316,12 +37316,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "From a point 45 m from the foot of a tower on level ground, the angle of elevation of the top is 30 degrees. The height is k times the square root of 3. Find k.",
       "options": [
-        "22.5",
-        "135",
         "45",
-        "15"
+        "15",
+        "22.5",
+        "135"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: tan 30 is one over the square root of three, so the height is the distance over that root.\nStep-by-Step Solution: h = 45 x tan 30 = 45/sqrt 3 = 15 sqrt 3, so k = 15.\nShortcut: Divide by three and keep the square root outside.\nExam Trap: Multiplying by the root instead gives the height at 60 degrees.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37333,8 +37333,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "From a point on level ground, the angle of elevation to the top of a tower is 60 degrees. The point is 20 m from the foot of the tower. Find the height of the tower.",
       "options": [
         "34.641 m",
-        "11.547 m",
         "20 m",
+        "11.547 m",
         "40 m"
       ],
       "answer": 0,
@@ -37348,12 +37348,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A ladder 17 m long reaches a point 15 m high on a wall. Find the distance of its foot from the wall.",
       "options": [
-        "32 m",
-        "8 m",
         "2 m",
-        "15 m"
+        "32 m",
+        "15 m",
+        "8 m"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: The ladder, the wall and the ground form a right triangle with the ladder as hypotenuse.\nStep-by-Step Solution: sqrt(17^2 - 15^2) = 8 m.\nShortcut: Subtract this time; the ladder is the hypotenuse, not a leg.\nExam Trap: Adding the two known lengths exceeds the ladder's own length.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37366,8 +37366,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "24 m",
         "12 m",
-        "6 m",
-        "9 m"
+        "9 m",
+        "6 m"
       ],
       "answer": 1,
       "explanation": "Key Concept: Use Pythagoras with the ladder as the hypotenuse.\nStep-by-Step Solution: sqrt(15^2 - 9^2) = 12 m.\nShortcut: Recognise the 3-4-5 triple and skip the arithmetic.\nExam Trap: The ladder is the longest side, so subtracting is right and adding is not.",
@@ -37380,12 +37380,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A vertical tower casts a shadow 20 m long when the sun's elevation is 45 degrees. Find the height of the tower.",
       "options": [
-        "20 m",
-        "10 m",
+        "34.641 m",
         "40 m",
-        "34.641 m"
+        "10 m",
+        "20 m"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The shadow and the tower are the two legs of a right triangle with a 45-degree elevation.\nStep-by-Step Solution: At 45 degrees the height equals the shadow: 20 m.\nShortcut: Equal shadow and height is exactly what a 45-degree sun means.\nExam Trap: Doubling the shadow would be right only for an angle whose tangent is a half.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37396,10 +37396,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A pole casts a shadow 24 m long when the sun's elevation is 30 degrees. The height of the pole is k times the square root of 3. Find k.",
       "options": [
+        "24",
         "12",
-        "72",
         "8",
-        "24"
+        "72"
       ],
       "answer": 2,
       "explanation": "Key Concept: The height is the shadow times tan 30, which is one over the square root of three.\nStep-by-Step Solution: h = 24/sqrt 3 = 8 sqrt 3.\nShortcut: At 30 degrees the shadow is longer than the pole, so the coefficient is smaller than the shadow.\nExam Trap: Using the full shadow length as the coefficient omits the division by three.",
@@ -37412,10 +37412,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two points on the same level line from a tower are 48 m apart. The nearer point sees the top at 45 degrees and the further at 30 degrees. The height of the tower is k(1 + sqrt 3). Find k.",
       "options": [
-        "96",
+        "16",
         "48",
         "24",
-        "16"
+        "96"
       ],
       "answer": 2,
       "explanation": "Key Concept: Each distance is the height divided by that angle's tangent, and the two differ by the gap.\nStep-by-Step Solution: The further distance is h sqrt 3 and the nearer is h, so h(sqrt 3 - 1) = 48. Dividing by (sqrt 3 - 1) and rationalising gives h = 48(sqrt 3 + 1)/2 = 24(1 + sqrt 3).\nShortcut: Multiply above and below by sqrt 3, then by (sqrt 3 + 1), and the pairs collapse.\nExam Trap: The gap is not the height; the two distances differ by the gap, not the height.",
@@ -37428,12 +37428,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An observer sees the top of a tower at 30 degrees. After moving 40 m toward it, the angle is 45 degrees. Find the height of the tower.",
       "options": [
-        "54.641 m",
+        "20 m",
         "69.282 m",
-        "40 m",
-        "20 m"
+        "54.641 m",
+        "40 m"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Both positions give an equation in the height; subtract to eliminate the unknown distance.\nStep-by-Step Solution: With h the height and x the nearer distance, h = x and h = (x + 40)/sqrt 3, so x sqrt 3 = x + 40 and x = 40/(sqrt 3 - 1) = 40(sqrt 3 + 1)/2 ~ 54.64 m.\nShortcut: The nearer angle is the larger, so the nearer distance equals the height.\nExam Trap: The gap between the two positions is not the height.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37445,11 +37445,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A lighthouse keeper 2 m tall stands at the top of a lighthouse 78 m above the water and sights a boat at an angle of depression of 30 degrees. The horizontal distance to the boat is k times the square root of 3. Find k.",
       "options": [
         "76",
+        "78",
         "80",
-        "2",
-        "78"
+        "2"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: The angle of depression from the eye equals the angle of elevation from the boat, and the opposite side is the eye's height above the water.\nStep-by-Step Solution: The eye is 78 + 2 = 80 m above the water, so the distance is 80 sqrt 3 and k = 80.\nShortcut: Add the keeper's height to the lighthouse before using the tangent.\nExam Trap: Using the tower alone gives 78, which misses the two metres the eye adds.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37460,12 +37460,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the exact value of tan 30 degrees?",
       "options": [
-        "1",
         "1 over the square root of 3",
         "the square root of 3",
+        "1",
         "1/2"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The tangent of 30 degrees is the reciprocal of the tangent of 60.\nStep-by-Step Solution: tan 30 = 1/sqrt 3, since the opposite side is the shorter leg.\nShortcut: Sine and cosine are bounded by one, and the tangent is not.\nExam Trap: A value larger than one for sine or cosine is impossible.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37476,12 +37476,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the exact value of sin 45 degrees?",
       "options": [
-        "1 over the square root of 2",
-        "1/2",
         "the square root of 3 over 2",
+        "1/2",
+        "1 over the square root of 2",
         "1"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: A 45-45-90 triangle has two equal legs, so sine and cosine coincide.\nStep-by-Step Solution: Both are 1/sqrt 2, about 0.707.\nShortcut: Sine and cosine are bounded by one, and the tangent is not.\nExam Trap: A value larger than one for sine or cosine is impossible.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37492,12 +37492,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the exact value of cos 0 degrees?",
       "options": [
-        "the square root of 3 over 2",
-        "0",
         "1",
-        "1/2"
+        "0",
+        "1/2",
+        "the square root of 3 over 2"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: At zero degrees the adjacent side has collapsed onto the hypotenuse.\nStep-by-Step Solution: cos 0 = 1, the largest value the cosine takes.\nShortcut: Sine and cosine are bounded by one, and the tangent is not.\nExam Trap: A value larger than one for sine or cosine is impossible.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37508,12 +37508,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If cos x = 5/13 for an acute angle x, what is tan x?",
       "options": [
-        "5/12",
-        "12/5",
         "13/5",
-        "12/13"
+        "5/12",
+        "12/13",
+        "12/5"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Build a 5-12-13 triangle: the adjacent side is 5, so the opposite side is 12.\nStep-by-Step Solution: The opposite side is sqrt(169 - 25) = 12, so tan x = 12/5.\nShortcut: Tan is opposite over adjacent, and here the opposite side is the longer one.\nExam Trap: 5/12 is the cotangent, with the ratio upside down.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37525,9 +37525,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the value of sin 25 degrees minus cos 65 degrees?",
       "options": [
         "90",
-        "25",
+        "1",
         "0",
-        "1"
+        "25"
       ],
       "answer": 2,
       "explanation": "Key Concept: Sine and cosine of complementary angles are equal.\nStep-by-Step Solution: 25 and 65 add to 90, so sin 25 = cos 65 and the difference is zero.\nShortcut: Complementary angles add to 90, not 180.\nExam Trap: The question asks for the difference, so the two equal terms cancel.",
@@ -37540,10 +37540,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For any acute angle x, 1 - cos^2 x equals",
       "options": [
-        "1",
-        "sin^2 x",
         "cos^2 x",
-        "sin x"
+        "sin^2 x",
+        "sin x",
+        "1"
       ],
       "answer": 1,
       "explanation": "Key Concept: Rearranged, sin squared plus cos squared equals one.\nStep-by-Step Solution: 1 - cos^2 x is the same statement solved for sin^2 x.\nShortcut: The complement of cosine squared is sine squared, not sine.\nExam Trap: Subtracting a square leaves a square, never a first power.",
@@ -37556,12 +37556,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An observer sees the top of a tower at 60 degrees. After walking 30 m directly away from it, the angle is 45 degrees. The height of the tower is k(3 + sqrt 3). Find k.",
       "options": [
+        "15",
         "30",
         "10",
-        "60",
-        "15"
+        "60"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The two distances are the height over each tangent, and the further exceeds the nearer by the walk.\nStep-by-Step Solution: The nearer distance is h/sqrt 3 and the further is h, so h(1 - 1/sqrt 3) = 30. Rationalising gives h = 30(3 + sqrt 3)/2, about 70.98 m.\nShortcut: Rationalise (3 + sqrt 3) over two, which leaves the requested coefficient.\nExam Trap: The walk itself is shorter than the tower at these angles.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37572,12 +37572,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A man walks 4 km north and then 3 km east. What is his bearing from the starting point, measured as an angle east of north?",
       "options": [
-        "about 45 degrees",
-        "about 60 degrees",
         "about 37 degrees",
-        "about 53 degrees"
+        "about 53 degrees",
+        "about 45 degrees",
+        "about 60 degrees"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Bearing east of north is the angle whose tangent is east over north.\nStep-by-Step Solution: tan of the angle is 3/4, giving about 37 degrees.\nShortcut: East over north, in that order.\nExam Trap: 53 degrees is the angle measured from the east instead.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37588,12 +37588,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A right triangle has a hypotenuse twice one of its legs. What is the angle between them?",
       "options": [
-        "90 degrees",
-        "45 degrees",
         "30 degrees",
-        "60 degrees"
+        "60 degrees",
+        "45 degrees",
+        "90 degrees"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: The cosine of the angle is the adjacent leg over the hypotenuse, which here is one half.\nStep-by-Step Solution: cos = 1/2, so the angle is 60 degrees.\nShortcut: Cosine of one half is 60, not 30 - the 30-degree angle is opposite the short leg.\nExam Trap: 45 degrees would need the two legs to be equal, which is a different triangle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37604,12 +37604,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A right triangle has hypotenuse 25 cm and one leg 7 cm. Find the sine of the angle opposite that leg, as a fraction.",
       "options": [
-        "25/7",
         "0.72",
         "0.28",
-        "7/18"
+        "7/18",
+        "25/7"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Sine is opposite over hypotenuse; the third side is not needed.\nStep-by-Step Solution: sin = 7/25.\nShortcut: Sine needs only two sides, and they are both given.\nExam Trap: Using the difference as the adjacent side is wrong; it must come from Pythagoras.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37620,12 +37620,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two points on the same side of a tower are 20 m apart. Their angles of elevation are 60 and 30 degrees. Find the height of the tower, as a multiple of the square root of 3.",
       "options": [
+        "20",
         "10",
-        "40",
         "20/3",
-        "20"
+        "40"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Write each distance as h divided by its tangent and subtract the two.\nStep-by-Step Solution: The nearer distance is h/sqrt 3 and the further is h sqrt 3, so h(sqrt 3 - 1/sqrt 3) = 20. The bracket is 2/sqrt 3, giving h = 20 sqrt 3/2 = 10 sqrt 3, about 17.32 m.\nShortcut: The 30-degree distance is three times the 60-degree distance.\nExam Trap: The gap between the observers is not the height of the tower.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37636,12 +37636,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A right triangle has legs 9 cm and 40 cm. Find the tangent of the angle opposite the 40 cm leg, as a fraction.",
       "options": [
-        "40/49",
+        "40",
         "0.225",
-        "40/9",
-        "40"
+        "40/49",
+        "40/9"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Tangent is opposite over adjacent, and both sides are given.\nStep-by-Step Solution: tan = 40/9.\nShortcut: The leg named in the question is the opposite side, so it goes on top.\nExam Trap: The flipped fraction is the tangent of the other acute angle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37652,12 +37652,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A vertical post stands on level ground. From a point 27 m away the elevation of its top is 30 degrees. Find the height, as a multiple of the square root of 3.",
       "options": [
-        "81 m",
-        "3 m",
+        "27 m",
         "9 m",
-        "27 m"
+        "81 m",
+        "3 m"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The height is the distance times tan 30, which is the distance divided by the root of three.\nStep-by-Step Solution: h = 27/sqrt 3 = 9 sqrt 3, so the multiplier is 9.\nShortcut: One over the root of three is the multiplier at 30 degrees.\nExam Trap: Multiplying by the root instead makes the post three times as tall as it is.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37668,12 +37668,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For an acute angle x, sin x divided by cos x equals",
       "options": [
-        "cos x",
         "tan x",
         "cot x",
-        "1"
+        "1",
+        "cos x"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: That quotient is the definition of the tangent.\nStep-by-Step Solution: Sine is opposite over hypotenuse and cosine is adjacent over hypotenuse, so the quotient is opposite over adjacent.\nShortcut: The hypotenuse cancels, leaving tangent.\nExam Trap: The reciprocal of that quotient is the cotangent.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37684,12 +37684,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "From a point 21 m from a wall, the angle of elevation to the top of the wall is 60 degrees. The height of the wall is k times the square root of 3. Find k.",
       "options": [
-        "21 m",
+        "42 m",
         "7 m",
         "63 m",
-        "42 m"
+        "21 m"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: At 60 degrees the height is the distance times the square root of three, so the distance is the multiplier.\nStep-by-Step Solution: h = 21 sqrt 3, so k = 21.\nShortcut: The 60-degree multiplier is the root itself.\nExam Trap: The 30-degree multiplier is the reciprocal of that root.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37750,12 +37750,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The interior angles of a convex polygon add up to 1440 degrees. If the polygon is regular, what is the size of each exterior angle?",
       "options": [
-        "10 degrees",
-        "360 degrees",
+        "36 degrees",
         "144 degrees",
-        "36 degrees"
+        "10 degrees",
+        "360 degrees"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: The angle sum gives the number of sides; only then can 360 be shared between the exterior angles.\nStep-by-Step Solution: 1440/180 + 2 = 10 sides, and a regular polygon's exterior angles add to 360, so each is 360/10 = 36 degrees.\nShortcut: Exterior angles sum to 360 whatever the number of sides - get n first, then divide.\nExam Trap: 144 degrees is the interior angle: the other half of the same pair, and not what was asked.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37766,12 +37766,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "ABCD is a cyclic quadrilateral. Angle A is 110 degrees, angle C is 2x degrees and angle D is x degrees. What is angle B?",
       "options": [
-        "215 degrees",
-        "70 degrees",
+        "35 degrees",
         "145 degrees",
-        "35 degrees"
+        "70 degrees",
+        "215 degrees"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary, and angle B sits opposite angle D.\nStep-by-Step Solution: A + C = 180 gives 2x = 70, so x = 35; then B + D = 180 gives B = 180 - 35 = 145 degrees.\nShortcut: Find x from the pair you are given, then one subtraction finishes the other pair.\nExam Trap: 35 degrees is angle D itself; angle B is what supplements it.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37782,12 +37782,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A triangle has sides 13 cm, 14 cm and 15 cm. What is the radius of its incircle?",
       "options": [
-        "2 cm",
+        "15 cm",
         "8 cm",
-        "4 cm",
-        "15 cm"
+        "2 cm",
+        "4 cm"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Heron's formula gives the area, and the inradius is the area over the semi-perimeter.\nStep-by-Step Solution: s = 21 and Heron gives area 84 cm², so r = 84/21 = 4 cm.\nShortcut: Inradius is area over semi-perimeter; the circumradius puts the three sides in the numerator.\nExam Trap: Dividing by the whole perimeter instead of half of it halves the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37799,8 +37799,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Two chords of a circle intersect inside it. One is cut into 4 cm and 9 cm, the other into 6 cm and x cm. The value of x is one leg of a right triangle whose other leg is 8 cm. How long is that triangle's hypotenuse?",
       "options": [
         "10 cm",
-        "2 cm",
         "14 cm",
+        "2 cm",
         "6 cm"
       ],
       "answer": 0,
@@ -37814,12 +37814,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A chord of length 24 cm is 5 cm from the centre of its circle. How far is the chord from the nearer arc?",
       "options": [
-        "13 cm",
-        "8 cm",
         "18 cm",
-        "5 cm"
+        "13 cm",
+        "5 cm",
+        "8 cm"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Half the chord and its distance from the centre form a right triangle whose hypotenuse is the radius.\nStep-by-Step Solution: The radius is sqrt(12^2 + 5^2) = 13 cm, so the chord is 13 - 5 = 8 cm from the nearer arc.\nShortcut: 5-12-13 and 7-24-25 are worth knowing by sight.\nExam Trap: 13 cm is the radius: the distance from the centre, not from the chord.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37830,12 +37830,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two circles of radii 9 cm and 16 cm touch externally. How long is a direct common tangent?",
       "options": [
+        "7 cm",
         "25 cm",
         "24 cm",
-        "12 cm",
-        "7 cm"
+        "12 cm"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Touching circles put the centres a sum of radii apart, and the direct tangent squared simplifies to four times the product of the radii.\nStep-by-Step Solution: sqrt((9 + 16)^2 - (16 - 9)^2) = sqrt(4 x 9 x 16) = 24 cm.\nShortcut: For touching circles the tangent is twice the geometric mean of the radii - no large squares needed.\nExam Trap: 25 cm is the distance between the centres.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37846,10 +37846,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The point P divides the segment from A(1, 2) to B(9, 10) in the ratio 1 : 3 from A. How far is P from the origin?",
       "options": [
-        "3 units",
-        "5 units",
         "7 units",
-        "12 units"
+        "5 units",
+        "12 units",
+        "3 units"
       ],
       "answer": 1,
       "explanation": "Key Concept: The section formula gives P, and the distance formula then gives OP.\nStep-by-Step Solution: P = ((9 + 3 x 1)/4, (10 + 3 x 2)/4) = (3, 4), so OP = 5.\nShortcut: A 1 : 3 division splits the segment into four equal parts.\nExam Trap: 7 adds the coordinates; the distance squares them first.",
@@ -37863,11 +37863,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A line with slope -2 passes through (3, 2). Find the area of the triangle it cuts off from the coordinate axes.",
       "options": [
         "32 square units",
+        "16 square units",
         "12 square units",
-        "4 square units",
-        "16 square units"
+        "4 square units"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Write the line, read both intercepts, then halve their product.\nStep-by-Step Solution: y = -2x + 8, so the intercepts are 4 and 8, and the area is (4 x 8)/2 = 16.\nShortcut: Both intercepts attach to the same constant term - one is c, the other -c/m.\nExam Trap: 32 is the rectangle on the same intercepts, which is twice the triangle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37878,8 +37878,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The circle x^2 + y^2 - 8x - 6y - 24 = 0 encloses a disc. Using pi = 22/7, find the area of that disc.",
       "options": [
-        "22 cm²",
         "44 cm²",
+        "22 cm²",
         "154 cm²",
         "49 cm²"
       ],
@@ -37894,10 +37894,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A circular track has an outer edge of 88 m and an inner edge of 44 m, both measured as circumferences. Using pi = 22/7, find the area of the track.",
       "options": [
-        "154 m²",
-        "462 m²",
         "770 m²",
-        "616 m²"
+        "462 m²",
+        "616 m²",
+        "154 m²"
       ],
       "answer": 1,
       "explanation": "Key Concept: Each circumference gives a radius first; the track is the outer disc minus the inner one.\nStep-by-Step Solution: The radii are 14 m and 7 m, so the area is 22/7 x (196 - 49) = 462 m².\nShortcut: With pi = 22/7 a circumference that is a multiple of 44 gives a whole-number radius.\nExam Trap: 44 m is a difference of lengths, not an area.",
@@ -37910,12 +37910,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A sector of a circle of radius 21 cm has arc length 33 cm. Find the perimeter of the sector.",
       "options": [
-        "75 cm",
-        "66 cm",
         "33 cm",
-        "54 cm"
+        "66 cm",
+        "54 cm",
+        "75 cm"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: A sector's boundary is its arc plus the two radii that close the shape.\nStep-by-Step Solution: 33 + 21 + 21 = 75 cm.\nShortcut: After the arc, remember the two straight edges.\nExam Trap: 33 cm is the arc alone, which is only the curved part of the boundary.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37926,12 +37926,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cone has base radius 7 cm and vertical height 24 cm. Using pi = 22/7, find its curved surface area.",
       "options": [
+        "704 cm²",
         "550 cm²",
         "154 cm²",
-        "704 cm²",
         "175 cm²"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The slant is the hypotenuse of the radius and the height, and the curved surface is pi r l.\nStep-by-Step Solution: l = sqrt(7^2 + 24^2) = 25, so the curved area is 22/7 x 7 x 25 = 550 cm².\nShortcut: 7-24-25 and its double 14-48-50: the slant is a familiar triple.\nExam Trap: Feeding the vertical height in place of the slant understates the curved surface.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37942,12 +37942,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A solid sphere of radius 6 cm is melted and recast into a cone whose base radius is also 6 cm. Using pi = 22/7, find the height of the cone.",
       "options": [
-        "48 cm",
-        "8 cm",
         "24 cm",
-        "12 cm"
+        "8 cm",
+        "12 cm",
+        "48 cm"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Volume is conserved, and both solids carry the same pi r squared, so only the four thirds and the one third need reconciling.\nStep-by-Step Solution: The sphere holds 6336/7 cm³, and a third of pi r squared h must equal it, so h = 4r = 24 cm.\nShortcut: A cone is a third of the cylinder on the same base, so an equal volume needs three times the height the sphere's equal cylinder would have.\nExam Trap: 8 cm is the height of a cylinder of the same volume, not of the cone.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37958,12 +37958,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The dimensions of a cuboid are in the ratio 2 : 3 : 6 and its volume is 288 cm^3. Find the length of its space diagonal.",
       "options": [
-        "14 cm",
-        "7 cm",
+        "12 cm",
         "22 cm",
-        "12 cm"
+        "14 cm",
+        "7 cm"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: The volume fixes the scale factor; the space diagonal is the root of the sum of the squared sides.\nStep-by-Step Solution: 36k^3 = 288, so k = 2 and the sides are (4, 6, 12); the diagonal is sqrt(4^2 + 6^2 + 12^2) = 14 cm.\nShortcut: The 2-3-6 triple is the shape; every scaled copy keeps the same proportions.\nExam Trap: 22 cm adds the three edges; the diagonal squares them first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37974,12 +37974,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "From a point 60 m from the foot of a tower on level ground, the angle of elevation of the top is 30 degrees. How much nearer to the tower must one walk, on the same level, for the elevation to become 60 degrees?",
       "options": [
-        "80 m",
         "40 m",
+        "20 m",
         "60 m",
-        "20 m"
+        "80 m"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: At 30 degrees the distance is h sqrt 3; at 60 degrees it is h/sqrt 3, exactly a third of it.\nStep-by-Step Solution: h = 60/sqrt 3, so the 60-degree distance is 60/3 = 20 m and one walks 60 - 20 = 40 m.\nShortcut: The distances stand in the ratio 3 : 1, so two thirds of the way in turns 30 degrees into 60.\nExam Trap: 20 m is where one ends up, not how far one walks.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -37990,12 +37990,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A ladder 13 m long reaches a window 12 m above the ground. Its foot is then pulled along the ground until the top reaches a lower window 5 m above the ground. How far does the foot move?",
       "options": [
-        "17 m",
-        "5 m",
+        "12 m",
         "7 m",
-        "12 m"
+        "5 m",
+        "17 m"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Two right triangles sharing the ladder as hypotenuse: solve each for the foot, then subtract.\nStep-by-Step Solution: The feet are 5 m and 12 m from the wall, so the foot moves 7 m.\nShortcut: The ladder never changes length, so it is the hypotenuse both times.\nExam Trap: 7 m subtracts window heights; the question is about the ground.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38006,12 +38006,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two similar triangles have perimeters in the ratio 3 : 5, and their areas differ by 64 cm². What is the area of the smaller triangle?",
       "options": [
-        "64 cm²",
-        "100 cm²",
         "36 cm²",
+        "100 cm²",
+        "64 cm²",
         "18 cm²"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Perimeters follow the length ratio, areas its square; the difference fixes the size of one part.\nStep-by-Step Solution: The areas are in the ratio 9 : 25, a gap of 16 parts worth 64, so one part is 4 and the smaller area is 9 x 4 = 36 cm².\nShortcut: Square the perimeter ratio before doing anything with the areas.\nExam Trap: 64 cm² is the gap between the two areas, not the smaller one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38022,8 +38022,8 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two sides of a triangle measure 7 cm and 9 cm. Its third side is 2x cm, where x is a whole number. What is the largest value x can take?",
       "options": [
-        "8",
         "6",
+        "8",
         "16",
         "7"
       ],
@@ -38038,12 +38038,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rhombus has perimeter 40 cm and one diagonal of length 12 cm. Find its area.",
       "options": [
-        "48 cm²",
-        "120 cm²",
         "192 cm²",
-        "96 cm²"
+        "96 cm²",
+        "120 cm²",
+        "48 cm²"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: The perimeter gives the side, half the known diagonal with Pythagoras gives half the other, and the area is half the product of the diagonals.\nStep-by-Step Solution: Side 10 and half-diagonal 6 give the other half-diagonal sqrt(10^2 - 36) = 8, so the second diagonal is 16 and the area is (12 x 16)/2 = 96 cm².\nShortcut: A rhombus's diagonals bisect each other at right angles - that is where the right triangle comes from.\nExam Trap: Multiplying the diagonals without halving doubles the area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38055,11 +38055,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A rectangle has perimeter 46 cm and one side 8 cm. Its four corners lie on a circle. How long is the chord of that circle which the 8 cm side subtends?",
       "options": [
         "17 cm",
-        "8 cm",
         "15 cm",
+        "8 cm",
         "24 cm"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: A rectangle's diagonals are diameters, so the rectangle's own sides are chords; the one asked for is the side given.\nStep-by-Step Solution: The other side is 23 - 8 = 15 cm and the diameter is sqrt(15^2 + 8^2) = 17 cm, but the chord wanted is the 8 cm side itself.\nShortcut: Half the perimeter gives the two sides; the diagonal is only needed to see it is the diameter.\nExam Trap: 17 cm is the diameter, which is a chord only if it passes through the centre - it does, but it is not the chord this side subtends.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38070,12 +38070,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The interior angles of a convex polygon add up to 2880 degrees. If the polygon is regular, what is the size of each exterior angle?",
       "options": [
-        "360 degrees",
-        "20 degrees",
         "18 degrees",
-        "160 degrees"
+        "160 degrees",
+        "20 degrees",
+        "360 degrees"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: The angle sum gives the number of sides; only then can 360 be shared between the exterior angles.\nStep-by-Step Solution: 2880/180 + 2 = 18 sides, and a regular polygon's exterior angles add to 360, so each is 360/18 = 20 degrees.\nShortcut: Exterior angles sum to 360 whatever the number of sides - get n first, then divide.\nExam Trap: 160 degrees is the interior angle: the other half of the same pair, and not what was asked.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38087,9 +38087,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "ABCD is a cyclic quadrilateral. Angle A is 130 degrees, angle C is 2x degrees and angle D is x degrees. What is angle B?",
       "options": [
         "50 degrees",
-        "205 degrees",
+        "25 degrees",
         "155 degrees",
-        "25 degrees"
+        "205 degrees"
       ],
       "answer": 2,
       "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary, and angle B sits opposite angle D.\nStep-by-Step Solution: A + C = 180 gives 2x = 50, so x = 25; then B + D = 180 gives B = 180 - 25 = 155 degrees.\nShortcut: Find x from the pair you are given, then one subtraction finishes the other pair.\nExam Trap: 25 degrees is angle D itself; angle B is what supplements it.",
@@ -38103,11 +38103,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A triangle has sides 9 cm, 10 cm and 17 cm. What is the radius of its incircle?",
       "options": [
         "1 cm",
-        "2 cm",
         "4 cm",
+        "2 cm",
         "17 cm"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Heron's formula gives the area, and the inradius is the area over the semi-perimeter.\nStep-by-Step Solution: s = 18 and Heron gives area 36 cm², so r = 36/18 = 2 cm.\nShortcut: Inradius is area over semi-perimeter; the circumradius puts the three sides in the numerator.\nExam Trap: Dividing by the whole perimeter instead of half of it halves the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38120,10 +38120,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "3 cm",
         "21 cm",
-        "9 cm",
-        "15 cm"
+        "15 cm",
+        "9 cm"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: The intersecting-chords theorem gives x; the hypotenuse then comes from Pythagoras.\nStep-by-Step Solution: 3 x 12 = 4 x 9, so x = 9, and the hypotenuse is sqrt(9^2 + 12^2) = 15 cm.\nShortcut: x turns out to be a leg of a familiar triple, so recognise it rather than rooting.\nExam Trap: 21 adds the legs, which is a bound on the hypotenuse and not its length.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38136,8 +38136,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "18 cm",
         "25 cm",
-        "32 cm",
-        "7 cm"
+        "7 cm",
+        "32 cm"
       ],
       "answer": 0,
       "explanation": "Key Concept: Half the chord and its distance from the centre form a right triangle whose hypotenuse is the radius.\nStep-by-Step Solution: The radius is sqrt(24^2 + 7^2) = 25 cm, so the chord is 25 - 7 = 18 cm from the nearer arc.\nShortcut: 5-12-13 and 7-24-25 are worth knowing by sight.\nExam Trap: 25 cm is the radius: the distance from the centre, not from the chord.",
@@ -38150,12 +38150,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two circles of radii 4 cm and 25 cm touch externally. How long is a direct common tangent?",
       "options": [
-        "10 cm",
-        "29 cm",
         "20 cm",
-        "21 cm"
+        "29 cm",
+        "21 cm",
+        "10 cm"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Touching circles put the centres a sum of radii apart, and the direct tangent squared simplifies to four times the product of the radii.\nStep-by-Step Solution: sqrt((4 + 25)^2 - (25 - 4)^2) = sqrt(4 x 4 x 25) = 20 cm.\nShortcut: For touching circles the tangent is twice the geometric mean of the radii - no large squares needed.\nExam Trap: 29 cm is the distance between the centres.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38166,12 +38166,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The point P divides the segment from A(4, 4) to B(12, 20) in the ratio 1 : 3 from A. How far is P from the origin?",
       "options": [
-        "6 units",
         "14 units",
+        "10 units",
         "48 units",
-        "10 units"
+        "6 units"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: The section formula gives P, and the distance formula then gives OP.\nStep-by-Step Solution: P = ((12 + 3 x 4)/4, (20 + 3 x 4)/4) = (6, 8), so OP = 10.\nShortcut: A 1 : 3 division splits the segment into four equal parts.\nExam Trap: 14 adds the coordinates; the distance squares them first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38183,11 +38183,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A line with slope -3 passes through (2, 6). Find the area of the triangle it cuts off from the coordinate axes.",
       "options": [
         "16 square units",
-        "4 square units",
         "48 square units",
-        "24 square units"
+        "24 square units",
+        "4 square units"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: Write the line, read both intercepts, then halve their product.\nStep-by-Step Solution: y = -3x + 12, so the intercepts are 4 and 12, and the area is (4 x 12)/2 = 24.\nShortcut: Both intercepts attach to the same constant term - one is c, the other -c/m.\nExam Trap: 48 is the rectangle on the same intercepts, which is twice the triangle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38198,12 +38198,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The circle x^2 + y^2 - 16x - 12y - 96 = 0 encloses a disc. Using pi = 22/7, find the area of that disc.",
       "options": [
-        "88 cm²",
+        "196 cm²",
         "44 cm²",
-        "616 cm²",
-        "196 cm²"
+        "88 cm²",
+        "616 cm²"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Complete both squares to read off the radius; the area of the disc follows.\nStep-by-Step Solution: The centre is (8, 6) and r^2 = 8^2 + 6^2 + 96 = 196, so r = 14 and the area is 22/7 x 196 = 616.\nShortcut: Halve the x and y coefficients to get the centre; the constant moves across with its sign flipped.\nExam Trap: 100 is r^2 before the constant term is added in.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38215,9 +38215,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A circular track has an outer edge of 132 m and an inner edge of 88 m, both measured as circumferences. Using pi = 22/7, find the area of the track.",
       "options": [
         "770 m²",
-        "154 m²",
         "2002 m²",
-        "1386 m²"
+        "1386 m²",
+        "154 m²"
       ],
       "answer": 0,
       "explanation": "Key Concept: Each circumference gives a radius first; the track is the outer disc minus the inner one.\nStep-by-Step Solution: The radii are 21 m and 14 m, so the area is 22/7 x (441 - 196) = 770 m².\nShortcut: With pi = 22/7 a circumference that is a multiple of 44 gives a whole-number radius.\nExam Trap: 44 m is a difference of lengths, not an area.",
@@ -38231,9 +38231,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A sector of a circle of radius 28 cm has arc length 44 cm. Find the perimeter of the sector.",
       "options": [
         "100 cm",
+        "88 cm",
         "72 cm",
-        "44 cm",
-        "88 cm"
+        "44 cm"
       ],
       "answer": 0,
       "explanation": "Key Concept: A sector's boundary is its arc plus the two radii that close the shape.\nStep-by-Step Solution: 44 + 28 + 28 = 100 cm.\nShortcut: After the arc, remember the two straight edges.\nExam Trap: 44 cm is the arc alone, which is only the curved part of the boundary.",
@@ -38246,12 +38246,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A cone has base radius 14 cm and vertical height 48 cm. Using pi = 22/7, find its curved surface area.",
       "options": [
-        "700 cm²",
         "2816 cm²",
+        "2200 cm²",
         "616 cm²",
-        "2200 cm²"
+        "700 cm²"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: The slant is the hypotenuse of the radius and the height, and the curved surface is pi r l.\nStep-by-Step Solution: l = sqrt(14^2 + 48^2) = 50, so the curved area is 22/7 x 14 x 50 = 2200 cm².\nShortcut: 7-24-25 and its double 14-48-50: the slant is a familiar triple.\nExam Trap: Feeding the vertical height in place of the slant understates the curved surface.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38262,12 +38262,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A solid sphere of radius 9 cm is melted and recast into a cone whose base radius is also 9 cm. Using pi = 22/7, find the height of the cone.",
       "options": [
-        "72 cm",
         "12 cm",
         "36 cm",
-        "18 cm"
+        "18 cm",
+        "72 cm"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: Volume is conserved, and both solids carry the same pi r squared, so only the four thirds and the one third need reconciling.\nStep-by-Step Solution: The sphere holds 21384/7 cm³, and a third of pi r squared h must equal it, so h = 4r = 36 cm.\nShortcut: A cone is a third of the cylinder on the same base, so an equal volume needs three times the height the sphere's equal cylinder would have.\nExam Trap: 12 cm is the height of a cylinder of the same volume, not of the cone.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38280,10 +38280,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "10 cm",
         "33 cm",
-        "21 cm",
-        "18 cm"
+        "18 cm",
+        "21 cm"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: The volume fixes the scale factor; the space diagonal is the root of the sum of the squared sides.\nStep-by-Step Solution: 36k^3 = 972, so k = 3 and the sides are (6, 9, 18); the diagonal is sqrt(6^2 + 9^2 + 18^2) = 21 cm.\nShortcut: The 2-3-6 triple is the shape; every scaled copy keeps the same proportions.\nExam Trap: 33 cm adds the three edges; the diagonal squares them first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38294,12 +38294,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "From a point 45 m from the foot of a tower on level ground, the angle of elevation of the top is 30 degrees. How much nearer to the tower must one walk, on the same level, for the elevation to become 60 degrees?",
       "options": [
-        "60 m",
-        "15 m",
         "30 m",
-        "45 m"
+        "15 m",
+        "45 m",
+        "60 m"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: At 30 degrees the distance is h sqrt 3; at 60 degrees it is h/sqrt 3, exactly a third of it.\nStep-by-Step Solution: h = 45/sqrt 3, so the 60-degree distance is 45/3 = 15 m and one walks 45 - 15 = 30 m.\nShortcut: The distances stand in the ratio 3 : 1, so two thirds of the way in turns 30 degrees into 60.\nExam Trap: 15 m is where one ends up, not how far one walks.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38310,12 +38310,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A ladder 25 m long reaches a window 24 m above the ground. Its foot is then pulled along the ground until the top reaches a lower window 7 m above the ground. How far does the foot move?",
       "options": [
-        "31 m",
+        "17 m",
         "24 m",
         "7 m",
-        "17 m"
+        "31 m"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Two right triangles sharing the ladder as hypotenuse: solve each for the foot, then subtract.\nStep-by-Step Solution: The feet are 7 m and 24 m from the wall, so the foot moves 17 m.\nShortcut: The ladder never changes length, so it is the hypotenuse both times.\nExam Trap: 17 m subtracts window heights; the question is about the ground.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38326,12 +38326,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two similar triangles have perimeters in the ratio 2 : 7, and their areas differ by 180 cm². What is the area of the smaller triangle?",
       "options": [
-        "16 cm²",
-        "196 cm²",
         "8 cm²",
-        "180 cm²"
+        "196 cm²",
+        "180 cm²",
+        "16 cm²"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Perimeters follow the length ratio, areas its square; the difference fixes the size of one part.\nStep-by-Step Solution: The areas are in the ratio 4 : 49, a gap of 45 parts worth 180, so one part is 4 and the smaller area is 4 x 4 = 16 cm².\nShortcut: Square the perimeter ratio before doing anything with the areas.\nExam Trap: 180 cm² is the gap between the two areas, not the smaller one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38342,10 +38342,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two sides of a triangle measure 11 cm and 14 cm. Its third side is 2x cm, where x is a whole number. What is the largest value x can take?",
       "options": [
-        "11",
-        "12",
         "13",
-        "25"
+        "12",
+        "25",
+        "11"
       ],
       "answer": 1,
       "explanation": "Key Concept: The third side is strictly less than the sum of the other two, and it is twice x, so the bound is halved.\nStep-by-Step Solution: 2x < 25, so x < 25/2 and the largest whole x is 12.\nShortcut: Halve the bound first, then round down - x is under half the sum, not under the sum.\nExam Trap: 25 is the bound on the third side, which is 2x, not on x.",
@@ -38358,12 +38358,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rhombus has perimeter 52 cm and one diagonal of length 10 cm. Find its area.",
       "options": [
-        "130 cm²",
         "120 cm²",
-        "60 cm²",
-        "240 cm²"
+        "240 cm²",
+        "130 cm²",
+        "60 cm²"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The perimeter gives the side, half the known diagonal with Pythagoras gives half the other, and the area is half the product of the diagonals.\nStep-by-Step Solution: Side 13 and half-diagonal 5 give the other half-diagonal sqrt(13^2 - 25) = 12, so the second diagonal is 24 and the area is (10 x 24)/2 = 120 cm².\nShortcut: A rhombus's diagonals bisect each other at right angles - that is where the right triangle comes from.\nExam Trap: Multiplying the diagonals without halving doubles the area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -38374,12 +38374,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A rectangle has perimeter 42 cm and one side 9 cm. Its four corners lie on a circle. How long is the chord of that circle which the 9 cm side subtends?",
       "options": [
-        "15 cm",
-        "22 cm",
+        "9 cm",
         "12 cm",
-        "9 cm"
+        "15 cm",
+        "22 cm"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: A rectangle's diagonals are diameters, so the rectangle's own sides are chords; the one asked for is the side given.\nStep-by-Step Solution: The other side is 21 - 9 = 12 cm and the diameter is sqrt(12^2 + 9^2) = 15 cm, but the chord wanted is the 9 cm side itself.\nShortcut: Half the perimeter gives the two sides; the diagonal is only needed to see it is the diameter.\nExam Trap: 15 cm is the diameter, which is a chord only if it passes through the centre - it does, but it is not the chord this side subtends.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80402,12 +80402,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If P : Q = 5 : 7 and Q : R = 7 : 4, what is P : R?",
       "options": [
-        "5 : 4",
         "7 : 4",
-        "35 : 28",
-        "5 : 7"
+        "5 : 7",
+        "5 : 4",
+        "35 : 28"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Chain the ratios through the shared middle term; Q already matches in both.\nStep-by-Step Solution: P : Q = 5 : 7 and Q : R = 7 : 4, so P : R = 5 : 4.\nShortcut: When the middle term already agrees, read the two outer terms off directly.\nExam Trap: Multiplying the ratios is right in general but double-counts Q when it already cancels.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80418,12 +80418,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If a and b are the roots of x^2 - 11x + 24 = 0, what is a^2 + b^2?",
       "options": [
-        "73",
         "48",
+        "121",
         "9",
-        "121"
+        "73"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: a^2 + b^2 = (a + b)^2 - 2ab, and Vieta supplies both.\nStep-by-Step Solution: a + b = 11 and ab = 24, so a^2 + b^2 = 121 - 48 = 73.\nShortcut: Sum and product only; the roots are 3 and 8 but they are not needed.\nExam Trap: Squaring the sum alone overcounts by 2ab.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80434,12 +80434,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Find the rank of the 3 x 3 matrix whose rows are all multiples of the first row (1, 2, 3).",
       "options": [
-        "2",
-        "0",
         "1",
-        "3"
+        "2",
+        "3",
+        "0"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: The rank is the number of linearly independent rows.\nStep-by-Step Solution: Every row is a scalar multiple of (1, 2, 3), so there is one independent row and the rank is 1.\nShortcut: Rows that are multiples carry no new information, however many of them there are.\nExam Trap: Rank 3 would need three independent rows, and none of the others adds anything.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80450,12 +80450,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Let A be the 2 x 2 matrix with a(1,2) = 3 and all other entries zero. What is the a(1,2) entry of (I + A)^14?",
       "options": [
-        "42",
-        "28",
         "14",
-        "4782969"
+        "4782969",
+        "42",
+        "28"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: A nilpotent matrix squares to zero, so the binomial expansion stops after the linear term.\nStep-by-Step Solution: (I + A)^14 = I + 14A, because every higher power of A vanishes. The entry is 14 x 3 = 42.\nShortcut: Check A^2 first: if it is zero, the expansion is just two terms.\nExam Trap: 4782969 assumes the power applies to the entry, which is not how matrix powers work.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80466,12 +80466,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An arithmetic progression starts at 4 and increases by 5. What is the sum of its first 12 terms?",
       "options": [
+        "378",
         "59",
         "48",
-        "60",
-        "378"
+        "60"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Sum is the count times the average of the first and last terms.\nStep-by-Step Solution: The last term is 59, so the sum is 12 x (4 + 59)/2 = 378.\nShortcut: Average the ends and multiply by the count.\nExam Trap: Multiplying the first term by the count gives 48, which ignores the growth.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80482,12 +80482,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many integers satisfy x^2 - 12x + 32 < 0?",
       "options": [
-        "4",
         "5",
-        "2",
-        "3"
+        "4",
+        "3",
+        "2"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: A monic quadratic is negative strictly between its roots.\nStep-by-Step Solution: The quadratic is (x - 6)^2 - 4 = (x - 8)(x - 4), so the inequality holds for 4 < x < 8. The integers are 5, 6 and 7: three of them.\nShortcut: Factor, then count strictly inside.\nExam Trap: Including the roots adds two, and they make the expression zero rather than negative.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80498,12 +80498,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is log base 2 of 8 plus log base 2 of 4?",
       "options": [
+        "32",
         "5",
         "12",
-        "6",
-        "32"
+        "6"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Same base, so the logarithms add by multiplying the arguments.\nStep-by-Step Solution: log base 2 of 8 is 3 and log base 2 of 4 is 2, so the sum is 5.\nShortcut: Read each logarithm off as an exponent, then add.\nExam Trap: Multiplying the arguments gives 32, which is the value the sum of logs describes, not the sum itself.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80514,12 +80514,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = 2x + 1 and g(x) = x^2, what is f(g(2))?",
       "options": [
-        "5",
-        "9",
+        "4",
         "25",
-        "4"
+        "5",
+        "9"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Key Concept: Composition is right to left: g acts first.\nStep-by-Step Solution: g(2) = 4, then f(4) = 9.\nShortcut: Inner function first.\nExam Trap: 25 is g(f(2)), which is the other order.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80530,12 +80530,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "For what value of c does x^2 - 6x + c = 0 have exactly one real root?",
       "options": [
-        "3",
-        "36",
+        "9",
         "6",
-        "9"
+        "3",
+        "36"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: Exactly one real root means the discriminant is zero.\nStep-by-Step Solution: 36 - 4c = 0, so c = 9.\nShortcut: Halve the middle coefficient and square it.\nExam Trap: 3 is half the coefficient, which is the root itself once c = 9, not the value of c.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80546,12 +80546,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In how many ways can 5 people be seated in 5 numbered chairs?",
       "options": [
-        "24",
-        "10",
         "120",
-        "25"
+        "25",
+        "10",
+        "24"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Key Concept: Distinct people in distinct chairs is a permutation: n! for n people.\nStep-by-Step Solution: 5! = 120.\nShortcut: Multiply down from 5: 5 x 4 x 3 x 2 x 1.\nExam Trap: 5 squared treats each chair as an independent choice, which double-counts.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80562,12 +80562,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A committee of 3 is chosen from 7 people. In how many ways can it be chosen?",
       "options": [
-        "21",
         "35",
-        "6",
-        "210"
+        "210",
+        "21",
+        "6"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: A committee has no internal order, so this is a combination.\nStep-by-Step Solution: 7 choose 3 = 7 x 6 x 5 / 6 = 35.\nShortcut: Divide by 3! to remove the orderings the committee does not have.\nExam Trap: 7 x 6 x 5 counts every committee six times, once per ordering.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80578,12 +80578,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two cards are drawn one after another from a standard 52-card deck without replacement. What is the probability that both are aces?",
       "options": [
+        "4/52 x 4/51",
         "4/52 x 3/51",
         "4/52 x 1/51",
-        "4/52 x 4/51",
         "4/52 x 4/52"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The second draw happens with one ace and one card already gone.\nStep-by-Step Solution: The first card is an ace with probability 4/52, and the second with 3/51.\nShortcut: Both the numerator and the denominator shrink.\nExam Trap: Replacing the first card would keep 4/52 for the second, and that is a different question.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80594,12 +80594,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In a class of 40 students, 25 study mathematics, 20 study physics and 8 study both. How many study neither?",
       "options": [
-        "2",
-        "5",
         "37",
-        "3"
+        "3",
+        "5",
+        "2"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Inclusion-exclusion counts the overlap twice, so subtract it once.\nStep-by-Step Solution: The union is 25 + 20 - 8 = 37, so 3 study neither.\nShortcut: Add the two sets, subtract the overlap, then subtract from the total.\nExam Trap: 37 is the number who study at least one, which is the complement of what is asked.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80611,11 +80611,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "How many distinct arrangements are there of the letters in the word LEVEL?",
       "options": [
         "60",
-        "30",
         "120",
+        "30",
         "6"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Dividing by the factorial of each repeat count removes the arrangements that look identical.\nStep-by-Step Solution: 5 letters with L twice and E twice, so 5!/(2! x 2!) = 30.\nShortcut: Count the letters, then divide by each repeated letter's factorial.\nExam Trap: 5! treats the two Ls and the two Es as distinct, counting each arrangement four times.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80626,12 +80626,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "In the expansion of (x + 2)^4, what is the coefficient of x^3?",
       "options": [
-        "6",
-        "4",
         "16",
-        "8"
+        "4",
+        "8",
+        "6"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: The coefficient of x^3 comes from choosing the constant once from four brackets.\nStep-by-Step Solution: The term is C(4,1) x x^3 x 2 = 8x^3, so the coefficient is 8.\nShortcut: The binomial coefficient is the count of brackets and the power is the constant's exponent.\nExam Trap: 16 is the constant term, which comes from choosing 2 in all four brackets.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80642,12 +80642,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two fair dice are rolled. What is the probability that the total is 7?",
       "options": [
-        "1/12",
+        "6/12",
         "7/36",
-        "6/36",
-        "6/12"
+        "1/12",
+        "6/36"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Independent rolls: count the favourable pairs out of all 36.\nStep-by-Step Solution: The pairs summing to 7 are (1,6), (2,5), (3,4) and their reversals: 6 of them, so 6/36.\nShortcut: There are more pairs than the number itself because order matters.\nExam Trap: 1/12 would be the answer for a single die yielding one specific value.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80659,8 +80659,8 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If A is 2 x 3 and B is 3 x 4, what is the order of the matrix AB?",
       "options": [
         "3 x 4",
-        "2 x 3",
         "3 x 3",
+        "2 x 3",
         "2 x 4"
       ],
       "answer": 3,
@@ -80675,11 +80675,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "How many three-digit numbers have all digits odd and no digit repeated?",
       "options": [
         "125",
+        "60",
         "20",
-        "504",
-        "60"
+        "504"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Five odd digits, and each place needs one that has not been used.\nStep-by-Step Solution: 5 choices for the hundreds, 4 for the tens and 3 for the units: 60.\nShortcut: Multiply down from five; the restriction removes one choice per step.\nExam Trap: With repetition allowed the answer would be 125.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80690,12 +80690,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A bag has 3 red and 5 blue balls. Two are drawn without replacement. What is the probability that at least one is red?",
       "options": [
-        "1 - (5/8 x 4/7)",
-        "5/8 x 4/7",
         "3/8 + 3/8",
-        "3/8 x 2/7"
+        "3/8 x 2/7",
+        "1 - (5/8 x 4/7)",
+        "5/8 x 4/7"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: 'At least one' is usually fastest as one minus 'none'.\nStep-by-Step Solution: The chance of no red is 5/8 x 4/7 = 20/56, so the answer is 1 - 20/56 = 36/56.\nShortcut: Complement first whenever the question says at least one.\nExam Trap: 3/8 x 2/7 is the chance that both are red, which is a different event.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80706,12 +80706,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If 4x + 9y = 62 and 3x + 7y = 48, what is x + y?",
       "options": [
-        "8",
         "2",
+        "8",
         "6",
         "14"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Solve the pair once, then add the values; the determinant here is 1, so both come out whole.\nStep-by-Step Solution: Elimination gives x = 2 and y = 6, so x + y = 8.\nShortcut: Add the equations first: 7x + 16y = 110 is no help, so a determinant of 1 is the cue to just solve.\nExam Trap: Reporting x alone (2) or y alone (6) answers a question that was not asked.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80723,11 +80723,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A stationer sells pens at 15 each and notebooks at 40 each. A customer buys 20 items and pays 550 in all. How many notebooks did the customer buy?",
       "options": [
         "8",
+        "12",
         "10",
-        "6",
-        "12"
+        "6"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Two unknowns and two facts: a count equation and a value equation.\nStep-by-Step Solution: With n notebooks and 20 - n pens, 40n + 15(20 - n) = 550, so 25n = 250 and n = 10.\nShortcut: Check the extremes first: all pens would be 300 and all notebooks 800, so the answer sits between.\nExam Trap: Answering the number of pens (10 too) hides the fact that this paper needs the notebooks.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80738,12 +80738,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The numbers x and y satisfy 5x - 2y = 56 and 2x + 5y = 5. What is xy?",
       "options": [
-        "-30",
+        "-20",
         "30",
         "-3",
-        "-20"
+        "-30"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: One determinant of 29 makes the pair awkward, so eliminate rather than guess at whole numbers.\nStep-by-Step Solution: Eliminating gives x = 10 and y = -3, so xy = -30.\nShortcut: Multiply the first by 5 and the second by 2 to kill y: 25x - 10y = 280 and 4x + 10y = 10.\nExam Trap: A negative product is easy to lose; check the sign of y before multiplying.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80764,12 +80764,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If a and b are the roots of x^2 - 11x + 24 = 0, what is (a - b)^2?",
       "options": [
-        "25",
         "121",
+        "25",
         "96",
         "73"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: (a - b)^2 = (a + b)^2 - 4ab, so Vieta's sum and product are enough.\nStep-by-Step Solution: a + b = 11 and ab = 24, so (a - b)^2 = 121 - 96 = 25.\nShortcut: The square of the difference is always the square of the sum less four products.\nExam Trap: 121 - 48 = 73 subtracts only twice the product, which is the (a - b)^2 written with the wrong coefficient on ab.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80780,12 +80780,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If a + b = 9 and ab = 20, what is 1/a^2 + 1/b^2?",
       "options": [
-        "2.05",
+        "0.1025",
         "0.45",
-        "0.2025",
-        "0.1025"
+        "2.05",
+        "0.2025"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Key Concept: 1/a^2 + 1/b^2 = (a^2 + b^2)/(ab)^2, so both the squared sum and the square of the product are needed.\nStep-by-Step Solution: a^2 + b^2 = 81 - 40 = 41 and (ab)^2 = 400, so the sum of reciprocal squares is 41/400.\nShortcut: Build the numerator from the sum and the denominator from the product.\nExam Trap: 9/20 is 1/a + 1/b, the first power rather than the square.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80834,8 +80834,8 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "2 < x < 5",
         "x < 2 or x > 5",
-        "x > 5",
-        "2 <= x <= 5"
+        "2 <= x <= 5",
+        "x > 5"
       ],
       "answer": 0,
       "explanation": "Key Concept: A monic quadratic is negative strictly between its two roots.\nStep-by-Step Solution: The roots are 2 and 5, and the parabola opens upward, so it dips below zero between them.\nShortcut: Roots first, then the sign: up-opening means negative in the middle.\nExam Trap: The equalities belong only when the inequality is non-strict, so the <= form is wrong.",
@@ -80858,12 +80858,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "How many negative integers satisfy x^2 < 40?",
       "options": [
-        "12",
-        "6",
+        "5",
         "7",
-        "5"
+        "6",
+        "12"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: A square bound gives a symmetric interval, and the question asks for one side of it only.\nStep-by-Step Solution: x^2 < 40 holds for -6 <= x <= 6, so the negative values are -6 to -1: six of them.\nShortcut: Solve the symmetric interval, then keep only the sign that was asked for.\nExam Trap: Including zero gives seven, but zero is not negative.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80875,11 +80875,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "How many positive integers satisfy 2x + 5 < 21?",
       "options": [
         "8",
+        "7",
         "10",
-        "6",
-        "7"
+        "6"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Strict inequality excludes the boundary value.\nStep-by-Step Solution: 2x < 16, so x < 8 and the positive integers are 1 to 7: seven of them.\nShortcut: Solve for the boundary and then drop it because the inequality is strict.\nExam Trap: Including x = 8 gives eight, but 21 is not less than 21.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80891,11 +80891,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the value of log_2(64) + log_2(16)?",
       "options": [
         "6",
+        "1024",
         "8",
-        "10",
-        "1024"
+        "10"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Same base, so the arguments multiply and the exponents add.\nStep-by-Step Solution: log_2(64) = 6 and log_2(16) = 4, so the sum is 10.\nShortcut: Read each logarithm off as an exponent of two.\nExam Trap: 1024 is 64 x 16, the value the sum describes rather than the sum itself.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80906,12 +80906,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the value of log_3(243) - log_3(9)?",
       "options": [
-        "2",
-        "5",
         "27",
-        "3"
+        "3",
+        "5",
+        "2"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Subtracting logarithms of the same base divides the arguments.\nStep-by-Step Solution: log_3(243) = 5 and log_3(9) = 2, so the difference is 3.\nShortcut: The answer is the logarithm of 243/9 = 27 to base 3.\nExam Trap: 27 is the quotient of the arguments, not its logarithm.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -80943,9 +80943,9 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "If log_4(y) = 2 and log_4(z) = 3, what is log_4(y z)?",
       "options": [
         "5",
-        "7",
+        "6",
         "4",
-        "6"
+        "7"
       ],
       "answer": 0,
       "explanation": "Key Concept: A product inside one logarithm is the sum of the logarithms.\nStep-by-Step Solution: 2 + 3 = 5, so log_4(y z) = 5.\nShortcut: Add the exponents; the base never enters the calculation.\nExam Trap: Multiplying 2 and 3 gives 6, but products of arguments add their logarithms.",
@@ -80975,11 +80975,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the sum of the first 15 terms of the arithmetic progression 4, 9, 14, ...?",
       "options": [
         "570",
-        "555",
         "585",
-        "390"
+        "390",
+        "555"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Key Concept: The sum is the count times the average of the first and last terms.\nStep-by-Step Solution: The 15th term is 4 + 14 x 5 = 74, so the sum is 15 x (4 + 74)/2 = 585.\nShortcut: Average the ends, then multiply by how many terms there are.\nExam Trap: Using the 15th term as 79 (one step too far) gives 570.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -81010,12 +81010,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The 5th term of an arithmetic progression is 23 and its 8th term is 38. What is its first term?",
       "options": [
-        "15",
         "5",
         "8",
-        "3"
+        "3",
+        "15"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: Three steps separate the two given terms, which fixes the common difference.\nStep-by-Step Solution: 38 - 23 = 15 over three steps gives d = 5, so the first term is 23 - 4 x 5 = 3.\nShortcut: Divide the difference by the number of gaps, not by the number of terms.\nExam Trap: Using four steps gives d = 3.75 and a first term that is not in the options.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -81026,12 +81026,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The 4th term of a geometric progression is 24 and its 3rd term is 12. What is its first term?",
       "options": [
-        "12",
         "3",
         "6",
+        "12",
         "2"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Key Concept: The ratio is the quotient of consecutive terms.\nStep-by-Step Solution: r = 24/12 = 2, so the first term is 12 / 2^2 = 3.\nShortcut: Step back two places from the third term, dividing by the ratio twice.\nExam Trap: Dividing by the ratio once gives 6, the second term rather than the first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -81042,12 +81042,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = 3x - 2 and g(x) = x^2 + 1, what is f(g(2))?",
       "options": [
-        "9",
         "25",
+        "13",
         "11",
-        "13"
+        "9"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Key Concept: Composition works from the inside out: g(2) is the input to f.\nStep-by-Step Solution: g(2) = 5, then f(5) = 13.\nShortcut: Inner function first, always.\nExam Trap: 25 is g(f(2)), which is the composition in the other order.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -81068,12 +81068,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "If f(x) = 4x - 5, what is f inverse of 11?",
       "options": [
-        "39",
         "3",
-        "11",
-        "4"
+        "39",
+        "4",
+        "11"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Key Concept: The inverse undoes the function, so solve f(x) = 11 rather than applying f again.\nStep-by-Step Solution: 4x - 5 = 11 gives 4x = 16 and x = 4.\nShortcut: Add back what was subtracted, then divide - in that order.\nExam Trap: 39 comes from applying f to 11 instead of inverting it.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -81095,11 +81095,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the least value taken by f(x) = x^2 - 6x + 4?",
       "options": [
         "-9",
+        "4",
         "0",
-        "-5",
-        "4"
+        "-5"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Key Concept: Complete the square: the least value of a positive quadratic is the constant left over.\nStep-by-Step Solution: x^2 - 6x + 4 = (x - 3)^2 - 5, so the least value is -5, at x = 3.\nShortcut: Half the linear coefficient, square it, subtract it from the constant.\nExam Trap: 4 is f(0), the value at the origin, which is not the minimum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -81110,12 +81110,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the range of f(x) = x^2 + 4x + 9?",
       "options": [
-        "y >= 13",
-        "y >= 5",
+        "y >= 0",
         "y >= 9",
-        "y >= 0"
+        "y >= 5",
+        "y >= 13"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Key Concept: Complete the square; the vertex fixes the lowest value of a positive quadratic.\nStep-by-Step Solution: x^2 + 4x + 9 = (x + 2)^2 + 5, so the smallest value is 5 and the range is y >= 5.\nShortcut: Halve the linear coefficient, square it, and subtract it from the constant.\nExam Trap: 9 is f(0), the value at the origin, not the minimum of the function.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"

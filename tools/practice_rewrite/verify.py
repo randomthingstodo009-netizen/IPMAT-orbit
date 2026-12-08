@@ -146,6 +146,26 @@ def check_solver(name: str, items: list[dict]) -> None:
                     fail(qid, f"distractor {opt!r} also equals the true answer {truth!r}")
 
 
+def check_key_balance(name: str, items: list[dict]) -> None:
+    """No option slot may carry too many of a set's keys.
+
+    The audit only looks at whole papers, so a twenty-five question practice set
+    with fourteen keys in one slot passes everything. That is not a cosmetic
+    fault: a candidate who never learned the subject can beat the set by always
+    picking the same letter. A quarter each is the target; 40% is the ceiling,
+    which leaves room for the randomness without leaving room for a pattern.
+    """
+    mcq = [it for it in items if it["qtype"] == "mcq"]
+    if len(mcq) < 10:
+        return
+    counts = [0, 0, 0, 0]
+    for it in mcq:
+        counts[it["answer"]] += 1
+    top = max(counts)
+    if top > 0.40 * len(mcq):
+        fail(name, f"{top}/{len(mcq)} keys sit in one option slot: {counts}")
+
+
 def shape(prompt: str) -> str:
     """A stem signature: digits collapsed, so 'x^2 - 7x' and 'x^2 - 9x' match."""
     return re.sub(r"\d+", "#", prompt)
@@ -269,6 +289,7 @@ def main(argv: list[str]) -> int:
             check_structure(label, items, want_items, want_sa)
             check_solver(label, items)
             check_shapes(label, items, seen)
+            check_key_balance(label, items)
             if name in topic_shapes:
                 check_topic_overlap(label, items, topic_shapes[name])
             filler = getattr(builder, "filler", None)
