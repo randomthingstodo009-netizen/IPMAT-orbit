@@ -32,7 +32,8 @@ SERIES_LEADS = [
     "select the term that completes it.",
     "Each term in the series below is formed by the same rule. Apply that "
     "rule and find the next term.",
-    "What term comes next in the series given below?",
+    "What term comes next in the number series given below? Each term is "
+    "formed from the one before it by the same rule.",
     "The series below follows a single consistent pattern. Identify it and "
     "choose the following term.",
 ]

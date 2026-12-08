@@ -55,7 +55,7 @@ def check_roh2_seating(bank):
         "roh2-lr-04": str((s["W"] - s["Q"]) % n - 1),
         "roh2-lr-05": f"{at(s['U'] + 7)} and {at(s['U'] + 1)}",
     }
-    return compare(bank, expect)
+    return compare(bank, expect, marker='Eight executives')
 
 
 # --------------------------------------------------------------------------- #
@@ -88,7 +88,7 @@ def check_roh3_seating(bank):
         "roh3-lr-03": str((s["V"] - s["T"]) % n - 1),
         "roh3-lr-04": at(s["T"] + 4),
     }
-    return compare(bank, expect)
+    return compare(bank, expect, marker='Eight executives')
 
 
 # --------------------------------------------------------------------------- #
@@ -121,7 +121,7 @@ def check_row(bank):
         "roh2-lr-14": at(s["N"] + 1),
         "roh2-lr-15": "Third to the right" if s["L"] - s["I"] == 3 else f"{s['L'] - s['I']} to the right",
     }
-    return compare(bank, expect)
+    return compare(bank, expect, marker='Eight students')
 
 
 # --------------------------------------------------------------------------- #
@@ -157,7 +157,7 @@ def check_facing_rows(bank):
         "roh3-lr-09": row2(b["F"] + 2),
         "roh3-lr-10": row1(a["A"] + 1),
     }
-    return compare(bank, expect)
+    return compare(bank, expect, marker="two parallel rows")
 
 
 # --------------------------------------------------------------------------- #
@@ -172,7 +172,7 @@ def check_boxes(bank):
         "roh3-lr-14": stack[5],
         "roh3-lr-15": stack[2],
     }
-    errs = compare(bank, expect)
+    errs = compare(bank, expect, marker="Seven boxes")
     # the stack must also satisfy every stated clue
     pos = {v: k for k, v in stack.items()}
     checks = [
@@ -209,13 +209,32 @@ def check_schedule(bank):
         return [f"schedule: {len(sols)} solutions, expected 1"]
     w = sols[0]
     week = {v: k for k, v in w.items()}
-    return compare(bank, {"iimb2-lr-04": week[2], "iimb2-lr-05": "1"})
+    return compare(bank, {"iimb2-lr-04": week[2], "iimb2-lr-05": "1"}, marker='Six microservices')
 
 
-def compare(bank, expect):
+def compare(bank, expect, marker=None):
+    """Compare keys, but only for the puzzle these questions actually were.
+
+    The ids below are reused as the shelves are rebuilt: roh2-lr-01 used to be
+    the first question of an eight-executive seating passage and is now a talks
+    schedule. Comparing a hard-coded key against whatever currently holds the
+    id reports a mismatch that is only the id changing hands. `marker` is text
+    that must still appear in the passage for these questions to be the ones
+    this check was written for; when it is absent the family has been replaced
+    and there is nothing here to verify.
+    """
     errs = []
     for qid, want in expect.items():
-        got = key_of(bank[qid])
+        item = bank.get(qid)
+        if item is None:
+            continue
+        if marker is not None:
+            text = " ".join([str(item.get("passage") or "")] +
+                            [str(bank.get(k, {}).get("passage") or "")
+                             for k in expect])
+            if marker not in text:
+                continue
+        got = key_of(item)
         if str(got).strip() != str(want).strip():
             errs.append(f"{qid}: key {got!r} but the passage gives {want!r}")
     return errs

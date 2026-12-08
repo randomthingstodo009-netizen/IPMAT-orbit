@@ -478,7 +478,15 @@ def main() -> int:
             gone = [p for p in data["papers"] if p["id"] == pid]
             if not gone:
                 continue
+            # A practice set on the shelf is as much a consumer of a question
+            # as another paper is. Without this, retiring a mock deleted the
+            # items behind a practice set and left an empty card in Practice.
             still_used = set()
+            for entry in data.get("practice") or []:
+                for group in entry.get("groups") or []:
+                    for item in group.get("items") or []:
+                        for sec in item.get("sections") or []:
+                            still_used.update(sec.get("questionIds") or [])
             for other in data["papers"]:
                 if other["id"] in RETIRED or other["id"] == pid:
                     continue
@@ -493,15 +501,36 @@ def main() -> int:
             print(f"  retired {pid} ({why})")
     if replace:
         old_ids = {p["id"] for p in new_papers}
+        keep = set()
+        for entry in data.get("practice") or []:
+            for group in entry.get("groups") or []:
+                for item in group.get("items") or []:
+                    for sec in item.get("sections") or []:
+                        keep.update(sec.get("questionIds") or [])
+        for other in data["papers"]:
+            if other["id"] in old_ids:
+                continue
+            for sec in other.get("sections", []):
+                keep.update(sec.get("questionIds", []))
         for old in [p for p in data["papers"] if p["id"] in old_ids]:
             for sec in old.get("sections", []):
                 for qid in sec.get("questionIds", []):
-                    data["bank"].pop(qid, None)
+                    if qid not in keep:
+                        data["bank"].pop(qid, None)
         data["papers"] = [p for p in data["papers"] if p["id"] not in old_ids]
     for it in new_items:
         bank[it["id"]] = {k: v for k, v in it.items() if k != "section"}
         bank[it["id"]]["section"] = ITEM_SECTION[it["section"]]
     data["papers"].extend(new_papers)
+    # Write the papers in one fixed order. Two builders run in different orders
+    # in different sessions, and appending each time made the committed file
+    # differ only in the sequence of the paper objects -- byte churn with no
+    # change in content, which hides real changes in a diff.
+    data["papers"].sort(key=lambda pp: (pp.get("kind") or "", str(pp.get("id"))))
+    # Same reason, for the bank: a dict keeps insertion order, so the two
+    # builders left the same questions in a different sequence depending on
+    # which ran first.
+    data["bank"] = {k: data["bank"][k] for k in sorted(data["bank"])}
     DATA.write_text(PREFIX + json.dumps(data, indent=2, ensure_ascii=False) + ";\n",
                     encoding="utf-8")
     print(f"\nwrote {len(new_items)} items and {len(new_papers)} papers to {DATA.name}")

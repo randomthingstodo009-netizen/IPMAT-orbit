@@ -40,6 +40,7 @@ sys.path.insert(0, str(ROOT))
 from tools.rohtak_mocks import worditems as W
 from tools.rohtak_mocks import lritems as L
 from tools.rohtak_standard import area_for, REFERENCE
+from tools import bank_standard as BANK
 
 PAPERS = {
     1: {"id": "rohtak-04", "title": "IPMAT Rohtak Pattern - Exam Mock 01", "n": 1},
@@ -67,6 +68,17 @@ LR_MIX = {"Arrangement": 10, "Critical Reasoning": 7, "Series": 5, "Analogy": 4,
           "Mathematical Operation": 0}
 VARC_MIX = {"Reading Comprehension": 6, "Vocabulary": 12, "Para Jumbles": 6,
             "Grammar": 6, "Idioms": 4, "Other Verbal": 6}
+
+
+def practice_ids(data):
+    """Every question id any practice set on the shelf references."""
+    out = set()
+    for entry in data.get("practice") or []:
+        for group in entry.get("groups") or []:
+            for item in group.get("items") or []:
+                for sec in item.get("sections") or []:
+                    out.update(sec.get("questionIds") or [])
+    return out
 
 
 def load():
@@ -199,6 +211,20 @@ def cr_notes(item):
 
 def bank_pool(data, taken_ids, taken_prompts, retire_ids=frozenset()):
     """Free bank MCQs, bucketed by the area the gate audits with."""
+    # A question below its own subject's floor fails tools/bank_standard.py,
+    # which the build asserts on, so it must never be selected in the first
+    # place. Supply is ample -- 1026 arithmetic items clear their floor against
+    # 452 needed -- so this costs nothing.
+    _base = BANK.baselines(data)
+
+    def _meets_floor(item):
+        subject = BANK.subject_for(item)
+        if subject is not None and subject not in _base:
+            subject = BANK.FALLBACK_SUBJECT.get(subject)
+        if subject is None or subject not in _base:
+            return True
+        return BANK.load_of(item) >= _base[subject]["floor"]
+
     pools = {}
     seen_prompts = set()
     for qid, raw_item in data["bank"].items():
@@ -232,6 +258,8 @@ def bank_pool(data, taken_ids, taken_prompts, retire_ids=frozenset()):
         # reader; the paper's options are never that close.
         if len({re.sub(r"[^a-z0-9]", "", str(o).lower())
                 for o in item["options"]}) != 4:
+            continue
+        if not _meets_floor(item):
             continue
         # The bank files items under several section vocabularies (QA, qa-mcq,
         # qa, LR, lr, DILR). Anything not verbal is a candidate for QA or LR,
@@ -960,7 +988,10 @@ def main() -> int:
             gone = [p for p in data["papers"] if p["id"] == pid]
             if not gone:
                 continue
-            still = set()
+            # A practice set on the shelf is as much a consumer of a question
+            # as another paper is; retiring a mock deleted the ten arrangement
+            # items behind "Arrangements & Ranking".
+            still = practice_ids(data)
             for other in data["papers"]:
                 if other["id"] in RETIRED or other["id"] == pid:
                     continue
@@ -976,7 +1007,11 @@ def main() -> int:
         # Removing a paper's items must not remove an item another paper
         # still schedules. The grammar pool is shared, and an earlier version
         # of this loop deleted ind19-va-79 out from under indore-py-2019.
-        still_scheduled = set()
+        # Anything another paper schedules, and every question a practice set
+        # references. Retiring a mock used to delete the ten arrangement items
+        # behind the "Arrangements & Ranking" practice set, which left the set
+        # empty on the shelf.
+        still_scheduled = practice_ids(data)
         for other in data["papers"]:
             if other["id"] in replace_ids or other["id"] in RETIRED:
                 continue
@@ -994,6 +1029,15 @@ def main() -> int:
         rec["section"] = ITEM_SECTION[it["section"]]
         data["bank"][it["id"]] = rec
     data["papers"].extend(new_papers)
+    # Write the papers in one fixed order. Two builders run in different orders
+    # in different sessions, and appending each time made the committed file
+    # differ only in the sequence of the paper objects -- byte churn with no
+    # change in content, which hides real changes in a diff.
+    data["papers"].sort(key=lambda pp: (pp.get("kind") or "", str(pp.get("id"))))
+    # Same reason, for the bank: a dict keeps insertion order, so the two
+    # builders left the same questions in a different sequence depending on
+    # which ran first.
+    data["bank"] = {k: data["bank"][k] for k in sorted(data["bank"])}
 
     DATA.write_text(PREFIX + json.dumps(data, indent=2, ensure_ascii=False) + ";\n",
                     encoding="utf-8")
