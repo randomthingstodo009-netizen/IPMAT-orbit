@@ -31,8 +31,9 @@ def build(paper: int):
     # ---- 1. elevation, 45 degrees ----------------------------------------- #
     d1 = [30, 45][o]
     b.mcq(
-        f"From a point {d1} m from the foot of a tower on level ground, the angle of elevation of the top is "
-        f"45 degrees. Find the height of the tower.",
+        f"A surveyor sets the level {d1} m from the foot of a radio mast and reads the angle of elevation "
+        f"of its top as 45 degrees. The steel order is placed by height, so that height is needed before "
+        f"the sections can be cut. Find the height of the mast.",
         d1,
         pick(d1, 2 * d1, Fraction(d1, 2), d1 * SQ3),
         "At 45 degrees the opposite and adjacent sides are equal.",
@@ -45,8 +46,9 @@ def build(paper: int):
     # ---- 2. elevation, 30 degrees ----------------------------------------- #
     d2 = [30, 45][o]
     b.mcq(
-        f"From a point {d2} m from the foot of a tower on level ground, the angle of elevation of the top is "
-        f"30 degrees. The height is k times the square root of 3. Find k.",
+        f"A site engineer stands {d2} m from a chimney on level ground and measures the angle of elevation "
+        f"of its top as 30 degrees. The drawing office quotes every height as k times the square root of 3, "
+        f"so the survey has to be reduced to that form. Find k.",
         Fraction(d2, 3),
         pick(Fraction(d2, 3), d2, Fraction(d2, 2), 3 * d2),
         "tan 30 is one over the square root of three, so the height is the distance over that root.",
@@ -58,8 +60,9 @@ def build(paper: int):
     # ---- 3. elevation, 60 degrees ----------------------------------------- #
     d3 = [10, 20][o]
     b.mcq(
-        f"From a point on level ground, the angle of elevation to the top of a tower is 60 degrees. The point "
-        f"is {d3} m from the foot of the tower. Find the height of the tower.",
+        f"A crane operator at ground level sights the top of a cooling tower at 60 degrees from a point "
+        f"{d3} m out from its base, and the lift plan cannot be cleared until the tower's height is known. "
+        f"Find the height of the tower.",
         d3 * SQ3,
         pick(d3 * SQ3, d3, Fraction(d3, 3) * SQ3, 2 * d3),
         "tan 60 is the square root of three, so the height is the distance times that root.",
@@ -73,8 +76,9 @@ def build(paper: int):
     foot, top = [(5, 12), (8, 15)][o]
     lad = (foot * foot + top * top) ** 0.5
     b.mcq(
-        f"A ladder {int(lad)} m long reaches a point {top} m high on a wall. Find the distance of its foot "
-        f"from the wall.",
+        f"A fire crew's ladder is {int(lad)} m long and has to reach a window sill {top} m above the "
+        f"ground. The appliance has to be parked at the right distance, so the ground crew needs the "
+        f"foot's distance from the wall before it is positioned. Find that distance.",
         foot,
         pick(foot, int(lad) + top, top, int(lad) - top),
         "The ladder, the wall and the ground form a right triangle with the ladder as hypotenuse.",
@@ -88,8 +92,9 @@ def build(paper: int):
     foot5, top5 = [(6, 8), (9, 12)][o]
     lad5 = (foot5 * foot5 + top5 * top5) ** 0.5
     b.mcq(
-        f"A ladder {int(lad5)} m long leans against a wall with its foot {foot5} m from the wall. How high up "
-        f"the wall does it reach?",
+        f"A painter's ladder is {int(lad5)} m long and stands with its foot {foot5} m out from a wall. "
+        f"The painter must know the highest point the top will reach before carrying the paint up. How "
+        f"high up the wall does the ladder reach?",
         top5,
         pick(top5, int(lad5) + foot5, foot5, int(lad5) - foot5),
         "Use Pythagoras with the ladder as the hypotenuse.",
@@ -102,8 +107,9 @@ def build(paper: int):
     # ---- 6. shadow -------------------------------------------------------- #
     sh6 = [12, 20][o]
     b.mcq(
-        f"A vertical tower casts a shadow {sh6} m long when the sun's elevation is 45 degrees. Find the height "
-        f"of the tower.",
+        f"A flagpole's shadow measures {sh6} m at the hour when the sun stands 45 degrees above the "
+        f"horizon. The pole is being ordered to replace a rotten one, so its height has to be taken from "
+        f"the shadow. Find the height of the pole.",
         sh6,
         pick(sh6, 2 * sh6, Fraction(sh6, 2), sh6 * SQ3),
         "The shadow and the tower are the two legs of a right triangle with a 45-degree elevation.",
@@ -116,8 +122,9 @@ def build(paper: int):
     # ---- 7. shadow at 30 degrees ------------------------------------------- #
     sh7 = [12, 24][o]
     b.mcq(
-        f"A pole casts a shadow {sh7} m long when the sun's elevation is 30 degrees. The height of the pole is "
-        f"k times the square root of 3. Find k.",
+        f"A boundary post throws a shadow {sh7} m long while the sun is 30 degrees high, and the "
+        f"landscape note records heights as k times the square root of 3. The draughtsman needs that "
+        f"multiplier to finish the sheet. Find k.",
         Fraction(sh7, 3),
         pick(Fraction(sh7, 3), Fraction(sh7, 2), sh7, 3 * sh7),
         "The height is the shadow times tan 30, which is one over the square root of three.",
@@ -135,8 +142,9 @@ def build(paper: int):
     # Independent check against the tangents, so the algebra above cannot drift.
     assert abs(k8 * (1 + SQ3) - gap8 / (SQ3 - 1)) < 1e-9, "two-observer height"
     b.mcq(
-        f"Two points on the same level line from a tower are {gap8} m apart. The nearer point sees the top at "
-        f"45 degrees and the further at 30 degrees. The height of the tower is k(1 + sqrt 3). Find k.",
+        f"Two survey stations stand on the same level line running out from a tower, {gap8} m apart, with "
+        f"the nearer one seeing the top at 45 degrees and the further at 30. The field book records the "
+        f"height in the form k(1 + sqrt 3), so the office needs that multiplier. Find k.",
         k8,
         pick(k8, gap8, Fraction(gap8, 3), 2 * gap8),
         "Each distance is the height divided by that angle's tangent, and the two differ by the gap.",
@@ -149,8 +157,9 @@ def build(paper: int):
     # ---- 9. observer moves closer ------------------------------------------ #
     mv = [20, 40][o]
     b.mcq(
-        f"An observer sees the top of a tower at 30 degrees. After moving {mv} m toward it, the angle is 45 "
-        f"degrees. Find the height of the tower.",
+        f"An inspector notes the top of a tower at 30 degrees, walks {mv} m straight toward it, and now "
+        f"reads 45 degrees on the same instrument. The report has to give the tower's height from those two "
+        f"readings alone. Find the height of the tower.",
         (mv * (SQ3 + 1)) / 2,
         pick((mv * (SQ3 + 1)) / 2, mv * SQ3, Fraction(mv, 2), mv),
         "Both positions give an equation in the height; subtract to eliminate the unknown distance.",
@@ -169,9 +178,9 @@ def build(paper: int):
     lh = [58, 78][o]
     eye = lh + 2
     b.mcq(
-        f"A lighthouse keeper 2 m tall stands at the top of a lighthouse {lh} m above the water and sights a "
-        f"boat at an angle of depression of 30 degrees. The horizontal distance to the boat is k times the "
-        f"square root of 3. Find k.",
+        f"A lighthouse keeper 2 m tall stands on the gallery of a lighthouse whose lamp is {lh} m above "
+        f"the water, and sights a boat at an angle of depression of 30 degrees. The chart is drawn in "
+        f"multiples of the square root of 3, so the range to the boat must be reduced to that form. Find k.",
         eye,
         pick(eye, lh, lh - 2, 2),
         "The angle of depression from the eye equals the angle of elevation from the boat, and the opposite "
@@ -204,7 +213,8 @@ def build(paper: int):
     ][o]
     for name, ans, wrongs, concept, steps in exact:
         b.mcq(
-            f"What is the exact value of {name} degrees?",
+            f"A fitter setting out a jig needs the exact value of {name} degrees, with no calculator on the "
+            f"bench and no rounding allowed in the drawing note. What is that exact value?",
             ans,
             wrongs,
             concept,
@@ -216,7 +226,9 @@ def build(paper: int):
     # ---- 14. tangent from a sine or cosine -------------------------------- #
     if paper == 1:
         b.mcq(
-            "If sin x = 3/5 for an acute angle x, what is tan x?",
+            "A ramp's angle x has sine 3/5, and the gradient the builder works to is its tangent. The "
+            "ramp cannot be laid out without that gradient, so it has to be found from the sine alone. "
+            "For the acute angle x with sin x = 3/5, what is tan x?",
             "3/4",
             ["4/5", "4/3", "5/3"],
             "Build a 3-4-5 triangle: the opposite side is 3, so the adjacent side is 4.",
@@ -226,7 +238,9 @@ def build(paper: int):
         )
     else:
         b.mcq(
-            "If cos x = 5/13 for an acute angle x, what is tan x?",
+            "A roof pitch has cosine 5/13, and the roofer sets the rafters by the tangent of that pitch. "
+            "The cutting list cannot be written until the tangent is known. For the acute angle x with "
+            "cos x = 5/13, what is tan x?",
             "12/5",
             ["5/12", "12/13", "13/5"],
             "Build a 5-12-13 triangle: the adjacent side is 5, so the opposite side is 12.",
@@ -238,7 +252,9 @@ def build(paper: int):
     # ---- 15. complementary angles ------------------------------------------ #
     comp = [35, 25][o]
     b.mcq(
-        f"What is the value of sin {comp} degrees minus cos {90 - comp} degrees?",
+        f"A student checks a set of trig tables by subtracting cos {90 - comp} degrees from sin {comp} "
+        f"degrees, since a correct table must make those two readings agree. The check sheet needs the "
+        f"value of that subtraction. What is sin {comp} degrees minus cos {90 - comp} degrees?",
         0,
         pick(0, 1, 90, comp),
         "Sine and cosine of complementary angles are equal.",
@@ -250,7 +266,9 @@ def build(paper: int):
     # ---- 16. an identity, one per paper ------------------------------------ #
     if paper == 1:
         b.mcq(
-            "For any acute angle x, sin^2 x + cos^2 x equals",
+            "A designer simplifying a stress formula meets the combination sin^2 x + cos^2 x for an "
+            "acute angle x, and it collapses to a constant that removes the angle from the expression "
+            "altogether. For any acute angle x, sin^2 x + cos^2 x equals",
             1,
             pick(1, 0, 2, 90),
             "This is the Pythagorean identity, true for every angle.",
@@ -260,7 +278,9 @@ def build(paper: int):
         )
     else:
         b.mcq(
-            "For any acute angle x, 1 - cos^2 x equals",
+            "A draughtsman rewriting a roof formula has a term 1 - cos^2 x in it for an acute angle x, "
+            "and wants the equivalent expression in sine so the table can be used. For any acute angle "
+            "x, 1 - cos^2 x equals",
             "sin^2 x",
             ["cos^2 x", "sin x", "1"],
             "Rearranged, sin squared plus cos squared equals one.",
@@ -275,8 +295,9 @@ def build(paper: int):
     away = [20, 30][o]
     k17 = Fraction(away, 2)
     b.mcq(
-        f"An observer sees the top of a tower at 60 degrees. After walking {away} m directly away from it, the "
-        f"angle is 45 degrees. The height of the tower is k(3 + sqrt 3). Find k.",
+        f"A spectator at a hill fair sights the top of a tower at 60 degrees, then walks {away} m straight "
+        f"away from it and now reads 45 degrees. The fair's guide quotes the height as k(3 + sqrt 3), so "
+        f"that multiplier has to be worked out. Find k.",
         k17,
         pick(k17, away, Fraction(away, 3), 2 * away),
         "The two distances are the height over each tangent, and the further exceeds the nearer by the walk.",
@@ -290,8 +311,9 @@ def build(paper: int):
     nb, eb = [(3, 4), (4, 3)][o]
     bearing_deg = round(__import__("math").degrees(__import__("math").atan(eb / nb)))
     b.mcq(
-        f"A man walks {nb} km north and then {eb} km east. What is his bearing from the starting point, "
-        f"measured as an angle east of north?",
+        f"A walker leaves camp and goes {nb} km due north, then turns and goes {eb} km due east. The "
+        f"route card must show the bearing of his final position from the camp, measured as an angle east "
+        f"of north. What is that bearing?",
         f"about {bearing_deg} degrees",
         [f"about {90 - bearing_deg} degrees", "about 45 degrees", "about 60 degrees"],
         "Bearing east of north is the angle whose tangent is east over north.",
@@ -304,7 +326,9 @@ def build(paper: int):
     if paper == 1:
         legs19 = 3
         b.mcq(
-            f"A right triangle has both legs {legs19} cm. What is the tangent of either acute angle?",
+            f"A carpenter braces a shelf bracket with both legs cut to {legs19} cm, forming an isosceles "
+            f"right triangle. The mitre saw has to be set to the acute angle, so its tangent is needed. "
+            f"What is the tangent of either acute angle?",
             1,
             pick(1, 2, Fraction(1, 2), legs19),
             "Equal legs make the opposite and adjacent sides equal, so the tangent is one.",
@@ -314,7 +338,9 @@ def build(paper: int):
         )
     else:
         b.mcq(
-            "A right triangle has a hypotenuse twice one of its legs. What is the angle between them?",
+            "A brace is cut so that its hypotenuse is exactly twice one of its legs, and the joiner must "
+            "set the saw to the angle between that leg and the brace. The setting follows from a cosine "
+            "of one half. What is the angle between them?",
             "60 degrees",
             ["30 degrees", "45 degrees", "90 degrees"],
             "The cosine of the angle is the adjacent leg over the hypotenuse, which here is one half.",
@@ -326,8 +352,9 @@ def build(paper: int):
     # ---- 20. sin from the triangle --------------------------------------- #
     hyp20, opp20 = [(13, 5), (25, 7)][o]
     b.mcq(
-        f"A right triangle has hypotenuse {hyp20} cm and one leg {opp20} cm. Find the sine of the angle "
-        f"opposite that leg, as a fraction.",
+        f"A roof truss has a rafter {hyp20} cm long against a rise of {opp20} cm, and the drawing must "
+        f"state the sine of the pitch angle that faces the rise. The value is entered as a fraction. Find "
+        f"the sine of the angle opposite the {opp20} cm leg.",
         Fraction(opp20, hyp20),
         pick(Fraction(opp20, hyp20), Fraction(hyp20 - opp20, hyp20), Fraction(opp20, hyp20 - opp20),
              Fraction(hyp20, opp20)),
@@ -342,8 +369,9 @@ def build(paper: int):
     gap21 = [10, 20][o]
     h21 = gap21 * SQ3 / 2
     b.mcq(
-        f"Two points on the same side of a tower are {gap21} m apart. Their angles of elevation are 60 and 30 "
-        f"degrees. Find the height of the tower, as a multiple of the square root of 3.",
+        f"Two markers lie on the same side of a tower, {gap21} m apart on the level, and the elevations "
+        f"measured at them are 60 degrees at the nearer and 30 at the further. The site note records the "
+        f"height as a multiple of the square root of 3. Find the height of the tower.",
         Fraction(gap21, 2),
         pick(Fraction(gap21, 2), gap21, Fraction(gap21, 3), 2 * gap21),
         "Write each distance as h divided by its tangent and subtract the two.",
@@ -356,8 +384,9 @@ def build(paper: int):
     # ---- 22. tangent from two legs ------------------------------------------ #
     leg_a, leg_b = [(5, 12), (9, 40)][o]
     b.mcq(
-        f"A right triangle has legs {leg_a} cm and {leg_b} cm. Find the tangent of the angle opposite the "
-        f"{leg_b} cm leg, as a fraction.",
+        f"A wedge has a right-triangular face with legs {leg_a} cm and {leg_b} cm, and the machinist has "
+        f"to quote the angle at the far end as a tangent rather than in degrees. Find the tangent of the "
+        f"angle opposite the {leg_b} cm leg, as a fraction.",
         Fraction(leg_b, leg_a),
         pick(Fraction(leg_b, leg_a), Fraction(leg_a, leg_b), Fraction(leg_b, leg_a + leg_b), leg_b),
         "Tangent is opposite over adjacent, and both sides are given.",
@@ -369,8 +398,9 @@ def build(paper: int):
     # ---- 23. tan 30 times a distance --------------------------------------- #
     base23 = [9, 27][o]
     b.mcq(
-        f"A vertical post stands on level ground. From a point {base23} m away the elevation of its top is 30 "
-        f"degrees. Find the height, as a multiple of the square root of 3.",
+        f"A gate post stands upright on level ground, and from a point {base23} m away the top is seen at "
+        f"an elevation of 30 degrees. The order must give the post's height as a multiple of the square "
+        f"root of 3, which is how the supplier quotes it. Find that height.",
         Fraction(base23, 3),
         pick(Fraction(base23, 3), base23, base23 * 3, Fraction(base23, 9)),
         "The height is the distance times tan 30, which is the distance divided by the root of three.",
@@ -383,7 +413,9 @@ def build(paper: int):
     # ---- 24. a ratio, not an identity --------------------------------------- #
     if paper == 1:
         b.mcq(
-            "For an acute angle x, tan x times cot x equals",
+            "An engineer simplifying a survey formula multiplies tan x by cot x for an acute angle x, "
+            "and the pair cancels whatever the angle happens to be. For an acute angle x, tan x times "
+            "cot x equals",
             1,
             pick(1, 0, 2, "sin^2 x"),
             "Tangent and cotangent are reciprocals, so their product is one.",
@@ -393,7 +425,9 @@ def build(paper: int):
         )
     else:
         b.mcq(
-            "For an acute angle x, sin x divided by cos x equals",
+            "A student rewrites a survey formula by dividing sin x by cos x for an acute angle x, hoping "
+            "to reach a single standard ratio the tables already carry. For an acute angle x, sin x divided "
+            "by cos x equals",
             "tan x",
             ["cot x", "1", "cos x"],
             "That quotient is the definition of the tangent.",
@@ -406,8 +440,9 @@ def build(paper: int):
     # ---- 25. elevation from a shorter base ---------------------------------- #
     b25 = [7, 21][o]
     b.mcq(
-        f"From a point {b25} m from a wall, the angle of elevation to the top of the wall is 60 degrees. The "
-        f"height of the wall is k times the square root of 3. Find k.",
+        f"A retaining wall stands on level ground, and from {b25} m out in front of it the top is seen at "
+        f"an elevation of 60 degrees. The engineer records the wall's height as k times the square root of "
+        f"3. Find k.",
         b25,
         pick(b25, Fraction(b25, 3), 3 * b25, 2 * b25),
         "At 60 degrees the height is the distance times the square root of three, so the distance is the "
@@ -420,8 +455,9 @@ def build(paper: int):
 
     # ---- short answers ------------------------------------------------------ #
     b.sa(
-        f"From a point {d1} m from the foot of a tower on level ground, the angle of elevation of the top is "
-        f"45 degrees. Give the height of the tower, in metres.",
+        f"A chainman holds the level {d1} m from the foot of a mast on flat ground while the instrument "
+        f"reads 45 degrees to the top. The field book has one line for the mast's height, in metres. Give "
+        f"that height.",
         f"{d1}",
         "At 45 degrees height and distance are equal.",
         f"h = {d1} x tan 45 = {d1} m.",
@@ -430,8 +466,9 @@ def build(paper: int):
     )
 
     b.sa(
-        f"A ladder {int(lad)} m long reaches a point {top} m high on a wall. Give the distance of its foot "
-        f"from the wall, in metres.",
+        f"A rescue ladder of length {int(lad)} m is set to reach a ledge {top} m above the ground, and the "
+        f"driver must stand the appliance off at the right spot. Give the foot's distance from the wall, "
+        f"in metres.",
         f"{foot}",
         "The ladder is the hypotenuse of the right triangle.",
         f"sqrt({int(lad)}^2 - {top}^2) = {foot} m.",
@@ -440,9 +477,9 @@ def build(paper: int):
     )
 
     b.sa(
-        f"A lighthouse keeper 2 m tall stands at the top of a lighthouse {lh} m above the water and sights a "
-        f"boat at an angle of depression of 30 degrees. Give the horizontal distance to the boat, as a "
-        f"multiple of the square root of 3.",
+        f"A keeper 2 m tall stands on a lighthouse gallery {lh} m above the sea and sights a boat at a "
+        f"depression of 30 degrees, measuring from his own eye. The plot is laid out in multiples of the "
+        f"square root of 3, so give the horizontal distance to the boat in that form.",
         f"{eye}",
         "The eye is at the combined height, and the depression equals the boat's elevation.",
         f"distance = ({lh} + 2) x sqrt 3, so the multiplier is {eye}.",
@@ -452,7 +489,9 @@ def build(paper: int):
 
     if paper == 1:
         b.sa(
-            "For an acute angle x with sin x = 3/5, give cos x in the form a/b.",
+            "A survey instrument's tilt has sine 3/5, and the correction table needs the cosine of the "
+            "same acute angle to proceed. Give cos x in the form a/b, for the acute angle x with sin x = "
+            "3/5.",
             "4/5",
             "Use sin squared plus cos squared equals one, with a positive root.",
             "cos^2 = 1 - 9/25 = 16/25, so cos x = 4/5.",
@@ -461,7 +500,9 @@ def build(paper: int):
         )
     else:
         b.sa(
-            "For an acute angle x with cos x = 5/13, give sin x in the form a/b.",
+            "A laser level tilts at an angle whose cosine is 5/13, and the height correction needs the "
+            "sine of that same acute angle. Give sin x in the form a/b, for the acute angle x with cos x "
+            "= 5/13.",
             "12/13",
             "Use sin squared plus cos squared equals one, with a positive root.",
             "sin^2 = 1 - 25/169 = 144/169, so sin x = 12/13.",
@@ -470,9 +511,9 @@ def build(paper: int):
         )
 
     b.sa(
-        f"A tower stands on level ground and its top is seen at an angle of elevation of 60 degrees from a "
-        f"point {d3} m away. Give the horizontal distance, in metres, from which the same top is seen at 30 "
-        f"degrees.",
+        f"A mast's top reads 60 degrees from a station {d3} m out from its foot, and the camera crew wants "
+        f"the station further back where the same top reads only 30. Give the horizontal distance, in "
+        f"metres, from which the top is seen at 30 degrees.",
         f"{3 * d3}",
         "The 30-degree distance is three times the 60-degree distance, because tan 30 is a third of tan 60.",
         f"The height is {d3} sqrt 3, and at 30 degrees the distance is that height times sqrt 3: {3 * d3} m.",

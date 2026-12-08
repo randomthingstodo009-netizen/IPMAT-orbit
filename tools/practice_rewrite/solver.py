@@ -4861,6 +4861,212 @@ def _(m):
     c = int(c) * (1 if sg == "+" else -1)
     return Fraction(int(g), 2) ** 2 + Fraction(int(f), 2) ** 2 - c
 
+# ---- trigonometry, rewritten as the jobs it is done for -------------------- #
+# The elevation and ladder stems now say who is measuring and why, and the
+# exact-value stems are asked of a fitter with no calculator. These rules read
+# the closing question, which is unchanged in substance.
+@rule(r"sets the level (\d+) m from the foot of a radio mast and reads the angle of elevation of its top as 45 degrees")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"A site engineer stands (\d+) m from a chimney on level ground and measures the angle of elevation of its top as 30 degrees")
+def _(m):
+    return Fraction(int(m.group(1)), 3)
+
+
+@rule(r"A crane operator at ground level sights the top of a cooling tower at 60 degrees from a point (\d+) m out from its base")
+def _(m):
+    return int(m.group(1)) * 3 ** 0.5
+
+
+@rule(r"A fire crew's ladder is (\d+) m long and has to reach a window sill (\d+) m above the ground")
+def _(m):
+    return _m2_root(int(m.group(1)) ** 2 - int(m.group(2)) ** 2)
+
+
+@rule(r"A painter's ladder is (\d+) m long and stands with its foot (\d+) m out from a wall")
+def _(m):
+    return _m2_root(int(m.group(1)) ** 2 - int(m.group(2)) ** 2)
+
+
+@rule(r"A flagpole's shadow measures (\d+) m at the hour when the sun stands 45 degrees")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"A boundary post throws a shadow (\d+) m long while the sun is 30 degrees high")
+def _(m):
+    return Fraction(int(m.group(1)), 3)
+
+
+@rule(r"Two survey stations stand on the same level line running out from a tower, (\d+) m apart")
+def _(m):
+    return Fraction(int(m.group(1)), 2)
+
+
+@rule(r"An inspector notes the top of a tower at 30 degrees, walks (\d+) m straight toward it, and now reads 45 degrees")
+def _(m):
+    gap = int(m.group(1))
+    return gap * (3 ** 0.5 + 1) / 2
+
+
+@rule(r"A lighthouse keeper 2 m tall stands on the gallery of a lighthouse whose lamp is (\d+) m above the water")
+def _(m):
+    return int(m.group(1)) + 2
+
+
+@rule(r"A fitter setting out a jig needs the exact value of tan 45 degrees")
+def _(m):
+    return 1
+
+
+@rule(r"A fitter setting out a jig needs the exact value of sin 60 degrees")
+def _(m):
+    return "the square root of 3 over 2"
+
+
+@rule(r"A fitter setting out a jig needs the exact value of cos 30 degrees")
+def _(m):
+    return "the square root of 3 over 2"
+
+
+@rule(r"A fitter setting out a jig needs the exact value of tan 30 degrees")
+def _(m):
+    return "1 over the square root of 3"
+
+
+@rule(r"A fitter setting out a jig needs the exact value of sin 45 degrees")
+def _(m):
+    return "1 over the square root of 2"
+
+
+@rule(r"A fitter setting out a jig needs the exact value of cos 0 degrees")
+def _(m):
+    return 1
+
+
+@rule(r"A ramp's angle x has sine (\d+)/(\d+), and the gradient the builder works to is its tangent")
+def _(m):
+    opp, hyp = map(int, m.groups())
+    adj = _m2_root(hyp * hyp - opp * opp)
+    return Fraction(opp, adj)
+
+
+@rule(r"A roof pitch has cosine (\d+)/(\d+), and the roofer sets the rafters by the tangent")
+def _(m):
+    adj, hyp = map(int, m.groups())
+    opp = _m2_root(hyp * hyp - adj * adj)
+    return Fraction(opp, adj)
+
+
+@rule(r"A student checks a set of trig tables by subtracting cos (\d+) degrees from sin (\d+) degrees")
+def _(m):
+    c, s = map(int, m.groups())
+    return 0 if c + s == 90 else None
+
+
+@rule(r"A designer simplifying a stress formula meets the combination sin\^2 x \+ cos\^2 x")
+def _(m):
+    return 1
+
+
+@rule(r"A draughtsman rewriting a roof formula has a term 1 - cos\^2 x")
+def _(m):
+    return "sin^2 x"
+
+
+@rule(r"A spectator at a hill fair sights the top of a tower at 60 degrees, then walks (\d+) m straight away from it and now reads 45 degrees")
+def _(m):
+    return Fraction(int(m.group(1)), 2)
+
+
+@rule(r"A walker leaves camp and goes (\d+) km due north, then turns and goes (\d+) km due east")
+def _(m):
+    nb, eb = map(int, m.groups())
+    deg = round(math.degrees(math.atan(eb / nb)))
+    return f"about {deg} degrees"
+
+
+@rule(r"A carpenter braces a shelf bracket with both legs cut to (\d+) cm")
+def _(m):
+    return 1
+
+
+@rule(r"A brace is cut so that its hypotenuse is exactly twice one of its legs")
+def _(m):
+    return "60 degrees"
+
+
+@rule(r"A roof truss has a rafter (\d+) cm long against a rise of (\d+) cm")
+def _(m):
+    hyp, opp = map(int, m.groups())
+    return Fraction(opp, hyp)
+
+
+@rule(r"Two markers lie on the same side of a tower, (\d+) m apart on the level")
+def _(m):
+    return Fraction(int(m.group(1)), 2)
+
+
+@rule(r"A wedge has a right-triangular face with legs (\d+) cm and (\d+) cm")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return Fraction(b_, a)
+
+
+@rule(r"A gate post stands upright on level ground, and from a point (\d+) m away the top is seen at an elevation of 30 degrees")
+def _(m):
+    return Fraction(int(m.group(1)), 3)
+
+
+@rule(r"An engineer simplifying a survey formula multiplies tan x by cot x")
+def _(m):
+    return 1
+
+
+@rule(r"A student rewrites a survey formula by dividing sin x by cos x")
+def _(m):
+    return "tan x"
+
+
+@rule(r"A retaining wall stands on level ground, and from (\d+) m out in front of it the top is seen at an elevation of 60 degrees")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"A chainman holds the level (\d+) m from the foot of a mast on flat ground while the instrument reads 45 degrees")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"A rescue ladder of length (\d+) m is set to reach a ledge (\d+) m above the ground")
+def _(m):
+    return _m2_root(int(m.group(1)) ** 2 - int(m.group(2)) ** 2)
+
+
+@rule(r"A keeper 2 m tall stands on a lighthouse gallery (\d+) m above the sea and sights a boat at a depression of 30 degrees")
+def _(m):
+    return int(m.group(1)) + 2
+
+
+@rule(r"A survey instrument's tilt has sine (\d+)/(\d+), and the correction table needs the cosine")
+def _(m):
+    opp, hyp = map(int, m.groups())
+    return Fraction(_m2_root(hyp * hyp - opp * opp), hyp)
+
+
+@rule(r"A laser level tilts at an angle whose cosine is (\d+)/(\d+), and the height correction needs the sine")
+def _(m):
+    adj, hyp = map(int, m.groups())
+    return Fraction(_m2_root(hyp * hyp - adj * adj), hyp)
+
+
+@rule(r"A mast's top reads 60 degrees from a station (\d+) m out from its foot, and the camera crew wants the station further back")
+def _(m):
+    return 3 * int(m.group(1))
+
+
 # ---- geometry: 2D mensuration ---------------------------------------------- #
 _P22_7 = Fraction(22, 7)
 
