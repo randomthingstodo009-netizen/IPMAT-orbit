@@ -309,33 +309,61 @@ def interest_two_rates(p=8000, r1=10, r2=12):
     )
 
 
-def probability_conditional(r=5, b=7, add=3, need=2):
-    """Two draws with a condition, then a changed bag -- two relations."""
+def probability_conditional(r=5, b=7, add=3):
+    """Two draws with a conditioning event, then a changed bag -- two relations.
+
+    The conditioning event has to be a restriction, not a certainty. An earlier
+    version drew two balls and conditioned on "exactly 2 of those two is red",
+    which is the same as saying both are red: the stem then gave away its own
+    case, and the intended two-step reasoning collapsed to one. Conditioning on
+    exactly one red keeps both steps alive, because the candidate still has to
+    work out which bag they are now holding.
+    """
     tot = r + b
-    # P(exactly `need` red in the first two without replacement)
+    # P(exactly one of the first two is red), without replacement
     from math import comb
-    p_first = F(comb(r, need) * comb(b, 2 - need), comb(tot, 2))
-    # condition met: bag now has r-need red, b-(2-need) blue, plus `add` reds
-    nr = r - need + add
-    nb = b - (2 - need)
+    p_first = F(comb(r, 1) * comb(b, 1), comb(tot, 2))
+    # Condition met: one red and one blue have left, then `add` reds go in.
+    nr = r - 1 + add
+    nb = b - 1
     p_next = F(nr, nr + nb)
-    opts = distinct([exact(p_next), exact(float(p_next) + 0.1),
-                     exact(F(r, tot)), exact(max(0.01, float(p_next) - 0.1))], r)
+    # Every option must be a probability in (0, 1). `distinct` nudges a clashing
+    # value by a real increment, which once pushed 0.97 to 1.07 and then to
+    # 1.17 -- a "probability" above 1 that a candidate can dismiss on sight.
+    # Build the pool from the model instead of from the key.
+    pool = [exact(p_next),
+            exact(F(r, tot)),            # ignoring the conditioning event entirely
+            exact(F(nr, tot)),           # keeping the removed blue in the bag
+            exact(F(r + add, tot + add)),  # adding reds without removing the two
+            exact(F(nr + 1, nr + nb + 1))]
+    opts = [pool[0]]
+    for cand in pool[1:]:
+        if len(opts) == 4:
+            break
+        if cand in opts:
+            continue
+        try:
+            val = F(cand)
+        except (ValueError, ZeroDivisionError):
+            continue
+        if 0 < val < 1:
+            opts.append(cand)
+    assert len(opts) == 4, (p_next, pool)
     return (
         f"A bag holds exactly {r} red and {b} blue balls. Two are drawn at "
-        f"random without replacement. If exactly {need} of those two is red, "
-        f"then {add} additional red balls are added to the bag and one ball is "
-        f"drawn. What is the probability that this final ball is red?",
+        f"random, one after the other and without replacement. Given that "
+        f"exactly one of those two draws was red, {add} more red balls are "
+        f"added to the bag and a single ball is then drawn. What is the "
+        f"probability that this final ball is red?",
         opts, 0,
-        f"The condition that exactly {need} of the first two was red is given, "
-        f"so the probability of that first event ({exact(p_first)}) cancels: "
-        f"it is not multiplied in.\n"
-        f"Given the condition, the bag now holds {r - need} reds and "
-        f"{b - (2 - need)} blues, then {add} reds are added, giving {nr} red "
-        f"and {nb} blue.\n"
+        f"The conditioning event is that one red and one blue have left the "
+        f"bag, which happens with probability {exact(p_first)}. That "
+        f"probability is given, so it cancels: it is not multiplied in.\n"
+        f"The bag now holds {r - 1} reds and {b - 1} blues, and {add} reds are "
+        f"added, giving {nr} red and {nb} blue.\n"
         f"The probability the final draw is red is {nr}/{nr + nb} = "
         f"{exact(p_next)}.",
-        "A condition fixes the bag's contents; the first probability cancels.",
+        "A stated condition fixes the bag's contents; its probability cancels.",
     )
 
 

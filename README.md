@@ -22,7 +22,7 @@ The preview server answers `/` and `/index.html` and 404s everything else.
 
 The Mock card opens a local mock library with:
 
-- **6 full-length exam-plus mocks** built from a **530-question curated bank**
+- **13 full-length exam-plus mocks** (1,170 questions) drawn from a **4,341-question curated bank**
   - IPMAT Indore — 90 questions, 120 minutes, 360 marks
   - IPMAT Rohtak — 120 questions, 120 minutes, 480 marks
   - JIPMAT — 100 questions, 150 minutes, 400 marks
@@ -39,7 +39,7 @@ The Mock card opens a local mock library with:
     queued for tomorrow, so the course is scheduled rather than endless
   - Works offline: the spoken cue is inlined, and if the browser has no speech synthesis the
     card falls back to it instead of going silent
-- **Practice shelf — 80 sets, 1,893 questions** (QA 63, VARC 10, LRDI 7), laid out as a two-step chart
+- **Practice shelf — 104 sets, 2,313 questions** (QA 67, VARC 30, LRDI 7), laid out as a two-step chart
   - Step 1: one tile per area (Arithmetic, Algebra, Geometry, Number System, Modern Maths;
     VARC and LRDI use their own areas), each showing its topic / paper / question counts
   - Step 2: the area's topics as chips — `All (17) · Percentages (2) · Profit & Loss (2) …` —
@@ -53,7 +53,9 @@ The Mock card opens a local mock library with:
   marking, answered on an on-screen number pad exactly as in the real Indore SA block. Every
   paper draws 3 questions from each of number system, algebra, geometry, arithmetic and modern
   maths. Sections without papers still state where their drills live and link into Practice
-- **Newest addition:** IPMAT Indore Mixed Mock 04 — 90 newly authored mixed-difficulty items
+- **Newest addition:** IPMAT Indore Mixed Mocks 05-07 (90 items each) and IPMAT Rohtak
+  Mocks 04-06 (120 items each), every item held to its own paper's area table by
+  `tools/exam_standard.py` and `tools/rohtak_standard.py`
 - Fixed paper blueprints; no random easy-template sampling
 - Section-locked timers for Indore, IIMB UG and IIMK BMS
 - Shared timers and free section switching for JIPMAT, DBE and **Rohtak** — the

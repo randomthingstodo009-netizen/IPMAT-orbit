@@ -2512,7 +2512,7 @@ window.ORBIT_MOCK_DATA = {
         "6"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Substitute the two difference relations into the sum; the variable left over is the one with no equation of its own.\nStep-by-Step Solution: x = z + -2 and y = z + -1, so (z + -2) + (z + -1) + z = 12, giving z = 5.\nShortcut: Express both other variables in terms of the target before substituting.\nExam Trap: x comes out of the substitution first and is offered because it arrives first.",
+      "explanation": "Key Concept: Substitute the two difference relations into the sum; the variable left over is the one with no equation of its own.\nStep-by-Step Solution: x = z - 2 and y = z - 1, so (z - 2) + (z - 1) + z = 12, giving z = 5.\nShortcut: Express both other variables in terms of the target before substituting.\nExam Trap: x comes out of the substitution first and is offered because it arrives first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -2544,7 +2544,7 @@ window.ORBIT_MOCK_DATA = {
         "10"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Two equations: the volumes add to the total, and the solute adds to the stated strength.\nStep-by-Step Solution: 20a + 50b = 1800 with a + b = 60 gives (30)b = 600, so b = 20.\nShortcut: The split is 10 parts of the 20% to 20 parts of the 50% - here 10:20.\nExam Trap: The volume of the weaker solution is offered, and it is the complement rather than the answer.",
+      "explanation": "Key Concept: Two equations: the volumes add to the total, and the solute adds to the stated strength.\nStep-by-Step Solution: 20a + 50b = 1800 with a + b = 60 gives 30b = 600, so b = 20.\nShortcut: The split is 10 parts of the 20% to 20 parts of the 50% - here 10:20.\nExam Trap: The volume of the weaker solution is offered, and it is the complement rather than the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -2640,7 +2640,7 @@ window.ORBIT_MOCK_DATA = {
         "11"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Two points fix a line; two lines fix their intersection.\nStep-by-Step Solution: The first line is y = 3x + -1 and the second is y = 2x + 2. Solving gives (3, 8), so a + b = 11.\nShortcut: Equate the two slope-intercept forms; there is no need to build the general equations.\nExam Trap: The two slopes sum to something coincidental and small, which is offered.",
+      "explanation": "Key Concept: Two points fix a line; two lines fix their intersection.\nStep-by-Step Solution: The first line is y = 3x - 1 and the second is y = 2x + 2. Solving gives (3, 8), so a + b = 11.\nShortcut: Equate the two slope-intercept forms; there is no need to build the general equations.\nExam Trap: The two slopes sum to something coincidental and small, which is offered.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -2962,7 +2962,7 @@ window.ORBIT_MOCK_DATA = {
         "7"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Substitute the two difference relations into the sum; the variable left over is the one with no equation of its own.\nStep-by-Step Solution: x = z + -5 and y = z + -1, so (z + -5) + (z + -1) + z = 15, giving z = 7.\nShortcut: Express both other variables in terms of the target before substituting.\nExam Trap: x comes out of the substitution first and is offered because it arrives first.",
+      "explanation": "Key Concept: Substitute the two difference relations into the sum; the variable left over is the one with no equation of its own.\nStep-by-Step Solution: x = z - 5 and y = z - 1, so (z - 5) + (z - 1) + z = 15, giving z = 7.\nShortcut: Express both other variables in terms of the target before substituting.\nExam Trap: x comes out of the substitution first and is offered because it arrives first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -2994,7 +2994,7 @@ window.ORBIT_MOCK_DATA = {
         "10"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Two equations: the volumes add to the total, and the solute adds to the stated strength.\nStep-by-Step Solution: 20a + 45b = 1800 with a + b = 60 gives (25)b = 600, so b = 24.\nShortcut: The split is 10 parts of the 20% to 15 parts of the 45% - here 10:15.\nExam Trap: The volume of the weaker solution is offered, and it is the complement rather than the answer.",
+      "explanation": "Key Concept: Two equations: the volumes add to the total, and the solute adds to the stated strength.\nStep-by-Step Solution: 20a + 45b = 1800 with a + b = 60 gives 25b = 600, so b = 24.\nShortcut: The split is 10 parts of the 20% to 15 parts of the 45% - here 10:15.\nExam Trap: The volume of the weaker solution is offered, and it is the complement rather than the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -3090,7 +3090,7 @@ window.ORBIT_MOCK_DATA = {
         "25"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Two points fix a line; two lines fix their intersection.\nStep-by-Step Solution: The first line is y = 4x + -5 and the second is y = 3x + 1. Solving gives (6, 19), so a + b = 25.\nShortcut: Equate the two slope-intercept forms; there is no need to build the general equations.\nExam Trap: The two slopes sum to something coincidental and small, which is offered.",
+      "explanation": "Key Concept: Two points fix a line; two lines fix their intersection.\nStep-by-Step Solution: The first line is y = 4x - 5 and the second is y = 3x + 1. Solving gives (6, 19), so a + b = 25.\nShortcut: Equate the two slope-intercept forms; there is no need to build the general equations.\nExam Trap: The two slopes sum to something coincidental and small, which is offered.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -4868,7 +4868,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q22",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "A margin model has roots 3 and 4, so its equation is x^2 - (7)x + 12. An accountant wants the margin at a volume of 1 unit. What is the value of that expression at x = 1?",
+      "prompt": "A margin model has roots 3 and 4, so its equation is x^2 - 7x + 12. An accountant wants the margin at a volume of 1 unit. What is the value of that expression at x = 1?",
       "options": [
         "6",
         "12",
@@ -5318,7 +5318,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q22",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "mcq",
-      "prompt": "A margin model has roots 2 and 8, so its equation is x^2 - (10)x + 16. An accountant wants the margin at a volume of 1 unit. What is the value of that expression at x = 1?",
+      "prompt": "A margin model has roots 2 and 8, so its equation is x^2 - 10x + 16. An accountant wants the margin at a volume of 1 unit. What is the value of that expression at x = 1?",
       "options": [
         "10",
         "16",
@@ -7291,7 +7291,7 @@ window.ORBIT_MOCK_DATA = {
         "18.50%"
       ],
       "answer": 1,
-      "explanation": "Concept: Composite Merchant Profitability: True Profit% = (Actual Net Revenue / Actual Delivered Cost) − 1.\n\nStep-by-step:\n1. Let the Cost Price (CP) of 1 kg of true almonds be ₹100.\n2. The customer buys 10 kg on paper, receives 2 kg free, so the transaction is for 12 kg displayed.\n3. Revenue Collected:\n   • The customer pays for 10 kg at marked and discounted rates.\n   • Marked price per kg = ₹100 × 1.40 = ₹140.\n   • Selling price per kg after 10% discount = ₹140 × 0.90 = ₹126.\n   • Total revenue collected = 10 × ₹126 = ₹1,260.\n4. Actual Goods Delivered & True Cost:\n   • The balance reads 1 kg but actually delivers only 0.9 kg (900 grams).\n   • For 12 kg displayed (10 billed + 2 free), the merchant delivers: 12 × 0.9 kg = 10.8 kg.\n   • Cost of 10.8 kg to merchant = 10.8 × ₹100 = ₹1,080.\n5. True Net Profit:\n   • Profit = Revenue − Cost = ₹1,260 − ₹1,080 = ₹180.\n   • Net Profit Percentage = (180 / 1,080) × 100% = 1/6 × 100% = 16.67% (or 16⅔%).\n\nShortcut: Revenue factor = (10/12) × 1.40 × 0.90 = 1.05 per displayed kg. Cost factor = 0.90 per displayed kg. Ratio = 1.05 / 0.90 = 7/6 ⇒ Profit = 1/6 = 16.67%.\n\nTrap: Treating the free goods as a simple 20% discount on marked price without factoring in false weight reduction on cost.",
+      "explanation": "Concept: Composite Merchant Profitability: True Profit% = (Actual Net Revenue / Actual Delivered Cost) − 1.\n\nStep-by-step:\n1. Let the Cost Price (CP) of 1 kg of true almonds be ₹100.\n2. The customer buys 10 kg on paper, receives 2 kg free, so the transaction is for 12 kg displayed.\n3. Revenue Collected:\n• The customer pays for 10 kg at marked and discounted rates.\n• Marked price per kg = ₹100 × 1.40 = ₹140.\n• Selling price per kg after 10% discount = ₹140 × 0.90 = ₹126.\n• Total revenue collected = 10 × ₹126 = ₹1,260.\n4. Actual Goods Delivered & True Cost:\n• The balance reads 1 kg but actually delivers only 0.9 kg (900 grams).\n• For 12 kg displayed (10 billed + 2 free), the merchant delivers: 12 × 0.9 kg = 10.8 kg.\n• Cost of 10.8 kg to merchant = 10.8 × ₹100 = ₹1,080.\n5. True Net Profit:\n• Profit = Revenue − Cost = ₹1,260 − ₹1,080 = ₹180.\n• Net Profit Percentage = (180 / 1,080) × 100% = 1/6 × 100% = 16.67% (or 16⅔%).\n\nShortcut: Revenue factor = (10/12) × 1.40 × 0.90 = 1.05 per displayed kg. Cost factor = 0.90 per displayed kg. Ratio = 1.05 / 0.90 = 7/6 ⇒ Profit = 1/6 = 16.67%.\n\nTrap: Treating the free goods as a simple 20% discount on marked price without factoring in false weight reduction on cost.",
       "tags": [
         "Arithmetic — Profit & Loss"
       ]
@@ -7310,7 +7310,7 @@ window.ORBIT_MOCK_DATA = {
         "₹24,000"
       ],
       "answer": 2,
-      "explanation": "Concept: Equating Simple Interest Accumulation to Compound Interest Yield.\n\nStep-by-step:\n1. Let Portion A = A and Portion B = B, such that A + B = 51,000.\n2. Simple Interest earned by Portion A:\n   SI_A = A × 8 × 3 / 100 = 0.24 A.\n3. Compound Interest earned by Portion B (compounded annually for 2 years at 20%):\n   Effective 2-year CI rate = 20 + 20 + (20 × 20 / 100) = 44% = 0.44.\n   CI_B = 0.44 B.\n4. Equate the two interests:\n   0.24 A = 0.44 B\n   A / B = 0.44 / 0.24 = 44 / 24 = 11 / 6.\n5. Total parts = 11 + 6 = 17 parts.\n   Value of 1 part = 51,000 / 17 = ₹3,000.\n6. Amount of Portion A = 11 × 3,000 = ₹33,000.\n\nShortcut: SI rate = 24%. CI rate = 44%. Ratio A : B = 44 : 24 = 11 : 6. A = (11/17) × 51,000 = ₹33,000.\n\nTrap: Using 40% for 2 years of CI instead of 44% (forgetting compound interest on interest).",
+      "explanation": "Concept: Equating Simple Interest Accumulation to Compound Interest Yield.\n\nStep-by-step:\n1. Let Portion A = A and Portion B = B, such that A + B = 51,000.\n2. Simple Interest earned by Portion A:\nSI_A = A × 8 × 3 / 100 = 0.24 A.\n3. Compound Interest earned by Portion B (compounded annually for 2 years at 20%):\nEffective 2-year CI rate = 20 + 20 + (20 × 20 / 100) = 44% = 0.44.\nCI_B = 0.44 B.\n4. Equate the two interests:\n0.24 A = 0.44 B\nA / B = 0.44 / 0.24 = 44 / 24 = 11 / 6.\n5. Total parts = 11 + 6 = 17 parts.\nValue of 1 part = 51,000 / 17 = ₹3,000.\n6. Amount of Portion A = 11 × 3,000 = ₹33,000.\n\nShortcut: SI rate = 24%. CI rate = 44%. Ratio A : B = 44 : 24 = 11 : 6. A = (11/17) × 51,000 = ₹33,000.\n\nTrap: Using 40% for 2 years of CI instead of 44% (forgetting compound interest on interest).",
       "tags": [
         "Arithmetic — Interest"
       ]
@@ -7329,7 +7329,7 @@ window.ORBIT_MOCK_DATA = {
         "₹18,000"
       ],
       "answer": 3,
-      "explanation": "Concept: Wage Distribution Proportional to Actual Work Completed (Work = Rate × Days).\n\nStep-by-step:\n1. Let total work = LCM(15, 20, 6) = 60 units.\n2. Daily productivity rates:\n   • Ajay's rate = 60 / 15 = 4 units/day.\n   • Brijesh's rate = 60 / 20 = 3 units/day.\n   • Combined rate (Ajay + Brijesh + Chetan) = 60 / 6 = 10 units/day.\n3. Apprentice Chetan's rate = 10 − (4 + 3) = 3 units/day.\n4. Since all three work together for the full 6 days:\n   • Work done by Ajay in 6 days = 4 × 6 = 24 units.\n   • Fraction of total work done by Ajay = 24 / 60 = 2 / 5.\n5. Ajay’s contractual wage share = (2 / 5) × ₹45,000 = 2 × ₹9,000 = ₹18,000.\n\nShortcut: Ajay does 6/15 = 2/5 of the total job. Ajay's share = 2/5 × 45,000 = ₹18,000.\n\nTrap: Dividing the total money equally among the 3 workers (₹15,000 each), ignoring unequal daily productivity.",
+      "explanation": "Concept: Wage Distribution Proportional to Actual Work Completed (Work = Rate × Days).\n\nStep-by-step:\n1. Let total work = LCM(15, 20, 6) = 60 units.\n2. Daily productivity rates:\n• Ajay's rate = 60 / 15 = 4 units/day.\n• Brijesh's rate = 60 / 20 = 3 units/day.\n• Combined rate (Ajay + Brijesh + Chetan) = 60 / 6 = 10 units/day.\n3. Apprentice Chetan's rate = 10 − (4 + 3) = 3 units/day.\n4. Since all three work together for the full 6 days:\n• Work done by Ajay in 6 days = 4 × 6 = 24 units.\n• Fraction of total work done by Ajay = 24 / 60 = 2 / 5.\n5. Ajay’s contractual wage share = (2 / 5) × ₹45,000 = 2 × ₹9,000 = ₹18,000.\n\nShortcut: Ajay does 6/15 = 2/5 of the total job. Ajay's share = 2/5 × 45,000 = ₹18,000.\n\nTrap: Dividing the total money equally among the 3 workers (₹15,000 each), ignoring unequal daily productivity.",
       "tags": [
         "Arithmetic — Time & Work"
       ]
@@ -7348,7 +7348,7 @@ window.ORBIT_MOCK_DATA = {
         "18 seconds"
       ],
       "answer": 0,
-      "explanation": "Concept: Relative Speed in Opposite Motion and Extended Obstacle Crossing.\n\nStep-by-step:\n1. Convert speeds to m/s:\n   • Train A: 72 × (5/18) = 20 m/s.\n   • Train B: 54 × (5/18) = 15 m/s.\n2. Length of Train A:\n   Crosses pole in 12 seconds: L_A = 20 × 12 = 240 metres.\n3. Trains crossing in opposite directions:\n   • Relative speed = 20 + 15 = 35 m/s.\n   • Distance covered in 12 seconds = L_A + L_B = 35 × 12 = 420 metres.\n   • Length of Train B: L_B = 420 − 240 = 180 metres.\n4. Train B crossing an extended 180 m platform:\n   • Total distance to clear = L_B + Platform = 180 + 180 = 360 metres.\n   • Time taken = Distance / Speed = 360 / 15 = 24 seconds.\n\nShortcut: L_A = 240 m. L_B = (35 × 12) − 240 = 180 m. Platform transit = (180 + 180)/15 = 24 s.\n\nTrap: Using platform length alone (180/15 = 12 s) without accounting for the train's own length.",
+      "explanation": "Concept: Relative Speed in Opposite Motion and Extended Obstacle Crossing.\n\nStep-by-step:\n1. Convert speeds to m/s:\n• Train A: 72 × (5/18) = 20 m/s.\n• Train B: 54 × (5/18) = 15 m/s.\n2. Length of Train A:\nCrosses pole in 12 seconds: L_A = 20 × 12 = 240 metres.\n3. Trains crossing in opposite directions:\n• Relative speed = 20 + 15 = 35 m/s.\n• Distance covered in 12 seconds = L_A + L_B = 35 × 12 = 420 metres.\n• Length of Train B: L_B = 420 − 240 = 180 metres.\n4. Train B crossing an extended 180 m platform:\n• Total distance to clear = L_B + Platform = 180 + 180 = 360 metres.\n• Time taken = Distance / Speed = 360 / 15 = 24 seconds.\n\nShortcut: L_A = 240 m. L_B = (35 × 12) − 240 = 180 m. Platform transit = (180 + 180)/15 = 24 s.\n\nTrap: Using platform length alone (180/15 = 12 s) without accounting for the train's own length.",
       "tags": [
         "Arithmetic — TSD"
       ]
@@ -7367,7 +7367,7 @@ window.ORBIT_MOCK_DATA = {
         "76.5%"
       ],
       "answer": 1,
-      "explanation": "Concept: Step-by-Step Multi-Stage Dilution and Reconsolidation.\n\nStep-by-step:\n1. Initial State:\n   Total volume = 100 L.\n   Alcohol = 80 L, Water = 20 L (80% concentration).\n2. Step 1 (Remove 20 L of mixture and add 20 L pure water):\n   • Fraction removed = 20 / 100 = 1/5.\n   • Alcohol removed = 80 × (1/5) = 16 L.\n   • Alcohol remaining = 80 − 16 = 64 L.\n   • Water added = 20 L.\n   • New mixture = 64 L alcohol + 36 L water = 100 L (64% alcohol concentration).\n3. Step 2 (Remove 25 L of mixture and add 25 L pure alcohol):\n   • Fraction removed = 25 / 100 = 1/4.\n   • Alcohol removed = 64 × (1/4) = 16 L.\n   • Alcohol remaining from mixture = 64 − 16 = 48 L.\n   • Pure alcohol added = 25 L.\n   • Final total alcohol = 48 + 25 = 73 L.\n4. Final alcohol percentage = (73 / 100) × 100% = 73.0%.\n\nShortcut: After step 1: Alcohol = 64 L. After step 2: Alcohol = 64 × 0.75 + 25 = 48 + 25 = 73 L (73%).\n\nTrap: Applying the formula for identical successive replacements when the second added liquid is alcohol, not water.",
+      "explanation": "Concept: Step-by-Step Multi-Stage Dilution and Reconsolidation.\n\nStep-by-step:\n1. Initial State:\nTotal volume = 100 L.\nAlcohol = 80 L, Water = 20 L (80% concentration).\n2. Step 1 (Remove 20 L of mixture and add 20 L pure water):\n• Fraction removed = 20 / 100 = 1/5.\n• Alcohol removed = 80 × (1/5) = 16 L.\n• Alcohol remaining = 80 − 16 = 64 L.\n• Water added = 20 L.\n• New mixture = 64 L alcohol + 36 L water = 100 L (64% alcohol concentration).\n3. Step 2 (Remove 25 L of mixture and add 25 L pure alcohol):\n• Fraction removed = 25 / 100 = 1/4.\n• Alcohol removed = 64 × (1/4) = 16 L.\n• Alcohol remaining from mixture = 64 − 16 = 48 L.\n• Pure alcohol added = 25 L.\n• Final total alcohol = 48 + 25 = 73 L.\n4. Final alcohol percentage = (73 / 100) × 100% = 73.0%.\n\nShortcut: After step 1: Alcohol = 64 L. After step 2: Alcohol = 64 × 0.75 + 25 = 48 + 25 = 73 L (73%).\n\nTrap: Applying the formula for identical successive replacements when the second added liquid is alcohol, not water.",
       "tags": [
         "Arithmetic — Mixtures"
       ]
@@ -7386,7 +7386,7 @@ window.ORBIT_MOCK_DATA = {
         "1,200 seconds"
       ],
       "answer": 2,
-      "explanation": "Concept: Circular Motion - LCM of Lap Times for Coincidence at Starting Point.\n\nStep-by-step:\n1. Circumference of track L = 1,200 metres.\n2. Time taken by each athlete to complete one full lap:\n   • Athlete A lap time (t_A) = 1,200 / 6 = 200 seconds.\n   • Athlete B lap time (t_B) = 1,200 / 10 = 120 seconds.\n   • Athlete C lap time (t_C) = 1,200 / 14 = 600 / 7 seconds.\n3. All three athletes meet at the starting point at a time that is a common integer multiple of their lap times:\n   T = LCM(t_A, t_B, t_C) = LCM(200/1, 120/1, 600/7).\n4. Formula for LCM of fractions:\n   LCM(a/b, c/d, e/f) = LCM(numerators) / HCF(denominators).\n   • LCM(200, 120, 600) = 600.\n   • HCF(1, 1, 7) = 1.\n5. First meeting time at starting point = 600 / 1 = 600 seconds.\n\nShortcut: LCM(200, 120, 600/7) = LCM(200, 120, 600) / HCF(1, 1, 7) = 600 / 1 = 600 seconds.\n\nTrap: Confusing first meeting anywhere on the track with first meeting specifically at the starting point.",
+      "explanation": "Concept: Circular Motion - LCM of Lap Times for Coincidence at Starting Point.\n\nStep-by-step:\n1. Circumference of track L = 1,200 metres.\n2. Time taken by each athlete to complete one full lap:\n• Athlete A lap time (t_A) = 1,200 / 6 = 200 seconds.\n• Athlete B lap time (t_B) = 1,200 / 10 = 120 seconds.\n• Athlete C lap time (t_C) = 1,200 / 14 = 600 / 7 seconds.\n3. All three athletes meet at the starting point at a time that is a common integer multiple of their lap times:\nT = LCM(t_A, t_B, t_C) = LCM(200/1, 120/1, 600/7).\n4. Formula for LCM of fractions:\nLCM(a/b, c/d, e/f) = LCM(numerators) / HCF(denominators).\n• LCM(200, 120, 600) = 600.\n• HCF(1, 1, 7) = 1.\n5. First meeting time at starting point = 600 / 1 = 600 seconds.\n\nShortcut: LCM(200, 120, 600/7) = LCM(200, 120, 600) / HCF(1, 1, 7) = 600 / 1 = 600 seconds.\n\nTrap: Confusing first meeting anywhere on the track with first meeting specifically at the starting point.",
       "tags": [
         "Arithmetic — TSD"
       ]
@@ -7405,7 +7405,7 @@ window.ORBIT_MOCK_DATA = {
         "68.0 marks"
       ],
       "answer": 3,
-      "explanation": "Concept: Net Aggregate Adjustment Method in Group Averages.\n\nStep-by-step:\n1. Initial count n = 40, initial average = 65 marks.\n   Initial total marks = 40 × 65 = 2,600 marks.\n2. Evaluate net score revisions:\n   • Downward correction for top two:\n     (82 − 92) + (78 − 88) = −10 + (−10) = −20 marks.\n   • Upward correction for three omitted students:\n     (40 − 0) + (45 − 0) + (55 − 0) = +40 + 45 + 55 = +140 marks.\n3. Net change across all 40 students = −20 + 140 = +120 marks.\n4. Shift in average = Net Change / Total Count = +120 / 40 = +3.0 marks.\n5. Corrected new average = 65 + 3.0 = 68.0 marks.\n\nShortcut: Net change = 140 − 20 = +120. Average increase = 120 / 40 = +3. New average = 65 + 3 = 68.\n\nTrap: Dividing the net change by 5 (the number of corrected students) instead of the whole class of 40.",
+      "explanation": "Concept: Net Aggregate Adjustment Method in Group Averages.\n\nStep-by-step:\n1. Initial count n = 40, initial average = 65 marks.\nInitial total marks = 40 × 65 = 2,600 marks.\n2. Evaluate net score revisions:\n• Downward correction for top two:\n(82 − 92) + (78 − 88) = −10 + (−10) = −20 marks.\n• Upward correction for three omitted students:\n(40 − 0) + (45 − 0) + (55 − 0) = +40 + 45 + 55 = +140 marks.\n3. Net change across all 40 students = −20 + 140 = +120 marks.\n4. Shift in average = Net Change / Total Count = +120 / 40 = +3.0 marks.\n5. Corrected new average = 65 + 3.0 = 68.0 marks.\n\nShortcut: Net change = 140 − 20 = +120. Average increase = 120 / 40 = +3. New average = 65 + 3 = 68.\n\nTrap: Dividing the net change by 5 (the number of corrected students) instead of the whole class of 40.",
       "tags": [
         "Arithmetic — Averages"
       ]
@@ -7424,7 +7424,7 @@ window.ORBIT_MOCK_DATA = {
         "11:30 AM"
       ],
       "answer": 0,
-      "explanation": "Concept: Staggered Valve Activation and Combined Flow Rate Equilibrium.\n\nStep-by-step:\n1. Let the reservoir capacity = LCM(8, 12, 24) = 120 units.\n2. Hourly rates:\n   • Pipe A = +120 / 8 = +15 units/hour.\n   • Pipe B = +120 / 12 = +10 units/hour.\n   • Pipe C = −120 / 24 = −5 units/hour.\n3. Sequential progress:\n   • 6:00 AM to 7:00 AM (1 hr, Pipe A alone): 15 units filled.\n   • 7:00 AM to 8:00 AM (1 hr, Pipes A and B): 15 + 10 = 25 units filled.\n   • Total filled by 8:00 AM = 15 + 25 = 40 units.\n   • Remaining volume to fill = 120 − 40 = 80 units.\n4. From 8:00 AM onward (all three pipes active):\n   • Combined net rate = 15 + 10 − 5 = +20 units/hour.\n   • Time to fill remaining 80 units = 80 / 20 = 4 hours.\n5. Completion time = 8:00 AM + 4 hours = 12:00 PM (Noon).\n\nShortcut: Work done by 8 AM = 40 units. Remaining = 80 units. Rate = 20 u/hr. Time = 4 hours. 8 AM + 4h = 12:00 PM.\n\nTrap: Treating Pipe B as operating alone between 7 AM and 8 AM instead of along with Pipe A.",
+      "explanation": "Concept: Staggered Valve Activation and Combined Flow Rate Equilibrium.\n\nStep-by-step:\n1. Let the reservoir capacity = LCM(8, 12, 24) = 120 units.\n2. Hourly rates:\n• Pipe A = +120 / 8 = +15 units/hour.\n• Pipe B = +120 / 12 = +10 units/hour.\n• Pipe C = −120 / 24 = −5 units/hour.\n3. Sequential progress:\n• 6:00 AM to 7:00 AM (1 hr, Pipe A alone): 15 units filled.\n• 7:00 AM to 8:00 AM (1 hr, Pipes A and B): 15 + 10 = 25 units filled.\n• Total filled by 8:00 AM = 15 + 25 = 40 units.\n• Remaining volume to fill = 120 − 40 = 80 units.\n4. From 8:00 AM onward (all three pipes active):\n• Combined net rate = 15 + 10 − 5 = +20 units/hour.\n• Time to fill remaining 80 units = 80 / 20 = 4 hours.\n5. Completion time = 8:00 AM + 4 hours = 12:00 PM (Noon).\n\nShortcut: Work done by 8 AM = 40 units. Remaining = 80 units. Rate = 20 u/hr. Time = 4 hours. 8 AM + 4h = 12:00 PM.\n\nTrap: Treating Pipe B as operating alone between 7 AM and 8 AM instead of along with Pipe A.",
       "tags": [
         "Arithmetic — Time & Work"
       ]
@@ -7443,7 +7443,7 @@ window.ORBIT_MOCK_DATA = {
         "₹70,000"
       ],
       "answer": 1,
-      "explanation": "Concept: Active Partner Managerial Deduction and Residual Capital Proportioning.\n\nStep-by-step:\n1. Let the total annual profit be ₹P.\n2. Managerial salary to Vikram = 25% of P = 0.25 P.\n3. Residual profit to be shared = P − 0.25 P = 0.75 P.\n4. Capital ratio (Vikram : Siddharth) = 60,000 : 90,000 = 2 : 3.\n   Vikram's share of residual profit = [2 / (2 + 3)] × 0.75 P = (2/5) × 0.75 P = 0.30 P.\n5. Vikram's total compensation = Salary + Profit Share:\n   Total = 0.25 P + 0.30 P = 0.55 P.\n6. Given Vikram's total income = ₹33,000:\n   0.55 P = 33,000 ⇒ P = 33,000 / 0.55 = ₹60,000.\n\nShortcut: Vikram fraction = 0.25 + (2/5 × 0.75) = 0.55. Total Profit P = 33,000 / 0.55 = ₹60,000.\n\nTrap: Dividing the whole profit in ratio 2:3 without deducting Vikram's salary first.",
+      "explanation": "Concept: Active Partner Managerial Deduction and Residual Capital Proportioning.\n\nStep-by-step:\n1. Let the total annual profit be ₹P.\n2. Managerial salary to Vikram = 25% of P = 0.25 P.\n3. Residual profit to be shared = P − 0.25 P = 0.75 P.\n4. Capital ratio (Vikram : Siddharth) = 60,000 : 90,000 = 2 : 3.\nVikram's share of residual profit = [2 / (2 + 3)] × 0.75 P = (2/5) × 0.75 P = 0.30 P.\n5. Vikram's total compensation = Salary + Profit Share:\nTotal = 0.25 P + 0.30 P = 0.55 P.\n6. Given Vikram's total income = ₹33,000:\n0.55 P = 33,000 ⇒ P = 33,000 / 0.55 = ₹60,000.\n\nShortcut: Vikram fraction = 0.25 + (2/5 × 0.75) = 0.55. Total Profit P = 33,000 / 0.55 = ₹60,000.\n\nTrap: Dividing the whole profit in ratio 2:3 without deducting Vikram's salary first.",
       "tags": [
         "Arithmetic — Partnership"
       ]
@@ -7481,7 +7481,7 @@ window.ORBIT_MOCK_DATA = {
         "60 steps"
       ],
       "answer": 3,
-      "explanation": "Concept: Moving Conveyor Kinetics - Constant Spatial Invariant (N = Person Steps + Escalator Steps).\n\nStep-by-step:\n1. Let the escalator speed be e steps/second, and total visible steps be N.\n2. Let Rohan's walking speed be v steps/second. Sanya's walking speed is 2v steps/second.\n3. Time taken:\n   • Rohan takes 30 steps at speed v ⇒ Time t_R = 30 / v seconds.\n   • Sanya takes 40 steps at speed 2v ⇒ Time t_S = 40 / (2v) = 20 / v seconds.\n4. Total steps N (sum of person steps and steps moved by escalator during transit):\n   • For Rohan: N = 30 + e × t_R = 30 + e(30 / v) = 30 + 30(e / v).\n   • For Sanya: N = 40 + e × t_S = 40 + e(20 / v) = 40 + 20(e / v).\n5. Equate both expressions for N:\n   30 + 30(e / v) = 40 + 20(e / v)\n   10(e / v) = 10 ⇒ e / v = 1 ⇒ e = v.\n6. Substitute e / v = 1 into either equation:\n   N = 30 + 30(1) = 60 steps.\n\nShortcut: Time ratio = (30/1) : (40/2) = 30 : 20. 30 + 30k = 40 + 20k ⇒ 10k = 10 ⇒ k = 1. N = 30 + 30 = 60 steps.\n\nTrap: Averaging the two step counts to 35 steps.",
+      "explanation": "Concept: Moving Conveyor Kinetics - Constant Spatial Invariant (N = Person Steps + Escalator Steps).\n\nStep-by-step:\n1. Let the escalator speed be e steps/second, and total visible steps be N.\n2. Let Rohan's walking speed be v steps/second. Sanya's walking speed is 2v steps/second.\n3. Time taken:\n• Rohan takes 30 steps at speed v ⇒ Time t_R = 30 / v seconds.\n• Sanya takes 40 steps at speed 2v ⇒ Time t_S = 40 / (2v) = 20 / v seconds.\n4. Total steps N (sum of person steps and steps moved by escalator during transit):\n• For Rohan: N = 30 + e × t_R = 30 + e(30 / v) = 30 + 30(e / v).\n• For Sanya: N = 40 + e × t_S = 40 + e(20 / v) = 40 + 20(e / v).\n5. Equate both expressions for N:\n30 + 30(e / v) = 40 + 20(e / v)\n10(e / v) = 10 ⇒ e / v = 1 ⇒ e = v.\n6. Substitute e / v = 1 into either equation:\nN = 30 + 30(1) = 60 steps.\n\nShortcut: Time ratio = (30/1) : (40/2) = 30 : 20. 30 + 30k = 40 + 20k ⇒ 10k = 10 ⇒ k = 1. N = 30 + 30 = 60 steps.\n\nTrap: Averaging the two step counts to 35 steps.",
       "tags": [
         "Arithmetic — TSD"
       ]
@@ -7500,7 +7500,7 @@ window.ORBIT_MOCK_DATA = {
         "2.5 km/h"
       ],
       "answer": 0,
-      "explanation": "Concept: Simultaneous Non-Linear Reciprocal System in River Navigation.\n\nStep-by-step:\n1. Let downstream speed be d and upstream speed be u.\n2. Equations from given transit times:\n   (1) 48/d + 30/u = 6\n   (2) 36/d + 40/u = 6.25 = 25/4\n3. Eliminate 1/d by equating coefficients:\n   Multiply (1) by 3: 144/d + 90/u = 18\n   Multiply (2) by 4: 144/d + 160/u = 25\n4. Subtract the equations:\n   70/u = 7 ⇒ u = 10 km/h.\n5. Substitute u = 10 into (1):\n   48/d + 30/10 = 6 ⇒ 48/d + 3 = 6 ⇒ 48/d = 3 ⇒ d = 16 km/h.\n6. We have:\n   Speed downstream d = boat + stream = 16\n   Speed upstream u = boat − stream = 10\n7. Speed of river current s = (d − u) / 2 = (16 − 10) / 2 = 6 / 2 = 2 km/h.\n\nShortcut: Solve 48/d + 30/u = 6 and 36/d + 40/u = 6.25 ⇒ u = 10, d = 16. Stream = (16 − 10)/2 = 2 km/h.\n\nTrap: Finding the speed of the boat in still water (13 km/h) instead of the stream speed.",
+      "explanation": "Concept: Simultaneous Non-Linear Reciprocal System in River Navigation.\n\nStep-by-step:\n1. Let downstream speed be d and upstream speed be u.\n2. Equations from given transit times:\n(1) 48/d + 30/u = 6\n(2) 36/d + 40/u = 6.25 = 25/4\n3. Eliminate 1/d by equating coefficients:\nMultiply (1) by 3: 144/d + 90/u = 18\nMultiply (2) by 4: 144/d + 160/u = 25\n4. Subtract the equations:\n70/u = 7 ⇒ u = 10 km/h.\n5. Substitute u = 10 into (1):\n48/d + 30/10 = 6 ⇒ 48/d + 3 = 6 ⇒ 48/d = 3 ⇒ d = 16 km/h.\n6. We have:\nSpeed downstream d = boat + stream = 16\nSpeed upstream u = boat − stream = 10\n7. Speed of river current s = (d − u) / 2 = (16 − 10) / 2 = 6 / 2 = 2 km/h.\n\nShortcut: Solve 48/d + 30/u = 6 and 36/d + 40/u = 6.25 ⇒ u = 10, d = 16. Stream = (16 − 10)/2 = 2 km/h.\n\nTrap: Finding the speed of the boat in still water (13 km/h) instead of the stream speed.",
       "tags": [
         "Arithmetic — Boats & Streams"
       ]
@@ -7519,7 +7519,7 @@ window.ORBIT_MOCK_DATA = {
         "₹9,000"
       ],
       "answer": 1,
-      "explanation": "Concept: Multi-Period Present Value Annuity Discounting: PV = x/(1+r) + x/(1+r)² + x/(1+r)³.\n\nStep-by-step:\n1. Loan principal PV = ₹25,220. Interest rate r = 5% = 1/20.\n2. Discount factor = 1 + r = 21/20.\n3. Express present value as sum of discounted cash flows:\n   PV = x [ (20/21) + (20/21)² + (20/21)³ ]\n   = x [ (20/21) + (400/441) + (8,000/9,261) ].\n4. Common denominator is 21³ = 9,261:\n   Numerators: (20 × 441) + (400 × 21) + 8,000 = 8,820 + 8,400 + 8,000 = 25,220.\n5. Equate:\n   25,220 = x × (25,220 / 9,261)\n   x = ₹9,261.\n\nShortcut: Sum of discount terms = 25,220 / 9,261. Since PV = 25,220, installment x = ₹9,261.\n\nTrap: Ignoring compounding across the 3 years and using simple interest division.",
+      "explanation": "Concept: Multi-Period Present Value Annuity Discounting: PV = x/(1+r) + x/(1+r)² + x/(1+r)³.\n\nStep-by-step:\n1. Loan principal PV = ₹25,220. Interest rate r = 5% = 1/20.\n2. Discount factor = 1 + r = 21/20.\n3. Express present value as sum of discounted cash flows:\nPV = x [ (20/21) + (20/21)² + (20/21)³ ]\n= x [ (20/21) + (400/441) + (8,000/9,261) ].\n4. Common denominator is 21³ = 9,261:\nNumerators: (20 × 441) + (400 × 21) + 8,000 = 8,820 + 8,400 + 8,000 = 25,220.\n5. Equate:\n25,220 = x × (25,220 / 9,261)\nx = ₹9,261.\n\nShortcut: Sum of discount terms = 25,220 / 9,261. Since PV = 25,220, installment x = ₹9,261.\n\nTrap: Ignoring compounding across the 3 years and using simple interest division.",
       "tags": [
         "Arithmetic — Interest"
       ]
@@ -7538,7 +7538,7 @@ window.ORBIT_MOCK_DATA = {
         "₹250 per kg"
       ],
       "answer": 2,
-      "explanation": "Concept: Weighted Cost of Mixture with Product Spoilage / Shrinkage Adjustment.\n\nStep-by-step:\n1. Consider a batch of 5 kg (3 kg of A + 2 kg of B):\n   • Cost of Type A = 3 kg × ₹180 = ₹540.\n   • Cost of Type B = 2 kg × ₹240 = ₹480.\n   • Total Cost = ₹540 + ₹480 = ₹1,020.\n2. Desired total revenue at 20% profit on total cost:\n   Target Revenue = 1,020 × 1.20 = ₹1,224.\n3. Available sellable weight after 10% packaging loss:\n   Sellable Weight = 5 kg × (1 − 0.10) = 4.5 kg.\n4. Selling price per kg of packaged tea:\n   SP per kg = Target Revenue / Sellable Weight = 1,224 / 4.5 = ₹272 per kg.\n\nShortcut: Weighted cost = (3×180 + 2×240)/5 = 1,020 / 5 = ₹204/kg. Accounting for 10% loss: Effective cost = 204 / 0.90 = ₹226.67/kg. SP at 20% profit = 226.67 × 1.20 = ₹272/kg.\n\nTrap: Applying the 20% profit to ₹204 without dividing by 0.90 for shrinkage loss.",
+      "explanation": "Concept: Weighted Cost of Mixture with Product Spoilage / Shrinkage Adjustment.\n\nStep-by-step:\n1. Consider a batch of 5 kg (3 kg of A + 2 kg of B):\n• Cost of Type A = 3 kg × ₹180 = ₹540.\n• Cost of Type B = 2 kg × ₹240 = ₹480.\n• Total Cost = ₹540 + ₹480 = ₹1,020.\n2. Desired total revenue at 20% profit on total cost:\nTarget Revenue = 1,020 × 1.20 = ₹1,224.\n3. Available sellable weight after 10% packaging loss:\nSellable Weight = 5 kg × (1 − 0.10) = 4.5 kg.\n4. Selling price per kg of packaged tea:\nSP per kg = Target Revenue / Sellable Weight = 1,224 / 4.5 = ₹272 per kg.\n\nShortcut: Weighted cost = (3×180 + 2×240)/5 = 1,020 / 5 = ₹204/kg. Accounting for 10% loss: Effective cost = 204 / 0.90 = ₹226.67/kg. SP at 20% profit = 226.67 × 1.20 = ₹272/kg.\n\nTrap: Applying the 20% profit to ₹204 without dividing by 0.90 for shrinkage loss.",
       "tags": [
         "Arithmetic — Mixtures & Alligations"
       ]
@@ -7557,7 +7557,7 @@ window.ORBIT_MOCK_DATA = {
         "25th day"
       ],
       "answer": 3,
-      "explanation": "Concept: Discrete Work with Nightly Retrogression (The Monkey-Climbing-Greasy-Pole Paradigm).\n\nStep-by-step:\n1. Daily gross construction rate = 100 metres / 20 days = 5 metres/day.\n2. Nightly collapse = 1 metre/night.\n3. Net daily gain during a complete 24-hour cycle = 5 − 1 = 4 metres/day.\n4. Critical Look-Ahead Principle: On the final day, when the wall reaches 100 metres during daytime work, it achieves the target before any night collapse occurs.\n   • Reserve the final day's gross construction of 5 metres.\n   • Target height for complete cycles = 100 − 5 = 95 metres.\n5. Number of complete cycles to reach or exceed 95 metres:\n   95 / 4 = 23.75 ⇒ 24 full cycles.\n6. After 24 full days and nights:\n   Height achieved = 24 × 4 = 96 metres.\n7. On the 25th day:\n   The crew constructs up to 5 metres, reaching 96 + 5 = 101 metres (crossing the 100-metre threshold).\n8. Therefore, the wall first reaches 100 metres on the 25th day.\n\nShortcut: Net rate = 4 m/day. Gross daily leap = 5 m. After 24 days: 96 m. Day 25: 96 + 4 = 100 m reached during working hours. Day 25.\n\nTrap: Dividing 100 by net rate 4 to get 25 days, which coincidentally gives 25 here, but fails to verify the morning crossing threshold.",
+      "explanation": "Concept: Discrete Work with Nightly Retrogression (The Monkey-Climbing-Greasy-Pole Paradigm).\n\nStep-by-step:\n1. Daily gross construction rate = 100 metres / 20 days = 5 metres/day.\n2. Nightly collapse = 1 metre/night.\n3. Net daily gain during a complete 24-hour cycle = 5 − 1 = 4 metres/day.\n4. Critical Look-Ahead Principle: On the final day, when the wall reaches 100 metres during daytime work, it achieves the target before any night collapse occurs.\n• Reserve the final day's gross construction of 5 metres.\n• Target height for complete cycles = 100 − 5 = 95 metres.\n5. Number of complete cycles to reach or exceed 95 metres:\n95 / 4 = 23.75 ⇒ 24 full cycles.\n6. After 24 full days and nights:\nHeight achieved = 24 × 4 = 96 metres.\n7. On the 25th day:\nThe crew constructs up to 5 metres, reaching 96 + 5 = 101 metres (crossing the 100-metre threshold).\n8. Therefore, the wall first reaches 100 metres on the 25th day.\n\nShortcut: Net rate = 4 m/day. Gross daily leap = 5 m. After 24 days: 96 m. Day 25: 96 + 4 = 100 m reached during working hours. Day 25.\n\nTrap: Dividing 100 by net rate 4 to get 25 days, which coincidentally gives 25 here, but fails to verify the morning crossing threshold.",
       "tags": [
         "Arithmetic — Time & Work"
       ]
@@ -7576,7 +7576,7 @@ window.ORBIT_MOCK_DATA = {
         "72 runs"
       ],
       "answer": 0,
-      "explanation": "Concept: Aggregate Run Equality in Expanding Innings Sets.\n\nStep-by-step:\n1. Let the original average after 30 innings be A.\n   Total runs initially = 30 A.\n2. Runs added in 31st and 32nd innings = 108 + 88 = 196 runs.\n   Total runs after 32 innings = 30 A + 196.\n3. The new average is A + 2 over 32 innings:\n   Total runs = 32 × (A + 2) = 32 A + 64.\n4. Equate both expressions:\n   30 A + 196 = 32 A + 64\n   2 A = 132 ⇒ A = 66 runs.\n5. The question asks for his NEW batting average:\n   New Average = A + 2 = 66 + 2 = 68 runs.\n\nShortcut: Excess runs above old average = 196 − 2A = 64 ⇒ A = 66. New average = 66 + 2 = 68 runs.\n\nTrap: Submitting the old average of 66 runs rather than the new average of 68 runs.",
+      "explanation": "Concept: Aggregate Run Equality in Expanding Innings Sets.\n\nStep-by-step:\n1. Let the original average after 30 innings be A.\nTotal runs initially = 30 A.\n2. Runs added in 31st and 32nd innings = 108 + 88 = 196 runs.\nTotal runs after 32 innings = 30 A + 196.\n3. The new average is A + 2 over 32 innings:\nTotal runs = 32 × (A + 2) = 32 A + 64.\n4. Equate both expressions:\n30 A + 196 = 32 A + 64\n2 A = 132 ⇒ A = 66 runs.\n5. The question asks for his NEW batting average:\nNew Average = A + 2 = 66 + 2 = 68 runs.\n\nShortcut: Excess runs above old average = 196 − 2A = 64 ⇒ A = 66. New average = 66 + 2 = 68 runs.\n\nTrap: Submitting the old average of 66 runs rather than the new average of 68 runs.",
       "tags": [
         "Arithmetic — Averages"
       ]
@@ -7595,7 +7595,7 @@ window.ORBIT_MOCK_DATA = {
         "₹475,200"
       ],
       "answer": 1,
-      "explanation": "Concept: Compound Successive Multiplicative Depreciation: V = V₀ × (1 − d₁) × (1 − d₂) × (1 − d₃).\n\nStep-by-step:\n1. Initial cost V₀ = ₹800,000.\n2. Depreciation factors:\n   • Year 1: Depreciates by 15% ⇒ retains 85% = 0.85 = 17/20.\n   • Year 2: Depreciates by 15% ⇒ retains 85% = 0.85 = 17/20.\n   • Year 3: Depreciates by 20% ⇒ retains 80% = 0.80 = 4/5.\n3. Residual value V₃ = 800,000 × (17/20) × (17/20) × (4/5)\n   = 800,000 × (289 / 400) × (4 / 5)\n   = (800,000 / 2,000) × (289 × 4)\n   = 400 × 1,156 = ₹462,400.\n\nShortcut: V₃ = 800,000 × 0.85² × 0.80 = 800,000 × 0.7225 × 0.80 = 800,000 × 0.578 = ₹462,400.\n\nTrap: Summing depreciation rates linearly (15 + 15 + 20 = 50%), yielding an incorrect ₹400,000.",
+      "explanation": "Concept: Compound Successive Multiplicative Depreciation: V = V₀ × (1 − d₁) × (1 − d₂) × (1 − d₃).\n\nStep-by-step:\n1. Initial cost V₀ = ₹800,000.\n2. Depreciation factors:\n• Year 1: Depreciates by 15% ⇒ retains 85% = 0.85 = 17/20.\n• Year 2: Depreciates by 15% ⇒ retains 85% = 0.85 = 17/20.\n• Year 3: Depreciates by 20% ⇒ retains 80% = 0.80 = 4/5.\n3. Residual value V₃ = 800,000 × (17/20) × (17/20) × (4/5)\n= 800,000 × (289 / 400) × (4 / 5)\n= (800,000 / 2,000) × (289 × 4)\n= 400 × 1,156 = ₹462,400.\n\nShortcut: V₃ = 800,000 × 0.85² × 0.80 = 800,000 × 0.7225 × 0.80 = 800,000 × 0.578 = ₹462,400.\n\nTrap: Summing depreciation rates linearly (15 + 15 + 20 = 50%), yielding an incorrect ₹400,000.",
       "tags": [
         "Arithmetic — Percentages"
       ]
@@ -7614,7 +7614,7 @@ window.ORBIT_MOCK_DATA = {
         "155 metres"
       ],
       "answer": 2,
-      "explanation": "Concept: Constant-Speed Kinematic Proportionality in Competitive Track Races.\n\nStep-by-step:\n1. 'P beats Q by 100 metres or by 10 seconds':\n   This means when P crosses the 1,000 m finish line, Q is 100 metres behind (has covered 900 m) and needs 10 more seconds to reach the finish line.\n   Speed of Q = 100 metres / 10 seconds = 10 m/s.\n2. In the time P covers 1,000 m, Q covers 900 m:\n   Ratio of distances (P : Q) = 1,000 : 900 = 10 : 9.\n3. In the same race, Q beats R by 50 metres:\n   When Q covers 1,000 m, R covers 950 m.\n   Ratio of distances (Q : R) = 1,000 : 950 = 20 : 19.\n4. Compound the distance ratios to compare P and R directly:\n   Distance of R when P covers 1,000 m:\n   d_R = 1,000 × (Q / P) × (R / Q) = 1,000 × (9 / 10) × (19 / 20)\n   = 100 × 9 × (19 / 20)\n   = 5 × 9 × 19 = 45 × 19 = 855 metres.\n5. Distance by which P beats R = 1,000 − 855 = 145 metres.\n\nShortcut: When P covers 1,000 m, Q covers 900 m. When Q covers 900 m, R covers 900 × (950/1000) = 855 m. Margin = 1,000 − 855 = 145 m.\n\nTrap: Simply adding the two head-starts (100 + 50 = 150 m), ignoring that R's deficit to Q occurs over 900 m rather than 1,000 m.",
+      "explanation": "Concept: Constant-Speed Kinematic Proportionality in Competitive Track Races.\n\nStep-by-step:\n1. 'P beats Q by 100 metres or by 10 seconds':\nThis means when P crosses the 1,000 m finish line, Q is 100 metres behind (has covered 900 m) and needs 10 more seconds to reach the finish line.\nSpeed of Q = 100 metres / 10 seconds = 10 m/s.\n2. In the time P covers 1,000 m, Q covers 900 m:\nRatio of distances (P : Q) = 1,000 : 900 = 10 : 9.\n3. In the same race, Q beats R by 50 metres:\nWhen Q covers 1,000 m, R covers 950 m.\nRatio of distances (Q : R) = 1,000 : 950 = 20 : 19.\n4. Compound the distance ratios to compare P and R directly:\nDistance of R when P covers 1,000 m:\nd_R = 1,000 × (Q / P) × (R / Q) = 1,000 × (9 / 10) × (19 / 20)\n= 100 × 9 × (19 / 20)\n= 5 × 9 × 19 = 45 × 19 = 855 metres.\n5. Distance by which P beats R = 1,000 − 855 = 145 metres.\n\nShortcut: When P covers 1,000 m, Q covers 900 m. When Q covers 900 m, R covers 900 × (950/1000) = 855 m. Margin = 1,000 − 855 = 145 m.\n\nTrap: Simply adding the two head-starts (100 + 50 = 150 m), ignoring that R's deficit to Q occurs over 900 m rather than 1,000 m.",
       "tags": [
         "Arithmetic — TSD"
       ]
@@ -7633,7 +7633,7 @@ window.ORBIT_MOCK_DATA = {
         "21 : 29"
       ],
       "answer": 3,
-      "explanation": "Concept: Mass-Weighted Component Aggregation in Multi-Alloy Fusion.\n\nStep-by-step:\n1. Ingot 1 (10 kg, Gold : Silver = 3 : 2):\n   • Gold = (3/5) × 10 = 6 kg.\n   • Silver = (2/5) × 10 = 4 kg.\n2. Ingot 2 (15 kg, Gold : Silver = 1 : 2):\n   • Gold = (1/3) × 15 = 5 kg.\n   • Silver = (2/3) × 15 = 10 kg.\n3. Ingot 3 (25 kg, Gold : Silver = 2 : 3):\n   • Gold = (2/5) × 25 = 10 kg.\n   • Silver = (3/5) × 25 = 15 kg.\n4. Total Gold = 6 + 5 + 10 = 21 kg.\n   Total Silver = 4 + 10 + 15 = 29 kg.\n5. Ratio of Gold to Silver in master ingot = 21 : 29.\n\nShortcut: Gold = 6 + 5 + 10 = 21 kg. Silver = 4 + 10 + 15 = 29 kg. Ratio = 21 : 29.\n\nTrap: Taking unweighted arithmetic average of ratio fractions.",
+      "explanation": "Concept: Mass-Weighted Component Aggregation in Multi-Alloy Fusion.\n\nStep-by-step:\n1. Ingot 1 (10 kg, Gold : Silver = 3 : 2):\n• Gold = (3/5) × 10 = 6 kg.\n• Silver = (2/5) × 10 = 4 kg.\n2. Ingot 2 (15 kg, Gold : Silver = 1 : 2):\n• Gold = (1/3) × 15 = 5 kg.\n• Silver = (2/3) × 15 = 10 kg.\n3. Ingot 3 (25 kg, Gold : Silver = 2 : 3):\n• Gold = (2/5) × 25 = 10 kg.\n• Silver = (3/5) × 25 = 15 kg.\n4. Total Gold = 6 + 5 + 10 = 21 kg.\nTotal Silver = 4 + 10 + 15 = 29 kg.\n5. Ratio of Gold to Silver in master ingot = 21 : 29.\n\nShortcut: Gold = 6 + 5 + 10 = 21 kg. Silver = 4 + 10 + 15 = 29 kg. Ratio = 21 : 29.\n\nTrap: Taking unweighted arithmetic average of ratio fractions.",
       "tags": [
         "Arithmetic — Mixtures"
       ]
@@ -7646,7 +7646,7 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "A daily commuter drives from home to his office at a constant speed. One morning, he increases his driving speed by 25% and arrives at his office 12 minutes earlier than his usual arrival time. How many minutes does his usual commute take?",
       "answerText": "60",
-      "explanation": "Concept: Inverse Proportionality of Speed and Time under Constant Distance: s₁ / s₂ = t₂ / t₁.\n\nStep-by-step:\n1. Let normal speed be s and normal travel time be t minutes.\n2. New speed s' = s × (1 + 0.25) = 1.25 s = (5/4) s.\n3. Since distance d = s × t is constant, time is inversely proportional to speed:\n   New time t' = (4/5) t.\n4. Time saved = t − t' = t − (4/5) t = (1/5) t.\n5. Given time saved = 12 minutes:\n   (1/5) t = 12 ⇒ t = 12 × 5 = 60 minutes.\n6. The usual commute takes 60 minutes.\n\nShortcut: Speed ratio = 4 : 5 ⇒ Time ratio = 5 : 4. Difference of 1 unit = 12 minutes. Normal time (5 units) = 5 × 12 = 60 minutes.\n\nTrap: Multiplying 12 by 4 instead of 5, giving 48 minutes (which is the new fast time, not the usual time).",
+      "explanation": "Concept: Inverse Proportionality of Speed and Time under Constant Distance: s₁ / s₂ = t₂ / t₁.\n\nStep-by-step:\n1. Let normal speed be s and normal travel time be t minutes.\n2. New speed s' = s × (1 + 0.25) = 1.25 s = (5/4) s.\n3. Since distance d = s × t is constant, time is inversely proportional to speed:\nNew time t' = (4/5) t.\n4. Time saved = t − t' = t − (4/5) t = (1/5) t.\n5. Given time saved = 12 minutes:\n(1/5) t = 12 ⇒ t = 12 × 5 = 60 minutes.\n6. The usual commute takes 60 minutes.\n\nShortcut: Speed ratio = 4 : 5 ⇒ Time ratio = 5 : 4. Difference of 1 unit = 12 minutes. Normal time (5 units) = 5 × 12 = 60 minutes.\n\nTrap: Multiplying 12 by 4 instead of 5, giving 48 minutes (which is the new fast time, not the usual time).",
       "tags": [
         "Arithmetic — TSD"
       ]
@@ -7659,7 +7659,7 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "A retailer sells an electronic accessory at a profit of 20%. Had he bought it for 20% less and sold it for ₹100 less, he would have gained a profit of 25%. What was the original cost price of the accessory in rupees?",
       "answerText": "500",
-      "explanation": "Concept: Two-State Cost and Selling Price System with Multiplicative Profit Margin.\n\nStep-by-step:\n1. Let the original Cost Price be CP.\n   Original Selling Price SP = CP × (1 + 0.20) = 1.20 CP.\n2. In the hypothetical scenario:\n   • New Cost Price CP' = CP × (1 − 0.20) = 0.80 CP.\n   • New Selling Price SP' = SP − 100 = 1.20 CP − 100.\n3. The new transaction yields a 25% profit:\n   SP' = CP' × (1 + 0.25) = 0.80 CP × 1.25 = 1.00 CP.\n4. Equate the two expressions for SP':\n   1.20 CP − 100 = 1.00 CP\n   0.20 CP = 100\n   CP = 100 / 0.20 = 500.\n5. The original cost price is ₹500.\n\nShortcut: 1.20 CP − 100 = 0.80 CP × 1.25 = 1.00 CP ⇒ 0.20 CP = 100 ⇒ CP = ₹500.\n\nTrap: Applying the 25% profit to the original cost price rather than the discounted new cost price.",
+      "explanation": "Concept: Two-State Cost and Selling Price System with Multiplicative Profit Margin.\n\nStep-by-step:\n1. Let the original Cost Price be CP.\nOriginal Selling Price SP = CP × (1 + 0.20) = 1.20 CP.\n2. In the hypothetical scenario:\n• New Cost Price CP' = CP × (1 − 0.20) = 0.80 CP.\n• New Selling Price SP' = SP − 100 = 1.20 CP − 100.\n3. The new transaction yields a 25% profit:\nSP' = CP' × (1 + 0.25) = 0.80 CP × 1.25 = 1.00 CP.\n4. Equate the two expressions for SP':\n1.20 CP − 100 = 1.00 CP\n0.20 CP = 100\nCP = 100 / 0.20 = 500.\n5. The original cost price is ₹500.\n\nShortcut: 1.20 CP − 100 = 0.80 CP × 1.25 = 1.00 CP ⇒ 0.20 CP = 100 ⇒ CP = ₹500.\n\nTrap: Applying the 25% profit to the original cost price rather than the discounted new cost price.",
       "tags": [
         "Arithmetic — Profit & Loss"
       ]
@@ -7672,7 +7672,7 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Mechanic A can overhaul an engine alone in 16 hours, while Mechanic B can do the same job alone in 24 hours. Working together with apprentice C, all three complete the overhaul in 8 hours. If the total payment for the job is ₹7,200, how many rupees should apprentice C receive?",
       "answerText": "1200",
-      "explanation": "Concept: Payment in Proportion to Individual Work Contribution: Wage = Contract Value × (Units Done / Total Units).\n\nStep-by-step:\n1. Let total work = LCM(16, 24, 8) = 48 units.\n2. Hourly rates:\n   • Rate of A = 48 / 16 = 3 units/hour.\n   • Rate of B = 48 / 24 = 2 units/hour.\n   • Combined rate (A + B + C) = 48 / 8 = 6 units/hour.\n3. Apprentice C's hourly rate:\n   Rate of C = 6 − (3 + 2) = 1 unit/hour.\n4. Total work done by C in 8 hours = 1 unit/hour × 8 hours = 8 units.\n5. Fraction of work done by C = 8 / 48 = 1 / 6.\n6. C’s wage = (1 / 6) × ₹7,200 = ₹1,200.\n\nShortcut: C's rate = 1/8 − (1/16 + 1/24) = 1/48. In 8 hours, C does 8/48 = 1/6 of total work. Wage = 7,200 / 6 = ₹1,200.\n\nTrap: Dividing total wages into equal thirds (7,200 / 3 = 2,400).",
+      "explanation": "Concept: Payment in Proportion to Individual Work Contribution: Wage = Contract Value × (Units Done / Total Units).\n\nStep-by-step:\n1. Let total work = LCM(16, 24, 8) = 48 units.\n2. Hourly rates:\n• Rate of A = 48 / 16 = 3 units/hour.\n• Rate of B = 48 / 24 = 2 units/hour.\n• Combined rate (A + B + C) = 48 / 8 = 6 units/hour.\n3. Apprentice C's hourly rate:\nRate of C = 6 − (3 + 2) = 1 unit/hour.\n4. Total work done by C in 8 hours = 1 unit/hour × 8 hours = 8 units.\n5. Fraction of work done by C = 8 / 48 = 1 / 6.\n6. C’s wage = (1 / 6) × ₹7,200 = ₹1,200.\n\nShortcut: C's rate = 1/8 − (1/16 + 1/24) = 1/48. In 8 hours, C does 8/48 = 1/6 of total work. Wage = 7,200 / 6 = ₹1,200.\n\nTrap: Dividing total wages into equal thirds (7,200 / 3 = 2,400).",
       "tags": [
         "Arithmetic — Time & Work"
       ]
@@ -7685,7 +7685,7 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "The difference between compound interest (compounded annually) and simple interest on a certain principal for 3 years at 10% per annum is ₹620. What is the value of the principal in rupees?",
       "answerText": "20000",
-      "explanation": "Concept: Standard 3-Year CI-SI Difference Identity: Difference = P × (r / 100)² × [ (300 + r) / 100 ].\n\nStep-by-step:\n1. Formula for 3-year CI − SI difference:\n   Δ = P × (r / 100)² × (3 + r/100) = P × (r² / 10,000) × [ (300 + r) / 100 ].\n2. Substitute r = 10:\n   Δ = P × (100 / 10,000) × (310 / 100)\n   = P × (1 / 100) × (31 / 10)\n   = P × (31 / 1,000).\n3. Given Δ = ₹620:\n   P × (31 / 1,000) = 620\n   P = (620 × 1,000) / 31\n   P = 20 × 1,000 = 20,000.\n4. The principal is ₹20,000.\n\nShortcut: 3-year difference factor at 10% = 3.1% = 0.031. P = 620 / 0.031 = ₹20,000.\n\nTrap: Using the 2-year difference formula P(r/100)² which omits the third-year compounding factor.",
+      "explanation": "Concept: Standard 3-Year CI-SI Difference Identity: Difference = P × (r / 100)² × [ (300 + r) / 100 ].\n\nStep-by-step:\n1. Formula for 3-year CI − SI difference:\nΔ = P × (r / 100)² × (3 + r/100) = P × (r² / 10,000) × [ (300 + r) / 100 ].\n2. Substitute r = 10:\nΔ = P × (100 / 10,000) × (310 / 100)\n= P × (1 / 100) × (31 / 10)\n= P × (31 / 1,000).\n3. Given Δ = ₹620:\nP × (31 / 1,000) = 620\nP = (620 × 1,000) / 31\nP = 20 × 1,000 = 20,000.\n4. The principal is ₹20,000.\n\nShortcut: 3-year difference factor at 10% = 3.1% = 0.031. P = 620 / 0.031 = ₹20,000.\n\nTrap: Using the 2-year difference formula P(r/100)² which omits the third-year compounding factor.",
       "tags": [
         "Arithmetic — Interest"
       ]
@@ -7698,7 +7698,7 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "A commuter walks up an ascending escalator and counts 40 steps to reach the top in 20 seconds. Walking down the same ascending escalator at the same constant walking speed, it takes the commuter 60 seconds to reach the bottom. How many steps are visible on the escalator when it is turned off?",
       "answerText": "60",
-      "explanation": "Concept: Moving Escalator Invariant: N = t × (v_walk ± v_escalator).\n\nStep-by-step:\n1. Walking speed of commuter = 40 steps / 20 s = 2 steps/second.\n2. In the ascending direction (walking with escalator):\n   Time t₁ = 20 seconds.\n   Total steps N = 20 × (2 + e) = 40 + 20e.\n3. In the descending direction (walking against escalator):\n   Time t₂ = 60 seconds.\n   Total steps N = 60 × (2 − e) = 120 − 60e.\n4. Equate the two expressions for N:\n   40 + 20e = 120 − 60e\n   80e = 80 ⇒ e = 1 step/second.\n5. Compute total visible steps N:\n   N = 40 + 20(1) = 60 steps.\n\nShortcut: Speed = 2 steps/s. Time against is 3 times time with ⇒ 2 + e = 3(2 − e) ⇒ 4e = 4 ⇒ e = 1 step/s. N = 20 × (2 + 1) = 60 steps.\n\nTrap: Averaging the time intervals.",
+      "explanation": "Concept: Moving Escalator Invariant: N = t × (v_walk ± v_escalator).\n\nStep-by-step:\n1. Walking speed of commuter = 40 steps / 20 s = 2 steps/second.\n2. In the ascending direction (walking with escalator):\nTime t₁ = 20 seconds.\nTotal steps N = 20 × (2 + e) = 40 + 20e.\n3. In the descending direction (walking against escalator):\nTime t₂ = 60 seconds.\nTotal steps N = 60 × (2 − e) = 120 − 60e.\n4. Equate the two expressions for N:\n40 + 20e = 120 − 60e\n80e = 80 ⇒ e = 1 step/second.\n5. Compute total visible steps N:\nN = 40 + 20(1) = 60 steps.\n\nShortcut: Speed = 2 steps/s. Time against is 3 times time with ⇒ 2 + e = 3(2 − e) ⇒ 4e = 4 ⇒ e = 1 step/s. N = 20 × (2 + 1) = 60 steps.\n\nTrap: Averaging the time intervals.",
       "tags": [
         "Arithmetic — TSD"
       ]
@@ -7711,7 +7711,7 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "A 72-litre drum is completely filled with pure spirit. A lab technician extracts 18 litres of spirit and fills the drum with water. This process is repeated a second time (total of 2 extractions and replacements). How many litres of pure spirit remain in the drum?",
       "answerText": "40.5",
-      "explanation": "Concept: Multiplicative Fractional Depletion: Final Spirit = Initial × (1 − x/V)ⁿ.\n\nStep-by-step:\n1. Total capacity V = 72 litres.\n2. Volume replaced in each operation x = 18 litres.\n3. Fraction removed in each operation = x / V = 18 / 72 = 1 / 4.\n4. Fraction remaining after each operation = 1 − 1/4 = 3 / 4.\n5. Number of operations n = 2.\n6. Final volume of pure spirit = 72 × (3 / 4)²\n   = 72 × (9 / 16)\n   = (72 / 16) × 9\n   = 4.5 × 9 = 40.5 litres.\n\nShortcut: 72 × (3/4)² = 72 × 9/16 = 4.5 × 9 = 40.5 litres.\n\nTrap: Subtracting 18 litres twice linearly (72 − 36 = 36), ignoring that the second extraction removes the diluted mixture.",
+      "explanation": "Concept: Multiplicative Fractional Depletion: Final Spirit = Initial × (1 − x/V)ⁿ.\n\nStep-by-step:\n1. Total capacity V = 72 litres.\n2. Volume replaced in each operation x = 18 litres.\n3. Fraction removed in each operation = x / V = 18 / 72 = 1 / 4.\n4. Fraction remaining after each operation = 1 − 1/4 = 3 / 4.\n5. Number of operations n = 2.\n6. Final volume of pure spirit = 72 × (3 / 4)²\n= 72 × (9 / 16)\n= (72 / 16) × 9\n= 4.5 × 9 = 40.5 litres.\n\nShortcut: 72 × (3/4)² = 72 × 9/16 = 4.5 × 9 = 40.5 litres.\n\nTrap: Subtracting 18 litres twice linearly (72 − 36 = 36), ignoring that the second extraction removes the diluted mixture.",
       "tags": [
         "Arithmetic — Mixtures"
       ]
@@ -7737,7 +7737,7 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Entrepreneurs X and Y start a business investing capital in the ratio 3 : 2. After 6 months, investor Z joins the partnership with an investment amount equal to that of Y. At the end of the year, the business earns a total net profit of ₹36,000. How many rupees is Z’s share of the annual profit?",
       "answerText": "6000",
-      "explanation": "Concept: Capital-Time Product Rule in Partnerships.\n\nStep-by-step:\n1. Let capital of X = 3 units, capital of Y = 2 units.\n2. Z joins after 6 months with capital equal to Y = 2 units.\n3. Compute capital-months for the full 12-month annual period:\n   • Partner X: 3 units × 12 months = 36 unit-months.\n   • Partner Y: 2 units × 12 months = 24 unit-months.\n   • Partner Z: 2 units × 6 months = 12 unit-months.\n4. Ratio of profit distribution (X : Y : Z):\n   36 : 24 : 12 = 3 : 2 : 1.\n5. Total parts = 3 + 2 + 1 = 6 parts.\n6. Total net profit = ₹36,000.\n   Z’s share (1 part) = (1 / 6) × ₹36,000 = ₹6,000.\n\nShortcut: Ratio X : Y : Z = 36 : 24 : 12 = 3 : 2 : 1. Z's share = 1/6 × 36,000 = ₹6,000.\n\nTrap: Forgetting that Z was invested for only 6 months, treating Z as having 24 unit-months.",
+      "explanation": "Concept: Capital-Time Product Rule in Partnerships.\n\nStep-by-step:\n1. Let capital of X = 3 units, capital of Y = 2 units.\n2. Z joins after 6 months with capital equal to Y = 2 units.\n3. Compute capital-months for the full 12-month annual period:\n• Partner X: 3 units × 12 months = 36 unit-months.\n• Partner Y: 2 units × 12 months = 24 unit-months.\n• Partner Z: 2 units × 6 months = 12 unit-months.\n4. Ratio of profit distribution (X : Y : Z):\n36 : 24 : 12 = 3 : 2 : 1.\n5. Total parts = 3 + 2 + 1 = 6 parts.\n6. Total net profit = ₹36,000.\nZ’s share (1 part) = (1 / 6) × ₹36,000 = ₹6,000.\n\nShortcut: Ratio X : Y : Z = 36 : 24 : 12 = 3 : 2 : 1. Z's share = 1/6 × 36,000 = ₹6,000.\n\nTrap: Forgetting that Z was invested for only 6 months, treating Z as having 24 unit-months.",
       "tags": [
         "Arithmetic — Partnership"
       ]
@@ -7750,7 +7750,7 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "A motorboat travels 48 km downstream and then returns upstream covering the same distance. The entire round trip takes 5 hours. If the speed of the river stream is 4 km/h, what is the speed of the motorboat in still water in km/h?",
       "answerText": "20",
-      "explanation": "Concept: Round-Trip Hydrodynamic Kinetics: d/(v + s) + d/(v − s) = Total Time.\n\nStep-by-step:\n1. Let speed of motorboat in still water be v km/h.\n   Stream speed s = 4 km/h.\n2. Downstream speed = v + 4.\n   Upstream speed = v − 4.\n3. Given one-way distance d = 48 km, and total time = 5 hours:\n   [ 48 / (v + 4) ] + [ 48 / (v − 4) ] = 5.\n4. Factor out 48 and combine fractions:\n   48 × [ (v − 4 + v + 4) / (v² − 16) ] = 5\n   48 × [ 2v / (v² − 16) ] = 5\n   96v = 5(v² − 16)\n   5v² − 96v − 80 = 0.\n5. Solve quadratic equation:\n   5v² − 100v + 4v − 80 = 0\n   5v(v − 20) + 4(v − 20) = 0\n   (5v + 4)(v − 20) = 0.\n6. Since speed must be positive, v = 20 km/h.\n\nShortcut: Test v = 20: Downstream = 48 / 24 = 2 hours. Upstream = 48 / 16 = 3 hours. Total = 2 + 3 = 5 hours. Holds perfectly!\n\nTrap: Using (v + 4) + (v − 4) in the denominator instead of setting up reciprocal time fractions.",
+      "explanation": "Concept: Round-Trip Hydrodynamic Kinetics: d/(v + s) + d/(v − s) = Total Time.\n\nStep-by-step:\n1. Let speed of motorboat in still water be v km/h.\nStream speed s = 4 km/h.\n2. Downstream speed = v + 4.\nUpstream speed = v − 4.\n3. Given one-way distance d = 48 km, and total time = 5 hours:\n[ 48 / (v + 4) ] + [ 48 / (v − 4) ] = 5.\n4. Factor out 48 and combine fractions:\n48 × [ (v − 4 + v + 4) / (v² − 16) ] = 5\n48 × [ 2v / (v² − 16) ] = 5\n96v = 5(v² − 16)\n5v² − 96v − 80 = 0.\n5. Solve quadratic equation:\n5v² − 100v + 4v − 80 = 0\n5v(v − 20) + 4(v − 20) = 0\n(5v + 4)(v − 20) = 0.\n6. Since speed must be positive, v = 20 km/h.\n\nShortcut: Test v = 20: Downstream = 48 / 24 = 2 hours. Upstream = 48 / 16 = 3 hours. Total = 2 + 3 = 5 hours. Holds perfectly!\n\nTrap: Using (v + 4) + (v − 4) in the denominator instead of setting up reciprocal time fractions.",
       "tags": [
         "Arithmetic — Boats & Streams"
       ]
@@ -7763,7 +7763,7 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Pipe P can fill a cistern in 15 hours and Pipe Q can fill it in 20 hours. Both pipes are opened simultaneously when the cistern is empty, but Pipe P is turned off 6 hours before the cistern is completely filled. How many total hours does it take to fill the cistern?",
       "answerText": "12",
-      "explanation": "Concept: Backwards Work Allocation with End-Phase Single-Pipe Operation.\n\nStep-by-step:\n1. Let cistern capacity = LCM(15, 20) = 60 units.\n2. Inflow rates:\n   • Rate of P = 60 / 15 = 4 units/hour.\n   • Rate of Q = 60 / 20 = 3 units/hour.\n3. In the final 6 hours of filling, Pipe P is turned off, so Pipe Q works alone:\n   Work completed by Q in final 6 hours = 6 hours × 3 units/hour = 18 units.\n4. Remaining work completed earlier by Pipes P and Q working together:\n   Remaining work = 60 − 18 = 42 units.\n5. Combined rate of (P + Q) = 4 + 3 = 7 units/hour.\n   Time both worked together = 42 / 7 = 6 hours.\n6. Total time taken to fill the cistern = 6 hours (together) + 6 hours (Q alone) = 12 hours.\n\nShortcut: Q alone in last 6 hours: 6 × 3 = 18 units. P+Q together do 60 − 18 = 42 units at 7 u/hr = 6 hours. Total time = 6 + 6 = 12 hours.\n\nTrap: Dividing 60 by 7 directly (8.57 hours) and subtracting 6 hours.",
+      "explanation": "Concept: Backwards Work Allocation with End-Phase Single-Pipe Operation.\n\nStep-by-step:\n1. Let cistern capacity = LCM(15, 20) = 60 units.\n2. Inflow rates:\n• Rate of P = 60 / 15 = 4 units/hour.\n• Rate of Q = 60 / 20 = 3 units/hour.\n3. In the final 6 hours of filling, Pipe P is turned off, so Pipe Q works alone:\nWork completed by Q in final 6 hours = 6 hours × 3 units/hour = 18 units.\n4. Remaining work completed earlier by Pipes P and Q working together:\nRemaining work = 60 − 18 = 42 units.\n5. Combined rate of (P + Q) = 4 + 3 = 7 units/hour.\nTime both worked together = 42 / 7 = 6 hours.\n6. Total time taken to fill the cistern = 6 hours (together) + 6 hours (Q alone) = 12 hours.\n\nShortcut: Q alone in last 6 hours: 6 × 3 = 18 units. P+Q together do 60 − 18 = 42 units at 7 u/hr = 6 hours. Total time = 6 + 6 = 12 hours.\n\nTrap: Dividing 60 by 7 directly (8.57 hours) and subtracting 6 hours.",
       "tags": [
         "Arithmetic — Time & Work"
       ]
@@ -7812,7 +7812,7 @@ window.ORBIT_MOCK_DATA = {
         "410 m"
       ],
       "answer": 2,
-      "explanation": "1. Key Concept: Total distance travelled during an emergency stop consists of two phases: reaction distance (d_react = speed * reaction_time) and braking distance (d_brake = u² / (2a)).\n2. Step-by-Step Solution:\n- Speeds in m/s: Car A = 72 * 5/18 = 20 m/s. Car B = 90 * 5/18 = 25 m/s.\n- Phase 1: Reaction time (1.0 s):\n  * Car A covers: 20 * 1 = 20 m.\n  * Car B covers: 25 * 1 = 25 m.\n  * Total reaction distance = 20 + 25 = 45 m.\n- Phase 2: Braking distance:\n  * For Car A: v² = u² - 2 a s => s_A = 20² / (2 * 2) = 400 / 4 = 100 m.\n  * For Car B: s_B = 25² / (2 * 2.5) = 625 / 5 = 125 m.\n  * Total braking distance = 100 + 125 = 225 m.\n- Total distance covered by both cars = 45 + 225 = 270 m.\n- Remaining separation between the cars = 600 - 270 = 330 m.\n3. Shortcut / Speed Technique: Group the kinetic braking formula: s = u² / (2a). For A: 400/4 = 100. For B: 625/5 = 125. Reaction = (20 + 25) * 1 = 45. Sum = 270. Separation = 600 - 270 = 330 m.\n4. Common Exam Trap: Forgetting to convert km/h to m/s, or neglecting the reaction time during which the cars continue moving at full cruising speed.",
+      "explanation": "1. Key Concept: Total distance travelled during an emergency stop consists of two phases: reaction distance (d_react = speed * reaction_time) and braking distance (d_brake = u² / (2a)).\n2. Step-by-Step Solution:\n- Speeds in m/s: Car A = 72 * 5/18 = 20 m/s. Car B = 90 * 5/18 = 25 m/s.\n- Phase 1: Reaction time (1.0 s):\n* Car A covers: 20 * 1 = 20 m.\n* Car B covers: 25 * 1 = 25 m.\n* Total reaction distance = 20 + 25 = 45 m.\n- Phase 2: Braking distance:\n* For Car A: v² = u² - 2 a s => s_A = 20² / (2 * 2) = 400 / 4 = 100 m.\n* For Car B: s_B = 25² / (2 * 2.5) = 625 / 5 = 125 m.\n* Total braking distance = 100 + 125 = 225 m.\n- Total distance covered by both cars = 45 + 225 = 270 m.\n- Remaining separation between the cars = 600 - 270 = 330 m.\n3. Shortcut / Speed Technique: Group the kinetic braking formula: s = u² / (2a). For A: 400/4 = 100. For B: 625/5 = 125. Reaction = (20 + 25) * 1 = 45. Sum = 270. Separation = 600 - 270 = 330 m.\n4. Common Exam Trap: Forgetting to convert km/h to m/s, or neglecting the reaction time during which the cars continue moving at full cruising speed.",
       "difficulty": "exam-plus",
       "section": "QA"
     },
@@ -7844,7 +7844,7 @@ window.ORBIT_MOCK_DATA = {
         "4:15 PM"
       ],
       "answer": 0,
-      "explanation": "1. Key Concept: Segmented work rate calculation across discrete time intervals where individual productivity rates vary due to operational fatigue.\n2. Step-by-Step Solution:\n- Machine A rates across intervals:\n  * Hours 1 to 4 (8:00 AM – 12:00 PM): 60 units/hr.\n  * Hours 5 to 7 (12:00 PM – 3:00 PM): 60 * (1 - 0.20) = 48 units/hr.\n  * Hour 8 onwards (after 3:00 PM): 48 * (1 - 0.25) = 36 units/hr.\n- Machine B rate: Constant at 45 units/hr.\n- Interval 1 (8:00 AM to 12:00 PM, 4 hours):\n  * Combined rate = 60 + 45 = 105 units/hr.\n  * Output = 4 * 105 = 420 units.\n- Interval 2 (12:00 PM to 3:00 PM, 3 hours):\n  * Combined rate = 48 + 45 = 93 units/hr.\n  * Output = 3 * 93 = 279 units.\n- Cumulative output by 3:00 PM = 420 + 279 = 699 units.\n- Remaining components = 753 - 699 = 54 units.\n- Interval 3 (After 3:00 PM):\n  * Combined rate = 36 + 45 = 81 units/hr.\n  * Time required = 54 / 81 = 2/3 hour = 40 minutes.\n- Completion time = 3:00 PM + 40 minutes = 3:40 PM.\n3. Shortcut / Speed Technique: Track the hourly shortfall from 753: After 4h: 753 - 420 = 333. After 3h: 333 - 279 = 54. Rate is 81. 54/81 = 2/3 hr = 40 min.\n4. Common Exam Trap: Applying the second 25% reduction to the initial 60 units/hr instead of the current 48 units/hr.",
+      "explanation": "1. Key Concept: Segmented work rate calculation across discrete time intervals where individual productivity rates vary due to operational fatigue.\n2. Step-by-Step Solution:\n- Machine A rates across intervals:\n* Hours 1 to 4 (8:00 AM – 12:00 PM): 60 units/hr.\n* Hours 5 to 7 (12:00 PM – 3:00 PM): 60 * (1 - 0.20) = 48 units/hr.\n* Hour 8 onwards (after 3:00 PM): 48 * (1 - 0.25) = 36 units/hr.\n- Machine B rate: Constant at 45 units/hr.\n- Interval 1 (8:00 AM to 12:00 PM, 4 hours):\n* Combined rate = 60 + 45 = 105 units/hr.\n* Output = 4 * 105 = 420 units.\n- Interval 2 (12:00 PM to 3:00 PM, 3 hours):\n* Combined rate = 48 + 45 = 93 units/hr.\n* Output = 3 * 93 = 279 units.\n- Cumulative output by 3:00 PM = 420 + 279 = 699 units.\n- Remaining components = 753 - 699 = 54 units.\n- Interval 3 (After 3:00 PM):\n* Combined rate = 36 + 45 = 81 units/hr.\n* Time required = 54 / 81 = 2/3 hour = 40 minutes.\n- Completion time = 3:00 PM + 40 minutes = 3:40 PM.\n3. Shortcut / Speed Technique: Track the hourly shortfall from 753: After 4h: 753 - 420 = 333. After 3h: 333 - 279 = 54. Rate is 81. 54/81 = 2/3 hr = 40 min.\n4. Common Exam Trap: Applying the second 25% reduction to the initial 60 units/hr instead of the current 48 units/hr.",
       "difficulty": "exam-plus",
       "section": "QA"
     },
@@ -7860,7 +7860,7 @@ window.ORBIT_MOCK_DATA = {
         "75 seconds"
       ],
       "answer": 1,
-      "explanation": "1. Key Concept: Escalator mechanics. Total steps visible on the escalator N = (walking speed ± escalator speed) * time. When walking with the escalator: N = s_user * t + s_esc * t = steps_counted + e * t. When walking against: N = steps_counted - e * t.\n2. Step-by-Step Solution:\n- Let escalator speed be e steps per second and total visible steps be N.\n- For Rohan (walking up): He takes 40 steps in 20 seconds => his walking rate = 40 / 20 = 2 steps/s.\n  * Distance: N = 40 + e * 20 = 40 + 20e.\n- For Sneha (walking down against upward motion): She takes 90 steps in 30 seconds => her walking rate = 90 / 30 = 3 steps/s.\n  * Distance: N = 90 - e * 30 = 90 - 30e.\n- Equating total steps N:\n  * 40 + 20e = 90 - 30e\n  * 50e = 50 => e = 1 step/second.\n- Total steps on escalator N = 40 + 20(1) = 60 steps.\n- Time taken by a stationary person = N / e = 60 / 1 = 60 seconds.\n3. Shortcut / Speed Technique: Walking rate of Rohan = 2, Sneha = 3. Steps N = 20(2 + e) = 30(3 - e). 40 + 20e = 90 - 30e => 50e = 50 => e = 1. N = 60. Stationary time = 60/1 = 60 s.\n4. Common Exam Trap: Assuming the number of steps taken by the person directly equals the total length of the escalator without accounting for the steps contributed or erased by the escalator's own motion.",
+      "explanation": "1. Key Concept: Escalator mechanics. Total steps visible on the escalator N = (walking speed ± escalator speed) * time. When walking with the escalator: N = s_user * t + s_esc * t = steps_counted + e * t. When walking against: N = steps_counted - e * t.\n2. Step-by-Step Solution:\n- Let escalator speed be e steps per second and total visible steps be N.\n- For Rohan (walking up): He takes 40 steps in 20 seconds => his walking rate = 40 / 20 = 2 steps/s.\n* Distance: N = 40 + e * 20 = 40 + 20e.\n- For Sneha (walking down against upward motion): She takes 90 steps in 30 seconds => her walking rate = 90 / 30 = 3 steps/s.\n* Distance: N = 90 - e * 30 = 90 - 30e.\n- Equating total steps N:\n* 40 + 20e = 90 - 30e\n* 50e = 50 => e = 1 step/second.\n- Total steps on escalator N = 40 + 20(1) = 60 steps.\n- Time taken by a stationary person = N / e = 60 / 1 = 60 seconds.\n3. Shortcut / Speed Technique: Walking rate of Rohan = 2, Sneha = 3. Steps N = 20(2 + e) = 30(3 - e). 40 + 20e = 90 - 30e => 50e = 50 => e = 1. N = 60. Stationary time = 60/1 = 60 s.\n4. Common Exam Trap: Assuming the number of steps taken by the person directly equals the total length of the escalator without accounting for the steps contributed or erased by the escalator's own motion.",
       "difficulty": "exam-plus",
       "section": "QA"
     },
@@ -7876,7 +7876,7 @@ window.ORBIT_MOCK_DATA = {
         "34.40%"
       ],
       "answer": 2,
-      "explanation": "1. Key Concept: Multiply individual profit factors: Overall Multiplier = Factor_buy * Factor_sell * Factor_price.\n2. Step-by-Step Solution:\n- Buying factor: Receives 1100 g for the cost of 1000 g => Factor_buy = 1100 / 1000 = 11 / 10.\n- Selling factor: Sells 900 g for the price of 1000 g => Factor_sell = 1000 / 900 = 10 / 9.\n- Pricing factor: 20% markup followed by 10% discount => Factor_price = 1.20 * (1 - 0.10) = 1.20 * 0.90 = 1.08.\n- Net overall multiplier:\n  * Multiplier = (11 / 10) * (10 / 9) * 1.08\n  * (11 / 9) * 1.08 = 11 * 0.12 = 1.32.\n- Net profit percentage = (1.32 - 1) * 100% = 32.00%.\n3. Shortcut / Speed Technique: Combine the fractions immediately: (11/10) * (10/9) * (108/100) = (11/9) * (27/25) = (11 * 3) / 25 = 33 / 25. Since 33/25 = 132/100, the profit is exactly 32%.\n4. Common Exam Trap: Adding the cheating percentages (10% + 10% + 8% = 28%) instead of compounding them multiplicatively, which ignores the geometric leverage of false weights.",
+      "explanation": "1. Key Concept: Multiply individual profit factors: Overall Multiplier = Factor_buy * Factor_sell * Factor_price.\n2. Step-by-Step Solution:\n- Buying factor: Receives 1100 g for the cost of 1000 g => Factor_buy = 1100 / 1000 = 11 / 10.\n- Selling factor: Sells 900 g for the price of 1000 g => Factor_sell = 1000 / 900 = 10 / 9.\n- Pricing factor: 20% markup followed by 10% discount => Factor_price = 1.20 * (1 - 0.10) = 1.20 * 0.90 = 1.08.\n- Net overall multiplier:\n* Multiplier = (11 / 10) * (10 / 9) * 1.08\n* (11 / 9) * 1.08 = 11 * 0.12 = 1.32.\n- Net profit percentage = (1.32 - 1) * 100% = 32.00%.\n3. Shortcut / Speed Technique: Combine the fractions immediately: (11/10) * (10/9) * (108/100) = (11/9) * (27/25) = (11 * 3) / 25 = 33 / 25. Since 33/25 = 132/100, the profit is exactly 32%.\n4. Common Exam Trap: Adding the cheating percentages (10% + 10% + 8% = 28%) instead of compounding them multiplicatively, which ignores the geometric leverage of false weights.",
       "difficulty": "exam-plus",
       "section": "QA"
     },
@@ -7892,7 +7892,7 @@ window.ORBIT_MOCK_DATA = {
         "9 : 7 : 4"
       ],
       "answer": 3,
-      "explanation": "1. Key Concept: Track each component's volume after withdrawal operations by multiplying existing amounts by (1 - removed / total), then adding incoming replacement volumes.\n2. Step-by-Step Solution:\n- Initial: Milk = 80 L, Water = 0 L, Ethanol = 0 L.\n- Operation 1: 20 L removed (20/80 = 1/4 fraction removed; 3/4 remains), replaced by 20 L water:\n  * Milk = 80 * 3/4 = 60 L.\n  * Water = 0 * 3/4 + 20 = 20 L.\n  * Ethanol = 0 L.\n- Operation 2: 20 L removed (1/4 removed; 3/4 remains), replaced by 20 L ethanol:\n  * Milk = 60 * 3/4 = 45 L.\n  * Water = 20 * 3/4 = 15 L.\n  * Ethanol = 0 + 20 = 20 L.\n- Operation 3: 16 L removed (16/80 = 1/5 removed; 4/5 remains), replaced by 16 L water:\n  * Milk = 45 * (4/5) = 36 L.\n  * Water = 15 * (4/5) + 16 = 12 + 16 = 28 L.\n  * Ethanol = 20 * (4/5) = 16 L.\n- Final ratio Milk : Water : Ethanol = 36 : 28 : 16. Dividing by 4 gives 9 : 7 : 4.\n3. Shortcut / Speed Technique: Since total volume remains 80 L, Milk = 80 * (3/4) * (3/4) * (4/5) = 36 L. Ethanol was added in step 2 (20 L) and reduced in step 3 by 1/5: 20 * 4/5 = 16 L. Water = 80 - (36 + 16) = 28 L. Ratio 36 : 28 : 16 = 9 : 7 : 4.\n4. Common Exam Trap: Forgetting to add the 16 L of water added in the third operation to the remaining water, or confusing which substance is added at each step.",
+      "explanation": "1. Key Concept: Track each component's volume after withdrawal operations by multiplying existing amounts by (1 - removed / total), then adding incoming replacement volumes.\n2. Step-by-Step Solution:\n- Initial: Milk = 80 L, Water = 0 L, Ethanol = 0 L.\n- Operation 1: 20 L removed (20/80 = 1/4 fraction removed; 3/4 remains), replaced by 20 L water:\n* Milk = 80 * 3/4 = 60 L.\n* Water = 0 * 3/4 + 20 = 20 L.\n* Ethanol = 0 L.\n- Operation 2: 20 L removed (1/4 removed; 3/4 remains), replaced by 20 L ethanol:\n* Milk = 60 * 3/4 = 45 L.\n* Water = 20 * 3/4 = 15 L.\n* Ethanol = 0 + 20 = 20 L.\n- Operation 3: 16 L removed (16/80 = 1/5 removed; 4/5 remains), replaced by 16 L water:\n* Milk = 45 * (4/5) = 36 L.\n* Water = 15 * (4/5) + 16 = 12 + 16 = 28 L.\n* Ethanol = 20 * (4/5) = 16 L.\n- Final ratio Milk : Water : Ethanol = 36 : 28 : 16. Dividing by 4 gives 9 : 7 : 4.\n3. Shortcut / Speed Technique: Since total volume remains 80 L, Milk = 80 * (3/4) * (3/4) * (4/5) = 36 L. Ethanol was added in step 2 (20 L) and reduced in step 3 by 1/5: 20 * 4/5 = 16 L. Water = 80 - (36 + 16) = 28 L. Ratio 36 : 28 : 16 = 9 : 7 : 4.\n4. Common Exam Trap: Forgetting to add the 16 L of water added in the third operation to the remaining water, or confusing which substance is added at each step.",
       "difficulty": "exam-plus",
       "section": "QA"
     },
@@ -7908,7 +7908,7 @@ window.ORBIT_MOCK_DATA = {
         "6 hours 45 minutes"
       ],
       "answer": 0,
-      "explanation": "1. Key Concept: Upstream speed = (b - s), downstream speed = (b + s). Drifting means moving downstream at river speed s. Engine power reduction directly scales still-water speed b.\n2. Step-by-Step Solution:\n- Normal speeds: Upstream u = 48 / 4 = 12 km/h. Downstream d = 48 / 2 = 24 km/h.\n- Boat speed in still water b = (24 + 12)/2 = 18 km/h. Stream speed s = (24 - 12)/2 = 6 km/h.\n- Phase 1 (First 1.5 hours upstream):\n  * Distance covered = 1.5 * 12 = 18 km.\n- Phase 2 (Engine dead, drifting for 0.5 hour):\n  * Drifts downstream at 6 km/h: distance pushed back = 0.5 * 6 = 3 km.\n  * Net progress from start = 18 - 3 = 15 km.\n- Phase 3 (Engine at 75% power):\n  * New still-water speed = 18 * 0.75 = 13.5 km/h.\n  * New upstream speed = 13.5 - 6 = 7.5 km/h.\n  * Remaining distance to destination = 48 - 15 = 33 km.\n  * Time taken = 33 / 7.5 = 4.4 hours = 4 hours 24 minutes.\n- Total trip time = 1.5 h + 0.5 h + 4.4 h = 6.4 hours = 6 hours 24 minutes.\n3. Shortcut / Speed Technique: Net progress before restart: 1.5(12) - 0.5(6) = 15 km. Remaining: 33 km. New speed: 13.5 - 6 = 7.5 km/h. 33 / 7.5 = 22/5 = 4.4 h. Total time = 2.0 + 4.4 = 6.4 h = 6h 24m.\n4. Common Exam Trap: Forgetting to subtract the drift distance, or reducing the upstream speed by 25% instead of reducing the boat's still-water engine speed by 25%.",
+      "explanation": "1. Key Concept: Upstream speed = (b - s), downstream speed = (b + s). Drifting means moving downstream at river speed s. Engine power reduction directly scales still-water speed b.\n2. Step-by-Step Solution:\n- Normal speeds: Upstream u = 48 / 4 = 12 km/h. Downstream d = 48 / 2 = 24 km/h.\n- Boat speed in still water b = (24 + 12)/2 = 18 km/h. Stream speed s = (24 - 12)/2 = 6 km/h.\n- Phase 1 (First 1.5 hours upstream):\n* Distance covered = 1.5 * 12 = 18 km.\n- Phase 2 (Engine dead, drifting for 0.5 hour):\n* Drifts downstream at 6 km/h: distance pushed back = 0.5 * 6 = 3 km.\n* Net progress from start = 18 - 3 = 15 km.\n- Phase 3 (Engine at 75% power):\n* New still-water speed = 18 * 0.75 = 13.5 km/h.\n* New upstream speed = 13.5 - 6 = 7.5 km/h.\n* Remaining distance to destination = 48 - 15 = 33 km.\n* Time taken = 33 / 7.5 = 4.4 hours = 4 hours 24 minutes.\n- Total trip time = 1.5 h + 0.5 h + 4.4 h = 6.4 hours = 6 hours 24 minutes.\n3. Shortcut / Speed Technique: Net progress before restart: 1.5(12) - 0.5(6) = 15 km. Remaining: 33 km. New speed: 13.5 - 6 = 7.5 km/h. 33 / 7.5 = 22/5 = 4.4 h. Total time = 2.0 + 4.4 = 6.4 h = 6h 24m.\n4. Common Exam Trap: Forgetting to subtract the drift distance, or reducing the upstream speed by 25% instead of reducing the boat's still-water engine speed by 25%.",
       "difficulty": "exam-plus",
       "section": "QA"
     },
@@ -7924,7 +7924,7 @@ window.ORBIT_MOCK_DATA = {
         "Rs 150,000"
       ],
       "answer": 1,
-      "explanation": "1. Key Concept: Partnership accounting with managerial remuneration. Total Earnings = Managerial Salary + Proportional Capital Share of Distributable Profit.\n2. Step-by-Step Solution:\n- Investment ratio A : B : C = 40,000 : 60,000 : 100,000 = 2 : 3 : 5. Total parts = 2 + 3 + 5 = 10.\n- Let total annual profit be P.\n- A's managerial commission = 15% of P = 0.15 P.\n- B's consulting compensation = 10% of P = 0.10 P.\n- Total fixed allocations = 0.15 P + 0.10 P = 0.25 P.\n- Balance profit for distribution = P - 0.25 P = 0.75 P.\n- A's share of distributable profit = (2/10) * 0.75 P = 0.15 P.\n- Total income of A = Managerial fee + Profit share = 0.15 P + 0.15 P = 0.30 P.\n- Given A's total income = Rs 42,000:\n  * 0.30 P = 42,000 => P = 42,000 / 0.30 = Rs 140,000.\n3. Shortcut / Speed Technique: A receives 15% off the top + (2/10) of 75% = 15% + 15% = 30% of total profit. 30% is 42,000 => 10% is 14,000 => 100% is Rs 140,000.\n4. Common Exam Trap: Distributing the entire profit according to the capital ratio without deducting A's and B's managerial allocations first.",
+      "explanation": "1. Key Concept: Partnership accounting with managerial remuneration. Total Earnings = Managerial Salary + Proportional Capital Share of Distributable Profit.\n2. Step-by-Step Solution:\n- Investment ratio A : B : C = 40,000 : 60,000 : 100,000 = 2 : 3 : 5. Total parts = 2 + 3 + 5 = 10.\n- Let total annual profit be P.\n- A's managerial commission = 15% of P = 0.15 P.\n- B's consulting compensation = 10% of P = 0.10 P.\n- Total fixed allocations = 0.15 P + 0.10 P = 0.25 P.\n- Balance profit for distribution = P - 0.25 P = 0.75 P.\n- A's share of distributable profit = (2/10) * 0.75 P = 0.15 P.\n- Total income of A = Managerial fee + Profit share = 0.15 P + 0.15 P = 0.30 P.\n- Given A's total income = Rs 42,000:\n* 0.30 P = 42,000 => P = 42,000 / 0.30 = Rs 140,000.\n3. Shortcut / Speed Technique: A receives 15% off the top + (2/10) of 75% = 15% + 15% = 30% of total profit. 30% is 42,000 => 10% is 14,000 => 100% is Rs 140,000.\n4. Common Exam Trap: Distributing the entire profit according to the capital ratio without deducting A's and B's managerial allocations first.",
       "difficulty": "exam-plus",
       "section": "QA"
     },
@@ -7988,7 +7988,7 @@ window.ORBIT_MOCK_DATA = {
         "Rs 10,400"
       ],
       "answer": 1,
-      "explanation": "1. Key Concept: Standard difference between 3-year CI and SI at annual rate r: Diff_3 = P * (r / 100)² * (3 + r / 100).\n2. Step-by-Step Solution:\n- Here r = 10% and Diff_3 = Rs 620.\n- Diff_3 = P * (10 / 100)² * (3 + 10 / 100) = P * (1/100) * (3.1) = 0.031 P.\n- Equating to 620:\n  * 0.031 P = 620\n  * P = 620 / 0.031 = Rs 20,000.\n- Now calculate Simple Interest for P = 20,000, rate = 12%, time = 4 years:\n  * SI = (P * r * t) / 100 = (20,000 * 12 * 4) / 100 = 200 * 48 = Rs 9,600.\n3. Shortcut / Speed Technique: Tree method for 3-year CI vs SI at 10%: SI each year = 10%. CI - SI in 3 years = 3 * (1%) + 1 * (0.1%) = 3.1%. Since 3.1% = 620, 1% = 200 => P = 20,000. SI at 12% for 4 years = 48% of P = 48 * 200 = Rs 9,600.\n4. Common Exam Trap: Using the 2-year difference formula P(r/100)² instead of the 3-year formula.",
+      "explanation": "1. Key Concept: Standard difference between 3-year CI and SI at annual rate r: Diff_3 = P * (r / 100)² * (3 + r / 100).\n2. Step-by-Step Solution:\n- Here r = 10% and Diff_3 = Rs 620.\n- Diff_3 = P * (10 / 100)² * (3 + 10 / 100) = P * (1/100) * (3.1) = 0.031 P.\n- Equating to 620:\n* 0.031 P = 620\n* P = 620 / 0.031 = Rs 20,000.\n- Now calculate Simple Interest for P = 20,000, rate = 12%, time = 4 years:\n* SI = (P * r * t) / 100 = (20,000 * 12 * 4) / 100 = 200 * 48 = Rs 9,600.\n3. Shortcut / Speed Technique: Tree method for 3-year CI vs SI at 10%: SI each year = 10%. CI - SI in 3 years = 3 * (1%) + 1 * (0.1%) = 3.1%. Since 3.1% = 620, 1% = 200 => P = 20,000. SI at 12% for 4 years = 48% of P = 48 * 200 = Rs 9,600.\n4. Common Exam Trap: Using the 2-year difference formula P(r/100)² instead of the 3-year formula.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -8004,7 +8004,7 @@ window.ORBIT_MOCK_DATA = {
         "65 : 25"
       ],
       "answer": 2,
-      "explanation": "1. Key Concept: When mixing equal volumes from multiple vessels, normalize each vessel's volume to the LCM of the sum of their individual ratio parts.\n2. Step-by-Step Solution:\n- Ratio sums: Vessel 1 = 3 + 2 = 5; Vessel 2 = 7 + 3 = 10; Vessel 3 = 11 + 4 = 15.\n- LCM(5, 10, 15) = 30. Let capacity of each container be 30 units.\n- Container 1 (ratio 3 : 2, sum 5):\n  * Milk = (3/5) * 30 = 18 units; Water = (2/5) * 30 = 12 units.\n- Container 2 (ratio 7 : 3, sum 10):\n  * Milk = (7/10) * 30 = 21 units; Water = (3/10) * 30 = 9 units.\n- Container 3 (ratio 11 : 4, sum 15):\n  * Milk = (11/15) * 30 = 22 units; Water = (4/15) * 30 = 8 units.\n- Total milk = 18 + 21 + 22 = 61 units.\n- Total water = 12 + 9 + 8 = 29 units.\n- Resulting ratio Milk : Water = 61 : 29.\n3. Shortcut / Speed Technique: Total capacity = 30 * 3 = 90. Milk = 18 + 21 + 22 = 61. Water = 90 - 61 = 29. Ratio = 61 : 29.\n4. Common Exam Trap: Adding the ratio numerators and denominators directly (3 + 7 + 11) : (2 + 3 + 4) = 21 : 9 = 7 : 3, which fails because the denominators are not normalized to equal total volumes.",
+      "explanation": "1. Key Concept: When mixing equal volumes from multiple vessels, normalize each vessel's volume to the LCM of the sum of their individual ratio parts.\n2. Step-by-Step Solution:\n- Ratio sums: Vessel 1 = 3 + 2 = 5; Vessel 2 = 7 + 3 = 10; Vessel 3 = 11 + 4 = 15.\n- LCM(5, 10, 15) = 30. Let capacity of each container be 30 units.\n- Container 1 (ratio 3 : 2, sum 5):\n* Milk = (3/5) * 30 = 18 units; Water = (2/5) * 30 = 12 units.\n- Container 2 (ratio 7 : 3, sum 10):\n* Milk = (7/10) * 30 = 21 units; Water = (3/10) * 30 = 9 units.\n- Container 3 (ratio 11 : 4, sum 15):\n* Milk = (11/15) * 30 = 22 units; Water = (4/15) * 30 = 8 units.\n- Total milk = 18 + 21 + 22 = 61 units.\n- Total water = 12 + 9 + 8 = 29 units.\n- Resulting ratio Milk : Water = 61 : 29.\n3. Shortcut / Speed Technique: Total capacity = 30 * 3 = 90. Milk = 18 + 21 + 22 = 61. Water = 90 - 61 = 29. Ratio = 61 : 29.\n4. Common Exam Trap: Adding the ratio numerators and denominators directly (3 + 7 + 11) : (2 + 3 + 4) = 21 : 9 = 7 : 3, which fails because the denominators are not normalized to equal total volumes.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -8052,7 +8052,7 @@ window.ORBIT_MOCK_DATA = {
         "30.0%"
       ],
       "answer": 1,
-      "explanation": "1. Key Concept: SP = MP * (1 - d_1) * (1 - d_2) = CP * (1 + profit%). Determine CP first, then calculate the new profit margin under the alternative discounting policy.\n2. Step-by-Step Solution:\n- Marked Price MP = Rs 1,500.\n- Initial selling price with successive discounts of 20% and 10%:\n  * SP_1 = 1,500 * (1 - 0.20) * (1 - 0.10) = 1,500 * 0.80 * 0.90 = Rs 1,080.\n- This selling price yields an 8% profit:\n  * CP * 1.08 = 1,080 => CP = 1,080 / 1.08 = Rs 1,000.\n- Revised selling price with a single 15% discount on MP:\n  * SP_2 = 1,500 * (1 - 0.15) = 1,500 * 0.85 = Rs 1,275.\n- Revised profit = SP_2 - CP = 1,275 - 1,000 = Rs 275.\n- Revised profit percentage = (275 / 1,000) * 100% = 27.5%.\n3. Shortcut / Speed Technique: Ratio SP_1 / MP = 0.8 * 0.9 = 0.72. SP_2 / MP = 0.85. Since 0.72 corresponds to 108% of CP, 1% of CP = 0.72 / 108 = 1/150 of MP. SP_2 / CP = 0.85 / (0.72 / 108) = 0.85 * 150 = 127.5%. Profit = 27.5%.\n4. Common Exam Trap: Adding successive discounts (20% + 10% = 30%) instead of compounding them, resulting in an incorrect cost price.",
+      "explanation": "1. Key Concept: SP = MP * (1 - d_1) * (1 - d_2) = CP * (1 + profit%). Determine CP first, then calculate the new profit margin under the alternative discounting policy.\n2. Step-by-Step Solution:\n- Marked Price MP = Rs 1,500.\n- Initial selling price with successive discounts of 20% and 10%:\n* SP_1 = 1,500 * (1 - 0.20) * (1 - 0.10) = 1,500 * 0.80 * 0.90 = Rs 1,080.\n- This selling price yields an 8% profit:\n* CP * 1.08 = 1,080 => CP = 1,080 / 1.08 = Rs 1,000.\n- Revised selling price with a single 15% discount on MP:\n* SP_2 = 1,500 * (1 - 0.15) = 1,500 * 0.85 = Rs 1,275.\n- Revised profit = SP_2 - CP = 1,275 - 1,000 = Rs 275.\n- Revised profit percentage = (275 / 1,000) * 100% = 27.5%.\n3. Shortcut / Speed Technique: Ratio SP_1 / MP = 0.8 * 0.9 = 0.72. SP_2 / MP = 0.85. Since 0.72 corresponds to 108% of CP, 1% of CP = 0.72 / 108 = 1/150 of MP. SP_2 / CP = 0.85 / (0.72 / 108) = 0.85 * 150 = 127.5%. Profit = 27.5%.\n4. Common Exam Trap: Adding successive discounts (20% + 10% = 30%) instead of compounding them, resulting in an incorrect cost price.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -8084,7 +8084,7 @@ window.ORBIT_MOCK_DATA = {
         "48 kg"
       ],
       "answer": 3,
-      "explanation": "1. Key Concept: Invariance principle in mixtures: Identify the component whose absolute mass remains unchanged. Here, zinc is neither added nor removed.\n2. Step-by-Step Solution:\n- Initial total mass = 80 kg.\n- Initial copper = 60% of 80 = 48 kg.\n- Initial zinc = 80 - 48 = 32 kg.\n- When pure copper is added, the mass of zinc remains unchanged at 32 kg.\n- In the new alloy, copper constitutes 75%, which means zinc constitutes 100% - 75% = 25%.\n- Let new total mass be W:\n  * 0.25 * W = 32 kg => W = 32 / 0.25 = 128 kg.\n- Mass of pure copper added = New total mass - Initial mass = 128 - 80 = 48 kg.\n3. Shortcut / Speed Technique: Alligation on copper percentage:\n  * Existing alloy: 60% copper.\n  * Pure copper: 100% copper.\n  * Target mixture: 75% copper.\n  * Ratio = (100 - 75) : (75 - 60) = 25 : 15 = 5 : 3.\n  * Since 5 parts = 80 kg, 1 part = 16 kg => 3 parts = 3 * 16 = 48 kg.\n4. Common Exam Trap: Adding 15% of 80 kg (12 kg), which ignores the fact that adding copper expands the total denominator mass.",
+      "explanation": "1. Key Concept: Invariance principle in mixtures: Identify the component whose absolute mass remains unchanged. Here, zinc is neither added nor removed.\n2. Step-by-Step Solution:\n- Initial total mass = 80 kg.\n- Initial copper = 60% of 80 = 48 kg.\n- Initial zinc = 80 - 48 = 32 kg.\n- When pure copper is added, the mass of zinc remains unchanged at 32 kg.\n- In the new alloy, copper constitutes 75%, which means zinc constitutes 100% - 75% = 25%.\n- Let new total mass be W:\n* 0.25 * W = 32 kg => W = 32 / 0.25 = 128 kg.\n- Mass of pure copper added = New total mass - Initial mass = 128 - 80 = 48 kg.\n3. Shortcut / Speed Technique: Alligation on copper percentage:\n* Existing alloy: 60% copper.\n* Pure copper: 100% copper.\n* Target mixture: 75% copper.\n* Ratio = (100 - 75) : (75 - 60) = 25 : 15 = 5 : 3.\n* Since 5 parts = 80 kg, 1 part = 16 kg => 3 parts = 3 * 16 = 48 kg.\n4. Common Exam Trap: Adding 15% of 80 kg (12 kg), which ignores the fact that adding copper expands the total denominator mass.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -8094,7 +8094,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "prompt": "A merchant sells a decorative item at a profit of 20%. If he had purchased the item for 10% less and sold it for Rs 18 less, he would have gained a profit of 30% on the new cost price. Find the original cost price of the item in rupees.",
       "answerText": "600",
-      "explanation": "1. Key Concept: Set up simultaneous price relations expressing original and hypothetical selling prices in terms of the original cost price C.\n2. Step-by-Step Solution:\n- Let original cost price be C.\n- Original selling price SP_1 = 1.20 C.\n- Hypothetical cost price CP_2 = C * (1 - 0.10) = 0.90 C.\n- Hypothetical selling price SP_2 = SP_1 - 18 = 1.20 C - 18.\n- Under these hypothetical conditions, profit is 30%:\n  * SP_2 = 1.30 * CP_2\n  * 1.20 C - 18 = 1.30 * (0.90 C)\n  * 1.20 C - 18 = 1.17 C\n  * 1.20 C - 1.17 C = 18\n  * 0.03 C = 18 => C = 18 / 0.03 = Rs 600.\n3. Shortcut / Speed Technique: Difference in profit margins: 1.20 C - (0.90 * 1.30)C = 0.03 C = 18. Directly, C = 18 / 0.03 = 600.\n4. Common Exam Trap: Writing hypothetical SP as 0.90 C + 30% of original C instead of 30% of the NEW cost price (0.90 C).",
+      "explanation": "1. Key Concept: Set up simultaneous price relations expressing original and hypothetical selling prices in terms of the original cost price C.\n2. Step-by-Step Solution:\n- Let original cost price be C.\n- Original selling price SP_1 = 1.20 C.\n- Hypothetical cost price CP_2 = C * (1 - 0.10) = 0.90 C.\n- Hypothetical selling price SP_2 = SP_1 - 18 = 1.20 C - 18.\n- Under these hypothetical conditions, profit is 30%:\n* SP_2 = 1.30 * CP_2\n* 1.20 C - 18 = 1.30 * (0.90 C)\n* 1.20 C - 18 = 1.17 C\n* 1.20 C - 1.17 C = 18\n* 0.03 C = 18 => C = 18 / 0.03 = Rs 600.\n3. Shortcut / Speed Technique: Difference in profit margins: 1.20 C - (0.90 * 1.30)C = 0.03 C = 18. Directly, C = 18 / 0.03 = 600.\n4. Common Exam Trap: Writing hypothetical SP as 0.90 C + 30% of original C instead of 30% of the NEW cost price (0.90 C).",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -8104,7 +8104,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "prompt": "In a 1,200-metre sprint on a straight track, Athlete A defeats Athlete B by either 200 metres or 25 seconds. Both athletes run at constant speeds throughout. How many seconds does Athlete A take to finish the entire 1,200-metre race?",
       "answerText": "125",
-      "explanation": "1. Key Concept: When runner A beats runner B by d metres or t seconds, it means runner B takes t seconds to cover that remaining distance d.\n2. Step-by-Step Solution:\n- Athlete B is 200 metres behind the finish line when Athlete A completes the race.\n- Athlete B takes an additional 25 seconds to cover those remaining 200 metres.\n- Speed of Athlete B = Distance / Time = 200 m / 25 s = 8 m/s.\n- Total time taken by Athlete B to finish 1,200 m = 1,200 / 8 = 150 seconds.\n- Since Athlete A finishes 25 seconds ahead of Athlete B:\n  * Time taken by Athlete A = 150 - 25 = 125 seconds.\n3. Shortcut / Speed Technique: Ratio of distances run in the same time: A runs 1200 m while B runs 1000 m => speed ratio A : B = 1200 : 1000 = 6 : 5. Time ratio for equal distance = 5 : 6. The difference of 1 unit in time = 25 seconds. Therefore, A's time (5 units) = 5 * 25 = 125 seconds.\n4. Common Exam Trap: Dividing 1,200 by 25 seconds, which conflates A's total race time with the winning margin.",
+      "explanation": "1. Key Concept: When runner A beats runner B by d metres or t seconds, it means runner B takes t seconds to cover that remaining distance d.\n2. Step-by-Step Solution:\n- Athlete B is 200 metres behind the finish line when Athlete A completes the race.\n- Athlete B takes an additional 25 seconds to cover those remaining 200 metres.\n- Speed of Athlete B = Distance / Time = 200 m / 25 s = 8 m/s.\n- Total time taken by Athlete B to finish 1,200 m = 1,200 / 8 = 150 seconds.\n- Since Athlete A finishes 25 seconds ahead of Athlete B:\n* Time taken by Athlete A = 150 - 25 = 125 seconds.\n3. Shortcut / Speed Technique: Ratio of distances run in the same time: A runs 1200 m while B runs 1000 m => speed ratio A : B = 1200 : 1000 = 6 : 5. Time ratio for equal distance = 5 : 6. The difference of 1 unit in time = 25 seconds. Therefore, A's time (5 units) = 5 * 25 = 125 seconds.\n4. Common Exam Trap: Dividing 1,200 by 25 seconds, which conflates A's total race time with the winning margin.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -8114,7 +8114,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "prompt": "In an archival library, 40% of the total books are in English. Of the remaining books, 60% are in Hindi. Of the remainder after that, 75% are in Sanskrit, and the remaining 360 books are rare regional manuscripts. What is the total number of books in the library?",
       "answerText": "6000",
-      "explanation": "1. Key Concept: Successive fraction reduction on the remaining balance: Remaining Fraction = (1 - f_1) * (1 - f_2) * (1 - f_3).\n2. Step-by-Step Solution:\n- Let total number of books be N.\n- Fraction remaining after English books: 1 - 0.40 = 0.60 = 3/5.\n- Fraction remaining after Hindi books: 0.60 * (1 - 0.60) = 0.60 * 0.40 = 0.24 = 6/25.\n- Fraction remaining after Sanskrit books: 0.24 * (1 - 0.75) = 0.24 * 0.25 = 0.06 = 3/50.\n- We are given that this final fraction represents 360 books:\n  * 0.06 * N = 360\n  * N = 360 / 0.06 = 6,000.\n3. Shortcut / Speed Technique: Reverse unit method: 360 is 25% of the balance before Sanskrit => 360 * 4 = 1,440. 1,440 is 40% of the balance before Hindi => 1,440 / 0.4 = 3,600. 3,600 is 60% of total => 3,600 / 0.6 = 6,000.\n4. Common Exam Trap: Adding the percentages together (40% + 60% + 75% = 175%), ignoring that each successive percentage applies only to the 'remaining' subset.",
+      "explanation": "1. Key Concept: Successive fraction reduction on the remaining balance: Remaining Fraction = (1 - f_1) * (1 - f_2) * (1 - f_3).\n2. Step-by-Step Solution:\n- Let total number of books be N.\n- Fraction remaining after English books: 1 - 0.40 = 0.60 = 3/5.\n- Fraction remaining after Hindi books: 0.60 * (1 - 0.60) = 0.60 * 0.40 = 0.24 = 6/25.\n- Fraction remaining after Sanskrit books: 0.24 * (1 - 0.75) = 0.24 * 0.25 = 0.06 = 3/50.\n- We are given that this final fraction represents 360 books:\n* 0.06 * N = 360\n* N = 360 / 0.06 = 6,000.\n3. Shortcut / Speed Technique: Reverse unit method: 360 is 25% of the balance before Sanskrit => 360 * 4 = 1,440. 1,440 is 40% of the balance before Hindi => 1,440 / 0.4 = 3,600. 3,600 is 60% of total => 3,600 / 0.6 = 6,000.\n4. Common Exam Trap: Adding the percentages together (40% + 60% + 75% = 175%), ignoring that each successive percentage applies only to the 'remaining' subset.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -8124,7 +8124,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "prompt": "An empty municipal reservoir has two inlet pipes, A and B. Pipe A can fill the reservoir alone in 15 hours, and Pipe B can fill it alone in 20 hours. A bottom drain pipe C discharges water at a constant rate of 120 litres per hour. When all three pipes are kept open simultaneously, the empty reservoir fills completely in 12 hours. What is the total storage capacity of the reservoir in litres?",
       "answerText": "3600",
-      "explanation": "1. Key Concept: Work rate balance for filling and drainage: Rate_net = Rate_A + Rate_B - Rate_C. Solve for Rate_C as a fraction of capacity per hour, then multiply by flow volume.\n2. Step-by-Step Solution:\n- Rate of Pipe A = 1 / 15 of capacity per hour.\n- Rate of Pipe B = 1 / 20 of capacity per hour.\n- Combined inlet rate = 1/15 + 1/20 = (4 + 3)/60 = 7/60 per hour.\n- Net rate with all 3 open = 1 / 12 = 5 / 60 per hour.\n- Rate of drain pipe C = Combined inlet rate - Net rate:\n  * Rate_C = 7/60 - 5/60 = 2/60 = 1/30 of capacity per hour.\n- Therefore, Pipe C alone empties the full reservoir in 30 hours.\n- Given flow rate of C = 120 litres/hour:\n  * Total capacity = 30 hours * 120 litres/hour = 3,600 litres.\n3. Shortcut / Speed Technique: LCM(15, 20, 12) = 60 units. A = +4, B = +3, Net = +5. Rate of C = (4 + 3) - 5 = 2 units/hr. 2 units = 120 litres => 1 unit = 60 litres. Capacity = 60 units = 60 * 60 = 3,600 litres.\n4. Common Exam Trap: Adding pipe C's rate to the net rate instead of subtracting it, leading to negative or skewed capacity.",
+      "explanation": "1. Key Concept: Work rate balance for filling and drainage: Rate_net = Rate_A + Rate_B - Rate_C. Solve for Rate_C as a fraction of capacity per hour, then multiply by flow volume.\n2. Step-by-Step Solution:\n- Rate of Pipe A = 1 / 15 of capacity per hour.\n- Rate of Pipe B = 1 / 20 of capacity per hour.\n- Combined inlet rate = 1/15 + 1/20 = (4 + 3)/60 = 7/60 per hour.\n- Net rate with all 3 open = 1 / 12 = 5 / 60 per hour.\n- Rate of drain pipe C = Combined inlet rate - Net rate:\n* Rate_C = 7/60 - 5/60 = 2/60 = 1/30 of capacity per hour.\n- Therefore, Pipe C alone empties the full reservoir in 30 hours.\n- Given flow rate of C = 120 litres/hour:\n* Total capacity = 30 hours * 120 litres/hour = 3,600 litres.\n3. Shortcut / Speed Technique: LCM(15, 20, 12) = 60 units. A = +4, B = +3, Net = +5. Rate of C = (4 + 3) - 5 = 2 units/hr. 2 units = 120 litres => 1 unit = 60 litres. Capacity = 60 units = 60 * 60 = 3,600 litres.\n4. Common Exam Trap: Adding pipe C's rate to the net rate instead of subtracting it, leading to negative or skewed capacity.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -8134,7 +8134,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "prompt": "Under annual compound interest, a fixed principal sum amounts to Rs 14,520 at the end of 2 years and to Rs 15,972 at the end of 3 years. What is the value of the original principal sum in rupees?",
       "answerText": "12000",
-      "explanation": "1. Key Concept: The difference between amounts in consecutive years under annual compounding equals one year's compound interest on the earlier amount: r = (A_{n+1} - A_n) / A_n.\n2. Step-by-Step Solution:\n- Amount at end of 2 years A_2 = Rs 14,520.\n- Amount at end of 3 years A_3 = Rs 15,972.\n- Interest earned in the 3rd year = A_3 - A_2 = 15,972 - 14,520 = Rs 1,452.\n- Annual interest rate r = (1,452 / 14,520) * 100% = 10% per annum.\n- Using the formula for 2 years: A_2 = P * (1 + r/100)²\n  * 14,520 = P * (1.10)²\n  * 14,520 = P * 1.21\n  * P = 14,520 / 1.21 = Rs 12,000.\n3. Shortcut / Speed Technique: Ratio A_3 / A_2 = 15,972 / 14,520 = 1.1. So multiplier per year is 11/10. P = A_2 / (1.1)² = 14,520 / 1.21 = Rs 12,000.\n4. Common Exam Trap: Calculating interest as simple interest across the 3 years, ignoring that year 3 interest includes interest on the previous interest.",
+      "explanation": "1. Key Concept: The difference between amounts in consecutive years under annual compounding equals one year's compound interest on the earlier amount: r = (A_{n+1} - A_n) / A_n.\n2. Step-by-Step Solution:\n- Amount at end of 2 years A_2 = Rs 14,520.\n- Amount at end of 3 years A_3 = Rs 15,972.\n- Interest earned in the 3rd year = A_3 - A_2 = 15,972 - 14,520 = Rs 1,452.\n- Annual interest rate r = (1,452 / 14,520) * 100% = 10% per annum.\n- Using the formula for 2 years: A_2 = P * (1 + r/100)²\n* 14,520 = P * (1.10)²\n* 14,520 = P * 1.21\n* P = 14,520 / 1.21 = Rs 12,000.\n3. Shortcut / Speed Technique: Ratio A_3 / A_2 = 15,972 / 14,520 = 1.1. So multiplier per year is 11/10. P = A_2 / (1.1)² = 14,520 / 1.21 = Rs 12,000.\n4. Common Exam Trap: Calculating interest as simple interest across the 3 years, ignoring that year 3 interest includes interest on the previous interest.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -8144,7 +8144,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "prompt": "Worker P can complete a technical installation project alone in 16 days, while Worker Q can complete it alone in 24 days. By hiring Worker R to join them from the start, all three finish the entire installation together in 6 days. If the total agreed payment for completing the project is Rs 7,200, how much money in rupees should Worker R receive as his fair share?",
       "answerText": "2700",
-      "explanation": "1. Key Concept: Work & Wages principle: When workers work together for the entire duration of the job, wages are divided strictly in direct proportion to their individual work rates (efficiencies).\n2. Step-by-Step Solution:\n- Total project work = LCM(16, 24, 6) = 48 units.\n- Efficiency of P = 48 / 16 = 3 units/day.\n- Efficiency of Q = 48 / 24 = 2 units/day.\n- Combined efficiency of P + Q + R = 48 / 6 = 8 units/day.\n- Efficiency of R = 8 - (3 + 2) = 3 units/day.\n- Since all 3 worked together for the full 6 days, the wage distribution ratio is proportional to efficiency:\n  * P : Q : R = 3 : 2 : 3 (Total parts = 3 + 2 + 3 = 8).\n- R's wage share = (3 / 8) * 7,200 = 3 * 900 = Rs 2,700.\n3. Shortcut / Speed Technique: Fraction of work done by R in 6 days: 1 - 6*(1/16 + 1/24) = 1 - 6*(5/48) = 1 - 30/48 = 18/48 = 3/8. R's payment = (3/8) * 7,200 = Rs 2,700.\n4. Common Exam Trap: Dividing wages equally among the three workers (Rs 2,400 each), which disregards differing productivity rates.",
+      "explanation": "1. Key Concept: Work & Wages principle: When workers work together for the entire duration of the job, wages are divided strictly in direct proportion to their individual work rates (efficiencies).\n2. Step-by-Step Solution:\n- Total project work = LCM(16, 24, 6) = 48 units.\n- Efficiency of P = 48 / 16 = 3 units/day.\n- Efficiency of Q = 48 / 24 = 2 units/day.\n- Combined efficiency of P + Q + R = 48 / 6 = 8 units/day.\n- Efficiency of R = 8 - (3 + 2) = 3 units/day.\n- Since all 3 worked together for the full 6 days, the wage distribution ratio is proportional to efficiency:\n* P : Q : R = 3 : 2 : 3 (Total parts = 3 + 2 + 3 = 8).\n- R's wage share = (3 / 8) * 7,200 = 3 * 900 = Rs 2,700.\n3. Shortcut / Speed Technique: Fraction of work done by R in 6 days: 1 - 6*(1/16 + 1/24) = 1 - 6*(5/48) = 1 - 30/48 = 18/48 = 3/8. R's payment = (3/8) * 7,200 = Rs 2,700.\n4. Common Exam Trap: Dividing wages equally among the three workers (Rs 2,400 each), which disregards differing productivity rates.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -8164,7 +8164,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "prompt": "Two entrepreneurs, A and B, start a venture with their capital investments in the ratio 5 : 6. After 8 months of operations, A withdraws his entire investment from the venture. At the end of the financial year, the total profits are divided between A and B in the ratio 5 : 9. For how many total months was B's capital invested in the venture?",
       "answerText": "12",
-      "explanation": "1. Key Concept: In a business partnership, profit distribution is directly proportional to the product of capital invested and the duration of investment: P_A / P_B = (C_A * T_A) / (C_B * T_B).\n2. Step-by-Step Solution:\n- Let capital of A be 5x and capital of B be 6x.\n- A's investment duration T_A = 8 months.\n- Let B's investment duration be T_B months.\n- Given profit ratio P_A / P_B = 5 / 9:\n  * 5 / 9 = (5x * 8) / (6x * T_B)\n  * 5 / 9 = 40 / (6 * T_B)\n  * Cross-multiplying: 5 * 6 * T_B = 9 * 40\n  * 30 * T_B = 360\n  * T_B = 360 / 30 = 12 months.\n3. Shortcut / Speed Technique: (C_A * T_A) = 5 * 8 = 40 profit units. Since 5 parts = 40 units, 1 part = 8 units. Then 9 parts = 9 * 8 = 72 units. For B: 6 * T_B = 72 => T_B = 12 months.\n4. Common Exam Trap: Assuming B must have withdrawn at 8 months or subtracting 8 from 12.",
+      "explanation": "1. Key Concept: In a business partnership, profit distribution is directly proportional to the product of capital invested and the duration of investment: P_A / P_B = (C_A * T_A) / (C_B * T_B).\n2. Step-by-Step Solution:\n- Let capital of A be 5x and capital of B be 6x.\n- A's investment duration T_A = 8 months.\n- Let B's investment duration be T_B months.\n- Given profit ratio P_A / P_B = 5 / 9:\n* 5 / 9 = (5x * 8) / (6x * T_B)\n* 5 / 9 = 40 / (6 * T_B)\n* Cross-multiplying: 5 * 6 * T_B = 9 * 40\n* 30 * T_B = 360\n* T_B = 360 / 30 = 12 months.\n3. Shortcut / Speed Technique: (C_A * T_A) = 5 * 8 = 40 profit units. Since 5 parts = 40 units, 1 part = 8 units. Then 9 parts = 9 * 8 = 72 units. For B: 6 * T_B = 72 => T_B = 12 months.\n4. Common Exam Trap: Assuming B must have withdrawn at 8 months or subtracting 8 from 12.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -8174,7 +8174,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "prompt": "A kayaker paddles at a steady rate of 9 km/h in still water. In a river flowing at a constant speed of 3 km/h, it takes him exactly 3 hours longer to paddle a specific one-way distance upstream than it takes him to paddle the same distance downstream. What is this one-way distance in kilometres?",
       "answerText": "36",
-      "explanation": "1. Key Concept: Time = Distance / Speed. Set up the difference between upstream travel time (d / (b - s)) and downstream travel time (d / (b + s)).\n2. Step-by-Step Solution:\n- Speed in still water b = 9 km/h. River flow speed s = 3 km/h.\n- Downstream speed v_d = b + s = 9 + 3 = 12 km/h.\n- Upstream speed v_u = b - s = 9 - 3 = 6 km/h.\n- Given: Time_upstream - Time_downstream = 3 hours:\n  * d / 6 - d / 12 = 3\n  * (2d - d) / 12 = 3\n  * d / 12 = 3\n  * d = 3 * 12 = 36 km.\n3. Shortcut / Speed Technique: Upstream speed (6) is half of downstream speed (12), so upstream time is double downstream time: T_u = 2 * T_d. Difference T_u - T_d = T_d = 3 hours. Distance = T_d * 12 = 3 * 12 = 36 km.\n4. Common Exam Trap: Using (b² - s²) incorrectly in the numerator or confusing which journey takes more time.",
+      "explanation": "1. Key Concept: Time = Distance / Speed. Set up the difference between upstream travel time (d / (b - s)) and downstream travel time (d / (b + s)).\n2. Step-by-Step Solution:\n- Speed in still water b = 9 km/h. River flow speed s = 3 km/h.\n- Downstream speed v_d = b + s = 9 + 3 = 12 km/h.\n- Upstream speed v_u = b - s = 9 - 3 = 6 km/h.\n- Given: Time_upstream - Time_downstream = 3 hours:\n* d / 6 - d / 12 = 3\n* (2d - d) / 12 = 3\n* d / 12 = 3\n* d = 3 * 12 = 36 km.\n3. Shortcut / Speed Technique: Upstream speed (6) is half of downstream speed (12), so upstream time is double downstream time: T_u = 2 * T_d. Difference T_u - T_d = T_d = 3 hours. Distance = T_d * 12 = 3 * 12 = 36 km.\n4. Common Exam Trap: Using (b² - s²) incorrectly in the numerator or confusing which journey takes more time.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -8184,7 +8184,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "prompt": "A municipal landscaping project can be completed in 14 days by either 12 men working together or 18 women working together at their respective uniform rates. Working simultaneously at the same daily rates, how many days will a combined team of 8 men and 16 women take to complete the exact same project?",
       "answerText": "9",
-      "explanation": "1. Key Concept: Equivalence method in Time & Work: Convert heterogeneous labour units (men and women) into a common equivalent single-unit labourer using their comparative output ratio.\n2. Step-by-Step Solution:\n- Daily work of 12 men = Daily work of 18 women.\n  * 12 M = 18 W => 2 M = 3 W => 1 M = 1.5 W (or 1 Man = 3/2 Women).\n- Total project workload in woman-days:\n  * Work = 18 women * 14 days = 252 woman-days.\n- Equivalent workforce of 8 men and 16 women:\n  * 8 men = 8 * (3/2) women = 12 women.\n  * Combined team = 12 women + 16 women = 28 women.\n- Time required = Total Work / Combined Workforce:\n  * Days = 252 / 28 = 9 days.\n3. Shortcut / Speed Technique: Workforce multiplier: 8 men = 2/3 of 12 men; 16 women = 8/9 of 18 women. Total workforce fraction = 2/3 + 8/9 = 14/9 of baseline. Days required = 14 / (14/9) = 9 days.\n4. Common Exam Trap: Simply adding men and women together (8 + 16 = 24 persons) and comparing with 12 or 18, which wrongly treats male and female productivity as identical.",
+      "explanation": "1. Key Concept: Equivalence method in Time & Work: Convert heterogeneous labour units (men and women) into a common equivalent single-unit labourer using their comparative output ratio.\n2. Step-by-Step Solution:\n- Daily work of 12 men = Daily work of 18 women.\n* 12 M = 18 W => 2 M = 3 W => 1 M = 1.5 W (or 1 Man = 3/2 Women).\n- Total project workload in woman-days:\n* Work = 18 women * 14 days = 252 woman-days.\n- Equivalent workforce of 8 men and 16 women:\n* 8 men = 8 * (3/2) women = 12 women.\n* Combined team = 12 women + 16 women = 28 women.\n- Time required = Total Work / Combined Workforce:\n* Days = 252 / 28 = 9 days.\n3. Shortcut / Speed Technique: Workforce multiplier: 8 men = 2/3 of 12 men; 16 women = 8/9 of 18 women. Total workforce fraction = 2/3 + 8/9 = 14/9 of baseline. Days required = 14 / (14/9) = 9 days.\n4. Common Exam Trap: Simply adding men and women together (8 + 16 = 24 persons) and comparing with 12 or 18, which wrongly treats male and female productivity as identical.",
       "section": "QA",
       "difficulty": "exam-plus"
     },
@@ -16709,7 +16709,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "prompt": "A straight pipeline passes through the point (9, -3) on a site plan and has slope 4. The crew must know where it will cross the x-axis so that the trench can be marked. At what value of x does the pipeline cross the x-axis?",
       "answerText": "9.75",
-      "explanation": "Key Concept: Put y = 0 in y - y0 = s(x - x0) and solve for x.\nStep-by-Step Solution: 0 - -3 = 4(x - 9) gives x = 9 - -3/4 = 39/4.\nShortcut: Set y = 0 immediately; the intercept form does the rest.\nExam Trap: Setting x = 0 instead finds the y-intercept, which is a different point.",
+      "explanation": "Key Concept: Put y = 0 in y - y0 = s(x - x0) and solve for x.\nStep-by-Step Solution: 0 + 3 = 4(x - 9) gives x = 9 + 3/4 = 39/4.\nShortcut: Set y = 0 immediately; the intercept form does the rest.\nExam Trap: Setting x = 0 instead finds the y-intercept, which is a different point.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -22177,7 +22177,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 0,
       "explanation": "Key Concept: Pin the fixed weeks first, then place the rigid block where it can actually fit.\nStep-by-Step Solution: Frontend is Week 4 and Data is Week 6. Billing and Engine must be consecutive, and Weeks 1–2, 2–3 and 3–5 are the only consecutive pairs left. Auth must precede Billing, so Billing cannot be Week 1; Engine cannot be Week 5 (Week 6 is Data) and cannot be Week 4 (Frontend). The only placement is Billing in Week 2 and Engine in Week 3. Auth then takes Week 1 and Cache Week 5, which respects Cache before Data and Cache not immediately after Auth.\nShortcut: Only the pair 2–3 is free and legal once Frontend(4) and Data(6) are fixed.\nExam Trap: Putting Billing in Week 5, which leaves Engine nowhere to go.",
-      "passage": "Caselet: Six microservices—Auth, Billing, Cache, Data, Engine, and Frontend—are deployed across six consecutive weeks (Week 1 to Week 6), one service per week.\n• Auth must be deployed before both Data and Billing.\n• Cache must be deployed before Data.\n• Frontend is deployed exactly in Week 4.\n• Engine must be deployed immediately after Billing.\n• Data is deployed exactly in Week 6.\n• Cache is not deployed immediately after Auth.\n",
+      "passage": "Caselet: Six microservices—Auth, Billing, Cache, Data, Engine, and Frontend—are deployed across six consecutive weeks (Week 1 to Week 6), one service per week.\n• Auth must be deployed before both Data and Billing.\n• Cache must be deployed before Data.\n• Frontend is deployed exactly in Week 4.\n• Engine must be deployed immediately after Billing.\n• Data is deployed exactly in Week 6.\n• Cache is not deployed immediately after Auth.",
       "tags": [
         "Logical Reasoning",
         "LR"
@@ -24931,7 +24931,7 @@ window.ORBIT_MOCK_DATA = {
         "-1/59049"
       ],
       "answer": 0,
-      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(5) = 243 = 3^5, so f(1) = 3. Therefore f(-10) = 3^-10 = 1/59049. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f0f(0), so f(-x) = 1/f(x). Here f(5) = 243 = 3^5, so f(1) = 3. Therefore f(-10) = 3^-10 = 1/59049. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
       "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
       "trap": "f(-10) is 1/59049, not -243 or a sign change.",
       "id": "ind1-mcq-04",
@@ -27572,7 +27572,7 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Actual paper",
       "prompt": "A real-valued function f satisfies the relation f(x)f(y) = f(2xy + 3) + 3f(x + y) - 3f(y) + 6y for all real numbers x and y. Then the value of f(8) is ____.",
       "answerText": "19",
-      "explanation": "Put y = 0. The relation becomes f(x)f(0) = f(3) + 3f(x) - 3f(0).\nPut x = 0 as well: f(0)² = f(3) + 3f(0) - 3f(0) = f(3).\nSo f(3) = f(0)², and the first equation reads f(x)f(0) = f(0)² + 3f(x) - 3f(0).\nFor this to hold for every x, the coefficient of f(x) must match on both sides: f(0) = 3.\nThen f(3) = 9, and putting y = 3 with x = 0 in the original gives f(0)f(3) = f(3) + 3f(3) - 3f(3) + 18 = f(3) + 18, i.e. 27 = 27, which is consistent.\nNow put x = 0: 3f(y) = f(3) + 3f(y) - 3f(y) + 6y, so 3f(y) = 9 + 6y and f(y) = 3 + 2y.\nHence f(8) = 3 + 16 = 19.",
+      "explanation": "Put y = 0. The relation becomes f(x)f(0) = f(3) + 3f(x) - 3f(0).\nPut x = 0 as well: f(0)² = f(3) + 3f(0) - 3f(0) = f(3).\nSo f(3) = f(0)², and the first equation reads f(x)f(0) = f(0)² + 3f(x) - 3f(0).\nFor this to hold for every x, the coefficient of f(x) must match on both sides: f(0) = 3.\nThen f(3) = 9, and putting y = 3 with x = 0 in the original gives f0f(3) = f(3) + 3f(3) - 3f(3) + 18 = f(3) + 18, i.e. 27 = 27, which is consistent.\nNow put x = 0: 3f(y) = f(3) + 3f(y) - 3f(y) + 6y, so 3f(y) = 9 + 6y and f(y) = 3 + 2y.\nHence f(8) = 3 + 16 = 19.",
       "tags": [
         "Functions"
       ],
@@ -28805,7 +28805,7 @@ window.ORBIT_MOCK_DATA = {
         "64"
       ],
       "answer": 1,
-      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(4) = 16 = 2^4, so f(1) = 2. Therefore f(-6) = 2^-6 = 1/64. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f0f(0), so f(-x) = 1/f(x). Here f(4) = 16 = 2^4, so f(1) = 2. Therefore f(-6) = 2^-6 = 1/64. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
       "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
       "trap": "f(-6) is 1/64, not -16 or a sign change.",
       "id": "ind2-mcq-04",
@@ -33259,8 +33259,8 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Matrices & Determinants",
       "difficulty": "Actual paper",
       "prompt": "If A = [[1, 0], [1/2, 0]], then A²⁰²² is",
-      "answer": 1,
-      "explanation": "Square the matrix: A² = [[1, 0], [1/2, 0]] × [[1, 0], [1/2, 0]] = [[1, 0], [1/2 · 1 + 0, 0]] = [[1, 0], [1/2, 0]] = A.\nA matrix that equals its own square also equals all its higher powers, so A²⁰²² = A = [[1, 0], [1/2, 0]].\nThe printed option (b) reads [[1, 0], [1011, 0]] in the scan, which is the entry 1/2 with the fraction lost; read as 1/2 it is exactly A.\nSo option (b) is the answer, and it is what the key gives.",
+      "answer": 0,
+      "explanation": "Square the matrix: A² = [[1, 0], [1/2, 0]] × [[1, 0], [1/2, 0]] = [[1, 0], [1/2 · 1 + 0, 0]] = [[1, 0], [1/2, 0]] = A.\nA matrix that equals its own square also equals all its higher powers, so A²⁰²² = A = [[1, 0], [1/2, 0]].\nThe printed option (b) reads [[1, 0], [1011, 0]] in the scan, which is the entry 1/2 with the fraction lost; read as 1/2 it is exactly A.\nSo option (b) is the answer, and it is what the key gives.\nThe trap option [[1, 0], [0, 0]] is what you get by assuming the 1/2 in the second row multiplies nothing.",
       "tags": [
         "Matrices & Determinants"
       ],
@@ -33268,10 +33268,10 @@ window.ORBIT_MOCK_DATA = {
       "trap": null,
       "passage": null,
       "options": [
-        "None of these",
+        "[[1, 0], [1/2, 0]]",
         "[[1, 0], [1011, 0]]",
         "[[1, 0], [2022, 0]]",
-        "[[1, 0], [1/2022, 0]]"
+        "[[1, 0], [0, 0]]"
       ]
     },
     "ind22-mc-27": {
@@ -33479,8 +33479,8 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Sets",
       "difficulty": "Actual paper",
       "prompt": "Let A and B be two sets such that the Cartesian product A × B consists of four elements. If two elements of A × B are (1, 4) and (4, 1), then",
-      "answer": 3,
-      "explanation": "A × B has four elements and contains (1, 4) and (4, 1).\nSince |A × B| = |A||B| = 4, the only possibilities are 2 × 2 or 1 × 4 or 4 × 1.\nHaving (1, 4) puts 1 ∈ A, 4 ∈ B; having (4, 1) puts 4 ∈ A, 1 ∈ B. So both A and B contain 1 and 4, hence A = B = {1, 4}.\nWhen A = B, A × B = B × A.\n∅ is not an element of any Cartesian product, so (c) is out; (d) is the answer.",
+      "answer": 0,
+      "explanation": "A × B has four elements and contains (1, 4) and (4, 1).\nSince |A × B| = |A||B| = 4, the only possibilities are 2 × 2 or 1 × 4 or 4 × 1.\nHaving (1, 4) puts 1 ∈ A, 4 ∈ B; having (4, 1) puts 4 ∈ A, 1 ∈ B. So both A and B contain 1 and 4, hence A = B = {1, 4}.\nWhen A = B, A × B = B × A.\n∅ is not an element of any Cartesian product, so (c) is out; (d) is the answer.\nA ∪ B is {1, 4}, which has two elements, not four.",
       "tags": [
         "Sets"
       ],
@@ -33488,10 +33488,10 @@ window.ORBIT_MOCK_DATA = {
       "trap": null,
       "passage": null,
       "options": [
-        "None of these",
+        "A × B = B × A",
         "A × B ≠ B × A",
         "∅ ∈ A × B",
-        "A × B = B × A"
+        "A ∪ B has four elements"
       ]
     },
     "ind22-mc-37": {
@@ -35768,7 +35768,7 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Actual paper",
       "prompt": "In a chess tournament, there are four groups, each containing an equal number of players. Each player plays against every other player belonging to one's own group exactly once; against each player belonging to one of the remaining three groups exactly twice; against each player belonging to one of the remaining two groups exactly three times; and against each player belonging to the remaining group exactly four times. If there are more than 1000 matches being played in the tournament, the minimum possible number of players in each group is ____.",
       "answerText": "8",
-      "explanation": "Let each group have n players, so there are 4n players in all.\nWithin a group: 4 × C(n, 2) matches.\nBetween groups, the six group pairs are played 2, 3, 3, 4, 4 and 5 times in some order? No — the three pairs at 2 games, two pairs at 3 games and one at 4 games give total 6 + 12 + 12 + 20 + … \nCleaner: the sum of the multipliers over the six group pairs is 3 × 2 + 2 × 3 + 1 × 4 = 16.\nSo matches = 4 × n(n-1)/2 + 16 × n² = 2n(n - 1) + 16n² = 18n² - 2n.\nFor n = 7 this is 882 - 14 = 868; for n = 8 it is 1152 - 16 = 1136.\nThe first value above 1000 is at n = 8.",
+      "explanation": "Let each group have n players, so there are 4n players in all.\nWithin a group: 4 × C(n, 2) matches.\nBetween groups, the six group pairs are played 2, 3, 3, 4, 4 and 5 times in some order? No — the three pairs at 2 games, two pairs at 3 games and one at 4 games give total 6 + 12 + 12 + 20 + …\nCleaner: the sum of the multipliers over the six group pairs is 3 × 2 + 2 × 3 + 1 × 4 = 16.\nSo matches = 4 × n(n-1)/2 + 16 × n² = 2n(n - 1) + 16n² = 18n² - 2n.\nFor n = 7 this is 882 - 14 = 868; for n = 8 it is 1152 - 16 = 1136.\nThe first value above 1000 is at n = 8.",
       "tags": [
         "Permutation & Combination"
       ],
@@ -38950,7 +38950,7 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Actual paper",
       "prompt": "The area of a regular octagon inscribed in a circle of radius 1 unit is",
       "answer": 0,
-      "explanation": "A regular octagon is made of eight isosceles triangles with two sides 1 and included angle 45°.\nEach triangle has area (1/2)(1)(1)sin 45° = √2/4.\nEight of them give 8 × √2/4 = 2√2.",
+      "explanation": "A regular octagon is made of eight isosceles triangles with two sides 1 and included angle 45°.\nEach triangle has area (1/2)(1)1sin 45° = √2/4.\nEight of them give 8 × √2/4 = 2√2.",
       "tags": [
         "Geometry"
       ],
@@ -40610,7 +40610,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra",
       "difficulty": "Actual paper",
-      "prompt": "Positive reals x, y satisfy x ≠ y and (x² + y²)/(xy) = k. If replacing x by x + y and y by |x - y| leaves the value of k unchanged, then k equals\n",
+      "prompt": "Positive reals x, y satisfy x ≠ y and (x² + y²)/(xy) = k. If replacing x by x + y and y by |x - y| leaves the value of k unchanged, then k equals",
       "answer": 3,
       "explanation": "Let t = x/y, so k = t + 1/t. After replacement, t' = (t + 1)/|t - 1| and k' = t' + 1/t' = 2(t² + 1)/|t² - 1|.\nSetting k' = k: (t² + 1)/t = 2(t² + 1)/|t² - 1| ⇒ |t² - 1| = 2t.\nt > 1: t² - 2t - 1 = 0 ⇒ t = 1 + √2. (t < 1 gives t = √2 - 1, the reciprocal, with the same k.)\nk = t + 1/t = (1 + √2) + (√2 - 1) = 2 √2.\n\nNote: The question asks for k; the symbol is missing in the source text.",
       "tags": [
@@ -40676,7 +40676,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Coordinate geometry",
       "difficulty": "Actual paper",
-      "prompt": "A circle of non-zero radius has the origin as its centre. If it passes through the point of intersection of the two curves y² = 4ax and x² = 4ay, then its equation is\n",
+      "prompt": "A circle of non-zero radius has the origin as its centre. If it passes through the point of intersection of the two curves y² = 4ax and x² = 4ay, then its equation is",
       "answer": 0,
       "explanation": "Substitute y = x²/(4a) into y² = 4ax: x⁴/(16a²) = 4ax ⇒ x(x³ - 64a³) = 0 ⇒ x = 0 or x = 4a.\nThe non-origin intersection is (4a, 4a) (the radius is non-zero, so the origin is excluded). r² = 16a² + 16a² = 32a².\n\nNote: Option (c) is printed as 'x2 + x2 + y2 = a2' in the source and read here as x² + y² = a².",
       "tags": [
@@ -40698,7 +40698,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Statistics",
       "difficulty": "Actual paper",
-      "prompt": "The possible values of x in the set {1, 5, 13} for which the mean of eight observations 5, 8, 3x + 2, 15, 27, 29, 36, 5x - 2 equals their median are\n",
+      "prompt": "The possible values of x in the set {1, 5, 13} for which the mean of eight observations 5, 8, 3x + 2, 15, 27, 29, 36, 5x - 2 equals their median are",
       "answer": 0,
       "explanation": "Sum = 5 + 8 + 15 + 27 + 29 + 36 + 8x = 120 + 8x, so mean = 15 + x.\nx = 1: data 3, 5, 5, 8, 15, 27, 29, 36; median = (8 + 15)/2 = 11.5, mean = 16. (fails)\nx = 5: data 5, 8, 15, 17, 23, 27, 29, 36; median = (17 + 23)/2 = 20, mean = 20. (holds)\nx = 13: data 5, 8, 15, 27, 29, 36, 41, 63; median = (27 + 29)/2 = 28, mean = 28. (holds)\n\nNote: Option (b) is garbled in the source ('2 only 5') and read as 'only 5'.",
       "tags": [
@@ -40786,9 +40786,9 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Matrices",
       "difficulty": "Actual paper",
-      "prompt": "If A is the matrix [ 1  1 ; 0  1 ], then the determinant of A + A² + A³ + … + A¹³ is",
+      "prompt": "If A is the matrix [ 1 1 ; 0 1 ], then the determinant of A + A² + A³ + … + A¹³ is",
       "answer": 0,
-      "explanation": "By induction Aⁿ = [ 1  n ; 0  1 ].\nThe sum is [ 13  1 + 2 + … + 13 ; 0  13 ] = [ 13  91 ; 0  13 ], whose determinant is 13 x 13 - 0 = 169.",
+      "explanation": "By induction Aⁿ = [ 1 n ; 0 1 ].\nThe sum is [ 13 1 + 2 + … + 13 ; 0 13 ] = [ 13 91 ; 0 13 ], whose determinant is 13 x 13 - 0 = 169.",
       "tags": [
         "Matrices"
       ],
@@ -40808,7 +40808,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Time and work",
       "difficulty": "Actual paper",
-      "prompt": "Painter A can paint a building in 12 days while Painter B can paint it in 16 days. If A and B work on alternate days, and A starts the work on the first day, then the number of days required to paint the building is\n",
+      "prompt": "Painter A can paint a building in 12 days while Painter B can paint it in 16 days. If A and B work on alternate days, and A starts the work on the first day, then the number of days required to paint the building is",
       "answer": 3,
       "explanation": "Work per two-day cycle (A then B) = 1/12 + 1/16 = 7/48. In 6 cycles (12 days): 42/48 = 7/8. Remaining: 1/8.\nDay 13 is A's: he does 1/12, leaving 1/8 - 1/12 = 1/24.\nB then needs (1/24)/(1/16) = 2/3 of a day. Total = 13 + 2/3 = 13 2/3 days.\n\nNote: A stray word ('ATREON') in the source text of this question is ignored.",
       "tags": [
@@ -41028,7 +41028,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Mensuration",
       "difficulty": "Actual paper",
-      "prompt": "A person walks one lap along a circle at a speed v. Thereafter, he runs one lap along the boundary of the largest square that can be inscribed in the circle at a speed 3v. The ratio of the time he walks to the time he runs is\n",
+      "prompt": "A person walks one lap along a circle at a speed v. Thereafter, he runs one lap along the boundary of the largest square that can be inscribed in the circle at a speed 3v. The ratio of the time he walks to the time he runs is",
       "answer": 3,
       "explanation": "Let the radius be r. Walking distance = 2πr. The largest inscribed square has diagonal 2r, so side r √2 and perimeter 4 √2 r.\nt(walk) = 2πr/v, t(run) = 4 √2 r/(3v). Ratio = 2π x 3/(4 √2) = 6π/(4 √2) = 3π/(2 √2).\n\nNote: The running speed is garbled in the source ('31') and read as 3v, which matches the answer key.",
       "tags": [
@@ -41116,7 +41116,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Logarithms",
       "difficulty": "Actual paper",
-      "prompt": "The approximate value of the expression 2 log base 3 of 3n - log base 3 of (n² + 1) for a sufficiently large n is\n",
+      "prompt": "The approximate value of the expression 2 log base 3 of 3n - log base 3 of (n² + 1) for a sufficiently large n is",
       "answer": 2,
       "explanation": "2 log base 3 of (3n) = log base 3 of (9n²). So the expression = log base 3 of [9n²/(n² + 1)].\nAs n grows, 9n²/(n² + 1) tends to 9, so the value tends to log base 3 of 9 = 2.\n\nNote: As printed, the limit is 2. If the original expression was 2 log base 3 of (√3 x n) (a radical lost in the PDF), the limit would be 1, option (a). Check this one against the official paper.",
       "tags": [
@@ -41154,7 +41154,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "topic": "Sets and counting",
       "difficulty": "Actual paper",
-      "prompt": "Five friends A, B, C, D and E go on a trip together. Each of them likes at least one of the following three activities: Countryside Sightseeing (Cs), Shopping (Sh) and Adventure Sports (Ad), such that:\n• No two friends like exactly the same set of activities.\n• A, B and E like exactly two activities each.\n• D likes only Countryside Sightseeing.\n• C likes more activities than D.\nThe number of ways in which a pair of friends can be chosen for a trip from those who like Adventure Sports is ____\n",
+      "prompt": "Five friends A, B, C, D and E go on a trip together. Each of them likes at least one of the following three activities: Countryside Sightseeing (Cs), Shopping (Sh) and Adventure Sports (Ad), such that:\n• No two friends like exactly the same set of activities.\n• A, B and E like exactly two activities each.\n• D likes only Countryside Sightseeing.\n• C likes more activities than D.\nThe number of ways in which a pair of friends can be chosen for a trip from those who like Adventure Sports is ____",
       "answerText": "3",
       "explanation": "Set-up (used for Q2, Q8 and Q9). There are only three 2-activity sets: {Cs, Sh}, {Cs, Ad}, {Sh, Ad}.\nA, B and E must use all three, one each, because no two friends share a set.\nD = {Cs}. C likes more than one activity, and every 2-activity set is already taken, so C = {Cs, Sh, Ad}.\nAdventure Sports is liked by C, the {Cs, Ad} friend and the {Sh, Ad} friend: 3 friends, so the number of pairs is C(3, 2) = 3.\n\nNote: The source prints 'B and E like exactly two activities each' in this question, which leaves A unrestricted and gives several possible answers. The version of this set with a single answer says 'A, B and E', as Q9 does, and that is used here.",
       "tags": [
@@ -41282,7 +41282,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "topic": "Inequalities and modulus",
       "difficulty": "Actual paper",
-      "prompt": "If n is an integer such that √(100 - n³) / ( |n + 6| - |n - 3| ) ≥ 0, then the number of possible values of n is ____\n",
+      "prompt": "If n is an integer such that √(100 - n³) / ( |n + 6| - |n - 3| ) ≥ 0, then the number of possible values of n is ____",
       "answerText": "6",
       "explanation": "Denominator: |n + 6| - |n - 3| is zero only at n = -3/2, so it is never zero for an integer. It is positive for n ≥ -1 and negative for n ≤ -2.\nNumerator: defined and ≥ 0 only when n³ ≤ 100, i.e. n ≤ 4; it vanishes only if n³ = 100, which has no integer solution.\nSo the fraction is ≥ 0 only when the denominator is positive: n ≥ -1 and n ≤ 4, giving n = -1, 0, 1, 2, 3, 4: 6 values.\n\nNote: The expression is garbled in the source PDF; it is reconstructed here as √(100 - n³). A cube-root reading gives the same count (6).",
       "tags": [
@@ -41314,7 +41314,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "topic": "Matrices and determinants",
       "difficulty": "Actual paper",
-      "prompt": "Let M be the matrix below, where a, b and c are real numbers such that a + b + c = 0 and abc ≠ 0. If det M = 0, then the maximum possible value of (a² + b²) / c² is ____\n[ 1   1   1 ]\n[ a   b   c ]\n[ a² b² c² ]",
+      "prompt": "Let M be the matrix below, where a, b and c are real numbers such that a + b + c = 0 and abc ≠ 0. If det M = 0, then the maximum possible value of (a² + b²) / c² is ____\n[ 1 1 1 ]\n[ a b c ]\n[ a² b² c² ]",
       "answerText": "5",
       "explanation": "M is a Vandermonde matrix: det M = (b - a)(c - a)(c - b). It is zero only if two of a, b, c are equal.\na = b: then c = -2a and (a² + b²)/c² = 2a²/4a² = 1/2.\na = c (so b = -2a): (a² + 4a²)/a² = 5. b = c (so a = -2b): (4b² + b²)/b² = 5.\nMaximum = 5.",
       "tags": [
@@ -41362,7 +41362,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "sa",
       "topic": "Time, speed and distance",
       "difficulty": "Actual paper",
-      "prompt": "A man starts walking from point A to point B at 4 km/hr. After 30 minutes, a woman starts from point A at 6 km/hr. If the woman reaches point B 20 minutes earlier than the man, then the distance between A and B in km is ____\n",
+      "prompt": "A man starts walking from point A to point B at 4 km/hr. After 30 minutes, a woman starts from point A at 6 km/hr. If the woman reaches point B 20 minutes earlier than the man, then the distance between A and B in km is ____",
       "answerText": "10",
       "explanation": "The man takes d/4 hours, the woman d/6 hours. The woman starts 30 min later but finishes 20 min earlier, so the man's total time exceeds hers by 50 min = 5/6 h.\nd/4 - d/6 = 5/6 ⇒ d/12 = 5/6 ⇒ d = 10 km.\n\nNote: The woman's speed is garbled in the source PDF and read as 6 km/hr, which matches the answer key.",
       "tags": [
@@ -42407,7 +42407,7 @@ window.ORBIT_MOCK_DATA = {
         "-15625"
       ],
       "answer": 2,
-      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(3) = 125 = 5^3, so f(1) = 5. Therefore f(6) = 5^6 = 15625. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f0f(0), so f(-x) = 1/f(x). Here f(3) = 125 = 5^3, so f(1) = 5. Therefore f(6) = 5^6 = 15625. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
       "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
       "trap": "f(6) is 15625, not -125 or a sign change.",
       "id": "ind3-mcq-04",
@@ -45502,12 +45502,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Directions for Questions 24 to 28: Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions.\n\nColony | Installed Capacity (kW) | Solar Generation (kWh) | Household Use (kWh) | Feed-in Tariff (₹/kWh)\nAlpha | 50 | 6,000 | 4,500 | ₹4.50\nBeta | 80 | 9,600 | 7,200 | ₹4.00\nGamma | 100 | 11,500 | 12,500 | ₹4.20\nDelta | 60 | 7,800 | 5,400 | ₹4.80\n\nNote: Net surplus exported to the grid = Generation − Consumption (when Generation > Consumption). Export credit earned = Net Export × Feed-in Tariff.\n\nWhat is the total export credit earned by Colony Alpha in a month?",
       "options": [
         "₹7,200",
+        "₹6,750",
         "₹6,300",
-        "₹8,100",
-        "₹6,750"
+        "₹8,100"
       ],
-      "answer": 3,
-      "explanation": "Concept: Data Interpretation - Net Energy Export and Feed-in Tariff Valuation.\n\nStep-by-step:\n1. From the table for Colony Alpha:\n   • Solar Generation = 6,000 kWh.\n   • Household Consumption = 4,500 kWh.\n2. Net surplus exported to the electrical grid:\n   Export = 6,000 − 4,500 = 1,500 kWh.\n3. Feed-in tariff rate for Alpha = ₹4.50 per kWh.\n4. Total export credit earned = 1,500 kWh × ₹4.50 = ₹6,750.\n\nShortcut: Credit = (6,000 − 4,500) × 4.5 = 1,500 × 4.5 = ₹6,750.\n\nTrap: Multiplying total generation (6,000 kWh) by tariff rate without subtracting consumption.",
+      "answer": 1,
+      "explanation": "Concept: Data Interpretation - Net Energy Export and Feed-in Tariff Valuation.\n\nStep-by-step:\n1. From the table for Colony Alpha:\n• Solar Generation = 6,000 kWh.\n• Household Consumption = 4,500 kWh.\n2. Net surplus exported to the electrical grid:\nExport = 6,000 − 4,500 = 1,500 kWh.\n3. Feed-in tariff rate for Alpha = ₹4.50 per kWh.\n4. Total export credit earned = 1,500 kWh × ₹4.50 = ₹6,750.\n\nShortcut: Credit = (6,000 − 4,500) × 4.5 = 1,500 × 4.5 = ₹6,750.\n\nTrap: Multiplying total generation (6,000 kWh) by tariff rate without subtracting consumption.",
       "tags": [
         "Data Interpretation"
       ]
@@ -45518,15 +45518,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Hard",
-      "prompt": "A bag holds exactly 6 red and 9 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 3 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
+      "prompt": "Colony Delta's generation exceeds its household use. If the export credit is used to offset the colony's own consumption at the same feed-in tariff, what monthly credit does Delta earn?",
       "options": [
-        "0.44",
-        "0.54",
-        "0.40",
-        "0.34"
+        "11,520",
+        "8,640",
+        "11,232",
+        "12,000"
       ],
       "answer": 0,
-      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.14) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 4 reds and 9 blues, then 3 reds are added, giving 7 red and 9 blue.\nThe probability the final draw is red is 7/16 = 0.44.",
+      "explanation": "Delta generates 7,800 kWh and uses 5,400 kWh, so 2,400 kWh is exported.\nCredit = 2,400 x 4.80 = Rs 11,520.\n11,232 is what 2,400 kWh earns at Gamma's tariff of 4.20; the tariff belongs to the exporting colony.",
       "tags": [
         "Data Interpretation"
       ],
@@ -45538,15 +45538,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Hard",
-      "prompt": "A bag holds exactly 7 red and 8 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 2 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
+      "prompt": "Which colony meets the smallest fraction of its own household use from its own solar generation?",
       "options": [
-        "0.47",
-        "0.57",
-        "1.47",
-        "0.37"
+        "Gamma",
+        "Delta",
+        "Alpha",
+        "Beta"
       ],
       "answer": 0,
-      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.20) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 5 reds and 8 blues, then 2 reds are added, giving 7 red and 8 blue.\nThe probability the final draw is red is 7/15 = 0.47.",
+      "explanation": "Compare the share of use covered by generation (capped at the whole requirement).\nAlpha 4,500/4,500 covered; Beta 7,200/7,200 covered; Delta 5,400/5,400 covered.\nGamma generates 11,500 kWh against a use of 12,500 kWh, so it covers only 11,500/12,500 = 92%.\nGamma is the only colony that falls short, so it meets the smallest fraction.",
       "tags": [
         "Data Interpretation"
       ],
@@ -45560,13 +45560,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "In Colony Gamma, generation falls short of household consumption. If grid power imported to cover this deficit costs ₹7.50 per kWh, what is the total cost paid by Colony Gamma for imported electricity?",
       "options": [
+        "₹7,500",
         "₹8,250",
         "₹6,800",
-        "₹9,000",
-        "₹7,500"
+        "₹9,000"
       ],
-      "answer": 3,
-      "explanation": "Concept: Deficit Power Import Cost Estimation.\n\nStep-by-step:\n1. In Colony Gamma:\n   Household Consumption = 12,500 kWh.\n   Solar Generation = 11,500 kWh.\n2. Deficit imported from grid = 12,500 − 11,500 = 1,000 kWh.\n3. Import tariff = ₹7.50 per kWh.\n4. Total electricity bill = 1,000 × ₹7.50 = ₹7,500.\n\nShortcut: Deficit = 1,000 kWh. Cost = 1,000 × 7.50 = ₹7,500.\n\nTrap: Multiplying total consumption (12,500) by the import rate.",
+      "answer": 0,
+      "explanation": "Concept: Deficit Power Import Cost Estimation.\n\nStep-by-step:\n1. In Colony Gamma:\nHousehold Consumption = 12,500 kWh.\nSolar Generation = 11,500 kWh.\n2. Deficit imported from grid = 12,500 − 11,500 = 1,000 kWh.\n3. Import tariff = ₹7.50 per kWh.\n4. Total electricity bill = 1,000 × ₹7.50 = ₹7,500.\n\nShortcut: Deficit = 1,000 kWh. Cost = 1,000 × 7.50 = ₹7,500.\n\nTrap: Multiplying total consumption (12,500) by the import rate.",
       "tags": [
         "Data Interpretation"
       ]
@@ -45577,15 +45577,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Hard",
-      "prompt": "A bag holds exactly 7 red and 7 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 1 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
+      "prompt": "What total export credit, in rupees, is earned by the colonies that are net exporters in a month?",
       "options": [
-        "0.46",
-        "0.56",
-        "0.50",
-        "0.36"
+        "27,870",
+        "23,670",
+        "31,320",
+        "9,600"
       ],
       "answer": 0,
-      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.23) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 5 reds and 7 blues, then 1 reds are added, giving 6 red and 7 blue.\nThe probability the final draw is red is 6/13 = 0.46.",
+      "explanation": "Only Alpha, Beta and Delta are net exporters; Gamma imports.\nAlpha 1,500 x 4.50 = 6,750.\nBeta 2,400 x 4.00 = 9,600.\nDelta 2,400 x 4.80 = 11,520.\nTotal = 6,750 + 9,600 + 11,520 = Rs 27,870.\n23,670 omits Alpha; 31,320 wrongly counts Gamma's 4,200 import bill as credit.",
       "tags": [
         "Data Interpretation"
       ],
@@ -45605,7 +45605,7 @@ window.ORBIT_MOCK_DATA = {
         "₹45 Lakhs"
       ],
       "answer": 2,
-      "explanation": "Concept: Operational Unit Conversions and Net Profit Formulation.\n\nStep-by-step:\n1. For Yellow Line:\n   Ridership = 500,000 commuters.\n   Average fare = ₹35.\n2. Daily fare revenue = 500,000 × ₹35 = ₹17,500,000 = ₹175 Lakhs.\n3. Daily operating cost = ₹120 Lakhs.\n4. Net operating profit = Revenue − Cost = ₹175 Lakhs − ₹120 Lakhs = ₹55 Lakhs.\n\nShortcut: Revenue = 500 × 35 / 100 = ₹175 Lakhs. Profit = 175 − 120 = ₹55 Lakhs.\n\nTrap: Forgetting that 500 thousand × ₹35 = 175 Lakhs, dropping an order of magnitude.",
+      "explanation": "Concept: Operational Unit Conversions and Net Profit Formulation.\n\nStep-by-step:\n1. For Yellow Line:\nRidership = 500,000 commuters.\nAverage fare = ₹35.\n2. Daily fare revenue = 500,000 × ₹35 = ₹17,500,000 = ₹175 Lakhs.\n3. Daily operating cost = ₹120 Lakhs.\n4. Net operating profit = Revenue − Cost = ₹175 Lakhs − ₹120 Lakhs = ₹55 Lakhs.\n\nShortcut: Revenue = 500 × 35 / 100 = ₹175 Lakhs. Profit = 175 − 120 = ₹55 Lakhs.\n\nTrap: Forgetting that 500 thousand × ₹35 = 175 Lakhs, dropping an order of magnitude.",
       "tags": [
         "Data Interpretation"
       ]
@@ -45616,15 +45616,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Hard",
-      "prompt": "A bag holds exactly 8 red and 7 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 1 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
+      "prompt": "What is the daily fare revenue of the Red Line, in rupees lakh?",
       "options": [
-        "0.50",
-        "0.60",
-        "0.53",
-        "0.40"
+        "75",
+        "15",
+        "60",
+        "25"
       ],
       "answer": 0,
-      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.27) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 6 reds and 7 blues, then 1 reds are added, giving 7 red and 7 blue.\nThe probability the final draw is red is 7/14 = 0.50.",
+      "explanation": "Red carries 300 thousand = 3,00,000 riders a day at an average fare of Rs 25.\nDaily fare revenue = 3,00,000 x 25 = Rs 75,00,000 = Rs 75 lakh.\n15 is the net profit after the Rs 60 lakh cost; 60 is the cost itself.",
       "tags": [
         "Data Interpretation"
       ],
@@ -45636,15 +45636,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Hard",
-      "prompt": "A bag holds exactly 5 red and 8 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 2 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
+      "prompt": "Which line shows the highest operating margin, that is, the largest profit as a fraction of its own operating cost?",
       "options": [
-        "0.38",
-        "0.48",
-        "1.38",
-        "0.28"
+        "Yellow",
+        "Green",
+        "Blue",
+        "Red"
       ],
       "answer": 0,
-      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.13) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 3 reds and 8 blues, then 2 reds are added, giving 5 red and 8 blue.\nThe probability the final draw is red is 5/13 = 0.38.",
+      "explanation": "Margin is (revenue - cost)/cost.\nBlue (120 - 90)/90 = 33.3%; Red (75 - 60)/60 = 25.0%; Yellow (175 - 120)/120 = 45.8%; Green (40 - 35)/35 = 14.3%.\nYellow is highest at about 45.8%.\nYellow also has the largest absolute profit, but the ranking must come from the margin, not the cash figure.",
       "tags": [
         "Data Interpretation"
       ],
@@ -45656,15 +45656,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Hard",
-      "prompt": "A bag holds exactly 7 red and 9 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 3 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
+      "prompt": "The Green Line's fare is raised by 25% and its ridership falls by 10% in response. What is its new daily fare revenue, in rupees lakh?",
       "options": [
-        "0.47",
-        "0.57",
-        "0.44",
-        "0.37"
+        "45",
+        "50",
+        "40",
+        "36"
       ],
       "answer": 0,
-      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.17) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 5 reds and 9 blues, then 3 reds are added, giving 8 red and 9 blue.\nThe probability the final draw is red is 8/17 = 0.47.",
+      "explanation": "Green's present revenue is 200 x 1,000 x 20 = Rs 40 lakh.\nThe new fare is 20 x 1.25 = Rs 25 and the new ridership is 200 x 0.90 = 180 thousand.\nNew revenue = 180,000 x 25 = Rs 45,00,000 = Rs 45 lakh.\n40 is the revenue before the change; 50 comes from applying the fare rise without the ridership fall.",
       "tags": [
         "Data Interpretation"
       ],
@@ -45680,11 +45680,11 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "₹42 Lakhs",
         "₹48 Lakhs",
-        "₹40 Lakhs",
-        "₹45 Lakhs"
+        "₹45 Lakhs",
+        "₹40 Lakhs"
       ],
-      "answer": 3,
-      "explanation": "Concept: Price Elasticity Adjustment on Aggregate Transit Revenue.\n\nStep-by-step:\n1. Initial Green Line figures:\n   Ridership = 200,000; Fare = ₹20.\n   Initial revenue = 200,000 × ₹20 = ₹4,000,000 = ₹40 Lakhs.\n2. New fare = 20 × 1.25 = ₹25.\n3. New ridership = 200,000 × 0.90 = 180,000 commuters.\n4. New daily revenue = 180,000 × ₹25 = ₹4,500,000 = ₹45 Lakhs.\n\nShortcut: Revenue multiplier = 1.25 × 0.90 = 1.125. New Revenue = 40 × 1.125 = ₹45 Lakhs.\n\nTrap: Applying the 25% price hike without accounting for the 10% passenger drop.",
+      "answer": 2,
+      "explanation": "Concept: Price Elasticity Adjustment on Aggregate Transit Revenue.\n\nStep-by-step:\n1. Initial Green Line figures:\nRidership = 200,000; Fare = ₹20.\nInitial revenue = 200,000 × ₹20 = ₹4,000,000 = ₹40 Lakhs.\n2. New fare = 20 × 1.25 = ₹25.\n3. New ridership = 200,000 × 0.90 = 180,000 commuters.\n4. New daily revenue = 180,000 × ₹25 = ₹4,500,000 = ₹45 Lakhs.\n\nShortcut: Revenue multiplier = 1.25 × 0.90 = 1.125. New Revenue = 40 × 1.125 = ₹45 Lakhs.\n\nTrap: Applying the 25% price hike without accounting for the 10% passenger drop.",
       "tags": [
         "Data Interpretation"
       ]
@@ -45698,12 +45698,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Directions for Questions 1 to 5: The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow.\n\nHospital | Total Operational Beds | Monthly Inpatients Admitted | Average Length of Stay (Days) | Monthly Operational Cost (₹ Lakhs)\nCityCare | 300 | 1,200 | 6.0 | ₹180\nMetroMed | 400 | 1,500 | 7.2 | ₹240\nApexLife | 250 | 1,100 | 5.0 | ₹150\nPulseGen | 350 | 1,400 | 6.5 | ₹210\n\nNote: Total Inpatient Days = Inpatients Admitted × Average Length of Stay. Bed Turnover Rate = Monthly Inpatients Admitted / Total Operational Beds.\n\nWhat is the Bed Turnover Rate of Hospital ApexLife?",
       "options": [
         "4.00",
-        "4.40",
         "4.25",
-        "4.60"
+        "4.60",
+        "4.40"
       ],
-      "answer": 1,
-      "explanation": "Concept: Clinical Healthcare Operations - Bed Turnover Ratio.\n\nStep-by-step:\n1. Bed Turnover Rate = Monthly Inpatients Admitted / Total Operational Beds.\n2. For Hospital ApexLife:\n   • Inpatients Admitted = 1,100.\n   • Total Operational Beds = 250.\n3. Bed Turnover Rate = 1,100 / 250 = 4.40.\n\nShortcut: 1,100 / 250 = 110 / 25 = 4.40.\n\nTrap: Inverting the ratio (250 / 1100 = 0.227).",
+      "answer": 3,
+      "explanation": "Concept: Clinical Healthcare Operations - Bed Turnover Ratio.\n\nStep-by-step:\n1. Bed Turnover Rate = Monthly Inpatients Admitted / Total Operational Beds.\n2. For Hospital ApexLife:\n• Inpatients Admitted = 1,100.\n• Total Operational Beds = 250.\n3. Bed Turnover Rate = 1,100 / 250 = 4.40.\n\nShortcut: 1,100 / 250 = 110 / 25 = 4.40.\n\nTrap: Inverting the ratio (250 / 1100 = 0.227).",
       "tags": [
         "Data Interpretation"
       ]
@@ -45714,15 +45714,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Hard",
-      "prompt": "A bag holds exactly 5 red and 9 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 3 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
+      "prompt": "What is the bed turnover rate, that is, monthly inpatients admitted per operational bed, of MetroMed?",
       "options": [
-        "0.40",
-        "0.50",
-        "0.36",
-        "0.30"
+        "3.75",
+        "4.00",
+        "4.40",
+        "3.50"
       ],
       "answer": 0,
-      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.11) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 3 reds and 9 blues, then 3 reds are added, giving 6 red and 9 blue.\nThe probability the final draw is red is 6/15 = 0.40.",
+      "explanation": "Bed turnover rate = inpatients admitted / operational beds.\nMetroMed admits 1,500 and has 400 beds, so 1,500/400 = 3.75.\n4.00 is the same ratio for CityCare and PulseGen; 4.40 belongs to ApexLife.",
       "tags": [
         "Data Interpretation"
       ],
@@ -45734,15 +45734,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Hard",
-      "prompt": "A bag holds exactly 6 red and 7 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 1 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
+      "prompt": "What is MetroMed's monthly operational cost per inpatient day?",
       "options": [
-        "0.42",
-        "0.52",
-        "0.46",
-        "0.32"
+        "2,222.22",
+        "2,500.00",
+        "1,600.00",
+        "2,307.69"
       ],
       "answer": 0,
-      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.19) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 4 reds and 7 blues, then 1 reds are added, giving 5 red and 7 blue.\nThe probability the final draw is red is 5/12 = 0.42.",
+      "explanation": "MetroMed's inpatient days = 1,500 patients x 7.2 days = 10,800.\nMonthly operational cost is Rs 240 lakh = Rs 2,40,00,000.\nCost per inpatient day = 2,40,00,000 / 10,800 = Rs 2,222.22.\n1,600 divides the cost by admissions instead of by inpatient days, which ignores the length of stay.",
       "tags": [
         "Data Interpretation"
       ],
@@ -45754,15 +45754,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Hard",
-      "prompt": "A bag holds exactly 8 red and 8 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 2 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
+      "prompt": "Using 30 days in the month, which hospital shows the highest bed occupancy, measured as inpatient days over available bed days?",
       "options": [
-        "0.50",
-        "0.60",
-        "1.50",
-        "0.40"
+        "MetroMed, 90.00%",
+        "PulseGen, 86.67%",
+        "CityCare, 80.00%",
+        "ApexLife, 73.33%"
       ],
       "answer": 0,
-      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.23) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 6 reds and 8 blues, then 2 reds are added, giving 8 red and 8 blue.\nThe probability the final draw is red is 8/16 = 0.50.",
+      "explanation": "Available bed days is beds x 30.\nCityCare 7,200/9,000 = 80.00%; MetroMed 10,800/12,000 = 90.00%; ApexLife 5,500/7,500 = 73.33%; PulseGen 9,100/10,500 = 86.67%.\nMetroMed is highest at 90.00%.\nDividing inpatient days by admissions gives length of stay, not occupancy.",
       "tags": [
         "Data Interpretation"
       ],
@@ -45778,11 +45778,11 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "75.0%",
         "85.0%",
-        "80.0%",
-        "72.5%"
+        "72.5%",
+        "80.0%"
       ],
-      "answer": 2,
-      "explanation": "Concept: Utilization Capacity Factor: Actual Bed-Days vs. Theoretical Bed Capacity.\n\nStep-by-step:\n1. For CityCare:\n   • Total beds = 300.\n   • Maximum theoretical bed-days in 30 days = 300 × 30 = 9,000 bed-days.\n2. Actual inpatient bed-days = 1,200 × 6.0 = 7,200 bed-days.\n3. Bed Occupancy Percentage = (7,200 / 9,000) × 100% = (72 / 90) × 100% = 80.0%.\n\nShortcut: 7,200 / 9,000 = 8 / 10 = 80%.\n\nTrap: Using 365 days instead of the 30-day month specified.",
+      "answer": 3,
+      "explanation": "Concept: Utilization Capacity Factor: Actual Bed-Days vs. Theoretical Bed Capacity.\n\nStep-by-step:\n1. For CityCare:\n• Total beds = 300.\n• Maximum theoretical bed-days in 30 days = 300 × 30 = 9,000 bed-days.\n2. Actual inpatient bed-days = 1,200 × 6.0 = 7,200 bed-days.\n3. Bed Occupancy Percentage = (7,200 / 9,000) × 100% = (72 / 90) × 100% = 80.0%.\n\nShortcut: 7,200 / 9,000 = 8 / 10 = 80%.\n\nTrap: Using 365 days instead of the 30-day month specified.",
       "tags": [
         "Data Interpretation"
       ]
@@ -45795,13 +45795,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Directions for Questions 6 to 10: Study the regional telecom subscriber and revenue performance data and answer the questions.\n\nCircle | Active Subscribers (Millions) | Prepaid Share (%) | Monthly Postpaid ARPU (₹) | Monthly Prepaid ARPU (₹)\nNorth | 40 | 80% | ₹450 | ₹180\nWest | 50 | 70% | ₹500 | ₹200\nSouth | 60 | 75% | ₹480 | ₹190\nEast | 30 | 85% | ₹420 | ₹160\n\nNote: ARPU = Average Revenue Per User. Total Monthly Revenue = (Prepaid Subs × Prepaid ARPU) + (Postpaid Subs × Postpaid ARPU).\n\nHow many Postpaid subscribers are there in the West Circle?",
       "options": [
+        "15 Million",
         "12 Million",
         "18 Million",
-        "10 Million",
-        "15 Million"
+        "10 Million"
       ],
-      "answer": 3,
-      "explanation": "Concept: Segment Partitioning of Active Customer Base.\n\nStep-by-step:\n1. In West Circle:\n   Total Subscribers = 50 Million.\n   Prepaid share = 70%.\n2. Postpaid share = 100% − 70% = 30%.\n3. Postpaid subscribers = 50 Million × 0.30 = 15 Million.\n\nShortcut: 50 × (1 − 0.70) = 50 × 0.30 = 15 Million.\n\nTrap: Calculating prepaid subscribers (35 Million).",
+      "answer": 0,
+      "explanation": "Concept: Segment Partitioning of Active Customer Base.\n\nStep-by-step:\n1. In West Circle:\nTotal Subscribers = 50 Million.\nPrepaid share = 70%.\n2. Postpaid share = 100% − 70% = 30%.\n3. Postpaid subscribers = 50 Million × 0.30 = 15 Million.\n\nShortcut: 50 × (1 − 0.70) = 50 × 0.30 = 15 Million.\n\nTrap: Calculating prepaid subscribers (35 Million).",
       "tags": [
         "Data Interpretation"
       ]
@@ -45812,15 +45812,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Hard",
-      "prompt": "A bag holds exactly 6 red and 8 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 2 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
+      "prompt": "What is the West Circle's total monthly revenue, in rupees million?",
       "options": [
-        "0.43",
-        "0.53",
-        "1.43",
-        "0.33"
+        "14,500",
+        "24,000",
+        "9,500",
+        "5,000"
       ],
       "answer": 0,
-      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.16) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 4 reds and 8 blues, then 2 reds are added, giving 6 red and 8 blue.\nThe probability the final draw is red is 6/14 = 0.43.",
+      "explanation": "West has 50 million subscribers of whom 70% are prepaid: 35 million prepaid and 15 million postpaid.\nPrepaid revenue = 35 x 200 = 7,000 million.\nPostpaid revenue = 15 x 500 = 7,500 million.\nTotal = 14,500 million rupees.\n5,000 is the postpaid subscriber count in thousands of nothing; 24,000 comes from pricing every subscriber at the postpaid ARPU.",
       "tags": [
         "Data Interpretation"
       ],
@@ -45832,15 +45832,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Hard",
-      "prompt": "A bag holds exactly 5 red and 7 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 1 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
+      "prompt": "Across all four circles, what share of active subscribers is on prepaid, in percent?",
       "options": [
-        "0.36",
-        "0.46",
-        "0.42",
-        "0.26"
+        "76.39%",
+        "77.50%",
+        "70.00%",
+        "80.00%"
       ],
       "answer": 0,
-      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.15) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 3 reds and 7 blues, then 1 reds are added, giving 4 red and 7 blue.\nThe probability the final draw is red is 4/11 = 0.36.",
+      "explanation": "Prepaid subscribers by circle: North 32, West 35, South 45, East 25.5 million, totalling 137.5 million.\nTotal subscribers = 40 + 50 + 60 + 30 = 180 million.\nOverall prepaid share = 137.5/180 = 76.39%.\n77.50% is the unweighted mean of the four circle percentages, which the larger circles should pull but do not.",
       "tags": [
         "Data Interpretation"
       ],
@@ -45852,15 +45852,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Hard",
-      "prompt": "A bag holds exactly 8 red and 9 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 3 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
+      "prompt": "Comparing all four circles, which one earns the highest revenue per active subscriber, counting its prepaid and postpaid users together?",
       "options": [
-        "0.50",
-        "0.60",
-        "0.47",
-        "0.40"
+        "West",
+        "South",
+        "North",
+        "East"
       ],
       "answer": 0,
-      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.21) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 6 reds and 9 blues, then 3 reds are added, giving 9 red and 9 blue.\nThe probability the final draw is red is 9/18 = 0.50.",
+      "explanation": "Revenue per subscriber is the blend of the prepaid and postpaid rates in that circle.\nNorth 0.80 x 180 + 0.20 x 450 = Rs 234.\nWest 0.70 x 200 + 0.30 x 500 = Rs 290.\nSouth 0.75 x 190 + 0.25 x 480 = Rs 232.50.\nEast 0.85 x 160 + 0.15 x 420 = Rs 199.\nWest is highest at Rs 290 per subscriber.\nSouth has the largest total revenue, but that is driven by its larger base, not by revenue per subscriber.",
       "tags": [
         "Data Interpretation"
       ],
@@ -45874,12 +45874,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "If 2 Million prepaid users in the East Circle convert into postpaid users with an ARPU of ₹420, by how much will the East Circle's monthly revenue increase?",
       "options": [
-        "₹480 Million",
         "₹520 Million",
+        "₹480 Million",
         "₹560 Million",
         "₹600 Million"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Concept: Incremental Marginal ARPU Shift.\n\nStep-by-step:\n1. Each converting user moves from prepaid ARPU (₹160) to postpaid ARPU (₹420).\n2. Incremental revenue gain per converted user = ₹420 − ₹160 = ₹260 per month.\n3. Total converting users = 2 Million.\n4. Total monthly revenue increase = 2 Million × ₹260 = ₹520 Million.\n\nShortcut: 2 Million × (420 − 160) = 2 × 260 = ₹520 Million.\n\nTrap: Multiplying 2 Million by ₹420 without subtracting the lost prepaid revenue of ₹160.",
       "tags": [
         "Data Interpretation"
@@ -45893,13 +45893,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Statements:\n1. All algorithms are models.\n2. No model is infallible.\nConclusions:\nI. No algorithm is infallible.\nII. Some models are algorithms.\n\nWhich of the conclusions logically follows?",
       "options": [
+        "Both I and II follow",
         "Only I follows",
         "Only II follows",
-        "Both I and II follow",
         "Neither I nor II follows"
       ],
-      "answer": 2,
-      "explanation": "Concept: Categorical Syllogisms - Universal Affirmative and Universal Negative Interaction (Barbara-Celarent).\n\nStep-by-step:\n1. Let A = Algorithms, M = Models, I = Infallible entities.\n2. Premise 1: All A are M (A ⊆ M).\n3. Premise 2: No M is I (M ∩ I = ∅).\n4. Evaluate Conclusion I: 'No algorithm is infallible' (A ∩ I = ∅).\n   Since A is entirely contained inside M, and M has zero intersection with I, A cannot have any intersection with I. Conclusion I is definitively valid!\n5. Evaluate Conclusion II: 'Some models are algorithms' (M ∩ A ≠ ∅).\n   Since all A are M, those models that are algorithms constitute a non-empty subset. Conclusion II is valid!\n6. Both conclusions logically follow.\n\nShortcut: A ⊆ M and M ∩ I = ∅ ⇒ A ∩ I = ∅ (No A is I). Since A ⊆ M, some M are A.\n\nTrap: Assuming that negative premises invalidate conversion of the affirmative premise.",
+      "answer": 0,
+      "explanation": "Concept: Categorical Syllogisms - Universal Affirmative and Universal Negative Interaction (Barbara-Celarent).\n\nStep-by-step:\n1. Let A = Algorithms, M = Models, I = Infallible entities.\n2. Premise 1: All A are M (A ⊆ M).\n3. Premise 2: No M is I (M ∩ I = ∅).\n4. Evaluate Conclusion I: 'No algorithm is infallible' (A ∩ I = ∅).\nSince A is entirely contained inside M, and M has zero intersection with I, A cannot have any intersection with I. Conclusion I is definitively valid!\n5. Evaluate Conclusion II: 'Some models are algorithms' (M ∩ A ≠ ∅).\nSince all A are M, those models that are algorithms constitute a non-empty subset. Conclusion II is valid!\n6. Both conclusions logically follow.\n\nShortcut: A ⊆ M and M ∩ I = ∅ ⇒ A ∩ I = ∅ (No A is I). Since A ⊆ M, some M are A.\n\nTrap: Assuming that negative premises invalidate conversion of the affirmative premise.",
       "tags": [
         "Syllogisms"
       ]
@@ -45912,13 +45912,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Argument: A municipal transit authority plans to reduce traffic congestion in the central business district by making all city buses fare-free. The mayor claims that because public transit will be free, a substantial number of private car commuters will switch to buses, significantly lowering vehicle traffic.\n\nWhich of the following is an assumption required by the mayor’s argument?",
       "options": [
-        "A significant barrier preventing private car commuters from using city buses was the cost of bus fares.",
         "City buses are currently operating at over 90% capacity during peak hours.",
+        "A significant barrier preventing private car commuters from using city buses was the cost of bus fares.",
         "Private car commuters spend less time commuting than bus commuters.",
         "Bicycle usage will increase substantially once bus fares are eliminated."
       ],
-      "answer": 0,
-      "explanation": "Concept: Critical Reasoning - Necessary Assumption Identification (Negation Test).\n\nStep-by-step:\n1. Conclusion: Making buses fare-free will induce private car drivers to switch to buses and reduce vehicle congestion.\n2. Premise: Free fare removes the monetary price of bus transit.\n3. Missing link: For a price reduction to cause car drivers to switch, ticket cost must have been a meaningful factor in their decision not to ride buses. If car drivers avoided buses solely because of slow travel time, lack of routes, or comfort, free fare will fail to move them out of their cars.\n4. Negation Test on Option A: 'Cost was NOT a significant barrier preventing car commuters from using buses.'\n   If cost was not a barrier, removing the fare will NOT induce car drivers to switch, completely shattering the mayor's conclusion. Option A is a necessary assumption!\n\nShortcut: Negate Option A: If fare cost wasn't why car drivers avoided buses, free fares won't make them switch.\n\nTrap: Selecting Option B, which would actually weaken the argument by suggesting buses cannot absorb new commuters.",
+      "answer": 1,
+      "explanation": "Concept: Critical Reasoning - Necessary Assumption Identification (Negation Test).\n\nStep-by-step:\n1. Conclusion: Making buses fare-free will induce private car drivers to switch to buses and reduce vehicle congestion.\n2. Premise: Free fare removes the monetary price of bus transit.\n3. Missing link: For a price reduction to cause car drivers to switch, ticket cost must have been a meaningful factor in their decision not to ride buses. If car drivers avoided buses solely because of slow travel time, lack of routes, or comfort, free fare will fail to move them out of their cars.\n4. Negation Test on Option A: 'Cost was NOT a significant barrier preventing car commuters from using buses.'\nIf cost was not a barrier, removing the fare will NOT induce car drivers to switch, completely shattering the mayor's conclusion. Option A is a necessary assumption!\n\nShortcut: Negate Option A: If fare cost wasn't why car drivers avoided buses, free fares won't make them switch.\n\nTrap: Selecting Option B, which would actually weaken the argument by suggesting buses cannot absorb new commuters.",
       "tags": [
         "Critical Reasoning"
       ]
@@ -45933,10 +45933,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "It assumes that all residents of town X have identical genetic predispositions to illness.",
         "It relies on a sample size that is statistically too small to infer regional trends.",
-        "It confuses the total duration of illness with the frequency of doctor visits.",
-        "It mistakes a statistical correlation between two variables for a direct causal relationship, failing to account for confounding lifestyle factors."
+        "It mistakes a statistical correlation between two variables for a direct causal relationship, failing to account for confounding lifestyle factors.",
+        "It confuses the total duration of illness with the frequency of doctor visits."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Concept: Critical Reasoning - Correlation vs. Causation Fallacy (Omitted Variable Bias).\n\nStep-by-step:\n1. Evidence: Daily green tea drinkers visit doctors 40% less frequently (correlation).\n2. Conclusion: Green tea directly prevents illness (causation).\n3. Flaw: People who proactively drink green tea daily often lead healthier overall lifestyles (regular exercise, balanced diet, higher socioeconomic status, avoidance of smoking). These confounding health habits could explain the lower doctor visits rather than the green tea itself.\n4. Option D precisely names this classic correlation-causation fallacy.\n\nShortcut: Correlation does not imply causation: third-variable confounding (healthy user bias) explains the link.\n\nTrap: Assuming the sample size was too small when no sample size data was given.",
       "tags": [
         "Critical Reasoning"
@@ -45951,12 +45951,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Starting from point O, Rajiv walks 12 metres North. He then turns right and walks 9 metres to point P. From point P, he turns right again and walks 24 metres to point Q. Finally, he turns right once more and walks 4 metres to point R. What is the shortest straight-line distance from point O to point R?",
       "options": [
         "15 metres",
-        "13 metres",
         "12 metres",
-        "17 metres"
+        "17 metres",
+        "13 metres"
       ],
-      "answer": 1,
-      "explanation": "Concept: Cartesian Coordinate Displacement and Euclidean Distance Metric.\n\nStep-by-step:\n1. Let starting point O be the origin (0, 0).\n2. Walk 12 m North: New position = (0, +12).\n3. Turn right (East) and walk 9 m to point P: Position P = (+9, +12).\n4. Turn right (South) and walk 24 m to point Q: Position Q = (+9, 12 − 24) = (+9, −12).\n5. Turn right (West) and walk 4 m to point R: Position R = (9 − 4, −12) = (+5, −12).\n6. Shortest distance d from origin (0, 0) to R(+5, −12):\n   d = √[ (Δx)² + (Δy)² ] = √[ 5² + (−12)² ] = √(25 + 144) = √169 = 13 metres.\n\nShortcut: Net displacement: Δx = 9 − 4 = 5 m; Δy = 12 − 24 = −12 m. Pythagorean triple (5, 12, 13) yields 13 m.\n\nTrap: Adding all walking distances linearly (12 + 9 + 24 + 4 = 49 m).",
+      "answer": 3,
+      "explanation": "Concept: Cartesian Coordinate Displacement and Euclidean Distance Metric.\n\nStep-by-step:\n1. Let starting point O be the origin (0, 0).\n2. Walk 12 m North: New position = (0, +12).\n3. Turn right (East) and walk 9 m to point P: Position P = (+9, +12).\n4. Turn right (South) and walk 24 m to point Q: Position Q = (+9, 12 − 24) = (+9, −12).\n5. Turn right (West) and walk 4 m to point R: Position R = (9 − 4, −12) = (+5, −12).\n6. Shortest distance d from origin (0, 0) to R(+5, −12):\nd = √[ (Δx)² + (Δy)² ] = √[ 5² + (−12)² ] = √(25 + 144) = √169 = 13 metres.\n\nShortcut: Net displacement: Δx = 9 − 4 = 5 m; Δy = 12 − 24 = −12 m. Pythagorean triple (5, 12, 13) yields 13 m.\n\nTrap: Adding all walking distances linearly (12 + 9 + 24 + 4 = 49 m).",
       "tags": [
         "Logical Reasoning"
       ]
@@ -45969,13 +45969,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Read the following symbolic relationships:\n• P + Q means 'P is the brother of Q'\n• P − Q means 'P is the mother of Q'\n• P × Q means 'P is the father of Q'\n• P ÷ Q means 'P is the sister of Q'\n\nIn the expression 'M × N − O + P', how is M related to P?",
       "options": [
+        "Maternal grandfather",
         "Paternal grandfather",
         "Father",
-        "Maternal grandfather",
         "Maternal uncle"
       ],
-      "answer": 2,
-      "explanation": "Concept: Coded Genealogical Family Tree Decoding.\n\nStep-by-step:\n1. Parse the expression 'M × N − O + P' step-by-step:\n   • M × N: M is the father of N (M is male, upper generation).\n   • N − O: N is the mother of O (N is female).\n   • O + P: O is the brother of P (O and P are siblings).\n2. Since O is the brother of P, N is also the mother of P.\n3. Since M is the father of N, M is the father of P's mother.\n4. The father of one's mother is the maternal grandfather.\n5. Therefore, M is the maternal grandfather of P.\n\nShortcut: M is father of N; N is mother of P ⇒ M is maternal grandfather of P.\n\nTrap: Selecting paternal grandfather, ignoring that N is female (mother).",
+      "answer": 0,
+      "explanation": "Concept: Coded Genealogical Family Tree Decoding.\n\nStep-by-step:\n1. Parse the expression 'M × N − O + P' step-by-step:\n• M × N: M is the father of N (M is male, upper generation).\n• N − O: N is the mother of O (N is female).\n• O + P: O is the brother of P (O and P are siblings).\n2. Since O is the brother of P, N is also the mother of P.\n3. Since M is the father of N, M is the father of P's mother.\n4. The father of one's mother is the maternal grandfather.\n5. Therefore, M is the maternal grandfather of P.\n\nShortcut: M is father of N; N is mother of P ⇒ M is maternal grandfather of P.\n\nTrap: Selecting paternal grandfather, ignoring that N is female (mother).",
       "tags": [
         "Blood Relations"
       ]
@@ -45989,11 +45989,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Consider three quantities P, Q and R, all counted in the same units and all greater than zero. They satisfy all of these conditions: P : Q = 6945 : 6929, Q : R = 533 : 530, P is at least 6945, and P + Q + R is a multiple of 11067212. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
         "3701685",
-        "7344740",
         "3672370",
+        "7344740",
         "3693157"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Chaining the ratios: P : Q = 6945 : 6929 and Q : R = 533 : 530 give P : Q : R = 3701685 : 3693157 : 3672370.\\nSo any solution is (3701685k, 3693157k, 3672370k) with total 11067212k.\\nP = 3701685k must be at least 6945, so k is at least 0.0019, and the smallest integer k is 1.\\nThat gives P = 3701685, Q = 3693157, R = 3672370, and the total 11067212 x 1 = 11067212 is a multiple of 11067212 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": [
         "Series"
@@ -46008,13 +46008,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "In a certain code language, if 'PRINTER' is coded as 'UWNSYJW', how will 'MONITOR' be coded in that same language?",
       "options": [
-        "RTSNYTW",
         "RTTOYTW",
         "STRNYTW",
+        "RTSNYTW",
         "RTSNXSW"
       ],
-      "answer": 0,
-      "explanation": "Concept: Fixed Positional Caesar Shift (+5 Letters).\n\nStep-by-step:\n1. Determine the shift for each letter of 'PRINTER':\n   • P (16) + 5 = 21 (U)\n   • R (18) + 5 = 23 (W)\n   • I (9) + 5 = 14 (N)\n   • N (14) + 5 = 19 (S)\n   • T (20) + 5 = 25 (Y)\n   • E (5) + 5 = 10 (J)\n   • R (18) + 5 = 23 (W)\n   Every letter shifts forward by +5.\n2. Apply the +5 shift to 'MONITOR':\n   • M (13) + 5 = 18 (R)\n   • O (15) + 5 = 20 (T)\n   • N (14) + 5 = 19 (S)\n   • I (9) + 5 = 14 (N)\n   • T (20) + 5 = 25 (Y)\n   • O (15) + 5 = 20 (T)\n   • R (18) + 5 = 23 (W)\n3. Resulting code: RTSNYTW.\n\nShortcut: Add 5 to each alphabetical position: M→R, O→T, N→S, I→N, T→Y, O→T, R→W ⇒ RTSNYTW.\n\nTrap: Shifting backwards by 5 instead of forwards.",
+      "answer": 2,
+      "explanation": "Concept: Fixed Positional Caesar Shift (+5 Letters).\n\nStep-by-step:\n1. Determine the shift for each letter of 'PRINTER':\n• P (16) + 5 = 21 (U)\n• R (18) + 5 = 23 (W)\n• I (9) + 5 = 14 (N)\n• N (14) + 5 = 19 (S)\n• T (20) + 5 = 25 (Y)\n• E (5) + 5 = 10 (J)\n• R (18) + 5 = 23 (W)\nEvery letter shifts forward by +5.\n2. Apply the +5 shift to 'MONITOR':\n• M (13) + 5 = 18 (R)\n• O (15) + 5 = 20 (T)\n• N (14) + 5 = 19 (S)\n• I (9) + 5 = 14 (N)\n• T (20) + 5 = 25 (Y)\n• O (15) + 5 = 20 (T)\n• R (18) + 5 = 23 (W)\n3. Resulting code: RTSNYTW.\n\nShortcut: Add 5 to each alphabetical position: M→R, O→T, N→S, I→N, T→Y, O→T, R→W ⇒ RTSNYTW.\n\nTrap: Shifting backwards by 5 instead of forwards.",
       "tags": [
         "Coding-Decoding"
       ]
@@ -46028,12 +46028,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "What is the acute angle between the hour hand and the minute hand of a clock at 3:40 PM?",
       "options": [
         "120°",
-        "130°",
         "140°",
-        "125°"
+        "125°",
+        "130°"
       ],
-      "answer": 1,
-      "explanation": "Concept: Differential Angular Velocity of Clock Hands: θ = |30H − 5.5M|.\n\nStep-by-step:\n1. Formula for angle between hands: θ = |30H − (11/2)M|, where H = hours, M = minutes.\n2. At 3:40: H = 3, M = 40.\n3. Compute terms:\n   • 30H = 30 × 3 = 90°.\n   • (11/2)M = (11/2) × 40 = 11 × 20 = 220°.\n4. Angle θ = |90° − 220°| = |−130°| = 130°.\n5. Since 130° ≤ 180°, the acute angle is 130°.\n\nShortcut: θ = |30(3) − 5.5(40)| = |90 − 220| = 130°.\n\nTrap: Assuming the hour hand remains stationary at 3, calculating 5 × 30° = 150°.",
+      "answer": 3,
+      "explanation": "Concept: Differential Angular Velocity of Clock Hands: θ = |30H − 5.5M|.\n\nStep-by-step:\n1. Formula for angle between hands: θ = |30H − (11/2)M|, where H = hours, M = minutes.\n2. At 3:40: H = 3, M = 40.\n3. Compute terms:\n• 30H = 30 × 3 = 90°.\n• (11/2)M = (11/2) × 40 = 11 × 20 = 220°.\n4. Angle θ = |90° − 220°| = |−130°| = 130°.\n5. Since 130° ≤ 180°, the acute angle is 130°.\n\nShortcut: θ = |30(3) − 5.5(40)| = |90 − 220| = 130°.\n\nTrap: Assuming the hour hand remains stationary at 3, calculating 5 × 30° = 150°.",
       "tags": [
         "Clocks & Calendars"
       ]
@@ -46048,11 +46048,11 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "D",
         "F",
-        "H",
-        "E"
+        "E",
+        "H"
       ],
-      "answer": 2,
-      "explanation": "Concept: Circular Arrangement - Oppositeness on an 8-Seat Circle (Distance of 4 Seats).\n\nStep-by-step:\n1. Map the 8 seats 1 to 8 in clockwise order (Clockwise = Left; Counter-Clockwise = Right):\n   • Place B at Seat 1.\n   • A is third to right of B (counter-clockwise) ⇒ Seat 6.\n   • C is second to left of A (clockwise) ⇒ Seat 8.\n   • D cannot sit adjacent to A (Seats 5, 7) or B (Seats 8, 2). Candidate seats for D are 3 or 4.\n   • E is third to left of D: If D = 3, E = 6 (occupied by A). Thus D must be at Seat 4, placing E at Seat 7.\n   • F is second to right of H: Seats 3 and 5 are empty, so H = 5 and F = 3.\n   • The remaining seat 2 is occupied by G.\n2. Complete circular roster:\n   Seat 1: B, Seat 2: G, Seat 3: F, Seat 4: D, Seat 5: H, Seat 6: A, Seat 7: E, Seat 8: C.\n3. The person directly opposite Seat 1 (B) is Seat (1 + 4) = Seat 5, which is H.\n\nShortcut: Roster: 1:B, 2:G, 3:F, 4:D, 5:H, 6:A, 7:E, 8:C. Opposite B(1) is H(5).\n\nTrap: Placing D at Seat 3, creating an irreconcilable conflict with A.",
+      "answer": 3,
+      "explanation": "Concept: Circular Arrangement - Oppositeness on an 8-Seat Circle (Distance of 4 Seats).\n\nStep-by-step:\n1. Map the 8 seats 1 to 8 in clockwise order (Clockwise = Left; Counter-Clockwise = Right):\n• Place B at Seat 1.\n• A is third to right of B (counter-clockwise) ⇒ Seat 6.\n• C is second to left of A (clockwise) ⇒ Seat 8.\n• D cannot sit adjacent to A (Seats 5, 7) or B (Seats 8, 2). Candidate seats for D are 3 or 4.\n• E is third to left of D: If D = 3, E = 6 (occupied by A). Thus D must be at Seat 4, placing E at Seat 7.\n• F is second to right of H: Seats 3 and 5 are empty, so H = 5 and F = 3.\n• The remaining seat 2 is occupied by G.\n2. Complete circular roster:\nSeat 1: B, Seat 2: G, Seat 3: F, Seat 4: D, Seat 5: H, Seat 6: A, Seat 7: E, Seat 8: C.\n3. The person directly opposite Seat 1 (B) is Seat (1 + 4) = Seat 5, which is H.\n\nShortcut: Roster: 1:B, 2:G, 3:F, 4:D, 5:H, 6:A, 7:E, 8:C. Opposite B(1) is H(5).\n\nTrap: Placing D at Seat 3, creating an irreconcilable conflict with A.",
       "tags": [
         "Analytical Reasoning"
       ]
@@ -46065,13 +46065,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Who sits to the immediate left of G?",
       "options": [
+        "F",
         "B",
         "D",
-        "H",
-        "F"
+        "H"
       ],
-      "answer": 3,
-      "explanation": "Concept: Directional Adjacency in Circular Seating (Clockwise = Left).\n\nStep-by-step:\n1. From the established roster:\n   Seat 1: B, Seat 2: G, Seat 3: F, Seat 4: D, Seat 5: H, Seat 6: A, Seat 7: E, Seat 8: C.\n2. Looking towards the centre from Seat 2 (G), clockwise (left) is Seat 3.\n3. Seat 3 is occupied by F.\n4. Therefore, F sits to the immediate left of G.\n\nShortcut: G is at Seat 2. Moving clockwise (to the left) reaches Seat 3 (F).\n\nTrap: Moving counter-clockwise to B (which is to G's right).",
+      "answer": 0,
+      "explanation": "Concept: Directional Adjacency in Circular Seating (Clockwise = Left).\n\nStep-by-step:\n1. From the established roster:\nSeat 1: B, Seat 2: G, Seat 3: F, Seat 4: D, Seat 5: H, Seat 6: A, Seat 7: E, Seat 8: C.\n2. Looking towards the centre from Seat 2 (G), clockwise (left) is Seat 3.\n3. Seat 3 is occupied by F.\n4. Therefore, F sits to the immediate left of G.\n\nShortcut: G is at Seat 2. Moving clockwise (to the left) reaches Seat 3 (F).\n\nTrap: Moving counter-clockwise to B (which is to G's right).",
       "tags": [
         "Analytical Reasoning"
       ]
@@ -46128,7 +46128,7 @@ window.ORBIT_MOCK_DATA = {
         "3"
       ],
       "answer": 3,
-      "explanation": "Concept: Directional Path Distance Counting on Circular Graph.\n\nStep-by-step:\n1. G is at Seat 2; A is at Seat 6.\n2. Counting clockwise from Seat 2 towards Seat 6:\n   Traverse: Seat 3 (F), Seat 4 (D), Seat 5 (H).\n3. Persons between G and A in this direction: F, D, and H (exactly 3 persons).\n\nShortcut: Seats between 2 and 6 clockwise are 3, 4, 5 ⇒ 3 persons.\n\nTrap: Counting counter-clockwise (Seats 1, 8, 7), which also happens to be 3 in this symmetric case.",
+      "explanation": "Concept: Directional Path Distance Counting on Circular Graph.\n\nStep-by-step:\n1. G is at Seat 2; A is at Seat 6.\n2. Counting clockwise from Seat 2 towards Seat 6:\nTraverse: Seat 3 (F), Seat 4 (D), Seat 5 (H).\n3. Persons between G and A in this direction: F, D, and H (exactly 3 persons).\n\nShortcut: Seats between 2 and 6 clockwise are 3, 4, 5 ⇒ 3 persons.\n\nTrap: Counting counter-clockwise (Seats 1, 8, 7), which also happens to be 3 in this symmetric case.",
       "tags": [
         "Analytical Reasoning"
       ]
@@ -46141,13 +46141,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Directions for Questions 16 to 20: Seven professionals P, Q, R, S, T, U, and V reside on seven different floors of a building numbered 1 (ground floor) to 7 (topmost floor).\n• R lives on an odd-numbered floor.\n• Exactly three persons live between R and P.\n• Q lives on the floor immediately above P.\n• T lives on an even-numbered floor above Q.\n• S lives on the floor immediately below U.\n• V does not live on the lowest floor.\n\nWho lives on the topmost floor (Floor 7)?",
       "options": [
-        "T",
         "R",
+        "T",
         "V",
         "Q"
       ],
-      "answer": 1,
-      "explanation": "Concept: Vertical Floor Grid Scheduling and Gap Analysis.\n\nStep-by-step:\n1. R is on an odd floor (1, 3, 5, or 7) and there are 3 floors between R and P (|R − P| = 4).\n2. Q lives immediately above P (Q = P + 1).\n   • If P = 5, Q = 6; but T must live on an even floor above Q, which is impossible since no even floor exists above 6.\n   • Thus, R must be on Floor 7 and P on Floor 3.\n3. Since P = 3, Q is on Floor 4.\n4. T lives on an even floor above Q (Floor 4) ⇒ T lives on Floor 6.\n5. S lives immediately below U: Floors 1 and 2 are the only adjacent empty floors, so S = 1 and U = 2.\n6. The remaining Floor 5 is occupied by V (consistent with V ≠ 1).\n7. Final Floor Map:\n   Floor 7: R\n   Floor 6: T\n   Floor 5: V\n   Floor 4: Q\n   Floor 3: P\n   Floor 2: U\n   Floor 1: S\n8. Floor 7 is occupied by R.\n\nShortcut: Roster: 7:R, 6:T, 5:V, 4:Q, 3:P, 2:U, 1:S. Topmost is R.\n\nTrap: Placing R on Floor 1, which blocks T's placement.",
+      "answer": 0,
+      "explanation": "Concept: Vertical Floor Grid Scheduling and Gap Analysis.\n\nStep-by-step:\n1. R is on an odd floor (1, 3, 5, or 7) and there are 3 floors between R and P (|R − P| = 4).\n2. Q lives immediately above P (Q = P + 1).\n• If P = 5, Q = 6; but T must live on an even floor above Q, which is impossible since no even floor exists above 6.\n• Thus, R must be on Floor 7 and P on Floor 3.\n3. Since P = 3, Q is on Floor 4.\n4. T lives on an even floor above Q (Floor 4) ⇒ T lives on Floor 6.\n5. S lives immediately below U: Floors 1 and 2 are the only adjacent empty floors, so S = 1 and U = 2.\n6. The remaining Floor 5 is occupied by V (consistent with V ≠ 1).\n7. Final Floor Map:\nFloor 7: R\nFloor 6: T\nFloor 5: V\nFloor 4: Q\nFloor 3: P\nFloor 2: U\nFloor 1: S\n8. Floor 7 is occupied by R.\n\nShortcut: Roster: 7:R, 6:T, 5:V, 4:Q, 3:P, 2:U, 1:S. Topmost is R.\n\nTrap: Placing R on Floor 1, which blocks T's placement.",
       "tags": [
         "Analytical Reasoning"
       ]
@@ -46161,12 +46161,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Who lives on Floor 5?",
       "options": [
         "T",
-        "Q",
         "V",
+        "Q",
         "P"
       ],
-      "answer": 2,
-      "explanation": "Concept: Discrete Vertical Level Occupant Extraction.\n\nStep-by-step:\n1. Review the floor roster:\n   Floor 7: R, Floor 6: T, Floor 5: V, Floor 4: Q, Floor 3: P, Floor 2: U, Floor 1: S.\n2. Floor 5 is occupied by V.\n\nShortcut: Floor 5 is occupied by V.\n\nTrap: Confusing V with T.",
+      "answer": 1,
+      "explanation": "Concept: Discrete Vertical Level Occupant Extraction.\n\nStep-by-step:\n1. Review the floor roster:\nFloor 7: R, Floor 6: T, Floor 5: V, Floor 4: Q, Floor 3: P, Floor 2: U, Floor 1: S.\n2. Floor 5 is occupied by V.\n\nShortcut: Floor 5 is occupied by V.\n\nTrap: Confusing V with T.",
       "tags": [
         "Analytical Reasoning"
       ]
@@ -46181,10 +46181,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "3",
         "5",
-        "2",
-        "4"
+        "4",
+        "2"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Concept: Floor Span Cardinality (Interval Count = High − Low − 1).\n\nStep-by-step:\n1. T is on Floor 6; S is on Floor 1.\n2. Floors between Floor 6 and Floor 1 are Floors 2, 3, 4, and 5.\n3. Total persons living on these floors = 4 persons (U, P, Q, V).\n\nShortcut: Floors between 6 and 1: 5, 4, 3, 2 ⇒ 4 persons.\n\nTrap: Subtracting endpoints directly (6 − 1 = 5) without subtracting 1.",
       "tags": [
         "Analytical Reasoning"
@@ -46199,11 +46199,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Which of the following pairs represents the residents of Floor 1 and Floor 2 respectively?",
       "options": [
         "U and S",
-        "S and U",
         "P and Q",
-        "Q and P"
+        "Q and P",
+        "S and U"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Concept: Ordered Multi-Level Correspondence.\n\nStep-by-step:\n1. S lives on Floor 1.\n2. U lives on Floor 2.\n3. Respectively, the pair is S and U.\n\nShortcut: Floor 1 = S, Floor 2 = U. Pair is S and U.\n\nTrap: Inverting order to U and S.",
       "tags": [
         "Analytical Reasoning"
@@ -46217,12 +46217,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Who lives immediately above Q?",
       "options": [
+        "V",
         "T",
         "P",
-        "V",
         "R"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Concept: Vertical Immediate Predecessor/Successor Identification.\n\nStep-by-step:\n1. Q lives on Floor 4.\n2. The floor immediately above Floor 4 is Floor 5.\n3. Floor 5 is occupied by V.\n\nShortcut: Floor immediately above Q (4) is Floor 5 (V).\n\nTrap: Picking T (Floor 6), which is two floors above.",
       "tags": [
         "Analytical Reasoning"
@@ -46237,12 +46237,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Directions for Questions 21 to 25: Eight participants sit in two parallel rows containing four persons each, facing each other.\n• Row 1 (facing South): J, K, L, M\n• Row 2 (facing North): W, X, Y, Z\n• K sits at one of the extreme ends of Row 1.\n• The person who faces K sits second to the left of W.\n• Y sits second to the right of Z.\n• J does not face W and J does not sit at an extreme end.\n• M sits to the immediate left of L.\n\nWho sits directly opposite to L?",
       "options": [
         "Z",
+        "W",
         "X",
-        "Y",
-        "W"
+        "Y"
       ],
-      "answer": 3,
-      "explanation": "Concept: Bi-Directional Parallel Row Matrix Alignment.\n\nStep-by-step:\n1. Positions 1 to 4 from West to East:\n   • Row 1 faces South (Left = East/higher number, Right = West/lower number).\n   • Row 2 faces North (Left = West/lower number, Right = East/higher number).\n2. K is at an extreme end of Row 1, and the person facing K is second to left of W in Row 2:\n   • In Row 2, second to left means two positions to the West. Thus W must be at Pos 3, and the person facing K is at Pos 1.\n   • Therefore, K is at Pos 1 of Row 1, and X is at Pos 1 of Row 2.\n3. Y is second to right of Z in Row 2:\n   • Positions 2 and 4 are open in Row 2. Z = Pos 2 and Y = Pos 4.\n   • Row 2 configuration: Pos 1: X, Pos 2: Z, Pos 3: W, Pos 4: Y.\n4. In Row 1:\n   • K is at Pos 1.\n   • J does not sit at an extreme end (not Pos 4) and does not face W (not Pos 3). Thus J = Pos 2.\n   • M sits to immediate left of L (facing South, Left = higher number): L = Pos 3, M = Pos 4.\n   • Row 1 configuration: Pos 1: K, Pos 2: J, Pos 3: L, Pos 4: M.\n5. The person facing L (Pos 3 of Row 1) is Pos 3 of Row 2, who is W.\n\nShortcut: Row 1: [K, J, L, M] (facing South). Row 2: [X, Z, W, Y] (facing North). L faces W.\n\nTrap: Confusing Row 1's left and right because of the South-facing perspective.",
+      "answer": 1,
+      "explanation": "Concept: Bi-Directional Parallel Row Matrix Alignment.\n\nStep-by-step:\n1. Positions 1 to 4 from West to East:\n• Row 1 faces South (Left = East/higher number, Right = West/lower number).\n• Row 2 faces North (Left = West/lower number, Right = East/higher number).\n2. K is at an extreme end of Row 1, and the person facing K is second to left of W in Row 2:\n• In Row 2, second to left means two positions to the West. Thus W must be at Pos 3, and the person facing K is at Pos 1.\n• Therefore, K is at Pos 1 of Row 1, and X is at Pos 1 of Row 2.\n3. Y is second to right of Z in Row 2:\n• Positions 2 and 4 are open in Row 2. Z = Pos 2 and Y = Pos 4.\n• Row 2 configuration: Pos 1: X, Pos 2: Z, Pos 3: W, Pos 4: Y.\n4. In Row 1:\n• K is at Pos 1.\n• J does not sit at an extreme end (not Pos 4) and does not face W (not Pos 3). Thus J = Pos 2.\n• M sits to immediate left of L (facing South, Left = higher number): L = Pos 3, M = Pos 4.\n• Row 1 configuration: Pos 1: K, Pos 2: J, Pos 3: L, Pos 4: M.\n5. The person facing L (Pos 3 of Row 1) is Pos 3 of Row 2, who is W.\n\nShortcut: Row 1: [K, J, L, M] (facing South). Row 2: [X, Z, W, Y] (facing North). L faces W.\n\nTrap: Confusing Row 1's left and right because of the South-facing perspective.",
       "tags": [
         "Analytical Reasoning"
       ]
@@ -46256,11 +46256,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Who sits at the extreme right end of Row 2 (from the perspective of Row 2)?",
       "options": [
         "W",
-        "Y",
         "Z",
+        "Y",
         "X"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Concept: Row Boundary Perspective Analysis.\n\nStep-by-step:\n1. Row 2 faces North: West is Left (Pos 1) and East is Right (Pos 4).\n2. Pos 4 of Row 2 is occupied by Y.\n3. Therefore, Y sits at the extreme right end of Row 2.\n\nShortcut: Row 2 order (West to East): X, Z, W, Y. Extreme right = Y.\n\nTrap: Selecting X, which is the extreme left.",
       "tags": [
         "Analytical Reasoning"
@@ -46276,10 +46276,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "W",
         "X",
-        "Z",
-        "Y"
+        "Y",
+        "Z"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Concept: Facing Pair Column Verification.\n\nStep-by-step:\n1. J occupies Position 2 of Row 1.\n2. The participant directly opposite in Position 2 of Row 2 is Z.\n3. Therefore, J faces Z.\n\nShortcut: Position 2 column: J (Row 1) faces Z (Row 2).\n\nTrap: Picking W, whom the prompt explicitly forbade J from facing.",
       "tags": [
         "Analytical Reasoning"
@@ -46293,12 +46293,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Who sits to the immediate right of J?",
       "options": [
+        "K",
         "L",
         "M",
-        "None",
-        "K"
+        "None"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Concept: Directional Step along South-Facing Axis (Right = West / Decreasing Position).\n\nStep-by-step:\n1. J occupies Position 2 of Row 1 facing South.\n2. For an observer facing South, 'Right' points West (towards Position 1).\n3. Position 1 is occupied by K.\n4. Therefore, K sits to the immediate right of J.\n\nShortcut: Facing South: Right is Position 1 (K).\n\nTrap: Moving towards Position 3 (L), which is to J's left.",
       "tags": [
         "Analytical Reasoning"
@@ -46318,7 +46318,7 @@ window.ORBIT_MOCK_DATA = {
         "J and M"
       ],
       "answer": 1,
-      "explanation": "Concept: Boundary Set Identification.\n\nStep-by-step:\n1. Row 1 configuration from West to East:\n   Pos 1: K, Pos 2: J, Pos 3: L, Pos 4: M.\n2. The extreme ends are Position 1 and Position 4.\n3. The persons at these positions are K and M.\n\nShortcut: Ends of Row 1 are Pos 1 (K) and Pos 4 (M).\n\nTrap: Picking J and M.",
+      "explanation": "Concept: Boundary Set Identification.\n\nStep-by-step:\n1. Row 1 configuration from West to East:\nPos 1: K, Pos 2: J, Pos 3: L, Pos 4: M.\n2. The extreme ends are Position 1 and Position 4.\n3. The persons at these positions are K and M.\n\nShortcut: Ends of Row 1 are Pos 1 (K) and Pos 4 (M).\n\nTrap: Picking J and M.",
       "tags": [
         "Analytical Reasoning"
       ]
@@ -46331,12 +46331,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "Exactly Rs 7500 is invested for two years. The annual rate is exactly 9% in the first year and exactly 11% in the second, interest being compounded annually at the end of each year, and no money is withdrawn. What total interest is earned over the two years?",
       "options": [
-        "1574.25",
         "1500",
         "1670.25",
+        "1574.25",
         "9074.25"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "After the first year the amount is 7500 x 109/100 = Rs 8175.\nAfter the second it is 8175 x 111/100 = Rs 9074.25.\nInterest earned = 9074.25 - 7500 = Rs 1574.25.\nAdding the rates and applying them once to the principal gives Rs 1500, which is too little: it ignores interest on the first year's interest.",
       "tags": [
         "Profit & Loss"
@@ -46351,12 +46351,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "Two stations are exactly 570 km apart. A train leaves the first station at a constant 110 km/h. Exactly half an hour later a second train leaves the second station towards the first at a constant 70 km/h, and neither train stops. How far from the second station do the two trains meet?",
       "options": [
-        "235.28 km",
         "314.72 km",
         "259.28 km",
-        "325.28 km"
+        "325.28 km",
+        "235.28 km"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "By the time the second train starts, the first has already covered 110 x 0.5 = 55 km, leaving 515 km between them.\\nThey then close that gap at 110 + 70 = 180 km/h, so they meet 2.86 hours after the second train starts.\\nIn that time the second train covers 70 x 2.86 = 235.28 km from its own station.\\nThe first train covers 110 x 2.86 = 314.72 km, and 314.72 + 235.28 = 570 km confirms the meeting point.",
       "tags": [
         "Time, Speed & Distance"
@@ -46371,13 +46371,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Two pipes P and Q can fill a reservoir in 12 minutes and 18 minutes respectively, while a waste pipe R can drain 15 litres per minute. If all three pipes are opened simultaneously when the reservoir is empty, it fills completely in 9 minutes. What is the total volumetric capacity of the reservoir?",
       "options": [
+        "540 litres",
         "480 litres",
         "600 litres",
-        "720 litres",
-        "540 litres"
+        "720 litres"
       ],
-      "answer": 3,
-      "explanation": "Concept: System Rate Formulation with Volumetric Leak Calibration.\n\nStep-by-step:\n1. Let the total capacity of the reservoir be V litres.\n2. Inflow rate of Pipe P = V / 12 litres/min.\n3. Inflow rate of Pipe Q = V / 18 litres/min.\n4. Outflow rate of Pipe R = 15 litres/min.\n5. Combined net rate = (V / 12) + (V / 18) − 15 litres/min.\n6. Since the reservoir fills in 9 minutes:\n   Net rate = V / 9 litres/min.\n7. Equate rates:\n   (V / 12) + (V / 18) − (V / 9) = 15\n8. Take LCM(12, 18, 9) = 36:\n   (3V + 2V − 4V) / 36 = 15\n   V / 36 = 15 ⇒ V = 15 × 36 = 540 litres.\n\nShortcut: Fractional drain rate = 1/12 + 1/18 − 1/9 = (3 + 2 − 4)/36 = 1/36 of capacity per minute. Since 1/36 = 15 L/min, Capacity = 15 × 36 = 540 L.\n\nTrap: Subtracting the fill rates from the drain rate, reversing signs.",
+      "answer": 0,
+      "explanation": "Concept: System Rate Formulation with Volumetric Leak Calibration.\n\nStep-by-step:\n1. Let the total capacity of the reservoir be V litres.\n2. Inflow rate of Pipe P = V / 12 litres/min.\n3. Inflow rate of Pipe Q = V / 18 litres/min.\n4. Outflow rate of Pipe R = 15 litres/min.\n5. Combined net rate = (V / 12) + (V / 18) − 15 litres/min.\n6. Since the reservoir fills in 9 minutes:\nNet rate = V / 9 litres/min.\n7. Equate rates:\n(V / 12) + (V / 18) − (V / 9) = 15\n8. Take LCM(12, 18, 9) = 36:\n(3V + 2V − 4V) / 36 = 15\nV / 36 = 15 ⇒ V = 15 × 36 = 540 litres.\n\nShortcut: Fractional drain rate = 1/12 + 1/18 − 1/9 = (3 + 2 − 4)/36 = 1/36 of capacity per minute. Since 1/36 = 15 L/min, Capacity = 15 × 36 = 540 L.\n\nTrap: Subtracting the fill rates from the drain rate, reversing signs.",
       "tags": [
         "Time & Work"
       ]
@@ -46410,12 +46410,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "Two inlet pipes fill a tank in 24 and 36 hours respectively and run at constant rates. A drain empties the full tank in 70 hours. All three are opened at the same moment; exactly 6 hours later the drain is shut and the two inlets keep running. How long from the start does the tank take to fill completely?",
       "options": [
-        "15.63 hours",
         "16.63 hours",
         "14.63 hours",
+        "15.63 hours",
         "18.13 hours"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "With all three open the net rate is 1/24 + 1/36 - 1/70 = 0.0552 of the tank per hour.\\nIn 6 hours that fills 0.3310 of it, leaving 0.6690.\\nWith the drain shut the rate is 1/24 + 1/36 = 0.0694, so the remainder needs 9.63 hours.\\nTotal time = 6 + 9.63 = 15.63 hours.",
       "tags": [
         "Interest"
@@ -46430,12 +46430,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "The present ages of an uncle and his nephew are in the exact ratio 8 : 5, and neither age is assumed to be a whole number of years. After exactly 6 years the ratio of their ages becomes 3 : 2. What is the uncle's present age?",
       "options": [
-        "48 years",
         "30 years",
         "54 years",
-        "96 years"
+        "96 years",
+        "48 years"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Let their present ages be 8x and 5x.\\nAfter 6 years they are 8x + 6 and 5x + 6, in the ratio 3 : 2.\\nCross-multiplying: 2(8x + 6) = 3(5x + 6), so 16x + 12 = 15x + 18.\\nThat gives 1x = 6, so x = 6, and the uncle is 8x = 48. Checking: in 6 years the ages are 54 and 36, and their ratio is exactly 3 : 2.",
       "tags": [
         "Ratio & Partnership"
@@ -46511,13 +46511,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "How many trailing zeros are there at the end of the product P = 25! × 40!?",
       "options": [
-        "14",
         "15",
+        "14",
         "16",
         "13"
       ],
-      "answer": 1,
-      "explanation": "Concept: Legendre's Formula for Exponent of Prime p in n! (Trailing Zeros = E₅(n!)).\n\nStep-by-step:\n1. Trailing zeros in base 10 correspond to the exponent of 10 = 2 × 5 in the prime factorization. Since factors of 2 exceed factors of 5, the number of trailing zeros equals the exponent of 5.\n2. For 25!:\n   E₅(25!) = floor(25/5) + floor(25/25) = 5 + 1 = 6 zeros.\n3. For 40!:\n   E₅(40!) = floor(40/5) + floor(40/25) = 8 + 1 = 9 zeros.\n4. In the product P = 25! × 40!, exponents of 5 add:\n   Total trailing zeros = 6 + 9 = 15 zeros.\n\nShortcut: E₅(25!) = 5 + 1 = 6. E₅(40!) = 8 + 1 = 9. Total zeros = 6 + 9 = 15.\n\nTrap: Multiplying the zero counts (6 × 9 = 54) instead of adding exponents in a product.",
+      "answer": 0,
+      "explanation": "Concept: Legendre's Formula for Exponent of Prime p in n! (Trailing Zeros = E₅(n!)).\n\nStep-by-step:\n1. Trailing zeros in base 10 correspond to the exponent of 10 = 2 × 5 in the prime factorization. Since factors of 2 exceed factors of 5, the number of trailing zeros equals the exponent of 5.\n2. For 25!:\nE₅(25!) = floor(25/5) + floor(25/25) = 5 + 1 = 6 zeros.\n3. For 40!:\nE₅(40!) = floor(40/5) + floor(40/25) = 8 + 1 = 9 zeros.\n4. In the product P = 25! × 40!, exponents of 5 add:\nTotal trailing zeros = 6 + 9 = 15 zeros.\n\nShortcut: E₅(25!) = 5 + 1 = 6. E₅(40!) = 8 + 1 = 9. Total zeros = 6 + 9 = 15.\n\nTrap: Multiplying the zero counts (6 × 9 = 54) instead of adding exponents in a product.",
       "tags": [
         "Number Systems"
       ]
@@ -46531,11 +46531,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Consider the three angles of a triangle, P, Q and R (in degrees). They satisfy all of these conditions: P : Q = 383 : 375, Q : R = 250 : 237, P is at least 766, and P + Q + R is a multiple of 278375. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
         "93750",
+        "88875",
         "95750",
-        "177750",
-        "88875"
+        "177750"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Chaining the ratios: P : Q = 383 : 375 and Q : R = 250 : 237 give P : Q : R = 95750 : 93750 : 88875.\\nSo any solution is (95750k, 93750k, 88875k) with total 278375k.\\nP = 95750k must be at least 766, so k is at least 0.0080, and the smallest integer k is 1.\\nThat gives P = 95750, Q = 93750, R = 88875, and the total 278375 x 1 = 278375 is a multiple of 278375 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": [
         "Geometry"
@@ -46552,11 +46552,11 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "18.4 litres",
         "16.8 litres",
-        "19.2 litres",
-        "17.6 litres"
+        "17.6 litres",
+        "19.2 litres"
       ],
-      "answer": 3,
-      "explanation": "Concept: Volume of a Frustum of a Cone: V = (1/3) × π × h × (R² + r² + Rr).\n\nStep-by-step:\n1. Given radii R = 20 cm, r = 10 cm, height h = 24 cm.\n2. Evaluate radius term:\n   R² + r² + Rr = 20² + 10² + (20 × 10) = 400 + 100 + 200 = 700 cm².\n3. Volume V = (1/3) × (22/7) × 24 × 700\n   = (1/3) × 24 × (22/7) × 700\n   = 8 × 22 × 100\n   = 8 × 2,200 = 17,600 cm³.\n4. Convert cubic centimetres to litres (1 litre = 1,000 cm³):\n   Volume = 17,600 / 1,000 = 17.6 litres.\n\nShortcut: Notice 700 cancels with 7 giving 100. V = 8 × 22 × 100 = 17,600 cm³ = 17.6 L.\n\nTrap: Using cylinder formula with average radius, which underestimates frustum volume.",
+      "answer": 2,
+      "explanation": "Concept: Volume of a Frustum of a Cone: V = (1/3) × π × h × (R² + r² + Rr).\n\nStep-by-step:\n1. Given radii R = 20 cm, r = 10 cm, height h = 24 cm.\n2. Evaluate radius term:\nR² + r² + Rr = 20² + 10² + (20 × 10) = 400 + 100 + 200 = 700 cm².\n3. Volume V = (1/3) × (22/7) × 24 × 700\n= (1/3) × 24 × (22/7) × 700\n= 8 × 22 × 100\n= 8 × 2,200 = 17,600 cm³.\n4. Convert cubic centimetres to litres (1 litre = 1,000 cm³):\nVolume = 17,600 / 1,000 = 17.6 litres.\n\nShortcut: Notice 700 cancels with 7 giving 100. V = 8 × 22 × 100 = 17,600 cm³ = 17.6 L.\n\nTrap: Using cylinder formula with average radius, which underestimates frustum volume.",
       "tags": [
         "Mensuration"
       ]
@@ -46589,12 +46589,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "Consider three points whose x-coordinates are P, Q and R. They satisfy all of these conditions: P : Q = 2431 : 2415, Q : R = 805 : 792, P is at least 2431, and P + Q + R is a multiple of 5813710. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
+        "1912680",
         "1944075",
         "1956955",
-        "3825360",
-        "1912680"
+        "3825360"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Chaining the ratios: P : Q = 2431 : 2415 and Q : R = 805 : 792 give P : Q : R = 1956955 : 1944075 : 1912680.\\nSo any solution is (1956955k, 1944075k, 1912680k) with total 5813710k.\\nP = 1956955k must be at least 2431, so k is at least 0.0012, and the smallest integer k is 1.\\nThat gives P = 1956955, Q = 1944075, R = 1912680, and the total 5813710 x 1 = 5813710 is a multiple of 5813710 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": [
         "Coordinate Geometry"
@@ -46609,12 +46609,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "Consider three shelves holding P, Q and R books. They satisfy all of these conditions: P : Q = 469 : 465, Q : R = 620 : 607, P is at least 1876, and P + Q + R is a multiple of 861335. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "282255",
         "288300",
+        "282255",
         "290780",
         "564510"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Chaining the ratios: P : Q = 469 : 465 and Q : R = 620 : 607 give P : Q : R = 290780 : 288300 : 282255.\\nSo any solution is (290780k, 288300k, 282255k) with total 861335k.\\nP = 290780k must be at least 1876, so k is at least 0.0065, and the smallest integer k is 1.\\nThat gives P = 290780, Q = 288300, R = 282255, and the total 861335 x 1 = 861335 is a multiple of 861335 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": [
         "Permutations & Combinations"
@@ -46631,10 +46631,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "611524",
         "617780",
-        "1192550",
-        "596275"
+        "596275",
+        "1192550"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Chaining the ratios: P : Q = 395 : 391 and Q : R = 1564 : 1525 give P : Q : R = 617780 : 611524 : 596275.\\nSo any solution is (617780k, 611524k, 596275k) with total 1825579k.\\nP = 617780k must be at least 1580, so k is at least 0.0026, and the smallest integer k is 1.\\nThat gives P = 617780, Q = 611524, R = 596275, and the total 1825579 x 1 = 1825579 is a multiple of 1825579 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": [
         "Probability"
@@ -46651,11 +46651,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Consider three terms P, Q and R of a sequence. They satisfy all of these conditions: P : Q = 2135 : 2119, Q : R = 163 : 160, P is at least 2135, and P + Q + R is a multiple of 1032442. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
         "678080",
-        "339040",
         "345397",
-        "348005"
+        "348005",
+        "339040"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Chaining the ratios: P : Q = 2135 : 2119 and Q : R = 163 : 160 give P : Q : R = 348005 : 345397 : 339040.\\nSo any solution is (348005k, 345397k, 339040k) with total 1032442k.\\nP = 348005k must be at least 2135, so k is at least 0.0061, and the smallest integer k is 1.\\nThat gives P = 348005, Q = 345397, R = 339040, and the total 1032442 x 1 = 1032442 is a multiple of 1032442 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": [
         "Progressions"
@@ -46670,12 +46670,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "Consider three positive integers P, Q and R. They satisfy all of these conditions: P : Q = 211 : 195, Q : R = 5 : 4, P is at least 211, and P + Q + R is a multiple of 2810. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
+        "780",
         "975",
         "1055",
-        "1560",
-        "780"
+        "1560"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Chaining the ratios: P : Q = 211 : 195 and Q : R = 5 : 4 give P : Q : R = 1055 : 975 : 780.\\nSo any solution is (1055k, 975k, 780k) with total 2810k.\\nP = 1055k must be at least 211, so k is at least 0.2000, and the smallest integer k is 1.\\nThat gives P = 1055, Q = 975, R = 780, and the total 2810 x 1 = 2810 is a multiple of 2810 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": [
         "Algebra"
@@ -46690,12 +46690,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "Consider three quantities P, Q and R, all counted in the same units and all greater than zero. They satisfy all of these conditions: P : Q = 845 : 843, Q : R = 2248 : 2235, P is at least 6760, and P + Q + R is a multiple of 5678729. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "1884105",
         "1895064",
+        "1884105",
         "1899560",
         "3768210"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Chaining the ratios: P : Q = 845 : 843 and Q : R = 2248 : 2235 give P : Q : R = 1899560 : 1895064 : 1884105.\\nSo any solution is (1899560k, 1895064k, 1884105k) with total 5678729k.\\nP = 1899560k must be at least 6760, so k is at least 0.0036, and the smallest integer k is 1.\\nThat gives P = 1899560, Q = 1895064, R = 1884105, and the total 5678729 x 1 = 5678729 is a multiple of 5678729 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": [
         "Modern Math"
@@ -46710,12 +46710,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "Consider three positive integers P, Q and R. They satisfy all of these conditions: P : Q = 235 : 227, Q : R = 454 : 415, P is at least 470, and P + Q + R is a multiple of 303953. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "94205",
         "103058",
         "106690",
-        "188410"
+        "188410",
+        "94205"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Chaining the ratios: P : Q = 235 : 227 and Q : R = 454 : 415 give P : Q : R = 106690 : 103058 : 94205.\\nSo any solution is (106690k, 103058k, 94205k) with total 303953k.\\nP = 106690k must be at least 470, so k is at least 0.0044, and the smallest integer k is 1.\\nThat gives P = 106690, Q = 103058, R = 94205, and the total 303953 x 1 = 303953 is a multiple of 303953 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": [
         "Algebra"
@@ -46731,13 +46731,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "When a positive integer N is divided by 14, the remainder is 9. What is the remainder when (N² + 3N + 5) is divided by 7?",
       "options": [
+        "1",
         "3",
         "5",
-        "0",
-        "1"
+        "0"
       ],
-      "answer": 3,
-      "explanation": "Concept: Modular Polynomial Substitution and Base Reduction.\n\nStep-by-step:\n1. Given N ≡ 9 (mod 14).\n2. Since 7 divides 14, any number modulo 14 reduces modulo 7:\n   N ≡ 9 ≡ 2 (mod 7).\n3. Substitute N ≡ 2 into the polynomial expression modulo 7:\n   N² + 3N + 5 ≡ (2)² + 3(2) + 5 (mod 7)\n   = 4 + 6 + 5 = 15.\n4. Reduce 15 modulo 7:\n   15 = 2 × 7 + 1 ≡ 1 (mod 7).\n5. The remainder is 1.\n\nShortcut: N mod 7 = 9 mod 7 = 2. Remainder = (4 + 6 + 5) mod 7 = 15 mod 7 = 1.\n\nTrap: Carrying mod 14 arithmetic throughout without reducing to mod 7, risking arithmetic slips.",
+      "answer": 0,
+      "explanation": "Concept: Modular Polynomial Substitution and Base Reduction.\n\nStep-by-step:\n1. Given N ≡ 9 (mod 14).\n2. Since 7 divides 14, any number modulo 14 reduces modulo 7:\nN ≡ 9 ≡ 2 (mod 7).\n3. Substitute N ≡ 2 into the polynomial expression modulo 7:\nN² + 3N + 5 ≡ (2)² + 3(2) + 5 (mod 7)\n= 4 + 6 + 5 = 15.\n4. Reduce 15 modulo 7:\n15 = 2 × 7 + 1 ≡ 1 (mod 7).\n5. The remainder is 1.\n\nShortcut: N mod 7 = 9 mod 7 = 2. Remainder = (4 + 6 + 5) mod 7 = 15 mod 7 = 1.\n\nTrap: Carrying mod 14 arithmetic throughout without reducing to mod 7, risking arithmetic slips.",
       "tags": [
         "Number Systems"
       ]
@@ -46750,12 +46750,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "Two stations are exactly 585 km apart. A train leaves the first station at a constant 110 km/h. Exactly half an hour later a second train leaves the second station towards the first at a constant 70 km/h, and neither train stops. How far from the second station do the two trains meet?",
       "options": [
-        "241.11 km",
         "323.89 km",
+        "241.11 km",
         "265.11 km",
         "331.11 km"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "By the time the second train starts, the first has already covered 110 x 0.5 = 55 km, leaving 530 km between them.\\nThey then close that gap at 110 + 70 = 180 km/h, so they meet 2.94 hours after the second train starts.\\nIn that time the second train covers 70 x 2.94 = 241.11 km from its own station.\\nThe first train covers 110 x 2.94 = 323.89 km, and 323.89 + 241.11 = 585 km confirms the meeting point.",
       "tags": [
         "Time, Speed & Distance"
@@ -46770,12 +46770,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "Two inlet pipes fill a tank in 25 and 36 hours respectively and run at constant rates. A drain empties the full tank in 70 hours. All three are opened at the same moment; exactly 6 hours later the drain is shut and the two inlets keep running. How long from the start does the tank take to fill completely?",
       "options": [
-        "16.02 hours",
         "17.02 hours",
         "15.02 hours",
+        "16.02 hours",
         "18.69 hours"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "With all three open the net rate is 1/25 + 1/36 - 1/70 = 0.0535 of the tank per hour.\\nIn 6 hours that fills 0.3210 of it, leaving 0.6790.\\nWith the drain shut the rate is 1/25 + 1/36 = 0.0678, so the remainder needs 10.02 hours.\\nTotal time = 6 + 10.02 = 16.02 hours.",
       "tags": [
         "Interest"
@@ -46809,12 +46809,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Read the following passage carefully and answer the questions that follow:\n\nThe ascendance of behavioural economics across statecraft over the past two decades has popularized the concept of the 'nudge'—subtle alterations in choice architecture designed to steer citizen decisions predictably without mandating behaviour or altering economic incentives. Originating in the libertarian paternalism championed by Richard Thaler and Cass Sunstein, nudges operate on the premise that human decision-makers rely on cognitive heuristics that routinely diverge from neoclassical rationality. By designating automatic opt-in defaults for pension savings, rearranging cafeteria food displays to privilege healthier produce, or framing energy bills against neighborhood averages, public administrators have achieved cost-effective micro-compliance across diverse policy domains.\n\nYet, this operational efficiency has obscured deeper systemic limitations. A growing chorus of political economists contends that nudging frequently functions as an ideological analgesic, substituting individual cognitive recalibration for hard structural reform. When governments deploy default retirement schemes to mitigate old-age poverty, they subtly privatize longevity risk, diverting civic scrutiny away from declining real wages and the systemic dismantling of defined-benefit state safety nets. Similarly, nudging consumers to reduce household carbon footprints individualizes environmental responsibility while leaving carbon subsidies, grid infrastructure, and fossil-fuel extraction unaddressed.\n\nFurthermore, empirical meta-analyses reveal that the durability of behavioural interventions is highly variable. While default effects demonstrate robust short-term inertia, informational framing cues often exhibit rapid psychological attenuation as citizens adapt or develop habituated indifference. More troublingly, when behavioural architects operate without transparent democratic authorization, choice architecture risks sliding into covert technocratic paternalism, manipulating citizen defaults without subjecting the underlying moral trade-offs to public contestation.\n\nAccording to the passage, how does default retirement enrollment 'subtly privatize longevity risk'?",
       "options": [
-        "By framing retirement security as an individual savings choice rather than addressing wage stagnation and state safety nets",
         "By compelling private asset managers to guarantee minimum returns to elderly citizens",
+        "By framing retirement security as an individual savings choice rather than addressing wage stagnation and state safety nets",
         "By eliminating all corporate contributions to employee provident funds",
         "By transferring state treasury deficits directly into household bank accounts"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Concept: Reading Comprehension - Specific Mechanism Extraction.\n\nStep-by-step:\n• Paragraph 2 explicitly states: 'When governments deploy default retirement schemes to mitigate old-age poverty, they subtly privatize longevity risk, diverting civic scrutiny away from declining real wages and the systemic dismantling of defined-benefit state safety nets.'\n• The mechanism is shifting the burden of retirement solvency onto individual market savings while ignoring systemic public wage and welfare guarantees.\n• Option A matches this explanation directly.\n\nShortcut: Paragraph 2 links default schemes to diverting civic scrutiny from wages and public safety nets.\n\nTrap: Selecting Option C, which introduces facts not mentioned in the text.",
       "tags": [
         "Reading Comprehension"
@@ -46828,12 +46828,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Read the following passage carefully and answer the questions that follow:\n\nThe ascendance of behavioural economics across statecraft over the past two decades has popularized the concept of the 'nudge'—subtle alterations in choice architecture designed to steer citizen decisions predictably without mandating behaviour or altering economic incentives. Originating in the libertarian paternalism championed by Richard Thaler and Cass Sunstein, nudges operate on the premise that human decision-makers rely on cognitive heuristics that routinely diverge from neoclassical rationality. By designating automatic opt-in defaults for pension savings, rearranging cafeteria food displays to privilege healthier produce, or framing energy bills against neighborhood averages, public administrators have achieved cost-effective micro-compliance across diverse policy domains.\n\nYet, this operational efficiency has obscured deeper systemic limitations. A growing chorus of political economists contends that nudging frequently functions as an ideological analgesic, substituting individual cognitive recalibration for hard structural reform. When governments deploy default retirement schemes to mitigate old-age poverty, they subtly privatize longevity risk, diverting civic scrutiny away from declining real wages and the systemic dismantling of defined-benefit state safety nets. Similarly, nudging consumers to reduce household carbon footprints individualizes environmental responsibility while leaving carbon subsidies, grid infrastructure, and fossil-fuel extraction unaddressed.\n\nFurthermore, empirical meta-analyses reveal that the durability of behavioural interventions is highly variable. While default effects demonstrate robust short-term inertia, informational framing cues often exhibit rapid psychological attenuation as citizens adapt or develop habituated indifference. More troublingly, when behavioural architects operate without transparent democratic authorization, choice architecture risks sliding into covert technocratic paternalism, manipulating citizen defaults without subjecting the underlying moral trade-offs to public contestation.\n\nWhat does the author imply by characterizing nudging as an 'ideological analgesic'?",
       "options": [
-        "It temporarily numbs public dissatisfaction with systemic inequities without resolving their root causes.",
         "It provides a scientifically rigorous remedy for bureaucratic corruption.",
         "It permanently eliminates the public's desire for democratic participation.",
+        "It temporarily numbs public dissatisfaction with systemic inequities without resolving their root causes.",
         "It acts as a medical sedative that impairs voter cognitive function."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Concept: Reading Comprehension - Metaphorical Function Analysis.\n\nStep-by-step:\n• An 'analgesic' is a painkiller that relieves symptoms without curing the underlying disease.\n• An 'ideological analgesic' soothes public concern about pressing issues (poverty, climate change) with micro-interventions, leaving structural injustices intact.\n• Option A correctly interprets this metaphorical critique.\n\nShortcut: Analgesic = symptom relief that masks structural illness. Option A captures this accurately.\n\nTrap: Taking the term literally as a medical sedative (Option D).",
       "tags": [
         "Reading Comprehension"
@@ -46847,12 +46847,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Read the following passage carefully and answer the questions that follow:\n\nThe ascendance of behavioural economics across statecraft over the past two decades has popularized the concept of the 'nudge'—subtle alterations in choice architecture designed to steer citizen decisions predictably without mandating behaviour or altering economic incentives. Originating in the libertarian paternalism championed by Richard Thaler and Cass Sunstein, nudges operate on the premise that human decision-makers rely on cognitive heuristics that routinely diverge from neoclassical rationality. By designating automatic opt-in defaults for pension savings, rearranging cafeteria food displays to privilege healthier produce, or framing energy bills against neighborhood averages, public administrators have achieved cost-effective micro-compliance across diverse policy domains.\n\nYet, this operational efficiency has obscured deeper systemic limitations. A growing chorus of political economists contends that nudging frequently functions as an ideological analgesic, substituting individual cognitive recalibration for hard structural reform. When governments deploy default retirement schemes to mitigate old-age poverty, they subtly privatize longevity risk, diverting civic scrutiny away from declining real wages and the systemic dismantling of defined-benefit state safety nets. Similarly, nudging consumers to reduce household carbon footprints individualizes environmental responsibility while leaving carbon subsidies, grid infrastructure, and fossil-fuel extraction unaddressed.\n\nFurthermore, empirical meta-analyses reveal that the durability of behavioural interventions is highly variable. While default effects demonstrate robust short-term inertia, informational framing cues often exhibit rapid psychological attenuation as citizens adapt or develop habituated indifference. More troublingly, when behavioural architects operate without transparent democratic authorization, choice architecture risks sliding into covert technocratic paternalism, manipulating citizen defaults without subjecting the underlying moral trade-offs to public contestation.\n\nBased on Paragraph 3, which of the following is a key empirical limitation of behavioural interventions?",
       "options": [
-        "Informational framing cues often suffer from psychological attenuation over time as citizens habituate.",
         "Automatic opt-in defaults completely fail to influence initial citizen participation.",
         "Governments lack the computational power to track citizen cafeteria purchases.",
-        "Cognitive heuristics become permanently rigidified and immune to environmental cues."
+        "Cognitive heuristics become permanently rigidified and immune to environmental cues.",
+        "Informational framing cues often suffer from psychological attenuation over time as citizens habituate."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Concept: Reading Comprehension - Empirical Constraint Identification.\n\nStep-by-step:\n• Paragraph 3 explicitly observes: 'informational framing cues often exhibit rapid psychological attenuation as citizens adapt or develop habituated indifference.'\n• Option A restates this empirical decay accurately.\n\nShortcut: Paragraph 3 contrasts default inertia with the rapid attenuation of informational framing cues.\n\nTrap: Contradicting Paragraph 1 by claiming defaults fail (Option B).",
       "tags": [
         "Reading Comprehension"
@@ -46885,12 +46885,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Read the following passage carefully and answer the questions that follow:\n\nThe ascendance of behavioural economics across statecraft over the past two decades has popularized the concept of the 'nudge'—subtle alterations in choice architecture designed to steer citizen decisions predictably without mandating behaviour or altering economic incentives. Originating in the libertarian paternalism championed by Richard Thaler and Cass Sunstein, nudges operate on the premise that human decision-makers rely on cognitive heuristics that routinely diverge from neoclassical rationality. By designating automatic opt-in defaults for pension savings, rearranging cafeteria food displays to privilege healthier produce, or framing energy bills against neighborhood averages, public administrators have achieved cost-effective micro-compliance across diverse policy domains.\n\nYet, this operational efficiency has obscured deeper systemic limitations. A growing chorus of political economists contends that nudging frequently functions as an ideological analgesic, substituting individual cognitive recalibration for hard structural reform. When governments deploy default retirement schemes to mitigate old-age poverty, they subtly privatize longevity risk, diverting civic scrutiny away from declining real wages and the systemic dismantling of defined-benefit state safety nets. Similarly, nudging consumers to reduce household carbon footprints individualizes environmental responsibility while leaving carbon subsidies, grid infrastructure, and fossil-fuel extraction unaddressed.\n\nFurthermore, empirical meta-analyses reveal that the durability of behavioural interventions is highly variable. While default effects demonstrate robust short-term inertia, informational framing cues often exhibit rapid psychological attenuation as citizens adapt or develop habituated indifference. More troublingly, when behavioural architects operate without transparent democratic authorization, choice architecture risks sliding into covert technocratic paternalism, manipulating citizen defaults without subjecting the underlying moral trade-offs to public contestation.\n\nWhich of the following policy actions would be most vulnerable to the author’s critique of environmental nudging?",
       "options": [
-        "A campaign encouraging citizens to unplug phone chargers while the government approves new coal-fired power stations",
         "A national carbon tax paired with stringent industrial emissions limits",
+        "A campaign encouraging citizens to unplug phone chargers while the government approves new coal-fired power stations",
         "Heavy state capital investments in modernizing the high-speed electrified railway network",
         "Strict regulatory bans on single-use non-recyclable industrial plastics"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Concept: Reading Comprehension - Hypothetical Scenario Application.\n\nStep-by-step:\n• The author's critique in Paragraph 2 is that nudges individualize environmental responsibility (e.g. household footprint) while leaving fossil fuel extraction and grid policy untouched.\n• Option A exemplifies this exact discrepancy: urging citizens to save tiny fractions of energy (phone chargers) while expanding fossil fuel generation at the state level.\n• Options B, C, and D are structural and regulatory reforms, which the author advocates.\n\nShortcut: Individualizing micro-efforts while enabling structural pollution matches Paragraph 2 precisely.\n\nTrap: Selecting Option B, which is a structural carbon pricing policy.",
       "tags": [
         "Reading Comprehension"
@@ -46904,12 +46904,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Read the following passage carefully and answer the questions that follow:\n\nIn contemporary climate policy discourse, technological energy efficiency is routinely celebrated as a frictionless 'win-win' intervention: by engineering engines that burn less fuel per kilometer or appliances that draw less electricity per cycle, society supposedly lowers total resource consumption while sustaining economic growth. This optimistic consensus, however, persistently runs afoul of an ecological economic reality first articulated by William Stanley Jevons in 1865: improvements in the efficiency with which a resource is utilized frequently lead not to a decrease, but to an increase in the aggregate consumption of that resource.\n\nThis phenomenon—the rebound effect, whose extreme manifestation is termed Jevons' Paradox—operates through interlocking microeconomic and macroeconomic channels. At the micro-level, efficiency gains reduce the effective per-unit operating cost of an energy service. When driving a vehicle becomes twice as fuel-efficient, the marginal cost of travel drops, incentivizing motorists to drive longer distances, opt for heavier sport-utility vehicles, or accept longer suburban commutes. This direct rebound is further compounded by an indirect rebound: disposable income saved on vehicle fuel is invariably redirected toward other energy-intensive consumer baskets, such as air travel or electronic hardware.\n\nAt the macroeconomic scale, the dynamics become even more pronounced. Widespread efficiency breakthroughs lower input production costs across industrial supply chains, stimulating aggregate productivity, lowering consumer prices, and accelerating national macroeconomic expansion. This induced economic growth inevitably devours fresh energy supplies, eclipsing the original technical savings. Consequently, technological efficiency divorced from binding macroeconomic caps or resource taxation merely accelerates industrial throughput. Far from being a standalone ecological solution, unconstrained efficiency functions as an engine of exponential resource metabolism.\n\nWhat is the primary paradox identified by William Stanley Jevons as described in the passage?",
       "options": [
-        "Technological advancements that increase resource efficiency often lead to higher overall consumption of that resource rather than conservation.",
         "Developing renewable energy sources increases the price of fossil fuels.",
+        "Technological advancements that increase resource efficiency often lead to higher overall consumption of that resource rather than conservation.",
         "Industrial workers become less productive as manufacturing machinery becomes more automated.",
         "Government subsidies for energy conservation cause immediate macroeconomic recessions."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Concept: Reading Comprehension - Core Paradox Identification (Jevons' Paradox).\n\nStep-by-step:\n• Paragraph 1 explicitly defines Jevons' Paradox: 'improvements in the efficiency with which a resource is utilized frequently lead not to a decrease, but to an increase in the aggregate consumption of that resource.'\n• Option A accurately restates this fundamental definition.\n\nShortcut: Paragraph 1 defines Jevons' Paradox: efficiency gains stimulate higher aggregate consumption.\n\nTrap: Selecting Option B or D, which introduce unrelated economic relationships.",
       "tags": [
         "Reading Comprehension"
@@ -46948,7 +46948,7 @@ window.ORBIT_MOCK_DATA = {
         "Direct rebound involves increased use of the newly efficient service itself, while indirect rebound involves spending saved money on other energy-intensive goods."
       ],
       "answer": 3,
-      "explanation": "Concept: Reading Comprehension - Structural Conceptual Contrast.\n\nStep-by-step:\n• Paragraph 2 explicitly delineates:\n  • Direct: Driving more because travel per km is cheaper.\n  • Indirect: 'disposable income saved on vehicle fuel is invariably redirected toward other energy-intensive consumer baskets, such as air travel...'\n• Option D precisely captures this distinction.\n\nShortcut: Direct = higher usage of the same service; Indirect = expenditure of savings on other energy goods.\n\nTrap: Selecting geographic or institutional distinctions not present in the text.",
+      "explanation": "Concept: Reading Comprehension - Structural Conceptual Contrast.\n\nStep-by-step:\n• Paragraph 2 explicitly delineates:\n• Direct: Driving more because travel per km is cheaper.\n• Indirect: 'disposable income saved on vehicle fuel is invariably redirected toward other energy-intensive consumer baskets, such as air travel...'\n• Option D precisely captures this distinction.\n\nShortcut: Direct = higher usage of the same service; Indirect = expenditure of savings on other energy goods.\n\nTrap: Selecting geographic or institutional distinctions not present in the text.",
       "tags": [
         "Reading Comprehension"
       ]
@@ -46980,12 +46980,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Read the following passage carefully and answer the questions that follow:\n\nIn contemporary climate policy discourse, technological energy efficiency is routinely celebrated as a frictionless 'win-win' intervention: by engineering engines that burn less fuel per kilometer or appliances that draw less electricity per cycle, society supposedly lowers total resource consumption while sustaining economic growth. This optimistic consensus, however, persistently runs afoul of an ecological economic reality first articulated by William Stanley Jevons in 1865: improvements in the efficiency with which a resource is utilized frequently lead not to a decrease, but to an increase in the aggregate consumption of that resource.\n\nThis phenomenon—the rebound effect, whose extreme manifestation is termed Jevons' Paradox—operates through interlocking microeconomic and macroeconomic channels. At the micro-level, efficiency gains reduce the effective per-unit operating cost of an energy service. When driving a vehicle becomes twice as fuel-efficient, the marginal cost of travel drops, incentivizing motorists to drive longer distances, opt for heavier sport-utility vehicles, or accept longer suburban commutes. This direct rebound is further compounded by an indirect rebound: disposable income saved on vehicle fuel is invariably redirected toward other energy-intensive consumer baskets, such as air travel or electronic hardware.\n\nAt the macroeconomic scale, the dynamics become even more pronounced. Widespread efficiency breakthroughs lower input production costs across industrial supply chains, stimulating aggregate productivity, lowering consumer prices, and accelerating national macroeconomic expansion. This induced economic growth inevitably devours fresh energy supplies, eclipsing the original technical savings. Consequently, technological efficiency divorced from binding macroeconomic caps or resource taxation merely accelerates industrial throughput. Far from being a standalone ecological solution, unconstrained efficiency functions as an engine of exponential resource metabolism.\n\nBased on the concluding paragraph, what policy measure is necessary for energy efficiency to produce genuine ecological conservation?",
       "options": [
-        "Pairing technical efficiency with binding macroeconomic caps or resource taxation",
         "Relying solely on consumer voluntary behavioral conservation",
+        "Pairing technical efficiency with binding macroeconomic caps or resource taxation",
         "Banning all technological improvements in internal combustion engines",
         "Subsidizing corporate marketing campaigns promoting energy conservation"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Concept: Reading Comprehension - Policy Prescriptive Synthesis.\n\nStep-by-step:\n• The penultimate sentence asserts: 'Consequently, technological efficiency divorced from binding macroeconomic caps or resource taxation merely accelerates industrial throughput.'\n• Therefore, to avoid Jevons' Paradox and achieve real ecological conservation, efficiency must be coupled with binding caps or resource taxation.\n• Option A captures this necessary condition.\n\nShortcut: The text states efficiency without binding caps or resource taxes merely speeds up resource throughput.\n\nTrap: Selecting Option B, which contradicts the author's argument regarding rebound dynamics.",
       "tags": [
         "Reading Comprehension"
@@ -46999,12 +46999,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Read the following passage carefully and answer the questions that follow:\n\nIn contemporary climate policy discourse, technological energy efficiency is routinely celebrated as a frictionless 'win-win' intervention: by engineering engines that burn less fuel per kilometer or appliances that draw less electricity per cycle, society supposedly lowers total resource consumption while sustaining economic growth. This optimistic consensus, however, persistently runs afoul of an ecological economic reality first articulated by William Stanley Jevons in 1865: improvements in the efficiency with which a resource is utilized frequently lead not to a decrease, but to an increase in the aggregate consumption of that resource.\n\nThis phenomenon—the rebound effect, whose extreme manifestation is termed Jevons' Paradox—operates through interlocking microeconomic and macroeconomic channels. At the micro-level, efficiency gains reduce the effective per-unit operating cost of an energy service. When driving a vehicle becomes twice as fuel-efficient, the marginal cost of travel drops, incentivizing motorists to drive longer distances, opt for heavier sport-utility vehicles, or accept longer suburban commutes. This direct rebound is further compounded by an indirect rebound: disposable income saved on vehicle fuel is invariably redirected toward other energy-intensive consumer baskets, such as air travel or electronic hardware.\n\nAt the macroeconomic scale, the dynamics become even more pronounced. Widespread efficiency breakthroughs lower input production costs across industrial supply chains, stimulating aggregate productivity, lowering consumer prices, and accelerating national macroeconomic expansion. This induced economic growth inevitably devours fresh energy supplies, eclipsing the original technical savings. Consequently, technological efficiency divorced from binding macroeconomic caps or resource taxation merely accelerates industrial throughput. Far from being a standalone ecological solution, unconstrained efficiency functions as an engine of exponential resource metabolism.\n\nWhich of the following scenarios best exemplifies Jevons’ Paradox in a non-energy context?",
       "options": [
-        "Adding lanes to a congested highway reduces travel times briefly, but soon attracts so many new drivers that overall traffic congestion increases.",
         "A library purchases more books, resulting in fewer visitors because finding books takes longer.",
         "A school increases classroom sizes, causing student test scores to improve dramatically.",
+        "Adding lanes to a congested highway reduces travel times briefly, but soon attracts so many new drivers that overall traffic congestion increases.",
         "A farmer plants drought-resistant crops, which completely eliminates the need for rainfall."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Concept: Reading Comprehension - Analogous Real-World Mechanism Transfer.\n\nStep-by-step:\n• Jevons' Paradox occurs when increasing the capacity/efficiency of utilizing a resource lowers its friction/cost, inducing so much additional demand that net congestion/consumption expands.\n• Option A describes 'induced demand' in highway traffic engineering: expanding lane capacity lowers congestion briefly, which lowers travel friction and attracts more drivers, ultimately generating greater total traffic. This is the classic real-world analogue to Jevons' Paradox!\n• Options B, C, and D do not reflect this efficiency-induced demand rebound.\n\nShortcut: Widening roads (higher throughput efficiency) induces more traffic demand—the classic transportation analogue to Jevons' Paradox.\n\nTrap: Selecting Option B, which is a simple disutility rather than an induced demand rebound.",
       "tags": [
         "Reading Comprehension"
@@ -47018,12 +47018,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Read the following passage carefully and answer the questions that follow:\n\nThe classical liberal conception of the public sphere, articulated by thinkers from John Milton to Jürgen Habermas, presupposed a shared informational commons where citizens encountered competing arguments, weighed empirical evidence, and achieved a modicum of deliberative consensus. In this idealised marketplace of ideas, falsehood would ostensibly be vanquished through transparent dialectical confrontation. Today, this normative architecture has been profoundly disrupted by platform capitalism and engagement-optimizing algorithmic curation.\n\nModern digital intermediaries operate not as neutral conduits or classical editorial gatekeepers, but as computational attention extractors. Their core revenue models rely on programmatic advertising, which monetizes user retention. Behavioral algorithms quickly discovered that emotive outrage, moral tribalism, and conspiratorial narratives maximize dwell time far more effectively than sober analytical nuance. Consequently, feed algorithms dynamically personalize information environments, hermetically sealing users inside algorithmic echo chambers calibrated to reinforce pre-existing epistemic biases.\n\nThe democratic crisis wrought by this architecture is not merely the proliferation of 'disinformation'—a term that problematically assumes an otherwise healthy civic sphere contaminated by external pathogens. Rather, it represents the structural fragmentation of public epistemology itself. When citizens inhabit segregated digital realities characterized by incompatible baseline facts, deliberative compromise becomes ontologically impossible. Politics ceases to be a debate over rival interpretations of shared reality and degenerates into an existential conflict between irreconcilable truth regimes.\n\nWhat is the primary thesis of the passage regarding modern algorithmic platforms?",
       "options": [
-        "By optimizing for engagement and monetizing attention, algorithmic curation structurally fragments shared public epistemology and undermines deliberative democracy.",
         "Algorithmic curation has successfully democratized media by eliminating biased traditional editorial gatekeepers.",
         "Disinformation is an external pathogen that can be eradicated entirely by stricter social media libel laws.",
+        "By optimizing for engagement and monetizing attention, algorithmic curation structurally fragments shared public epistemology and undermines deliberative democracy.",
         "The classical Habermasian public sphere continues to thrive without friction on social media networks."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Concept: Reading Comprehension - Primary Thesis Identification.\n\nStep-by-step:\n• Paragraph 1 contrasts the classical ideal of a shared informational commons with modern disruption.\n• Paragraph 2 explains the mechanism: revenue models optimize attention via outrage and epistemic echo chambers.\n• Paragraph 3 states the overarching consequence: structural fragmentation of public epistemology, making deliberative compromise impossible.\n• Option A comprehensively captures this thesis.\n\nShortcut: The passage argues platform monetization drives algorithmic echo chambers that shatter shared public epistemology.\n\nTrap: Selecting Option B, which praises platform democratization, ignoring the author's critique.",
       "tags": [
         "Reading Comprehension"
@@ -47037,12 +47037,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Read the following passage carefully and answer the questions that follow:\n\nThe classical liberal conception of the public sphere, articulated by thinkers from John Milton to Jürgen Habermas, presupposed a shared informational commons where citizens encountered competing arguments, weighed empirical evidence, and achieved a modicum of deliberative consensus. In this idealised marketplace of ideas, falsehood would ostensibly be vanquished through transparent dialectical confrontation. Today, this normative architecture has been profoundly disrupted by platform capitalism and engagement-optimizing algorithmic curation.\n\nModern digital intermediaries operate not as neutral conduits or classical editorial gatekeepers, but as computational attention extractors. Their core revenue models rely on programmatic advertising, which monetizes user retention. Behavioral algorithms quickly discovered that emotive outrage, moral tribalism, and conspiratorial narratives maximize dwell time far more effectively than sober analytical nuance. Consequently, feed algorithms dynamically personalize information environments, hermetically sealing users inside algorithmic echo chambers calibrated to reinforce pre-existing epistemic biases.\n\nThe democratic crisis wrought by this architecture is not merely the proliferation of 'disinformation'—a term that problematically assumes an otherwise healthy civic sphere contaminated by external pathogens. Rather, it represents the structural fragmentation of public epistemology itself. When citizens inhabit segregated digital realities characterized by incompatible baseline facts, deliberative compromise becomes ontologically impossible. Politics ceases to be a debate over rival interpretations of shared reality and degenerates into an existential conflict between irreconcilable truth regimes.\n\nAccording to Paragraph 2, why do engagement-optimizing algorithms favor moral outrage and conspiratorial content?",
       "options": [
-        "Emotive outrage and tribal narratives maximize user dwell time and retention, driving advertising revenue.",
         "Software engineers deliberately program feeds to collapse democratic institutions.",
         "Conspiratorial narratives require less server bandwidth to process than analytical essays.",
-        "Advertisers refuse to place advertisements next to sober, nuanced journalism."
+        "Advertisers refuse to place advertisements next to sober, nuanced journalism.",
+        "Emotive outrage and tribal narratives maximize user dwell time and retention, driving advertising revenue."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Concept: Reading Comprehension - Algorithmic Mechanism Extraction.\n\nStep-by-step:\n• Paragraph 2 states: 'Behavioral algorithms quickly discovered that emotive outrage, moral tribalism, and conspiratorial narratives maximize dwell time far more effectively than sober analytical nuance.'\n• Maximizing dwell time maximizes user retention, which drives programmatic ad revenue.\n• Option A accurately reflects this commercial-algorithmic incentive.\n\nShortcut: Paragraph 2: Outrage and tribalism maximize user retention and dwell time, which fuels ad revenue.\n\nTrap: Ascribing deliberate malice to software engineers (Option B).",
       "tags": [
         "Reading Comprehension"
@@ -47075,12 +47075,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Read the following passage carefully and answer the questions that follow:\n\nThe classical liberal conception of the public sphere, articulated by thinkers from John Milton to Jürgen Habermas, presupposed a shared informational commons where citizens encountered competing arguments, weighed empirical evidence, and achieved a modicum of deliberative consensus. In this idealised marketplace of ideas, falsehood would ostensibly be vanquished through transparent dialectical confrontation. Today, this normative architecture has been profoundly disrupted by platform capitalism and engagement-optimizing algorithmic curation.\n\nModern digital intermediaries operate not as neutral conduits or classical editorial gatekeepers, but as computational attention extractors. Their core revenue models rely on programmatic advertising, which monetizes user retention. Behavioral algorithms quickly discovered that emotive outrage, moral tribalism, and conspiratorial narratives maximize dwell time far more effectively than sober analytical nuance. Consequently, feed algorithms dynamically personalize information environments, hermetically sealing users inside algorithmic echo chambers calibrated to reinforce pre-existing epistemic biases.\n\nThe democratic crisis wrought by this architecture is not merely the proliferation of 'disinformation'—a term that problematically assumes an otherwise healthy civic sphere contaminated by external pathogens. Rather, it represents the structural fragmentation of public epistemology itself. When citizens inhabit segregated digital realities characterized by incompatible baseline facts, deliberative compromise becomes ontologically impossible. Politics ceases to be a debate over rival interpretations of shared reality and degenerates into an existential conflict between irreconcilable truth regimes.\n\nWhat consequence does the fragmentation of public epistemology have on political deliberation according to the passage?",
       "options": [
-        "Deliberative compromise becomes impossible because citizens inhabit segregated digital realities with incompatible baseline facts.",
         "Political parties merge into a single centrist coalition to resist digital platforms.",
+        "Deliberative compromise becomes impossible because citizens inhabit segregated digital realities with incompatible baseline facts.",
         "Voters completely disengage from politics and cease voting in national elections.",
         "Legislatures pass unanimous constitutional amendments regulating algorithms."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Concept: Reading Comprehension - Civic Impact Analysis.\n\nStep-by-step:\n• The final sentences state: 'When citizens inhabit segregated digital realities characterized by incompatible baseline facts, deliberative compromise becomes ontologically impossible. Politics ceases to be a debate over rival interpretations of shared reality and degenerates into an existential conflict between irreconcilable truth regimes.'\n• Option A directly captures this severe democratic consequence.\n\nShortcut: Final sentence: without shared baseline facts, deliberative compromise becomes ontologically impossible.\n\nTrap: Predicting voter apathy (Option C), whereas the text describes heightened tribal existential conflict.",
       "tags": [
         "Reading Comprehension"
@@ -47094,12 +47094,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Read the following passage carefully and answer the questions that follow:\n\nThe classical liberal conception of the public sphere, articulated by thinkers from John Milton to Jürgen Habermas, presupposed a shared informational commons where citizens encountered competing arguments, weighed empirical evidence, and achieved a modicum of deliberative consensus. In this idealised marketplace of ideas, falsehood would ostensibly be vanquished through transparent dialectical confrontation. Today, this normative architecture has been profoundly disrupted by platform capitalism and engagement-optimizing algorithmic curation.\n\nModern digital intermediaries operate not as neutral conduits or classical editorial gatekeepers, but as computational attention extractors. Their core revenue models rely on programmatic advertising, which monetizes user retention. Behavioral algorithms quickly discovered that emotive outrage, moral tribalism, and conspiratorial narratives maximize dwell time far more effectively than sober analytical nuance. Consequently, feed algorithms dynamically personalize information environments, hermetically sealing users inside algorithmic echo chambers calibrated to reinforce pre-existing epistemic biases.\n\nThe democratic crisis wrought by this architecture is not merely the proliferation of 'disinformation'—a term that problematically assumes an otherwise healthy civic sphere contaminated by external pathogens. Rather, it represents the structural fragmentation of public epistemology itself. When citizens inhabit segregated digital realities characterized by incompatible baseline facts, deliberative compromise becomes ontologically impossible. Politics ceases to be a debate over rival interpretations of shared reality and degenerates into an existential conflict between irreconcilable truth regimes.\n\nWhat role did the 'marketplace of ideas' assume in classical liberal theory as described in Paragraph 1?",
       "options": [
-        "That falsehood would be defeated naturally through open, transparent dialectical confrontation in a shared informational commons.",
         "That media corporations should charge subscription fees for all civic journalism.",
         "That governments must actively censor all unorthodox political speech.",
+        "That falsehood would be defeated naturally through open, transparent dialectical confrontation in a shared informational commons.",
         "That computational algorithms would automatically filter inaccurate opinions."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Concept: Reading Comprehension - Historical Theoretical Premise.\n\nStep-by-step:\n• Paragraph 1 outlines: 'presupposed a shared informational commons where citizens encountered competing arguments, weighed empirical evidence, and achieved a modicum of deliberative consensus. In this idealised marketplace of ideas, falsehood would ostensibly be vanquished through transparent dialectical confrontation.'\n• Option A matches this classical liberal premise.\n\nShortcut: Paragraph 1: Falsehood was expected to be vanquished through open dialectical debate in a shared commons.\n\nTrap: Confusing the intellectual marketplace of ideas with commercial subscription fees (Option B).",
       "tags": [
         "Reading Comprehension"
@@ -47113,12 +47113,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Read the following passage carefully and answer the questions that follow:\n\nThe classical liberal conception of the public sphere, articulated by thinkers from John Milton to Jürgen Habermas, presupposed a shared informational commons where citizens encountered competing arguments, weighed empirical evidence, and achieved a modicum of deliberative consensus. In this idealised marketplace of ideas, falsehood would ostensibly be vanquished through transparent dialectical confrontation. Today, this normative architecture has been profoundly disrupted by platform capitalism and engagement-optimizing algorithmic curation.\n\nModern digital intermediaries operate not as neutral conduits or classical editorial gatekeepers, but as computational attention extractors. Their core revenue models rely on programmatic advertising, which monetizes user retention. Behavioral algorithms quickly discovered that emotive outrage, moral tribalism, and conspiratorial narratives maximize dwell time far more effectively than sober analytical nuance. Consequently, feed algorithms dynamically personalize information environments, hermetically sealing users inside algorithmic echo chambers calibrated to reinforce pre-existing epistemic biases.\n\nThe democratic crisis wrought by this architecture is not merely the proliferation of 'disinformation'—a term that problematically assumes an otherwise healthy civic sphere contaminated by external pathogens. Rather, it represents the structural fragmentation of public epistemology itself. When citizens inhabit segregated digital realities characterized by incompatible baseline facts, deliberative compromise becomes ontologically impossible. Politics ceases to be a debate over rival interpretations of shared reality and degenerates into an existential conflict between irreconcilable truth regimes.\n\nWhich of the following interventions would directly target the root cause of algorithmic fragmentation as diagnosed by the author?",
       "options": [
-        "Reforming platform business models to eliminate the financial incentive for engagement-maximizing outrage extraction",
         "Fact-checking individual viral posts after they have already circulated to millions of users",
         "Encouraging citizens to spend more time browsing algorithmic feeds to expose themselves to diverse content",
-        "Creating more specialized niche social media platforms for specific political factions"
+        "Creating more specialized niche social media platforms for specific political factions",
+        "Reforming platform business models to eliminate the financial incentive for engagement-maximizing outrage extraction"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Concept: Reading Comprehension - Root Cause Intervention Synthesis.\n\nStep-by-step:\n• The author diagnoses the root cause in Paragraph 2: 'Their core revenue models rely on programmatic advertising, which monetizes user retention. Behavioral algorithms quickly discovered that emotive outrage... maximize dwell time...'\n• Therefore, addressing the root cause requires restructuring the economic model that financially rewards outrage-based dwell time.\n• Option A directly targets this underlying revenue incentive.\n• Option B is merely a symptom patch (like fact-checking post-facto), which Paragraph 3 warns does not fix epistemic fragmentation.\n\nShortcut: Paragraph 2 locates the driver in the ad-monetization of dwell time; reforming this economic model attacks the root cause.\n\nTrap: Selecting post-hoc fact checking (Option B), which fails to address structural attention extraction.",
       "tags": [
         "Reading Comprehension"
@@ -47132,12 +47132,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "The sentences given below, when properly sequenced, form a coherent paragraph. Each sentence is labeled with a number. Decide on the most logical order.\n\n1. This intellectual shift transformed economic theory from a branch of moral philosophy into a formal mathematical science.\n2. In doing so, it elevated utility maximization to the organizing principle of human decision-making.\n3. The marginalist revolution of the late nineteenth century fundamentally redefined the concept of economic value.\n4. Rather than viewing value as intrinsic to the labor embodied in goods, marginalists argued that value is determined subjectively by consumer preferences at the margin.\n\nWhat is the correct logical sequence?",
       "options": [
-        "3-4-1-2",
         "4-3-1-2",
         "3-1-4-2",
-        "1-3-4-2"
+        "1-3-4-2",
+        "3-4-1-2"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Concept: Para-Jumble Cohesion - Chronological & Thematic Progression.\n\nStep-by-step:\n• Sentence 3 introduces the central subject: 'The marginalist revolution of the late nineteenth century fundamentally redefined the concept of economic value.' This is the ideal introductory topic sentence.\n• Sentence 4 elaborates on this redefinition: 'Rather than viewing value as intrinsic to the labor... marginalists argued that value is determined subjectively...' (Links directly to sentence 3's 'concept of economic value').\n• Sentence 1 evaluates the broader consequence: 'This intellectual shift transformed economic theory from a branch of moral philosophy into a formal mathematical science.' ('This intellectual shift' refers to the marginalist transition in 3 and 4).\n• Sentence 2 concludes with the specific methodological hallmark: 'In doing so, it elevated utility maximization...'\n• Correct sequence: 3-4-1-2.\n\nShortcut: 3 introduces the marginalist revolution; 4 defines its theory of value; 1 notes the discipline shift; 2 concludes with utility maximization.\n\nTrap: Starting with sentence 4, which lacks the anchor noun 'marginalist revolution' introduced in 3.",
       "tags": [
         "Para-Jumbles"
@@ -47151,12 +47151,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "The sentences given below, when properly sequenced, form a coherent paragraph. Decide on the most logical order.\n\n1. Consequently, deep-sea mining risks unleashing irreversible ecological devastation before these ecosystems are even classified.\n2. Benthic abyssal plains host unique biological communities that have evolved over millions of years in extreme darkness and cold.\n3. These organismic networks rely on fragile polymetallic nodules for structural habitat and mineral sustenance.\n4. Yet, modern industrial corporations are eager to dredge these ancient seabed nodules to fuel the green energy transition.\n\nWhat is the correct logical sequence?",
       "options": [
-        "3-2-4-1",
         "2-3-4-1",
+        "3-2-4-1",
         "2-4-3-1",
         "4-2-3-1"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Concept: Para-Jumble Cohesion - General Habitat to Industrial Threat Narrative.\n\nStep-by-step:\n• Sentence 2 introduces the ecosystem: 'Benthic abyssal plains host unique biological communities that have evolved over millions of years...' (Strong general introduction).\n• Sentence 3 explains their biological dependence: 'These organismic networks rely on fragile polymetallic nodules for structural habitat...' ('These organismic networks' links directly to 'biological communities' in 2).\n• Sentence 4 introduces the commercial conflict: 'Yet, modern industrial corporations are eager to dredge these ancient seabed nodules...'\n• Sentence 1 concludes with the ecological warning: 'Consequently, deep-sea mining risks unleashing irreversible ecological devastation...'\n• Correct sequence: 2-3-4-1.\n\nShortcut: 2 introduces abyssal plains; 3 explains dependence on nodules; 4 introduces corporate dredging; 1 concludes with the risk.\n\nTrap: Starting with sentence 3, which begins with the demonstrative pronoun 'These organismic networks' without an antecedent.",
       "tags": [
         "Para-Jumbles"
@@ -47171,11 +47171,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The sentences given below, when properly sequenced, form a coherent paragraph. Decide on the most logical order.\n\n1. Furthermore, historical institutional legacies create path-dependent rigidities that resist technological substitution.\n2. Proponents of technological leapfrogging argue that developing nations can bypass legacy infrastructure entirely.\n3. However, physical capital is only one component of sustainable infrastructural adoption.\n4. Without complementary human skills, regulatory enforcement, and local supply chains, imported hardware rapidly falls into disrepair.\n\nWhat is the correct logical sequence?",
       "options": [
         "3-2-4-1",
-        "2-4-3-1",
         "2-3-4-1",
+        "2-4-3-1",
         "1-2-3-4"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Concept: Para-Jumble Cohesion - Thesis, Antithesis, and Supporting Argumentation.\n\nStep-by-step:\n• Sentence 2 introduces the proposition: 'Proponents of technological leapfrogging argue that developing nations can bypass legacy infrastructure entirely.' (Clear topic sentence).\n• Sentence 3 introduces the counter-perspective: 'However, physical capital is only one component of sustainable infrastructural adoption.' (Contrasts with the optimism of 2).\n• Sentence 4 provides the specific supporting argument: 'Without complementary human skills, regulatory enforcement... hardware rapidly falls into disrepair.'\n• Sentence 1 adds a second supporting constraint: 'Furthermore, historical institutional legacies create path-dependent rigidities...' ('Furthermore' logically follows sentence 4).\n• Correct sequence: 2-3-4-1.\n\nShortcut: 2 presents the leapfrogging claim; 3 counters it; 4 details the operational gap; 1 adds institutional rigidities with 'Furthermore'.\n\nTrap: Placing sentence 1 before sentence 4, breaking the flow of 'Furthermore'.",
       "tags": [
         "Para-Jumbles"
@@ -47191,10 +47191,10 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "3-2-1-4",
         "2-1-3-4",
-        "1-2-3-4",
-        "2-3-1-4"
+        "2-3-1-4",
+        "1-2-3-4"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Concept: Para-Jumble Cohesion - Foundational Baseline to Risk Climax Progression.\n\nStep-by-step:\n• Sentence 2 establishes the foundation: 'Machine learning models in high-frequency finance are trained on historical market distributions.'\n• Sentence 3 introduces the environmental disruption: 'When macroeconomic regimes shift unexpectedly, the underlying data-generating process changes fundamentally.'\n• Sentence 1 defines the operational failure: 'Over time, these subtle statistical shifts degrade predictive accuracy, a phenomenon known as model drift.' ('these subtle statistical shifts' refers to the changes in 3).\n• Sentence 4 delivers the cautionary conclusion: 'Unless risk teams continuously recalibrate... model drift can trigger catastrophic liquidity freezes.'\n• Correct sequence: 2-3-1-4.\n\nShortcut: 2 sets the baseline; 3 introduces regime shifts; 1 defines model drift; 4 warns of catastrophic failure if unrecalibrated.\n\nTrap: Starting with sentence 1, which opens with an unreferenced 'Over time, these subtle statistical shifts'.",
       "tags": [
         "Para-Jumbles"
@@ -47208,13 +47208,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Identify the grammatically correct sentence from the options below:",
       "options": [
-        "Neither the managing director nor the board members were convinced by the proposed acquisition strategy.",
         "Neither the managing director nor the board members was convinced by the proposed acquisition strategy.",
         "Neither the managing director or the board members were convinced by the proposed acquisition strategy.",
-        "Neither the board members nor the managing director were convinced by the proposed acquisition strategy."
+        "Neither the board members nor the managing director were convinced by the proposed acquisition strategy.",
+        "Neither the managing director nor the board members were convinced by the proposed acquisition strategy."
       ],
-      "answer": 0,
-      "explanation": "Concept: Proximity Rule with Correlative Conjunction 'Neither... Nor'.\n\nStep-by-step:\n• Rule: When two subjects are connected by 'neither... nor', the verb must agree in person and number with the subject CLOSER to the verb.\n• In Option A: 'Neither the managing director (singular) nor the board members (plural) were...'\n  The subject closest to the verb is 'board members' (plural), so the plural verb 'were' is grammatically correct!\n• Option B incorrectly uses singular 'was' with plural 'board members'.\n• Option C uses the nonstandard pairing 'neither... or'.\n• Option D has 'managing director' (singular) closer to the verb, but incorrectly uses plural 'were'.\n• Option A is the only grammatically correct sentence.\n\nShortcut: The subject closer to the verb is plural ('board members'), requiring the plural verb 'were'.\n\nTrap: Attempting to make the verb agree with the first subject ('managing director').",
+      "answer": 3,
+      "explanation": "Concept: Proximity Rule with Correlative Conjunction 'Neither... Nor'.\n\nStep-by-step:\n• Rule: When two subjects are connected by 'neither... nor', the verb must agree in person and number with the subject CLOSER to the verb.\n• In Option A: 'Neither the managing director (singular) nor the board members (plural) were...'\nThe subject closest to the verb is 'board members' (plural), so the plural verb 'were' is grammatically correct!\n• Option B incorrectly uses singular 'was' with plural 'board members'.\n• Option C uses the nonstandard pairing 'neither... or'.\n• Option D has 'managing director' (singular) closer to the verb, but incorrectly uses plural 'were'.\n• Option A is the only grammatically correct sentence.\n\nShortcut: The subject closer to the verb is plural ('board members'), requiring the plural verb 'were'.\n\nTrap: Attempting to make the verb agree with the first subject ('managing director').",
       "tags": [
         "Sentence Correction"
       ]
@@ -47246,12 +47246,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Identify the grammatically correct sentence from the options below:",
       "options": [
-        "The regulatory commission demanded that the conglomerate divest its telecommunications assets within ninety days.",
         "The regulatory commission demanded that the conglomerate divests its telecommunications assets within ninety days.",
+        "The regulatory commission demanded that the conglomerate divest its telecommunications assets within ninety days.",
         "The regulatory commission demanded that the conglomerate divested its telecommunications assets within ninety days.",
         "The regulatory commission demanded that the conglomerate must divest its telecommunications assets within ninety days."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Concept: Mandative Subjunctive Mood with Verbs of Demand, Insistence, and Decree.\n\nStep-by-step:\n• Rule: Clauses following verbs of demand, request, mandate, or insistence ('demand that', 'insist that', 'recommend that') require the mandative subjunctive mood.\n• The mandative subjunctive strictly takes the base form of the verb (infinitive without 'to') regardless of the subject's grammatical number or tense: 'divest', not 'divests' or 'divested'.\n• In Option A: 'demanded that the conglomerate DIVEST...' (flawless subjunctive!).\n• Option B uses indicative 'divests', which is incorrect in a subjunctive clause.\n• Option C uses past indicative 'divested', which is ungrammatical here.\n• Option D redundantly inserts 'must', which violates standard mandative syntax.\n• Option A is correct.\n\nShortcut: Subjunctive formula: 'demanded that [subject] + [base verb]': 'demanded that the conglomerate DIVEST'.\n\nTrap: Selecting 'divests' because 'conglomerate' is a singular noun, forgetting the subjunctive rule.",
       "tags": [
         "Sentence Correction"
@@ -47265,12 +47265,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Identify the grammatically correct sentence from the options below:",
       "options": [
-        "The carbon intensity of heavy industrial manufacturing far exceeds that of consumer services.",
         "The carbon intensity of heavy industrial manufacturing far exceeds consumer services.",
         "The carbon intensity of heavy industrial manufacturing far exceeds those of consumer services.",
+        "The carbon intensity of heavy industrial manufacturing far exceeds that of consumer services.",
         "The carbon intensity of heavy industrial manufacturing far exceed that of consumer services."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Concept: Illogical Comparison (Apples-to-Oranges) and Pronoun of Replacement 'That of'.\n\nStep-by-step:\n• Rule: A sentence must compare logically parallel entities. Here, the subject is 'The carbon intensity' (singular property).\n• In Option B: 'The carbon intensity... exceeds consumer services' illogically compares a measurement (intensity) to a sector of industries (services).\n• To compare intensity to intensity, the singular demonstrative pronoun 'that of' must be used: 'exceeds that of consumer services' (Option A).\n• Option C incorrectly uses plural 'those of' for singular 'intensity'.\n• Option D uses plural verb 'exceed' with singular subject 'intensity'.\n• Option A is correct.\n\nShortcut: Compare intensity to intensity using 'that of': 'carbon intensity... exceeds THAT OF consumer services'.\n\nTrap: Comparing a statistical attribute directly to a category of organizations (Option B).",
       "tags": [
         "Sentence Correction"
@@ -47284,12 +47284,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "exam-plus",
       "prompt": "Select the pair of words that best completes the sentence logically and grammatically:\n\nWhile the chief economist’s fiscal projections were initially dismissed as unnecessarily _____, subsequent market turbulence proved that her cautious warnings were remarkably _____.",
       "options": [
-        "alarmist ... prescient",
         "sanguine ... premature",
         "dogmatic ... fallacious",
-        "complacent ... visionary"
+        "complacent ... visionary",
+        "alarmist ... prescient"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Concept: Double-Blank Completion - Semantic Concession and Retrospective Vindication.\n\nStep-by-step:\n• Structural clue: 'While... initially dismissed as unnecessarily [Blank 1], subsequent turbulence proved... remarkably [Blank 2].'\n• The conjunction 'While' contrasts initial skepticism with later vindication.\n• Blank 1 describes predictions that seemed overly fearful or negative: 'alarmist'.\n• Blank 2 describes warnings that turned out to be accurately prophetic in hindsight: 'prescient'.\n• 'Alarmist ... prescient' creates a coherent, highly idiomatic contrast.\n• Option A is correct.\n\nShortcut: Initial dismissal of being overly fearful ('alarmist') followed by accurate foresight ('prescient').\n\nTrap: Selecting 'sanguine' (optimistic), which contradicts 'cautious warnings'.",
       "tags": [
         "Vocabulary in Context"
@@ -47404,7 +47404,7 @@ window.ORBIT_MOCK_DATA = {
         "mentor : protégé"
       ],
       "answer": 2,
-      "explanation": "Concept: High-Register Verbal Analogies - Agent-to-Abandoned-Principle Relation.\n\nStep-by-step:\n• Primary relation: An APOSTATE is a person who renounces or abandons their religious or political FAITH.\n• Look for an agent who betrays or abandons their core allegiance:\n  • A TRAITOR is a person who renounces or betrays their COUNTRY.\n  • A zealot embraces ideology fanatically (opposite relation).\n  • A novice is simply new to a profession.\n  • A mentor guides a protégé.\n• Therefore, Traitor : Country exhibits the exact same defining betrayal/abandonment relationship.\n• Option C is correct.\n\nShortcut: An apostate abandons faith; a traitor betrays country.\n\nTrap: Selecting 'zealot : ideology', which describes extreme loyalty rather than renunciation.",
+      "explanation": "Concept: High-Register Verbal Analogies - Agent-to-Abandoned-Principle Relation.\n\nStep-by-step:\n• Primary relation: An APOSTATE is a person who renounces or abandons their religious or political FAITH.\n• Look for an agent who betrays or abandons their core allegiance:\n• A TRAITOR is a person who renounces or betrays their COUNTRY.\n• A zealot embraces ideology fanatically (opposite relation).\n• A novice is simply new to a profession.\n• A mentor guides a protégé.\n• Therefore, Traitor : Country exhibits the exact same defining betrayal/abandonment relationship.\n• Option C is correct.\n\nShortcut: An apostate abandons faith; a traitor betrays country.\n\nTrap: Selecting 'zealot : ideology', which describes extreme loyalty rather than renunciation.",
       "tags": [
         "Analogies"
       ]
@@ -47423,7 +47423,7 @@ window.ORBIT_MOCK_DATA = {
         "glare : light"
       ],
       "answer": 3,
-      "explanation": "Concept: Verbal Analogies - Sensory Property: Intolerable/Excessive Sensory Quality.\n\nStep-by-step:\n• Primary relation: CACOPHONY is an overwhelming, harsh, discordant, and unpleasantly jarring excess of SOUND.\n• Look for an equivalent harsh, blinding, and unpleasantly jarring excess of a sensory medium:\n  • GLARE is an overwhelming, harsh, and blindingly uncomfortable excess of LIGHT.\n  • Harmony is pleasing sound (antonymous to cacophony).\n  • Fragrance is pleasant aroma.\n  • Tempest is a storm involving wind and rain.\n• Therefore, Glare : Light matches the harsh sensory excess relationship perfectly.\n• Option D is correct.\n\nShortcut: Cacophony is an unpleasantly harsh excess of sound; glare is an unpleasantly harsh excess of light.\n\nTrap: Selecting 'harmony : music', which represents pleasant aesthetic order rather than jarring discordance.",
+      "explanation": "Concept: Verbal Analogies - Sensory Property: Intolerable/Excessive Sensory Quality.\n\nStep-by-step:\n• Primary relation: CACOPHONY is an overwhelming, harsh, discordant, and unpleasantly jarring excess of SOUND.\n• Look for an equivalent harsh, blinding, and unpleasantly jarring excess of a sensory medium:\n• GLARE is an overwhelming, harsh, and blindingly uncomfortable excess of LIGHT.\n• Harmony is pleasing sound (antonymous to cacophony).\n• Fragrance is pleasant aroma.\n• Tempest is a storm involving wind and rain.\n• Therefore, Glare : Light matches the harsh sensory excess relationship perfectly.\n• Option D is correct.\n\nShortcut: Cacophony is an unpleasantly harsh excess of sound; glare is an unpleasantly harsh excess of light.\n\nTrap: Selecting 'harmony : music', which represents pleasant aesthetic order rather than jarring discordance.",
       "tags": [
         "Analogies"
       ]
@@ -55629,7 +55629,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A dozen small decisions sit behind every published finding: which cells to exclude, which outcome to report first.\n   2. The next laboratory makes a different dozen, and the finding does not travel.\n   3. Fraud is not the interesting explanation. A measurement of how much of the record rests on decisions nobody wrote down is.\n   4. That is a weaker claim about science than it sounds, and a stronger one than it is usually taken to be.",
+      "prompt": "1. A dozen small decisions sit behind every published finding: which cells to exclude, which outcome to report first.\n2. The next laboratory makes a different dozen, and the finding does not travel.\n3. Fraud is not the interesting explanation. A measurement of how much of the record rests on decisions nobody wrote down is.\n4. That is a weaker claim about science than it sounds, and a stronger one than it is usually taken to be.",
       "options": [],
       "answer": null,
       "answerText": "1243",
@@ -55647,7 +55647,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Peer review is defended as a filter. It works as a negotiation.\n   2. What survives is not the most defensible claim but the claim whose authors had the resources to satisfy three anonymous readers.\n   3. A reviewer who asks for one more experiment is not testing a claim; they are asking what the authors will spend to keep it.\n   4. That is a real function, and it is not the one the word in the first sentence describes.",
+      "prompt": "1. Peer review is defended as a filter. It works as a negotiation.\n2. What survives is not the most defensible claim but the claim whose authors had the resources to satisfy three anonymous readers.\n3. A reviewer who asks for one more experiment is not testing a claim; they are asking what the authors will spend to keep it.\n4. That is a real function, and it is not the one the word in the first sentence describes.",
       "options": [],
       "answer": null,
       "answerText": "1342",
@@ -55665,7 +55665,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The file-drawer problem is filed under publishing bias, which makes it sound like a matter of editorial taste.\n   2. The estimate is drawn from a population it no longer describes.\n   3. A laboratory that runs ten studies and reports the one that worked has not lied about any of them.\n   4. It is an arithmetic problem. The reported effects come from a distribution whose unpublished half sits below zero.",
+      "prompt": "1. The file-drawer problem is filed under publishing bias, which makes it sound like a matter of editorial taste.\n2. The estimate is drawn from a population it no longer describes.\n3. A laboratory that runs ten studies and reports the one that worked has not lied about any of them.\n4. It is an arithmetic problem. The reported effects come from a distribution whose unpublished half sits below zero.",
       "options": [],
       "answer": null,
       "answerText": "1432",
@@ -55683,7 +55683,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Not because the plan will be followed: because any departure from it becomes a visible event.\n   2. A researcher can still choose a flattering analysis afterwards, and now the choosing costs something.\n   3. Pre-registration fixes the outcomes before the data arrive, and the fixing is the whole of its value.\n   4. That is the most a procedure can do, and more than most attempt.",
+      "prompt": "1. Not because the plan will be followed: because any departure from it becomes a visible event.\n2. A researcher can still choose a flattering analysis afterwards, and now the choosing costs something.\n3. Pre-registration fixes the outcomes before the data arrive, and the fixing is the whole of its value.\n4. That is the most a procedure can do, and more than most attempt.",
       "options": [],
       "answer": null,
       "answerText": "3124",
@@ -55701,7 +55701,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The warning concerns a difference between two questions, one about whether an effect could plausibly be zero and one about whether it is large enough to matter.\n   2. A significance threshold is a convention, and the arbitrariness is not the scandal. It is the warning.\n   3. Journals publish the first and present it as the second.\n   4. The first has an answer a formula supplies. The second has an answer that depends on a judgement nobody has written down.",
+      "prompt": "1. The warning concerns a difference between two questions, one about whether an effect could plausibly be zero and one about whether it is large enough to matter.\n2. A significance threshold is a convention, and the arbitrariness is not the scandal. It is the warning.\n3. Journals publish the first and present it as the second.\n4. The first has an answer a formula supplies. The second has an answer that depends on a judgement nobody has written down.",
       "options": [],
       "answer": null,
       "answerText": "2143",
@@ -55719,7 +55719,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A better fit does not answer it; an experiment or an anomaly does.\n   2. Replicating a historical record is not evidence about anything else, and a model calibrated on that record will do it beautifully.\n   3. The performance is uninformative for a reason that is easy to state: the data that would test the model were used to build it.\n   4. What survives as testable is the structure -- whether the mechanism the model assumes is doing the work.",
+      "prompt": "1. A better fit does not answer it; an experiment or an anomaly does.\n2. Replicating a historical record is not evidence about anything else, and a model calibrated on that record will do it beautifully.\n3. The performance is uninformative for a reason that is easy to state: the data that would test the model were used to build it.\n4. What survives as testable is the structure -- whether the mechanism the model assumes is doing the work.",
       "options": [],
       "answer": null,
       "answerText": "2341",
@@ -55737,7 +55737,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A division of labour is closer: most of the community accepts most of a framework most of the time, and works inside it.\n   2. The argument at the edges is not what threatens a consensus.\n   3. Consensus in a science is described as agreement, which makes dissent look like an attack on the whole.\n   4. Disagreement at the edges is normal, and in a real sense it is the framework functioning.",
+      "prompt": "1. A division of labour is closer: most of the community accepts most of a framework most of the time, and works inside it.\n2. The argument at the edges is not what threatens a consensus.\n3. Consensus in a science is described as agreement, which makes dissent look like an attack on the whole.\n4. Disagreement at the edges is normal, and in a real sense it is the framework functioning.",
       "options": [],
       "answer": null,
       "answerText": "3142",
@@ -55755,7 +55755,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Nothing about the observation itself changed in that year.\n   2. That decision is social. It depends on how much else the theory is doing and how many people would be inconvenienced by dropping it.\n   3. An anomaly is not a fact that contradicts a theory. It is a fact a community has decided is worth explaining.\n   4. The same observation can sit unnoticed for decades and then become decisive inside a year.",
+      "prompt": "1. Nothing about the observation itself changed in that year.\n2. That decision is social. It depends on how much else the theory is doing and how many people would be inconvenienced by dropping it.\n3. An anomaly is not a fact that contradicts a theory. It is a fact a community has decided is worth explaining.\n4. The same observation can sit unnoticed for decades and then become decisive inside a year.",
       "options": [],
       "answer": null,
       "answerText": "3241",
@@ -55773,7 +55773,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The difference compounds. A paper cited for a claim it never made is read by the next author as a citation and nothing else.\n   2. Retractions are disruptive out of proportion to the error for exactly that reason.\n   3. Over enough rounds, and with enough authors who have no reason to go back, the citation becomes the claim.\n   4. A citation is read as evidence that the cited work is correct. More often it is evidence that the author needed a warrant.",
+      "prompt": "1. The difference compounds. A paper cited for a claim it never made is read by the next author as a citation and nothing else.\n2. Retractions are disruptive out of proportion to the error for exactly that reason.\n3. Over enough rounds, and with enough authors who have no reason to go back, the citation becomes the claim.\n4. A citation is read as evidence that the cited work is correct. More often it is evidence that the author needed a warrant.",
       "options": [],
       "answer": null,
       "answerText": "4132",
@@ -55791,7 +55791,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Reporting the number without the chain is not a simplification of it.\n   2. Different decisions give different rates from the same survey, and the survey is innocent of all of them.\n   3. The number in the headline ends a chain of judgement. It does not begin one.\n   4. Unemployment has to be defined before it can be counted: someone must decide who is looking for work.",
+      "prompt": "1. Reporting the number without the chain is not a simplification of it.\n2. Different decisions give different rates from the same survey, and the survey is innocent of all of them.\n3. The number in the headline ends a chain of judgement. It does not begin one.\n4. Unemployment has to be defined before it can be counted: someone must decide who is looking for work.",
       "options": [],
       "answer": null,
       "answerText": "4231",
@@ -55809,7 +55809,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A measure is always cheaper to move than the thing it stands for, and an organisation under pressure discovers this quickly.\n   2. A bank judged on loans issued can issue more by lending to people who will not repay, and the loans are real.\n   3. The measure has done its job and destroyed its usefulness in the same act.\n   4. The number rises, the thing it stood for does not, and no individual has lied.",
+      "prompt": "1. A measure is always cheaper to move than the thing it stands for, and an organisation under pressure discovers this quickly.\n2. A bank judged on loans issued can issue more by lending to people who will not repay, and the loans are real.\n3. The measure has done its job and destroyed its usefulness in the same act.\n4. The number rises, the thing it stood for does not, and no individual has lied.",
       "options": [],
       "answer": null,
       "answerText": "1243",
@@ -55827,7 +55827,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A subsidy is defended as a correction to a market that has priced something wrongly.\n   2. It leaves the argument weaker than the confidence it is advanced with.\n   3. Correcting it requires the authority to know the right price, which is the knowledge the market was said to lack.\n   4. The defence therefore rests on a claim about information the authority cannot make good.",
+      "prompt": "1. A subsidy is defended as a correction to a market that has priced something wrongly.\n2. It leaves the argument weaker than the confidence it is advanced with.\n3. Correcting it requires the authority to know the right price, which is the knowledge the market was said to lack.\n4. The defence therefore rests on a claim about information the authority cannot make good.",
       "options": [],
       "answer": null,
       "answerText": "1342",
@@ -55845,7 +55845,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A platform is not a market with a fee attached. It is a market the platform can redesign.\n   2. Regulating them as though they were shops misses the only thing that distinguishes them.\n   3. Harms are hard to attribute for that reason: each is a parameter nobody can see.\n   4. The redesign is invisible from inside. Participants experience it as a change in what their customers happen to want.",
+      "prompt": "1. A platform is not a market with a fee attached. It is a market the platform can redesign.\n2. Regulating them as though they were shops misses the only thing that distinguishes them.\n3. Harms are hard to attribute for that reason: each is a parameter nobody can see.\n4. The redesign is invisible from inside. Participants experience it as a change in what their customers happen to want.",
       "options": [],
       "answer": null,
       "answerText": "1432",
@@ -55863,7 +55863,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A premium set at average cost attracts the costly and repels the cheap, and the average rises.\n   2. That spiral is not a failure of competition but one of its results.\n   3. Insurance fails in a particular way: the people who most need cover are the ones most willing to pay.\n   4. Mandates and risk pools try to break it by removing the choice that drives it.",
+      "prompt": "1. A premium set at average cost attracts the costly and repels the cheap, and the average rises.\n2. That spiral is not a failure of competition but one of its results.\n3. Insurance fails in a particular way: the people who most need cover are the ones most willing to pay.\n4. Mandates and risk pools try to break it by removing the choice that drives it.",
       "options": [],
       "answer": null,
       "answerText": "3124",
@@ -55881,7 +55881,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. What it cannot carry is the reason for the number. A movement reads the same whether it reflects scarcity or a rumour.\n   2. A price is information compressed into a number, and the compression is what makes it useful.\n   3. In ordinary times the silence is a feature. When the rumour is the thing that matters, it is the hazard.\n   4. Markets transmit the signal efficiently and say nothing about its source.",
+      "prompt": "1. What it cannot carry is the reason for the number. A movement reads the same whether it reflects scarcity or a rumour.\n2. A price is information compressed into a number, and the compression is what makes it useful.\n3. In ordinary times the silence is a feature. When the rumour is the thing that matters, it is the hazard.\n4. Markets transmit the signal efficiently and say nothing about its source.",
       "options": [],
       "answer": null,
       "answerText": "2143",
@@ -55899,7 +55899,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Disclosure of pay bands changes less than its advocates expect: it publishes the outcome and leaves the asking untouched.\n   2. A pay gap between two people doing the same job is read as a fact about employers. It is often a fact about who was willing to ask.\n   3. An offer made to one candidate and not the other is not a decision about the job. It is a decision about how much resistance the employer expects.\n   4. The gap records past negotiation as much as present prejudice.",
+      "prompt": "1. Disclosure of pay bands changes less than its advocates expect: it publishes the outcome and leaves the asking untouched.\n2. A pay gap between two people doing the same job is read as a fact about employers. It is often a fact about who was willing to ask.\n3. An offer made to one candidate and not the other is not a decision about the job. It is a decision about how much resistance the employer expects.\n4. The gap records past negotiation as much as present prejudice.",
       "options": [],
       "answer": null,
       "answerText": "2341",
@@ -55917,7 +55917,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Not because bankers are wiser. Because the costs of inflation arrive late and the benefits of the spending that causes it arrive at once.\n   2. It works only while the arrangement is credible, and credibility is political rather than legal.\n   3. Central-bank independence is defended on the ground that monetary policy is too important to leave to politicians.\n   4. Independence is a device for making a government bear a cost it would otherwise discount.",
+      "prompt": "1. Not because bankers are wiser. Because the costs of inflation arrive late and the benefits of the spending that causes it arrive at once.\n2. It works only while the arrangement is credible, and credibility is political rather than legal.\n3. Central-bank independence is defended on the ground that monetary policy is too important to leave to politicians.\n4. Independence is a device for making a government bear a cost it would otherwise discount.",
       "options": [],
       "answer": null,
       "answerText": "3142",
@@ -55935,7 +55935,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Politics follows the concentration, and the aggregate case loses.\n   2. That is not a defect in the argument. It is the argument, and the two claims get confused constantly.\n   3. The case for trade is a case about aggregate gains. It has never been a case about who receives them.\n   4. At the same time a tariff protecting an industry costs the consumers of its output more than it pays its workers, and the consumers are diffuse.",
+      "prompt": "1. Politics follows the concentration, and the aggregate case loses.\n2. That is not a defect in the argument. It is the argument, and the two claims get confused constantly.\n3. The case for trade is a case about aggregate gains. It has never been a case about who receives them.\n4. At the same time a tariff protecting an industry costs the consumers of its output more than it pays its workers, and the consumers are diffuse.",
       "options": [],
       "answer": null,
       "answerText": "3241",
@@ -55953,7 +55953,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The two properties that define the category are technological, and both can change.\n   2. The category describes the cost of exclusion at a particular moment.\n   3. A public good is hard to exclude people from and undiminished by one person's use, and neither property is about whether it is good for the public.\n   4. A lighthouse was the standard example of a public good. It is a poor one now, since a signal can be encrypted and a broadcast charged for.",
+      "prompt": "1. The two properties that define the category are technological, and both can change.\n2. The category describes the cost of exclusion at a particular moment.\n3. A public good is hard to exclude people from and undiminished by one person's use, and neither property is about whether it is good for the public.\n4. A lighthouse was the standard example of a public good. It is a poor one now, since a signal can be encrypted and a broadcast charged for.",
       "options": [],
       "answer": null,
       "answerText": "4132",
@@ -55971,7 +55971,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The confidence with which such debts are discussed is borrowed from a forecast nobody has made explicit.\n   2. The ratio that follows is a claim about growth wearing the costume of a measurement, and the argument attaches to the denominator.\n   3. Whether growth arrives is the one thing neither side knows.\n   4. A debt is a promise about the future, and its size means nothing without the income against which it will be repaid.",
+      "prompt": "1. The confidence with which such debts are discussed is borrowed from a forecast nobody has made explicit.\n2. The ratio that follows is a claim about growth wearing the costume of a measurement, and the argument attaches to the denominator.\n3. Whether growth arrives is the one thing neither side knows.\n4. A debt is a promise about the future, and its size means nothing without the income against which it will be repaid.",
       "options": [],
       "answer": null,
       "answerText": "4231",
@@ -55989,7 +55989,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A dictionary records what a word has been used to do, and the record is always behind the use.\n   2. That is not the editors' failure. They work from evidence and cannot work from anything else.\n   3. So the lag is structural, and complaining that dictionaries are behind the language is complaining about what a dictionary is.\n   4. An entry can be written only once the trail has had years to form.",
+      "prompt": "1. A dictionary records what a word has been used to do, and the record is always behind the use.\n2. That is not the editors' failure. They work from evidence and cannot work from anything else.\n3. So the lag is structural, and complaining that dictionaries are behind the language is complaining about what a dictionary is.\n4. An entry can be written only once the trail has had years to form.",
       "options": [],
       "answer": null,
       "answerText": "1243",
@@ -56007,7 +56007,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A translation is judged by fidelity, and fidelity is measured against a decision about which feature matters.\n   2. Calling one of them inaccurate settles the argument by assuming the answer to the question being argued.\n   3. Two translators can both be faithful and produce incompatible sentences.\n   4. The disagreement that follows is not about skill but about which loss is tolerable.",
+      "prompt": "1. A translation is judged by fidelity, and fidelity is measured against a decision about which feature matters.\n2. Calling one of them inaccurate settles the argument by assuming the answer to the question being argued.\n3. Two translators can both be faithful and produce incompatible sentences.\n4. The disagreement that follows is not about skill but about which loss is tolerable.",
       "options": [],
       "answer": null,
       "answerText": "1342",
@@ -56025,7 +56025,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Legal language is criticised for its length, and the length is usually doing work.\n   2. Simplifying it is possible, and the simplification hands the risk of that fifth case to whoever is advised by the shorter text.\n   3. Each addition to the clause answers a specific loss in court.\n   4. A clause listing four cases exists because a court once found a fifth.",
+      "prompt": "1. Legal language is criticised for its length, and the length is usually doing work.\n2. Simplifying it is possible, and the simplification hands the risk of that fifth case to whoever is advised by the shorter text.\n3. Each addition to the clause answers a specific loss in court.\n4. A clause listing four cases exists because a court once found a fifth.",
       "options": [],
       "answer": null,
       "answerText": "1432",
@@ -56043,7 +56043,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A term of art exists because the ordinary word drags in associations a specialist cannot afford.\n   2. The same document is therefore clear to a profession and opaque to everyone else, and neither group is wrong about it.\n   3. Jargon is condemned as obscurity. Its more common function is precision.\n   4. The complaint about jargon is usually a complaint about being outside the profession, which is a real grievance and not a linguistic one.",
+      "prompt": "1. A term of art exists because the ordinary word drags in associations a specialist cannot afford.\n2. The same document is therefore clear to a profession and opaque to everyone else, and neither group is wrong about it.\n3. Jargon is condemned as obscurity. Its more common function is precision.\n4. The complaint about jargon is usually a complaint about being outside the profession, which is a real grievance and not a linguistic one.",
       "options": [],
       "answer": null,
       "answerText": "3124",
@@ -56061,7 +56061,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Calling a market efficient points attention at throughput and away from distribution, and the pointing is not neutral.\n   2. A metaphor is not decoration added to an argument. It is a decision about which features of a case are worth noticing.\n   3. Arguments that disagree about a metaphor are not really disagreeing about the evidence.\n   4. The argument about the case has been made before the reasoning starts.",
+      "prompt": "1. Calling a market efficient points attention at throughput and away from distribution, and the pointing is not neutral.\n2. A metaphor is not decoration added to an argument. It is a decision about which features of a case are worth noticing.\n3. Arguments that disagree about a metaphor are not really disagreeing about the evidence.\n4. The argument about the case has been made before the reasoning starts.",
       "options": [],
       "answer": null,
       "answerText": "2143",
@@ -56079,7 +56079,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The function is not deception but the management of what an audience is expected to feel.\n   2. A euphemism is analysed as a word that hides. Its more interesting use is a word that permits.\n   3. Euphemisms survive exposure for that reason: a reader who knows exactly what the phrase means can still use it.\n   4. 'Collateral damage' does not conceal deaths. It supplies a category in which the deaths can be reported without requiring a response.",
+      "prompt": "1. The function is not deception but the management of what an audience is expected to feel.\n2. A euphemism is analysed as a word that hides. Its more interesting use is a word that permits.\n3. Euphemisms survive exposure for that reason: a reader who knows exactly what the phrase means can still use it.\n4. 'Collateral damage' does not conceal deaths. It supplies a category in which the deaths can be reported without requiring a response.",
       "options": [],
       "answer": null,
       "answerText": "2413",
@@ -56097,7 +56097,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A verb matching its subject tells the reader, without a separate word, which noun is the actor.\n   2. So the cost is paid in comprehension rather than in correctness, and that is why the mistake survives proofreading.\n   3. Grammatical agreement carries a large amount of information at no cost to the reader.\n   4. What a reader notices is that the sentence has become harder to hold.",
+      "prompt": "1. A verb matching its subject tells the reader, without a separate word, which noun is the actor.\n2. So the cost is paid in comprehension rather than in correctness, and that is why the mistake survives proofreading.\n3. Grammatical agreement carries a large amount of information at no cost to the reader.\n4. What a reader notices is that the sentence has become harder to hold.",
       "options": [],
       "answer": null,
       "answerText": "3142",
@@ -56115,7 +56115,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The same speech is a dialect in one country and a language in the next.\n   2. The distinction is about standing, not structure. Arguments treating it as structural are arguments about standing in disguise.\n   3. A dialect is a language without an army, and the definition is sociological rather than linguistic.\n   4. The features are no more systematic either way, and institutions draw the boundary.",
+      "prompt": "1. The same speech is a dialect in one country and a language in the next.\n2. The distinction is about standing, not structure. Arguments treating it as structural are arguments about standing in disguise.\n3. A dialect is a language without an army, and the definition is sociological rather than linguistic.\n4. The features are no more systematic either way, and institutions draw the boundary.",
       "options": [],
       "answer": null,
       "answerText": "3412",
@@ -56133,7 +56133,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A word in no entry has not been judged incorrect. It has been judged not worth the space.\n   2. The inference from 'not in the dictionary' to 'not a word' is a claim about editorial judgement wearing the clothes of a claim about English.\n   3. Absence from the record is not evidence of absence from the language.\n   4. Dictionary entries are chosen, and the choosing is the part of the work never shown.",
+      "prompt": "1. A word in no entry has not been judged incorrect. It has been judged not worth the space.\n2. The inference from 'not in the dictionary' to 'not a word' is a claim about editorial judgement wearing the clothes of a claim about English.\n3. Absence from the record is not evidence of absence from the language.\n4. Dictionary entries are chosen, and the choosing is the part of the work never shown.",
       "options": [],
       "answer": null,
       "answerText": "4132",
@@ -56151,7 +56151,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. It has moved the argument onto ground that it chose in advance.\n   2. Judging such speech by whether it persuaded misses the technique.\n   3. The two are not the same, and the gap is where most political speech works.\n   4. Rhetoric is taught as the art of persuasion and practised as the art of being difficult.",
+      "prompt": "1. It has moved the argument onto ground that it chose in advance.\n2. Judging such speech by whether it persuaded misses the technique.\n3. The two are not the same, and the gap is where most political speech works.\n4. Rhetoric is taught as the art of persuasion and practised as the art of being difficult.",
       "options": [],
       "answer": null,
       "answerText": "4312",
@@ -56169,7 +56169,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Automation is discussed as a question about jobs, and jobs are the least interesting part of it.\n   2. A task that is automated is first decomposed, and the decomposition decides which parts of the work were ever the work.\n   3. What a machine is allowed to decide matters more than how many people it replaces.\n   4. The technology is identical in the two cases and the outcome is not.",
+      "prompt": "1. Automation is discussed as a question about jobs, and jobs are the least interesting part of it.\n2. A task that is automated is first decomposed, and the decomposition decides which parts of the work were ever the work.\n3. What a machine is allowed to decide matters more than how many people it replaces.\n4. The technology is identical in the two cases and the outcome is not.",
       "options": [],
       "answer": null,
       "answerText": "1243",
@@ -56187,7 +56187,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. An algorithmic decision is defended for its consistency, and consistency is exactly what it delivers.\n   2. Audits look for bias in the model, find it, and remove the consistency that was the point.\n   3. Applied to everyone in the same way, it applies a historical pattern to everyone in the same way.\n   4. The defence and the objection describe a single property.",
+      "prompt": "1. An algorithmic decision is defended for its consistency, and consistency is exactly what it delivers.\n2. Audits look for bias in the model, find it, and remove the consistency that was the point.\n3. Applied to everyone in the same way, it applies a historical pattern to everyone in the same way.\n4. The defence and the objection describe a single property.",
       "options": [],
       "answer": null,
       "answerText": "1342",
@@ -56205,7 +56205,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Privacy is described as a right to keep information secret, and almost nothing that matters is secret.\n   2. Framing privacy as secrecy makes the ordinary case invisible, because nothing was secret in it.\n   3. The context is the whole of what was actually being protected.\n   4. What matters is control over the context in which information is interpreted.",
+      "prompt": "1. Privacy is described as a right to keep information secret, and almost nothing that matters is secret.\n2. Framing privacy as secrecy makes the ordinary case invisible, because nothing was secret in it.\n3. The context is the whole of what was actually being protected.\n4. What matters is control over the context in which information is interpreted.",
       "options": [],
       "answer": null,
       "answerText": "1432",
@@ -56223,7 +56223,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Interruption can be priced and attention cannot, and the price shapes what gets built.\n   2. So the design question is never whether to interrupt but how often, and the answer is whatever a user will tolerate before leaving.\n   3. A social platform does not sell attention. It sells the capacity to interrupt.\n   4. The product is an equilibrium between revenue and abandonment, and it is nobody's intention.",
+      "prompt": "1. Interruption can be priced and attention cannot, and the price shapes what gets built.\n2. So the design question is never whether to interrupt but how often, and the answer is whatever a user will tolerate before leaving.\n3. A social platform does not sell attention. It sells the capacity to interrupt.\n4. The product is an equilibrium between revenue and abandonment, and it is nobody's intention.",
       "options": [],
       "answer": null,
       "answerText": "3124",
@@ -56241,7 +56241,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Two users typing the same words can receive results answering different questions.\n   2. A search engine answers a question by deciding which question was asked, and that decision is the product it sells.\n   3. Neither side can inspect the inference. That is the intractability.\n   4. The disagreement is about which question the machine inferred.",
+      "prompt": "1. Two users typing the same words can receive results answering different questions.\n2. A search engine answers a question by deciding which question was asked, and that decision is the product it sells.\n3. Neither side can inspect the inference. That is the intractability.\n4. The disagreement is about which question the machine inferred.",
       "options": [],
       "answer": null,
       "answerText": "2143",
@@ -56259,7 +56259,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The two cannot be separated, which is the whole of the difficulty.\n   2. Encryption is described as a way of keeping secrets. Its more important function is making promises possible.\n   3. The argument against strong encryption is an argument against a class of promises, made by people who depend on that class.\n   4. A message that cannot be read in transit is one two parties can rely on without trusting everyone between them.",
+      "prompt": "1. The two cannot be separated, which is the whole of the difficulty.\n2. Encryption is described as a way of keeping secrets. Its more important function is making promises possible.\n3. The argument against strong encryption is an argument against a class of promises, made by people who depend on that class.\n4. A message that cannot be read in transit is one two parties can rely on without trusting everyone between them.",
       "options": [],
       "answer": null,
       "answerText": "2413",
@@ -56277,7 +56277,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A prediction can be wrong. A choice cannot, since nobody asks whether the withheld options were better.\n   2. Evaluating such a system on what it predicted misses the half of its behaviour no prediction covers.\n   3. A recommendation system is described as predicting what a person will want. It chooses what a person will be shown.\n   4. Neither of those properties shows up anywhere in the engagement figures.",
+      "prompt": "1. A prediction can be wrong. A choice cannot, since nobody asks whether the withheld options were better.\n2. Evaluating such a system on what it predicted misses the half of its behaviour no prediction covers.\n3. A recommendation system is described as predicting what a person will want. It chooses what a person will be shown.\n4. Neither of those properties shows up anywhere in the engagement figures.",
       "options": [],
       "answer": null,
       "answerText": "3142",
@@ -56295,7 +56295,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. That is why the right to repair is argued about parts rather than instructions: a manual is useless without the component it describes.\n   2. The paperwork was never the obstacle, which is what the argument keeps discovering.\n   3. A repair manual and a warranty are both written for a machine expected to fail, and only one of them is read by the person who owns it.\n   4. The manual assumes a user who can act. The warranty assumes a user who can only claim, and the two assumptions produce different documents.",
+      "prompt": "1. That is why the right to repair is argued about parts rather than instructions: a manual is useless without the component it describes.\n2. The paperwork was never the obstacle, which is what the argument keeps discovering.\n3. A repair manual and a warranty are both written for a machine expected to fail, and only one of them is read by the person who owns it.\n4. The manual assumes a user who can act. The warranty assumes a user who can only claim, and the two assumptions produce different documents.",
       "options": [],
       "answer": null,
       "answerText": "3412",
@@ -56313,7 +56313,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Despite the severity of the eventual failure, a budget that prevents an event produces no evidence it did anything.\n   2. The failures are attributed to whichever administration is in office when the arithmetic arrives.\n   3. Maintenance loses that competition every time it is held.\n   4. Infrastructure is invisible while it works, and the invisibility is why it is underfunded.",
+      "prompt": "1. Despite the severity of the eventual failure, a budget that prevents an event produces no evidence it did anything.\n2. The failures are attributed to whichever administration is in office when the arithmetic arrives.\n3. Maintenance loses that competition every time it is held.\n4. Infrastructure is invisible while it works, and the invisibility is why it is underfunded.",
       "options": [],
       "answer": null,
       "answerText": "4132",
@@ -56331,7 +56331,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Which is why a technically inferior standard outlives a better one: what is being protected is the investment everyone has already made.\n   2. Standards improve slowly for the same reason they work at all.\n   3. The cost of change falls on whoever is willing to move first.\n   4. A standard is a decision that has been frozen, and its authority comes from the freezing rather than the decision.",
+      "prompt": "1. Which is why a technically inferior standard outlives a better one: what is being protected is the investment everyone has already made.\n2. Standards improve slowly for the same reason they work at all.\n3. The cost of change falls on whoever is willing to move first.\n4. A standard is a decision that has been frozen, and its authority comes from the freezing rather than the decision.",
       "options": [],
       "answer": null,
       "answerText": "4312",
@@ -56349,7 +56349,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. An archive is imagined as a store of the past. It is a record of what somebody thought worth keeping.\n   2. The selection favours the prominent, the legally required and the scandalous, and neglects the ordinary page nobody thought to save.\n   3. So the silence in an archive is data, and reading it as absence is the commonest error in the discipline.\n   4. Clearance and cataloguing follow the same rule, and the ordinary page is what goes.",
+      "prompt": "1. An archive is imagined as a store of the past. It is a record of what somebody thought worth keeping.\n2. The selection favours the prominent, the legally required and the scandalous, and neglects the ordinary page nobody thought to save.\n3. So the silence in an archive is data, and reading it as absence is the commonest error in the discipline.\n4. Clearance and cataloguing follow the same rule, and the ordinary page is what goes.",
       "options": [],
       "answer": null,
       "answerText": "1243",
@@ -56367,7 +56367,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A constitution constrains a future its authors cannot see, in language they cannot control.\n   2. The document that lasts is not the precise one but the one elastic enough to be argued about.\n   3. Precision is a virtue in a contract and a liability in a constitution, for one reason: it fixes the meaning at the moment of drafting.\n   4. An elastic phrase survives because it can be reinterpreted, and constrains less for that reason.",
+      "prompt": "1. A constitution constrains a future its authors cannot see, in language they cannot control.\n2. The document that lasts is not the precise one but the one elastic enough to be argued about.\n3. Precision is a virtue in a contract and a liability in a constitution, for one reason: it fixes the meaning at the moment of drafting.\n4. An elastic phrase survives because it can be reinterpreted, and constrains less for that reason.",
       "options": [],
       "answer": null,
       "answerText": "1342",
@@ -56385,7 +56385,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A bureaucracy is criticised for its rules, and the rules exist to make decisions reviewable.\n   2. Reform that removes the rule removes the remedy as well, and simplification ends in discretion.\n   3. The rigidity is the protection, and no better manager separates the two.\n   4. A decision that follows no rule cannot be appealed, because there is nothing to appeal against.",
+      "prompt": "1. A bureaucracy is criticised for its rules, and the rules exist to make decisions reviewable.\n2. Reform that removes the rule removes the remedy as well, and simplification ends in discretion.\n3. The rigidity is the protection, and no better manager separates the two.\n4. A decision that follows no rule cannot be appealed, because there is nothing to appeal against.",
       "options": [],
       "answer": null,
       "answerText": "1432",
@@ -56403,7 +56403,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. What a town commemorates tells you who had the power to choose, and when.\n   2. That is why removing a statue is felt as a loss by people who never much admired its subject.\n   3. A monument reads as a statement about the past, and better as a statement about the politics of its moment.\n   4. What is being defended is the settlement the figure was placed to mark, not the figure.",
+      "prompt": "1. What a town commemorates tells you who had the power to choose, and when.\n2. That is why removing a statue is felt as a loss by people who never much admired its subject.\n3. A monument reads as a statement about the past, and better as a statement about the politics of its moment.\n4. What is being defended is the settlement the figure was placed to mark, not the figure.",
       "options": [],
       "answer": null,
       "answerText": "3124",
@@ -56421,7 +56421,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Contests fill the archive and consensus leaves no trace in it.\n   2. Historical explanation is sought in causes, and the causes on offer are the ones that were visible at the time.\n   3. A decision that was argued over leaves a record of the argument. A decision that seemed obvious leaves nothing.\n   4. That is an artefact of what gets written down, not a finding about how the past was conducted.",
+      "prompt": "1. Contests fill the archive and consensus leaves no trace in it.\n2. Historical explanation is sought in causes, and the causes on offer are the ones that were visible at the time.\n3. A decision that was argued over leaves a record of the argument. A decision that seemed obvious leaves nothing.\n4. That is an artefact of what gets written down, not a finding about how the past was conducted.",
       "options": [],
       "answer": null,
       "answerText": "2314",
@@ -56439,7 +56439,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The questions were the administration's, and they were never neutral.\n   2. Colonial records are unusually complete, and the completeness belongs to the administration.\n   3. Recovering the colonised means reading against the grain of a document never designed to record them.\n   4. A government that taxes and registers produces documents in proportion to what it wanted to count.",
+      "prompt": "1. The questions were the administration's, and they were never neutral.\n2. Colonial records are unusually complete, and the completeness belongs to the administration.\n3. Recovering the colonised means reading against the grain of a document never designed to record them.\n4. A government that taxes and registers produces documents in proportion to what it wanted to count.",
       "options": [],
       "answer": null,
       "answerText": "2413",
@@ -56457,7 +56457,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The quiet failures stand, because no incident ever pointed at them.\n   2. A system that breaks in a visible place is repaired in that place, and nobody audits the rest.\n   3. Reform is proposed as a correction to a failure, and the failure has already chosen the reform.\n   4. The institution that results is a record of its past incidents rather than a design.",
+      "prompt": "1. The quiet failures stand, because no incident ever pointed at them.\n2. A system that breaks in a visible place is repaired in that place, and nobody audits the rest.\n3. Reform is proposed as a correction to a failure, and the failure has already chosen the reform.\n4. The institution that results is a record of its past incidents rather than a design.",
       "options": [],
       "answer": null,
       "answerText": "3214",
@@ -56475,7 +56475,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A ministry without specialists depends on whoever briefs the minister.\n   2. The question is whose expertise is contestable and by whom, not whether expertise should exist.\n   3. Expertise in government is attacked as unaccountable power, and the attack is answered by pointing at the alternatives.\n   4. The answer is weak. The choice is not between experts and the people but between different distributions of expertise.",
+      "prompt": "1. A ministry without specialists depends on whoever briefs the minister.\n2. The question is whose expertise is contestable and by whom, not whether expertise should exist.\n3. Expertise in government is attacked as unaccountable power, and the attack is answered by pointing at the alternatives.\n4. The answer is weak. The choice is not between experts and the people but between different distributions of expertise.",
       "options": [],
       "answer": null,
       "answerText": "3412",
@@ -56493,7 +56493,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The questionnaire produced the undercount, and it was not an error.\n   2. A group that does not appear as a category does not appear in the count.\n   3. Populations counted differently in different decades cannot be compared across them, which limits the history the numbers can support.\n   4. A census is a political instrument that produces a fact, and the fact is as stable as the categories it uses.",
+      "prompt": "1. The questionnaire produced the undercount, and it was not an error.\n2. A group that does not appear as a category does not appear in the count.\n3. Populations counted differently in different decades cannot be compared across them, which limits the history the numbers can support.\n4. A census is a political instrument that produces a fact, and the fact is as stable as the categories it uses.",
       "options": [],
       "answer": null,
       "answerText": "4213",
@@ -56511,7 +56511,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Its authority depends on the custom continuing afterwards.\n   2. Where custom moves first the law lags, and where the law moves first the change is often empty.\n   3. A rule nobody would enforce is not a rule, and a practice everyone follows needs no statute.\n   4. Law and custom are described as two sources of obligation, and custom does the work while law ratifies it.",
+      "prompt": "1. Its authority depends on the custom continuing afterwards.\n2. Where custom moves first the law lags, and where the law moves first the change is often empty.\n3. A rule nobody would enforce is not a rule, and a practice everyone follows needs no statute.\n4. Law and custom are described as two sources of obligation, and custom does the work while law ratifies it.",
       "options": [],
       "answer": null,
       "answerText": "4312",
@@ -56529,7 +56529,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A city is a place where people live close together, and its characteristic product is the price of that closeness.\n   2. The landlord collects the improvement and the tenants move out.\n   3. Call it rent. It is not a tax on housing, it is a tax on access, and it rises with everything that makes the access worth having.\n   4. The infrastructure and the displacement are the same event, which is what the objection to new transit keeps discovering.",
+      "prompt": "1. A city is a place where people live close together, and its characteristic product is the price of that closeness.\n2. The landlord collects the improvement and the tenants move out.\n3. Call it rent. It is not a tax on housing, it is a tax on access, and it rises with everything that makes the access worth having.\n4. The infrastructure and the displacement are the same event, which is what the objection to new transit keeps discovering.",
       "options": [],
       "answer": null,
       "answerText": "1324",
@@ -56547,7 +56547,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Zoning is written as a rule about buildings. It operates as a rule about people.\n   2. Nobody excluded is named in the ordinance, and that is what makes the exclusion durable.\n   3. Reform that argues about architecture has lost the argument it thought it was having.\n   4. A height limit does not merely cap a roof. It caps the number of households who can live within walking distance of a station.",
+      "prompt": "1. Zoning is written as a rule about buildings. It operates as a rule about people.\n2. Nobody excluded is named in the ordinance, and that is what makes the exclusion durable.\n3. Reform that argues about architecture has lost the argument it thought it was having.\n4. A height limit does not merely cap a roof. It caps the number of households who can live within walking distance of a station.",
       "options": [],
       "answer": null,
       "answerText": "1423",
@@ -56565,7 +56565,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The household moving further out is not confused about the arithmetic. It is buying space with time, at a rate it chose.\n   2. A commute is modelled as a cost to be minimised. It is also a price people pay for something they want.\n   3. Schemes that shorten journeys can lengthen them, as the saving gets spent on distance rather than on leisure.\n   4. Travel time behaves like a budget, and budgets get spent.",
+      "prompt": "1. The household moving further out is not confused about the arithmetic. It is buying space with time, at a rate it chose.\n2. A commute is modelled as a cost to be minimised. It is also a price people pay for something they want.\n3. Schemes that shorten journeys can lengthen them, as the saving gets spent on distance rather than on leisure.\n4. Travel time behaves like a budget, and budgets get spent.",
       "options": [],
       "answer": null,
       "answerText": "2134",
@@ -56583,7 +56583,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A square nobody is paid to clean is not equally available. It is available to whoever can tolerate it.\n   2. The equality is formal, and the maintenance budget is what makes it real.\n   3. Arguments about benches and toilets are arguments about who the city is for.\n   4. Public space is defended as a good everyone owns. Ownership without maintenance is a description of neglect.",
+      "prompt": "1. A square nobody is paid to clean is not equally available. It is available to whoever can tolerate it.\n2. The equality is formal, and the maintenance budget is what makes it real.\n3. Arguments about benches and toilets are arguments about who the city is for.\n4. Public space is defended as a good everyone owns. Ownership without maintenance is a description of neglect.",
       "options": [],
       "answer": null,
       "answerText": "4123",
@@ -56601,7 +56601,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A district can lose its poorer residents without gaining a building.\n   2. A neighbourhood is said to change when new people arrive, and the arrivals are rarely the cause.\n   3. What changes is the price of being there, and a price moves people out as surely as a demolition does.\n   4. The mechanism is money rather than people, so arguments blaming the newcomers are arguments about the wrong noun.",
+      "prompt": "1. A district can lose its poorer residents without gaining a building.\n2. A neighbourhood is said to change when new people arrive, and the arrivals are rarely the cause.\n3. What changes is the price of being there, and a price moves people out as surely as a demolition does.\n4. The mechanism is money rather than people, so arguments blaming the newcomers are arguments about the wrong noun.",
       "options": [],
       "answer": null,
       "answerText": "2314",
@@ -56619,7 +56619,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A signpost lowers speeds less than a narrower lane does, which is why engineers reach for paint before they reach for law.\n   2. A road is designed for a speed, and the design enforces the speed on everyone who uses it.\n   3. Blame is the least useful variable in a collision. Geometry is the most useful.\n   4. Drivers do not choose to go fast on a wide straight road. They read the road and comply with it.",
+      "prompt": "1. A signpost lowers speeds less than a narrower lane does, which is why engineers reach for paint before they reach for law.\n2. A road is designed for a speed, and the design enforces the speed on everyone who uses it.\n3. Blame is the least useful variable in a collision. Geometry is the most useful.\n4. Drivers do not choose to go fast on a wide straight road. They read the road and comply with it.",
       "options": [],
       "answer": null,
       "answerText": "2413",
@@ -56637,7 +56637,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A debate that repeats for decades is usually describing a real effect on each side and calling it the whole effect.\n   2. One object cannot be both without a conflict, and policy that pleases the first group raises the price the second group pays.\n   3. Housing is an asset to everyone who owns one and a cost to everyone who does not.\n   4. What is actually at stake is which group a government is willing to disappoint.",
+      "prompt": "1. A debate that repeats for decades is usually describing a real effect on each side and calling it the whole effect.\n2. One object cannot be both without a conflict, and policy that pleases the first group raises the price the second group pays.\n3. Housing is an asset to everyone who owns one and a cost to everyone who does not.\n4. What is actually at stake is which group a government is willing to disappoint.",
       "options": [],
       "answer": null,
       "answerText": "3214",
@@ -56655,7 +56655,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Clearance destroys more than it replaces: the buildings are the visible part of a system whose valuable part is not.\n   2. Rehousing reproduces the buildings and loses the arrangements inside them.\n   3. A slum is defined by what it lacks. It is better defined by what it has organised without help.\n   4. Water, security and credit there are supplied by arrangements no municipality wrote and no survey records.",
+      "prompt": "1. Clearance destroys more than it replaces: the buildings are the visible part of a system whose valuable part is not.\n2. Rehousing reproduces the buildings and loses the arrangements inside them.\n3. A slum is defined by what it lacks. It is better defined by what it has organised without help.\n4. Water, security and credit there are supplied by arrangements no municipality wrote and no survey records.",
       "options": [],
       "answer": null,
       "answerText": "3412",
@@ -56673,7 +56673,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Several maps of the same city are needed, and none of them is wrong.\n   2. A street map showing every tree and doorway would be accurate and worthless, since the reader could not find the street.\n   3. The argument about which map is correct is an argument about which journey is being made.\n   4. A map is a decision about what to leave out, and the leaving out is what makes it usable.",
+      "prompt": "1. Several maps of the same city are needed, and none of them is wrong.\n2. A street map showing every tree and doorway would be accurate and worthless, since the reader could not find the street.\n3. The argument about which map is correct is an argument about which journey is being made.\n4. A map is a decision about what to leave out, and the leaving out is what makes it usable.",
       "options": [],
       "answer": null,
       "answerText": "4213",
@@ -56691,7 +56691,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. What remains is small, discretionary and politically loud, and the argument in a council chamber is conducted as though it were the whole.\n   2. The budget that matters was written years earlier, by people who have left office.\n   3. Pensions, debt service and contracts consume the revenue before any priority is chosen.\n   4. A city budget reads as a statement of priorities. It is closer to a statement of obligations already entered into.",
+      "prompt": "1. What remains is small, discretionary and politically loud, and the argument in a council chamber is conducted as though it were the whole.\n2. The budget that matters was written years earlier, by people who have left office.\n3. Pensions, debt service and contracts consume the revenue before any priority is chosen.\n4. A city budget reads as a statement of priorities. It is closer to a statement of obligations already entered into.",
       "options": [],
       "answer": null,
       "answerText": "4312",
@@ -56709,7 +56709,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A screening test is offered to people who feel well, and that changes what a positive result means.\n   2. The clinic was already selecting for the people likely to have it.\n   3. Where the condition is rare, most positives are false however good the test is.\n   4. Prevalence decides the value of the test, and prevalence is not a property of the test.",
+      "prompt": "1. A screening test is offered to people who feel well, and that changes what a positive result means.\n2. The clinic was already selecting for the people likely to have it.\n3. Where the condition is rare, most positives are false however good the test is.\n4. Prevalence decides the value of the test, and prevalence is not a property of the test.",
       "options": [],
       "answer": null,
       "answerText": "1324",
@@ -56727,7 +56727,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A placebo effect is described as the power of belief. It is closer to the power of the ritual around the belief.\n   2. A trial comparing a drug with nothing measures that ritual as well as the drug.\n   3. The control arm is not an absence of treatment. It is a different treatment, given without the ingredient under test.\n   4. The injection, the white coat and the careful questioning do work the pill does not, and the work is real.",
+      "prompt": "1. A placebo effect is described as the power of belief. It is closer to the power of the ritual around the belief.\n2. A trial comparing a drug with nothing measures that ritual as well as the drug.\n3. The control arm is not an absence of treatment. It is a different treatment, given without the ingredient under test.\n4. The injection, the white coat and the careful questioning do work the pill does not, and the work is real.",
       "options": [],
       "answer": null,
       "answerText": "1423",
@@ -56745,7 +56745,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Each prescription is rational and the aggregate is ruinous, which is the structure of every commons.\n   2. An antibiotic is a shared resource: every course changes the bacteria available to the next patient, which makes it a commons.\n   3. Stewardship gets urged on doctors who have no reason to restrain themselves.\n   4. The appeal is made to the wrong party and works anyway, since doctors are patients.",
+      "prompt": "1. Each prescription is rational and the aggregate is ruinous, which is the structure of every commons.\n2. An antibiotic is a shared resource: every course changes the bacteria available to the next patient, which makes it a commons.\n3. Stewardship gets urged on doctors who have no reason to restrain themselves.\n4. The appeal is made to the wrong party and works anyway, since doctors are patients.",
       "options": [],
       "answer": null,
       "answerText": "2134",
@@ -56763,7 +56763,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A name groups a patient with others who share features, and the grouping predicts some things and not others.\n   2. Two people with the same diagnosis can need different treatments, and the name feels like a promise it cannot keep.\n   3. The clinician treats the patient. The file treats the category.\n   4. A diagnosis arrives as an explanation. It is a classification.",
+      "prompt": "1. A name groups a patient with others who share features, and the grouping predicts some things and not others.\n2. Two people with the same diagnosis can need different treatments, and the name feels like a promise it cannot keep.\n3. The clinician treats the patient. The file treats the category.\n4. A diagnosis arrives as an explanation. It is a classification.",
       "options": [],
       "answer": null,
       "answerText": "4123",
@@ -56781,7 +56781,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A drug can succeed on the measure and fail in the clinic, and neither of those results is wrong.\n   2. A trial answers one question well, and the question is chosen before the data exist.\n   3. That choice is a judgement about which outcome matters, made by people who are not the patients.\n   4. The trial never tested whether the drug helped. It tested whether it moved the number, and the number was chosen to move.",
+      "prompt": "1. A drug can succeed on the measure and fail in the clinic, and neither of those results is wrong.\n2. A trial answers one question well, and the question is chosen before the data exist.\n3. That choice is a judgement about which outcome matters, made by people who are not the patients.\n4. The trial never tested whether the drug helped. It tested whether it moved the number, and the number was chosen to move.",
       "options": [],
       "answer": null,
       "answerText": "2314",
@@ -56799,7 +56799,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The ranking provoked the selection that it then adjusts for.\n   2. A surgeon's caseload is read as evidence of skill. It is also a product of referral.\n   3. Outcome tables rank hospitals by the patients they receive as much as by the care they give.\n   4. Colleagues who send the difficult cases to one theatre are creating the statistic that then gets cited as proof.",
+      "prompt": "1. The ranking provoked the selection that it then adjusts for.\n2. A surgeon's caseload is read as evidence of skill. It is also a product of referral.\n3. Outcome tables rank hospitals by the patients they receive as much as by the care they give.\n4. Colleagues who send the difficult cases to one theatre are creating the statistic that then gets cited as proof.",
       "options": [],
       "answer": null,
       "answerText": "2431",
@@ -56817,7 +56817,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The quiet is then read as safety, and the leaflet ends up reporting what the surveillance apparatus was able to see rather than what happened.\n   2. A symptom a patient cannot name is unlikely to reach a form, and the record stays quieter than the experience.\n   3. A side effect gets counted only if someone notices it, and noticing is unevenly distributed.\n   4. Absence from the leaflet is evidence about the noticing, not about the drug.",
+      "prompt": "1. The quiet is then read as safety, and the leaflet ends up reporting what the surveillance apparatus was able to see rather than what happened.\n2. A symptom a patient cannot name is unlikely to reach a form, and the record stays quieter than the experience.\n3. A side effect gets counted only if someone notices it, and noticing is unevenly distributed.\n4. Absence from the leaflet is evidence about the noticing, not about the drug.",
       "options": [],
       "answer": null,
       "answerText": "3214",
@@ -56835,7 +56835,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The hierarchy of designs ranks reliability. It says nothing about relevance.\n   2. A guideline can be well evidenced and still guide badly, because the evidence was assembled around what could be measured.\n   3. Medical evidence is also graded by study design, and the grading assumes that a better design answers a more useful question.\n   4. A large trial of the wrong outcome answers that outcome precisely and the patient's question not at all.",
+      "prompt": "1. The hierarchy of designs ranks reliability. It says nothing about relevance.\n2. A guideline can be well evidenced and still guide badly, because the evidence was assembled around what could be measured.\n3. Medical evidence is also graded by study design, and the grading assumes that a better design answers a more useful question.\n4. A large trial of the wrong outcome answers that outcome precisely and the patient's question not at all.",
       "options": [],
       "answer": null,
       "answerText": "3421",
@@ -56853,7 +56853,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Conditions no test detects get dismissed for years, then recognised in a rush when one is invented.\n   2. The person is the only instrument present throughout, and it is discounted as subjective.\n   3. The recognition follows the instrument, which tells you what the dismissal was really about.\n   4. A patient's account of their own body is treated as a symptom report rather than as evidence, which is a strange arrangement for a profession.",
+      "prompt": "1. Conditions no test detects get dismissed for years, then recognised in a rush when one is invented.\n2. The person is the only instrument present throughout, and it is discounted as subjective.\n3. The recognition follows the instrument, which tells you what the dismissal was really about.\n4. A patient's account of their own body is treated as a symptom report rather than as evidence, which is a strange arrangement for a profession.",
       "options": [],
       "answer": null,
       "answerText": "4213",
@@ -56871,7 +56871,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Every measure improves by narrowing what it counts, and the narrowing goes unreported.\n   2. The queue is now measured among the patients who were never admitted, and their wait is the one that disappears from the return.\n   3. It is not a change in the care that follows admission, and nobody has behaved dishonestly.\n   4. A hospital judged on waiting times can shorten them by admitting patients sooner, and the admission is a real change in the number.",
+      "prompt": "1. Every measure improves by narrowing what it counts, and the narrowing goes unreported.\n2. The queue is now measured among the patients who were never admitted, and their wait is the one that disappears from the return.\n3. It is not a change in the care that follows admission, and nobody has behaved dishonestly.\n4. A hospital judged on waiting times can shorten them by admitting patients sooner, and the admission is a real change in the number.",
       "options": [],
       "answer": null,
       "answerText": "4321",
@@ -56889,7 +56889,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A confession is treated as the strongest evidence available. It is the weakest kind, and the only manufactured one.\n   2. Safeguards around interrogation matter more than safeguards around testimony do.\n   3. A witness who lies can be cross-examined against the record. A person persuaded of their own guilt has no record to offer.\n   4. The evidence needing least corroboration is the evidence needing it most.",
+      "prompt": "1. A confession is treated as the strongest evidence available. It is the weakest kind, and the only manufactured one.\n2. Safeguards around interrogation matter more than safeguards around testimony do.\n3. A witness who lies can be cross-examined against the record. A person persuaded of their own guilt has no record to offer.\n4. The evidence needing least corroboration is the evidence needing it most.",
       "options": [],
       "answer": null,
       "answerText": "1324",
@@ -56907,7 +56907,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Deterrence is modelled as a calculation about punishment, and the calculation is done by people who are not calculating.\n   2. Certainty is visible at the moment of deciding and severity is not.\n   3. The policy that follows concerns policing rather than sentencing, which is not where the political argument is.\n   4. Most offences reaching a court are committed in a state where consequences are not being weighed at all.",
+      "prompt": "1. Deterrence is modelled as a calculation about punishment, and the calculation is done by people who are not calculating.\n2. Certainty is visible at the moment of deciding and severity is not.\n3. The policy that follows concerns policing rather than sentencing, which is not where the political argument is.\n4. Most offences reaching a court are committed in a state where consequences are not being weighed at all.",
       "options": [],
       "answer": null,
       "answerText": "1423",
@@ -56925,7 +56925,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The borrowing works while one person is responsible. It fails as soon as responsibility is distributed, which is the normal condition of a large firm.\n   2. A company cannot intend anything, and the law borrows the intention of an officer to supply one.\n   3. Serious failures get prosecuted against the organisation as a whole, and that route is rarely used.\n   4. Criminal responsibility was designed for a single mind. The modern firm has none.",
+      "prompt": "1. The borrowing works while one person is responsible. It fails as soon as responsibility is distributed, which is the normal condition of a large firm.\n2. A company cannot intend anything, and the law borrows the intention of an officer to supply one.\n3. Serious failures get prosecuted against the organisation as a whole, and that route is rarely used.\n4. Criminal responsibility was designed for a single mind. The modern firm has none.",
       "options": [],
       "answer": null,
       "answerText": "2134",
@@ -56943,7 +56943,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Twelve people who do not know the precedent can acquit where it points to conviction, and the acquittal cannot be appealed.\n   2. Neither jury is being perverse, and the law has no answer to that.\n   3. Despite the unpredictability, the check is the point, and reformers who want both are asking for two things that cancel.\n   4. A jury is defended as a check on the state. It is also a check on the law's claim to be predictable.",
+      "prompt": "1. Twelve people who do not know the precedent can acquit where it points to conviction, and the acquittal cannot be appealed.\n2. Neither jury is being perverse, and the law has no answer to that.\n3. Despite the unpredictability, the check is the point, and reformers who want both are asking for two things that cancel.\n4. A jury is defended as a check on the state. It is also a check on the law's claim to be predictable.",
       "options": [],
       "answer": null,
       "answerText": "4123",
@@ -56961,7 +56961,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Rules that leave no discretion do not produce consistency at the edges.\n   2. A statute is general and the case before the court is particular, and discretion closes the gap.\n   3. Discretion is not an exception to the rule. It is how the rule reaches the facts.\n   4. Demanding a rule without discretion is demanding a law that has stopped working.",
+      "prompt": "1. Rules that leave no discretion do not produce consistency at the edges.\n2. A statute is general and the case before the court is particular, and discretion closes the gap.\n3. Discretion is not an exception to the rule. It is how the rule reaches the facts.\n4. Demanding a rule without discretion is demanding a law that has stopped working.",
       "options": [],
       "answer": null,
       "answerText": "2314",
@@ -56979,7 +56979,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The requirement protects the accused and also discourages the report, and no arrangement avoids both costs.\n   2. A victim's testimony is evidence about an event and about the person giving it, and the two cannot be separated at trial.\n   3. Procedure knows this, which is why the corroboration requirement exists.\n   4. The court must believe the account and assess the witness, and the second task contaminates the first.",
+      "prompt": "1. The requirement protects the accused and also discourages the report, and no arrangement avoids both costs.\n2. A victim's testimony is evidence about an event and about the person giving it, and the two cannot be separated at trial.\n3. Procedure knows this, which is why the corroboration requirement exists.\n4. The court must believe the account and assess the witness, and the second task contaminates the first.",
       "options": [],
       "answer": null,
       "answerText": "2431",
@@ -56997,7 +56997,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The doctrine keeps returning to who was in the best position to know, which is a question about information rather than fault.\n   2. A firm insured against the loss has no reason to avoid it; a firm that cannot pay has none either.\n   3. A liability rule is justified by the incentive it creates, and the incentive is weaker than the justification assumes.\n   4. The efficient rule reaches the party who could have found out, and blame is a by-product.",
+      "prompt": "1. The doctrine keeps returning to who was in the best position to know, which is a question about information rather than fault.\n2. A firm insured against the loss has no reason to avoid it; a firm that cannot pay has none either.\n3. A liability rule is justified by the incentive it creates, and the incentive is weaker than the justification assumes.\n4. The efficient rule reaches the party who could have found out, and blame is a by-product.",
       "options": [],
       "answer": null,
       "answerText": "3214",
@@ -57015,7 +57015,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The cost of the mistake gets paid by everyone who arranged their affairs around it, long after the court has moved on.\n   2. Overturning a precedent is expensive in a way that deciding it was never cheap.\n   3. A precedent binds because it was decided, not because it was right, which is the whole of its authority and none of its merit.\n   4. The value of that arrangement is that people can plan, and planning needs the rule to hold even when a later court would have written it differently.",
+      "prompt": "1. The cost of the mistake gets paid by everyone who arranged their affairs around it, long after the court has moved on.\n2. Overturning a precedent is expensive in a way that deciding it was never cheap.\n3. A precedent binds because it was decided, not because it was right, which is the whole of its authority and none of its merit.\n4. The value of that arrangement is that people can plan, and planning needs the rule to hold even when a later court would have written it differently.",
       "options": [],
       "answer": null,
       "answerText": "3421",
@@ -57033,7 +57033,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The cost is accepted deliberately, and any proposal to improve the ratio is a proposal to abolish the right the ratio measures.\n   2. That is not an objection. A protection that could be aimed is not a protection.\n   3. Reformers propose the improvement anyway, and they call it a technical fix.\n   4. A right to silence is defended as a protection of the innocent, and it protects the guilty at least as well.",
+      "prompt": "1. The cost is accepted deliberately, and any proposal to improve the ratio is a proposal to abolish the right the ratio measures.\n2. That is not an objection. A protection that could be aimed is not a protection.\n3. Reformers propose the improvement anyway, and they call it a technical fix.\n4. A right to silence is defended as a protection of the innocent, and it protects the guilty at least as well.",
       "options": [],
       "answer": null,
       "answerText": "4213",
@@ -57051,7 +57051,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The independence written into the statute is a legal fact the recruitment advert has already qualified.\n   2. Capture is not corruption, and nobody has to be bribed for it.\n   3. Expertise is the qualification for the job and the reason the job is hard to do impartially.\n   4. A regulator is created to be independent of the industry, and staffed by people who learned the industry.",
+      "prompt": "1. The independence written into the statute is a legal fact the recruitment advert has already qualified.\n2. Capture is not corruption, and nobody has to be bribed for it.\n3. Expertise is the qualification for the job and the reason the job is hard to do impartially.\n4. A regulator is created to be independent of the industry, and staffed by people who learned the industry.",
       "options": [],
       "answer": null,
       "answerText": "4321",
@@ -57069,7 +57069,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The atmosphere is a commons, and a commons is destroyed by arithmetic rather than by wickedness.\n   2. Moral exhortation fails and a price sometimes works, because a price makes the invisible contribution visible at the moment of deciding.\n   3. Each actor's contribution is too small to see from where that actor stands, and large enough in aggregate to matter to everyone.\n   4. Nobody failed to care; caring was never a unit of account.",
+      "prompt": "1. The atmosphere is a commons, and a commons is destroyed by arithmetic rather than by wickedness.\n2. Moral exhortation fails and a price sometimes works, because a price makes the invisible contribution visible at the moment of deciding.\n3. Each actor's contribution is too small to see from where that actor stands, and large enough in aggregate to matter to everyone.\n4. Nobody failed to care; caring was never a unit of account.",
       "options": [],
       "answer": null,
       "answerText": "1324",
@@ -57087,7 +57087,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A carbon price is criticised for being too low, and the criticism concedes the argument it is trying to win.\n   2. The weakness is structural, and no better intention would have removed it.\n   3. The serious question concerns what the revenue can do, not how high the price is.\n   4. A price low enough to be politically possible is low enough to change very little, which is why it was adopted.",
+      "prompt": "1. A carbon price is criticised for being too low, and the criticism concedes the argument it is trying to win.\n2. The weakness is structural, and no better intention would have removed it.\n3. The serious question concerns what the revenue can do, not how high the price is.\n4. A price low enough to be politically possible is low enough to change very little, which is why it was adopted.",
       "options": [],
       "answer": null,
       "answerText": "1423",
@@ -57105,7 +57105,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A reserve too small to hold a breeding population is a museum with an entrance fee.\n   2. A protected area is drawn on a map, and the species inside it do not recognise the boundary.\n   3. Size matters more than the number of reserves drawn on a map.\n   4. The map is a claim about habitat, and only the animals can test it.",
+      "prompt": "1. A reserve too small to hold a breeding population is a museum with an entrance fee.\n2. A protected area is drawn on a map, and the species inside it do not recognise the boundary.\n3. Size matters more than the number of reserves drawn on a map.\n4. The map is a claim about habitat, and only the animals can test it.",
       "options": [],
       "answer": null,
       "answerText": "2134",
@@ -57123,7 +57123,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The damage comes from arriving without the predators and parasites that kept it in check, not from crossing a border.\n   2. A native species moved to an island it never reached does the same damage.\n   3. The category is ecological, not national, and the language of invasion keeps getting the policy wrong.\n   4. An invasive species is described as a foreigner, and the description misidentifies what makes it destructive.",
+      "prompt": "1. The damage comes from arriving without the predators and parasites that kept it in check, not from crossing a border.\n2. A native species moved to an island it never reached does the same damage.\n3. The category is ecological, not national, and the language of invasion keeps getting the policy wrong.\n4. An invasive species is described as a foreigner, and the description misidentifies what makes it destructive.",
       "options": [],
       "answer": null,
       "answerText": "4123",
@@ -57141,7 +57141,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The defence transfers risk. It does not reduce it, and the transfer is invisible to the town receiving it.\n   2. A river is managed as a channel and functions as a system, so engineering it in one place moves the problem downstream.\n   3. A levee protecting a town raises the water reaching the next one, and the next one builds a levee.\n   4. Each of those defences is individually justified and jointly harmful.",
+      "prompt": "1. The defence transfers risk. It does not reduce it, and the transfer is invisible to the town receiving it.\n2. A river is managed as a channel and functions as a system, so engineering it in one place moves the problem downstream.\n3. A levee protecting a town raises the water reaching the next one, and the next one builds a levee.\n4. Each of those defences is individually justified and jointly harmful.",
       "options": [],
       "answer": null,
       "answerText": "2341",
@@ -57159,7 +57159,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The number was never a measurement of the thing it was taken to measure.\n   2. Recycling is presented as a solution to consumption. It works better as a way of making consumption comfortable.\n   3. The recycling rate can rise while total material use rises faster, without anyone behaving dishonestly.\n   4. At the same time the energy saved by reusing a material is real, and smaller than the energy spent producing it in the first place.",
+      "prompt": "1. The number was never a measurement of the thing it was taken to measure.\n2. Recycling is presented as a solution to consumption. It works better as a way of making consumption comfortable.\n3. The recycling rate can rise while total material use rises faster, without anyone behaving dishonestly.\n4. At the same time the energy saved by reusing a material is real, and smaller than the energy spent producing it in the first place.",
       "options": [],
       "answer": null,
       "answerText": "2431",
@@ -57177,7 +57177,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The baseline is the policy; the trees are only the decoration.\n   2. A plantation replacing an old forest holds less carbon than the forest did, even when it holds more than an empty field would.\n   3. A forest is counted as a stock of carbon, and the count depends on a baseline somebody chose.\n   4. The same hectare gets reported as a gain or a loss depending on which comparison is used.",
+      "prompt": "1. The baseline is the policy; the trees are only the decoration.\n2. A plantation replacing an old forest holds less carbon than the forest did, even when it holds more than an empty field would.\n3. A forest is counted as a stock of carbon, and the count depends on a baseline somebody chose.\n4. The same hectare gets reported as a gain or a loss depending on which comparison is used.",
       "options": [],
       "answer": null,
       "answerText": "3241",
@@ -57195,7 +57195,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The species is listed as extant while anyone still sees one.\n   2. The record is a record of sightings, and the event it dates is invisible to the instrument that dates it.\n   3. Extinction is imagined as a sudden event. It is more often a slow withdrawal nobody dates.\n   4. A population that falls below the number needed to find a mate has already ended, however many individuals remain.",
+      "prompt": "1. The species is listed as extant while anyone still sees one.\n2. The record is a record of sightings, and the event it dates is invisible to the instrument that dates it.\n3. Extinction is imagined as a sudden event. It is more often a slow withdrawal nobody dates.\n4. A population that falls below the number needed to find a mate has already ended, however many individuals remain.",
       "options": [],
       "answer": null,
       "answerText": "3421",
@@ -57213,7 +57213,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The campaign measures sympathy accurately and importance badly.\n   2. The public gives to the panda while the ecosystem depends on the beetle, because a face draws attention and function does not.\n   3. Funding follows charisma, and the species holding a system together are usually unglamorous.\n   4. A conservation appeal is stronger when it names a large animal, and the animal is rarely the one whose loss would matter most.",
+      "prompt": "1. The campaign measures sympathy accurately and importance badly.\n2. The public gives to the panda while the ecosystem depends on the beetle, because a face draws attention and function does not.\n3. Funding follows charisma, and the species holding a system together are usually unglamorous.\n4. A conservation appeal is stronger when it names a large animal, and the animal is rarely the one whose loss would matter most.",
       "options": [],
       "answer": null,
       "answerText": "4231",
@@ -57231,7 +57231,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Nobody would file a drought as a decision, and that is the whole trouble.\n   2. Everyone will call the drought the cause, and the drought will have been the occasion.\n   3. A city that grows while its storage stays fixed will run short in an ordinary dry year, and blame will attach to the weather.\n   4. A drought is a rainfall deficit. A water shortage is a decision, and the two get reported as one event.",
+      "prompt": "1. Nobody would file a drought as a decision, and that is the whole trouble.\n2. Everyone will call the drought the cause, and the drought will have been the occasion.\n3. A city that grows while its storage stays fixed will run short in an ordinary dry year, and blame will attach to the weather.\n4. A drought is a rainfall deficit. A water shortage is a decision, and the two get reported as one event.",
       "options": [],
       "answer": null,
       "answerText": "4321",
@@ -57249,7 +57249,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A mark is read as a measure of ability. It is a measure of performance on one afternoon.\n   2. The examination cannot tell the two cases apart, and nothing in its design asks it to.\n   3. The two correlate, which is why the shortcut is defensible, and they are not the same, which is why the shortcut fails at the tails where the difference is largest.\n   4. What it reports is a rank, and a rank is a fact about the cohort rather than about the candidate.",
+      "prompt": "1. A mark is read as a measure of ability. It is a measure of performance on one afternoon.\n2. The examination cannot tell the two cases apart, and nothing in its design asks it to.\n3. The two correlate, which is why the shortcut is defensible, and they are not the same, which is why the shortcut fails at the tails where the difference is largest.\n4. What it reports is a rank, and a rank is a fact about the cohort rather than about the candidate.",
       "options": [],
       "answer": null,
       "answerText": "1324",
@@ -57267,7 +57267,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A syllabus is a selection, defended by the claim that the excluded material can be learned later.\n   2. A change of syllabus is felt as a change of status by the teachers it drops.\n   3. The curriculum is a hierarchy written as a list, and everyone it demotes reads the list correctly.\n   4. True, and an admission that the syllabus states what the examiners value.",
+      "prompt": "1. A syllabus is a selection, defended by the claim that the excluded material can be learned later.\n2. A change of syllabus is felt as a change of status by the teachers it drops.\n3. The curriculum is a hierarchy written as a list, and everyone it demotes reads the list correctly.\n4. True, and an admission that the syllabus states what the examiners value.",
       "options": [],
       "answer": null,
       "answerText": "1423",
@@ -57285,7 +57285,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The exercise after each section exists for the teacher's judgement. A book written for a reader would have supplied the answer.\n   2. A textbook is written to be taught from rather than read, which is why it is often dull.\n   3. Students who teach themselves from a textbook find it unsatisfying, and they are right.\n   4. The book is an incomplete instrument, and the incompleteness is the design.",
+      "prompt": "1. The exercise after each section exists for the teacher's judgement. A book written for a reader would have supplied the answer.\n2. A textbook is written to be taught from rather than read, which is why it is often dull.\n3. Students who teach themselves from a textbook find it unsatisfying, and they are right.\n4. The book is an incomplete instrument, and the incompleteness is the design.",
       "options": [],
       "answer": null,
       "answerText": "2134",
@@ -57303,7 +57303,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. A question with one defensible answer can be marked by a clerk. A question rewarding judgement needs a marker with judgement.\n   2. The second kind needs a marker who has judgement of their own.\n   3. The decline is a fact about the marking. It is not a fact about the candidates.\n   4. An examination hard to mark reliably gets made easier, and the easiness then reads as a fall in standards.",
+      "prompt": "1. A question with one defensible answer can be marked by a clerk. A question rewarding judgement needs a marker with judgement.\n2. The second kind needs a marker who has judgement of their own.\n3. The decline is a fact about the marking. It is not a fact about the candidates.\n4. An examination hard to mark reliably gets made easier, and the easiness then reads as a fall in standards.",
       "options": [],
       "answer": null,
       "answerText": "4123",
@@ -57321,7 +57321,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. Training is a commons, and commons get supplied badly by people who cannot see their share of the benefit.\n   2. An apprenticeship puts a learner inside the work, and depends on somebody being willing to slow down.\n   3. The slowing down costs the employer and appears on nobody's balance sheet, which is why it goes first in a busy quarter.\n   4. Nobody buys an apprentice, which is what makes the training so easy to defer.",
+      "prompt": "1. Training is a commons, and commons get supplied badly by people who cannot see their share of the benefit.\n2. An apprenticeship puts a learner inside the work, and depends on somebody being willing to slow down.\n3. The slowing down costs the employer and appears on nobody's balance sheet, which is why it goes first in a busy quarter.\n4. Nobody buys an apprentice, which is what makes the training so easy to defer.",
       "options": [],
       "answer": null,
       "answerText": "2341",
@@ -57339,7 +57339,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The measure that would show this is not the child's mark but the distance between two marks.\n   2. Homework is assigned as practice and functions as a test of the household.\n   3. The assignment widens a gap it was never designed to touch.\n   4. A child with both practises the subject; a child without practises something else.",
+      "prompt": "1. The measure that would show this is not the child's mark but the distance between two marks.\n2. Homework is assigned as practice and functions as a test of the household.\n3. The assignment widens a gap it was never designed to touch.\n4. A child with both practises the subject; a child without practises something else.",
       "options": [],
       "answer": null,
       "answerText": "2431",
@@ -57357,7 +57357,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. So the debate measures the room, and the room is the part of the problem a budget can fix.\n   2. Two more students mean two more seats and a great deal more marking, and the marking is the cost that does not appear in the budget line.\n   3. Class size is debated as a number and experienced as attention, and attention does not scale like a room.\n   4. The cost that lands on the teacher is the one nobody puts in a ratio.",
+      "prompt": "1. So the debate measures the room, and the room is the part of the problem a budget can fix.\n2. Two more students mean two more seats and a great deal more marking, and the marking is the cost that does not appear in the budget line.\n3. Class size is debated as a number and experienced as attention, and attention does not scale like a room.\n4. The cost that lands on the teacher is the one nobody puts in a ratio.",
       "options": [],
       "answer": null,
       "answerText": "3241",
@@ -57375,7 +57375,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The ranking is a feedback loop, and a loop is not a measurement.\n   2. A school can improve and fall in the same year, which is not a paradox.\n   3. A league table ranks institutions by the intake they receive as much as by the teaching they provide.\n   4. The table is read as a verdict on the teaching, which changes the intake, which changes the table.",
+      "prompt": "1. The ranking is a feedback loop, and a loop is not a measurement.\n2. A school can improve and fall in the same year, which is not a paradox.\n3. A league table ranks institutions by the intake they receive as much as by the teaching they provide.\n4. The table is read as a verdict on the teaching, which changes the intake, which changes the table.",
       "options": [],
       "answer": null,
       "answerText": "3421",
@@ -57393,7 +57393,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The syllabus is a map of the exam, and the map is accurate.\n   2. A student who has memorised the conjugation can pass and cannot order a meal, which describes what was measured.\n   3. The examination and the fluency diverge exactly where the examination stops.\n   4. A language is taught as a subject and learned as a practice, and the two fail differently.",
+      "prompt": "1. The syllabus is a map of the exam, and the map is accurate.\n2. A student who has memorised the conjugation can pass and cannot order a meal, which describes what was measured.\n3. The examination and the fluency diverge exactly where the examination stops.\n4. A language is taught as a subject and learned as a practice, and the two fail differently.",
       "options": [],
       "answer": null,
       "answerText": "4231",
@@ -57411,7 +57411,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "exam-plus",
-      "prompt": "   1. The label is a decision about where to look, taken before anybody looks.\n   2. The same behaviour is a discipline problem in one school and a referral in another.\n   3. A child who has not slept, or cannot hear the teacher, is not choosing to be inattentive and is being disciplined as though they were.\n   4. Attention is treated as a moral quality in a classroom and is largely a physiological one.",
+      "prompt": "1. The label is a decision about where to look, taken before anybody looks.\n2. The same behaviour is a discipline problem in one school and a referral in another.\n3. A child who has not slept, or cannot hear the teacher, is not choosing to be inattentive and is being disciplined as though they were.\n4. Attention is treated as a moral quality in a classroom and is largely a physiological one.",
       "options": [],
       "answer": null,
       "answerText": "4321",
@@ -58340,7 +58340,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The second paragraph opens 'None of this argues against pedestrianisation', and the first says the outcome is 'better understood as the predictable result of measuring success at the wrong boundary'. The reports are expected, not discrediting.",
       "trap": "Option 1 is the reading the passage explicitly sets up and then refuses: 'This is usually reported as a failure. It is better understood as...'.",
       "shortcut": "'Better understood as' signals that the preceding view is the common one and the following clause is the author's.",
-      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".\n",
+      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58359,7 +58359,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The paragraph concludes: 'the measurement is accurate and the conclusion drawn from it is false, because the accounting stops where the effect does not.' Nothing is said about falsification.",
       "trap": "Option 1 is tempting because both examples look like cheating, but the author insists the numbers themselves are accurate.",
       "shortcut": "When an example is followed by a general sentence, the general sentence names what the example is for.",
-      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".\n",
+      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58378,7 +58378,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The third paragraph says it 'requires following people and effects out of the jurisdiction of the body being judged, which is exactly what that body has least incentive to do'.",
       "trap": "Option 1 sounds like the same thing but the barrier the passage names is incentive and jurisdiction, not the existence of data.",
       "shortcut": "Locate the causal word: 'because' points straight at the clause that answers a why-question.",
-      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".\n",
+      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58397,7 +58397,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The paragraph says the difference between a good and a bad redistribution 'is not whether the harm moved but who it moved towards', and the bypass example is offered as deliberate and defensible.",
       "trap": "Option 2 reads 'displacing' as evasion; the passage spends the paragraph distinguishing acceptable from unacceptable moves.",
       "shortcut": "A sentence of the form 'the difference is not X but Y' tells you the criterion the author wants applied.",
-      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".\n",
+      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58416,7 +58416,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The passage says such a report 'is not weaker evidence than one that has stopped counting early; it is often the only honest kind'.",
       "trap": "Option 4 is a real-world objection the passage never raises; the author's only comment on such reports is favourable.",
       "shortcut": "For attitude questions, find the evaluative adjective the author attaches: here, 'honest'.",
-      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".\n",
+      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58435,7 +58435,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The passage moves from the square to the general rule that the boundary of measurement should match the boundary of the effect, and closes on asking 'who has it now'.",
       "trap": "Option 3 is a plausible recommendation but the passage never argues for publication; it argues about what to count.",
       "shortcut": "A central-claim option should cover every example, not just the first one.",
-      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".\n",
+      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58454,7 +58454,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The first paragraph concedes the principle and then names the obstacle: 'someone must pay for the machinery of publishing', which the subscription model did fund.",
       "trap": "Option 3 contradicts the passage: researchers never face the walls themselves because their institutions buy access.",
       "shortcut": "After a concession, the word 'what makes this awkward' introduces the real objection.",
-      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.\n",
+      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58473,7 +58473,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The sentence reads: 'a system designed to widen access to knowledge may end up narrowing who can produce it.'",
       "trap": "Option 1 is mentioned as a transfer, but it is described as a descriptive observation, not the uncomfortable possibility.",
       "shortcut": "When an author flags a possibility as uncomfortable, the next clause states it in the author's own words.",
-      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.\n",
+      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58492,7 +58492,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The passage contrasts a reader who 'can write to its author, and will often be sent a copy' with an author who 'has to choose between paying and not publishing'.",
       "trap": "Option 3 is a cost comparison the passage declines to make; it says the fees are 'no worse', not lower.",
       "shortcut": "For a contrast, check which side of the contrast carries the escape route the other side lacks.",
-      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.\n",
+      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58511,7 +58511,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The fourth paragraph says waivers 'place the decision in the hands of the party with an interest in the answer' and 'carry a stigma that a fee paid in full does not'.",
       "trap": "Option 1 is denied by the passage, which says the waivers 'do help'.",
       "shortcut": "Two objections joined by 'and' usually each need to be present in the right option.",
-      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.\n",
+      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58530,7 +58530,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The passage lists typesetting and distribution as costs that have collapsed, then says the fee 'is paying for something else — prestige, selectivity, the maintenance of a brand'.",
       "trap": "Option 2 sounds like the machinery named in paragraph one, but the author never claims it is expensive.",
       "shortcut": "A dash after 'something else' introduces exactly the list the question asks for.",
-      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.\n",
+      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58549,7 +58549,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The closing sentence asks that prestige be 'defended in its own terms rather than smuggled in under the heading of dissemination' — a defence is possible, but not this one.",
       "trap": "Option 4 is the remedy the passage examines and finds wanting on stigma and control, not on generosity.",
       "shortcut": "An 'agree with' option must survive every paragraph; the author criticises the model, not open access itself.",
-      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.\n",
+      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58568,7 +58568,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The passage calls this 'the usual explanation' and offers 'a better one': a meeting produces a decision that those present treat as legitimate.",
       "trap": "Option 4 is a factual claim about scheduling that the passage never makes.",
       "shortcut": "'The usual explanation is X. A better one is Y' means the author endorses Y and not X.",
-      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.\n",
+      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58587,7 +58587,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The passage grades the three requirements: a note 'can do the second' (being understood) but is 'poor at the first' — being made by someone entitled to make it.",
       "trap": "Option 3 is a genuine weakness of notes, but the passage attaches it to the third requirement, after the first.",
       "shortcut": "When a passage numbers requirements, match the ordinal in the question to the ordinal in the text.",
-      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.\n",
+      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58606,7 +58606,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The third paragraph says such a meeting 'has produced a decision that is authoritative and settled but not understood', having succeeded at the first and third requirements.",
       "trap": "Option 1 is the intuitive reading of 'bad', but the passage says the meeting 'has not failed as a meeting'.",
       "shortcut": "A 'but' inside the answer usually mirrors a 'but' in the passage.",
-      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.\n",
+      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58625,7 +58625,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The fourth paragraph asks for 'meetings that end with the people who must act able to say what they are going to do'; silence after a decision is the warning sign.",
       "trap": "Option 2 is explicitly named as the insufficient condition: 'the room can disperse once the senior person has spoken' describes the weaker purpose.",
       "shortcut": "Two purposes are compared; the answer is the one the author prefers, not the one he describes first.",
-      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.\n",
+      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58644,7 +58644,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "It closes the point that 'the meeting cannot end until the carrying-out is understood', with silence as the sign that the room has understood nothing it can pass on.",
       "trap": "Option 4 mistakes the passage's concern; the problem is understanding, not documentation.",
       "shortcut": "Read the sentence before a vivid phrase; it usually states the plain version of the same idea.",
-      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.\n",
+      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -58663,7 +58663,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The passage concedes that the meeting 'is slow, it rewards confidence over correctness' and still argues it 'persists because it solves a problem that documents do not'.",
       "trap": "Option 3 overstates: the final paragraph offers a specific remedy, so the author does not treat the cost as unchangeable.",
       "shortcut": "The correct summary carries both halves of the author's 'the argument is narrower' concession.",
-      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.\n",
+      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.",
       "topic": "Reading Comprehension",
       "qtype": "mcq",
       "difficulty": "Moderate",
@@ -60509,7 +60509,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. A dozen small decisions sit behind every published finding: which cells to exclude, which outcome to report first.\n   2. The next laboratory makes a different dozen, and the finding does not travel.\n   3. Fraud is not the interesting explanation. A measurement of how much of the record rests on decisions nobody wrote down is.\n   4. That is a weaker claim about science than it sounds, and a stronger one than it is usually taken to be.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. A dozen small decisions sit behind every published finding: which cells to exclude, which outcome to report first.\n2. The next laboratory makes a different dozen, and the finding does not travel.\n3. Fraud is not the interesting explanation. A measurement of how much of the record rests on decisions nobody wrote down is.\n4. That is a weaker claim about science than it sounds, and a stronger one than it is usually taken to be.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "1234",
         "3421",
@@ -60532,7 +60532,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. Peer review is defended as a filter. It works as a negotiation.\n   2. What survives is not the most defensible claim but the claim whose authors had the resources to satisfy three anonymous readers.\n   3. A reviewer who asks for one more experiment is not testing a claim; they are asking what the authors will spend to keep it.\n   4. That is a real function, and it is not the one the word in the first sentence describes.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. Peer review is defended as a filter. It works as a negotiation.\n2. What survives is not the most defensible claim but the claim whose authors had the resources to satisfy three anonymous readers.\n3. A reviewer who asks for one more experiment is not testing a claim; they are asking what the authors will spend to keep it.\n4. That is a real function, and it is not the one the word in the first sentence describes.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "1324",
         "2431",
@@ -60555,7 +60555,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. The file-drawer problem is filed under publishing bias, which makes it sound like a matter of editorial taste.\n   2. The estimate is drawn from a population it no longer describes.\n   3. A laboratory that runs ten studies and reports the one that worked has not lied about any of them.\n   4. It is an arithmetic problem. The reported effects come from a distribution whose unpublished half sits below zero.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. The file-drawer problem is filed under publishing bias, which makes it sound like a matter of editorial taste.\n2. The estimate is drawn from a population it no longer describes.\n3. A laboratory that runs ten studies and reports the one that worked has not lied about any of them.\n4. It is an arithmetic problem. The reported effects come from a distribution whose unpublished half sits below zero.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "1423",
         "2341",
@@ -60578,7 +60578,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. Not because the plan will be followed: because any departure from it becomes a visible event.\n   2. A researcher can still choose a flattering analysis afterwards, and now the choosing costs something.\n   3. Pre-registration fixes the outcomes before the data arrive, and the fixing is the whole of its value.\n   4. That is the most a procedure can do, and more than most attempt.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. Not because the plan will be followed: because any departure from it becomes a visible event.\n2. A researcher can still choose a flattering analysis afterwards, and now the choosing costs something.\n3. Pre-registration fixes the outcomes before the data arrive, and the fixing is the whole of its value.\n4. That is the most a procedure can do, and more than most attempt.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "3142",
         "4213",
@@ -60601,7 +60601,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. The warning concerns a difference between two questions, one about whether an effect could plausibly be zero and one about whether it is large enough to matter.\n   2. A significance threshold is a convention, and the arbitrariness is not the scandal. It is the warning.\n   3. Journals publish the first and present it as the second.\n   4. The first has an answer a formula supplies. The second has an answer that depends on a judgement nobody has written down.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. The warning concerns a difference between two questions, one about whether an effect could plausibly be zero and one about whether it is large enough to matter.\n2. A significance threshold is a convention, and the arbitrariness is not the scandal. It is the warning.\n3. Journals publish the first and present it as the second.\n4. The first has an answer a formula supplies. The second has an answer that depends on a judgement nobody has written down.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "2134",
         "3412",
@@ -60624,7 +60624,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. A better fit does not answer it; an experiment or an anomaly does.\n   2. Replicating a historical record is not evidence about anything else, and a model calibrated on that record will do it beautifully.\n   3. The performance is uninformative for a reason that is easy to state: the data that would test the model were used to build it.\n   4. What survives as testable is the structure -- whether the mechanism the model assumes is doing the work.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. A better fit does not answer it; an experiment or an anomaly does.\n2. Replicating a historical record is not evidence about anything else, and a model calibrated on that record will do it beautifully.\n3. The performance is uninformative for a reason that is easy to state: the data that would test the model were used to build it.\n4. What survives as testable is the structure -- whether the mechanism the model assumes is doing the work.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "2314",
         "1432",
@@ -61774,8 +61774,8 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Logical Sequence",
       "difficulty": "Easy",
       "prompt": "What should come at the place of question mark? 46080, 3840, 384, 48, 8, 2, ?",
-      "answer": 0,
-      "explanation": "3840/46080 = 1/12, 384/3840 = 1/10, 48/384 = 1/8, 8/48 = 1/6, 2/8 = 1/4.\nThe divisors fall by 2 each time: 12, 10, 8, 6, 4, so the next is 2.\nThe missing term is 2 ÷ 2 = 1.",
+      "answer": 2,
+      "explanation": "3840/46080 = 1/12, 384/3840 = 1/10, 48/384 = 1/8, 8/48 = 1/6, 2/8 = 1/4.\nThe divisors fall by 2 each time: 12, 10, 8, 6, 4, so the next is 2.\nThe missing term is 2 ÷ 2 = 1.\nThe trap option 1/2 comes from dividing 2 by 4 again instead of by 2.",
       "tags": [
         "Logical Sequence"
       ],
@@ -61783,10 +61783,10 @@ window.ORBIT_MOCK_DATA = {
       "trap": null,
       "passage": null,
       "options": [
-        "1",
         "1/64",
         "1/8",
-        "None of these"
+        "1",
+        "1/2"
       ]
     },
     "roh19-qa-12": {
@@ -61950,8 +61950,8 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Ratio, Proportion & Variation",
       "difficulty": "Easy",
       "prompt": "If there are Rs 495 in a bag in denominations of one-rupee, 50 paisa and 25 paisa coins, which are in the ratio 1 : 8 : 16. How many 50 paisa coins are there in the bag?",
-      "answer": 2,
-      "explanation": "The coins are in the ratio 1 : 8 : 16, so take them as k, 8k and 16k coins.\nTheir value is k + 4k + 4k = 9k rupees, since 8k fifty-paise coins are 4k rupees and 16k twenty-five-paise coins are 4k rupees.\n9k = 495 gives k = 55, so the fifty-paise coins number 8 × 55 = 440.",
+      "answer": 0,
+      "explanation": "The coins are in the ratio 1 : 8 : 16, so take them as k, 8k and 16k coins.\nTheir value is k + 4k + 4k = 9k rupees, since 8k fifty-paise coins are 4k rupees and 16k twenty-five-paise coins are 4k rupees.\n9k = 495 gives k = 55, so the fifty-paise coins number 8 × 55 = 440.\nThe trap option 880 is the number of 25 paisa coins, not 50 paisa coins.",
       "tags": [
         "Ratio, Proportion & Variation"
       ],
@@ -61959,10 +61959,10 @@ window.ORBIT_MOCK_DATA = {
       "trap": null,
       "passage": null,
       "options": [
+        "440",
         "50",
         "220",
-        "440",
-        "None of these"
+        "880"
       ]
     },
     "roh19-qa-20": {
@@ -65049,7 +65049,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. A division of labour is closer: most of the community accepts most of a framework most of the time, and works inside it.\n   2. The argument at the edges is not what threatens a consensus.\n   3. Consensus in a science is described as agreement, which makes dissent look like an attack on the whole.\n   4. Disagreement at the edges is normal, and in a real sense it is the framework functioning.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. A division of labour is closer: most of the community accepts most of a framework most of the time, and works inside it.\n2. The argument at the edges is not what threatens a consensus.\n3. Consensus in a science is described as agreement, which makes dissent look like an attack on the whole.\n4. Disagreement at the edges is normal, and in a real sense it is the framework functioning.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "3124",
         "2413",
@@ -65072,7 +65072,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. Nothing about the observation itself changed in that year.\n   2. That decision is social. It depends on how much else the theory is doing and how many people would be inconvenienced by dropping it.\n   3. An anomaly is not a fact that contradicts a theory. It is a fact a community has decided is worth explaining.\n   4. The same observation can sit unnoticed for decades and then become decisive inside a year.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. Nothing about the observation itself changed in that year.\n2. That decision is social. It depends on how much else the theory is doing and how many people would be inconvenienced by dropping it.\n3. An anomaly is not a fact that contradicts a theory. It is a fact a community has decided is worth explaining.\n4. The same observation can sit unnoticed for decades and then become decisive inside a year.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "3214",
         "1423",
@@ -65095,7 +65095,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. The difference compounds. A paper cited for a claim it never made is read by the next author as a citation and nothing else.\n   2. Retractions are disruptive out of proportion to the error for exactly that reason.\n   3. Over enough rounds, and with enough authors who have no reason to go back, the citation becomes the claim.\n   4. A citation is read as evidence that the cited work is correct. More often it is evidence that the author needed a warrant.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. The difference compounds. A paper cited for a claim it never made is read by the next author as a citation and nothing else.\n2. Retractions are disruptive out of proportion to the error for exactly that reason.\n3. Over enough rounds, and with enough authors who have no reason to go back, the citation becomes the claim.\n4. A citation is read as evidence that the cited work is correct. More often it is evidence that the author needed a warrant.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "4123",
         "2314",
@@ -68610,7 +68610,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. Disclosure of pay bands changes less than its advocates expect: it publishes the outcome and leaves the asking untouched.\n   2. A pay gap between two people doing the same job is read as a fact about employers. It is often a fact about who was willing to ask.\n   3. An offer made to one candidate and not the other is not a decision about the job. It is a decision about how much resistance the employer expects.\n   4. The gap records past negotiation as much as present prejudice.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. Disclosure of pay bands changes less than its advocates expect: it publishes the outcome and leaves the asking untouched.\n2. A pay gap between two people doing the same job is read as a fact about employers. It is often a fact about who was willing to ask.\n3. An offer made to one candidate and not the other is not a decision about the job. It is a decision about how much resistance the employer expects.\n4. The gap records past negotiation as much as present prejudice.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "2314",
         "1432",
@@ -68633,7 +68633,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. Not because bankers are wiser. Because the costs of inflation arrive late and the benefits of the spending that causes it arrive at once.\n   2. It works only while the arrangement is credible, and credibility is political rather than legal.\n   3. Central-bank independence is defended on the ground that monetary policy is too important to leave to politicians.\n   4. Independence is a device for making a government bear a cost it would otherwise discount.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. Not because bankers are wiser. Because the costs of inflation arrive late and the benefits of the spending that causes it arrive at once.\n2. It works only while the arrangement is credible, and credibility is political rather than legal.\n3. Central-bank independence is defended on the ground that monetary policy is too important to leave to politicians.\n4. Independence is a device for making a government bear a cost it would otherwise discount.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "3124",
         "2413",
@@ -68656,7 +68656,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. Politics follows the concentration, and the aggregate case loses.\n   2. That is not a defect in the argument. It is the argument, and the two claims get confused constantly.\n   3. The case for trade is a case about aggregate gains. It has never been a case about who receives them.\n   4. At the same time a tariff protecting an industry costs the consumers of its output more than it pays its workers, and the consumers are diffuse.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. Politics follows the concentration, and the aggregate case loses.\n2. That is not a defect in the argument. It is the argument, and the two claims get confused constantly.\n3. The case for trade is a case about aggregate gains. It has never been a case about who receives them.\n4. At the same time a tariff protecting an industry costs the consumers of its output more than it pays its workers, and the consumers are diffuse.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "3214",
         "1423",
@@ -68679,7 +68679,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. The two properties that define the category are technological, and both can change.\n   2. The category describes the cost of exclusion at a particular moment.\n   3. A public good is hard to exclude people from and undiminished by one person's use, and neither property is about whether it is good for the public.\n   4. A lighthouse was the standard example of a public good. It is a poor one now, since a signal can be encrypted and a broadcast charged for.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. The two properties that define the category are technological, and both can change.\n2. The category describes the cost of exclusion at a particular moment.\n3. A public good is hard to exclude people from and undiminished by one person's use, and neither property is about whether it is good for the public.\n4. A lighthouse was the standard example of a public good. It is a poor one now, since a signal can be encrypted and a broadcast charged for.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "4123",
         "2314",
@@ -68702,7 +68702,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. The confidence with which such debts are discussed is borrowed from a forecast nobody has made explicit.\n   2. The ratio that follows is a claim about growth wearing the costume of a measurement, and the argument attaches to the denominator.\n   3. Whether growth arrives is the one thing neither side knows.\n   4. A debt is a promise about the future, and its size means nothing without the income against which it will be repaid.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. The confidence with which such debts are discussed is borrowed from a forecast nobody has made explicit.\n2. The ratio that follows is a claim about growth wearing the costume of a measurement, and the argument attaches to the denominator.\n3. Whether growth arrives is the one thing neither side knows.\n4. A debt is a promise about the future, and its size means nothing without the income against which it will be repaid.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "4213",
         "1324",
@@ -68725,7 +68725,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Para Jumbles",
       "difficulty": "Medium",
-      "prompt": "1. A dictionary records what a word has been used to do, and the record is always behind the use.\n   2. That is not the editors' failure. They work from evidence and cannot work from anything else.\n   3. So the lag is structural, and complaining that dictionaries are behind the language is complaining about what a dictionary is.\n   4. An entry can be written only once the trail has had years to form.\n\nWhich option gives the correct order of the sentences?",
+      "prompt": "1. A dictionary records what a word has been used to do, and the record is always behind the use.\n2. That is not the editors' failure. They work from evidence and cannot work from anything else.\n3. So the lag is structural, and complaining that dictionaries are behind the language is complaining about what a dictionary is.\n4. An entry can be written only once the trail has had years to form.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "1234",
         "3421",
