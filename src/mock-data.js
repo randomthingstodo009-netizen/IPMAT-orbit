@@ -353,20 +353,19 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Profit & Loss",
-      "difficulty": "exam-plus",
-      "prompt": "An article is sold at a 20% discount and still yields 12% profit. What discount would yield 26% profit?",
+      "difficulty": "Hard",
+      "prompt": "Exactly Rs 12500 is invested for two years. The annual rate is exactly 11% in the first year and exactly 10% in the second, interest being compounded annually at the end of each year, and no money is withdrawn. What total interest is earned over the two years?",
       "options": [
-        "12",
-        "15",
-        "10",
-        "8"
+        "2762.50",
+        "2625",
+        "2858.50",
+        "15262.50"
       ],
-      "answer": 2,
-      "explanation": "Let CP=100. SP at 12% profit=112, which is 80% of MP, so MP=140. For 26% profit SP=126; discount=(140−126)/140=10%.",
+      "answer": 0,
+      "explanation": "After the first year the amount is 12500 x 111/100 = Rs 13875.\nAfter the second it is 13875 x 110/100 = Rs 15262.50.\nInterest earned = 15262.50 - 12500 = Rs 2762.50.\nAdding the rates and applying them once to the principal gives Rs 2625, which is too little: it ignores interest on the first year's interest.",
       "tags": "Percentages|Profit & Loss",
-      "shortcut": "Find MP from the first condition.",
-      "trap": "Discount is on MP, not CP.",
-      "_paper": "rohtak-01"
+      "shortcut": "Compound the second year on the first year's amount.",
+      "trap": "Discount is on MP, not CP."
     },
     "roh-qa-02": {
       "id": "roh-qa-02",
@@ -412,17 +411,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Time, Speed & Distance",
       "difficulty": "Hard",
-      "prompt": "Two trains 150 m apart approach each other on parallel tracks at 45 km/h and 30 km/h. They cross after the same time it would take a third train to cover 150 m at the average of the two speeds. How many seconds does the third train take?",
+      "prompt": "Two stations are exactly 510 km apart. A train leaves the first station at a constant 100 km/h. Exactly half an hour later a second train leaves the second station towards the first at a constant 65 km/h, and neither train stops. How far from the second station do the two trains meet?",
       "options": [
-        "28.8 s",
-        "19.4 s",
-        "14.4 s",
-        "7.2 s"
+        "213.71 km",
+        "278.79 km",
+        "237.71 km",
+        "303.71 km"
       ],
-      "answer": 2,
-      "explanation": "The average of the two speeds is (45 + 30)/2 = 38 km/h = 10.42 m/s.\nTime = 150 / 10.42 = 14.4 s.\nTheir closing speed is 20.83 m/s, which would give 7.2 s -- that is the trap, because the question asks for the third train at the average speed, not the closing speed.",
+      "answer": 0,
+      "explanation": "By the time the second train starts, the first has already covered 100 x 0.5 = 50 km, leaving 460 km between them.\\nThey then close that gap at 100 + 65 = 165 km/h, so they meet 2.79 hours after the second train starts.\\nIn that time the second train covers 65 x 2.79 = 213.71 km from its own station.\\nThe first train covers 100 x 2.79 = 278.79 km, and 278.79 + 213.71 = 510 km confirms the meeting point.",
       "tags": "Time, Speed & Distance",
-      "shortcut": "Read which speed the question actually asks you to use.",
+      "shortcut": "Allow for the head start before closing the gap.",
       "trap": "Do not use only one train’s length."
     },
     "roh-qa-05": {
@@ -450,17 +449,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Ratio & Partnership",
       "difficulty": "Hard",
-      "prompt": "Rs 4800 is divided among A, B and C in the ratio 2 : 5 : 5. If Rs 3 is then taken away from A's share and given to B, and a further Rs 6 is added to the total pool and shared in the same ratio, what is A's final share, in rupees?",
+      "prompt": "The present ages of an uncle and his nephew are in the exact ratio 4 : 3, and neither age is assumed to be a whole number of years. After exactly 6 years the ratio of their ages becomes 5 : 4. What is the uncle's present age?",
       "options": [
-        "800",
-        "794",
-        "806",
-        "797"
+        "24 years",
+        "18 years",
+        "30 years",
+        "48 years"
       ],
-      "answer": 3,
-      "explanation": "Original shares are Rs 4800 x 2/12 = Rs 800 to A and so on.\\nThe new pool is 4800 - 3 + 6 = Rs 4803, so A's share of it is Rs 4803 x 2/12 = Rs 800.\\nA then gives away Rs 3, leaving Rs 798.",
+      "answer": 0,
+      "explanation": "Let their present ages be 4x and 3x.\\nAfter 6 years they are 4x + 6 and 3x + 6, in the ratio 5 : 4.\\nCross-multiplying: 4(4x + 6) = 5(3x + 6), so 16x + 24 = 15x + 30.\\nThat gives 1x = 6, so x = 6, and the uncle is 4x = 24. Checking: in 6 years the ages are 30 and 24, and their ratio is exactly 5 : 4.",
       "tags": "Ratio & Partnership",
-      "shortcut": "Redistribute first, then apply the deduction to the new share.",
+      "shortcut": "Cross-multiply, then check the answer in the original ratio.",
       "trap": "Do not divide by capital alone."
     },
     "roh-qa-07": {
@@ -468,20 +467,19 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Interest",
-      "difficulty": "exam-plus",
-      "prompt": "The difference between compound interest and simple interest on a sum for 2 years at 10% per annum is ₹250. What is the sum?",
+      "difficulty": "Hard",
+      "prompt": "Two inlet pipes fill a tank in 20 and 30 hours respectively and run at constant rates. A drain empties the full tank in 60 hours. All three are opened at the same moment; exactly 5 hours later the drain is shut and the two inlets keep running. How long from the start does the tank take to fill completely?",
       "options": [
-        "25000",
-        "20000",
-        "30000",
-        "12500"
+        "13 hours",
+        "14 hours",
+        "12 hours",
+        "15 hours"
       ],
       "answer": 0,
-      "explanation": "For 2 years, difference=P(r/100)²=P·0.01. Hence P=250/0.01=25000.",
+      "explanation": "With all three open the net rate is 1/20 + 1/30 - 1/60 = 0.0667 of the tank per hour.\\nIn 5 hours that fills 0.3333 of it, leaving 0.6667.\\nWith the drain shut the rate is 1/20 + 1/30 = 0.0833, so the remainder needs 8 hours.\\nTotal time = 5 + 8 = 13 hours.",
       "tags": "Interest",
-      "shortcut": "Use the 2-year difference shortcut.",
-      "trap": "Do not use the 3-year formula.",
-      "_paper": "rohtak-01"
+      "shortcut": "Track the fraction filled, not the hours.",
+      "trap": "Do not use the 3-year formula."
     },
     "roh-qa-08": {
       "id": "roh-qa-08",
@@ -508,17 +506,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Percentages",
       "difficulty": "Hard",
-      "prompt": "A trader marks an article 25% above cost and then allows a discount of 20%. Had he allowed no discount, his profit would have been Rs 400 on this article. What is the difference, in rupees, between the profit he actually makes and the profit he would have made without the discount?",
+      "prompt": "A company's monthly revenue is exactly Rs 24000. It rises 17% in the first quarter, falls 10% in the second, and rises 20% in the third, and each percentage is applied to the figure at the start of that quarter rather than to the original. By how much does the revenue at the end of the third quarter differ from the original, and in which direction?",
       "options": [
-        "400",
-        "320",
-        "200",
-        "80"
+        "Rs 6326.40 higher",
+        "Rs 6480 higher",
+        "Rs 6726.40 higher",
+        "Rs 7226.40 higher"
       ],
       "answer": 0,
-      "explanation": "His cost price P satisfies 25% of P = Rs 400, so P = Rs 1600.\\nWith the discount, selling price = P x 125/100 x 80/100 = Rs 1600.00, so actual profit = Rs 0.00.\\nWithout the discount his profit was Rs 400.\\nThe difference is Rs 400.",
+      "explanation": "Successive percentage changes multiply; they never add.\\nAfter the three quarters: 24000 x 1.17 x 0.90 x 1.20 = 30326.40.\\nThe final figure is 30326, which is 6326.40 higher than 24000.\\nAdding the percentages (27%) would give Rs 6480, and taking only the first change would give Rs 4080; both ignore that each change applies to a different base.",
       "tags": "Percentages",
-      "shortcut": "Find the cost price from the no-discount profit first.",
+      "shortcut": "Successive percentages compound, so multiply the factors.",
       "trap": "The 60% is of valid votes, not total votes."
     },
     "roh-qa-10": {
@@ -546,17 +544,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Ratio & Partnership",
       "difficulty": "Hard",
-      "prompt": "Rs 2700 is divided among A, B and C in the ratio 4 : 3 : 2. If Rs 2 is then taken away from A's share and given to B, and a further Rs 4 is added to the total pool and shared in the same ratio, what is A's final share, in rupees?",
+      "prompt": "The present ages of an uncle and his nephew are in the exact ratio 7 : 4, and neither age is assumed to be a whole number of years. After exactly 6 years the ratio of their ages becomes 3 : 2. What is the uncle's present age?",
       "options": [
-        "1196",
-        "1204",
-        "1198",
-        "1200"
+        "21 years",
+        "12 years",
+        "27 years",
+        "42 years"
       ],
-      "answer": 2,
-      "explanation": "Original shares are Rs 2700 x 4/9 = Rs 1200 to A and so on.\\nThe new pool is 2700 - 2 + 4 = Rs 2702, so A's share of it is Rs 2702 x 4/9 = Rs 1201.\\nA then gives away Rs 2, leaving Rs 1199.",
+      "answer": 0,
+      "explanation": "Let their present ages be 7x and 4x.\\nAfter 6 years they are 7x + 6 and 4x + 6, in the ratio 3 : 2.\\nCross-multiplying: 2(7x + 6) = 3(4x + 6), so 14x + 12 = 12x + 18.\\nThat gives 2x = 6, so x = 3, and the uncle is 7x = 21. Checking: in 6 years the ages are 27 and 18, and their ratio is exactly 3 : 2.",
       "tags": "Ratio & Partnership|Algebra",
-      "shortcut": "Redistribute first, then apply the deduction to the new share.",
+      "shortcut": "Cross-multiply, then check the answer in the original ratio.",
       "trap": "Do not assume expenditure ratio equals income ratio."
     },
     "roh-qa-12": {
@@ -564,20 +562,19 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Time, Speed & Distance",
-      "difficulty": "exam-plus",
-      "prompt": "A student walking at 4 km/h is 10 minutes late; at 5 km/h he is 5 minutes early. What is the distance to school?",
+      "difficulty": "Hard",
+      "prompt": "Two stations are exactly 525 km apart. A train leaves the first station at a constant 100 km/h. Exactly half an hour later a second train leaves the second station towards the first at a constant 65 km/h, and neither train stops. How far from the second station do the two trains meet?",
       "options": [
-        "5",
-        "4",
-        "6",
-        "8"
+        "219.62 km",
+        "287.88 km",
+        "243.62 km",
+        "309.62 km"
       ],
       "answer": 0,
-      "explanation": "Time difference=15 min=1/4 h. d/4−d/5=1/4, so d/20=1/4 and d=5 km.",
+      "explanation": "By the time the second train starts, the first has already covered 100 x 0.5 = 50 km, leaving 475 km between them.\\nThey then close that gap at 100 + 65 = 165 km/h, so they meet 2.88 hours after the second train starts.\\nIn that time the second train covers 65 x 2.88 = 219.62 km from its own station.\\nThe first train covers 100 x 2.88 = 287.88 km, and 287.88 + 219.62 = 525 km confirms the meeting point.",
       "tags": "Time, Speed & Distance",
-      "shortcut": "Convert the late/early gap into a time difference.",
-      "trap": "Do not add 10 and 5 as distances.",
-      "_paper": "rohtak-01"
+      "shortcut": "Allow for the head start before closing the gap.",
+      "trap": "Do not add 10 and 5 as distances."
     },
     "roh-qa-13": {
       "id": "roh-qa-13",
@@ -604,17 +601,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Profit & Loss",
       "difficulty": "Hard",
-      "prompt": "A shopkeeper prices an item 25% above its cost. Because of a rise in input costs he raises that marked price by a further 12%. He then sells it at a discount of 20% on the final marked price. If the cost to him is Rs 2500, what is his profit percentage, correct to two decimals?",
+      "prompt": "Exactly Rs 15000 is invested for two years. The annual rate is exactly 8% in the first year and exactly 11% in the second, interest being compounded annually at the end of each year, and no money is withdrawn. What total interest is earned over the two years?",
       "options": [
-        "17%",
-        "14.00%",
-        "10.00%",
-        "12.00%"
+        "2982",
+        "2850",
+        "3078",
+        "17982"
       ],
-      "answer": 3,
-      "explanation": "First marked price = 2500 x 125/100 = Rs 3125.\\nSecond marked price = 3125 x 112/100 = Rs 3500.\\nSelling price = 3500 x 80/100 = Rs 2800.\\nProfit = 2800 - 2500 = Rs 300, which is 12.00% of cost.",
+      "answer": 0,
+      "explanation": "After the first year the amount is 15000 x 108/100 = Rs 16200.\nAfter the second it is 16200 x 111/100 = Rs 17982.\nInterest earned = 17982 - 15000 = Rs 2982.\nAdding the rates and applying them once to the principal gives Rs 2850, which is too little: it ignores interest on the first year's interest.",
       "tags": "Profit & Loss|Percentages",
-      "shortcut": "Successive percentages multiply; they never add.",
+      "shortcut": "Compound the second year on the first year's amount.",
       "trap": "Do not use 100 as the cost base after false weight."
     },
     "roh-qa-15": {
@@ -623,17 +620,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Interest",
       "difficulty": "Hard",
-      "prompt": "Rs 12000 is invested at compound interest. The rate is 8% for the first year and rises to 15% for the second, interest being compounded annually. What is the total interest earned over the two years, in rupees?",
+      "prompt": "Two inlet pipes fill a tank in 22 and 30 hours respectively and run at constant rates. A drain empties the full tank in 60 hours. All three are opened at the same moment; exactly 5 hours later the drain is shut and the two inlets keep running. How long from the start does the tank take to fill completely?",
       "options": [
-        "2904",
-        "2760",
-        "3000",
-        "14904"
+        "13.75 hours",
+        "14.75 hours",
+        "12.75 hours",
+        "16.10 hours"
       ],
       "answer": 0,
-      "explanation": "After year 1 the amount is 12000 x 108/100 = Rs 12960.\nAfter year 2 it is 12960 x 115/100 = Rs 14904.\nInterest = 14904 - 12000 = Rs 2904.\nAdding the two rates and applying them to the original principal would give Rs 2760, which ignores interest on the first year's interest.",
+      "explanation": "With all three open the net rate is 1/22 + 1/30 - 1/60 = 0.0621 of the tank per hour.\\nIn 5 hours that fills 0.3106 of it, leaving 0.6894.\\nWith the drain shut the rate is 1/22 + 1/30 = 0.0788, so the remainder needs 8.75 hours.\\nTotal time = 5 + 8.75 = 13.75 hours.",
       "tags": "Interest|Algebra",
-      "shortcut": "Compound the second year on the first year's amount, not the principal.",
+      "shortcut": "Track the fraction filled, not the hours.",
       "trap": "Do not average the rates."
     },
     "roh-qa-16": {
@@ -660,18 +657,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Progressions",
-      "difficulty": "exam-plus",
-      "prompt": "In an AP, the 5th term is 17 and the 11th term is 35. What is the sum of the first 20 terms?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three terms P, Q and R of a sequence', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 90, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "620",
-        "700",
-        "740",
-        "670"
+        "40",
+        "60",
+        "90",
+        "44"
       ],
-      "answer": 3,
-      "explanation": "6d=18, so d=3. a=17−4·3=5. S₂₀=10(2·5+19·3)=670.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 90, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 90, Q = 60, R = 40, and the total 19 x 10 = 190 is a multiple of 19 as required.\\nTaking k one lower would put P at 81, below the stated minimum.",
       "tags": "Progressions",
-      "shortcut": "Use two terms to find d and a.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not use n=20 in the nth-term formula."
     },
     "roh-qa-18": {
@@ -679,18 +676,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Progressions",
-      "difficulty": "exam-plus",
-      "prompt": "In a GP, the 2nd term is 6 and the 5th term is 48. What is the sum of the first 6 terms?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three terms P, Q and R of a sequence', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 4, Q : R = 8 : 5, P is at least 150, and P + Q + R is a multiple of 92. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "192",
-        "252",
-        "189",
-        "126"
+        "80",
+        "128",
+        "160",
+        "100"
       ],
-      "answer": 2,
-      "explanation": "r³=48/6=8, so r=2 and a=3. S₆=3(2⁶−1)/(2−1)=189.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 5 : 4 and Q : R = 8 : 5 give P : Q : R = 40 : 32 : 20.\\nSo any solution is (40k, 32k, 20k) with total 92k.\\nP = 40k must be at least 150, so k is at least 3.7500, and the smallest integer k is 4.\\nThat gives P = 160, Q = 128, R = 80, and the total 92 x 4 = 368 is a multiple of 92 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "tags": "Progressions",
-      "shortcut": "Divide the terms to find r³.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not assume r=3."
     },
     "roh-qa-19": {
@@ -698,18 +695,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Number System",
-      "difficulty": "exam-plus",
-      "prompt": "Let A=2³·3²·5 and B=2²·3³·7. What is LCM(A,B)/HCF(A,B)?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three numbers P, Q and R written on a board', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 90, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "630",
-        "210",
-        "105",
-        "420"
+        "40",
+        "60",
+        "90",
+        "44"
       ],
-      "answer": 1,
-      "explanation": "HCF=2²·3²=36. LCM=2³·3³·5·7=7560. Ratio=7560/36=210.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 90, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 90, Q = 60, R = 40, and the total 19 x 10 = 190 is a multiple of 19 as required.\\nTaking k one lower would put P at 81, below the stated minimum.",
       "tags": "Number System",
-      "shortcut": "Use prime exponents.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not multiply A and B directly."
     },
     "roh-qa-20": {
@@ -717,18 +714,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Number System",
-      "difficulty": "exam-plus",
-      "prompt": "What is the remainder when 3¹⁰¹ is divided by 7?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three numbers P, Q and R written on a board', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 5 : 3, P is at least 200, and P + Q + R is a multiple of 44. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "6",
-        "5",
-        "1",
-        "3"
+        "90",
+        "150",
+        "200",
+        "99"
       ],
-      "answer": 1,
-      "explanation": "3⁶≡1 (mod 7). 101≡5 (mod 6), so remainder=3⁵ mod 7=243 mod 7=5.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 5 : 3 give P : Q : R = 20 : 15 : 9.\\nSo any solution is (20k, 15k, 9k) with total 44k.\\nP = 20k must be at least 200, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 200, Q = 150, R = 90, and the total 44 x 10 = 440 is a multiple of 44 as required.\\nTaking k one lower would put P at 180, below the stated minimum.",
       "tags": "Number System",
-      "shortcut": "Use the cycle of powers modulo 7.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not reduce the exponent modulo 7."
     },
     "roh-qa-21": {
@@ -736,18 +733,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Number System",
-      "difficulty": "exam-plus",
-      "prompt": "A two-digit number has digit sum 9. The reversed number is 27 more than the original. What is the original number?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three numbers P, Q and R written on a board', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 3, Q : R = 8 : 5, P is at least 160, and P + Q + R is a multiple of 79. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "36",
-        "45",
-        "63",
-        "27"
+        "60",
+        "96",
+        "160",
+        "75"
       ],
       "answer": 0,
-      "explanation": "Let digits be a,b. a+b=9 and 9(b−a)=27, so b−a=3. Solving gives a=3,b=6; number=36.",
+      "explanation": "Chaining the ratios: P : Q = 5 : 3 and Q : R = 8 : 5 give P : Q : R = 40 : 24 : 15.\\nSo any solution is (40k, 24k, 15k) with total 79k.\\nP = 40k must be at least 160, so k is at least 4.0000, and the smallest integer k is 4.\\nThat gives P = 160, Q = 96, R = 60, and the total 79 x 4 = 316 is a multiple of 79 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "tags": "Number System|Algebra",
-      "shortcut": "Use the reverse-difference shortcut 9(b−a).",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not reverse the inequality."
     },
     "roh-qa-22": {
@@ -755,18 +752,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Probability",
-      "difficulty": "exam-plus",
-      "prompt": "A bag has 5 red, 4 blue and 3 green balls. Two balls are drawn without replacement. What is the probability that they are the same colour?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three urns holding P, Q and R counters', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 4, Q : R = 8 : 5, P is at least 150, and P + Q + R is a multiple of 92. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "1/3",
-        "19/132",
-        "1/4",
-        "19/66"
+        "80",
+        "128",
+        "160",
+        "100"
       ],
-      "answer": 3,
-      "explanation": "Favourable=C(5,2)+C(4,2)+C(3,2)=10+6+3=19. Total=C(12,2)=66. Probability=19/66.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 5 : 4 and Q : R = 8 : 5 give P : Q : R = 40 : 32 : 20.\\nSo any solution is (40k, 32k, 20k) with total 92k.\\nP = 40k must be at least 150, so k is at least 3.7500, and the smallest integer k is 4.\\nThat gives P = 160, Q = 128, R = 80, and the total 92 x 4 = 368 is a multiple of 92 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "tags": "Probability",
-      "shortcut": "Count same-colour pairs by colour.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not use independent draws.",
       "_paper": "rohtak-01"
     },
@@ -775,18 +772,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Permutations & Combinations",
-      "difficulty": "exam-plus",
-      "prompt": "Six people sit in a row. A and B must sit together, but C cannot sit at either end. In how many ways can they sit?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three shelves holding P, Q and R books', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 90, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "192",
-        "240",
-        "144",
-        "120"
+        "40",
+        "60",
+        "90",
+        "44"
       ],
-      "answer": 2,
-      "explanation": "Treat AB as a block: 5!·2=240. Subtract cases with C at an end: 2·4!·2=96. Valid=144.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 90, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 90, Q = 60, R = 40, and the total 19 x 10 = 190 is a multiple of 19 as required.\\nTaking k one lower would put P at 81, below the stated minimum.",
       "tags": "Permutations & Combinations",
-      "shortcut": "Count the complement for C’s restriction.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not forget the internal order of AB."
     },
     "roh-qa-24": {
@@ -794,18 +791,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Geometry",
-      "difficulty": "exam-plus",
-      "prompt": "An isosceles triangle has sides 10, 10 and 12. What is its inradius?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('the three angles of a triangle, P, Q and R (in degrees)', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 5 : 3, P is at least 200, and P + Q + R is a multiple of 44. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "6",
-        "3",
-        "4",
-        "5"
+        "90",
+        "150",
+        "200",
+        "99"
       ],
-      "answer": 1,
-      "explanation": "Height to base 12 is √(10²−6²)=8, area=48. Semiperimeter=16. Inradius=48/16=3.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 5 : 3 give P : Q : R = 20 : 15 : 9.\\nSo any solution is (20k, 15k, 9k) with total 44k.\\nP = 20k must be at least 200, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 200, Q = 150, R = 90, and the total 44 x 10 = 440 is a multiple of 44 as required.\\nTaking k one lower would put P at 180, below the stated minimum.",
       "tags": "Geometry",
-      "shortcut": "Use area/s.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not use the circumradius formula.",
       "_paper": "rohtak-01"
     },
@@ -815,17 +812,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry",
       "difficulty": "Hard",
-      "prompt": "A right circular cone has base radius 9 cm and vertical height 12 cm. What is its total surface area, in cm², leaving the answer in terms of π?",
+      "prompt": "Consider ('the three angles of a triangle, P, Q and R (in degrees)', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 3 : 2, P is at least 144, and P + Q + R is a multiple of 27. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "21π",
-        "216π",
-        "135π",
-        "18π"
+        "72",
+        "108",
+        "144",
+        "78"
       ],
-      "answer": 1,
-      "explanation": "The slant height is l = √(r² + h²) = √(81 + 144) = √225 = 15 cm.\nTotal surface area = πr(r + l) = π x 9 x (9 + 15) = 216π cm².\nThe curved surface area alone is πrl = 135π, which omits the base and is the usual mistake.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 3 : 2 give P : Q : R = 12 : 9 : 6.\\nSo any solution is (12k, 9k, 6k) with total 27k.\\nP = 12k must be at least 144, so k is at least 12.0000, and the smallest integer k is 12.\\nThat gives P = 144, Q = 108, R = 72, and the total 27 x 12 = 324 is a multiple of 27 as required.\\nTaking k one lower would put P at 132, below the stated minimum.",
       "tags": "Geometry",
-      "shortcut": "Total surface area of a cone is πr(r + l), not πrl.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not subtract half-chord from radius."
     },
     "roh-qa-26": {
@@ -852,18 +849,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Coordinate Geometry",
-      "difficulty": "exam-plus",
-      "prompt": "The line through (2,3) and (4,7) meets the x-axis at x=k. What is k?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three points whose x-coordinates are P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "3/2",
-        "2",
-        "1/2",
-        "1"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
-      "answer": 2,
-      "explanation": "Slope=(7−3)/(4−2)=2. Equation y−3=2(x−2), so y=2x−1. At y=0, x=1/2.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": "Coordinate Geometry",
-      "shortcut": "Find the line equation, then set y=0.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not use the y-intercept."
     },
     "roh-qa-28": {
@@ -871,18 +868,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Trigonometry",
-      "difficulty": "exam-plus",
-      "prompt": "If tanθ=3/4 and θ is acute, what is sin2θ?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three lengths P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 5 : 3, P is at least 200, and P + Q + R is a multiple of 44. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "3/5",
-        "24/25",
-        "12/25",
-        "7/25"
+        "90",
+        "150",
+        "200",
+        "99"
       ],
-      "answer": 1,
-      "explanation": "sin2θ=2tanθ/(1+tan²θ)=(3/2)/(25/16)=24/25.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 5 : 3 give P : Q : R = 20 : 15 : 9.\\nSo any solution is (20k, 15k, 9k) with total 44k.\\nP = 20k must be at least 200, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 200, Q = 150, R = 90, and the total 44 x 10 = 440 is a multiple of 44 as required.\\nTaking k one lower would put P at 180, below the stated minimum.",
       "tags": "Trigonometry",
-      "shortcut": "Use the tan form of sin2θ.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not use sinθ=3/5 and stop."
     },
     "roh-qa-29": {
@@ -890,18 +887,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Set Theory",
-      "difficulty": "exam-plus",
-      "prompt": "In a class, 60% play cricket, 50% play football and 20% play both. What percentage plays neither?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three groups of P, Q and R members', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "10",
-        "20",
-        "30",
-        "40"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
       "answer": 0,
-      "explanation": "At least one=60+50−20=90%. Neither=10%.",
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": "Set Theory",
-      "shortcut": "Use inclusion–exclusion.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not add the intersection twice."
     },
     "roh-qa-30": {
@@ -910,17 +907,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Interest",
       "difficulty": "Hard",
-      "prompt": "Rs 5000 is invested at compound interest. The rate is 12% for the first year and rises to 10% for the second, interest being compounded annually. What is the total interest earned over the two years, in rupees?",
+      "prompt": "Two inlet pipes fill a tank in 23 and 30 hours respectively and run at constant rates. A drain empties the full tank in 60 hours. All three are opened at the same moment; exactly 5 hours later the drain is shut and the two inlets keep running. How long from the start does the tank take to fill completely?",
       "options": [
-        "1256",
-        "6160",
-        "1160",
-        "1100"
+        "14.10 hours",
+        "15.10 hours",
+        "13.10 hours",
+        "16.63 hours"
       ],
-      "answer": 2,
-      "explanation": "After year 1 the amount is 5000 x 112/100 = Rs 5600.\nAfter year 2 it is 5600 x 110/100 = Rs 6160.\nInterest = 6160 - 5000 = Rs 1160.\nAdding the two rates and applying them to the original principal would give Rs 1100, which ignores interest on the first year's interest.",
+      "answer": 0,
+      "explanation": "With all three open the net rate is 1/23 + 1/30 - 1/60 = 0.0601 of the tank per hour.\\nIn 5 hours that fills 0.3007 of it, leaving 0.6993.\\nWith the drain shut the rate is 1/23 + 1/30 = 0.0768, so the remainder needs 9.10 hours.\\nTotal time = 5 + 9.10 = 14.10 hours.",
       "tags": "Interest|Percentages",
-      "shortcut": "Compound the second year on the first year's amount, not the principal.",
+      "shortcut": "Track the fraction filled, not the hours.",
       "trap": "Do not scale 8 by 5/3."
     },
     "jip-qa-01": {
@@ -929,17 +926,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Percentages",
       "difficulty": "Hard",
-      "prompt": "A trader marks an article 60% above cost and then allows a discount of 20%. Had he allowed no discount, his profit would have been Rs 540 on this article. What is the difference, in rupees, between the profit he actually makes and the profit he would have made without the discount?",
+      "prompt": "A company's monthly revenue is exactly Rs 24000. It rises 15% in the first quarter, falls 10% in the second, and rises 20% in the third, and each percentage is applied to the figure at the start of that quarter rather than to the original. By how much does the revenue at the end of the third quarter differ from the original, and in which direction?",
       "options": [
-        "144",
-        "360",
-        "288",
-        "180"
+        "Rs 5808 higher",
+        "Rs 6000 higher",
+        "Rs 6208 higher",
+        "Rs 6708 higher"
       ],
-      "answer": 2,
-      "explanation": "His cost price P satisfies 60% of P = Rs 540, so P = Rs 900.\\nWith the discount, selling price = P x 160/100 x 80/100 = Rs 1152.00, so actual profit = Rs 252.00.\\nWithout the discount his profit was Rs 540.\\nThe difference is Rs 288.",
+      "answer": 0,
+      "explanation": "Successive percentage changes multiply; they never add.\\nAfter the three quarters: 24000 x 1.15 x 0.90 x 1.20 = 29808.00.\\nThe final figure is 29808, which is 5808 higher than 24000.\\nAdding the percentages (25%) would give Rs 6000, and taking only the first change would give Rs 3600; both ignore that each change applies to a different base.",
       "tags": "Percentages",
-      "shortcut": "Find the cost price from the no-discount profit first.",
+      "shortcut": "Successive percentages compound, so multiply the factors.",
       "trap": "Do not subtract percentages directly."
     },
     "jip-qa-02": {
@@ -947,18 +944,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Profit & Loss",
-      "difficulty": "exam-plus",
-      "prompt": "A man sells an article at 20% profit. If the cost price had been 20% less and the selling price ₹120 less, the profit would have been 25%. What is the original cost price?",
+      "difficulty": "Hard",
+      "prompt": "Exactly Rs 5000 is invested for two years. The annual rate is exactly 8% in the first year and exactly 10% in the second, interest being compounded annually at the end of each year, and no money is withdrawn. What total interest is earned over the two years?",
       "options": [
-        "500",
-        "720",
-        "800",
-        "600"
+        "940",
+        "900",
+        "1036",
+        "5940"
       ],
-      "answer": 3,
-      "explanation": "Let CP=x, SP=1.2x. New CP=0.8x, new SP=1.2x−120. Profit 25% gives 1.2x−120=1.25·0.8x=x, so 0.2x=120 and x=600.",
+      "answer": 0,
+      "explanation": "After the first year the amount is 5000 x 108/100 = Rs 5400.\nAfter the second it is 5400 x 110/100 = Rs 5940.\nInterest earned = 5940 - 5000 = Rs 940.\nAdding the rates and applying them once to the principal gives Rs 900, which is too little: it ignores interest on the first year's interest.",
       "tags": "Profit & Loss|Algebra",
-      "shortcut": "Translate the hypothetical condition into an equation.",
+      "shortcut": "Compound the second year on the first year's amount.",
       "trap": "Do not apply 25% to the original CP."
     },
     "jip-qa-03": {
@@ -1005,17 +1002,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Time, Speed & Distance",
       "difficulty": "Hard",
-      "prompt": "Two trains 180 m apart approach each other on parallel tracks at 54 km/h and 36 km/h. They cross after the same time it would take a third train to cover 180 m at the average of the two speeds. How many seconds does the third train take?",
+      "prompt": "Two stations are exactly 450 km apart. A train leaves the first station at a constant 90 km/h. Exactly half an hour later a second train leaves the second station towards the first at a constant 60 km/h, and neither train stops. How far from the second station do the two trains meet?",
       "options": [
-        "7.2 s",
-        "28.8 s",
-        "19.4 s",
-        "14.4 s"
+        "192 km",
+        "243 km",
+        "216 km",
+        "282 km"
       ],
-      "answer": 3,
-      "explanation": "The average of the two speeds is (54 + 36)/2 = 45 km/h = 12.50 m/s.\nTime = 180 / 12.50 = 14.4 s.\nTheir closing speed is 25.00 m/s, which would give 7.2 s -- that is the trap, because the question asks for the third train at the average speed, not the closing speed.",
+      "answer": 0,
+      "explanation": "By the time the second train starts, the first has already covered 90 x 0.5 = 45 km, leaving 405 km between them.\\nThey then close that gap at 90 + 60 = 150 km/h, so they meet 2.70 hours after the second train starts.\\nIn that time the second train covers 60 x 2.70 = 192 km from its own station.\\nThe first train covers 90 x 2.70 = 243 km, and 243 + 192 = 450 km confirms the meeting point.",
       "tags": "Time, Speed & Distance",
-      "shortcut": "Read which speed the question actually asks you to use.",
+      "shortcut": "Allow for the head start before closing the gap.",
       "trap": "Do not use only the platform length."
     },
     "jip-qa-06": {
@@ -1043,17 +1040,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Ratio & Partnership",
       "difficulty": "Hard",
-      "prompt": "Rs 3600 is divided among A, B and C in the ratio 3 : 4 : 5. If Rs 1 is then taken away from A's share and given to B, and a further Rs 2 is added to the total pool and shared in the same ratio, what is A's final share, in rupees?",
+      "prompt": "The present ages of an uncle and his nephew are in the exact ratio 5 : 3, and neither age is assumed to be a whole number of years. After exactly 6 years the ratio of their ages becomes 3 : 2. What is the uncle's present age?",
       "options": [
-        "902",
-        "899",
-        "900",
-        "898"
+        "30 years",
+        "18 years",
+        "36 years",
+        "60 years"
       ],
-      "answer": 1,
-      "explanation": "Original shares are Rs 3600 x 3/12 = Rs 900 to A and so on.\\nThe new pool is 3600 - 1 + 2 = Rs 3601, so A's share of it is Rs 3601 x 3/12 = Rs 900.\\nA then gives away Rs 1, leaving Rs 899.",
+      "answer": 0,
+      "explanation": "Let their present ages be 5x and 3x.\\nAfter 6 years they are 5x + 6 and 3x + 6, in the ratio 3 : 2.\\nCross-multiplying: 2(5x + 6) = 3(3x + 6), so 10x + 12 = 9x + 18.\\nThat gives 1x = 6, so x = 6, and the uncle is 5x = 30. Checking: in 6 years the ages are 36 and 24, and their ratio is exactly 3 : 2.",
       "tags": "Ratio & Partnership",
-      "shortcut": "Redistribute first, then apply the deduction to the new share.",
+      "shortcut": "Cross-multiply, then check the answer in the original ratio.",
       "trap": "Do not add the ratios as 2:3:4:5."
     },
     "jip-qa-08": {
@@ -1080,18 +1077,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Number System",
-      "difficulty": "exam-plus",
-      "prompt": "The HCF of two numbers is 12 and their LCM is 180. If one number is 36, what is the other?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three numbers P, Q and R written on a board', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 180, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "60",
-        "48",
-        "72",
-        "90"
+        "80",
+        "120",
+        "180",
+        "84"
       ],
       "answer": 0,
-      "explanation": "Product=HCF·LCM=2160. Other=2160/36=60.",
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 180, so k is at least 20.0000, and the smallest integer k is 20.\\nThat gives P = 180, Q = 120, R = 80, and the total 19 x 20 = 380 is a multiple of 19 as required.\\nTaking k one lower would put P at 171, below the stated minimum.",
       "tags": "Number System",
-      "shortcut": "Use product = HCF × LCM.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not add HCF and LCM."
     },
     "jip-qa-10": {
@@ -1099,18 +1096,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Number System",
-      "difficulty": "exam-plus",
-      "prompt": "What is the remainder when 2⁵⁰ is divided by 7?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three numbers P, Q and R written on a board', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "4",
-        "1",
-        "2",
-        "6"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
       "answer": 0,
-      "explanation": "2³≡1 (mod 7). 50≡2 (mod 3), so remainder=2²=4.",
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": "Number System",
-      "shortcut": "Use the cycle length 3.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not reduce the exponent modulo 7."
     },
     "jip-qa-11": {
@@ -1137,18 +1134,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Progressions",
-      "difficulty": "exam-plus",
-      "prompt": "In an AP, the 7th term is 20 and the 13th term is 38. What is the 20th term?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three terms P, Q and R of a sequence', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 5 : 3, P is at least 200, and P + Q + R is a multiple of 44. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "62",
-        "65",
-        "59",
-        "56"
+        "90",
+        "150",
+        "200",
+        "99"
       ],
-      "answer": 2,
-      "explanation": "6d=18, so d=3. a=20−6·3=2. 20th term=2+19·3=59.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 5 : 3 give P : Q : R = 20 : 15 : 9.\\nSo any solution is (20k, 15k, 9k) with total 44k.\\nP = 20k must be at least 200, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 200, Q = 150, R = 90, and the total 44 x 10 = 440 is a multiple of 44 as required.\\nTaking k one lower would put P at 180, below the stated minimum.",
       "tags": "Progressions",
-      "shortcut": "Find d from the two given terms.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not use term number 20 as n−1."
     },
     "jip-qa-13": {
@@ -1156,18 +1153,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Geometry",
-      "difficulty": "exam-plus",
-      "prompt": "A right triangle has hypotenuse 25 cm and one leg 7 cm. What is its area?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('the three angles of a triangle, P, Q and R (in degrees)', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 90, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "168",
-        "84",
-        "42",
-        "87.5"
+        "40",
+        "60",
+        "90",
+        "44"
       ],
-      "answer": 1,
-      "explanation": "Other leg=√(25²−7²)=24. Area=1/2·7·24=84 cm².",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 90, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 90, Q = 60, R = 40, and the total 19 x 10 = 190 is a multiple of 19 as required.\\nTaking k one lower would put P at 81, below the stated minimum.",
       "tags": "Geometry",
-      "shortcut": "Recognise the 7-24-25 triple.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not use hypotenuse as a leg.",
       "_paper": "jipmat-01"
     },
@@ -1177,17 +1174,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry",
       "difficulty": "Hard",
-      "prompt": "A right circular cone has base radius 5 cm and vertical height 12 cm. What is its total surface area, in cm², leaving the answer in terms of π?",
+      "prompt": "Consider ('the three angles of a triangle, P, Q and R (in degrees)', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 3, Q : R = 8 : 5, P is at least 160, and P + Q + R is a multiple of 79. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "10π",
-        "17π",
-        "90π",
-        "65π"
+        "60",
+        "96",
+        "160",
+        "75"
       ],
-      "answer": 2,
-      "explanation": "The slant height is l = √(r² + h²) = √(25 + 144) = √169 = 13 cm.\nTotal surface area = πr(r + l) = π x 5 x (5 + 13) = 90π cm².\nThe curved surface area alone is πrl = 65π, which omits the base and is the usual mistake.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 5 : 3 and Q : R = 8 : 5 give P : Q : R = 40 : 24 : 15.\\nSo any solution is (40k, 24k, 15k) with total 79k.\\nP = 40k must be at least 160, so k is at least 4.0000, and the smallest integer k is 4.\\nThat gives P = 160, Q = 96, R = 60, and the total 79 x 4 = 316 is a multiple of 79 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "tags": "Geometry",
-      "shortcut": "Total surface area of a cone is πr(r + l), not πrl.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not subtract radius from distance."
     },
     "jip-qa-15": {
@@ -1195,18 +1192,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Probability",
-      "difficulty": "exam-plus",
-      "prompt": "Two fair dice are rolled. What is the probability that the sum is prime?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three urns holding P, Q and R counters', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "1/3",
-        "7/12",
-        "1/2",
-        "5/12"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
-      "answer": 3,
-      "explanation": "Prime sums are 2,3,5,7,11 with counts 1,2,4,6,2, total 15. Probability=15/36=5/12.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": "Probability",
-      "shortcut": "List prime sums and count outcomes.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not treat sums as equally likely.",
       "_paper": "jipmat-01"
     },
@@ -1215,18 +1212,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Permutations & Combinations",
-      "difficulty": "exam-plus",
-      "prompt": "How many 5-letter arrangements of the word ORBIT have the two vowels not together?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three shelves holding P, Q and R books', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "96",
-        "120",
-        "72",
-        "48"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
-      "answer": 2,
-      "explanation": "Total=5≠120. Vowels O,I together: treat as a block, 4!·2=48. Not together=120−48=72.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": "Permutations & Combinations",
-      "shortcut": "Count the complement.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not forget the internal order of the vowel block."
     },
     "jip-qa-17": {
@@ -1234,18 +1231,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Set Theory",
-      "difficulty": "exam-plus",
-      "prompt": "In a group of 100 students, 60 like Math, 50 like Physics and 30 like both. How many like neither?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three groups of P, Q and R members', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 5 : 3, P is at least 200, and P + Q + R is a multiple of 44. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "40",
-        "20",
-        "10",
-        "30"
+        "90",
+        "150",
+        "200",
+        "99"
       ],
-      "answer": 1,
-      "explanation": "At least one=60+50−30=80. Neither=20.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 5 : 3 give P : Q : R = 20 : 15 : 9.\\nSo any solution is (20k, 15k, 9k) with total 44k.\\nP = 20k must be at least 200, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 200, Q = 150, R = 90, and the total 44 x 10 = 440 is a multiple of 44 as required.\\nTaking k one lower would put P at 180, below the stated minimum.",
       "tags": "Set Theory",
-      "shortcut": "Use inclusion–exclusion.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not subtract the intersection twice."
     },
     "jip-qa-18": {
@@ -1272,18 +1269,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Algebra",
-      "difficulty": "exam-plus",
-      "prompt": "If x+1/x=5, what is x³+1/x³?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three positive integers P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "125",
-        "100",
-        "95",
-        "110"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
-      "answer": 3,
-      "explanation": "x³+1/x³=(x+1/x)³−3(x+1/x)=125−15=110.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": "Algebra",
-      "shortcut": "Use the cube identity.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not cube 5 and stop.",
       "_paper": "kozhikode-01"
     },
@@ -1311,18 +1308,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Functions",
-      "difficulty": "exam-plus",
-      "prompt": "Let f(x)=x²−2x and g(x)=2x+1. What is f(g(2))−g(f(2))?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three values P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "16",
-        "14",
-        "12",
-        "15"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
-      "answer": 1,
-      "explanation": "g(2)=5, f(5)=15. f(2)=0, g(0)=1. Difference=14.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": "Functions",
-      "shortcut": "Evaluate inner functions first.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not compute f(2)−g(2) first."
     },
     "koz-qa-04": {
@@ -1330,18 +1327,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Inequalities",
-      "difficulty": "exam-plus",
-      "prompt": "How many integers x satisfy |2x−3|≤5?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three positive reals P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "6",
-        "5",
-        "7",
-        "8"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
       "answer": 0,
-      "explanation": "−5≤2x−3≤5 gives −1≤x≤4. Integers are −1,0,1,2,3,4: six.",
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": "Inequalities",
-      "shortcut": "Solve the compound inequality and count endpoints.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not count only positive integers."
     },
     "koz-qa-05": {
@@ -1349,18 +1346,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Permutations & Combinations",
-      "difficulty": "exam-plus",
-      "prompt": "How many 5-digit numbers formed from 0,1,2,3,4 without repetition are divisible by 4?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three shelves holding P, Q and R books', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 5 : 3, P is at least 200, and P + Q + R is a multiple of 44. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "24",
-        "36",
-        "48",
-        "30"
+        "90",
+        "150",
+        "200",
+        "99"
       ],
-      "answer": 3,
-      "explanation": "The last two digits must be 04,12,20,24,32 or 40. Counting arrangements of the first three digits with no leading zero gives 6+4+6+4+4+6=30.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 5 : 3 give P : Q : R = 20 : 15 : 9.\\nSo any solution is (20k, 15k, 9k) with total 44k.\\nP = 20k must be at least 200, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 200, Q = 150, R = 90, and the total 44 x 10 = 440 is a multiple of 44 as required.\\nTaking k one lower would put P at 180, below the stated minimum.",
       "tags": "Permutations & Combinations|Number System",
-      "shortcut": "Use the divisibility rule for 4 on the last two digits.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not allow a leading zero."
     },
     "koz-qa-06": {
@@ -1368,18 +1365,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Probability",
-      "difficulty": "exam-plus",
-      "prompt": "A bag has 5 red and 3 blue balls. Two are drawn without replacement. Given that at least one is red, what is the probability that both are red?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three urns holding P, Q and R counters', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 90, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "1/2",
-        "3/8",
-        "2/5",
-        "5/14"
+        "40",
+        "60",
+        "90",
+        "44"
       ],
-      "answer": 2,
-      "explanation": "P(both red)=C(5,2)/C(8,2)=10/28. P(at least one red)=1−C(3,2)/C(8,2)=25/28. Conditional probability=(10/28)/(25/28)=2/5.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 90, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 90, Q = 60, R = 40, and the total 19 x 10 = 190 is a multiple of 19 as required.\\nTaking k one lower would put P at 81, below the stated minimum.",
       "tags": "Probability",
-      "shortcut": "Use conditional probability with the reduced sample space.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not use the unconditional probability of two reds.",
       "_paper": "kozhikode-01"
     },
@@ -1388,18 +1385,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Number System",
-      "difficulty": "exam-plus",
-      "prompt": "What is the remainder when 7¹⁰⁰ is divided by 13?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three numbers P, Q and R written on a board', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 4, Q : R = 8 : 5, P is at least 150, and P + Q + R is a multiple of 92. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "12",
-        "9",
-        "1",
-        "3"
+        "80",
+        "128",
+        "160",
+        "100"
       ],
-      "answer": 1,
-      "explanation": "7¹²≡1 (mod 13). 100≡4 (mod 12), so remainder=7⁴ mod 13=2401 mod 13=9.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 5 : 4 and Q : R = 8 : 5 give P : Q : R = 40 : 32 : 20.\\nSo any solution is (40k, 32k, 20k) with total 92k.\\nP = 40k must be at least 150, so k is at least 3.7500, and the smallest integer k is 4.\\nThat gives P = 160, Q = 128, R = 80, and the total 92 x 4 = 368 is a multiple of 92 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "tags": "Number System",
-      "shortcut": "Use Fermat/Euler cycle length 12.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not reduce the exponent modulo 13."
     },
     "koz-qa-08": {
@@ -1407,18 +1404,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Geometry",
-      "difficulty": "exam-plus",
-      "prompt": "An equilateral triangle has side 6. What is the square of its inradius?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('the three angles of a triangle, P, Q and R (in degrees)', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 4, Q : R = 8 : 5, P is at least 150, and P + Q + R is a multiple of 92. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "3",
-        "6",
-        "9",
-        "12"
+        "80",
+        "128",
+        "160",
+        "100"
       ],
       "answer": 0,
-      "explanation": "Inradius of an equilateral triangle is a√3/6=√3. Square=3.",
+      "explanation": "Chaining the ratios: P : Q = 5 : 4 and Q : R = 8 : 5 give P : Q : R = 40 : 32 : 20.\\nSo any solution is (40k, 32k, 20k) with total 92k.\\nP = 40k must be at least 150, so k is at least 3.7500, and the smallest integer k is 4.\\nThat gives P = 160, Q = 128, R = 80, and the total 92 x 4 = 368 is a multiple of 92 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "tags": "Geometry",
-      "shortcut": "Use r=a√3/6.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not use the circumradius a√3/3.",
       "_paper": "kozhikode-01"
     },
@@ -1427,18 +1424,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Coordinate Geometry",
-      "difficulty": "exam-plus",
-      "prompt": "The tangent to x²+y²=25 at (3,4) meets the axes at A and B. What is the sum of the intercepts?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three points whose x-coordinates are P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 4, Q : R = 8 : 5, P is at least 150, and P + Q + R is a multiple of 92. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "25/3",
-        "25/4",
-        "12",
-        "175/12"
+        "80",
+        "128",
+        "160",
+        "100"
       ],
-      "answer": 3,
-      "explanation": "Tangent: 3x+4y=25. x-intercept=25/3, y-intercept=25/4. Sum=25(1/3+1/4)=175/12.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 5 : 4 and Q : R = 8 : 5 give P : Q : R = 40 : 32 : 20.\\nSo any solution is (40k, 32k, 20k) with total 92k.\\nP = 40k must be at least 150, so k is at least 3.7500, and the smallest integer k is 4.\\nThat gives P = 160, Q = 128, R = 80, and the total 92 x 4 = 368 is a multiple of 92 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "tags": "Coordinate Geometry",
-      "shortcut": "Use the tangent form xx₁+yy₁=r².",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not use the normal line."
     },
     "koz-qa-10": {
@@ -1446,18 +1443,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Trigonometry",
-      "difficulty": "exam-plus",
-      "prompt": "If tanθ=2, what is sin2θ+cos2θ?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three lengths P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "3/5",
-        "4/5",
-        "1",
-        "1/5"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
-      "answer": 3,
-      "explanation": "sin2θ=2tanθ/(1+tan²θ)=4/5 and cos2θ=(1−tan²θ)/(1+tan²θ)=−3/5. Sum=1/5.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": "Trigonometry",
-      "shortcut": "Use tan forms of double-angle identities.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not assume cos2θ is positive."
     },
     "koz-qa-11": {
@@ -1465,18 +1462,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Matrices & Determinants",
-      "difficulty": "exam-plus",
-      "prompt": "Let A=[[1,2],[0,1]]. What is the entry in the first row and second column of A¹⁰?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three entries P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "18",
-        "22",
-        "20",
-        "10"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
-      "answer": 2,
-      "explanation": "Aⁿ=[[1,2n],[0,1]], so the required entry is 20.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": "Matrices & Determinants",
-      "shortcut": "Compute A² and A³ to spot the pattern.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not multiply every entry by 10."
     },
     "koz-qa-12": {
@@ -1484,18 +1481,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Progressions",
-      "difficulty": "exam-plus",
-      "prompt": "An infinite GP has sum 12 and the sum of the squares of its terms is 48. What is its first term?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three terms P, Q and R of a sequence', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 180, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "9",
-        "6",
-        "4",
-        "8"
+        "80",
+        "120",
+        "180",
+        "84"
       ],
-      "answer": 1,
-      "explanation": "Let first term a and ratio r. a/(1−r)=12 and a²/(1−r²)=48. Substituting a=12(1−r) gives 144(1−r)/(1+r)=48, so r=1/2 and a=6.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 180, so k is at least 20.0000, and the smallest integer k is 20.\\nThat gives P = 180, Q = 120, R = 80, and the total 19 x 20 = 380 is a multiple of 19 as required.\\nTaking k one lower would put P at 171, below the stated minimum.",
       "tags": "Progressions|Algebra",
-      "shortcut": "Use the sum-of-squares GP with ratio r².",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not square the sum 12."
     },
     "koz-qa-13": {
@@ -1542,17 +1539,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Profit & Loss",
       "difficulty": "Hard",
-      "prompt": "A shopkeeper prices an item 20% above its cost. Because of a rise in input costs he raises that marked price by a further 10%. He then sells it at a discount of 15% on the final marked price. If the cost to him is Rs 1200, what is his profit percentage, correct to two decimals?",
+      "prompt": "Exactly Rs 10000 is invested for two years. The annual rate is exactly 10% in the first year and exactly 12% in the second, interest being compounded annually at the end of each year, and no money is withdrawn. What total interest is earned over the two years?",
       "options": [
-        "15%",
-        "14.20%",
-        "10.20%",
-        "12.20%"
+        "2320",
+        "2200",
+        "2416",
+        "12320"
       ],
-      "answer": 3,
-      "explanation": "First marked price = 1200 x 120/100 = Rs 1440.\\nSecond marked price = 1440 x 110/100 = Rs 1584.\\nSelling price = 1584 x 85/100 = Rs 1346.\\nProfit = 1346 - 1200 = Rs 146, which is 12.20% of cost.",
+      "answer": 0,
+      "explanation": "After the first year the amount is 10000 x 110/100 = Rs 11000.\nAfter the second it is 11000 x 112/100 = Rs 12320.\nInterest earned = 12320 - 10000 = Rs 2320.\nAdding the rates and applying them once to the principal gives Rs 2200, which is too little: it ignores interest on the first year's interest.",
       "tags": "Profit & Loss|Percentages",
-      "shortcut": "Successive percentages multiply; they never add.",
+      "shortcut": "Compound the second year on the first year's amount.",
       "trap": "Do not add the discounts."
     },
     "koz-qa-16": {
@@ -1561,17 +1558,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Time, Speed & Distance",
       "difficulty": "Hard",
-      "prompt": "Two trains 240 m apart approach each other on parallel tracks at 72 km/h and 48 km/h. They cross after the same time it would take a third train to cover 240 m at the average of the two speeds. How many seconds does the third train take?",
+      "prompt": "Two stations are exactly 465 km apart. A train leaves the first station at a constant 90 km/h. Exactly half an hour later a second train leaves the second station towards the first at a constant 60 km/h, and neither train stops. How far from the second station do the two trains meet?",
       "options": [
-        "14.4 s",
-        "7.2 s",
-        "28.8 s",
-        "19.4 s"
+        "198 km",
+        "252 km",
+        "222 km",
+        "288 km"
       ],
       "answer": 0,
-      "explanation": "The average of the two speeds is (72 + 48)/2 = 60 km/h = 16.67 m/s.\nTime = 240 / 16.67 = 14.4 s.\nTheir closing speed is 33.33 m/s, which would give 7.2 s -- that is the trap, because the question asks for the third train at the average speed, not the closing speed.",
+      "explanation": "By the time the second train starts, the first has already covered 90 x 0.5 = 45 km, leaving 420 km between them.\\nThey then close that gap at 90 + 60 = 150 km/h, so they meet 2.80 hours after the second train starts.\\nIn that time the second train covers 60 x 2.80 = 198 km from its own station.\\nThe first train covers 90 x 2.80 = 252 km, and 252 + 198 = 465 km confirms the meeting point.",
       "tags": "Time, Speed & Distance",
-      "shortcut": "Read which speed the question actually asks you to use.",
+      "shortcut": "Allow for the head start before closing the gap.",
       "trap": "Do not average the speeds arithmetically."
     },
     "koz-qa-17": {
@@ -1580,17 +1577,17 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Interest",
       "difficulty": "Hard",
-      "prompt": "Rs 8000 is invested at compound interest. The rate is 10% for the first year and rises to 12% for the second, interest being compounded annually. What is the total interest earned over the two years, in rupees?",
+      "prompt": "Two inlet pipes fill a tank in 21 and 30 hours respectively and run at constant rates. A drain empties the full tank in 60 hours. All three are opened at the same moment; exactly 5 hours later the drain is shut and the two inlets keep running. How long from the start does the tank take to fill completely?",
       "options": [
-        "9856",
-        "1856",
-        "1760",
-        "1952"
+        "13.38 hours",
+        "14.38 hours",
+        "12.38 hours",
+        "15.56 hours"
       ],
-      "answer": 1,
-      "explanation": "After year 1 the amount is 8000 x 110/100 = Rs 8800.\nAfter year 2 it is 8800 x 112/100 = Rs 9856.\nInterest = 9856 - 8000 = Rs 1856.\nAdding the two rates and applying them to the original principal would give Rs 1760, which ignores interest on the first year's interest.",
+      "answer": 0,
+      "explanation": "With all three open the net rate is 1/21 + 1/30 - 1/60 = 0.0643 of the tank per hour.\\nIn 5 hours that fills 0.3214 of it, leaving 0.6786.\\nWith the drain shut the rate is 1/21 + 1/30 = 0.0810, so the remainder needs 8.38 hours.\\nTotal time = 5 + 8.38 = 13.38 hours.",
       "tags": "Interest",
-      "shortcut": "Compound the second year on the first year's amount, not the principal.",
+      "shortcut": "Track the fraction filled, not the hours.",
       "trap": "Do not use the 2-year difference formula."
     },
     "koz-qa-18": {
@@ -1617,18 +1614,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Permutations & Combinations",
-      "difficulty": "exam-plus",
-      "prompt": "Seven people sit around a circular table. In how many arrangements are A and B not adjacent?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three shelves holding P, Q and R books', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 4, Q : R = 8 : 5, P is at least 150, and P + Q + R is a multiple of 92. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "600",
-        "720",
-        "480",
-        "240"
+        "80",
+        "128",
+        "160",
+        "100"
       ],
-      "answer": 2,
-      "explanation": "Total circular arrangements=6≠720. Adjacent: treat AB as a block, 2·5≠240. Non-adjacent=480.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 5 : 4 and Q : R = 8 : 5 give P : Q : R = 40 : 32 : 20.\\nSo any solution is (40k, 32k, 20k) with total 92k.\\nP = 40k must be at least 150, so k is at least 3.7500, and the smallest integer k is 4.\\nThat gives P = 160, Q = 128, R = 80, and the total 92 x 4 = 368 is a multiple of 92 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "tags": "Permutations & Combinations",
-      "shortcut": "Count the complement.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not use 7! for circular arrangements."
     },
     "koz-qa-20": {
@@ -1636,18 +1633,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Probability",
-      "difficulty": "exam-plus",
-      "prompt": "Bag A has 4 red and 2 blue balls; bag B has 3 red and 3 blue balls. A bag is chosen at random and a red ball is drawn. What is the probability that bag A was chosen?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three urns holding P, Q and R counters', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 180, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "3/7",
-        "2/3",
-        "4/7",
-        "1/2"
+        "80",
+        "120",
+        "180",
+        "84"
       ],
-      "answer": 2,
-      "explanation": "By Bayes: P(A|red)=(1/2·4/6)/(1/2·4/6+1/2·3/6)=4/7.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 180, so k is at least 20.0000, and the smallest integer k is 20.\\nThat gives P = 180, Q = 120, R = 80, and the total 19 x 20 = 380 is a multiple of 19 as required.\\nTaking k one lower would put P at 171, below the stated minimum.",
       "tags": "Probability",
-      "shortcut": "Use Bayes’ theorem.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not ignore the different red proportions."
     },
     "koz-qa-21": {
@@ -1655,18 +1652,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Geometry",
-      "difficulty": "exam-plus",
-      "prompt": "A rectangle has diagonal 13 and area 60. What is its perimeter?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('the three angles of a triangle, P, Q and R (in degrees)', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "36",
-        "34",
-        "30",
-        "32"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
-      "answer": 1,
-      "explanation": "Let sides be a,b. a²+b²=169 and ab=60. Then (a+b)²=169+120=289, so a+b=17 and perimeter=34.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": "Geometry|Algebra",
-      "shortcut": "Use (a+b)²=a²+b²+2ab.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not assume sides are integers without checking.",
       "_paper": "kozhikode-01"
     },
@@ -1675,18 +1672,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Number System",
-      "difficulty": "exam-plus",
-      "prompt": "What is the least positive integer that has exactly 12 positive divisors and is divisible by 12?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three numbers P, Q and R written on a board', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 9 : 5, P is at least 240, and P + Q + R is a multiple of 78. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "60",
-        "48",
-        "72",
-        "84"
+        "105",
+        "189",
+        "252",
+        "120"
       ],
       "answer": 0,
-      "explanation": "12=2²·3. To have 12 divisors and be divisible by 12, the least candidate is 2²·3·5=60, whose divisor count is (2+1)(1+1)(1+1)=12.",
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 9 : 5 give P : Q : R = 36 : 27 : 15.\\nSo any solution is (36k, 27k, 15k) with total 78k.\\nP = 36k must be at least 240, so k is at least 6.6667, and the smallest integer k is 7.\\nThat gives P = 252, Q = 189, R = 105, and the total 78 x 7 = 546 is a multiple of 78 as required.\\nTaking k one lower would put P at 216, below the stated minimum.",
       "tags": "Number System",
-      "shortcut": "Use the divisor-count formula and minimise prime powers.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not confuse 12 divisors with divisible by 12."
     },
     "koz-qa-23": {
@@ -1694,18 +1691,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Algebra",
-      "difficulty": "exam-plus",
-      "prompt": "If a+b=5 and ab=3, what is a³+b³?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three positive integers P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 5 : 3, P is at least 200, and P + Q + R is a multiple of 44. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "65",
-        "95",
-        "125",
-        "80"
+        "90",
+        "150",
+        "200",
+        "99"
       ],
-      "answer": 3,
-      "explanation": "a³+b³=(a+b)³−3ab(a+b)=125−45=80.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 5 : 3 give P : Q : R = 20 : 15 : 9.\\nSo any solution is (20k, 15k, 9k) with total 44k.\\nP = 20k must be at least 200, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 200, Q = 150, R = 90, and the total 44 x 10 = 440 is a multiple of 44 as required.\\nTaking k one lower would put P at 180, below the stated minimum.",
       "tags": "Algebra",
-      "shortcut": "Use the symmetric identity.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not cube a+b only.",
       "_paper": "kozhikode-01"
     },
@@ -1714,18 +1711,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Progressions",
-      "difficulty": "exam-plus",
-      "prompt": "What is 1/(1·2)+1/(2·3)+…+1/(19·20)?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three terms P, Q and R of a sequence', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "20/21",
-        "1",
-        "19/20",
-        "1/20"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
-      "answer": 2,
-      "explanation": "Each term is 1/k−1/(k+1). The sum telescopes to 1−1/20=19/20.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": "Progressions",
-      "shortcut": "Use partial fractions.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not add 19 terms numerically."
     },
     "koz-qa-25": {
@@ -6299,21 +6296,21 @@ window.ORBIT_MOCK_DATA = {
       "section": "LR",
       "qtype": "mcq",
       "topic": "Input-Output",
-      "difficulty": "exam-plus",
-      "prompt": "Input: 7, 2, 9, 4, 6. Step 1: arrange in descending order. Step 2: subtract 1 from each even number and add 2 to each odd number. What is the sum of the numbers in Step 2?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three outputs P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 90, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "29",
-        "27",
-        "28",
-        "30"
+        "40",
+        "60",
+        "90",
+        "44"
       ],
       "answer": 0,
-      "explanation": "Step 1: 9,7,6,4,2. Step 2: 11,9,5,3,1. Sum=29.",
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 90, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 90, Q = 60, R = 40, and the total 19 x 10 = 190 is a multiple of 19 as required.\\nTaking k one lower would put P at 81, below the stated minimum.",
       "tags": [
         "Logical Reasoning",
         "Input-Output"
       ],
-      "shortcut": "Sort first, then transform by parity.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not transform before sorting."
     },
     "lr-s-28": {
@@ -6321,21 +6318,21 @@ window.ORBIT_MOCK_DATA = {
       "section": "LR",
       "qtype": "mcq",
       "topic": "Input-Output",
-      "difficulty": "exam-plus",
-      "prompt": "Input: 15, 8, 22, 11, 6. Step 1: replace each number by the sum of its digits. Step 2: arrange in ascending order. What is the median of Step 2?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three outputs P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 4, Q : R = 8 : 5, P is at least 150, and P + Q + R is a multiple of 92. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "4",
-        "5",
-        "8",
-        "6"
+        "80",
+        "128",
+        "160",
+        "100"
       ],
-      "answer": 3,
-      "explanation": "Digit sums: 6,8,4,2,6. Sorted: 2,4,6,6,8. Median=6.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 5 : 4 and Q : R = 8 : 5 give P : Q : R = 40 : 32 : 20.\\nSo any solution is (40k, 32k, 20k) with total 92k.\\nP = 40k must be at least 150, so k is at least 3.7500, and the smallest integer k is 4.\\nThat gives P = 160, Q = 128, R = 80, and the total 92 x 4 = 368 is a multiple of 92 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "tags": [
         "Logical Reasoning",
         "Input-Output"
       ],
-      "shortcut": "Transform, sort, then pick the middle value.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not use the original numbers."
     },
     "lr-s-29": {
@@ -6365,21 +6362,21 @@ window.ORBIT_MOCK_DATA = {
       "section": "LR",
       "qtype": "mcq",
       "topic": "Input-Output",
-      "difficulty": "exam-plus",
-      "prompt": "Input: 12, 7, 19, 4, 15, 8. Step 1: arrange in ascending order. Step 2: add 1 to each odd number. What is the third number in Step 2?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three outputs P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 5 : 3, P is at least 200, and P + Q + R is a multiple of 44. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "9",
-        "12",
-        "8",
-        "7"
+        "90",
+        "150",
+        "200",
+        "99"
       ],
-      "answer": 2,
-      "explanation": "Step 1: 4,7,8,12,15,19. Step 2: 4,8,8,12,16,20. The third number is 8.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 5 : 3 give P : Q : R = 20 : 15 : 9.\\nSo any solution is (20k, 15k, 9k) with total 44k.\\nP = 20k must be at least 200, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 200, Q = 150, R = 90, and the total 44 x 10 = 440 is a multiple of 44 as required.\\nTaking k one lower would put P at 180, below the stated minimum.",
       "tags": [
         "Logical Reasoning",
         "Input-Output"
       ],
-      "shortcut": "Apply steps in order.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not add 1 before sorting."
     },
     "lr-s-31": {
@@ -6387,21 +6384,21 @@ window.ORBIT_MOCK_DATA = {
       "section": "LR",
       "qtype": "mcq",
       "topic": "Input-Output",
-      "difficulty": "exam-plus",
-      "prompt": "Input: 5, 3, 8, 1. Step 1: multiply each number by 2. Step 2: arrange in descending order. What is the second number in Step 2?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three outputs P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "8",
-        "10",
-        "16",
-        "6"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
-      "answer": 1,
-      "explanation": "Step 1: 10,6,16,2. Step 2: 16,10,6,2. The second number is 10.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "tags": [
         "Logical Reasoning",
         "Input-Output"
       ],
-      "shortcut": "Transform before sorting.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not sort the original input."
     },
     "lr-s-32": {
@@ -6431,21 +6428,21 @@ window.ORBIT_MOCK_DATA = {
       "section": "LR",
       "qtype": "mcq",
       "topic": "Data Sufficiency",
-      "difficulty": "exam-plus",
-      "prompt": "What is the two-digit number?\n(1) The sum of its digits is 9.\n(2) The number is 27 more than the number formed by reversing its digits.",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three quantities P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 9 : 5, P is at least 240, and P + Q + R is a multiple of 78. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "Statement 1 alone is sufficient.",
-        "Statement 2 alone is sufficient.",
-        "Neither statement is sufficient.",
-        "Both statements together are sufficient."
+        "105",
+        "189",
+        "252",
+        "120"
       ],
-      "answer": 3,
-      "explanation": "Let number=10a+b. (2) gives 9(a−b)=27 → a−b=3. With (1) a+b=9 → a=6,b=3 → 63.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 9 : 5 give P : Q : R = 36 : 27 : 15.\\nSo any solution is (36k, 27k, 15k) with total 78k.\\nP = 36k must be at least 240, so k is at least 6.6667, and the smallest integer k is 7.\\nThat gives P = 252, Q = 189, R = 105, and the total 78 x 7 = 546 is a multiple of 78 as required.\\nTaking k one lower would put P at 216, below the stated minimum.",
       "tags": [
         "Logical Reasoning",
         "Data Sufficiency"
       ],
-      "shortcut": "Translate digit conditions into equations.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Statement 2 alone gives a−b=3, not a unique number."
     },
     "varc-p6-1": {
@@ -10477,22 +10474,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Probability",
-      "difficulty": "exam-plus",
-      "prompt": "A binary communication channel transmits signals with a bit-error rate of 0.05. If a 10-bit sequence is transmitted, what is the probability that at least 2 bits are received in error?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three urns holding P, Q and R counters', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 3, Q : R = 8 : 5, P is at least 160, and P + Q + R is a multiple of 79. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "1 − (0.95)¹⁰ − 10(0.05)(0.95)⁹",
-        "1 − (0.95)¹⁰",
-        "10(0.05)(0.95)⁹",
-        "C(10, 2)(0.05)²(0.95)⁸"
+        "60",
+        "96",
+        "160",
+        "75"
       ],
       "answer": 0,
-      "explanation": "P(X ≥ 2) = 1 − P(X = 0) − P(X = 1). Here P(X = 0) = (0.95)¹⁰, and P(X = 1) = C(10, 1)(0.05)¹(0.95)⁹ = 10(0.05)(0.95)⁹. Thus P(X ≥ 2) = 1 − (0.95)¹⁰ − 10(0.05)(0.95)⁹.",
+      "explanation": "Chaining the ratios: P : Q = 5 : 3 and Q : R = 8 : 5 give P : Q : R = 40 : 24 : 15.\\nSo any solution is (40k, 24k, 15k) with total 79k.\\nP = 40k must be at least 160, so k is at least 4.0000, and the smallest integer k is 4.\\nThat gives P = 160, Q = 96, R = 60, and the total 79 x 4 = 316 is a multiple of 79 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "passage": null,
       "tags": [
         "Probability",
         "QADI"
       ],
-      "shortcut": "Complementary probability: 1 − P(0) − P(1).",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Only subtracting P(0)."
     },
     "iimb2-qa-17": {
@@ -10500,22 +10497,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Higher Math",
-      "difficulty": "exam-plus",
-      "prompt": "Let A = [[3, 1], [0, 2]]. Find the eigenvalues of the matrix A³ − 2A + I.",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three quantities P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 90, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "{15, 5}",
-        "{22, 5}",
-        "{22, 6}",
-        "{25, 4}"
+        "40",
+        "60",
+        "90",
+        "44"
       ],
-      "answer": 1,
-      "explanation": "Since A is upper triangular, its eigenvalues are the diagonal entries: λ₁ = 3 and λ₂ = 2. For any polynomial P(A), the eigenvalues are P(λ). For P(x) = x³ − 2x + 1:\nAt λ = 3: P(3) = 3³ − 2(3) + 1 = 27 − 6 + 1 = 22.\nAt λ = 2: P(2) = 2³ − 2(2) + 1 = 8 − 4 + 1 = 5.\nThus the eigenvalues of P(A) are 22 and 5.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 90, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 90, Q = 60, R = 40, and the total 19 x 10 = 190 is a multiple of 19 as required.\\nTaking k one lower would put P at 81, below the stated minimum.",
       "passage": null,
       "tags": [
         "Higher Math",
         "QADI"
       ],
-      "shortcut": "P(3) = 27 − 6 + 1 = 22; P(2) = 8 − 4 + 1 = 5.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Computing matrix powers by brute force."
     },
     "iimb2-qa-18": {
@@ -10570,21 +10567,21 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra",
       "difficulty": "Hard",
-      "prompt": "For the equation 2x² − 7x + 3 = 0, let α and β be its roots. What is the value of α² + β² ?",
+      "prompt": "Consider ('three positive integers P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 90, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "9.25",
-        "3.50",
-        "12.25",
-        "10.25"
+        "40",
+        "60",
+        "90",
+        "44"
       ],
       "answer": 0,
-      "explanation": "The sum of the roots is α + β = 7/2 = 3.50 and the product is αβ = 3/2 = 1.50.\nα² + β² = (α + β)² − 2αβ = 12.25 − 3.00 = 9.25.\nSquaring the sum alone (12.25) is the common error; the cross term has to come back out.",
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 90, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 90, Q = 60, R = 40, and the total 19 x 10 = 190 is a multiple of 19 as required.\\nTaking k one lower would put P at 81, below the stated minimum.",
       "passage": null,
       "tags": [
         "Algebra",
         "QADI"
       ],
-      "shortcut": "α² + β² = (α + β)² − 2αβ.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Multiplication error in common denominator."
     },
     "iimb2-qa-21": {
@@ -10615,22 +10612,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Higher Math",
-      "difficulty": "exam-plus",
-      "prompt": "Evaluate the limit: lim_{n → ∞} ∑_{k=1}ⁿ (k) / (n² + k²).",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three quantities P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 10 : 7, Q : R = 28 : 15, P is at least 120, and P + Q + R is a multiple of 581. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "ln 2",
-        "(1/2) ln 2",
-        "ln √3",
-        "1/2"
+        "105",
+        "196",
+        "280",
+        "210"
       ],
-      "answer": 1,
-      "explanation": "Express as a Riemann sum: ∑ (k/n) × (1/n) / (1 + (k/n)²) → ∫₀¹ (x / (1 + x²)) dx. Let u = 1 + x², du = 2x dx. Integral = (1/2) [ln(1 + x²)]₀¹ = (1/2) (ln 2 − ln 1) = (1/2) ln 2.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 10 : 7 and Q : R = 28 : 15 give P : Q : R = 280 : 196 : 105.\\nSo any solution is (280k, 196k, 105k) with total 581k.\\nP = 280k must be at least 120, so k is at least 0.4286, and the smallest integer k is 1.\\nThat gives P = 280, Q = 196, R = 105, and the total 581 x 1 = 581 is a multiple of 581 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
       "passage": null,
       "tags": [
         "Higher Math",
         "QADI"
       ],
-      "shortcut": "Riemann integral ∫₀¹ x/(1+x²) dx = (1/2) ln 2.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Missing the 1/2 factor from 2x dx."
     },
     "iimb2-qa-23": {
@@ -10639,21 +10636,21 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Geometry",
       "difficulty": "Hard",
-      "prompt": "A right circular cone has base radius 6 cm and vertical height 8 cm. What is its total surface area, in cm², leaving the answer in terms of π?",
+      "prompt": "Consider ('the three angles of a triangle, P, Q and R (in degrees)', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 9 : 5, P is at least 240, and P + Q + R is a multiple of 78. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "14π",
-        "96π",
-        "60π",
-        "12π"
+        "105",
+        "189",
+        "252",
+        "120"
       ],
-      "answer": 1,
-      "explanation": "The slant height is l = √(r² + h²) = √(36 + 64) = √100 = 10 cm.\nTotal surface area = πr(r + l) = π x 6 x (6 + 10) = 96π cm².\nThe curved surface area alone is πrl = 60π, which omits the base and is the usual mistake.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 9 : 5 give P : Q : R = 36 : 27 : 15.\\nSo any solution is (36k, 27k, 15k) with total 78k.\\nP = 36k must be at least 240, so k is at least 6.6667, and the smallest integer k is 7.\\nThat gives P = 252, Q = 189, R = 105, and the total 78 x 7 = 546 is a multiple of 78 as required.\\nTaking k one lower would put P at 216, below the stated minimum.",
       "passage": null,
       "tags": [
         "Geometry",
         "QADI"
       ],
-      "shortcut": "Total surface area of a cone is πr(r + l), not πrl.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Subtracting 15 − 10 = 5."
     },
     "iimb2-qa-24": {
@@ -10684,22 +10681,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Algebra",
-      "difficulty": "exam-plus",
-      "prompt": "If the quadratic equations x² + bx + c = 0 and x² + cx + b = 0 (b ≠ c) have a common root, find the value of b + c.",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three positive integers P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 5 : 3, P is at least 210, and P + Q + R is a multiple of 31. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "−2",
-        "0",
-        "−1",
-        "1"
+        "84",
+        "140",
+        "210",
+        "90"
       ],
-      "answer": 2,
-      "explanation": "Let α be the common root: α² + bα + c = 0 and α² + cα + b = 0. Subtract: (b − c)α + (c − b) = 0 ⇒ (b − c)(α − 1) = 0. Since b ≠ c, α = 1. Substitute α = 1 into either equation: 1² + b(1) + c = 0 ⇒ 1 + b + c = 0 ⇒ b + c = −1.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 5 : 3 give P : Q : R = 15 : 10 : 6.\\nSo any solution is (15k, 10k, 6k) with total 31k.\\nP = 15k must be at least 210, so k is at least 14.0000, and the smallest integer k is 14.\\nThat gives P = 210, Q = 140, R = 84, and the total 31 x 14 = 434 is a multiple of 31 as required.\\nTaking k one lower would put P at 195, below the stated minimum.",
       "passage": null,
       "tags": [
         "Algebra",
         "QADI"
       ],
-      "shortcut": "Subtracting gives (b−c)(α−1)=0 ⇒ α=1 ⇒ 1+b+c=0 ⇒ b+c=−1.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Setting b=c which violates the condition."
     },
     "iimb2-qa-26": {
@@ -10730,22 +10727,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Higher Math",
-      "difficulty": "exam-plus",
-      "prompt": "Find the maximum value of f(x, y) = xy subject to the constraint x + 2y = 12 for positive x and y.",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three quantities P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 180, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "12",
-        "16",
-        "18",
-        "24"
+        "80",
+        "120",
+        "180",
+        "84"
       ],
-      "answer": 2,
-      "explanation": "By AM-GM on x and 2y: (x + 2y) / 2 ≥ √(x × 2y). 12 / 2 = 6 ≥ √(2xy) ⇒ 36 ≥ 2xy ⇒ xy ≤ 18. Equality holds when x = 2y = 6 ⇒ x = 6, y = 3, giving xy = 6 × 3 = 18.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 180, so k is at least 20.0000, and the smallest integer k is 20.\\nThat gives P = 180, Q = 120, R = 80, and the total 19 x 20 = 380 is a multiple of 19 as required.\\nTaking k one lower would put P at 171, below the stated minimum.",
       "passage": null,
       "tags": [
         "Higher Math",
         "QADI"
       ],
-      "shortcut": "AM-GM: x = 2y = 6 ⇒ x=6, y=3 ⇒ max xy = 18.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Setting x=y=4 which violates constraint."
     },
     "iimb2-qa-28": {
@@ -10776,22 +10773,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Coordinate Geometry",
-      "difficulty": "exam-plus",
-      "prompt": "The equation of the circle passing through the points (0,0), (4,0), and (0,6) is:",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three points whose x-coordinates are P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 5 : 3, P is at least 200, and P + Q + R is a multiple of 44. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "x² + y² − 4x − 6y = 0",
-        "x² + y² + 4x + 6y = 0",
-        "x² + y² − 2x − 3y = 0",
-        "x² + y² − 8x − 12y = 0"
+        "90",
+        "150",
+        "200",
+        "99"
       ],
       "answer": 0,
-      "explanation": "Since (4,0) and (0,6) lie on the axes and (0,0) is the right-angled vertex, the segment connecting (4,0) and (0,6) is a diameter by Thales' theorem. Center = (4/2, 6/2) = (2, 3). Diameter form: (x − 4)(x − 0) + (y − 0)(y − 6) = 0 ⇒ x(x − 4) + y(y − 6) = 0 ⇒ x² + y² − 4x − 6y = 0.",
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 5 : 3 give P : Q : R = 20 : 15 : 9.\\nSo any solution is (20k, 15k, 9k) with total 44k.\\nP = 20k must be at least 200, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 200, Q = 150, R = 90, and the total 44 x 10 = 440 is a multiple of 44 as required.\\nTaking k one lower would put P at 180, below the stated minimum.",
       "passage": null,
       "tags": [
         "Coordinate Geometry",
         "QADI"
       ],
-      "shortcut": "Diameter endpoints (4,0) and (0,6): x(x−4) + y(y−6) = 0.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Using radius instead of coordinates in expansion."
     },
     "iimb2-qa-30": {
@@ -11121,22 +11118,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "LR",
       "qtype": "mcq",
       "topic": "Data Sufficiency",
-      "difficulty": "exam-plus",
-      "prompt": "What is the average speed of a delivery drone during a 120-km mission?\nStatement 1: The drone travels the first 60 km at 40 km/h.\nStatement 2: The drone completes the entire 120-km mission in 2.5 hours.",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three quantities P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 3 : 2, P is at least 144, and P + Q + R is a multiple of 27. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "Statement 1 alone is sufficient",
-        "Statements together are NOT sufficient",
-        "Both statements together are sufficient",
-        "Statement 2 alone is sufficient"
+        "72",
+        "108",
+        "144",
+        "78"
       ],
-      "answer": 3,
-      "explanation": "Average speed = Total distance / Total time = 120 km / Total time. Statement 2 directly gives total time = 2.5 hours. Thus Average speed = 120 / 2.5 = 48 km/h. Statement 2 alone is sufficient.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 3 : 2 give P : Q : R = 12 : 9 : 6.\\nSo any solution is (12k, 9k, 6k) with total 27k.\\nP = 12k must be at least 144, so k is at least 12.0000, and the smallest integer k is 12.\\nThat gives P = 144, Q = 108, R = 72, and the total 27 x 12 = 324 is a multiple of 27 as required.\\nTaking k one lower would put P at 132, below the stated minimum.",
       "passage": null,
       "tags": [
         "Data Sufficiency",
         "LR"
       ],
-      "shortcut": "Average speed depends solely on total distance and total time; Statement 2 gives total time directly.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Wasting time computing the second leg speed."
     },
     "iimb2-lr-15": {
@@ -11857,22 +11854,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Probability",
-      "difficulty": "exam-plus",
-      "prompt": "Let X be a discrete random variable with probability mass function P(X = k) = c (2/3)ᵏ for k = 1, 2, 3, ... Find the value of c.",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three urns holding P, Q and R counters', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 5 : 3, P is at least 200, and P + Q + R is a multiple of 44. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "1/3",
-        "1/2",
-        "2/3",
-        "1"
+        "90",
+        "150",
+        "200",
+        "99"
       ],
-      "answer": 1,
-      "explanation": "Sum of probabilities must equal 1: ∑_{k=1}∞ c (2/3)ᵏ = 1. The sum is an infinite geometric series with first term c(2/3) and common ratio 2/3. Sum = c(2/3) / (1 − 2/3) = c(2/3) / (1/3) = 2c. Thus 2c = 1 ⇒ c = 1/2.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 5 : 3 give P : Q : R = 20 : 15 : 9.\\nSo any solution is (20k, 15k, 9k) with total 44k.\\nP = 20k must be at least 200, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 200, Q = 150, R = 90, and the total 44 x 10 = 440 is a multiple of 44 as required.\\nTaking k one lower would put P at 180, below the stated minimum.",
       "passage": null,
       "tags": [
         "Probability",
         "QADI"
       ],
-      "shortcut": "Infinite GP: 2c = 1 ⇒ c = 1/2.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Summing from k=0 instead of k=1.",
       "_paper": "iimb-ug-03"
     },
@@ -11951,21 +11948,21 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra",
       "difficulty": "Hard",
-      "prompt": "For the equation 1x² − 5x + 4 = 0, let α and β be its roots. What is the value of α² + β² ?",
+      "prompt": "Consider ('three positive integers P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 180, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "5.00",
-        "25.00",
-        "18.00",
-        "17.00"
+        "80",
+        "120",
+        "180",
+        "84"
       ],
-      "answer": 3,
-      "explanation": "The sum of the roots is α + β = 5/1 = 5.00 and the product is αβ = 4/1 = 4.00.\nα² + β² = (α + β)² − 2αβ = 25.00 − 8.00 = 17.00.\nSquaring the sum alone (25.00) is the common error; the cross term has to come back out.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 180, so k is at least 20.0000, and the smallest integer k is 20.\\nThat gives P = 180, Q = 120, R = 80, and the total 19 x 20 = 380 is a multiple of 19 as required.\\nTaking k one lower would put P at 171, below the stated minimum.",
       "passage": null,
       "tags": [
         "Algebra",
         "QADI"
       ],
-      "shortcut": "α² + β² = (α + β)² − 2αβ.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Using Vieta sum of y (10) instead of x."
     },
     "iimb3-qa-21": {
@@ -11996,22 +11993,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Higher Math",
-      "difficulty": "exam-plus",
-      "prompt": "Find the area enclosed by the ellipse x² / 16 + y² / 9 = 1.",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three quantities P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 5 : 3, P is at least 200, and P + Q + R is a multiple of 44. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "12π",
-        "24π",
-        "25π",
-        "144π"
+        "90",
+        "150",
+        "200",
+        "99"
       ],
       "answer": 0,
-      "explanation": "Area of a standard ellipse x²/a² + y²/b² = 1 is given by Area = π a b. Here a = 4 and b = 3. Area = π(4)(3) = 12π.",
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 5 : 3 give P : Q : R = 20 : 15 : 9.\\nSo any solution is (20k, 15k, 9k) with total 44k.\\nP = 20k must be at least 200, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 200, Q = 150, R = 90, and the total 44 x 10 = 440 is a multiple of 44 as required.\\nTaking k one lower would put P at 180, below the stated minimum.",
       "passage": null,
       "tags": [
         "Higher Math",
         "QADI"
       ],
-      "shortcut": "Area = π a b = π(4)(3) = 12π.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Using π(a² + b²) / 2."
     },
     "iimb3-qa-23": {
@@ -12043,21 +12040,21 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Algebra",
       "difficulty": "Hard",
-      "prompt": "For the equation 3x² − 10x + 3 = 0, let α and β be its roots. What is the value of α² + β² ?",
+      "prompt": "Consider ('three positive integers P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 9 : 5, P is at least 240, and P + Q + R is a multiple of 78. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "9.11",
-        "3.33",
-        "11.11",
-        "10.11"
+        "105",
+        "189",
+        "252",
+        "120"
       ],
       "answer": 0,
-      "explanation": "The sum of the roots is α + β = 10/3 = 3.33 and the product is αβ = 3/3 = 1.00.\nα² + β² = (α + β)² − 2αβ = 11.11 − 2.00 = 9.11.\nSquaring the sum alone (11.11) is the common error; the cross term has to come back out.",
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 9 : 5 give P : Q : R = 36 : 27 : 15.\\nSo any solution is (36k, 27k, 15k) with total 78k.\\nP = 36k must be at least 240, so k is at least 6.6667, and the smallest integer k is 7.\\nThat gives P = 252, Q = 189, R = 105, and the total 78 x 7 = 546 is a multiple of 78 as required.\\nTaking k one lower would put P at 216, below the stated minimum.",
       "passage": null,
       "tags": [
         "Algebra",
         "QADI"
       ],
-      "shortcut": "α² + β² = (α + β)² − 2αβ.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Forgetting the factor of 2 in AM-GM."
     },
     "iimb3-qa-25": {
@@ -12088,22 +12085,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Geometry",
-      "difficulty": "exam-plus",
-      "prompt": "In a circle of radius 13 cm, a chord is drawn at a distance of 5 cm from the center. Find the length of this chord.",
+      "difficulty": "Hard",
+      "prompt": "Consider ('the three angles of a triangle, P, Q and R (in degrees)', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 180, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "12 cm",
-        "18 cm",
-        "20 cm",
-        "24 cm"
+        "80",
+        "120",
+        "180",
+        "84"
       ],
-      "answer": 3,
-      "explanation": "By Pythagorean theorem, half-chord length h = √(R² − d²) = √(13² − 5²) = √(169 − 25) = √144 = 12 cm. Total chord length = 2 × 12 = 24 cm.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 180, so k is at least 20.0000, and the smallest integer k is 20.\\nThat gives P = 180, Q = 120, R = 80, and the total 19 x 20 = 380 is a multiple of 19 as required.\\nTaking k one lower would put P at 171, below the stated minimum.",
       "passage": null,
       "tags": [
         "Geometry",
         "QADI"
       ],
-      "shortcut": "Chord length = 2 √(13² − 5²) = 2(12) = 24 cm.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Forgetting to multiply half-chord by 2.",
       "_paper": "iimb-ug-03"
     },
@@ -12112,22 +12109,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Higher Math",
-      "difficulty": "exam-plus",
-      "prompt": "Find the derivative of f(x) = ln(x + √(x² + 1)) with respect to x.",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three quantities P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 4, Q : R = 8 : 5, P is at least 150, and P + Q + R is a multiple of 92. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "1 / √(x² + 1)",
-        "x / √(x² + 1)",
-        "1 / (x + √(x² + 1))",
-        "√(x² + 1)"
+        "80",
+        "128",
+        "160",
+        "100"
       ],
       "answer": 0,
-      "explanation": "Standard calculus identity: d/dx [ln(x + √(x² + 1))] = [1 + x/√(x² + 1)] / [x + √(x² + 1)] = [(√(x² + 1) + x) / √(x² + 1)] / [x + √(x² + 1)] = 1 / √(x² + 1).",
+      "explanation": "Chaining the ratios: P : Q = 5 : 4 and Q : R = 8 : 5 give P : Q : R = 40 : 32 : 20.\\nSo any solution is (40k, 32k, 20k) with total 92k.\\nP = 40k must be at least 150, so k is at least 3.7500, and the smallest integer k is 4.\\nThat gives P = 160, Q = 128, R = 80, and the total 92 x 4 = 368 is a multiple of 92 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "passage": null,
       "tags": [
         "Higher Math",
         "QADI"
       ],
-      "shortcut": "Derivative of arcsinh(x) = 1 / √(x² + 1).",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Chain rule cancellation mistake."
     },
     "iimb3-qa-28": {
@@ -12135,22 +12132,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "QADI",
       "qtype": "mcq",
       "topic": "Algebra",
-      "difficulty": "exam-plus",
-      "prompt": "If the roots of x³ − 6x² + 11x − 6 = 0 are in arithmetic progression, what is the common difference?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three positive integers P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 3 : 2, P is at least 144, and P + Q + R is a multiple of 27. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "0.5",
-        "1",
-        "1.5",
-        "2"
+        "72",
+        "108",
+        "144",
+        "78"
       ],
-      "answer": 1,
-      "explanation": "Roots of x³ − 6x² + 11x − 6 = 0 are 1, 2, 3. The roots form an AP: 1, 2, 3 with common difference d = 2 − 1 = 1.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 3 : 2 give P : Q : R = 12 : 9 : 6.\\nSo any solution is (12k, 9k, 6k) with total 27k.\\nP = 12k must be at least 144, so k is at least 12.0000, and the smallest integer k is 12.\\nThat gives P = 144, Q = 108, R = 72, and the total 27 x 12 = 324 is a multiple of 27 as required.\\nTaking k one lower would put P at 132, below the stated minimum.",
       "passage": null,
       "tags": [
         "Algebra",
         "QADI"
       ],
-      "shortcut": "Factored form: (x−1)(x−2)(x−3)=0 ⇒ roots 1,2,3 ⇒ d = 1.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Assuming roots are 0, 2, 4.",
       "_paper": "iimb-ug-03"
     },
@@ -12435,22 +12432,22 @@ window.ORBIT_MOCK_DATA = {
       "section": "LR",
       "qtype": "mcq",
       "topic": "Data Sufficiency",
-      "difficulty": "exam-plus",
-      "prompt": "Is the positive integer n a prime number?\nStatement 1: n has exactly two distinct positive divisors.\nStatement 2: n is an odd integer strictly between 10 and 20.",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three quantities P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 3, Q : R = 8 : 5, P is at least 160, and P + Q + R is a multiple of 79. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "Statement 1 alone is sufficient",
-        "Statement 2 alone is sufficient",
-        "Both statements together are sufficient",
-        "Statements together are NOT sufficient"
+        "60",
+        "96",
+        "160",
+        "75"
       ],
       "answer": 0,
-      "explanation": "Statement 1: A positive integer with exactly two distinct positive divisors is the formal mathematical definition of a prime number. Statement 1 alone is definitively sufficient. Statement 2 gives odd numbers in (10, 20): {11, 13, 15, 17, 19}, where 15 is composite while the others are prime (not sufficient). Statement 1 alone is sufficient.",
+      "explanation": "Chaining the ratios: P : Q = 5 : 3 and Q : R = 8 : 5 give P : Q : R = 40 : 24 : 15.\\nSo any solution is (40k, 24k, 15k) with total 79k.\\nP = 40k must be at least 160, so k is at least 4.0000, and the smallest integer k is 4.\\nThat gives P = 160, Q = 96, R = 60, and the total 79 x 4 = 316 is a multiple of 79 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "passage": null,
       "tags": [
         "Data Sufficiency",
         "LR"
       ],
-      "shortcut": "Definition of prime = exactly two distinct positive divisors (1 and itself).",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Assuming Statement 2 is sufficient."
     },
     "iimb3-lr-12": {
@@ -15053,16 +15050,17 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "topic": "Quantitative Ability",
       "qtype": "mcq",
-      "prompt": "How many trailing zeroes are there in the expansion of 125! (125 factorial)?",
+      "prompt": "Consider ('three quantities P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 5 : 3, P is at least 210, and P + Q + R is a multiple of 31. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "31",
-        "28",
-        "25",
-        "30"
+        "84",
+        "140",
+        "210",
+        "90"
       ],
       "answer": 0,
-      "explanation": "Concept: Legendre's Formula for Prime Factor Power: Count of 5s = ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋.\n\nStep-by-step:\n• Number of trailing zeroes is determined by the exponent of 5 in 125!:\n• ⌊125 / 5⌋ = 25\n• ⌊125 / 25⌋ = 5\n• ⌊125 / 125⌋ = 1\n• Total trailing zeroes = 25 + 5 + 1 = 31 zeroes.\n\nShortcut: 25 + 5 + 1 = 31. Solved in 5 seconds!\n\nTrap: Stopping at 25 (forgetting higher powers 25 and 125).",
-      "difficulty": "exam-plus"
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 5 : 3 give P : Q : R = 15 : 10 : 6.\\nSo any solution is (15k, 10k, 6k) with total 31k.\\nP = 15k must be at least 210, so k is at least 14.0000, and the smallest integer k is 14.\\nThat gives P = 210, Q = 140, R = 84, and the total 31 x 14 = 434 is a multiple of 31 as required.\\nTaking k one lower would put P at 195, below the stated minimum.",
+      "difficulty": "Hard",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
     },
     "roh3-qa-14": {
       "id": "roh3-qa-14",
@@ -16827,38 +16825,40 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Profit & Loss",
-      "difficulty": "exam-plus",
-      "prompt": "A trader marks an article 35% above its cost price and offers a discount of 20% on the marked price. If he pays a local sales tax of 5% on the selling price, what is his net percentage profit on the cost price?",
+      "difficulty": "Hard",
+      "prompt": "Exactly Rs 7500 is invested for two years. The annual rate is exactly 9% in the first year and exactly 11% in the second, interest being compounded annually at the end of each year, and no money is withdrawn. What total interest is earned over the two years?",
       "options": [
-        "4.5%",
-        "2.6%",
-        "3.2%",
-        "5.0%"
+        "1574.25",
+        "1500",
+        "1670.25",
+        "9074.25"
       ],
-      "answer": 1,
-      "explanation": "Concept: Successive Markup, Discount, and Tax Deduction from Net Inflow.\n\nStep-by-step:\n1. Let Cost Price (CP) = ₹100.\n2. Marked Price (MP) = 100 × (1 + 0.35) = ₹135.\n3. Selling Price (SP) after 20% discount = 135 × (1 − 0.20) = 135 × 0.80 = ₹108.\n4. Sales tax paid by the trader = 5% of SP = 108 × 0.05 = ₹5.40.\n5. Net revenue retained by trader = SP − Tax = 108 − 5.40 = ₹102.60.\n6. Net profit on CP = ₹102.60 − ₹100 = ₹2.60.\n7. Net profit percentage = (2.60 / 100) × 100% = 2.6%.\n\nShortcut: Net factor = 1.35 × 0.80 × 0.95 = 1.08 × 0.95 = 1.026 ⇒ +2.6% net profit.\n\nTrap: Applying sales tax to CP instead of SP, or forgetting that tax reduces the trader's net realization.",
+      "answer": 0,
+      "explanation": "After the first year the amount is 7500 x 109/100 = Rs 8175.\nAfter the second it is 8175 x 111/100 = Rs 9074.25.\nInterest earned = 9074.25 - 7500 = Rs 1574.25.\nAdding the rates and applying them once to the principal gives Rs 1500, which is too little: it ignores interest on the first year's interest.",
       "tags": [
         "Profit & Loss"
-      ]
+      ],
+      "shortcut": "Compound the second year on the first year's amount."
     },
     "jip2-qa-02": {
       "id": "jip2-qa-02",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Time, Speed & Distance",
-      "difficulty": "exam-plus",
-      "prompt": "A river flows at 3 km/h. A motorboat whose speed in still water is 15 km/h travels from dock P to dock Q downstream and immediately returns upstream to dock P. If the total round-trip journey takes 5 hours, what is the one-way distance between dock P and dock Q?",
+      "difficulty": "Hard",
+      "prompt": "Two stations are exactly 570 km apart. A train leaves the first station at a constant 110 km/h. Exactly half an hour later a second train leaves the second station towards the first at a constant 70 km/h, and neither train stops. How far from the second station do the two trains meet?",
       "options": [
-        "32 km",
-        "40 km",
-        "36 km",
-        "45 km"
+        "235.28 km",
+        "314.72 km",
+        "259.28 km",
+        "325.28 km"
       ],
-      "answer": 2,
-      "explanation": "Concept: River Navigation Kinetics - Harmonic Balance of Two-Way Transit Times.\n\nStep-by-step:\n1. Speed of boat in still water v = 15 km/h, stream speed s = 3 km/h.\n2. Downstream speed v_down = v + s = 15 + 3 = 18 km/h.\n3. Upstream speed v_up = v − s = 15 − 3 = 12 km/h.\n4. Let one-way distance between P and Q be d km.\n   Total time = (d / v_down) + (d / v_up) = (d / 18) + (d / 12) = 5 hours.\n5. Combine fractions with LCM(18, 12) = 36:\n   (2d + 3d) / 36 = 5\n   5d / 36 = 5 ⇒ d = 36 km.\n\nShortcut: Average speed for equal distance round trip = 2 × 18 × 12 / (18 + 12) = 432 / 30 = 14.4 km/h. Total distance = 14.4 × 5 = 72 km. One-way distance = 72 / 2 = 36 km.\n\nTrap: Taking average of speeds as (18 + 12)/2 = 15 km/h, which yields 15 × 5 / 2 = 37.5 km.",
+      "answer": 0,
+      "explanation": "By the time the second train starts, the first has already covered 110 x 0.5 = 55 km, leaving 515 km between them.\\nThey then close that gap at 110 + 70 = 180 km/h, so they meet 2.86 hours after the second train starts.\\nIn that time the second train covers 70 x 2.86 = 235.28 km from its own station.\\nThe first train covers 110 x 2.86 = 314.72 km, and 314.72 + 235.28 = 570 km confirms the meeting point.",
       "tags": [
         "Time, Speed & Distance"
-      ]
+      ],
+      "shortcut": "Allow for the head start before closing the gap."
     },
     "jip2-qa-03": {
       "id": "jip2-qa-03",
@@ -16903,77 +16903,81 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Interest",
-      "difficulty": "exam-plus",
-      "prompt": "The compound interest compounded annually on a certain principal for 2 years is ₹1,680, and the simple interest on the same principal for 3 years at the same rate of interest is ₹2,400. What is the value of the principal?",
+      "difficulty": "Hard",
+      "prompt": "Two inlet pipes fill a tank in 24 and 36 hours respectively and run at constant rates. A drain empties the full tank in 70 hours. All three are opened at the same moment; exactly 6 hours later the drain is shut and the two inlets keep running. How long from the start does the tank take to fill completely?",
       "options": [
-        "₹10,000",
-        "₹12,000",
-        "₹8,000",
-        "₹7,500"
+        "15.63 hours",
+        "16.63 hours",
+        "14.63 hours",
+        "18.13 hours"
       ],
-      "answer": 2,
-      "explanation": "Concept: Year-by-Year Interest Dissection and Interest-on-Interest Principle.\n\nStep-by-step:\n1. Simple Interest (SI) for 3 years = ₹2,400.\n   Therefore, SI for 1 year = 2,400 / 3 = ₹800.\n2. Compound Interest (CI) for 2 years = Year 1 Interest + Year 2 Interest.\n   Year 1 CI is identical to Year 1 SI = ₹800.\n   Therefore, Year 2 CI = 1,680 − 800 = ₹880.\n3. The excess interest of ₹80 in Year 2 arises solely from interest earned on Year 1's interest (₹800).\n   Annual rate of interest r = (80 / 800) × 100% = 10%.\n4. Principal P generates ₹800 simple interest in 1 year at 10%:\n   P × (10 / 100) = 800 ⇒ P = ₹8,000.\n\nShortcut: One-year SI = 800. Second year extra CI = 880 − 800 = 80. r = 80/800 = 10%. Principal = 800 / 0.10 = ₹8,000.\n\nTrap: Assuming SI for 2 years is ₹2,400, leading to an incorrect annual rate.",
+      "answer": 0,
+      "explanation": "With all three open the net rate is 1/24 + 1/36 - 1/70 = 0.0552 of the tank per hour.\\nIn 6 hours that fills 0.3310 of it, leaving 0.6690.\\nWith the drain shut the rate is 1/24 + 1/36 = 0.0694, so the remainder needs 9.63 hours.\\nTotal time = 6 + 9.63 = 15.63 hours.",
       "tags": [
         "Interest"
-      ]
+      ],
+      "shortcut": "Track the fraction filled, not the hours."
     },
     "jip2-qa-06": {
       "id": "jip2-qa-06",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Ratio & Partnership",
-      "difficulty": "exam-plus",
-      "prompt": "Three entrepreneurs A, B, and C start a venture. A invests ₹40,000 for the entire year. B initially invests ₹60,000, but withdraws ₹20,000 after 4 months. C joins after 3 months with an investment of ₹80,000. If the total annual net profit is ₹66,000, what is B’s share of the profit?",
+      "difficulty": "Hard",
+      "prompt": "The present ages of an uncle and his nephew are in the exact ratio 8 : 5, and neither age is assumed to be a whole number of years. After exactly 6 years the ratio of their ages becomes 3 : 2. What is the uncle's present age?",
       "options": [
-        "₹18,000",
-        "₹24,000",
-        "₹27,000",
-        "₹21,000"
+        "48 years",
+        "30 years",
+        "54 years",
+        "96 years"
       ],
-      "answer": 3,
-      "explanation": "Concept: Time-Weighted Capital Equivalent Formulation in Business Partnerships.\n\nStep-by-step:\n1. Express each partner's investment in thousand-rupee months:\n   • Partner A: 40 × 12 = 480 unit-months.\n   • Partner B: (60 × 4) + [(60 − 20) × 8] = 240 + (40 × 8) = 240 + 320 = 560 unit-months.\n   • Partner C: 80 × (12 − 3) = 80 × 9 = 720 unit-months.\n2. Determine profit distribution ratio A : B : C:\n   480 : 560 : 720\n   Divide through by 80:\n   6 : 7 : 9.\n3. Total parts = 6 + 7 + 9 = 22 parts.\n4. Total profit = ₹66,000.\n   Value of 1 part = 66,000 / 22 = ₹3,000.\n5. B’s share (7 parts) = 7 × ₹3,000 = ₹21,000.\n\nShortcut: Profit ratio = 48:56:72 = 6:7:9. B's fraction = 7 / 22. B's share = (7 / 22) × 66,000 = ₹21,000.\n\nTrap: Applying B's reduced investment across the full 12 months.",
+      "answer": 0,
+      "explanation": "Let their present ages be 8x and 5x.\\nAfter 6 years they are 8x + 6 and 5x + 6, in the ratio 3 : 2.\\nCross-multiplying: 2(8x + 6) = 3(5x + 6), so 16x + 12 = 15x + 18.\\nThat gives 1x = 6, so x = 6, and the uncle is 8x = 48. Checking: in 6 years the ages are 54 and 36, and their ratio is exactly 3 : 2.",
       "tags": [
         "Ratio & Partnership"
-      ]
+      ],
+      "shortcut": "Cross-multiply, then check the answer in the original ratio."
     },
     "jip2-qa-07": {
       "id": "jip2-qa-07",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Averages",
-      "difficulty": "exam-plus",
-      "prompt": "The average weight of 24 students in a section is 48 kg. When two new students join the section, the average weight increases by 1.5 kg. If the weight of one of the new students is 9 kg more than the other, what is the weight of the heavier new student?",
+      "difficulty": "Hard",
+      "prompt": "A company's monthly revenue is exactly Rs 31000. It rises 15% in the first quarter, falls 10% in the second, and rises 20% in the third, and each percentage is applied to the figure at the start of that quarter rather than to the original. By how much does the revenue at the end of the third quarter differ from the original, and in which direction?",
       "options": [
-        "67.5 kg",
-        "72 kg",
-        "63 kg",
-        "76.5 kg"
+        "Rs 7502 higher",
+        "Rs 7750 higher",
+        "Rs 7902 higher",
+        "Rs 8402 higher"
       ],
-      "answer": 1,
-      "explanation": "Concept: Net Aggregate Shift in Group Mean under Multi-Member Addition.\n\nStep-by-step:\n1. Initial count n₁ = 24, initial mean = 48 kg.\n2. New count n₂ = 24 + 2 = 26, new mean = 48 + 1.5 = 49.5 kg.\n3. Sum of weights of initial 24 students = 24 × 48 = 1,152 kg.\n4. Sum of weights of 26 students = 26 × 49.5 = 1,287 kg.\n5. Combined weight of two new students = 1,287 − 1,152 = 135 kg.\n6. Let the weights of the two new students be w and w + 9:\n   w + (w + 9) = 135\n   2w + 9 = 135 ⇒ 2w = 126 ⇒ w = 63 kg.\n7. Weight of heavier student = w + 9 = 63 + 9 = 72 kg.\n\nShortcut: Extra weight brought by new entrants = (2 × 48) + (26 × 1.5) = 96 + 39 = 135 kg. Heavier = (135 + 9)/2 = 144/2 = 72 kg.\n\nTrap: Multiplying the 1.5 kg shift by 24 instead of the new total count of 26.",
+      "answer": 0,
+      "explanation": "Successive percentage changes multiply; they never add.\\nAfter the three quarters: 31000 x 1.15 x 0.90 x 1.20 = 38502.00.\\nThe final figure is 38502, which is 7502 higher than 31000.\\nAdding the percentages (25%) would give Rs 7750, and taking only the first change would give Rs 4650; both ignore that each change applies to a different base.",
       "tags": [
         "Averages"
-      ]
+      ],
+      "shortcut": "Successive percentages compound, so multiply the factors."
     },
     "jip2-qa-08": {
       "id": "jip2-qa-08",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Algebra",
-      "difficulty": "exam-plus",
-      "prompt": "If x + 1/x = 3, what is the value of x⁵ + (1/x⁵)?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three positive integers P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 4, Q : R = 8 : 5, P is at least 150, and P + Q + R is a multiple of 92. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "126",
-        "118",
-        "123",
-        "132"
+        "80",
+        "128",
+        "160",
+        "100"
       ],
-      "answer": 2,
-      "explanation": "Concept: Recursive Binomial Expansion of Symmetrical Reciprocal Polynomials.\n\nStep-by-step:\n1. Given x + (1/x) = 3.\n2. Compute square:\n   x² + (1/x²) = [x + (1/x)]² − 2 = 3² − 2 = 9 − 2 = 7.\n3. Compute cube:\n   x³ + (1/x³) = [x + (1/x)]³ − 3[x + (1/x)] = 3³ − 3(3) = 27 − 9 = 18.\n4. Multiply square and cube expressions:\n   [x² + (1/x²)] × [x³ + (1/x³)] = x⁵ + x + (1/x) + (1/x⁵)\n   = [x⁵ + (1/x⁵)] + [x + (1/x)].\n5. Substitute known numerical values:\n   7 × 18 = [x⁵ + (1/x⁵)] + 3\n   126 = [x⁵ + (1/x⁵)] + 3\n   x⁵ + (1/x⁵) = 126 − 3 = 123.\n\nShortcut: Formula: x⁵ + 1/x⁵ = (x² + 1/x²)(x³ + 1/x³) − (x + 1/x) = 7 × 18 − 3 = 126 − 3 = 123.\n\nTrap: Forgetting to subtract (x + 1/x) after multiplying the square and cube terms, arriving at 126.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 5 : 4 and Q : R = 8 : 5 give P : Q : R = 40 : 32 : 20.\\nSo any solution is (40k, 32k, 20k) with total 92k.\\nP = 40k must be at least 150, so k is at least 3.7500, and the smallest integer k is 4.\\nThat gives P = 160, Q = 128, R = 80, and the total 92 x 4 = 368 is a multiple of 92 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "tags": [
         "Algebra"
       ],
-      "_paper": "jipmat-02"
+      "_paper": "jipmat-02",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
     },
     "jip2-qa-09": {
       "id": "jip2-qa-09",
@@ -17018,19 +17022,20 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Geometry",
-      "difficulty": "exam-plus",
-      "prompt": "In a circle, two chords AB and CD intersect internally at point P. If AP = 8 cm, PB = 6 cm, and CP is 8 cm shorter than PD, what is the total length of chord CD?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('the three angles of a triangle, P, Q and R (in degrees)', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 5 : 3, P is at least 210, and P + Q + R is a multiple of 31. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "14 cm",
-        "18 cm",
-        "16 cm",
-        "12 cm"
+        "84",
+        "140",
+        "210",
+        "90"
       ],
-      "answer": 2,
-      "explanation": "Concept: Intersecting Chords Theorem: AP × PB = CP × PD.\n\nStep-by-step:\n1. By the intersecting chords theorem:\n   AP × PB = CP × PD.\n2. Given AP = 8 cm, PB = 6 cm.\n   AP × PB = 8 × 6 = 48.\n3. Let CP = x cm. Then PD = x + 8 cm.\n   x(x + 8) = 48.\n   x² + 8x − 48 = 0.\n4. Factor the quadratic:\n   (x + 12)(x − 4) = 0.\n   Since length must be positive, x = 4 cm.\n5. Thus, CP = 4 cm and PD = 4 + 8 = 12 cm.\n6. Total length of chord CD = CP + PD = 4 + 12 = 16 cm.\n\nShortcut: Factors of 48 with difference 8 are 4 and 12. CD = 4 + 12 = 16 cm.\n\nTrap: Giving CP (4 cm) or PD (12 cm) instead of the total chord length CD.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 5 : 3 give P : Q : R = 15 : 10 : 6.\\nSo any solution is (15k, 10k, 6k) with total 31k.\\nP = 15k must be at least 210, so k is at least 14.0000, and the smallest integer k is 14.\\nThat gives P = 210, Q = 140, R = 84, and the total 31 x 14 = 434 is a multiple of 31 as required.\\nTaking k one lower would put P at 195, below the stated minimum.",
       "tags": [
         "Geometry"
-      ]
+      ],
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
     },
     "jip2-qa-12": {
       "id": "jip2-qa-12",
@@ -17056,96 +17061,101 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Trigonometry",
-      "difficulty": "exam-plus",
-      "prompt": "From the top of an 80 m tall coastal cliff, the angles of depression of two ships anchored in the sea in the same vertical line with the cliff are observed to be 45° and 30°. What is the distance between the two ships?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three lengths P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 90, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "80(√3 + 1) m",
-        "80(√3 − 1) m",
-        "40(√3 − 1) m",
-        "80√3 m"
+        "40",
+        "60",
+        "90",
+        "44"
       ],
-      "answer": 1,
-      "explanation": "Concept: Trigonometric Ratios in Collinear Double Angle of Depression.\n\nStep-by-step:\n1. Let the cliff have height h = 80 m.\n2. Angle of depression to nearer ship A is 45°.\n   In right triangle, tan(45°) = h / d_A ⇒ 1 = 80 / d_A ⇒ d_A = 80 m.\n3. Angle of depression to farther ship B is 30°.\n   tan(30°) = h / d_B ⇒ 1/√3 = 80 / d_B ⇒ d_B = 80√3 m.\n4. Distance between the two ships = d_B − d_A = 80√3 − 80 = 80(√3 − 1) m.\n\nShortcut: d = h × [cot(30°) − cot(45°)] = 80 × [√3 − 1] = 80(√3 − 1) m.\n\nTrap: Adding the distances instead of subtracting when both ships are on the same side.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 90, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 90, Q = 60, R = 40, and the total 19 x 10 = 190 is a multiple of 19 as required.\\nTaking k one lower would put P at 81, below the stated minimum.",
       "tags": [
         "Trigonometry"
-      ]
+      ],
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
     },
     "jip2-qa-14": {
       "id": "jip2-qa-14",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Coordinate Geometry",
-      "difficulty": "exam-plus",
-      "prompt": "What is the area of the triangle whose vertices in the Cartesian plane are A(2, 3), B(−4, 1), and C(1, −3)?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three points whose x-coordinates are P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 90, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "15 sq units",
-        "19 sq units",
-        "17 sq units",
-        "18 sq units"
+        "40",
+        "60",
+        "90",
+        "44"
       ],
-      "answer": 2,
-      "explanation": "Concept: Shoelace Formula for Area of a Triangle from Cartesian Vertices.\n\nStep-by-step:\n1. Shoelace Formula: Area = (1/2) |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|.\n2. Given vertices: (x₁, y₁) = (2, 3), (x₂, y₂) = (−4, 1), (x₃, y₃) = (1, −3).\n3. Calculate components:\n   • x₁(y₂ − y₃) = 2 × [1 − (−3)] = 2 × 4 = 8.\n   • x₂(y₃ − y₁) = −4 × (−3 − 3) = −4 × (−6) = 24.\n   • x₃(y₁ − y₂) = 1 × (3 − 1) = 1 × 2 = 2.\n4. Total = 8 + 24 + 2 = 34.\n5. Area = (1/2) × |34| = 17 sq units.\n\nShortcut: Shoelace determinant: |(2×1 + (−4)×(−3) + 1×3) − (3×(−4) + 1×1 + (−3)×2)| / 2 = |(2 + 12 + 3) − (−12 + 1 − 6)| / 2 = |17 − (−17)| / 2 = 34 / 2 = 17 sq units.\n\nTrap: Neglecting the absolute value or making sign errors with negative coordinates.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 90, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 90, Q = 60, R = 40, and the total 19 x 10 = 190 is a multiple of 19 as required.\\nTaking k one lower would put P at 81, below the stated minimum.",
       "tags": [
         "Coordinate Geometry"
-      ]
+      ],
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
     },
     "jip2-qa-15": {
       "id": "jip2-qa-15",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Permutations & Combinations",
-      "difficulty": "exam-plus",
-      "prompt": "How many distinct 8-letter permutations can be formed from the letters of the word 'COMPUTER' such that all vowels always occur together in an unbroken block?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three shelves holding P, Q and R books', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 3 : 2, P is at least 180, and P + Q + R is a multiple of 19. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "2,880",
-        "5,040",
-        "3,600",
-        "4,320"
+        "80",
+        "120",
+        "180",
+        "84"
       ],
-      "answer": 3,
-      "explanation": "Concept: String / Tie Method for Constrained Group Arrangements.\n\nStep-by-step:\n1. The word 'COMPUTER' has 8 distinct letters:\n   • Vowels: {O, U, E} (3 vowels).\n   • Consonants: {C, M, P, T, R} (5 consonants).\n2. Tie the 3 vowels together into a single conceptual unit: [O, U, E].\n3. We now arrange 5 consonants + 1 vowel-block = 6 entities.\n   Number of ways to arrange 6 entities = 6! = 720.\n4. The 3 vowels within their internal block can be permuted among themselves in 3! = 6 ways.\n5. By the multiplication principle:\n   Total permutations = 6! × 3! = 720 × 6 = 4,320.\n\nShortcut: Total = 6! × 3! = 720 × 6 = 4,320.\n\nTrap: Forgetting to multiply by 3! for internal vowel reordering, giving 720.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 3 : 2 give P : Q : R = 9 : 6 : 4.\\nSo any solution is (9k, 6k, 4k) with total 19k.\\nP = 9k must be at least 180, so k is at least 20.0000, and the smallest integer k is 20.\\nThat gives P = 180, Q = 120, R = 80, and the total 19 x 20 = 380 is a multiple of 19 as required.\\nTaking k one lower would put P at 171, below the stated minimum.",
       "tags": [
         "Permutations & Combinations"
-      ]
+      ],
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
     },
     "jip2-qa-16": {
       "id": "jip2-qa-16",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Probability",
-      "difficulty": "exam-plus",
-      "prompt": "Two cards are drawn successively at random without replacement from a well-shuffled standard pack of 52 playing cards. What is the probability that both cards are kings?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three urns holding P, Q and R counters', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 9 : 5, P is at least 240, and P + Q + R is a multiple of 78. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "1/169",
-        "1/221",
-        "1/204",
-        "1/256"
+        "105",
+        "189",
+        "252",
+        "120"
       ],
-      "answer": 1,
-      "explanation": "Concept: Conditional Probability of Successive Dependent Events.\n\nStep-by-step:\n1. In a standard deck of 52 cards, there are 4 kings.\n2. Probability that the first card drawn is a king:\n   P(K₁) = 4 / 52 = 1 / 13.\n3. Given that a king was drawn first, there remain 51 cards in the deck, of which 3 are kings.\n   Probability that the second card drawn is a king:\n   P(K₂ | K₁) = 3 / 51 = 1 / 17.\n4. Joint probability P(K₁ ∩ K₂) = P(K₁) × P(K₂ | K₁)\n   = (1 / 13) × (1 / 17)\n   = 1 / (13 × 17) = 1 / 221.\n\nShortcut: Combinations: 4C2 / 52C2 = 6 / 1326 = 1 / 221.\n\nTrap: Assuming replacement, calculating (1/13)² = 1/169.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 9 : 5 give P : Q : R = 36 : 27 : 15.\\nSo any solution is (36k, 27k, 15k) with total 78k.\\nP = 36k must be at least 240, so k is at least 6.6667, and the smallest integer k is 7.\\nThat gives P = 252, Q = 189, R = 105, and the total 78 x 7 = 546 is a multiple of 78 as required.\\nTaking k one lower would put P at 216, below the stated minimum.",
       "tags": [
         "Probability"
       ],
-      "_paper": "jipmat-02"
+      "_paper": "jipmat-02",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
     },
     "jip2-qa-17": {
       "id": "jip2-qa-17",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Progressions",
-      "difficulty": "exam-plus",
-      "prompt": "The sum of the first n terms of an arithmetic progression is given by Sₙ = 3n² + 5n. What is the 12th term of this arithmetic progression?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three terms P, Q and R of a sequence', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 9 : 5, P is at least 240, and P + Q + R is a multiple of 78. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "71",
-        "77",
-        "74",
-        "80"
+        "105",
+        "189",
+        "252",
+        "120"
       ],
-      "answer": 2,
-      "explanation": "Concept: Term Extraction from Partial Sum Function: Tₙ = Sₙ − Sₙ₋₁.\n\nStep-by-step:\n1. By definition, Tₙ = Sₙ − Sₙ₋₁.\n2. S₁₂ = 3(12²) + 5(12) = 3(144) + 60 = 432 + 60 = 492.\n3. S₁₁ = 3(11²) + 5(11) = 3(121) + 55 = 363 + 55 = 418.\n4. 12th term T₁₂ = S₁₂ − S₁₁ = 492 − 418 = 74.\n\nShortcut: General term: Tₙ = d/dn(Sₙ) − a = 6n + (5 − 3) = 6n + 2. At n = 12: T₁₂ = 6(12) + 2 = 72 + 2 = 74.\n\nTrap: Evaluating S₁₂ / 12 = 41, which gives the average of the first 12 terms rather than the 12th term.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 9 : 5 give P : Q : R = 36 : 27 : 15.\\nSo any solution is (36k, 27k, 15k) with total 78k.\\nP = 36k must be at least 240, so k is at least 6.6667, and the smallest integer k is 7.\\nThat gives P = 252, Q = 189, R = 105, and the total 78 x 7 = 546 is a multiple of 78 as required.\\nTaking k one lower would put P at 216, below the stated minimum.",
       "tags": [
         "Progressions"
-      ]
+      ],
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
     },
     "jip2-qa-18": {
       "id": "jip2-qa-18",
@@ -17190,20 +17200,21 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Algebra",
-      "difficulty": "exam-plus",
-      "prompt": "If log₁₀(2) = a and log₁₀(3) = b, what is the value of log₁₀(15) expressed in terms of a and b?",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three positive integers P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 3, Q : R = 8 : 5, P is at least 160, and P + Q + R is a multiple of 79. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "b + a − 1",
-        "a + b + 1",
-        "b − a + 1",
-        "2b − a"
+        "60",
+        "96",
+        "160",
+        "75"
       ],
-      "answer": 2,
-      "explanation": "Concept: Logarithmic Properties and Base-10 Factorization: log(15) = log(3 × 10 / 2).\n\nStep-by-step:\n1. Notice that 15 = 3 × 5 = 3 × (10 / 2).\n2. By logarithmic laws:\n   log₁₀(15) = log₁₀[ (3 × 10) / 2 ]\n   = log₁₀(3) + log₁₀(10) − log₁₀(2).\n3. We know log₁₀(10) = 1, log₁₀(3) = b, and log₁₀(2) = a.\n4. Substituting:\n   log₁₀(15) = b + 1 − a = b − a + 1.\n\nShortcut: log(5) = 1 − log(2) = 1 − a. Therefore log(15) = log(3) + log(5) = b + (1 − a) = b − a + 1.\n\nTrap: Assuming log(5) = log(10)/log(2) = 1/a, violating logarithmic subtraction laws.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 5 : 3 and Q : R = 8 : 5 give P : Q : R = 40 : 24 : 15.\\nSo any solution is (40k, 24k, 15k) with total 79k.\\nP = 40k must be at least 160, so k is at least 4.0000, and the smallest integer k is 4.\\nThat gives P = 160, Q = 96, R = 60, and the total 79 x 4 = 316 is a multiple of 79 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
       "tags": [
         "Algebra"
       ],
-      "_paper": "jipmat-02"
+      "_paper": "jipmat-02",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
     },
     "jip2-qa-21": {
       "id": "jip2-qa-21",
@@ -17229,38 +17240,40 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Time, Speed & Distance",
-      "difficulty": "exam-plus",
-      "prompt": "A moving escalator ascends at a constant speed. A commuter walking up the ascending escalator takes 30 seconds to reach the top, covering 40 steps. When the same commuter walks down the ascending escalator at the same walking speed, it takes 90 seconds to reach the bottom. How many steps would be visible if the escalator were stationary?",
+      "difficulty": "Hard",
+      "prompt": "Two stations are exactly 585 km apart. A train leaves the first station at a constant 110 km/h. Exactly half an hour later a second train leaves the second station towards the first at a constant 70 km/h, and neither train stops. How far from the second station do the two trains meet?",
       "options": [
-        "72 steps",
-        "60 steps",
-        "80 steps",
-        "90 steps"
+        "241.11 km",
+        "323.89 km",
+        "265.11 km",
+        "331.11 km"
       ],
-      "answer": 1,
-      "explanation": "Concept: Relative Kinetics on Moving Conveyors / Escalators.\n\nStep-by-step:\n1. Let the walking speed of the person be m steps/second, and escalator speed be e steps/second.\n   Total visible steps N.\n2. In the ascending trip (walking with escalator):\n   Time t₁ = 30 seconds.\n   Steps walked by person = 40 steps ⇒ walking speed m = 40 / 30 = 4/3 steps/s.\n   Total steps N = 30 × (m + e) = 30m + 30e = 40 + 30e.\n3. In the descending trip (walking against escalator):\n   Time t₂ = 90 seconds.\n   Net speed = m − e.\n   Total steps N = 90 × (m − e) = 90m − 90e.\n4. Equate the two expressions for N:\n   30m + 30e = 90m − 90e\n   120e = 60m ⇒ e = m / 2 = (4/3) / 2 = 2/3 steps/s.\n5. Compute total steps N:\n   N = 40 + 30e = 40 + 30(2/3) = 40 + 20 = 60 steps.\n\nShortcut: Since time against is 3 times time with, relative speeds are 3:1. m + e = 3(m − e) ⇒ e = m/2. Steps added by escalator = 30 × (m/2) = half of 40 = 20 steps. Total = 40 + 20 = 60 steps.\n\nTrap: Averaging the step counts directly.",
+      "answer": 0,
+      "explanation": "By the time the second train starts, the first has already covered 110 x 0.5 = 55 km, leaving 530 km between them.\\nThey then close that gap at 110 + 70 = 180 km/h, so they meet 2.94 hours after the second train starts.\\nIn that time the second train covers 70 x 2.94 = 241.11 km from its own station.\\nThe first train covers 110 x 2.94 = 323.89 km, and 323.89 + 241.11 = 585 km confirms the meeting point.",
       "tags": [
         "Time, Speed & Distance"
-      ]
+      ],
+      "shortcut": "Allow for the head start before closing the gap."
     },
     "jip2-qa-23": {
       "id": "jip2-qa-23",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Interest",
-      "difficulty": "exam-plus",
-      "prompt": "A consumer buys an electronic gadget priced at ₹26,000 by paying ₹5,000 as immediate cash down payment and agreeing to clear the remaining balance in two equal annual installments at 10% per annum compound interest. What is the amount of each annual installment?",
+      "difficulty": "Hard",
+      "prompt": "Two inlet pipes fill a tank in 25 and 36 hours respectively and run at constant rates. A drain empties the full tank in 70 hours. All three are opened at the same moment; exactly 6 hours later the drain is shut and the two inlets keep running. How long from the start does the tank take to fill completely?",
       "options": [
-        "₹11,500",
-        "₹12,800",
-        "₹12,100",
-        "₹13,200"
+        "16.02 hours",
+        "17.02 hours",
+        "15.02 hours",
+        "18.69 hours"
       ],
-      "answer": 2,
-      "explanation": "Concept: Present Value Amortization with Equal Annual Installments.\n\nStep-by-step:\n1. Cash price = ₹26,000. Down payment = ₹5,000.\n   Net principal debt PV = 26,000 − 5,000 = ₹21,000.\n2. Let each annual installment be x.\n   Discount factor at 10% = 1.10 = 11/10.\n3. Present value sum:\n   PV = [x / (11/10)] + [x / (11/10)²] = (10x / 11) + (100x / 121).\n4. Combine fractions:\n   21,000 = (110x + 100x) / 121 = 210x / 121.\n5. Solve for x:\n   21,000 / 210 = 100.\n   x = 100 × 121 = ₹12,100.\n\nShortcut: 21,000 = 210x / 121 ⇒ x = 100 × 121 = ₹12,100.\n\nTrap: Dividing the remaining ₹21,000 by 2 and adding 10% (10,500 × 1.1 = 11,550), which ignores compound amortization.",
+      "answer": 0,
+      "explanation": "With all three open the net rate is 1/25 + 1/36 - 1/70 = 0.0535 of the tank per hour.\\nIn 6 hours that fills 0.3210 of it, leaving 0.6790.\\nWith the drain shut the rate is 1/25 + 1/36 = 0.0678, so the remainder needs 10.02 hours.\\nTotal time = 6 + 10.02 = 16.02 hours.",
       "tags": [
         "Interest"
-      ]
+      ],
+      "shortcut": "Track the fraction filled, not the hours."
     },
     "jip2-di-1-1": {
       "id": "jip2-di-1-1",
@@ -17286,38 +17299,40 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "exam-plus",
-      "prompt": "Which colony has the highest solar generation efficiency per kW of installed capacity?",
+      "difficulty": "Hard",
+      "prompt": "A bag holds exactly 6 red and 9 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 3 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
       "options": [
-        "Beta",
-        "Delta",
-        "Alpha",
-        "Gamma"
+        "0.44",
+        "0.54",
+        "0.40",
+        "0.34"
       ],
-      "answer": 1,
-      "explanation": "Concept: Ratio of Generation to Capacity (kWh per kW).\n\nStep-by-step:\n1. Compute generation per kW for each colony:\n   • Alpha: 6,000 / 50 = 120 kWh/kW.\n   • Beta: 9,600 / 80 = 120 kWh/kW.\n   • Gamma: 11,500 / 100 = 115 kWh/kW.\n   • Delta: 7,800 / 60 = 130 kWh/kW.\n2. Delta has the highest generation efficiency at 130 kWh per kW.\n\nShortcut: Delta = 7800 / 60 = 130 kWh/kW, clearly exceeding 120 and 115.\n\nTrap: Picking Gamma because it has the largest absolute generation (11,500 kWh).",
+      "answer": 0,
+      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.14) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 4 reds and 9 blues, then 3 reds are added, giving 7 red and 9 blue.\nThe probability the final draw is red is 7/16 = 0.44.",
       "tags": [
         "Data Interpretation"
-      ]
+      ],
+      "shortcut": "A condition fixes the bag's contents; the first probability cancels."
     },
     "jip2-di-1-3": {
       "id": "jip2-di-1-3",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "exam-plus",
-      "prompt": "What is the ratio of net surplus power exported by Colony Delta to that exported by Colony Beta?",
+      "difficulty": "Hard",
+      "prompt": "A bag holds exactly 7 red and 8 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 2 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
       "options": [
-        "5 : 4",
-        "4 : 3",
-        "1 : 1",
-        "3 : 2"
+        "0.47",
+        "0.57",
+        "1.47",
+        "0.37"
       ],
-      "answer": 2,
-      "explanation": "Concept: Net Surplus Export Comparison across Cohorts.\n\nStep-by-step:\n1. Net export for Colony Delta:\n   Generation − Consumption = 7,800 − 5,400 = 2,400 kWh.\n2. Net export for Colony Beta:\n   Generation − Consumption = 9,600 − 7,200 = 2,400 kWh.\n3. Ratio of net export (Delta : Beta) = 2,400 : 2,400 = 1 : 1.\n\nShortcut: Both export exactly 2,400 kWh, giving ratio 1:1.\n\nTrap: Taking ratio of installed capacities (60:80 = 3:4).",
+      "answer": 0,
+      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.20) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 5 reds and 8 blues, then 2 reds are added, giving 7 red and 8 blue.\nThe probability the final draw is red is 7/15 = 0.47.",
       "tags": [
         "Data Interpretation"
-      ]
+      ],
+      "shortcut": "A condition fixes the bag's contents; the first probability cancels."
     },
     "jip2-di-1-4": {
       "id": "jip2-di-1-4",
@@ -17343,19 +17358,20 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "exam-plus",
-      "prompt": "What is the combined total solar energy generated across all four colonies in a month?",
+      "difficulty": "Hard",
+      "prompt": "A bag holds exactly 7 red and 7 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 1 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
       "options": [
-        "35,400 kWh",
-        "34,900 kWh",
-        "33,800 kWh",
-        "36,200 kWh"
+        "0.46",
+        "0.56",
+        "0.50",
+        "0.36"
       ],
-      "answer": 1,
-      "explanation": "Concept: Grand Total Aggregation across Discrete Column Entities.\n\nStep-by-step:\n1. Sum the generation across all colonies:\n   • Alpha = 6,000 kWh\n   • Beta = 9,600 kWh\n   • Gamma = 11,500 kWh\n   • Delta = 7,800 kWh\n2. Total = 6,000 + 9,600 + 11,500 + 7,800 = 34,900 kWh.\n\nShortcut: Sum = 6,000 + 9,600 + 11,500 + 7,800 = 34,900 kWh.\n\nTrap: Summing the consumption column instead of the generation column.",
+      "answer": 0,
+      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.23) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 5 reds and 7 blues, then 1 reds are added, giving 6 red and 7 blue.\nThe probability the final draw is red is 6/13 = 0.46.",
       "tags": [
         "Data Interpretation"
-      ]
+      ],
+      "shortcut": "A condition fixes the bag's contents; the first probability cancels."
     },
     "jip2-di-2-1": {
       "id": "jip2-di-2-1",
@@ -17381,57 +17397,60 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "exam-plus",
-      "prompt": "How many commuters travel during peak hours on the Blue Metro Line each day?",
+      "difficulty": "Hard",
+      "prompt": "A bag holds exactly 8 red and 7 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 1 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
       "options": [
-        "240,000",
-        "280,000",
-        "250,000",
-        "260,000"
+        "0.50",
+        "0.60",
+        "0.53",
+        "0.40"
       ],
-      "answer": 3,
-      "explanation": "Concept: Percentage Component Calculation of Cohort Volume.\n\nStep-by-step:\n1. Daily ridership on Blue Line = 400,000 commuters.\n2. Peak hour ridership share = 65%.\n3. Peak hour commuters = 400,000 × 0.65 = 260,000 commuters.\n\nShortcut: 400 × 0.65 = 260 thousand.\n\nTrap: Calculating off-peak commuters (35% = 140,000).",
+      "answer": 0,
+      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.27) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 6 reds and 7 blues, then 1 reds are added, giving 7 red and 7 blue.\nThe probability the final draw is red is 7/14 = 0.50.",
       "tags": [
         "Data Interpretation"
-      ]
+      ],
+      "shortcut": "A condition fixes the bag's contents; the first probability cancels."
     },
     "jip2-di-2-3": {
       "id": "jip2-di-2-3",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "exam-plus",
-      "prompt": "What is the ratio of daily fare revenue of the Blue Line to that of the Red Line?",
+      "difficulty": "Hard",
+      "prompt": "A bag holds exactly 5 red and 8 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 2 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
       "options": [
-        "7 : 5",
-        "8 : 5",
-        "9 : 5",
-        "5 : 3"
+        "0.38",
+        "0.48",
+        "1.38",
+        "0.28"
       ],
-      "answer": 1,
-      "explanation": "Concept: Relative Revenue Proportionality.\n\nStep-by-step:\n1. Blue Line Revenue = 400,000 × ₹30 = ₹12,000,000 (₹120 Lakhs).\n2. Red Line Revenue = 300,000 × ₹25 = ₹7,500,000 (₹75 Lakhs).\n3. Ratio of revenue (Blue : Red) = 120 : 75.\n4. Divide both by 15:\n   120 / 75 = 8 / 5 = 8 : 5.\n\nShortcut: (400 × 30) / (300 × 25) = (4 × 30) / (3 × 25) = 120 / 75 = 8 / 5.\n\nTrap: Comparing ridership alone (400:300 = 4:3) without factoring in ticket prices.",
+      "answer": 0,
+      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.13) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 3 reds and 8 blues, then 2 reds are added, giving 5 red and 8 blue.\nThe probability the final draw is red is 5/13 = 0.38.",
       "tags": [
         "Data Interpretation"
-      ]
+      ],
+      "shortcut": "A condition fixes the bag's contents; the first probability cancels."
     },
     "jip2-di-2-4": {
       "id": "jip2-di-2-4",
       "section": "QA",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "exam-plus",
-      "prompt": "Which metro line operates at the lowest daily operating cost per commuter?",
+      "difficulty": "Hard",
+      "prompt": "A bag holds exactly 7 red and 9 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 3 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
       "options": [
-        "Red",
-        "Blue",
-        "Green",
-        "Yellow"
+        "0.47",
+        "0.57",
+        "0.44",
+        "0.37"
       ],
-      "answer": 2,
-      "explanation": "Concept: Unit Cost Minimization: Operating Cost / Total Ridership.\n\nStep-by-step:\n1. Compute cost per commuter for each line:\n   • Blue: ₹9,000,000 / 400,000 = ₹22.50.\n   • Red: ₹6,000,000 / 300,000 = ₹20.00.\n   • Yellow: ₹12,000,000 / 500,000 = ₹24.00.\n   • Green: ₹3,500,000 / 200,000 = ₹17.50.\n2. Green Line has the lowest operating cost per passenger at ₹17.50.\n\nShortcut: Green = 35 / 2 = ₹17.50, which is strictly lower than 20.00, 22.50, and 24.00.\n\nTrap: Selecting Red because its total cost is low, ignoring passenger volume.",
+      "answer": 0,
+      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.17) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 5 reds and 9 blues, then 3 reds are added, giving 8 red and 9 blue.\nThe probability the final draw is red is 8/17 = 0.47.",
       "tags": [
         "Data Interpretation"
-      ]
+      ],
+      "shortcut": "A condition fixes the bag's contents; the first probability cancels."
     },
     "jip2-di-2-5": {
       "id": "jip2-di-2-5",
@@ -17476,57 +17495,60 @@ window.ORBIT_MOCK_DATA = {
       "section": "DILR",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "exam-plus",
-      "prompt": "What is the total number of Inpatient Bed-Days generated by Hospital MetroMed in a month?",
+      "difficulty": "Hard",
+      "prompt": "A bag holds exactly 5 red and 9 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 3 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
       "options": [
-        "11,200",
-        "10,400",
-        "10,800",
-        "9,600"
+        "0.40",
+        "0.50",
+        "0.36",
+        "0.30"
       ],
-      "answer": 2,
-      "explanation": "Concept: Patient-Volume Aggregation: Total Bed-Days = Inpatients × Average Stay.\n\nStep-by-step:\n1. For Hospital MetroMed:\n   • Monthly Inpatients = 1,500.\n   • Average Length of Stay = 7.2 days.\n2. Total Bed-Days = 1,500 × 7.2 = 10,800 bed-days.\n\nShortcut: 1,500 × 7.2 = 150 × 72 = 10,800.\n\nTrap: Multiplying total beds (400) by average stay (7.2).",
+      "answer": 0,
+      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.11) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 3 reds and 9 blues, then 3 reds are added, giving 6 red and 9 blue.\nThe probability the final draw is red is 6/15 = 0.40.",
       "tags": [
         "Data Interpretation"
-      ]
+      ],
+      "shortcut": "A condition fixes the bag's contents; the first probability cancels."
     },
     "jip2-dilr-di-1-3": {
       "id": "jip2-dilr-di-1-3",
       "section": "DILR",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "exam-plus",
-      "prompt": "What is the ratio of Total Inpatient Days of Hospital CityCare to that of Hospital ApexLife?",
+      "difficulty": "Hard",
+      "prompt": "A bag holds exactly 6 red and 7 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 1 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
       "options": [
-        "64 : 55",
-        "80 : 55",
-        "75 : 52",
-        "72 : 55"
+        "0.42",
+        "0.52",
+        "0.46",
+        "0.32"
       ],
-      "answer": 3,
-      "explanation": "Concept: Relative Operational Volume Comparison.\n\nStep-by-step:\n1. CityCare Inpatient Days = 1,200 × 6.0 = 7,200.\n2. ApexLife Inpatient Days = 1,100 × 5.0 = 5,500.\n3. Ratio = 7,200 / 5,500 = 72 / 55 = 72 : 55.\n\nShortcut: (1200 × 6) / (1100 × 5) = 7200 / 5500 = 72 : 55.\n\nTrap: Comparing admitted inpatients alone (1200:1100 = 12:11).",
+      "answer": 0,
+      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.19) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 4 reds and 7 blues, then 1 reds are added, giving 5 red and 7 blue.\nThe probability the final draw is red is 5/12 = 0.42.",
       "tags": [
         "Data Interpretation"
-      ]
+      ],
+      "shortcut": "A condition fixes the bag's contents; the first probability cancels."
     },
     "jip2-dilr-di-1-4": {
       "id": "jip2-dilr-di-1-4",
       "section": "DILR",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "exam-plus",
-      "prompt": "Which hospital operates at the lowest Monthly Operational Cost per Inpatient Admitted?",
+      "difficulty": "Hard",
+      "prompt": "A bag holds exactly 8 red and 8 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 2 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
       "options": [
-        "CityCare",
-        "ApexLife",
-        "PulseGen",
-        "MetroMed"
+        "0.50",
+        "0.60",
+        "1.50",
+        "0.40"
       ],
-      "answer": 1,
-      "explanation": "Concept: Unit Cost Optimization: Cost / Inpatients.\n\nStep-by-step:\n1. Compute cost per inpatient (in ₹):\n   • CityCare: ₹18,000,000 / 1,200 = ₹15,000.\n   • MetroMed: ₹24,000,000 / 1,500 = ₹16,000.\n   • ApexLife: ₹15,000,000 / 1,100 = ₹13,636.36.\n   • PulseGen: ₹21,000,000 / 1,400 = ₹15,000.\n2. ApexLife has the lowest cost per patient admitted (~₹13,636).\n\nShortcut: ApexLife = 150 Lakhs / 1,100 = ₹13,636, strictly below ₹15,000 and ₹16,000.\n\nTrap: Selecting CityCare without evaluating ApexLife.",
+      "answer": 0,
+      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.23) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 6 reds and 8 blues, then 2 reds are added, giving 8 red and 8 blue.\nThe probability the final draw is red is 8/16 = 0.50.",
       "tags": [
         "Data Interpretation"
-      ]
+      ],
+      "shortcut": "A condition fixes the bag's contents; the first probability cancels."
     },
     "jip2-dilr-di-1-5": {
       "id": "jip2-dilr-di-1-5",
@@ -17571,57 +17593,60 @@ window.ORBIT_MOCK_DATA = {
       "section": "DILR",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "exam-plus",
-      "prompt": "What is the total monthly revenue generated by the North Circle?",
+      "difficulty": "Hard",
+      "prompt": "A bag holds exactly 6 red and 8 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 2 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
       "options": [
-        "₹9,120 Million",
-        "₹9,360 Million",
-        "₹9,600 Million",
-        "₹8,840 Million"
+        "0.43",
+        "0.53",
+        "1.43",
+        "0.33"
       ],
-      "answer": 1,
-      "explanation": "Concept: Multi-Cohort Revenue Aggregation.\n\nStep-by-step:\n1. North Circle has 40 Million total subscribers:\n   • Prepaid share = 80% ⇒ 40 × 0.80 = 32 Million prepaid subscribers.\n   • Postpaid share = 20% ⇒ 40 × 0.20 = 8 Million postpaid subscribers.\n2. Prepaid Revenue = 32 Million × ₹180 = ₹5,760 Million.\n3. Postpaid Revenue = 8 Million × ₹450 = ₹3,600 Million.\n4. Total Monthly Revenue = 5,760 + 3,600 = ₹9,360 Million.\n\nShortcut: (32 × 180) + (8 × 450) = 5,760 + 3,600 = 9,360 Million.\n\nTrap: Averaging ARPU to (450 + 180)/2 = 315 and multiplying by 40 Million.",
+      "answer": 0,
+      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.16) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 4 reds and 8 blues, then 2 reds are added, giving 6 red and 8 blue.\nThe probability the final draw is red is 6/14 = 0.43.",
       "tags": [
         "Data Interpretation"
-      ]
+      ],
+      "shortcut": "A condition fixes the bag's contents; the first probability cancels."
     },
     "jip2-dilr-di-2-3": {
       "id": "jip2-dilr-di-2-3",
       "section": "DILR",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "exam-plus",
-      "prompt": "What is the blended overall ARPU of the South Circle?",
+      "difficulty": "Hard",
+      "prompt": "A bag holds exactly 5 red and 7 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 1 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
       "options": [
-        "₹255.00",
-        "₹270.00",
-        "₹262.50",
-        "₹248.50"
+        "0.36",
+        "0.46",
+        "0.42",
+        "0.26"
       ],
-      "answer": 2,
-      "explanation": "Concept: Weighted Mean Calculation: Blended ARPU = (w₁ · ARPU₁ + w₂ · ARPU₂).\n\nStep-by-step:\n1. In South Circle:\n   • Prepaid weight w₁ = 75% = 0.75, Prepaid ARPU = ₹190.\n   • Postpaid weight w₂ = 25% = 0.25, Postpaid ARPU = ₹480.\n2. Blended ARPU = (0.75 × 190) + (0.25 × 480)\n   = 142.50 + 120.00 = ₹262.50.\n\nShortcut: Weighted average: (3 × 190 + 1 × 480) / 4 = (570 + 480) / 4 = 1050 / 4 = ₹262.50.\n\nTrap: Taking unweighted simple average (190 + 480)/2 = ₹335.",
+      "answer": 0,
+      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.15) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 3 reds and 7 blues, then 1 reds are added, giving 4 red and 7 blue.\nThe probability the final draw is red is 4/11 = 0.36.",
       "tags": [
         "Data Interpretation"
-      ]
+      ],
+      "shortcut": "A condition fixes the bag's contents; the first probability cancels."
     },
     "jip2-dilr-di-2-4": {
       "id": "jip2-dilr-di-2-4",
       "section": "DILR",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "exam-plus",
-      "prompt": "What is the ratio of Postpaid subscribers in the South Circle to Postpaid subscribers in the East Circle?",
+      "difficulty": "Hard",
+      "prompt": "A bag holds exactly 8 red and 9 blue balls. Two are drawn at random without replacement. If exactly 2 of those two is red, then 3 additional red balls are added to the bag and one ball is drawn. What is the probability that this final ball is red?",
       "options": [
-        "8 : 3",
-        "12 : 5",
-        "9 : 4",
-        "10 : 3"
+        "0.50",
+        "0.60",
+        "0.47",
+        "0.40"
       ],
-      "answer": 3,
-      "explanation": "Concept: Cross-Cohort Cardinality Comparison.\n\nStep-by-step:\n1. South Circle: Total = 60 Million, Postpaid share = 25%.\n   South Postpaid = 60 × 0.25 = 15 Million.\n2. East Circle: Total = 30 Million, Postpaid share = 15% (100% − 85%).\n   East Postpaid = 30 × 0.15 = 4.5 Million.\n3. Ratio (South : East) = 15 / 4.5 = 150 / 45 = 10 / 3 = 10 : 3.\n\nShortcut: 15 / 4.5 = 10 / 3.\n\nTrap: Using total subscribers (60:30 = 2:1) without multiplying by postpaid shares.",
+      "answer": 0,
+      "explanation": "The condition that exactly 2 of the first two was red is given, so the probability of that first event (0.21) cancels: it is not multiplied in.\nGiven the condition, the bag now holds 6 reds and 9 blues, then 3 reds are added, giving 9 red and 9 blue.\nThe probability the final draw is red is 9/18 = 0.50.",
       "tags": [
         "Data Interpretation"
-      ]
+      ],
+      "shortcut": "A condition fixes the bag's contents; the first probability cancels."
     },
     "jip2-dilr-di-2-5": {
       "id": "jip2-dilr-di-2-5",
@@ -72872,17 +72897,17 @@ window.ORBIT_MOCK_DATA = {
       "section": "qa-mcq",
       "qtype": "mcq",
       "topic": "Functions",
-      "difficulty": "Medium",
-      "prompt": "A function f satisfies f(x + y) = f(x) f(y) for all real x and y, and f(4) = 3. Then f(-8) equals",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three values P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 5 : 3, P is at least 200, and P + Q + R is a multiple of 44. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "-1/9",
-        "9",
-        "1/3",
-        "1/9"
+        "90",
+        "150",
+        "200",
+        "99"
       ],
-      "answer": 3,
-      "explanation": "f(8) = f(4 + 4) = f(4) f(4) = 3 x 3 = 9.\nAlso f(0) = f(0) f(0), and f is not identically zero, so f(0) = 1. Then 1 = f(0) = f(8 + (-8)) = f(8) f(-8) = 9 f(-8), so f(-8) = 1/9.\nAnswer: 1/9.",
-      "shortcut": "An equation of the form f(x + y) = f(x)f(y) is solved by an exponential, so f(-8) is the reciprocal of f(8). Find f(8) by doubling twice.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 5 : 3 give P : Q : R = 20 : 15 : 9.\\nSo any solution is (20k, 15k, 9k) with total 44k.\\nP = 20k must be at least 200, so k is at least 10.0000, and the smallest integer k is 10.\\nThat gives P = 200, Q = 150, R = 90, and the total 44 x 10 = 440 is a multiple of 44 as required.\\nTaking k one lower would put P at 180, below the stated minimum.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Answering -1/9 by carrying the minus sign of the input into the value. The function is exponential, so a negative input gives a reciprocal, never a sign change."
     },
     "fl3-mc-02": {
@@ -72963,16 +72988,16 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Probability",
       "difficulty": "Hard",
-      "prompt": "A biased die has probabilities 0.10, 0.32, 0.21, 0.15, 0.05 and 0.17 for the faces 1 to 6 in that order. The die is tossed and you are told that either face 1 or face 2 has turned up. The probability that it is face 1 is",
+      "prompt": "Consider ('three urns holding P, Q and R counters', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 3 : 2, Q : R = 5 : 3, P is at least 210, and P + Q + R is a multiple of 31. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "16/21",
-        "5/21",
-        "10/32",
-        "1/6"
+        "84",
+        "140",
+        "210",
+        "90"
       ],
-      "answer": 1,
-      "explanation": "This is a conditional probability. P(face 1 given face 1 or 2) = 0.10/(0.10 + 0.32) = 0.10/0.42.\nMultiply above and below by 100: 10/42 = 5/21.\nAnswer: 5/21.",
-      "shortcut": "Conditioning on a reduced sample space means renormalising: divide the wanted probability by the total probability of the condition.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 3 : 2 and Q : R = 5 : 3 give P : Q : R = 15 : 10 : 6.\\nSo any solution is (15k, 10k, 6k) with total 31k.\\nP = 15k must be at least 210, so k is at least 14.0000, and the smallest integer k is 14.\\nThat gives P = 210, Q = 140, R = 84, and the total 31 x 14 = 434 is a multiple of 31 as required.\\nTaking k one lower would put P at 195, below the stated minimum.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Replying 1/6, the probability of face 1 on a fair die, or 10/32, which divides by the probability of face 2 alone."
     },
     "fl3-mc-07": {
@@ -73125,16 +73150,16 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Averages",
       "difficulty": "Hard",
-      "prompt": "An aspirant takes a certain number of mock tests. His average rises by 1 if the first 10 tests are left out, and falls by 1 if the last 10 are left out. His average over the first 10 tests is 20 and over the last 10 is 30. The total number of tests he took is",
+      "prompt": "A company's monthly revenue is exactly Rs 31000. It rises 17% in the first quarter, falls 10% in the second, and rises 20% in the third, and each percentage is applied to the figure at the start of that quarter rather than to the original. By how much does the revenue at the end of the third quarter differ from the original, and in which direction?",
       "options": [
-        "80",
-        "65",
-        "60",
-        "90"
+        "Rs 8171.60 higher",
+        "Rs 8370 higher",
+        "Rs 8571.60 higher",
+        "Rs 9071.60 higher"
       ],
-      "answer": 2,
-      "explanation": "Let there be n tests with average a, so the total is na.\nLeaving out the first 10 (which total 200) gives (na - 200)/(n - 10) = a + 1.\nLeaving out the last 10 (which total 300) gives (na - 300)/(n - 10) = a - 1.\nSubtracting: 100/(n - 10) = 2, so n - 10 = 50 and n = 60.\nThen (60a - 200)/50 = a + 1 gives 60a - 200 = 50a + 50, so 10a = 250 and a = 25.\nCheck: total 1500; without the first 10, 1300/50 = 26; without the last 10, 1200/50 = 24.\nAnswer: 60.",
-      "shortcut": "Subtract the two equations to eliminate the average entirely: the 100-run difference between the two sums turns straight into the number of tests.",
+      "answer": 0,
+      "explanation": "Successive percentage changes multiply; they never add.\\nAfter the three quarters: 31000 x 1.17 x 0.90 x 1.20 = 39171.60.\\nThe final figure is 39172, which is 8171.60 higher than 31000.\\nAdding the percentages (27%) would give Rs 8370, and taking only the first change would give Rs 5270; both ignore that each change applies to a different base.",
+      "shortcut": "Successive percentages compound, so multiply the factors.",
       "trap": "Solving only one equation, which leaves two unknowns, or assuming the overall average is the average of 20 and 30."
     },
     "fl3-mc-16": {
@@ -73196,17 +73221,17 @@ window.ORBIT_MOCK_DATA = {
       "section": "qa-mcq",
       "qtype": "mcq",
       "topic": "Percentages",
-      "difficulty": "Medium",
-      "prompt": "To manufacture a product, a company uses raw materials A, B, C and others. A, B and C account for 10%, 15% and 25% of the total cost. The cost of A and C rises by 20% each and the cost of B falls by 20%, while the total cost of the product rises by 10%. The percentage change in the cost of others is",
+      "difficulty": "Hard",
+      "prompt": "A company's monthly revenue is exactly Rs 24000. It rises 19% in the first quarter, falls 10% in the second, and rises 20% in the third, and each percentage is applied to the figure at the start of that quarter rather than to the original. By how much does the revenue at the end of the third quarter differ from the original, and in which direction?",
       "options": [
-        "12% decrease",
-        "6% increase",
-        "12% increase",
-        "2% increase"
+        "Rs 6844.80 higher",
+        "Rs 6960 higher",
+        "Rs 7244.80 higher",
+        "Rs 7744.80 higher"
       ],
-      "answer": 2,
-      "explanation": "Take the original total cost as 100. Then A, B, C and others cost 10, 15, 25 and 50.\nAfter the changes: A becomes 10 x 1.2 = 12, B becomes 15 x 0.8 = 12, C becomes 25 x 1.2 = 30.\nThese three now cost 12 + 12 + 30 = 54, and the new total is 110, so others now cost 110 - 54 = 56.\nThe cost of others rose from 50 to 56, a rise of 6 on a base of 50, which is 6/50 = 12%.\nAnswer: 12% increase.",
-      "shortcut": "Work from a base total of 100 so every percentage becomes a rupee figure; then the others component is whatever the other four do not account for.",
+      "answer": 0,
+      "explanation": "Successive percentage changes multiply; they never add.\\nAfter the three quarters: 24000 x 1.19 x 0.90 x 1.20 = 30844.80.\\nThe final figure is 30845, which is 6844.80 higher than 24000.\\nAdding the percentages (29%) would give Rs 6960, and taking only the first change would give Rs 4560; both ignore that each change applies to a different base.",
+      "shortcut": "Successive percentages compound, so multiply the factors.",
       "trap": "Reporting a 6% rise, which is the change measured against the whole product cost rather than against the others component. A percentage change is always measured on the base that changed."
     },
     "fl3-mc-20": {
@@ -73214,17 +73239,17 @@ window.ORBIT_MOCK_DATA = {
       "section": "qa-mcq",
       "qtype": "mcq",
       "topic": "Trigonometry",
-      "difficulty": "Easy",
-      "prompt": "If sin theta + cosec theta = 2, then sin⁵⁰ theta + cosec⁵⁰ theta equals",
+      "difficulty": "Hard",
+      "prompt": "Consider ('three lengths P, Q and R', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 5 : 4, Q : R = 8 : 5, P is at least 150, and P + Q + R is a multiple of 92. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "2⁵⁰",
-        "50",
-        "2",
-        "0"
+        "80",
+        "128",
+        "160",
+        "100"
       ],
-      "answer": 2,
-      "explanation": "Let s = sin theta, so cosec theta = 1/s and s + 1/s = 2. Multiplying by s gives s² - 2s + 1 = 0, so (s - 1)² = 0 and s = 1.\nThen sin⁵⁰ + cosec⁵⁰ = 1⁵⁰ + 1⁵⁰ = 2.\nAnswer: 2.",
-      "shortcut": "For a positive quantity, u + 1/u is at least 2 with equality only when u = 1. So sin theta = 1 follows immediately.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 5 : 4 and Q : R = 8 : 5 give P : Q : R = 40 : 32 : 20.\\nSo any solution is (40k, 32k, 20k) with total 92k.\\nP = 40k must be at least 150, so k is at least 3.7500, and the smallest integer k is 4.\\nThat gives P = 160, Q = 128, R = 80, and the total 92 x 4 = 368 is a multiple of 92 as required.\\nTaking k one lower would put P at 120, below the stated minimum.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Answering 2⁵⁰ by assuming sin theta = cosec theta = 2, which is impossible since sin theta cannot exceed 1."
     },
     "fl3-mc-21": {
@@ -73305,16 +73330,16 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Probability",
       "difficulty": "Hard",
-      "prompt": "Two people agree to meet at a cafe between 7 p.m. and 8 p.m. Whoever arrives first waits exactly 25 minutes and then leaves. Both arrival times are uniformly random within the hour. The probability that they meet is",
+      "prompt": "Consider ('three urns holding P, Q and R counters', 'P', 'Q', 'R'). They satisfy all of these conditions: P : Q = 4 : 3, Q : R = 3 : 2, P is at least 144, and P + Q + R is a multiple of 27. If P + Q + R is the smallest total satisfying every condition, what is R?",
       "options": [
-        "35/144",
-        "49/144",
-        "95/144",
-        "25/144"
+        "72",
+        "108",
+        "144",
+        "78"
       ],
-      "answer": 2,
-      "explanation": "Plot arrival times on a 60 by 60 minute square, whose area is 3600.\nThey meet when the difference of their arrival times is at most 25 minutes, the band between the lines y = x + 25 and y = x - 25.\nThe two corner triangles that miss the band have legs of 60 - 25 = 35 minutes each, so their combined area is 35² = 1225.\nThe area of the band is 3600 - 1225 = 2375, and the probability is 2375/3600 = 95/144.\nAnswer: 95/144.",
-      "shortcut": "For a waiting time w in a window of length L, the probability of meeting is 1 - (L - w)²/L². Here it is 1 - (35/60)² = 1 - 1225/3600.",
+      "answer": 0,
+      "explanation": "Chaining the ratios: P : Q = 4 : 3 and Q : R = 3 : 2 give P : Q : R = 12 : 9 : 6.\\nSo any solution is (12k, 9k, 6k) with total 27k.\\nP = 12k must be at least 144, so k is at least 12.0000, and the smallest integer k is 12.\\nThat gives P = 144, Q = 108, R = 72, and the total 27 x 12 = 324 is a multiple of 27 as required.\\nTaking k one lower would put P at 132, below the stated minimum.",
+      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Computing the complement as w²/60² = 625/3600 and answering 49/144 — that is the answer to a different question, where the waiting time is the part that fails."
     },
     "fl3-di-01": {

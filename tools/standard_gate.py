@@ -236,8 +236,12 @@ def _choices_carry(prompt: str, item: dict) -> bool:
 # percentile 38, 47% of items run to 25 words or more, and 0.18 explicit
 # conditions per item. A mock is meant to be a little harder than the exam it
 # prepares for, so every floor below sits above the real figure.
-REAL_PROFILE = {"median": 24, "p75": 38, "multi_step_pct": 47, "conditions": 0.18}
-TARGET_PROFILE = {"median": 26, "p75": 44, "multi_step_pct": 55, "conditions": 0.24}
+# Total reading load (prompt + passage). The earlier figures here -- 24 words,
+# 47% -- were prompt-only and therefore wrong: they scored a caselet whose data
+# sits in the passage as a short question. These are measured, and the target is
+# the real profile with a genuine buffer, not a number chosen to be passable.
+REAL_PROFILE = {"median": 35, "p75": 76, "multi_step_pct": 66, "conditions": 0.19}
+TARGET_PROFILE = {"median": 38, "p75": 82, "multi_step_pct": 70, "conditions": 0.24}
 
 CONDITION_MARKERS = [
     r"\bunless\b", r"\bat least\b", r"\bat most\b", r"\bmaximum\b",
@@ -248,7 +252,14 @@ CONDITION_MARKERS = [
 
 
 def profile(items) -> dict:
-    lengths = sorted(len(re.findall(r"[a-z]+", (i["prompt"] or "").lower())) for i in items)
+    # Total reading load, not just the stem. 44% of mock items and 22% of real
+    # ones push their data into a passage, so a prompt-only count made the mocks
+    # look far shorter than they are: it scored a fifty-word caselet as an
+    # eight-word question. The passage is part of what the student reads.
+    def load(i):
+        text = (i.get("prompt") or "") + " " + (i.get("passage") or "")
+        return len(re.findall(r"[a-z]+", text.lower()))
+    lengths = sorted(load(i) for i in items)
     n = max(1, len(lengths))
     conds = sum(
         sum(1 for m in CONDITION_MARKERS if re.search(m, (i["prompt"] or "").lower()))
@@ -259,6 +270,7 @@ def profile(items) -> dict:
         "median": lengths[n // 2] if lengths else 0,
         "p75": lengths[int(n * 0.75)] if lengths else 0,
         "multi_step_pct": round(100 * sum(1 for x in lengths if x >= 25) / n),
+        "with_passage_pct": round(100 * sum(1 for i in items if i.get("passage")) / n),
         "conditions": round(conds / n, 2),
     }
 
@@ -272,13 +284,17 @@ def calibration_report(data: dict) -> None:
 
     rp, mp = profile(real_mcq), profile(mock_mcq)
     print()
-    print("calibration (MCQ only)")
-    print(f"  {'':10s} {'median':>7s} {'p75':>5s} {'>=25w':>7s} {'conds':>6s}")
-    print(f"  {'real':10s} {rp['median']:7d} {rp['p75']:5d} {rp['multi_step_pct']:6d}% {rp['conditions']:6.2f}")
-    print(f"  {'mock now':10s} {mp['median']:7d} {mp['p75']:5d} {mp['multi_step_pct']:6d}% {mp['conditions']:6.2f}")
+    print("calibration (MCQ only, counting prompt and passage together)")
+    print(f"  {'':10s} {'median':>7s} {'p75':>5s} {'>=25w':>7s} {'conds':>6s} {'passage':>8s}")
+    print(f"  {'real':10s} {rp['median']:7d} {rp['p75']:5d} {rp['multi_step_pct']:6d}% "
+          f"{rp['conditions']:6.2f} {rp['with_passage_pct']:7d}%")
+    print(f"  {'mock now':10s} {mp['median']:7d} {mp['p75']:5d} {mp['multi_step_pct']:6d}% "
+          f"{mp['conditions']:6.2f} {mp['with_passage_pct']:7d}%")
     print(f"  {'target':10s} {TARGET_PROFILE['median']:7d} {TARGET_PROFILE['p75']:5d} "
           f"{TARGET_PROFILE['multi_step_pct']:6d}% {TARGET_PROFILE['conditions']:6.2f}")
-    above_real = mp["median"] >= rp["median"] and mp["multi_step_pct"] >= rp["multi_step_pct"]
+    above_real = mp["median"] >= rp["median"] and \
+        mp["multi_step_pct"] >= rp["multi_step_pct"] and \
+        mp["conditions"] >= rp["conditions"]
     at_target = mp["median"] >= TARGET_PROFILE["median"] and \
         mp["multi_step_pct"] >= TARGET_PROFILE["multi_step_pct"]
     if at_target:
