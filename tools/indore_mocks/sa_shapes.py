@@ -231,7 +231,14 @@ RATIO_ROWS = [(3, 4, 2), (5, 7, 3), (4, 5, 4), (7, 9, 2), (2, 3, 5),
 
 
 def sa_ratio(p):
-    """A ratio that changes when the same amount is added to both. Moderate."""
+    """A ratio that changes when the same amount is added to both. Moderate.
+
+    The added amount has to be stated in the stem. An earlier version of this
+    generator kept it in the explanation only ("the question gives that amount
+    as 50"), which made the item unanswerable: a candidate reading the stem
+    sees "the same amount" and has nothing to solve with. Three papers shipped
+    that defect before an explanation-versus-stem lint caught it.
+    """
     a, b, k = RATIO_ROWS[p % len(RATIO_ROWS)]
     unit = 10 + 5 * (p % 7)
     x, y = a * unit, b * unit
@@ -239,20 +246,20 @@ def sa_ratio(p):
     assert F(x + added, y + added) == F(a + k, b + k), (a, b, k, unit)
     return _item(
         "Arithmetic — Ratio, Proportion & Variation",
-        f"Two numbers are in the ratio {a} : {b}. When the same amount is "
-        f"added to each of them, the ratio becomes {a + k} : {b + k}. What is "
-        f"the smaller of the two original numbers?",
+        f"Two numbers are in the ratio {a} : {b}. When {added} is added to "
+        f"each of them, the ratio becomes {a + k} : {b + k}. What is the "
+        f"smaller of the two original numbers?",
         x,
-        f"Write the originals as {a}x and {b}x. The amount added is identical "
-        f"for both, so the ratio's parts rise by the same number of parts: "
+        f"Write the originals as {a}x and {b}x. The same amount is added to "
+        f"both, so the ratio's parts rise by the same number on each side: "
         f"from {a} : {b} to {a + k} : {b + k} is {k} parts added to each side. "
-        f"The question gives that amount as {added}, so one part is "
+        f"The stem gives that amount as {added}, so one part is "
         f"{added}/{k} = {unit}, and the originals are {a} x {unit} = {x} and "
         f"{b} x {unit} = {y}. Check: {x} + {added} = {x + added} and "
         f"{y} + {added} = {y + added}, which are in the ratio "
         f"{a + k} : {b + k}.",
-        f"Equal additions to both sides mean the ratio's parts move by the same "
-        f"number on each side — scale on that.",
+        f"Equal additions to both sides move both parts by the same number — "
+        f"scale on that.",
         f"Adding {k} rather than {added}, i.e. treating the ratio's parts as "
         f"the numbers themselves.",
         "Moderate",

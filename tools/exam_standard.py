@@ -192,6 +192,41 @@ def authored_mocks(data):
             and "py-" not in str(p.get("id"))]
 
 
+# A stem that withholds a quantity its explanation relies on is unanswerable,
+# and no shape check can see it. The ratio item shipped three times reading
+# "when the same amount is added" while its explanation announced "the question
+# gives that amount as 50". These are the phrases an explanation uses when it
+# is quoting the stem back.
+_GIVEN_PHRASES = (
+    r"the question gives", r"stem gives", r"the question states",
+    r"as stated in the question", r"the question tells us",
+    r"we are told that", r"the stem says",
+)
+
+
+def unanswerable(data=None):
+    """Items whose explanation quotes a number the stem never prints."""
+    data = data or load()
+    bank = data["bank"]
+    found = []
+    for paper in authored_mocks(data):
+        for sec in paper.get("sections", []):
+            for qid in sec.get("questionIds", []):
+                item = bank.get(qid)
+                if not item:
+                    continue
+                prompt = item.get("prompt") or ""
+                explanation = item.get("explanation") or ""
+                for phrase in _GIVEN_PHRASES:
+                    for m in re.finditer(phrase + r"[^.]{0,40}?(\d{2,6})",
+                                         explanation, re.I):
+                        if m.group(1) not in prompt:
+                            found.append(
+                                f"{qid}: the explanation says the stem gives "
+                                f"{m.group(1)}, but the stem does not state it")
+    return found
+
+
 def audit(data=None):
     data = data or load()
     bank = data["bank"]
@@ -286,7 +321,7 @@ def main():
     args = ap.parse_args()
 
     data = load()
-    findings = audit(data)
+    findings = audit(data) + unanswerable(data)
     if args.json:
         print(json.dumps(findings, indent=2))
         return 1 if findings else 0
