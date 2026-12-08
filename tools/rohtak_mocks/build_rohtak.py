@@ -402,7 +402,7 @@ def gen_items(kind, paper, count, taken_prompts, section, shared=None,
 
 def build_varc(data, paper, taken_ids, taken_prompts, used_words, used_idioms,
                scheduled_elsewhere=frozenset(), live_prompts=frozenset(),
-               shared=None):
+               shared=None, retire_ids=frozenset()):
     """Vocabulary, idioms and jumbles, then a reading set and grammar."""
     items = []
 
@@ -448,6 +448,25 @@ def build_varc(data, paper, taken_ids, taken_prompts, used_words, used_idioms,
         if norm(item.get("prompt")) in taken_prompts:
             continue
         jumbles.append((qid, item))
+
+    # A previous run of this builder leaves its own copies of these jumbles in
+    # the bank, so the same question arrives under two ids and the rebuild
+    # picked a different copy each time -- the file was never byte-identical
+    # after two runs. Keep one entry per question, preferring the original.
+    # The two copies differ in their instruction line but not in their
+    # sentences, so identity is the numbered sentences alone.
+    def jumble_key(text):
+        found = re.findall(r"^\s*\d+\.\s*(.+)$", str(text or ""), re.M)
+        return norm(" ".join(found)) or norm(text)
+
+    by_body = {}
+    for qid, item in sorted(jumbles):
+        key = jumble_key(item.get("prompt"))
+        prev = by_body.get(key)
+        # prefer the original bank item over a copy this builder wrote
+        if prev is None or (prev[0].startswith("roh") and not qid.startswith("roh")):
+            by_body[key] = (qid, item)
+    jumbles = sorted(by_body.values(), key=lambda pair: pair[0])
 
     start = seq_start(paper, max(1, len(jumbles)))
     picked = 0
@@ -534,7 +553,11 @@ def build_varc(data, paper, taken_ids, taken_prompts, used_words, used_idioms,
         # Grammar items are scarce, and one that another paper already
         # schedules must stay there. Consuming it here deleted ind19-va-79 out
         # from under indore-py-2019 and emptied six slots in the Indore mocks.
-        if qid in scheduled_elsewhere or qid in taken_ids:
+        # `retire_ids` are the papers this run replaces. Their items are still
+        # in the bank at this point, and picking one back up made the rebuild
+        # non-idempotent: a second run took the previous run's grammar items
+        # instead of the stable pool, and every sourceId shifted.
+        if qid in scheduled_elsewhere or qid in taken_ids or qid in retire_ids:
             continue
         item = _lift(raw)
         if area_for(item, "varc") != "Grammar":
@@ -634,7 +657,8 @@ def build_paper(data, number, taken_ids, taken_prompts, seen_word_keys,
                             seen_word_keys, seen_idiom_keys,
                             scheduled_elsewhere=accepted_prompts.get("scheduled", frozenset()),
                             live_prompts=accepted_prompts.get("scheduled_prompts", frozenset()),
-                            shared=accepted_prompts)
+                            shared=accepted_prompts,
+                            retire_ids=accepted_prompts.get("retire", frozenset()))
 
     # --- QA ---------------------------------------------------------------- #
     pools = bank_pool(data, taken_ids | accepted_prompts["ids"], taken_prompts,
