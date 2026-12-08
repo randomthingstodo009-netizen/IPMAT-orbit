@@ -1071,6 +1071,237 @@ def _(m):
     places = len(m.group(1))
     return -places
 
+# ---- sequences ------------------------------------------------------------- #
+def _ap_params(prompt):
+    """(first term, difference) for the AP described in the stem, or None."""
+    import re
+    m = re.search(r"arithmetic progression starting (\d+), (\d+), (\d+)", prompt)
+    if m:
+        a, b_, c = map(int, m.groups())
+        return a, b_ - a
+    m = re.search(r"progression (\d+), (\d+), (\d+)", prompt)
+    if m:
+        a, b_, c = map(int, m.groups())
+        return a, b_ - a
+    return None
+
+
+@rule(r"The first term of an arithmetic progression is (\d+) and the common difference is (\d+)\. What is the (\d+)th term\?")
+def _(m):
+    a, d, n = map(int, m.groups())
+    return a + (n - 1) * d
+
+
+@rule(r"An arithmetic progression has (\d+)th term (-?\d+) and common difference (\d+)\. What is its first term\?")
+def _(m):
+    n, t, d = map(int, m.groups())
+    return t - (n - 1) * d
+
+
+@rule(r"What is the sum of the first (\d+) terms of the arithmetic progression starting (\d+), (\d+), (\d+)\?")
+def _(m):
+    n, a, b_, c = map(int, m.groups())
+    d = b_ - a
+    return Fraction(n * (2 * a + (n - 1) * d), 2)
+
+
+@rule(r"How many terms are in the arithmetic progression (\d+), (\d+), \.\.\., (-?\d+)\?")
+def _(m):
+    a, b_, last = map(int, m.groups())
+    d = b_ - a
+    return (last - a) // d + 1 if d and (last - a) % d == 0 else None
+
+
+@rule(r"A geometric progression has first term (\d+) and common ratio (\d+)\. What is its (\d+)th term\?")
+def _(m):
+    g, r, n = map(int, m.groups())
+    return g * r ** (n - 1)
+
+
+@rule(r"What is the sum of the first (\d+) terms of the geometric progression with first term (\d+) and ratio (\d+)\?")
+def _(m):
+    n, g, r = map(int, m.groups())
+    return Fraction(g * (r ** n - 1), r - 1)
+
+
+@rule(r"An infinite geometric series has first term (\d+) and ratio 1/(\d+)\. What is its sum\?")
+def _(m):
+    g, q = map(int, m.groups())
+    return Fraction(g, 1 - Fraction(1, q))
+
+
+
+
+@rule(r"What is the sum of the first (\d+) squares\?")
+def _(m):
+    n = int(m.group(1))
+    return n * (n + 1) * (2 * n + 1) // 6
+
+
+@rule(r"What is the sum of the first (\d+) cubes\?")
+def _(m):
+    n = int(m.group(1))
+    return (n * (n + 1) // 2) ** 2
+
+
+@rule(r"The 3rd term of an AP is (-?\d+) and the (\d+)th term is (-?\d+)\. What is the common difference\?")
+def _(m):
+    t3, n, tn = map(int, m.groups())
+    return Fraction(tn - t3, n - 3)
+
+
+@rule(r"Three numbers are in arithmetic progression and their sum is (-?\d+)\. What is the middle number\?")
+def _(m):
+    return Fraction(int(m.group(1)), 3)
+
+
+@rule(r"Two positive numbers have arithmetic mean (\d+) and geometric mean (\d+)\. What is the difference between them\?")
+def _(m):
+    am, gm = map(int, m.groups())
+    # sum = 2*am, product = gm^2 ; (a-b)^2 = sum^2 - 4*product
+    diff2 = (2 * am) ** 2 - 4 * gm * gm
+    if diff2 < 0:
+        return None
+    r = int(diff2 ** 0.5)
+    return r if r * r == diff2 else None
+
+
+@rule(r"In an AP, the (\d+)th term is (-?\d+) and the (\d+)th term is (-?\d+)\. What is the (\d+)th term\?")
+def _(m):
+    n1, t1, n2, t2, n3 = map(int, m.groups())
+    if n2 == n1:
+        return None
+    d = Fraction(t2 - t1, n2 - n1)
+    return t1 + (n3 - n1) * d
+
+
+@rule(r"What is the sum of all integers from 1 to (\d+)\?")
+def _(m):
+    n = int(m.group(1))
+    return n * (n + 1) // 2
+
+
+@rule(r"In a geometric progression every term after the first is (\d+) times the one before, and the first term is (\d+)\. What is the third term\?")
+def _(m):
+    r, g = map(int, m.groups())
+    return g * r * r
+
+
+@rule(r"A theatre has (\d+) seats in the first row and each row after that has (\d+) more than the one before\. How many seats are in the (\d+)th row\?")
+def _(m):
+    a, d, n = map(int, m.groups())
+    return a + (n - 1) * d
+
+
+@rule(r"Continuing that theatre: with (\d+) seats in the first row and (\d+) more in each row after, how many seats are in the first (\d+) rows in total\?")
+def _(m):
+    a, d, n = map(int, m.groups())
+    return Fraction(n * (2 * a + (n - 1) * d), 2)
+
+
+@rule(r"Two consecutive terms of a geometric progression are (-?\d+) and (-?\d+)\. What is the ratio\?")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return None if a == 0 else Fraction(b_, a)
+
+
+@rule(r"A sequence is defined by t\(1\) = (\d+) and t\(n \+ 1\) = t\(n\) \+ (\d+) for n >= 1\. What is t\((\d+)\)\?")
+def _(m):
+    a, d, n = map(int, m.groups())
+    return a + (n - 1) * d
+
+
+@rule(r"A sequence is defined by t\(1\) = (\d+) and t\(n \+ 1\) = (\d+) t\(n\) for n >= 1\. What is t\((\d+)\)\?")
+def _(m):
+    g, r, n = map(int, m.groups())
+    return g * r ** (n - 1)
+
+
+@rule(r"An arithmetic progression has first term (\d+) and last term (-?\d+), with (\d+) terms\. What is the sum of all its terms\?")
+def _(m):
+    a, last, n = map(int, m.groups())
+    return Fraction(n * (a + last), 2)
+
+
+@rule(r"The numbers (\d+), (\d+), (\d+) form")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    ap = (b_ - a) == (c - b_)
+    gp = a and b_ * b_ == a * c
+    if ap and gp:
+        return "both an AP and a GP"
+    if ap:
+        return "an AP"
+    if gp:
+        return "a GP"
+    return "neither an AP nor a GP"
+
+
+@rule(r"What is the sum of the first (\d+) terms of the progression (\d+), (\d+)/(\d+), (\d+), \.\.\.\?")
+def _(m):
+    n, a, p1, q1, c = map(int, m.groups())
+    # the second term is p1/q1 even when that is not an integer, and the third
+    # term confirms the difference is constant
+    second = Fraction(p1, q1)
+    d = second - a
+    if a + 2 * d != c:
+        return None
+    return Fraction(n * (2 * a + (n - 1) * d), 2)
+
+
+@rule(r"How many multiples of (\d+) are there from (\d+) to (\d+) inclusive\?")
+def _(m):
+    k, lo, hi = map(int, m.groups())
+    return len([v for v in range(lo, hi + 1) if v % k == 0])
+
+
+@rule(r"The (\d+)th term of an arithmetic progression is (-?\d+) and its (\d+)th term is (-?\d+)\. What is its common difference\?")
+def _(m):
+    n1, t1, n2, t2 = map(int, m.groups())
+    return Fraction(t2 - t1, n2 - n1)
+
+
+@rule(r"A geometric progression has first term (\d+) and ratio (\d+)\. What is the sum of its first (\d+) terms\?")
+def _(m):
+    g, r, n = map(int, m.groups())
+    return Fraction(g * (r ** n - 1), r - 1)
+
+
+@rule(r"What is the sum of the first (\d+) odd numbers\?")
+def _(m):
+    n = int(m.group(1))
+    return n * n
+
+
+@rule(r"An infinite geometric series has first term (\d+) and sum (\d+)\. What is its common ratio\?")
+def _(m):
+    g, s = map(int, m.groups())
+    return 1 - Fraction(g, s)
+
+
+@rule(r"How many terms of the arithmetic progression (\d+), (\d+), (\d+), \.\.\. are needed before the sum first exceeds (\d+)\?")
+def _(m):
+    a, b_, c, target = map(int, m.groups())
+    d = b_ - a
+    for n in range(1, 1000):
+        if Fraction(n * (2 * a + (n - 1) * d), 2) > target:
+            return n
+    return None
+
+@rule(r"For what values of r does the infinite series (\d+) \+ (\d*)r \+ (\d*)r\^2 \+ \.\.\. have a finite sum\?")
+def _(m):
+    first, second, third = m.groups()
+    a0 = int(first)
+    a1 = 1 if second == "" else int(second)
+    # the ratio of the series is the coefficient of r divided by the constant
+    # term, so a coefficient of 2 on a constant of 2 means a ratio of 2, and the
+    # convergence condition applies to that ratio times r.
+    ratio = Fraction(a1, a0)
+    if ratio == 1:
+        return "-1 < r < 1"
+    return "-1 / %d < r < 1 / %d" % (ratio, ratio)
+
+
 
 def normalise(prompt: str) -> str:
     """Spell out small numbers written as words, so one rule covers both styles."""
